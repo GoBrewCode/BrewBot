@@ -140,6 +140,8 @@ export interface SlpcItemDetail {
   activity: readonly SlpcActivity[];
   interventions: readonly SlpcIntervention[];
   children: readonly SlpcWorkItem[];
+  /** States the item can move to in one step (R-SB-03). The detail sheet shows only these. */
+  allowedNextStates: readonly SlpcState[];
 }
 
 export type SlpcAssignee = { agentId: string } | { label: string } | null;
@@ -398,7 +400,9 @@ export function isSlpcItemDetail(value: unknown): value is SlpcItemDetail {
     Array.isArray(value.interventions) &&
     value.interventions.every(isDynamicRecord) &&
     Array.isArray(value.children) &&
-    value.children.every(isSlpcWorkItem)
+    value.children.every(isSlpcWorkItem) &&
+    Array.isArray(value.allowedNextStates) &&
+    value.allowedNextStates.every((state: unknown) => isOneOf(SLPC_STATES, state))
   );
 }
 

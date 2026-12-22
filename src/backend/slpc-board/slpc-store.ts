@@ -11,7 +11,7 @@ import {
   requiredStringColumn,
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import { validateTransition } from "./slpc-rules";
+import { allowedNextStates, validateTransition } from "./slpc-rules";
 import {
   SLPC_ACTIVITY_EVENTS,
   SLPC_INTERVENTION_SOURCES,
@@ -436,7 +436,14 @@ export class SlpcStore {
         )
         .all(id),
     ).map(itemFromRow);
-    return { item: itemFromRow(row), activity, interventions, children };
+    const item = itemFromRow(row);
+    return {
+      item,
+      activity,
+      interventions,
+      children,
+      allowedNextStates: allowedNextStates(item.type, item.state),
+    };
   }
 
   /** Number of items in each state, Removed included. Every state is present, zero when empty. */

@@ -1,4 +1,18 @@
-import type { SlpcPriority, SlpcRole, SlpcRoom, SlpcState, SlpcType } from "@brewbot/contracts/ipc";
+import {
+  SLPC_LIMITS,
+  type SlpcChange,
+  type SlpcEditFields,
+  type SlpcInterventionSource,
+  type SlpcInterventionType,
+  type SlpcLane,
+  type SlpcPriority,
+  type SlpcRole,
+  type SlpcRoom,
+  type SlpcSeverity,
+  type SlpcState,
+  type SlpcType,
+  type SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
 import type { AppTextKey } from "@brewbot/i18n";
 import type { AgentProfile } from "../../data";
 
@@ -127,4 +141,133 @@ export function isFilterEmpty(filter: SlpcBoardFilter): boolean {
 /** Maps a select value back to its option, or null for the "All" option (empty value). */
 export function pickOption<T extends string>(options: readonly T[], value: string): T | null {
   return options.find((option) => option === value) ?? null;
+}
+
+// ---- detail sheet and dialogs (R-SB-11, R-SB-12) ----------------------------------------------
+
+/** Editable fields of the detail sheet. Text fields are strings; an empty optional text means null. */
+export interface SlpcDetailDraft {
+  title: string;
+  description: string;
+  acceptanceCriteria: string;
+  priority: SlpcPriority;
+  severity: SlpcSeverity | null;
+  parentId: number | null;
+  worktreePath: string;
+  worktreeBranch: string;
+  specPath: string;
+}
+
+export function draftFromItem(item: SlpcWorkItem): SlpcDetailDraft {
+  return {
+    title: item.title,
+    description: item.description,
+    acceptanceCriteria: item.acceptanceCriteria,
+    priority: item.priority,
+    severity: item.severity,
+    parentId: item.parentId,
+    worktreePath: item.worktreePath ?? "",
+    worktreeBranch: item.worktreeBranch ?? "",
+    specPath: item.specPath ?? "",
+  };
+}
+
+function nullableText(value: string): string | null {
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed;
+}
+
+/** The title is required and bounded; the other fields have no minimum. */
+export function canSaveDetail(draft: SlpcDetailDraft): boolean {
+  const title = draft.title.trim();
+  return title !== "" && title.length <= SLPC_LIMITS.title;
+}
+
+/** Builds an update with only the fields that differ from the item. Null when nothing changed. */
+export function buildUpdateChange(before: SlpcWorkItem, draft: SlpcDetailDraft): SlpcChange | null {
+  const patch: SlpcEditFields = {};
+  const title = draft.title.trim();
+  if (title !== before.title) patch.title = title;
+  if (draft.description !== before.description) patch.description = draft.description.trim();
+  if (draft.acceptanceCriteria !== before.acceptanceCriteria) {
+    patch.acceptanceCriteria = draft.acceptanceCriteria.trim();
+  }
+  if (draft.priority !== before.priority) patch.priority = draft.priority;
+  // Severity exists only on a Bug; the sheet hides the control for other types.
+  if (before.type === "Bug" && draft.severity !== before.severity) patch.severity = draft.severity;
+  if (draft.parentId !== before.parentId) patch.parentId = draft.parentId;
+  if (nullableText(draft.worktreePath) !== before.worktreePath) patch.worktreePath = nullableText(draft.worktreePath);
+  if (nullableText(draft.worktreeBranch) !== before.worktreeBranch) {
+    patch.worktreeBranch = nullableText(draft.worktreeBranch);
+  }
+  if (nullableText(draft.specPath) !== before.specPath) patch.specPath = nullableText(draft.specPath);
+  return Object.keys(patch).length === 0 ? null : { kind: "update", itemId: before.id, ...patch };
+}
+
+export interface SlpcIntakeDraft {
+  summary: string;
+  workType: SlpcType;
+  lane: SlpcLane;
+  parentId: number | null;
+}
+
+export function canSubmitIntake(draft: SlpcIntakeDraft): boolean {
+  const summary = draft.summary.trim();
+  return summary !== "" && summary.length <= SLPC_LIMITS.text;
+}
+
+export function buildIntakeChange(draft: SlpcIntakeDraft): SlpcChange {
+  return {
+    kind: "intake",
+    workType: draft.workType,
+    summary: draft.summary.trim(),
+    lane: draft.lane,
+    createItem: true,
+    parentId: draft.parentId,
+  };
+}
+
+export interface SlpcRoomDraft {
+  title: string;
+  description: string;
+}
+
+export function canSubmitRoom(draft: SlpcRoomDraft): boolean {
+  const title = draft.title.trim();
+  return title !== "" && title.length <= SLPC_LIMITS.title;
+}
+
+export function buildRoomChange(draft: SlpcRoomDraft): SlpcChange {
+  return { kind: "create", type: "Epic", title: draft.title.trim(), description: draft.description.trim() };
+}
+
+export interface SlpcInterventionDraft {
+  type: SlpcInterventionType;
+  source: SlpcInterventionSource;
+  description: string;
+  impact: string;
+}
+
+export function canSubmitIntervention(draft: SlpcInterventionDraft): boolean {
+  const description = draft.description.trim();
+  return description !== "" && description.length <= SLPC_LIMITS.text;
+}
+
+export function buildInterventionChange(itemId: number, draft: SlpcInterventionDraft): SlpcChange {
+  const impact = draft.impact.trim();
+  return {
+    kind: "intervention",
+    itemId,
+    type: draft.type,
+    source: draft.source,
+    description: draft.description.trim(),
+    ...(impact === "" ? {} : { impact }),
+  };
+}
+
+/** Assign change for a picked agent, a typed name, or nobody (null). */
+export function buildAssignChange(itemId: number, agentId: string | null, label: string): SlpcChange {
+  if (agentId !== null) return { kind: "assign", itemId, assignee: { agentId } };
+  const name = label.trim();
+  return { kind: "assign", itemId, assignee: name === "" ? null : { label: name } };
 }
