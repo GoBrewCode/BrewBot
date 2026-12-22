@@ -646,7 +646,15 @@
     "./features/email/email-model": "./src/features/email/email-model.ts",
     "./features/email/email-state": "./src/features/email/email-state.ts",
     "./features/email/email.css": "./src/features/email/email.css",
-    "./features/conversation/ConversationHeader": "./src/features/conversation/ConversationHeader.tsx"
+    "./features/conversation/ConversationHeader": "./src/features/conversation/ConversationHeader.tsx",
+    "./features/plugins/AgentPluginSkillRows": "./src/features/plugins/AgentPluginSkillRows.tsx",
+    "./features/plugins/GroupPluginPicker": "./src/features/plugins/GroupPluginPicker.tsx",
+    "./features/plugins/GroupPluginsSection": "./src/features/plugins/GroupPluginsSection.tsx",
+    "./features/plugins/PluginAddDialog": "./src/features/plugins/PluginAddDialog.tsx",
+    "./features/plugins/PluginDetailView": "./src/features/plugins/PluginDetailView.tsx",
+    "./features/plugins/PluginsPageView": "./src/features/plugins/PluginsPageView.tsx",
+    "./features/plugins/plugin-model": "./src/features/plugins/plugin-model.ts",
+    "./features/plugins/plugins.css": "./src/features/plugins/plugins.css"
   },
   "dependencies": {
     "@betteroffice/xlsx": "0.6.1",

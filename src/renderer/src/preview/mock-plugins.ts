@@ -47,7 +47,22 @@ export function mockPlugins(): BrewBotDesktopApi["plugins"] {
     onOpenListing: () => () => undefined,
     list: async () => PLUGINS,
     get: async ({ pluginId }) => PLUGINS.find((plugin) => plugin.id === pluginId) ?? BUILT_IN,
-    preview: async () => null,
+    preview: async () => ({
+      draftId: "draft-demo-writing-pack",
+      name: WRITING_PACK.name,
+      version: WRITING_PACK.version,
+      description: WRITING_PACK.description,
+      sourcePath: "/Demo/plugins/writing-pack",
+      skills: [
+        {
+          path: "/Demo/plugins/writing-pack/demo-draft",
+          slug: "demo-draft",
+          name: "demo-draft",
+          description: "Draft a demo text.",
+          problem: null,
+        },
+      ],
+    }),
     add: async () => RESEARCH_PACK,
     update: async () => RESEARCH_PACK,
     remove: async () => undefined,

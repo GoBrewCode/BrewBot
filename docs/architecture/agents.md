@@ -2673,3 +2673,7 @@ like a plugin link, the link itself installs nothing. The page's fallback line a
 page links `/app` with the four invitation fields, and a plugin page links `/app?plugin=<slug>`. The
 browser client removes these fields after it reads them and opens the join dialog or the marketplace
 listing. It never joins or installs without a press.
+
+## Bot skills from plugins
+
+The skills dialog of a bot (`src/renderer/src/features/conversation/AgentSkillsModal.tsx`) lists the skills that the bot gets from plugins in their own group. Each row shows the plugin, the groups that bring the skill, and a switch that uses the same `setEnabled` call as the bot's own skills. A plugin skill has no remove action: its group owns it. The data comes from `channel-plugins:for-agent` (`channelPlugins.forAgent`), which lists each plugin skill with its channels. See [skills and plugins](skills-and-plugins.md#plugins--skills-page-and-group-plugins) for the page and the group settings.

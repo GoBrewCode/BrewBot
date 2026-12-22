@@ -39,6 +39,9 @@ import { ChannelPictureEditor } from "@brewbot/ui/features/channels/ChannelPictu
 import { ContentExitMotion } from "@brewbot/ui/menu-motion";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
+import { GroupPluginsSettings } from "../plugins/GroupPluginsSettings";
+import { pluginsPageAvailable } from "../plugins/plugins-access";
+import { useServers } from "../servers/servers-context";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";
 
@@ -57,6 +60,8 @@ const parallelLimits = Array.from({ length: CHANNEL_PARALLEL_LIMIT_MAX }, (_, in
 export function ChannelEditor(props: ChannelEditorProps) {
   const channels = useChannels();
   const { t, format } = useText();
+  const { activeServer, activeServerId } = useServers();
+  const pluginsAvailable = () => pluginsPageAvailable(activeServer());
   const agentList = channels.agents;
   const channel = () => channels.state.page?.channel;
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
@@ -503,6 +508,16 @@ export function ChannelEditor(props: ChannelEditorProps) {
             startNewConversation={() => channels.clearContext(current().id)}
             compact={compactBlocked() === current().id ? undefined : () => channels.compactContext(current().id)}
             deleteHistory={deleteHistoryAction(current().id)}
+          />
+        )}
+      </Show>
+      <Show when={pluginsAvailable() && channel() && !channel()?.archived ? channel()?.id : null} keyed>
+        {(channelId) => (
+          <GroupPluginsSettings
+            serverId={activeServerId()}
+            channelId={channelId}
+            memberIds={members().map((entry) => entry.agentId)}
+            agentName={(agentId) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId}
           />
         )}
       </Show>
