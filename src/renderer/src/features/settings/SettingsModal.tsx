@@ -20,6 +20,7 @@ import type {
   ServerSummary,
   UpdateStatus,
 } from "@brewbot/contracts/ipc";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import {
   Alert,
   AlertActions,
@@ -50,11 +51,13 @@ import { createSettingsHostedServersStore } from "@brewbot/ui/features/settings/
 import { createSettingsMobileConnectStore } from "@brewbot/ui/features/settings/stores/mobile-connect-store";
 import { createSettingsProfileStore } from "@brewbot/ui/features/settings/stores/profile-store";
 import { createSettingsUpdatesStore } from "@brewbot/ui/features/settings/stores/updates-store";
-import { createEffect, createSignal, Show, untrack } from "solid-js";
+import { createEffect, createSignal, Loading, Show, untrack } from "solid-js";
 import { useI18n } from "../../i18n-context";
+import { AgentUsagePanel } from "../../lazy-views";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { DefaultServerRecovery } from "../servers/DefaultServerRecovery";
 import type { CodexLiveAccess } from "../speech/codex-live-access";
+import { UsageMachine } from "../usage/UsageMachine";
 import type { LiveVoiceAccountChoice } from "./LiveVoiceAccountRow";
 import { createNotificationLevelsStore } from "./notification-levels-store";
 import { createNotificationRulesStore, serverKeepsNotificationRules } from "./notification-rules-store";
@@ -383,6 +386,17 @@ export function SettingsModal(props: SettingsModalProps) {
           />
         </Tabs.Content>
 
+        <Tabs.Content value="usage" class="settings-modal-tab-panel" data-tab="usage">
+          <Show when={activeTab() === "usage"}>
+            <Loading>
+              <AgentUsagePanel
+                serverId={props.activeServer?.id ?? LOCAL_SERVER_ID}
+                hostName={props.activeServer?.name ?? ""}
+                machine={<UsageMachine serverId={props.activeServer?.id ?? LOCAL_SERVER_ID} />}
+              />
+            </Loading>
+          </Show>
+        </Tabs.Content>
         <Tabs.Content value="keyboard" class="settings-modal-tab-panel" data-tab="keyboard">
           <SettingsKeyboardTab selectMount={modalElement} />
         </Tabs.Content>

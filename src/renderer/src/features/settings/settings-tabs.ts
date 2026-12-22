@@ -2,6 +2,7 @@ import type { AppInfo } from "@brewbot/contracts/ipc";
 import type { AppTextKey } from "@brewbot/i18n";
 import {
   Bell,
+  ChartArea,
   CircleArrowDown,
   Gift,
   Keyboard,
@@ -31,6 +32,7 @@ export type SettingsTab =
   | "dynamic-island"
   | "agent-dock"
   | "computer-use"
+  | "usage"
   | "profile"
   | "referral"
   | "mobile-connect"
@@ -318,6 +320,14 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
         descriptionKey: "computerUse.browserProfileAccess.description",
       },
     ],
+  },
+  {
+    value: "usage",
+    titleKey: "account.usage.title",
+    descriptionKey: "settings.tab.usage.description",
+    icon: ChartArea,
+    group: "settings.sections.group.thisComputer",
+    rows: [],
   },
   {
     value: "updates",

@@ -527,6 +527,7 @@ export const messages = {
   "settings.tab.agentDock.description": "اختر مكان ظهور الشريط والوكلاء الموجودين عليه.",
   "settings.tab.updates.title": "التحديثات",
   "settings.tab.updates.description": "إبقاء BrewBot محدّثًا على هذا الحاسوب.",
+  "settings.tab.usage.description": "راجع حدود الخطة واستخدام الرموز لهذا الخادم.",
   "settings.tab.hostedServers.title": "الخوادم المستضافة",
   "settings.tab.hostedServers.description": "أنشئ خوادم BrewBot تعمل عندما يكون هذا الحاسوب مطفأً.",
   "settings.tab.appearance.description": "اختر السمة والألوان واللغة والخطوط.",

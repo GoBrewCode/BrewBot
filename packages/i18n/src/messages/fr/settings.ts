@@ -519,6 +519,7 @@ export const messages = {
   "settings.tab.agentDock.description": "Choisissez où le dock s’affiche et quels agents il contient.",
   "settings.tab.updates.title": "Mises à jour",
   "settings.tab.updates.description": "Garder BrewBot à jour sur cet ordinateur.",
+  "settings.tab.usage.description": "Voir les limites du forfait et l’utilisation des jetons pour ce serveur.",
   "settings.tab.hostedServers.title": "Serveurs hébergés",
   "settings.tab.hostedServers.description":
     "Créer des serveurs BrewBot qui fonctionnent quand cet ordinateur est éteint.",

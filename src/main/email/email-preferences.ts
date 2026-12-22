@@ -59,7 +59,7 @@ function decodePreferences(parsed: unknown): EmailPreferences | null {
     ? parsed.icons.filter(isEmailFolderIcon).slice(0, EMAIL_LIMITS.folders * EMAIL_LIMITS.accounts)
     : [];
   return {
-    enabled: parsed.enabled !== false,
+    enabled: parsed.enabled === true,
     defaultAccountId: isIdentifier(parsed.defaultAccountId) ? parsed.defaultAccountId : null,
     tags,
     rules,
@@ -77,7 +77,7 @@ export class EmailPreferenceStore {
     this.#store = new PreferenceStore({
       path,
       defaultValue: {
-        enabled: true,
+        enabled: false,
         defaultAccountId: null,
         tags: [],
         rules: [],

@@ -701,6 +701,10 @@
   border-radius: var(--brewbot-radius-lg);
 }
 
+.server-rail-logo.app-logo > * {
+  transform: scale(0.78);
+}
+
 .server-rail-mark {
   position: absolute;
   top: 50%;
