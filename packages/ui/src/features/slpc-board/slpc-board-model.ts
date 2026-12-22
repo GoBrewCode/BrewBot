@@ -29,12 +29,10 @@ export interface SlpcGroupChoice {
   name: string;
 }
 
-/** Tone of a state badge. The view maps each tone to a badge variant. */
 export type SlpcTone = "neutral" | "info" | "success" | "warning" | "danger" | "primary";
 
 export const SLPC_PAGE_SIZE = 50;
 
-/** What the list shows. `null` means the value is not filtered. */
 export interface SlpcBoardFilter {
   state: SlpcState | null;
   type: SlpcType | null;
@@ -150,14 +148,12 @@ export function awaitsApproval(item: SlpcWorkItem): boolean {
   return item.approvedAt === null;
 }
 
-/** Maps a select value back to its option, or null for the "All" option (empty value). */
 export function pickOption<T extends string>(options: readonly T[], value: string): T | null {
   return options.find((option) => option === value) ?? null;
 }
 
 // ---- detail sheet and dialogs (R-SB-11, R-SB-12) ----------------------------------------------
 
-/** Editable fields of the detail sheet. Text fields are strings; an empty optional text means null. */
 export interface SlpcDetailDraft {
   title: string;
   description: string;
@@ -189,13 +185,11 @@ function nullableText(value: string): string | null {
   return trimmed === "" ? null : trimmed;
 }
 
-/** The title is required and bounded; the other fields have no minimum. */
 export function canSaveDetail(draft: SlpcDetailDraft): boolean {
   const title = draft.title.trim();
   return title !== "" && title.length <= SLPC_LIMITS.title;
 }
 
-/** Builds an update with only the fields that differ from the item. Null when nothing changed. */
 export function buildUpdateChange(before: SlpcWorkItem, draft: SlpcDetailDraft): SlpcChange | null {
   const patch: SlpcEditFields = {};
   const title = draft.title.trim();
@@ -216,7 +210,6 @@ export function buildUpdateChange(before: SlpcWorkItem, draft: SlpcDetailDraft):
   return Object.keys(patch).length === 0 ? null : { kind: "update", itemId: before.id, ...patch };
 }
 
-/** An item that can be the parent of another item. Every item type can be a parent. */
 export interface SlpcParentChoice {
   id: number;
   title: string;
@@ -270,7 +263,6 @@ export function buildInterventionChange(itemId: number, draft: SlpcInterventionD
   };
 }
 
-/** Assign change for a picked agent, a typed name, or nobody (null). */
 export function buildAssignChange(itemId: number, agentId: string | null, label: string): SlpcChange {
   if (agentId !== null) return { kind: "assign", itemId, assignee: { agentId } };
   const name = label.trim();

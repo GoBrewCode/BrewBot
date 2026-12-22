@@ -643,6 +643,7 @@
     "./features/slpc-board/SlpcSheet": "./src/features/slpc-board/SlpcSheet.tsx",
     "./features/slpc-board/slpc-board-model": "./src/features/slpc-board/slpc-board-model.ts",
     "./features/slpc-board/slpc-board.css": "./src/features/slpc-board/slpc-board.css",
+    "./features/slpc-team/slpc-team.css": "./src/features/slpc-team/slpc-team.css",
     "./features/dashboard/DashboardPageChatCard": "./src/features/dashboard/DashboardPageChatCard.tsx",
     "./features/dashboard/DashboardOverview": "./src/features/dashboard/DashboardOverview.tsx",
     "./features/dashboard/DashboardView": "./src/features/dashboard/DashboardView.tsx",

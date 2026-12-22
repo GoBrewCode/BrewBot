@@ -42,7 +42,11 @@ export interface SlpcBoardViewProps {
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
   const { t, errorMessage } = useText();
-  const noFilter = () => isFilterEmpty(props.filter);
+  const firstUse = () =>
+    props.status === "ready" &&
+    props.total === 0 &&
+    isFilterEmpty(props.filter) &&
+    Object.values(props.stateCounts).every((count) => count === 0);
   return (
     <section class="slpc-board">
       <header class="slpc-top">
@@ -51,21 +55,23 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
       </header>
       <div class="slpc-body">
         <div class="slpc-main">
-          <SlpcStateCounts
-            stateCounts={props.stateCounts}
-            pendingApproval={props.pendingApproval}
-            filter={props.filter}
-            onFilterChange={props.onFilterChange}
-          />
-          <SlpcFilters
-            filter={props.filter}
-            agents={props.agents}
-            groups={props.groups}
-            parents={props.parents}
-            onFilterChange={props.onFilterChange}
-          />
-          <Show when={props.notice}>{(notice) => <div class="slpc-notice">{notice()}</div>}</Show>
-          <Show when={props.plan}>{(plan) => <div class="slpc-plan">{plan()}</div>}</Show>
+          <Show when={!firstUse()}>
+            <SlpcStateCounts
+              stateCounts={props.stateCounts}
+              pendingApproval={props.pendingApproval}
+              filter={props.filter}
+              onFilterChange={props.onFilterChange}
+            />
+            <SlpcFilters
+              filter={props.filter}
+              agents={props.agents}
+              groups={props.groups}
+              parents={props.parents}
+              onFilterChange={props.onFilterChange}
+            />
+          </Show>
+          {props.notice}
+          <Show when={props.plan}>{(plan) => <div class="slpc-plans">{plan()}</div>}</Show>
           <Switch>
             <Match when={props.status === "loading"}>
               <p class="slpc-state" role="status">
@@ -80,7 +86,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </Button>
               </div>
             </Match>
-            <Match when={props.items.length === 0 && noFilter()}>
+            <Match when={firstUse()}>
               <div class="slpc-empty">
                 <h2>{t("slpcBoard.firstUse.title")}</h2>
                 <p>{t("slpcBoard.firstUse.hint")}</p>
@@ -98,7 +104,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </div>
               </div>
             </Match>
-            <Match when={props.items.length === 0}>
+            <Match when={props.items.length === 0 && !props.plan}>
               <div class="slpc-empty">
                 <h2>{t("slpcBoard.empty.title")}</h2>
                 <p>{t("slpcBoard.empty.hint")}</p>
@@ -120,8 +126,8 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
             </Match>
           </Switch>
         </div>
+        {props.detail}
       </div>
-      {props.detail}
     </section>
   );
 }

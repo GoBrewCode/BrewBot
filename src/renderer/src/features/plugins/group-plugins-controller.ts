@@ -33,7 +33,6 @@ function withoutPending(channelId: string, pluginId: string): void {
   );
 }
 
-/** Installs the chosen plugins one after the other. A failure stays on the group as a pending install; the group is not saved again. */
 export async function installGroupPlugins(
   port: Pick<PluginsHost, "install">,
   channelId: string,

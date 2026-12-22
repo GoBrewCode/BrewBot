@@ -27,7 +27,6 @@ const EMPTY_COUNTS: Record<SlpcState, number> = {
   Removed: 0,
 };
 
-/** Turns the view filter into the wire filter: unset values are left out. */
 function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   const itemFilter: SlpcItemFilter = {};
   if (filter.state !== null) itemFilter.state = filter.state;
@@ -42,7 +41,6 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   return { filter: itemFilter, page };
 }
 
-/** State of the work board page. The page owns no data: it reads the controller and sends changes to it. */
 export function createSlpcBoardController(port: SlpcBoardPort) {
   const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
   const [pendingApproval, setPendingApproval] = createSignal(0);

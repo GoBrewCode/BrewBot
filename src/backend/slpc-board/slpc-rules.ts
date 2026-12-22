@@ -61,12 +61,10 @@ const ROLES: Readonly<Record<SlpcType, SlpcRole>> = {
   Testcase: "qc",
 };
 
-/** States reachable in one move from `state` (not including `state` itself). */
 export function allowedNextStates(type: SlpcType, state: SlpcState): readonly SlpcState[] {
   return TRANSITIONS[type][state] ?? [];
 }
 
-/** The SLPC role that works on an item of this type. */
 export function slpcRole(type: SlpcType): SlpcRole {
   return ROLES[type];
 }

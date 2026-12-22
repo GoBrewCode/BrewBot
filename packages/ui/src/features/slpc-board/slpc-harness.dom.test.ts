@@ -172,7 +172,7 @@ describe("R-SW-11 group, parent and attention", () => {
   });
 
   it("R-SW-11 offers the group and parent filters in the toolbar under their names", async () => {
-    render(() => SlpcBoardView(props()));
+    render(() => SlpcBoardView(props({ stateCounts: { ...EMPTY_COUNTS, New: 1 } })));
     expect(await screen.findByRole("button", { name: "Group" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Parent" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Assignee" })).toBeTruthy();
@@ -195,6 +195,20 @@ describe("R-SW-11 item detail links", () => {
     rootTaskId: "root-1",
     approvedAt: "2026-12-02T09:00:00.000Z",
     approvedBy: "Demo person",
+  });
+
+  it("R-SW-11 keeps the parent selected when the board page does not hold it", async () => {
+    render(() =>
+      SlpcSheet({
+        detail: sheetDetail(makeItem({ id: 9, type: "Task", title: "Child", parentId: 77 })),
+        agents: [AGENT],
+        parents: [],
+        busy: false,
+        onClose: vi.fn(),
+        onApply: vi.fn(),
+      }),
+    );
+    expect(await screen.findByDisplayValue("#77")).toBeTruthy();
   });
 
   it("R-SW-11 Open group calls the group handler with the item's group", async () => {
@@ -311,7 +325,7 @@ describe("R-SW-11 item detail links", () => {
 describe("R-SW-11 group filter", () => {
   it("R-SW-11 picks a group in the Group filter and sends its id, and picking All sends null", async () => {
     const onFilterChange = vi.fn();
-    render(() => SlpcBoardView(props({ onFilterChange })));
+    render(() => SlpcBoardView(props({ onFilterChange, stateCounts: { ...EMPTY_COUNTS, New: 1 } })));
     const trigger = await screen.findByRole("button", { name: "Group" });
     fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
     fireEvent.click(trigger);

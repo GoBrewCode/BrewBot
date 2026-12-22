@@ -29,7 +29,6 @@ const SOURCE_KEY = {
   agent: "slpcBoard.intervention.source.agent",
 } as const satisfies Record<SlpcInterventionSource, string>;
 
-/** Adds an intervention to one item. The sheet passes the item id; the form never writes on its own. */
 export function SlpcInterventionForm(props: { itemId: number; busy: boolean; onApply: (change: SlpcChange) => void }) {
   const { t } = useText();
   const [draft, setDraft] = createStore<SlpcInterventionDraft>({

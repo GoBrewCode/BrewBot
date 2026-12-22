@@ -18,7 +18,6 @@ const LANE_KEY = {
   high_risk: "slpcBoard.intake.lane.highRisk",
 } as const satisfies Record<SlpcLane, string>;
 
-/** Shared shell of the small create dialogs. The parent closes it; `onClose` runs on cancel or Escape. */
 export function SlpcFormDialog(props: {
   title: string;
   submit: string;
@@ -66,16 +65,13 @@ export function SlpcFormDialog(props: {
 }
 
 export interface SlpcIntakeDialogProps {
-  /** Items that can be the parent; the parent is optional. */
   parents: readonly SlpcParentChoice[];
   busy: boolean;
   error?: unknown;
   onClose: () => void;
-  /** Sends the intake change. The page creates the item and opens it, then closes this dialog. */
   onSubmit: (change: SlpcChange) => Promise<void>;
 }
 
-/** "New request": summary, type, lane and parent. Nothing is written until the user saves. */
 export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
   const { t } = useText();
   const [draft, setDraft] = createStore<SlpcIntakeDraft>({

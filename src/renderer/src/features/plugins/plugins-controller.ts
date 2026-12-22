@@ -5,7 +5,6 @@ import type { PluginsHost } from "./plugins-port";
 
 export type PluginsStatus = "loading" | "ready" | "error";
 
-/** State of the Plugins & skills page. The page owns no data: it reads this controller and sends changes to it. */
 export function createPluginsController(
   port: PluginsHost,
   options: { message: (caught: unknown) => string; agentName: (agentId: string) => string },

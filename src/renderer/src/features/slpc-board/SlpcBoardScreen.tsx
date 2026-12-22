@@ -12,7 +12,7 @@ import {
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
-import { createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
@@ -58,7 +58,17 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
   const groups = () => props.groups ?? [];
   onCleanup(board.dispose);
   const parents = () => board.items().map(({ id, title, type }) => ({ id, title, type }));
-  const planGroup = () => (board.filter().approval ? board.filter().channelId : null);
+  const planGroups = createMemo(
+    () => {
+      const { approval, channelId } = board.filter();
+      if (!approval) return [];
+      if (channelId !== null) return [channelId];
+      return [...new Set(board.items().flatMap((item) => (item.channelId === null ? [] : [item.channelId])))];
+    },
+    { equals: (left, right) => left.join() === right.join() },
+  );
+  const listItems = () =>
+    planGroups().length === 0 ? board.items() : board.items().filter((item) => item.channelId === null);
   const groupName = (channelId: string) => groups().find((group) => group.id === channelId)?.name ?? channelId;
 
   async function openGoal(): Promise<void> {
@@ -105,7 +115,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
       <SlpcBoardView
         stateCounts={board.stateCounts()}
         pendingApproval={board.pendingApproval()}
-        items={board.items()}
+        items={listItems()}
         total={board.total()}
         page={board.page()}
         filter={board.filter()}
@@ -133,23 +143,25 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         notice={
           <Show when={goalStatus()}>
             {(status) => (
-              <p class="slpc-muted" role="status">
+              <p class="slpc-notice" role="status">
                 {status()}
               </p>
             )}
           </Show>
         }
         plan={
-          <Show when={planGroup()} keyed>
-            {(channelId) => (
-              <SlpcPlanPanel
-                host={props.host}
-                channelId={channelId}
-                title={groupName(channelId)}
-                members={props.agents}
-              />
-            )}
-          </Show>
+          planGroups().length > 0 && (
+            <For each={planGroups()}>
+              {(channelId) => (
+                <SlpcPlanPanel
+                  host={props.host}
+                  channelId={channelId}
+                  title={groupName(channelId)}
+                  members={props.agents}
+                />
+              )}
+            </For>
+          )
         }
         detail={
           <Show when={board.detail()}>

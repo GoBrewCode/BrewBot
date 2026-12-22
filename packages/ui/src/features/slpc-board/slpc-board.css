@@ -68,20 +68,6 @@
   overflow: hidden;
 }
 
-.slpc-filters {
-  display: flex;
-  min-width: 0;
-  flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--brewbot-space-2);
-}
-
-.slpc-search {
-  min-width: 200px;
-  flex: 1;
-}
-
 .slpc-list-wrap {
   display: flex;
   min-width: 0;
@@ -111,9 +97,9 @@
   width: 100%;
   min-width: 0;
   height: auto;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+  grid-template-columns: 48px minmax(0, 1fr) 72px 176px 128px 128px;
   align-items: center;
-  gap: var(--brewbot-space-2);
+  gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-2);
   text-align: start;
 }
@@ -133,6 +119,7 @@
 .slpc-item-title {
   min-width: 0;
   overflow: hidden;
+  color: var(--brewbot-text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -200,7 +187,7 @@
   flex: none;
   flex-direction: column;
   border-inline-start: 1px solid var(--brewbot-border);
-  background: var(--brewbot-surface);
+  background: var(--brewbot-bg-surface);
   overflow: hidden;
 }
 
@@ -242,18 +229,6 @@
 .slpc-form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--brewbot-space-2);
-}
-
-.slpc-section-title {
-  margin: 0;
-  font-size: var(--brewbot-text-sm);
-  font-weight: var(--brewbot-weight-semibold);
-}
-
-.slpc-holder {
-  display: flex;
-  flex-direction: column;
   gap: var(--brewbot-space-2);
 }
 
@@ -312,8 +287,9 @@
   color: var(--brewbot-text-muted);
 }
 
-.slpc-dialog {
-  width: min(480px, 92vw);
+.slpc-dialog.ui-confirm-dialog {
+  width: min(520px, calc(100vw - var(--brewbot-space-8)));
+  max-width: none;
 }
 
 .slpc-dialog-title {
@@ -336,6 +312,7 @@
 }
 
 .slpc-filter {
+  width: auto;
   min-width: 0;
 }
 
@@ -368,11 +345,10 @@
 }
 
 .slpc-item-owner {
+  display: flex;
   min-width: 0;
+  align-items: center;
   overflow: hidden;
-  font-size: var(--brewbot-text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .slpc-item-group {
@@ -384,9 +360,6 @@
 
 .slpc-notice {
   margin: 0;
-  padding: var(--brewbot-space-2) var(--brewbot-space-3);
-  border-bottom: 1px solid var(--brewbot-border);
-  font-size: var(--brewbot-text-sm);
   color: var(--brewbot-text-secondary);
 }
 
@@ -409,7 +382,10 @@
 }
 
 .slpc-sheet-warning {
+  display: flex;
   margin: 0;
+  align-items: flex-start;
+  gap: var(--brewbot-space-2);
   color: var(--brewbot-warning-text);
 }
 
@@ -494,6 +470,10 @@
   border-top: 1px solid var(--brewbot-border);
 }
 
+.slpc-plan-line {
+  flex: 1 1 280px;
+}
+
 .slpc-plan-view,
 .slpc-plan-line,
 .slpc-plan-actions {
@@ -533,26 +513,103 @@
   gap: var(--brewbot-space-2);
 }
 
-.slpc-plan-dialog {
-  width: min(640px, 100%);
+.slpc-dialog.slpc-plan-dialog {
+  width: min(720px, calc(100vw - var(--brewbot-space-8)));
 }
 
-@media (max-width: 640px) {
-  .slpc-item {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+.slpc-dialog.ui-confirm-dialog > * {
+  min-height: 0;
+  padding: var(--brewbot-space-6);
+}
+
+.slpc-dialog > .slpc-form,
+.slpc-plan-dialog > .slpc-plan {
+  overflow-y: auto;
+}
+
+.slpc-dialog > .slpc-plan-dialog-header {
+  padding-block-end: 0;
+}
+
+.slpc-plans {
+  display: flex;
+  min-height: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.slpc-plan-actions {
+  margin-inline-start: auto;
+}
+
+.slpc-item-attention svg,
+.slpc-sheet-warning svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.slpc-sheet-header .ui-icon-button {
+  margin-inline-start: auto;
+}
+
+.slpc-board {
+  container: slpc-board / inline-size;
+}
+
+@container slpc-board (max-width: 860px) {
+  .slpc-body {
+    position: relative;
   }
 
-  .slpc-item-owner,
-  .slpc-item-group {
-    grid-column: 2 / -1;
+  .slpc-sheet {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-inline-start: 0;
   }
+}
 
+@container slpc-board (max-width: 720px) {
   .slpc-top-tools {
     flex-wrap: wrap;
   }
 
   .slpc-search {
-    min-width: 0;
     flex-basis: 100%;
+  }
+}
+
+.slpc-list-wrap {
+  container: slpc-list / inline-size;
+}
+
+@container slpc-list (max-width: 720px) {
+  .slpc-item {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    row-gap: var(--brewbot-space-1);
+  }
+
+  .slpc-item-title {
+    grid-column: 2 / 4;
+  }
+
+  .slpc-item-state {
+    grid-row: 1;
+    grid-column: 4;
+  }
+
+  .slpc-item-type {
+    grid-column: 2;
+  }
+
+  .slpc-item-owner {
+    grid-column: 3;
+  }
+
+  .slpc-item-group {
+    grid-column: 4;
+    text-align: end;
   }
 }

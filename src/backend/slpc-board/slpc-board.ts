@@ -20,7 +20,6 @@ import { SlpcStore, SlpcStoreError } from "./slpc-store";
 
 export interface SlpcBoardDependencies {
   database: Pick<BrewBotDatabase, "connection">;
-  /** Called after each change that the store accepted, and after the switch changes. */
   changed: () => void;
   now?: () => Date;
   settings?: SlpcBoardSettingsStore;
@@ -29,7 +28,6 @@ export interface SlpcBoardDependencies {
 }
 
 export type SlpcBoardHandle = SlpcBoardOperations & {
-  /** Sync read of the switch, for the agent tool to answer `error.slpc.off` (R-SB-07). */
   enabled(): boolean;
   reconcile(channelId: string): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;

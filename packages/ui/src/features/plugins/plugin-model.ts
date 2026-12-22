@@ -36,7 +36,6 @@ export function groupNames(groups: readonly PluginGroupUsage[]): string {
 
 export const SLPC_PLUGIN_ID = "slpc";
 
-/** The SLPC plugin follows the "SLPC team" switch until the person changes its checkbox. */
 export function pluginsAfterSlpcSwitch(current: readonly string[], on: boolean, touched: boolean): string[] {
   if (touched) return [...current];
   if (on) return current.includes(SLPC_PLUGIN_ID) ? [...current] : [...current, SLPC_PLUGIN_ID];

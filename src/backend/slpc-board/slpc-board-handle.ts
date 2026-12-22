@@ -28,7 +28,6 @@ export const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.changed",
 ] as const;
 
-/** The bot that calls the board, and the group (channel) of its execution thread, or null outside a group. */
 export interface SlpcAgentCaller {
   readonly agentId: string;
   readonly name: string;

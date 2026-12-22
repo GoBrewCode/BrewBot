@@ -55,7 +55,6 @@ export type SlpcStoreErrorCode =
   | "error.slpc.assignee"
   | "error.slpc.changed";
 
-/** A refused write or read. `allowed` lists the moves that a transition may still take. */
 export class SlpcStoreError extends Error {
   readonly code: SlpcStoreErrorCode;
   readonly allowed: readonly SlpcState[];
@@ -68,7 +67,6 @@ export class SlpcStoreError extends Error {
   }
 }
 
-/** Fields a person or agent sets when it creates an item. Missing fields take their defaults. */
 export interface SlpcCreateInput {
   readonly type: SlpcType;
   readonly title: string;
@@ -84,7 +82,6 @@ export interface SlpcCreateInput {
   readonly goal?: boolean;
 }
 
-/** Fields of an update. `undefined` keeps the current value; `null` clears a nullable field. */
 export interface SlpcUpdatePatch {
   readonly title?: string;
   readonly description?: string;
@@ -97,7 +94,6 @@ export interface SlpcUpdatePatch {
   readonly specPath?: string | null;
 }
 
-/** Who holds an item: an agent of BrewBot, a name outside the app, or nobody (null). */
 export type SlpcAssignee = { readonly agentId: string } | { readonly label: string } | null;
 
 export interface SlpcInterventionInput {
@@ -120,7 +116,6 @@ export interface SlpcIntakeInput {
 
 export interface SlpcIntakeResult {
   readonly intake: SlpcIntake;
-  /** The work item that the intake created, or null when `createItem` was false. */
   readonly item: SlpcWorkItem | null;
 }
 
@@ -165,10 +160,6 @@ const ROLE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   qc: ["Bug", "Testcase"],
 };
 
-/**
- * The SLPC board store. Every write runs in one transaction, so a failure part-way leaves no
- * partial rows. `actor` is the name written into activity (the agent or person that acted).
- */
 export class SlpcStore {
   readonly #db: DatabaseSync;
   readonly #now: () => string;
@@ -286,7 +277,6 @@ export class SlpcStore {
     });
   }
 
-  /** Moves an item to `to` if the rules allow it. The same state is a no-op: nothing is written. */
   transition(id: number, to: SlpcState, actor: string): SlpcWorkItem {
     const actorName = textLength(actor, "actor", 1, 255);
     requireEnum(to, SLPC_STATES, "state");
@@ -335,7 +325,6 @@ export class SlpcStore {
     });
   }
 
-  /** Records an intake. With `createItem`, also creates the work item (New) and links it. */
   addIntake(input: SlpcIntakeInput, actor: string): SlpcIntakeResult {
     const actorName = textLength(actor, "actor", 1, 255);
     requireEnum(input.workType, SLPC_TYPES, "workType");
@@ -371,7 +360,6 @@ export class SlpcStore {
 
   // ---- reads --------------------------------------------------------------------------------
 
-  /** Items that match `filter`, newest first, 50 per page (page starts at 1). Removed is hidden unless asked for. */
   listItems(filter: SlpcItemFilter = {}, page = 1): SlpcPage<SlpcWorkItem> {
     if (!Number.isInteger(page) || page < 1) throw new SlpcStoreError("error.slpc.invalid", "page must be 1 or more.");
     const where: string[] = [];
@@ -428,7 +416,6 @@ export class SlpcStore {
     return { items: databaseRows(rows).map(itemFromRow), total, page };
   }
 
-  /** One item with its activity (oldest first), interventions (oldest first) and child items. Null when missing. */
   getItem(id: number): SlpcItemDetail | null {
     const row = databaseRow(this.#db.prepare(`SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE id = ?`).get(id));
     if (!row) return null;
@@ -508,7 +495,6 @@ export class SlpcStore {
     return row ? requiredStringColumn(row, "detail") : null;
   }
 
-  /** Number of items in each state, Removed included. Every state is present, zero when empty. */
   stateCounts(): Record<SlpcState, number> {
     const counts: Record<SlpcState, number> = {
       New: 0,
@@ -688,7 +674,6 @@ export class SlpcStore {
     };
   }
 
-  /** Checks and normalizes editable fields. `selfId` is the item being edited (null on create). */
   #validate(type: SlpcType, values: EditableValues, selfId: number | null): EditableValues {
     const title = values.title.trim();
     const severity = values.severity;
@@ -751,7 +736,6 @@ function editableValues(item: SlpcWorkItem): EditableValues {
   };
 }
 
-/** Length in characters (code points), the same count SQLite uses for its CHECK constraints. */
 function textLength(value: string, field: string, min: number, max: number): string {
   const length = Array.from(value).length;
   if (length < min || length > max) {

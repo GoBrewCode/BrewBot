@@ -27,7 +27,6 @@ const INTERVENTION_SOURCE_KEY = {
   agent: "slpcBoard.intervention.source.agent",
 } as const;
 
-/** Activity of one item, oldest first, then its interventions. The store already sends them in that order. */
 export function SlpcTimeline(props: { activity: readonly SlpcActivity[]; interventions: readonly SlpcIntervention[] }) {
   const { t, format } = useText();
   const when = (iso: string) => format.date(new Date(iso), { dateStyle: "medium", timeStyle: "short" });

@@ -78,16 +78,6 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
           {props.notice}
         </p>
       </Show>
-      <form class="slpc-plan-ask" onSubmit={(event) => void sendRequest(event)}>
-        <Field label={t("slpcBoard.plan.askLabel")}>
-          <Textarea value={request()} maxlength={SLPC_LIMITS.text} onValueChange={(value) => setRequest(value)} />
-        </Field>
-        <div class="slpc-form-actions">
-          <Button type="submit" variant="outline" size="sm" disabled={props.busy || request().trim() === ""}>
-            {t("slpcBoard.plan.ask")}
-          </Button>
-        </div>
-      </form>
       <Show when={props.items.length > 0} fallback={<p class="slpc-muted">{t("slpcBoard.plan.empty")}</p>}>
         <ul class="slpc-plan-list" aria-label={t("slpcBoard.plan.list")}>
           <For each={props.items}>
@@ -103,12 +93,6 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
                         <Badge variant="secondary">{t(TYPE_KEY[item.type])}</Badge>
                         <span class="slpc-muted">{item.assigneeLabel ?? t("slpcBoard.owner.none")}</span>
                       </div>
-                      <details class="slpc-plan-criteria">
-                        <summary>{t("slpcBoard.plan.criteria")}</summary>
-                        <p>
-                          {item.acceptanceCriteria === "" ? t("slpcBoard.plan.noCriteria") : item.acceptanceCriteria}
-                        </p>
-                      </details>
                       <div class="slpc-plan-actions">
                         <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => startEdit(item)}>
                           {t("slpcBoard.plan.edit")}
@@ -121,10 +105,21 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
                         >
                           {t("slpcBoard.plan.remove")}
                         </Button>
-                        <Button size="sm" disabled={props.busy} onClick={() => void props.onApprove([item])}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={props.busy}
+                          onClick={() => void props.onApprove([item])}
+                        >
                           {t("slpcBoard.approval.approve")}
                         </Button>
                       </div>
+                      <details class="slpc-plan-criteria">
+                        <summary>{t("slpcBoard.plan.criteria")}</summary>
+                        <p>
+                          {item.acceptanceCriteria === "" ? t("slpcBoard.plan.noCriteria") : item.acceptanceCriteria}
+                        </p>
+                      </details>
                     </div>
                   }
                 >
@@ -197,6 +192,18 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
             )}
           </For>
         </ul>
+      </Show>
+      <Show when={props.items.length > 0}>
+        <form class="slpc-plan-ask" onSubmit={(event) => void sendRequest(event)}>
+          <Field label={t("slpcBoard.plan.askLabel")}>
+            <Textarea value={request()} maxlength={SLPC_LIMITS.text} onValueChange={(value) => setRequest(value)} />
+          </Field>
+          <div class="slpc-form-actions">
+            <Button type="submit" variant="outline" size="sm" disabled={props.busy || request().trim() === ""}>
+              {t("slpcBoard.plan.ask")}
+            </Button>
+          </div>
+        </form>
       </Show>
     </section>
   );

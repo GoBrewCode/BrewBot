@@ -110,7 +110,7 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
     <Dialog.Root open onOpenChange={(open: boolean) => !open && !props.busy && props.onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay class="ui-confirm-dialog-overlay">
-          <Dialog.Content as="section" class="ui-confirm-dialog slpc-team-dialog">
+          <Dialog.Content as="section" class="ui-confirm-dialog slpc-dialog slpc-team-dialog">
             <form
               class="slpc-form"
               onSubmit={(event) => {

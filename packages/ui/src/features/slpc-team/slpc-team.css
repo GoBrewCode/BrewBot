@@ -1,7 +1,5 @@
-.slpc-team-dialog {
-  width: min(640px, calc(100vw - 32px));
-  max-height: calc(100vh - 48px);
-  overflow: auto;
+.slpc-dialog.slpc-team-dialog {
+  width: min(680px, calc(100vw - var(--brewbot-space-8)));
 }
 
 .slpc-team-seats {
@@ -52,7 +50,7 @@
 
 .slpc-harness-block-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: var(--brewbot-space-2);
 }
 

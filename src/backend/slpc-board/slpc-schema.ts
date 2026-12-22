@@ -37,5 +37,4 @@ export {
 
 export const SLPC_PAGE_SIZE = 50;
 
-/** Error key returned by the service and the agent tool while the switch is off (R-SB-07). */
 export const SLPC_OFF_ERROR = "error.slpc.off" as const;

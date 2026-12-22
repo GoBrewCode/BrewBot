@@ -84,20 +84,20 @@ export function SlpcItemList(props: {
                 <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
                 <span class="slpc-item-state">
                   <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>
+                  <Show when={needsAttention(item)}>
+                    <span class="slpc-item-attention">
+                      <TriangleAlert aria-hidden="true" />
+                      {item.taskOutcome === "failed"
+                        ? t("slpcBoard.attention.failed")
+                        : t("slpcBoard.attention.cancelled")}
+                    </span>
+                  </Show>
+                  <Show when={awaitsApproval(item)}>
+                    <Badge class="slpc-item-approval" variant="warning-light">
+                      {t("slpcBoard.approval.waiting")}
+                    </Badge>
+                  </Show>
                 </span>
-                <Show when={needsAttention(item)}>
-                  <span class="slpc-item-attention">
-                    <TriangleAlert aria-hidden="true" />
-                    {item.taskOutcome === "failed"
-                      ? t("slpcBoard.attention.failed")
-                      : t("slpcBoard.attention.cancelled")}
-                  </span>
-                </Show>
-                <Show when={awaitsApproval(item)}>
-                  <Badge class="slpc-item-approval" variant="warning-light">
-                    {t("slpcBoard.approval.waiting")}
-                  </Badge>
-                </Show>
                 <span class="slpc-item-owner">
                   <Owner item={item} agents={props.agents} />
                 </span>

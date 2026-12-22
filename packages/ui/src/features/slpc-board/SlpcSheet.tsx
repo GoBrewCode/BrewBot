@@ -52,7 +52,6 @@ export interface SlpcSheetProps {
   onSelectItem?: (id: number) => void;
 }
 
-/** Right-hand sheet for one item. It only shows the detail and reports changes; the page writes them. */
 export function SlpcSheet(props: SlpcSheetProps) {
   const { t } = useText();
   return (
@@ -104,7 +103,15 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
     name: props.detail.item.assigneeLabel ?? "",
   });
   const change = () => buildUpdateChange(item(), draft);
-  const parentChoices = () => props.parents.filter((parent) => parent.id !== item().id);
+  const parentChoices = () => {
+    const known = props.parents
+      .filter((parent) => parent.id !== item().id)
+      .map(({ id, title }) => ({ id, label: `#${id} ${title}` }));
+    const current = item().parentId;
+    return current === null || known.some((parent) => parent.id === current)
+      ? known
+      : [{ id: current, label: `#${current}` }, ...known];
+  };
   const groupName = () => (props.groups ?? []).find((group) => group.id === item().channelId)?.name;
   const openTaskTarget = () => {
     const { channelId, rootTaskId } = item();
@@ -274,9 +281,7 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
             }
           >
             <option value="">{t("slpcBoard.field.parent.none")}</option>
-            <For each={parentChoices()}>
-              {(parent) => <option value={String(parent.id)}>{`#${parent.id} ${parent.title}`}</option>}
-            </For>
+            <For each={parentChoices()}>{(parent) => <option value={String(parent.id)}>{parent.label}</option>}</For>
           </NativeSelect>
         </Field>
         <Field label={t("slpcBoard.field.worktreePath")}>
