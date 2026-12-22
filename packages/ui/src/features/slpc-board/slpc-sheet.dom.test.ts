@@ -1,8 +1,8 @@
-import type { SlpcActivity, SlpcChange, SlpcItemDetail, SlpcRoom, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcActivity, SlpcChange, SlpcItemDetail, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcSheet, type SlpcSheetProps } from "./SlpcSheet";
-import type { SlpcBoardAgent } from "./slpc-board-model";
+import type { SlpcBoardAgent, SlpcParentChoice } from "./slpc-board-model";
 
 function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type" | "title">): SlpcWorkItem {
   return {
@@ -36,7 +36,7 @@ function makeActivity(patch: Partial<SlpcActivity> & Pick<SlpcActivity, "id" | "
 }
 
 const EPIC = makeItem({ id: 1, type: "Epic", title: "Epic demo" });
-const ROOM: SlpcRoom = { item: EPIC, total: 0, closed: 0 };
+const PARENT: SlpcParentChoice = { id: EPIC.id, title: EPIC.title, type: EPIC.type };
 const AGENT: SlpcBoardAgent = {
   id: "agent-1",
   name: "Agent demo",
@@ -54,7 +54,7 @@ function props(patch: Partial<SlpcSheetProps> = {}): SlpcSheetProps {
   return {
     detail: null,
     agents: [AGENT],
-    rooms: [ROOM],
+    parents: [PARENT],
     busy: false,
     onClose: vi.fn(),
     onApply: vi.fn(),

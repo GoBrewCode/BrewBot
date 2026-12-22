@@ -1,30 +1,28 @@
-import type { SlpcRoom, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Button } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Match, Show, Switch } from "solid-js";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";
-import { SlpcRooms } from "./SlpcRooms";
+import { SlpcStateCounts } from "./SlpcStateCounts";
 import type { SlpcBoardAgent, SlpcBoardFilter, SlpcBoardStatus } from "./slpc-board-model";
 
 export interface SlpcBoardViewProps {
-  rooms: readonly SlpcRoom[];
+  stateCounts: Readonly<Record<SlpcState, number>>;
   items: readonly SlpcWorkItem[];
   total: number;
   page: number;
   filter: SlpcBoardFilter;
-  selectedRoomId: number | null;
   agents: readonly SlpcBoardAgent[];
   status: SlpcBoardStatus;
   /** The load error; shown as text when `status` is "error". */
   error?: unknown;
   onRetry: () => void;
-  onSelectRoom: (id: number | null) => void;
   onFilterChange: (filter: SlpcBoardFilter) => void;
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
-  /** Buttons for the top bar, such as "New room" and "New request". Added by a later group. */
+  /** Buttons for the top bar, such as "New request". Added by a later group. */
   actions?: JSX.Element;
   /** The item detail sheet. Added by a later group. */
   detail?: JSX.Element;
@@ -41,8 +39,12 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
         </Show>
       </header>
       <div class="slpc-body">
-        <SlpcRooms rooms={props.rooms} selectedRoomId={props.selectedRoomId} onSelectRoom={props.onSelectRoom} />
         <div class="slpc-main">
+          <SlpcStateCounts
+            stateCounts={props.stateCounts}
+            filter={props.filter}
+            onFilterChange={props.onFilterChange}
+          />
           <SlpcFilters filter={props.filter} agents={props.agents} onFilterChange={props.onFilterChange} />
           <Switch>
             <Match when={props.status === "loading"}>

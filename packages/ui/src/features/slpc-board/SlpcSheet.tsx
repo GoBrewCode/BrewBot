@@ -3,7 +3,6 @@ import {
   SLPC_SEVERITIES,
   type SlpcChange,
   type SlpcItemDetail,
-  type SlpcRoom,
   type SlpcSeverity,
   type SlpcState,
 } from "@brewbot/contracts/ipc";
@@ -21,6 +20,7 @@ import {
   pickOption,
   type SlpcBoardAgent,
   type SlpcDetailDraft,
+  type SlpcParentChoice,
   STATE_KEY,
   TYPE_KEY,
 } from "./slpc-board-model";
@@ -35,7 +35,8 @@ const SEVERITY_KEY = {
 export interface SlpcSheetProps {
   detail: SlpcItemDetail | null;
   agents: readonly SlpcBoardAgent[];
-  rooms: readonly SlpcRoom[];
+  /** Items that can be the parent of this item. */
+  parents: readonly SlpcParentChoice[];
   busy: boolean;
   error?: unknown;
   onClose: () => void;
@@ -69,7 +70,7 @@ export function SlpcSheet(props: SlpcSheetProps) {
           <SheetBody
             detail={detail}
             agents={props.agents}
-            rooms={props.rooms}
+            parents={props.parents}
             busy={props.busy}
             error={props.error}
             onApply={props.onApply}
@@ -89,7 +90,7 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
     name: props.detail.item.assigneeLabel ?? "",
   });
   const change = () => buildUpdateChange(item(), draft);
-  const parentChoices = () => props.rooms.map((room) => room.item).filter((room) => room.id !== item().id);
+  const parentChoices = () => props.parents.filter((parent) => parent.id !== item().id);
 
   const save = (event: SubmitEvent) => {
     event.preventDefault();
@@ -179,7 +180,9 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
             }
           >
             <option value="">{t("slpcBoard.field.parent.none")}</option>
-            <For each={parentChoices()}>{(parent) => <option value={String(parent.id)}>{parent.title}</option>}</For>
+            <For each={parentChoices()}>
+              {(parent) => <option value={String(parent.id)}>{`#${parent.id} ${parent.title}`}</option>}
+            </For>
           </NativeSelect>
         </Field>
         <Field label={t("slpcBoard.field.worktreePath")}>

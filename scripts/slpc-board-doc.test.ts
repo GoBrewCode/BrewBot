@@ -42,6 +42,11 @@ describe("SLPC board documentation", () => {
     for (const tool of TOOLS) expect(section).toContain(`\`${tool}\``);
   });
 
+  it("R-SB-05 the SLPC board section has no leftover grouping concept", () => {
+    // The pattern is split so that this test file does not match itself.
+    expect(slpcSection(readFileSync(docPath, "utf8"))).not.toMatch(/r[o]om/i);
+  });
+
   it("R-SB-15 links in the SLPC board section point to files that exist", () => {
     const section = slpcSection(readFileSync(docPath, "utf8"));
     const targets = [...section.matchAll(LINK)].map((match) => match[1] ?? "");

@@ -1,4 +1,6 @@
-import type { SlpcRoom, SlpcState, SlpcType, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { SlpcState, SlpcType, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { SLPC_STATES, SLPC_TYPES } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen, within } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
@@ -10,7 +12,6 @@ import {
   isFilterEmpty,
   pageCount,
   pickOption,
-  roomProgress,
   SLPC_ROLE_BY_TYPE,
   slpcRoleOf,
   stateTone,
@@ -36,7 +37,6 @@ function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type
 }
 
 const EPIC = makeItem({ id: 1, type: "Epic", title: "Epic demo" });
-const ROOM: SlpcRoom = { item: EPIC, total: 4, closed: 1 };
 const AGENT: SlpcBoardAgent = {
   id: "agent-1",
   name: "Agent demo",
@@ -46,18 +46,26 @@ const AGENT: SlpcBoardAgent = {
   avatarUrl: null,
 };
 
+const EMPTY_COUNTS: Record<SlpcState, number> = {
+  New: 0,
+  Accepted: 0,
+  Active: 0,
+  Resolved: 0,
+  Closed: 0,
+  Blocked: 0,
+  Removed: 0,
+};
+
 function props(patch: Partial<SlpcBoardViewProps> = {}): SlpcBoardViewProps {
   return {
-    rooms: [ROOM],
+    stateCounts: EMPTY_COUNTS,
     items: [],
     total: 0,
     page: 1,
     filter: EMPTY_SLPC_FILTER,
-    selectedRoomId: null,
     agents: [AGENT],
     status: "ready",
     onRetry: vi.fn(),
-    onSelectRoom: vi.fn(),
     onFilterChange: vi.fn(),
     onPage: vi.fn(),
     onSelectItem: vi.fn(),
@@ -66,10 +74,37 @@ function props(patch: Partial<SlpcBoardViewProps> = {}): SlpcBoardViewProps {
 }
 
 describe("R-SB-10 SLPC board UI", () => {
-  it("R-SB-10 shows each room with its closed and total counts", async () => {
-    render(() => SlpcBoardView(props()));
-    expect(await screen.findByText("1 of 4 closed")).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Epic demo/ })).toBeTruthy();
+  it("R-SB-10 shows the item count of each state in the top row", async () => {
+    render(() => SlpcBoardView(props({ stateCounts: { ...EMPTY_COUNTS, Active: 2, Removed: 1 } })));
+    const active = await screen.findByRole("button", { name: /Active/ });
+    expect(within(active).getByText("2")).toBeTruthy();
+    expect(within(screen.getByRole("button", { name: /Removed/ })).getByText("1")).toBeTruthy();
+    expect(within(screen.getByRole("button", { name: /New/ })).getByText("0")).toBeTruthy();
+  });
+
+  it("R-SB-10 presses a state count to filter by that state, and presses it again to clear", async () => {
+    const onFilterChange = vi.fn();
+    const filter: SlpcBoardFilter = { ...EMPTY_SLPC_FILTER, type: "Task" };
+    const { unmount } = render(() => SlpcBoardView(props({ filter, onFilterChange })));
+    fireEvent.click(await screen.findByRole("button", { name: /Blocked/ }));
+    expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: "Blocked" });
+    unmount();
+
+    const selected = { ...filter, state: "Blocked" as const };
+    render(() => SlpcBoardView(props({ filter: selected, onFilterChange })));
+    const pressed = await screen.findByRole("button", { name: /Blocked/ });
+    expect(pressed.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(pressed);
+    expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: null });
+  });
+
+  it("R-SB-10 shows an Epic as a normal row with its type and role", async () => {
+    render(() => SlpcBoardView(props({ items: [EPIC], total: 1 })));
+    const list = within(await screen.findByRole("list", { name: "Work items" }));
+    expect(list.getByText("#1")).toBeTruthy();
+    expect(list.getByText("Epic")).toBeTruthy();
+    expect(list.getByText("Epic demo")).toBeTruthy();
+    expect(list.getByText("Supervisor")).toBeTruthy();
   });
 
   it("R-SB-10 shows the id, type, title, state, priority, role and owner of an item row", async () => {
@@ -132,15 +167,6 @@ describe("R-SB-10 SLPC board UI", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  it("R-SB-10 selects a room, and the all-items entry clears the selection", async () => {
-    const onSelectRoom = vi.fn();
-    render(() => SlpcBoardView(props({ onSelectRoom, selectedRoomId: 1 })));
-    fireEvent.click(await screen.findByRole("button", { name: /Epic demo/ }));
-    expect(onSelectRoom).toHaveBeenLastCalledWith(1);
-    fireEvent.click(screen.getByRole("button", { name: "All items" }));
-    expect(onSelectRoom).toHaveBeenLastCalledWith(null);
-  });
-
   it("R-SB-10 pages the list when there are more than 50 items", async () => {
     const onPage = vi.fn();
     const items = [makeItem({ id: 3, type: "Task", title: "Row" })];
@@ -152,10 +178,18 @@ describe("R-SB-10 SLPC board UI", () => {
 });
 
 describe("R-SB-10 slpc-board-model", () => {
-  it("R-SB-10 computes room progress and rounds it, with zero when the room is empty", () => {
-    expect(roomProgress({ item: EPIC, total: 4, closed: 1 })).toEqual({ closed: 1, total: 4, percent: 25 });
-    expect(roomProgress({ item: EPIC, total: 3, closed: 1 }).percent).toBe(33);
-    expect(roomProgress({ item: EPIC, total: 0, closed: 0 }).percent).toBe(0);
+  it("R-SB-10 board files, labels and contract keep no leftover grouping concept", () => {
+    // The pattern is split so that this test file does not match itself.
+    const forbidden = /r[o]om/i;
+    // Vitest runs from the repository root; the jsdom environment has no file: import.meta.url.
+    const root = process.cwd();
+    const boardDir = join(root, "packages/ui/src/features/slpc-board");
+    const files = [
+      ...readdirSync(boardDir).map((name) => join(boardDir, name)),
+      join(root, "packages/i18n/src/messages/en/slpcBoard.ts"),
+      join(root, "packages/contracts/src/ipc-slpc-board.ts"),
+    ];
+    for (const file of files) expect(forbidden.test(readFileSync(file, "utf8")), file).toBe(false);
   });
 
   it("R-SB-10 maps every type to its SLPC role", () => {

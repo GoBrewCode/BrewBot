@@ -96,15 +96,8 @@ export interface SlpcIntake {
   createdAt: string;
 }
 
-/** An Epic shown as a room, with its children counted. */
-export interface SlpcRoom {
-  item: SlpcWorkItem;
-  total: number;
-  closed: number;
-}
-
+/** Item counts for the board's top row: one number per state, Removed included. */
 export interface SlpcOverview {
-  rooms: SlpcRoom[];
   stateCounts: Record<SlpcState, number>;
 }
 
@@ -367,18 +360,7 @@ function isStateCounts(value: unknown): value is Record<SlpcState, number> {
 }
 
 export function isSlpcOverview(value: unknown): value is SlpcOverview {
-  return (
-    isDynamicRecord(value) &&
-    Array.isArray(value.rooms) &&
-    value.rooms.every(
-      (room: unknown) =>
-        isDynamicRecord(room) &&
-        isSlpcWorkItem(room.item) &&
-        typeof room.total === "number" &&
-        typeof room.closed === "number",
-    ) &&
-    isStateCounts(value.stateCounts)
-  );
+  return isDynamicRecord(value) && isStateCounts(value.stateCounts);
 }
 
 export function isSlpcItemPage(value: unknown): value is SlpcItemPage {

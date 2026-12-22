@@ -21,32 +21,6 @@ afterEach(() => {
   for (const connection of databases.splice(0)) connection.close();
 });
 
-describe("R-SB-05 listRooms", () => {
-  it("R-SB-05 lists Epics that are not Removed, newest first, with child counts that skip Removed children", () => {
-    const older = store.create({ type: "Epic", title: "Epic demo old" }, "a");
-    const newer = store.create({ type: "Epic", title: "Epic demo new" }, "a");
-    // An Epic has no Removed move in the rules, so the state is set directly in the fixture.
-    const removed = store.create({ type: "Epic", title: "Epic demo removed" }, "a");
-    db.prepare("UPDATE slpc_work_items SET state = 'Removed' WHERE id = ?").run(removed.id);
-    store.create({ type: "Task", title: "Task demo", parentId: older.id }, "a");
-    const closedChild = store.create({ type: "Feature", title: "Feature demo", parentId: older.id }, "a");
-    store.transition(closedChild.id, "Active", "a");
-    store.transition(closedChild.id, "Resolved", "a");
-    store.transition(closedChild.id, "Closed", "a");
-    store.create({ type: "Task", title: "Task demo gone", parentId: older.id }, "a");
-    const gone = store.create({ type: "Task", title: "Task removed", parentId: older.id }, "a");
-    store.transition(gone.id, "Removed", "a");
-    store.create({ type: "Task", title: "Task demo new" }, "a");
-
-    const rooms = store.listRooms();
-
-    expect(rooms.map((room) => room.item.id)).toEqual([newer.id, older.id]);
-    expect(rooms.find((room) => room.item.id === older.id)).toMatchObject({ total: 3, closed: 1 });
-    expect(rooms.find((room) => room.item.id === newer.id)).toMatchObject({ total: 0, closed: 0 });
-    expect(rooms.some((room) => room.item.id === removed.id)).toBe(false);
-  });
-});
-
 describe("R-SB-05 listItems", () => {
   it("R-SB-05 hides Removed items by default and shows them when the state filter asks for Removed", () => {
     const kept = store.create({ type: "Task", title: "Task kept" }, "a");

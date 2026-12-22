@@ -24,7 +24,6 @@ export {
   type SlpcPage,
   type SlpcPriority,
   type SlpcRole,
-  type SlpcRoom,
   type SlpcSeverity,
   type SlpcState,
   type SlpcType,

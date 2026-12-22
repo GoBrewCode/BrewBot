@@ -1215,8 +1215,9 @@ does not move the switch.
 ## SLPC board
 
 The SLPC board keeps the work items of the host. A request becomes a work item with an id (`#id`).
-Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is a room: its child items
-are the work of that room. The board is local to the computer; server sync is not yet built.
+Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one item type like the
+others; an item can name a parent item (any type) and the list can filter by that parent. The board
+is local to the computer; server sync is not yet built.
 
 The board is an experimental feature. An owner or admin turns it on in Server Settings > Experimental.
 The switch is off by default and is kept in `brewbot-slpc-board-v1.json` in the user data folder
@@ -1254,12 +1255,13 @@ refuse each agent call with `error.slpc.off`, and the data stays.
   no partial data. The store writes these activity events: `updated` (create and field edits),
   `assigned`, `state_changed` (old and new state) and `intervention`. The schema also allows
   `reqs_check` and `review`; the store does not write them yet.
-- A room list shows each Epic with the number of its children and the number that is `Closed`. The
-  item list has 50 items a page, newest first, and hides `Removed` unless a filter asks for it.
+- The top row of the page shows the number of items in each state (`Removed` included); a press on a
+  state filters the list by it. The item list has 50 items a page, newest first, hides `Removed`
+  unless a filter asks for it, and filters by type, role, holder, parent item and title text.
 - [`slpc-board.ts`](../../src/backend/slpc-board/slpc-board.ts) is the Effect service. Each accepted write calls the change
   event, and so does a change of the switch.
-- IPC: `window.brewbot.slpcBoard` has `overview`, `items`, `item`, `apply`, `enabled` and
-  `setEnabled` ([ipc-slpc-board.ts](../../packages/contracts/src/ipc-slpc-board.ts)). `apply` takes one change: `create`,
+- IPC: `window.brewbot.slpcBoard` has `overview` (the state counts only), `items`, `item`, `apply`,
+  `enabled` and `setEnabled` ([ipc-slpc-board.ts](../../packages/contracts/src/ipc-slpc-board.ts)). `apply` takes one change: `create`,
   `update`, `assign`, `transition`, `intervention` or `intake`. The main process checks each input.
   A bad input gets `error.slpc.invalid`; a missing item gets `error.slpc.missing`.
 - The event `slpc-board-changed` has no payload. A client reads the board again when it gets the event.

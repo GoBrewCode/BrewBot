@@ -14,7 +14,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     Removed: 0,
   };
   return {
-    overview: async () => ({ rooms: [], stateCounts: structuredClone(stateCounts) }),
+    overview: async () => ({ stateCounts: structuredClone(stateCounts) }),
     items: async () => ({ items: [], total: 0, page: 1 }),
     item: async () => null,
     apply: async () => ({ itemId: null, item: null }),
