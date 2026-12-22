@@ -685,7 +685,9 @@ export class SkillMarketplaceService {
           yield* removeFolder(agent.workspacePath, folder, entry.enabled !== false);
       delete lock.skills[input.skillId];
       yield* writeLock(agent.workspacePath, lock);
-      yield* this.skillsChanged(input.agentId, "manual").pipe(toSkillMarketplaceFailure);
+      yield* this.skillsChanged(input.agentId, isPluginSkillId(input.skillId) ? "automatic" : "manual").pipe(
+        toSkillMarketplaceFailure,
+      );
     });
   }
 

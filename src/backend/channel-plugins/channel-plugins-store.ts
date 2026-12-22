@@ -50,6 +50,18 @@ export class ChannelPluginStore {
     ]);
   }
 
+  channelIds(): string[] {
+    return this.strings("SELECT DISTINCT channel_id AS value FROM channel_plugins ORDER BY channel_id", []);
+  }
+
+  channelsForAgent(agentId: string, pluginId: string): { id: string; name: string }[] {
+    return this.query(
+      `SELECT cp.channel_id, json_extract(pc.channel_json, '$.name') AS name ${LIVE_MEMBERS}
+       AND json_extract(m.value, '$.agentId') = ? AND cp.plugin_id = ? ORDER BY name`,
+      [agentId, pluginId],
+    ).map((row) => ({ id: requiredStringColumn(row, "channel_id"), name: requiredStringColumn(row, "name") }));
+  }
+
   setRevision(pluginId: string, revision: string): void {
     this.db.prepare("UPDATE channel_plugins SET revision = ? WHERE plugin_id = ?").run(revision, pluginId);
   }

@@ -114,13 +114,13 @@ async function editSource(plugin: PluginSummary, slug: string, body: string): Pr
 function addChannel(channelId: string, members: string[], archived = false): void {
   db.prepare("INSERT INTO projection_channels (channel_id, channel_json) VALUES (?, ?)").run(
     channelId,
-    JSON.stringify({ channelId, members: members.map((agentId) => ({ agentId })), archived }),
+    JSON.stringify({ channelId, name: channelId, members: members.map((agentId) => ({ agentId })), archived }),
   );
 }
 
 function setMembers(channelId: string, members: string[]): void {
   db.prepare("UPDATE projection_channels SET channel_json = ? WHERE channel_id = ?").run(
-    JSON.stringify({ channelId, members: members.map((agentId) => ({ agentId })) }),
+    JSON.stringify({ channelId, name: channelId, members: members.map((agentId) => ({ agentId })) }),
     channelId,
   );
 }
@@ -362,6 +362,62 @@ describe("R-SW-04 group plugins reach the bots of the group", () => {
     await run(plugins.uninstall("group-a", plugin.id));
     expect(await pluginSkillIds("bot-peer")).toEqual([]);
     expect(await readText(join(folderOf("bot-peer", "alpha-skill"), "SKILL.md"))).toContain("Changed by the person.");
+  });
+
+  it("R-SW-04 takes the plugin from a bot that leaves the group in the first change after the app starts", async () => {
+    addChannel("group-a", ["bot-lead", "bot-peer"]);
+    const plugin = await makePlugin("pack-restart", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    const restarted = new ChannelPlugins({
+      store,
+      source: library,
+      installer,
+      agentIds: () => BOTS,
+      now: () => NOW,
+      changed: () => {},
+    });
+    await run(restarted.startup());
+
+    setMembers("group-a", ["bot-lead"]);
+    await run(restarted.channelChanged("group-a"));
+
+    expect(await pluginSkillIds("bot-peer")).toEqual([]);
+    expect(await pluginSkillIds("bot-lead")).toHaveLength(1);
+  });
+
+  it("R-SW-04 keeps a package that the person installed for the bot when the plugin of the group goes", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const plugin = await makePlugin("pack-twice", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    const lockPath = join(workspaces.get("bot-lead") ?? "", ".brewbot/skills-lock.json");
+    const lock = JSON.parse(await readText(lockPath));
+    const pluginKey = `plugin:${plugin.id}:alpha-skill`;
+    lock.skills["local-skill-own"] = { ...lock.skills[pluginKey], skillId: "local-skill-own" };
+    delete lock.skills[pluginKey];
+    await writeFile(lockPath, JSON.stringify(lock));
+
+    await run(plugins.retry({ channelId: "group-a" }));
+    expect(plugins.statuses("bot-lead")[0]?.state).toBe("installed");
+    await run(plugins.uninstall("group-a", plugin.id));
+
+    expect(await run(installer.lockedSkillIds("bot-lead"))).toEqual(["local-skill-own"]);
+    expect(existsSync(join(folderOf("bot-lead", "alpha-skill"), "SKILL.md"))).toBe(true);
+  });
+
+  it("R-SW-04 reports a changed plugin skill of the current revision as installed, with the groups that bring it", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    addChannel("group-b", ["bot-lead"]);
+    const plugin = await makePlugin("pack-edited", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    await run(plugins.install("group-b", plugin.id, plugin.revision));
+    await writeFile(join(folderOf("bot-lead", "alpha-skill"), "SKILL.md"), "Changed by the person.");
+
+    await run(plugins.startup());
+
+    expect(plugins.statuses("bot-lead")[0]).toMatchObject({ state: "installed", error: null });
+    const [skill] = await run(plugins.forAgent("bot-lead"));
+    expect(skill).toMatchObject({ slug: "alpha-skill", state: "modified" });
+    expect(skill?.channels.map((channel) => channel.id)).toEqual(["group-a", "group-b"]);
   });
 
   it("R-SW-04 keeps a plugin skill that the person switched off off after an update", async () => {

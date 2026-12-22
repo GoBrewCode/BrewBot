@@ -71,6 +71,7 @@ export class ChannelPlugins {
   install(channelId: string, pluginId: string, revision: number): Effect.Effect<void> {
     return Effect.suspend(() => {
       const added = this.deps.store.install(channelId, pluginId, String(revision), this.deps.now());
+      this.remember(channelId);
       return added ? this.reconcileAgents(this.deps.store.memberAgentIds(channelId)) : Effect.void;
     });
   }
@@ -120,7 +121,15 @@ export class ChannelPlugins {
   }
 
   startup(): Effect.Effect<void> {
-    return this.reconcileAgents(this.deps.agentIds());
+    return Effect.suspend(() => {
+      for (const channelId of this.deps.store.channelIds()) this.remember(channelId);
+      return this.reconcileAgents(this.deps.agentIds());
+    });
+  }
+
+  private remember(channelId: string): void {
+    const state = this.deps.store.channelState(channelId);
+    if (state) this.#channels.set(channelId, state);
   }
 
   views(channelId: string): Effect.Effect<ChannelPluginView[]> {
@@ -159,6 +168,7 @@ export class ChannelPlugins {
                 slug: parsed.slug,
                 version: skill.version,
                 state: skill.state,
+                channels: this.deps.store.channelsForAgent(agentId, parsed.pluginId),
               },
             ]
           : [];
@@ -226,7 +236,7 @@ export class ChannelPlugins {
         const current = new Map(installed.success.map((skill) => [skill.skillId, skill]));
         for (const [skillId, want] of desired) {
           const have = current.get(skillId);
-          if (have && have.version === want.revision && have.state === "installed") continue;
+          if (have && have.version === want.revision && have.state !== "needs-repair") continue;
           const source = yield* Effect.result(this.deps.source.bundle(want.pluginId, want.slug));
           if (Result.isFailure(source)) {
             failures.set(want.pluginId, messageOf(source.failure));

@@ -3810,7 +3810,6 @@ export async function createApplicationServices({
   agentEventHandlers.push((event) => {
     if (event.type === "channels-changed") Effect.runFork(channelPlugins.channelChanged(event.channelId));
   });
-  Effect.runFork(channelPlugins.startup());
   const marketplaceAgents = new AgentMarketplaceService(marketplaceAuth, service, skills);
   const agentTemplates = new AgentTemplateService(
     centralAuth,
@@ -5786,6 +5785,7 @@ export async function createApplicationServices({
         rosterLoaded: rosterLoaded.pipe(Effect.andThen(host.limitEarlierMemberMcpServers())),
         beforeProviderStart: Fiber.join(computerUseWarmUp).pipe(Effect.asVoid),
       });
+      Effect.runFork(channelPlugins.startup());
       if (quitting()) return;
       yield* eventsRuntime.start();
       yield* automation.sync();

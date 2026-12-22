@@ -176,6 +176,7 @@ export interface AgentPluginSkill {
   slug: string;
   version: number;
   state: "installed" | "modified" | "needs-repair";
+  channels: { id: string; name: string }[];
 }
 
 export interface AgentPluginList {
@@ -245,6 +246,8 @@ function isAgentPluginSkill(value: unknown): value is AgentPluginSkill {
     isIdentifier(value.pluginId) &&
     isString(value.slug) &&
     isNumber(value.version) &&
-    isOneOf(["installed", "modified", "needs-repair"] as const, value.state)
+    isOneOf(["installed", "modified", "needs-repair"] as const, value.state) &&
+    Array.isArray(value.channels) &&
+    value.channels.every((channel) => isDynamicRecord(channel) && isIdentifier(channel.id) && isString(channel.name))
   );
 }
