@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type {
   SlpcApplyResult,
   SlpcChange,
@@ -111,7 +112,7 @@ describe("R-SB-13 slpc board page controller", () => {
     expect(board.status()).toBe("error");
     expect(board.error()).toBeInstanceOf(Error);
     fail = false;
-    board.retry();
+    await board.retry();
     await flush();
     expect(board.status()).toBe("ready");
     expect(board.error()).toBeUndefined();
@@ -223,5 +224,15 @@ describe("R-SB-13 slpc board rail button", () => {
     expect(slpcBoardAvailable(true, true, undefined)).toBe(false);
     expect(slpcBoardAvailable(false, true, true)).toBe(false);
     expect(slpcBoardAvailable(true, false, true)).toBe(false);
+  });
+});
+
+describe("R-SB-13 slpc board rail default", () => {
+  // layout.tsx does not export RAIL_PINNED_BY_DEFAULT, so read the source instead.
+  it("R-SB-13 slpcBoard is pinned on the rail by default", () => {
+    const source = readFileSync(new URL("../../layout.tsx", import.meta.url), "utf8");
+    const block = /const RAIL_PINNED_BY_DEFAULT[^=]*=\s*new Set\(\[([\s\S]*?)\]\)/.exec(source);
+    expect(block?.[1]).toBeDefined();
+    expect(block?.[1]).toMatch(/"slpcBoard"/);
   });
 });
