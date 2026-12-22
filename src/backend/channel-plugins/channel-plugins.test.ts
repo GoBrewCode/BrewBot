@@ -202,6 +202,22 @@ describe("R-SW-04 group plugins reach the bots of the group", () => {
     expect(existsSync(join(folderOf("bot-peer", "alpha-skill"), "SKILL.md"))).toBe(true);
   });
 
+  it("R-SW-04 gives the plugin to a bot added to a group row and takes it from a bot removed from that row", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const plugin = await makePlugin("pack-hook", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    await run(plugins.channelChanged("group-a"));
+
+    setMembers("group-a", ["bot-lead", "bot-qc"]);
+    await run(plugins.channelChanged("group-a"));
+    expect(await pluginSkillIds("bot-qc")).toEqual([`plugin:${plugin.id}:alpha-skill`]);
+
+    setMembers("group-a", ["bot-qc"]);
+    await run(plugins.channelChanged("group-a"));
+    expect(await pluginSkillIds("bot-lead")).toEqual([]);
+    expect(await pluginSkillIds("bot-qc")).toEqual([`plugin:${plugin.id}:alpha-skill`]);
+  });
+
   it("R-SW-04 removes the plugin from the bots of a group when the group removes it", async () => {
     addChannel("group-a", ["bot-lead", "bot-peer"]);
     const plugin = await makePlugin("pack-drop", ["alpha-skill"]);
