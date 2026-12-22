@@ -124,7 +124,15 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
           (filter.parentId === undefined || entry.parentId === filter.parentId) &&
           (filter.approval !== "pending" || (entry.channelId !== null && entry.approvedAt === null && !entry.goal)),
       );
-      return { items: matched, total: matched.length, page: 1 };
+      const counted = matched.map((entry) => {
+        const children = items.filter((child) => child.parentId === entry.id && child.state !== "Removed");
+        return {
+          ...entry,
+          childTotal: children.length,
+          childDone: children.filter((child) => child.state === "Closed").length,
+        };
+      });
+      return { items: counted, total: counted.length, page: 1 };
     },
     item: async (input) => {
       const found = items.find((entry) => entry.id === input.itemId);

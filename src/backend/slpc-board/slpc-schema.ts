@@ -24,6 +24,7 @@ export {
   type SlpcItemDetail,
   type SlpcItemFilter,
   type SlpcLane,
+  type SlpcListItem,
   type SlpcPage,
   type SlpcPriority,
   type SlpcRole,

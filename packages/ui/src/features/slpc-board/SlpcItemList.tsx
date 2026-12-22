@@ -1,4 +1,4 @@
-import type { SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcListItem, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Badge, Button, ChevronLeft, ChevronRight, IconButton, TriangleAlert, UserRound } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
@@ -61,7 +61,7 @@ function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] })
 }
 
 export function SlpcItemList(props: {
-  items: readonly SlpcWorkItem[];
+  items: readonly SlpcListItem[];
   total: number;
   page: number;
   agents: readonly SlpcBoardAgent[];
@@ -80,7 +80,17 @@ export function SlpcItemList(props: {
             <li class="slpc-list-row">
               <Button variant="ghost" class="slpc-item" onClick={() => props.onSelectItem(item.id)}>
                 <span class="slpc-item-id">#{format.number(item.id)}</span>
-                <span class="slpc-item-title">{item.title}</span>
+                <span class="slpc-item-title">
+                  {item.title}
+                  <Show when={item.childTotal > 0}>
+                    <span class="slpc-item-progress">
+                      {t("slpcBoard.children.done", {
+                        done: format.number(item.childDone),
+                        total: format.number(item.childTotal),
+                      })}
+                    </span>
+                  </Show>
+                </span>
                 <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
                 <span class="slpc-item-state">
                   <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>

@@ -1,4 +1,4 @@
-import type { SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcListItem, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import type { SlpcBoardAgent, SlpcGroupChoice } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { STORY_AGENTS } from "./fixtures";
 
@@ -12,9 +12,11 @@ export const SLPC_STORY_GROUPS: readonly SlpcGroupChoice[] = [
 function demoItem(
   id: number,
   fields: Pick<SlpcWorkItem, "type" | "title" | "state"> & Partial<SlpcWorkItem>,
-): SlpcWorkItem {
+): SlpcListItem {
   return {
     id,
+    childTotal: 0,
+    childDone: 0,
     description: "",
     acceptanceCriteria: "",
     priority: "P2",
@@ -38,7 +40,7 @@ function demoItem(
   };
 }
 
-export const SLPC_FAILED_ITEM: SlpcWorkItem = demoItem(4, {
+export const SLPC_FAILED_ITEM: SlpcListItem = demoItem(4, {
   type: "Task",
   title: "Task demo that failed",
   state: "Active",
@@ -47,7 +49,7 @@ export const SLPC_FAILED_ITEM: SlpcWorkItem = demoItem(4, {
   assigneeLabel: "Outside tester",
 });
 
-export const SLPC_DEMO_ITEMS: readonly SlpcWorkItem[] = [
+export const SLPC_DEMO_ITEMS: readonly SlpcListItem[] = [
   demoItem(1, {
     type: "Epic",
     title: "Epic demo",
@@ -60,7 +62,7 @@ export const SLPC_DEMO_ITEMS: readonly SlpcWorkItem[] = [
   SLPC_FAILED_ITEM,
 ];
 
-export const SLPC_MANY_ITEMS: readonly SlpcWorkItem[] = Array.from({ length: 100 }, (_, index) =>
+export const SLPC_MANY_ITEMS: readonly SlpcListItem[] = Array.from({ length: 100 }, (_, index) =>
   demoItem(index + 1, {
     type: "Task",
     title: `Demo task ${index + 1}`,
@@ -71,7 +73,7 @@ export const SLPC_MANY_ITEMS: readonly SlpcWorkItem[] = Array.from({ length: 100
   }),
 );
 
-export const SLPC_PENDING_ITEMS: readonly SlpcWorkItem[] = [
+export const SLPC_PENDING_ITEMS: readonly SlpcListItem[] = [
   demoItem(11, {
     type: "Task",
     title: "Write the login form",

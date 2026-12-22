@@ -135,3 +135,23 @@ describe("R-SB-05 stateCounts", () => {
     expect(counts).toEqual({ New: 1, Accepted: 0, Active: 1, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 });
   });
 });
+
+describe("R-SW-11 listItems child counts", () => {
+  it("R-SW-11 counts done and total children for each parent, also when the children are on another page", () => {
+    const epic = store.create({ type: "Epic", title: "Epic demo" }, "a");
+    const closed = store.create({ type: "Task", title: "Done one", parentId: epic.id }, "a");
+    store.create({ type: "Task", title: "Open one", parentId: epic.id }, "a");
+    const gone = store.create({ type: "Task", title: "Removed one", parentId: epic.id }, "a");
+    store.transition(closed.id, "Active", "a");
+    store.transition(closed.id, "Resolved", "a");
+    store.transition(closed.id, "Closed", "a");
+    store.transition(gone.id, "Removed", "a");
+    for (let index = 0; index < 50; index += 1) store.create({ type: "Task", title: `Filler ${index}` }, "a");
+
+    const parent = store.listItems({ type: "Epic" }).items.find((item) => item.id === epic.id);
+    expect(parent?.childTotal).toBe(2);
+    expect(parent?.childDone).toBe(1);
+    const leaf = store.listItems({ parentId: epic.id }).items.find((item) => item.id === closed.id);
+    expect(leaf).toMatchObject({ childTotal: 0, childDone: 0 });
+  });
+});

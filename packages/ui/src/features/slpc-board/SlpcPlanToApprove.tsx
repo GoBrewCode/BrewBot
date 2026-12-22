@@ -1,7 +1,7 @@
 import { SLPC_LIMITS, type SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Badge, Button, Field, Input, NativeSelect, Textarea } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { createSignal, createStore, For, Show } from "solid-js";
+import { createSignal, createStore, createUniqueId, For, Show } from "solid-js";
 import {
   canSavePlanDraft,
   draftFromPlanItem,
@@ -24,6 +24,7 @@ export interface SlpcPlanToApproveProps {
 }
 
 export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
+  const titleId = createUniqueId();
   const { t, format } = useText();
   const [editingId, setEditingId] = createSignal<number | null>(null);
   const [draft, setDraft] = createStore<SlpcPlanDraft>({
@@ -57,10 +58,10 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
   }
 
   return (
-    <section class="slpc-plan" aria-labelledby="slpc-plan-title">
+    <section class="slpc-plan" aria-labelledby={titleId}>
       <header class="slpc-plan-header">
         <div class="slpc-plan-heading">
-          <h2 id="slpc-plan-title" class="slpc-plan-title">
+          <h2 id={titleId} class="slpc-plan-title">
             {t("slpcBoard.plan.title")}
           </h2>
           <span class="slpc-plan-goal">{props.title}</span>

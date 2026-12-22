@@ -34,6 +34,7 @@ import {
   type SlpcItemDetail,
   type SlpcItemFilter,
   type SlpcLane,
+  type SlpcListItem,
   type SlpcPage,
   type SlpcPriority,
   type SlpcRole,
@@ -146,6 +147,9 @@ const EDITABLE_FIELDS: readonly EditableField[] = [
 const ITEM_COLUMNS = `id, type, title, description, acceptance_criteria, state, priority, severity, parent_id,
   assignee_agent_id, assignee_label, worktree_path, worktree_branch, spec_path, channel_id, root_task_id,
   approved_at, approved_by, goal, task_outcome, qc_task_id, created_at, updated_at`;
+const CHILD_COUNTS = `LEFT JOIN (SELECT parent_id AS owner_id, COUNT(*) AS child_total, SUM(state = 'Closed') AS child_done
+  FROM slpc_work_items WHERE parent_id IS NOT NULL AND state <> 'Removed' GROUP BY parent_id) AS kids
+  ON kids.owner_id = slpc_work_items.id`;
 const CONTENT_FIELDS: readonly EditableField[] = ["title", "description", "acceptanceCriteria"];
 const ACTIVITY_COLUMNS = "id, work_item_id, actor, event, old_state, new_state, detail, created_at";
 const INTERVENTION_COLUMNS = "id, work_item_id, type, source, description, impact, created_at";
@@ -360,7 +364,7 @@ export class SlpcStore {
 
   // ---- reads --------------------------------------------------------------------------------
 
-  listItems(filter: SlpcItemFilter = {}, page = 1): SlpcPage<SlpcWorkItem> {
+  listItems(filter: SlpcItemFilter = {}, page = 1): SlpcPage<SlpcListItem> {
     if (!Number.isInteger(page) || page < 1) throw new SlpcStoreError("error.slpc.invalid", "page must be 1 or more.");
     const where: string[] = [];
     const params: SQLInputValue[] = [];
@@ -410,10 +414,19 @@ export class SlpcStore {
     );
     const rows = this.#db
       .prepare(
-        `SELECT ${ITEM_COLUMNS} FROM slpc_work_items ${clause} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
+        `SELECT ${ITEM_COLUMNS}, COALESCE(kids.child_total, 0) AS child_total, COALESCE(kids.child_done, 0) AS child_done
+          FROM slpc_work_items ${CHILD_COUNTS} ${clause} ORDER BY slpc_work_items.created_at DESC, slpc_work_items.id DESC LIMIT ? OFFSET ?`,
       )
       .all(...params, SLPC_PAGE_SIZE, (page - 1) * SLPC_PAGE_SIZE);
-    return { items: databaseRows(rows).map(itemFromRow), total, page };
+    return {
+      items: databaseRows(rows).map((row) => ({
+        ...itemFromRow(row),
+        childTotal: requiredNumberColumn(row, "child_total"),
+        childDone: requiredNumberColumn(row, "child_done"),
+      })),
+      total,
+      page,
+    };
   }
 
   getItem(id: number): SlpcItemDetail | null {

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { SlpcState, SlpcType, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcListItem, SlpcState, SlpcType, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { SLPC_STATES, SLPC_TYPES } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen, within } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
@@ -17,7 +17,7 @@ import {
   stateTone,
 } from "./slpc-board-model";
 
-function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type" | "title">): SlpcWorkItem {
+function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type" | "title">): SlpcListItem {
   return {
     description: "",
     acceptanceCriteria: "",
@@ -39,6 +39,8 @@ function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type
     qcTaskId: null,
     createdAt: "2026-12-01T00:00:00.000Z",
     updatedAt: "2026-12-01T00:00:00.000Z",
+    childTotal: 0,
+    childDone: 0,
     ...patch,
   };
 }
