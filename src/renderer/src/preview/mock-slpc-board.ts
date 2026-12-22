@@ -1,7 +1,7 @@
 import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import { DEFAULT_SLPC_BOARD_SETTINGS, type SlpcState } from "@brewbot/contracts/ipc";
 
-// Preview-only board: no items, and the switch starts off, as in the app.
+// Preview-only board: no items, and the switch starts on, as in the app.
 export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] {
   let enabled = DEFAULT_SLPC_BOARD_SETTINGS.enabled;
   const stateCounts: Record<SlpcState, number> = {

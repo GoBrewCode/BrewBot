@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import type {
   SlpcApplyResult,
   SlpcChange,
@@ -10,7 +9,9 @@ import type {
   SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
 import { EMPTY_SLPC_FILTER } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { PAGE_RAIL_PINNABLE_PAGES } from "@brewbot/ui/features/window/PageRail";
 import { describe, expect, it } from "vitest";
+import { railPinnedPages } from "../../rail-pins";
 import { createSlpcBoardController, type SlpcBoardPort } from "./slpc-board-controller";
 import { slpcBoardAvailable } from "./slpc-board-rail";
 
@@ -228,11 +229,7 @@ describe("R-SB-13 slpc board rail button", () => {
 });
 
 describe("R-SB-13 slpc board rail default", () => {
-  // layout.tsx does not export RAIL_PINNED_BY_DEFAULT, so read the source instead.
   it("R-SB-13 slpcBoard is pinned on the rail by default", () => {
-    const source = readFileSync(new URL("../../layout.tsx", import.meta.url), "utf8");
-    const block = /const RAIL_PINNED_BY_DEFAULT[^=]*=\s*new Set\(\[([\s\S]*?)\]\)/.exec(source);
-    expect(block?.[1]).toBeDefined();
-    expect(block?.[1]).toMatch(/"slpcBoard"/);
+    expect(railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, {})).toContain("slpcBoard");
   });
 });

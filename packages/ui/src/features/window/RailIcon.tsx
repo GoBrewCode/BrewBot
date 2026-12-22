@@ -1,6 +1,7 @@
 import { Dynamic } from "@solidjs/web";
 import {
   Activity,
+  Blocks,
   Bot,
   BriefcaseBusiness,
   CalendarDays,
@@ -28,6 +29,7 @@ const pages = {
   crm: BriefcaseBusiness,
   // No board icon yet: reuses the workflow glyph until a brand shape is added.
   slpcBoard: Workflow,
+  plugins: Blocks,
   email: Mail,
   more: Ellipsis,
   marketplace: Store,

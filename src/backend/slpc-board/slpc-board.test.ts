@@ -79,20 +79,17 @@ describe("R-SB-06 SlpcBoard service", () => {
 });
 
 describe("R-SB-07 SlpcBoard switch", () => {
-  it("R-SB-07 is off by default, and turning it off keeps the stored items", async () => {
+  it("R-SW-10 is on by default, and turning it off keeps the stored items", async () => {
     const changed = vi.fn();
     const board = await openBoard(changed);
-    expect(board.enabled()).toBe(false);
-    expect(await Effect.runPromise(board.settings())).toEqual({ enabled: false });
-
-    await Effect.runPromise(board.setSettings({ enabled: true }));
     expect(board.enabled()).toBe(true);
-    expect(changed).toHaveBeenCalledTimes(1);
+    expect(await Effect.runPromise(board.settings())).toEqual({ enabled: true });
+
     await Effect.runPromise(board.apply({ kind: "create", type: "Epic", title: "Epic demo" }, "you"));
 
     await Effect.runPromise(board.setSettings({ enabled: false }));
     expect(board.enabled()).toBe(false);
-    expect(changed).toHaveBeenCalledTimes(3);
+    expect(changed).toHaveBeenCalledTimes(2);
     const overview = await Effect.runPromise(board.overview());
     expect(overview.stateCounts.New).toBe(1);
   });
