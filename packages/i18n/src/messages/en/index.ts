@@ -44,6 +44,7 @@ import { messages as sharedTable } from "./sharedTable";
 import { messages as sidebar } from "./sidebar";
 import { messages as sitePage } from "./sitePage";
 import { messages as skill } from "./skill";
+import { messages as slpcBoard } from "./slpcBoard";
 import { source } from "./source";
 import { messages as startup } from "./startup";
 import { messages as team } from "./team";
@@ -110,6 +111,7 @@ export const en = {
   ...uiBlock,
   ...sitePage,
   ...crm,
+  ...slpcBoard,
   ...dashboard,
   ...email,
   ...wrapped,
