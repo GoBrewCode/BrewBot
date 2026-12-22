@@ -2938,6 +2938,7 @@ textarea {
   display: flex;
   min-height: 100%;
   flex-direction: column;
+  gap: var(--brewbot-space-2);
 }
 
 .ui-button.sidebar-first-agent-action {

@@ -64,6 +64,7 @@
 
 .slpc-harness-block {
   display: grid;
+  justify-items: start;
   gap: var(--brewbot-space-2);
 }
 
@@ -75,6 +76,7 @@
 
 .slpc-harness-block-grid {
   display: grid;
+  width: 100%;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: var(--brewbot-space-2);
 }
@@ -97,4 +99,12 @@
 .slpc-harness-block-count:focus-visible {
   outline: 2px solid var(--brewbot-focus-ring);
   outline-offset: 2px;
+}
+
+.slpc-team-seats .provider-model-trigger-field {
+  border-radius: var(--brewbot-radius-md);
+}
+
+.slpc-team-seats .provider-model-field-label {
+  display: none;
 }

@@ -47,6 +47,7 @@ import { useServerSettings } from "../servers/server-settings";
 import { serverUpdateBadge, showServerUpdate } from "../servers/server-update-flow";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
+import { useSlpcTeam } from "../slpc-team/slpc-team-context";
 import { usePresence } from "../team/team-context";
 import { SidebarUpdateIsland } from "../updates/SidebarUpdateIsland";
 import { useWindowPage } from "../window/window-page-context";
@@ -67,6 +68,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const platform = usePlatform();
   const channels = useChannels();
   const windowPage = useWindowPage();
+  const team = useSlpcTeam();
   const serverScope = useServerScope();
   const { activeServer, activeServerId, activeServerSupportsCapability } = useServers();
   const publishAgent = createPublishAgent(
@@ -476,6 +478,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
                   channels.close();
                   openAgentSetup();
                 },
+                ...(team.available() ? { onCreateTeam: () => team.open() } : {}),
               }
             : undefined
         }

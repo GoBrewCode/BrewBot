@@ -1,4 +1,5 @@
 import { Show } from "solid-js";
+import { useNavigation } from "../../navigation";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import { serverCanAdminister } from "../servers/server-capabilities";
@@ -9,6 +10,7 @@ import { useWindowPage } from "../window/window-page-context";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
 import { desktopSlpcBoardHost } from "./slpc-board-port";
 import { slpcBoardAvailable } from "./slpc-board-rail";
+import { openGroupTask } from "./slpc-open-task";
 
 export function SlpcBoardPage(props: { serverId: string }) {
   const { servers } = useServers();
@@ -17,6 +19,7 @@ export function SlpcBoardPage(props: { serverId: string }) {
   const team = useSlpcTeam();
   const channels = useChannels();
   const windowPage = useWindowPage();
+  const { focusChannelMessage } = useNavigation();
   const allowed = () => {
     const server = servers().find((item) => item.id === props.serverId);
     return slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
@@ -27,6 +30,18 @@ export function SlpcBoardPage(props: { serverId: string }) {
     windowPage.showAgents();
     void channels.open(channelId);
   };
+  const openTask = (channelId: string, rootTaskId: string) =>
+    void openGroupTask(
+      {
+        showAgents: windowPage.showAgents,
+        open: channels.open,
+        page: () => channels.state.page,
+        loadOlder: channels.loadOlder,
+        focusMessage: focusChannelMessage,
+      },
+      channelId,
+      rootTaskId,
+    );
   return (
     <Show when={allowed() ? props.serverId : null} keyed>
       {(serverId) => (
@@ -35,7 +50,7 @@ export function SlpcBoardPage(props: { serverId: string }) {
           agents={agentList()}
           groups={groups()}
           onOpenGroup={openGroup}
-          onOpenTask={openGroup}
+          onOpenTask={openTask}
           initialFilter={initialFilter}
           onCreateTeam={team.open}
         />

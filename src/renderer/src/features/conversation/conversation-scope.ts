@@ -1162,7 +1162,9 @@ export function createConversationViewScope(props: ConversationProps) {
     covered: sideThreadOpen,
     messageFocusPending: () => {
       const request = props.messageFocusRequest;
-      return request !== null && request.agentId === props.agent?.id && !handledMessageFocusRequests.has(request);
+      return (
+        request !== null && request.agentId === conversationOwnerId(props) && !handledMessageFocusRequests.has(request)
+      );
     },
     unreadBoundaryMessageId,
     scrollElement: () => scrollElement,
@@ -2264,7 +2266,7 @@ export function createConversationViewScope(props: ConversationProps) {
   createEffect(
     () => ({
       request: props.messageFocusRequest,
-      agentId: props.agent?.id,
+      agentId: conversationOwnerId(props),
       loaded: props.loaded,
       messageIds: props.messageFocusRequest ? props.messages.map((message) => message.id).join("\u0000") : "",
       index: props.messageFocusRequest ? timelineIndexById().get(props.messageFocusRequest.messageId) : undefined,

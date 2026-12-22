@@ -23,6 +23,7 @@ import { desktopSlpcTeamHost, type SlpcTeamHost } from "./slpc-team-port";
 
 export interface SlpcTeamOpener {
   open(): void;
+  available(): boolean;
 }
 
 interface Session {
@@ -68,6 +69,8 @@ export function SlpcTeamProvider(props: ParentProps) {
   const [failure, setFailure] = createSignal<SlpcTeamFailureView | null>(null);
   const [errorText, setErrorText] = createSignal<string | null>(null);
   const localServerId = () => servers.servers().find((server) => server.kind === "local")?.id ?? null;
+
+  const available = () => servers.activeServer()?.kind === "local";
 
   const close = () => {
     setSession(null);
@@ -136,7 +139,7 @@ export function SlpcTeamProvider(props: ParentProps) {
   };
 
   return (
-    <SlpcTeamContext value={{ open }}>
+    <SlpcTeamContext value={{ open, available }}>
       {props.children}
       <Show when={session()}>
         {(current) => {

@@ -2,6 +2,9 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("slpcTeam", {
   "slpcTeam.open": "Create SLPC team",
+  "slpcTeam.offer.title": "Start with an SLPC team",
+  "slpcTeam.offer.text": "Four bots plan, build, review and test your goals.",
+  "slpcTeam.offer.skip": "Not now",
   "slpcTeam.title": "Create SLPC team",
   "slpcTeam.name": "Group name",
   "slpcTeam.goal": "Goal (optional)",
