@@ -12,6 +12,7 @@ import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { createSlpcBoardEnabled } from "../slpc-board/slpc-board-enabled";
 import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
+import { createSlpcFilterRequest } from "../slpc-board/slpc-filter-request";
 
 type HostPaneView =
   | "usage"
@@ -46,7 +47,7 @@ const context = createSimpleContext({
     });
     const [workflowRequest, setWorkflowRequest] = createSignal<{ serverId: string; workflowId: string }>();
     const [crmConnectorsRequest, setCrmConnectorsRequest] = createSignal<string>();
-    const [slpcBoardFilter, setSlpcBoardFilter] = createSignal<SlpcHarnessFilter | null>(null);
+    const slpcBoardFilter = createSlpcFilterRequest();
     const { activeServer, activeServerId } = useServers();
     const crmServerId = createMemo(() => {
       const server = activeServer();
@@ -119,14 +120,8 @@ const context = createSimpleContext({
     }
 
     function openSlpcBoard(serverId: string, source: HTMLElement | null, filter?: SlpcHarnessFilter) {
-      setSlpcBoardFilter(filter ?? null);
+      slpcBoardFilter.set(filter);
       open("slpcBoard", serverId, source);
-    }
-
-    function takeSlpcBoardFilter(): SlpcHarnessFilter | null {
-      const filter = untrack(slpcBoardFilter);
-      setSlpcBoardFilter(null);
-      return filter;
     }
 
     function openPlugins(serverId: string, source: HTMLElement | null) {
@@ -173,7 +168,7 @@ const context = createSimpleContext({
       openLibrary,
       openCrm,
       openSlpcBoard,
-      takeSlpcBoardFilter,
+      takeSlpcBoardFilter: slpcBoardFilter.take,
       openPlugins,
       openEmail,
       openDashboard,
