@@ -1,7 +1,7 @@
-import { AppLogo, type AppLogoVariant } from "@brewbot/brand";
 import type { AppTextKey } from "@brewbot/i18n";
 import { createEffect, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { stillFacesEnabled } from "../../document-rendering";
+import { PlushLoader } from "../../plush-loader";
 import { useText } from "../../text";
 import { prefersReducedMotion } from "../../utils";
 import { type CrewHop, CrewPileStage } from "./CrewPileStage";
@@ -15,6 +15,7 @@ const MIN_RAIN_S = 2;
 const MIN_SHOWN_S = 1.5;
 const EXIT_ANIMATION = "app-loading-exit";
 const ENTER_ANIMATION = "app-loading-enter";
+const THINKING_SIZE = 132;
 const ENTER_DELAY_S = 0.25;
 
 const STATUS_LINES = [
@@ -110,8 +111,7 @@ export interface AppLoadingScreenProps {
   ready?: boolean | undefined;
   onExited?: (() => void) | undefined;
   onMountViews?: (() => void) | undefined;
-  scene?: "logo" | "pile" | "thinking" | "quiet";
-  logoVariant?: AppLogoVariant;
+  scene?: "pile" | "thinking" | "quiet";
   seed?: number;
   label?: string;
   title?: string;
@@ -254,11 +254,7 @@ export function AppLoadingScreen(props: AppLoadingScreenProps) {
         {seat ? (
           <CrewPileStage pile={seat.pile} start={seat.start} hop={hop()} onHop={handleHop} />
         ) : (
-          <AppLogo
-            variant={props.logoVariant ?? "production"}
-            animation={scene === "quiet" ? "none" : "blink"}
-            class="app-loading-logo"
-          />
+          <PlushLoader layout="stack" size={THINKING_SIZE} />
         )}
         {!pileScene && (
           <div class="app-loading-copy">

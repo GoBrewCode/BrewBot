@@ -248,7 +248,6 @@ export function AppAccessGate() {
           label={t("app.loading")}
           title={t("app.loading")}
           scene={startupLoadingScene()}
-          logoVariant={platform.appInfo()?.variant ?? "production"}
           ready={splashReady()}
           exit={splashExit()}
           onMountViews={() => setSplashOpen(true)}

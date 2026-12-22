@@ -33,7 +33,7 @@ export const Sequence: Story = {};
 export const FastLoad: Story = { args: { readyAfterMs: 300 } };
 
 export const Loading: Story = {
-  render: () => <AppLoadingScreen scene="logo" />,
+  render: () => <AppLoadingScreen />,
 };
 
 export const QuietLoading: Story = {

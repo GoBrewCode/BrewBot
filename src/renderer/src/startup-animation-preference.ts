@@ -26,8 +26,8 @@ if (typeof window !== "undefined") {
   });
 }
 
-export function startupLoadingScene(): "logo" | "quiet" {
-  return startupAnimation() ? "logo" : "quiet";
+export function startupLoadingScene(): "pile" | "quiet" {
+  return startupAnimation() ? "pile" : "quiet";
 }
 
 export function useStartupAnimation(): () => boolean {
