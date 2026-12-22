@@ -4,7 +4,7 @@ import type {
   WorkflowRunStatus,
   WorkflowStep,
   WorkflowStepStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface WorkflowRunView {
   runs: readonly WorkflowRunDetail[];

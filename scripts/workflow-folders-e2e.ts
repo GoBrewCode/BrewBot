@@ -10,25 +10,25 @@ import {
   type WorkflowFolderAction,
   type WorkflowFoldersSnapshot,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_ACCESS_CODECS, AGENT_ACCESS_ROUTES } from "@openbot/contracts/team-protocol/agent-access-v1";
-import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_ACCESS_CODECS, AGENT_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/agent-access-v1";
+import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@brewbot/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import {
   WORKFLOW_FOLDERS_CAPABILITY,
   WORKFLOW_FOLDERS_CODECS,
   WORKFLOW_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/workflow-folders-v1";
-import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/workflow-folders-v1";
+import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -36,7 +36,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
@@ -189,7 +189,7 @@ const home = join(root, "home");
 const foldersPath = join(userData, WORKFLOW_FOLDERS_FILE);
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agents: AgentService;
   workflows: WorkflowsHandle;
   server: InstanceType<typeof TeamApiServer>;
@@ -201,7 +201,7 @@ let host: Host | null = null;
 const sockets: WebSocket[] = [];
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

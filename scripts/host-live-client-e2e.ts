@@ -7,8 +7,8 @@ import {
   encodeHostLiveActivityResult,
   encodeHostLiveState,
   hostLivePath,
-} from "@openbot/contracts/account-live";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@brewbot/contracts/account-live";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
 import type { ServerWebSocket } from "bun";
 import { Effect, ManagedRuntime } from "effect";
 import {

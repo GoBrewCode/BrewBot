@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, nativeImage, screen, webContents } from "electron";
 import { z } from "zod";
 import { BrowserHost } from "../src/backend/browser-host";

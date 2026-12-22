@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, LIBRARY_FOLDER_LIMITS, libraryFolderPath, STORAGE_LIMITS } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS, LIBRARY_FOLDER_LIMITS, libraryFolderPath, STORAGE_LIMITS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -27,7 +27,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
 const { LibraryFoldersService } = await import("../src/main/library-folders-service");
 type WorkflowFileOwner = import("../src/backend/workflows/workflow-file-owners").WorkflowFileOwner;
@@ -262,7 +262,7 @@ const storedSchema = z.object({
 });
 
 async function startHost(directory: string, withFolders: boolean) {
-  const database = new OpenBotDatabase(directory);
+  const database = new BrewBotDatabase(directory);
   const store = new AgentStore(directory, home, database);
   const mailbox = new MailboxStore(directory, store.sharedRoot, store.database);
   const foldersPath = join(directory, LIBRARY_FOLDERS_FILE);

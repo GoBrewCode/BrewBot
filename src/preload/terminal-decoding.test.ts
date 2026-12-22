@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { TERMINAL_OUTPUT_LIMIT, TERMINAL_SCROLLBACK_LIMIT } from "@openbot/contracts/ipc";
+import { TERMINAL_OUTPUT_LIMIT, TERMINAL_SCROLLBACK_LIMIT } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import { decodeTerminalExit, decodeTerminalOutput, decodeTerminalSnapshot } from "./terminal-decoding";
 

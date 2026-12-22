@@ -1,6 +1,6 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, onSettled } from "solid-js";
 import { agentAskedHere } from "../../agent-requests";
 import { desktopWorkflowList, onDesktopWorkflowsChanged } from "./workflows-port";

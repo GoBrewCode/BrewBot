@@ -11,8 +11,8 @@ import {
   type McpInstallRequest,
   mcpInstallFromWebAppSearch,
   parseMcpInstallUrl,
-} from "@openbot/contracts/mcp-install-links";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/mcp-install-links";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { findDeepLink, parseDeepLink } from "../src/main/deep-link-router";
 import { decodePendingMcpInstall } from "../src/preload/app-decoding";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -193,7 +193,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("mcp-install-link-e2e");
+const logger = createBrewBotLogger("mcp-install-link-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
@@ -251,6 +251,6 @@ await writeFile(
   report,
   `${JSON.stringify({ passed: results.length, example: { share, scheme }, results }, null, 2)}\n`,
 );
-createOpenBotLogger("mcp-install-link-e2e").info(
+createBrewBotLogger("mcp-install-link-e2e").info(
   `MCP install link checks passed: ${results.length}. Report: ${report}`,
 );

@@ -1,11 +1,11 @@
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import { runTeamEffect } from "@openbot/team-client";
-import { accountAccessTokens } from "@openbot/team-client/account-access-token";
+import type { ClientAgentSummary } from "@brewbot/contracts/ipc";
+import { runTeamEffect } from "@brewbot/team-client";
+import { accountAccessTokens } from "@brewbot/team-client/account-access-token";
 import {
   RemoteDirectoryError,
   type RemoteTeamDirectoryClient,
   type RemoteTeamHost,
-} from "@openbot/team-client/remote-directory";
+} from "@brewbot/team-client/remote-directory";
 import type { App } from "obsidian";
 import { type Session, serverDirectory } from "./account";
 import { Chat } from "./chat";

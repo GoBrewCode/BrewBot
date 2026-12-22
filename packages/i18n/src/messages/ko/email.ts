@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "메일은 메일 서버에 그대로 남아 있어요.",
   "email.scope.removeTitle": "{address}을(를) 삭제할까요?",
   "email.scope.removeBody":
-    "OpenBot이 이 메일함을 더 이상 읽지 않아요. 이 서버의 에이전트와 멤버는 접근할 수 없게 돼요. 메일은 메일 서버에 그대로 남아 있어요.",
+    "BrewBot이 이 메일함을 더 이상 읽지 않아요. 이 서버의 에이전트와 멤버는 접근할 수 없게 돼요. 메일은 메일 서버에 그대로 남아 있어요.",
   "email.scope.removeConfirm": "메일함 삭제",
   "email.aliases.menu": "별칭",
   "email.aliases.title": "{address}의 별칭",
@@ -171,7 +171,7 @@ export const messages = {
   "email.toast.syncTitle": "{address} 메일을 불러오는 중",
   "email.toast.syncProgress": "{loaded}/{total}",
   "email.toast.limitedTitle": "메일 서버가 {address}을(를) 제한합니다",
-  "email.toast.limitedRetry": "OpenBot이 {time}에 다시 시도합니다",
+  "email.toast.limitedRetry": "BrewBot이 {time}에 다시 시도합니다",
 
   "email.compose.new": "새 이메일",
   "email.compose.from": "보낸 사람",
@@ -293,7 +293,7 @@ export const messages = {
   "email.connect.appPassword": "앱 비밀번호",
   "email.connect.found": "{provider} 설정을 찾았어요.",
   "email.connect.foundServer": "서버 설정을 찾았어요.",
-  "email.connect.notFound": "OpenBot이 서버 설정을 찾지 못했어요. 아래에 입력하세요.",
+  "email.connect.notFound": "BrewBot이 서버 설정을 찾지 못했어요. 아래에 입력하세요.",
   "email.connect.appPasswordNeeded": "이 계정에는 앱 비밀번호가 필요해요.",
   "email.connect.appPasswordLink": "앱 비밀번호 만들기",
   "email.connect.servers": "서버 설정",
@@ -315,7 +315,7 @@ export const messages = {
   "email.link.copied": "링크를 복사했습니다",
   "email.link.copyFailed": "링크를 복사할 수 없습니다.",
   "email.link.unavailable": "이 메일에는 메시지 ID가 없어 링크를 만들 수 없습니다.",
-  "email.link.notFound": "OpenBot이 이 메일을 찾을 수 없습니다. 삭제되었거나 볼 수 없는 메일함에 있습니다.",
+  "email.link.notFound": "BrewBot이 이 메일을 찾을 수 없습니다. 삭제되었거나 볼 수 없는 메일함에 있습니다.",
   "email.link.openFailed": "메일을 열 수 없습니다.",
-  "email.link.noServer": "이 메일의 OpenBot 서버 멤버가 아닙니다.",
+  "email.link.noServer": "이 메일의 BrewBot 서버 멤버가 아닙니다.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -6,15 +6,15 @@ import type {
   CreditMediaFailureReason,
   CreditMediaJobRequest,
   CreditMediaModel,
-} from "@openbot/contracts/credit-media";
+} from "@brewbot/contracts/credit-media";
 import {
   isWorkflowMediaCatalogModel,
   type WorkflowMediaKind,
   type WorkflowMediaSpecs,
   workflowCatalogMediaModel,
   workflowMediaSpecs,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import {
   type CreditMediaGateway,

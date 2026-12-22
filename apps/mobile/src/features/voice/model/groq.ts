@@ -1,9 +1,9 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   encodeVoiceServerWav,
   transcriptWithoutPromptEcho,
   voiceTranscriptionPrompt,
-} from "@openbot/contracts/voice-server";
+} from "@brewbot/contracts/voice-server";
 import { fetch } from "expo/fetch";
 import * as Crypto from "expo-crypto";
 import { File, Paths } from "expo-file-system";

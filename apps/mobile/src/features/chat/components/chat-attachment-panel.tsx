@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { GlassView } from "expo-glass-effect";
 import { Typography } from "heroui-native";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";

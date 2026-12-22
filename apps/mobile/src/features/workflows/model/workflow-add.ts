@@ -1,5 +1,5 @@
-import type { WorkflowFieldValue, WorkflowNodeKind } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { WorkflowFieldValue, WorkflowNodeKind } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 
 export const ADD_KEYS = [
   "prompt",

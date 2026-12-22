@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   applyDashboardChange,
   type DashboardChange,
@@ -6,15 +6,16 @@ import {
   type DashboardPageSummary,
   type DashboardPageView,
   type DashboardSnapshot,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { DashboardView } from "@openbot/ui/features/dashboard/DashboardView";
-import { activeDashboardPageId } from "@openbot/ui/features/dashboard/dashboard-pages";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { DashboardView } from "@brewbot/ui/features/dashboard/DashboardView";
+import { activeDashboardPageId } from "@brewbot/ui/features/dashboard/dashboard-pages";
+import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ChatChartProvider } from "../src/features/conversation/chat-chart";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
+import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import {
   MOCK_DASHBOARD,
   MOCK_DASHBOARD_ALL_CHARTS,
@@ -30,7 +31,6 @@ import {
   mockDashboardPagesInKorean,
   mockDashboardPagesWithManyChoices,
 } from "../src/preview/mock-dashboard-pages";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
 import { STORY_AGENTS } from "./fixtures";
 
 const EMPTY: DashboardSnapshot = { revision: 0, cards: [] };
@@ -152,7 +152,7 @@ function DashboardInApp() {
     else window.localStorage.setItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY, previous);
   });
   useDashboardOpened();
-  return <OpenBotPlayground options={{ dashboard: MOCK_DASHBOARD }} />;
+  return <BrewBotPlayground options={{ dashboard: MOCK_DASHBOARD }} />;
 }
 
 const meta = {

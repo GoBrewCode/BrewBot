@@ -1,5 +1,5 @@
-import { fileReferenceName, isFileReference } from "@openbot/brand/file-reference";
-import { isMaskedLinkTarget } from "@openbot/contracts/masked-text";
+import { fileReferenceName, isFileReference } from "@brewbot/brand/file-reference";
+import { isMaskedLinkTarget } from "@brewbot/contracts/masked-text";
 import { parseFinishedChatMarkdown, walkChatMarkdown } from "./chat-markdown-parser";
 
 export type MessageFileTarget = { kind: "shared"; path: string } | { kind: "workspace"; agentId: string; path: string };

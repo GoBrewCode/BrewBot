@@ -1,5 +1,5 @@
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { registerSecretValue } from "@openbot/logging";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { registerSecretValue } from "@brewbot/logging";
 import { describe, expect, it } from "vitest";
 import { instructionsFileUpdate } from "./developer-instructions";
 import { sideQuestionPrompt } from "./side-question";

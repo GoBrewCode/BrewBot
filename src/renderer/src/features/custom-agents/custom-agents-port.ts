@@ -1,4 +1,5 @@
 import {
+  type BrewBotDesktopApi,
   type CheckCustomAgentInput,
   type CustomAgentCheckResult,
   type CustomAgentResult,
@@ -6,12 +7,11 @@ import {
   type CustomAgentUsage,
   type DeleteCustomAgentInput,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type SaveCustomAgentInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 interface CustomAgentsPort {
-  customAgents: OpenBotDesktopApi["customAgents"];
+  customAgents: BrewBotDesktopApi["customAgents"];
 }
 
 function customAgentsPort(): CustomAgentsPort {

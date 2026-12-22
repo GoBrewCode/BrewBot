@@ -7,7 +7,7 @@ import {
   chatChartSource,
   isChatChartLanguage,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
+} from "@brewbot/contracts/chat-chart";
 import type { Token, Tokens } from "marked";
 
 type CellAlign = Tokens.TableCell["align"];

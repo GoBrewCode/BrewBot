@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "เลือกพาธไดเรกทอรีของไซต์แบบสัมบูรณ์",
   "error.site.rootSymlink": "ไม่อนุญาตให้ใช้ลิงก์สัญลักษณ์ในไซต์ที่โฮสต์",
   "error.site.notDirectory": "แหล่งที่มาของไซต์ต้องเป็นไดเรกทอรี",
-  "error.site.outsideWorkspace": "ไซต์ต้องอยู่ในเวิร์กสเปซของเอเจนต์นี้หรือใน OpenBot Shared",
+  "error.site.outsideWorkspace": "ไซต์ต้องอยู่ในเวิร์กสเปซของเอเจนต์นี้หรือใน BrewBot Shared",
   "error.site.packageJsonInvalid": "package.json ของไซต์ไม่ถูกต้อง",
   "error.site.astroServerOutput": "Astro ต้องใช้เอาต์พุตแบบสแตติก",
   "error.site.astroAdapter": "ไม่อนุญาตให้ใช้อะแดปเตอร์เซิร์ฟเวอร์ของ Astro และการผสานรวม React",

@@ -1,8 +1,8 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, type BrowserWindow, type NativeImage } from "electron";
 import { ensureMacApplicationPresence } from "./main-window-state";
 
-const logger = createOpenBotLogger("mac-dock");
+const logger = createBrewBotLogger("mac-dock");
 
 const dockWindows = new Set<BrowserWindow>();
 let hiddenWithoutWindow: boolean | null = null;

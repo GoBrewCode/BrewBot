@@ -1,4 +1,4 @@
-import type { HostReleaseStatus, HostUpdateEarlyAccess, HostUpdateStatus } from "@openbot/contracts/ipc";
+import type { HostReleaseStatus, HostUpdateEarlyAccess, HostUpdateStatus } from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

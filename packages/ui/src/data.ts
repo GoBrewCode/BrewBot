@@ -1,5 +1,5 @@
-import type { AgentProviderId, AgentProviderRef } from "@openbot/contracts/agent-providers";
-import type { GoogleApp, GoogleAppsStop } from "@openbot/contracts/google-apps-usage";
+import type { AgentProviderId, AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import type { GoogleApp, GoogleAppsStop } from "@brewbot/contracts/google-apps-usage";
 import type {
   AgentAccess,
   AgentExchangeSummary,
@@ -37,8 +37,8 @@ import type {
   SkillConversationEvent,
   SkillSuggestionEvent,
   VideoGenerationInfo,
-} from "@openbot/contracts/ipc";
-import type { MeetTranscript } from "@openbot/team-client/meet-transcript";
+} from "@brewbot/contracts/ipc";
+import type { MeetTranscript } from "@brewbot/team-client/meet-transcript";
 import type { JSX } from "@solidjs/web";
 
 export type MessageKind =

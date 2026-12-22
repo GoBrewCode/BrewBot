@@ -15,7 +15,7 @@ const PRIVATE_HOST_SUFFIXES = [
   ".example",
 ];
 
-export function withOpenBotSource(address: string): string {
+export function withBrewBotSource(address: string): string {
   const url = URL.parse(address);
   if (!url || (url.protocol !== "http:" && url.protocol !== "https:")) return address;
   const names = [...url.searchParams.keys()];

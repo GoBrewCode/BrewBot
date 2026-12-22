@@ -2,7 +2,7 @@
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { migration as concurrencyMigration } from "./migrations/0080-workflow-concurrency";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -24,13 +24,13 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
 function migrateToConcurrency(db: DatabaseSync): void {
   if (LATEST_SCHEMA_VERSION > concurrencyMigration.version) migrateUpTo(db, concurrencyMigration.version);
-  else migrateOpenBotDatabase(db);
+  else migrateBrewBotDatabase(db);
 }
 
 function seed(db: DatabaseSync): void {
@@ -94,7 +94,7 @@ describe("workflow concurrency migration", () => {
     const columnsBefore = columns(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=80
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 80 failed");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 80 failed");
     expect(contents(db)).toEqual(before);
     expect(columns(db)).toEqual(columnsBefore);
     db.exec("DROP TRIGGER fail_marker");
@@ -125,7 +125,7 @@ describe("workflow concurrency migration", () => {
   it("enforces mode and limit check constraints and cascades queue rows on workflow delete", () => {
     const db = new DatabaseSync(":memory:");
     databases.push(db);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     seed(db);
     expect(() => db.exec("UPDATE workflows SET concurrency_mode='invalid' WHERE workflow_id='workflow-1'")).toThrow(
       /CHECK constraint failed/u,
@@ -148,6 +148,6 @@ describe("workflow concurrency migration", () => {
   it("rejects newer schema versions", () => {
     const db = databaseAt(79);
     db.prepare("INSERT INTO schema_migrations VALUES(?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
   });
 });

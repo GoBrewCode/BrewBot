@@ -1,5 +1,5 @@
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
+import { expandAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import { chatVisualReply } from "@brewbot/contracts/chat-visual";
 import type {
   AgentApproval,
   AgentDockBackupModel,
@@ -9,8 +9,8 @@ import type {
   BrowserTab,
   DraftAttachment,
   LocalBrowserSecretResponse,
-} from "@openbot/contracts/ipc";
-import { SCREEN_ASK_FILE } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
+import { SCREEN_ASK_FILE } from "@brewbot/contracts/ipc";
 import {
   AppWindow,
   ArrowUp,
@@ -27,7 +27,7 @@ import {
   Plus,
   Scan,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";

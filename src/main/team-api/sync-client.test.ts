@@ -1,14 +1,14 @@
-import type { ChannelMessage } from "@openbot/contracts/ipc";
-import type { SyncCollectionSpec, SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
-import type { ChannelPageMeta } from "@openbot/contracts/team-protocol/sync-logs";
-import type { SyncClientMessage, SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
+import type { ChannelMessage } from "@brewbot/contracts/ipc";
+import type { SyncCollectionSpec, SyncLogSpec } from "@brewbot/contracts/team-protocol/sync-collections";
+import type { ChannelPageMeta } from "@brewbot/contracts/team-protocol/sync-logs";
+import type { SyncClientMessage, SyncServerMessage } from "@brewbot/contracts/team-protocol/sync-v1";
 import {
   createSyncClient,
   type SyncClientOptions,
   SyncLogAbortError,
   type SyncLogAbortReason,
-} from "@openbot/team-client/sync-client";
-import { channelPageFromSync } from "@openbot/team-client/sync-pages";
+} from "@brewbot/team-client/sync-client";
+import { channelPageFromSync } from "@brewbot/team-client/sync-pages";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 interface Item {

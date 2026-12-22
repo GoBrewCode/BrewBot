@@ -1,4 +1,4 @@
-import { Button, Field, Input } from "@openbot/ui";
+import { Button, Field, Input } from "@brewbot/ui";
 import { createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 

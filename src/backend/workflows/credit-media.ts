@@ -14,7 +14,7 @@ import {
   creditMediaCost,
   creditMediaRequiredInput,
   isCreditMediaOutput,
-} from "@openbot/contracts/credit-media";
+} from "@brewbot/contracts/credit-media";
 import {
   WORKFLOW_CREDIT_MODEL_PREFIX,
   WORKFLOW_MEDIA_ASPECTS,
@@ -27,9 +27,9 @@ import {
   type WorkflowMediaKind,
   type WorkflowMediaPriceRequest,
   type WorkflowMediaSpecs,
-} from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Duration, Effect, Schema, Semaphore } from "effect";
 import { type McpMediaDependencies, type McpMediaFailed, mediaFail, mediaFailed } from "./mcp-media";
 import type { MediaPictureRole } from "./workflow-walk";

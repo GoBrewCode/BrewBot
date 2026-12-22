@@ -1,4 +1,4 @@
-import type { SpeechAudio, SpeechInput, SpeechLanguage, SpeechSpeed, SpeechVoice } from "@openbot/contracts/ipc";
+import type { SpeechAudio, SpeechInput, SpeechLanguage, SpeechSpeed, SpeechVoice } from "@brewbot/contracts/ipc";
 import { createStore } from "solid-js";
 import { speechPort } from "./speech-port";
 import { partBudget, SelectionSpeechParts, SpeechParts } from "./speech-text";

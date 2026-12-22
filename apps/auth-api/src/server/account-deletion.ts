@@ -3,9 +3,9 @@ import {
   type AccountDeletionBlockers,
   type AccountDeletionStatus,
   accountDeletionBlocked,
-} from "@openbot/contracts/account-deletion";
-import { CUSTOM_SERVER_PAID_STATUSES } from "@openbot/contracts/custom-server-plans";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/account-deletion";
+import { CUSTOM_SERVER_PAID_STATUSES } from "@brewbot/contracts/custom-server-plans";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Cause, Effect, Schema } from "effect";
 import { OPEN_STATUSES_SQL } from "./billing-errors";
 

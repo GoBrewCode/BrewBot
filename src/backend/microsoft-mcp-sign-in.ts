@@ -1,6 +1,6 @@
+import { withoutMcpAccountFragment } from "@brewbot/contracts/mcp-accounts";
+import { OUTLOOK_MCP_SCOPES } from "@brewbot/contracts/outlook-mcp";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { OUTLOOK_MCP_SCOPES } from "@openbot/contracts/outlook-mcp";
 
 export const MICROSOFT_AUTHORIZATION_SERVER = "https://login.microsoftonline.com/common/v2.0";
 

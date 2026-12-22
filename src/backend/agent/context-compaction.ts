@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentContextCategoryUsage,
   AgentContextCompactionReason,
   AgentContextState,
   AgentSummary,
-} from "@openbot/contracts/ipc";
-import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@brewbot/contracts/team-protocol/large-agent-lists-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -36,7 +36,7 @@ interface ThreadContextBudget {
   repeatedCompactions: number;
 }
 
-const logger = createOpenBotLogger("context-compaction");
+const logger = createBrewBotLogger("context-compaction");
 
 export const CONTEXT_COMPACTION_THRESHOLD = 0.8;
 const INEFFECTIVE_COMPACTION_SHARE = CONTEXT_COMPACTION_THRESHOLD - 0.1;
@@ -672,7 +672,7 @@ export class ContextCompaction {
       const adopted = yield* adopt(agentId, client, threadId, true).pipe(
         Effect.catch((failure) =>
           Effect.sync(() => {
-            logger.warn("OpenBot could not switch to the compaction prepared beside the session.", {
+            logger.warn("BrewBot could not switch to the compaction prepared beside the session.", {
               provider: client.provider,
               error: String(failure.cause),
             });

@@ -16,8 +16,8 @@ import type {
   RespondToPromptInput,
   SendMessageInput,
   TeamMemberSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   openWatchReply,
   sealWatchRequest,
@@ -26,21 +26,21 @@ import {
   type WatchRelayRequest,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol/v1";
-import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@brewbot/contracts/team-protocol/v1";
+import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import {
   decodeWatchRelaySetup,
   WATCH_RELAY_ROUTES,
   WATCH_RELAY_TEAM_CAPABILITY,
-} from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WatchCommand, WatchResult, WatchSnapshot } from "@openbot/contracts/watch-protocol";
+} from "@brewbot/contracts/team-protocol/watch-relay-v1";
+import type { WatchCommand, WatchResult, WatchSnapshot } from "@brewbot/contracts/watch-protocol";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
@@ -52,7 +52,7 @@ import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -208,7 +208,7 @@ const teamBrowser: TeamApiBrowser = {
   answerViewDialog: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

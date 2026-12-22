@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentTask,
   type ConversationMessage,
@@ -6,9 +6,9 @@ import {
   type QueueDelivery,
   type QueueSnapshot,
   routineRunsTurn,
-} from "@openbot/contracts/ipc";
-import { isQueueEditRejected } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { type MobileTextKey, sourceText } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import { isQueueEditRejected } from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import { type MobileTextKey, sourceText } from "@brewbot/i18n/mobile";
 import { replaceEqualDeep, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Crypto from "expo-crypto";
 import * as SecureStore from "expo-secure-store";

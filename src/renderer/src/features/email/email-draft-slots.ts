@@ -1,5 +1,5 @@
-import type { EmailDraftRef, EmailMessageRef } from "@openbot/contracts/ipc";
-import type { EmailDraftContent, EmailDraftStatus } from "@openbot/ui/features/email/email-model";
+import type { EmailDraftRef, EmailMessageRef } from "@brewbot/contracts/ipc";
+import type { EmailDraftContent, EmailDraftStatus } from "@brewbot/ui/features/email/email-model";
 import { createStore } from "solid-js";
 import type { EmailHost } from "./email-port";
 

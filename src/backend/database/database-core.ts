@@ -5,11 +5,11 @@ import { basename, dirname, join } from "node:path";
 import { DatabaseSync, type StatementSync } from "node:sqlite";
 import { Effect, Result } from "effect";
 import {
-  applyOpenBotMigrations,
+  applyBrewBotMigrations,
   assertQuickCheck,
   assertQuickCheckResult,
-  openBotDatabaseHasSchema,
-  openBotDatabaseNeedsMigration,
+  brewBotDatabaseHasSchema,
+  brewBotDatabaseNeedsMigration,
 } from "../openbot-database-schema";
 import { storedIO, storedSync } from "../stored-state-effects";
 import { databaseRow, databaseRows, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
@@ -72,12 +72,12 @@ export class DatabaseCore {
           db.exec(`PRAGMA wal_autocheckpoint = ${MAIN_THREAD_CHECKPOINT_PAGES}`);
           registerTextFunctions(db);
         });
-        const hadSchema = yield* storedSync(() => openBotDatabaseHasSchema(db));
-        const needsMigration = yield* storedSync(() => openBotDatabaseNeedsMigration(db));
+        const hadSchema = yield* storedSync(() => brewBotDatabaseHasSchema(db));
+        const needsMigration = yield* storedSync(() => brewBotDatabaseNeedsMigration(db));
         if (!closedCleanly && !needsMigration) yield* this.#assertIntact(db);
         const checkAfterMigration = yield* storedSync(() => {
           this.#db = db;
-          return applyOpenBotMigrations(db, { closedCleanly: closedCleanly || !needsMigration });
+          return applyBrewBotMigrations(db, { closedCleanly: closedCleanly || !needsMigration });
         });
         if (checkAfterMigration) yield* hadSchema ? this.#assertIntact(db) : storedSync(() => assertQuickCheck(db));
         yield* storedIO(() => chmod(this.path, 0o600));
@@ -129,7 +129,7 @@ export class DatabaseCore {
   }
 
   get connection(): DatabaseSync {
-    if (!this.#db) throw new Error("OpenBot database is not initialized.");
+    if (!this.#db) throw new Error("BrewBot database is not initialized.");
     return this.#db;
   }
 

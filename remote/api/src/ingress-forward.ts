@@ -4,7 +4,7 @@ import {
   WEBHOOK_DELIVERY_ID_HEADER,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect, Option } from "effect";
 import type { IngressHome } from "./ingress-queue";
 import { sameSecret } from "./same-secret";

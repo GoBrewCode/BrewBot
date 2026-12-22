@@ -1,4 +1,4 @@
-import { AGENT_DOCK_LIMITS, type ScreenAskSnapshot } from "@openbot/contracts/ipc";
+import { AGENT_DOCK_LIMITS, type ScreenAskSnapshot } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   decodeScreenAskReplies,

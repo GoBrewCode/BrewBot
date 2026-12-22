@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/webClient";
 
 export const messages = {
-  "webClient.loading": "OpenBot загружается…",
+  "webClient.loading": "BrewBot загружается…",
   "webClient.loadingLine.wake": "Агенты ещё просыпаются…",
   "webClient.loadingLine.coffee": "Готовим агентам кофе…",
   "webClient.loadingLine.tokens": "Считаем токены по пальцам…",
   "webClient.loadingLine.prompts": "Разбираем запутанные промпты…",
   "webClient.loadingLine.sleepy": "Вежливо просим сонного агента…",
   "webClient.loadingLine.almost": "Почти готово. Кажется.",
-  "webClient.slowLoad.title": "OpenBot загружается дольше обычного",
+  "webClient.slowLoad.title": "BrewBot загружается дольше обычного",
   "webClient.slowLoad.body": "Проверьте подключение к интернету, затем перезагрузите страницу.",
   "webClient.slowLoad.reload": "Перезагрузить",
   "webClient.login.failed": "Войти не удалось.",
@@ -18,8 +18,8 @@ export const messages = {
   "webClient.login.wait": "Подождите перед запросом нового кода.",
   "webClient.login.accountInvalid": "Ответ с данными аккаунта некорректен.",
   "webClient.login.responseInvalid": "Некорректный ответ при входе.",
-  "webClient.phoneApp.title": "Используйте приложение OpenBot",
-  "webClient.phoneApp.description": "На телефоне OpenBot лучше всего работает в приложении. Войдите с той же почтой.",
+  "webClient.phoneApp.title": "Используйте приложение BrewBot",
+  "webClient.phoneApp.description": "На телефоне BrewBot лучше всего работает в приложении. Войдите с той же почтой.",
   "webClient.phoneApp.ios": "Скачать для iPhone",
   "webClient.phoneApp.android": "Скачать для Android",
   "webClient.phoneApp.continue": "Продолжить в браузере",
@@ -28,19 +28,19 @@ export const messages = {
   "webClient.notice.hostsFailed": "Не удалось загрузить ваши серверы",
   "webClient.notice.connectComputer": "Подключите сервер",
   "webClient.connect.description":
-    "Запустите OpenBot на своём компьютере, чтобы общаться с агентами из этого браузера. К серверу можно также присоединиться по приглашению.",
+    "Запустите BrewBot на своём компьютере, чтобы общаться с агентами из этого браузера. К серверу можно также присоединиться по приглашению.",
   "webClient.connect.descriptionHosted":
-    "Создайте размещённый сервер, чтобы общаться с агентами из этого браузера. Также можно запустить OpenBot на своём компьютере или присоединиться к серверу по приглашению.",
-  "webClient.connect.stepInstall": "Установите OpenBot на компьютер и откройте его.",
+    "Создайте размещённый сервер, чтобы общаться с агентами из этого браузера. Также можно запустить BrewBot на своём компьютере или присоединиться к серверу по приглашению.",
+  "webClient.connect.stepInstall": "Установите BrewBot на компьютер и откройте его.",
   "webClient.connect.stepSignIn": "Войдите по электронной почте.",
   "webClient.connect.stepRemote":
-    "В OpenBot откройте Настройки сервера > Участники и включите Опубликовать этот сервер.",
-  "webClient.notice.download": "Загрузить OpenBot",
+    "В BrewBot откройте Настройки сервера > Участники и включите Опубликовать этот сервер.",
+  "webClient.notice.download": "Загрузить BrewBot",
   "webClient.notice.createServer": "Создать облачный сервер",
   "webClient.notice.join": "Присоединиться по приглашению",
   "webClient.notice.refreshHosts": "Обновить серверы",
   "webClient.otherTab.title": "{name} открыт в другой вкладке",
-  "webClient.otherTab.description": "OpenBot может использовать сервер только в одной вкладке одновременно.",
+  "webClient.otherTab.description": "BrewBot может использовать сервер только в одной вкладке одновременно.",
   "webClient.otherTab.useHere": "Использовать здесь",
   "webClient.agent.modelsFailed": "Не удалось загрузить модели сервера.",
   "webClient.agent.refreshFailed":
@@ -52,9 +52,9 @@ export const messages = {
   "webClient.voice.notSetUp":
     "Распознавание речи не настроено на этом сервере. Владелец или администратор может выбрать модель в разделе Настройки сервера → Агенты → Распознавание речи.",
   "webClient.voice.notUnderstood":
-    "OpenBot не удалось разобрать эту запись. Скажите ещё раз. Если это повторяется, владелец или администратор этого сервера может выбрать другую модель в разделе Настройки сервера → Агенты → Распознавание речи.",
+    "BrewBot не удалось разобрать эту запись. Скажите ещё раз. Если это повторяется, владелец или администратор этого сервера может выбрать другую модель в разделе Настройки сервера → Агенты → Распознавание речи.",
   "webClient.settings.preferences.title": "Параметры",
-  "webClient.settings.preferences.description": "Выберите язык и звуки OpenBot для этого браузера.",
+  "webClient.settings.preferences.description": "Выберите язык и звуки BrewBot для этого браузера.",
   "webClient.error.checkConversation": "Прежде чем отправлять снова, проверьте диалог.",
   "webClient.error.hostReported": "Сервер сообщил об ошибке. Проверьте диалог и состояние сервера.",
   "webClient.error.requestFailed": "Запрос не выполнен.",
@@ -83,7 +83,7 @@ export const messages = {
   "webClient.error.identityChanged": "Идентификатор сервера изменился. Подключение отклонено.",
   "webClient.error.connectionUnavailable": "Подключение к серверу недоступно.",
   "webClient.error.incompatible":
-    "Этот сервер несовместим с веб-версией OpenBot. Обновите сервер и заново загрузите страницу.",
+    "Этот сервер несовместим с веб-версией BrewBot. Обновите сервер и заново загрузите страницу.",
   "webClient.error.sendUnconfirmed":
     "Доставка сообщения не подтверждена. Обновите страницу, прежде чем отправлять его снова.",
   "webClient.error.fileType": "Обновите сервер, чтобы прикреплять файлы этого типа.",
@@ -91,7 +91,7 @@ export const messages = {
   "webClient.error.duplication": "Этот сервер не поддерживает дублирование агентов.",
   "webClient.error.connectServerFirst": "Для начала подключитесь к этому серверу.",
   "webClient.error.agentInstallNotAllowed":
-    "Добавить здесь агента может только владелец или администратор, а на сервере должна работать актуальная версия OpenBot.",
+    "Добавить здесь агента может только владелец или администратор, а на сервере должна работать актуальная версия BrewBot.",
   "webClient.error.linkDesktopOnly": "Эту ссылку можно открыть только в приложении для компьютера.",
   "webClient.error.saveEndpointOffline": "Подключитесь к серверу, чтобы сохранить эндпоинт.",
   "webClient.error.removeEndpointOffline": "Подключитесь к серверу, чтобы удалить эндпоинт.",

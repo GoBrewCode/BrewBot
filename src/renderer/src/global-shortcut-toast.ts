@@ -1,6 +1,6 @@
-import { toast } from "@openbot/ui";
-import { type ShortcutChord, shortcutText } from "@openbot/ui/features/settings/keyboard-shortcuts";
-import { useText } from "@openbot/ui/text";
+import { toast } from "@brewbot/ui";
+import { type ShortcutChord, shortcutText } from "@brewbot/ui/features/settings/keyboard-shortcuts";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, onCleanup } from "solid-js";
 import { screenShortcut, selectionShortcut } from "./global-shortcut-preference";
 import { shortcutEnvironment } from "./keyboard-shortcut-preference";

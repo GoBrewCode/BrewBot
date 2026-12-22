@@ -1,5 +1,5 @@
-import { signatureCardText } from "@openbot/brand/email-designs";
-import { EMAIL_TEMPLATE_LIMITS, type EmailSignature, type EmailSignatureCard } from "@openbot/contracts/ipc";
+import { signatureCardText } from "@brewbot/brand/email-designs";
+import { EMAIL_TEMPLATE_LIMITS, type EmailSignature, type EmailSignatureCard } from "@brewbot/contracts/ipc";
 import {
   Button,
   ConfirmDialog,
@@ -13,8 +13,8 @@ import {
   SwitchField,
   Textarea,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { MoreMenu, SideMenu } from "./EmailParts";
 import {

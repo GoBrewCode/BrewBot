@@ -1,9 +1,9 @@
 import { spawn } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   agentWriteAreas,
   checkAgentFolders,

@@ -1,6 +1,6 @@
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
-import { LICENSE_INCLUDED_USERS, licenseMonthlyCredits } from "@openbot/contracts/license";
-import { ArrowRight, Button, Dialog, Heart, UsersRound } from "@openbot/ui";
+import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
+import { LICENSE_INCLUDED_USERS, licenseMonthlyCredits } from "@brewbot/contracts/license";
+import { ArrowRight, Button, Dialog, Heart, UsersRound } from "@brewbot/ui";
 import { createUniqueId } from "solid-js";
 import { useText } from "../../text";
 import { CreditIcon } from "../credits/CreditIcon";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
-import { parseLicenseReminderClaim } from "@openbot/contracts/license";
+import { parseLicenseReminderClaim } from "@brewbot/contracts/license";
 import { Schema } from "effect";
 import { chromium, type Page } from "playwright-core";
 import { connectChannelE2e, writeReport } from "./channel-e2e-support";

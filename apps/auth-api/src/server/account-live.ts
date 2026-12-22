@@ -1,5 +1,5 @@
-import type { AccountLiveFeature, AccountLiveTopic } from "@openbot/contracts/account-live";
-import type { ExtensionSignInRequests } from "@openbot/contracts/extension-sign-in";
+import type { AccountLiveFeature, AccountLiveTopic } from "@brewbot/contracts/account-live";
+import type { ExtensionSignInRequests } from "@brewbot/contracts/extension-sign-in";
 import { Effect } from "effect";
 import type { AccountAnalytics, AccountAnalyticsEvent, CreditActionEvent } from "./account-analytics";
 import type { AccountLive } from "./account-live-object";

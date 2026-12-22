@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_BROWSER_FAILURE_CODES,
   type ClientBrowserCommand,
@@ -7,8 +7,8 @@ import {
   type ClientBrowserResult,
   type ClientBrowserTarget,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/client-browser-v1";
+import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { type BrowserStepOutcome, runBrowserScript } from "../browser-script";
 import {
@@ -78,11 +78,11 @@ const UNSUPPORTED = `On a Chrome tab, use only ${TOOLS}.`;
 const PERSON_TYPES_SECRETS =
   "On a Chrome tab, the person types passwords and other secrets. Ask the person to type it in that tab, then go on.";
 const NOT_SHARED =
-  "No Chrome tabs are shared in this turn. Use the OpenBot browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
+  "No Chrome tabs are shared in this turn. Use the BrewBot browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
 const SHARING_STOPPED =
-  'The person sent this message from their own Chrome, but its tabs are not shared now: "Share browser tabs" is off in the OpenBot extension, or the extension lost its connection to OpenBot. Do not try Chrome again in this turn, and do not move the work to the OpenBot browser without asking. Tell the person to open the OpenBot side panel in Chrome, check that "Share browser tabs" is on in its settings, and send the message again.';
+  'The person sent this message from their own Chrome, but its tabs are not shared now: "Share browser tabs" is off in the BrewBot extension, or the extension lost its connection to BrewBot. Do not try Chrome again in this turn, and do not move the work to the BrewBot browser without asking. Tell the person to open the BrewBot side panel in Chrome, check that "Share browser tabs" is on in its settings, and send the message again.';
 const MANY_REQUESTERS =
-  "Chrome tabs are not available in this turn, because it answers messages from more than one person. Use the OpenBot browser: call open without browser. To use their own Chrome, a person sends the request alone from the OpenBot side panel in Chrome.";
+  "Chrome tabs are not available in this turn, because it answers messages from more than one person. Use the BrewBot browser: call open without browser. To use their own Chrome, a person sends the request alone from the BrewBot side panel in Chrome.";
 
 function onlyRequester(requesters: readonly string[]): readonly string[] {
   return requesters.length === 1 ? requesters : [];
@@ -105,7 +105,7 @@ const FAILURES: Record<ClientBrowserFailureCode, string> = {
   "not-shared": SHARING_STOPPED,
   "not-found": "The tab is not shared now. Call list_tabs.",
   timeout:
-    "The OpenBot extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
+    "The BrewBot extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
   failed: "Chrome could not do the action.",
 };
 

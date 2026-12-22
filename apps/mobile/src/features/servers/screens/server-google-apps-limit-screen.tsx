@@ -1,4 +1,4 @@
-import { GOOGLE_APPS_LIMIT_MAX, isGoogleAppsLimit } from "@openbot/contracts/google-apps-usage";
+import { GOOGLE_APPS_LIMIT_MAX, isGoogleAppsLimit } from "@brewbot/contracts/google-apps-usage";
 import { useLocalSearchParams } from "expo-router";
 import { HostAmountForm, wholeNumberOf } from "@/features/servers/components/host-amount-form";
 import { ServerUnavailablePage } from "@/features/servers/components/server-unavailable-page";

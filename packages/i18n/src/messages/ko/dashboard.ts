@@ -82,7 +82,7 @@ export const messages = {
   "dashboard.doc.password.change": "비밀번호 변경",
   "dashboard.doc.password.remove": "비밀번호 제거",
   "dashboard.doc.password.title": "“{title}” 비밀번호",
-  "dashboard.doc.password.text": "공개 링크는 바뀌지 않습니다. OpenBot은 비밀번호를 다시 보여 줄 수 없습니다.",
+  "dashboard.doc.password.text": "공개 링크는 바뀌지 않습니다. BrewBot은 비밀번호를 다시 보여 줄 수 없습니다.",
   "dashboard.doc.password.save": "저장",
   "dashboard.doc.unpublishConfirm.title": "“{title}” 게시를 중지할까요?",
   "dashboard.doc.unpublishConfirm.text":

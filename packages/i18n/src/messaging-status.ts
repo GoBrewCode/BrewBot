@@ -1,5 +1,5 @@
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { MessagingStatusKey, MessagingStatusTexts } from "@openbot/contracts/ipc";
+import type { AppLanguage } from "@brewbot/contracts/app-language";
+import type { MessagingStatusKey, MessagingStatusTexts } from "@brewbot/contracts/ipc";
 import { sourceTranslateFor } from "./source-text";
 
 export const MESSAGING_STATUS_LABELS = {

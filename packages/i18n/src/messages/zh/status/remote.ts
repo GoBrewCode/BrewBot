@@ -16,7 +16,7 @@ export const messages = {
   "status.remote.stageCompatibility": "检查桌面兼容性中：{reason}",
   "status.remote.stageAgents": "正在加载智能体：{reason}",
   "status.remote.stageReads": "读取已读状态中：{reason}",
-  "status.remote.suspendedDetail": "连接前，请更新 OpenBot 手机版或桌面应用。\n{detail}",
+  "status.remote.suspendedDetail": "连接前，请更新 BrewBot 手机版或桌面应用。\n{detail}",
   "status.remote.cooldownDetail": "尝试 {limit} 次后连接失败。{minutes}:{seconds} 后重试。\n{detail}",
   "status.remote.cooldown": "尝试 {limit} 次后连接失败。{minutes}:{seconds} 后重试。",
   "status.remote.connectionLostDetail": {

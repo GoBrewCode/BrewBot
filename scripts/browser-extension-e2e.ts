@@ -9,10 +9,10 @@ import {
   X_PAGE_RULES_ROUTE,
   type XPageRules,
   xPageRulesHash,
-} from "@openbot/contracts/browser-extension-x";
-import type { AgentTasksSnapshot, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { translateFor } from "@openbot/i18n";
+} from "@brewbot/contracts/browser-extension-x";
+import type { AgentTasksSnapshot, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { translateFor } from "@brewbot/i18n";
 import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 

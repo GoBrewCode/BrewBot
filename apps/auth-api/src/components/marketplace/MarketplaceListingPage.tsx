@@ -1,14 +1,14 @@
-import type { MarketplaceAgentSkill, MarketplaceSkillSummary } from "@openbot/contracts/ipc";
-import type { SkillCategory } from "@openbot/contracts/ipc-skills";
+import type { MarketplaceAgentSkill, MarketplaceSkillSummary } from "@brewbot/contracts/ipc";
+import type { SkillCategory } from "@brewbot/contracts/ipc-skills";
 import {
-  createOpenBotMarketplaceUrl,
+  createBrewBotMarketplaceUrl,
   createWebAppMarketplacePath,
   type MarketplaceListingLink,
-} from "@openbot/contracts/marketplace-links";
-import type { AppTranslate, TranslatedLocale } from "@openbot/i18n";
-import { routineScheduleSummary } from "@openbot/ui/features/conversation/routine-schedule-ui";
-import { CATEGORY_LABELS } from "@openbot/ui/features/marketplace/marketplace-listing";
-import { type TextValue, useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/marketplace-links";
+import type { AppTranslate, TranslatedLocale } from "@brewbot/i18n";
+import { routineScheduleSummary } from "@brewbot/ui/features/conversation/routine-schedule-ui";
+import { CATEGORY_LABELS } from "@brewbot/ui/features/marketplace/marketplace-listing";
+import { type TextValue, useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { For, onSettled, Show } from "solid-js";
@@ -156,7 +156,7 @@ function ListingActions(props: { link: MarketplaceListingLink; name: string }) {
   return (
     <div class="marketplace-site-actions">
       <PluginOpenButtons
-        href={createOpenBotMarketplaceUrl(props.link)}
+        href={createBrewBotMarketplaceUrl(props.link)}
         browserHref={createWebAppMarketplacePath(props.link)}
         label={t("sitePage.marketplace.addToOpenBot")}
         downloadCopy={t("sitePage.marketplace.addFromApp", { name: props.name })}

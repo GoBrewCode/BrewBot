@@ -7,8 +7,8 @@ import type {
   EmailMessageRef,
   EmailRule,
   EmailTag,
-} from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS, emailFolderNameAllowed } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
+import { EMAIL_LIMITS, emailFolderNameAllowed } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { MailboxObject } from "imapflow";
 import { emailError, requestRefused } from "./email-errors";

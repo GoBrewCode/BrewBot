@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "独自の指示とスキルを持つ、すぐに使えるエージェント。",
   "marketplace.description.skills": "エージェントにタスクやツールの使い方を教える指示。",
 
-  "marketplace.plugins.missing": "このプラグインは OpenBot のカタログにありません。",
+  "marketplace.plugins.missing": "このプラグインは BrewBot のカタログにありません。",
 
   "marketplace.agents.loadingDetail": "エージェントの詳細を読み込んでいます…",
   "marketplace.agents.skills": "スキル",
@@ -37,16 +37,16 @@ export const messages = {
   "marketplace.agents.yours": "自分のエージェント",
   "marketplace.agents.all": "すべてのエージェント",
   "marketplace.agents.missing": "このエージェントはマーケットプレイスにありません。",
-  "marketplace.agents.trust.reviewed": "別の OpenBot ユーザーが作成しました。公開前に OpenBot が確認しています。",
+  "marketplace.agents.trust.reviewed": "別の BrewBot ユーザーが作成しました。公開前に BrewBot が確認しています。",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "別の OpenBot ユーザーが作成しました。公開前に OpenBot が確認しています。追加すると、あなたに代わって操作できます。",
-  "marketplace.agents.trust.pending": "OpenBot の確認前に作成者が共有しました。",
+    "別の BrewBot ユーザーが作成しました。公開前に BrewBot が確認しています。追加すると、あなたに代わって操作できます。",
+  "marketplace.agents.trust.pending": "BrewBot の確認前に作成者が共有しました。",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "OpenBot の確認前に作成者が共有しました。追加すると、あなたに代わって操作できます。",
+    "BrewBot の確認前に作成者が共有しました。追加すると、あなたに代わって操作できます。",
   "marketplace.agents.source.pending": "未確認",
 
   "marketplace.skill.loading": "スキルを読み込んでいます",
-  "marketplace.try.readFailed": "OpenBot はこのエージェントのスキルを読み取れませんでした。もう一度お試しください。",
+  "marketplace.try.readFailed": "BrewBot はこのエージェントのスキルを読み取れませんでした。もう一度お試しください。",
   "marketplace.try.enable": "試すには、エージェントの設定でこのスキルを有効にしてください。",
   "marketplace.try.repair": "試すには、エージェントの設定でこのスキルを修復してください。",
   "marketplace.try.update": "このバージョンを試すには、スキルをアップデートしてください。",
@@ -106,8 +106,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "X のポストに @openbot_ を付けて返信すると、エージェントが作業します",
   "marketplace.xApp.description":
-    "X は、同じく X という名前のエージェントを 1 つこのサーバーに追加します。X で任意のポストに返信し、@openbot_ をメンションして依頼内容を書きます。要約、翻訳、返信の下書き、メモの保存、リマインダーの設定ができます。Chrome 用 OpenBot 拡張機能がポストを読み取って X エージェントに送り、あなたの返信はいつもどおり X に投稿されます。回答は OpenBot の X チャットに届きます。X エージェントが X で投稿、いいね、フォロー、メッセージ送信をすることはありません。",
-  "marketplace.xApp.developer": "OpenBot",
+    "X は、同じく X という名前のエージェントを 1 つこのサーバーに追加します。X で任意のポストに返信し、@openbot_ をメンションして依頼内容を書きます。要約、翻訳、返信の下書き、メモの保存、リマインダーの設定ができます。Chrome 用 BrewBot 拡張機能がポストを読み取って X エージェントに送り、あなたの返信はいつもどおり X に投稿されます。回答は BrewBot の X チャットに届きます。X エージェントが X で投稿、いいね、フォロー、メッセージ送信をすることはありません。",
+  "marketplace.xApp.developer": "BrewBot",
   "marketplace.xApp.notSetUp": "未設定",
   "marketplace.xApp.setUp": "設定",
   "marketplace.xApp.howTitle": "仕組み",
@@ -116,29 +116,29 @@ export const messages = {
     "任意のポストに返信し、@openbot_ をメンションして依頼内容を書きます。例:「@openbot_ これを要約して」",
   "marketplace.xApp.howSendTitle": "拡張機能が送信。",
   "marketplace.xApp.howSend":
-    "Chrome 用 OpenBot がポストとその上のポストを読み取り、X エージェントに送ります。あなたの返信はいつもどおり X に投稿されます。",
+    "Chrome 用 BrewBot がポストとその上のポストを読み取り、X エージェントに送ります。あなたの返信はいつもどおり X に投稿されます。",
   "marketplace.xApp.howWorkTitle": "X が作業。",
-  "marketplace.xApp.howWork": "回答は OpenBot の X チャットに届きます。X には OpenBot から何も表示されません。",
+  "marketplace.xApp.howWork": "回答は BrewBot の X チャットに届きます。X には BrewBot から何も表示されません。",
   "marketplace.xApp.agentTitle": "エージェント",
   "marketplace.xApp.agentDescription": "X は、X から送られた各ポストに専用のチャットで回答します。",
   "marketplace.xApp.extensionTitle": "Chrome で",
-  "marketplace.xApp.extensionDescription": "X は Chrome 用 OpenBot 拡張機能でのみ動作します。",
-  "marketplace.xApp.extensionName": "Chrome 用 OpenBot",
+  "marketplace.xApp.extensionDescription": "X は Chrome 用 BrewBot 拡張機能でのみ動作します。",
+  "marketplace.xApp.extensionName": "Chrome 用 BrewBot",
   "marketplace.xApp.extensionNote":
     "サイドパネルを開き、このサーバーにサインインします。@openbot_ で返信したときだけポストを読み取ります。",
   "marketplace.xApp.getExtension": "拡張機能を入手",
   "marketplace.xApp.stepExtension": "拡張機能",
   "marketplace.xApp.stepAgent": "エージェント",
   "marketplace.xApp.next": "次へ",
-  "marketplace.xApp.extensionStepTitle": "OpenBot を Chrome に追加",
+  "marketplace.xApp.extensionStepTitle": "BrewBot を Chrome に追加",
   "marketplace.xApp.extensionStepDescription":
     "拡張機能は、@openbot_ で返信したときに X のポストを読み取り、このサーバーに送ります。",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store で OpenBot のページを開く",
+  "marketplace.xApp.extensionStepStore": "Chrome Web Store で BrewBot のページを開く",
   "marketplace.xApp.extensionStepAdd": "「Chrome に追加」をクリック",
-  "marketplace.xApp.extensionStepSignIn": "OpenBot のサイドパネルを開き、このサーバーにサインイン",
+  "marketplace.xApp.extensionStepSignIn": "BrewBot のサイドパネルを開き、このサーバーにサインイン",
   "marketplace.xApp.agentStepTitle": "X エージェントを追加",
   "marketplace.xApp.agentStepDescription":
-    "X は、X から送ったポストを受け取ります。OpenBot がこのサーバーに追加します。",
+    "X は、X から送ったポストを受け取ります。BrewBot がこのサーバーに追加します。",
   "marketplace.xApp.agentDoesReceive": "X で @openbot_ を付けて返信したポストをすべて受け取ります",
   "marketplace.xApp.agentDoesWork": "要約、翻訳、返信の下書き、メモの保存、リマインダーの設定",
   "marketplace.xApp.agentDoesNoPost": "X には投稿しません。回答はチャットに届きます",
@@ -174,26 +174,26 @@ export const messages = {
   "marketplace.app.setup.account": "ブラウザーで {name} アカウントにサインインします。",
   "marketplace.app.setup.key": "{name} アカウントの API キーが必要です。",
   "marketplace.app.setup.keySaved": "{field} は {host} に保存されています。",
-  "marketplace.app.account.removeDescription": "OpenBot は {host} にあるこのアカウントのサインイン情報を削除します。",
+  "marketplace.app.account.removeDescription": "BrewBot は {host} にあるこのアカウントのサインイン情報を削除します。",
   "marketplace.app.setup.desktop": "{name} デスクトップアプリの {address} で動作します。",
   "marketplace.app.setup.desktopConnected": "{address} に接続済みです。",
   "marketplace.app.setup.open": "サインインもキーも不要です。",
   "marketplace.app.blocked.update":
-    "{host} の OpenBot は古いバージョンのため、アプリを接続できません。{host} の OpenBot をアップデートするか、オーナーにアップデートを依頼してください。",
+    "{host} の BrewBot は古いバージョンのため、アプリを接続できません。{host} の BrewBot をアップデートするか、オーナーにアップデートを依頼してください。",
   "marketplace.app.blocked.member":
-    "{host} でアプリを接続できるのはオーナーまたは管理者だけです。{name} の接続か、メンバーもアプリを接続できるよう {host} の OpenBot のアップデートを依頼してください。",
-  "marketplace.app.blocked.mac": "{name} は OpenBot を実行している Mac でのみ動作します。",
+    "{host} でアプリを接続できるのはオーナーまたは管理者だけです。{name} の接続か、メンバーもアプリを接続できるよう {host} の BrewBot のアップデートを依頼してください。",
+  "marketplace.app.blocked.mac": "{name} は BrewBot を実行している Mac でのみ動作します。",
   "marketplace.app.connectAgain": "もう一度接続",
   "marketplace.app.automation.askOnInstall": "インストール時に macOS にアクセスを求める",
   "marketplace.app.automation.title": "Apple アプリへのアクセス",
   "marketplace.app.automation.description":
     "macOS はアプリごとに確認を表示します。閉じているアプリは一時的に開き、その後終了します。",
   "marketplace.app.automation.request": "アクセスを求める",
-  "marketplace.app.automation.allowed": "OpenBot はすべての Apple アプリを操作できるようになりました。",
+  "marketplace.app.automation.allowed": "BrewBot はすべての Apple アプリを操作できるようになりました。",
   "marketplace.app.automation.refused":
-    "macOS は {apps} へのアクセスを許可しませんでした。システム設定 › プライバシーとセキュリティ › オートメーション で OpenBot を許可してください。",
+    "macOS は {apps} へのアクセスを許可しませんでした。システム設定 › プライバシーとセキュリティ › オートメーション で BrewBot を許可してください。",
   "marketplace.app.automation.failed":
-    "OpenBot は {apps} について macOS に確認できませんでした。もう一度お試しください。",
+    "BrewBot は {apps} について macOS に確認できませんでした。もう一度お試しください。",
   "marketplace.app.automation.app.calendar": "カレンダー",
   "marketplace.app.automation.app.contacts": "連絡先",
   "marketplace.app.automation.app.mail": "メール",
@@ -216,7 +216,7 @@ export const messages = {
     "0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c のヘルスファクターはいくつですか？清算まであとどのくらいですか？",
   "marketplace.plugin.t3Code.tagline": "T3 Code のスレッドを開始して追跡",
   "marketplace.plugin.t3Code.description":
-    "エージェントがプロジェクトで T3 Code のスレッドを開始し、完了を待って結果を読みます。OpenBot に許可する操作は T3 Code が決めます: Read only、Supervised、Full access。",
+    "エージェントがプロジェクトで T3 Code のスレッドを開始し、完了を待って結果を読みます。BrewBot に許可する操作は T3 Code が決めます: Read only、Supervised、Full access。",
   "marketplace.plugin.t3Code.app": "T3 Code 環境のスレッド、プロジェクト、モデル。",
   "marketplace.plugin.t3Code.prompt.launch":
     "私のプロジェクトで、失敗しているテストを修正する T3 Code のスレッドを開始してください。",
@@ -227,7 +227,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "サインイン",
   "marketplace.t3Code.step.agents": "エージェント",
   "marketplace.t3Code.where.title": "T3 Code はどこで動いていますか？",
-  "marketplace.t3Code.where.description": "OpenBot はその T3 Code の MCP サーバーに接続します。",
+  "marketplace.t3Code.where.description": "BrewBot はその T3 Code の MCP サーバーに接続します。",
   "marketplace.t3Code.where.choice": "T3 Code の実行場所",
   "marketplace.t3Code.where.here": "このコンピューター",
   "marketplace.t3Code.where.server": "サーバー {name}",
@@ -287,7 +287,7 @@ export const messages = {
     "今日やったことと残っていることを Cobrain にメモとして保存してください。",
   "marketplace.plugin.honcho.tagline": "AI ツールをまたぐあなたの記憶",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs の Honcho は、接続した他の AI ツールとも共有できる、あなたについての長期記憶をエージェントに与えます。エージェントは学んだことを保存し、Honcho はそれをもとに推論して、あなたの好み、目標、仕事の進め方のモデルを作ります。エージェントは作業を始める前に Honcho に質問します。OpenBot のエージェントにも独自の記憶があります。Honcho は他のツールでもあなたについていく記憶です。エージェントが保存したメッセージはあなたの Honcho アカウントに送られます。",
+    "Plastic Labs の Honcho は、接続した他の AI ツールとも共有できる、あなたについての長期記憶をエージェントに与えます。エージェントは学んだことを保存し、Honcho はそれをもとに推論して、あなたの好み、目標、仕事の進め方のモデルを作ります。エージェントは作業を始める前に Honcho に質問します。BrewBot のエージェントにも独自の記憶があります。Honcho は他のツールでもあなたについていく記憶です。エージェントが保存したメッセージはあなたの Honcho アカウントに送られます。",
   "marketplace.plugin.honcho.app": "1 つの MCP サーバーで、Honcho のワークスペースに長期記憶を保存して照会します。",
   "marketplace.plugin.honcho.prompt.recall":
     "始める前に、私の好きな仕事の進め方について Honcho が何を知っているか聞いてください。",
@@ -297,7 +297,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev でキーを作成してください。",
   "marketplace.plugin.hindsight.tagline": "時間とともに学ぶ記憶",
   "marketplace.plugin.hindsight.description":
-    "Vectorize の Hindsight は、Hindsight Cloud にある長期記憶をエージェントに与えます。エージェントは事実や出来事を保持し、意味、時間、エンティティで呼び出し、それを振り返ってメンタルモデルを作ります。記憶はバンクに保管され、エージェントはプロジェクトや人ごとにバンクを作れます。OpenBot のエージェントにも独自の記憶があります。Hindsight は接続した他の AI ツールと共有できる記憶です。エージェントが保持した内容はあなたの Hindsight Cloud アカウントに送られます。",
+    "Vectorize の Hindsight は、Hindsight Cloud にある長期記憶をエージェントに与えます。エージェントは事実や出来事を保持し、意味、時間、エンティティで呼び出し、それを振り返ってメンタルモデルを作ります。記憶はバンクに保管され、エージェントはプロジェクトや人ごとにバンクを作れます。BrewBot のエージェントにも独自の記憶があります。Hindsight は接続した他の AI ツールと共有できる記憶です。エージェントが保持した内容はあなたの Hindsight Cloud アカウントに送られます。",
   "marketplace.plugin.hindsight.app":
     "1 つの MCP サーバーで、Hindsight Cloud のバンクにある記憶を保持、呼び出し、振り返ります。",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -317,7 +317,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "アプリバンドル用に、マーケティングアイコンを 2x で書き出してください。",
   "marketplace.plugin.paper.tagline": "Paper Desktop を使用",
   "marketplace.plugin.paper.description":
-    "Paper を使うと、エージェントは Paper Desktop で開いているデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper Desktop をインストールして一度開き、始める前にファイルを開いてください。OpenBot は Paper Desktop がインストールする Paper CLI を起動します。Paper にキーは不要です。書き込みツールは開いているファイルを変更するので、承認する前に各書き込みを確認してください。",
+    "Paper を使うと、エージェントは Paper Desktop で開いているデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper Desktop をインストールして一度開き、始める前にファイルを開いてください。BrewBot は Paper Desktop がインストールする Paper CLI を起動します。Paper にキーは不要です。書き込みツールは開いているファイルを変更するので、承認する前に各書き込みを確認してください。",
   "marketplace.plugin.paper.app":
     "開いている Paper Desktop のファイルを、Paper CLI が中継するローカルの MCP サーバーで読み書きします。ファイルを開いた Paper Desktop が必要です。",
   "marketplace.plugin.paper.prompt.implement":
@@ -328,7 +328,7 @@ export const messages = {
     "開いている Paper のファイルにあるデザイントークンを一覧にして、私たちのテーマと比較してください。",
   "marketplace.plugin.paperCloud.tagline": "Paper Desktop は不要",
   "marketplace.plugin.paperCloud.description":
-    "Paper を使うと、エージェントはあなたの Paper のデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper のアカウントでサインインしてください。OpenBot は Paper のリモート MCP サーバーに接続するので、エージェントがサーバーで動いていても Paper Desktop は不要です。Paper はこのサーバーを早期アクセスとしています。書き込みツールはファイルを変更するので、承認する前に各書き込みを確認してください。",
+    "Paper を使うと、エージェントはあなたの Paper のデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper のアカウントでサインインしてください。BrewBot は Paper のリモート MCP サーバーに接続するので、エージェントがサーバーで動いていても Paper Desktop は不要です。Paper はこのサーバーを早期アクセスとしています。書き込みツールはファイルを変更するので、承認する前に各書き込みを確認してください。",
   "marketplace.plugin.paperCloud.app":
     "Paper のリモート MCP サーバーで、あなたの Paper のファイルを読み書きします。各ユーザーが自分の Paper アカウントでサインインします。",
   "marketplace.plugin.paperCloud.prompt.tokens":
@@ -364,7 +364,7 @@ export const messages = {
     "サポート用音声エージェントの直近 10 件の会話を要約してください。",
   "marketplace.plugin.appleApps.tagline": "Mac のメール、カレンダーなど",
   "marketplace.plugin.appleApps.description":
-    "Apple apps を使うと、エージェントはこの Mac のメール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を使えます。macOS でのみ動作します。OpenBot は mcp-icloud を起動します。これは Apple や OpenBot が作ったものではない、コミュニティのサーバーです。サーバーはこのコンピューター上で AppleScript を使ってアプリを操作し、アカウントもキーも不要です。インストール時に、OpenBot はこれらすべてのアプリへのアクセスを macOS にまとめて求めることができます。確認はアプリごとに 1 回表示されます。求めない場合は、エージェントが初めてアプリを使うときに macOS が確認します。後で変更するには、システム設定 › プライバシーとセキュリティ › オートメーション を開いてください。エージェントはメールや iMessage を送信し、イベント、連絡先、リマインダーを変更・削除できるので、承認する前に各書き込みを確認してください。ツールが読んだ内容（メールの本文など）は、エージェントのモデルプロバイダーに送られます。",
+    "Apple apps を使うと、エージェントはこの Mac のメール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を使えます。macOS でのみ動作します。BrewBot は mcp-icloud を起動します。これは Apple や BrewBot が作ったものではない、コミュニティのサーバーです。サーバーはこのコンピューター上で AppleScript を使ってアプリを操作し、アカウントもキーも不要です。インストール時に、BrewBot はこれらすべてのアプリへのアクセスを macOS にまとめて求めることができます。確認はアプリごとに 1 回表示されます。求めない場合は、エージェントが初めてアプリを使うときに macOS が確認します。後で変更するには、システム設定 › プライバシーとセキュリティ › オートメーション を開いてください。エージェントはメールや iMessage を送信し、イベント、連絡先、リマインダーを変更・削除できるので、承認する前に各書き込みを確認してください。ツールが読んだ内容（メールの本文など）は、エージェントのモデルプロバイダーに送られます。",
   "marketplace.plugin.appleApps.app":
     "メール、カレンダー、連絡先、リマインダー、メモ、メッセージ、Safari を、ローカルの mcp-icloud サーバーで操作します。macOS とオートメーションの許可が必要です。",
   "marketplace.plugin.appleApps.prompt.unread": "Apple のメールで、今日の未読メールを要約してください。",
@@ -616,7 +616,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "これらのアクション項目をカードとして Trello ボードに追加してください。",
   "marketplace.plugin.gmail.tagline": "メールの検索、下書き、ラベル",
   "marketplace.plugin.gmail.description":
-    "Gmail を使うと、エージェントはメールのスレッドとメッセージを検索して読み、下書きを作成し、メールにラベルを付けたり外したりし、ラベルを作成し、メールをゴミ箱に移動したりゴミ箱から戻したりし、メールを迷惑メールに指定できます。エージェントは承認があるときだけメールを送信します。エージェントが下書きを作成すると、OpenBot が宛先、件名、本文を表示し、サーバーの所有者か管理者が「送信」を押したときだけメールが送信されます。エージェントはメールを完全に削除できません。これは Google 公式の Gmail MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのメールにはエージェントへの指示が含まれていることがあります。信頼できないメールを読んだ後のエージェントの動作を確認してください。",
+    "Gmail を使うと、エージェントはメールのスレッドとメッセージを検索して読み、下書きを作成し、メールにラベルを付けたり外したりし、ラベルを作成し、メールをゴミ箱に移動したりゴミ箱から戻したりし、メールを迷惑メールに指定できます。エージェントは承認があるときだけメールを送信します。エージェントが下書きを作成すると、BrewBot が宛先、件名、本文を表示し、サーバーの所有者か管理者が「送信」を押したときだけメールが送信されます。エージェントはメールを完全に削除できません。これは Google 公式の Gmail MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのメールにはエージェントへの指示が含まれていることがあります。信頼できないメールを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.gmail.app":
     "メールの検索、下書き、ラベル、ゴミ箱を、ブラウザーでサインインする Google の Gmail MCP サーバーで提供します。",
   "marketplace.plugin.gmail.prompt.unread": "今日の未読メールをまとめてください。",
@@ -625,7 +625,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "上司からの最新のメールへの返信の下書きを作成してください。",
   "marketplace.plugin.googleDrive.tagline": "ファイルの検索、読み取り、追加",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive を使うと、エージェントはファイルを検索し、最近のファイルを一覧表示し、ファイルの内容と詳細を読み、ファイルにアクセスできるユーザーを確認し、ファイルを作成してコピーできます。エージェントは、ユーザーが開けるすべてのファイルを読めます。ファイルを作成でき、読めるファイルはすべてコピーできます。Google の Drive サーバーには、ファイルを変更、移動、削除するツールがありません。これは Google 公式の Google Drive MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのファイルにはエージェントへの指示が含まれていることがあります。信頼できないファイルを読んだ後のエージェントの動作を確認してください。",
+    "Google Drive を使うと、エージェントはファイルを検索し、最近のファイルを一覧表示し、ファイルの内容と詳細を読み、ファイルにアクセスできるユーザーを確認し、ファイルを作成してコピーできます。エージェントは、ユーザーが開けるすべてのファイルを読めます。ファイルを作成でき、読めるファイルはすべてコピーできます。Google の Drive サーバーには、ファイルを変更、移動、削除するツールがありません。これは Google 公式の Google Drive MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのファイルにはエージェントへの指示が含まれていることがあります。信頼できないファイルを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleDrive.app":
     "ファイルの検索、読み取り、作成を、ブラウザーでサインインする Google の Drive MCP サーバーで提供します。",
   "marketplace.plugin.googleDrive.prompt.find": "Google Drive でマーケティング計画を探して、要約してください。",
@@ -633,7 +633,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "Google Drive の予算ファイルのコピーを来年用に作成してください。",
   "marketplace.plugin.googleDocs.tagline": "ドキュメントの読み取りと編集",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs を使うと、エージェントはドキュメントを読み、その内容を変更できます。エージェントは、ユーザーが開けるすべてのドキュメントを読み、ユーザーが編集できるドキュメントを編集できます。これは Google 公式の Google Docs MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのドキュメントにはエージェントへの指示が含まれていることがあります。信頼できないドキュメントを読んだ後のエージェントの動作を確認してください。",
+    "Google Docs を使うと、エージェントはドキュメントを読み、その内容を変更できます。エージェントは、ユーザーが開けるすべてのドキュメントを読み、ユーザーが編集できるドキュメントを編集できます。これは Google 公式の Google Docs MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのドキュメントにはエージェントへの指示が含まれていることがあります。信頼できないドキュメントを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleDocs.app":
     "ドキュメントの読み取りと編集を、ブラウザーでサインインする Google の Docs MCP サーバーで提供します。",
   "marketplace.plugin.googleDocs.prompt.summarize": "ローンチ計画のドキュメントにある未解決の質問をまとめてください。",
@@ -641,7 +641,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "プロジェクト提案のドキュメントで、わかりにくい文を探してください。",
   "marketplace.plugin.googleSheets.tagline": "スプレッドシートの読み取りと更新",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets を使うと、エージェントはスプレッドシートとセルの値を読み、値と数式を書き込み、行と列を追加し、スプレッドシートを変更できます。エージェントは、ユーザーが開けるすべてのスプレッドシートを読み、ユーザーが編集できるスプレッドシートを変更できます。これは Google 公式の Google Sheets MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのスプレッドシートにはエージェントへの指示が含まれていることがあります。信頼できないスプレッドシートを読んだ後のエージェントの動作を確認してください。",
+    "Google Sheets を使うと、エージェントはスプレッドシートとセルの値を読み、値と数式を書き込み、行と列を追加し、スプレッドシートを変更できます。エージェントは、ユーザーが開けるすべてのスプレッドシートを読み、ユーザーが編集できるスプレッドシートを変更できます。これは Google 公式の Google Sheets MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのスプレッドシートにはエージェントへの指示が含まれていることがあります。信頼できないスプレッドシートを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleSheets.app":
     "スプレッドシートの値、数式、更新を、ブラウザーでサインインする Google の Sheets MCP サーバーで提供します。",
   "marketplace.plugin.googleSheets.prompt.summarize": "予算のスプレッドシートの合計をまとめてください。",
@@ -651,7 +651,7 @@ export const messages = {
     "売上のスプレッドシートに、各行の合計を表示する列を追加してください。",
   "marketplace.plugin.googleSlides.tagline": "プレゼンテーションの読み取りと編集",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides を使うと、エージェントはプレゼンテーション、スライド、スライドのサムネイルを読み、プレゼンテーションの内容を変更できます。スライド、テキスト、図形、画像の追加、変更、削除ができます。エージェントは、ユーザーが開けるすべてのプレゼンテーションを読み、ユーザーが編集できるプレゼンテーションを編集できます。Google の Slides サーバーには、プレゼンテーションを作成または削除するツールはありません。これは Google 公式の Google Slides MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのプレゼンテーションにはエージェントへの指示が含まれていることがあります。信頼できないプレゼンテーションを読んだ後のエージェントの動作を確認してください。",
+    "Google Slides を使うと、エージェントはプレゼンテーション、スライド、スライドのサムネイルを読み、プレゼンテーションの内容を変更できます。スライド、テキスト、図形、画像の追加、変更、削除ができます。エージェントは、ユーザーが開けるすべてのプレゼンテーションを読み、ユーザーが編集できるプレゼンテーションを編集できます。Google の Slides サーバーには、プレゼンテーションを作成または削除するツールはありません。これは Google 公式の Google Slides MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からのプレゼンテーションにはエージェントへの指示が含まれていることがあります。信頼できないプレゼンテーションを読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleSlides.app":
     "プレゼンテーションの読み取りと編集を、ブラウザーでサインインする Google の Slides MCP サーバーで提供します。",
   "marketplace.plugin.googleSlides.prompt.summary": "四半期レビューのプレゼンテーションを 1 枚ずつ要約してください。",
@@ -661,7 +661,7 @@ export const messages = {
     "製品発表のプレゼンテーションにあるスペルの間違いを見つけて直してください。",
   "marketplace.plugin.googleCalendar.tagline": "予定、カレンダー、空き時間",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar を使うと、エージェントはカレンダーを一覧表示し、予定を読んで検索し、参加者の空き時間を探し、予定を作成、変更、削除し、招待に返答できます。これは Google 公式の Google Calendar MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。OpenBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からの予定にはエージェントへの指示が含まれていることがあります。信頼できない予定を読んだ後のエージェントの動作を確認してください。",
+    "Google Calendar を使うと、エージェントはカレンダーを一覧表示し、予定を読んで検索し、参加者の空き時間を探し、予定を作成、変更、削除し、招待に返答できます。これは Google 公式の Google Calendar MCP サーバーで、Developer Preview 段階です。各ユーザーはブラウザーで自分の Google アカウントにサインインし、Google の同意画面でアクセスを許可します。BrewBot は独自の Google サインインアプリを使うので、ユーザーが Google Cloud を設定する必要はありません。他の人からの予定にはエージェントへの指示が含まれていることがあります。信頼できない予定を読んだ後のエージェントの動作を確認してください。",
   "marketplace.plugin.googleCalendar.app":
     "カレンダー、予定、空き時間を、ブラウザーでサインインする Google の Calendar MCP サーバーで提供します。",
   "marketplace.plugin.googleCalendar.prompt.today": "今日の Google Calendar の予定は何ですか？",
@@ -719,8 +719,8 @@ export const messages = {
   "marketplace.skills.source.all": "すべて",
   "marketplace.skills.source.verified": "検証済み",
   "marketplace.skills.source.public": "公開",
-  "marketplace.skills.source.verifiedLong": "OpenBot が検証済み",
-  "marketplace.skills.source.publicLong": "OpenBot が審査済み",
+  "marketplace.skills.source.verifiedLong": "BrewBot が検証済み",
+  "marketplace.skills.source.publicLong": "BrewBot が審査済み",
   "marketplace.skills.sortLabel": "並べ替え",
   "marketplace.skills.sortName": "並べ替え: {name}",
   "marketplace.skills.sort.installs": "利用数順",
@@ -744,7 +744,7 @@ export const messages = {
   "marketplace.skills.github.search": "検索、または GitHub のリンクを貼り付け",
   "marketplace.skills.github.reading": "リポジトリ内のスキルを探しています",
   "marketplace.skills.github.trust":
-    "GitHub のスキルは OpenBot が確認したものではありません。追加する前にスキルの内容を読んでください。",
+    "GitHub のスキルは BrewBot が確認したものではありません。追加する前にスキルの内容を読んでください。",
   "marketplace.skills.github.source": "GitHub · {repository}（コミット {commit}）",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "GitHub で {repository} を開く",
@@ -821,7 +821,7 @@ export const messages = {
   "marketplace.thisAgent": "このエージェント",
   "marketplace.plugin.outlookMail.tagline": "メール検索、下書き、フォルダー管理",
   "marketplace.plugin.outlookMail.description":
-    "Outlook Mail を使うと、エージェントはメールやスレッドの検索・閲覧、下書きの作成・編集、フォルダー整理、既読やフラグの設定ができます。メールの送信は承認制です。エージェントが下書きを作成し、OpenBot が宛先・件名・本文を表示して、サーバーの所有者または管理者が「送信」を押した場合のみ送信されます。通常メールの完全削除はできません。このサーバーから Microsoft Graph 経由で個人の Outlook.com アカウントおよび職場・学校の Microsoft 365 アカウントの両方で動作します。他者からのメールにエージェントへの指示が含まれる場合があるため、信頼できないメールを読んだ後の動作を確認してください。",
+    "Outlook Mail を使うと、エージェントはメールやスレッドの検索・閲覧、下書きの作成・編集、フォルダー整理、既読やフラグの設定ができます。メールの送信は承認制です。エージェントが下書きを作成し、BrewBot が宛先・件名・本文を表示して、サーバーの所有者または管理者が「送信」を押した場合のみ送信されます。通常メールの完全削除はできません。このサーバーから Microsoft Graph 経由で個人の Outlook.com アカウントおよび職場・学校の Microsoft 365 アカウントの両方で動作します。他者からのメールにエージェントへの指示が含まれる場合があるため、信頼できないメールを読んだ後の動作を確認してください。",
   "marketplace.plugin.outlookMail.app":
     "個人用 Outlook.com および Microsoft 365 アカウント向けのメール検索・閲覧・下書き・フォルダー管理。",
   "marketplace.plugin.outlookMail.prompt.unread": "今日の未読 Outlook メールを要約して。",

@@ -1,4 +1,4 @@
-import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@openbot/contracts/account-deletion";
+import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@brewbot/contracts/account-deletion";
 import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
@@ -8,12 +8,12 @@ import {
   type ExtensionSignInDenial,
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
-} from "@openbot/contracts/extension-sign-in";
-import { type FollowUpPreferences, isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { AccountSession, AvatarColor, AvatarImageInput } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import type { AccountDeletionCalls } from "@openbot/ui/features/settings/AccountDeletionRow";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/extension-sign-in";
+import { type FollowUpPreferences, isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { AccountSession, AvatarColor, AvatarImageInput } from "@brewbot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import type { AccountDeletionCalls } from "@brewbot/ui/features/settings/AccountDeletionRow";
+import { currentText } from "@brewbot/ui/text";
 
 export interface WebAccountCalls {
   updateName: (name: string) => Promise<void>;

@@ -12,8 +12,8 @@ import {
   routineQuietStepsItemId,
   routineReportMessageId,
   routineRunConversationEvent,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
@@ -36,7 +36,7 @@ const { AgentRoutineStore } = await import("../src/backend/agent-routine-store")
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { routineFlowRoutines } = await import("../src/backend/routine-flows/routine-flow-routines");
 const { RoutineFlowStore } = await import("../src/backend/routine-flows/routine-flow-store");
 const { createRoutineFlows } = await import("../src/backend/routine-flows/routine-flows");
@@ -281,7 +281,7 @@ function pass(name: string, condition: boolean, detail?: unknown) {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

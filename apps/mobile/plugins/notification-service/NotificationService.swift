@@ -9,7 +9,7 @@ import UserNotifications
 /// the host know, so the relay and Apple see the app name only. The app writes the keys of each
 /// server into the App Group (`push-notification-keys.ts`).
 ///
-/// The seal is the one of `live-activity-seal.ts` in `@openbot/team-client`: a keystream of
+/// The seal is the one of `live-activity-seal.ts` in `@brewbot/team-client`: a keystream of
 /// HMAC-SHA256 blocks over a 16-byte nonce and a 32-bit counter, then a 16-byte HMAC-SHA256 tag
 /// over the nonce and the ciphertext, as base64url.
 final class NotificationService: UNNotificationServiceExtension {

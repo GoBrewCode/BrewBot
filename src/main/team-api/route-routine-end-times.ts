@@ -1,12 +1,12 @@
-import { canAdministerServer, isReleasedRoutineSchedule, isRoutineEndTime } from "@openbot/contracts/ipc";
+import { canAdministerServer, isReleasedRoutineSchedule, isRoutineEndTime } from "@brewbot/contracts/ipc";
 import {
   ROUTINE_END_TIMES_CAPABILITY,
   ROUTINE_END_TIMES_ROUTES,
   type RoutineEndTimeEntry,
   routineEndTimeWire,
-} from "@openbot/contracts/team-protocol/routine-end-times-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/team-protocol/routine-end-times-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import type { OwnedRoutineRecord } from "../../backend/routine-store";
 import type { TeamApiAgents, TeamApiRoutineRunPlaces } from "./dependencies";
 import { HttpError } from "./http-error";

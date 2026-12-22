@@ -26,7 +26,7 @@ import type {
   ProviderCodeLoginStart,
   ProviderUsageResetOutcome,
   ProviderUsageResets,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_PROVIDERS,
   accountUsageCoversModel,
@@ -44,14 +44,14 @@ import {
   MAX_ENDPOINT_WAIT_AGENTS,
   usageQuotaForModel,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import { matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
+import { classifyFailure } from "@brewbot/telemetry";
+import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Exit, Fiber, Result, Schema, Scope, Semaphore } from "effect";
 import { isOpenCodeInternalFailure, isOpenCodeStarting, OPENCODE_INTERNAL_FAILURE } from "./../acp-flavor-opencode";
-import { devinSignInPageRelayed, googleSignInByOpenBot, startAcpAuthentication } from "./../acp-sign-in";
+import { devinSignInPageRelayed, googleSignInByBrewBot, startAcpAuthentication } from "./../acp-sign-in";
 import { type AgentClient, AgentProcessExitError, type AgentProvider, knownProcessExitText } from "./../agent-client";
 import { CodexAppServerClient } from "./../app-server-client";
 import {
@@ -116,7 +116,7 @@ import {
   usageWindowHasReset,
   usageWindowResetSince,
 } from "./account-usage";
-import { captureBrowser, signInPageByOpenBot } from "./browser-capture";
+import { captureBrowser, signInPageByBrewBot } from "./browser-capture";
 import { CliCodeLoginFailed, type CliCodePrompt, PROMPT_TIMEOUT_MS, startCliCodeLogin } from "./cli-code-login";
 import { CliLoginFailed, CliLoginFlow, type CliLoginProcess, toCliLoginFailed } from "./cli-login-flow";
 import {
@@ -168,8 +168,8 @@ import { providerForAgent, providerLabel } from "./thread-items";
 import { UsageReadGate } from "./usage-read-gate";
 import { checkAgentFolders, workspaceExcludedFolders, workspaceWritableRoots } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("provider-runtime");
-const stderrLogger = createOpenBotLogger("provider-stderr");
+const logger = createBrewBotLogger("provider-runtime");
+const stderrLogger = createBrewBotLogger("provider-stderr");
 
 const ACCOUNT_USAGE_READ_TIMEOUT_MS = 30_000;
 const START_ACCOUNT_READ_TIMEOUT_MS = 5_000;
@@ -2060,7 +2060,7 @@ export class ProviderRuntime implements ProviderPort {
         yield* this.#cliLogin
           .start(provider, (cli) =>
             Effect.gen(function* () {
-              const browser = signInPageByOpenBot(onHost, signIn.command) ? yield* captureBrowser(openExternal) : {};
+              const browser = signInPageByBrewBot(onHost, signIn.command) ? yield* captureBrowser(openExternal) : {};
               return yield* spawnCliSignIn(cli, signIn.command, region, browser);
             }),
           )
@@ -2099,7 +2099,7 @@ export class ProviderRuntime implements ProviderPort {
                 : {}),
               privateTemp: temp && { ...temp, provider: providerLabel(provider) },
               launchProcess: this.#credentials.launchProcess,
-              ...(provider === "antigravity" && googleSignInByOpenBot(onHost)
+              ...(provider === "antigravity" && googleSignInByBrewBot(onHost)
                 ? {
                     openSignInPage: {
                       site: "google",
@@ -4021,12 +4021,12 @@ export class ProviderRuntime implements ProviderPort {
     keepsReleased = false,
   ): void {
     const hasActiveClient = this.#clients.has(provider) || (keepsReleased && this.#released.has(provider));
-    const fallbackMessage = `OpenBot could not connect ${providerLabel(provider)}. Try again.`;
+    const fallbackMessage = `BrewBot could not connect ${providerLabel(provider)}. Try again.`;
     const rawMessage = error instanceof Error ? error.message : String(error);
     const readable =
       matchingSourceKeys(rawMessage).length > 0 ||
       error instanceof ProviderSignInError ||
-      /^(ChatGPT connection|OpenBot)/u.test(rawMessage);
+      /^(ChatGPT connection|BrewBot)/u.test(rawMessage);
     if (isProviderTimeout(error) || !readable) this.#recordProviderError(provider, error);
     const message = readable ? redactText(rawMessage) : fallbackMessage;
     const status = hasActiveClient
@@ -4602,7 +4602,7 @@ export class ProviderRuntime implements ProviderPort {
       const redacted = this.#redactMcp(raw);
       const message = shortenDiagnostic(redacted);
       if (origin?.duringStop) {
-        stderrLogger.warn("A provider wrote an error while OpenBot stopped it.", {
+        stderrLogger.warn("A provider wrote an error while BrewBot stopped it.", {
           provider: client.provider,
           message,
         });
@@ -4808,7 +4808,7 @@ export class ProviderRuntime implements ProviderPort {
               capabilities: { ...this.#status.capabilities, chat: "unavailable" },
               message: startStopped
                 ? this.#startStoppedMessage(client.provider, error.message)
-                : `${providerLabel(client.provider)} stopped repeatedly. Restart OpenBot after checking the CLI.`,
+                : `${providerLabel(client.provider)} stopped repeatedly. Restart BrewBot after checking the CLI.`,
             },
       );
       return;
@@ -4878,7 +4878,7 @@ export class ProviderRuntime implements ProviderPort {
     if (waitsForUser) this.#startWaitsForUser.add(provider);
     else this.#startWaitsForUser.delete(provider);
     if (failures === START_FAILURE_LIMIT || waitsForUser)
-      logger.warn("OpenBot stopped starting a provider by itself.", { provider, failures, waitsForUser });
+      logger.warn("BrewBot stopped starting a provider by itself.", { provider, failures, waitsForUser });
     return true;
   }
 
@@ -4900,7 +4900,7 @@ export class ProviderRuntime implements ProviderPort {
       return false;
     if (cliProvider === "opencode" && !sameMajorVersion(cli.version, installed.version)) {
       logger.warn(
-        "OpenBot's OpenCode did not start, and the installed OpenCode of another major version does not run.",
+        "BrewBot's OpenCode did not start, and the installed OpenCode of another major version does not run.",
         {
           provider,
           version: cli.version,
@@ -4909,7 +4909,7 @@ export class ProviderRuntime implements ProviderPort {
       );
       return false;
     }
-    logger.warn("OpenBot's provider CLI did not start, so the installed CLI runs.", {
+    logger.warn("BrewBot's provider CLI did not start, so the installed CLI runs.", {
       provider,
       version: cli.version,
       installedVersion: installed.version,
@@ -5390,7 +5390,7 @@ export class ProviderRuntime implements ProviderPort {
       Effect.tap((routesToOpenai) => Effect.sync(() => this.#codexRoutesToOpenai.set(client, routesToOpenai))),
       Effect.catch(() =>
         Effect.sync(() => {
-          logger.warn("Codex did not give its model route. OpenBot reads the ChatGPT usage.");
+          logger.warn("Codex did not give its model route. BrewBot reads the ChatGPT usage.");
           return this.#codexRoutesToOpenai.get(client) ?? true;
         }),
       ),

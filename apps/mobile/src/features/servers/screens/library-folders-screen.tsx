@@ -7,7 +7,7 @@ import {
   libraryFolderPath,
   libraryFolderTree,
   type StoredFileRow,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { router, Stack, useLocalSearchParams, useNavigation } from "expo-router";
 import { Typography } from "heroui-native";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -105,7 +105,7 @@ function FolderActionsMenu({
   const { t } = useText();
   const { theme } = useUniwind();
   const menu = useRef<MenuComponentRef | null>(null);
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const canAdd = canHoldFolder(folders, folder?.id);
   const actions: MenuAction[] = [
     {
@@ -153,7 +153,7 @@ function FolderActionsMenu({
 
 function ExpandButton({ name, expanded, onPress }: { name: string; expanded: boolean; onPress: () => void }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <Pressable
       accessibilityRole="button"
@@ -258,8 +258,8 @@ function PlaceSheet() {
     () => (storage.query.data?.files ?? []).filter((file) => file.status !== "missing"),
     [storage.query.data],
   );
-  const accent = String(useCSSVariable("--openbot-accent"));
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const removedFiles = files.filter((file) => fromRemovedAgent(file, folders.livingAgentIds));
   const storedPlace = useLibraryPlace(serverId);
   const removedFilesExist = removedFiles.length > 0;
@@ -445,8 +445,8 @@ function MoveFileSheet({ fileId }: { fileId: string }) {
   const library = useLibrary(serverId);
   const { folders, storage, canOrganize } = library;
   const snapshot = folders.snapshot;
-  const accent = String(useCSSVariable("--openbot-accent"));
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const [moving, setMoving] = useState(false);
   const file: StoredFileRow | undefined = storage.query.data?.files.find((item) => item.id === fileId);
   if (!snapshot || !storage.query.data) return <FoldersNote serverId={serverId} library={library} />;

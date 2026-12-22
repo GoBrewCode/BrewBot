@@ -1,4 +1,4 @@
-import * as shapes from "@openbot/brand/icons";
+import * as shapes from "@brewbot/brand/icons";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 

@@ -1,5 +1,5 @@
-import type { ServerRecap } from "@openbot/contracts/ipc";
-import { WrappedDialog } from "@openbot/ui/features/wrapped/WrappedDialog";
+import type { ServerRecap } from "@brewbot/contracts/ipc";
+import { WrappedDialog } from "@brewbot/ui/features/wrapped/WrappedDialog";
 import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { STORY_AGENTS, STORY_SERVERS } from "../src/preview/fixtures";

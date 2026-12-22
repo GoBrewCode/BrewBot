@@ -1,8 +1,8 @@
-import type { RoutineFields, RoutineSchedule } from "@openbot/contracts/ipc";
-import type { EventRoutine } from "@openbot/contracts/ipc-events";
-import { routineDraftSummary } from "@openbot/ui/features/conversation/routine-schedule-draft";
-import { routineScheduleToDraft } from "@openbot/ui/features/conversation/routine-schedule-saved";
-import { type RoutineText, routineScheduleSummary } from "@openbot/ui/features/conversation/routine-schedule-ui";
+import type { RoutineFields, RoutineSchedule } from "@brewbot/contracts/ipc";
+import type { EventRoutine } from "@brewbot/contracts/ipc-events";
+import { routineDraftSummary } from "@brewbot/ui/features/conversation/routine-schedule-draft";
+import { routineScheduleToDraft } from "@brewbot/ui/features/conversation/routine-schedule-saved";
+import { type RoutineText, routineScheduleSummary } from "@brewbot/ui/features/conversation/routine-schedule-ui";
 import type { RoutineEditorRecord, RoutineSaveInput } from "./routines-port";
 
 export function isEventRoutine(routine: RoutineEditorRecord): routine is EventRoutine {

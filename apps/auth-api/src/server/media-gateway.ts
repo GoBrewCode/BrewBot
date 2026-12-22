@@ -3,8 +3,8 @@ import {
   type CreditMediaGenerationKind,
   type CreditMediaInputRole,
   type CreditMediaJobStatus,
-} from "@openbot/contracts/credit-media";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/credit-media";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 
 const GATEWAY_ORIGIN = "https://openbot-media-gateway.internal";

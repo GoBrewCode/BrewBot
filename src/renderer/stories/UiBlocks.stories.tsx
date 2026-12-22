@@ -5,11 +5,11 @@ import {
   type UiBlockSpec,
   type UiBlockState,
   uiBlockOutcomeText,
-} from "@openbot/contracts/ui-blocks";
+} from "@brewbot/contracts/ui-blocks";
 import {
   UiBlockingBlock,
   type UiBlockingBlockProps,
-} from "@openbot/ui/features/conversation/ui-blocks/UiBlockingBlock";
+} from "@brewbot/ui/features/conversation/ui-blocks/UiBlockingBlock";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

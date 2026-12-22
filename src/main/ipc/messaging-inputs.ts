@@ -23,7 +23,7 @@ import type {
   SetWhatsAppWorkingMessageInput,
   StartWhatsAppLinkInput,
   WhatsAppSenderInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   CONNECTOR_MESSAGING_PLATFORMS,
   isAgentModel,
@@ -37,9 +37,9 @@ import {
   parseWhatsAppAgentToken,
   parseWhatsAppPhoneNumber,
   parseWhatsAppRequestCode,
-} from "@openbot/contracts/ipc";
-import { isBoolean, isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { isBoolean, isOneOf } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { isObject, requireString } from "./validation";
 
 export function parseMessagingStatusInput(value: unknown): MessagingStatusInput {

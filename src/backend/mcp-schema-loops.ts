@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 
 const DATA_KEYS = new Set(["const", "default", "enum", "examples"]);
 

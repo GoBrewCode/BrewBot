@@ -31,7 +31,7 @@ export function LibraryRowMenu({
 }) {
   const { t } = useText();
   const { theme } = useUniwind();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <MenuView
       colorScheme={theme === "dark" ? "dark" : "light"}

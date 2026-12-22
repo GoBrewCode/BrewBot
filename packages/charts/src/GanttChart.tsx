@@ -1,6 +1,6 @@
-import { RadioGroup } from "@openbot/ui/complex";
-import { Check, ChevronLeft, ChevronRight } from "@openbot/ui/icons";
-import { useText } from "@openbot/ui/text";
+import { RadioGroup } from "@brewbot/ui/complex";
+import { Check, ChevronLeft, ChevronRight } from "@brewbot/ui/icons";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { createIntro, createMorph, createSpring, lerp, prefersReducedMotion } from "./chart-motion";
@@ -40,7 +40,7 @@ import {
   ganttWidth,
   ganttX,
 } from "./gantt-time";
-import "@openbot/ui/styles/sliding-tabs.css";
+import "@brewbot/ui/styles/sliding-tabs.css";
 import "./gantt-chart.css";
 
 export type { GanttDependencyInput, GanttSegmentInput, GanttTask } from "./gantt-rows";
@@ -825,7 +825,7 @@ export function GanttChart(props: GanttChartProps) {
                             left: `calc(${ganttX(segment().from)} + ${segment().timed ? 0 : BAR_GAP / 2}px)`,
                             width: `max(${HIT_SLOP_PX}px, ${ganttWidth(segment().to - segment().from, segment().timed ? 0 : -BAR_GAP)})`,
                             background: groupColor(segment().group),
-                            "--openbot-chart-gantt-progress": `${(segment().progress ?? 1) * 100}%`,
+                            "--brewbot-chart-gantt-progress": `${(segment().progress ?? 1) * 100}%`,
                           }}
                         >
                           <Show when={(segment().progress ?? 0) > 0 && (segment().progress ?? 1) < 1}>

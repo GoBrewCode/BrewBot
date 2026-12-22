@@ -3,17 +3,17 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { WIRE_SAVINGS_CAPABILITIES } from "@openbot/contracts/team-protocol/capability-session-v1";
-import { teamCapabilitiesForProtocol, teamCapabilityLists } from "@openbot/contracts/team-protocol/current";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { WIRE_SAVINGS_CAPABILITIES } from "@brewbot/contracts/team-protocol/capability-session-v1";
+import { teamCapabilitiesForProtocol, teamCapabilityLists } from "@brewbot/contracts/team-protocol/current";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import {
   encodeTeamProtocolV2Frame,
   FILE_REQUEST_ID_CAPABILITY,
   TEAM_PROTOCOL_V2_MAX_BINARY_FRAME_BYTES,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
-import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@openbot/team-client/webrtc-framing";
+} from "@brewbot/contracts/team-protocol/webrtc-framing";
+import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@brewbot/team-client/webrtc-framing";
 import { TEAM_API_WEBSOCKET_COMPRESSION } from "../src/main/team-api/websocket-compression";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/wire-bwr-bench");

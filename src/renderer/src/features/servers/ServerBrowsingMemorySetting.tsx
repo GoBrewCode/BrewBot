@@ -1,9 +1,9 @@
-import type { HostBrowsingMemory, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi, HostBrowsingMemory } from "@brewbot/contracts/ipc";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostBrowsingMemoryCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getBrowsingMemory" | "setBrowsingMemory">;
+export type HostBrowsingMemoryCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getBrowsingMemory" | "setBrowsingMemory">;
 
 export interface ServerBrowsingMemoryOptions {
   calls?: HostBrowsingMemoryCalls;

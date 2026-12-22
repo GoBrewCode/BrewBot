@@ -1,12 +1,12 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type MarkdownListIndentDirection,
   type MarkdownListReplacement,
   markdownListIndent,
   markdownListLineBreak,
-} from "@openbot/contracts/markdown-lists";
+} from "@brewbot/contracts/markdown-lists";
 
 const EDITOR_TOKEN = "\uFFFC";
 

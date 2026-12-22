@@ -1,11 +1,11 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { ComposerApp } from "@openbot/ui/data";
-import { connectorSummary } from "@openbot/ui/features/connectors/ConnectorDetailPanel";
-import { CONNECTOR_LISTINGS } from "@openbot/ui/features/connectors/connector-catalog";
-import { isConnectorId } from "@openbot/ui/features/connectors/connectors";
-import type { MarketplaceSuggestionState } from "@openbot/ui/features/conversation/MarketplaceSuggestionCard";
-import { isPluginAppConfig, type MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
-import type { TextValue } from "@openbot/ui/text";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import type { ComposerApp } from "@brewbot/ui/data";
+import { connectorSummary } from "@brewbot/ui/features/connectors/ConnectorDetailPanel";
+import { CONNECTOR_LISTINGS } from "@brewbot/ui/features/connectors/connector-catalog";
+import { isConnectorId } from "@brewbot/ui/features/connectors/connectors";
+import type { MarketplaceSuggestionState } from "@brewbot/ui/features/conversation/MarketplaceSuggestionCard";
+import { isPluginAppConfig, type MarketplacePluginDetail } from "@brewbot/ui/features/settings/marketplace-plugins";
+import type { TextValue } from "@brewbot/ui/text";
 import type { ConnectorRegistry } from "../connectors/connector-registry";
 import { localizedPlugin } from "../settings/marketplace-plugin-text";
 

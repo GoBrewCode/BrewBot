@@ -1,8 +1,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { McpHandoffLog } from "./mcp-handoff-log";
@@ -132,7 +132,7 @@ describe("redactMcpRecord", () => {
         apiKey: "studio-key-5e6f7a8b9c",
         headers: [
           { name: "Content-Type", value: "application/json" },
-          { name: "X-Title", value: "OpenBotStudio" },
+          { name: "X-Title", value: "BrewBotStudio" },
           { name: "HTTP-Referer", value: "https://studio.example.test/app" },
           { name: "X-Portkey-Provider", value: "anthropic" },
           { name: "X-Tenant-Token", value: "tenant-c93e18f2a7" },
@@ -141,11 +141,11 @@ describe("redactMcpRecord", () => {
       },
     ]);
     const text =
-      "App OpenBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant tenant-c93e18f2a7";
+      "App BrewBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant tenant-c93e18f2a7";
     expect(redactMcpRecord({ item: { type: "agentMessage", text } }, values)).toEqual({
       item: {
         type: "agentMessage",
-        text: "App OpenBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant •••",
+        text: "App BrewBotStudio from https://studio.example.test/app sends application/json to anthropic. Tenant •••",
       },
     });
   });

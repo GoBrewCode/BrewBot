@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ProviderAccountStatus } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ProviderAccountStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { pickPoolAccount } from "../src/backend/agent/provider-account-pool";
@@ -12,7 +12,7 @@ import { ProviderAccounts } from "../src/backend/agent/provider-accounts";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { ProviderCredentialStore } from "../src/main/provider-credential-store";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
@@ -70,7 +70,7 @@ const cipher = {
   decrypt: (value: Buffer) => Buffer.from([...value].map((byte) => byte ^ 0x5a)).toString("utf8"),
 };
 
-const database = new OpenBotDatabase(join(root, "profile"));
+const database = new BrewBotDatabase(join(root, "profile"));
 const agents = new AgentStore(join(root, "profile"), join(root, "home"), database);
 const errors: string[] = [];
 

@@ -7,8 +7,8 @@ import {
   serverRecapDayCount,
   serverRecapWeekCount,
   serverRecapWeekOf,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { databaseRows, optionalStringColumn, requiredStringColumn } from "./database-rows";
 import { TOKEN_KEYS } from "./usage-report";
 

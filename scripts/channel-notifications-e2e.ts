@@ -17,18 +17,18 @@ import {
   type NotificationException,
   type NotificationOpenedEvent,
   type NotificationRules,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V8,
   TEAM_PROTOCOL_V9,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol";
-import { CHANNEL_TASK_STARTS_CAPABILITY } from "@openbot/contracts/team-protocol/channel-task-starts-v1";
-import { CHANNEL_ROUTES, channelResponse } from "@openbot/contracts/team-protocol/channels-v1";
-import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@openbot/contracts/team-protocol/chat-history-v1";
+} from "@brewbot/contracts/team-protocol";
+import { CHANNEL_TASK_STARTS_CAPABILITY } from "@brewbot/contracts/team-protocol/channel-task-starts-v1";
+import { CHANNEL_ROUTES, channelResponse } from "@brewbot/contracts/team-protocol/channels-v1";
+import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@brewbot/contracts/team-protocol/chat-history-v1";
 import {
   CHANNEL_BROWSER_CAPABILITY,
   CHANNEL_ISOLATION_CAPABILITY,
@@ -37,15 +37,15 @@ import {
   CHANNEL_TASK_WAITS_V3_CAPABILITY,
   TEAM_CHANNEL_ATTENTION_CAPABILITY,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { type TeamSideRouteOptions, teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
+} from "@brewbot/contracts/team-protocol/current";
+import { type TeamSideRouteOptions, teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
 import {
   STORAGE_CHANNEL_CAPABILITY,
   STORAGE_CHANNEL_ROUTES,
-} from "@openbot/contracts/team-protocol/storage-channel-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createFormat, translateFor } from "@openbot/i18n";
-import { defaultNotificationDefaults, notificationException } from "@openbot/team-client/notification-rules";
+} from "@brewbot/contracts/team-protocol/storage-channel-v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { createFormat, translateFor } from "@brewbot/i18n";
+import { defaultNotificationDefaults, notificationException } from "@brewbot/team-client/notification-rules";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -54,7 +54,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -283,7 +283,7 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

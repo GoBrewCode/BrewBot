@@ -1,50 +1,50 @@
 .openbot-chart {
-  --chart-1: var(--openbot-chart-1);
-  --chart-2: var(--openbot-chart-2);
-  --chart-3: var(--openbot-chart-3);
-  --chart-4: var(--openbot-chart-4);
-  --chart-5: var(--openbot-chart-5);
-  --chart-6: var(--openbot-chart-6);
-  --chart-7: var(--openbot-chart-7);
-  --chart-8: var(--openbot-chart-8);
-  --chart-other: var(--openbot-chart-other);
-  --chart-grid: var(--openbot-chart-grid);
-  --chart-baseline: var(--openbot-chart-baseline);
-  --chart-crosshair: var(--openbot-chart-crosshair);
-  --chart-band-hover: var(--openbot-chart-band-hover);
-  --chart-area-blend: var(--openbot-chart-area-blend);
-  --chart-area-opacity: var(--openbot-chart-area-opacity);
-  --chart-focus-fill-opacity: var(--openbot-chart-focus-fill-opacity);
-  --chart-skeleton: color-mix(in srgb, var(--openbot-text-primary) 7%, transparent);
+  --chart-1: var(--brewbot-chart-1);
+  --chart-2: var(--brewbot-chart-2);
+  --chart-3: var(--brewbot-chart-3);
+  --chart-4: var(--brewbot-chart-4);
+  --chart-5: var(--brewbot-chart-5);
+  --chart-6: var(--brewbot-chart-6);
+  --chart-7: var(--brewbot-chart-7);
+  --chart-8: var(--brewbot-chart-8);
+  --chart-other: var(--brewbot-chart-other);
+  --chart-grid: var(--brewbot-chart-grid);
+  --chart-baseline: var(--brewbot-chart-baseline);
+  --chart-crosshair: var(--brewbot-chart-crosshair);
+  --chart-band-hover: var(--brewbot-chart-band-hover);
+  --chart-area-blend: var(--brewbot-chart-area-blend);
+  --chart-area-opacity: var(--brewbot-chart-area-opacity);
+  --chart-focus-fill-opacity: var(--brewbot-chart-focus-fill-opacity);
+  --chart-skeleton: color-mix(in srgb, var(--brewbot-text-primary) 7%, transparent);
   --chart-dim-opacity: 0.3;
   --chart-area-dim-opacity: 0.6;
   --chart-legend-fade: 0.4;
   --chart-dim-duration: 400ms;
-  --chart-label: color-mix(in srgb, var(--openbot-text-muted) 80%, var(--openbot-text-primary));
-  --chart-foreground: var(--openbot-text-primary);
-  --chart-popover-background: color-mix(in srgb, var(--openbot-bg-surface-raised) 94%, transparent);
-  --chart-popover-edge: color-mix(in srgb, var(--openbot-text-primary) 13%, transparent);
-  --chart-popover-divider: color-mix(in srgb, var(--openbot-text-primary) 8%, transparent);
-  --chart-popover-blur: blur(var(--openbot-space-3));
+  --chart-label: color-mix(in srgb, var(--brewbot-text-muted) 80%, var(--brewbot-text-primary));
+  --chart-foreground: var(--brewbot-text-primary);
+  --chart-popover-background: color-mix(in srgb, var(--brewbot-bg-surface-raised) 94%, transparent);
+  --chart-popover-edge: color-mix(in srgb, var(--brewbot-text-primary) 13%, transparent);
+  --chart-popover-divider: color-mix(in srgb, var(--brewbot-text-primary) 8%, transparent);
+  --chart-popover-blur: blur(var(--brewbot-space-3));
   --chart-reveal-duration: 1100ms;
   --chart-grow-duration: 650ms;
   --chart-end-delay: 900ms;
-  --chart-ticker-height: var(--openbot-space-6);
-  --chart-positive: var(--openbot-chart-positive);
-  --chart-negative: var(--openbot-chart-negative);
-  --chart-reference: color-mix(in srgb, var(--openbot-text-primary) 45%, transparent);
-  --chart-reference-edge: color-mix(in srgb, var(--openbot-text-primary) 22%, transparent);
-  --chart-reference-fill: color-mix(in srgb, var(--openbot-text-primary) 5%, transparent);
+  --chart-ticker-height: var(--brewbot-space-6);
+  --chart-positive: var(--brewbot-chart-positive);
+  --chart-negative: var(--brewbot-chart-negative);
+  --chart-reference: color-mix(in srgb, var(--brewbot-text-primary) 45%, transparent);
+  --chart-reference-edge: color-mix(in srgb, var(--brewbot-text-primary) 22%, transparent);
+  --chart-reference-fill: color-mix(in srgb, var(--brewbot-text-primary) 5%, transparent);
   --chart-forecast-opacity: 0.45;
 
   display: flex;
   position: relative;
   flex-direction: column;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   min-width: 0;
   margin: 0;
   color: var(--chart-foreground);
-  font-family: var(--openbot-font-sans);
+  font-family: var(--brewbot-font-sans);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -53,7 +53,7 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   outline: none;
   cursor: crosshair;
   touch-action: pan-y;
@@ -69,8 +69,8 @@
 }
 
 .openbot-chart-plot:focus-visible {
-  outline: 1px solid var(--openbot-border-focus);
-  outline-offset: var(--openbot-space-1);
+  outline: 1px solid var(--brewbot-border-focus);
+  outline-offset: var(--brewbot-space-1);
 }
 
 .openbot-chart-svg {
@@ -89,13 +89,13 @@
 .openbot-chart-x-pill {
   position: absolute;
   color: var(--chart-label);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   transition:
-    opacity var(--openbot-duration-normal) var(--openbot-ease-out),
-    color var(--openbot-duration-normal) var(--openbot-ease-out);
+    opacity var(--brewbot-duration-normal) var(--brewbot-ease-out),
+    color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .openbot-chart-tick-y {
@@ -116,20 +116,20 @@
 }
 
 .openbot-chart-x-pill {
-  padding: 0 var(--openbot-space-3);
-  margin-top: calc(var(--openbot-space-1) * -1);
-  border-radius: var(--openbot-radius-pill);
+  padding: 0 var(--brewbot-space-3);
+  margin-top: calc(var(--brewbot-space-1) * -1);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--chart-foreground);
-  color: var(--chart-surface, var(--openbot-bg-canvas));
-  font-weight: var(--openbot-weight-medium);
-  font-size: var(--openbot-text-sm);
+  color: var(--chart-surface, var(--brewbot-bg-canvas));
+  font-weight: var(--brewbot-weight-medium);
+  font-size: var(--brewbot-text-sm);
   line-height: var(--chart-ticker-height);
   opacity: 0;
 }
 
 .openbot-chart-ticker {
   display: inline-flex;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   vertical-align: top;
 }
 
@@ -137,7 +137,7 @@
   position: relative;
   height: var(--chart-ticker-height);
   overflow: hidden;
-  transition: width var(--openbot-duration-overlay) var(--openbot-ease-out);
+  transition: width var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 .openbot-chart-ticker-stack {
@@ -147,7 +147,7 @@
   left: 50%;
   flex-direction: column;
   align-items: center;
-  transition: transform var(--openbot-duration-overlay) var(--openbot-ease-out);
+  transition: transform var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 .openbot-chart-ticker-item {
@@ -180,7 +180,7 @@
 }
 
 .openbot-chart-line.is-outline {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 4;
 }
 
@@ -212,7 +212,7 @@
   .openbot-chart-trend,
   .openbot-chart-lollipop
 ) {
-  transition: opacity var(--chart-dim-duration) var(--openbot-ease-in-out);
+  transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
 .openbot-chart-line.is-forecast {
@@ -261,13 +261,13 @@
   box-sizing: border-box;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 0 var(--openbot-space-1);
-  border-radius: var(--openbot-radius-sm);
+  padding: 0 var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-sm);
   background: var(--chart-popover-background);
   color: var(--chart-label);
-  font-weight: var(--openbot-weight-medium);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-weight: var(--brewbot-weight-medium);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   white-space: nowrap;
 }
 
@@ -277,16 +277,16 @@
   stroke-dasharray: 4 4;
   shape-rendering: crispEdges;
   opacity: 0.6;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-marker-dot {
   fill: var(--chart-label);
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 2;
   transition:
-    fill var(--openbot-duration-fast) var(--openbot-ease-out),
-    r var(--openbot-duration-fast) var(--openbot-ease-out);
+    fill var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    r var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-marker.is-active .openbot-chart-marker-guide {
@@ -298,8 +298,8 @@
 }
 
 .openbot-chart-marker-count {
-  fill: var(--chart-surface, var(--openbot-bg-canvas));
-  font-weight: var(--openbot-weight-semibold);
+  fill: var(--chart-surface, var(--brewbot-bg-canvas));
+  font-weight: var(--brewbot-weight-semibold);
   font-size: 9px;
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
@@ -310,11 +310,11 @@
 .openbot-chart-marker-label {
   position: absolute;
   color: var(--chart-label);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   white-space: nowrap;
   transform: translateY(-50%);
-  transition: color var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: color var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-marker-label.is-active {
@@ -325,18 +325,18 @@
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
   stroke-opacity: 0.45;
-  transition: stroke-opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: stroke-opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-lollipop-dot {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 2;
-  transition: r var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: r var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-lollipop-halo {
   opacity: 0;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-lollipop.is-active .openbot-chart-lollipop-stem {
@@ -350,7 +350,7 @@
 .openbot-chart-rise-y,
 .openbot-chart-rise-x {
   animation-duration: var(--chart-grow-duration);
-  animation-timing-function: var(--openbot-ease-out);
+  animation-timing-function: var(--brewbot-ease-out);
   animation-fill-mode: both;
 }
 
@@ -395,9 +395,9 @@
 .openbot-chart-bar-value {
   position: absolute;
   color: var(--chart-foreground);
-  font-weight: var(--openbot-weight-medium);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-weight: var(--brewbot-weight-medium);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -407,13 +407,13 @@
 }
 
 .openbot-chart-end-intro {
-  animation: openbot-chart-fade-in var(--openbot-duration-overlay) var(--openbot-ease-out) var(--chart-end-delay) both;
+  animation: openbot-chart-fade-in var(--brewbot-duration-overlay) var(--brewbot-ease-out) var(--chart-end-delay) both;
 }
 
 .openbot-chart-hover {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-hover.is-visible {
@@ -427,7 +427,7 @@
 }
 
 .openbot-chart-dot {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 2;
 }
 
@@ -436,14 +436,14 @@
 }
 
 .openbot-chart-reveal {
-  animation: openbot-chart-reveal var(--chart-reveal-duration) var(--openbot-ease-in-out) both;
+  animation: openbot-chart-reveal var(--chart-reveal-duration) var(--brewbot-ease-in-out) both;
 }
 
 .openbot-chart-band {
   fill: var(--chart-band-hover);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-band.is-visible {
@@ -454,7 +454,7 @@
 .openbot-chart-grow-x {
   transform-box: view-box;
   animation-duration: var(--chart-grow-duration);
-  animation-timing-function: var(--openbot-ease-out);
+  animation-timing-function: var(--brewbot-ease-out);
   animation-fill-mode: both;
 }
 
@@ -472,16 +472,16 @@
   left: 0;
   z-index: 1;
   min-width: 140px;
-  border-radius: var(--openbot-radius-lg);
+  border-radius: var(--brewbot-radius-lg);
   background: var(--chart-popover-background);
   -webkit-backdrop-filter: var(--chart-popover-blur);
   backdrop-filter: var(--chart-popover-blur);
   box-shadow: 0 0 0 1px var(--chart-popover-edge);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-tooltip.is-visible {
@@ -489,10 +489,10 @@
 }
 
 .openbot-chart-tooltip-title {
-  padding: var(--openbot-space-2) var(--openbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
   border-bottom: 1px solid var(--chart-popover-divider);
   color: var(--chart-foreground);
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
   white-space: nowrap;
 }
 
@@ -500,9 +500,9 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  column-gap: var(--openbot-space-2);
-  row-gap: var(--openbot-space-1-5);
-  padding: var(--openbot-space-2) var(--openbot-space-3);
+  column-gap: var(--brewbot-space-2);
+  row-gap: var(--brewbot-space-1-5);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
 }
 
 .openbot-chart-tooltip-label {
@@ -511,9 +511,9 @@
 }
 
 .openbot-chart-tooltip-value {
-  padding-inline-start: var(--openbot-space-3);
+  padding-inline-start: var(--brewbot-space-3);
   color: var(--chart-foreground);
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
@@ -521,9 +521,9 @@
 
 .openbot-chart-tooltip-notes {
   display: grid;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   margin: 0;
-  padding: var(--openbot-space-2) var(--openbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
   border-top: 1px solid var(--chart-popover-divider);
   list-style: none;
 }
@@ -534,7 +534,7 @@
 
 .openbot-chart-tooltip-note {
   color: var(--chart-foreground);
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
   white-space: nowrap;
 }
 
@@ -545,26 +545,26 @@
 
 .openbot-chart-swatch {
   flex: none;
-  width: var(--openbot-space-2);
-  height: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-pill);
+  width: var(--brewbot-space-2);
+  height: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--chart-swatch);
-  transition: background-color var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: background-color var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .openbot-chart-header {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-3);
-  min-height: var(--openbot-space-6);
+  gap: var(--brewbot-space-3);
+  min-height: var(--brewbot-space-6);
 }
 
 .openbot-chart-legend {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: var(--openbot-space-1) var(--openbot-space-2);
-  margin: 0 0 0 calc(var(--openbot-space-2) * -1);
+  gap: var(--brewbot-space-1) var(--brewbot-space-2);
+  margin: 0 0 0 calc(var(--brewbot-space-2) * -1);
   padding: 0;
   list-style: none;
 }
@@ -584,22 +584,22 @@
 .openbot-chart-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-1-5) var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-1-5) var(--brewbot-space-2);
   border: 0;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
   background: transparent;
   color: var(--chart-foreground);
   font: inherit;
-  font-weight: var(--openbot-weight-medium);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  font-weight: var(--brewbot-weight-medium);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition:
-    opacity var(--openbot-duration-normal) var(--openbot-ease-out),
-    color var(--openbot-duration-normal) var(--openbot-ease-out),
-    background-color var(--openbot-duration-normal) var(--openbot-ease-out);
+    opacity var(--brewbot-duration-normal) var(--brewbot-ease-out),
+    color var(--brewbot-duration-normal) var(--brewbot-ease-out),
+    background-color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .openbot-chart-legend-item:hover {
@@ -611,7 +611,7 @@
 }
 
 .openbot-chart-legend-item:focus-visible {
-  outline: 1px solid var(--openbot-border-focus);
+  outline: 1px solid var(--brewbot-border-focus);
   outline-offset: 0;
 }
 
@@ -620,8 +620,8 @@
 }
 
 .openbot-chart-legend-item .openbot-chart-swatch {
-  width: calc(var(--openbot-space-1) * 2.5);
-  height: calc(var(--openbot-space-1) * 2.5);
+  width: calc(var(--brewbot-space-1) * 2.5);
+  height: calc(var(--brewbot-space-1) * 2.5);
 }
 
 .openbot-chart-legend-item.is-hidden .openbot-chart-swatch {
@@ -635,8 +635,8 @@
 
 .openbot-chart-skeleton {
   position: absolute;
-  inset: var(--openbot-space-3) var(--openbot-space-4) var(--openbot-space-8) var(--openbot-space-8);
-  animation: openbot-chart-pulse 1.6s var(--openbot-ease-in-out) infinite;
+  inset: var(--brewbot-space-3) var(--brewbot-space-4) var(--brewbot-space-8) var(--brewbot-space-8);
+  animation: openbot-chart-pulse 1.6s var(--brewbot-ease-in-out) infinite;
 }
 
 .openbot-chart-skeleton.is-radial {
@@ -650,8 +650,8 @@
   box-sizing: border-box;
   height: 76%;
   aspect-ratio: 1;
-  border: var(--openbot-space-6) solid var(--chart-skeleton);
-  border-radius: var(--openbot-radius-pill);
+  border: var(--brewbot-space-6) solid var(--chart-skeleton);
+  border-radius: var(--brewbot-radius-pill);
   transform: translate(-50%, -50%);
 }
 
@@ -684,7 +684,7 @@
   display: flex;
   position: absolute;
   inset: 0;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
 }
 
 .openbot-chart-skeleton-rows {
@@ -693,8 +693,8 @@
 }
 
 .openbot-chart-skeleton-rows span {
-  height: calc(var(--openbot-space-4) + var(--openbot-space-1));
-  border-radius: 0 var(--openbot-radius-sm) var(--openbot-radius-sm) 0;
+  height: calc(var(--brewbot-space-4) + var(--brewbot-space-1));
+  border-radius: 0 var(--brewbot-radius-sm) var(--brewbot-radius-sm) 0;
   background: var(--chart-skeleton);
 }
 
@@ -704,8 +704,8 @@
 }
 
 .openbot-chart-skeleton-columns span {
-  width: var(--openbot-space-6);
-  border-radius: var(--openbot-radius-sm) var(--openbot-radius-sm) 0 0;
+  width: var(--brewbot-space-6);
+  border-radius: var(--brewbot-radius-sm) var(--brewbot-radius-sm) 0 0;
   background: var(--chart-skeleton);
 }
 
@@ -715,7 +715,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
@@ -730,7 +730,7 @@
 }
 
 .openbot-chart-brush-shade {
-  fill: var(--chart-surface, var(--openbot-bg-canvas));
+  fill: var(--chart-surface, var(--brewbot-bg-canvas));
   opacity: 0.6;
 }
 
@@ -748,13 +748,13 @@
 .openbot-chart-brush-handle {
   position: absolute;
   top: 50%;
-  width: var(--openbot-space-1-5);
-  height: calc(var(--openbot-space-4) + var(--openbot-space-1));
+  width: var(--brewbot-space-1-5);
+  height: calc(var(--brewbot-space-4) + var(--brewbot-space-1));
   padding: 0;
   border: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--chart-foreground);
-  box-shadow: 0 0 0 2px var(--chart-surface, var(--openbot-bg-canvas));
+  box-shadow: 0 0 0 2px var(--chart-surface, var(--brewbot-bg-canvas));
   transform: translate(-50%, -50%);
   cursor: ew-resize;
   outline: none;
@@ -762,8 +762,8 @@
 
 .openbot-chart-brush-handle:focus-visible {
   box-shadow:
-    0 0 0 2px var(--chart-surface, var(--openbot-bg-canvas)),
-    0 0 0 3px var(--openbot-border-focus);
+    0 0 0 2px var(--chart-surface, var(--brewbot-bg-canvas)),
+    0 0 0 3px var(--brewbot-border-focus);
 }
 
 .openbot-chart-sr-only {

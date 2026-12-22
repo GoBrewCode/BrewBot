@@ -1,4 +1,4 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
 import { useEffect, useRef, useState } from "react";
 import { liveVoicePhase } from "@/features/chat/components/composer-voice";
 import { voiceCallActivity } from "@/features/live-activity/voice-call-activity";

@@ -10,9 +10,9 @@ import {
   type SelectionSpeechResult,
   type SpeechAudio,
   type SpeechLanguage,
-} from "@openbot/contracts/ipc";
-import { speechLanguageOf } from "@openbot/contracts/speech-language";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { speechLanguageOf } from "@brewbot/contracts/speech-language";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit, Result } from "effect";
 import type { BrowserWindow } from "electron";
 import { DesktopShortcut, type DesktopShortcutOptions } from "./desktop-shortcut";

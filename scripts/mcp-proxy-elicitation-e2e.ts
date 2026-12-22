@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -15,7 +15,7 @@ import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import { OPENCODE_SENDS_MCP_FORMS_SINCE } from "../src/backend/mcp-approval-filter";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-proxy-elicitation-e2e");
@@ -270,7 +270,7 @@ globalThis.fetch = Object.assign(
   { preconnect: realFetch.preconnect },
 );
 const folder = await mkdtemp(join(tmpdir(), "openbot-mcp-proxy-elicitation-"));
-const database = new OpenBotDatabase(folder);
+const database = new BrewBotDatabase(folder);
 const steps: Step[] = [];
 const failures: string[] = [];
 const agents: Array<{ id: string; name: string; provider: AgentProviderId }> = [
@@ -295,14 +295,14 @@ try {
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createBrewBotLogger("mcp-server-store", () => undefined),
   );
   const startGateway = (sendsFormsSince?: string | null) => {
     const gateway = new McpGateway({
       servers: store,
       credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth, appVersion: "9.9.9-e2e" },
       computerUseMcpServer: () => null,
-      logger: createOpenBotLogger("mcp-gateway", () => undefined),
+      logger: createBrewBotLogger("mcp-gateway", () => undefined),
       agents: () => agents,
       providerVersion: (provider) => (provider === "opencode" ? versions.openCode : "1.0.0"),
       ...(sendsFormsSince === undefined ? {} : { openCodeSendsMcpFormsSince: sendsFormsSince }),

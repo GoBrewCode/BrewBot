@@ -3,11 +3,11 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { z } from "zod";
 import { hostingCopy, MACHINE_HOSTING } from "./pool-machine";
 
-const logger = createOpenBotLogger("pool-move-e2e");
+const logger = createBrewBotLogger("pool-move-e2e");
 const ROOT = resolve(import.meta.dirname, "../..");
 const OUT = join(ROOT, ".openbot-build", "pool-move-e2e");
 const STATE = join(OUT, "state.json");

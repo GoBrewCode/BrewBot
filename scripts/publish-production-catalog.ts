@@ -3,13 +3,13 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { APPS_D1_DATABASE, readAppsD1Truth } from "./apps-d1-truth";
 import { buildProductionCatalog } from "./build-production-catalog";
 import { cloudflareAccessHeaders } from "./cloudflare-access-headers";
 
-const logger = createOpenBotLogger("publish-production-catalog");
+const logger = createBrewBotLogger("publish-production-catalog");
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const authApiRoot = join(projectRoot, "apps", "auth-api");

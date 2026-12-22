@@ -1,4 +1,4 @@
-import type { SharedTable } from "@openbot/contracts/ipc";
+import type { SharedTable } from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { useState } from "react";

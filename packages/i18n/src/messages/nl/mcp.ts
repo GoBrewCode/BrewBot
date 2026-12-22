@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Liever een API-sleutel",
   "mcp.connect.useSignIn": "Liever inloggen",
   "mcp.connect.keyDescription":
-    "Plak een inloggegeven van je {name}-account. OpenBot verbindt ermee en bewaart het op {host}.",
+    "Plak een inloggegeven van je {name}-account. BrewBot verbindt ermee en bewaart het op {host}.",
   "mcp.connect.thisComputer": "deze computer",
   "mcp.connect.noCredentialDescription":
-    "{name} vraagt geen inloggegevens. OpenBot verbindt één keer om te zien welke tools het biedt.",
+    "{name} vraagt geen inloggegevens. BrewBot verbindt één keer om te zien welke tools het biedt.",
   "mcp.connect.connect": "Verbinden",
   "mcp.connect.required": "Vereist.",
   "mcp.connect.keptOn": "Bewaard op {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Adres",
   "mcp.local.docs": "Installatiegids",
   "mcp.signIn.description":
-    "Log in bij je {name}-account. OpenBot krijgt de tools die dat account kan bereiken, en geen wachtwoord.",
+    "Log in bij je {name}-account. BrewBot krijgt de tools die dat account kan bereiken, en geen wachtwoord.",
   "mcp.signIn.waiting": "Wachten op de browser…",
   "mcp.signIn.continue": "Doorgaan naar {name}",
   "mcp.signIn.pageDescription": "Deze pagina is geopend in de browser op {host}. Log hier in.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "MCP-server bewerken",
   "mcp.panel.enable": "{name} inschakelen",
   "mcp.panel.detailsTitle": "Details",
-  "mcp.panel.detailsDescription": "Geef deze server een naam en kies hoe OpenBot hem bereikt.",
+  "mcp.panel.detailsDescription": "Geef deze server een naam en kies hoe BrewBot hem bereikt.",
   "mcp.panel.transport": "Transport",
   "mcp.panel.name": "Naam",
   "mcp.panel.namePlaceholder": "Naam van MCP-server",
@@ -110,16 +110,16 @@ export const messages = {
   "mcp.panel.signInTo": "Inloggen bij {name}",
   "mcp.panel.noSignInNeeded": "{name} heeft geen inlog nodig. Het werkt al.",
   "mcp.panel.signInWaiting": {
-    one: "Rond het inloggen af in je browser. OpenBot stopt met wachten na {count} minuut.",
-    other: "Rond het inloggen af in je browser. OpenBot stopt met wachten na {count} minuten.",
+    one: "Rond het inloggen af in je browser. BrewBot stopt met wachten na {count} minuut.",
+    other: "Rond het inloggen af in je browser. BrewBot stopt met wachten na {count} minuten.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "De inlogpagina wordt geopend op {host}. OpenBot stopt met wachten na {count} minuut.",
-    other: "De inlogpagina wordt geopend op {host}. OpenBot stopt met wachten na {count} minuten.",
+    one: "De inlogpagina wordt geopend op {host}. BrewBot stopt met wachten na {count} minuut.",
+    other: "De inlogpagina wordt geopend op {host}. BrewBot stopt met wachten na {count} minuten.",
   },
   "mcp.panel.appTitle": "Inlog-app",
   "mcp.panel.appDescription":
-    "Gebruik een OAuth-app die je hebt geregistreerd bij de aanbieder van de server. OpenBot gebruikt die als de server OpenBot niet zelf kan registreren. Laat leeg om OpenBot zelf te laten registreren.",
+    "Gebruik een OAuth-app die je hebt geregistreerd bij de aanbieder van de server. BrewBot gebruikt die als de server BrewBot niet zelf kan registreren. Laat leeg om BrewBot zelf te laten registreren.",
   "mcp.panel.appSaveFirst": "Sla deze server eerst op. Daarna kun je een inlog-app toevoegen.",
   "mcp.panel.appUrlChanged": "Sla eerst de nieuwe server-URL op. De inlog-app hoort bij de opgeslagen URL.",
   "mcp.panel.appLoadFailed": "Kan de inlog-app niet lezen.",
@@ -142,38 +142,38 @@ export const messages = {
   "mcp.panel.appSaved": "App opgeslagen. Log in om hem te gebruiken.",
   "mcp.panel.appRemoved": "App verwijderd.",
   "mcp.signIn.relayDescription":
-    "Log in je browser in op {page}. Als je klaar bent, stuurt OpenBot de login naar {host}.",
+    "Log in je browser in op {page}. Als je klaar bent, stuurt BrewBot de login naar {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Log in je browser in op {page}. Als je klaar bent, plak je hier het adres dat de browser toont. OpenBot stuurt de login daarna naar {host}.",
+    "Log in je browser in op {page}. Als je klaar bent, plak je hier het adres dat de browser toont. BrewBot stuurt de login daarna naar {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Log in je browser in op {page} en rond het daar af. {host} ziet de login vanzelf.",
   "mcp.signIn.relayOpen": "Inlogpagina openen",
   "mcp.signIn.relayCopy": "Link kopiëren",
   "mcp.signIn.relayPasteHint":
-    "Als de browser niet terugkeert naar OpenBot, kopieer dan het adres dat hij toont en plak het hier.",
+    "Als de browser niet terugkeert naar BrewBot, kopieer dan het adres dat hij toont en plak het hier.",
   "mcp.signIn.relayPasteRequired":
-    "OpenBot kan de login niet zelf uit de browser halen. Als je klaar bent, kopieer je het adres dat de browser toont en plak je het hier.",
+    "BrewBot kan de login niet zelf uit de browser halen. Als je klaar bent, kopieer je het adres dat de browser toont en plak je het hier.",
   "mcp.signIn.relayAddress": "Browseradres",
   "mcp.signIn.relaySend": "Versturen",
   "mcp.panel.callbackUrlRelayed":
-    "De inlogpagina opent in je browser, en OpenBot op je computer stuurt de login naar {host}. Voeg precies deze URL toe aan de toegestane redirect-URL’s van de app.",
+    "De inlogpagina opent in je browser, en BrewBot op je computer stuurt de login naar {host}. Voeg precies deze URL toe aan de toegestane redirect-URL’s van de app.",
   "mcp.installLink.title": "MCP-server toevoegen via een link",
-  "mcp.installLink.refusedTitle": "OpenBot kan deze MCP-link niet gebruiken",
+  "mcp.installLink.refusedTitle": "BrewBot kan deze MCP-link niet gebruiken",
   "mcp.installLink.description":
-    "Een app buiten OpenBot stuurde deze link. OpenBot vult het formulier in. Er wordt niets opgeslagen tot je de waarden controleert en Opslaan kiest.",
+    "Een app buiten BrewBot stuurde deze link. BrewBot vult het formulier in. Er wordt niets opgeslagen tot je de waarden controleert en Opslaan kiest.",
   "mcp.installLink.noServer":
-    "Je kunt geen MCP-servers toevoegen op je OpenBot-servers. Vraag een beheerder van de server om toegang.",
+    "Je kunt geen MCP-servers toevoegen op je BrewBot-servers. Vraag een beheerder van de server om toegang.",
   "mcp.installLink.server": "Server om aan toe te voegen",
   "mcp.installLink.noticeTitle": "Deze waarden komen uit een link",
   "mcp.installLink.notice":
-    "Een app buiten OpenBot stuurde deze naam en dit adres. Controleer ze voordat je opslaat. Voeg alleen servers toe die je vertrouwt.",
+    "Een app buiten BrewBot stuurde deze naam en dit adres. Controleer ze voordat je opslaat. Voeg alleen servers toe die je vertrouwt.",
   "mcp.installLink.refused.config": "De link is beschadigd of onvolledig.",
-  "mcp.installLink.refused.name": "De naam in de link ontbreekt, is te lang of wordt al door OpenBot gebruikt.",
+  "mcp.installLink.refused.name": "De naam in de link ontbreekt, is te lang of wordt al door BrewBot gebruikt.",
   "mcp.installLink.refused.stdio":
-    "De link vraagt OpenBot een opdracht uit te voeren. OpenBot voegt via een link alleen HTTP-MCP-servers toe.",
+    "De link vraagt BrewBot een opdracht uit te voeren. BrewBot voegt via een link alleen HTTP-MCP-servers toe.",
   "mcp.installLink.refused.transport":
-    "De server gebruikt SSE. OpenBot maakt alleen verbinding met Streamable HTTP-MCP-servers.",
+    "De server gebruikt SSE. BrewBot maakt alleen verbinding met Streamable HTTP-MCP-servers.",
   "mcp.installLink.refused.credentials":
-    "De link bevat headers of omgevingsvariabelen. OpenBot neemt geen sleutels uit een link over. De server moet inloggen gebruiken.",
+    "De link bevat headers of omgevingsvariabelen. BrewBot neemt geen sleutels uit een link over. De server moet inloggen gebruiken.",
   "mcp.installLink.refused.url": "Het serveradres in de link is geen geldig http- of https-adres.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { ClientBrowserCommand } from "@openbot/contracts/team-protocol/client-browser-v1";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import type { ClientBrowserCommand } from "@brewbot/contracts/team-protocol/client-browser-v1";
 import { chromium, type Page, type Worker } from "playwright-core";
 
 const NAME = "browser-extension-take-control-e2e";

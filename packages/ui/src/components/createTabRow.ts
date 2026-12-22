@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { createEffect, createStore } from "solid-js";
 import { createDragScrollStep } from "./createDragScroll";
 

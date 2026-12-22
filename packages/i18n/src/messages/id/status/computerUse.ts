@@ -7,9 +7,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "Driver Kendali Komputer tidak merespons. {reason}",
   "status.computerUse.driverStopped": "Driver Kendali Komputer berhenti.",
   "status.computerUse.unsupported": "Kendali Komputer tersedia di macOS, Windows, dan Linux.",
-  "status.computerUse.driverMissing": "Versi OpenBot ini tidak menyertakan driver Kendali Komputer.",
+  "status.computerUse.driverMissing": "Versi BrewBot ini tidak menyertakan driver Kendali Komputer.",
   "status.computerUse.inputRefused":
-    "Di desktop ini, OpenBot tidak dapat mengetik atau mengeklik di aplikasi lain. Untuk tugas di situs web, minta agen menggunakan browser OpenBot.",
+    "Di desktop ini, BrewBot tidak dapat mengetik atau mengeklik di aplikasi lain. Untuk tugas di situs web, minta agen menggunakan browser BrewBot.",
   "status.computerUse.progressActing": "Menggunakan aplikasi di komputer ini…",
   "status.computerUse.progressDeciding": "Menentukan langkah berikutnya di aplikasi…",
 } as const satisfies PartialTranslation<typeof source>;

@@ -7,12 +7,12 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { IngressHomeRequest, IngressTicketRoute } from "@openbot/contracts/remote-control-plane";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import type { SignalClientMessage } from "@openbot/contracts/signal-protocol/messages";
-import { TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
-import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { IngressHomeRequest, IngressTicketRoute } from "@brewbot/contracts/remote-control-plane";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
+import type { SignalClientMessage } from "@brewbot/contracts/signal-protocol/messages";
+import { TELEGRAM_UPDATES_PATH } from "@brewbot/contracts/signal-protocol/telegram-route";
+import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/webhook-route";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Effect, Exit } from "effect";
 import { decodeJwt } from "jose";
 import { RemoteControlPlane } from "../src/server/remote-control-plane";
@@ -35,7 +35,7 @@ const CHAT_ID = "-1009000001";
 const DIRECT_CHAT_ID = "-1009000002";
 const SIGNAL_START_RESUME_WINDOW_MS = 6_000;
 
-const logger = createOpenBotLogger("signal-host-home-ingress-e2e");
+const logger = createBrewBotLogger("signal-host-home-ingress-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");

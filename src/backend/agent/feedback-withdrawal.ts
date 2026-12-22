@@ -1,7 +1,7 @@
-import { feedbackSentIssue, feedbackSentItemType, feedbackWithdrawnItemType } from "@openbot/contracts/feedback";
-import type { ConversationMessage, WithdrawFeedbackInput } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { feedbackSentIssue, feedbackSentItemType, feedbackWithdrawnItemType } from "@brewbot/contracts/feedback";
+import type { ConversationMessage, WithdrawFeedbackInput } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
@@ -25,7 +25,7 @@ interface CardTarget {
 export type FeedbackCardWithdrawResult = FeedbackWithdrawResult | { readonly status: "notFound" };
 
 const FEEDBACK_WITHDRAWN_EVENT = "feedback.withdrawn";
-const logger = createOpenBotLogger("feedback-withdrawal");
+const logger = createBrewBotLogger("feedback-withdrawal");
 
 function cardTitle(text: string): string {
   const prefix = sourceText("status.agent.feedbackSent", { title: "" });

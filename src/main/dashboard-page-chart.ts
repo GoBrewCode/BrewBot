@@ -6,7 +6,7 @@ import {
   chatChartReferences,
   chatChartRowNote,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
+} from "@brewbot/contracts/chat-chart";
 
 const WIDTH = 800;
 const PLOT_HEIGHT = 220;

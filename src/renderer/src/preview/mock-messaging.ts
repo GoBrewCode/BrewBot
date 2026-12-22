@@ -13,8 +13,8 @@ import {
   type WhatsAppAccount,
   type WhatsAppGroup,
   type WhatsAppLinkState,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { clone } from "./mock-support";
 
 type WorkspacePlatform = Exclude<MessagingPlatform, "telegram" | "whatsapp" | "whatsapp-agent">;

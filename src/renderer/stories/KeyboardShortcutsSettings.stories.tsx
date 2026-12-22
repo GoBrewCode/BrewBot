@@ -1,13 +1,13 @@
-import { type SelectionSpeechControls, SPEECH_VOICES } from "@openbot/contracts/ipc";
-import { Heading } from "@openbot/ui";
-import { KeyboardShortcutsSettings } from "@openbot/ui/features/settings/KeyboardShortcutsSettings";
+import { type SelectionSpeechControls, SPEECH_VOICES } from "@brewbot/contracts/ipc";
+import { Heading } from "@brewbot/ui";
+import { KeyboardShortcutsSettings } from "@brewbot/ui/features/settings/KeyboardShortcutsSettings";
 import type {
   ShortcutChord,
   ShortcutCommand,
   ShortcutEnvironment,
   ShortcutOverrides,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
-import { withShortcut } from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
+import { withShortcut } from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { SpeechSettingsRows } from "../src/features/settings/SpeechSettingsRows";

@@ -1,6 +1,6 @@
-import type { LibraryFolder, StoredFileWorkflowFolder } from "@openbot/contracts/ipc";
-import { Button, ChevronRight, Folder, Waypoints } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
+import type { LibraryFolder, StoredFileWorkflowFolder } from "@brewbot/contracts/ipc";
+import { Button, ChevronRight, Folder, Waypoints } from "@brewbot/ui";
+import type { AgentProfile } from "@brewbot/ui/data";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";

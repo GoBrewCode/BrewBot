@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { createEffect, onCleanup, untrack } from "solid-js";
 import { createShortcut, useShortcutOverrides } from "../../keyboard-shortcut-preference";
 

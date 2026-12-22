@@ -2,7 +2,7 @@ import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { appendFile, mkdir, open, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_COMPUTER_APPROVAL_MS,
   CLIENT_COMPUTER_LIMITS,
@@ -17,7 +17,7 @@ import {
   type ClientComputerPlatform,
   type ClientComputerPresence,
   type ClientComputerResult,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Fiber, Semaphore } from "effect";
 import { ClientComputerFailed } from "../backend/agent/client-computer-tools";
 import type { RemoteComputerUse, RemoteComputerUseAgent } from "./client-computer-use";

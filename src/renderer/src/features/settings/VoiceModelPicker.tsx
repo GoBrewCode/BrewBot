@@ -1,4 +1,4 @@
-import { VOICE_KEY_PROVIDER_NAMES, type VoiceModelPhase, type WhisperLanguage } from "@openbot/contracts/ipc";
+import { VOICE_KEY_PROVIDER_NAMES, type VoiceModelPhase, type WhisperLanguage } from "@brewbot/contracts/ipc";
 import {
   Badge,
   Button,
@@ -22,8 +22,8 @@ import {
   Text,
   Volume2,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, Show } from "solid-js";
 import {

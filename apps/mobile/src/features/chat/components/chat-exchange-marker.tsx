@@ -1,5 +1,5 @@
-import type { AgentExchangeSummary } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { AgentExchangeSummary } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { Link } from "expo-router";
 import type { ReactNode } from "react";
 import { View } from "react-native";

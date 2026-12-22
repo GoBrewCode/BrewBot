@@ -1,4 +1,4 @@
-import type { DashboardPageTabs } from "@openbot/ui/features/dashboard/DashboardView";
+import type { DashboardPageTabs } from "@brewbot/ui/features/dashboard/DashboardView";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 
 const tabsKey = (serverId: string) => `openbot:dashboard-tabs:${serverId}`;

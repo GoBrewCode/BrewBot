@@ -1,5 +1,5 @@
 import { rm } from "node:fs/promises";
-import { TEAM_PROTOCOL_V2_MAX_FILE_SET_BYTES } from "@openbot/contracts/team-protocol/v2";
+import { TEAM_PROTOCOL_V2_MAX_FILE_SET_BYTES } from "@brewbot/contracts/team-protocol/v2";
 import { Effect, Fiber } from "effect";
 import { remoteCall } from "./remote-service-effects";
 

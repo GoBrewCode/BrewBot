@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { app, protocol, session } from "electron";
 import { routeOnePasswordFetchThroughSession } from "../src/main/onepassword-fetch";
 import { argument, fixturePaths } from "./electron-fixture";

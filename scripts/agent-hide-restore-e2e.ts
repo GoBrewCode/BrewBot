@@ -4,29 +4,29 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent, type HiddenAgentsSnapshot } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { AGENT_PROVIDERS, type AgentEvent, type HiddenAgentsSnapshot } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   AGENT_HIDDEN_CAPABILITY,
   AGENT_HIDDEN_CODECS,
   AGENT_HIDDEN_ROUTES,
   agentHiddenEvent,
-} from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V7 } from "@openbot/contracts/team-protocol/v7";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import { teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V7 } from "@brewbot/contracts/team-protocol/v7";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
 import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox-store";
-import type { OpenBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
+import type { BrewBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { completeLines } from "./complete-lines";
 
@@ -122,7 +122,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
 plugin({
@@ -280,7 +280,7 @@ let host: Host | null = null;
 const sockets: WebSocket[] = [];
 
 async function startHost(mode: "app" | "stores-only" = "app"): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

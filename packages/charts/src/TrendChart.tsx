@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { area, type CurveFactory, curveLinear, curveMonotoneX, curveStepAfter, line } from "d3-shape";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { type BrushLine, ChartBrush } from "./chart-brush";

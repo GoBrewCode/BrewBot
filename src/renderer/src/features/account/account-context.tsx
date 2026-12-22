@@ -1,4 +1,4 @@
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   type AccountUsage,
   type AccountUsageLimit,
@@ -7,8 +7,8 @@ import {
   type CentralAuthState,
   keepUsageCredits,
   withReadCredits,
-} from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { currentText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createStore, flush, onCleanup, onSettled } from "solid-js";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
 import { createSimpleContext } from "../../simple-context";

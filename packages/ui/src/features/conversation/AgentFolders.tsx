@@ -8,7 +8,7 @@ import {
   agentFolderName,
   agentFolderParent,
   isWholeDrivePath,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Button,
   Folder,
@@ -22,8 +22,8 @@ import {
   toast,
   Upload,
   X,
-} from "@openbot/ui";
-import { SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
+} from "@brewbot/ui";
+import { SettingsLinkGroup, SettingsLinkRow } from "@brewbot/ui/components/SettingsPanel";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 

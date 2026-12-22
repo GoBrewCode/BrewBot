@@ -2,9 +2,9 @@
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
-  column-gap: var(--openbot-space-3);
-  row-gap: var(--openbot-space-3);
-  padding: var(--openbot-space-4);
+  column-gap: var(--brewbot-space-3);
+  row-gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-4);
 }
 
 .credits-hold-card > .ui-block-content > .ui-block-header {
@@ -38,18 +38,18 @@
 }
 
 .credits-hold-dont-ask {
-  margin-inline: calc(var(--openbot-space-4) * -1) auto;
+  margin-inline: calc(var(--brewbot-space-4) * -1) auto;
 }
 
 .credits-hold-amount {
   display: inline;
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-semibold);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .credits-hold-own {
   display: block;
-  margin-block-start: var(--openbot-space-1);
+  margin-block-start: var(--brewbot-space-1);
 }
 
 .credits-hold-amount > .credit-icon {

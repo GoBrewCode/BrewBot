@@ -1,16 +1,16 @@
-import { isOpenBillingStatus } from "@openbot/contracts/billing";
-import { DEFAULT_TEAM_MEMBER_LIMIT, INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { InviteSummary, TeamInviteSummary, TeamPresenceMember, TeamRole } from "@openbot/contracts/ipc";
+import { isOpenBillingStatus } from "@brewbot/contracts/billing";
+import { DEFAULT_TEAM_MEMBER_LIMIT, INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { InviteSummary, TeamInviteSummary, TeamPresenceMember, TeamRole } from "@brewbot/contracts/ipc";
 import {
   LICENSE_INCLUDED_USERS,
   LICENSE_MAX_USERS,
   type License,
   licenseMonthlyAmount,
   licensePlanOf,
-} from "@openbot/contracts/license";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import type { AppTextKey } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/license";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
+import type { AppTextKey } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   Alert,
   AlertContent,
@@ -49,12 +49,12 @@ import {
   Text,
   Trash2,
   UserRound,
-} from "@openbot/ui";
-import { formatMinorMoney } from "@openbot/ui/features/billing/LicenseSection";
-import { MemberRoleMenu } from "@openbot/ui/features/servers/ServerRoles";
-import { teamMemberName } from "@openbot/ui/features/team/TeamPersonAvatar";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@brewbot/ui";
+import { formatMinorMoney } from "@brewbot/ui/features/billing/LicenseSection";
+import { MemberRoleMenu } from "@brewbot/ui/features/servers/ServerRoles";
+import { teamMemberName } from "@brewbot/ui/features/team/TeamPersonAvatar";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";

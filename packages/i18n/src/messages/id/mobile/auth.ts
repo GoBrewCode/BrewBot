@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Animasikan logo OpenBot",
+  "mobile.auth.logo.animate": "Animasikan logo BrewBot",
   "mobile.auth.logo.animateHint": "Membuat logo mengedipkan mata",
   "mobile.auth.scanQrCode": "Pindai kode QR",
   "mobile.auth.closeScanner": "Tutup pemindai",
@@ -16,19 +16,19 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Memverifikasi kode sekali pakai.",
   "mobile.auth.scanner.checkingServer": "Memeriksa identitas server.",
   "mobile.auth.scanner.keepCentered": "Posisikan kode QR di tengah bingkai.",
-  "mobile.auth.scanner.connectFallback": "OpenBot gagal menghubungkan ponsel ini.",
+  "mobile.auth.scanner.connectFallback": "BrewBot gagal menghubungkan ponsel ini.",
   "mobile.auth.scanner.cameraFailed": "Gagal memulai kamera. Coba lagi.",
   "mobile.auth.camera.pairingReason":
-    "OpenBot hanya menggunakan kamera untuk memindai kode QR sekali pakai yang ditampilkan di aplikasi desktop.",
-  "mobile.auth.camera.invitationReason": "OpenBot hanya menggunakan kamera untuk memindai kode QR undangan.",
+    "BrewBot hanya menggunakan kamera untuk memindai kode QR sekali pakai yang ditampilkan di aplikasi desktop.",
+  "mobile.auth.camera.invitationReason": "BrewBot hanya menggunakan kamera untuk memindai kode QR undangan.",
   "mobile.auth.signIn.title": "Agen Anda, di mana pun.",
-  "mobile.auth.signIn.subtitle": "Hubungkan ke OpenBot di komputer Anda.",
+  "mobile.auth.signIn.subtitle": "Hubungkan ke BrewBot di komputer Anda.",
   "mobile.auth.signIn.helpTitle": "Di mana kode QR berada?",
-  "mobile.auth.signIn.helpStep1": "1. Buka OpenBot di komputer Anda.",
+  "mobile.auth.signIn.helpStep1": "1. Buka BrewBot di komputer Anda.",
   "mobile.auth.signIn.helpStep2": "2. Buka Pengaturan → Koneksi ponsel.",
   "mobile.auth.signIn.helpStep3": "3. Pilih Tambah ponsel → Ya, masuk, lalu pindai kodenya di sini.",
   "mobile.auth.signIn.helpEmail":
-    "Jika Anda menggunakan OpenBot di browser atau server, ketuk Lanjutkan dengan email. Gunakan email akun OpenBot Anda.",
+    "Jika Anda menggunakan BrewBot di browser atau server, ketuk Lanjutkan dengan email. Gunakan email akun BrewBot Anda.",
   "mobile.auth.signIn.emailButton": "Lanjutkan dengan email",
   "mobile.auth.done.title": "Terhubung",
   "mobile.auth.done.body": "Anda sudah masuk.",
@@ -70,25 +70,25 @@ export const messages = {
   "mobile.auth.email.error.inviteCode": "Masukkan tautan undangan atau kode undangan 8 karakter.",
   "mobile.auth.email.error.wait": "Tunggu sebelum meminta kode lain.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot gagal memastikan apakah kode sudah dikirim. Periksa kotak masuk sebelum mengirim kode lain.",
-  "mobile.auth.email.error.sendFailed": "OpenBot gagal mengirim kode. Coba lagi.",
+    "BrewBot gagal memastikan apakah kode sudah dikirim. Periksa kotak masuk sebelum mengirim kode lain.",
+  "mobile.auth.email.error.sendFailed": "BrewBot gagal mengirim kode. Coba lagi.",
   "mobile.auth.email.error.codeIncorrect": "Kode salah. Coba lagi.",
   "mobile.auth.email.error.codeExpired": "Kode ini sudah kedaluwarsa. Kirim kode baru.",
   "mobile.auth.email.error.tooManyAttempts": "Terlalu banyak kode salah. Kirim kode baru.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot gagal memverifikasi kode. Coba lagi.",
+  "mobile.auth.email.error.verifyFailed": "BrewBot gagal memverifikasi kode. Coba lagi.",
   "mobile.auth.error.sessionEnded": "Sesi Anda berakhir. Masuk kembali.",
   "mobile.auth.error.connectionInProgress": "Ada proses koneksi lain yang sedang berlangsung. Tunggu hingga selesai.",
-  "mobile.auth.error.invalidCode": "Ini bukan kode Koneksi ponsel OpenBot yang valid.",
+  "mobile.auth.error.invalidCode": "Ini bukan kode Koneksi ponsel BrewBot yang valid.",
   "mobile.auth.error.codeOutdated": "Buat kode Koneksi ponsel baru di aplikasi desktop yang sudah diperbarui.",
   "mobile.auth.error.alreadySignedIn": "Anda sudah masuk. Keluar sebelum menghubungkan akun lain.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot gagal menjangkau komputer Anda. Pastikan kedua perangkat terhubung ke jaringan Wi-Fi yang sama dan izinkan akses Jaringan Lokal.",
+    "BrewBot gagal menjangkau komputer Anda. Pastikan kedua perangkat terhubung ke jaringan Wi-Fi yang sama dan izinkan akses Jaringan Lokal.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot gagal menjangkau layanan akun. Periksa koneksi Anda dan coba lagi.",
+    "BrewBot gagal menjangkau layanan akun. Periksa koneksi Anda dan coba lagi.",
   "mobile.auth.error.codeExpired": "Kode Koneksi ponsel ini tidak valid atau sudah kedaluwarsa.",
   "mobile.auth.error.revokePreviousFailed":
     "Gagal mencabut sesi ponsel sebelumnya. Periksa koneksi Anda dan pindai lagi.",
-  "mobile.auth.error.verifyFailed": "OpenBot gagal memverifikasi sesi ponsel ini.",
+  "mobile.auth.error.verifyFailed": "BrewBot gagal memverifikasi sesi ponsel ini.",
   "mobile.auth.error.sessionsLoadFailed": "Gagal memuat sesi akun. Coba lagi.",
   "mobile.auth.error.useSignOut": "Pilih Keluar untuk memutuskan koneksi perangkat ini.",
   "mobile.auth.error.desktopSession": "Koneksi sesi desktop tidak dapat diputus dari ponsel.",
@@ -117,9 +117,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Hingga saya aktifkan kembali",
   "mobile.auth.extensionSignIn.snoozedTitle": "Permintaan masuk ditunda",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga {time}.",
+    "BrewBot menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga Anda mengaktifkannya kembali di Pengaturan > Profil.",
+    "BrewBot menolak permintaan ini. Permintaan masuk baru dari ekstensi disembunyikan hingga Anda mengaktifkannya kembali di Pengaturan > Profil.",
   "mobile.auth.extensionSignIn.undo": "Urungkan",
   "mobile.auth.extensionSignIn.approvedTitle": "Berhasil masuk ke ekstensi",
   "mobile.auth.extensionSignIn.approvedBody": "Ekstensi kini menggunakan {email}.",
@@ -127,7 +127,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Angka tidak cocok sehingga tidak ada yang masuk. Jika Anda tidak meminta ini, abaikan saja.",
   "mobile.auth.extensionSignIn.failedTitle": "Gagal menjawab",
-  "mobile.auth.extensionSignIn.failedBody": "OpenBot gagal menjangkau layanan akun. Ekstensi masih menunggu.",
+  "mobile.auth.extensionSignIn.failedBody": "BrewBot gagal menjangkau layanan akun. Ekstensi masih menunggu.",
   "mobile.auth.extensionSignIn.expiredTitle": "Permintaan kedaluwarsa",
   "mobile.auth.extensionSignIn.expiredBody": "Ekstensi berhenti menunggu. Mulai lagi di ekstensi.",
 } as const satisfies PartialTranslation<typeof source>;

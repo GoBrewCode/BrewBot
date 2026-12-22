@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 
 const READY_TIMEOUT_MS = 180_000;
 const CALL_TIMEOUT_MS = 300_000;

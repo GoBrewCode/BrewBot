@@ -4,10 +4,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { archiveParts, archiveScript, B2_HOST, newArchiveKey, PARALLEL_PARTS, uploadedParts } from "./pool-archive";
 
-const logger = createOpenBotLogger("pool-archive-upload-e2e");
+const logger = createBrewBotLogger("pool-archive-upload-e2e");
 const output = resolve(import.meta.dirname, "../../.openbot-build/pool-archive-upload-e2e");
 const partSize = 256 * 1024;
 const payload = Buffer.concat([randomBytes(40 * partSize + 123), Buffer.alloc(8 * partSize)]);

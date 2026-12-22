@@ -2,18 +2,18 @@ import {
   attachmentReferenceIds,
   expandAttachmentReferences,
   serializeAttachmentReference,
-} from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AttachmentSummary, FilePreview } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@brewbot/contracts/attachment-references";
+import { expandChatTagReferences } from "@brewbot/contracts/chat-tag-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AttachmentSummary, FilePreview } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import type { AgentMessage } from "@brewbot/ui/data";
 import {
   type ComposerPasteResult,
   type ComposerSelection,
   expandComposerMentions,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/ComposerEditor";
+import { currentText } from "@brewbot/ui/text";
 import { writeClipboardText } from "../../clipboard";
 import { keptSpaces } from "../../selection-copy";
 

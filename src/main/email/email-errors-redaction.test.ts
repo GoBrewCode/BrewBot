@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { registerSecretValue, teeLogLines } from "@openbot/logging";
+import { registerSecretValue, teeLogLines } from "@brewbot/logging";
 import { afterEach, describe, expect, it } from "vitest";
 import { imapReplyLogger, mailFailure } from "./email-errors";
 

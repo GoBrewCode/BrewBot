@@ -1,5 +1,5 @@
-import { AppLogo } from "@openbot/brand";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { AppLogo } from "@brewbot/brand";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AppVariant,
   DynamicIslandAction,
@@ -10,15 +10,15 @@ import type {
   DynamicIslandPromptItem,
   DynamicIslandQuestionItem,
   DynamicIslandTakeoverItem,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
   DYNAMIC_ISLAND_DEFAULT_COMPACT_HEIGHT,
   DYNAMIC_ISLAND_SIZE_LIMITS,
   dynamicIslandCompactHeight,
   MCP_ELICITATION_DECISION_QUESTION_ID,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   ArrowUp,
   Badge,
@@ -39,10 +39,10 @@ import {
   Monitor,
   OctagonX,
   Spinner,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import { Dynamic, type JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -77,7 +77,7 @@ import {
   waitForAnimations,
 } from "./openbot-dynamic-island-motion";
 
-export interface OpenBotDynamicIslandProps {
+export interface BrewBotDynamicIslandProps {
   presentation: DynamicIslandPresentation;
   state: DynamicIslandViewState;
   displayMode?: "notch" | "island";
@@ -166,7 +166,7 @@ type StatusMode = Extract<
   "working" | "message" | "question" | "approval" | "takeover" | "failed"
 >;
 
-interface OpenBotIslandModeConfig {
+interface BrewBotIslandModeConfig {
   label: AppTextKey;
   ariaLive?: "polite";
   badge?: {
@@ -192,7 +192,7 @@ const STATUS_SHARED_TRAILING: SharedLeadingMotion = {
   island: { x: 124, y: 51, scale: 1.08 },
 };
 
-const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], OpenBotIslandModeConfig> = {
+const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], BrewBotIslandModeConfig> = {
   idle: {
     label: "island.label.idle",
   },
@@ -344,7 +344,7 @@ function scaleCompactWidth(width: number, floor: number, percent: number, minimu
   return Math.max(Math.min(minimum, width), Math.ceil((floor + ((width - floor) * percent) / 100) / 2) * 2);
 }
 
-export function openBotIdleCompactWidth(
+export function brewBotIdleCompactWidth(
   displayMode: "notch" | "island" | undefined,
   notchSize: DynamicIslandNotchSize | undefined,
   percent: number,
@@ -403,7 +403,7 @@ function measureCompactText(text: string, weight: number, fontSize: number): num
   return (estimatedWidth * fontSize) / STATUS_COMPACT_NAME_FONT_SIZE;
 }
 
-export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Element {
+export function BrewBotDynamicIsland(props: BrewBotDynamicIslandProps): JSX.Element {
   const { t } = useText();
   const initialPresentation = untrack(() => props.presentation);
   const [visiblePresentation, setVisiblePresentation] = createSignal(initialPresentation);
@@ -457,7 +457,7 @@ export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Elem
     const geometry = compactGeometry();
     if (geometry) return props.displayMode === "island" ? geometry.island.width : geometry.notch.width;
     if (idleFoldedIntoNotch()) return props.notchSize?.width;
-    return openBotIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
+    return brewBotIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
   };
   const compactHeight = () => {
     const percent = heightPercent();
@@ -1237,7 +1237,7 @@ export function ApprovalContent(props: {
   onAction: (action: DynamicIslandAction) => Promise<boolean> | undefined;
 }): JSX.Element {
   const { t, sourceText } = useText();
-  const openInOpenBot = () =>
+  const openInBrewBot = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1273,7 +1273,7 @@ export function ApprovalContent(props: {
       <div class="dynamic-island-surface-actions" data-island-motion-content>
         <IslandActionError message={props.actionError} />
         <Show when={props.allowDesktopReview !== false}>
-          <Button size="sm" variant="ghost" onClick={openInOpenBot}>
+          <Button size="sm" variant="ghost" onClick={openInBrewBot}>
             {t("island.action.reviewInOpenBot")}
           </Button>
         </Show>
@@ -1362,7 +1362,7 @@ function QuestionContent(props: {
     const question = currentQuestion();
     return question ? pickedLabels(question).includes(label) : false;
   };
-  const openInOpenBot = () =>
+  const openInBrewBot = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1537,7 +1537,7 @@ function QuestionContent(props: {
         <Button size="sm" variant="ghost" onClick={props.onClose}>
           {t("island.action.later")}
         </Button>
-        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInOpenBot}>
+        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInBrewBot}>
           {t("island.action.answerInOpenBot")}
         </Button>
         <Show when={choosingSeveral()}>

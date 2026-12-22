@@ -22,28 +22,28 @@ import {
   type WorkflowNode,
   workflowFileAssetBytes,
   workflowVideoLengthChoices,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_ACCESS_CODECS, AGENT_ACCESS_ROUTES } from "@openbot/contracts/team-protocol/agent-access-v1";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_ACCESS_CODECS, AGENT_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/agent-access-v1";
 import {
   decodeTeamProtocolSupportExpanded,
   TEAM_CURRENT_CAPABILITIES,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { LIBRARY_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/library-folders-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { STORAGE_ROUTES } from "@openbot/contracts/team-protocol/storage-v1";
-import { STORAGE_WORKFLOW_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/storage-workflow-files-v1";
-import { TEAM_PROTOCOL_V7 } from "@openbot/contracts/team-protocol/v7";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@brewbot/contracts/team-protocol/current";
+import { LIBRARY_FOLDERS_ROUTES } from "@brewbot/contracts/team-protocol/library-folders-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
+import { STORAGE_ROUTES } from "@brewbot/contracts/team-protocol/storage-v1";
+import { STORAGE_WORKFLOW_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/storage-workflow-files-v1";
+import { TEAM_PROTOCOL_V7 } from "@brewbot/contracts/team-protocol/v7";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import {
   WORKFLOW_PRESENCE_CAPABILITY,
   WORKFLOW_PRESENCE_LIMITS,
@@ -51,85 +51,85 @@ import {
   type WorkflowSpotEvent,
   type WorkflowSpotPoint,
   workflowSpotEvent,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { WORKFLOWS_AGENT_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-agent-files-v1";
-import { WORKFLOWS_ANSWERS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-answers-v1";
-import { WORKFLOWS_CHANNELS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-channels-v1";
-import { WORKFLOWS_CHATS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-chats-v1";
+} from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { WORKFLOWS_AGENT_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-agent-files-v1";
+import { WORKFLOWS_ANSWERS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-answers-v1";
+import { WORKFLOWS_CHANNELS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-channels-v1";
+import { WORKFLOWS_CHATS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-chats-v1";
 import {
   WORKFLOWS_CREDIT_MEDIA_UNAVAILABLE_CAPABILITY,
   WORKFLOWS_CREDIT_MEDIA_UNAVAILABLE_CODECS,
   WORKFLOWS_CREDIT_MEDIA_UNAVAILABLE_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-credit-media-unavailable-v1";
+} from "@brewbot/contracts/team-protocol/workflows-credit-media-unavailable-v1";
 import {
   WORKFLOWS_CREDIT_MEDIA_CAPABILITY,
   WORKFLOWS_CREDIT_MEDIA_CODECS,
   WORKFLOWS_CREDIT_MEDIA_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-credit-media-v1";
-import { WORKFLOWS_EMAIL_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-email-v1";
+} from "@brewbot/contracts/team-protocol/workflows-credit-media-v1";
+import { WORKFLOWS_EMAIL_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-email-v1";
 import {
   WORKFLOWS_HIGGSFIELD_CAPABILITY,
   WORKFLOWS_HIGGSFIELD_CODECS,
   WORKFLOWS_HIGGSFIELD_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-higgsfield-v1";
-import { WORKFLOWS_MEDIA_ACCOUNT_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-account-v1";
+} from "@brewbot/contracts/team-protocol/workflows-higgsfield-v1";
+import { WORKFLOWS_MEDIA_ACCOUNT_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-media-account-v1";
 import {
   WORKFLOWS_MEDIA_CATALOG_CAPABILITY,
   WORKFLOWS_MEDIA_CATALOG_CODECS,
   WORKFLOWS_MEDIA_CATALOG_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-media-catalog-v1";
+} from "@brewbot/contracts/team-protocol/workflows-media-catalog-v1";
 import {
   WORKFLOWS_MEDIA_CATALOG_V2_CAPABILITY,
   WORKFLOWS_MEDIA_CATALOG_V2_CODECS,
   WORKFLOWS_MEDIA_CATALOG_V2_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-media-catalog-v2";
-import { WORKFLOWS_MEDIA_CLIPS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-clips-v1";
+} from "@brewbot/contracts/team-protocol/workflows-media-catalog-v2";
+import { WORKFLOWS_MEDIA_CLIPS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-media-clips-v1";
 import {
   WORKFLOWS_MEDIA_SERVICE_ACCOUNT_CAPABILITY,
   WORKFLOWS_MEDIA_SERVICE_ACCOUNT_CODECS,
   WORKFLOWS_MEDIA_SERVICE_ACCOUNT_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-media-service-account-v1";
-import { WORKFLOWS_MEDIA_SIZE_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-size-v1";
-import { WORKFLOWS_MEDIA_TRANSPARENT_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-transparent-v1";
+} from "@brewbot/contracts/team-protocol/workflows-media-service-account-v1";
+import { WORKFLOWS_MEDIA_SIZE_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-media-size-v1";
+import { WORKFLOWS_MEDIA_TRANSPARENT_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-media-transparent-v1";
 import {
   WORKFLOWS_MEDIA_CAPABILITY,
   WORKFLOWS_MEDIA_CODECS,
   WORKFLOWS_MEDIA_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-media-v1";
+} from "@brewbot/contracts/team-protocol/workflows-media-v1";
 import {
   WORKFLOWS_PAUSE_CAPABILITY,
   WORKFLOWS_PAUSE_CODECS,
   WORKFLOWS_PAUSE_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-pause-v1";
+} from "@brewbot/contracts/team-protocol/workflows-pause-v1";
 import {
   WORKFLOWS_PORTABLE_CAPABILITY,
   WORKFLOWS_PORTABLE_CODECS,
   WORKFLOWS_PORTABLE_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-portable-v1";
+} from "@brewbot/contracts/team-protocol/workflows-portable-v1";
 import {
   WORKFLOWS_STEP_SETTINGS_CAPABILITY,
   WORKFLOWS_STEP_SETTINGS_CODECS,
   WORKFLOWS_STEP_SETTINGS_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-step-settings-v1";
+} from "@brewbot/contracts/team-protocol/workflows-step-settings-v1";
 import {
   WORKFLOWS_SUNRA_CAPABILITY,
   WORKFLOWS_SUNRA_CODECS,
   WORKFLOWS_SUNRA_ROUTES,
-} from "@openbot/contracts/team-protocol/workflows-sunra-v1";
+} from "@brewbot/contracts/team-protocol/workflows-sunra-v1";
 import {
   WORKFLOW_STEP_TEXT_LIMIT,
   WORKFLOWS_CAPABILITY,
   WORKFLOWS_CODECS,
   WORKFLOWS_ROUTES,
   workflowsEvent,
-} from "@openbot/contracts/team-protocol/workflows-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/workflows-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   decodeRemoteWorkflowDetail,
   decodeRemoteWorkflowMediaUnavailable,
   decodeRemoteWorkflowRunDetail,
   decodeRemoteWorkflowVersions,
-} from "@openbot/team-client/workflow-decoding";
+} from "@brewbot/team-client/workflow-decoding";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { providerLabel } from "../src/backend/agent/thread-items";
@@ -139,7 +139,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/library-folders-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
 import { type WorkflowFileOwnerSources, workflowFileOwners } from "../src/backend/workflows/workflow-file-owners";
@@ -448,7 +448,7 @@ process.env.OPENBOT_CODEX_PATH = fakeCodex;
 process.env.CODEX_HOME = join(home, ".codex");
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agents: AgentService;
   workflows: WorkflowsHandle;
   workflowStore: WorkflowStore;
@@ -465,7 +465,7 @@ let failingAgent = "";
 const localSpotListeners = new Set<(event: WorkflowSpotEvent) => void>();
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

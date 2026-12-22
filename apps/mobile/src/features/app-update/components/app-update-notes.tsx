@@ -1,4 +1,4 @@
-import type { MobileReleaseNoteGroup, MobileReleaseNotes } from "@openbot/contracts/mobile-features";
+import type { MobileReleaseNoteGroup, MobileReleaseNotes } from "@brewbot/contracts/mobile-features";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { type PropsWithChildren, type ReactNode, useState } from "react";

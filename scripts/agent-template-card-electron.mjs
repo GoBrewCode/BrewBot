@@ -39,13 +39,13 @@ async function main() {
     const counts = {};
     for (const item of control.items) {
       const base64 = await window.webContents.executeJavaScript(
-        `window.openBotAgentTemplateCard.render(${JSON.stringify(item.request)})`,
+        `window.brewBotAgentTemplateCard.render(${JSON.stringify(item.request)})`,
       );
       if (typeof base64 !== "string") throw new Error(`The page drew nothing for ${item.fileName}.`);
       await writeFile(path.join(control.outputDirectory, item.fileName), Buffer.from(base64, "base64"));
       if (item.countColor) {
         counts[item.fileName] = await window.webContents.executeJavaScript(
-          `window.openBotAgentTemplateCard.countColor(${JSON.stringify(base64)}, ${JSON.stringify(item.countColor)}, ${control.tolerance})`,
+          `window.brewBotAgentTemplateCard.countColor(${JSON.stringify(base64)}, ${JSON.stringify(item.countColor)}, ${control.tolerance})`,
         );
       }
       console.log(`agent-template-card: drew ${item.fileName}`);

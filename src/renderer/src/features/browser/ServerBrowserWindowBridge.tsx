@@ -1,7 +1,7 @@
-import { TEAM_BROWSER_NAVIGATION_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { classifyFailure } from "@openbot/telemetry";
-import { BROWSER_NEW_TAB_URL, browserAddressUrl } from "@openbot/ui/features/browser/browser-suggestions";
-import { currentText } from "@openbot/ui/text";
+import { TEAM_BROWSER_NAVIGATION_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { classifyFailure } from "@brewbot/telemetry";
+import { BROWSER_NEW_TAB_URL, browserAddressUrl } from "@brewbot/ui/features/browser/browser-suggestions";
+import { currentText } from "@brewbot/ui/text";
 import { createMemo, Show } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { usePlatform } from "../../platform";

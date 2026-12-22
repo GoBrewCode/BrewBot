@@ -1,4 +1,4 @@
-import { SELECTION_POPUP_GROWTH, SELECTION_SPEECH_LIMIT } from "@openbot/contracts/ipc";
+import { SELECTION_POPUP_GROWTH, SELECTION_SPEECH_LIMIT } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   decodeGlobalShortcutStatus,

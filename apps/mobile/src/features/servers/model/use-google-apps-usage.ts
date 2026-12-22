@@ -3,7 +3,7 @@ import {
   googleAppsAllowance,
   googleAppsCallTotal,
   googleAppsPace,
-} from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/google-apps-usage";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { useHostSetting } from "@/features/servers/model/use-host-setting";
 import { useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";

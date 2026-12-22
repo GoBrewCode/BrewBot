@@ -1,7 +1,7 @@
-import { optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { optionalServerAppearanceField } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
+import { optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { optionalServerAppearanceField } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import type { RemoteTeamHost } from "@brewbot/team-client/remote-directory";
 
 function cacheKey(accountId: string): string {
   return `openbot.web.hosts:${accountId}`;

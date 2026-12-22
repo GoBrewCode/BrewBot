@@ -2,7 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { EventEmitter } from "node:events";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { utilityProcess } from "electron";
 import { type LaunchedProcess, type ProcessLaunchOptions, releaseProcessOutput } from "../backend/process-launch";
 import {
@@ -11,7 +11,7 @@ import {
   type ProcessLauncherRequest,
 } from "./process-launcher-protocol";
 
-const logger = createOpenBotLogger("process-launcher");
+const logger = createBrewBotLogger("process-launcher");
 
 const MAX_FAILED_HOST_STARTS = 3;
 

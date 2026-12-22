@@ -4,9 +4,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
-import { CREDIT_MEDIA_REQUEST_PART } from "@openbot/contracts/credit-media";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { ACCOUNT_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
+import { CREDIT_MEDIA_REQUEST_PART } from "@brewbot/contracts/credit-media";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { plugin } from "bun";
 import { getPlatformProxy } from "wrangler";
 

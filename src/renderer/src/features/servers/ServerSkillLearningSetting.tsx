@@ -1,4 +1,4 @@
-import { type HostSkillLearning, isSkillLearningMode, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import { type BrewBotDesktopApi, type HostSkillLearning, isSkillLearningMode } from "@brewbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -10,11 +10,11 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostSkillLearningCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getSkillLearning" | "setSkillLearning">;
+export type HostSkillLearningCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getSkillLearning" | "setSkillLearning">;
 
 export interface ServerSkillLearningOptions {
   calls?: HostSkillLearningCalls;

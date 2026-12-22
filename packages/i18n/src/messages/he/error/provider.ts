@@ -3,28 +3,28 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot לא הצליח לרשום שרתי MCP בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את OpenBot.",
+    "BrewBot לא הצליח לרשום שרתי MCP בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את BrewBot.",
   "error.provider.computerUseConfig":
-    "OpenBot לא הצליח לרשום את שליטה במחשב בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את OpenBot. אפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
-  "error.provider.codexUnresponsive": "Codex הפסיק להגיב, ולכן OpenBot סיים את התהליך שלו.",
-  "error.provider.acpUnresponsive": "{provider} לא הגיב בזמן, ולכן OpenBot סיים את התהליך שלו.",
+    "BrewBot לא הצליח לרשום את שליטה במחשב בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את BrewBot. אפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
+  "error.provider.codexUnresponsive": "Codex הפסיק להגיב, ולכן BrewBot סיים את התהליך שלו.",
+  "error.provider.acpUnresponsive": "{provider} לא הגיב בזמן, ולכן BrewBot סיים את התהליך שלו.",
   "error.provider.acpSignInLost":
-    "ההתחברות של {provider} אבדה, ולכן OpenBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
+    "ההתחברות של {provider} אבדה, ולכן BrewBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} דחה הודעה, ולכן OpenBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
+    "{provider} דחה הודעה, ולכן BrewBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpServerLost": "{provider} איבד את החיבור שלו. יש לשלוח את ההודעה שוב.",
-  "error.provider.acpServerLostEnded": "{provider} איבד את החיבור שלו, ולכן OpenBot סיים את התהליך שלו.",
+  "error.provider.acpServerLostEnded": "{provider} איבד את החיבור שלו, ולכן BrewBot סיים את התהליך שלו.",
   "error.provider.acpSettingsTimedOut": "{provider} לא הגיב בזמן. יש לנסות שוב בעוד רגע.",
   "error.provider.acpPlanUsedUp":
     "{provider} מדווח שהתוכנית שלך נוצלה במלואה. יש לבחור מודל אחר או לשדרג את התוכנית של {provider}.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} לא טען את הכלים של OpenBot, ולכן הסוכן הזה לא יכול להשתמש בהם או להגיע לחברי הצוות שלו. מדיניות צוות של {provider} יכולה לחסום שרתי MCP מקומיים. יש לבקש ממנהל הצוות לאפשר אותם, ואז לנסות שוב.",
+    "{provider} לא טען את הכלים של BrewBot, ולכן הסוכן הזה לא יכול להשתמש בהם או להגיע לחברי הצוות שלו. מדיניות צוות של {provider} יכולה לחסום שרתי MCP מקומיים. יש לבקש ממנהל הצוות לאפשר אותם, ואז לנסות שוב.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} הריץ את ההודעה הזו בלי הכלים של OpenBot, ולכן הסוכן לא יכול היה להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לנסות שוב.",
+    "{provider} הריץ את ההודעה הזו בלי הכלים של BrewBot, ולכן הסוכן לא יכול היה להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לנסות שוב.",
   "error.provider.acpOwnMcpServerFailed":
     "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, ולכן התשובה נעצרה. השרת הזה נמצא בהגדרות {provider} שלך, ולא ב-OpenBot. הסר את השרת משם או תקן אותו, ואז התחל צ׳אט חדש.",
   "error.provider.endpointsReadOnly":
-    "נקודות הקצה השמורות נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותן.",
+    "נקודות הקצה השמורות נכתבו בגרסה חדשה יותר של BrewBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את BrewBot כדי לשנות אותן.",
   "error.provider.endpointNoSecureStorage":
     "במחשב הזה אין אחסון מאובטח, ולכן לא ניתן לשמור מפתח API או כותרת. יש להסיר אותם, או להשתמש בנקודת קצה שלא דורשת פרטי הזדהות.",
   "error.provider.endpointDuplicate": "כבר נשמרה נקודת קצה עם מזהה הספק הזה. יש להסיר אותה קודם, או להשתמש במזהה אחר.",
@@ -34,21 +34,21 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "המחשב הזה לא יכול לקרוא את מפתח ה-API והכותרות השמורים. יש להזין שוב את מפתח ה-API ואת הכותרות, כדי שאף אחד מהם לא יאבד.",
   "error.provider.discoveryTimeout": "{host} לא הגיב בזמן.",
-  "error.provider.discoveryUnreachable": "OpenBot לא הצליח להתחבר אל {host}.",
+  "error.provider.discoveryUnreachable": "BrewBot לא הצליח להתחבר אל {host}.",
   "error.provider.discoveryRedirect": "{host} שלח הפניה. יש להזין את הכתובת הסופית של השרת.",
   "error.provider.discoveryRefused": "{host} דחה את הבקשה. יש לבדוק את מפתח ה-API ואת הכותרות.",
   "error.provider.discoveryHttp": "{host} השיב עם HTTP {status}.",
   "error.provider.discoveryTooLarge": "רשימת המודלים מ-{host} גדולה מדי.",
   "error.provider.discoveryInvalid": "{host} לא שלח רשימת מודלים תואמת OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "הגדרות הזיהוי נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותן.",
+    "הגדרות הזיהוי נכתבו בגרסה חדשה יותר של BrewBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את BrewBot כדי לשנות אותן.",
   "error.provider.detectionEntryInvalid":
     "כתובת חייבת להיות URL מסוג http:// או https:// בלי סיסמה, ותיקייה חייבת להיות נתיב מוחלט.",
   "error.provider.detectionEntriesTooMany": "יש יותר מדי כתובות או תיקיות.",
   "error.provider.credentialFileUnreadable": "לא ניתן לקרוא את קובץ פרטי ההזדהות של הספק.",
   "error.provider.credentialFileTooLarge": "קובץ פרטי ההזדהות של הספק גדול מדי.",
   "error.provider.environmentNameInvalid": "{name} אינו שם משתנה תקין. השתמשו באותיות, ספרות ו-_, ואל תתחילו בספרה.",
-  "error.provider.environmentNameReserved": "OpenBot מגדיר את {name} לספק הזה. הסירו את המשתנה הזה.",
+  "error.provider.environmentNameReserved": "BrewBot מגדיר את {name} לספק הזה. הסירו את המשתנה הזה.",
   "error.provider.environmentNameDuplicate": "{name} מופיע ברשימה יותר מפעם אחת.",
   "error.provider.environmentValueTooLong": "הערך של {name} ארוך מדי.",
   "error.provider.environmentTooMany": "לספק יכולים להיות עד {limit} משתנים.",
@@ -75,9 +75,9 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "סכום הביקורת של הרישיון של Bun אינו תואם.",
   "error.provider.bunxDamaged": "מריץ מנהל החבילות של Bun חסר או פגום.",
   "error.provider.releaseSourcesUnreachable":
-    "OpenBot לא הצליח להגיע למקורות הגרסאות של הספק. יש לבדוק את החיבור ולנסות שוב.",
+    "BrewBot לא הצליח להגיע למקורות הגרסאות של הספק. יש לבדוק את החיבור ולנסות שוב.",
   "error.provider.runtimesUnsupported": "סביבות הרצה של ספקים אינן זמינות בפלטפורמה הזו.",
-  "error.provider.closing": "OpenBot נסגר.",
+  "error.provider.closing": "BrewBot נסגר.",
   "error.provider.removeWhileOn": "יש לכבות את הספק לפני הסרת ההורדה שלו.",
   "error.provider.removeWhileDownloading": "יש להמתין לסיום ההורדה ואז להסיר אותה.",
   "error.provider.removeIncomplete": "תוכנה משתמשת בחלק מהקבצים של ה-CLI הזה. יש לסגור אותה ואז לנסות שוב.",
@@ -89,22 +89,22 @@ export const messages = {
   "error.provider.downloadStalled":
     "ההורדה נעצרה כי לא הגיעו נתונים במשך דקה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
   "error.provider.downloadUnreachable":
-    "OpenBot לא הצליח להוריד קובץ של סביבת ההרצה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
+    "BrewBot לא הצליח להוריד קובץ של סביבת ההרצה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
   "error.provider.downloadSize": "לקובץ שהורד של סביבת ההרצה יש גודל לא צפוי.",
   "error.provider.downloadIntegrity": "הורדת סביבת ההרצה נכשלה בבדיקת השלמות.",
   "error.provider.runtimeReplacing": "לא ניתן להתקין את סביבת ההרצה כי מופע אחר מחליף אותה.",
   "error.provider.runtimeFilesInUse":
     "לא ניתן להתקין את סביבת ההרצה כי תוכנה אחרת מחזיקה את הקבצים שלה פתוחים. יש לסגור אותה ולנסות שוב.",
   "error.provider.runtimeInstallFailed":
-    "ההורדה הסתיימה, אבל OpenBot לא הצליח להתקין את הקבצים. תוכנת אנטי-וירוס או תוכנה אחרת יכולה לחסום אותם. אפשר לנסות שוב.",
-  "error.provider.runtimeSetupFailed": "OpenBot לא הצליח לסיים את ההגדרה. אפשר לנסות שוב.",
+    "ההורדה הסתיימה, אבל BrewBot לא הצליח להתקין את הקבצים. תוכנת אנטי-וירוס או תוכנה אחרת יכולה לחסום אותם. אפשר לנסות שוב.",
+  "error.provider.runtimeSetupFailed": "BrewBot לא הצליח לסיים את ההגדרה. אפשר לנסות שוב.",
   "error.provider.metadataHttp": "הורדת המטא-נתונים של סביבת ההרצה נכשלה עם HTTP {status}.",
   "error.provider.metadataIntegrity": "המטא-נתונים של סביבת ההרצה נכשלו בבדיקת השלמות.",
   "error.provider.diskSpace": "אין מספיק שטח דיסק פנוי בשביל הספק הזה.",
   "error.provider.unexpectedVersion": "סביבת ההרצה של הספק החזירה גרסה לא צפויה.",
   "error.provider.metadataNoData": "הורדת המטא-נתונים של סביבת ההרצה לא החזירה נתונים.",
   "error.provider.metadataTooLarge": "המטא-נתונים של סביבת ההרצה גדולים מדי.",
-  "error.provider.requestFailed": "OpenBot לא הצליח להוריד את {url}. {reason}",
+  "error.provider.requestFailed": "BrewBot לא הצליח להוריד את {url}. {reason}",
   "error.provider.installRecordMismatch": "רשומת ההתקנה של סביבת ההרצה אינה תואמת.",
   "error.provider.runtimeChecksum": "סכום הביקורת של סביבת ההרצה של הספק אינו תואם.",
   "error.provider.codexReleaseShape": "לגרסה של Codex יש מבנה לא צפוי.",
@@ -144,21 +144,21 @@ export const messages = {
   "error.provider.noModel": "לספק שנבחר אין מודל זמין.",
   "error.provider.noModelNamed": "ל-{provider} אין מודל זמין.",
   "error.provider.acpModelsNotLoaded": "{provider} לא הצליח לטעון את המודלים שלו. יש לשלוח שוב את ההודעה.",
-  "error.provider.acpNoModels": "ה-CLI של ACP לא פרסם אף מודל ACP. OpenBot לא ינחש מודל חלופי.",
+  "error.provider.acpNoModels": "ה-CLI של ACP לא פרסם אף מודל ACP. BrewBot לא ינחש מודל חלופי.",
   "error.provider.endpointRemoveBusy": "יש להמתין לסיום הפעולה הפעילה והתור לפני הסרת נקודת הקצה הזו.",
-  "error.provider.codexOutdated": "Codex CLI {version} ישן מדי. OpenBot דורש גרסה 0.156.0 ומעלה.",
+  "error.provider.codexOutdated": "Codex CLI {version} ישן מדי. BrewBot דורש גרסה 0.156.0 ומעלה.",
   "error.provider.codexNotStarted": "Codex CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.codexNotStartedHint":
     "Codex CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `codex --version` בטרמינל חדש.",
   "error.provider.codexManagedNotStarted": "ChatGPT הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-OpenBot.",
   "error.provider.codexMissing": "ChatGPT לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.claudeOutdated": "Claude Code {version} ישן מדי. OpenBot דורש גרסה 2.1.232 ומעלה.",
+  "error.provider.claudeOutdated": "Claude Code {version} ישן מדי. BrewBot דורש גרסה 2.1.232 ומעלה.",
   "error.provider.claudeNotStarted": "Claude CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `claude --version` בטרמינל חדש.",
   "error.provider.claudeManagedNotStarted": "Claude הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-OpenBot.",
   "error.provider.claudeMissing": "Claude לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.grokOutdated": "Grok CLI {version} ישן מדי. OpenBot דורש גרסה 1.0.5 ומעלה.",
+  "error.provider.grokOutdated": "Grok CLI {version} ישן מדי. BrewBot דורש גרסה 1.0.5 ומעלה.",
   "error.provider.grokNotStarted": "Grok CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.grokNotStartedHint": "Grok CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `grok --version` בטרמינל חדש.",
   "error.provider.grokMissing": "Grok לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
@@ -171,17 +171,17 @@ export const messages = {
   "error.provider.bunVersionUnreadable": "לא ניתן לקרוא את הגרסה של סביבת ההרצה Bun.",
   "error.provider.connectBeforeProfile": "יש לחבר את הספק שנבחר לפני יצירת פרופיל.",
   "error.provider.cliNotReady": "ה-CLI של {provider} אינו מוכן או שאינו מחובר.",
-  "error.provider.cliTimedOut": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. OpenBot ינסה שוב.",
+  "error.provider.cliTimedOut": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. BrewBot ינסה שוב.",
   "error.provider.cliTimedOutRefresh": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. יש לרענן את הספקים כדי לנסות שוב.",
   "error.provider.stoppedBeforeStart": "{provider} נעצר לפני שההודעה הזו התחילה. יש לשלוח את ההודעה שוב.",
   "error.provider.sessionStartTimedOut":
-    "{provider} לא פתח צ׳אט חדש בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את OpenBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
+    "{provider} לא פתח צ׳אט חדש בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את BrewBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את OpenBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
+    "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את BrewBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. יש לשלוח את ההודעה שוב.",
   "error.provider.serviceUnreachable":
-    "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט. OpenBot ינסה שוב.",
+    "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט. BrewBot ינסה שוב.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט ואז לרענן את הספקים.",
   "error.provider.serviceUnreachableTryAgain":
@@ -189,9 +189,9 @@ export const messages = {
   "error.provider.acpStartTimedOut": "{provider} לא סיים להתחיל תוך {seconds} שניות. ייתכן שהמחשב עמוס.",
   "error.provider.acpModelsTimedOut": "{provider} לא הציג את המודלים שלו תוך {seconds} שניות. ייתכן שהמחשב עמוס.",
   "error.provider.startStopped":
-    "{provider} לא התחיל כמה פעמים ברצף, ולכן OpenBot הפסיק לנסות. יש לרענן את הספקים כדי לנסות שוב.",
+    "{provider} לא התחיל כמה פעמים ברצף, ולכן BrewBot הפסיק לנסות. יש לרענן את הספקים כדי לנסות שוב.",
   "error.provider.startPaused":
-    "{provider} לא הופעל כמה פעמים ברציפות. OpenBot ינסה שוב בהודעה או בשגרה הבאה. כדי לנסות עכשיו, רענן את הספקים.",
+    "{provider} לא הופעל כמה פעמים ברציפות. BrewBot ינסה שוב בהודעה או בשגרה הבאה. כדי לנסות עכשיו, רענן את הספקים.",
   "error.provider.tempDiskSpace":
     "{provider} צריך לפחות 1 GB של שטח דיסק פנוי כדי להתחיל. יש לפנות מקום ואז לרענן את הספקים.",
   "error.provider.noCodeSignIn": "לא ניתן להתחבר אל {provider} באמצעות קוד.",
@@ -203,16 +203,16 @@ export const messages = {
   "error.provider.codeLoginNotFinished": "ההתחברות לא הושלמה. יש להתחיל את ההתחברות מחדש.",
   "error.provider.codeLoginUnsupported": "השרת הזה לא יכול להתחבר עם קוד מודבק. יש להתחבר במחשב השרת, בדפדפן שלו.",
   "error.provider.claudeLoginNotSaved":
-    "Claude לא הצליח לשמור את ההתחברות ב-Mac. יש להפעיל מחדש את ה-Mac שמריץ את OpenBot, ואז לחבר שוב את Claude.",
+    "Claude לא הצליח לשמור את ההתחברות ב-Mac. יש להפעיל מחדש את ה-Mac שמריץ את BrewBot, ואז לחבר שוב את Claude.",
   "error.provider.cliBusyRetry": "ה-CLI של {provider} עובד על פעולה. יש להמתין לסיומה ואז לנסות שוב.",
   "error.provider.cliSigningIn": "ה-CLI של {provider} מתחבר. יש לסיים או לבטל את ההתחברות ואז לעדכן.",
   "error.provider.cliBusyUpdate": "ה-CLI של {provider} עובד על פעולה. יש להמתין לסיומה ואז לעדכן.",
-  "error.provider.cliSelectFailed": "OpenBot לא הצליח לבחור את ה-CLI המנוהל שהותקן.",
+  "error.provider.cliSelectFailed": "BrewBot לא הצליח לבחור את ה-CLI המנוהל שהותקן.",
   "error.provider.noAuthenticatedAccount": "{provider} לא החזיר חשבון מאומת.",
   "error.provider.codexModelProvider":
     "Codex במחשב הזה משתמש בספק מודלים אחר, והספק הזה לא משתמש בהתחברות ל-ChatGPT או במפתח API של OpenAI. סוכני ChatGPT יכולים להשתמש בספק הזה כבר עכשיו. כדי להשתמש בחשבון ChatGPT שלך, יש להחזיר את ספק המודלים של Codex ל-OpenAI.",
   "error.provider.signInExpired": "ההתחברות שלך אל {provider} פגה. יש להתחבר שוב כדי להמשיך.",
-  "error.provider.cliActivateFailed": "OpenBot לא הצליח להפעיל את ה-CLI המנוהל.",
+  "error.provider.cliActivateFailed": "BrewBot לא הצליח להפעיל את ה-CLI המנוהל.",
   "error.provider.noMainlandChinaSignIn": "ל-{provider} אין התחברות עבור סין היבשתית.",
   "error.provider.cliNewVersionNotStarted": "הגרסה החדשה לא התחילה.",
   "error.provider.cliBusyReconnect": "ה-CLI של {provider} עובד על פעולה. יש להמתין לסיומה ואז להתחבר מחדש.",
@@ -240,13 +240,13 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     "נקודת הקצה ״{provider}״ דחתה את רמת המאמץ של המודל הזה. בהגדרות שרת ← ספקים, יש לערוך את ״{provider}״. תחת רמות מאמץ, יש להשאיר רק את הרמות שהמודל מקבל, או לבחור ללא הנמקה. ואז לנסות שוב.",
   "error.provider.customEndpointNotFound":
-    "OpenBot לא מוצא את {host}, הכתובת של נקודת הקצה ״{provider}״. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים. אם הכתובת נכונה, יש לבדוק את חיבור הרשת של המחשב שמריץ את OpenBot. ואז לנסות שוב.\n{detail}",
+    "BrewBot לא מוצא את {host}, הכתובת של נקודת הקצה ״{provider}״. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים. אם הכתובת נכונה, יש לבדוק את חיבור הרשת של המחשב שמריץ את BrewBot. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointRefused":
     "נקודת הקצה ״{provider}״ בכתובת {host} לא קיבלה את החיבור, או סגרה אותו. יש לוודא שהשרת שלה פועל ושחומת אש או פרוקסי לא חוסמים אותה. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointCertificate":
-    "המחשב שמריץ את OpenBot לא סומך על אישור האבטחה של נקודת הקצה ״{provider}״ בכתובת {host}. בהגדרות שרת ← ספקים, יש להשתמש בכתובת עם אישור מהימן, או להוסיף את האישור למחשב הזה. ואז לנסות שוב.\n{detail}",
+    "המחשב שמריץ את BrewBot לא סומך על אישור האבטחה של נקודת הקצה ״{provider}״ בכתובת {host}. בהגדרות שרת ← ספקים, יש להשתמש בכתובת עם אישור מהימן, או להוסיף את האישור למחשב הזה. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "OpenBot לא הצליח להתחבר לנקודת הקצה ״{provider}״ בכתובת {host}. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים, ואת חיבור הרשת של המחשב שמריץ את OpenBot. ואז לנסות שוב.\n{detail}",
+    "BrewBot לא הצליח להתחבר לנקודת הקצה ״{provider}״ בכתובת {host}. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים, ואת חיבור הרשת של המחשב שמריץ את BrewBot. ואז לנסות שוב.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "תוקף מפתח ה-API של OpenCode פג. יש ליצור מפתח חדש ב-OpenCode Console, להדביק אותו בהגדרות OpenCode ואז לנסות שוב.",
   "error.provider.opencodeKeyRefused":
@@ -261,7 +261,7 @@ export const messages = {
     "OpenCode לא הצליח לשמור את הפעולה הזו באחסון שלו, ולכן היא נעצרה. יש לשלוח את ההודעה שוב. אם זה קורה לעיתים קרובות, יש להפעיל פחות סוכני OpenCode בו־זמנית ולוודא שיש מקום פנוי בדיסק.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode נעצר כי סוכן פתח קובץ גדול מדי עבורו. זה עצר את העבודה של כל סוכני OpenCode באותו זמן. יש לשלוח את ההודעה שוב. יש לבקש מהסוכנים לא לפתוח קבצים גדולים מכ-7 MB.",
-  "error.provider.opencodeStillStarting": "OpenCode לא סיים להיטען בזמן. OpenBot ינסה שוב.",
+  "error.provider.opencodeStillStarting": "OpenCode לא סיים להיטען בזמן. BrewBot ינסה שוב.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode לא מצליח להגיע לשירות המקומי שלו במחשב שבו הוא פועל. חומת אש, אפליקציית אבטחה או אפליקציית פרוקסי או VPN עלולות לחסום אותו. יש לאשר את OpenCode באפליקציה הזו ולנסות שוב.",
   "error.provider.opencodeRateLimited":
@@ -271,7 +271,7 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "ספק המודלים של OpenCode דיווח על בקשת העלאה לא תקינה. יש לבחור מודל אחר ולהמשיך. כדאי לבדוק שגרות שמורות לפני שיוצרים אותן שוב.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    'המודל הזה לא יכול לקרוא קובץ או תמונה בצ\'אט הזה. OpenBot התחיל סשן OpenCode חדש עם היסטוריית הצ\'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל שיכול לקרוא קבצים. אם הוספת את המודל הזה לספק מותאם אישית, יש לבטל את הסימון של "תמונות" ב"מקבל" בהגדרות שלו.',
+    'המודל הזה לא יכול לקרוא קובץ או תמונה בצ\'אט הזה. BrewBot התחיל סשן OpenCode חדש עם היסטוריית הצ\'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל שיכול לקרוא קבצים. אם הוספת את המודל הזה לספק מותאם אישית, יש לבטל את הסימון של "תמונות" ב"מקבל" בהגדרות שלו.',
   "error.provider.opencodeOutOfMemory":
     "לשרת המודל נגמר הזיכרון עבור השיחה הזו. התחל שיחה חדשה, או טען את המודל עם אורך הקשר קטן יותר והזן את אותו חלון בהגדרות הספק שלו ב-OpenBot.",
   "error.provider.opencodeContextTooSmall":
@@ -298,7 +298,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "ספק המודל חסם את ההודעה הזאת בגלל כללי הבטיחות שלו. יש לשלוח את הבקשה שוב במילים אחרות. אם הוא חוסם גם את ההודעות הבאות, יש להתחיל צ'אט חדש או לבחור מודל אחר.",
   "error.provider.opencodeNetwork":
-    "OpenCode לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את OpenBot ואז לנסות שוב.\n{detail}",
+    "OpenCode לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את BrewBot ואז לנסות שוב.\n{detail}",
   "error.provider.codexStateBusy":
     "ChatGPT עדיין מכין את ההיסטוריה המקומית שלו אחרי הפעלה קודמת. יש להמתין כמה דקות ואז לנסות שוב.",
   "error.provider.codexWorkspaceMissing":
@@ -306,7 +306,7 @@ export const messages = {
   "error.provider.codexThreadInUse":
     "אפליקציית Codex אחרת פתחה את הצ'אט הזה, למשל אפליקציית Codex למחשב, Codex CLI או תוסף IDE. רק אפליקציה אחת בכל פעם יכולה לכתוב לצ'אט של Codex. יש לסגור את הצ'אט באותה אפליקציה ואז לשלוח את ההודעה שוב.",
   "error.provider.realtimeLimitZero":
-    "Linux עצר את הספק כי ל-OpenBot יש מגבלת מעבד בזמן אמת של 0. המגבלה מגיעה מהמערכת שלך. יש להתקין ולהפעיל את rtkit (`rtkit-daemon`), להריץ `systemctl --user restart xdg-desktop-portal`, ואז להפעיל מחדש את OpenBot. הפעלה מחדש של xdg-desktop-portal בלבד לא תעזור כל עוד rtkit חסר.",
+    "Linux עצר את הספק כי ל-OpenBot יש מגבלת מעבד בזמן אמת של 0. המגבלה מגיעה מהמערכת שלך. יש להתקין ולהפעיל את rtkit (`rtkit-daemon`), להריץ `systemctl --user restart xdg-desktop-portal`, ואז להפעיל מחדש את BrewBot. הפעלה מחדש של xdg-desktop-portal בלבד לא תעזור כל עוד rtkit חסר.",
   "error.provider.cpuUnsupported": "המעבד של המחשב הזה לא יכול להריץ את הספק הזה. השתמש בספק אחר.",
   "error.provider.largeMemoryPages":
     "הספק הזה לא יכול לרוץ על ליבת Linux הזו, כי הליבה משתמשת בדפי זיכרון גדולים מ-4 KiB, כמו ב-Raspberry Pi 5 או ב-Asahi Linux. השתמש בליבה עם דפים של 4 KiB או בספק אחר.",
@@ -339,11 +339,11 @@ export const messages = {
     "{provider} נעצר כשבשרת הזה היה חסר זיכרון. יש להפעיל פחות סוכנים בו־זמנית, ואז לשלוח את ההודעה שוב.",
   "error.provider.lowMemoryStoppedHosted":
     "{provider} נעצר כשבשרת הזה היה חסר זיכרון. יש להפעיל פחות סוכנים בו־זמנית, ואז לשלוח את ההודעה שוב. תוכנית גדולה יותר נותנת לשרת יותר זיכרון.",
-  "error.provider.chatgptPageFailed": "OpenBot לא הצליח לפתוח את דף החיבור של ChatGPT.",
+  "error.provider.chatgptPageFailed": "BrewBot לא הצליח לפתוח את דף החיבור של ChatGPT.",
   "error.provider.noneReady": "אין ספק סוכנים מוכן.",
   "error.provider.claudeTurnActive": "יש להמתין לפעולה הפעילה של Claude לפני רענון ההקשר שלו.",
   "error.provider.codexLoginRequired": "Codex דורש התחברות עם מנוי ChatGPT. יש להריץ `codex login`.",
-  "error.provider.cliUpdateFailed": "OpenBot לא הצליח לעדכן את ה-CLI של {provider}. {reason}",
+  "error.provider.cliUpdateFailed": "BrewBot לא הצליח לעדכן את ה-CLI של {provider}. {reason}",
   "error.provider.tryAgain": "יש לנסות שוב.",
   "error.provider.noAgentProcess": "ל-{provider} אין תהליך שרץ עבור הסוכן הזה.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} נעצר לפני שהתהליך של הסוכן התחיל.",
@@ -351,7 +351,7 @@ export const messages = {
   "error.provider.antigravityMissing": "Gemini לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
   "error.provider.antigravityNotStarted": "שרת Gemini נמצא, אך לא ניתן לקרוא את הגרסה שלו.",
   "error.provider.antigravityOverrideInvalid":
-    "שרת Gemini ב-OPENBOT_ANTIGRAVITY_PATH חסר או שאינו ניתן להרצה. יש לתקן את הנתיב או להסיר את המשתנה, ואז להפעיל מחדש את OpenBot.",
+    "שרת Gemini ב-OPENBOT_ANTIGRAVITY_PATH חסר או שאינו ניתן להרצה. יש לתקן את הנתיב או להסיר את המשתנה, ואז להפעיל מחדש את BrewBot.",
   "error.provider.antigravityVersionUnreadable": "לא ניתן לקרוא את הגרסה של שרת Gemini.",
   "error.provider.antigravitySignIn": "יש להתחבר עם Google כדי להשתמש ב-Gemini.",
   "error.provider.antigravityModelAtCapacity":
@@ -374,11 +374,11 @@ export const messages = {
     "Gemini דחה את הבקשה הזו. יש לבחור מודל אחר ולשלוח את ההודעה שוב. אם זה נכשל שוב, יש להתחיל צ'אט חדש.\n{detail}",
   "error.provider.antigravityNetwork": "Gemini איבד את החיבור שלו. יש לשלוח שוב את ההודעה. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini דחה את הבקשה הזו ולא מסר את הסיבה. OpenBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר.",
+    "Gemini דחה את הבקשה הזו ולא מסר את הסיבה. BrewBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini לא הצליח לקרוא את ההיסטוריה השמורה של הצ'אט הזה. OpenBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
+    "Gemini לא הצליח לקרוא את ההיסטוריה השמורה של הצ'אט הזה. BrewBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
   "error.provider.acpTurnStuck":
-    "{provider} לא סיים את התור הקודם שלו, ולכן לא קיבל את ההודעה הזו. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
+    "{provider} לא סיים את התור הקודם שלו, ולכן לא קיבל את ההודעה הזו. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
   "error.provider.antigravityLicenseRefused":
     "Google מציינת שלחשבון שלך אין רישיון להשתמש במודל הזה. יש לבחור מודל אחר ולשלוח את ההודעה שוב.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -414,7 +414,7 @@ export const messages = {
   "error.provider.clineChecksum": "סכום הביקורת של סביבת ההרצה של Cline אינו תואם.",
   "error.provider.clineLicenseChecksum": "סכום הביקורת של הרישיון של Cline אינו תואם.",
   "error.provider.clineMissing": "Cline לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.clineOutdated": "Cline CLI {version} ישן מדי. OpenBot דורש גרסה 3.0.68 ומעלה.",
+  "error.provider.clineOutdated": "Cline CLI {version} ישן מדי. BrewBot דורש גרסה 3.0.68 ומעלה.",
   "error.provider.clineNotStarted": "Cline לא הצליח לפעול. יש להריץ `cline --version` בטרמינל.",
   "error.provider.clineVersionUnreadable": "לא ניתן לקרוא את הגרסה של Cline CLI.",
   "error.provider.clineSignIn": "יש להתחבר עם Cline או להגדיר CLINE_API_KEY כדי להשתמש ב-Cline.",
@@ -422,7 +422,7 @@ export const messages = {
   "error.provider.kimiChecksum": "סכום הביקורת של סביבת ההרצה של Kimi אינו תואם.",
   "error.provider.kimiLicenseChecksum": "סכום הביקורת של הרישיון של Kimi אינו תואם.",
   "error.provider.kimiMissing": "Kimi לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.kimiOutdated": "Kimi CLI {version} ישן מדי. OpenBot דורש גרסה 1.52.0 ומעלה.",
+  "error.provider.kimiOutdated": "Kimi CLI {version} ישן מדי. BrewBot דורש גרסה 1.52.0 ומעלה.",
   "error.provider.kimiNotStarted": "Kimi לא הצליח לפעול. יש להריץ `kimi --version` בטרמינל.",
   "error.provider.kimiVersionUnreadable": "לא ניתן לקרוא את הגרסה של Kimi CLI.",
   "error.provider.kimiSignIn": "יש להתחבר עם Kimi Code כדי להשתמש ב-Kimi.",
@@ -445,7 +445,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes לא הצליח לסיים את התור הזה כי ספק המודל שלו החזיר שגיאה. פעל לפי הודעת הספק שלמטה, או בחר מודל אחר לסוכן הזה, ואז שלח את ההודעה שוב.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes דחה את ההודעה הזו לפני שהתחילה. שלח אותה שוב. אם Hermes דוחה כל הודעה, הפעל מחדש את OpenBot במחשב שמריץ את הסוכן הזה.",
+    "Hermes דחה את ההודעה הזו לפני שהתחילה. שלח אותה שוב. אם Hermes דוחה כל הודעה, הפעל מחדש את BrewBot במחשב שמריץ את הסוכן הזה.",
   "error.provider.hermesConnectionLost":
     "Hermes איבד את החיבור שלו במהלך ההודעה הזו, ולכן הוא לא יודע אם העבודה הסתיימה. יש לבדוק מה הסוכן עשה לפני שליחת ההודעה שוב.",
   "error.provider.hermesModelSwitchFailed":
@@ -456,31 +456,31 @@ export const messages = {
     "המודל עצר לפני שהתשובה שלו הושלמה. שלחו שוב את ההודעה, או בחרו מודל אחר לסוכן הזה.",
   "error.provider.usageLimitReached": "החשבון הגיע למגבלת השימוש שלו.",
   "error.provider.claudeContextFull":
-    "הצ'אט הזה נעשה ארוך מדי עבור Claude. OpenBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "הצ'אט הזה נעשה ארוך מדי עבור Claude. BrewBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexContextFull":
-    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, פתח את הגדרות הסוכן והתחל צ'אט חדש.",
+    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, פתח את הגדרות הסוכן והתחל צ'אט חדש.",
   "error.provider.codexContextRestarted":
-    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב.",
+    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב.",
   "error.provider.claudeApiKeyNoCredit":
     "אין קרדיט API במפתח Anthropic API. מינוי Claude לא משלם על בקשות עם מפתח API. אפשר להוסיף קרדיט ב-Anthropic Console, או להתחבר ל-Claude בהגדרות ולבחור את חשבון Claude בתפריט המודל של הסוכן.",
   "error.provider.claudeAccountNoCredit":
     "יתרת הקרדיט בחשבון Claude שלך נמוכה מדי. חלק מהבקשות, כמו המצב המהיר, משתמשות בקרדיטים לשימוש גם כשנשאר שימוש במינוי Claude. אפשר להוסיף קרדיטים לשימוש בחשבון Claude, או לבחור מודל אחר בתפריט המודל של הסוכן.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code משתמש במפתח API של Anthropic שאינו תקף במקום בתוכנית Claude שלך. הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את OpenBot.",
+    "Claude Code משתמש במפתח API של Anthropic שאינו תקף במקום בתוכנית Claude שלך. הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את BrewBot.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code שולח בקשות אל {host}, לא אל Anthropic: ההגדרות של Claude Code או משתני הסביבה קובעים את כתובת ה-API הזו. {host} דחה את הבקשה בגלל יתרת החשבון, לא בגלל מינוי Claude שלך. אפשר להוסיף כסף לחשבון {host} שלך, או לבחור מודל אחר בתפריט המודל של הסוכן.\n{detail}",
   "error.provider.claudeServiceBlocked":
     "השירות של Claude חסם את הבקשה הזו. בדרך כלל זו תקלה קצרה אצל Claude, ולא בעיה בחשבון שלך. אפשר לשלוח את ההודעה שוב בעוד כמה דקות.",
   "error.provider.foreignReasoning":
-    "{provider} לא קיבל את החשיבה הקודמת בצ'אט הזה, כי חשבון או מפתח API אחר קיבל אותה. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "{provider} לא קיבל את החשיבה הקודמת בצ'אט הזה, כי חשבון או מפתח API אחר קיבל אותה. BrewBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.blankHistoryText":
-    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש הודעה ריקה. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש הודעה ריקה. BrewBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.duplicateToolResult":
-    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש שתי תוצאות לקריאה אחת לכלי. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש שתי תוצאות לקריאה אחת לכלי. BrewBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexHistoryItemMissing":
-    "Codex לא הצליח להמשיך את הצ'אט הזה, כי פריט בהיסטוריה השמורה שלו חסר. OpenBot התחיל סשן חדש של Codex עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "Codex לא הצליח להמשיך את הצ'אט הזה, כי פריט בהיסטוריה השמורה שלו חסר. BrewBot התחיל סשן חדש של Codex עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexRequestRefused":
-    "{provider} דחה את הבקשה של הצ'אט הזה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך עם הרבה תמונות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "{provider} דחה את הבקשה של הצ'אט הזה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך עם הרבה תמונות. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.codexSafetyBlocked":
     "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} הסוכן כבר לא רואה את ההודעה הזאת, ולכן היא לא עוצרת את ההודעות הבאות שלך. שלח את הבקשה שוב במילים אחרות.",
   "error.provider.codexSafetyBlockedKept":
@@ -496,41 +496,41 @@ export const messages = {
   "error.provider.claudeSafetyBlockedKept":
     "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו. אם {provider} חוסם גם את ההודעות הבאות שלך, התחל צ'אט חדש.",
   "error.provider.codexAudioRefused":
-    "המודל הזה לא יכול להאזין לאודיו, ולכן הוא לא קיבל את הצליל בצ'אט הזה. OpenBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. כדי להמשיך, שלח שוב את הבקשה ובקש מהסוכן לעבוד בלי הצליל. כדי לבדוק צליל, בחר בתפריט המודל של הסוכן מודל שיכול להאזין לאודיו.",
+    "המודל הזה לא יכול להאזין לאודיו, ולכן הוא לא קיבל את הצליל בצ'אט הזה. BrewBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. כדי להמשיך, שלח שוב את הבקשה ובקש מהסוכן לעבוד בלי הצליל. כדי לבדוק צליל, בחר בתפריט המודל של הסוכן מודל שיכול להאזין לאודיו.",
   "error.provider.codexAudioUnreadable":
-    "המודל לא הצליח לקרוא את הצליל בצ'אט הזה. OpenBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת קובץ שמע, שלח קובץ אחר.",
+    "המודל לא הצליח לקרוא את הצליל בצ'אט הזה. BrewBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת קובץ שמע, שלח קובץ אחר.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex לא הצליח לטעון את ההגדרות של חשבון ChatGPT, ולכן הסוכן נעצר. יש לנסות שוב. אם הוא נעצר שוב, יש לבחור חיבור מחדש עבור ChatGPT בהגדרות שרת ← ספקים.",
   "error.provider.imageTooSmall":
-    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה קטנה מדי. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה קטנה מדי. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageTooLarge":
-    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה גדולה מדי. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה גדולה מדי. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageCountLimit":
-    "המודל לא קיבל את הצ'אט הזה כי יש בו יותר מדי תמונות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל את הצ'אט הזה כי יש בו יותר מדי תמונות. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageCountLimitRepeated":
     "המודל שוב לא קיבל את הצ'אט הזה: יש בו יותר מדי תמונות. משימה אחת פותחת יותר תמונות ממה שהמודל הזה מקבל, ולכן סשן חדש לא עוזר. בחר צ'אט חדש ובקש מהסוכן לפתוח פחות תמונות בכל שלב, או בחר מודל שמקבל יותר תמונות.",
   "error.provider.imageUnreadable":
-    "המודל לא הצליח לקרוא תמונה בצ'אט הזה. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת תמונה, שלח תמונה אחרת.",
+    "המודל לא הצליח לקרוא תמונה בצ'אט הזה. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת תמונה, שלח תמונה אחרת.",
   "error.provider.requestTooLarge":
-    "הצ'אט הזה נעשה גדול מדי לשליחה למודל. תמונות בצ'אט גורמות לכך לעיתים קרובות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "הצ'אט הזה נעשה גדול מדי לשליחה למודל. תמונות בצ'אט גורמות לכך לעיתים קרובות. BrewBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode דחה את הבקשה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך או אחרי החלפת מודל. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר או רמת מאמץ נמוכה יותר.",
+    "OpenCode דחה את הבקשה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך או אחרי החלפת מודל. BrewBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר או רמת מאמץ נמוכה יותר.",
   "error.provider.opencodeInputRefused":
-    "המודל דחה את התוכן של הצ'אט הזה ולא מסר את הסיבה. קובץ בצ'אט, כמו PDF או תמונה, יכול לגרום לזה. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל אחר.",
+    "המודל דחה את התוכן של הצ'אט הזה ולא מסר את הסיבה. קובץ בצ'אט, כמו PDF או תמונה, יכול לגרום לזה. BrewBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל אחר.",
   "error.provider.opencodeCompactionFailed":
-    "המודל לא הצליח לסכם את הצ'אט הארוך הזה כדי לפנות מקום בחלון ההקשר. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל חזק יותר.",
+    "המודל לא הצליח לסכם את הצ'אט הארוך הזה כדי לפנות מקום בחלון ההקשר. BrewBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל חזק יותר.",
   "error.provider.museMcpStartupFault":
-    "Muse לא הצליח להפעיל שרת MCP וחסם MCP בסשן הזה. OpenBot התחיל סשן חדש של Muse עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לכבות את שליטה במחשב או את שרת ה-MCP שנכשל עבור הסוכן הזה.",
+    "Muse לא הצליח להפעיל שרת MCP וחסם MCP בסשן הזה. BrewBot התחיל סשן חדש של Muse עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לכבות את שליטה במחשב או את שרת ה-MCP שנכשל עבור הסוכן הזה.",
   "error.provider.claudeSessionMissing":
-    "Claude Code לא מצא את הסשן השמור של הצ'אט הזה. OpenBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "Claude Code לא מצא את הסשן השמור של הצ'אט הזה. BrewBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.claudeMcpHistoryRefused":
-    "המודל לא הצליח לקרוא קריאה קודמת לכלי בצ'אט הזה. OpenBot התחיל סשן Claude Code חדש עם היסטוריית הצ'אט. נסה שוב. אם השגיאה ממשיכה, בחר מודל אחר.",
+    "המודל לא הצליח לקרוא קריאה קודמת לכלי בצ'אט הזה. BrewBot התחיל סשן Claude Code חדש עם היסטוריית הצ'אט. נסה שוב. אם השגיאה ממשיכה, בחר מודל אחר.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode לא מצא את הסשן השמור של הצ'אט הזה. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "OpenCode לא מצא את הסשן השמור של הצ'אט הזה. BrewBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.sessionTurnLimit":
-    "שירות המודל מאפשר רק מספר קבוע של תורות בסשן אחד, והצ'אט הזה הגיע אליו. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "שירות המודל מאפשר רק מספר קבוע של תורות בסשן אחד, והצ'אט הזה הגיע אליו. BrewBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.grokSignIn": "יש להריץ `grok login` או להגדיר XAI_API_KEY כדי להשתמש ב-Grok.",
-  "error.provider.acpSignInNoStart": "הספק לא הופעל, ולכן ההתחברות לא יכלה להתחיל. נסה שוב או הפעל מחדש את OpenBot.",
+  "error.provider.acpSignInNoStart": "הספק לא הופעל, ולכן ההתחברות לא יכלה להתחיל. נסה שוב או הפעל מחדש את BrewBot.",
   "error.provider.acpSignInTimedOut": "זמן ההתחברות אזל.",
   "error.provider.acpSignInStopped": "ההתחברות נעצרה לפני שהושלמה.",
   "error.provider.geminiNoBrowserUseCode":
@@ -546,7 +546,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "ההתחברות לא הושלמה.",
   "error.provider.acpSignInFailedReason": "ההתחברות לא הושלמה: {reason}",
   "error.provider.acpSignInNetwork":
-    "ההתחברות לא הצליחה להגיע לשרת של הספק. בדקו את חיבור הרשת ואת הגדרות ה-DNS של המחשב שמריץ את OpenBot, ואז נסו שוב.",
+    "ההתחברות לא הצליחה להגיע לשרת של הספק. בדקו את חיבור הרשת ואת הגדרות ה-DNS של המחשב שמריץ את BrewBot, ואז נסו שוב.",
   "error.provider.acpSignOutFailed": "ההתנתקות לא הושלמה.",
   "error.provider.acpSignOutFailedReason": "ההתנתקות לא הושלמה: {reason}",
   "error.provider.acpSignInMethodMissing":
@@ -561,7 +561,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini לא יכול לפתוח את קובץ ההגדרות של החשבון הזה, ולכן אינו יכול להתחבר. יש להסיר את החשבון ולהוסיף אותו שוב.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini לא יכול לפתוח את קובץ ההגדרות שלו במחשב הזה, ולכן אינו יכול להתחבר. יש לסגור את האפליקציות האחרות שמשתמשות ב-Gemini, ואז לסגור ולפתוח שוב את OpenBot.",
+    "Gemini לא יכול לפתוח את קובץ ההגדרות שלו במחשב הזה, ולכן אינו יכול להתחבר. יש לסגור את האפליקציות האחרות שמשתמשות ב-Gemini, ואז לסגור ולפתוח שוב את BrewBot.",
   "error.provider.geminiVerificationRequired":
     "נדרש אימות של החשבון שלך ב-Google לפני ש-Gemini יוכל לענות. יש לאמת את חשבון Google בדפדפן, ואז לשלוח את ההודעה שוב.",
   "error.provider.geminiSignInVerifyAccount":
@@ -569,7 +569,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "חברת Google לא מאפשרת לחשבון Google הזה להשתמש ב-Gemini. הכרטיסייה הראשונה של Antigravity בדפדפן מציגה את הסיבה. יש לתקן את הבעיה בדף הזה, או להשתמש בחשבון Google אחר, ואז לנסות שוב.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "חברת Google אישרה את ההתחברות, אבל לאחר מכן Gemini לא הצליח להגיע אל Google. בדקו את חיבור הרשת של המחשב שמריץ את OpenBot, ואת שרת ה-Proxy אם הוא משתמש בו, ואז נסו שוב.",
+    "חברת Google אישרה את ההתחברות, אבל לאחר מכן Gemini לא הצליח להגיע אל Google. בדקו את חיבור הרשת של המחשב שמריץ את BrewBot, ואת שרת ה-Proxy אם הוא משתמש בו, ואז נסו שוב.",
   "error.provider.geminiSignInSetupFailed":
     "חברת Google אישרה את ההתחברות, אבל לא הצליחה להגדיר את Gemini לחשבון הזה. נסו שוב מאוחר יותר.",
   "error.provider.keyProviderRefused":
@@ -582,7 +582,7 @@ export const messages = {
     "שירות המודל דחה את הבקשה. יש לבחור מודל אחר, או לבדוק את הגישה שלך למודל הזה בשירות.",
   "error.provider.modelServiceRefusedReason":
     "שירות המודל דחה את הבקשה: {reason}. יש לבחור מודל אחר, או לבדוק את הגישה שלך למודל הזה בשירות.",
-  "error.provider.messageTooLarge": "OpenBot עצר את {provider} כי הוא שלח הודעה גדולה מ-{limit} MB.",
+  "error.provider.messageTooLarge": "BrewBot עצר את {provider} כי הוא שלח הודעה גדולה מ-{limit} MB.",
   "error.provider.customAgentIdInvalid":
     "מזהה סוכן חייב להכיל אותיות קטנות באנגלית, ספרות או `-`, ולא יכול להיות המזהה של ספק מובנה.",
   "error.provider.customAgentEnvInvalid":
@@ -592,20 +592,20 @@ export const messages = {
   "error.provider.customAgentArgsInvalid": "ארגומנט לא יכול להכיל מעבר שורה. אפשר להשתמש בעד 32 ארגומנטים.",
   "error.provider.customAgentWindowsScript":
     "פקודת .cmd או .bat יכולה לקבל בארגומנטים שלה רק אותיות, מספרים והתווים - _ . , : = @ + / \\",
-  "error.provider.customAgentNotFound": "OpenBot לא מוצא את {command}. יש להזין את הנתיב המלא של הפקודה.",
+  "error.provider.customAgentNotFound": "BrewBot לא מוצא את {command}. יש להזין את הנתיב המלא של הפקודה.",
   "error.provider.customAgentProgramMissing":
-    "OpenBot לא מוצא את התוכנה של {agent}. בהגדרות שרת ← ספקים, יש להתקין אותה שוב מרישום ACP, או לשנות את הפקודה שלה בסוכנים מותאמים אישית.",
+    "BrewBot לא מוצא את התוכנה של {agent}. בהגדרות שרת ← ספקים, יש להתקין אותה שוב מרישום ACP, או לשנות את הפקודה שלה בסוכנים מותאמים אישית.",
   "error.provider.customAgentCheckTimedOut": "הסוכן לא השיב תוך 20 שניות.",
   "error.provider.customAgentCheckStopped": "הסוכן נעצר לפני שהשיב.",
-  "error.provider.customAgentProtocolVersion": "הסוכן משתמש ב-ACP גרסה {version}. OpenBot משתמש בגרסה 1.",
+  "error.provider.customAgentProtocolVersion": "הסוכן משתמש ב-ACP גרסה {version}. BrewBot משתמש בגרסה 1.",
   "error.provider.customAgentCheckFailed": "הסוכן לא השיב כסוכן ACP.",
   "error.provider.customAgentRemoveBusy": "יש להמתין לסיום הפעולה הפעילה והתור לפני הסרת הסוכן המותאם הזה.",
   "error.provider.customAgentNone": "לא נשמר סוכן מותאם.",
-  "error.provider.customAgentsUnavailable": "השרת הזה לא יכול לשנות את הסוכנים המותאמים שלו. יש לעדכן בו את OpenBot.",
+  "error.provider.customAgentsUnavailable": "השרת הזה לא יכול לשנות את הסוכנים המותאמים שלו. יש לעדכן בו את BrewBot.",
   "error.provider.customAgentMissing": "הסוכן המותאם הזה אינו שמור כעת. יש לבחור מודל אחר.",
   "error.provider.customAgentSignIn": "יש להתחבר באמצעות הפקודה של הסוכן עצמו, ואז לנסות שוב.",
   "error.provider.customAgentsReadOnly":
-    "הסוכנים המותאמים השמורים נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותם.",
+    "הסוכנים המותאמים השמורים נכתבו בגרסה חדשה יותר של BrewBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את BrewBot כדי לשנות אותם.",
   "error.provider.customAgentNoSecureStorage":
     "במחשב הזה אין אחסון מאובטח, ולכן לא ניתן לשמור ערכי סביבה. יש להסיר אותם ולנסות שוב.",
   "error.provider.customAgentNotSaved": "הסוכן המותאם הזה לא נשמר. יש לרענן את הרשימה ולנסות שוב.",
@@ -616,13 +616,13 @@ export const messages = {
   "error.provider.off": "{provider} כבוי ב-OpenBot. יש להפעיל אותו קודם בהגדרות הספקים.",
   "error.provider.inUse": "סוכן משתמש ב-{provider}. יש לשנות את המודל שלו לפני כיבוי הספק הזה.",
   "error.provider.useBusy": "יש להמתין לסיום בדיקת הספק או ההתחברות, ואז לנסות שוב.",
-  "error.provider.useSettingsReadOnly": "לא ניתן לקרוא את הגדרות הספקים השמורות. יש לעדכן את OpenBot לפני שינוי שלהן.",
-  "error.provider.useChangeFailed": "OpenBot לא הצליח לשנות את הגדרת הספק.",
+  "error.provider.useSettingsReadOnly": "לא ניתן לקרוא את הגדרות הספקים השמורות. יש לעדכן את BrewBot לפני שינוי שלהן.",
+  "error.provider.useChangeFailed": "BrewBot לא הצליח לשנות את הגדרת הספק.",
   "error.provider.accountsUnsupported": "{provider} יכול להחזיק חשבון אחד בלבד.",
   "error.provider.accountPoolUnsupported": "{provider} לא יכול לחלק סוכנים בין חשבונות. בחר את החשבון של כל סוכן.",
   "error.provider.accountNeedsConnection": "יש לחבר את {provider} לפני הוספת חשבון נוסף.",
   "error.provider.usageResetUnsupported": "{provider} לא יכול לאפס מגבלות שימוש.",
-  "error.provider.signOutUnsupported": "OpenBot לא יכול לנתק את ההתחברות אל {provider}.",
+  "error.provider.signOutUnsupported": "BrewBot לא יכול לנתק את ההתחברות אל {provider}.",
   "error.provider.usageResetNotConnected": "יש להתחבר שוב אל חשבון {provider} הזה לפני איפוס השימוש שלו.",
   "error.provider.accountLimit": "{provider} יכול להחזיק עד {limit} חשבונות.",
   "error.provider.accountNotFound": "חשבון {provider} הזה אינו במחשב הזה. יש לרענן ולנסות שוב.",
@@ -633,13 +633,13 @@ export const messages = {
   "error.provider.accountUsesKey":
     "חשבון {provider} הזה משתמש במפתח ה-API השמור ואין לו התחברות. יש לשנות את המפתח בהגדרות שרת ← ספקים.",
   "error.provider.accountNeedsKey":
-    "חשבון {provider} חדש צריך מפתח API. יש לעדכן את OpenBot במכשיר הזה ואז להוסיף את החשבון שוב.",
+    "חשבון {provider} חדש צריך מפתח API. יש לעדכן את BrewBot במכשיר הזה ואז להוסיף את החשבון שוב.",
   "error.provider.accountKeyRefused": "{provider} לא קיבל את מפתח ה-API הזה. יש לבדוק את המפתח ולנסות שוב.",
   "error.provider.accountKeyUnreachable":
-    "OpenBot לא הצליח להגיע אל {provider} כדי לבדוק את מפתח ה-API. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+    "BrewBot לא הצליח להגיע אל {provider} כדי לבדוק את מפתח ה-API. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "error.provider.accountKeySignedOut": "{provider} כבר לא מקבל את מפתח ה-API של החשבון הזה. יש לתת לחשבון מפתח חדש.",
   "error.provider.accountInUse": "סוכן בחשבון הזה עובד. יש לנסות שוב כשהסוכן יעצור.",
-  "error.provider.accountsReadOnly": "לא ניתן לקרוא את חשבונות הספקים השמורים. יש לעדכן את OpenBot לפני שינוי שלהם.",
+  "error.provider.accountsReadOnly": "לא ניתן לקרוא את חשבונות הספקים השמורים. יש לעדכן את BrewBot לפני שינוי שלהם.",
   "error.provider.accountSignedOut": "חשבון {provider} הזה מנותק. יש להתחבר שוב.",
   "error.provider.sessionSettingUnavailable": "ההגדרה הזו אינה זמינה בסשן הנוכחי של הספק.",
   "error.provider.sessionSettingInvalid": "הערך הזה אינו זמין עבור ההגדרה.",
@@ -648,9 +648,9 @@ export const messages = {
   "error.provider.piOutdated": "Pi {version} ישן מדי. יש להתקין Pi 1.1.0 ומעלה לתמיכה מקורית ב-RPC וב-MCP.",
   "error.provider.nativeMissing": "ה-CLI של {provider} אינו מותקן. יש להוריד אותו בהגדרות.",
   "error.provider.nativeNotStarted":
-    "OpenBot מצא את {provider} שהתקנת, אבל הוא לא הופעל. יש לעדכן או להתקין מחדש את {provider}, ואז לנסות שוב.",
+    "BrewBot מצא את {provider} שהתקנת, אבל הוא לא הופעל. יש לעדכן או להתקין מחדש את {provider}, ואז לנסות שוב.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} לא הופעל במחשב שמריץ את השרת הזה. יש להפעיל מחדש את OpenBot באותו מחשב. אם הוא עדיין לא מופעל, יש לבחור עזרה > דיווח על בעיה.",
+    "{provider} לא הופעל במחשב שמריץ את השרת הזה. יש להפעיל מחדש את BrewBot באותו מחשב. אם הוא עדיין לא מופעל, יש לבחור עזרה > דיווח על בעיה.",
   "error.provider.nativeVersionUnreadable": "לא ניתן לקרוא את הגרסה של ה-CLI של {provider}.",
   "error.provider.piSessionBusy": "יש להמתין לסיום הפעולה הנוכחית של Pi.",
   "error.provider.acpSessionBusy": "{provider} עדיין מסיים פעולה שנעצרה. יש לנסות שוב בעוד רגע.",
@@ -684,7 +684,7 @@ export const messages = {
   "error.provider.museConnectionFailed": "החיבור אל Muse נכשל. יש לחדש את השיחה כדי לשחזר את ההיסטוריה השמורה שלה.",
   "error.provider.museChatStopped": "Muse נעצר במהלך התשובה הזו. יש לשלוח את ההודעה שוב.",
   "error.provider.museUnknownSession": "סשן Muse לא מוכר.",
-  "error.provider.museInvalidToolResult": "תוצאת כלי OpenBot לא תקינה.",
+  "error.provider.museInvalidToolResult": "תוצאת כלי BrewBot לא תקינה.",
   "error.provider.museMcpRequired": "Muse חייב לתמוך בשרתי MCP של סשן.",
   "error.provider.museSessionMismatch": "Muse החזיר סשן אחר.",
   "error.provider.museCompactRejected": "Muse לא קיבל את הכיווץ.",

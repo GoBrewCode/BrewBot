@@ -1,5 +1,5 @@
-import { serverPlushHex } from "@openbot/brand/bloub-avatar";
-import type { McpManagementState } from "@openbot/contracts/openbot-mcp";
+import { serverPlushHex } from "@brewbot/brand/bloub-avatar";
+import type { McpManagementState } from "@brewbot/contracts/openbot-mcp";
 import * as Clipboard from "expo-clipboard";
 import { Stack } from "expo-router";
 import { Typography } from "heroui-native";
@@ -180,8 +180,8 @@ function threadDash(phase: LinkPhase): string | undefined {
 export function ServerLinkHero({ self, peer, phase }: { self: MobileServer; peer: MobileServer; phase: LinkPhase }) {
   const reduced = useReducedMotion();
   const gradientId = `server-link-${useId().replace(/[^a-z0-9]/gi, "")}`;
-  const muted = String(useCSSVariable("--openbot-border-grouped"));
-  const danger = String(useCSSVariable("--openbot-danger"));
+  const muted = String(useCSSVariable("--brewbot-border-grouped"));
+  const danger = String(useCSSVariable("--brewbot-danger"));
   const from = serverPlushHex(self.id, self.appearance?.color ?? null);
   const to = serverPlushHex(peer.id, peer.appearance?.color ?? null);
   const moving = phase === "linking" && !reduced;

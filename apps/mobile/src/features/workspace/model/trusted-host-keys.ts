@@ -1,4 +1,4 @@
-import { type RemoteHostKeyStore, remoteHostFingerprint } from "@openbot/team-client";
+import { type RemoteHostKeyStore, remoteHostFingerprint } from "@brewbot/team-client";
 import { accountScope } from "@/shared/lib/account-scope";
 import * as LockedKeychain from "@/shared/lib/locked-keychain";
 

@@ -1,34 +1,34 @@
-import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@openbot/contracts/agent-template-links";
-import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@openbot/contracts/company-sign-in";
-import { type EmailLink, emailLinkFromWebAppSearch, withoutEmailLinkParams } from "@openbot/contracts/email-links";
-import { type FirstTouch, readFirstTouch } from "@openbot/contracts/first-touch";
-import { decodeFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { inviteUrlFromWebAppSearch, WEB_APP_INVITE_FIELDS } from "@openbot/contracts/invite-links";
-import { type AppVariant, type CentralAuthState, type CentralAuthUser, isAvatarColor } from "@openbot/contracts/ipc";
+import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@brewbot/contracts/agent-template-links";
+import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@brewbot/contracts/company-sign-in";
+import { type EmailLink, emailLinkFromWebAppSearch, withoutEmailLinkParams } from "@brewbot/contracts/email-links";
+import { type FirstTouch, readFirstTouch } from "@brewbot/contracts/first-touch";
+import { decodeFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { inviteUrlFromWebAppSearch, WEB_APP_INVITE_FIELDS } from "@brewbot/contracts/invite-links";
+import { type AppVariant, type CentralAuthState, type CentralAuthUser, isAvatarColor } from "@brewbot/contracts/ipc";
 import {
   type MarketplaceListingLink,
   marketplaceListingFromWebAppSearch,
   WEB_APP_MARKETPLACE_AGENT_PARAM,
   WEB_APP_MARKETPLACE_SKILL_PARAM,
-} from "@openbot/contracts/marketplace-links";
+} from "@brewbot/contracts/marketplace-links";
 import {
   type McpInstallRequest,
   mcpInstallFromWebAppSearch,
   WEB_APP_MCP_INSTALL_CONFIG_PARAM,
   WEB_APP_MCP_INSTALL_NAME_PARAM,
-} from "@openbot/contracts/mcp-install-links";
-import { pluginSlugFromWebAppSearch, WEB_APP_PLUGIN_PARAM } from "@openbot/contracts/plugin-links";
-import { forgetReferralCode, readReferralCode } from "@openbot/contracts/referral";
-import { isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { formatLocale, resolveLocale } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
-import { accountBookmarkHeaders, rememberAccountBookmark } from "@openbot/team-client/account-bookmark";
-import { markRemoteSync } from "@openbot/team-client/sync-profile";
-import { classifyFailure } from "@openbot/telemetry";
-import { NotificationObserver, Toaster, toast } from "@openbot/ui";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { AppLoadingScreen } from "@openbot/ui/features/account/AppLoadingScreen";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/mcp-install-links";
+import { pluginSlugFromWebAppSearch, WEB_APP_PLUGIN_PARAM } from "@brewbot/contracts/plugin-links";
+import { forgetReferralCode, readReferralCode } from "@brewbot/contracts/referral";
+import { isBoolean, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { formatLocale, resolveLocale } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
+import { accountBookmarkHeaders, rememberAccountBookmark } from "@brewbot/team-client/account-bookmark";
+import { markRemoteSync } from "@brewbot/team-client/sync-profile";
+import { classifyFailure } from "@brewbot/telemetry";
+import { NotificationObserver, Toaster, toast } from "@brewbot/ui";
+import { AccountLogin } from "@brewbot/ui/features/account/AccountLogin";
+import { AppLoadingScreen } from "@brewbot/ui/features/account/AppLoadingScreen";
+import { currentText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, flush, onSettled, Show } from "solid-js";
 import type { DesktopAnalyticsProperties } from "../../analytics";

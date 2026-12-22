@@ -1,4 +1,4 @@
-import { mermaidMayLoadRemoteContent } from "@openbot/contracts/chat-preview";
+import { mermaidMayLoadRemoteContent } from "@brewbot/contracts/chat-preview";
 import { useEffect, useSyncExternalStore } from "react";
 
 export type MermaidDiagram =

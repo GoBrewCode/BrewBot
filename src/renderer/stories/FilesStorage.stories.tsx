@@ -1,9 +1,9 @@
-import { SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
-import AgentSettingsPanel from "@openbot/ui/features/conversation/AgentSettingsPanel";
-import { AgentFilesView, agentFilesLinkValue } from "@openbot/ui/features/files/AgentFilesView";
-import { ConversationFilesPanel } from "@openbot/ui/features/files/ConversationFilesPanel";
-import { FileList } from "@openbot/ui/features/files/FileList";
-import { StorageOverview } from "@openbot/ui/features/files/StorageOverview";
+import { SettingsLinkGroup, SettingsLinkRow } from "@brewbot/ui/components/SettingsPanel";
+import AgentSettingsPanel from "@brewbot/ui/features/conversation/AgentSettingsPanel";
+import { AgentFilesView, agentFilesLinkValue } from "@brewbot/ui/features/files/AgentFilesView";
+import { ConversationFilesPanel } from "@brewbot/ui/features/files/ConversationFilesPanel";
+import { FileList } from "@brewbot/ui/features/files/FileList";
+import { StorageOverview } from "@brewbot/ui/features/files/StorageOverview";
 import { createSignal, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

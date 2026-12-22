@@ -1,6 +1,6 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { DASHBOARD_PAGES_CAPABILITY } from "@openbot/contracts/team-protocol/dashboard-pages-v1";
-import { DASHBOARD_CAPABILITY } from "@openbot/contracts/team-protocol/dashboard-v1";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { DASHBOARD_PAGES_CAPABILITY } from "@brewbot/contracts/team-protocol/dashboard-pages-v1";
+import { DASHBOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/dashboard-v1";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 
 export function serverHasDashboard(server: ServerSummary | undefined): server is ServerSummary {

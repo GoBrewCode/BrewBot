@@ -8,8 +8,8 @@ import {
   SIDEBAR_UNASSIGNED_SECTION_ID,
   type SidebarLayoutSnapshot,
   sidebarFolderParents,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Button,
   buttonVariants,
@@ -41,7 +41,7 @@ import {
   Text,
   UsersRound,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";

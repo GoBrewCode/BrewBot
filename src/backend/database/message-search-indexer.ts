@@ -1,10 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { databaseRows, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { withTransaction } from "./sqlite-transaction";
 
-const logger = createOpenBotLogger("message-search-indexer");
+const logger = createBrewBotLogger("message-search-indexer");
 
 const IDLE = 0;
 const RUNNING = 1;

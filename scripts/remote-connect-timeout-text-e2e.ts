@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";

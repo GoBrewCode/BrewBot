@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import type { AgentTask, AgentTasksSnapshot } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
+import type { AgentTask, AgentTasksSnapshot } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import {
   AGENT_THREAD_BRANCHES_CAPABILITY,
   AGENT_THREAD_BRANCHES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { createTaskReadScreen } from "../apps/mobile/scripts/task-read-screen";
 import { type QueryScope, queryKeys } from "../apps/mobile/src/features/workspace/model/query-keys";
 import { createReadScheduler } from "../apps/mobile/src/features/workspace/model/request-lanes";

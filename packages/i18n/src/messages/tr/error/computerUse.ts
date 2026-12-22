@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "OpenBot'un bu derlemesinde sürüklenecek uygulama yok.",
+  "error.computerUse.noAppToDrag": "BrewBot'un bu derlemesinde sürüklenecek uygulama yok.",
   "error.computerUse.helpWindowChanged": "Sürükleme başlamadan önce izin yardım penceresi değişti.",
-  "error.computerUse.noAppToShow": "OpenBot'un bu derlemesinde gösterilecek uygulama yok.",
+  "error.computerUse.noAppToShow": "BrewBot'un bu derlemesinde gösterilecek uygulama yok.",
   "error.computerUse.noDriver": "Bu bilgisayarda Bilgisayar Kullanımı sürücüsü yok.",
   "error.computerUse.socketPathTooLong":
     "Bilgisayar Kullanımı soket yolu {length} karakter, bu sistem ise {limit} karaktere izin veriyor.",

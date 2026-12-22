@@ -2,16 +2,16 @@ import {
   attachmentReferenceIds,
   expandAttachmentReferences,
   removeAttachmentReferences,
-} from "@openbot/contracts/attachment-references";
+} from "@brewbot/contracts/attachment-references";
 import {
   chatTagReferences,
   expandChatTagReferences,
   limitedQuoteText,
   serializeChatTagReference,
-} from "@openbot/contracts/chat-tag-references";
-import type { ConversationReaction, InstalledSkill, MessageReaction } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/chat-tag-references";
+import type { ConversationReaction, InstalledSkill, MessageReaction } from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
 import { desktopAnalytics } from "../../../analytics";
 import { copiedFileRead, copyChatMessage } from "../composer-clipboard";

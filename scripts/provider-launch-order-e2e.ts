@@ -8,7 +8,7 @@ import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
@@ -87,7 +87,7 @@ process.env.FAKE_LAUNCH_LOG = log;
 
 const started = async () => (await readFile(log, "utf8").catch(() => "")).split("\n").filter(Boolean);
 
-const store = new AgentStore(join(root, "profile"), join(root, "home"), new OpenBotDatabase(join(root, "profile")));
+const store = new AgentStore(join(root, "profile"), join(root, "home"), new BrewBotDatabase(join(root, "profile")));
 const chatReady: Promise<{ started: string[]; codex: string | null }>[] = [];
 const codexAtReadyHook: (string | null)[] = [];
 const providers = new ProviderRuntime({

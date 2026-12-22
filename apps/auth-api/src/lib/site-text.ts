@@ -1,5 +1,5 @@
-import type { AppTranslate, LayoutDirection } from "@openbot/i18n";
-import { appLanguageOption } from "@openbot/i18n/languages";
+import type { AppTranslate, LayoutDirection } from "@brewbot/i18n";
+import { appLanguageOption } from "@brewbot/i18n/languages";
 import type { SiteLocale } from "./site-paths";
 import { slot } from "./text-slots";
 

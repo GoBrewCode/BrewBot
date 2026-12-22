@@ -1,8 +1,8 @@
-import type { TeamInviteSummary } from "@openbot/contracts/ipc";
-import { Button, Heading } from "@openbot/ui";
-import { useAmbientMotion } from "@openbot/ui/ambient-motion";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import type { TeamInviteSummary } from "@brewbot/contracts/ipc";
+import { Button, Heading } from "@brewbot/ui";
+import { useAmbientMotion } from "@brewbot/ui/ambient-motion";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onSettled } from "solid-js";
 

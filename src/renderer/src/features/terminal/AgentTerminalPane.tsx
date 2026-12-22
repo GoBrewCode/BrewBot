@@ -1,4 +1,4 @@
-import { TERMINAL_INPUT_LIMIT, type TerminalOutput, type TerminalSnapshot } from "@openbot/contracts/ipc";
+import { TERMINAL_INPUT_LIMIT, type TerminalOutput, type TerminalSnapshot } from "@brewbot/contracts/ipc";
 import {
   Alert,
   AlertActions,
@@ -9,8 +9,8 @@ import {
   RotateCcw,
   TriangleAlert,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { FitAddon } from "@xterm/addon-fit";
 import { type ITheme, Terminal } from "@xterm/xterm";
@@ -95,16 +95,16 @@ function paletteTheme(element: HTMLElement): ITheme {
     return rgbaText({ ...value, alpha: value.alpha * opacity });
   };
   const surface = rgbaText({ ...paintedColor(context, surfaceColor(element)), alpha: 1 });
-  const foreground = color("--openbot-text-primary");
-  const muted = color("--openbot-text-muted");
-  const danger = color("--openbot-danger-text");
-  const success = color("--openbot-success-text");
-  const accent = color("--openbot-accent-text");
-  const warning = color("--openbot-warning-text");
-  const selection = color("--openbot-bg-control-active");
-  const slider = color("--openbot-text-muted", 0.25);
-  const sliderHover = color("--openbot-text-muted", 0.4);
-  const sliderActive = color("--openbot-text-muted", 0.5);
+  const foreground = color("--brewbot-text-primary");
+  const muted = color("--brewbot-text-muted");
+  const danger = color("--brewbot-danger-text");
+  const success = color("--brewbot-success-text");
+  const accent = color("--brewbot-accent-text");
+  const warning = color("--brewbot-warning-text");
+  const selection = color("--brewbot-bg-control-active");
+  const slider = color("--brewbot-text-muted", 0.25);
+  const sliderHover = color("--brewbot-text-muted", 0.4);
+  const sliderActive = color("--brewbot-text-muted", 0.5);
   probe.remove();
   return {
     background: SEE_THROUGH,
@@ -189,7 +189,7 @@ export default function AgentTerminalPane(props: AgentTerminalPaneProps) {
     if (!pane || !host) return;
     const element = host;
     const panel = pane;
-    const monoFont = () => getComputedStyle(panel).getPropertyValue("--openbot-font-mono").trim() || "monospace";
+    const monoFont = () => getComputedStyle(panel).getPropertyValue("--brewbot-font-mono").trim() || "monospace";
     const screen = new Terminal({
       allowProposedApi: false,
       allowTransparency: true,

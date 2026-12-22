@@ -1,6 +1,6 @@
-import { NEAR_RULE_DAILY_USD, type NearPendingPayment, type NearWalletStatus } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { Button, toast } from "@openbot/ui";
+import { NEAR_RULE_DAILY_USD, type NearPendingPayment, type NearWalletStatus } from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { Button, toast } from "@brewbot/ui";
 import { createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { createAnswerHold, type HoldAnswer } from "../conversation/answer-hold";

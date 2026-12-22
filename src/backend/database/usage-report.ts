@@ -11,8 +11,8 @@ import {
   parseHostAnalyticsInput,
   type SentMessageStats,
   type UsageTokens,
-} from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { estimateUsageCost } from "../agent/usage-pricing";
 import {
   databaseRow,

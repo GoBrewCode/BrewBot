@@ -1,4 +1,4 @@
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
+import type { MobileTextKey, MobileTranslate } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { View } from "react-native";
@@ -57,7 +57,7 @@ export function AgentWaitBadge({
   ringColor?: string;
 }) {
   const [background] = useThemeColor(["background"]);
-  const [warning, cream] = useCSSVariable(["--openbot-felt-amber-bottom", "--openbot-felt-cream"]);
+  const [warning, cream] = useCSSVariable(["--brewbot-felt-amber-bottom", "--brewbot-felt-cream"]);
   const Icon = WAIT_ICON[reason];
   const reportHole = useAvatarHole();
   return (
@@ -85,7 +85,7 @@ export function AgentWaitBadge({
 
 export function AgentWaitChip({ reason }: { reason: MobileAgentWaitReason }) {
   const { t } = useText();
-  const [warningSoft, warning] = useCSSVariable(["--openbot-warning-soft", "--openbot-warning"]);
+  const [warningSoft, warning] = useCSSVariable(["--brewbot-warning-soft", "--brewbot-warning"]);
   const Icon = WAIT_ICON[reason];
   return (
     <View

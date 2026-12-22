@@ -1,28 +1,28 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface ProvidersPort {
-  cancelProviderCodeLogin: OpenBotDesktopApi["cancelProviderCodeLogin"];
-  connectProvider: OpenBotDesktopApi["connectProvider"];
-  connectProviderInMainlandChina: OpenBotDesktopApi["connectProviderInMainlandChina"];
-  cancelProviderSignIn: OpenBotDesktopApi["cancelProviderSignIn"];
-  refreshAgentProviders: OpenBotDesktopApi["refreshAgentProviders"];
-  setProviderOn: OpenBotDesktopApi["setProviderOn"];
-  restartProvider: OpenBotDesktopApi["restartProvider"];
-  cancelProviderRestart: OpenBotDesktopApi["cancelProviderRestart"];
-  chooseInstalledCli: OpenBotDesktopApi["chooseInstalledCli"];
-  startProviderCodeLogin: OpenBotDesktopApi["startProviderCodeLogin"];
-  providerRuntimes: OpenBotDesktopApi["providerRuntimes"];
-  connectProviderAccount: OpenBotDesktopApi["connectProviderAccount"];
-  connectProviderAccountKey: OpenBotDesktopApi["connectProviderAccountKey"];
-  cancelProviderAccountSignIn: OpenBotDesktopApi["cancelProviderAccountSignIn"];
-  renameProviderAccount: OpenBotDesktopApi["renameProviderAccount"];
-  removeProviderAccount: OpenBotDesktopApi["removeProviderAccount"];
-  setProviderAccountPool: OpenBotDesktopApi["setProviderAccountPool"];
-  setLiveVoiceAccount: OpenBotDesktopApi["setLiveVoiceAccount"];
-  signOutProvider: OpenBotDesktopApi["signOutProvider"];
-  providerUsageResets: OpenBotDesktopApi["providerUsageResets"];
-  resetProviderUsage: OpenBotDesktopApi["resetProviderUsage"];
-  providerAdmin: OpenBotDesktopApi["providerAdmin"];
+  cancelProviderCodeLogin: BrewBotDesktopApi["cancelProviderCodeLogin"];
+  connectProvider: BrewBotDesktopApi["connectProvider"];
+  connectProviderInMainlandChina: BrewBotDesktopApi["connectProviderInMainlandChina"];
+  cancelProviderSignIn: BrewBotDesktopApi["cancelProviderSignIn"];
+  refreshAgentProviders: BrewBotDesktopApi["refreshAgentProviders"];
+  setProviderOn: BrewBotDesktopApi["setProviderOn"];
+  restartProvider: BrewBotDesktopApi["restartProvider"];
+  cancelProviderRestart: BrewBotDesktopApi["cancelProviderRestart"];
+  chooseInstalledCli: BrewBotDesktopApi["chooseInstalledCli"];
+  startProviderCodeLogin: BrewBotDesktopApi["startProviderCodeLogin"];
+  providerRuntimes: BrewBotDesktopApi["providerRuntimes"];
+  connectProviderAccount: BrewBotDesktopApi["connectProviderAccount"];
+  connectProviderAccountKey: BrewBotDesktopApi["connectProviderAccountKey"];
+  cancelProviderAccountSignIn: BrewBotDesktopApi["cancelProviderAccountSignIn"];
+  renameProviderAccount: BrewBotDesktopApi["renameProviderAccount"];
+  removeProviderAccount: BrewBotDesktopApi["removeProviderAccount"];
+  setProviderAccountPool: BrewBotDesktopApi["setProviderAccountPool"];
+  setLiveVoiceAccount: BrewBotDesktopApi["setLiveVoiceAccount"];
+  signOutProvider: BrewBotDesktopApi["signOutProvider"];
+  providerUsageResets: BrewBotDesktopApi["providerUsageResets"];
+  resetProviderUsage: BrewBotDesktopApi["resetProviderUsage"];
+  providerAdmin: BrewBotDesktopApi["providerAdmin"];
 }
 
 export function providersPort(): ProvidersPort {

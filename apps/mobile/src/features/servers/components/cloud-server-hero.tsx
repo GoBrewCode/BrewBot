@@ -83,8 +83,8 @@ export function CloudServerBackdrop({
 }) {
   const still = useReducedMotion();
   const headerHeight = useContext(HeaderHeightContext) ?? 0;
-  const blue = String(useCSSVariable("--openbot-credit-basic"));
-  const white = String(useCSSVariable("--openbot-credit-card-light"));
+  const blue = String(useCSSVariable("--brewbot-credit-basic"));
+  const white = String(useCSSVariable("--brewbot-credit-card-light"));
   const [width, setWidth] = useState(0);
   const { width: windowWidth } = useWindowDimensions();
   const glowRadius = (windowWidth + SIDE_BLEED * 2) * GLOW_SHARE;

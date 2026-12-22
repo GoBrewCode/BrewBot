@@ -31,7 +31,7 @@ export const messages = {
   "provider.status.checking": "Memeriksa",
   "provider.status.off": "Nonaktif",
   "provider.gemini.hostSignIn":
-    "Untuk menghubungkan Gemini, buka OpenBot di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
+    "Untuk menghubungkan Gemini, buka BrewBot di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Hubungkan",
   "provider.action.reconnect": "Hubungkan kembali",
@@ -66,19 +66,19 @@ export const messages = {
   "provider.aria.cancelSignIn": "Batalkan proses masuk ke {name}",
   "provider.aria.apiKey": "Kunci API {name}",
   "provider.connecting.browserHint": "Selesaikan proses masuk jika halaman browser terbuka.",
-  "provider.connecting.cancelFailed": "OpenBot gagal membatalkan proses masuk ke {name}. Coba lagi.",
+  "provider.connecting.cancelFailed": "BrewBot gagal membatalkan proses masuk ke {name}. Coba lagi.",
   "provider.aria.install": "Instal {name}",
   "provider.aria.signIn": "Masuk ke {name}",
   "provider.aria.codeFallback": "Masuk ke {name} dengan kode",
   "provider.aria.addressFallback": "Tempel alamat masuk untuk {name}",
   "provider.aria.moreActions": "Tindakan lainnya untuk {name}",
-  "provider.aria.use": "Gunakan {name} di OpenBot",
+  "provider.aria.use": "Gunakan {name} di BrewBot",
   "provider.use.inUseOne": "{agent} menggunakan {name}. Ubah model agen ini, lalu nonaktifkan {name}.",
   "provider.use.inUse": {
     other: "{count} agen menggunakan {name}. Ubah model agen tersebut, lalu nonaktifkan {name}.",
   },
   "provider.codeLogin.title": "Masuk ke {name} dengan kode",
-  "provider.codeLogin.description": "Selesaikan di ponsel Anda atau browser lain. OpenBot akan menunggu di sini.",
+  "provider.codeLogin.description": "Selesaikan di ponsel Anda atau browser lain. BrewBot akan menunggu di sini.",
   "provider.codeLogin.starting": "Mengambil kode dari {name}…",
   "provider.codeLogin.qrLabel": "Kode QR untuk halaman masuk {name}",
   "provider.codeLogin.open": "Buka",
@@ -101,15 +101,15 @@ export const messages = {
   "provider.codeLogin.pageDescription": "Halaman ini terbuka di browser di {host}. Masuk di sini.",
   "provider.codeLogin.relayStarting": "Memulai proses masuk ke {name} di {host}…",
   "provider.codeLogin.pageOpening": "Membuka halaman masuk {name} di {host}…",
-  "provider.codeLogin.linkStep": "Masuk ke {name}. OpenBot akan melanjutkan secara otomatis.",
+  "provider.codeLogin.linkStep": "Masuk ke {name}. BrewBot akan melanjutkan secara otomatis.",
   "provider.codeLogin.thisComputerDescription":
-    "Buka tautan ini di browser di komputer ini. OpenBot akan menunggu di sini.",
+    "Buka tautan ini di browser di komputer ini. BrewBot akan menunggu di sini.",
   "provider.codeLogin.copyLink": "Salin tautan",
   "provider.codeLogin.chatgptDeviceSetting":
     "Di ChatGPT di komputer, buka pengaturan keamanan dan aktifkan opsi masuk dengan kode perangkat untuk Codex. Untuk akun kerja, admin ruang kerja Anda yang mengaktifkannya.",
-  "provider.useApp.title": "Hubungkan {name} di aplikasi OpenBot",
+  "provider.useApp.title": "Hubungkan {name} di aplikasi BrewBot",
   "provider.useApp.description":
-    "Proses masuk ke {name} kembali ke komputer yang memulainya dan tidak dapat diterima oleh tab browser. Hubungkan {name} di aplikasi OpenBot. Aplikasi akan menyelesaikan proses masuk secara otomatis.",
+    "Proses masuk ke {name} kembali ke komputer yang memulainya dan tidak dapat diterima oleh tab browser. Hubungkan {name} di aplikasi BrewBot. Aplikasi akan menyelesaikan proses masuk secara otomatis.",
   "provider.useApp.download": "Unduh aplikasi",
   "provider.region.title": "Di mana akun {name} Anda terdaftar?",
   "provider.region.description": "Pilih situs tempat Anda membuat akun {name}.",
@@ -123,7 +123,7 @@ export const messages = {
   "provider.picker.providers": "Penyedia model",
   "provider.picker.downloading": "Mengunduh {percent}",
   "provider.picker.unavailable": "{name} tidak tersedia.",
-  "provider.picker.updateToUse": "Perbarui OpenBot untuk menggunakan {name}",
+  "provider.picker.updateToUse": "Perbarui BrewBot untuk menggunakan {name}",
   "provider.picker.models": "Model {name}",
   "provider.picker.addProvider": "Tambahkan penyedia",
   "provider.picker.download": "Unduhan {name}",
@@ -226,21 +226,21 @@ export const messages = {
     "Setiap akun OpenCode setelah akun pertama menggunakan kunci OpenCode Go. Buat kunci di konsol OpenCode, lalu tempel di sini. Kunci disimpan di host.",
   "provider.inceptionKey.title": "Kunci API Inception",
   "provider.inceptionKey.description":
-    "Simpan kunci API Inception di komputer ini untuk menggunakan model Mercury. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API Inception di komputer ini untuk menggunakan model Mercury. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.inceptionKey.descriptionHost":
-    "Simpan kunci API Inception di host untuk menggunakan model Mercury. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API Inception di host untuk menggunakan model Mercury. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.inceptionKey.label": "Kunci API Inception",
   "provider.deepseekKey.title": "Kunci API DeepSeek",
   "provider.deepseekKey.description":
-    "Simpan kunci API DeepSeek di komputer ini untuk menggunakan model DeepSeek. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API DeepSeek di komputer ini untuk menggunakan model DeepSeek. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.deepseekKey.descriptionHost":
-    "Simpan kunci API DeepSeek di host untuk menggunakan model DeepSeek. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API DeepSeek di host untuk menggunakan model DeepSeek. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.deepseekKey.label": "Kunci API DeepSeek",
   "provider.openrouterKey.title": "Kunci API OpenRouter",
   "provider.openrouterKey.description":
-    "Simpan kunci API OpenRouter di komputer ini untuk menggunakan model yang disediakan OpenRouter. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API OpenRouter di komputer ini untuk menggunakan model yang disediakan OpenRouter. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.openrouterKey.descriptionHost":
-    "Simpan kunci API OpenRouter di host untuk menggunakan model yang disediakan OpenRouter. OpenBot menjalankannya di CLI Pi yang diunduhnya.",
+    "Simpan kunci API OpenRouter di host untuk menggunakan model yang disediakan OpenRouter. BrewBot menjalankannya di CLI Pi yang diunduhnya.",
   "provider.openrouterKey.label": "Kunci API OpenRouter",
   "provider.openCodeKey.title": "Masuk ke OpenCode Go",
   "provider.openCodeKey.description":
@@ -326,15 +326,15 @@ export const messages = {
   "provider.settings.removeTitle": "Hapus {name}?",
   "provider.settings.removeMoves": "{agents} akan menggunakan {name}.",
   "provider.settings.removeUnused": "Tidak ada agen yang menggunakan akun ini.",
-  "provider.settings.removeCredentials": "OpenBot menghapus data masuk akun ini dari komputer ini.",
+  "provider.settings.removeCredentials": "BrewBot menghapus data masuk akun ini dari komputer ini.",
   "provider.settings.disconnectTitle": "Putuskan koneksi {name}?",
   "provider.settings.disconnectOthers":
     "Akun {provider} lainnya menunggu hingga Anda menghubungkan {provider} kembali.",
   "provider.settings.disconnectBackup":
     "{agents} akan menggunakan model cadangan jika tersedia. Jika tidak, agen tidak dapat berjalan hingga Anda masuk kembali.",
   "provider.settings.disconnectLocal":
-    "OpenBot mengeluarkan Anda dari {provider} di komputer ini. Anda juga keluar dari CLI {provider} di terminal.",
-  "provider.settings.disconnectHost": "OpenBot mengeluarkan Anda dari {provider} di server.",
+    "BrewBot mengeluarkan Anda dari {provider} di komputer ini. Anda juga keluar dari CLI {provider} di terminal.",
+  "provider.settings.disconnectHost": "BrewBot mengeluarkan Anda dari {provider} di server.",
   "provider.settings.usageLow": "Tersisa {percent} · {window}",
   "provider.settings.usageOf": "Penggunaan {name}",
   "provider.settings.signIn": "Masuk",
@@ -364,13 +364,13 @@ export const messages = {
   "provider.settings.version": "Versi",
   "provider.settings.versionAvailable": "{installed} · {available} tersedia",
   "provider.settings.versionInstalledByUser": "{version} · Anda pasang",
-  "provider.settings.versionDownloaded": "{version} · diunduh oleh OpenBot",
+  "provider.settings.versionDownloaded": "{version} · diunduh oleh BrewBot",
   "provider.settings.otherVersionInstalledByUser": "Tidak digunakan: {version} · Anda pasang",
-  "provider.settings.otherVersionDownloaded": "Tidak digunakan: {version} · diunduh oleh OpenBot",
+  "provider.settings.otherVersionDownloaded": "Tidak digunakan: {version} · diunduh oleh BrewBot",
   "provider.settings.installedVersionIncomplete":
-    "Beberapa model memerlukan komponen yang tidak ada di versi ini. Unduh versi dari OpenBot untuk menggunakannya.",
+    "Beberapa model memerlukan komponen yang tidak ada di versi ini. Unduh versi dari BrewBot untuk menggunakannya.",
   "provider.settings.useInstalledVersion": "Gunakan versi yang terpasang",
-  "provider.settings.useDownloadedVersion": "Gunakan versi dari OpenBot",
+  "provider.settings.useDownloadedVersion": "Gunakan versi dari BrewBot",
   "provider.settings.update": "Perbarui",
   "provider.settings.downloadLabel": "Unduhan {name}",
   "provider.settings.diagnostics": "Diagnostik",
@@ -407,7 +407,7 @@ export const messages = {
   "provider.settings.compactWindowDescription":
     "Claude Code merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "provider.settings.compactWindowOpenBotDescription":
-    "OpenBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
+    "BrewBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "provider.settings.compactWindowDefault": "Bawaan Claude Code",
   "provider.settings.compactWindowModelLimit": "Batas model",
   "provider.settings.compactWindowTokens": "{size} token",
@@ -453,14 +453,14 @@ export const messages = {
   "provider.settings.useTitle": "Gunakan {name}",
   "provider.settings.deleteTitle": "Hapus {name}",
   "provider.settings.deleteOn":
-    "Menonaktifkan {name} dan menghapus CLI yang diunduh OpenBot. Akun, data masuk, dan agen tetap ada.",
+    "Menonaktifkan {name} dan menghapus CLI yang diunduh BrewBot. Akun, data masuk, dan agen tetap ada.",
   "provider.settings.deleteOff":
-    "Menghapus CLI yang diunduh OpenBot untuk {name} ({size}). Akun, data masuk, dan agen tetap ada.",
+    "Menghapus CLI yang diunduh BrewBot untuk {name} ({size}). Akun, data masuk, dan agen tetap ada.",
   "provider.settings.removeDownloadFailed": "Gagal menghapus unduhan.",
   "provider.settings.endpoints": "Endpoint",
   "provider.settings.noEndpoints": "Tidak ada endpoint.",
   "provider.settings.endpointModels": { other: "{url} · {count} model" },
   "provider.settings.disconnectLocalOnly":
-    "OpenBot mengeluarkan Anda dari {provider} di komputer ini. CLI {provider} di terminal tetap menggunakan data masuknya sendiri.",
+    "BrewBot mengeluarkan Anda dari {provider} di komputer ini. CLI {provider} di terminal tetap menggunakan data masuknya sendiri.",
   "provider.settings.updateAll": "Perbarui semua",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { lstat, mkdir, readFile, rename, rmdir, unlink } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import type { AgentSummary, CentralAuthUser } from "@openbot/contracts/ipc";
-import { legacyAgentId } from "@openbot/contracts/validation";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentSummary, CentralAuthUser } from "@brewbot/contracts/ipc";
+import { legacyAgentId } from "@brewbot/contracts/validation";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
 import { parseStoredJson, writeJsonFileAtomically } from "../../backend/atomic-json-file";
 import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "../remote-service-effects";

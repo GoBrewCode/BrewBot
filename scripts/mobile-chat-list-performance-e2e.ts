@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { AttachmentSummary, ConversationMessage } from "@openbot/contracts/ipc";
-import { createFormat, mobileTranslateFor } from "@openbot/i18n/mobile";
+import type { AttachmentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { createFormat, mobileTranslateFor } from "@brewbot/i18n/mobile";
 import { type ChatListRow, chatListView } from "../apps/mobile/src/features/chat/model/chat-list-view";
 import {
   type ChatMessage,

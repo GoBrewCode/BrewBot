@@ -1,5 +1,5 @@
-import type { CentralAuthState, CentralAuthUser } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { CentralAuthState, CentralAuthUser } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import {
   readAnalyticsPreference,
@@ -10,7 +10,7 @@ import {
 } from "./analytics-preference-store";
 import type { AccountAnalyticsSetting } from "./central-auth-records";
 
-const logger = createOpenBotLogger("analytics-preference");
+const logger = createBrewBotLogger("analytics-preference");
 const REGION_DEFAULT_REFRESH_MS = 12 * 60 * 60_000;
 const REGION_UNKNOWN_RETRY_MS = 60 * 60_000;
 

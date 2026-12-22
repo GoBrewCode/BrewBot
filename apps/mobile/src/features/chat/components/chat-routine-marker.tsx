@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { routineRunDetails } from "@openbot/team-client/agent-tasks";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { routineRunDetails } from "@brewbot/team-client/agent-tasks";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";

@@ -1,6 +1,6 @@
-import { type HostSignalHomeSettings, isSignalHomeId } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { type HostSignalHomeSettings, isSignalHomeId } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { PreferenceStore, readPreferenceFile } from "./preference-file";
 import { signalHttpOrigin } from "./telegram-files";

@@ -1,11 +1,11 @@
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import {
   type AssistanceChange,
   type AssistanceSnapshot,
   isAssistanceChange,
   reserveBlocksReview,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { AGENT_CHECK_IN_INSTRUCTION, AGENT_CHECK_IN_SCHEDULE } from "@openbot/team-client/follow-ups";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { AGENT_CHECK_IN_INSTRUCTION, AGENT_CHECK_IN_SCHEDULE } from "@brewbot/team-client/follow-ups";
 import { Deferred, Effect, Result } from "effect";
 import { eventStatement } from "./assistance-events";
 import { chatEvidence, mailVersion, pendingChange } from "./assistance-evidence";

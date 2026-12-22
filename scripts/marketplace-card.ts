@@ -14,7 +14,7 @@ import {
   isAgentTemplateCardPng,
   type MarketplaceAgentDetail,
   type MarketplaceSkillDetail,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { cloudflareAccessHeaders } from "./cloudflare-access-headers";
 import type { MarketplaceCardJob } from "./marketplace-card-page";
 

@@ -8,7 +8,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, flush, Show, untrack } from "solid-js";
 import { type TextValue, useText } from "../../text";

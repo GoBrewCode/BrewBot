@@ -1,13 +1,13 @@
-import { agentHearsAudio, isKnownAgentProvider, providerDisplayName } from "@openbot/contracts/agent-providers";
+import { agentHearsAudio, isKnownAgentProvider, providerDisplayName } from "@brewbot/contracts/agent-providers";
 import {
   type FileQuoteTarget,
   fileQuoteId,
   fileQuoteTarget,
   limitedQuoteText,
   serializeChatTagReference,
-} from "@openbot/contracts/chat-tag-references";
-import { isProgressBubbleItemId } from "@openbot/contracts/conversation-narration";
-import { parseWebAppEmailUrl } from "@openbot/contracts/email-links";
+} from "@brewbot/contracts/chat-tag-references";
+import { isProgressBubbleItemId } from "@brewbot/contracts/conversation-narration";
+import { parseWebAppEmailUrl } from "@brewbot/contracts/email-links";
 import {
   type AgentModelChoice,
   AUTOMATIC_VOICE_LANGUAGE,
@@ -17,22 +17,22 @@ import {
   type RetryTurnInput,
   relayableSignInLink,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_FAST_MODE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-fast-mode-v1";
-import { AGENT_SPEED_CAPABILITY } from "@openbot/contracts/team-protocol/agent-speed-v1";
-import { isAgentTaskListed } from "@openbot/team-client/agent-tasks";
-import { dialogShown, toast } from "@openbot/ui";
-import type { QuestionPromptComposerAnswer } from "@openbot/ui/components/QuestionPromptBubble";
-import { sidePanelCoversChat } from "@openbot/ui/components/SettingsPanel";
-import type { AgentMessage } from "@openbot/ui/data";
-import { awaitingReplyEnded } from "@openbot/ui/features/conversation/AwaitingReplies";
-import type { QuoteRequest } from "@openbot/ui/features/conversation/ComposerEditor";
-import type { AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { canSendToThread, MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
-import { prefersReducedMotion, usesTouchLayout } from "@openbot/ui/utils";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import { AGENT_FAST_MODE_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_SPEED_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-speed-v1";
+import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
+import { dialogShown, toast } from "@brewbot/ui";
+import type { QuestionPromptComposerAnswer } from "@brewbot/ui/components/QuestionPromptBubble";
+import { sidePanelCoversChat } from "@brewbot/ui/components/SettingsPanel";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { awaitingReplyEnded } from "@brewbot/ui/features/conversation/AwaitingReplies";
+import type { QuoteRequest } from "@brewbot/ui/features/conversation/ComposerEditor";
+import type { AgentThreadVoice } from "@brewbot/ui/features/conversation/threads/AgentThreadView";
+import { canSendToThread, MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { currentText } from "@brewbot/ui/text";
+import { prefersReducedMotion, usesTouchLayout } from "@brewbot/ui/utils";
+import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
+import { errorReference } from "@brewbot/user-errors";
 import { createHotkeys } from "@tanstack/solid-hotkeys";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import {

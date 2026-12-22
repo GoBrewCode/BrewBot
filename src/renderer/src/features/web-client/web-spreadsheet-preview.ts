@@ -7,7 +7,7 @@ import {
   type SpreadsheetPreviewSession,
   type SpreadsheetViewportFrame,
   type SpreadsheetViewportInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 const MAX_BROWSER_PREVIEWS = 4;
 

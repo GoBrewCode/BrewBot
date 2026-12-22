@@ -21,7 +21,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "Eklenen kullanıcıların ödemesi başarısız oldu. Ödeme yöntemini güncelleyip tekrar deneyin.",
   "error.billing.licenseUnavailable": "Lisanslar şu anda kullanılamıyor.",
-  "error.billing.googleAppsHostRequired": "Google uygulama çağrılarını yalnızca bir OpenBot sunucusu satın alabilir.",
+  "error.billing.googleAppsHostRequired": "Google uygulama çağrılarını yalnızca bir BrewBot sunucusu satın alabilir.",
   "error.billing.googleAppsRequestInvalid": "Google uygulama çağrıları isteği geçersiz.",
   "error.billing.googleAppsMonthInvalid":
     "Google uygulama çağrılarını yalnızca bu ay veya geçen ay için satın alabilirsiniz.",
@@ -34,7 +34,7 @@ export const messages = {
   "error.billing.licensePlanChange": "Bu lisans o plana geçemez. Lisansı iptal edip yeni planı satın alın.",
   "error.billing.noLicense": "Bu hesabın lisansı yok.",
   "error.billing.countryRequired":
-    "Ödemeden önce fatura ülkenizi belirtin. Bunun için OpenBot'u güncelleyin ve yeniden deneyin.",
+    "Ödemeden önce fatura ülkenizi belirtin. Bunun için BrewBot'u güncelleyin ve yeniden deneyin.",
   "error.billing.detailsInvalid": "Ülkeyi ve KDV numarasını kontrol edin. KDV numarası seçilen ülkeye ait olmalıdır.",
   "error.billing.vatIdInvalid":
     "AB KDV sistemi bu KDV numarasını tanımıyor. Numarayı kontrol edin veya KDV numarası olmadan devam edin.",

@@ -3,12 +3,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { connect, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot, BrowserTab } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
-import { TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, AgentRuntimeSnapshot, BrowserTab } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@brewbot/contracts/team-protocol";
+import { TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { setPerfProbeSink } from "../src/backend/perf-probe-hooks";
@@ -397,7 +397,7 @@ try {
     agents: fakeAgents,
     mailbox,
     browser,
-    logger: createOpenBotLogger("team-api-backpressure-e2e", (line) => logged.push(line)),
+    logger: createBrewBotLogger("team-api-backpressure-e2e", (line) => logged.push(line)),
   });
   const port = await Effect.runPromise(server.start());
   const slow = await openSlowClient(port, slowSession.sessionToken);

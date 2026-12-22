@@ -1,12 +1,12 @@
-import { renderEmailDesign } from "@openbot/brand/email-designs";
-import { emailContentIdKey, emailMailtoLink, emailTextSegments } from "@openbot/brand/email-html";
+import { renderEmailDesign } from "@brewbot/brand/email-designs";
+import { emailContentIdKey, emailMailtoLink, emailTextSegments } from "@brewbot/brand/email-html";
 import {
   EMAIL_LIMITS,
   type EmailMessage,
   type EmailTemplateStyle,
   emailInlinePictureType,
-} from "@openbot/contracts/ipc";
-import { base64ToBytes } from "@openbot/team-client/base64";
+} from "@brewbot/contracts/ipc";
+import { base64ToBytes } from "@brewbot/team-client/base64";
 import * as Linking from "expo-linking";
 import { router, useIsFocused } from "expo-router";
 import { Skeleton, Typography } from "heroui-native";

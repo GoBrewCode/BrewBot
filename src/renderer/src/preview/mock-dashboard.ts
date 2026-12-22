@@ -7,7 +7,7 @@ import {
   dashboardNearestSize,
   dashboardSizeFits,
   type StorageDesktopApi,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 const DAY_MS = 86_400_000;
 const FIRST_DAY = Date.UTC(2026, 8, 7);

@@ -1,8 +1,8 @@
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { redactSecrets, redactText } from "@openbot/logging";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { redactSecrets, redactText } from "@brewbot/logging";
 import { splitsSurrogatePair } from "../model-text-limit";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import { HANDOFF_END, HANDOFF_START, renderHandoffMessage } from "./delivery-content";
 
 const HANDOFF_CHARACTERS = 32_000;
@@ -12,7 +12,7 @@ const HEADER_CHARACTERS = 2_000;
 const RECENT_CHARACTERS = 24_000;
 const ROUTINE_HANDOFF_CHARACTERS = 8_000;
 const ROUTINE_MESSAGE_CHARACTERS = 2_000;
-type HistoryRow = ReturnType<OpenBotDatabase["readAgentHistory"]>["messages"][number];
+type HistoryRow = ReturnType<BrewBotDatabase["readAgentHistory"]>["messages"][number];
 
 function historyExcerpt(text: string, limit: number): string {
   if (text.length <= limit) return text;
@@ -29,7 +29,7 @@ function render(message: ConversationMessage, names: ReadonlyMap<string, string>
 }
 
 export function readHandoffHistory(
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   agentId: string,
   threadId: string,
   names: ReadonlyMap<string, string>,
@@ -61,7 +61,7 @@ export function readHandoffHistory(
 }
 
 export function hasEarlierChat(
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   agentId: string,
   threadId: string,
   resetMessageId: string | null,

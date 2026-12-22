@@ -16,7 +16,7 @@ export const messages = {
   "status.remote.stageCompatibility": "กำลังตรวจสอบความเข้ากันได้ของเดสก์ท็อป: {reason}",
   "status.remote.stageAgents": "กำลังโหลดเอเจนต์: {reason}",
   "status.remote.stageReads": "กำลังโหลดสถานะการอ่าน: {reason}",
-  "status.remote.suspendedDetail": "อัปเดต OpenBot Mobile หรือแอปเดสก์ท็อปก่อนเชื่อมต่อ\n{detail}",
+  "status.remote.suspendedDetail": "อัปเดต BrewBot Mobile หรือแอปเดสก์ท็อปก่อนเชื่อมต่อ\n{detail}",
   "status.remote.cooldownDetail": "เชื่อมต่อไม่สำเร็จหลังลอง {limit} ครั้ง จะลองใหม่ใน {minutes}:{seconds}\n{detail}",
   "status.remote.cooldown": "เชื่อมต่อไม่สำเร็จหลังลอง {limit} ครั้ง จะลองใหม่ใน {minutes}:{seconds}",
   "status.remote.connectionLostDetail": { other: "การเชื่อมต่อขาดหาย จะลองใหม่ใน {count} วินาที\n{detail}" },

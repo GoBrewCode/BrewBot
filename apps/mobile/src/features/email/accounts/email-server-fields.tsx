@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, EMAIL_SECURITY, type EmailSecurity, type EmailServer } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, EMAIL_SECURITY, type EmailSecurity, type EmailServer } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
 import { useUniwind } from "uniwind";

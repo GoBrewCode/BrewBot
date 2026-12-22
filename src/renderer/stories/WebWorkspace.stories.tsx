@@ -7,37 +7,37 @@ import {
   parseDashboardPageAction,
   parseDashboardPageRead,
   parseDashboardRefreshRequest,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   AGENT_ARCHIVED_THREADS_CAPABILITY,
   AGENT_ARCHIVED_THREADS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-archived-threads-v1";
-import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
+} from "@brewbot/contracts/team-protocol/agent-archived-threads-v1";
+import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import {
   AGENT_THREAD_PAGES_CAPABILITY,
   AGENT_THREAD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-pages-v1";
-import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-threads-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-pages-v1";
+import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@brewbot/contracts/team-protocol/agent-threads-v1";
 import {
   DASHBOARD_PAGES_CAPABILITY,
   DASHBOARD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/dashboard-pages-v1";
+} from "@brewbot/contracts/team-protocol/dashboard-pages-v1";
 import {
   DASHBOARD_CAPABILITY,
   DASHBOARD_NUMBER_FORMS_CAPABILITY,
   DASHBOARD_REFRESH_CAPABILITY,
   DASHBOARD_ROUTES,
   DASHBOARD_SPARKLINE_CAPABILITY,
-} from "@openbot/contracts/team-protocol/dashboard-v1";
-import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@openbot/contracts/team-protocol/message-pins-v1";
-import { PROVIDERS_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/providers-v1";
-import { PROVIDERS_RUNTIMES_V2_ROUTES } from "@openbot/contracts/team-protocol/providers-v2";
-import { PROVIDERS_SIGN_IN_V3_ROUTES } from "@openbot/contracts/team-protocol/providers-v3";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { Toaster } from "@openbot/ui";
+} from "@brewbot/contracts/team-protocol/dashboard-v1";
+import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@brewbot/contracts/team-protocol/message-pins-v1";
+import { PROVIDERS_ADMIN_ROUTES } from "@brewbot/contracts/team-protocol/providers-v1";
+import { PROVIDERS_RUNTIMES_V2_ROUTES } from "@brewbot/contracts/team-protocol/providers-v2";
+import { PROVIDERS_SIGN_IN_V3_ROUTES } from "@brewbot/contracts/team-protocol/providers-v3";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import type { RemoteTeamHost } from "@brewbot/team-client/remote-directory";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { Toaster } from "@brewbot/ui";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ChatChartProvider } from "../src/features/conversation/chat-chart";
 import { saveRemoteWorkspaceFrame } from "../src/features/servers/remote-workspace-frame";
@@ -56,7 +56,7 @@ import { createBenchWebRuntime } from "../src/preview/bench-web-runtime";
 import { mockAccountCatalogFetch } from "../src/preview/mock-account-catalog";
 import { MOCK_DASHBOARD_ALL_CHARTS, MOCK_DASHBOARD_SPARKLINES } from "../src/preview/mock-dashboard";
 import { MOCK_HOSTED_SERVER_CATALOG } from "../src/preview/mock-hosted-servers";
-import { createMockOpenBot } from "../src/preview/mock-openbot";
+import { createMockBrewBot } from "../src/preview/mock-openbot";
 import { createMockWebRuntime, mockWebRuntimeFor } from "../src/preview/mock-web-runtime";
 import { AGENT_ID, routineThreadOptions, TABS_KEY, THREAD_OPTIONS } from "./agent-threads-fixtures";
 import { forecastSnapshots } from "./chart-fixtures";
@@ -94,7 +94,7 @@ type Story = StoryObj<typeof meta>;
 export const Connected: Story = {};
 
 const chartRuntime: WebRuntimeFactory = (_accountId, events) => {
-  const mock = createMockOpenBot({
+  const mock = createMockBrewBot({
     snapshots: forecastSnapshots(),
     dashboard: {
       revision: 1,
@@ -181,7 +181,7 @@ const incompatibleRuntime: WebRuntimeFactory = (...args) => ({
 const SLOW_CONNECT_MS = 6_000;
 
 const savedFrameSlowRuntime: WebRuntimeFactory = (accountId, events) => {
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   const runtime = mockWebRuntimeFor(mock, events);
   const saved = mock.api.agent.listAgents().then((agents) => {
     saveRemoteWorkspaceFrame(accountId, "preview-host", { agents, selectedAgentId: agents[0]?.id ?? null });
@@ -321,7 +321,7 @@ function offlineServerStory({
         const [other] = await runtime.listHosts();
         if (!other) return [];
         if (savedChat) {
-          const agents = await createMockOpenBot().api.agent.listAgents();
+          const agents = await createMockBrewBot().api.agent.listAgents();
           saveRemoteWorkspaceFrame(id, OFFLINE_SERVER.hostId, { agents, selectedAgentId: agents[0]?.id ?? null });
         }
         return [
@@ -444,7 +444,7 @@ const NEW_SERVER_ID = "cloud-server";
 
 const newServerRuntime: WebRuntimeFactory = (accountId, events, accountFetch) => {
   const base = createMockWebRuntime(accountId, events, accountFetch);
-  const team = createMockOpenBot();
+  const team = createMockBrewBot();
   let status: AgentStatus = {
     phase: "blocked",
     cliVersion: null,
@@ -532,7 +532,7 @@ export const NewServer: Story = {
 };
 
 function threadsRuntime(events: WebRuntimeEvents, options = THREAD_OPTIONS): WebWorkspaceRuntime {
-  const mock = createMockOpenBot(options);
+  const mock = createMockBrewBot(options);
   const base = mockWebRuntimeFor(mock, events);
   const agent = mock.api.agent;
   const answers: Record<string, (body: Record<string, string>) => Promise<unknown>> = {

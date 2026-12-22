@@ -1,9 +1,9 @@
-import { providerDisplayName } from "@openbot/contracts/agent-providers";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
-import { type QueueDelivery, type QueueHold, queuedMessageRunsInNewThread } from "@openbot/contracts/ipc";
-import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { providerDisplayName } from "@brewbot/contracts/agent-providers";
+import { expandAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import { expandChatTagReferences } from "@brewbot/contracts/chat-tag-references";
+import { type QueueDelivery, type QueueHold, queuedMessageRunsInNewThread } from "@brewbot/contracts/ipc";
+import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@brewbot/ui";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { createVerticalDragScroll } from "../../components/createDragScroll";
 import { createVerticalDragPreview } from "../../components/createVerticalDragPreview";

@@ -9,7 +9,7 @@ export const unstable_settings = { anchor: "index" };
 
 export default function EmailComposeLayout() {
   const { t } = useText();
-  const background = String(useCSSVariable("--openbot-bg-sheet"));
+  const background = String(useCSSVariable("--brewbot-bg-sheet"));
   return (
     <ComposeBridgeProvider>
       <Stack screenListeners={sheetBackHaptics} screenOptions={sheetStackOptions(background)}>

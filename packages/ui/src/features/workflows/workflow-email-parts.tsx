@@ -7,9 +7,9 @@ import {
   type WorkflowEmailAction,
   type WorkflowEmailFiles,
   type WorkflowEmailMode,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { FilePen, Folder, Inbox, Mail, MessageSquare, MessageSquareReply, Paperclip, Send, Zap } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { FilePen, Folder, Inbox, Mail, MessageSquare, MessageSquareReply, Paperclip, Send, Zap } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";

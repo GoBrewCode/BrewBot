@@ -5,10 +5,10 @@ import {
   type BillingInterval,
   type BillingStorageTier,
   parseStorageTierPrice,
-} from "@openbot/contracts/billing";
-import { type BillingAddress, type BillingBusiness, parseBillingAddress } from "@openbot/contracts/billing-details";
-import { LICENSE_LOOKUP_KEYS, LICENSE_METADATA, LICENSE_METADATA_KIND } from "@openbot/contracts/license";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/billing";
+import { type BillingAddress, type BillingBusiness, parseBillingAddress } from "@brewbot/contracts/billing-details";
+import { LICENSE_LOOKUP_KEYS, LICENSE_METADATA, LICENSE_METADATA_KIND } from "@brewbot/contracts/license";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { Effect, Option, Result, Schema } from "effect";
 import type { CheckoutTax } from "./billing-tax";
 import { constantTimeEqual, hexToBytes, importHmacSha256Key } from "./crypto";

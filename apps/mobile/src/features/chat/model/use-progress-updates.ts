@@ -1,4 +1,4 @@
-import { type AgentProviderRef, isAgentProviderRef } from "@openbot/contracts/agent-providers";
+import { type AgentProviderRef, isAgentProviderRef } from "@brewbot/contracts/agent-providers";
 import { useMemo } from "react";
 import { useServerResponseStyle } from "@/features/servers/model/use-server-personality";
 import { useAcpNotesDisplayPreference } from "@/features/settings/model/chat-details";

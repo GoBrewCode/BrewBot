@@ -1,23 +1,23 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
 import {
   type AgentSummary,
   type AgentTask,
   type AgentTasksSnapshot,
+  type BrewBotDesktopApi,
   type ClientAgentSummary,
   isAgentModelOption,
   isAgentSummary,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -59,7 +59,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("agent-tasks-e2e"), {
+const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBotLogger("agent-tasks-e2e"), {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
 });

@@ -5,10 +5,10 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { createServer, type Server } from "node:http";
 import { extname, resolve } from "node:path";
 import { promisify } from "node:util";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { chromium } from "playwright-core";
 
-const logger = createOpenBotLogger("status-page-smoke");
+const logger = createBrewBotLogger("status-page-smoke");
 const run = promisify(execFile);
 
 const ROOT = resolve(import.meta.dirname, "..");

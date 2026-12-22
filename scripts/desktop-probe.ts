@@ -4,7 +4,7 @@ import { closeSync, existsSync, openSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 export function electronPath(): string {

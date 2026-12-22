@@ -1,5 +1,5 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import type { ConversationMessage, QueueDelivery } from "@openbot/contracts/ipc";
+import type { AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import type { ConversationMessage, QueueDelivery } from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { useCarPlayConnected } from "@/features/car-play/car-play-native";

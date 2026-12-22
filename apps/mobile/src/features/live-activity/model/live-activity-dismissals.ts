@@ -1,4 +1,4 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { File, Paths } from "expo-file-system";
 
 export interface LiveActivityFailure {

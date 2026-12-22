@@ -1,8 +1,8 @@
-import { chatTagReferences, referenceName } from "@openbot/contracts/chat-tag-references";
-import type { DraftAttachment } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { referenceChipClasses } from "@openbot/ui/reference-chip";
-import { usesTouchLayout } from "@openbot/ui/utils";
+import { chatTagReferences, referenceName } from "@brewbot/contracts/chat-tag-references";
+import type { DraftAttachment } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
+import { referenceChipClasses } from "@brewbot/ui/reference-chip";
+import { usesTouchLayout } from "@brewbot/ui/utils";
 import { createStaticAvatarSvg } from "../../bloub-avatar";
 import type { ComposerAgent, ComposerBrowserTab, ComposerMcpServer, ComposerSkill, ComposerThread } from "../../data";
 import { createStaticIcon } from "../../interface-icon";

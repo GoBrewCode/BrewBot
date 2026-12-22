@@ -1,5 +1,5 @@
-import { removeAttachmentReferences, serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { removeAttachmentReferences, serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentStatus,
   type AgentTask,
@@ -16,19 +16,19 @@ import {
   type WorkflowGraph,
   type WorkflowNode,
   type WorkflowNodeKind,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import type { AgentMessage } from "@openbot/ui/data";
-import type { ComposerPendingImage } from "@openbot/ui/features/conversation/ComposerAttachmentRow";
+} from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import type { AgentMessage } from "@brewbot/ui/data";
+import type { ComposerPendingImage } from "@brewbot/ui/features/conversation/ComposerAttachmentRow";
 import {
   type ComposerPasteResult,
   type ComposerSelection,
   insertAtSelection,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import { composerFilePreview } from "@openbot/ui/features/conversation/composer-file-preview";
-import { KIND_LABEL } from "@openbot/ui/features/workflows/WorkflowAddMenu";
-import { customStepName } from "@openbot/ui/features/workflows/workflow-board";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/ComposerEditor";
+import { composerFilePreview } from "@brewbot/ui/features/conversation/composer-file-preview";
+import { KIND_LABEL } from "@brewbot/ui/features/workflows/WorkflowAddMenu";
+import { customStepName } from "@brewbot/ui/features/workflows/workflow-board";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
 import { toAgentMessages } from "../../app-message-projection";
 import type { TaskEvent } from "../tasks/tasks-port";

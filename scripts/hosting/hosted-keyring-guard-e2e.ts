@@ -3,8 +3,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 
 const NAME = "hosted-keyring-guard-e2e";
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -22,7 +22,7 @@ const RESTORED = "Restored the copy from";
 const DEADLINE_MS = 120_000;
 const POLL_MS = 250;
 const SAFE_STORAGE_SCHEMA = "chrome_libsecret_os_crypt_password_v2";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const release = optionValue("--release") ?? "24.04";
 const keep = process.argv.includes("--keep");

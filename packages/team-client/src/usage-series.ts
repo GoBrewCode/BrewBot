@@ -1,4 +1,4 @@
-import { type AnalyticsDay, type AnalyticsProviderDay, analyticsTokens } from "@openbot/contracts/ipc";
+import { type AnalyticsDay, type AnalyticsProviderDay, analyticsTokens } from "@brewbot/contracts/ipc";
 
 export const usageTotalSeries = "total";
 

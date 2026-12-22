@@ -1,7 +1,7 @@
-import { type AppAppearance, isAppAppearance } from "@openbot/contracts/app-appearance";
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { AvatarColor, CentralAuthUser, ServerSummary } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { type AppAppearance, isAppAppearance } from "@brewbot/contracts/app-appearance";
+import type { AppLanguage } from "@brewbot/contracts/app-language";
+import type { AvatarColor, CentralAuthUser, ServerSummary } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Button,
   CreditCard,
@@ -20,28 +20,28 @@ import {
   Tabs,
   toast,
   UserRound,
-} from "@openbot/ui";
-import { documentColorScheme } from "@openbot/ui/document-color-scheme";
-import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
-import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
-import { createReferralStore, type ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { AppearanceSelect } from "@openbot/ui/features/settings/AppearanceSelect";
-import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@openbot/ui/features/settings/app-settings";
-import { ChatBackgroundSetting } from "@openbot/ui/features/settings/ChatBackgroundSetting";
-import { ChatBubbleStyleSelect } from "@openbot/ui/features/settings/ChatBubbleStyleSelect";
-import { OwnChatColorTrigger } from "@openbot/ui/features/settings/ChatColorSetting";
-import { LanguageSelect } from "@openbot/ui/features/settings/LanguageSelect";
-import { NotificationMatrix, NotificationScopeTitle } from "@openbot/ui/features/settings/NotificationMatrix";
-import { NotificationRules } from "@openbot/ui/features/settings/NotificationRules";
-import { SendShortcutRow } from "@openbot/ui/features/settings/SendShortcutSelect";
-import { SettingsDialogShell, type SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { SidebarChatOrderSelect } from "@openbot/ui/features/settings/SidebarChatOrderSelect";
-import { SoundChoiceSelect } from "@openbot/ui/features/settings/SoundChoiceSelect";
-import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
-import { TalkKeyRecorder } from "@openbot/ui/features/settings/TalkKeyRecorder";
-import { TextStyleRows } from "@openbot/ui/features/settings/TextStyleRows";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { documentColorScheme } from "@brewbot/ui/document-color-scheme";
+import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@brewbot/ui/features/follow-ups/FollowUpsPanel";
+import { ReferralPanel } from "@brewbot/ui/features/referral/ReferralPanel";
+import { createReferralStore, type ReferralCalls } from "@brewbot/ui/features/referral/referral-store";
+import { AppearanceSelect } from "@brewbot/ui/features/settings/AppearanceSelect";
+import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@brewbot/ui/features/settings/app-settings";
+import { ChatBackgroundSetting } from "@brewbot/ui/features/settings/ChatBackgroundSetting";
+import { ChatBubbleStyleSelect } from "@brewbot/ui/features/settings/ChatBubbleStyleSelect";
+import { OwnChatColorTrigger } from "@brewbot/ui/features/settings/ChatColorSetting";
+import { LanguageSelect } from "@brewbot/ui/features/settings/LanguageSelect";
+import { NotificationMatrix, NotificationScopeTitle } from "@brewbot/ui/features/settings/NotificationMatrix";
+import { NotificationRules } from "@brewbot/ui/features/settings/NotificationRules";
+import { SendShortcutRow } from "@brewbot/ui/features/settings/SendShortcutSelect";
+import { SettingsDialogShell, type SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { SettingsProfileTab } from "@brewbot/ui/features/settings/SettingsProfileTab";
+import { SidebarChatOrderSelect } from "@brewbot/ui/features/settings/SidebarChatOrderSelect";
+import { SoundChoiceSelect } from "@brewbot/ui/features/settings/SoundChoiceSelect";
+import { createSettingsProfileStore } from "@brewbot/ui/features/settings/stores/profile-store";
+import { TalkKeyRecorder } from "@brewbot/ui/features/settings/TalkKeyRecorder";
+import { TextStyleRows } from "@brewbot/ui/features/settings/TextStyleRows";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import { setShowAcpNotes, useShowAcpNotes } from "../../acp-notes-preference";
 import { readActionSoundChoice, setActionSoundChoice } from "../../action-sounds";

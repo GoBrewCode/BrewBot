@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface AgentDockPort {
-  agentDock: OpenBotDesktopApi["agentDock"];
-  agent: Pick<OpenBotDesktopApi["agent"], "respondToBrowserSecret" | "importAttachmentData" | "discardDraftAttachment">;
+  agentDock: BrewBotDesktopApi["agentDock"];
+  agent: Pick<BrewBotDesktopApi["agent"], "respondToBrowserSecret" | "importAttachmentData" | "discardDraftAttachment">;
 }
 
 export function agentDockPort(): AgentDockPort {

@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import {
   ACCOUNT_LIVE_CAPS_PARAM,
   ACCOUNT_LIVE_HOSTS_MAX_BYTES,
@@ -22,8 +22,8 @@ import {
   encodeAccountLiveMessage,
   encodeAccountLivePresence,
   encodeAccountLiveTicketReply,
-} from "@openbot/contracts/account-live";
-import { EXTENSION_SIGN_IN_TTL_MS, type ExtensionSignInRequests } from "@openbot/contracts/extension-sign-in";
+} from "@brewbot/contracts/account-live";
+import { EXTENSION_SIGN_IN_TTL_MS, type ExtensionSignInRequests } from "@brewbot/contracts/extension-sign-in";
 import { Effect, Option, Schema } from "effect";
 import {
   ACCOUNT_LIVE_ACCOUNT_HEADER,

@@ -1,5 +1,5 @@
-import type { AgentMessage } from "@openbot/ui/data";
-import { NearPaymentRecordCard } from "@openbot/ui/features/vault/NearPaymentRecordCard";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { NearPaymentRecordCard } from "@brewbot/ui/features/vault/NearPaymentRecordCard";
 import { useConversationViewScope } from "./conversation-scope";
 
 export function useThreadNearPaymentCard() {

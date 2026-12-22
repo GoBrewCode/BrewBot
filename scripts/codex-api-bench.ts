@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { redactText } from "@brewbot/logging";
 import variant from "@jitl/quickjs-wasmfile-release-sync";
-import { redactText } from "@openbot/logging";
 import { newQuickJSWASMModuleFromVariant, shouldInterruptAfterDeadline } from "quickjs-emscripten-core";
 import { z } from "zod";
 import { estimateUsageCost } from "../src/backend/agent/usage-pricing";

@@ -1,36 +1,36 @@
 import { createHash, randomBytes } from "node:crypto";
-import { googleAppsTierChanged } from "@openbot/contracts/google-apps-usage";
-import type { DiscordDelivery } from "@openbot/contracts/signal-protocol/discord-api";
-import { DISCORD_ROUTE_GUILDS_LIMIT, type DiscordRouteGuild } from "@openbot/contracts/signal-protocol/discord-route";
+import { googleAppsTierChanged } from "@brewbot/contracts/google-apps-usage";
+import type { DiscordDelivery } from "@brewbot/contracts/signal-protocol/discord-api";
+import { DISCORD_ROUTE_GUILDS_LIMIT, type DiscordRouteGuild } from "@brewbot/contracts/signal-protocol/discord-route";
 import {
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
 import {
   GOOGLE_MCP_FREE_DAILY_UNITS,
   type GoogleMcpUsageReport,
   googleMcpDay,
-} from "@openbot/contracts/signal-protocol/google-oauth";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
 import {
   INGRESS_QUEUE_CAPABILITY,
   type IngressRoute,
   isIngressQueueKey,
   type QueuedSignalMessage,
-} from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@brewbot/contracts/signal-protocol/ingress-queue";
 import {
   INGRESS_RESUME_CAPABILITY,
   INGRESS_RESUME_ROUTE_KINDS,
   INGRESS_RESUME_TOKEN_LENGTH_LIMIT,
   type IngressResumeRouteKind,
   type IngressResumeRoutes,
-} from "@openbot/contracts/signal-protocol/ingress-resume";
+} from "@brewbot/contracts/signal-protocol/ingress-resume";
 import {
   MCP_RELAY_CAPABILITY,
   MCP_RELAY_HOST_TIMEOUT_MS,
   MCP_RELAY_PENDING_PER_HOST,
   MCP_RELAY_RESPONSE_BYTES_LIMIT,
   type McpRelayHostStatus,
-} from "@openbot/contracts/signal-protocol/mcp-relay";
+} from "@brewbot/contracts/signal-protocol/mcp-relay";
 import {
   INGRESS_ROUTES_CAPABILITY,
   SIGNAL_GO_AWAY_CAPABILITY,
@@ -38,8 +38,8 @@ import {
   SIGNAL_HOME_WATCH_CAPABILITY,
   SIGNAL_RESUME_FROM_CAPABILITY,
   SIGNAL_TEAM_RELAY_CAPABILITY,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_ROUTE_TEAMS_LIMIT, type SlackRouteTeam } from "@openbot/contracts/signal-protocol/slack-route";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { SLACK_ROUTE_TEAMS_LIMIT, type SlackRouteTeam } from "@brewbot/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_CAPABILITY,
   TELEGRAM_ROUTE_CHATS_LIMIT,
@@ -47,7 +47,7 @@ import {
   type TelegramCallResult,
   type TelegramRouteChat,
   telegramRouteChatKey,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   verifyWatchProof,
   WATCH_RELAY_CAPABILITY,
@@ -60,14 +60,14 @@ import {
   watchClockAccepts,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   WEBHOOK_ROUTES_LIMIT,
   type WebhookBodyType,
   type WebhookRoute,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@brewbot/i18n/source";
 import { Context, Deferred, Effect, Fiber, Layer, Result, Schema } from "effect";
 import {
   type HandedOverQueue,
@@ -175,7 +175,7 @@ export interface RemoteTokenProvider {
 }
 
 export class SignalTokens extends Context.Service<SignalTokens, RemoteTokenProvider>()(
-  "@openbot/remote-api/SignalTokens",
+  "@brewbot/remote-api/SignalTokens",
 ) {
   static layer(provider: RemoteTokenProvider) {
     return Layer.succeed(SignalTokens, provider);

@@ -2,8 +2,8 @@ import {
   FOLLOW_UP_LIMITS,
   type FollowUpItem,
   type FollowUpSettings,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { translateFor } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { translateFor } from "@brewbot/i18n";
 import { compactMail, safeOfferText, withdrawsApproval } from "./assistance-evidence";
 import { conflictLocale, languageOf, wrongLanguage } from "./assistance-language";
 import { calendarDayWord } from "./date-evidence";

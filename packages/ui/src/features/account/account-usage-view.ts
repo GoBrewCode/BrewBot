@@ -9,14 +9,14 @@ import {
   isAgentProvider,
   type ProviderAccountPool,
   type ProviderAccountStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type PlanLimitTone,
   planLimitWindowKind,
   reportedUsageWindows,
   usageRemainingPercent,
   usageTone,
-} from "@openbot/team-client/plan-limits";
+} from "@brewbot/team-client/plan-limits";
 import { isPlanlessAccount, providerAccountName } from "../../components/provider-accounts";
 import { currentText, type TextValue } from "../../text";
 

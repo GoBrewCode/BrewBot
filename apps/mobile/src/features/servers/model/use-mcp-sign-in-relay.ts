@@ -1,10 +1,10 @@
-import { type McpServerConfig, relayCallbackQuery } from "@openbot/contracts/ipc";
+import { type McpServerConfig, relayCallbackQuery } from "@brewbot/contracts/ipc";
 import {
   MOBILE_MCP_SIGN_IN_RETURN,
   mcpSignInReturnClient,
   mcpSignInReturnQuery,
-} from "@openbot/contracts/mcp-sign-in-return";
-import { sourceText as hostText, matchingSourceKeys } from "@openbot/i18n/source";
+} from "@brewbot/contracts/mcp-sign-in-return";
+import { sourceText as hostText, matchingSourceKeys } from "@brewbot/i18n/source";
 import { openAuthSessionAsync } from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";

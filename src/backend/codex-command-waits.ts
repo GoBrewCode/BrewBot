@@ -1,5 +1,5 @@
-import { compareReleases, isVersion } from "@openbot/contracts/cli-version";
-import { type DynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { compareReleases, isVersion } from "@brewbot/contracts/cli-version";
+import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Deferred, Effect } from "effect";
 import type { CommandWaitResult, CommandWaitTarget } from "./agent-client";
 

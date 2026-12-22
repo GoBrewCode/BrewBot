@@ -4,16 +4,16 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { BILLING_PLAN_IDS, type BillingPlanId } from "@openbot/contracts/billing";
-import { parseConfiguredServer } from "@openbot/contracts/configured-server";
+import { BILLING_PLAN_IDS, type BillingPlanId } from "@brewbot/contracts/billing";
+import { parseConfiguredServer } from "@brewbot/contracts/configured-server";
 import {
   CUSTOM_SERVER_PAID_STATUSES,
   type CustomServerPlan,
   parseCustomServerPlan,
-} from "@openbot/contracts/custom-server-plans";
-import { HOSTED_PLAN_SIZE, HOSTED_SERVER_SIZE_NAMES } from "@openbot/contracts/hosted-servers";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/custom-server-plans";
+import { HOSTED_PLAN_SIZE, HOSTED_SERVER_SIZE_NAMES } from "@brewbot/contracts/hosted-servers";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, redactText, toLogValue } from "@brewbot/logging";
 import { z } from "zod";
 import { BACKEND_TEAM_ROLE_ID } from "../../apps/auth-api/src/server/hosted-pool-alert";
 import { cloudflareAccessHeaders } from "../cloudflare-access-headers";
@@ -60,7 +60,7 @@ import {
   upgradeScript,
 } from "./pool-machine";
 
-const logger = createOpenBotLogger("leaseweb-pool");
+const logger = createBrewBotLogger("leaseweb-pool");
 const AUTH_API = resolve(import.meta.dirname, "../../apps/auth-api");
 const LEASEWEB_API = "https://api.leaseweb.com/publicCloud/v1/vps";
 const POOL_REFERENCE = "pool";

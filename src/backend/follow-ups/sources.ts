@@ -1,13 +1,13 @@
 import { createHash, randomUUID } from "node:crypto";
-import { type AgentSummary, type ConversationMessage, SIGNED_OUT_CHANNEL_MEMBER_ID } from "@openbot/contracts/ipc";
+import { type AgentSummary, type ConversationMessage, SIGNED_OUT_CHANNEL_MEMBER_ID } from "@brewbot/contracts/ipc";
 import {
   FOLLOW_UP_LIMITS,
   type FollowUpMailbox,
   type FollowUpSettings,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import { fingerprint } from "./assistance-store";
 import { DAY, HOUR, iso, MINUTE } from "./policy";
 import { insertEntry, itemCapacity, safeItem } from "./review";
@@ -225,7 +225,7 @@ export function signalKey(signal: FollowUpSignal): string {
 }
 
 export function recentSignals(
-  database: Pick<OpenBotDatabase, "readLatestConversation">,
+  database: Pick<BrewBotDatabase, "readLatestConversation">,
   senders: readonly string[],
   agents: readonly AgentSummary[],
   now: number,

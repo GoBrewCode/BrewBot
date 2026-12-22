@@ -26,12 +26,12 @@ import type {
   UpdateHostIdentityInput,
   VoiceLiveEvent,
   VoiceTranscriptionResult,
-} from "@openbot/contracts/ipc";
-import type { McpManagementInput, McpManagementState } from "@openbot/contracts/openbot-mcp";
-import type { TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import type { WatchRelaySetup } from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WorkflowSpotEvent } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import type { Logger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
+import type { TeamClientUseKind } from "@brewbot/contracts/team-protocol/client-kind-v1";
+import type { WatchRelaySetup } from "@brewbot/contracts/team-protocol/watch-relay-v1";
+import type { WorkflowSpotEvent } from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import type { Logger } from "@brewbot/logging";
 import type { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
 import type { BrowserHost } from "../../backend/browser-host";

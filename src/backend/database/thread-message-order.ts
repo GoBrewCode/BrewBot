@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { type ConversationMessage, NO_ANSWER_NOTICE_ITEM_TYPE } from "@openbot/contracts/ipc";
+import { type ConversationMessage, NO_ANSWER_NOTICE_ITEM_TYPE } from "@brewbot/contracts/ipc";
 import { databaseRow, optionalStringColumn, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { cachedStatement } from "./statement-cache";
 

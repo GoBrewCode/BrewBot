@@ -9,8 +9,8 @@ import {
   Pencil,
   SettingsSection,
   Switch,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
 import { TalkKeyCaps } from "../conversation/TalkKeyCaps";

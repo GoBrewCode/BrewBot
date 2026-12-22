@@ -1,12 +1,12 @@
-import { knownImageSize } from "@openbot/contracts/image-size";
+import { knownImageSize } from "@brewbot/contracts/image-size";
 import {
   type AttachmentSummary,
   type ImageGenerationAspectRatio,
   imageAspectRatioOf,
   imagePixelSize,
-} from "@openbot/contracts/ipc";
-import { ATTACHMENT_PREVIEW_EDGE } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { Button, Download, Maximize2 } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import { ATTACHMENT_PREVIEW_EDGE } from "@brewbot/contracts/team-protocol/attachment-preview-v1";
+import { Button, Download, Maximize2 } from "@brewbot/ui";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { createImageLoadRetry } from "./image-load-retry";

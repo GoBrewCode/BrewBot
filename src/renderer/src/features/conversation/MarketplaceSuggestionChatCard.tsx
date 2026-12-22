@@ -1,12 +1,12 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { CONNECTOR_LISTINGS } from "@openbot/ui/features/connectors/connector-catalog";
-import { isConnectorId } from "@openbot/ui/features/connectors/connectors";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { CONNECTOR_LISTINGS } from "@brewbot/ui/features/connectors/connector-catalog";
+import { isConnectorId } from "@brewbot/ui/features/connectors/connectors";
 import {
   MarketplaceSuggestionCard,
   type MarketplaceSuggestionState,
-} from "@openbot/ui/features/conversation/MarketplaceSuggestionCard";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/MarketplaceSuggestionCard";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo } from "solid-js";
 import type { ConnectorRegistry } from "../connectors/connector-registry";
 import { marketplacePlugins } from "../settings/marketplace-plugin-source";

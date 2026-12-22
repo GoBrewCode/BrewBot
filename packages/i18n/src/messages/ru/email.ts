@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "Письма остаются на почтовом сервере.",
   "email.scope.removeTitle": "Удалить {address}?",
   "email.scope.removeBody":
-    "OpenBot перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
+    "BrewBot перестанет читать этот почтовый ящик. Агенты и участники этого сервера потеряют к нему доступ. Письма остаются на почтовом сервере.",
   "email.scope.removeConfirm": "Удалить ящик",
   "email.aliases.menu": "Псевдонимы",
   "email.aliases.title": "Псевдонимы {address}",
@@ -184,7 +184,7 @@ export const messages = {
   "email.toast.syncTitle": "Загрузка почты {address}",
   "email.toast.syncProgress": "{loaded} из {total}",
   "email.toast.limitedTitle": "Почтовый сервер ограничивает {address}",
-  "email.toast.limitedRetry": "OpenBot повторит попытку в {time}",
+  "email.toast.limitedRetry": "BrewBot повторит попытку в {time}",
 
   "email.compose.new": "Новое письмо",
   "email.compose.from": "От",
@@ -306,7 +306,7 @@ export const messages = {
   "email.connect.appPassword": "Пароль приложения",
   "email.connect.found": "Найдены настройки для {provider}.",
   "email.connect.foundServer": "Настройки сервера найдены.",
-  "email.connect.notFound": "OpenBot не нашёл настройки сервера. Введите их ниже.",
+  "email.connect.notFound": "BrewBot не нашёл настройки сервера. Введите их ниже.",
   "email.connect.appPasswordNeeded": "Для этого аккаунта нужен пароль приложения.",
   "email.connect.appPasswordLink": "Создать пароль приложения",
   "email.connect.servers": "Настройки сервера",
@@ -328,7 +328,7 @@ export const messages = {
   "email.link.copied": "Ссылка скопирована",
   "email.link.copyFailed": "Не удалось скопировать ссылку.",
   "email.link.unavailable": "У этого письма нет идентификатора сообщения, поэтому у него не может быть ссылки.",
-  "email.link.notFound": "OpenBot не может найти это письмо. Оно удалено или находится в ящике, который вам не виден.",
+  "email.link.notFound": "BrewBot не может найти это письмо. Оно удалено или находится в ящике, который вам не виден.",
   "email.link.openFailed": "Не удалось открыть письмо.",
-  "email.link.noServer": "Вы не участник сервера OpenBot этого письма.",
+  "email.link.noServer": "Вы не участник сервера BrewBot этого письма.",
 } as const satisfies PartialTranslation<typeof source>;

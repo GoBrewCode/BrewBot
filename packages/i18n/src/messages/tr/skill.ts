@@ -14,7 +14,7 @@ export const messages = {
   "skill.loadingDetails": "Ayrıntılar getiriliyor…",
   "skill.emptyEnabled": "Bu ajanın etkin becerisi yok.",
   "skill.emptyAssigned": "Bu ajana henüz beceri atanmadı.",
-  "skill.folderSkill": "OpenBot bu beceriyi kurmadı. {location} konumunda düzenleyin veya kaldırın.",
+  "skill.folderSkill": "BrewBot bu beceriyi kurmadı. {location} konumunda düzenleyin veya kaldırın.",
   "skill.moreFor": "{name} için diğer işlemler",
   "skill.update": "Yenile",
   "skill.updateName": "Güncelle: {name}",
@@ -35,7 +35,7 @@ export const messages = {
     "Bu beceriyi güncellemek yerel dosyaları en son beceri paketiyle değiştirir. Bu beceri klasöründeki düzenlemeleriniz kaybolur.",
   "skill.confirm.removeModifiedBody":
     "Bu becerinin ajan çalışma alanında yerel değişiklikleri var. Kaldırma bu dosyaları siler. Özgün sohbet mesajları kalır.",
-  "skill.confirm.removeBody": "OpenBot bu beceriyi ajandan kaldırır. Sohbet geçmişi kalır.",
+  "skill.confirm.removeBody": "BrewBot bu beceriyi ajandan kaldırır. Sohbet geçmişi kalır.",
   "skill.confirm.replace": "Becerinin yerine koy",
   "skill.confirm.remove": "Beceriyi sil",
   "skill.unavailable.readOnly": "Uzaktaki beceriler yalnızca okunabilir.",
@@ -75,5 +75,5 @@ export const messages = {
   "skill.marketplace.undone": "{name} değişikliği geri alındı.",
   "skill.marketplace.confirmAgents": "Ajanlar: {agents}.",
   "skill.marketplace.limitReason": "Bir ajanın en fazla {limit} becerisi olabilir.",
-  "skill.marketplace.cannotRemove": "OpenBot yerleşik bir beceriyi veya kendisinin kurmadığı bir beceriyi kaldıramaz.",
+  "skill.marketplace.cannotRemove": "BrewBot yerleşik bir beceriyi veya kendisinin kurmadığı bir beceriyi kaldıramaz.",
 } as const satisfies PartialTranslation<typeof source>;

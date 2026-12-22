@@ -1,4 +1,4 @@
-import { DASHBOARD_ARTIFACT_DESCRIPTION } from "@openbot/contracts/artifact-links";
+import { DASHBOARD_ARTIFACT_DESCRIPTION } from "@brewbot/contracts/artifact-links";
 import { Effect } from "effect";
 import { zipSync } from "fflate";
 import { AgentMarketplace } from "../src/server/agent-marketplace";

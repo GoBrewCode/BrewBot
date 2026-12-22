@@ -1,5 +1,5 @@
-import { DEFAULT_PROMPT_SUGGESTIONS, type PromptSuggestionsSetting } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { DEFAULT_PROMPT_SUGGESTIONS, type PromptSuggestionsSetting } from "@brewbot/contracts/ipc";
+import { isBoolean, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { PreferenceStore } from "./preference-file";
 

@@ -1,5 +1,5 @@
-import { FEEDBACK_CHECK_CAPABILITY } from "@openbot/contracts/feedback";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { FEEDBACK_CHECK_CAPABILITY } from "@brewbot/contracts/feedback";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_TASK_LIMIT_MAX,
   type AgentTask,
@@ -7,14 +7,14 @@ import {
   type ArchivedAgentTasksPage,
   canAdministerServer,
   type TeamMemberSummary,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_NAMING_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-naming-v1";
-import { AGENT_MEET_RECOVERY_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/queue-hold-v1";
-import { ROUTINE_CARDS_CAPABILITY, ROUTINE_CARDS_ROUTES } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_NAMING_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-thread-naming-v1";
+import { AGENT_MEET_RECOVERY_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@brewbot/contracts/team-protocol/queue-hold-v1";
+import { ROUTINE_CARDS_CAPABILITY, ROUTINE_CARDS_ROUTES } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseStopRoutineRun } from "../ipc/agent-inputs";
 import type { TeamApiAgentTasks } from "./dependencies";

@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 
 const NAME = "pool-wait-restore-failure-e2e";
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -13,7 +13,7 @@ const CONTAINER = `openbot-${NAME}-${process.pid}`;
 const SERVER_ID = "69cc92a0-2c41-4386-ae33-28b36563a9ee";
 const TOKEN = "t".repeat(43);
 const POOL = "/usr/local/lib/openbot-pool";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 interface PoolRequest {
   hostId: unknown;

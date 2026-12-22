@@ -5,10 +5,10 @@ import type {
   ClientAgentSummary,
   HostProviderAccounts,
   ServerSummary,
-} from "@openbot/contracts/ipc";
-import type { ProviderAccountsReload } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
-import { PROVIDER_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import type { AgentProfile } from "@openbot/ui/data";
+} from "@brewbot/contracts/ipc";
+import type { ProviderAccountsReload } from "@brewbot/contracts/team-protocol/provider-accounts-events-v1";
+import { PROVIDER_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
+import type { AgentProfile } from "@brewbot/ui/data";
 import { type Accessor, createEffect, createSignal, onCleanup, untrack } from "solid-js";
 import { createScopeGuard } from "../../scope-lifetime";
 import { remoteAdminServer } from "../servers/server-capabilities";

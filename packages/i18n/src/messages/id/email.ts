@@ -38,7 +38,7 @@ export const messages = {
   "email.scope.removedHint": "Email tetap ada di server email.",
   "email.scope.removeTitle": "Hapus {address}?",
   "email.scope.removeBody":
-    "OpenBot berhenti membaca kotak surat ini. Agen dan anggota di server ini kehilangan akses. Email tetap ada di server email.",
+    "BrewBot berhenti membaca kotak surat ini. Agen dan anggota di server ini kehilangan akses. Email tetap ada di server email.",
   "email.scope.removeConfirm": "Hapus kotak surat",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias {address}",
@@ -156,7 +156,7 @@ export const messages = {
   "email.toast.syncTitle": "Memuat email untuk {address}",
   "email.toast.syncProgress": "{loaded} dari {total}",
   "email.toast.limitedTitle": "Server email membatasi {address}",
-  "email.toast.limitedRetry": "OpenBot mencoba lagi pukul {time}",
+  "email.toast.limitedRetry": "BrewBot mencoba lagi pukul {time}",
   "email.compose.new": "Email baru",
   "email.compose.from": "Dari",
   "email.compose.fromAddress": "Dari {address}",
@@ -277,7 +277,7 @@ export const messages = {
   "email.connect.appPassword": "Kata sandi aplikasi",
   "email.connect.found": "Pengaturan untuk {provider} ditemukan.",
   "email.connect.foundServer": "Pengaturan server ditemukan.",
-  "email.connect.notFound": "OpenBot tidak menemukan pengaturan server. Masukkan di bawah.",
+  "email.connect.notFound": "BrewBot tidak menemukan pengaturan server. Masukkan di bawah.",
   "email.connect.appPasswordNeeded": "Akun ini memerlukan kata sandi aplikasi.",
   "email.connect.appPasswordLink": "Buat kata sandi aplikasi",
   "email.connect.servers": "Pengaturan server",
@@ -300,7 +300,7 @@ export const messages = {
   "email.link.copyFailed": "Tautan tidak dapat disalin.",
   "email.link.unavailable": "Email ini tidak memiliki ID pesan sehingga tidak dapat ditautkan.",
   "email.link.notFound":
-    "OpenBot tidak dapat menemukan email ini. Email sudah dihapus atau ada di kotak surat yang tidak dapat Anda lihat.",
+    "BrewBot tidak dapat menemukan email ini. Email sudah dihapus atau ada di kotak surat yang tidak dapat Anda lihat.",
   "email.link.openFailed": "Email tidak dapat dibuka.",
-  "email.link.noServer": "Anda bukan anggota server OpenBot tempat email ini berada.",
+  "email.link.noServer": "Anda bukan anggota server BrewBot tempat email ini berada.",
 } as const satisfies PartialTranslation<typeof source>;

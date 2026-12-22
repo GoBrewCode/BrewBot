@@ -1,4 +1,4 @@
-import { LOCAL_SERVER_ID, type ServerSummary } from "@openbot/contracts/ipc";
+import { LOCAL_SERVER_ID, type ServerSummary } from "@brewbot/contracts/ipc";
 import type {
   AgentWebhookSecret,
   EventActivity,
@@ -15,8 +15,8 @@ import type {
   WebhookDomainSettings,
   WebhookSecret,
   WebhookTestResult,
-} from "@openbot/contracts/ipc-events";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/ipc-events";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   deleteEventRoutine,
   getEventStatus,
@@ -31,8 +31,8 @@ import {
   setEventRoutineSecret,
   setWebhookDomain,
   testEventRoutine,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import {
   remoteRoutineRecovery,

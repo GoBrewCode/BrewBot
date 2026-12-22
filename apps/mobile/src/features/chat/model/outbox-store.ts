@@ -1,5 +1,5 @@
-import { sourceText } from "@openbot/i18n/source";
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
+import { sourceText } from "@brewbot/i18n/source";
+import { MOBILE_ATTACHMENT_BYTES } from "@brewbot/team-client/remote-peer";
 import { stoppedBeforeSend } from "@/features/workspace/model/connection-waits";
 import type { ChatAttachment } from "../components/use-chat-attachments";
 import {

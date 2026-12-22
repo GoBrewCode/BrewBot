@@ -7,23 +7,23 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { TextDecoder as NodeTextDecoder } from "node:util";
-import type { AgentEvent, ClientAgentSummary } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { SIGNAL_PROTOCOL_VERSION, SIGNAL_TEAM_RELAY_CAPABILITY } from "@openbot/contracts/signal-protocol/messages";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
+import type { AgentEvent, ClientAgentSummary } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { SIGNAL_PROTOCOL_VERSION, SIGNAL_TEAM_RELAY_CAPABILITY } from "@brewbot/contracts/signal-protocol/messages";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@brewbot/contracts/team-protocol/current";
 import {
   decodeTeamProtocolV2RpcFrame,
   TEAM_PROTOCOL_V2_CHANNELS,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
+} from "@brewbot/contracts/team-protocol/webrtc-framing";
 import {
   listAgentTasks,
   listAgentThreadBranches,
   type TeamApiRequest,
   uploadAttachmentDraft,
-} from "@openbot/team-client/team-api-requests";
-import { TeamWebRtcPayloadDecoder } from "@openbot/team-client/webrtc-framing";
+} from "@brewbot/team-client/team-api-requests";
+import { TeamWebRtcPayloadDecoder } from "@brewbot/team-client/webrtc-framing";
 import { plugin, type ServerWebSocket } from "bun";
 import { Effect } from "effect";
 import {
@@ -938,8 +938,8 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
-const database = new OpenBotDatabase(userData);
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

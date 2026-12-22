@@ -3,7 +3,7 @@ import type { IncomingMessage } from "node:http";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import type { Duplex } from "node:stream";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   BROWSER_VIEW_MAX_CLIPBOARD_TEXT,
   BROWSER_VIEW_PAGE_COPY_AFTER_INPUT_MS,
@@ -27,10 +27,10 @@ import {
   encodeBrowserViewFrame,
   encodeBrowserViewHostMessage,
   isBrowserViewUserAction,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
-import { REMOTE_DESKTOP_MAX_SIGNAL_BYTES } from "@openbot/contracts/team-protocol/remote-stream-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/browser-view-v1";
+import { REMOTE_DESKTOP_MAX_SIGNAL_BYTES } from "@brewbot/contracts/team-protocol/remote-stream-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { Context, Deferred, Effect, Layer, Result, Semaphore } from "effect";
 import type * as Ws from "ws";
 import type { BrowserScreencastFrame } from "../backend/browser-cdp";

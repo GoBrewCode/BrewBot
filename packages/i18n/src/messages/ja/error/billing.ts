@@ -23,7 +23,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "追加ユーザーの支払いに失敗しました。支払い方法を更新して、もう一度お試しください。",
   "error.billing.licenseUnavailable": "現在ライセンスは利用できません。",
-  "error.billing.googleAppsHostRequired": "Google アプリの呼び出しを購入できるのは OpenBot サーバーだけです。",
+  "error.billing.googleAppsHostRequired": "Google アプリの呼び出しを購入できるのは BrewBot サーバーだけです。",
   "error.billing.googleAppsRequestInvalid": "Google アプリの呼び出しのリクエストが無効です。",
   "error.billing.googleAppsMonthInvalid": "Google アプリの呼び出しは今月または先月の分だけ購入できます。",
   "error.billing.googleAppsBlockReleased":
@@ -37,7 +37,7 @@ export const messages = {
     "このライセンスはそのプランに変更できません。解約してから新しいプランを購入してください。",
   "error.billing.noLicense": "このアカウントにはライセンスがありません。",
   "error.billing.countryRequired":
-    "お支払いの前に請求先の国を入力してください。OpenBot を更新してから、もう一度お試しください。",
+    "お支払いの前に請求先の国を入力してください。BrewBot を更新してから、もう一度お試しください。",
   "error.billing.detailsInvalid": "国と VAT ID を確認してください。VAT ID は選択した国のものである必要があります。",
   "error.billing.vatIdInvalid":
     "EU の VAT システムにこの VAT ID がありません。番号を確認するか、VAT ID なしで続行してください。",

@@ -1,9 +1,9 @@
 import { lstat, mkdir, readdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { agentProviderDescriptor, MANAGED_SKILL_FOLDERS } from "@openbot/contracts/agent-providers";
-import type { AgentSummary, InstalledSkill } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { agentProviderDescriptor, MANAGED_SKILL_FOLDERS } from "@brewbot/contracts/agent-providers";
+import type { AgentSummary, InstalledSkill } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
 import { parse as parseYaml } from "yaml";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -24,7 +24,7 @@ export function managedSkillsAt(root: string) {
 
 export const OWNERSHIP_MARKER = SKILL_OWNERSHIP_MARKER;
 
-const logger = createOpenBotLogger("managed-skill-service");
+const logger = createBrewBotLogger("managed-skill-service");
 
 interface SyncTargetsResult {
   collisions: string[];
@@ -38,10 +38,10 @@ class ManagedSkillService {
     private readonly sourcePath: string,
     private readonly slug: string,
     private readonly reportCollision: (target: string) => void = (target) => {
-      logger.warn(`OpenBot preserved an unowned managed-skill collision at ${target}.`);
+      logger.warn(`BrewBot preserved an unowned managed-skill collision at ${target}.`);
     },
     private readonly reportFailure: (target: string, error: unknown) => void = (target, error) => {
-      logger.error(`OpenBot could not synchronize the managed skill at ${target}.`, toLogValue(error));
+      logger.error(`BrewBot could not synchronize the managed skill at ${target}.`, toLogValue(error));
     },
   ) {}
 

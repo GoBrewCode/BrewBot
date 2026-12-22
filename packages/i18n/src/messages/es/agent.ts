@@ -65,12 +65,12 @@ export const messages = {
   "agent.screenAsk.cover": "Ocultar detalles",
   "agent.screenAsk.shortcut": "Haz clic en las teclas para configurar un atajo que funcione en cualquier app.",
   "agent.screenAsk.taken": "{shortcut} no está disponible. Prueba otro atajo.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} no abre OpenBot",
+  "agent.screenAsk.takenNotice.title": "{shortcut} no abre BrewBot",
   "agent.screenAsk.takenNotice.description":
     "Otra app usa {shortcut}. Elige otro atajo para preguntar sobre la pantalla.",
   "agent.screenAsk.takenNotice.action": "Elegir atajo",
   "agent.screenAsk.permission":
-    "Permite que OpenBot grabe la pantalla en Ajustes del Sistema. Luego cierra OpenBot y vuelve a abrirlo.",
+    "Permite que BrewBot grabe la pantalla en Ajustes del Sistema. Luego cierra BrewBot y vuelve a abrirlo.",
   "agent.dock.label": "Dock de agentes",
   "agent.dock.chatWith": "Chatear con {name}",
   "agent.dock.add": "Añadir al dock",

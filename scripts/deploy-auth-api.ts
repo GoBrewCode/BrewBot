@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { readFcmServiceAccount } from "../apps/auth-api/src/server/android-notification-relay";
 import {
   bindBuiltMainToObjects,
@@ -13,7 +13,7 @@ import {
 } from "./auth-api-objects-worker";
 import { assertServerModuleSize } from "./auth-api-server-size";
 
-const logger = createOpenBotLogger("deploy-auth-api");
+const logger = createBrewBotLogger("deploy-auth-api");
 
 const scriptsRoot = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(scriptsRoot, "..");

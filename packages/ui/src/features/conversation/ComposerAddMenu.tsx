@@ -7,8 +7,8 @@ import {
   Plus,
   Puzzle,
   Scan,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { AgentNewChatDialog } from "./AgentNewChatDialog";

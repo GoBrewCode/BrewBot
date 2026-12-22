@@ -7,7 +7,7 @@ import {
   type TalkKey,
   type TalkKeyBinding,
   type TalkKeyPlatform,
-} from "@openbot/ui/features/conversation/talk-key";
+} from "@brewbot/ui/features/conversation/talk-key";
 import { createSignal } from "solid-js";
 import { createShortcutPreference, currentDevicePlatform } from "../../send-shortcut-preference";
 

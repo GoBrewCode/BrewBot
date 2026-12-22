@@ -9,14 +9,14 @@ import {
   type ExternalLinkFallback,
   type ExternalLinkPreference,
   externalLinkAppName,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
 import { windowsSystemTool } from "../backend/cli";
 import { PreferenceStore } from "./preference-file";
 
-const logger = createOpenBotLogger("external-links");
+const logger = createBrewBotLogger("external-links");
 
 export type ExternalLinkPreferenceStore = PreferenceStore<ExternalLinkPreference>;
 

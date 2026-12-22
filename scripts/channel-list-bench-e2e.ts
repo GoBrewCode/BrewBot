@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ChannelStore } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const CHANNEL_COUNT = 64;
 const MESSAGE_COUNT = 500;
@@ -84,7 +84,7 @@ function timed(run: () => void): number {
 
 async function main(): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-channel-list-bench-"));
-  const database = new OpenBotDatabase(root);
+  const database = new BrewBotDatabase(root);
   await runCauseEffect(database.initialize());
   try {
     const connection = database.connection;

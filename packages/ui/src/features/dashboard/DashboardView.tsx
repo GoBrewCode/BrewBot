@@ -1,4 +1,4 @@
-import type { ChatChartSpec } from "@openbot/contracts/chat-chart";
+import type { ChatChartSpec } from "@brewbot/contracts/chat-chart";
 import {
   DASHBOARD_LIMITS,
   DASHBOARD_SIZES,
@@ -18,8 +18,8 @@ import {
   dashboardSizeFits,
   dashboardTrendReading,
   dashboardTrendValue,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   AppWindow,
   ArrowDown,
@@ -38,12 +38,12 @@ import {
   RefreshCw,
   Trash2,
   TriangleAlert,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { useSparklineView } from "@openbot/ui/features/conversation/chat-chart-view";
-import { MarkdownMessageText } from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { PageHeader } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { useSparklineView } from "@brewbot/ui/features/conversation/chat-chart-view";
+import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
+import { PageHeader } from "@brewbot/ui/features/window/PageHeader";
+import { useText } from "@brewbot/ui/text";
 import {
   createEffect,
   createMemo,

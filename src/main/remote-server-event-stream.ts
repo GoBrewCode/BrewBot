@@ -5,46 +5,46 @@ import type {
   ServerCompatibility,
   ServerSummary,
   TeamPresenceSnapshot,
-} from "@openbot/contracts/ipc";
-import { decodeRecord } from "@openbot/contracts/ipc-decoding";
-import { isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { addAttachmentDimensions } from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
-import type { ClientComputerEvent } from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord } from "@brewbot/contracts/ipc-decoding";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { addAttachmentDimensions } from "@brewbot/contracts/team-protocol/attachment-dimensions-v1";
+import type { ClientComputerEvent } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   supportsTeamCapability,
   type TeamCurrentCapability,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import type { GeminiLiveVoiceEvent } from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
-import type { HostAppearanceEvent } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { HostRestartEvent } from "@openbot/contracts/team-protocol/host-update-v1";
-import type { LiveVoiceEvent } from "@openbot/contracts/team-protocol/live-voice-v1";
-import type { MachineAlertEvent } from "@openbot/contracts/team-protocol/machine-resources-v1";
-import { optionalTeamEvent, optionalTeamEventToCurrent } from "@openbot/contracts/team-protocol/optional-events";
+} from "@brewbot/contracts/team-protocol/current";
+import type { GeminiLiveVoiceEvent } from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
+import type { HostAppearanceEvent } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import type { HostRestartEvent } from "@brewbot/contracts/team-protocol/host-update-v1";
+import type { LiveVoiceEvent } from "@brewbot/contracts/team-protocol/live-voice-v1";
+import type { MachineAlertEvent } from "@brewbot/contracts/team-protocol/machine-resources-v1";
+import { optionalTeamEvent, optionalTeamEventToCurrent } from "@brewbot/contracts/team-protocol/optional-events";
 import {
   addPromptQuestionDetails,
   TEAM_PROMPT_DETAIL_CAPABILITY,
-} from "@openbot/contracts/team-protocol/prompt-detail-v1";
-import { supportsQueueWelcome, withQueueEventWelcome } from "@openbot/contracts/team-protocol/queue-welcome-v1";
-import { addSkillSuggestionNames, SKILL_LEARNING_CAPABILITY } from "@openbot/contracts/team-protocol/skill-learning-v1";
+} from "@brewbot/contracts/team-protocol/prompt-detail-v1";
+import { supportsQueueWelcome, withQueueEventWelcome } from "@brewbot/contracts/team-protocol/queue-welcome-v1";
+import { addSkillSuggestionNames, SKILL_LEARNING_CAPABILITY } from "@brewbot/contracts/team-protocol/skill-learning-v1";
 import {
   decodeSyncServerMessage,
   SYNC_CAPABILITY,
   type SyncClientMessage,
   type SyncServerMessage,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol/v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@brewbot/contracts/team-protocol/v1";
 import {
   encodeTeamProtocolV1CurrentClientEvent,
   type TeamProtocolV1CurrentClientEvent,
-} from "@openbot/contracts/team-protocol/v1-adapter";
-import { decodeTeamProtocolV8BaseCurrentEvent } from "@openbot/contracts/team-protocol/v8-base-adapter";
-import { addVoiceRecordings } from "@openbot/contracts/team-protocol/voice-message-audio-v1";
-import type { WorkflowSpotControl } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { REMOTE_WAKE_PROBE_TIMEOUT_MS } from "@openbot/team-client/remote-recovery";
-import { referenceFrom } from "@openbot/user-errors";
+} from "@brewbot/contracts/team-protocol/v1-adapter";
+import { decodeTeamProtocolV8BaseCurrentEvent } from "@brewbot/contracts/team-protocol/v8-base-adapter";
+import { addVoiceRecordings } from "@brewbot/contracts/team-protocol/voice-message-audio-v1";
+import type { WorkflowSpotControl } from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { REMOTE_WAKE_PROBE_TIMEOUT_MS } from "@brewbot/team-client/remote-recovery";
+import { referenceFrom } from "@brewbot/user-errors";
 import { Effect, Exit, Result, Scope } from "effect";
 import { RemoteProtocolError, RemoteRequestError } from "./remote-server-errors";
 import { requestJson } from "./remote-server-http";

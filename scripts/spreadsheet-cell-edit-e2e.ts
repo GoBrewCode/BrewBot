@@ -1,7 +1,7 @@
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { SpreadsheetCellValue } from "@openbot/contracts/ipc";
+import type { SpreadsheetCellValue } from "@brewbot/contracts/ipc";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { editSpreadsheetCell, readSpreadsheetCell } from "../src/main/spreadsheet-cell-editor";
 

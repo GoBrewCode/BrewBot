@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

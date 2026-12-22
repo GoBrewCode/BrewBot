@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { BrowserElement, BrowserSnapshot, BrowserTarget } from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { BrowserElement, BrowserSnapshot, BrowserTarget } from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Fiber, Option } from "effect";
 import {
   assertBeforeDeadline,

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentProviderId } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentProviderId } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { startAcpAuthentication } from "../src/backend/acp-sign-in";
 import { runCauseEffect } from "../src/backend/effect-boundary";

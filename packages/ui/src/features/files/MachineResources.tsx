@@ -10,8 +10,8 @@ import {
   machineMetricPercent,
   machineMetricTone,
   type TeamMemberSummary,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Progress,
   Select,
@@ -21,8 +21,8 @@ import {
   SelectValue,
   SliderField,
   TriangleAlert,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { MACHINE_METRIC_ICONS, MACHINE_METRIC_LABELS, useMachineMetricDetail } from "./machine-metric";
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
-import { type AgentModelOption, isReasoningEffort, parseWorkflowAnswerSpec } from "@openbot/contracts/ipc";
+import { type AgentModelOption, isReasoningEffort, parseWorkflowAnswerSpec } from "@brewbot/contracts/ipc";
 import { generateTextWithoutTools, startToolless, stopToolless } from "../src/backend/agent/profile-generation";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { resolveClaudeCli } from "../src/backend/cli";

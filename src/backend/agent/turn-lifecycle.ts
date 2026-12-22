@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { type AgentProviderId, agentProviderName, KEY_ONLY_PROVIDERS } from "@openbot/contracts/agent-providers";
-import { isNarrationItemId } from "@openbot/contracts/conversation-narration";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { type AgentProviderId, agentProviderName, KEY_ONLY_PROVIDERS } from "@brewbot/contracts/agent-providers";
+import { isNarrationItemId } from "@brewbot/contracts/conversation-narration";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentEvent,
   type AgentStepActivity,
@@ -36,12 +36,12 @@ import {
   TURN_FAILURE_NOTICE_ITEM_TYPE,
   type TurnRetryWait,
   withDashboardPageLinkTitles,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { type CauseCode, classifyFailure, isCauseCode } from "@openbot/telemetry";
-import { classifyUserError, userErrorMessage } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
+import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
+import { classifyUserError, userErrorMessage } from "@brewbot/user-errors";
 import { Cause, Deferred, Effect, Exit, Result, Schedule, Schema, Scope } from "effect";
 import type { AgentClient, AgentProvider } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -83,7 +83,7 @@ import { type ContextCompaction, compactsOnRequest } from "./context-compaction"
 import type { ConversationRuntime } from "./conversation-runtime";
 import { HANDOFF_START, isPastedTextFile } from "./delivery-content";
 import type { DeltaBuffer } from "./delta-buffer";
-import { type OpenBotStop, openBotStopNote, type StopNote } from "./developer-instructions";
+import { type BrewBotStop, brewBotStopNote, type StopNote } from "./developer-instructions";
 import type { FailureContext, FailureSignal } from "./failure-signal";
 import {
   completedFormLine,
@@ -163,13 +163,13 @@ import {
 } from "./subagent-updates";
 import { fileChangePaths, shellReadPaths, shellWorkFolders, ThreadFileHistory } from "./thread-file-history";
 import {
+  brewBotTool,
   isCodexContextOverflow,
   isCodexLiveSearchFallback,
   isNonActionableCodexWarning,
   isSearchTool,
   isTextBeforeWake,
   isToolItem,
-  openBotTool,
   refusedSessionFailure,
   TEXT_BEFORE_WAKE_ITEM_TYPE,
   type ToolUsageSignal,
@@ -190,8 +190,8 @@ import { collectCodexChildUsage, collectProviderUsage } from "./usage-collection
 import { type RunAccount, USAGE_LIMIT_METHOD, type UsageLimitGate } from "./usage-limit-gate";
 import { codexSandboxMode } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("turn-lifecycle");
-const turnMetrics = createOpenBotLogger("provider-turn");
+const logger = createBrewBotLogger("turn-lifecycle");
+const turnMetrics = createBrewBotLogger("provider-turn");
 const RETRY_NOTICE_ATTEMPTS = 3;
 const GAVE_UP_RETRY_LIMIT = 64;
 const UNLINKED_CODEX_CHILD_USAGE_LIMIT = 64;
@@ -633,7 +633,7 @@ export class TurnLifecycle {
   readonly #quietEndTimers = new Map<string, NodeJS.Timeout>();
   readonly #quietStops = new Set<string>();
   readonly #skippedWelcomes = new Set<string>();
-  readonly #openBotStops = new Map<string, OpenBotStop>();
+  readonly #brewBotStops = new Map<string, BrewBotStop>();
   readonly #stopNotes = new Map<string, StopNote & { agentId: string }>();
   readonly #quietRepeats = new Set<string>();
   readonly #reportedFailures = new Map<string, string>();
@@ -761,11 +761,11 @@ export class TurnLifecycle {
   }
 
   markAgentStop(turnId: string): void {
-    this.#openBotStops.set(turnId, "agent");
+    this.#brewBotStops.set(turnId, "agent");
   }
 
-  forgetOpenBotStop(turnId: string): void {
-    this.#openBotStops.delete(turnId);
+  forgetBrewBotStop(turnId: string): void {
+    this.#brewBotStops.delete(turnId);
   }
 
   skipWelcomeReply(turnId: string): void {
@@ -821,8 +821,8 @@ export class TurnLifecycle {
   }
 
   #keepStopNote(agentId: string, threadId: string, turnId: string, status: string): void {
-    const stop = this.#openBotStops.get(turnId);
-    this.#openBotStops.delete(turnId);
+    const stop = this.#brewBotStops.get(turnId);
+    this.#brewBotStops.delete(turnId);
     if (this.#hooks.turnStopped(agentId, this.#taskForThread(agentId, threadId), turnId)) {
       this.#stopNotes.delete(threadId);
       return;
@@ -832,7 +832,7 @@ export class TurnLifecycle {
       (status !== "completed" || stop === "quiet") &&
       !this.#conversation.isRoutineSession(threadId)
     )
-      this.#stopNotes.set(threadId, { agentId, text: openBotStopNote(stop) });
+      this.#stopNotes.set(threadId, { agentId, text: brewBotStopNote(stop) });
   }
 
   deliveriesStarting(deliveryIds: readonly string[], start: DeliveryStart): void {
@@ -986,7 +986,7 @@ export class TurnLifecycle {
     this.#quietEndTimers.clear();
     this.#quietStops.clear();
     this.#skippedWelcomes.clear();
-    this.#openBotStops.clear();
+    this.#brewBotStops.clear();
     this.#stopNotes.clear();
     this.#quietRepeats.clear();
     this.#reportedFailures.clear();
@@ -1471,7 +1471,7 @@ export class TurnLifecycle {
     const timer = setTimeout(() => {
       this.#compactionDeadlines.delete(threadId);
       if (this.#observedCompactions.get(threadId) !== turnId || !this.#runningTurns.has(turnId)) return;
-      logger.warn("A provider compaction did not end; OpenBot stops its turn.", { provider: client.provider, runMs });
+      logger.warn("A provider compaction did not end; BrewBot stops its turn.", { provider: client.provider, runMs });
       this.#holdCompactionFailure(
         turnId,
         {
@@ -1484,7 +1484,7 @@ export class TurnLifecycle {
         true,
         client,
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+      this.#interruptForBrewBot(client, threadId, turnId, "compaction");
     }, runMs);
     timer.unref?.();
     this.#compactionDeadlines.set(threadId, timer);
@@ -1541,7 +1541,7 @@ export class TurnLifecycle {
   #stopCompactionLoop(agentId: string, threadId: string, turnId: string, client: AgentClient, message: string): void {
     this.#clearCompactionDeadline(threadId);
     if (this.#compactionFailures.get(turnId)?.loop) return;
-    logger.warn("A provider compacted again and again; OpenBot stops its turn.", { provider: client.provider });
+    logger.warn("A provider compacted again and again; BrewBot stops its turn.", { provider: client.provider });
     this.#holdCompactionFailure(
       turnId,
       {
@@ -1555,7 +1555,7 @@ export class TurnLifecycle {
       client,
       message,
     );
-    this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+    this.#interruptForBrewBot(client, threadId, turnId, "compaction");
   }
 
   #noteToolView(client: AgentClient, threadId: string, turnId: string, item: unknown): void {
@@ -1577,11 +1577,11 @@ export class TurnLifecycle {
     );
   }
 
-  #interruptForOpenBot(client: AgentClient, threadId: string, turnId: string, stop: OpenBotStop): void {
-    this.#openBotStops.set(turnId, stop);
+  #interruptForBrewBot(client: AgentClient, threadId: string, turnId: string, stop: BrewBotStop): void {
+    this.#brewBotStops.set(turnId, stop);
     Effect.runFork(
       client.request("turn/interrupt", { threadId, turnId }, decodeRecordResponse).pipe(
-        Effect.tapError(() => Effect.sync(() => this.forgetOpenBotStop(turnId))),
+        Effect.tapError(() => Effect.sync(() => this.forgetBrewBotStop(turnId))),
         Effect.ignore,
       ),
     );
@@ -2613,7 +2613,7 @@ export class TurnLifecycle {
           this.#quietAfterNoUpdate(agentId, threadId, turnId)
         ) {
           this.#quietStops.add(turnId);
-          this.#openBotStops.set(turnId, "quiet");
+          this.#brewBotStops.set(turnId, "quiet");
         }
         const noAnswer =
           reported === "completed" &&
@@ -2901,7 +2901,7 @@ export class TurnLifecycle {
           this.#turnErrors.set(errorTurnId, shownMessage);
           this.#turnCauses.set(errorTurnId, causeCode);
           if (causeCode === "stalled" || (isRecord(params) && params.stoppedBy === "openbot"))
-            this.#openBotStops.set(errorTurnId, causeCode === "turn_limit" ? "toolLoop" : "stalled");
+            this.#brewBotStops.set(errorTurnId, causeCode === "turn_limit" ? "toolLoop" : "stalled");
           if (isRecord(params) && params.freshSession === true) this.#freshSessionTurns.add(errorTurnId);
           if (
             isCodexContextOverflow(source.provider, message, getString(error, "codexErrorInfo")) &&
@@ -3252,7 +3252,7 @@ export class TurnLifecycle {
       !this.#hooks.mayFailOver(agentId)
     )
       return false;
-    logger.info("A model is at capacity, so OpenBot moves the turn to a backup model.", { provider, model });
+    logger.info("A model is at capacity, so BrewBot moves the turn to a backup model.", { provider, model });
     this.#turnErrors.set(turnId, message);
     this.#turnCauses.set(turnId, CAPACITY_CAUSE);
     this.#failoverTurns.set(turnId, {
@@ -3260,13 +3260,13 @@ export class TurnLifecycle {
       context: { causeCode: CAPACITY_CAUSE, provider, model, turnId, severity: "error" },
       movesToBackup: true,
     });
-    this.#openBotStops.set(turnId, "capacity");
+    this.#brewBotStops.set(turnId, "capacity");
     Effect.runFork(
       running.client.request("turn/interrupt", { threadId, turnId }, decodeRecordResponse).pipe(
         Effect.catch((error) =>
           Effect.sync(() => {
             if (!this.#dropCapacityHandOff(turnId) || !this.#runningTurns.has(turnId)) return;
-            logger.warn("OpenBot could not stop a turn at capacity, so the provider tries again.", { provider, error });
+            logger.warn("BrewBot could not stop a turn at capacity, so the provider tries again.", { provider, error });
             this.#hooks.emitError("agent_warning", sourceText("error.backend.providerModelAtCapacity"), agentId, {
               provider,
               model,
@@ -3283,7 +3283,7 @@ export class TurnLifecycle {
 
   #dropCapacityHandOff(turnId: string): boolean {
     if (!this.#failoverTurns.get(turnId)?.movesToBackup) return false;
-    this.forgetOpenBotStop(turnId);
+    this.forgetBrewBotStop(turnId);
     this.#failoverTurns.delete(turnId);
     this.#turnErrors.delete(turnId);
     this.#turnCauses.delete(turnId);
@@ -3423,13 +3423,13 @@ export class TurnLifecycle {
       this.#quietStops.add(turnId);
       logger.info(
         repeated
-          ? "A quiet turn called the no-update tool again; OpenBot ends it."
+          ? "A quiet turn called the no-update tool again; BrewBot ends it."
           : silentFor < quietFor
-            ? "A quiet turn did not end in time after its no-update call; OpenBot ends it."
-            : "A quiet turn sent nothing after its no-update call; OpenBot ends it.",
+            ? "A quiet turn did not end in time after its no-update call; BrewBot ends it."
+            : "A quiet turn sent nothing after its no-update call; BrewBot ends it.",
         { agentId, turnId, provider: client.provider },
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "quiet");
+      this.#interruptForBrewBot(client, threadId, turnId, "quiet");
     };
     const wait = (ms: number) => {
       const timer = setTimeout(check, ms);
@@ -4726,7 +4726,7 @@ export class TurnLifecycle {
     provider: AgentClient["provider"],
     images: readonly string[] = [],
   ) {
-    logger.warn("A provider session cannot answer; OpenBot opens a new one.", {
+    logger.warn("A provider session cannot answer; BrewBot opens a new one.", {
       provider,
       images: images.length,
     });
@@ -5499,7 +5499,7 @@ export class TurnLifecycle {
     const { completed, toolProgress, failure } = step;
     if (!isString(item.id)) return;
     if (isToolItem(item)) {
-      if (item.type === "dynamicToolCall" && openBotTool(item) === "wait_for_command") return;
+      if (item.type === "dynamicToolCall" && brewBotTool(item) === "wait_for_command") return;
       if (isNoUpdateToolCall(item))
         this.#noUpdateSteps.set(turnId, (this.#noUpdateSteps.get(turnId) ?? new Set()).add(item.id));
       if (this.#hooks.checkFinish !== undefined && isSearchTool(item)) keepBounded(this.#searchTurns, turnId, true);
@@ -5668,7 +5668,7 @@ const NO_RESULT_FILE_LIMIT = 8;
 const NO_RESULT_TEXT_LIMIT = 160;
 const NO_REPLY_NOTE = [
   "Status: no reply",
-  "Result: OpenBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
+  "Result: BrewBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
   "Evidence: none",
 ].join("\n");
 
@@ -5693,7 +5693,7 @@ function noResultNote(
   if (lines.length === 0 && withoutEvidence !== null) return withoutEvidence;
   return [
     "Status: blocked",
-    "Result: OpenBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
+    "Result: BrewBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
     `Evidence: ${lines.length > 0 ? lines.join(" ") : "none"}`,
     `Unblock: ${unblock}`,
   ].join("\n");
@@ -5810,12 +5810,12 @@ const NARRATION_KEEPING_TOOLS = new Set([
 function keepsNarration(item: DynamicRecord, completed: boolean): boolean {
   const threadItem = toThreadItem(item);
   if (threadItem === null) return false;
-  const tool = openBotTool(threadItem);
+  const tool = brewBotTool(threadItem);
   if (tool !== null) return NARRATION_KEEPING_TOOLS.has(tool);
   if (threadItem.type !== "toolCall" || getString(threadItem, "name") !== "execute") return false;
   if (!completed) return true;
   const calls = getArray(getRecord(getRecord(threadItem, "result"), "metadata"), "toolCalls");
-  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeOpenBotTool(call) ?? ""));
+  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeBrewBotTool(call) ?? ""));
 }
 
 const CHANNEL_RESULT_NAME = /(?:^|[._])channel_result$/u;
@@ -5825,7 +5825,7 @@ const CODE_CHANNEL_RESULT_CALL = /\bchannel_result\s*\(|["'`]openbot\.channel_re
 function channelNoteStep(item: DynamicRecord): "result" | "other" | null {
   const threadItem = toThreadItem(item);
   if (threadItem === null || !isToolItem(threadItem)) return null;
-  if (openBotTool(threadItem) === "channel_result") return "result";
+  if (brewBotTool(threadItem) === "channel_result") return "result";
   if (threadItem.type !== "toolCall") return "other";
   const name = getString(threadItem, "name") ?? "";
   if (name === "execute") {
@@ -5840,7 +5840,7 @@ function channelNoteStep(item: DynamicRecord): "result" | "other" | null {
   return CHANNEL_RESULT_NAME.test(called) ? "result" : "other";
 }
 
-function codeModeOpenBotTool(call: unknown): string | null {
+function codeModeBrewBotTool(call: unknown): string | null {
   const tool = getString(call, "tool");
   const name = tool === "openbot.tool_call" ? getString(getRecord(call, "input"), "name") : tool;
   return name?.startsWith("openbot.") ? name.slice("openbot.".length) : null;
@@ -5848,7 +5848,7 @@ function codeModeOpenBotTool(call: unknown): string | null {
 
 function isUserReactionCall(item: DynamicRecord): boolean {
   const threadItem = toThreadItem(item);
-  return threadItem !== null && openBotTool(threadItem) === "react_to_user_message";
+  return threadItem !== null && brewBotTool(threadItem) === "react_to_user_message";
 }
 
 const FILE_WRITE_TOOL_KINDS: readonly unknown[] = ["edit", "delete", "move"];
@@ -5921,7 +5921,7 @@ const ENDED_TASK_REPORT_REASON_LIMIT = 2_000;
 function endedTaskReportNote(reason: string | null, fallback: string): string {
   return [
     "Status: blocked",
-    `Result: OpenBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
+    `Result: BrewBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
     "Evidence: none",
     "Unblock: The teammate's chat has the task result. Send the request again if you still need the answer.",
   ].join("\n");

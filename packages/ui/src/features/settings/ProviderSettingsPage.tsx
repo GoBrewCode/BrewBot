@@ -1,11 +1,11 @@
-import { ProviderLogo } from "@openbot/brand";
+import { ProviderLogo } from "@brewbot/brand";
 import {
   isInstallerProvider,
   isManagedRuntimeProvider,
   type ManagedProviderId,
   poolsProviderAccounts,
   suggestsNextMessage,
-} from "@openbot/contracts/agent-providers";
+} from "@brewbot/contracts/agent-providers";
 import {
   type AgentModelId,
   type AgentProviderId,
@@ -31,8 +31,8 @@ import {
   type ProviderUsageResetOutcome,
   type ProviderUsageResets,
   providerEnvironmentProblem,
-} from "@openbot/contracts/ipc";
-import type { AppFormat, AppMessages, AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppFormat, AppMessages, AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   Badge,
   Button,
@@ -79,7 +79,7 @@ import {
   Trash2,
   UserRoundPlus,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { ProviderAccountRenameField } from "../../components/ProviderAccountList";

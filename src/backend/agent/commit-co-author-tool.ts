@@ -1,17 +1,17 @@
-import { OPENBOT_COMMIT_TRAILER } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { OPENBOT_COMMIT_TRAILER } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { DynamicToolCallParams } from "../protocol";
 import type { ToolApprovalDecision } from "./attention-registry";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toToolOperationFailed } from "./tool-operation";
 
 export const setCommitCoAuthorToolSchema = z.strictObject({
   enabled: z.boolean(),
 });
 
-const SETTING_PLACE = "Server settings > Agent defaults > Git commits > Credit OpenBot in commits";
+const SETTING_PLACE = "Server settings > Agent defaults > Git commits > Credit BrewBot in commits";
 
 export type SetCommitCoAuthor = (enabled: boolean) => Effect.Effect<unknown, { readonly cause: unknown }>;
 
@@ -26,28 +26,28 @@ export const handleSetCommitCoAuthorTool = Effect.fn("SetCommitCoAuthorTool.hand
   function* (
     params: DynamicToolCallParams,
     options: SetCommitCoAuthorToolOptions,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
     const { enabled } = setCommitCoAuthorToolSchema.parse(params.arguments, { reportInput: true });
-    if (options.current() === enabled) return openBotToolResult({ status: "unchanged", enabled });
+    if (options.current() === enabled) return brewBotToolResult({ status: "unchanged", enabled });
     if (!options.requestedByPerson)
-      return openBotToolFailure(
-        `Only a message from the owner of this OpenBot, in your chat or a thread they opened, can change this setting. When a person asked for it, tell them that the owner can change it in ${SETTING_PLACE}.`,
+      return brewBotToolFailure(
+        `Only a message from the owner of this BrewBot, in your chat or a thread they opened, can change this setting. When a person asked for it, tell them that the owner can change it in ${SETTING_PLACE}.`,
       );
     const decision = yield* options.approve(
       sourceText(enabled ? "status.agent.commitCoAuthorOn" : "status.agent.commitCoAuthorOff"),
     );
     if (decision === "cancel")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "cancelled",
         next: "Nobody answered the card, so the setting did not change.",
       });
     if (decision !== "accept")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "declined",
         next: "The user selected Deny, so the setting did not change. Do not ask again for this request.",
       });
     yield* options.set(enabled).pipe(toToolOperationFailed);
-    return openBotToolResult({
+    return brewBotToolResult({
       status: "changed",
       enabled,
       next: enabled

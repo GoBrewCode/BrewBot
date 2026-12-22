@@ -1,5 +1,5 @@
-import { IconButton } from "@openbot/ui";
-import * as icons from "@openbot/ui/icons";
+import { IconButton } from "@brewbot/ui";
+import * as icons from "@brewbot/ui/icons";
 import { For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

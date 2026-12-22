@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { sourceTextValues } from "@openbot/i18n";
-import { Archive, ContextMenu, Input, SlidingTabs, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { sourceTextValues } from "@brewbot/i18n";
+import { Archive, ContextMenu, Input, SlidingTabs, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, flush, onSettled, Show } from "solid-js";
 import { createDragScrollStep } from "../../../components/createDragScroll";

@@ -10,7 +10,7 @@ import { configureProbeProfile } from "./electron-probe-profile";
 const { argument, userDataPath } = configureProbeProfile();
 const withoutRecovery = process.argv.includes("--without-recovery");
 const recovery = withoutRecovery ? null : configureWindowsGpu({ ownsInstance: true, platform: "win32", userDataPath });
-const softwareMarkerLeft = process.argv.some((item) => item.startsWith("--openbot-software-rendering"));
+const softwareMarkerLeft = process.argv.some((item) => item.startsWith("--brewbot-software-rendering"));
 void app.whenReady().then(async () => {
   recovery?.onSoftwareRestart({
     whenIdle: () =>

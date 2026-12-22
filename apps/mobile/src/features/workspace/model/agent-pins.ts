@@ -1,5 +1,5 @@
-import { SIDEBAR_PIN_LIMIT, type SidebarPin, sidebarPinKey } from "@openbot/contracts/ipc";
-import type { createWorkspacePreferences, RemoteWorkspacePreferences } from "@openbot/team-client";
+import { SIDEBAR_PIN_LIMIT, type SidebarPin, sidebarPinKey } from "@brewbot/contracts/ipc";
+import type { createWorkspacePreferences, RemoteWorkspacePreferences } from "@brewbot/team-client";
 
 export function canToggleChatPin(
   pinnedAgentIds: readonly string[],

@@ -12,10 +12,10 @@ import {
   type VaultSaveScope,
   type VaultSecretField,
   type VaultSecretRequest,
-} from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { normalizeTwoStepKey, TWO_STEP_KEY_LIMIT } from "@openbot/contracts/two-step-code";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { normalizeTwoStepKey, TWO_STEP_KEY_LIMIT } from "@brewbot/contracts/two-step-code";
+import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
 import { isWebProtocol, websiteUrl } from "../backend/password-vault";
 import { isObject } from "./ipc/validation";
 

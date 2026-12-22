@@ -1,4 +1,4 @@
-import type { ScreenAskRect } from "@openbot/contracts/ipc";
+import type { ScreenAskRect } from "@brewbot/contracts/ipc";
 
 const MIN_AREA_WIDTH = 28;
 const MIN_AREA_HEIGHT = 13;

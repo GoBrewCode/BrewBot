@@ -1,4 +1,4 @@
-import type { BrowserTab, BrowserTabLabel } from "@openbot/contracts/ipc";
+import type { BrowserTab, BrowserTabLabel } from "@brewbot/contracts/ipc";
 
 export interface BrowserHistoryEntry {
   url: string;

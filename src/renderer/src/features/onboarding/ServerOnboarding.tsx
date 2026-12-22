@@ -1,7 +1,7 @@
-import type { AgentModelId, AgentProviderId } from "@openbot/contracts/ipc";
-import { Button, ErrorReference, IconButton, X } from "@openbot/ui";
-import { SwapLabel } from "@openbot/ui/components/SwapLabel";
-import { useText } from "@openbot/ui/text";
+import type { AgentModelId, AgentProviderId } from "@brewbot/contracts/ipc";
+import { Button, ErrorReference, IconButton, X } from "@brewbot/ui";
+import { SwapLabel } from "@brewbot/ui/components/SwapLabel";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, createUniqueId, onSettled, Show, untrack } from "solid-js";
 import { listenForEscape } from "./onboarding-escape";
 import { createSetupProviders, SetupProviderPicker, type SetupProviderProps } from "./SetupProviderPicker";

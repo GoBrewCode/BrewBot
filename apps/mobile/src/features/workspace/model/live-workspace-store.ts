@@ -1,5 +1,5 @@
-import type { BrowserTakeoverRequest, TurnRetryOffer } from "@openbot/contracts/ipc";
-import type { BrowserPermissionRequestState } from "@openbot/contracts/team-protocol/browser-permissions-v1";
+import type { BrowserTakeoverRequest, TurnRetryOffer } from "@brewbot/contracts/ipc";
+import type { BrowserPermissionRequestState } from "@brewbot/contracts/team-protocol/browser-permissions-v1";
 import type { MobileBrowserTabs, MobileHttpSignIns } from "../../browser/model/browser-tabs";
 import type { MobileAgentActivities } from "./agent-activity";
 import type { MobileContextStates } from "./context-states";

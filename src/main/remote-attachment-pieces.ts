@@ -1,5 +1,5 @@
-import { playableMediaKind } from "@openbot/contracts/attachment-files";
-import type { AttachmentByteRange } from "@openbot/contracts/team-protocol/attachment-ranges-v1";
+import { playableMediaKind } from "@brewbot/contracts/attachment-files";
+import type { AttachmentByteRange } from "@brewbot/contracts/team-protocol/attachment-ranges-v1";
 import { Deferred, Effect } from "effect";
 import type { RemoteAttachment } from "./remote-attachment-cache";
 import type { RemoteWorkflowError } from "./remote-service-effects";

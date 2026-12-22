@@ -1,4 +1,4 @@
-import type { UiAction, UiConfirmBlock, UiConfirmField } from "@openbot/contracts/ui-blocks";
+import type { UiAction, UiConfirmBlock, UiConfirmField } from "@brewbot/contracts/ui-blocks";
 import type { TranslatedLocale } from "./locale";
 import { createTranslate, type Translate } from "./message";
 import { source as en } from "./messages/en/source";

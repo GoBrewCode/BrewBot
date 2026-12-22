@@ -1,5 +1,6 @@
 import type {
   AgentEvent,
+  BrewBotDesktopApi,
   ClientAgentSummary,
   ConfigureHostInput,
   CreateTeamInviteInput,
@@ -11,7 +12,6 @@ import type {
   HostStatus,
   InviteSummary,
   JoinServerInput,
-  OpenBotDesktopApi,
   RemoteControlPolicy,
   RemoteDesktopSession,
   SendDirectMessageInput,
@@ -23,10 +23,10 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
-import { DEFAULT_REMOTE_CONTROL_POLICY } from "@openbot/contracts/ipc";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { DEFAULT_REMOTE_CONTROL_POLICY } from "@brewbot/contracts/ipc";
+import type { OwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   STORY_DIRECT_SNAPSHOTS,
   STORY_DIRECT_THREADS,
@@ -145,7 +145,7 @@ export function createMockTeam(
     emit(serverListeners, servers);
   }
 
-  const serversApi: OpenBotDesktopApi["servers"] = {
+  const serversApi: BrewBotDesktopApi["servers"] = {
     setMuted: async ({ serverId, muted, durationMs }) => {
       if (!servers.some((server) => server.id === serverId)) throw new Error("Remote server not found.");
       const notificationsMutedUntil = muted && durationMs !== undefined ? Date.now() + durationMs : null;
@@ -386,7 +386,7 @@ export function createMockTeam(
     },
   };
 
-  const host: OpenBotDesktopApi["host"] = {
+  const host: BrewBotDesktopApi["host"] = {
     getStatus: async () => clone(hostStatus),
     configure: async (input: ConfigureHostInput) => {
       hostStatus = {
@@ -477,7 +477,7 @@ export function createMockTeam(
     },
   };
 
-  const remoteDesktop: OpenBotDesktopApi["remoteDesktop"] = {
+  const remoteDesktop: BrewBotDesktopApi["remoteDesktop"] = {
     checkSetup: async () => ({
       platform: "darwin",
       hostName: "Mac mini",
@@ -523,7 +523,7 @@ export function createMockTeam(
   };
 
   let deletedDefault: ServerSummary | undefined;
-  const localServersApi: OpenBotDesktopApi["localServers"] = {
+  const localServersApi: BrewBotDesktopApi["localServers"] = {
     recoveryAvailable: async () => !!deletedDefault,
     restoreDefault: async () => {
       if (!deletedDefault) throw new Error("Server not found");

@@ -15,19 +15,19 @@ import {
   decodeAccountLiveTicketRequest,
   encodeAccountLiveHostsReply,
   encodeAccountLiveTicketReply,
-} from "@openbot/contracts/account-live";
+} from "@brewbot/contracts/account-live";
 import {
   ACCOUNT_ACCESS_TOKEN_PATH,
   type AccountAccessRequest,
   AccountAccessTokens,
-} from "@openbot/team-client/account-access-token";
+} from "@brewbot/team-client/account-access-token";
 import {
   ACCOUNT_LIVE_PING_INTERVAL_MS,
   ACCOUNT_LIVE_PONG_LIMIT_MS,
   ACCOUNT_LIVE_RECONNECT_SPREAD_MS,
   ACCOUNT_LIVE_RETRY_LIMIT,
   ACCOUNT_LIVE_RETRY_MIN_MS,
-} from "@openbot/team-client/account-live";
+} from "@brewbot/team-client/account-live";
 import { Effect, ManagedRuntime } from "effect";
 import { type WebSocket, WebSocketServer } from "ws";
 import { createAccountLiveConnection } from "../src/main/account-live-connection";

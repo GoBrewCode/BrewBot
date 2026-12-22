@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { AgentTask, AgentTasksSnapshot, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { AGENT_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-threads-v1";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentTask, AgentTasksSnapshot, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { AGENT_THREADS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-threads-v1";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, SHORT_PROMPT, waitFor, writeReport } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -51,7 +51,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: clientRecord.instanceId,
 });
-const client = await connectToDevApp(clientRecord.remoteDebuggingPort, createOpenBotLogger("web-client-threads-e2e"), {
+const client = await connectToDevApp(clientRecord.remoteDebuggingPort, createBrewBotLogger("web-client-threads-e2e"), {
   expectedRendererPort: clientRecord.rendererPort,
   ownerPid: clientRecord.pid,
 });

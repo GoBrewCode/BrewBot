@@ -51,7 +51,7 @@ export const messages = {
   "memory.clearAll": "Svuota tutte le memorie",
   "memory.clearTitle": "Svuotare tutte le memorie?",
   "memory.clearDescription":
-    "OpenBot rimuoverà in modo definitivo tutte le {total} memorie salvate per {name}. I messaggi originali restano nella cronologia della conversazione.",
+    "BrewBot rimuoverà in modo definitivo tutte le {total} memorie salvate per {name}. I messaggi originali restano nella cronologia della conversazione.",
   "memory.loadFailed": "Caricamento delle memorie non riuscito.",
   "memory.saveFailed": "Salvataggio della memoria non riuscito.",
   "memory.updateFailed": "Aggiornamento della memoria non riuscito.",

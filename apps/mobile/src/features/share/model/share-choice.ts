@@ -1,4 +1,4 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
+import type { ChannelSummary } from "@brewbot/contracts/ipc";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 import { type ShareTarget, sameShareTarget } from "./last-share-target";
 

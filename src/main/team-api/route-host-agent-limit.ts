@@ -1,9 +1,9 @@
-import { type HostAgentLimitInput, parseHostAgentLimitInput } from "@openbot/contracts/ipc";
+import { type HostAgentLimitInput, parseHostAgentLimitInput } from "@brewbot/contracts/ipc";
 import {
   HOST_AGENT_LIMIT_CAPABILITY,
   HOST_AGENT_LIMIT_ROUTES,
-} from "@openbot/contracts/team-protocol/host-agent-limit-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/host-agent-limit-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

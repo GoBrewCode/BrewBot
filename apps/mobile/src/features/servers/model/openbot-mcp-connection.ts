@@ -1,5 +1,5 @@
-import { MCP_GRANT_AGENT_LIMIT, type McpManagementState } from "@openbot/contracts/openbot-mcp";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import { MCP_GRANT_AGENT_LIMIT, type McpManagementState } from "@brewbot/contracts/openbot-mcp";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { create } from "zustand";
 
 export const MCP_CONNECTION_NAME = /^[A-Za-z0-9-]{1,48}$/;

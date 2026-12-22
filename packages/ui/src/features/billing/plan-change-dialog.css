@@ -1,5 +1,5 @@
 .plan-change-header {
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .plan-change-header .ui-heading,
@@ -13,13 +13,13 @@
 }
 
 .billing-lifecycle-receipt > .plan-change-total {
-  padding-top: var(--openbot-space-3);
-  border-top: 1px solid var(--openbot-border);
+  padding-top: var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .plan-change-steps {
   display: grid;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -28,7 +28,7 @@
 .plan-change-step {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .plan-change-step svg {
@@ -38,15 +38,15 @@
 }
 
 .plan-change-step-done {
-  color: var(--openbot-success);
+  color: var(--brewbot-success);
 }
 
 .plan-change-step-next {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .plan-change-step-spin {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   animation: plan-change-step-spin 1s linear infinite;
 }
 

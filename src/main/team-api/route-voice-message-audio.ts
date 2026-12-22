@@ -1,10 +1,10 @@
-import { agentHearsAudio } from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { agentHearsAudio } from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   VOICE_MESSAGE_AUDIO_CAPABILITY,
   VOICE_MESSAGE_AUDIO_ROUTES,
-} from "@openbot/contracts/team-protocol/voice-message-audio-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/voice-message-audio-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin, TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

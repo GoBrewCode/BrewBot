@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { parentPort, workerData } from "node:worker_threads";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { runMessageSearch, SEARCH_LIVE_FUNCTION } from "./conversation-message-search";
 import {
   SEARCH_CANCELLED_MESSAGE,

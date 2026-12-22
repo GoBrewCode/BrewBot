@@ -4,8 +4,8 @@ import {
   type HostAnalytics,
   type HostAnalyticsInput,
   LOCAL_SERVER_ID,
-} from "@openbot/contracts/ipc";
-import { usagePeriodDays } from "@openbot/ui/features/usage/usage-format";
+} from "@brewbot/contracts/ipc";
+import { usagePeriodDays } from "@brewbot/ui/features/usage/usage-format";
 import type { UsagePort } from "./usage-port";
 
 const KEPT_REPORTS = 12;

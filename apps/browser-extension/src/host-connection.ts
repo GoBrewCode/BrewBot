@@ -1,20 +1,20 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import type { SyncClientMessage, SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES, type TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@brewbot/contracts/team-protocol/current";
+import type { SyncClientMessage, SyncServerMessage } from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES, type TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
 import {
   decodeVoiceTranscription,
   VOICE_TRANSCRIPTION_ROUTES,
-} from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { bytesToBase64 } from "@openbot/team-client/base64";
-import { verifyEd25519Base64Url } from "@openbot/team-client/ed25519";
+} from "@brewbot/contracts/team-protocol/voice-transcription-v1";
+import { runTeamEffect } from "@brewbot/team-client";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
+import { verifyEd25519Base64Url } from "@brewbot/team-client/ed25519";
 import {
   RemoteDirectoryError,
   RemoteTeamDirectoryClient,
   type RemoteTeamHost,
-} from "@openbot/team-client/remote-directory";
+} from "@brewbot/team-client/remote-directory";
 import {
   createRemoteTeamPeer,
   type RemoteFileUpload,
@@ -23,9 +23,9 @@ import {
   type RemoteTeamConnectionUpdate,
   type RemoteTeamEvent,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/remote-peer";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import { ACCOUNT_API_URL } from "./account";
 import type { HostFile } from "./attachment-media";
 import {

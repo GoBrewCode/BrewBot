@@ -3,7 +3,7 @@ import {
   type GeminiLiveAsk,
   type GeminiLiveEvent,
   type GeminiLiveSession,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeGeminiLiveVoiceAsk,
   decodeGeminiLiveVoiceKey,
@@ -14,9 +14,9 @@ import {
   GEMINI_LIVE_VOICE_LIMITS,
   GEMINI_LIVE_VOICE_ROUTES,
   type GeminiLiveVoiceEvent,
-} from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
-import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
+import { matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import type { Effect } from "effect";
 import type { LiveVoiceOwner } from "../../backend/agent/live-voice";
 import { runCauseEffect } from "../../backend/effect-boundary";

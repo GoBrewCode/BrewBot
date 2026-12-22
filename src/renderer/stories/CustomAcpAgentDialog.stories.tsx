@@ -1,9 +1,9 @@
-import { ACP_AGENT_PRESETS } from "@openbot/contracts/ipc";
-import { CustomAcpAgentDialog } from "@openbot/ui/features/custom-providers/CustomAcpAgentDialog";
+import { ACP_AGENT_PRESETS } from "@brewbot/contracts/ipc";
+import { CustomAcpAgentDialog } from "@brewbot/ui/features/custom-providers/CustomAcpAgentDialog";
 import {
   type CustomAcpAgentDraft,
   savedAcpAgentDraft,
-} from "@openbot/ui/features/custom-providers/custom-acp-agent-form";
+} from "@brewbot/ui/features/custom-providers/custom-acp-agent-form";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

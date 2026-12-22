@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import { CONTEXT_RESET_ITEM_TYPE, type ConversationMessage, type ConversationSnapshot } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n";
+import { CONTEXT_RESET_ITEM_TYPE, type ConversationMessage, type ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n";
 import { argument, connectChannelE2e, SHORT_PROMPT, waitFor, writeReport } from "./channel-e2e-support";
 
 const agentArgument = argument("agent");

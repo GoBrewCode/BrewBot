@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
-import type { EmailServer } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS, isEmailAddress, isEmailAliasList, isEmailHue, isEmailServer } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { replaceSecretValueGroup } from "@openbot/logging";
+import type { EmailServer } from "@brewbot/contracts/ipc";
+import { EMAIL_LIMITS, isEmailAddress, isEmailAliasList, isEmailHue, isEmailServer } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { writeJsonFileAtomically } from "../../backend/atomic-json-file";
 import { isMissingFileError } from "../../backend/file-errors";

@@ -10,9 +10,9 @@ import {
   healthTypesOf,
   parseHealthReadAnswer,
   type UiBlockHealthRequest,
-} from "@openbot/contracts/health";
-import type { ConversationQuestionPrompt } from "@openbot/contracts/ipc";
-import { type ConversationUiBlock, UI_HEALTH_FIELD_ID } from "@openbot/contracts/ui-blocks";
+} from "@brewbot/contracts/health";
+import type { ConversationQuestionPrompt } from "@brewbot/contracts/ipc";
+import { type ConversationUiBlock, UI_HEALTH_FIELD_ID } from "@brewbot/contracts/ui-blocks";
 import { type NativeHealthWriteEntry, nativeHealth } from "./health-native";
 
 export type HealthOutcome =

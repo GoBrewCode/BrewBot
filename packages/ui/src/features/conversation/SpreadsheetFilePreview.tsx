@@ -1,14 +1,14 @@
-import type { SpreadsheetCellValue } from "@openbot/contracts/ipc";
-import { OfficePreviewTooLargeError } from "@openbot/contracts/office-zip";
+import type { SpreadsheetCellValue } from "@brewbot/contracts/ipc";
+import { OfficePreviewTooLargeError } from "@brewbot/contracts/office-zip";
 import {
   parseSpreadsheet,
   SPREADSHEET_MAX_COLUMNS,
   SPREADSHEET_MAX_ROWS,
   type SpreadsheetData,
   type SpreadsheetSheet,
-} from "@openbot/contracts/spreadsheet-workbook";
-import { Button, Input } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/spreadsheet-workbook";
+import { Button, Input } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, flush, onCleanup, Show, untrack } from "solid-js";
 import {

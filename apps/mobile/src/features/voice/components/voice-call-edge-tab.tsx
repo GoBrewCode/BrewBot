@@ -1,4 +1,4 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
 import { GlassView } from "expo-glass-effect";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -150,7 +150,7 @@ function EdgeTab({
   const fallback = useChromeGlass();
   const dark = useColorScheme() === "dark";
   const [foreground, mutedInk, background] = useThemeColor(["foreground", "muted", "background"]);
-  const warning = String(useCSSVariable("--openbot-warning-text"));
+  const warning = String(useCSSVariable("--brewbot-warning-text"));
   const ink = String(foreground);
   const speaker = display.speaker;
   const accent = useMemo(

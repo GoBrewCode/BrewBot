@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { decodeTeamProtocolV2FileControlFrame } from "@openbot/contracts/team-protocol/v2";
+import { decodeTeamProtocolV2FileControlFrame } from "@brewbot/contracts/team-protocol/v2";
 import { Effect } from "effect";
 import { createRemoteFileReceiver } from "../packages/team-client/src/file-download";
 import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";

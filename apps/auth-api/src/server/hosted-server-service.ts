@@ -10,8 +10,8 @@ import {
   memberLimitForPlan,
   storageTierGb,
   storageTierOf,
-} from "@openbot/contracts/billing";
-import { parseConfiguredServer } from "@openbot/contracts/configured-server";
+} from "@brewbot/contracts/billing";
+import { parseConfiguredServer } from "@brewbot/contracts/configured-server";
 import {
   HOSTED_BOAT_PLAN_SIZE,
   HOSTED_PLAN_SIZE,
@@ -29,11 +29,11 @@ import {
   type HostedServerStatus,
   type HostedServerSummary,
   parseHostedServerName,
-} from "@openbot/contracts/hosted-servers";
-import { parseLicenseOrder } from "@openbot/contracts/license";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import type { RouteHostState } from "@openbot/contracts/signal-protocol/ingress-queue";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/hosted-servers";
+import { parseLicenseOrder } from "@brewbot/contracts/license";
+import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import type { RouteHostState } from "@brewbot/contracts/signal-protocol/ingress-queue";
+import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Layer, Result, Schema } from "effect";
 import { SOLD_OUT_PLANS } from "../lib/pricing-page";
 import {

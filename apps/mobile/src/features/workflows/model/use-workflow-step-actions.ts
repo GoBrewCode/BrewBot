@@ -1,5 +1,5 @@
-import type { WorkflowStep } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { WorkflowStep } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

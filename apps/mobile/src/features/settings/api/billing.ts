@@ -1,4 +1,4 @@
-import { type BillingState, parseBillingState } from "@openbot/contracts/billing";
+import { type BillingState, parseBillingState } from "@brewbot/contracts/billing";
 import { type MobileSession, requestMobileAccount } from "@/features/auth/api/mobile-auth";
 import { mockBillingState } from "@/features/settings/api/server-plan-mock";
 import { devMockServerPlan } from "@/shared/lib/dev-feature-overrides";

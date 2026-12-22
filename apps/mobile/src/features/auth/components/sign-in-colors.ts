@@ -1,14 +1,14 @@
 import { useCSSVariable } from "uniwind";
 
 export function useSignInColors() {
-  const surface = useCSSVariable("--openbot-bg-control-active");
-  const brand = useCSSVariable("--openbot-logo-production");
-  const onBrand = useCSSVariable("--openbot-logo-eye");
-  const text = useCSSVariable("--openbot-text-primary");
-  const muted = useCSSVariable("--openbot-text-muted");
-  const danger = useCSSVariable("--openbot-danger");
-  const success = useCSSVariable("--openbot-success");
-  const radius = useCSSVariable("--openbot-radius-lg");
+  const surface = useCSSVariable("--brewbot-bg-control-active");
+  const brand = useCSSVariable("--brewbot-logo-production");
+  const onBrand = useCSSVariable("--brewbot-logo-eye");
+  const text = useCSSVariable("--brewbot-text-primary");
+  const muted = useCSSVariable("--brewbot-text-muted");
+  const danger = useCSSVariable("--brewbot-danger");
+  const success = useCSSVariable("--brewbot-success");
+  const radius = useCSSVariable("--brewbot-radius-lg");
   return {
     surface: String(surface ?? "#2a2a2a"),
     brand: String(brand ?? "#d6adf2"),

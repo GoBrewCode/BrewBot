@@ -24,7 +24,7 @@ export const messages = {
   "mobile.workspace.error.removeOwnedServerOnly": "Somente o proprietário pode remover este servidor.",
   "mobile.workspace.error.agentNotOnHost": "O agente não está neste anfitrião.",
   "mobile.workspace.error.filesUnsupported":
-    "Este anfitrião não oferece suporte ao gerenciamento de arquivos. Atualize o OpenBot no anfitrião.",
+    "Este anfitrião não oferece suporte ao gerenciamento de arquivos. Atualize o BrewBot no anfitrião.",
   "mobile.workspace.error.agentUnavailableOnHost": "O agente não está disponível neste anfitrião.",
   "mobile.workspace.error.agentUnavailable": "O agente não está disponível.",
   "mobile.workspace.error.formUnavailable": "Este formulário não existe mais.",

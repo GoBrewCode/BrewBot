@@ -1,5 +1,5 @@
-import type { ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import type { ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { mergeImportedMessage } from "./conversation-writer";
 import { objectValue } from "./database-rows";
 import { currentConversationMessage } from "./legacy-conversation-message";

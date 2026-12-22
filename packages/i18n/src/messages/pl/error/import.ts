@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} nie jest prawidłowym plikiem JSON.",
-  "error.import.notAgentExport": "{manifest} nie jest eksportem agenta OpenBot.",
+  "error.import.notAgentExport": "{manifest} nie jest eksportem agenta BrewBot.",
   "error.import.newerExportSkill":
-    "Ten eksport utworzyła nowsza umiejętność eksportu. Zaktualizuj OpenBot i spróbuj ponownie.",
+    "Ten eksport utworzyła nowsza umiejętność eksportu. Zaktualizuj BrewBot i spróbuj ponownie.",
   "error.import.noAgents": "Eksport nie zawiera agentów.",
   "error.import.tooManyAgents": "Eksport zawiera więcej niż {limit} agentów.",
   "error.import.tooManyChannels": "Eksport zawiera więcej niż {limit} kanałów.",
@@ -50,15 +50,15 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Eksport potrzebuje {size} GB wolnego miejsca na serwerze, a wolne jest {free} GB. Zwolnij miejsce na serwerze, a potem wybierz eksport ponownie.",
   "error.import.remoteZipTooLargeOldHost":
-    "Ten serwer przyjmuje eksport do 100 MB. Zaktualizuj OpenBot na serwerze, aby zaimportować większy eksport.",
+    "Ten serwer przyjmuje eksport do 100 MB. Zaktualizuj BrewBot na serwerze, aby zaimportować większy eksport.",
   "error.import.skillKept":
     "{name}: serwer ma już umiejętność „{skill}”, więc agent używa tej umiejętności. Poproś administratora o jej aktualizację.",
   "error.import.skillRenamed":
     "{name}: nazwa umiejętności „{skill}” jest zbyt podobna do nazwy innej umiejętności, więc jest zapisana jako „{renamed}”.",
   "error.import.transferRemoteTooLarge":
     "Plik przeniesienia dla dołączonego serwera musi mieć mniej niż 100 MB. Wyłącz pliki obszaru roboczego albo wyeksportuj mniej agentów.",
-  "error.import.transferNotFile": "To nie jest plik przeniesienia OpenBot.",
-  "error.import.transferNewer": "Ten plik utworzyła nowsza wersja OpenBot. Zaktualizuj OpenBot i spróbuj ponownie.",
+  "error.import.transferNotFile": "To nie jest plik przeniesienia BrewBot.",
+  "error.import.transferNewer": "Ten plik utworzyła nowsza wersja BrewBot. Zaktualizuj BrewBot i spróbuj ponownie.",
   "error.import.transferEmpty": "Plik nie zawiera agentów ani ustawień.",
   "error.import.transferTooLarge":
     "Plik przeniesienia musi mieć mniej niż 2 GB i 50 000 plików. Wyłącz pliki obszaru roboczego albo wyeksportuj mniej agentów.",
@@ -98,7 +98,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Inny program używa „{item}”, więc eksport nie może tego odczytać. Zamknij ten program i spróbuj ponownie.",
   "error.import.transferFileNoAccess":
-    "OpenBot nie ma uprawnień do odczytu „{item}”. Zmień uprawnienia i spróbuj ponownie.",
+    "BrewBot nie ma uprawnień do odczytu „{item}”. Zmień uprawnienia i spróbuj ponownie.",
   "error.import.transferFilePathLong":
     "Ścieżka do „{item}” jest za długa, więc eksport nie może tego odczytać. Przenieś to lub zmień nazwę, aby skrócić ścieżkę, i spróbuj ponownie.",
   "error.import.transferFileUnreadable":

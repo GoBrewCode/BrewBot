@@ -1,11 +1,11 @@
-import type { GlobalShortcutStatus } from "@openbot/contracts/ipc";
+import type { GlobalShortcutStatus } from "@brewbot/contracts/ipc";
 import {
   defaultShortcut,
   type GlobalShortcutCommand,
   resolveShortcut,
   type ShortcutChord,
   shortcutRefusal,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { createSignal, flush } from "solid-js";
 import {
   globalShortcutSwitches,

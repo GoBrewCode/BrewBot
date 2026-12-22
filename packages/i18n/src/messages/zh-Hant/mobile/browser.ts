@@ -47,7 +47,7 @@ export const messages = {
   "mobile.browser.status.ended": "即時畫面已結束。",
   "mobile.browser.status.offline": "伺服器尚未連線。",
   "mobile.browser.status.noTab": "{name}沒有開啟的瀏覽器分頁。",
-  "mobile.browser.status.unsupported": "此伺服器無法在手機上顯示其瀏覽器。請在此伺服器上更新 OpenBot。",
+  "mobile.browser.status.unsupported": "此伺服器無法在手機上顯示其瀏覽器。請在此伺服器上更新 BrewBot。",
   "mobile.browser.status.off": "此版本的應用不支援瀏覽器。",
   "mobile.browser.notice.copied": "已複製到你的手機。",
   "mobile.browser.notice.nothingSelected": "頁面上未選中任何內容。",
@@ -101,5 +101,5 @@ export const messages = {
   "mobile.browser.httpSignIn.username": "使用者名稱",
   "mobile.browser.httpSignIn.password": "密碼",
   "mobile.browser.httpSignIn.submit": "登入",
-  "mobile.browser.httpSignIn.failed": "OpenBot 無法傳送登入資訊。",
+  "mobile.browser.httpSignIn.failed": "BrewBot 無法傳送登入資訊。",
 } as const satisfies PartialTranslation<typeof source>;

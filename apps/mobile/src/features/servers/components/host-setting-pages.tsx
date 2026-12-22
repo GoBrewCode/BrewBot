@@ -81,7 +81,7 @@ export function HostChoicePage<Choice extends string | number>({
   onChoose: (choice: Choice) => void;
 }) {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   return (
     <SettingsContent>
       <HostSettingSection footer={footer} failure={failure} query={query} loadFailed={loadFailed}>

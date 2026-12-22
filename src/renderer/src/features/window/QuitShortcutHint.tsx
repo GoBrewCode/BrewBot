@@ -1,7 +1,7 @@
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { channelActivitySentence } from "@openbot/ui/features/channels/ChannelActivityIndicator";
-import { useText } from "@openbot/ui/text";
+import type { ClientAgentSummary } from "@brewbot/contracts/ipc";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { channelActivitySentence } from "@brewbot/ui/features/channels/ChannelActivityIndicator";
+import { useText } from "@brewbot/ui/text";
 import { For, onSettled, Show } from "solid-js";
 import { quitShortcutHintAgents, watchQuitShortcutHint } from "../../quit-shortcut-hint";
 

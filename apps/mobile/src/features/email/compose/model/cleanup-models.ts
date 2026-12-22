@@ -1,4 +1,4 @@
-import { agentProviderName, type ClientAgentModelOption, isAgentProvider } from "@openbot/contracts/ipc";
+import { agentProviderName, type ClientAgentModelOption, isAgentProvider } from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";

@@ -19,7 +19,7 @@ export const messages = {
     "Агенты могут работать только с репозиториями, куда установлено приложение OpenBot GitHub App.",
   "connector.github.chooseRepositories": "Указать репозитории",
   "connector.github.repositoriesLoading": "Читаем репозитории из GitHub",
-  "connector.github.repositoriesFailed": "OpenBot не смог прочитать репозитории из GitHub.",
+  "connector.github.repositoriesFailed": "BrewBot не смог прочитать репозитории из GitHub.",
   "connector.github.noRepositories": "Приложение OpenBot GitHub App пока не установлено ни в одном репозитории.",
   "connector.github.moreRepositories": {
     one: "Ещё репозиториев: {count}",
@@ -35,7 +35,7 @@ export const messages = {
   "connector.github.expiredDescription":
     "Подключитесь ещё раз как @{login}, чтобы агенты снова получили доступ к GitHub.",
   "connector.github.reconnect": "Переподключить",
-  "connector.github.actionFailed": "OpenBot не смог изменить подключение к GitHub.",
+  "connector.github.actionFailed": "BrewBot не смог изменить подключение к GitHub.",
   "connector.github.statusConnected": "Подключён",
   "connector.github.statusConnecting": "Подключается",
   "connector.github.statusExpired": "Просрочено",
@@ -50,7 +50,7 @@ export const messages = {
   "connector.github.noMatch": "Нет репозиториев, подходящих под «{query}».",
   "connector.github.stepSignIn": "Авторизация",
   "connector.github.stepConnected": "Подключён",
-  "connector.github.requestingCode": "OpenBot запрашивает у GitHub код.",
+  "connector.github.requestingCode": "BrewBot запрашивает у GitHub код.",
   "connector.github.codeLabel": "Код: {code}",
   "connector.github.failedTitle": "Не удалось подключить GitHub",
   "connector.github.cancelConnecting": "Отменить подключение к GitHub",
@@ -65,7 +65,7 @@ export const messages = {
   "connector.github.disconnectConfirmTitle": "Отсоединить GitHub?",
   "connector.github.disconnectConfirmDescription": "При отключении вход @{login} удаляется с этого компьютера.",
   "connector.github.disconnectEffectTools": "Все агенты лишатся инструментов GitHub, gh и git.",
-  "connector.github.disconnectEffectRevoke": "После этого откроется GitHub: там можно отозвать доступ OpenBot.",
+  "connector.github.disconnectEffectRevoke": "После этого откроется GitHub: там можно отозвать доступ BrewBot.",
   "connector.github.disconnectEffectKept": "На этом компьютере сохранятся чаты, файлы и память агентов.",
   "connector.github.descriptionHost":
     "Каждый агент на сервере {host} может работать с вашими репозиториями, задачами и пул-реквестами GitHub, а также с gh и git.",
@@ -94,7 +94,7 @@ export const messages = {
   "connector.github.disconnectAllDescriptionHost": "Отключение удаляет все аккаунты GitHub с {host}.",
   "connector.dangerZone": "Опасные действия",
   "connector.statusUnknown": "Неизвестно",
-  "connector.readFailed": "OpenBot не удалось прочитать состояние этого подключения.",
+  "connector.readFailed": "BrewBot не удалось прочитать состояние этого подключения.",
   "connector.slack.title": "Slack",
   "connector.slack.description":
     "Люди упоминают @OpenBot в Slack или пишут ему личные сообщения. Slack Orchestrator спрашивает нужного агента и отвечает.",
@@ -120,10 +120,10 @@ export const messages = {
   "connector.slack.disconnectAllSummary":
     "Все рабочие пространства будут отключены. Связаться с вашими агентами через @OpenBot будет нельзя.",
   "connector.slack.disconnectAllSummaryOrchestrator":
-    "Все рабочие пространства будут отключены. Оркестратор Slack и его разговоры будут удалены из OpenBot.",
+    "Все рабочие пространства будут отключены. Оркестратор Slack и его разговоры будут удалены из BrewBot.",
   "connector.slack.missingScopes":
-    "У OpenBot нет этих разрешений в Slack: {scopes}. Отключите рабочую область и подключите её снова.",
-  "connector.slack.retryAt": "Slack попросил OpenBot подождать. Следующая попытка — {time}.",
+    "У BrewBot нет этих разрешений в Slack: {scopes}. Отключите рабочую область и подключите её снова.",
+  "connector.slack.retryAt": "Slack попросил BrewBot подождать. Следующая попытка — {time}.",
   "connector.slack.reconnect": "Переподключить",
   "connector.slack.pause": "Приостановить",
   "connector.slack.resume": "Продолжить",
@@ -134,12 +134,12 @@ export const messages = {
   "connector.slack.orchestratorNone": "Нет агента для ответов",
   "connector.slack.orchestratorNoneDescription": "Добавьте Slack Orchestrator, иначе Slack не получит ответа.",
   "connector.slack.inviteNote":
-    "OpenBot сам присоединяется ко всем публичным каналам, в том числе новым. В приватный канал его нужно пригласить: /invite @OpenBot.",
+    "BrewBot сам присоединяется ко всем публичным каналам, в том числе новым. В приватный канал его нужно пригласить: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Рабочая область",
   "connector.slack.stepAgent": "Агент",
   "connector.slack.connectTitle": "Подключите рабочую область Slack",
   "connector.slack.connectDescription":
-    "OpenBot устанавливает в рабочую область одно приложение с именем OpenBot и присоединяется ко всем публичным каналам.",
+    "BrewBot устанавливает в рабочую область одно приложение с именем BrewBot и присоединяется ко всем публичным каналам.",
   "connector.slack.connectStepBrowser": "Slack откроется в вашем браузере",
   "connector.slack.connectStepAllow": "Выберите рабочую область в правом верхнем углу и нажмите «Разрешить»",
   "connector.slack.connectStepReturn": "Когда Slack закончит, это окно продолжит работу",
@@ -154,17 +154,17 @@ export const messages = {
   "connector.slack.orchestratorDoesDelegate": "Передаёт каждую задачу самому подходящему агенту",
   "connector.slack.orchestratorDoesAnswer": "Публикует ответ в обсуждении Slack",
   "connector.slack.orchestratorModel": "Модель",
-  "connector.slack.doneTitle": "OpenBot в рабочей области {workspace}",
+  "connector.slack.doneTitle": "BrewBot в рабочей области {workspace}",
   "connector.slack.doneDescription": "Упомяните @OpenBot в любом публичном канале или напишите ему личное сообщение.",
   "connector.slack.done": "Завершить",
   "connector.slack.disconnectTitle": "Отсоединить {workspace}?",
   "connector.slack.disconnectDescription":
-    "OpenBot перестанет отвечать в {workspace} и сотрёт свой токен Slack на этом компьютере.",
+    "BrewBot перестанет отвечать в {workspace} и сотрёт свой токен Slack на этом компьютере.",
   "connector.slack.disconnectDescriptionHost":
-    "OpenBot перестанет отвечать в {workspace} и удалит свой токен Slack с {host}.",
+    "BrewBot перестанет отвечать в {workspace} и удалит свой токен Slack с {host}.",
   "connector.slack.disconnectEffect": "Пользователи {workspace} больше не смогут писать вашим агентам через @OpenBot.",
-  "connector.slack.removeEffectKept": "Диалоги и Slack Orchestrator останутся в OpenBot.",
-  "connector.slack.removeEffectDeleted": "Оркестратор Slack и его диалоги будут удалены из OpenBot.",
+  "connector.slack.removeEffectKept": "Диалоги и Slack Orchestrator останутся в BrewBot.",
+  "connector.slack.removeEffectDeleted": "Оркестратор Slack и его диалоги будут удалены из BrewBot.",
   "connector.slack.keep": "Оставить подключение",
   "connector.slack.close": "Закрыть",
   "connector.slack.addWorkspace": "Добавить пространство",
@@ -199,16 +199,16 @@ export const messages = {
   "connector.discord.addAgent": "Добавить агента",
   "connector.discord.actionFailed": "Discord отклонил изменение",
   "connector.discord.workspaceTitle": "Серверы Discord",
-  "connector.discord.workspaceDescription": "Упомяните @OpenBot в канале. Чтобы продолжить, ответьте OpenBot.",
+  "connector.discord.workspaceDescription": "Упомяните @OpenBot в канале. Чтобы продолжить, ответьте BrewBot.",
   "connector.discord.disconnectWorkspace": "Отсоединить",
   "connector.discord.disconnectAllTitle": "Отключить Discord",
   "connector.discord.disconnectAllSummary":
     "Все серверы будут отключены. Связаться с вашими агентами через @OpenBot будет нельзя.",
   "connector.discord.disconnectAllSummaryOrchestrator":
-    "Все серверы будут отключены. Оркестратор Discord и его разговоры будут удалены из OpenBot.",
+    "Все серверы будут отключены. Оркестратор Discord и его разговоры будут удалены из BrewBot.",
   "connector.discord.missingScopes":
-    "В Discord у OpenBot нет этих разрешений: {scopes}. Отсоедините сервер Discord и подключите его заново.",
-  "connector.discord.retryAt": "Discord попросил OpenBot подождать. Следующая попытка — {time}.",
+    "В Discord у BrewBot нет этих разрешений: {scopes}. Отсоедините сервер Discord и подключите его заново.",
+  "connector.discord.retryAt": "Discord попросил BrewBot подождать. Следующая попытка — {time}.",
   "connector.discord.reconnect": "Переподключить",
   "connector.discord.pause": "Приостановить",
   "connector.discord.resume": "Продолжить",
@@ -218,11 +218,11 @@ export const messages = {
     "Этот агент получает все запросы из Discord. На короткие он отвечает сам, остальную работу передаёт подходящему агенту и отправляет ответ в канал.",
   "connector.discord.orchestratorNone": "Нет агента для ответов",
   "connector.discord.orchestratorNoneDescription": "Добавьте Discord Orchestrator, иначе Discord не получит ответа.",
-  "connector.discord.channelsNote": "OpenBot видит каналы, которые доступны его роли.",
+  "connector.discord.channelsNote": "BrewBot видит каналы, которые доступны его роли.",
   "connector.discord.stepWorkspace": "Сервер Discord",
   "connector.discord.stepAgent": "Агент",
   "connector.discord.connectTitle": "Подключите сервер Discord",
-  "connector.discord.connectDescription": "OpenBot добавляет на сервер Discord одного бота с именем OpenBot.",
+  "connector.discord.connectDescription": "BrewBot добавляет на сервер Discord одного бота с именем BrewBot.",
   "connector.discord.connectStepBrowser": "Discord откроется в вашем браузере",
   "connector.discord.connectStepAllow": "Выберите сервер и нажмите «Авторизовать»",
   "connector.discord.connectStepReturn": "Когда Discord закончит, это окно продолжит работу",
@@ -237,18 +237,18 @@ export const messages = {
   "connector.discord.orchestratorDoesDelegate": "Передаёт каждую задачу самому подходящему агенту",
   "connector.discord.orchestratorDoesAnswer": "Отправляет ответ в канал Discord",
   "connector.discord.orchestratorModel": "Модель",
-  "connector.discord.doneTitle": "OpenBot на сервере {workspace}",
-  "connector.discord.doneDescription": "Упомяните @OpenBot в канале. Чтобы продолжить, ответьте OpenBot.",
+  "connector.discord.doneTitle": "BrewBot на сервере {workspace}",
+  "connector.discord.doneDescription": "Упомяните @OpenBot в канале. Чтобы продолжить, ответьте BrewBot.",
   "connector.discord.done": "Завершить",
   "connector.discord.disconnectTitle": "Отсоединить {workspace}?",
   "connector.discord.disconnectDescription":
-    "OpenBot перестанет отвечать на сервере {workspace} и удалит подключение к Discord с этого компьютера.",
+    "BrewBot перестанет отвечать на сервере {workspace} и удалит подключение к Discord с этого компьютера.",
   "connector.discord.disconnectDescriptionHost":
-    "OpenBot перестанет отвечать в {workspace} и удалит подключение к Discord с {host}.",
+    "BrewBot перестанет отвечать в {workspace} и удалит подключение к Discord с {host}.",
   "connector.discord.disconnectEffect":
     "Люди с сервера {workspace} больше не смогут обращаться к вашим агентам через @OpenBot.",
-  "connector.discord.removeEffectKept": "Диалоги и Discord Orchestrator останутся в OpenBot.",
-  "connector.discord.removeEffectDeleted": "Оркестратор Discord и его диалоги будут удалены из OpenBot.",
+  "connector.discord.removeEffectKept": "Диалоги и Discord Orchestrator останутся в BrewBot.",
+  "connector.discord.removeEffectDeleted": "Оркестратор Discord и его диалоги будут удалены из BrewBot.",
   "connector.discord.keep": "Оставить подключение",
   "connector.discord.close": "Закрыть",
   "connector.discord.addWorkspace": "Добавить сервер Discord",
@@ -264,24 +264,24 @@ export const messages = {
     many: "{count} серверов Discord · отвечает Оркестратор Discord",
     other: "{count} сервера Discord · отвечает Оркестратор Discord",
   },
-  "connector.discord.accessTitle": "Кто может использовать OpenBot",
-  "connector.discord.accessDescription": "OpenBot отвечает только этим людям. Упоминания от других он игнорирует.",
+  "connector.discord.accessTitle": "Кто может использовать BrewBot",
+  "connector.discord.accessDescription": "BrewBot отвечает только этим людям. Упоминания от других он игнорирует.",
   "connector.discord.accessEveryone": "Все на сервере",
   "connector.discord.accessEveryoneDescription":
-    "Упомянуть OpenBot может любой, кто может писать в канале, который видит OpenBot.",
+    "Упомянуть BrewBot может любой, кто может писать в канале, который видит BrewBot.",
   "connector.discord.accessRoles": "Участники с ролями: {roles}",
   "connector.discord.accessChoose": "Выбрать роли",
-  "connector.discord.accessDialogTitle": "Кто может использовать OpenBot в {workspace}?",
-  "connector.discord.accessDialogDescription": "Если роль не выбрана, упомянуть OpenBot могут все.",
+  "connector.discord.accessDialogTitle": "Кто может использовать BrewBot в {workspace}?",
+  "connector.discord.accessDialogDescription": "Если роль не выбрана, упомянуть BrewBot могут все.",
   "connector.discord.accessLoading": "Загрузка ролей…",
   "connector.discord.accessLoadFailed": "Роли Discord не загрузились",
   "connector.discord.accessNoRoles": "На этом сервере нет ролей для выбора.",
   "connector.discord.accessRoleDeleted": "{role} (удалена)",
   "connector.discord.accessSave": "Сохранить",
-  "connector.discord.accessHostUpdate": "Обновите OpenBot на {host}, чтобы выбрать роли.",
+  "connector.discord.accessHostUpdate": "Обновите BrewBot на {host}, чтобы выбрать роли.",
   "connector.telegram.title": "Telegram",
   "connector.telegram.description":
-    "Добавьте бота OpenBot в группу Telegram или откройте с ним личный чат. Оркестратор Telegram спрашивает нужного агента и отвечает.",
+    "Добавьте бота BrewBot в группу Telegram или откройте с ним личный чат. Оркестратор Telegram спрашивает нужного агента и отвечает.",
   "connector.telegram.statusConnected": "Подключено",
   "connector.telegram.statusAttention": "Требует внимания",
   "connector.telegram.summaryConnected": {
@@ -312,29 +312,29 @@ export const messages = {
   "connector.telegram.helpRemoved":
     "Бота удалили, или группа стала супергруппой. Привяжите её снова через «Привязать чат».",
   "connector.telegram.helpRelayUnavailable":
-    "OpenBot не может получать сообщения Telegram на этом компьютере. Войдите в аккаунт, задайте компьютеру имя в настройках сервера и не закрывайте OpenBot.",
+    "BrewBot не может получать сообщения Telegram на этом компьютере. Войдите в аккаунт, задайте компьютеру имя в настройках сервера и не закрывайте BrewBot.",
   "connector.telegram.helpRelayUnavailableHost":
-    "OpenBot на {host} не может получать сообщения Telegram. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте OpenBot.",
-  "connector.telegram.helpError": "OpenBot не может связаться с этим чатом. Подключите его заново или отключите чат.",
+    "BrewBot на {host} не может получать сообщения Telegram. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте BrewBot.",
+  "connector.telegram.helpError": "BrewBot не может связаться с этим чатом. Подключите его заново или отключите чат.",
   "connector.telegram.helpNotLinked":
     "Этот чат не связан с этим сервером. Выберите «Переподключить», чтобы связать его.",
-  "connector.telegram.retryAt": "Telegram попросил OpenBot подождать. Следующая попытка в {time}.",
+  "connector.telegram.retryAt": "Telegram попросил BrewBot подождать. Следующая попытка в {time}.",
   "connector.telegram.pause": "Приостановить",
   "connector.telegram.resume": "Возобновить",
   "connector.telegram.reconnect": "Переподключить",
   "connector.telegram.disconnectChat": "Отключить",
   "connector.telegram.disconnectAllTitle": "Отключить Telegram",
   "connector.telegram.disconnectAllSummary":
-    "Все чаты будут отключены. Связаться с вашими агентами через бота OpenBot будет нельзя.",
+    "Все чаты будут отключены. Связаться с вашими агентами через бота BrewBot будет нельзя.",
   "connector.telegram.disconnectAllSummaryOrchestrator":
-    "Все чаты будут отключены. Оркестратор Telegram и его разговоры будут удалены из OpenBot.",
+    "Все чаты будут отключены. Оркестратор Telegram и его разговоры будут удалены из BrewBot.",
   "connector.telegram.rowAction": "{action}: {name}",
   "connector.telegram.linkChat": "Привязать чат",
   "connector.telegram.addToGroup": "Добавить в группу",
   "connector.telegram.openDirectChat": "Открыть личный чат",
   "connector.telegram.orchestratorTitle": "Оркестратор Telegram",
   "connector.telegram.orchestratorDescription":
-    "Этот агент получает сообщения для OpenBot из всех ваших чатов Telegram. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и публикует ответ в чате.",
+    "Этот агент получает сообщения для BrewBot из всех ваших чатов Telegram. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и публикует ответ в чате.",
   "connector.telegram.orchestratorNone": "Пока никто не отвечает",
   "connector.telegram.orchestratorNoneDescription": "Добавьте Оркестратора Telegram, иначе Telegram не получит ответа.",
   "connector.telegram.mentionNote":
@@ -343,29 +343,29 @@ export const messages = {
   "connector.telegram.stepAgent": "Агент",
   "connector.telegram.connectTitle": "Привязка чата Telegram",
   "connector.telegram.connectDescription":
-    "Добавьте бота OpenBot в группу или откройте с ним личный чат. Один бот обслуживает все ваши чаты.",
+    "Добавьте бота BrewBot в группу или откройте с ним личный чат. Один бот обслуживает все ваши чаты.",
   "connector.telegram.connectStepBrowser": "Telegram откроется в браузере",
   "connector.telegram.connectStepPick": "Выберите группу или нажмите «Старт» в личном чате",
   "connector.telegram.connectStepReturn": "Это окно продолжит работу, когда чат будет привязан",
   "connector.telegram.connectWaiting": "Ожидание Telegram. Выберите чат в Telegram.",
   "connector.telegram.agentStepTitle": "Добавьте Оркестратора Telegram",
   "connector.telegram.agentStepDescription":
-    "Этот новый агент отвечает на сообщения для OpenBot в {chat} и в каждом чате, который вы привяжете позже.",
+    "Этот новый агент отвечает на сообщения для BrewBot в {chat} и в каждом чате, который вы привяжете позже.",
   "connector.telegram.orchestratorName": "Оркестратор Telegram",
   "connector.telegram.orchestratorRole": "Отвечает в Telegram и обращается к команде",
-  "connector.telegram.orchestratorDoesReceive": "Первым получает каждое сообщение Telegram для OpenBot",
+  "connector.telegram.orchestratorDoesReceive": "Первым получает каждое сообщение Telegram для BrewBot",
   "connector.telegram.orchestratorDoesDelegate": "Передаёт каждую задачу наиболее подходящему агенту",
   "connector.telegram.orchestratorDoesAnswer": "Публикует ответ в чате Telegram",
   "connector.telegram.orchestratorModel": "Модель",
-  "connector.telegram.doneTitle": "OpenBot теперь в {chat}",
+  "connector.telegram.doneTitle": "BrewBot теперь в {chat}",
   "connector.telegram.done": "Готово",
   "connector.telegram.disconnectTitle": "Отключить {chat}?",
-  "connector.telegram.leaveDescription": "Бот OpenBot покинет {chat}, и OpenBot перестанет там отвечать.",
+  "connector.telegram.leaveDescription": "Бот BrewBot покинет {chat}, и BrewBot перестанет там отвечать.",
   "connector.telegram.disconnectEffect":
-    "Люди из {chat} больше не смогут обращаться к вашим агентам через бота OpenBot.",
-  "connector.telegram.removeEffectKept": "Диалоги и Оркестратор Telegram останутся в OpenBot.",
+    "Люди из {chat} больше не смогут обращаться к вашим агентам через бота BrewBot.",
+  "connector.telegram.removeEffectKept": "Диалоги и Оркестратор Telegram останутся в BrewBot.",
   "connector.telegram.removeEffectDeleted":
-    "Это последний чат, поэтому Оркестратор Telegram и его диалоги будут удалены из OpenBot.",
+    "Это последний чат, поэтому Оркестратор Telegram и его диалоги будут удалены из BrewBot.",
   "connector.telegram.keep": "Оставить подключённым",
   "connector.telegram.close": "Закрыть",
   "connector.whatsapp.title": "WhatsApp",
@@ -388,7 +388,7 @@ export const messages = {
     many: "{count} номеров · пока никто не отвечает",
     other: "{count} номера · пока никто не отвечает",
   },
-  "connector.whatsapp.summaryReconnecting": "OpenBot снова подключается к WhatsApp",
+  "connector.whatsapp.summaryReconnecting": "BrewBot снова подключается к WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "{count} номер требует внимания",
     few: "{count} номера требуют внимания",
@@ -402,18 +402,18 @@ export const messages = {
   "connector.whatsapp.numbersTitle": "Номера",
   "connector.whatsapp.linkNumber": "Привязать номер",
   "connector.whatsapp.ownNumberNote":
-    "OpenBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать.",
+    "BrewBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать.",
   "connector.whatsapp.dedicatedNote":
-    "OpenBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать. Остальные получают код, который нужно передать вам.",
+    "BrewBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать. Остальные получают код, который нужно передать вам.",
   "connector.whatsapp.helpLoggedOut": "WhatsApp удалил этот компьютер из связанных устройств. Привяжите номер заново.",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp удалил этот сервер из связанных устройств. Привяжите номер заново.",
   "connector.whatsapp.helpError":
-    "OpenBot не может связаться с WhatsApp на этом номере. Переподключите или отключите номер.",
+    "BrewBot не может связаться с WhatsApp на этом номере. Переподключите или отключите номер.",
   "connector.whatsapp.helpReconnecting":
-    "OpenBot потерял связь с WhatsApp и сам подключается снова. Сообщения агентов ждут несколько минут.",
+    "BrewBot потерял связь с WhatsApp и сам подключается снова. Сообщения агентов ждут несколько минут.",
   "connector.whatsapp.helpKeysUnreadable":
-    "OpenBot не может прочитать сохранённые ключи этого номера. Привяжите номер заново.",
-  "connector.whatsapp.retryAt": "WhatsApp попросил OpenBot подождать. Следующая попытка в {time}.",
+    "BrewBot не может прочитать сохранённые ключи этого номера. Привяжите номер заново.",
+  "connector.whatsapp.retryAt": "WhatsApp попросил BrewBot подождать. Следующая попытка в {time}.",
   "connector.whatsapp.pause": "Приостановить",
   "connector.whatsapp.resume": "Возобновить",
   "connector.whatsapp.reconnect": "Переподключить",
@@ -423,24 +423,24 @@ export const messages = {
   "connector.whatsapp.disconnectAllSummary":
     "Все номера будут отключены. Связаться с вашими агентами через WhatsApp будет нельзя.",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
-    "Все номера будут отключены. Оркестратор WhatsApp и его разговоры будут удалены из OpenBot.",
+    "Все номера будут отключены. Оркестратор WhatsApp и его разговоры будут удалены из BrewBot.",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "Личный номер",
   "connector.whatsapp.ownNumberDescription":
-    "Писать могут только вы в чате «Сообщение себе» и люди, которым вы разрешили. Другие люди не получают ответа. Если выключено, OpenBot отвечает незнакомым людям кодом.",
+    "Писать могут только вы в чате «Сообщение себе» и люди, которым вы разрешили. Другие люди не получают ответа. Если выключено, BrewBot отвечает незнакомым людям кодом.",
   "connector.whatsapp.workingMessage": "Сообщение «Уже работаю…»",
   "connector.whatsapp.workingMessageDescription":
-    "OpenBot отправляет его, пока агент работает, а затем заменяет ответом. Запрос, который ждёт предыдущий, тоже получает сообщение об ожидании. Эти сообщения получает только чат «Сообщение себе», а не другие чаты и группы. Выключите, чтобы отправлять только ответ.",
+    "BrewBot отправляет его, пока агент работает, а затем заменяет ответом. Запрос, который ждёт предыдущий, тоже получает сообщение об ожидании. Эти сообщения получает только чат «Сообщение себе», а не другие чаты и группы. Выключите, чтобы отправлять только ответ.",
   "connector.whatsapp.statusReactions": "Реакции статуса",
   "connector.whatsapp.statusReactionsDescription":
-    "OpenBot ставит 👀, когда приходит сообщение, и ✅, когда ответ готов. Выключите, чтобы не отправлять реакции.",
+    "BrewBot ставит 👀, когда приходит сообщение, и ✅, когда ответ готов. Выключите, чтобы не отправлять реакции.",
   "connector.whatsapp.privateGroupFailures": "Отправлять уведомления об ошибках в группах лично",
   "connector.whatsapp.privateGroupFailuresDescription":
-    "OpenBot отправляет уведомление, название группы и время в чат «Сообщение себе». Группа не получает ни уведомления, ни реакции ❌.",
+    "BrewBot отправляет уведомление, название группы и время в чат «Сообщение себе». Группа не получает ни уведомления, ни реакции ❌.",
   "connector.whatsapp.failureLanguage": "Язык уведомления",
   "connector.whatsapp.orchestratorTitle": "Оркестратор WhatsApp",
   "connector.whatsapp.orchestratorDescription":
-    "Этот агент получает сообщения для OpenBot со всех ваших привязанных номеров. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и отвечает в WhatsApp.",
+    "Этот агент получает сообщения для BrewBot со всех ваших привязанных номеров. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и отвечает в WhatsApp.",
   "connector.whatsapp.orchestratorNone": "Пока никто не отвечает",
   "connector.whatsapp.orchestratorNoneDescription": "Добавьте Оркестратора WhatsApp, иначе WhatsApp не получит ответа.",
   "connector.whatsapp.note":
@@ -453,10 +453,10 @@ export const messages = {
   "connector.whatsapp.kindLabel": "Номер",
   "connector.whatsapp.kindPersonal": "Мой личный номер",
   "connector.whatsapp.kindPersonalDescription":
-    "OpenBot отвечает только в вашем чате «Сообщение себе» и людям, которым вы разрешили. Другие люди не получают ответа.",
-  "connector.whatsapp.kindDedicated": "Номер только для OpenBot",
+    "BrewBot отвечает только в вашем чате «Сообщение себе» и людям, которым вы разрешили. Другие люди не получают ответа.",
+  "connector.whatsapp.kindDedicated": "Номер только для BrewBot",
   "connector.whatsapp.kindDedicatedDescription":
-    "OpenBot отвечает с этого номера каждому незнакомому человеку кодом, который нужно передать вам. Вы одобряете их здесь.",
+    "BrewBot отвечает с этого номера каждому незнакомому человеку кодом, который нужно передать вам. Вы одобряете их здесь.",
   "connector.whatsapp.methodLabel": "Способ привязки",
   "connector.whatsapp.methodQr": "QR-код",
   "connector.whatsapp.methodCode": "Код привязки",
@@ -482,26 +482,26 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "Срок действия кода истёк до того, как телефон его использовал.",
   "connector.whatsapp.failedRefused": "WhatsApp отклонил привязку. Подождите несколько минут и повторите попытку.",
   "connector.whatsapp.failedBusy": "Уже идёт другая привязка. Дождитесь её завершения и повторите попытку.",
-  "connector.whatsapp.failedUnavailable": "OpenBot не может связаться с WhatsApp. Проверьте подключение к интернету.",
+  "connector.whatsapp.failedUnavailable": "BrewBot не может связаться с WhatsApp. Проверьте подключение к интернету.",
   "connector.whatsapp.tryAgain": "Повторить",
   "connector.whatsapp.agentStepTitle": "Добавьте Оркестратора WhatsApp",
   "connector.whatsapp.agentStepDescription":
-    "Этот новый агент отвечает на сообщения для OpenBot на {number} и на каждом номере, который вы привяжете позже.",
+    "Этот новый агент отвечает на сообщения для BrewBot на {number} и на каждом номере, который вы привяжете позже.",
   "connector.whatsapp.orchestratorName": "Оркестратор WhatsApp",
   "connector.whatsapp.orchestratorRole": "Отвечает в WhatsApp и обращается к команде",
-  "connector.whatsapp.orchestratorDoesReceive": "Первым получает каждое сообщение WhatsApp для OpenBot",
+  "connector.whatsapp.orchestratorDoesReceive": "Первым получает каждое сообщение WhatsApp для BrewBot",
   "connector.whatsapp.orchestratorDoesDelegate": "Передаёт каждую задачу наиболее подходящему агенту",
   "connector.whatsapp.orchestratorDoesAnswer": "Отвечает в чате WhatsApp",
   "connector.whatsapp.orchestratorModel": "Модель",
-  "connector.whatsapp.doneTitle": "OpenBot привязан к {number}",
+  "connector.whatsapp.doneTitle": "BrewBot привязан к {number}",
   "connector.whatsapp.done": "Готово",
   "connector.whatsapp.disconnectTitle": "Отключить {number}?",
   "connector.whatsapp.disconnectDescription":
-    "OpenBot выйдет из WhatsApp на {number}. Если OpenBot был выключен, также удалите устройство в WhatsApp > Связанные устройства.",
+    "BrewBot выйдет из WhatsApp на {number}. Если BrewBot был выключен, также удалите устройство в WhatsApp > Связанные устройства.",
   "connector.whatsapp.disconnectEffect": "Люди больше не смогут обращаться к вашим агентам через {number}.",
-  "connector.whatsapp.removeEffectKept": "Диалоги и Оркестратор WhatsApp останутся в OpenBot.",
+  "connector.whatsapp.removeEffectKept": "Диалоги и Оркестратор WhatsApp останутся в BrewBot.",
   "connector.whatsapp.removeEffectDeleted":
-    "Это последний номер, поэтому Оркестратор WhatsApp и его диалоги будут удалены из OpenBot.",
+    "Это последний номер, поэтому Оркестратор WhatsApp и его диалоги будут удалены из BrewBot.",
   "connector.whatsapp.keep": "Оставить привязанным",
   "connector.whatsapp.close": "Закрыть",
   "connector.whatsapp.sendersTitle": "Кто может писать на {number}",
@@ -527,7 +527,7 @@ export const messages = {
     "Участники этой группы могут поручать работу вашим агентам, когда упоминают этот номер или отвечают на его сообщения.",
   "connector.whatsapp.groupSearch": "Поиск групп",
   "connector.whatsapp.groupsLoading": "Загрузка групп…",
-  "connector.whatsapp.groupsLoadFailed": "OpenBot не смог прочитать группы",
+  "connector.whatsapp.groupsLoadFailed": "BrewBot не смог прочитать группы",
   "connector.whatsapp.groupsEmpty": "Этот номер не состоит ни в одной группе.",
   "connector.whatsapp.groupsNoMatch": "Нет группы с таким названием.",
   "connector.whatsapp.groupAdded": "Добавлена",
@@ -542,9 +542,9 @@ export const messages = {
   "connector.whatsapp.deniedToastDetail": "Если этот человек напишет снова, здесь появится новый запрос.",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
-    "Откройте OpenBot доступ к отдельному хранилищу 1Password через сервисную учётную запись, чтобы агенты могли входить на сайты в браузере OpenBot.",
+    "Откройте BrewBot доступ к отдельному хранилищу 1Password через сервисную учётную запись, чтобы агенты могли входить на сайты в браузере BrewBot.",
   "connector.onePassword.howItWorks":
-    "При подключении в вашем аккаунте 1Password создаётся хранилище «Shared with OpenBot» и сервисная учётная запись, которая может читать только его. OpenBot подставляет сохранённые логины в своём браузере на этом компьютере, поэтому общим становится только то, что вы переместите в это хранилище. Агенты никогда не видят пароль.",
+    "При подключении в вашем аккаунте 1Password создаётся хранилище «Shared with OpenBot» и сервисная учётная запись, которая может читать только его. BrewBot подставляет сохранённые логины в своём браузере на этом компьютере, поэтому общим становится только то, что вы переместите в это хранилище. Агенты никогда не видят пароль.",
   "connector.onePassword.connect": "Связать с 1Password",
   "connector.onePassword.setupTitle": "Начальная настройка",
   "connector.onePassword.stepCliTitle": "Установка 1Password CLI",
@@ -552,20 +552,20 @@ export const messages = {
   "connector.onePassword.stepCliInstalling": "Загружаем 1Password CLI с сайта 1Password",
   "connector.onePassword.stepCliReady": "Версия {version} установлена.",
   "connector.onePassword.stepCliMissing":
-    "OpenBot загрузит его с сайта 1Password в собственную папку. Пароль администратора не нужен.",
+    "BrewBot загрузит его с сайта 1Password в собственную папку. Пароль администратора не нужен.",
   "connector.onePassword.stepCliManual":
-    "OpenBot не может установить его на этом компьютере. Установите его из 1Password и вернитесь на эту страницу.",
+    "BrewBot не может установить его на этом компьютере. Установите его из 1Password и вернитесь на эту страницу.",
   "connector.onePassword.installCli": "Установить",
   "connector.onePassword.stepAppTitle": "Включение интеграции с CLI",
   "connector.onePassword.stepAppDescription":
     "В приложении 1Password откройте «Настройки» > «Разработчик» и включите «Интеграция с 1Password CLI».",
   "connector.onePassword.stepAppReady": "Приложение 1Password даёт CLI возможность создать общее хранилище.",
   "connector.onePassword.openApp": "Запустить 1Password",
-  "connector.onePassword.openAppFailed": "OpenBot не смог открыть 1Password.",
+  "connector.onePassword.openAppFailed": "BrewBot не смог открыть 1Password.",
   "connector.onePassword.checkAgain": "Проверить ещё раз",
   "connector.onePassword.stepVaultTitle": "Создание общего хранилища",
   "connector.onePassword.stepVaultDescription":
-    "OpenBot создаст хранилище «Shared with OpenBot» и сервисную учётную запись, которая сможет только читать его. 1Password попросит вас подтвердить действие.",
+    "BrewBot создаст хранилище «Shared with OpenBot» и сервисную учётную запись, которая сможет только читать его. 1Password попросит вас подтвердить действие.",
   "connector.onePassword.useTokenDescription": "Вместо этих шагов вставьте токен сервисного аккаунта с 1Password.com.",
   "connector.onePassword.useTokenAction": "Использовать токен",
   "connector.onePassword.tokenLabel": "Токен сервисной учётной записи",
@@ -574,7 +574,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "Подтвердите запрос в 1Password",
   "connector.onePassword.cancel": "Отменить",
   "connector.onePassword.chooseAccountTitle": "Выбор аккаунта",
-  "connector.onePassword.chooseAccountDescription": "OpenBot создаст общее хранилище в выбранном аккаунте.",
+  "connector.onePassword.chooseAccountDescription": "BrewBot создаст общее хранилище в выбранном аккаунте.",
   "connector.onePassword.useAccount": "Работать с этим аккаунтом",
   "connector.onePassword.vaultTitle": "Хранилище для общего доступа",
   "connector.onePassword.vaultDescription":
@@ -589,14 +589,14 @@ export const messages = {
   "connector.onePassword.disconnect": "Отсоединить",
   "connector.onePassword.disconnectTitle": "Отсоединить 1Password",
   "connector.onePassword.disconnectSummary":
-    "OpenBot забудет токен. Хранилище и сервисная учётная запись останутся в 1Password; если они больше не нужны, удалите их там.",
-  "connector.onePassword.actionFailed": "OpenBot не смог изменить подключение к 1Password.",
+    "BrewBot забудет токен. Хранилище и сервисная учётная запись останутся в 1Password; если они больше не нужны, удалите их там.",
+  "connector.onePassword.actionFailed": "BrewBot не смог изменить подключение к 1Password.",
   "connector.onePassword.statusConnected": "Подключён",
   "connector.onePassword.statusConnecting": "Подключается",
   "connector.onePassword.descriptionHost":
-    "Предоставьте OpenBot на {host} доступ к отдельному хранилищу 1Password через сервисный аккаунт, чтобы агенты на {host} могли входить на сайты в его браузере.",
+    "Предоставьте BrewBot на {host} доступ к отдельному хранилищу 1Password через сервисный аккаунт, чтобы агенты на {host} могли входить на сайты в его браузере.",
   "connector.onePassword.howItWorksHost":
-    "{host} подключается по токену сервисного аккаунта. На 1Password.com создайте сервисный аккаунт, который может читать только хранилище, открытое для OpenBot, и вставьте сюда его токен. {host} проверяет токен и хранит его; этот компьютер его не хранит. Агенты никогда не видят пароль.",
+    "{host} подключается по токену сервисного аккаунта. На 1Password.com создайте сервисный аккаунт, который может читать только хранилище, открытое для BrewBot, и вставьте сюда его токен. {host} проверяет токен и хранит его; этот компьютер его не хранит. Агенты никогда не видят пароль.",
   "connector.onePassword.disconnectSummaryHost":
     "{host} забудет токен. Хранилище и сервисный аккаунт останутся в 1Password; если они больше не нужны, удалите их там.",
   "connector.bitwarden.title": "Bitwarden",
@@ -604,24 +604,24 @@ export const messages = {
   "connector.bitwarden.setup":
     "Установите Bitwarden CLI и войдите командой bw login. Создайте папку Shared with OpenBot и положите в неё только те логины, которые можно использовать агентам. Выполните bw unlock --raw и вставьте ключ сеанса ниже. Не вставляйте мастер-пароль.",
   "connector.bitwarden.scope":
-    "Все агенты на этом компьютере могут использовать подходящие логины из папки Shared with OpenBot. OpenBot сопоставляет только точные HTTPS-источники. Он не использует записи, для которых нужен запрос мастер-пароля или особое правило сопоставления URI.",
+    "Все агенты на этом компьютере могут использовать подходящие логины из папки Shared with OpenBot. BrewBot сопоставляет только точные HTTPS-источники. Он не использует записи, для которых нужен запрос мастер-пароля или особое правило сопоставления URI.",
   "connector.bitwarden.session":
-    "Ключ сеанса хранится только в памяти. Подключитесь снова, если хранилище не использовалось 8 часов или OpenBot завершил работу. Отключение закрывает доступ OpenBot, но не блокирует другие клиенты Bitwarden.",
+    "Ключ сеанса хранится только в памяти. Подключитесь снова, если хранилище не использовалось 8 часов или BrewBot завершил работу. Отключение закрывает доступ BrewBot, но не блокирует другие клиенты Bitwarden.",
   "connector.bitwarden.sessionKey": "Ключ сеанса Bitwarden",
   "connector.bitwarden.connect": "Связать с Bitwarden",
   "connector.bitwarden.disconnect": "Отсоединить Bitwarden",
   "connector.bitwarden.disconnectAction": "Отключить",
   "connector.bitwarden.disconnectSummary":
-    "OpenBot забудет ключ сеанса. Агенты больше не смогут подставлять логины из Bitwarden. Другие клиенты Bitwarden останутся разблокированными.",
+    "BrewBot забудет ключ сеанса. Агенты больше не смогут подставлять логины из Bitwarden. Другие клиенты Bitwarden останутся разблокированными.",
   "connector.bitwarden.disconnectSummaryHost":
     "{host} удалит ключ API и мастер-пароль. Агенты на {host} больше не смогут подставлять логины из Bitwarden.",
   "connector.bitwarden.connected": "Подключён",
-  "connector.bitwarden.actionFailed": "OpenBot не удалось изменить подключение к Bitwarden.",
+  "connector.bitwarden.actionFailed": "BrewBot не удалось изменить подключение к Bitwarden.",
   "connector.bitwarden.descriptionHost": "Заполнять логины в браузере на {host} из Bitwarden или Vaultwarden.",
   "connector.bitwarden.setupHost":
     "{host} входит через свой Bitwarden CLI. В хранилище создайте папку с именем Shared with OpenBot и положите в неё только логины, которые могут использовать агенты. В веб-хранилище откройте Настройки › Безопасность › Ключи и посмотрите ключ API. Ниже введите адрес сервера, client_id, client_secret и мастер-пароль.",
   "connector.bitwarden.scopeHost":
-    "Все агенты на {host} могут использовать подходящие логины из Shared with OpenBot. OpenBot использует точные HTTPS-источники. Он не использует элементы, которые запрашивают мастер-пароль, и элементы с собственным правилом сопоставления URI.",
+    "Все агенты на {host} могут использовать подходящие логины из Shared with OpenBot. BrewBot использует точные HTTPS-источники. Он не использует элементы, которые запрашивают мастер-пароль, и элементы с собственным правилом сопоставления URI.",
   "connector.bitwarden.sessionHost":
     "{host} хранит ключ API и мастер-пароль в зашифрованном виде, чтобы снова разблокировать хранилище после перезапуска. Этот компьютер их не хранит. Отключение удаляет их с {host}. {host} должен подключаться к адресу сервера по HTTPS.",
   "connector.bitwarden.serverUrl": "Адрес сервера",
@@ -645,19 +645,19 @@ export const messages = {
   "connector.protonPass.keyPlaceholder": "pst_…",
   "connector.protonPass.setupTitle": "Настройка",
   "connector.protonPass.setupDescription":
-    "Кнопка «Подключить» открывает вход в Proton в браузере. Затем OpenBot создаёт общее хранилище и хранит только ключ для чтения.",
+    "Кнопка «Подключить» открывает вход в Proton в браузере. Затем BrewBot создаёт общее хранилище и хранит только ключ для чтения.",
   "connector.protonPass.setupDescriptionHost":
     "Кнопка «Подключить» открывает вход в Proton в браузере. Затем {host} создаёт общее хранилище и хранит только ключ для чтения.",
   "connector.protonPass.vaultName": "Shared with OpenBot",
   "connector.protonPass.vaultSetup":
-    "OpenBot создаёт это хранилище при подключении. Переместите в него учётные данные, чтобы поделиться ими.",
+    "BrewBot создаёт это хранилище при подключении. Переместите в него учётные данные, чтобы поделиться ими.",
   "connector.protonPass.showSteps": "Показать шаги",
   "connector.protonPass.stepsLabel": "Шаги подключения",
   "connector.protonPass.stepSignIn": "Вход",
   "connector.protonPass.stepVault": "Создание хранилища",
   "connector.protonPass.stepDone": "Готово",
   "connector.protonPass.signInTitle": "Вход в Proton",
-  "connector.protonPass.signInStarting": "OpenBot начинает вход. Страница Proton откроется в браузере.",
+  "connector.protonPass.signInStarting": "BrewBot начинает вход. Страница Proton откроется в браузере.",
   "connector.protonPass.signInDescription": "Вход открыт в браузере. Proton запросит пароль и второй фактор.",
   "connector.protonPass.signInDescriptionHost":
     "Вход для {host} открыт в браузере. Proton запросит пароль и второй фактор.",
@@ -667,7 +667,7 @@ export const messages = {
   "connector.protonPass.continue": "Продолжить",
   "connector.protonPass.setupStepTitle": "Создание общего хранилища",
   "connector.protonPass.setupStepDescription":
-    "OpenBot создаёт хранилище «{vault}» и ключ для чтения. Затем завершает сеанс Proton.",
+    "BrewBot создаёт хранилище «{vault}» и ключ для чтения. Затем завершает сеанс Proton.",
   "connector.protonPass.doneTitle": "Proton Pass подключён",
   "connector.protonPass.doneDescription": "Переместите учётные данные в «{vault}», чтобы агенты могли входить с ними.",
   "connector.protonPass.failedTitle": "Proton Pass не подключён",
@@ -701,9 +701,9 @@ export const messages = {
   "connector.protonPass.keyNoExpiry": "Только чтение. Бессрочно.",
   "connector.protonPass.disconnectTitle": "Отключить Proton Pass",
   "connector.protonPass.disconnectSummary":
-    "OpenBot удаляет свой ключ доступа на этом компьютере. Хранилище и его учётные данные остаются в вашем аккаунте Proton.",
+    "BrewBot удаляет свой ключ доступа на этом компьютере. Хранилище и его учётные данные остаются в вашем аккаунте Proton.",
   "connector.protonPass.disconnectSummaryHost":
-    "OpenBot удаляет свой ключ доступа на {host}. Хранилище и его учётные данные остаются в вашем аккаунте Proton.",
+    "BrewBot удаляет свой ключ доступа на {host}. Хранилище и его учётные данные остаются в вашем аккаунте Proton.",
   "connector.protonPass.disconnect": "Отключить",
-  "connector.protonPass.actionFailed": "OpenBot не смог изменить подключение Proton Pass.",
+  "connector.protonPass.actionFailed": "BrewBot не смог изменить подключение Proton Pass.",
 } as const satisfies PartialTranslation<typeof source>;

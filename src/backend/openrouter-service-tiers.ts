@@ -1,7 +1,7 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Schema, Semaphore } from "effect";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createBrewBotLogger("provider-runtime");
 
 export const OPENROUTER_TIER_ENDPOINTS_URL = "https://openrouter.ai/api/v1/endpoints/zdr";
 

@@ -3,8 +3,8 @@ import { EventEmitter } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { agentProviderName, type ProviderAccountState } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { agentProviderName, type ProviderAccountState } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderAccountStore } from "../src/backend/agent/provider-account-store";
@@ -13,7 +13,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 import { claudeUsageQuery, writeProviderReport } from "./provider-fakes/host";
@@ -88,7 +88,7 @@ export async function checkProviderAccountReload(): Promise<void> {
   const accountsPath = join(root, "accounts.json");
   const accountsRoot = join(root, "accounts");
   const profile = join(root, "profile");
-  const database = new OpenBotDatabase(profile);
+  const database = new BrewBotDatabase(profile);
   const agents = new AgentStore(profile, join(root, "home"), database);
 
   async function install(updated: boolean) {

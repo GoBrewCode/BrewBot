@@ -39,9 +39,9 @@ function bytesToDataUrl(bytes: Uint8Array, mimeType: string): string {
 }
 
 function fontStack(family: string): string {
-  if (MONO_FONT_HINT.test(family)) return `"${family}", var(--openbot-font-mono)`;
+  if (MONO_FONT_HINT.test(family)) return `"${family}", var(--brewbot-font-mono)`;
   if (SERIF_FONT_HINT.test(family)) return `"${family}", Georgia, serif`;
-  return `"${family}", var(--openbot-font-sans)`;
+  return `"${family}", var(--brewbot-font-sans)`;
 }
 
 function runStyle(run: WordRun): JSX.CSSProperties | undefined {

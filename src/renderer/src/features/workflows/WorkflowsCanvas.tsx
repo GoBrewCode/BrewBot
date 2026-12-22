@@ -11,19 +11,19 @@ import {
   workflowAssetClipMedia,
   workflowCatalogMediaModel,
   workflowCatalogSource,
-} from "@openbot/contracts/ipc";
-import { Spinner } from "@openbot/ui";
-import { providerAvailability, providerTurnedOff } from "@openbot/ui/components/provider-model-options";
-import { WorkflowCanvas } from "@openbot/ui/features/workflows/WorkflowCanvas";
-import { WorkflowsEmpty } from "@openbot/ui/features/workflows/WorkflowsEmpty";
-import type { WorkflowAgentProgress } from "@openbot/ui/features/workflows/workflow-board";
+} from "@brewbot/contracts/ipc";
+import { Spinner } from "@brewbot/ui";
+import { providerAvailability, providerTurnedOff } from "@brewbot/ui/components/provider-model-options";
+import { WorkflowCanvas } from "@brewbot/ui/features/workflows/WorkflowCanvas";
+import { WorkflowsEmpty } from "@brewbot/ui/features/workflows/WorkflowsEmpty";
+import type { WorkflowAgentProgress } from "@brewbot/ui/features/workflows/workflow-board";
 import {
   WORKFLOW_FEATURES_V1,
   type WorkflowCatalogs,
   type WorkflowFeatures,
-} from "@openbot/ui/features/workflows/workflow-model";
-import type { WorkflowPresence } from "@openbot/ui/features/workflows/workflow-presence";
-import { currentText, useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/workflows/workflow-model";
+import type { WorkflowPresence } from "@brewbot/ui/features/workflows/workflow-presence";
+import { currentText, useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { WorkflowBuilder } from "./WorkflowBuilder";

@@ -2,13 +2,13 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentEvent, AgentRuntimeSnapshot, AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
-import { TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
-import { createOpenBotLogger } from "@openbot/logging";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentEvent, AgentRuntimeSnapshot, AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@brewbot/contracts/team-protocol";
+import { TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { setPerfProbeSink } from "../src/backend/perf-probe-hooks";
@@ -601,7 +601,7 @@ try {
     agents: fakeAgents,
     mailbox,
     browser,
-    logger: createOpenBotLogger("team-api-broadcast-bench", (line) => logged.push(line)),
+    logger: createBrewBotLogger("team-api-broadcast-bench", (line) => logged.push(line)),
   });
   const port = await Effect.runPromise(server.start());
   for (const clientCount of options.clients) {

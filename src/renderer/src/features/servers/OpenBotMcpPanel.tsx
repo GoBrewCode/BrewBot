@@ -1,10 +1,10 @@
-import type { ClientAgentSummary, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, ClientAgentSummary } from "@brewbot/contracts/ipc";
 import {
   MCP_GRANT_AGENT_LIMIT,
   type McpManagementInput,
   type McpManagementState,
-} from "@openbot/contracts/openbot-mcp";
-import { type AppTextKey, mcpLabel } from "@openbot/i18n";
+} from "@brewbot/contracts/openbot-mcp";
+import { type AppTextKey, mcpLabel } from "@brewbot/i18n";
 import {
   Alert,
   AlertContent,
@@ -24,13 +24,13 @@ import {
   ItemMedia,
   ItemTitle,
   SettingsSection,
-} from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { type LinkServer, OpenBotMcpLinks } from "./OpenBotMcpLinks";
 
-export type OpenBotMcpCalls = Pick<OpenBotDesktopApi["agent"], "manageOpenBotMcp" | "listAgents">;
+export type OpenBotMcpCalls = Pick<BrewBotDesktopApi["agent"], "manageOpenBotMcp" | "listAgents">;
 export type { LinkServer } from "./OpenBotMcpLinks";
 
 const ACTION_LABELS = new Map<string, AppTextKey>([

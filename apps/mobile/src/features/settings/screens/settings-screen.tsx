@@ -1,4 +1,4 @@
-import { primaryCreditServer } from "@openbot/contracts/credits";
+import { primaryCreditServer } from "@brewbot/contracts/credits";
 import { router, useFocusEffect } from "expo-router";
 import { Typography } from "heroui-native";
 import { useCallback } from "react";

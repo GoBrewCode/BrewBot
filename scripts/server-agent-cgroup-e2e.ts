@@ -3,7 +3,7 @@ import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { AGENT_PROCESS_VARIABLE, readCgroupRoot, readLinuxMemory, ServerMemory } from "../src/main/server-memory";
 
@@ -19,7 +19,7 @@ const DEADLINE_MS = 10_000;
 const HOG_DEADLINE_MS = 60_000;
 const HOG_LIMIT_BYTES = 3 * 1024 * 1024 * 1024;
 const POLL_MS = 50;
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const Probe = Schema.Struct({
   ownCgroup: Schema.String,

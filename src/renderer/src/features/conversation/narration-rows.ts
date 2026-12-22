@@ -1,4 +1,4 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
+import type { AgentProviderRef } from "@brewbot/contracts/agent-providers";
 import {
   claudeAsideNotesWithLaterNote,
   isAcpNoteItemId,
@@ -7,8 +7,8 @@ import {
   isProgressBubbleItemId,
   type NarrationItem,
   showsNarration,
-} from "@openbot/contracts/conversation-narration";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@brewbot/contracts/conversation-narration";
+import type { AgentMessage } from "@brewbot/ui/data";
 import { formatMessageTime } from "../../app-message-projection";
 import { liftedVisualIds, sameList, type TurnAnswer, type TurnAnswerLookup, turnAnswers } from "./turn-steps";
 

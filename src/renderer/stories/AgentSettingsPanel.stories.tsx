@@ -1,6 +1,6 @@
-import { type AgentFolderList, type BrowserProfileSummary, nextBrowserProfileHue } from "@openbot/contracts/ipc";
-import type { AgentFolderCalls } from "@openbot/ui/features/conversation/AgentFolders";
-import AgentSettingsPanel from "@openbot/ui/features/conversation/AgentSettingsPanel";
+import { type AgentFolderList, type BrowserProfileSummary, nextBrowserProfileHue } from "@brewbot/contracts/ipc";
+import type { AgentFolderCalls } from "@brewbot/ui/features/conversation/AgentFolders";
+import AgentSettingsPanel from "@brewbot/ui/features/conversation/AgentSettingsPanel";
 import { createStore } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

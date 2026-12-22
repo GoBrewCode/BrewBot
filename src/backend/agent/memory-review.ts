@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import {
   type AgentModelOption,
   type AgentSummary,
-  agentOpenBotMemoryActive,
+  agentBrewBotMemoryActive,
   type ConversationMessage,
   isContextResetMarker,
   SKILL_SUGGESTION_NAME_CHARACTERS,
@@ -11,8 +11,8 @@ import {
   skillConversationEventItemType,
   skillSuggestionItemType,
   skillSuggestionTarget,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Schema, Scope } from "effect";
 import type { AgentClient } from "../agent-client";
 import { extractJsonObject } from "../structured-output";
@@ -43,7 +43,7 @@ import {
 } from "./skill-learning";
 import { reviewedChat, skillSuggestionMessages, skillSuggestionSaved } from "./skill-suggestion";
 
-const logger = createOpenBotLogger("memory-review");
+const logger = createBrewBotLogger("memory-review");
 
 const MEMORY_REVIEW_INTERVAL = 20;
 const MEMORY_REVIEW_IDLE_MS = 15 * 60_000;
@@ -371,7 +371,7 @@ export class MemoryReview {
       if (!excerpt.some((message) => message.author === "user")) return yield* this.#saveCursor(conversation);
       const agent = options.listAgents().find((candidate) => candidate.id === agentId);
       if (!agent || options.stopping()) return;
-      const memoryEnabled = agentOpenBotMemoryActive(agent);
+      const memoryEnabled = agentBrewBotMemoryActive(agent);
       if (!memoryEnabled && !this.#skillLearningOn()) return yield* this.#saveCursor(conversation);
       const model = backgroundModel(agent, yield* options.models(agent));
       if (options.stopping()) return;

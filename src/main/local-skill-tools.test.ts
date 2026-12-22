@@ -1,5 +1,5 @@
-import type { InstalledSkill } from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+import type { InstalledSkill } from "@brewbot/contracts/ipc";
+import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
 import { keepSkillIdsReadable } from "./local-skill-tools";

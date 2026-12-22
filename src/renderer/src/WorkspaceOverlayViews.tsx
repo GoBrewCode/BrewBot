@@ -1,10 +1,10 @@
-import type { AddedAgent, McpSignInState, ServerSummary } from "@openbot/contracts/ipc";
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import type { McpInstallServer } from "@openbot/contracts/mcp-install-links";
-import { MAC_APPS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/mac-apps-limit-v1";
-import type { BrowserViewRuntime } from "@openbot/ui/features/browser/BrowserLiveView";
-import type { MarketplaceAppsBlock } from "@openbot/ui/features/marketplace/marketplace-model";
-import type { SettingsPageBack } from "@openbot/ui/features/settings/SettingsDialogShell";
+import type { AddedAgent, McpSignInState, ServerSummary } from "@brewbot/contracts/ipc";
+import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
+import type { McpInstallServer } from "@brewbot/contracts/mcp-install-links";
+import { MAC_APPS_LIMIT_CAPABILITY } from "@brewbot/contracts/team-protocol/mac-apps-limit-v1";
+import type { BrowserViewRuntime } from "@brewbot/ui/features/browser/BrowserLiveView";
+import type { MarketplaceAppsBlock } from "@brewbot/ui/features/marketplace/marketplace-model";
+import type { SettingsPageBack } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import type { ComponentProps } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Loading, omit, Show } from "solid-js";
 import type { AgentTemplateInstallCalls } from "./features/agent-templates/agent-templates-port";

@@ -1,7 +1,7 @@
 import { randomBytes, verify } from "node:crypto";
-import type { RemoteDesktopCapabilities, ServerCompatibility } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_CLIENT_KIND_HEADER } from "@openbot/contracts/team-protocol/client-kind-v1";
+import type { RemoteDesktopCapabilities, ServerCompatibility } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_CLIENT_KIND_HEADER } from "@brewbot/contracts/team-protocol/client-kind-v1";
 import {
   decodeTeamProtocolSupportExpanded,
   isAgentCreateRoute,
@@ -11,23 +11,23 @@ import {
   type TeamCurrentCapability,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { supportsQueueWelcome } from "@openbot/contracts/team-protocol/queue-welcome-v1";
+} from "@brewbot/contracts/team-protocol/current";
+import { supportsQueueWelcome } from "@brewbot/contracts/team-protocol/queue-welcome-v1";
 import {
   decodeServerSafeModeReason,
   SERVER_SAFE_MODE_CAPABILITY,
   SERVER_SAFE_MODE_ROUTES,
-} from "@openbot/contracts/team-protocol/server-safe-mode-v1";
+} from "@brewbot/contracts/team-protocol/server-safe-mode-v1";
 import {
   highestCommonTeamProtocol,
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamProtocolUpdateDirection,
-} from "@openbot/contracts/team-protocol/v1";
-import type { TeamProtocolSupportV9 } from "@openbot/contracts/team-protocol/v9";
-import { hasTeamProtocolV10Lists, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { sourceText } from "@openbot/i18n/source";
-import { type ConditionalReadCache, conditionalReadCacheFor } from "@openbot/team-client/conditional-read";
+} from "@brewbot/contracts/team-protocol/v1";
+import type { TeamProtocolSupportV9 } from "@brewbot/contracts/team-protocol/v9";
+import { hasTeamProtocolV10Lists, TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { sourceText } from "@brewbot/i18n/source";
+import { type ConditionalReadCache, conditionalReadCacheFor } from "@brewbot/team-client/conditional-read";
 import { Deferred, Effect, Option, Result } from "effect";
 import { decodeRemoteDesktopCapabilities } from "./remote-device-decoding";
 import type { ResponseDecoder } from "./remote-host-decoding";

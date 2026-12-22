@@ -1,6 +1,6 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
-import { Layers } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { CentralAuthUser } from "@brewbot/contracts/ipc";
+import { Layers } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { AccountRow } from "./ConnectingScreen";
 

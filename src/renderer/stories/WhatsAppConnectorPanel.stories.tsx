@@ -1,6 +1,6 @@
-import type { MessagingConnection } from "@openbot/contracts/ipc";
-import { WhatsAppConnectorPanel } from "@openbot/ui/features/settings/WhatsAppAgentPanel";
-import { WHATSAPP_LINK_IDLE } from "@openbot/ui/features/settings/WhatsAppIntegrationPanel";
+import type { MessagingConnection } from "@brewbot/contracts/ipc";
+import { WhatsAppConnectorPanel } from "@brewbot/ui/features/settings/WhatsAppAgentPanel";
+import { WHATSAPP_LINK_IDLE } from "@brewbot/ui/features/settings/WhatsAppIntegrationPanel";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { STORY_AGENT_SUMMARIES } from "./fixtures";

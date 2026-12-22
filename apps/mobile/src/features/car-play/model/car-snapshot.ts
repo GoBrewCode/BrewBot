@@ -1,6 +1,6 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { WorkflowRunStatus, WorkflowSummary } from "@openbot/contracts/ipc";
-import type { WatchAgent, WatchChannel, WatchServer, WatchSnapshot } from "@openbot/contracts/watch-protocol";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { WorkflowRunStatus, WorkflowSummary } from "@brewbot/contracts/ipc";
+import type { WatchAgent, WatchChannel, WatchServer, WatchSnapshot } from "@brewbot/contracts/watch-protocol";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 import { formatUpdatedAt } from "@/shared/lib/format-updated-at";
 import type { MobileText } from "@/shared/lib/text";

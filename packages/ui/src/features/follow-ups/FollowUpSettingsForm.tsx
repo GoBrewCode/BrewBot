@@ -3,14 +3,14 @@ import {
   type FollowUpChange,
   type FollowUpSettings,
   type FollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   followUpMailAgent,
   followUpMailboxes,
   removesScope,
   removeUnusedSources,
   toggleChoice,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import {
   Button,
   Checkbox,
@@ -23,8 +23,8 @@ import {
   SearchSelect,
   ShieldCheck,
   Textarea,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 
 type FollowUpAgent = { id: string; name: string };

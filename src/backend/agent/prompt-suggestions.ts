@@ -1,10 +1,10 @@
-import { type AgentEvent, PROMPT_SUGGESTION_MAX_LENGTH } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type AgentEvent, PROMPT_SUGGESTION_MAX_LENGTH } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Deferred, Effect } from "effect";
 import type { AgentClient } from "../agent-client";
 import { isRecord } from "../protocol";
 
-const logger = createOpenBotLogger("prompt-suggestions");
+const logger = createBrewBotLogger("prompt-suggestions");
 
 const MAX_OPEN_OFFERS = 256;
 const CODEX_SAMPLE_TIMEOUT_MS = 60_000;

@@ -1,4 +1,4 @@
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
 import { Effect } from "effect";
 import { HostCredentialCache } from "../src/server/host-credential-cache";
 import type { HostTruthMembershipAnswer } from "../src/server/host-truth-object";

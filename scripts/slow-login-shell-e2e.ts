@@ -4,8 +4,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
@@ -111,7 +111,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { loginSearchPath } = await import("../src/backend/cli");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const FAKE_CODEX = `#!${NODE}
 const { appendFileSync } = require("node:fs");
@@ -230,7 +230,7 @@ function codexPids(): number[] {
 
 writeFileSync(join(home, ".nvm", "bin", "codex"), FAKE_CODEX, { mode: 0o755 });
 if (step === "launch" || step === "refresh") writeFileSync(slowShell, "");
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

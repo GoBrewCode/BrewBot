@@ -1,5 +1,6 @@
-import { signatureCardText } from "@openbot/brand/email-designs";
+import { signatureCardText } from "@brewbot/brand/email-designs";
 import {
+  type BrewBotDesktopApi,
   canSendFromEmailAddress,
   EMAIL_PICTURE_ERROR,
   EMAIL_TEMPLATE_LIMITS,
@@ -34,9 +35,8 @@ import {
   type EmailTemplate,
   type EmailThreadSummary,
   emailSentRecipient,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import demoCardLogoUrl from "../assets/openbot-logo-production.png?inline";
 import { buildPdf } from "./mock-pdf";
 
@@ -634,7 +634,7 @@ function detect(address: string): EmailDetectResult {
 export function mockEmail(
   seed: MockEmailSeed,
   emit: (type: "email-changed" | "email-templates-changed") => void,
-): OpenBotDesktopApi["email"] {
+): BrewBotDesktopApi["email"] {
   let enabled = seed.enabled ?? false;
   let accounts: EmailAccount[] = structuredClone(seed.accounts ?? []);
   let defaultAccountId = seed.defaultAccountId ?? accounts[0]?.id ?? null;

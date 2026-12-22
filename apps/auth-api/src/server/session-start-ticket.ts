@@ -1,4 +1,4 @@
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import type { RemoteControlPlane } from "./remote-control-plane";
 

@@ -1,4 +1,4 @@
-import { leadingAddress } from "@openbot/contracts/chat-tag-references";
+import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
 import type {
   AgentEvent,
   Channel,
@@ -21,16 +21,16 @@ import type {
   TestChannelRoutineInput,
   UpdateChannelMemoryInput,
   UpdateChannelRoutineInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   CONTEXT_RESET_ITEM_TYPE,
   channelRoutingConversationEventItemType,
   isContextResetMarker,
   withBrowserMember,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { sourceText } from "@openbot/i18n/source";
-import { avatarImageDataUrl } from "@openbot/ui/avatar-image";
+} from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
+import { sourceText } from "@brewbot/i18n/source";
+import { avatarImageDataUrl } from "@brewbot/ui/avatar-image";
 
 function storedPicture(channel: Channel | undefined): Pick<Channel, "icon" | "imageUrl"> {
   return {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { withStartModels } from "../src/backend/acp-client";
 import type { AgentClient } from "../src/backend/agent-client";

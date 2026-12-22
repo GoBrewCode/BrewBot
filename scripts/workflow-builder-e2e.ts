@@ -3,32 +3,32 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { agentProviderName } from "@openbot/contracts/agent-providers";
+import { agentProviderName } from "@brewbot/contracts/agent-providers";
 import {
   AGENT_PROVIDERS,
   type AgentTask,
   isAgentTask,
   WORKFLOW_BUILDER_AGENT_ID,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@openbot/contracts/team-protocol/current";
-import { decodeProviderUseResponse, PROVIDER_USE_ROUTES } from "@openbot/contracts/team-protocol/provider-use-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@brewbot/contracts/team-protocol/current";
+import { decodeProviderUseResponse, PROVIDER_USE_ROUTES } from "@brewbot/contracts/team-protocol/provider-use-v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import {
   WORKFLOW_BUILDER_CAPABILITY,
   WORKFLOW_BUILDER_CODECS,
   WORKFLOW_BUILDER_ROUTES,
-} from "@openbot/contracts/team-protocol/workflow-builder-v1";
-import { WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/workflow-builder-v1";
+import { WORKFLOWS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -153,7 +153,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { WorkflowGitHubStore } = await import("../src/backend/workflows/workflow-github-store");
 const { WorkflowRunStore } = await import("../src/backend/workflows/workflow-run-store");
@@ -289,7 +289,7 @@ const teamBrowser: TeamApiBrowser = {
 };
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

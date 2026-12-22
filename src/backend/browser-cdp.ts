@@ -9,11 +9,11 @@ import type {
   BrowserLocation,
   BrowserSnapshot,
   BrowserTarget,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { BROWSER_VIEW_MAX_CLIPBOARD_TEXT } from "@openbot/contracts/team-protocol/browser-view-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { BROWSER_VIEW_MAX_CLIPBOARD_TEXT } from "@brewbot/contracts/team-protocol/browser-view-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Option, Scope } from "effect";
 import { type NativeImage, nativeImage, type WebContents } from "electron";
 import { type CaptchaArea, findCaptchaArea, sameCaptchaArea } from "./browser-captcha-area";
@@ -3208,7 +3208,7 @@ export class BrowserCdpEngine {
     if (this.#cardScrub.documentSecretShown && (condition.text || condition.url))
       return yield* browserFailure(
         new Error(
-          "A wait cannot check page text or the address while the page can show a password or code that OpenBot typed. Use snapshots until it navigates.",
+          "A wait cannot check page text or the address while the page can show a password or code that BrewBot typed. Use snapshots until it navigates.",
         ),
       );
     yield* this.#leaseEffect((send) =>
@@ -3493,7 +3493,7 @@ export class BrowserCdpEngine {
     )
       return yield* browserFailure(
         new Error(
-          "While the page can show a password or code that OpenBot typed, use a ref from a fresh snapshot as the target until it navigates.",
+          "While the page can show a password or code that BrewBot typed, use a ref from a fresh snapshot as the target until it navigates.",
         ),
       );
     if (target.kind === "point") {

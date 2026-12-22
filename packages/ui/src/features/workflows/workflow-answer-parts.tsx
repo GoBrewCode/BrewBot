@@ -1,6 +1,6 @@
-import { type WORKFLOW_ANSWER_FIELD, WORKFLOW_CHECK_FIELD, type WorkflowAnswerProblem } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { ListChecks, Popover, Textarea, TriangleAlert } from "@openbot/ui";
+import { type WORKFLOW_ANSWER_FIELD, WORKFLOW_CHECK_FIELD, type WorkflowAnswerProblem } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
+import { ListChecks, Popover, Textarea, TriangleAlert } from "@brewbot/ui";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { AnswerRows, answerRows } from "./workflow-answer-rows";

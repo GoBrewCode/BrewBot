@@ -1,4 +1,4 @@
-import { ACCOUNT_BOOKMARK_HEADER, isAccountBookmark, newerAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER, isAccountBookmark, newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import { Effect, Schema } from "effect";
 import { type AccountLiveBindings, accountLiveNamespace, hostListCopyOn } from "./account-live";
 import type { AccountLive } from "./account-live-object";

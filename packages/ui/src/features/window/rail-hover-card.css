@@ -1,5 +1,5 @@
 .window-rail-card {
-  z-index: var(--openbot-layer-popover);
+  z-index: var(--brewbot-layer-popover);
   transform-origin: var(--kb-popover-content-transform-origin);
   animation: ui-menu-in var(--ui-submenu-duration) var(--ui-submenu-ease) both;
 }

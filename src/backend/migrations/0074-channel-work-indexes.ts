@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V74_CHANNEL_WORK_INDEXES_SQL = `
   CREATE INDEX IF NOT EXISTS channel_tasks_state
@@ -12,7 +12,7 @@ export const V74_CHANNEL_WORK_INDEXES_SQL = `
     ON projection_attachments(owner_kind, attachment_id);
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 74,
   name: "channel-work-indexes",
   up: (db) => db.exec(V74_CHANNEL_WORK_INDEXES_SQL),

@@ -3,9 +3,9 @@ import { EventEmitter } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Schema } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import { stageSquirrelUpdate } from "../src/main/mac-squirrel-stage";
@@ -17,7 +17,7 @@ import {
   UpdateService,
 } from "../src/main/update-service";
 
-const logger = createOpenBotLogger("mac-staged-update-quit-e2e");
+const logger = createBrewBotLogger("mac-staged-update-quit-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mac-staged-update-quit-e2e");
 const CURRENT = "1.0.0";
 const RELEASE = "1.1.0";

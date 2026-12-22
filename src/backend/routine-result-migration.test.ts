@@ -3,7 +3,7 @@ import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { CRM_TABLES_AFTER_MIGRATION } from "./crm/crm-schema";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "./migrations/0065-thread-event-compaction";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -61,7 +61,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
@@ -150,7 +150,7 @@ describe("routine result migration", () => {
       if (version < 36) migrateUpTo(db, 36);
       if (version < 25) seedConnection(db);
       const before = contents(db);
-      migrateOpenBotDatabase(db);
+      migrateBrewBotDatabase(db);
       expect(contents(db)).toEqual({ ...withLaterRoutineColumns(before), ...RESULT_TABLES });
       expect(db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get()).toEqual({
         version: LATEST_SCHEMA_VERSION,
@@ -166,13 +166,13 @@ describe("routine result migration", () => {
     const before = contents(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=37
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 37 failed");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 37 failed");
     expect(contents(db)).toEqual(before);
     expect(resultTables(db)).toEqual([]);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=37").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(contents(db)).toEqual({ ...withLaterRoutineColumns(before), ...RESULT_TABLES });
   });
 
@@ -180,17 +180,17 @@ describe("routine result migration", () => {
     const db = databaseAtWithSeed(36);
     const before = contents(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("newer than this application supports");
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(contents(db)).toEqual(before);
     expect(resultTables(db)).toEqual([]);
   });
 
   it("refuses rows of no routine, run or connection, and keeps a connection that has a destination", () => {
     const db = databaseAtWithSeed(36);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(() => insertDestination(db, "routine-unknown", "connection-1")).toThrow("FOREIGN KEY constraint failed");
     expect(() => insertDestination(db, "routine-1", "connection-unknown")).toThrow("FOREIGN KEY constraint failed");
     expect(() => insertDelivery(db, "run-unknown", "pending")).toThrow("FOREIGN KEY constraint failed");
@@ -207,7 +207,7 @@ describe("routine result migration", () => {
 
   it("deletes the deliveries of a deleted run and the destination of a deleted routine", () => {
     const db = databaseAtWithSeed(36);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     insertDestination(db, "routine-1", "connection-1");
     insertDelivery(db, "run-1", "sent");
     db.prepare("DELETE FROM projection_routine_runs WHERE run_id='run-1'").run();

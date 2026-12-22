@@ -1,7 +1,7 @@
-import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import type { CreditTransferDirection } from "@openbot/contracts/credits";
-import { ArrowLeftRight, Button, ChevronDown, ChevronRight, CircleQuestionMark, Gift, Switch } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { CreditMediaModel } from "@brewbot/contracts/credit-media";
+import type { CreditTransferDirection } from "@brewbot/contracts/credits";
+import { ArrowLeftRight, Button, ChevronDown, ChevronRight, CircleQuestionMark, Gift, Switch } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, createUniqueId, onSettled, Show, untrack } from "solid-js";
 import { createRailHoverCard, RailHoverCardPopover } from "../window/rail-hover-card";
 import { CreditBalancePreview, CreditBalancesDialog, createCreditBalances } from "./CreditBalances";

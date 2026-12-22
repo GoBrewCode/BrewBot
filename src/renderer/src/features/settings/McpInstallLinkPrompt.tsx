@@ -1,6 +1,6 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import type { McpInstallRequest, McpInstallServer } from "@openbot/contracts/mcp-install-links";
-import { McpInstallLinkDialog } from "@openbot/ui/features/marketplace/McpInstallLinkDialog";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import type { McpInstallRequest, McpInstallServer } from "@brewbot/contracts/mcp-install-links";
+import { McpInstallLinkDialog } from "@brewbot/ui/features/marketplace/McpInstallLinkDialog";
 import { createMemo, onSettled, Show, untrack } from "solid-js";
 
 export function McpInstallLinkPrompt(props: {

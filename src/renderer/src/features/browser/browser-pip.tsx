@@ -1,6 +1,6 @@
-import type { BrowserDisplayState } from "@openbot/contracts/ipc";
-import BrowserLiveView, { browserPageSite } from "@openbot/ui/features/browser/BrowserLiveView";
-import { useText } from "@openbot/ui/text";
+import type { BrowserDisplayState } from "@brewbot/contracts/ipc";
+import BrowserLiveView, { browserPageSite } from "@brewbot/ui/features/browser/BrowserLiveView";
+import { useText } from "@brewbot/ui/text";
 import { render } from "@solidjs/web";
 import { createSignal, onCleanup, onSettled, Show } from "solid-js";
 import "../../styles.css";

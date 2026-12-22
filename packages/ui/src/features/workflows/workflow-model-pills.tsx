@@ -1,4 +1,4 @@
-import { ProviderLogo } from "@openbot/brand";
+import { ProviderLogo } from "@brewbot/brand";
 import {
   type AgentModelId,
   type AgentProviderRef,
@@ -6,8 +6,8 @@ import {
   type ClientAgentModelOption,
   providerDisplayName,
   workflowReasoningEfforts,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   buttonVariants,
   ChartNoAxesColumnIncreasing,
@@ -20,7 +20,7 @@ import {
   Search,
   Tabs,
   Zap,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import {

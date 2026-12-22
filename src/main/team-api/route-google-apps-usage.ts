@@ -1,9 +1,9 @@
-import { parseGoogleAppsLimitUpdate } from "@openbot/contracts/google-apps-usage";
+import { parseGoogleAppsLimitUpdate } from "@brewbot/contracts/google-apps-usage";
 import {
   GOOGLE_APPS_USAGE_CAPABILITY,
   GOOGLE_APPS_USAGE_ROUTES,
-} from "@openbot/contracts/team-protocol/google-apps-usage-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/google-apps-usage-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

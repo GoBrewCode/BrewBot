@@ -1,4 +1,4 @@
-import { MESSAGING_LIMITS, parseWhatsAppPhoneNumber } from "@openbot/contracts/ipc";
+import { MESSAGING_LIMITS, parseWhatsAppPhoneNumber } from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ServerUnavailablePage } from "@/features/servers/components/server-unavailable-page";

@@ -1,11 +1,11 @@
-import { CONNECTOR_MESSAGING_PLATFORMS, type MessagingConnectPage } from "@openbot/contracts/ipc";
+import { CONNECTOR_MESSAGING_PLATFORMS, type MessagingConnectPage } from "@brewbot/contracts/ipc";
 import {
   CONNECTORS_CAPABILITY,
   CONNECTORS_ROUTES,
   GITHUB_ACCOUNTS_CAPABILITY,
   GITHUB_ACCOUNTS_ROUTES,
-} from "@openbot/contracts/team-protocol/connectors-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/connectors-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiConnectors } from "./dependencies";
 import { HttpError } from "./http-error";

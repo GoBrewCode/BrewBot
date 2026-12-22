@@ -1,4 +1,4 @@
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
+import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { createScopeGuard } from "../../scope-lifetime";
 import { createSimpleContext } from "../../simple-context";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";

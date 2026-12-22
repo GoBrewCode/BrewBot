@@ -1,12 +1,12 @@
-import type { EmailAuthKind, EmailErrorCode } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+import type { EmailAuthKind, EmailErrorCode } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { Cause } from "effect";
 import type { Logger as ImapLogger } from "imapflow";
 import { EmailError } from "./email-operations";
 
-const logger = createOpenBotLogger("email");
+const logger = createBrewBotLogger("email");
 const REPLY_LOG_LIMIT = 300;
 const loggedReplies = new WeakSet<object>();
 const countedThrottles = new WeakSet<object>();

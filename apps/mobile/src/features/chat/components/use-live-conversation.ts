@@ -1,5 +1,5 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { isProgressBubbleItemId } from "@openbot/contracts/conversation-narration";
+import type { AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import { isProgressBubbleItemId } from "@brewbot/contracts/conversation-narration";
 import {
   type ChannelMessage,
   type ChannelTask,
@@ -7,7 +7,7 @@ import {
   isAgentAnswer,
   latestTurnAnswer,
   type QueueDelivery,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { useEffect, useId, useRef, useState } from "react";
 import { BackHandler } from "react-native";

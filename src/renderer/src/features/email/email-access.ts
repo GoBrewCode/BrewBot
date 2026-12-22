@@ -1,5 +1,5 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_CAPABILITY } from "@openbot/contracts/team-protocol/email-drafts-v1";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { EMAIL_DRAFTS_CAPABILITY } from "@brewbot/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_BCC_CAPABILITY,
   EMAIL_CAPABILITY,
@@ -11,7 +11,7 @@ import {
   EMAIL_SIGNATURE_CARDS_CAPABILITY,
   EMAIL_SUGGEST_CAPABILITY,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
+} from "@brewbot/contracts/team-protocol/email-v1";
 import { serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import type { EmailFeatures } from "./email-port";
 

@@ -1,6 +1,6 @@
-import { SCREEN_ASK_MAX_PIXELS, type ScreenAskImage } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { SCREEN_ASK_MAX_PIXELS, type ScreenAskImage } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import {
   ScreenCaptureFailed,
@@ -12,7 +12,7 @@ import {
 } from "../backend/agent/screen-capture";
 import type { PortalScreenshotRefused, PortalScreenshotUnavailable } from "./linux-screenshot-portal";
 
-const logger = createOpenBotLogger("screen-capture");
+const logger = createBrewBotLogger("screen-capture");
 
 const MAX_CAPTURE_PIXELS = 4_194_304;
 const MAX_LISTED_WINDOWS = 100;

@@ -130,7 +130,7 @@ try {
   report.steps.push({
     text: request.text,
     instructions: null,
-    context: [request.openBotApiReference],
+    context: [request.brewBotApiReference],
     status: result.status,
   });
   await turn("continue", null);

@@ -4,15 +4,15 @@ import { mkdtemp } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { CentralAuthState, HostStatus } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { CentralAuthState, HostStatus } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { chromium, type Page } from "playwright-core";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ServerMode, type ServerModeOptions } from "../src/main/server-mode";
 import { ServerSetupPage } from "../src/main/server-setup-page";
 
-const logger = createOpenBotLogger("server-setup-page-e2e");
+const logger = createBrewBotLogger("server-setup-page-e2e");
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/server-setup-page-e2e");
 const browserExecutable = process.argv.find((value) => value.startsWith("--browser-executable="))?.split("=")[1];

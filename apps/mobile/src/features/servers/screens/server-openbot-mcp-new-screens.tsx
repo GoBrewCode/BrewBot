@@ -1,4 +1,4 @@
-import { MCP_GRANT_AGENT_LIMIT } from "@openbot/contracts/openbot-mcp";
+import { MCP_GRANT_AGENT_LIMIT } from "@brewbot/contracts/openbot-mcp";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -108,7 +108,7 @@ export function ServerOpenBotMcpNewScreen() {
 
 export function ServerOpenBotMcpAgentsScreen() {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
   const { state } = useOpenBotMcp(serverId);
@@ -361,7 +361,7 @@ export function ServerOpenBotMcpPermissionsScreen() {
 
 export function ServerOpenBotMcpCreatedScreen() {
   const { t } = useText();
-  const success = String(useCSSVariable("--openbot-success"));
+  const success = String(useCSSVariable("--brewbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const created = useConnectionFlow((flow) => (flow.created?.serverId === serverId ? flow.created : null));
   const clear = useConnectionFlow((flow) => flow.clear);

@@ -1,6 +1,6 @@
-import { SERVER_RECAP_EDITION, type ServerRecap, serverRecapEditionOpen } from "@openbot/contracts/ipc";
-import type { WrappedEntryProps } from "@openbot/ui/features/wrapped/WrappedEntry";
-import { recapShownFor } from "@openbot/ui/features/wrapped/wrapped-story";
+import { SERVER_RECAP_EDITION, type ServerRecap, serverRecapEditionOpen } from "@brewbot/contracts/ipc";
+import type { WrappedEntryProps } from "@brewbot/ui/features/wrapped/WrappedEntry";
+import { recapShownFor } from "@brewbot/ui/features/wrapped/wrapped-story";
 import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
 
 export interface WrappedControllerInput {

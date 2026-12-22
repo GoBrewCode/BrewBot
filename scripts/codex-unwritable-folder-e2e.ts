@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { access, chmod, constants, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
 import {
   agentWriteAreas,
   checkAgentFolders,

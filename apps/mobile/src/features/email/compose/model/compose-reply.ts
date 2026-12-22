@@ -6,7 +6,7 @@ import {
   type EmailPerson,
   emailDomainOf,
   emailReplyRecipient,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 const REPLY_PREFIX = /^re:\s/iu;
 

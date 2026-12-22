@@ -1,4 +1,4 @@
-import { CHANNEL_ASSIGNMENT_LIMIT_ERROR, type ChannelTask } from "@openbot/contracts/ipc";
+import { CHANNEL_ASSIGNMENT_LIMIT_ERROR, type ChannelTask } from "@brewbot/contracts/ipc";
 import { useCallback } from "react";
 import { useText } from "@/shared/lib/text";
 

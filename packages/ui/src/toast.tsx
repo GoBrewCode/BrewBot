@@ -1,5 +1,5 @@
-import { classifyFailure, type FailureProperties, type NotificationMetadata } from "@openbot/telemetry";
-import { errorReference } from "@openbot/user-errors";
+import { classifyFailure, type FailureProperties, type NotificationMetadata } from "@brewbot/telemetry";
+import { errorReference } from "@brewbot/user-errors";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import { createEffect, omit, onSettled } from "solid-js";
 import {

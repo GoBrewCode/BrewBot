@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Result } from "effect";
 import { forgetWindowsLookups, resolvePiCli, windowsLauncherScriptTarget } from "../src/backend/cli";
 import type { ProcessLaunch } from "../src/backend/process-launch";

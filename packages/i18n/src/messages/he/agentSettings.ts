@@ -41,7 +41,7 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "{folder} נמצאת בסביבת העבודה, ולכן {agent} כבר יכול לשנות אותה",
   "agentSettings.folders.inShared": "{folder} נמצאת בתיקייה המשותפת, ולכן {agent} כבר יכול לשנות אותה",
   "agentSettings.folders.inFolder": "{folder} נמצאת ב-{parent}, שכבר נוספה",
-  "agentSettings.folders.protected": "אי אפשר להוסיף את {folder}: היא מכילה נתוני OpenBot או קבצים של סוכנים אחרים",
+  "agentSettings.folders.protected": "אי אפשר להוסיף את {folder}: היא מכילה נתוני BrewBot או קבצים של סוכנים אחרים",
   "agentSettings.folders.wholeDrive": "{folder} הוא כונן שלם. אפשר להוסיף תיקייה שבתוכו",
   "agentSettings.folders.missing": "{folder} אינה תיקייה במחשב הזה",
   "agentSettings.folders.limit": {
@@ -179,7 +179,7 @@ export const messages = {
   "agentSettings.runtime.notAvailable": "עדיין לא זמין",
   "agentSettings.runtime.fullAccessNote": "הסוכן פועל עם גישה מלאה למחשב מתוך סביבת העבודה שלו והתיקייה המשותפת.",
   "agentSettings.runtime.askNote":
-    "הוא שואל אותך לפני שהוא משתמש בכלי של OpenBot או מפרסם אתר, וכשהספק שלו מבקש אישור.",
+    "הוא שואל אותך לפני שהוא משתמש בכלי של BrewBot או מפרסם אתר, וכשהספק שלו מבקש אישור.",
   "agentSettings.runtime.fullNote": "הוא פועל בלי לשאול, מלבד שאלות שהוא מפנה אליך.",
 
   "agentSettings.access.workspace": "סביבת עבודה בלבד",
@@ -250,7 +250,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedCommand": "פקודה שחייבת לכתוב בחוץ שואלת אותך קודם.",
   "agentSettings.runtime.workspaceEnforcedClaude": "עריכת קובץ בחוץ שואלת אותך קודם. פקודה אינה יכולה לכתוב בחוץ.",
   "agentSettings.runtime.workspaceUnlimited":
-    "שליטה במחשב והדפדפן של OpenBot אינם מוגבלים; אפשר לכבות את שליטה במחשב בהמשך.",
+    "שליטה במחשב והדפדפן של BrewBot אינם מוגבלים; אפשר לכבות את שליטה במחשב בהמשך.",
   "agentSettings.computerUse.title": "שליטה במחשב",
   "agentSettings.computerUse.description": "לאפשר לסוכן הזה לשלוט באפליקציות במחשב הזה",
   "agentSettings.automation.title": "סקריפטים מקומיים",
@@ -265,11 +265,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "הסוכן שולח אימייל מהחשבונות שלך בלי כרטיס אישור. כל אימייל שנשלח מופיע בצ'אט.",
   "agentSettings.emailSendWithoutAsking.failed": "לא ניתן לשנות את הגדרת האימייל. נסה שוב.",
-  "agentSettings.builtinMemory.title": "הזיכרון של OpenBot",
+  "agentSettings.builtinMemory.title": "הזיכרון של BrewBot",
   "agentSettings.builtinMemory.description":
     "הסוכן שומר וקורא את הזיכרונות שלו. כבו כדי להשתמש רק באפליקציית זיכרון, כמו Mem0. הזיכרונות השמורים נשארים.",
   "agentSettings.memorySource.title": "זיכרון",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "כבוי",
   "agentSettings.memorySource.account": "חשבון {name}",
   "agentSettings.memorySource.server": "שרת {name}",

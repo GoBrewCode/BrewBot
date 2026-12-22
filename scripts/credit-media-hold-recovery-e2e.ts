@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { CreditMediaJob, CreditMediaModel } from "@openbot/contracts/credit-media";
+import type { CreditMediaJob, CreditMediaModel } from "@brewbot/contracts/credit-media";
 import { Effect, Exit, Fiber, Scope } from "effect";
 import { TestClock } from "effect/testing";
 import { CreditMediaTools } from "../src/backend/agent/credit-media-tools";

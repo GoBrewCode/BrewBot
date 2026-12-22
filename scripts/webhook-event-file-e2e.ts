@@ -4,9 +4,9 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "n
 import { mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
-import { WEBHOOK_DELIVERY_BODY_BYTES_LIMIT } from "@openbot/contracts/signal-protocol/messages";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
+import { WEBHOOK_DELIVERY_BODY_BYTES_LIMIT } from "@brewbot/contracts/signal-protocol/messages";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
@@ -27,7 +27,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { EXTERNAL_EVENT_START, WEBHOOK_DATA_PREVIEW_CHARS, WEBHOOK_INLINE_DATA_CHARS } = await import(
   "../src/backend/webhook-trigger"
 );
@@ -181,7 +181,7 @@ function eventFiles(): string[] {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

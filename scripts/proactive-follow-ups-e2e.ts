@@ -1,19 +1,19 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { type AgentSummary, type ConversationMessage, SIGNED_OUT_CHANNEL_MEMBER_ID } from "@openbot/contracts/ipc";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { type AgentSummary, type ConversationMessage, SIGNED_OUT_CHANNEL_MEMBER_ID } from "@brewbot/contracts/ipc";
 import {
   defaultFollowUpSettings,
   FOLLOW_UP_LIMITS,
   type FollowUpSettings,
   type FollowUpsEvent,
   isFollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { createFormat, translateFor } from "@openbot/i18n";
-import { mobileTranslateFor } from "@openbot/i18n/mobile";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { createFormat, translateFor } from "@brewbot/i18n";
+import { mobileTranslateFor } from "@brewbot/i18n/mobile";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import {
   followUpCoverage,
   followUpDueText,
@@ -32,7 +32,7 @@ import {
   movedFollowUp,
   snoozeUntil,
   withFollowUpTopic,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { DAY, HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
@@ -41,12 +41,12 @@ import { FollowUps } from "../src/backend/follow-ups/service";
 import type { MailCheck, PullCheck } from "../src/backend/follow-ups/sources";
 import { FollowUpStore } from "../src/backend/follow-ups/store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/proactive-follow-ups-e2e");
 mkdirSync(output, { recursive: true });
 const home = mkdtempSync(join(output, "state-"));
-const database = new OpenBotDatabase(home);
+const database = new BrewBotDatabase(home);
 const checks: string[] = [];
 const events: { owner: string; event: FollowUpsEvent }[] = [];
 const requests: ReviewInput[] = [];
@@ -719,9 +719,9 @@ try {
   again.serverStatus(guest, { revision: disabledLocal.revision, included: true });
   assert.equal(again.list(guest).settings.enabled, true);
   pass("Signed-out settings survive restart. Other windows cannot overwrite them with an old or skipped revision");
-  const firstDb = new OpenBotDatabase(mkdtempSync(join(output, "north-")));
+  const firstDb = new BrewBotDatabase(mkdtempSync(join(output, "north-")));
   const southRoot = mkdtempSync(join(output, "south-"));
-  const secondDb = new OpenBotDatabase(southRoot);
+  const secondDb = new BrewBotDatabase(southRoot);
   try {
     await runCauseEffect(firstDb.initialize());
     await runCauseEffect(secondDb.initialize());
@@ -731,7 +731,7 @@ try {
     const fresh = { ...defaultFollowUpPreferences("Europe/Warsaw"), revision: 1, alerts: false };
     const pause = { ...fresh, revision: 2, enabled: false };
     const resume = { ...fresh, revision: 3 };
-    const send = (db: OpenBotDatabase, server: FollowUps, id: string, text: string, agentId = "ada") => {
+    const send = (db: BrewBotDatabase, server: FollowUps, id: string, text: string, agentId = "ada") => {
       const message: ConversationMessage = {
         id,
         author: "user",
@@ -1929,7 +1929,7 @@ try {
     firstDb.close();
     secondDb.close();
   }
-  const parkedDb = new OpenBotDatabase(mkdtempSync(join(output, "parked-")));
+  const parkedDb = new BrewBotDatabase(mkdtempSync(join(output, "parked-")));
   try {
     await runCauseEffect(parkedDb.initialize());
     parkedDb.replaceAgents("roster", agents, "agents.created");

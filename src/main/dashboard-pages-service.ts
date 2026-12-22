@@ -8,8 +8,8 @@ import {
   dashboardPageSummary,
   dashboardPageView,
   isDashboardPageStoreAction,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentDashboardPages, DashboardPageRoutine } from "../backend/agent/dashboard-page-tools";
 import {

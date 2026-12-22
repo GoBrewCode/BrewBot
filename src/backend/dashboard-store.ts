@@ -11,8 +11,8 @@ import {
   dashboardSnapshotUsesNumberForms,
   decodeDashboardSnapshot,
   EMPTY_DASHBOARD,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";

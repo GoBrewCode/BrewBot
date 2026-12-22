@@ -1,9 +1,9 @@
-import { decodeContextCompactionSizeUpdate } from "@openbot/contracts/ipc";
+import { decodeContextCompactionSizeUpdate } from "@brewbot/contracts/ipc";
 import {
   CONTEXT_COMPACTION_SIZES_CAPABILITY,
   CONTEXT_COMPACTION_SIZES_ROUTES,
-} from "@openbot/contracts/team-protocol/context-compaction-sizes-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/context-compaction-sizes-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

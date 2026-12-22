@@ -3,8 +3,8 @@ import {
   MOBILE_CHANGELOG_PATH,
   type MobileReleaseNotes,
   parseMobileReleaseNotes,
-} from "@openbot/contracts/mobile-features";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/mobile-features";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
 import * as Updates from "expo-updates";

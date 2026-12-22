@@ -1,7 +1,7 @@
-import type { ConversationPage, ConversationSearchPage, QueuedMessageReceipt } from "@openbot/contracts/ipc";
-import { type ConversationMessage, type ConversationSnapshot, isConversationMessage } from "@openbot/contracts/ipc";
-import { optionalHistoryExtent } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import type { ConversationPage, ConversationSearchPage, QueuedMessageReceipt } from "@brewbot/contracts/ipc";
+import { type ConversationMessage, type ConversationSnapshot, isConversationMessage } from "@brewbot/contracts/ipc";
+import { optionalHistoryExtent } from "@brewbot/contracts/ipc-decoding";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 
 function decodeConversation(value: unknown): ConversationSnapshot {
   if (

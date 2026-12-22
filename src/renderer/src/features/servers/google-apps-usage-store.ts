@@ -1,9 +1,9 @@
-import type { GoogleAppsUsage } from "@openbot/contracts/google-apps-usage";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { GoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostGoogleAppsUsageCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getGoogleAppsUsage" | "setGoogleAppsLimit"
 >;
 

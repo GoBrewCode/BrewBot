@@ -24,9 +24,9 @@ export const CHAT_HTML_PREVIEW_POLICY = [
 ].join("; ");
 
 export const CHAT_HTML_PREVIEW_TEXT_PROPERTIES = {
-  fontFamily: "--openbot-preview-font-family",
-  fontSize: "--openbot-preview-font-size",
-  lineHeight: "--openbot-preview-line-height",
+  fontFamily: "--brewbot-preview-font-family",
+  fontSize: "--brewbot-preview-font-size",
+  lineHeight: "--brewbot-preview-line-height",
 } as const;
 
 const SYSTEM_TEXT_STYLE = "body{margin:0;padding:12px;font-family:system-ui,sans-serif}";

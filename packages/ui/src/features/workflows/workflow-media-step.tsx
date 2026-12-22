@@ -23,10 +23,10 @@ import {
   workflowMediaResolutions,
   workflowMediaSpecs,
   workflowVideoDurations,
-} from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import type { AppTextKey } from "@openbot/i18n";
-import { Play } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Play } from "@brewbot/ui";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { CreditIcon } from "../credits/CreditIcon";

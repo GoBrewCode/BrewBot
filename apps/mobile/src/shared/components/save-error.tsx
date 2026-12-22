@@ -1,4 +1,4 @@
-import { errorReference } from "@openbot/user-errors";
+import { errorReference } from "@brewbot/user-errors";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
 import { ErrorReference } from "@/shared/components/error-reference";

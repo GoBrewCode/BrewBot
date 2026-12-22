@@ -1,4 +1,4 @@
-import type { AgentTasksSnapshot } from "@openbot/contracts/ipc";
+import type { AgentTasksSnapshot } from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useGlobalSearchParams, useSegments } from "expo-router";
 import { type NavigationState, useNavigationState } from "expo-router/react-navigation";
@@ -156,7 +156,7 @@ function AuthenticatedStack() {
   const columnAnimation = splitShown ? "fade" : pushAnimation;
   const { t } = useText();
   const background = useThemeColor("background");
-  const sheetBackground = String(useCSSVariable("--openbot-bg-sheet") ?? background);
+  const sheetBackground = String(useCSSVariable("--brewbot-bg-sheet") ?? background);
   const nativeBarOptions = {
     headerShown: isIOS,
     headerBackVisible: false,

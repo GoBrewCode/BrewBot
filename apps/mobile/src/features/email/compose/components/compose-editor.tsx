@@ -9,7 +9,7 @@ import {
   type EmailSuggestedReply,
   type EmailSuggestInput,
   emailDomainOf,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useIsFocused } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";

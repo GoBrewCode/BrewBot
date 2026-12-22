@@ -1,5 +1,5 @@
-import type { EmailSyncStatus } from "@openbot/contracts/ipc";
-import type { RemoteTeamEvent } from "@openbot/team-client/remote-peer";
+import type { EmailSyncStatus } from "@brewbot/contracts/ipc";
+import type { RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 
 type EmailHostEvent =
   | { type: "changed" }

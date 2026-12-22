@@ -33,25 +33,25 @@ import type {
   UpdateAgentInput,
   UpdateCustomProviderInput,
   WorkspaceDirectory,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type {
   AgentMessage,
   AgentProfile,
   ComposerThreadMessageMatch,
   RoutineRunCardControls,
   RoutineRunMarkerModel,
-} from "@openbot/ui/data";
-import type { BrowserViewRuntime } from "@openbot/ui/features/browser/BrowserLiveView";
-import type { ChannelWorker } from "@openbot/ui/features/channels/ChannelActivityIndicator";
-import type { AwaitingReplyItem } from "@openbot/ui/features/conversation/AwaitingReplies";
-import type { UsageLimitAskCardProps } from "@openbot/ui/features/conversation/BackupModels";
-import type { ChatMessageAuthor } from "@openbot/ui/features/conversation/ChatMessageRow";
-import type { UnloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
-import type { SidePanelPane } from "@openbot/ui/features/conversation/SidePanel";
-import type { AgentThreadOlderMessages } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import type { ThreadHeaderProps, ThreadItem } from "@openbot/ui/features/conversation/threads/thread-types";
-import type { SidebarAgentWait } from "@openbot/ui/features/sidebar/sidebar-agent-states";
+} from "@brewbot/ui/data";
+import type { BrowserViewRuntime } from "@brewbot/ui/features/browser/BrowserLiveView";
+import type { ChannelWorker } from "@brewbot/ui/features/channels/ChannelActivityIndicator";
+import type { AwaitingReplyItem } from "@brewbot/ui/features/conversation/AwaitingReplies";
+import type { UsageLimitAskCardProps } from "@brewbot/ui/features/conversation/BackupModels";
+import type { ChatMessageAuthor } from "@brewbot/ui/features/conversation/ChatMessageRow";
+import type { UnloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
+import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
+import type { SidePanelPane } from "@brewbot/ui/features/conversation/SidePanel";
+import type { AgentThreadOlderMessages } from "@brewbot/ui/features/conversation/threads/AgentThreadView";
+import type { ThreadHeaderProps, ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
+import type { SidebarAgentWait } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
 import type { JSX } from "@solidjs/web";
 import type { ConnectorRegistry } from "../connectors/connector-registry";
 import type { HostGoogleAppsUsageCalls } from "../servers/google-apps-usage-store";
@@ -134,7 +134,7 @@ export interface ConversationProps {
   refreshMcpSignIns?: (() => void) | undefined;
   serverInstall?: ServerInstallWatch | undefined;
   meetEnabled?: boolean | undefined;
-  platform?: import("@openbot/contracts/ipc").AppInfo["platform"] | undefined;
+  platform?: import("@brewbot/contracts/ipc").AppInfo["platform"] | undefined;
 
   agentStatus: AgentStatus;
   agentsConnecting?: boolean | undefined;
@@ -329,10 +329,10 @@ export type RightPanelMode =
 export type { SidePanelPane };
 
 export interface ConversationMessagePins {
-  list: (agentId: string) => Promise<import("@openbot/contracts/ipc").PinnedMessagesSnapshot>;
+  list: (agentId: string) => Promise<import("@brewbot/contracts/ipc").PinnedMessagesSnapshot>;
   set: (
-    input: import("@openbot/contracts/ipc").SetMessagePinnedInput,
-  ) => Promise<import("@openbot/contracts/ipc").PinnedMessagesSnapshot>;
+    input: import("@brewbot/contracts/ipc").SetMessagePinnedInput,
+  ) => Promise<import("@brewbot/contracts/ipc").PinnedMessagesSnapshot>;
   subscribe: (agentId: string, changed: () => void) => () => void;
 }
 

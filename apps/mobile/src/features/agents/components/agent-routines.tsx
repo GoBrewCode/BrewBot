@@ -1,10 +1,10 @@
-import type { RoutineSchedule } from "@openbot/contracts/ipc";
-import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
+import type { RoutineSchedule } from "@brewbot/contracts/ipc";
+import { routineOnceInstant } from "@brewbot/team-client/routine-schedule";
 import {
   ROUTINE_EVERY_DAY,
   routineScheduleToDraft,
   sameRoutineDays,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { type QueryKey, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
@@ -117,7 +117,7 @@ function RoutineCard({
   onPress: () => void;
 }) {
   const text = useText();
-  const [success, muted] = useCSSVariable(["--openbot-success-text", "--openbot-text-grouped-secondary"]);
+  const [success, muted] = useCSSVariable(["--brewbot-success-text", "--brewbot-text-grouped-secondary"]);
   const completed = routineCompleted(routine);
   const endPassed = routineEndTimePassed(routine);
   const Icon = completed ? CircleCheck : isWebhookRoutine(routine) ? Webhook : AlarmClock;

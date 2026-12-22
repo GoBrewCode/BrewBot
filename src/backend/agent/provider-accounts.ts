@@ -6,7 +6,7 @@ import {
   type AgentProviderId,
   accountUsageHasReading,
   poolsProviderAccounts,
-} from "@openbot/contracts/agent-providers";
+} from "@brewbot/contracts/agent-providers";
 import {
   type AccountUsage,
   type AccountUsageLimit,
@@ -23,13 +23,13 @@ import {
   type ProviderUsageResetOutcome,
   type ProviderUsageResets,
   usageQuotaForModel,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Deferred, Effect, Exit, Fiber, Schema, type Scope, Semaphore } from "effect";
 import { PARTIAL_LIST_RECHECK_MS } from "./../acp-flavor";
-import { googleSignInByOpenBot, startAcpAuthentication } from "./../acp-sign-in";
+import { googleSignInByBrewBot, startAcpAuthentication } from "./../acp-sign-in";
 import type { AgentClient } from "./../agent-client";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./../cli";
 import type { ProcessLaunch } from "../process-launch";
@@ -54,7 +54,7 @@ import {
   UsageReadFailed,
   usageWindowResetSince,
 } from "./account-usage";
-import { captureBrowser, signInPageByOpenBot } from "./browser-capture";
+import { captureBrowser, signInPageByBrewBot } from "./browser-capture";
 import { type CliCodeLogin, type CliCodePrompt, pasteCodeLoginSupported, startCliCodeLogin } from "./cli-code-login";
 import { signInCodexAccountWithAppServer } from "./codex-account-login";
 import type { ProviderAccountStore, StoredProviderAccount, StoredProviderAccountPool } from "./provider-account-store";
@@ -62,7 +62,7 @@ import { ProviderProcessFailed, waitForSignInProcess, waitForSuccessfulProcess }
 import { providerLabel } from "./thread-items";
 import { UsageReadGate } from "./usage-read-gate";
 
-const logger = createOpenBotLogger("provider-accounts");
+const logger = createBrewBotLogger("provider-accounts");
 
 const ACCOUNT_CHECK_TTL_MS = 5 * 60_000;
 const ACCOUNT_CLI_CONCURRENCY = 4;
@@ -348,7 +348,7 @@ export class ProviderAccounts {
     }
     const command = support.signIn;
     const codeSignIn = code ? support.codeSignIn : undefined;
-    const addedFromBrowserAccount = added && !code && "kind" in command && !googleSignInByOpenBot(onHost);
+    const addedFromBrowserAccount = added && !code && "kind" in command && !googleSignInByBrewBot(onHost);
     if (!added && !codeSignIn && "kind" in command) {
       if (this.#host.isAccountBusy(provider, account.id))
         return yield* accountFailure(sourceText("error.provider.cliBusyReconnect", { provider: name }));
@@ -410,7 +410,7 @@ export class ProviderAccounts {
             ...(added ? {} : { logout: true }),
             privateTemp: this.#host.signInTemp(provider),
             launchProcess: this.#host.launchProcess,
-            ...(googleSignInByOpenBot(onHost)
+            ...(googleSignInByBrewBot(onHost)
               ? {
                   openSignInPage: {
                     site: "google",
@@ -437,7 +437,7 @@ export class ProviderAccounts {
             openExternal,
             command.timeoutMs,
           ).pipe(Effect.mapError((error) => signInCause(error) ?? new ProviderAccountFailed({ cause: error.cause })));
-        const browser = signInPageByOpenBot(onHost, command) ? yield* captureBrowser(openExternal) : {};
+        const browser = signInPageByBrewBot(onHost, command) ? yield* captureBrowser(openExternal) : {};
         const child = yield* accountProcess(
           cli.executable,
           command.argv,

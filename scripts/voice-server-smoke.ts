@@ -3,21 +3,21 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   AUTOMATIC_VOICE_LANGUAGE,
-  type OpenBotDesktopApi,
+  type BrewBotDesktopApi,
   VOICE_MODELS,
   type VoiceLanguage,
   type VoiceServerSettings,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -56,7 +56,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("voice-server-smoke");
+const logger = createBrewBotLogger("voice-server-smoke");
 
 function wav(samples: Int16Array, sampleRate: number): Uint8Array<ArrayBuffer> {
   const buffer = Buffer.alloc(44 + samples.byteLength);

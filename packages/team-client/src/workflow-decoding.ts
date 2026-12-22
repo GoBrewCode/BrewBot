@@ -1,6 +1,6 @@
 import {
   decodeWorkflowSummary,
-  isOpenBotCreditBalance,
+  isBrewBotCreditBalance,
   isWorkflowBuilderSession,
   isWorkflowDetail,
   isWorkflowFields,
@@ -48,9 +48,9 @@ import {
   type WorkflowStepSettings,
   workflowFormatIsNewer,
   workflowGraphPlaceholders,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 
 type Json = DynamicRecord;
 
@@ -218,7 +218,7 @@ export function decodeRemoteHiggsfieldCredits(value: unknown): { higgsfield: Wor
 
 export function decodeRemoteCreditMediaCredits(value: unknown): { openbot: WorkflowMediaCreditBalance | null } {
   if (!isDynamicRecord(value)) throw new Error("Invalid remote workflow credits.");
-  return { openbot: remoteCreditBalance(value.openbot, isOpenBotCreditBalance) };
+  return { openbot: remoteCreditBalance(value.openbot, isBrewBotCreditBalance) };
 }
 
 function remoteAccountList<T>(value: unknown, item: (entry: unknown) => entry is T): T[] {

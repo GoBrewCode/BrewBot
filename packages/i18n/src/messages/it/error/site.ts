@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Indica il percorso assoluto della directory del sito.",
   "error.site.rootSymlink": "I link simbolici non sono ammessi nei siti ospitati.",
   "error.site.notDirectory": "L’origine del sito deve essere una cartella.",
-  "error.site.outsideWorkspace": "Il sito deve stare nel workspace di questo agente oppure in OpenBot Shared.",
+  "error.site.outsideWorkspace": "Il sito deve stare nel workspace di questo agente oppure in BrewBot Shared.",
   "error.site.packageJsonInvalid": "Il file package.json del sito non è valido.",
   "error.site.astroServerOutput": "Astro deve usare l’output statico.",
   "error.site.astroAdapter": "Gli adapter server di Astro e l’integrazione React non sono ammessi.",

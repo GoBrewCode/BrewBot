@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@brewbot/i18n";
 import { type ChannelE2e, connectChannelE2e, writeReport } from "./channel-e2e-support";
 
 const command = "channel-history-loading-e2e";

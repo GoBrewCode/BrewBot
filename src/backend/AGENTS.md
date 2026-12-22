@@ -33,7 +33,7 @@ Each migration is one file in `migrations/`: `<4-digit version>-<name>.ts`, whic
   type are the only exceptions. This includes helpers in a migration file and `runtime-values.ts`.
 - A new migration takes a version above the newest released one. Versions are contiguous from 8,
   and names are unique.
-- A migration file imports only `node:*`, `@openbot/logging`, `./runtime-values`, earlier migrations,
+- A migration file imports only `node:*`, `@brewbot/logging`, `./runtime-values`, earlier migrations,
   and types (`import type`) from `./migration`. Copy any other code into the file, so a change to live
   code cannot change a released migration.
 
@@ -43,7 +43,7 @@ it fixtures for every affected released schema. An unreleased migration can stil
 
 ### One build path
 
-A new database runs the same migrations as an existing one. `migrateOpenBotDatabase` sees an empty file
+A new database runs the same migrations as an existing one. `migrateBrewBotDatabase` sees an empty file
 and runs every entry of `MIGRATIONS` from the version 8 baseline, which creates each table with
 `IF NOT EXISTS`. So there is no second schema to update, and a new install cannot miss a column that an
 upgraded install has. A new database skips `vacuumAfterCommit`: it has no free pages.

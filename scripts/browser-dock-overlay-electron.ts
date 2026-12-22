@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { type BrowserDockPresentation, IPC_ENDPOINTS } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import { type BrowserDockPresentation, IPC_ENDPOINTS } from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, ipcMain, type WebContents, WebContentsView, webContents } from "electron";
 import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";

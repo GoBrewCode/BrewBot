@@ -1,6 +1,6 @@
-import { VOICE_AUDIO_LIMITS } from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
-import { recordingToWav, startVoiceMeter, VOICE_LEVEL_COUNT } from "@openbot/ui/voice-recording";
+import { VOICE_AUDIO_LIMITS } from "@brewbot/contracts/ipc";
+import { currentText } from "@brewbot/ui/text";
+import { recordingToWav, startVoiceMeter, VOICE_LEVEL_COUNT } from "@brewbot/ui/voice-recording";
 import { createSignal, onCleanup } from "solid-js";
 import { track } from "./analytics";
 

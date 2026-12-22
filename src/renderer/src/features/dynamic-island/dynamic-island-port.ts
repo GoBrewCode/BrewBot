@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface DynamicIslandPort {
-  agent: Pick<OpenBotDesktopApi["agent"], "acknowledgeFailedTurn" | "onScopedEvent">;
+  agent: Pick<BrewBotDesktopApi["agent"], "acknowledgeFailedTurn" | "onScopedEvent">;
   dynamicIsland: Pick<
-    OpenBotDesktopApi["dynamicIsland"],
+    BrewBotDesktopApi["dynamicIsland"],
     | "getPreference"
     | "getPresentation"
     | "onAction"

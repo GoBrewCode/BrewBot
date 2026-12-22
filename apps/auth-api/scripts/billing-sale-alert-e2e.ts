@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { LICENSE_PRODUCT_ID } from "@openbot/contracts/license";
+import { LICENSE_PRODUCT_ID } from "@brewbot/contracts/license";
 import { Effect } from "effect";
 import { BillingSales, type BillingSalesSynced } from "../src/server/billing-sales";
 import { createHostedPoolAlert } from "../src/server/hosted-pool-alert";

@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@openbot/contracts/custom-widgets";
-import { GOOGLE_APPS_STOP_ITEM_TYPE_PREFIX } from "@openbot/contracts/google-apps-stop-events";
-import type { ConversationSearchPage } from "@openbot/contracts/ipc";
+import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@brewbot/contracts/custom-widgets";
+import { GOOGLE_APPS_STOP_ITEM_TYPE_PREFIX } from "@brewbot/contracts/google-apps-stop-events";
+import type { ConversationSearchPage } from "@brewbot/contracts/ipc";
 import {
   AGENT_WELCOME_ITEM_TYPE,
   CHANNEL_RESUME_ITEM_TYPE,
@@ -14,9 +14,9 @@ import {
   ROUTINE_RUN_EVENT_ITEM_TYPE_PREFIX,
   SETTING_LINK_ITEM_TYPE_PREFIX,
   SKILL_EVENT_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source-english";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source-english";
 import {
   databaseRows,
   decodeConversationMessageJson,

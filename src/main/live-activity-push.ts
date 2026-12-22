@@ -1,15 +1,15 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AgentRuntimeSnapshot, DynamicIslandPresentation } from "@openbot/contracts/ipc";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import type { AgentRuntimeSnapshot, DynamicIslandPresentation } from "@brewbot/contracts/ipc";
 import {
   type AndroidLiveUpdateRelayPush,
   LIVE_ACTIVITY_SEALED_LIMIT,
   type LiveActivityRelayPush,
-} from "@openbot/contracts/live-activity-relay";
-import type { AndroidLiveActivityPushRegistration } from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
-import type { LiveActivityPushRegistration } from "@openbot/contracts/team-protocol/live-activity-push-v1";
-import { mobileTranslateFor, resolveLocale } from "@openbot/i18n/mobile";
-import { redactText, toLogValue } from "@openbot/logging";
-import { DynamicIslandCoordinator } from "@openbot/team-client/dynamic-island-coordinator";
+} from "@brewbot/contracts/live-activity-relay";
+import type { AndroidLiveActivityPushRegistration } from "@brewbot/contracts/team-protocol/live-activity-push-android-v1";
+import type { LiveActivityPushRegistration } from "@brewbot/contracts/team-protocol/live-activity-push-v1";
+import { mobileTranslateFor, resolveLocale } from "@brewbot/i18n/mobile";
+import { redactText, toLogValue } from "@brewbot/logging";
+import { DynamicIslandCoordinator } from "@brewbot/team-client/dynamic-island-coordinator";
 import {
   type AgentLiveActivityProps,
   type LiveActivityUnreadAgent,
@@ -17,14 +17,14 @@ import {
   liveActivityIslandText,
   liveActivityShorterProps,
   liveActivityView,
-} from "@openbot/team-client/live-activity-props";
+} from "@brewbot/team-client/live-activity-props";
 import {
   decodeLiveActivityBytes,
   LIVE_ACTIVITY_NONCE_BYTES,
   type LiveActivityKeys,
   liveActivityKeys,
   sealLiveActivity,
-} from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/team-client/live-activity-seal";
 import { Effect, Exit, Schema, Scope } from "effect";
 import type { PushNotificationSubject } from "./push-notifications";
 import type { TeamApiAgents } from "./team-api/dependencies";

@@ -1,6 +1,6 @@
-import type { MessagingConnection } from "@openbot/contracts/ipc";
-import { parseWhatsAppAgentToken, WHATSAPP_AGENT_LIMIT } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { MessagingConnection } from "@brewbot/contracts/ipc";
+import { parseWhatsAppAgentToken, WHATSAPP_AGENT_LIMIT } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertContent,
@@ -22,7 +22,7 @@ import {
   SettingsSection,
   SwitchField,
   TriangleAlert,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, Show } from "solid-js";
 import { useText } from "../../text";

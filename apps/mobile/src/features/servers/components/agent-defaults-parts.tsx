@@ -1,5 +1,5 @@
-import type { AgentDefaultChoice, AgentDefaultSetting, AgentDefaultsOverview } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { AgentDefaultChoice, AgentDefaultSetting, AgentDefaultsOverview } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { View } from "react-native";
 import { BloubAvatar } from "@/features/agents/components/bloub-avatar";
 import { agentDefaultOn, type useAgentDefaults } from "@/features/servers/model/agent-defaults";

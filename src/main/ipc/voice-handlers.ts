@@ -15,24 +15,24 @@ import type {
   VoiceSettingsState,
   VoiceStream,
   VoiceTranscriptionResult,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeGeminiLiveVoiceSession,
   decodeGeminiLiveVoiceStatus,
   GEMINI_LIVE_VOICE_CAPABILITY,
   GEMINI_LIVE_VOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
+} from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
 import {
   decodeLiveVoiceSessionResponse,
   isLiveVoiceName,
   LIVE_VOICE_CAPABILITY,
   LIVE_VOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
+} from "@brewbot/contracts/team-protocol/live-voice-v1";
 import {
   VOICE_AGENT_PREPARE_CAPABILITY,
   VOICE_AGENT_PREPARE_ROUTE,
-} from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/voice-agent-prepare-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { WebContents } from "electron";
 import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";

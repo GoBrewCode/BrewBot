@@ -22,29 +22,29 @@ import {
   type Routine,
   type SidebarPinsSnapshot,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V9,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_HIDDEN_ROUTES } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { AGENT_NOTIFICATION_LEVELS_ROUTES } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { AGENT_SESSION_SETTINGS_ROUTES } from "@openbot/contracts/team-protocol/agent-session-settings-v1";
-import { AGENT_THREAD_READS_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import { AGENT_THREAD_UNREAD_ROUTE } from "@openbot/contracts/team-protocol/agent-thread-unread-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CONTEXT_COMPACT_ROUTES } from "@openbot/contracts/team-protocol/context-compact-v1";
-import { CONTEXT_RESET_ROUTES } from "@openbot/contracts/team-protocol/context-reset-v1";
-import { CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
-import { FOCUS_USE_ROUTES } from "@openbot/contracts/team-protocol/focus-use-v1";
-import { MESSAGE_DELETE_ROUTES } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { SIDEBAR_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_HIDDEN_ROUTES } from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import { AGENT_NOTIFICATION_LEVELS_ROUTES } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_SESSION_SETTINGS_ROUTES } from "@brewbot/contracts/team-protocol/agent-session-settings-v1";
+import { AGENT_THREAD_READS_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
+import { AGENT_THREAD_UNREAD_ROUTE } from "@brewbot/contracts/team-protocol/agent-thread-unread-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { CONTEXT_COMPACT_ROUTES } from "@brewbot/contracts/team-protocol/context-compact-v1";
+import { CONTEXT_RESET_ROUTES } from "@brewbot/contracts/team-protocol/context-reset-v1";
+import { CRM_ROUTES } from "@brewbot/contracts/team-protocol/crm-v1";
+import { FOCUS_USE_ROUTES } from "@brewbot/contracts/team-protocol/focus-use-v1";
+import { MESSAGE_DELETE_ROUTES } from "@brewbot/contracts/team-protocol/message-delete-v1";
+import { SIDEBAR_FOLDERS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_PINS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   CHANNELS_SYNC_COLLECTION,
@@ -52,25 +52,25 @@ import {
   ROUTINES_SYNC_COLLECTION,
   SIDEBAR_PINS_SYNC_COLLECTION,
   WORKFLOWS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import { SYNC_LOG_META_CAPABILITY } from "@openbot/contracts/team-protocol/sync-log-meta-v1";
+} from "@brewbot/contracts/team-protocol/sync-collections";
+import { SYNC_LOG_META_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-log-meta-v1";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { SYNC_CAPABILITY, type SyncServerMessage, syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { createFormat, translateFor } from "@openbot/i18n";
-import { createSyncClient } from "@openbot/team-client/sync-client";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import { SYNC_CAPABILITY, type SyncServerMessage, syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
+import { createFormat, translateFor } from "@brewbot/i18n";
+import { createSyncClient } from "@brewbot/team-client/sync-client";
 import {
   classifySyncWriteScope,
   READ_POSTS,
   type SyncWriteScope,
   WriteBarrierTracker,
-} from "@openbot/team-client/sync-write-scope";
-import { decodeRemoteWorkflowList } from "@openbot/team-client/workflow-decoding";
+} from "@brewbot/team-client/sync-write-scope";
+import { decodeRemoteWorkflowList } from "@brewbot/team-client/workflow-decoding";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -78,7 +78,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -320,7 +320,7 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

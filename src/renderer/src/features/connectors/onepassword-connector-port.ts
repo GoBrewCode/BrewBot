@@ -1,8 +1,8 @@
-import type { OnePasswordConnectorStatus, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { BrewBotDesktopApi, OnePasswordConnectorStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 export type OnePasswordConnectorPort = Omit<
-  OpenBotDesktopApi["onePasswordConnector"],
+  BrewBotDesktopApi["onePasswordConnector"],
   "hostStatus" | "hostConnectWithToken" | "hostDisconnect"
 >;
 

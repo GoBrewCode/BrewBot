@@ -28,7 +28,7 @@ export function RoleHeaderActions({
 }) {
   const { t } = useText();
   const { theme } = useUniwind();
-  const foreground = String(useCSSVariable("--openbot-text-primary"));
+  const foreground = String(useCSSVariable("--brewbot-text-primary"));
   const addLabel = t("mobile.server.roles.addAgents");
   const menuLabel = menu ? t("mobile.server.roles.actions", { role: menu.roleName }) : "";
   const renameLabel = t("mobile.server.roles.rename");

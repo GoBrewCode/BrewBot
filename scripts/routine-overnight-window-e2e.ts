@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { nextRoutineOccurrence } from "@openbot/team-client/routine-schedule";
+import { nextRoutineOccurrence } from "@brewbot/team-client/routine-schedule";
 import {
   ROUTINE_EVERY_DAY,
   ROUTINE_WORKDAYS,
@@ -11,10 +11,10 @@ import {
   routineRunsPerDay,
   routineScheduleFromDraft,
   routineScheduleToDraft,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { Effect } from "effect";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 type HourlyDraft = Extract<RoutineScheduleDraft, { kind: "hourly" }>;
 
@@ -133,7 +133,7 @@ interface CaseReport {
 
 const reports: CaseReport[] = [];
 const root = await mkdtemp(join(tmpdir(), "openbot-routine-overnight-"));
-const database = new OpenBotDatabase(root);
+const database = new BrewBotDatabase(root);
 let fatal: string | undefined;
 
 async function saveWindows() {

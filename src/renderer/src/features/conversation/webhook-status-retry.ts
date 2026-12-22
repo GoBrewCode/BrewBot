@@ -1,4 +1,4 @@
-import type { EventStatus } from "@openbot/contracts/ipc-events";
+import type { EventStatus } from "@brewbot/contracts/ipc-events";
 import { createEffect } from "solid-js";
 import type { EventRoutinesApi } from "./routine-webhooks-api";
 

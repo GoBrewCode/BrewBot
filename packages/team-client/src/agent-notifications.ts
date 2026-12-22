@@ -1,13 +1,13 @@
-import { type AgentProviderId, agentProviderName } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, agentProviderName } from "@brewbot/contracts/agent-providers";
 import type {
   AgentEvent,
   AgentRuntimeSnapshot,
   ClientAgentSummary,
   ServerNotificationLevel,
   TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import type { AppFormat, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
+import type { AppFormat, AppTranslate } from "@brewbot/i18n";
 import { htmlReplyText } from "./html-reply-text";
 import { hideRedactionMarks, messageSummary } from "./message-summary";
 

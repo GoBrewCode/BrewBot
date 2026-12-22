@@ -1,6 +1,6 @@
-import { MCP_RELAY_PATH } from "@openbot/contracts/signal-protocol/mcp-relay";
-import { WEBHOOK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
+import { MCP_RELAY_PATH } from "@brewbot/contracts/signal-protocol/mcp-relay";
+import { WEBHOOK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import { HostEventsFailure, WebhookRouteConflict } from "./host-events-api";

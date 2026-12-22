@@ -1,8 +1,8 @@
 import {
   BACKGROUND_COMPACTION_CAPABILITY,
   BACKGROUND_COMPACTION_ROUTES,
-} from "@openbot/contracts/team-protocol/background-compaction-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/background-compaction-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

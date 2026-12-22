@@ -1,5 +1,5 @@
-import { encodeHostLiveState, type HostLiveActivityResult } from "@openbot/contracts/account-live";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import { encodeHostLiveState, type HostLiveActivityResult } from "@brewbot/contracts/account-live";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { type ApnsRelayBindings, apnsRelayParts, liveActivityLimitKey } from "./apns-relay-bindings";
 import { readLiveActivityRelayPush } from "./live-activity-relay";

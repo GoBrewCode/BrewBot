@@ -6,8 +6,8 @@ import {
   type BrowserViewDialog,
   decodeBrowserViewHostMessage,
   encodeBrowserViewInput,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/browser-view-v1";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import {
   app,

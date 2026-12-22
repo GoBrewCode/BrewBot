@@ -4,7 +4,7 @@ import { mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/pro
 import { homedir, tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { type Options, query } from "@anthropic-ai/claude-agent-sdk";
-import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@openbot/contracts/ipc";
+import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@brewbot/contracts/ipc";
 import {
   type DeveloperInstructionOptions,
   developerInstructionParts,

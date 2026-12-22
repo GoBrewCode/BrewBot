@@ -3,8 +3,8 @@ import {
   type EmailRewrite,
   type EmailTemplateDesign,
   type EmailTemplateLibrary,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Button, Spinner } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { View } from "react-native";

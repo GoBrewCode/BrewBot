@@ -1,7 +1,7 @@
-import type { MachineMetrics, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { MACHINE_RESOURCES_CAPABILITY } from "@openbot/contracts/team-protocol/machine-resources-v1";
-import { STORAGE_USER_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/storage-user-files-v1";
-import { UsageMachineMeter } from "@openbot/ui/features/usage/UsageMachineMeter";
+import type { BrewBotDesktopApi, MachineMetrics } from "@brewbot/contracts/ipc";
+import { MACHINE_RESOURCES_CAPABILITY } from "@brewbot/contracts/team-protocol/machine-resources-v1";
+import { STORAGE_USER_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/storage-user-files-v1";
+import { UsageMachineMeter } from "@brewbot/ui/features/usage/UsageMachineMeter";
 import { createMemo, createSignal, Show, untrack } from "solid-js";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
 import { canManageStorage, hostedPlanStorageGb } from "../files/storage-usage";
@@ -13,7 +13,7 @@ import { createHostedPlanMetrics } from "./hosted-plan-metrics";
 const MACHINE_REFRESH_MS = 5_000;
 const MACHINE_REFRESH_CHECK_MS = 1_000;
 
-type MachinePort = Pick<OpenBotDesktopApi["storage"], "getMachineMetrics" | "getDisk">;
+type MachinePort = Pick<BrewBotDesktopApi["storage"], "getMachineMetrics" | "getDisk">;
 
 function machinePort(): MachinePort {
   return window.openbot.storage;

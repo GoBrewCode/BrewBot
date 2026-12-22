@@ -3,8 +3,8 @@ import {
   emptyAnalyticsTotals,
   type HostAnalytics,
   type MachineMetrics,
-} from "@openbot/contracts/ipc";
-import { UsageMachineMeter } from "@openbot/ui/features/usage/UsageMachineMeter";
+} from "@brewbot/contracts/ipc";
+import { UsageMachineMeter } from "@brewbot/ui/features/usage/UsageMachineMeter";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -12,7 +12,7 @@ import { AgentUsagePanel } from "../src/features/usage/AgentUsagePanel";
 import { forgetUsageReports } from "../src/features/usage/usage-report-cache";
 import { PlatformProvider } from "../src/platform";
 import { mockHostAnalytics } from "../src/preview/mock-agent-analytics";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 type UsageStoryState =
   | "ready"
@@ -63,7 +63,7 @@ function UsageStory(props: {
 }) {
   forgetUsageReports("local");
   const previous = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   window.openbot = mock.api;
   mock.api.agent.getHostAnalytics = async (input) => {
     if (props.state === "error") throw new Error("Host is offline.");
@@ -110,7 +110,7 @@ function UsageStory(props: {
           width: props.narrow ? "390px" : "100%",
           height: "900px",
           overflow: "hidden",
-          background: "var(--openbot-bg-canvas)",
+          background: "var(--brewbot-bg-canvas)",
         }}
       >
         <AgentUsagePanel

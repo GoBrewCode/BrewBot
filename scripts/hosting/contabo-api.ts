@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import type { BillingPlanId } from "@openbot/contracts/billing";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
 import { z } from "zod";
 
 const CONTABO_API = "https://api.contabo.com/v1";

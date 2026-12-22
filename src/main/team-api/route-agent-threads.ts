@@ -1,39 +1,39 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { agentAccessRank, agentThreadTitle, canAdministerServer } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { agentAccessRank, agentThreadTitle, canAdministerServer } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   AGENT_ARCHIVED_THREADS_CAPABILITY,
   AGENT_ARCHIVED_THREADS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-archived-threads-v1";
+} from "@brewbot/contracts/team-protocol/agent-archived-threads-v1";
 import {
   AGENT_THREAD_BRANCHES_CAPABILITY,
   AGENT_THREAD_BRANCHES_LIMIT,
   AGENT_THREAD_BRANCHES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
 import {
   AGENT_THREAD_FILES_CAPABILITY,
   AGENT_THREAD_FILES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-files-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-files-v1";
 import {
   AGENT_THREAD_PAGES_CAPABILITY,
   AGENT_THREAD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-pages-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-pages-v1";
 import {
   AGENT_THREAD_READS_CAPABILITY,
   AGENT_THREAD_READS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
 import {
   AGENT_THREAD_REPLIES_CAPABILITY,
   AGENT_THREAD_REPLIES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-replies-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-replies-v1";
 import {
   AGENT_THREAD_UNREAD_AGENT_LIMIT,
   AGENT_THREAD_UNREAD_CAPABILITY,
   AGENT_THREAD_UNREAD_ROUTE,
-} from "@openbot/contracts/team-protocol/agent-thread-unread-v1";
-import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-threads-v1";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/agent-thread-unread-v1";
+import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@brewbot/contracts/team-protocol/agent-threads-v1";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgentTasks } from "./dependencies";

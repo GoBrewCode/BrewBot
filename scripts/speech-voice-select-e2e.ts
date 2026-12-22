@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { type OpenBotDesktopApi, SPEECH_VOICES, type SpeechVoice } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type BrewBotDesktopApi, SPEECH_VOICES, type SpeechVoice } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -29,7 +29,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("speech-voice-select-e2e");
+const logger = createBrewBotLogger("speech-voice-select-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,

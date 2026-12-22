@@ -36,15 +36,15 @@ import {
   type VoiceStream,
   type VoiceStreamAudio,
   type VoiceTranscriptionInput,
-} from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
 import {
   decodeGeminiLiveVoiceAsk,
   decodeGeminiLiveVoiceKey,
   decodeGeminiLiveVoiceStart,
   decodeGeminiLiveVoiceStop,
-} from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { parseBaseUrl } from "./custom-provider-inputs";
 import { isObject } from "./validation";
 

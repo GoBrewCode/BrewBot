@@ -3,7 +3,7 @@ import {
   type SidebarLayoutSnapshot,
   sidebarFolderParents,
   sidebarFolderPath,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Link, router } from "expo-router";
 import { useRef, useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

@@ -55,7 +55,7 @@ const { creationModel } = await import("../src/backend/agent/model-choice");
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 const { checkCodexApiKey, codexHomeUsesApiKey } = await import("../src/backend/agent/codex-api-models");
 
@@ -139,7 +139,7 @@ await mkdir(join(root, "codex", "bin"), { recursive: true });
 await writeFile(executable, FAKE_CODEX);
 await chmod(executable, 0o755);
 
-const store = new AgentStore(join(root, "profile"), home, new OpenBotDatabase(join(root, "profile")));
+const store = new AgentStore(join(root, "profile"), home, new BrewBotDatabase(join(root, "profile")));
 const providers = new ProviderRuntime({
   offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "codex"),
   conversation: new ConversationRuntime(

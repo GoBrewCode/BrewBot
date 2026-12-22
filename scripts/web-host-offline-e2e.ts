@@ -17,8 +17,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { HostStatus } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import type { HostStatus } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 

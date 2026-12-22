@@ -1,4 +1,4 @@
-import type { EmailSuggestedReply } from "@openbot/contracts/ipc";
+import type { EmailSuggestedReply } from "@brewbot/contracts/ipc";
 import { createContext, type PropsWithChildren, type RefObject, useContext, useRef } from "react";
 
 interface ComposeSuggestRequest {

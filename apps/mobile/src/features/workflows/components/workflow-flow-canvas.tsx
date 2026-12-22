@@ -19,9 +19,9 @@ export function FlowConnector({ grow = false }: { grow?: boolean }) {
 export function FlowAddButton({ onPress }: { onPress: () => void }) {
   const { t } = useText();
   const [muted, control, controlActive] = useCSSVariable([
-    "--openbot-text-grouped-secondary",
-    "--openbot-bg-control",
-    "--openbot-bg-control-active",
+    "--brewbot-text-grouped-secondary",
+    "--brewbot-bg-control",
+    "--brewbot-bg-control-active",
   ]);
   return (
     <View className="flex-row items-center">

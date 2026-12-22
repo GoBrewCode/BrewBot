@@ -1,24 +1,24 @@
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import type { McpInstallServer } from "@openbot/contracts/mcp-install-links";
-import { ConfirmDialog } from "@openbot/ui";
-import { AgentUpdateDialog } from "@openbot/ui/features/marketplace/AgentUpdateDialog";
-import { Marketplace } from "@openbot/ui/features/marketplace/Marketplace";
-import type { MarketplaceApp } from "@openbot/ui/features/marketplace/marketplace-model";
+import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
+import type { McpInstallServer } from "@brewbot/contracts/mcp-install-links";
+import { ConfirmDialog } from "@brewbot/ui";
+import { AgentUpdateDialog } from "@brewbot/ui/features/marketplace/AgentUpdateDialog";
+import { Marketplace } from "@brewbot/ui/features/marketplace/Marketplace";
+import type { MarketplaceApp } from "@brewbot/ui/features/marketplace/marketplace-model";
 import {
   connectorOpensSetup,
   createMarketplaceNavigation,
   openAppSetup,
-} from "@openbot/ui/features/marketplace/marketplace-view";
+} from "@brewbot/ui/features/marketplace/marketplace-view";
 import {
   T3CodeAgentsDialog,
   T3CodeSignInStepper,
   T3CodeWhereDialog,
-} from "@openbot/ui/features/marketplace/T3CodeConnect";
-import { McpConnectDialog } from "@openbot/ui/features/settings/McpConnectDialog";
-import { McpSignInPageDialog, McpSignInRelayDialog } from "@openbot/ui/features/settings/McpSignInPage";
-import { PluginUninstallDialog } from "@openbot/ui/features/settings/PluginUninstallDialog";
-import type { SettingsPageBack } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/marketplace/T3CodeConnect";
+import { McpConnectDialog } from "@brewbot/ui/features/settings/McpConnectDialog";
+import { McpSignInPageDialog, McpSignInRelayDialog } from "@brewbot/ui/features/settings/McpSignInPage";
+import { PluginUninstallDialog } from "@brewbot/ui/features/settings/PluginUninstallDialog";
+import type { SettingsPageBack } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { McpServerControls } from "../servers/McpServerControls";
 import { McpServerForm } from "../servers/McpServerForm";

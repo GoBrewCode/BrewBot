@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { type Href, router, unstable_enablePerformanceIntegration, unstable_PerformanceObserver } from "expo-router";
 import { Platform } from "react-native";
 import type { MobileWorkspaceContextValue } from "@/features/workspace/model/workspace-types";

@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { creditsFromTenths, creditTenths, formatCreditCode } from "@openbot/contracts/credits";
-import { type DynamicRecord, isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
+import { creditsFromTenths, creditTenths, formatCreditCode } from "@brewbot/contracts/credits";
+import { type DynamicRecord, isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { CREDIT_CODE_CAMPAIGN_PATTERN, creditCodeHash, generateCreditCode } from "../src/server/credit-codes";
 
 const AUTH_API_ROOT = resolve(import.meta.dirname, "..");

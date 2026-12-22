@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type ConversationMessage, type ConversationPage, isConversationMessage } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol";
+import { type ConversationMessage, type ConversationPage, isConversationMessage } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol";
 import {
   legacyTeamCapabilities,
   TEAM_BOOTSTRAP_CAPABILITIES,
@@ -13,16 +13,16 @@ import {
   TEAM_TURN_STARTED_AT_CAPABILITY,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { encodeTeamProtocolV8BaseCurrentEvent } from "@openbot/contracts/team-protocol/v8-base-adapter";
+} from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { encodeTeamProtocolV8BaseCurrentEvent } from "@brewbot/contracts/team-protocol/v8-base-adapter";
 import {
   createTeamProtocolV8Event,
   decodeTeamProtocolV8CurrentEvent,
   decodeTeamProtocolV8WebRtcHttpResponse,
   encodeTeamProtocolV8WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v8-webrtc-adapter";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@brewbot/contracts/team-protocol/v8-webrtc-adapter";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -31,7 +31,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { promptMessage } from "../src/backend/conversation-snapshots";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -127,7 +127,7 @@ const teamBrowser: TeamApiBrowser = {
 };
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agents: AgentService;
   mailbox: MailboxStore;
   server: InstanceType<typeof TeamApiServer>;
@@ -140,7 +140,7 @@ const home = join(root, "home");
 let host: Host | null = null;
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

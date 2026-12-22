@@ -3,7 +3,7 @@ import {
   type MobilePlatformLogoVariant,
   PlatformLogo,
   type PlatformLogoVariant,
-} from "@openbot/brand";
+} from "@brewbot/brand";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   isSyncKey,
   parseSyncName,
@@ -10,7 +10,7 @@ import {
   type SyncName,
   type SyncServerMessage,
   type SyncUpsert,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
 
 type MaybePromise<T> = T | Promise<T>;
 

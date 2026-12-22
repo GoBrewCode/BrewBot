@@ -45,7 +45,7 @@ export const messages = {
   "mobile.browser.status.offline": "Sunucu bağlı değil.",
   "mobile.browser.status.noTab": "{name} için açık tarayıcı sekmesi yok.",
   "mobile.browser.status.unsupported":
-    "Bu sunucu tarayıcısını telefonda gösteremiyor. Bu sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu tarayıcısını telefonda gösteremiyor. Bu sunucudaki BrewBot'u güncelleyin.",
   "mobile.browser.status.off": "Tarayıcı, uygulamanın bu sürümünde kullanılamıyor.",
   "mobile.browser.notice.copied": "Telefonunuza kopyalandı.",
   "mobile.browser.notice.nothingSelected": "Sayfada hiçbir şey seçili değil.",
@@ -103,5 +103,5 @@ export const messages = {
   "mobile.browser.httpSignIn.username": "Kullanıcı adı",
   "mobile.browser.httpSignIn.password": "Şifre",
   "mobile.browser.httpSignIn.submit": "Oturum aç",
-  "mobile.browser.httpSignIn.failed": "OpenBot oturumu gönderemedi.",
+  "mobile.browser.httpSignIn.failed": "BrewBot oturumu gönderemedi.",
 } as const satisfies PartialTranslation<typeof source>;

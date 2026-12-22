@@ -1,5 +1,5 @@
-import type { CustomWidget, CustomWidgetAccent, CustomWidgetBody } from "@openbot/contracts/custom-widgets";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { CustomWidget, CustomWidgetAccent, CustomWidgetBody } from "@brewbot/contracts/custom-widgets";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { router } from "expo-router";
 import { appendComposerDraft } from "@/features/chat/model/composer-drafts";
 import { openWidgetTarget, type WidgetTarget } from "@/features/widgets/model/widget-links";

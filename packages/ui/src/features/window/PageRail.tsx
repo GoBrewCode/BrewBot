@@ -1,6 +1,6 @@
-import { AppLogo, type AppLogoVariant, ProviderLogo } from "@openbot/brand";
-import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import { usageTone } from "@openbot/team-client/plan-limits";
+import { AppLogo, type AppLogoVariant, ProviderLogo } from "@brewbot/brand";
+import type { CreditMediaModel } from "@brewbot/contracts/credit-media";
+import { usageTone } from "@brewbot/team-client/plan-limits";
 import {
   AppWindow,
   Button,
@@ -14,10 +14,10 @@ import {
   PinOff,
   Plug,
   toast,
-} from "@openbot/ui";
-import { AccountUsageWindowList } from "@openbot/ui/features/account/AccountUsageDetails";
-import type { AccountUsagePaceChoice, AccountUsageProviderRow } from "@openbot/ui/features/account/account-usage-view";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { AccountUsageWindowList } from "@brewbot/ui/features/account/AccountUsageDetails";
+import type { AccountUsagePaceChoice, AccountUsageProviderRow } from "@brewbot/ui/features/account/account-usage-view";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { CreditIcon } from "../credits/CreditIcon";

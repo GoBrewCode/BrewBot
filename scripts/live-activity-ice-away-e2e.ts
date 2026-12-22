@@ -3,15 +3,15 @@ import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, AgentRuntimeSnapshot } from "@brewbot/contracts/ipc";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/team-client/live-activity-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
@@ -21,7 +21,7 @@ const STEP_DEADLINE_MS = 10_000;
 const SESSION = "fixture-session";
 const AGENT = "fixture-agent";
 const REPLY = { agentId: AGENT, kind: "reply" } as const;
-const logger = createOpenBotLogger("live-activity-ice-away-e2e");
+const logger = createBrewBotLogger("live-activity-ice-away-e2e");
 
 const events = new EventEmitter<{ event: [AgentEvent] }>();
 const secret = randomBytes(LIVE_ACTIVITY_SECRET_BYTES);

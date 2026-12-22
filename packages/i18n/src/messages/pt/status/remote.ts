@@ -19,7 +19,7 @@ export const messages = {
   "status.remote.stageCompatibility": "Verificando a compatibilidade da área de trabalho: {reason}",
   "status.remote.stageAgents": "Carregando os agentes: {reason}",
   "status.remote.stageReads": "Carregando status de leitura: {reason}",
-  "status.remote.suspendedDetail": "Atualize o OpenBot Mobile ou o app para computador antes de conectar.\n{detail}",
+  "status.remote.suspendedDetail": "Atualize o BrewBot Mobile ou o app para computador antes de conectar.\n{detail}",
   "status.remote.cooldownDetail":
     "A conexão falhou após {limit} tentativas. Tentando de novo em {minutes}:{seconds}.\n{detail}",
   "status.remote.cooldown": "A conexão falhou após {limit} tentativas. Tentando de novo em {minutes}:{seconds}.",

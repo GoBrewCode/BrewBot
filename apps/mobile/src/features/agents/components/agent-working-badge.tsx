@@ -97,7 +97,7 @@ export function AgentWorkingBadge({
   still?: boolean;
 }) {
   const [background] = useThemeColor(["background"]);
-  const [surface] = useCSSVariable(["--openbot-bg-surface"]);
+  const [surface] = useCSSVariable(["--brewbot-bg-surface"]);
   const wantsHop = useMotionPreference("agentFaces") && !still;
   const hopping = useScreenFocusedWhile(wantsHop) && wantsHop;
   const clock = useSharedValue(0);

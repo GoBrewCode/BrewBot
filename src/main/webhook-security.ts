@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { WEBHOOK_DELIVERY_BODY_BYTES_LIMIT } from "@openbot/contracts/signal-protocol/messages";
+import { WEBHOOK_DELIVERY_BODY_BYTES_LIMIT } from "@brewbot/contracts/signal-protocol/messages";
 import {
   STANDARD_WEBHOOK_SIGNATURE_PATTERN,
   WEBHOOK_DELIVERY_ID_PATTERN,
@@ -7,7 +7,7 @@ import {
   WEBHOOK_TIMESTAMP_PATTERN,
   WEBHOOK_URL_TOKEN_LABEL,
   WEBHOOK_URL_TOKEN_PATTERN,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Schema } from "effect";
 
 const WEBHOOK_MAX_CLOCK_SKEW_MS = WEBHOOK_MAX_CLOCK_SKEW_SECONDS * 1000;

@@ -2,16 +2,16 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { isAgentProvider, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
-import type { ConversationMessage, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isAgentProvider, isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
+import type { BrewBotDesktopApi, ConversationMessage } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
     voiceMessageAudioE2E?: { arm: () => void };
     voiceMessageFirstText?: Record<string, string>;
     voiceMessageFirstTextStop?: () => void;
@@ -68,7 +68,7 @@ for (const record of [hostRecord, clientRecord])
     target: record.instanceId,
   });
 
-const logger = createOpenBotLogger("voice-message-audio-e2e");
+const logger = createBrewBotLogger("voice-message-audio-e2e");
 const connect = (record: DevInstanceRecord) =>
   connectToDevApp(record.remoteDebuggingPort, logger, {
     expectedRendererPort: record.rendererPort,

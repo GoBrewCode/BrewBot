@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { argument, connectChannelE2e, WAIT_MS, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "mcp-sign-in-card-smoke";
@@ -126,7 +126,7 @@ try {
   report.passed = report.notNeededShown && !report.marketplaceOpened && report.pageErrors.length === 0;
 } finally {
   const path = writeReport(NAME, report);
-  createOpenBotLogger(NAME).info("Wrote the report.", { report: path, passed: report.passed });
+  createBrewBotLogger(NAME).info("Wrote the report.", { report: path, passed: report.passed });
   await session.close();
 }
 

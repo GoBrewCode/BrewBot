@@ -7,10 +7,10 @@ import {
   type RequestPermissionRequest,
   type SessionUpdate,
 } from "@agentclientprotocol/sdk";
-import { agentProviderName } from "@openbot/contracts/agent-providers";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { type CauseCode, classifyFailure } from "@openbot/telemetry";
+import { agentProviderName } from "@brewbot/contracts/agent-providers";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { type CauseCode, classifyFailure } from "@brewbot/telemetry";
 import { NETWORK_FAILURE_TEXT } from "./acp-sign-in";
 import type { GeneratedMediaKind } from "./agent/image-generation";
 import { PLAN_APPROVE, PLAN_STOP, PLAN_UNANSWERED, planApprovalQuestion } from "./agent/plan-approval";

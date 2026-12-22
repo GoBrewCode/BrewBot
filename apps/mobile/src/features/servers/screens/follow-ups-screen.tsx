@@ -1,5 +1,5 @@
-import { FOLLOW_UP_TOPICS } from "@openbot/contracts/follow-up-preferences";
-import { FOLLOW_UP_LIMITS } from "@openbot/contracts/team-protocol/follow-ups-v1";
+import { FOLLOW_UP_TOPICS } from "@brewbot/contracts/follow-up-preferences";
+import { FOLLOW_UP_LIMITS } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type FollowUpGroup,
   followUpCoverage,
@@ -16,7 +16,7 @@ import {
   unavailableReason,
   viewLabel,
   withFollowUpTopic,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { type ComponentType, type ReactNode, useState } from "react";

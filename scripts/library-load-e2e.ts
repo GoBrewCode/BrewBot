@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { type AttachmentSummary, parseGetStorageUsageInput, STORAGE_LIMITS } from "@openbot/contracts/ipc";
+import { type AttachmentSummary, parseGetStorageUsageInput, STORAGE_LIMITS } from "@brewbot/contracts/ipc";
 import type { MailboxStoredFile } from "../src/backend/mailbox-store";
 import { readScriptArguments } from "./script-arguments";
 
@@ -30,7 +30,7 @@ const args = readScriptArguments({
 if (!args) process.exit(0);
 const label = args.values.label ?? "current";
 
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 
@@ -80,7 +80,7 @@ async function buildFixture(): Promise<void> {
   await mkdir(join(FIXTURE, "files"), { recursive: true });
   for (let index = 0; index < SHAPE.libraryFiles; index += 1)
     await writeFile(join(FIXTURE, "files", `library-file-${index}`), Buffer.alloc(1024 + index, 98));
-  const database = new OpenBotDatabase(join(FIXTURE, "data"));
+  const database = new BrewBotDatabase(join(FIXTURE, "data"));
   await runCauseEffect(database.initialize());
   const db = database.connection;
   db.exec("PRAGMA foreign_keys = OFF");
@@ -114,7 +114,7 @@ async function buildFixture(): Promise<void> {
 }
 
 async function startHost() {
-  const database = new OpenBotDatabase(join(FIXTURE, "data"));
+  const database = new BrewBotDatabase(join(FIXTURE, "data"));
   await runCauseEffect(database.initialize());
   const stored: MailboxStoredFile[] = Array.from({ length: SHAPE.libraryFiles }, (_, index) => {
     const file = libraryFile(index);

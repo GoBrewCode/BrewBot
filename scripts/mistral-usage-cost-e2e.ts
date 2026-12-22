@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import { collectProviderUsage } from "../src/backend/agent/usage-collection";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { type AppServerNotification, getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients } from "./provider-fakes/host";
@@ -49,7 +49,7 @@ try {
   await installFakeAgent(executable, "mistral-usage-cost");
   const workspace = join(root, "workspace");
   await mkdir(workspace, { recursive: true });
-  const database = new OpenBotDatabase(join(root, "profile"));
+  const database = new BrewBotDatabase(join(root, "profile"));
   await runCauseEffect(database.initialize());
   const reader = new DatabaseSync(database.path);
   const client = requireProviderDriver("mistral").createClient(

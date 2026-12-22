@@ -1,4 +1,4 @@
-import { serverCreditBalances } from "@openbot/contracts/credits";
+import { serverCreditBalances } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS,
   GOOGLE_APPS_DEFAULT_LIMIT,
@@ -8,8 +8,8 @@ import {
   type GoogleAppsUsage,
   googleAppsMonthStart,
   googleAppsTierChanged,
-} from "@openbot/contracts/google-apps-usage";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/google-apps-usage";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { View } from "react-native";

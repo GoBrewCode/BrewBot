@@ -7,17 +7,17 @@ import type {
   MeetModelRequest,
   QueuedMessageReceipt,
   SendMessageInput,
-} from "@openbot/contracts/ipc";
-import { DEFAULT_VOICE_MODEL_ID } from "@openbot/contracts/ipc";
-import { sourceText, sourceTextValues } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { DEFAULT_VOICE_MODEL_ID } from "@brewbot/contracts/ipc";
+import { sourceText, sourceTextValues } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import {
   appendMeetMessage,
   type MeetTranscript,
   meetAction,
   meetCode,
   removedMeetCommand,
-} from "@openbot/team-client/meet-transcript";
+} from "@brewbot/team-client/meet-transcript";
 import { Cause, Effect, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import type { WebContents } from "electron";
 import type { AgentStore } from "../agent-store";
@@ -30,7 +30,7 @@ import { meetAvatar } from "./meet-avatar";
 import { MeetChatReplies, MeetDiscussion } from "./meet-chat";
 import type { MeetWork } from "./meet-work";
 
-const logger = createOpenBotLogger("meet");
+const logger = createBrewBotLogger("meet");
 const origin = "https://meet.google.com";
 const avatarPage = `${origin}/robots.txt`;
 const retry = /^(?:try again(?: now)?|retry|join again|spr[óo]buj (?:ponownie|jeszcze raz))[.!]?$/iu;
@@ -589,7 +589,7 @@ export class AgentMeet {
           .replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ")
           .slice(0, 60)
           .replace(/\p{Cs}$/u, "")
-          .trim() || "OpenBot";
+          .trim() || "BrewBot";
       const requestId = target ? undefined : yield* browserSync(() => this.#chat.request(agentId, text, sender));
       const publish = (status: string, parent?: string) =>
         browserSync(() => this.#chat.publish(agentId, status, false, undefined, parent));

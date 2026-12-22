@@ -7,16 +7,16 @@ import type {
   RoutineResultDestination,
   RoutineResultRoutineInput,
   SetRoutineResultDestinationInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Context, Effect, Exit, Fiber, Layer, ManagedRuntime, Schema, Scope, Semaphore } from "effect";
 import { isNoUpdateAnswer } from "../agent/routine-quiet-runs";
 import type { MessagingPostFailure } from "../messaging/messaging-threads";
 import { WhatsAppPostNeedsConfirmation } from "../messaging/messaging-types";
 import type { RoutineResultOutgoing, RoutineResultStore } from "./routine-result-store";
 
-const logger = createOpenBotLogger("routine-results");
+const logger = createBrewBotLogger("routine-results");
 
 const SWEEP_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const FIRST_RETRY_MS = 60 * 1000;

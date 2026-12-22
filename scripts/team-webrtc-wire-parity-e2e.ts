@@ -3,14 +3,14 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   deflateTeamFrame,
   FRAME_DEFLATE_MAX_INFLATED_BYTES,
   FRAME_DEFLATE_MIN_BYTES,
   inflateTeamFrame,
-} from "@openbot/contracts/team-protocol/frame-deflate-v1";
-import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@openbot/team-client/webrtc-framing";
+} from "@brewbot/contracts/team-protocol/frame-deflate-v1";
+import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@brewbot/team-client/webrtc-framing";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build/team-webrtc-wire-parity-e2e");

@@ -1,10 +1,10 @@
-import { ATTACHMENT_LIMITS } from "@openbot/contracts/input-limits";
+import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type FilePreview,
   filePreviewKindForFile,
   type WorkspaceDirectory,
   type WorkspaceDirectoryEntry,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   ArrowLeft,
   Button,
@@ -21,23 +21,23 @@ import {
   RadialProgress,
   WrapText,
   X,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { SETTINGS_PANEL_DEFAULT } from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { ChatVisual } from "@openbot/ui/features/conversation/ChatVisual";
-import { type CodeToken, fileCodeLanguage, highlightedCodeLines } from "@openbot/ui/features/conversation/CodeBlock";
-import { MarkdownFilePreview } from "@openbot/ui/features/conversation/MarkdownFilePreview";
-import type { QuoteShortcutModifier } from "@openbot/ui/features/conversation/SelectionActions";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
+import { SETTINGS_PANEL_DEFAULT } from "@brewbot/ui/components/SettingsPanel";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { ChatVisual } from "@brewbot/ui/features/conversation/ChatVisual";
+import { type CodeToken, fileCodeLanguage, highlightedCodeLines } from "@brewbot/ui/features/conversation/CodeBlock";
+import { MarkdownFilePreview } from "@brewbot/ui/features/conversation/MarkdownFilePreview";
+import type { QuoteShortcutModifier } from "@brewbot/ui/features/conversation/SelectionActions";
 import {
   type OpenSpreadsheetCanvas,
   type SpreadsheetCellEditing,
   SpreadsheetFilePreview,
-} from "@openbot/ui/features/conversation/SpreadsheetFilePreview";
-import { WordFilePreview } from "@openbot/ui/features/conversation/WordFilePreview";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+} from "@brewbot/ui/features/conversation/SpreadsheetFilePreview";
+import { WordFilePreview } from "@brewbot/ui/features/conversation/WordFilePreview";
+import { useText } from "@brewbot/ui/text";
+import { holdFlag } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 

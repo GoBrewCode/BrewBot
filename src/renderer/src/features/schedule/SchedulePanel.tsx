@@ -2,14 +2,14 @@ import type {
   RoutineCalendar as HostCalendar,
   RoutineCalendarRunStatus,
   RoutineCalendarWorkflow,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   RoutineCalendar,
   type RoutineCalendarAgent,
   type RoutineCalendarRoutine,
   type RoutineCalendarStatus,
-} from "@openbot/ui/features/conversation/RoutineCalendar";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/RoutineCalendar";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, onSettled } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { useNavigation } from "../../navigation";

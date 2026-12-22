@@ -1,8 +1,8 @@
-import type { CentralAuthUser, ServerSummary } from "@openbot/contracts/ipc";
-import { Button, ChevronRight, Input, Search, UserAvatar, UserRound, X } from "@openbot/ui";
-import { ServerMark } from "@openbot/ui/features/servers/ServerRail";
-import type { SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { useText } from "@openbot/ui/text";
+import type { CentralAuthUser, ServerSummary } from "@brewbot/contracts/ipc";
+import { Button, ChevronRight, Input, Search, UserAvatar, UserRound, X } from "@brewbot/ui";
+import { ServerMark } from "@brewbot/ui/features/servers/ServerRail";
+import type { SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createHotkey, getHotkeyManager, matchesKeyboardEvent } from "@tanstack/solid-hotkeys";
 import { flush, onSettled, Show } from "solid-js";

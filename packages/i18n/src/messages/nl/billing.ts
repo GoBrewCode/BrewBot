@@ -128,12 +128,12 @@ export const messages = {
   "billing.license.personal.description": "Gratis voor niet-commercieel gebruik.",
   "billing.license.status.ended": "Beëindigd",
   "billing.license.ended": "De licentie is beëindigd op {date}.",
-  "billing.license.reminder.title": "Gebruik je OpenBot voor je werk?",
+  "billing.license.reminder.title": "Gebruik je BrewBot voor je werk?",
   "billing.license.reminder.description":
-    "OpenBot is gratis voor niet-commercieel gebruik. Koop een commerciële licentie als je OpenBot zakelijk gebruikt.",
+    "BrewBot is gratis voor niet-commercieel gebruik. Koop een commerciële licentie als je BrewBot zakelijk gebruikt.",
   "billing.license.reminder.serverTitle": "Meer dan {limit} mensen op één server",
   "billing.license.reminder.server": "Met Team kun je plaatsen toevoegen aan een server die je zelf host.",
-  "billing.license.reminder.creditsTitle": "Elke maand OpenBot-credits",
+  "billing.license.reminder.creditsTitle": "Elke maand BrewBot-credits",
   "billing.license.reminder.credits": "{starter} met Starter of {team} met Team voor {people} personen.",
   "billing.license.reminder.supportTitle": "Steun toekomstige updates",
   "billing.license.reminder.support": "Je licentie helpt ons fouten op te lossen en nieuwe functies te ontwikkelen.",
@@ -266,5 +266,5 @@ export const messages = {
   "billing.credits.explainer.allPrices": "Alle {count} modellen",
   "billing.credits.explainer.next": "Volgende",
   "billing.credits.explainer.gotIt": "Begrepen",
-  "billing.credits.explainer.place": "OpenBot",
+  "billing.credits.explainer.place": "BrewBot",
 } as const satisfies PartialTranslation<typeof source>;

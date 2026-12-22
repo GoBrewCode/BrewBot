@@ -36,14 +36,14 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@brewbot/contracts/ipc";
+import { EMAIL_DRAFTS_ROUTES } from "@brewbot/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_ROUTES,
   EMAIL_SIGNATURE_CARD_ROUTES,
   EMAIL_TEMPLATE_ROUTES,
-} from "@openbot/contracts/team-protocol/email-v1";
-import { decodeTeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+} from "@brewbot/contracts/team-protocol/email-v1";
+import { decodeTeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
 import {
   decodeRemoteEmailAccountResult,
   decodeRemoteEmailApplyResult,
@@ -63,9 +63,9 @@ import {
   decodeRemoteEmailTemplateLibrary,
   decodeRemoteEmailTemplateResult,
   decodeRemoteEmailThread,
-} from "@openbot/team-client/email-decoding";
-import type { RemoteFileUpload, RemoteLargeDownload } from "@openbot/team-client/remote-peer";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/email-decoding";
+import type { RemoteFileUpload, RemoteLargeDownload } from "@brewbot/team-client/remote-peer";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 
 export interface MobileEmailHost {
   settings(): Promise<EmailSettings>;

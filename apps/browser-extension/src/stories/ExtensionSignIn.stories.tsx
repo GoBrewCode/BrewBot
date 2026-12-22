@@ -1,4 +1,4 @@
-import type { CentralAuthState } from "@openbot/contracts/ipc";
+import type { CentralAuthState } from "@brewbot/contracts/ipc";
 import type { JSX } from "@solidjs/web";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { AppSignInFailed, type AppSignInResult, AppSignInWaiting } from "../AppSignInCard";

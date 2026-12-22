@@ -5,7 +5,7 @@ import {
   decodeAccountLiveMessage,
   decodeAccountLivePresence,
   hostLiveHostId,
-} from "@openbot/contracts/account-live";
+} from "@brewbot/contracts/account-live";
 import { Effect } from "effect";
 import { ApnsProviderToken, HostState } from "../src/objects-entry";
 import { issueAccessToken } from "../src/server/access-tokens";

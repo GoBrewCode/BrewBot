@@ -1,7 +1,7 @@
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import { GOOGLE_APP_NAMES } from "@openbot/contracts/google-apps-usage";
-import type { QueueDeliveryStatus, WithdrawFeedbackStatus } from "@openbot/contracts/ipc";
-import type { AppFormat, AppTextKey, AppTranslate } from "@openbot/i18n";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
+import { GOOGLE_APP_NAMES } from "@brewbot/contracts/google-apps-usage";
+import type { QueueDeliveryStatus, WithdrawFeedbackStatus } from "@brewbot/contracts/ipc";
+import type { AppFormat, AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   Button,
   CalendarClock,
@@ -24,7 +24,7 @@ import {
   Puzzle,
   TriangleAlert,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { avatarHeadColor } from "../../bloub-avatar";

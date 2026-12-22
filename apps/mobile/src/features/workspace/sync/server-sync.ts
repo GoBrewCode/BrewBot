@@ -1,12 +1,12 @@
-import type { SyncCollectionSpec, SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
+import type { SyncCollectionSpec, SyncLogSpec } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   decodeSyncServerMessage,
   SYNC_CAPABILITY,
   type SyncClientMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { sourceText } from "@openbot/i18n/source";
-import type { RemoteTeamConnectionUpdate } from "@openbot/team-client/remote-peer";
+} from "@brewbot/contracts/team-protocol/sync-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import type { RemoteTeamConnectionUpdate } from "@brewbot/team-client/remote-peer";
 import {
   createSyncClient,
   type SyncClient,
@@ -14,7 +14,7 @@ import {
   type SyncCollectionEntry,
   type SyncLog,
   type SyncLogCheckpoint,
-} from "@openbot/team-client/sync-client";
+} from "@brewbot/team-client/sync-client";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
 import { SYNC_WRITE_SCOPES, type SyncWriteScope, syncWriteScopes } from "./write-scopes";
 

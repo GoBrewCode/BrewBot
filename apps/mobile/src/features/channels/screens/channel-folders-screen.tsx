@@ -1,4 +1,4 @@
-import { canAdministerServer } from "@openbot/contracts/ipc";
+import { canAdministerServer } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { ChannelFolderBrowser, ChannelFolders } from "@/features/channels/components/channel-folders";

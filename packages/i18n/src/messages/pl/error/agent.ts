@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Nieprawidłowe argumenty wyszukiwania narzędzi. Użyj zadeklarowanego schematu i oryginalnej kwalifikowanej nazwy narzędzia.",
   "error.agent.mcpTaskToolsOff":
-    "Narzędzie nie zostało uruchomione. Narzędzia OpenBot są wyłączone w zadaniu wysłanym przez inny serwer lub aplikację. Działa tylko delegowanie, gdy dostęp nadawcy na nie pozwala. Nie próbuj innych narzędzi OpenBot w tym zadaniu. Podaj odpowiedź jako tekst. Jeśli narzędzie serwera, który wysłał zadanie, przyjmuje pliki, możesz nim wysłać pliki.",
+    "Narzędzie nie zostało uruchomione. Narzędzia BrewBot są wyłączone w zadaniu wysłanym przez inny serwer lub aplikację. Działa tylko delegowanie, gdy dostęp nadawcy na nie pozwala. Nie próbuj innych narzędzi BrewBot w tym zadaniu. Podaj odpowiedź jako tekst. Jeśli narzędzie serwera, który wysłał zadanie, przyjmuje pliki, możesz nim wysłać pliki.",
   "error.agent.toolCallArgumentsNotObject":
     "Narzędzie nie zostało uruchomione. W tool_call pole arguments musi być obiektem JSON, a nie tekstem. Wyślij wywołanie ponownie z arguments jako obiektem.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "Narzędzie nie zostało uruchomione. {name} wymaga obiektu lub listy w {paths}, ale każdy z tych elementów listy dotarł jako null. Wyślij wywołanie ponownie i podaj każdy z tych elementów jako ciąg znaków z jego JSON.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe nie znalazł narzędzia OpenBot o nazwie {names}. Opisuje tylko narzędzia OpenBot i przeglądarki, które podaje openbot.tool_search, a nie narzędzia MCP.",
+    "tool_describe nie znalazł narzędzia BrewBot o nazwie {names}. Opisuje tylko narzędzia BrewBot i przeglądarki, które podaje openbot.tool_search, a nie narzędzia MCP.",
   "error.agent.toolDescribeDiscoveryNames":
     "Wywołaj {names} bezpośrednio. tool_describe nie opisuje narzędzi wyszukiwania.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -50,7 +50,7 @@ export const messages = {
   "error.agent.gone": "Ten agent już nie istnieje.",
   "error.agent.instructionsTooLarge": "Plik instrukcji jest za duży, aby go tu otworzyć. Skróć go w edytorze tekstu.",
   "error.agent.instructionsOutside":
-    "Plik instrukcji wskazuje miejsce poza obszarem roboczym agenta, więc OpenBot go nie otwiera.",
+    "Plik instrukcji wskazuje miejsce poza obszarem roboczym agenta, więc BrewBot go nie otwiera.",
   "error.agent.instructionsReadFailed": "Nie udało się odczytać pliku instrukcji.",
   "error.agent.instructionsSaveFailed": "Nie udało się zapisać pliku instrukcji.",
   "error.agent.profileGenerationBusy": "Generowanie profilu już trwa. Spróbuj ponownie za chwilę.",
@@ -111,21 +111,21 @@ export const messages = {
   "error.agent.hostLimit": "Host może mieć maksymalnie {limit} agentów.",
   "error.agent.changedWhileDuplicating": "Agent zmienił się podczas duplikowania. Spróbuj ponownie.",
   "error.agent.duplicatedAgentGone": "Zduplikowany agent już nie istnieje.",
-  "error.agent.stateCorrupt": "Stan agenta jest uszkodzony lub pochodzi z nowszej wersji OpenBot; odmowa nadpisania.",
+  "error.agent.stateCorrupt": "Stan agenta jest uszkodzony lub pochodzi z nowszej wersji BrewBot; odmowa nadpisania.",
   "error.agent.oldRoleField":
-    "Zapisane profile agentów używają starego pola roli; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisane profile agentów używają starego pola roli; zaktualizuj dane przed uruchomieniem BrewBot.",
   "error.agent.duplicateIds": "Stan agentów zawiera zduplikowane identyfikatory agentów; odmowa nadpisania.",
-  "error.agent.copyNameFailed": "OpenBot nie mógł utworzyć unikalnej nazwy kopii agenta.",
+  "error.agent.copyNameFailed": "BrewBot nie mógł utworzyć unikalnej nazwy kopii agenta.",
   "error.agent.endpointRemoved": "Endpoint używany przez tego agenta został usunięty. Wybierz dla niego inny model.",
   "error.agent.turnStalled":
-    "{provider} przestał odpowiadać, więc OpenBot zakończył tę turę. Wyślij wiadomość ponownie albo wybierz inny model.",
+    "{provider} przestał odpowiadać, więc BrewBot zakończył tę turę. Wyślij wiadomość ponownie albo wybierz inny model.",
   "error.agent.stepStalled":
-    "Krok „{detail}” długo nie robił postępów, więc OpenBot zakończył tę turę. Wyślij wiadomość ponownie.",
+    "Krok „{detail}” długo nie robił postępów, więc BrewBot zakończył tę turę. Wyślij wiadomość ponownie.",
   "error.agent.promptCancelled": "{provider} anulował tę wiadomość, zanim się zaczęła. Wyślij wiadomość ponownie.",
   "error.agent.toolLoopStopped":
-    "{provider} wiele razy powtórzył nieudany krok, więc OpenBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
+    "{provider} wiele razy powtórzył nieudany krok, więc BrewBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
   "error.agent.repeatedStepStopped":
-    "{provider} wiele razy powtórzył ten sam krok, więc OpenBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
+    "{provider} wiele razy powtórzył ten sam krok, więc BrewBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
   "error.agent.answerCutOff":
     "Agent zatrzymał się przed ukończeniem odpowiedzi, więc odpowiedź jest niepełna. Wyślij wiadomość ponownie.",
   "error.agent.compactionConnectionLost":
@@ -133,11 +133,11 @@ export const messages = {
   "error.agent.compactionConnectionLostAddress":
     "Połączenie przerwało się, gdy agent kompaktował kontekst, więc zadanie się zatrzymało. Sprawdź połączenie z internetem. Sprawdź też, czy {variable} w sekcji Zmienne w ustawieniach {provider} to adres API Twojej usługi modeli (często kończy się na /v1). Potem wyślij wiadomość.",
   "error.agent.compactionLoopStopped":
-    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc OpenBot zatrzymał tę turę. Wybierz model z większym oknem kontekstu. Jeśli ty lub agent zmieniliście, kiedy {provider} kompaktuje, cofnij tę zmianę.",
+    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc BrewBot zatrzymał tę turę. Wybierz model z większym oknem kontekstu. Jeśli ty lub agent zmieniliście, kiedy {provider} kompaktuje, cofnij tę zmianę.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc OpenBot zatrzymał tę turę. Twoja następna wiadomość rozpocznie nową sesję {provider} w tym czacie. Agent może zapomnieć część szczegółów wcześniejszej pracy, więc powtórz to, co ważne.",
+    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc BrewBot zatrzymał tę turę. Twoja następna wiadomość rozpocznie nową sesję {provider} w tym czacie. Agent może zapomnieć część szczegółów wcześniejszej pracy, więc powtórz to, co ważne.",
   "error.agent.compactionRepeatStopped":
-    "{provider} musiał wielokrotnie skracać ten czat w jednej turze, ponieważ plik lub wynik narzędzia nie mieści się w oknie kontekstu modelu. OpenBot zatrzymał tę turę. Poproś agenta o odczytanie mniejszej części pliku albo wybierz model z większym oknem kontekstu.",
+    "{provider} musiał wielokrotnie skracać ten czat w jednej turze, ponieważ plik lub wynik narzędzia nie mieści się w oknie kontekstu modelu. BrewBot zatrzymał tę turę. Poproś agenta o odczytanie mniejszej części pliku albo wybierz model z większym oknem kontekstu.",
   "error.agent.selectedGone": "Wybrany agent już nie istnieje.",
   "error.agent.profileEndpointsChanged": "Własne endpointy zmieniły się w trakcie generowania. Spróbuj ponownie.",
   "error.agent.profileInvalid": "Dostawca zwrócił nieprawidłowy profil. Spróbuj zmienić prompt.",
@@ -153,21 +153,21 @@ export const messages = {
   "error.agent.stopBeforeDelete": "Zatrzymaj agenta i anuluj wiadomości w kolejce, zanim go usuniesz.",
   "error.agent.deleteIncomplete": "Nie udało się całkowicie usunąć danych agenta. Spróbuj ponownie usunąć agenta.",
   "error.agent.deleteFolderInUse":
-    "Praca innego agenta nadal używa folderu tego agenta. Usuń agenta ponownie, gdy ta praca się zakończy, lub po ponownym uruchomieniu OpenBot.",
+    "Praca innego agenta nadal używa folderu tego agenta. Usuń agenta ponownie, gdy ta praca się zakończy, lub po ponownym uruchomieniu BrewBot.",
   "error.agent.deleteFolderLocked":
     "Inny program nadal używa folderu tego agenta, na przykład program uruchomiony przez agenta. Zamknij ten program lub uruchom ponownie komputer, na którym działa ten agent, a potem usuń agenta ponownie.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot nie ma uprawnień do usunięcia niektórych plików w folderze tego agenta. Poproś administratora komputera, na którym działa ten agent, o ich usunięcie, a potem usuń agenta ponownie.",
+    "BrewBot nie ma uprawnień do usunięcia niektórych plików w folderze tego agenta. Poproś administratora komputera, na którym działa ten agent, o ich usunięcie, a potem usuń agenta ponownie.",
   "error.agent.deleteWhenFolderFree":
-    "Praca innego agenta nadal używa folderu tego agenta. OpenBot usunie tego agenta, gdy ta praca się zakończy.",
+    "Praca innego agenta nadal używa folderu tego agenta. BrewBot usunie tego agenta, gdy ta praca się zakończy.",
   "error.agent.duplicationBusy": "Ten agent jest już duplikowany.",
   "error.agent.waitBeforeDuplicate": "Poczekaj, aż agent skończy i opróżni kolejkę, zanim go zduplikujesz.",
   "error.agent.saveOtherAgent": "Ten zapis należy do innego agenta.",
   "error.agent.savedGone": "Zapisany agent już nie istnieje.",
   "error.agent.storedProfileUnreadable":
-    "Zapisany profil agenta ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisany profil agenta ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem BrewBot.",
   "error.agent.storedProfileUnreadableId":
-    "Zapisany profil agenta {id} ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisany profil agenta {id} ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem BrewBot.",
   "error.agent.queueEditRejected": "Odrzucono edycję kolejki: {reason}",
   "error.agent.computerUseLocalOnly":
     "Sterowanie komputerem można zmienić tylko na komputerze, na którym działa agent.",
@@ -201,7 +201,7 @@ export const messages = {
   "error.agent.lowMemoryServer":
     "Na tym serwerze brakuje pamięci. Twoja wiadomość czeka w kolejce i ruszy, gdy pamięć się zwolni.",
   "error.agent.workspaceOnlyToolMissing":
-    "Tryb „Tylko obszar roboczy” wymaga narzędzia {tool}, którego OpenBot nie znalazł. Zainstaluj je lub wybierz pełny dostęp w ustawieniach agenta.",
+    "Tryb „Tylko obszar roboczy” wymaga narzędzia {tool}, którego BrewBot nie znalazł. Zainstaluj je lub wybierz pełny dostęp w ustawieniach agenta.",
   "error.agent.codexSandboxUnavailable":
     "Tryb „Tylko obszar roboczy” wymaga piaskownicy Codex, której Codex nie może uruchomić na tym komputerze, więc polecenia agenta kończą się błędem. Wybierz „Najpierw pytaj” lub „Pełny dostęp” w ustawieniach agenta.",
   "error.agent.codexSandboxLinkRefused":
@@ -221,7 +221,7 @@ export const messages = {
   "error.agent.screenCaptureDeclined":
     "Użytkownik nie zezwolił na to przechwycenie ekranu. Nic nie zostało przechwycone.",
   "error.agent.creditMediaDeclined": "Użytkownik nie zezwolił na to generowanie. Nie wydano żadnych kredytów.",
-  "error.agent.creditMediaNotSaved": "Plik został utworzony, ale OpenBot nie mógł zapisać go w czacie.",
+  "error.agent.creditMediaNotSaved": "Plik został utworzony, ale BrewBot nie mógł zapisać go w czacie.",
   "error.agent.mcpToolDeclined":
     "Użytkownik nie zezwolił na to wywołanie narzędzia MCP. Narzędzie nie zostało uruchomione.",
   "error.agent.screenCaptureWindowMissing":
@@ -231,14 +231,14 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Obszar nie mieści się w jednym wyświetlaczu. Użyj punktów pulpitu w granicach jednego wyświetlacza z list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot nie ma uprawnienia do nagrywania ekranu. Poproś użytkownika, aby otworzył Ustawienia systemowe > Prywatność i ochrona > Nagrywanie ekranu i dźwięku systemowego, włączył OpenBot, a potem zamknął i ponownie otworzył OpenBot.",
+    "BrewBot nie ma uprawnienia do nagrywania ekranu. Poproś użytkownika, aby otworzył Ustawienia systemowe > Prywatność i ochrona > Nagrywanie ekranu i dźwięku systemowego, włączył BrewBot, a potem zamknął i ponownie otworzył BrewBot.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot nie ma jeszcze uprawnienia do nagrywania ekranu, więc nie może wyświetlić listy okien. Aby przechwycić ekran, wywołaj capture_screen z target screen. Użytkownik najpierw zatwierdza przechwycenie, a potem macOS może poprosić go o uprawnienie.",
+    "BrewBot nie ma jeszcze uprawnienia do nagrywania ekranu, więc nie może wyświetlić listy okien. Aby przechwycić ekran, wywołaj capture_screen z target screen. Użytkownik najpierw zatwierdza przechwycenie, a potem macOS może poprosić go o uprawnienie.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows zwrócił pusty obraz. Poproś użytkownika, aby odblokował komputer i zamknął chronione treści. Przechwytywanie ekranu może też blokować zasada organizacji.",
   "error.agent.screenCaptureFailed": "Przechwycenie ekranu nie powiodło się. Spróbuj ponownie.",
   "error.agent.screenCaptureDenied":
-    "Twój pulpit nie pozwolił OpenBot zrobić zrzutu ekranu. Zezwól OpenBot na zrzuty ekranu w ustawieniach prywatności pulpitu, a potem spróbuj ponownie.",
+    "Twój pulpit nie pozwolił BrewBot zrobić zrzutu ekranu. Zezwól BrewBot na zrzuty ekranu w ustawieniach prywatności pulpitu, a potem spróbuj ponownie.",
   "error.agent.terminalNoAgent": "Folderu tego agenta nie ma na tym komputerze.",
   "error.agent.terminalFailed": "Nie udało się uruchomić terminala.",
   "error.agent.retryUnavailable": "Tej tury nie można teraz ponowić.",

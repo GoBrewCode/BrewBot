@@ -1,9 +1,9 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Duration, Effect, Exit, Fiber, Scope } from "effect";
 import type { BrowserHost } from "../backend/browser-host";
 import { runCauseEffect } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("host-sign-in-pages");
+const logger = createBrewBotLogger("host-sign-in-pages");
 
 const RESULT_KEPT_MS = 60_000;
 

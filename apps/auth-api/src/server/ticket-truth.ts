@@ -1,5 +1,5 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
 import { Duration, Effect, Fiber, Option, Schema } from "effect";
 import type { AccountLive } from "./account-live-object";
 import { sha256 } from "./crypto";

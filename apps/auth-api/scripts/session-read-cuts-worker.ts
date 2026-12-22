@@ -3,7 +3,7 @@ import "../src/routes/v1/auth/logout";
 import "../src/routes/v1/me";
 import "../src/routes/v1/mobile-auth/session";
 import "../src/routes/v2/remote/sessions/index";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import { Effect } from "effect";
 import type { AccountLive } from "../src/server/account-live-object";
 import { withD1RequestSession } from "../src/server/d1-request-session";

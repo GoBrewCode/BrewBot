@@ -2,8 +2,8 @@ import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { type DynamicRecord, isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -11,7 +11,7 @@ const OUT = join(ROOT, ".openbot-build", "mobile-workspace-cache-perf");
 const WORKLOADS = ["light", "heavy"] as const;
 const MODES = ["full", "change"] as const;
 
-const logger = createOpenBotLogger("mobile-workspace-cache-perf-e2e");
+const logger = createBrewBotLogger("mobile-workspace-cache-perf-e2e");
 const run = promisify(execFile);
 
 function option(name: string): string | null {

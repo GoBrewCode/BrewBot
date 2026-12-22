@@ -84,7 +84,7 @@ export const messages = {
   "dashboard.doc.password.change": "パスワードを変更",
   "dashboard.doc.password.remove": "パスワードを削除",
   "dashboard.doc.password.title": "「{title}」のパスワード",
-  "dashboard.doc.password.text": "公開リンクは変わりません。OpenBot はパスワードを再表示できません。",
+  "dashboard.doc.password.text": "公開リンクは変わりません。BrewBot はパスワードを再表示できません。",
   "dashboard.doc.password.save": "保存",
   "dashboard.doc.unpublishConfirm.title": "「{title}」の公開を停止しますか？",
   "dashboard.doc.unpublishConfirm.text":

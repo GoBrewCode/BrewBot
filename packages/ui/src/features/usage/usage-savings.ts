@@ -1,4 +1,4 @@
-import { analyticsDate, type HostAnalytics } from "@openbot/contracts/ipc";
+import { analyticsDate, type HostAnalytics } from "@brewbot/contracts/ipc";
 import { usageProviders } from "./usage-format";
 
 export const API_KEY_PLAN_ID = "api-key";

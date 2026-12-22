@@ -4,7 +4,7 @@ import type {
   RoutineRun,
   RoutineRunStatus,
   UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   databaseRow,
   databaseRows,
@@ -13,7 +13,7 @@ import {
   requiredStringColumn,
 } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { BrewBotDatabase } from "./openbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -39,7 +39,7 @@ export interface DueRoutineTrigger {
 export class AgentRoutineStore extends RoutineStore {
   readonly #legacyChat = new Map<string, { sequence: number; legacyChat: boolean }>();
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: BrewBotDatabase) {
     super(database, ROUTINE_TABLES.agent);
   }
 

@@ -1,5 +1,5 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { WatchWait } from "@openbot/contracts/watch-protocol";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { WatchWait } from "@brewbot/contracts/watch-protocol";
 import type { LiveConversationPhase } from "@/features/chat/model/live-conversation";
 import type { MobileText } from "@/shared/lib/text";
 import type { CarButton, CarButtonId, CarScreen, CarSheet, CarVoiceState } from "./car-protocol";

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { isDynamicRecord, type DynamicRecord as RpcRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, type DynamicRecord as RpcRecord } from "@brewbot/contracts/runtime-values";
 
 if (process.argv.includes("--version")) {
   process.stdout.write("1.10.0\n");

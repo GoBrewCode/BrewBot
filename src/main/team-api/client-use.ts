@@ -1,4 +1,4 @@
-import { PASSIVE_TEAM_API_ROUTES } from "@openbot/team-client/sync-write-scope";
+import { PASSIVE_TEAM_API_ROUTES } from "@brewbot/team-client/sync-write-scope";
 
 const PASSIVE_PATTERNS: readonly RegExp[] = [
   /^\/v1\/agents\/[^/]+\/conversation\/(?:read|unread)$/u,

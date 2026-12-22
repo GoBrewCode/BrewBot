@@ -1,4 +1,4 @@
-import { localeDirection } from "@openbot/i18n/mobile";
+import { localeDirection } from "@brewbot/i18n/mobile";
 import { DevSettings, I18nManager } from "react-native";
 import { reloadAppOnce } from "@/shared/lib/app-reload";
 import { showConfirmSheet } from "@/shared/lib/state-feedback";

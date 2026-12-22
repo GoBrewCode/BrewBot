@@ -81,7 +81,7 @@ export const messages = {
   "dashboard.doc.password.change": "更改密码",
   "dashboard.doc.password.remove": "移除密码",
   "dashboard.doc.password.title": "“{title}”的密码",
-  "dashboard.doc.password.text": "公开链接不会改变。OpenBot 无法再次显示密码。",
+  "dashboard.doc.password.text": "公开链接不会改变。BrewBot 无法再次显示密码。",
   "dashboard.doc.password.save": "保存",
   "dashboard.doc.unpublishConfirm.title": "要停止发布“{title}”吗？",
   "dashboard.doc.unpublishConfirm.text":

@@ -1,4 +1,4 @@
-import type { ScreenAskSnapshot, ScreenAskWorkspace } from "@openbot/contracts/ipc";
+import type { ScreenAskSnapshot, ScreenAskWorkspace } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screenAskIpcHandlers } from "./screen-ask-handlers";

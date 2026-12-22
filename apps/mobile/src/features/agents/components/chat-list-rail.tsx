@@ -1,4 +1,4 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
+import type { ChannelSummary } from "@brewbot/contracts/ipc";
 import { Link } from "expo-router";
 import { memo, type ReactNode, useCallback, useMemo, useRef } from "react";
 import { FlatList, View } from "react-native";

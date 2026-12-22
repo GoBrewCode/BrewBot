@@ -10,7 +10,7 @@
 .theme-sweep-beam {
   position: fixed;
   inset: 0;
-  z-index: calc(var(--openbot-layer-tooltip) + 1);
+  z-index: calc(var(--brewbot-layer-tooltip) + 1);
   inline-size: 100vw;
   block-size: 100vh;
   pointer-events: none;

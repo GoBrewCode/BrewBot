@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface SpeechPort {
-  selectionSpeech: OpenBotDesktopApi["selectionSpeech"];
+  selectionSpeech: BrewBotDesktopApi["selectionSpeech"];
   voice: Pick<
-    OpenBotDesktopApi["voice"],
+    BrewBotDesktopApi["voice"],
     | "getSpeechSettings"
     | "getGeminiLiveStatus"
     | "setSpeechSettings"
@@ -18,7 +18,7 @@ export interface SpeechPort {
     | "getServer"
     | "onServerSettings"
   >;
-  agent: Pick<OpenBotDesktopApi["agent"], "readConversationPage" | "discardDraftAttachment">;
+  agent: Pick<BrewBotDesktopApi["agent"], "readConversationPage" | "discardDraftAttachment">;
 }
 
 export function speechPort(): SpeechPort {

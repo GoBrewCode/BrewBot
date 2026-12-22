@@ -1,4 +1,4 @@
-import { agentAccessRank, type DashboardCard } from "@openbot/contracts/ipc";
+import { agentAccessRank, type DashboardCard } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

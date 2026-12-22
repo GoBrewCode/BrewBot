@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { app, type BrowserWindow, type WebContents, webContents } from "electron";
 import { z } from "zod";

@@ -1,4 +1,4 @@
-import { CONVERSATION_TRACE_TEXT_LIMIT } from "@openbot/contracts/ipc";
+import { CONVERSATION_TRACE_TEXT_LIMIT } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import { redactMcpValues } from "../mcp-redaction";
 import type { ThreadItem } from "../protocol";

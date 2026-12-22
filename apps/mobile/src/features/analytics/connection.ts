@@ -1,6 +1,6 @@
-import type { RemoteConnectionStage } from "@openbot/team-client";
-import type { RemoteTeamDiagnostic } from "@openbot/team-client/remote-peer";
-import { type CauseCode, httpStatusCause } from "@openbot/telemetry";
+import type { RemoteConnectionStage } from "@brewbot/team-client";
+import type { RemoteTeamDiagnostic } from "@brewbot/team-client/remote-peer";
+import { type CauseCode, httpStatusCause } from "@brewbot/telemetry";
 import type { PhoneVpnState } from "../support/model/phone-network";
 import type { MobileAnalytics } from "./analytics-core";
 import { isConnectionRoute, type MobileEventProperties } from "./events";

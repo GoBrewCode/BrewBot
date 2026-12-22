@@ -1,7 +1,7 @@
-import type { AgentProviderId } from "@openbot/contracts/ipc";
-import type { ProviderCodeLoginState } from "@openbot/ui/components/ProviderCodeLoginDialog";
-import type { ProviderConnection } from "@openbot/ui/components/ProviderPicker";
-import type { ProviderRegion } from "@openbot/ui/components/ProviderRegionDialog";
+import type { AgentProviderId } from "@brewbot/contracts/ipc";
+import type { ProviderCodeLoginState } from "@brewbot/ui/components/ProviderCodeLoginDialog";
+import type { ProviderConnection } from "@brewbot/ui/components/ProviderPicker";
+import type { ProviderRegion } from "@brewbot/ui/components/ProviderRegionDialog";
 
 export type ProviderCodeLoginOpener = "composer" | "transfer";
 

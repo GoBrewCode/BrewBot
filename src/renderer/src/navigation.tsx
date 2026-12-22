@@ -1,8 +1,8 @@
-import { createVisibleMessageSearch } from "@openbot/team-client/conversation-visibility";
-import type { GlobalSearchPage } from "@openbot/ui/components/GlobalSearch";
-import type { AgentMessage } from "@openbot/ui/data";
-import { DRAFT_THREAD_ID, MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
+import { createVisibleMessageSearch } from "@brewbot/team-client/conversation-visibility";
+import type { GlobalSearchPage } from "@brewbot/ui/components/GlobalSearch";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { DRAFT_THREAD_ID, MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onSettled, untrack } from "solid-js";
 import { desktopAnalytics } from "./analytics";
 import { toAgentMessage } from "./app-message-projection";

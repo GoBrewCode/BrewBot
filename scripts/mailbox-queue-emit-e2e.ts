@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Scope } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { conversationContentSignature } from "../src/backend/agent/delivery-content";
@@ -11,7 +11,7 @@ import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-queue-emit-e2e");
@@ -39,7 +39,7 @@ function answer(index: number, createdAt: string): ConversationMessage {
 
 async function startRuntime() {
   const root = await mkdtemp(join(tmpdir(), "openbot-mailbox-queue-emit-"));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
   const events: AgentEvent[] = [];

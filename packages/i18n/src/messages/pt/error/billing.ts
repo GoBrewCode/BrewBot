@@ -22,7 +22,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "O pagamento dos usuários adicionados falhou. Atualize a forma de pagamento e tente novamente.",
   "error.billing.licenseUnavailable": "As licenças não estão disponíveis agora.",
-  "error.billing.googleAppsHostRequired": "Só um servidor OpenBot pode comprar chamadas de apps do Google.",
+  "error.billing.googleAppsHostRequired": "Só um servidor BrewBot pode comprar chamadas de apps do Google.",
   "error.billing.googleAppsRequestInvalid": "A solicitação de chamadas de apps do Google é inválida.",
   "error.billing.googleAppsMonthInvalid":
     "Você só pode comprar chamadas de apps do Google para este mês ou o mês passado.",
@@ -36,7 +36,7 @@ export const messages = {
   "error.billing.licensePlanChange": "Esta licença não pode mudar para esse plano. Cancele-a e compre o novo plano.",
   "error.billing.noLicense": "Esta conta não tem licença.",
   "error.billing.countryRequired":
-    "Informe o país de cobrança antes de pagar. Atualize o OpenBot para fazer isso e tente novamente.",
+    "Informe o país de cobrança antes de pagar. Atualize o BrewBot para fazer isso e tente novamente.",
   "error.billing.detailsInvalid": "Verifique o país e o número de IVA. O número de IVA deve ser do país escolhido.",
   "error.billing.vatIdInvalid":
     "O sistema de IVA da UE não conhece este número de IVA. Verifique o número ou continue sem número de IVA.",

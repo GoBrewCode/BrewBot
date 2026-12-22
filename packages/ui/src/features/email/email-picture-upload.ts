@@ -1,4 +1,4 @@
-import { EMAIL_PICTURE_TYPES, EMAIL_TEMPLATE_LIMITS, type EmailPictureType } from "@openbot/contracts/ipc";
+import { EMAIL_PICTURE_TYPES, EMAIL_TEMPLATE_LIMITS, type EmailPictureType } from "@brewbot/contracts/ipc";
 
 export const EMAIL_PICTURE_ACCEPT = "image/png,image/jpeg,image/gif,image/webp";
 

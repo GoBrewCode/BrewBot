@@ -11,22 +11,22 @@ import {
   type SetNotificationDefaultsInput,
   type SetNotificationExceptionInput,
   type TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { supportsTeamCapability } from "@openbot/contracts/team-protocol/current";
-import { FOLLOW_UPS_CAPABILITY } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { NOTIFICATION_RULES_CAPABILITY } from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { ASSISTANCE_CAPABILITY } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { SERVER_SAFE_MODE_CAPABILITY } from "@openbot/contracts/team-protocol/server-safe-mode-v1";
-import { SYNC_CAPABILITY } from "@openbot/contracts/team-protocol/sync-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { agentEventCanNotify } from "@openbot/team-client/agent-notifications";
-import { type AgentsSync, createAgentsSync } from "@openbot/team-client/client-sync";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import type { createRemoteTeamPeer, RemoteTeamPeerActions } from "@openbot/team-client/remote-peer";
-import { createRemoteConnectionRecovery } from "@openbot/team-client/remote-recovery";
+} from "@brewbot/contracts/ipc";
+import { guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { supportsTeamCapability } from "@brewbot/contracts/team-protocol/current";
+import { FOLLOW_UPS_CAPABILITY } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { NOTIFICATION_RULES_CAPABILITY } from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { ASSISTANCE_CAPABILITY } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { SERVER_SAFE_MODE_CAPABILITY } from "@brewbot/contracts/team-protocol/server-safe-mode-v1";
+import { SYNC_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-v1";
+import { runTeamEffect } from "@brewbot/team-client";
+import { agentEventCanNotify } from "@brewbot/team-client/agent-notifications";
+import { type AgentsSync, createAgentsSync } from "@brewbot/team-client/client-sync";
+import type { RemoteTeamHost } from "@brewbot/team-client/remote-directory";
+import type { createRemoteTeamPeer, RemoteTeamPeerActions } from "@brewbot/team-client/remote-peer";
+import { createRemoteConnectionRecovery } from "@brewbot/team-client/remote-recovery";
 import {
   listAgentNotificationLevels,
   readNotificationRules,
@@ -35,10 +35,10 @@ import {
   setNotificationDefaults,
   setNotificationException,
   setOwnServerNotificationLevel,
-} from "@openbot/team-client/team-admin-requests";
-import { type TeamApiRequest, teamChannelsApi } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
-import { referenceFrom } from "@openbot/user-errors";
+} from "@brewbot/team-client/team-admin-requests";
+import { type TeamApiRequest, teamChannelsApi } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
+import { referenceFrom } from "@brewbot/user-errors";
 import { Effect } from "effect";
 import { agentPictureDataUrl, agentPicturePath, keepSavedAgentPictures, readAgentPicture } from "./web-agent-pictures";
 import { readWebHostCompatibility } from "./web-host-compatibility";

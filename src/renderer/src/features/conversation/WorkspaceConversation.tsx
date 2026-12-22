@@ -1,4 +1,4 @@
-import { type AgentProviderId, isKeyOnlyProvider, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, isKeyOnlyProvider, isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   type AgentModelChoice,
   agentPermissionLevel,
@@ -8,19 +8,19 @@ import {
   sameAgentModelChoice,
   type UpdateAgentAdminSettingsInput,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_BACKGROUND_WORK_STOP_CAPABILITY } from "@openbot/contracts/team-protocol/agent-background-work-v1";
-import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
-import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@openbot/contracts/team-protocol/conversation-unread-from-v1";
-import { MESSAGE_DELETE_CAPABILITY } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { MESSAGE_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/message-pins-v1";
-import { THREAD_MESSAGE_SEARCH_CAPABILITY } from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { withWholePromptText } from "@openbot/team-client/runtime-attention";
-import type { AgentMessage } from "@openbot/ui/data";
-import type { UsageLimitAskCardProps } from "@openbot/ui/features/conversation/BackupModels";
-import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
-import { sidebarAgentWaits } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { AGENT_BACKGROUND_WORK_STOP_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-background-work-v1";
+import { BROWSER_PROFILES_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-profiles-v1";
+import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@brewbot/contracts/team-protocol/conversation-unread-from-v1";
+import { MESSAGE_DELETE_CAPABILITY } from "@brewbot/contracts/team-protocol/message-delete-v1";
+import { MESSAGE_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/message-pins-v1";
+import { THREAD_MESSAGE_SEARCH_CAPABILITY } from "@brewbot/contracts/team-protocol/thread-message-search-v1";
+import { withWholePromptText } from "@brewbot/team-client/runtime-attention";
+import type { AgentMessage } from "@brewbot/ui/data";
+import type { UsageLimitAskCardProps } from "@brewbot/ui/features/conversation/BackupModels";
+import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
+import { sidebarAgentWaits } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
+import { useText } from "@brewbot/ui/text";
 import { createMemo } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { findPromptMessage } from "../../app-message-projection";

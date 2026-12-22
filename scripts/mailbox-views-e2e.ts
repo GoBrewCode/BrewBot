@@ -8,7 +8,7 @@ import { withDatabaseTransaction } from "../src/backend/agent/conversation-runti
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-views-e2e");
 const AGENTS = 85;
@@ -177,7 +177,7 @@ const report: Report = { agents: AGENTS, messages: MESSAGES, timings: {}, passed
 const root = await mkdtemp(join(tmpdir(), "openbot-mailbox-views-"));
 try {
   const path = join(root, "profile");
-  const database = new OpenBotDatabase(path);
+  const database = new BrewBotDatabase(path);
   await runCauseEffect(database.initialize());
   const seeded = seedState();
   report.seedMs = measure(() => database.replaceMailboxState("seed", seeded, "mailbox.seeded"));

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import type { BrowserSignInCookie } from "@openbot/contracts/team-protocol/browser-sign-in-v1";
-import { redactText } from "@openbot/logging";
+import type { BrowserSignInCookie } from "@brewbot/contracts/team-protocol/browser-sign-in-v1";
+import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, session, type WebContents, webContents } from "electron";
 import { BrowserHost } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";

@@ -8,15 +8,15 @@ import {
   parseDashboardRefreshRequest,
   type TeamRole,
   withoutDashboardAgents,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   DASHBOARD_CAPABILITY,
   DASHBOARD_NUMBER_FORMS_CAPABILITY,
   DASHBOARD_REFRESH_CAPABILITY,
   DASHBOARD_ROUTES,
   DASHBOARD_SPARKLINE_CAPABILITY,
-} from "@openbot/contracts/team-protocol/dashboard-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/dashboard-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { DashboardChangeRefused } from "../../backend/dashboard-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { DashboardActionCards } from "../dashboard-service";

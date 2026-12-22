@@ -1,7 +1,7 @@
-import { buttonVariants, ChevronDown } from "@openbot/ui";
-import { SwapLabel, type SwapMotion } from "@openbot/ui/components/SwapLabel";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+import { buttonVariants, ChevronDown } from "@brewbot/ui";
+import { SwapLabel, type SwapMotion } from "@brewbot/ui/components/SwapLabel";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { useText } from "@brewbot/ui/text";
 import { For, Show, untrack } from "solid-js";
 import { AgentPicker, type AgentPickerAgent } from "./AgentPicker";
 

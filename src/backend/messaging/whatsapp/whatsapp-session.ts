@@ -1,5 +1,5 @@
-import { createOpenBotLogger } from "@openbot/logging";
-import type { WhatsAppAuthStore } from "@openbot/whatsapp/auth-store";
+import { createBrewBotLogger } from "@brewbot/logging";
+import type { WhatsAppAuthStore } from "@brewbot/whatsapp/auth-store";
 import {
   type AnyMessageContent,
   type BaileysEventMap,
@@ -22,7 +22,7 @@ import {
   type WAMessage,
   type WAMessageKey,
   type WAVersion,
-} from "@openbot/whatsapp/baileys";
+} from "@brewbot/whatsapp/baileys";
 import { Effect } from "effect";
 import {
   MessagingAdapterError,
@@ -34,7 +34,7 @@ import {
 import type { WhatsAppUpsertWindow } from "./whatsapp-events";
 import { FAILURE_NOTICE_SUFFIX } from "./whatsapp-loop-guard";
 
-const logger = createOpenBotLogger("whatsapp");
+const logger = createBrewBotLogger("whatsapp");
 
 export interface WhatsAppSocket {
   ev: { on<T extends keyof BaileysEventMap>(event: T, listener: (arg: BaileysEventMap[T]) => void): void };
@@ -182,7 +182,7 @@ export class WhatsAppSession {
   #socket: WhatsAppSocket | null = null;
   #state: WhatsAppSessionState = "stopped";
   #started = false;
-  #browserName = "OpenBot";
+  #browserName = "BrewBot";
   #attempt = 0;
   #restartedOnce = false;
   #codeShown = false;
@@ -249,7 +249,7 @@ export class WhatsAppSession {
     if (this.#started) return;
     this.#started = true;
     this.#historySent = this.#store.linked;
-    this.#browserName = options.codeLink ? "Chrome" : "OpenBot";
+    this.#browserName = options.codeLink ? "Chrome" : "BrewBot";
     this.#attempt = 0;
     this.#stalls = [];
     this.#setState("connecting");

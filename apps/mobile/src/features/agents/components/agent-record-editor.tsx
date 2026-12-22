@@ -1,5 +1,5 @@
-import { eventFilterDraftsValid, eventFiltersFromDrafts } from "@openbot/contracts/event-filter-value";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { eventFilterDraftsValid, eventFiltersFromDrafts } from "@brewbot/contracts/event-filter-value";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentMemorySelectionState,
   type ArchivedAgentMemory,
@@ -14,17 +14,17 @@ import {
   type SaveEventRoutineInput,
   type UpdateRoutineInput,
   type RoutineWebhookTrigger as WebhookTriggerFields,
-} from "@openbot/contracts/ipc";
-import type { EventRoutineOwner, WebhookSecret } from "@openbot/contracts/ipc-events";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/ipc";
+import type { EventRoutineOwner, WebhookSecret } from "@brewbot/contracts/ipc-events";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { routineOnceInstant } from "@brewbot/team-client/routine-schedule";
 import {
   type RoutineScheduleDraft,
   routineDraftProblemCode,
   routineScheduleFromDraft,
   routineScheduleToDraft,
   switchDraftKind,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { type QueryKey, useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
@@ -160,7 +160,7 @@ export function MemoryEditor({
   const archive = useRecordAction(undefined, "mobile.agent.record.archiveMemoryFailed");
   const canArchive = useMobileWorkspaceSelector((current) => current.canArchiveAgentMemories(agent.serverId));
   const selected = selection?.selections.find((entry) => entry.memoryId === memory?.id);
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [editedText, setEditedText] = useState<string | undefined>();
   const text = editedText ?? memory?.text ?? "";
   const [savedText, setSavedText] = useState<string | null>(null);
@@ -502,7 +502,7 @@ export function RoutineEditor({
     });
   }
   const { theme } = useUniwind();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [finished, setFinished] = useState(false);
   const [savedDraft, setSavedDraft] = useState<string | null>(null);
   const [edits, setEdits] = useState<{

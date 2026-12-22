@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { lstat, readdir, readFile, readlink, rename, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
-import { API_KEY_NAME_PATTERN } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type LogValue, registerSecretValue, toLogValue } from "@openbot/logging";
+import { API_KEY_NAME_PATTERN } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, type LogValue, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { isMissingFileError } from "./file-errors";
@@ -33,7 +33,7 @@ export function apiKeyFailureLog(failure: AgentApiKeyFailed): LogValue {
   return toLogValue(cause instanceof Error && cause.cause !== undefined ? cause.cause : cause);
 }
 
-const logger = createOpenBotLogger("agent-api-keys");
+const logger = createBrewBotLogger("agent-api-keys");
 
 const skipSync = (step: string) => (failure: AgentApiKeyFailed) =>
   Effect.sync(() =>

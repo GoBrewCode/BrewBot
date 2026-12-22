@@ -1,7 +1,7 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { net } from "electron";
 
-const logger = createOpenBotLogger("onepassword-connector");
+const logger = createBrewBotLogger("onepassword-connector");
 
 const ONEPASSWORD_DOMAINS = ["1password.com", "1password.eu", "1password.ca"] as const;
 const SDK_CLIENT_HEADER = "x-agilebits-client";

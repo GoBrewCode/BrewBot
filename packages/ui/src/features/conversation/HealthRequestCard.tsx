@@ -1,8 +1,8 @@
-import { type HealthType, healthTypesOf, type UiBlockHealthRequest } from "@openbot/contracts/health";
-import type { UiBlockStatus } from "@openbot/contracts/ui-blocks";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, HeartPulse } from "@openbot/ui";
-import { UiBlockCard } from "@openbot/ui/features/conversation/ui-blocks/UiBlockCard";
+import { type HealthType, healthTypesOf, type UiBlockHealthRequest } from "@brewbot/contracts/health";
+import type { UiBlockStatus } from "@brewbot/contracts/ui-blocks";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, HeartPulse } from "@brewbot/ui";
+import { UiBlockCard } from "@brewbot/ui/features/conversation/ui-blocks/UiBlockCard";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 

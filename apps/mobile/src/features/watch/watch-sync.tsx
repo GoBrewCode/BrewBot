@@ -1,6 +1,6 @@
-import type { WatchCommand, WatchErrorCode, WatchResult, WatchSnapshot } from "@openbot/contracts/watch-protocol";
-import type { RemoteWorkspacePreferences } from "@openbot/team-client";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+import type { WatchCommand, WatchErrorCode, WatchResult, WatchSnapshot } from "@brewbot/contracts/watch-protocol";
+import type { RemoteWorkspacePreferences } from "@brewbot/team-client";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import * as Crypto from "expo-crypto";
 import * as Notifications from "expo-notifications";
 import { type ReactNode, useCallback, useEffect, useRef } from "react";
@@ -88,7 +88,7 @@ export function WatchSync(props: WatchSyncProps): ReactNode {
 function WatchLinkSync({ servers, serversReady, agents, preferences, capabilities, teamApi }: WatchSyncProps): null {
   const text = useText();
   const { t, errorMessage } = text;
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const { session } = useMobileSession();
   const sessionRef = useRef(session);
   sessionRef.current = session;

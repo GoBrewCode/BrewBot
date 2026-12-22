@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { unstable_dev } from "wrangler";
 import type { UploadedContentCheck } from "./uploaded-content-worker";
 

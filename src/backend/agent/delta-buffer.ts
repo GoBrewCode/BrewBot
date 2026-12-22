@@ -1,11 +1,11 @@
-import type { AgentEvent, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
-import type { OpenBotDatabase, StreamingMessageWrite } from "../openbot-database";
+import type { AgentEvent, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
+import type { BrewBotDatabase, StreamingMessageWrite } from "../openbot-database";
 import { perfCount } from "../perf-probe-hooks";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { copyReplyFragment } from "./reply-mask";
 
-const logger = createOpenBotLogger("delta-buffer");
+const logger = createBrewBotLogger("delta-buffer");
 
 const STORAGE_FAILURE_CODES = new Set([5, 6, 10, 13, 14]);
 const SEND_INTERVAL_MS = 100;
@@ -46,13 +46,13 @@ export interface DeltaBufferHooks {
 
 export interface DeltaBufferOptions {
   conversation: ConversationRuntime;
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   hooks: DeltaBufferHooks;
 }
 
 export class DeltaBuffer {
   readonly #conversation: ConversationRuntime;
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
   readonly #hooks: DeltaBufferHooks;
   readonly #messages = new Map<string, StreamingMessage>();
   #sendTick: NodeJS.Timeout | null = null;
@@ -177,7 +177,7 @@ export class DeltaBuffer {
     if (this.#messages.size === 0) return;
     const saving = this.#takeAll();
     perfCount("delta.flush");
-    let results: ReturnType<OpenBotDatabase["persistStreamingMessages"]>;
+    let results: ReturnType<BrewBotDatabase["persistStreamingMessages"]>;
     try {
       results = this.#database.persistStreamingMessages(
         saving.map(({ snapshot, message }) => streamingWrite(snapshot, message)),

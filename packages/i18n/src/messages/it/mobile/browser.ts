@@ -48,7 +48,7 @@ export const messages = {
   "mobile.browser.status.offline": "Il server non è collegato.",
   "mobile.browser.status.noTab": "{name} non ha schede del browser aperte.",
   "mobile.browser.status.unsupported":
-    "Questo server non è in grado di mostrare il proprio browser su un telefono. Aggiorna OpenBot su questo server.",
+    "Questo server non è in grado di mostrare il proprio browser su un telefono. Aggiorna BrewBot su questo server.",
   "mobile.browser.status.off": "Il browser non è disponibile in questa versione dell’app.",
   "mobile.browser.notice.copied": "Copiato sul tuo telefono.",
   "mobile.browser.notice.nothingSelected": "Nessuna selezione nella pagina.",
@@ -106,5 +106,5 @@ export const messages = {
   "mobile.browser.httpSignIn.username": "Nome utente",
   "mobile.browser.httpSignIn.password": "Password",
   "mobile.browser.httpSignIn.submit": "Accedi",
-  "mobile.browser.httpSignIn.failed": "OpenBot non è riuscito a inviare l’accesso.",
+  "mobile.browser.httpSignIn.failed": "BrewBot non è riuscito a inviare l’accesso.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -7,14 +7,14 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   overflow: hidden;
-  padding: var(--openbot-space-3) var(--openbot-space-4) var(--openbot-space-2);
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: 0 0 0 1px var(--openbot-border);
-  color: var(--openbot-text-primary);
-  font-family: var(--openbot-font-sans);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--brewbot-border);
+  color: var(--brewbot-text-primary);
+  font-family: var(--brewbot-font-sans);
 }
 
 .agent-delete-undo-toast-actions {
@@ -35,18 +35,18 @@
 
 .agent-delete-undo-toast-title {
   overflow: hidden;
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-medium);
-  line-height: var(--openbot-leading-md);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-md);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .agent-delete-undo-toast-detail {
   overflow: hidden;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -64,7 +64,7 @@
 }
 
 .agent-delete-undo-toast-bar .ui-progress-fill {
-  background: var(--openbot-accent);
-  transition-duration: var(--openbot-duration-fast);
+  background: var(--brewbot-accent);
+  transition-duration: var(--brewbot-duration-fast);
   transition-timing-function: linear;
 }

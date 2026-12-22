@@ -86,7 +86,7 @@ export const messages = {
   "dashboard.doc.password.change": "Changer le mot de passe",
   "dashboard.doc.password.remove": "Supprimer le mot de passe",
   "dashboard.doc.password.title": "Mot de passe de « {title} »",
-  "dashboard.doc.password.text": "Le lien public ne change pas. OpenBot ne peut plus afficher le mot de passe.",
+  "dashboard.doc.password.text": "Le lien public ne change pas. BrewBot ne peut plus afficher le mot de passe.",
   "dashboard.doc.password.save": "Enregistrer",
   "dashboard.doc.unpublishConfirm.title": "Arrêter la publication de « {title} » ?",
   "dashboard.doc.unpublishConfirm.text":

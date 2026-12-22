@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { HostSharedInstructions } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { HostSharedInstructions } from "@brewbot/contracts/ipc";
 import { useState } from "react";
 import { useUniwind } from "uniwind";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

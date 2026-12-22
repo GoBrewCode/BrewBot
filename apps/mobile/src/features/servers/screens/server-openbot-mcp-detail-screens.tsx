@@ -1,4 +1,4 @@
-import { mcpLabel } from "@openbot/i18n/mobile";
+import { mcpLabel } from "@brewbot/i18n/mobile";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -160,7 +160,7 @@ export function ServerOpenBotMcpConnectionScreen() {
 
 export function ServerOpenBotMcpConnectScreen() {
   const { t, errorMessage } = useText();
-  const success = String(useCSSVariable("--openbot-success"));
+  const success = String(useCSSVariable("--brewbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
   const serverName = useMobileWorkspaceSelector(

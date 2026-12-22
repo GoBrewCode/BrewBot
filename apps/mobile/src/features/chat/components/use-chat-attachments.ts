@@ -4,11 +4,11 @@ import {
   attachmentMimeTypeForName,
   isSupportedAttachmentName,
   isSupportedAttachmentNameFor,
-} from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES } from "@openbot/contracts/team-protocol/v2";
-import { bytesToBase64 } from "@openbot/team-client/base64";
-import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@openbot/team-client/remote-peer";
+} from "@brewbot/contracts/attachment-files";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES } from "@brewbot/contracts/team-protocol/v2";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
+import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@brewbot/team-client/remote-peer";
 import * as Crypto from "expo-crypto";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";

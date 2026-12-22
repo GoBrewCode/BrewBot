@@ -1,4 +1,4 @@
-import type { AccountUsage } from "@openbot/contracts/ipc";
+import type { AccountUsage } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Scope } from "effect";
 import type { AgentProvider } from "../agent-client";
 import type { ModelAccountUsage } from "./account-usage";

@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { pasteCodeSignInSupported } from "@openbot/contracts/agent-providers";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+import { pasteCodeSignInSupported } from "@brewbot/contracts/agent-providers";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Option, Schema } from "effect";
 import { googleSignInPageWithChooser } from "../acp-sign-in";
 import { shellQuote } from "../automation-command";

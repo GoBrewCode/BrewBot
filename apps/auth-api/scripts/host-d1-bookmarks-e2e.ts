@@ -2,13 +2,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { ACCOUNT_BOOKMARK_HEADER, ACCOUNT_HOST_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER, ACCOUNT_HOST_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
 import {
   accountBookmark,
   accountBookmarkHeaders,
   adoptAccountBookmark,
   rememberAccountBookmark,
-} from "@openbot/team-client/account-bookmark";
+} from "@brewbot/team-client/account-bookmark";
 import { Effect, Schema } from "effect";
 import { CentralAuthTransport } from "../../../src/main/central-auth-effects";
 import { observedD1, primaryD1 } from "../src/server/observed-d1";

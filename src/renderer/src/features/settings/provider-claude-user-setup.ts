@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { ProviderClaudeUserSetup } from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import type { ProviderClaudeUserSetup } from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostClaudeUserSetupCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getClaudeUserSetup" | "setClaudeUserSetup"
 >;
 

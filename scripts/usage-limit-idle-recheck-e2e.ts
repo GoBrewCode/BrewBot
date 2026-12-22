@@ -21,7 +21,7 @@ const { ConversationRuntime } = await import("../src/backend/agent/conversation-
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const resetsAt = Math.floor(Date.now() / 1000) + 3600;
@@ -119,7 +119,7 @@ function reading(usage: { limits: { primary?: { usedPercent: number } | null }[]
 }
 
 const executable = await installFakeCodex(join(root, "codex"));
-const store = new AgentStore(join(root, "profile"), home, new OpenBotDatabase(join(root, "profile")));
+const store = new AgentStore(join(root, "profile"), home, new BrewBotDatabase(join(root, "profile")));
 const providers = new ProviderRuntime({
   offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "codex"),
   conversation: new ConversationRuntime(

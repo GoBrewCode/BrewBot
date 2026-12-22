@@ -3,7 +3,7 @@ import {
   EMAIL_TEMPLATE_LIMITS,
   type EmailPictureType,
   type EmailTemplatePicture,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";

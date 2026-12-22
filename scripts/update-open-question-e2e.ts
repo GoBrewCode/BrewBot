@@ -4,9 +4,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { IncomingMessage, ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import { join, resolve } from "node:path";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import type {
   ConversationMessage,
   ConversationSnapshot,
@@ -14,12 +11,15 @@ import type {
   TeamMemberSummary,
   UpdatePreference,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   HOST_UPDATE_CAPABILITY,
   HOST_UPDATE_CODECS,
   HOST_UPDATE_ROUTES,
-} from "@openbot/contracts/team-protocol/host-update-v1";
+} from "@brewbot/contracts/team-protocol/host-update-v1";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";

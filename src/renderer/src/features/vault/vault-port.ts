@@ -4,7 +4,7 @@ import type {
   VaultSecretRequest,
   VaultState,
   VaultTwoStepCodes,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface VaultCalls {
   list(): Promise<VaultState>;

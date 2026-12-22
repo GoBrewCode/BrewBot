@@ -1,4 +1,4 @@
-import type { SidebarLayoutSnapshot, SidebarPinKind } from "@openbot/contracts/ipc";
+import type { SidebarLayoutSnapshot, SidebarPinKind } from "@brewbot/contracts/ipc";
 import {
   useMobileWorkspaceReader,
   useMobileWorkspaceSelector,

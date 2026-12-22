@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/webClient";
 
 export const messages = {
-  "webClient.loading": "OpenBot açılıyor…",
+  "webClient.loading": "BrewBot açılıyor…",
   "webClient.loadingLine.wake": "Ajanlar uyanıyor…",
   "webClient.loadingLine.coffee": "Ajanlar için kahve demleniyor…",
   "webClient.loadingLine.tokens": "Tokenlar parmakla sayılıyor…",
   "webClient.loadingLine.prompts": "İstemlerin düğümleri çözülüyor…",
   "webClient.loadingLine.sleepy": "Uykulu olana nazikçe soruluyor…",
   "webClient.loadingLine.almost": "Neredeyse bitti. Herhalde.",
-  "webClient.slowLoad.title": "OpenBot her zamankinden uzun sürüyor",
+  "webClient.slowLoad.title": "BrewBot her zamankinden uzun sürüyor",
   "webClient.slowLoad.body": "İnternet bağlantınızı kontrol edin, ardından sayfayı yeniden yükleyin.",
   "webClient.slowLoad.reload": "Yeniden yükle",
   "webClient.login.failed": "Oturum açılamadı.",
@@ -18,8 +18,8 @@ export const messages = {
   "webClient.login.wait": "Başka bir kod istemek için biraz bekleyin.",
   "webClient.login.accountInvalid": "Hesap yanıtı geçersiz.",
   "webClient.login.responseInvalid": "Oturum açma yanıtı geçersiz.",
-  "webClient.phoneApp.title": "OpenBot uygulamasını kullanın",
-  "webClient.phoneApp.description": "Telefonda OpenBot en iyi uygulamada çalışır. Aynı e-posta ile giriş yapın.",
+  "webClient.phoneApp.title": "BrewBot uygulamasını kullanın",
+  "webClient.phoneApp.description": "Telefonda BrewBot en iyi uygulamada çalışır. Aynı e-posta ile giriş yapın.",
   "webClient.phoneApp.ios": "iPhone için indir",
   "webClient.phoneApp.android": "Android için indir",
   "webClient.phoneApp.continue": "Tarayıcıda devam et",
@@ -28,19 +28,19 @@ export const messages = {
   "webClient.notice.hostsFailed": "Sunucularınız yüklenemedi",
   "webClient.notice.connectComputer": "Bir sunucu bağlayın",
   "webClient.connect.description":
-    "Bu tarayıcıdan ajanlarınızla sohbet etmek için OpenBot'u bilgisayarınızda çalıştırın. Bir davetle bir sunucuya da katılabilirsiniz.",
+    "Bu tarayıcıdan ajanlarınızla sohbet etmek için BrewBot'u bilgisayarınızda çalıştırın. Bir davetle bir sunucuya da katılabilirsiniz.",
   "webClient.connect.descriptionHosted":
-    "Bu tarayıcıdan ajanlarınızla sohbet etmek için barındırılan bir sunucu oluşturun. OpenBot'u bilgisayarınızda da çalıştırabilir veya bir davetle bir sunucuya katılabilirsiniz.",
-  "webClient.connect.stepInstall": "OpenBot'u bilgisayarınıza kurun ve açın.",
+    "Bu tarayıcıdan ajanlarınızla sohbet etmek için barındırılan bir sunucu oluşturun. BrewBot'u bilgisayarınızda da çalıştırabilir veya bir davetle bir sunucuya katılabilirsiniz.",
+  "webClient.connect.stepInstall": "BrewBot'u bilgisayarınıza kurun ve açın.",
   "webClient.connect.stepSignIn": "E-posta adresinizle oturum açın.",
   "webClient.connect.stepRemote":
-    "OpenBot'ta Sunucu ayarları > Üyeler bölümünü açın ve Bu sunucuyu yayımla seçeneğini etkinleştirin.",
-  "webClient.notice.download": "OpenBot'u indir",
+    "BrewBot'ta Sunucu ayarları > Üyeler bölümünü açın ve Bu sunucuyu yayımla seçeneğini etkinleştirin.",
+  "webClient.notice.download": "BrewBot'u indir",
   "webClient.notice.createServer": "Barındırılan sunucu oluştur",
   "webClient.notice.join": "Davetle katıl",
   "webClient.notice.refreshHosts": "Sunucuları yenile",
   "webClient.otherTab.title": "{name} başka bir sekmede açık",
-  "webClient.otherTab.description": "OpenBot bir sunucuyu aynı anda yalnızca bir sekmede kullanabilir.",
+  "webClient.otherTab.description": "BrewBot bir sunucuyu aynı anda yalnızca bir sekmede kullanabilir.",
   "webClient.otherTab.useHere": "Burada kullan",
   "webClient.agent.modelsFailed": "Sunucu modelleri yüklenemedi.",
   "webClient.agent.refreshFailed":
@@ -51,9 +51,9 @@ export const messages = {
   "webClient.voice.notSetUp":
     "Bu sunucuda konuşma tanıma ayarlanmamış. Sahibi veya bir yönetici, Sunucu ayarları → Ajanlar → Konuşma tanıma bölümünden bir model seçebilir.",
   "webClient.voice.notUnderstood":
-    "OpenBot bu kaydı anlayamadı. Yeniden konuşun. Bu tekrar olursa, bu sunucunun sahibi veya bir yönetici Sunucu ayarları → Ajanlar → Konuşma tanıma bölümünden başka bir model seçebilir.",
+    "BrewBot bu kaydı anlayamadı. Yeniden konuşun. Bu tekrar olursa, bu sunucunun sahibi veya bir yönetici Sunucu ayarları → Ajanlar → Konuşma tanıma bölümünden başka bir model seçebilir.",
   "webClient.settings.preferences.title": "Tercihler",
-  "webClient.settings.preferences.description": "OpenBot'un bu tarayıcıdaki dilini ve seslerini seçin.",
+  "webClient.settings.preferences.description": "BrewBot'un bu tarayıcıdaki dilini ve seslerini seçin.",
   "webClient.error.checkConversation": "Yeniden göndermeden önce konuşmayı denetleyin.",
   "webClient.error.hostReported": "Sunucu bir hata bildirdi. Konuşmayı ve sunucu durumunu kontrol edin.",
   "webClient.error.requestFailed": "İstek tamamlanamadı.",
@@ -81,14 +81,14 @@ export const messages = {
   "webClient.error.identityChanged": "Sunucu kimliği değişti. Bağlantı reddedildi.",
   "webClient.error.connectionUnavailable": "Sunucu bağlantısı kullanılamıyor.",
   "webClient.error.incompatible":
-    "Bu sunucu OpenBot web ile uyumlu değil. Sunucuyu güncelleyip bu sayfayı yeniden yükleyin.",
+    "Bu sunucu BrewBot web ile uyumlu değil. Sunucuyu güncelleyip bu sayfayı yeniden yükleyin.",
   "webClient.error.sendUnconfirmed": "Mesajın iletildiği doğrulanmadı. Yeniden göndermeden önce sayfayı yenileyin.",
   "webClient.error.fileType": "Bu dosya türünü eklemek için sunucuyu güncelleyin.",
   "webClient.error.uploadCancelled": "Ek yükleme iptal edildi.",
   "webClient.error.duplication": "Bu sunucu ajan çoğaltmayı desteklemiyor.",
   "webClient.error.connectServerFirst": "Önce bu sunucuyla bağlantı kurun.",
   "webClient.error.agentInstallNotAllowed":
-    "Buraya yalnızca sahip veya yönetici ajan ekleyebilir ve sunucuda güncel bir OpenBot çalışmalıdır.",
+    "Buraya yalnızca sahip veya yönetici ajan ekleyebilir ve sunucuda güncel bir BrewBot çalışmalıdır.",
   "webClient.error.linkDesktopOnly": "Bu bağlantıyı yalnızca masaüstü uygulaması açabilir.",
   "webClient.error.saveEndpointOffline": "Bir uç noktayı kaydetmek için sunucunuza bağlanın.",
   "webClient.error.removeEndpointOffline": "Bir uç noktayı kaldırmak için sunucunuza bağlanın.",

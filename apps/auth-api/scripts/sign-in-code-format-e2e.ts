@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { ONE_TIME_CODE_ALPHABET } from "@openbot/contracts/validation";
+import { ONE_TIME_CODE_ALPHABET } from "@brewbot/contracts/validation";
 import { Effect } from "effect";
 import { getPlatformProxy } from "wrangler";
 import { AuthService } from "../src/server/auth-service";

@@ -1,6 +1,6 @@
-import { DASHBOARD_PAGE_LIMITS, type DashboardPageSummary } from "@openbot/contracts/ipc";
-import { buttonVariants, Check, DropdownMenu, LayoutDashboard, Plus, RefreshCw } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { DASHBOARD_PAGE_LIMITS, type DashboardPageSummary } from "@brewbot/contracts/ipc";
+import { buttonVariants, Check, DropdownMenu, LayoutDashboard, Plus, RefreshCw } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { TabShape } from "../conversation/TabShape";

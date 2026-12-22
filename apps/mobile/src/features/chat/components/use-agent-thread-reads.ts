@@ -1,6 +1,6 @@
-import type { AgentTask, AgentTaskReadState } from "@openbot/contracts/ipc";
-import type { AttentionQueueSnapshot } from "@openbot/contracts/team-protocol/attention-queue-v1";
-import type { AgentThreadUnread } from "@openbot/team-client/team-api-requests";
+import type { AgentTask, AgentTaskReadState } from "@brewbot/contracts/ipc";
+import type { AttentionQueueSnapshot } from "@brewbot/contracts/team-protocol/attention-queue-v1";
+import type { AgentThreadUnread } from "@brewbot/team-client/team-api-requests";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

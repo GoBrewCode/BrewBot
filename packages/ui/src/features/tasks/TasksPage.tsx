@@ -1,38 +1,38 @@
-import type { AgentTask, DraftAttachment } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AgentTask, DraftAttachment } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   plainTaskTitle,
   TASKS_CLOSED_SHOWN,
   type TasksSectionId,
   taskSections,
   taskTone,
-} from "@openbot/team-client/agent-tasks";
-import { ArrowUp, Button, LoaderCircle, Mic, X } from "@openbot/ui";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { AgentSearchSelect, agentOf } from "@openbot/ui/features/agents/AgentSearchSelect";
-import { AgentTaskMark, type AgentTaskWait, agentTaskStatus } from "@openbot/ui/features/conversation/AgentTasks";
+} from "@brewbot/team-client/agent-tasks";
+import { ArrowUp, Button, LoaderCircle, Mic, X } from "@brewbot/ui";
+import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { AgentSearchSelect, agentOf } from "@brewbot/ui/features/agents/AgentSearchSelect";
+import { AgentTaskMark, type AgentTaskWait, agentTaskStatus } from "@brewbot/ui/features/conversation/AgentTasks";
 import {
   ComposerAttachmentRow,
   type ComposerPendingImage,
-} from "@openbot/ui/features/conversation/ComposerAttachmentRow";
+} from "@brewbot/ui/features/conversation/ComposerAttachmentRow";
 import {
   ComposerEditor,
   type ComposerPasteResult,
   type ComposerSelection,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import { ComposerNotice } from "@openbot/ui/features/conversation/ComposerNotice";
-import { ComposerStackCard } from "@openbot/ui/features/conversation/ComposerStackCard";
-import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
+} from "@brewbot/ui/features/conversation/ComposerEditor";
+import { ComposerNotice } from "@brewbot/ui/features/conversation/ComposerNotice";
+import { ComposerStackCard } from "@brewbot/ui/features/conversation/ComposerStackCard";
+import type { SendShortcut } from "@brewbot/ui/features/conversation/send-shortcut";
 import {
   type VoicePhase,
   VoiceRecordingMorph,
   voiceButtonLabel,
-} from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { PageHeader, type PageHeaderFrame } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { PageHeader, type PageHeaderFrame } from "@brewbot/ui/features/window/PageHeader";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { createComposerRowsResize } from "../conversation/createComposerRowsResize";

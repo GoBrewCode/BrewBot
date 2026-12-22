@@ -79,7 +79,7 @@ function EmailThreadRowContent({
     "foreground",
     "muted",
   ]);
-  const [control, warning, sheet] = useCSSVariable(["--openbot-bg-control", "--openbot-warning", "--openbot-bg-sheet"]);
+  const [control, warning, sheet] = useCSSVariable(["--brewbot-bg-control", "--brewbot-warning", "--brewbot-bg-sheet"]);
   const person = item.sentRecipient ?? item.from;
   const name = senderName(person);
   const time = emailRowTime(item.at, format);

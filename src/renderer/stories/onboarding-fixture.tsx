@@ -1,13 +1,13 @@
-import { isManagedRuntimeProvider, type ManagedProviderId } from "@openbot/contracts/agent-providers";
-import type { AgentProviderId, AgentProviderStatus, AgentStatus, ProviderRuntimeStatus } from "@openbot/contracts/ipc";
-import { Toaster, toast } from "@openbot/ui";
+import { isManagedRuntimeProvider, type ManagedProviderId } from "@brewbot/contracts/agent-providers";
+import type { AgentProviderId, AgentProviderStatus, AgentStatus, ProviderRuntimeStatus } from "@brewbot/contracts/ipc";
+import { Toaster, toast } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { FirstRunFlowProps } from "../src/features/onboarding/FirstRunFlow";
 import { providerKeyApi } from "../src/features/settings/provider-key-api";
 import { STORY_AGENT_STATUS } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 import { createFakeConnection } from "./provider-connection-fixture";
 
 export const noProvidersConnectedAgentStatus: AgentStatus = {
@@ -93,7 +93,7 @@ const downloadedRuntimeStatuses = (): Record<ManagedProviderId, ProviderRuntimeS
 
 export function MockedOnboardingApi(props: { permissions?: boolean; children: JSX.Element }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   if (props.permissions) {
     mock.api.computerUse.getState = async () => ({
       browserProfileAccess: true,

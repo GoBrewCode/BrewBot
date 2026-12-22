@@ -1,4 +1,4 @@
-import { emailDomainOf, isEmailAddress, type LicenseDesktopApi, type SentMessageStats } from "@openbot/contracts/ipc";
+import { emailDomainOf, isEmailAddress, type LicenseDesktopApi, type SentMessageStats } from "@brewbot/contracts/ipc";
 import { Option, Schema } from "effect";
 
 const REMINDER_AFTER_MS = 14 * 86_400_000;

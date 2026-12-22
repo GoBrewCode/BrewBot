@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
-import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
+import { translateFor } from "@brewbot/i18n";
+import type { RemoteRequestRecord } from "@brewbot/team-client/sync-profile";
 import type { BrowserContext, Page } from "playwright-core";
 import { WAIT_MS } from "./channel-e2e-support";
 

@@ -1,5 +1,5 @@
-import type { DraftAttachment } from "@openbot/contracts/ipc";
-import { Button, CircleAlert, FileNameText, ImageRemoveButton, RadialProgress, RotateCcw, Spinner } from "@openbot/ui";
+import type { DraftAttachment } from "@brewbot/contracts/ipc";
+import { Button, CircleAlert, FileNameText, ImageRemoveButton, RadialProgress, RotateCcw, Spinner } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";

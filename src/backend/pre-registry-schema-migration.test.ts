@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const appliedAt = "2026-10-17T12:00:00.000Z";
 
@@ -38,7 +38,7 @@ function releasedDatabase({ tag, markers }: ReleasedSchema): DatabaseSync {
 function freshDatabase(): DatabaseSync {
   const db = new DatabaseSync(":memory:");
   databases.push(db);
-  migrateOpenBotDatabase(db, { appliedAt });
+  migrateBrewBotDatabase(db, { appliedAt });
   return db;
 }
 
@@ -247,7 +247,7 @@ describe("upgrade from a released schema before the migration registry", () => {
     const kept = Object.fromEntries(Object.entries(releasedColumns).filter(([table]) => !CHANGED_TABLES.has(table)));
     const before = releasedRows(db, kept);
 
-    migrateOpenBotDatabase(db, { appliedAt });
+    migrateBrewBotDatabase(db, { appliedAt });
 
     expect(releasedRows(db, kept)).toEqual(before);
     expectHealthy(db);
@@ -339,7 +339,7 @@ describe("upgrade from a released schema before the migration registry", () => {
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version = 8
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
 
-    expect(() => migrateOpenBotDatabase(db, { appliedAt })).toThrow("migration to version 8 failed");
+    expect(() => migrateBrewBotDatabase(db, { appliedAt })).toThrow("migration to version 8 failed");
     expect(userTables(db)).toEqual(Object.keys(tables).sort());
     expect(releasedRows(db, tables)).toEqual(before);
     expect(columnNames(db, "projection_reactions")).toEqual(tables.projection_reactions);
@@ -351,7 +351,7 @@ describe("upgrade from a released schema before the migration registry", () => {
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
 
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db, { appliedAt });
+    migrateBrewBotDatabase(db, { appliedAt });
     expectHealthy(db);
     expect(db.prepare("SELECT COUNT(*) AS count FROM projection_thread_messages").get()).toEqual({ count: 3 });
   });

@@ -7,8 +7,8 @@ import {
   decodeTeamProtocolV2FileChunk,
   decodeTeamProtocolV2FileControlFrame,
   encodeTeamProtocolV2Frame,
-} from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/v2";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { createRemoteFileSender } from "../packages/team-client/src/file-upload";
 

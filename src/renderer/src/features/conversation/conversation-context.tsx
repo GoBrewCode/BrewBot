@@ -8,12 +8,12 @@ import {
   type ConversationSnapshot,
   keepsEarlierMessages,
   openExchangesOutside,
-} from "@openbot/contracts/ipc";
-import { THREAD_MESSAGE_SEARCH_PAGE_LIMIT } from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { createVisibleMessageSearch } from "@openbot/team-client/conversation-visibility";
-import type { AgentMessage, ComposerThreadMessageMatch } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { THREAD_MESSAGE_SEARCH_PAGE_LIMIT } from "@brewbot/contracts/team-protocol/thread-message-search-v1";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import { createVisibleMessageSearch } from "@brewbot/team-client/conversation-visibility";
+import type { AgentMessage, ComposerThreadMessageMatch } from "@brewbot/ui/data";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createStore, onCleanup, untrack } from "solid-js";
 import { noteAgentRequest } from "../../agent-requests";
 import { desktopAnalytics } from "../../analytics";

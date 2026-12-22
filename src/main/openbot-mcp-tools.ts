@@ -1,9 +1,9 @@
 import { open } from "node:fs/promises";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentSummary, AttachmentSummary, McpServerConfig, QueueDelivery } from "@brewbot/contracts/ipc";
+import { containsSecret, redactText, toLogValue } from "@brewbot/logging";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentSummary, AttachmentSummary, McpServerConfig, QueueDelivery } from "@openbot/contracts/ipc";
-import { containsSecret, redactText, toLogValue } from "@openbot/logging";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import { type McpTaskGrant, permitsMcpTasks } from "../backend/agent/mcp-task-access";

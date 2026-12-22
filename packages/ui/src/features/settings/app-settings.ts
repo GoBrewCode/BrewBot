@@ -9,7 +9,7 @@ import {
   DEFAULT_REMOTE_SESSION_REUSE_PREFERENCE,
   type ExternalLinkTarget,
   type QuitGuard,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { SEND_SHORTCUT_MODES } from "../conversation/send-shortcut";
 
 export type SendShortcutMode = (typeof SEND_SHORTCUT_MODES)[number];

@@ -1,4 +1,4 @@
-import type { EmailPerson, EmailTag } from "@openbot/contracts/ipc";
+import type { EmailPerson, EmailTag } from "@brewbot/contracts/ipc";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -70,7 +70,7 @@ export function SenderPicture({
   pictures: readonly string[];
   size?: number;
 }) {
-  const canvas = String(useCSSVariable("--openbot-email-canvas"));
+  const canvas = String(useCSSVariable("--brewbot-email-canvas"));
   const [, setFailures] = useState(0);
   const [loadedUri, setLoadedUri] = useState<string | null>(null);
   const uri = pictures.find((candidate) => !failedPictures.has(candidate));

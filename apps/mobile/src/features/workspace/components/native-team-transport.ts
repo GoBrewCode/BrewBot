@@ -1,10 +1,10 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import type { SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
-import type { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_WEB_CLIENT_PROTOCOL } from "@brewbot/contracts/team-protocol/current";
+import type { SyncServerMessage } from "@brewbot/contracts/team-protocol/sync-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { sourceText } from "@brewbot/i18n/source";
+import { runTeamEffect } from "@brewbot/team-client";
+import type { RemoteTeamDirectoryClient } from "@brewbot/team-client/remote-directory";
 import {
   createRemoteTeamPeer,
   type RemoteTeamCommandResult,
@@ -12,8 +12,8 @@ import {
   type RemoteTeamDiagnostic,
   type RemoteTeamEvent,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
-import { createTeamRequestId } from "@openbot/team-client/request-id";
+} from "@brewbot/team-client/remote-peer";
+import { createTeamRequestId } from "@brewbot/team-client/request-id";
 import * as Crypto from "expo-crypto";
 import * as Network from "expo-network";
 import type { ConnectPhase } from "@/features/analytics/connection";

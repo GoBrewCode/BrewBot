@@ -1,4 +1,4 @@
-import type { CustomWidget, CustomWidgetAction, CustomWidgetSnapshot } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget, CustomWidgetAction, CustomWidgetSnapshot } from "@brewbot/contracts/custom-widgets";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

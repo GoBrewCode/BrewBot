@@ -4,22 +4,21 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { Boom } from "@hapi/boom";
 import {
   DEFAULT_WHATSAPP_FAILURE_NOTICES,
   type MessagingConnection,
   NO_ANSWER_NOTICE_ITEM_TYPE,
   type WhatsAppLinkState,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText, sourceTranslateFor, type TranslatedLocale } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText, sourceTranslateFor, type TranslatedLocale } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import {
   newStoreKey,
   WhatsAppAuthStore,
   WhatsAppStoreLocked,
   WhatsAppStoreUnreadable,
-} from "@openbot/whatsapp/auth-store";
+} from "@brewbot/whatsapp/auth-store";
 import {
   type AnyMessageContent,
   type BaileysEventMap,
@@ -31,8 +30,9 @@ import {
   type SocketConfig,
   type UserFacingSocketConfig,
   type WAMessage,
-} from "@openbot/whatsapp/baileys";
-import { makeOpenBotSignalRepository } from "@openbot/whatsapp/signal-repository";
+} from "@brewbot/whatsapp/baileys";
+import { makeBrewBotSignalRepository } from "@brewbot/whatsapp/signal-repository";
+import { Boom } from "@hapi/boom";
 import { gc } from "bun";
 import { Effect, Scope } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -58,7 +58,7 @@ import {
   WhatsAppSession,
   type WhatsAppSocket,
 } from "../src/backend/messaging/whatsapp/whatsapp-session";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { RoutineResultStore } from "../src/backend/routine-results/routine-result-store";
 import { createRoutineResults, resultText } from "../src/backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
@@ -471,11 +471,11 @@ interface Booted {
   messaging: MessagingService;
   runtime: WhatsAppRuntime;
   mailbox: MailboxStore;
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
 }
 
 async function boot<T>(use: (services: Booted) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -2039,7 +2039,7 @@ async function run() {
           error: () => undefined,
         };
         const socket = phone.current();
-        const repository = makeOpenBotSignalRepository(socket.config.auth, silent);
+        const repository = makeBrewBotSignalRepository(socket.config.auth, silent);
         const image: proto.IMessage = { imageMessage: { mimetype: "image/jpeg", caption: "What is on my photo?" } };
         const sentAtSeconds = Math.floor(Date.now() / 1_000);
         const fromOwnPhone = async (id: string, firstId: string): Promise<WAMessage> => {

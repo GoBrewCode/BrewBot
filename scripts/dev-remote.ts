@@ -4,13 +4,13 @@ import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { createInterface, emitKeypressEvents } from "node:readline";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { z } from "zod";
 import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
 import { readDevStackRecords } from "./dev-automation/stack-registry";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
-const logger = createOpenBotLogger("dev-remote");
+const logger = createBrewBotLogger("dev-remote");
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const USAGE = [

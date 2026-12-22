@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import type { OwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
 import {
   Button,
   ConfirmDialog,
@@ -16,14 +16,14 @@ import {
   ItemTitle,
   SettingsSection,
   TriangleAlert,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, Show } from "solid-js";
 import { serverRoleCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type OwnerTransferCalls = Pick<
-  OpenBotDesktopApi["servers"],
+  BrewBotDesktopApi["servers"],
   "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
 >;
 

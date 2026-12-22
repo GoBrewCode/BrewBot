@@ -1,7 +1,7 @@
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { AvatarColor } from "@openbot/contracts/ipc";
-import type { AccountSession } from "@openbot/contracts/mobile-connect";
-import { isDynamicRecord, isFunction } from "@openbot/contracts/runtime-values";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { AvatarColor } from "@brewbot/contracts/ipc";
+import type { AccountSession } from "@brewbot/contracts/mobile-connect";
+import { isDynamicRecord, isFunction } from "@brewbot/contracts/runtime-values";
 import type { Effect } from "effect";
 import type { AccountLive } from "./account-live-object";
 import type { ApnsProviderToken } from "./apns-provider-token-object";
@@ -258,7 +258,7 @@ export function requireWorkerBindings(value: unknown): WorkerBindings {
 export interface MobileAuthSessionResult {
   sessionToken: string;
   user: AuthUser;
-  host?: import("@openbot/contracts/mobile-connect").MobileConnectHostBinding;
+  host?: import("@brewbot/contracts/mobile-connect").MobileConnectHostBinding;
 }
 
 export interface AuthUser {
@@ -444,7 +444,7 @@ export interface AuthRepository {
     expiresAt: number;
   }): Effect.Effect<void, AuthStoreError>;
   replaceMobileAuthTicket(input: {
-    host?: import("@openbot/contracts/mobile-connect").MobileConnectHostBinding | undefined;
+    host?: import("@brewbot/contracts/mobile-connect").MobileConnectHostBinding | undefined;
     ticketHash: string;
     userId: string;
     serverId: string;
@@ -473,7 +473,7 @@ export interface AuthRepository {
     linkHash: string;
     desktopSessionToken: string;
     userId: string;
-    host: import("@openbot/contracts/mobile-connect").MobileConnectHostBinding;
+    host: import("@brewbot/contracts/mobile-connect").MobileConnectHostBinding;
     createdAt: number;
   }): Effect.Effect<boolean, AuthStoreError>;
   revokeMobileConnectLink(input: { userId: string; hostId: string; now: number }): Effect.Effect<void, AuthStoreError>;

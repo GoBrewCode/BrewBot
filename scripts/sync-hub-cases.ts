@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { SyncLogRow, SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
+import type { SyncLogRow, SyncServerMessage } from "@brewbot/contracts/team-protocol/sync-v1";
 import {
   SYNC_SLOW_CLIENT_BYTES,
   SYNC_STALLED_CLIENT_BYTES,

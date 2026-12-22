@@ -1,13 +1,13 @@
-import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@openbot/contracts/account-deletion";
-import { isAgentTemplateId } from "@openbot/contracts/agent-template-links";
+import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@brewbot/contracts/account-deletion";
+import { isAgentTemplateId } from "@brewbot/contracts/agent-template-links";
 import {
   type BillingPlanChangePreview,
   type BillingState,
   parseBillingPlanChangePreview,
   parseBillingState,
-} from "@openbot/contracts/billing";
-import { type BillingDetails, parseBillingDetails } from "@openbot/contracts/billing-details";
-import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@openbot/contracts/credit-media";
+} from "@brewbot/contracts/billing";
+import { type BillingDetails, parseBillingDetails } from "@brewbot/contracts/billing-details";
+import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@brewbot/contracts/credit-media";
 import {
   type CreditActivity,
   type CreditRedeemResult,
@@ -15,13 +15,13 @@ import {
   parseCreditActivity,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credits";
 import {
   type CustomServerCheckoutResult,
   parseCustomServerCheckoutResult,
-} from "@openbot/contracts/custom-server-plans";
-import { type EmailLink, emailLinkFromParts } from "@openbot/contracts/email-links";
-import { isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+} from "@brewbot/contracts/custom-server-plans";
+import { type EmailLink, emailLinkFromParts } from "@brewbot/contracts/email-links";
+import { isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   type HostedServerCatalog,
   type HostedServerList,
@@ -31,8 +31,8 @@ import {
   parseHostedServerSummary,
   parseServerClaim,
   type ServerClaim,
-} from "@openbot/contracts/hosted-servers";
-import { parseHostedSiteList, parseHostedSiteSummary } from "@openbot/contracts/hosted-sites";
+} from "@brewbot/contracts/hosted-servers";
+import { parseHostedSiteList, parseHostedSiteSummary } from "@brewbot/contracts/hosted-sites";
 import {
   type AccountSession,
   AGENT_DEFAULT_KEYS,
@@ -164,7 +164,7 @@ import {
   type VoiceStreamTranscript,
   type VoiceTranscriptionResult,
   type WorkflowNotificationOpenedEvent,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeList,
   decodeRecord,
@@ -176,17 +176,17 @@ import {
   requiredBoolean,
   requiredNumber,
   requiredString,
-} from "@openbot/contracts/ipc-decoding";
-import { type LicenseState, parseLicenseState } from "@openbot/contracts/license";
+} from "@brewbot/contracts/ipc-decoding";
+import { type LicenseState, parseLicenseState } from "@brewbot/contracts/license";
 import {
   isMarketplaceAgentId,
   isMarketplaceSkillSlug,
   type MarketplaceListingLink,
-} from "@openbot/contracts/marketplace-links";
-import { isMcpInstallRequest, type McpInstallRequest } from "@openbot/contracts/mcp-install-links";
-import { decodeOwnerTransfer, type OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { isPluginSlug } from "@openbot/contracts/plugin-links";
-import { parseReferralState, type ReferralState } from "@openbot/contracts/referral";
+} from "@brewbot/contracts/marketplace-links";
+import { isMcpInstallRequest, type McpInstallRequest } from "@brewbot/contracts/mcp-install-links";
+import { decodeOwnerTransfer, type OwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { isPluginSlug } from "@brewbot/contracts/plugin-links";
+import { parseReferralState, type ReferralState } from "@brewbot/contracts/referral";
 import {
   type DynamicRecord,
   isBoolean,
@@ -194,7 +194,7 @@ import {
   isNumber,
   isOneOf,
   isString,
-} from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/runtime-values";
 
 export function decodeAppInfo(value: unknown): AppInfo {
   const info = decodeRecord(value, "app info");

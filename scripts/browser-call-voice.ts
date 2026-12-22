@@ -11,8 +11,8 @@ import {
   type MeetModelId,
   meetModelChoices,
   parseMeetModelRequest,
-} from "@openbot/contracts/ipc";
-import { decodeVoiceServerWav } from "@openbot/contracts/voice-server";
+} from "@brewbot/contracts/ipc";
+import { decodeVoiceServerWav } from "@brewbot/contracts/voice-server";
 import { Effect, Fiber } from "effect";
 import { utilityProcess } from "electron";
 import { runCauseEffect } from "../src/backend/effect-boundary";

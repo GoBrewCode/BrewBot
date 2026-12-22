@@ -3,17 +3,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentEvent } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
-import type { OpenBotToolResponse } from "../src/backend/agent/routine-tools";
+import type { BrewBotToolResponse } from "../src/backend/agent/routine-tools";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits, AWAIT_EVENT_TOOL, CLOSE_WAIT_TOOL, LIST_WAITS_TOOL } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "agent-waits-tools-e2e");
@@ -49,7 +49,7 @@ async function step<T>(name: string, run: () => Promise<T>): Promise<T> {
   }
 }
 
-function body(response: OpenBotToolResponse | null): { success: boolean; value: DynamicRecord } {
+function body(response: BrewBotToolResponse | null): { success: boolean; value: DynamicRecord } {
   assert.ok(response, "AgentWaits answers the tool.");
   const item = response.contentItems[0];
   assert.ok(item && item.type === "inputText", "The answer is text.");
@@ -59,7 +59,7 @@ function body(response: OpenBotToolResponse | null): { success: boolean; value: 
 }
 
 const root = await mkdtemp(join(tmpdir(), "openbot-agent-waits-"));
-const database = new OpenBotDatabase(join(root, "state"));
+const database = new BrewBotDatabase(join(root, "state"));
 const store = new AgentStore(join(root, "state"), join(root, "home"), database);
 const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
 const conversation = new ConversationRuntime(

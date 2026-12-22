@@ -1,10 +1,10 @@
 import { readFile, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
-import { playableMediaKind } from "@openbot/contracts/attachment-files";
-import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { playableMediaKind } from "@brewbot/contracts/attachment-files";
+import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@brewbot/contracts/chat-visual";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, session } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
@@ -135,7 +135,7 @@ export function configureAttachmentProtocol({
   attachmentPreviews,
   translate,
 }: AttachmentProtocolDependencies): void {
-  const logger = createOpenBotLogger("attachment-protocol");
+  const logger = createBrewBotLogger("attachment-protocol");
   const unavailableVisual = (url: URL, reason: UnavailablePageReason) =>
     chatVisualUnavailableResponse(url, unavailablePageText(translate, reason));
   session.defaultSession.protocol.handle("openbot-attachment", async (request) => {

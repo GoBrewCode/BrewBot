@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, ServerSummary } from "@brewbot/contracts/ipc";
 
 export interface ServersPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     | "getStatus"
     | "listAgents"
     | "listConversationReads"
@@ -26,20 +26,20 @@ export interface ServersPort {
     | "saveMcpSignInApp"
     | "removeMcpSignInApp"
   >;
-  events: OpenBotDesktopApi["events"];
-  auth: Pick<OpenBotDesktopApi["auth"], "onEvent">;
-  browser: Pick<OpenBotDesktopApi["browser"], "setVisible">;
+  events: BrewBotDesktopApi["events"];
+  auth: Pick<BrewBotDesktopApi["auth"], "onEvent">;
+  browser: Pick<BrewBotDesktopApi["browser"], "setVisible">;
   hostAdmin: Pick<
-    OpenBotDesktopApi["hostAdmin"],
+    BrewBotDesktopApi["hostAdmin"],
     "cancelUpdate" | "getUpdateStatus" | "restartHost" | "rotateHostKey" | "startUpdate" | "updateIdentity"
   >;
   hostedServers: Pick<
-    OpenBotDesktopApi["hostedServers"],
+    BrewBotDesktopApi["hostedServers"],
     "list" | "openCheckout" | "openCustomCheckout" | "restart" | "wake"
   >;
-  localServers: OpenBotDesktopApi["localServers"];
+  localServers: BrewBotDesktopApi["localServers"];
   host: Pick<
-    OpenBotDesktopApi["host"],
+    BrewBotDesktopApi["host"],
     | "configure"
     | "getRemoteControlPolicy"
     | "getStatus"
@@ -52,13 +52,13 @@ export interface ServersPort {
     | "stopRemoteControl"
     | "updateIdentity"
   >;
-  notifications: Pick<OpenBotDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
+  notifications: Pick<BrewBotDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
   remoteDesktop: Pick<
-    OpenBotDesktopApi["remoteDesktop"],
+    BrewBotDesktopApi["remoteDesktop"],
     "checkSetup" | "connect" | "disconnect" | "list" | "openSetup" | "test"
   >;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    BrewBotDesktopApi["servers"],
     | "getPresenceFor"
     | "join"
     | "list"
@@ -80,7 +80,7 @@ export function serversPort(): ServersPort {
 }
 
 export type ServerAdminPort = Pick<
-  OpenBotDesktopApi["host"],
+  BrewBotDesktopApi["host"],
   "getPresence" | "listMembers" | "listInvites" | "createInvite" | "updateMember" | "removeMember" | "revokeInvite"
 >;
 

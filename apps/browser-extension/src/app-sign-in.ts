@@ -5,9 +5,9 @@ import {
   EXTENSION_SIGN_IN_START_PATH,
   type ExtensionSignInPoll,
   type ExtensionSignInStart,
-} from "@openbot/contracts/extension-sign-in";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/extension-sign-in";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { currentText } from "@brewbot/ui/text";
 import { accountRequest, endSession, exchangeCode, issueFrom, pkcePair, SignInIssue } from "./account";
 import type { ExtensionSession } from "./extension-storage";
 

@@ -1,6 +1,6 @@
-import { type ConnectorMessagingPlatform, messagingPage } from "@openbot/contracts/ipc";
-import { DISCORD_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/discord-access-v1";
-import { MESSAGING_STATUS_CAPABILITY } from "@openbot/contracts/team-protocol/messaging-status-v1";
+import { type ConnectorMessagingPlatform, messagingPage } from "@brewbot/contracts/ipc";
+import { DISCORD_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/discord-access-v1";
+import { MESSAGING_STATUS_CAPABILITY } from "@brewbot/contracts/team-protocol/messaging-status-v1";
 import {
   decodeWebMessagingInstallGrant,
   decodeWebMessagingInstallMark,
@@ -11,9 +11,9 @@ import {
   type WebMessagingInstallPlatform,
   webMessagingInstallKey,
   webMessagingInstallReceipt,
-} from "@openbot/contracts/web-messaging-install";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/web-messaging-install";
+import { sourceText } from "@brewbot/i18n/source";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   discordAccess,
   discordRoles,
@@ -28,10 +28,10 @@ import {
   messagingStatusMessages,
   setDiscordAccess,
   type TeamAdminRequestError,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { classifyFailure } from "@openbot/telemetry";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { classifyFailure } from "@brewbot/telemetry";
+import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import { actionToast } from "../../action-toast";
 import type { HostMessagingApi } from "../connectors/host-messaging-port";

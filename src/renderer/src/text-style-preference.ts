@@ -5,7 +5,7 @@ import {
   type TextStyle,
   type TextStyleOption,
   type TextStyleSetting,
-} from "@openbot/ui/features/settings/text-style";
+} from "@brewbot/ui/features/settings/text-style";
 import { createSignal } from "solid-js";
 import { z } from "zod";
 

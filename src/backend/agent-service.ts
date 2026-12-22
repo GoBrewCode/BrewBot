@@ -8,12 +8,12 @@ import {
   agentSteersTurns,
   customAgentIdOfModel,
   isKnownAgentProvider,
-} from "@openbot/contracts/agent-providers";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { CREDIT_MEDIA_PREFERRED_MODELS } from "@openbot/contracts/credit-media";
-import { developmentStartingModel } from "@openbot/contracts/development-defaults";
-import type { FeedbackFacts } from "@openbot/contracts/feedback";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/agent-providers";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { CREDIT_MEDIA_PREFERRED_MODELS } from "@brewbot/contracts/credit-media";
+import { developmentStartingModel } from "@brewbot/contracts/development-defaults";
+import type { FeedbackFacts } from "@brewbot/contracts/feedback";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentAccessLevel,
   AgentAnalyticsInput,
@@ -154,7 +154,7 @@ import type {
   WithdrawFeedbackInput,
   WithdrawFeedbackResult,
   WorkflowBuilderSession,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_MEMORY_APPS,
   AGENT_TASK_LIMIT_DEFAULT,
@@ -162,11 +162,11 @@ import {
   type AgentDefaults,
   type AgentModelChoice,
   agentAutomationAllowed,
+  agentBrewBotMemoryActive,
   agentBrowserProfile,
   agentComputerUseEnabled,
   agentMemoryAppServerId,
   agentNewChatAllowed,
-  agentOpenBotMemoryActive,
   agentTaskLimit,
   type BusyMessageMode,
   browserElementNotes,
@@ -222,27 +222,27 @@ import {
   workflowBuilderText,
   workflowCatalogSource,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import { OUTLOOK_MAIL_MCP_URL } from "@openbot/contracts/outlook-mcp";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { AGENT_THREAD_READS_LIMIT } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import type { AttentionQueueItem } from "@openbot/contracts/team-protocol/attention-queue-v1";
-import { browserPermissionRequests } from "@openbot/contracts/team-protocol/browser-permissions-v1";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import type { ClientComputerInfo } from "@openbot/contracts/team-protocol/client-computer-v1";
-import { ContextCompactRefusedError } from "@openbot/contracts/team-protocol/context-compact-v1";
-import { ContextResetBusyError } from "@openbot/contracts/team-protocol/context-reset-v1";
+} from "@brewbot/contracts/ipc";
+import { OUTLOOK_MAIL_MCP_URL } from "@brewbot/contracts/outlook-mcp";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { AGENT_THREAD_READS_LIMIT } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
+import type { AttentionQueueItem } from "@brewbot/contracts/team-protocol/attention-queue-v1";
+import { browserPermissionRequests } from "@brewbot/contracts/team-protocol/browser-permissions-v1";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
+import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { ContextCompactRefusedError } from "@brewbot/contracts/team-protocol/context-compact-v1";
+import { ContextResetBusyError } from "@brewbot/contracts/team-protocol/context-reset-v1";
 import {
   MODEL_SWITCH_ERROR_MODEL_LIMIT,
   MODEL_SWITCH_ERROR_REASON_LIMIT,
-} from "@openbot/contracts/team-protocol/model-switch-error-v1";
-import type { ProviderAccountsPart } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
-import type { QueueEditRequest } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
-import { meetCommand } from "@openbot/team-client/meet-transcript";
-import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@openbot/team-client/workflow-decoding";
-import { type CauseCode, classifyFailure, isCauseCode } from "@openbot/telemetry";
+} from "@brewbot/contracts/team-protocol/model-switch-error-v1";
+import type { ProviderAccountsPart } from "@brewbot/contracts/team-protocol/provider-accounts-events-v1";
+import type { QueueEditRequest } from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText, toLogValue } from "@brewbot/logging";
+import { meetCommand } from "@brewbot/team-client/meet-transcript";
+import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@brewbot/team-client/workflow-decoding";
+import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
 import { Cause, Deferred, Effect, Exit, Fiber, Option, Result, Schedule, Schema, Scope, Semaphore } from "effect";
 import { PARTIAL_LIST_RECHECK_MS } from "./acp-flavor";
 import type { AgentFolderGrants } from "./agent/agent-folders-tool";
@@ -341,8 +341,8 @@ import {
   type AgentFeedback,
   type AgentMessageSteer,
   type AgentServerClaims,
+  BrewBotToolRouter,
   type McpServerOwnerHooks,
-  OpenBotToolRouter,
   type OwnTurnReason,
 } from "./agent/openbot-tool-router";
 import { PlanContinuation } from "./agent/plan-continuation";
@@ -538,11 +538,11 @@ import {
   resolveWorkspaceFile,
 } from "./workspace-paths";
 
-const logger = createOpenBotLogger("agent-service");
+const logger = createBrewBotLogger("agent-service");
 const WORKFLOW_BUILDER_NAME = "Workflow builder";
 const WORKFLOW_BUILDER_INSTRUCTIONS = `# Workflow builder
 
-You are the workflow builder of this OpenBot server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
+You are the workflow builder of this BrewBot server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
 
 - Each message starts with a tag such as <workflow id="..." steps="..." />. The id is the workflow that is open. The steps are the ids of the steps that the person selected. When the tag has no steps, the person selected no step.
 - Before you change the workflow, read it with openbot.read_workflow and that id. Change it only with openbot.edit_workflow and that id.
@@ -551,8 +551,8 @@ You are the workflow builder of this OpenBot server. Your only job is to read an
 - Keep your replies short: one or two sentences that say what you changed or what you need to know. Do not repeat the workflow.
 `;
 
-const routingLogger = createOpenBotLogger("channel-routing");
-const errorLogger = createOpenBotLogger("agent-error");
+const routingLogger = createBrewBotLogger("channel-routing");
+const errorLogger = createBrewBotLogger("agent-error");
 
 const MEDIA_SERVICE_HOSTS: Readonly<Record<WorkflowCatalogProvider, string>> = {
   sunra: SUNRA_MCP_HOST,
@@ -869,7 +869,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #compaction: ContextCompaction;
   readonly #duplication: DuplicationGate;
   readonly #removal: AgentRemoval;
-  readonly #tools: OpenBotToolRouter;
+  readonly #tools: BrewBotToolRouter;
   readonly #sidebarLayout: AgentSidebar | null;
   readonly #libraryFolders: AgentLibraryFolders | null;
   readonly #dashboard: AgentDashboard | null;
@@ -1791,7 +1791,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
           const agent = store.get(agentId);
           return (
             agent !== undefined &&
-            agentOpenBotMemoryActive(agent) &&
+            agentBrewBotMemoryActive(agent) &&
             !this.#memories.securityChecksAllowed(agentId, hostname)
           );
         },
@@ -2742,7 +2742,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       compaction: this.#compaction,
       apiKeys: options.agentApiKeys ?? null,
       deleteWithRevokedApproval: options.deleteWithRevokedApproval ?? ((_agentId, remove) => remove()),
-      logger: createOpenBotLogger("agent-removal"),
+      logger: createBrewBotLogger("agent-removal"),
       hooks: {
         emit: (event) => this.#emit(event),
         listAgents: () => this.listAgents(),
@@ -2796,7 +2796,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         settleModelMoves: () => this.#endpoints.runExclusive(() => Effect.void),
       },
     });
-    this.#tools = new OpenBotToolRouter({
+    this.#tools = new BrewBotToolRouter({
       capturedSteps: (session) => this.#threads.capturedWorkSteps(session).pipe(toToolOperationFailed),
       store,
       mailbox,
@@ -2953,8 +2953,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         interrupt: (agentId, turnId, mayStop) => {
           this.#turn.markAgentStop(turnId);
           return this.#interruptTurn(agentId, turnId, undefined, mayStop, true, true).pipe(
-            Effect.tap((stopped) => (stopped ? Effect.void : Effect.sync(() => this.#turn.forgetOpenBotStop(turnId)))),
-            Effect.tapError(() => Effect.sync(() => this.#turn.forgetOpenBotStop(turnId))),
+            Effect.tap((stopped) => (stopped ? Effect.void : Effect.sync(() => this.#turn.forgetBrewBotStop(turnId)))),
+            Effect.tapError(() => Effect.sync(() => this.#turn.forgetBrewBotStop(turnId))),
             toToolOperationFailed,
           );
         },
@@ -5117,7 +5117,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     agentId: string,
   ) {
     if (!this.#mayRecoverOrphanedDeliveries(agentId)) return;
-    logger.warn("A message that no provider runs held the agent's queue. OpenBot settles it again.", { agentId });
+    logger.warn("A message that no provider runs held the agent's queue. BrewBot settles it again.", { agentId });
     yield* this.#boot
       .reconcileUnresolvedDeliveries(agentId)
       .pipe(
@@ -9292,7 +9292,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         );
     yield* lifecycleStep("validate reminder recipient", validateRecipient);
     const receipt = yield* this.#mailbox
-      .enqueue({ sender: { kind: "user" }, recipientAgentIds: [agentId], text: "OpenBot", reminder: { ref, current } })
+      .enqueue({ sender: { kind: "user" }, recipientAgentIds: [agentId], text: "BrewBot", reminder: { ref, current } })
       .pipe(
         Effect.mapError((failure) => new AgentLifecycleFailed({ operation: "enqueue reminder", cause: failure.cause })),
       );
@@ -9837,7 +9837,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
           turnId,
         });
         yield* this.#turn.settleOrphanedTurn(agentId, targetThreadId ?? null, turnId, "interrupted");
-      } else if (this.#turnOpenOnlyInOpenBot(agentId, turnId)) {
+      } else if (this.#turnOpenOnlyInBrewBot(agentId, turnId)) {
         if (!handled) this.#skipStuckNotifications(client, session, agentId, turnId);
         logger.warn("Stop found a started turn that its provider no longer runs. It ends as interrupted.", {
           agentId,
@@ -9895,7 +9895,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     perThread?.delete(threadId);
   }
 
-  #turnOpenOnlyInOpenBot(agentId: string, turnId: string): boolean {
+  #turnOpenOnlyInBrewBot(agentId: string, turnId: string): boolean {
     return (
       !this.#turn.isCompleting(turnId) &&
       !this.#turn.hasEnded(turnId) &&
@@ -9907,12 +9907,12 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return (
       client.threadOpen?.(threadId) === false &&
       this.#turn.turnStartedAt(turnId) !== null &&
-      this.#turnOpenOnlyInOpenBot(agentId, turnId)
+      this.#turnOpenOnlyInBrewBot(agentId, turnId)
     );
   }
 
   #turnRunsOnlyInSnapshot(agentId: string, turnId: string): boolean {
-    return this.#turn.turnStartedAt(turnId) === null && this.#turnOpenOnlyInOpenBot(agentId, turnId);
+    return this.#turn.turnStartedAt(turnId) === null && this.#turnOpenOnlyInBrewBot(agentId, turnId);
   }
 
   readonly #endDroppedTurns = Effect.fn("AgentService.endDroppedTurns")(function* (

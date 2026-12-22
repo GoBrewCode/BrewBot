@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { ANALYTICS_GENERATIONS } from "@openbot/telemetry";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
 import type { CreditMediaReport } from "../src/backend/agent/credit-media-tools";
 import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
 

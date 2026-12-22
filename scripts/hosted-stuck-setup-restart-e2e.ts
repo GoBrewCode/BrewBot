@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Fiber, Schema } from "effect";
 import {
   restartWhenSetupIsStuck,
@@ -10,7 +10,7 @@ import {
   workBlockingStuckSetupRestart,
 } from "../src/main/stuck-setup-restart";
 
-const logger = createOpenBotLogger("hosted-stuck-setup-restart-e2e");
+const logger = createBrewBotLogger("hosted-stuck-setup-restart-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/hosted-stuck-setup-restart-e2e");
 const SERVICE_UNIT = resolve(import.meta.dirname, "hosting/openbot.service");
 const BOOT_ID_PATH = resolve(OUT, "boot_id");

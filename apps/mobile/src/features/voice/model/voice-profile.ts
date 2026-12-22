@@ -1,4 +1,4 @@
-import type { SpeechModelFile } from "@openbot/contracts/speech-models";
+import type { SpeechModelFile } from "@brewbot/contracts/speech-models";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 import * as LockedKeychain from "@/shared/lib/locked-keychain";

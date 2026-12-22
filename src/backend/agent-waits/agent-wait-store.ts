@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentWait } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentWait } from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   databaseRow,
   databaseRows,
@@ -10,14 +10,14 @@ import {
   requiredStringColumn,
 } from "../database/database-rows";
 import { cachedStatement } from "../database/statement-cache";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 
 export class AgentWaitError extends Error {}
 
 export class AgentWaitLimitError extends AgentWaitError {}
 
 export interface AgentWaitStoreOptions {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   createId?: () => string;
   now?: () => Date;
 }
@@ -31,7 +31,7 @@ export interface OpenAgentWaitInput {
 }
 
 export class AgentWaitStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
   readonly #createId: () => string;
   readonly #now: () => Date;
 

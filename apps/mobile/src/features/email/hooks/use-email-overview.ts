@@ -1,4 +1,4 @@
-import type { EmailOverview } from "@openbot/contracts/ipc";
+import type { EmailOverview } from "@brewbot/contracts/ipc";
 import { type QueryClient, useQuery } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { type QueryScope, queryKeys } from "@/features/workspace/model/query-keys";

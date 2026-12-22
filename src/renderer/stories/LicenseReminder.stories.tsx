@@ -1,4 +1,4 @@
-import type { LicenseState } from "@openbot/contracts/license";
+import type { LicenseState } from "@brewbot/contracts/license";
 import { createSignal, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { LicenseReminderFlow } from "../src/features/settings/LicenseReminder";

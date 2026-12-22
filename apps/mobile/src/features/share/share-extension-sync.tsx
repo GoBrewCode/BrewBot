@@ -40,7 +40,7 @@ export function ShareExtensionSync({
   channelStore,
 }: ShareExtensionSyncProps): null {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const locked = useAppLock((state) => state.status !== "ready" || appLockEnabled(state.config));
   const [saved] = useState(() => readShareExtensionTargets(apiUrl, userId) ?? { agents: [], channels: [] });
   const offered = useRef(new Set(saved.agents.map((agent) => shareConversationId(agent.serverId, agent.id))));

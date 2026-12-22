@@ -3,12 +3,12 @@ import {
   type BillingCurrency,
   type BillingInterval,
   type BillingPlanId,
-} from "@openbot/contracts/billing";
+} from "@brewbot/contracts/billing";
 import {
   catalogCurrencies,
   HOSTED_PLAN_MACHINE,
   type HostedServerCatalogPlan,
-} from "@openbot/contracts/hosted-servers";
+} from "@brewbot/contracts/hosted-servers";
 import {
   LICENSE_BUNDLE_DISCOUNT_PERCENT,
   LICENSE_INCLUDED_USERS,
@@ -22,11 +22,11 @@ import {
   licenseMonthlyPrice,
   licenseOrderMonthly,
   type PricingOrder,
-} from "@openbot/contracts/license";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button } from "@openbot/ui/button";
-import { RadioGroup, Tooltip } from "@openbot/ui/complex";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@openbot/ui/select";
+} from "@brewbot/contracts/license";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button } from "@brewbot/ui/button";
+import { RadioGroup, Tooltip } from "@brewbot/ui/complex";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@brewbot/ui/select";
 import { type JSX, Portal } from "@solidjs/web";
 import { type Accessor, createEffect, createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";

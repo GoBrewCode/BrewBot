@@ -1,8 +1,8 @@
 import {
   WHATSAPP_AGENT_CONNECTOR_CAPABILITY,
   WHATSAPP_AGENT_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-agent-connector-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/whatsapp-agent-connector-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseConnectWhatsAppAgentInput, parseMessagingWorkspaceInput } from "../ipc/messaging-inputs";
 import type { TeamApiConnectors } from "./dependencies";

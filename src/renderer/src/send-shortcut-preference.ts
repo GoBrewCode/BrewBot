@@ -1,13 +1,13 @@
-import type { QuoteShortcutModifier } from "@openbot/ui/features/conversation/SelectionActions";
+import type { QuoteShortcutModifier } from "@brewbot/ui/features/conversation/SelectionActions";
 import {
   parseSendShortcutMode,
   resolveSendShortcut,
   type SendShortcutMode,
   type ShortcutPlatform,
-} from "@openbot/ui/features/conversation/send-shortcut";
+} from "@brewbot/ui/features/conversation/send-shortcut";
 import { createSignal } from "solid-js";
 
-export { sendShortcutAriaKey, sendShortcutHintKey } from "@openbot/ui/features/conversation/send-shortcut";
+export { sendShortcutAriaKey, sendShortcutHintKey } from "@brewbot/ui/features/conversation/send-shortcut";
 
 export function createModePreference<Mode extends string>(key: string, decode: (stored: string | null) => Mode) {
   return createShortcutPreference(key, decode, (mode) => mode);

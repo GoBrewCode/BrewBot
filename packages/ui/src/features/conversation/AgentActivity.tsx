@@ -1,7 +1,7 @@
-import { isProgressBubbleItemId } from "@openbot/contracts/conversation-narration";
-import type { AgentStepActivity, TurnRetryWait } from "@openbot/contracts/ipc";
-import { markdownPreviewSource, markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import type { AppTextKey } from "@openbot/i18n";
+import { isProgressBubbleItemId } from "@brewbot/contracts/conversation-narration";
+import type { AgentStepActivity, TurnRetryWait } from "@brewbot/contracts/ipc";
+import { markdownPreviewSource, markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
+import type { AppTextKey } from "@brewbot/i18n";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, Show } from "solid-js";
 import { Button } from "../../button";

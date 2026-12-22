@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 // Shared by migration v34 and the separate new-database schema. IF NOT EXISTS throughout, because
 // this text is both the migration and the tail of the latest schema.
@@ -33,7 +33,7 @@ export const AGENT_WAIT_SCHEMA_SQL = `
   CREATE INDEX IF NOT EXISTS agent_waits_routine ON agent_waits(routine_id) WHERE routine_id IS NOT NULL;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 34,
   name: "agent-waits",
   // Only creates a table, so no foreign-key pause and no vacuum. No agent has an open wait yet.

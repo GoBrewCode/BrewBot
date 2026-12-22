@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 import { isDynamicRecord, isString } from "./runtime-values";
 
 export const V76_MESSAGING_EVERY_MESSAGE_COLUMN_SQL =
@@ -14,7 +14,7 @@ function addEveryMessage(db: DatabaseSync): void {
     db.exec(`ALTER TABLE projection_messaging_allowed_senders ADD COLUMN ${V76_MESSAGING_EVERY_MESSAGE_COLUMN_SQL}`);
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 76,
   name: "messaging-group-every-message",
   up: addEveryMessage,

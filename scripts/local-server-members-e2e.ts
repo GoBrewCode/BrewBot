@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createWebAppInvitePath, parseInviteUrl } from "@openbot/contracts/invite-links";
-import type { OpenBotDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
-import { en } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createWebAppInvitePath, parseInviteUrl } from "@brewbot/contracts/invite-links";
+import type { BrewBotDesktopApi, ServerSummary } from "@brewbot/contracts/ipc";
+import { en } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { chromium, type Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -80,7 +80,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("local-server-members-e2e");
+const logger = createBrewBotLogger("local-server-members-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,

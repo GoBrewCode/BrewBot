@@ -5,9 +5,9 @@ import { createServer, type ServerResponse } from "node:http";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { type AgentAnalytics, analyticsRange } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { type AgentAnalytics, analyticsRange } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
 import { LessonCalendar, TARGET_LESSON } from "./browser-lesson-calendar-fixture";
@@ -19,7 +19,7 @@ import { readScriptArguments } from "./script-arguments";
 import { NO_SCALE } from "./seed-dev-scale";
 import { seedDevelopmentState } from "./seed-dev-state";
 
-const logger = createOpenBotLogger("browser-tools-bench", (line) => process.stderr.write(`${line}\n`), "info");
+const logger = createBrewBotLogger("browser-tools-bench", (line) => process.stderr.write(`${line}\n`), "info");
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = join(PROJECT_ROOT, ".openbot-build", "browser-tools-bench");

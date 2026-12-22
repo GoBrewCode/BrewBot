@@ -1,14 +1,14 @@
 import "./reload-chunks";
-import { rememberPromotionCode } from "@openbot/contracts/promotion-code";
-import { rememberReferralCode } from "@openbot/contracts/referral";
-import { Button } from "@openbot/ui/button";
-import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
-import { useText } from "@openbot/ui/text";
+import { rememberPromotionCode } from "@brewbot/contracts/promotion-code";
+import { rememberReferralCode } from "@brewbot/contracts/referral";
+import { Button } from "@brewbot/ui/button";
+import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
+import { useText } from "@brewbot/ui/text";
 import { render } from "@solidjs/web";
 import { Errored } from "solid-js";
 import { createBrowserAppPage } from "./BrowserAppPage";
 
-const BrowserAppPage = createBrowserAppPage(() => import("@openbot/renderer-web"));
+const BrowserAppPage = createBrowserAppPage(() => import("@brewbot/renderer-web"));
 
 function ReloadApp() {
   const { t } = useText();

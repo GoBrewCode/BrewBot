@@ -2,8 +2,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { createHostGrantKeyPair } from "@openbot/contracts/host-grant";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { createHostGrantKeyPair } from "@brewbot/contracts/host-grant";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   openWatchRequest,
   sealWatchReply,
@@ -11,8 +11,8 @@ import {
   watchProofMessage,
   watchSealedDigest,
   watchTicketProofMessage,
-} from "@openbot/contracts/signal-protocol/watch-relay";
-import type { WatchCommand } from "@openbot/contracts/watch-protocol";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
+import type { WatchCommand } from "@brewbot/contracts/watch-protocol";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "wear-crypto-interop-e2e");

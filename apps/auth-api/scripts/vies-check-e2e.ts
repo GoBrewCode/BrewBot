@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, resolve } from "node:path";
-import type { BillingDetailsRequest } from "@openbot/contracts/billing-details";
+import type { BillingDetailsRequest } from "@brewbot/contracts/billing-details";
 import { Effect, Result } from "effect";
 import {
   applyStripeVatCheck,

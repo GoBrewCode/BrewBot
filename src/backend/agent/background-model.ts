@@ -3,7 +3,7 @@ import {
   type AgentModelOption,
   type AgentSummary,
   defaultProviderModel,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { lightModel } from "./model-choice";
 import { inputPrice } from "./usage-pricing";
 

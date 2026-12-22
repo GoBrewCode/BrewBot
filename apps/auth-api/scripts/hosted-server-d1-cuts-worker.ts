@@ -1,4 +1,4 @@
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
 import { Effect } from "effect";
 import { withD1RequestSession } from "../src/server/d1-request-session";
 import { HostCredentialCache } from "../src/server/host-credential-cache";

@@ -4,15 +4,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ChannelMessage, ChannelSummary } from "@openbot/contracts/ipc";
-import { marketplaceSuggestionItemType } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol";
-import { CHANNEL_APP_SUGGESTIONS_CAPABILITY } from "@openbot/contracts/team-protocol/channel-app-suggestions-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+import type { ChannelMessage, ChannelSummary } from "@brewbot/contracts/ipc";
+import { marketplaceSuggestionItemType } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol";
+import { CHANNEL_APP_SUGGESTIONS_CAPABILITY } from "@brewbot/contracts/team-protocol/channel-app-suggestions-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@brewbot/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -20,7 +20,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -155,7 +155,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agents: AgentService;
   server: InstanceType<typeof TeamApiServer>;
   port: number;
@@ -164,7 +164,7 @@ interface Host {
 let host: Host | null = null;
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

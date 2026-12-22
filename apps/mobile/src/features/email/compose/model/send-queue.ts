@@ -1,4 +1,4 @@
-import type { EmailDraftRef, EmailSendInput, EmailSendResult } from "@openbot/contracts/ipc";
+import type { EmailDraftRef, EmailSendInput, EmailSendResult } from "@brewbot/contracts/ipc";
 import type { useToast } from "heroui-native";
 import { AppState } from "react-native";
 import { EMAIL_ERROR_KEYS } from "@/features/email/accounts/email-account-text";

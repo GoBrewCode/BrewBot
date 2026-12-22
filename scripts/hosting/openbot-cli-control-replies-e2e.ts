@@ -12,7 +12,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import QRCode from "qrcode";
 import { z } from "zod";
 
@@ -28,7 +28,7 @@ const OSC_C1 = "\u009d";
 const QR_COLORS = new RegExp(`${ESC}\\[(0|3[07]|4[07])m`, "gu");
 const NAMESPACE_FLAG = "--in-namespace";
 const ROOT_CASES_START = "openbot-cli-root-cases:";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 function copyWithLines(source: string, target: string, swaps: Record<string, string>) {
   const lines = readFileSync(join(HOSTING, source), "utf8").split("\n");

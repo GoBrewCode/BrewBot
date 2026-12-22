@@ -1,12 +1,12 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   agentProviderName,
   CUSTOM_PROVIDER_LIMITS,
   type CustomProviderResult,
   type CustomProviderSummary,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";
@@ -156,7 +156,7 @@ function CustomProviderPresets({
   customAgents: boolean;
 }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <SettingsContent>
       <Stack.Screen options={{ title: t("mobile.server.customProviders.add") }} />

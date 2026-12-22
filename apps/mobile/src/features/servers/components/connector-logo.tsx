@@ -6,7 +6,7 @@ import {
   SLACK_MARK_PATH,
   TELEGRAM_MARK_PATH,
   WHATSAPP_MARK_PATH,
-} from "@openbot/brand/connector-mark-shape";
+} from "@brewbot/brand/connector-mark-shape";
 import { useThemeColor } from "heroui-native/hooks";
 import { View } from "react-native";
 import Svg, { Path } from "react-native-svg";

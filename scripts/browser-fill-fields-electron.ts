@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { Deferred, Effect, Fiber } from "effect";
 import { app, type BrowserWindow, type WebContents, webContents } from "electron";
 import { z } from "zod";

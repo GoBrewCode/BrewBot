@@ -29,7 +29,7 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsSignIn":
     "Omitida: la última ejecución espera un inicio de sesión en el proveedor",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Omitida: la última ejecución espera capacidad libre en el equipo que ejecuta OpenBot",
+    "Omitida: la última ejecución espera capacidad libre en el equipo que ejecuta BrewBot",
   "status.agent.routineSkippedRunWaitsProvider": "Omitida: la última ejecución espera a que se inicie el proveedor",
   "status.agent.routineSkippedUsageLimit": "Omitida: se alcanzó el límite de uso",
   "status.agent.modelSwitchedForError": "Error del proveedor. Se cambió a {model}.",
@@ -59,7 +59,7 @@ export const messages = {
   "status.agent.creditsHoldBalance": "Esto usa {credits} créditos y el saldo es de {balance} créditos.",
   "status.agent.creditsHoldAgentsOff": "Los agentes de este servidor no pueden usar créditos.",
   "status.agent.screenCapturePermissionNext":
-    "Después, macOS puede pedirte que permitas a OpenBot la grabación de pantalla.",
+    "Después, macOS puede pedirte que permitas a BrewBot la grabación de pantalla.",
   "status.agent.screenCaptureDisplay": "Capturar la pantalla {name} y enviar la imagen al modelo del agente.",
   "status.agent.screenCaptureWindow": "Capturar la ventana {name} y enviar la imagen al modelo del agente.",
   "status.agent.screenCaptureRegion":
@@ -73,19 +73,19 @@ export const messages = {
   "status.agent.sendIdea": "Esto se convierte en un issue público de GitHub. Tu nombre no se muestra.",
   "status.agent.feedbackRecentErrors": "Errores recientes en el chat:",
   "status.agent.feedbackSameAs": "Se añade al issue #{issue}",
-  "status.agent.feedbackSent": "Enviado al equipo de OpenBot: {title}",
+  "status.agent.feedbackSent": "Enviado al equipo de BrewBot: {title}",
   "status.agent.feedbackWithdrawn": "Eliminado de GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Eliminar el informe #{issue} de GitHub",
   "status.agent.feedbackWithdrawReason":
     "Nadie podrá ver este informe en GitHub. No puedes deshacerlo. Para corregirlo, el agente puede enviar un informe corregido.",
   "status.agent.feedbackWithdrawing": "Eliminando tu informe de GitHub…",
   "status.agent.serverInstallCommand":
-    "Crear un comando de un solo uso que instala OpenBot en otro ordenador como el servidor {name} y lo conecta a tu cuenta. El agente lo ejecuta allí.",
+    "Crear un comando de un solo uso que instala BrewBot en otro ordenador como el servidor {name} y lo conecta a tu cuenta. El agente lo ejecuta allí.",
   "status.agent.serverInstallCard": "Comando de instalación para el servidor {name}",
   "status.agent.browserProfileNamed":
     "Mover {agents} al perfil del navegador {profile}. Reciben sus inicios de sesión y cookies. Sus pestañas abiertas se cierran.",
-  "status.agent.commitCoAuthorOff": "Dejar de añadir a OpenBot como coautor en los commits de todos los agentes.",
-  "status.agent.commitCoAuthorOn": "Volver a añadir a OpenBot como coautor en los commits de todos los agentes.",
+  "status.agent.commitCoAuthorOff": "Dejar de añadir a BrewBot como coautor en los commits de todos los agentes.",
+  "status.agent.commitCoAuthorOn": "Volver a añadir a BrewBot como coautor en los commits de todos los agentes.",
   "status.agent.browserProfileNew":
     "Crear el nuevo perfil del navegador {profile} y mover {agents} a él. No tiene inicios de sesión. Sus pestañas abiertas se cierran.",
   "status.agent.browserProfileShared":
@@ -94,26 +94,26 @@ export const messages = {
     "Dar a {agents} un perfil del navegador propio para cada uno. Sus pestañas abiertas se cierran.",
   "status.agent.addFolders": "Permitir que {agent} cambie archivos en {folders}.",
   "status.agent.newAgentFolders": "Crear el agente {agent} y permitirle cambiar archivos en {folders}.",
-  "status.agent.feedbackSending": "Enviando tus comentarios al equipo de OpenBot…",
+  "status.agent.feedbackSending": "Enviando tus comentarios al equipo de BrewBot…",
   "status.agent.workflowDelete":
     "Eliminar el flujo de trabajo {title} con sus ejecuciones y versiones. Sus pasos abiertos se detienen.",
   "status.agent.deleteAgents": "Eliminar {agents} con sus chats y archivos. No se puede deshacer.",
-  "status.agent.nearSignatureReceived": "OpenBot recibió la firma. Puedes cerrar esta pestaña.",
-  "status.agent.nearSignatureUnknown": "OpenBot no está esperando esta firma. Vuelve a iniciarla en OpenBot.",
+  "status.agent.nearSignatureReceived": "BrewBot recibió la firma. Puedes cerrar esta pestaña.",
+  "status.agent.nearSignatureUnknown": "BrewBot no está esperando esta firma. Vuelve a iniciarla en BrewBot.",
   "status.agent.nearPayment": "Pagar {amount} {symbol} a {recipient} desde la cartera cripto, para {domain}: {reason}",
   "status.agent.nearPaymentSending": "Pagando {amount} para {domain}: {reason}",
   "status.agent.nearPaymentPaid": "Pagado {amount} para {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "No pagado: {amount} para {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Sin confirmar: {amount} para {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Todos los agentes pueden pagar hasta {amount} USD al día. Puedes cambiarlo más tarde en OpenBot.",
+    "Todos los agentes pueden pagar hasta {amount} USD al día. Puedes cambiarlo más tarde en BrewBot.",
   "status.agent.nearSummaryGrant":
-    "Permitir que esta app de OpenBot pague desde la cartera durante {days} días, dentro de tus reglas.",
+    "Permitir que esta app de BrewBot pague desde la cartera durante {days} días, dentro de tus reglas.",
   "status.agent.nearSummaryBudget": "Cambiar el presupuesto diario de la cartera a {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Permitir que OpenBot pague sin tu firma cuando una regla de pago lo permita. Para los demás pagos, te seguirán preguntando en el chat.",
+    "Permitir que BrewBot pague sin tu firma cuando una regla de pago lo permita. Para los demás pagos, te seguirán preguntando en el chat.",
   "status.agent.nearSummaryManualPay":
-    "Ya no queda ninguna regla de pago. OpenBot volverá a pedir tu firma para cada pago.",
+    "Ya no queda ninguna regla de pago. BrewBot volverá a pedir tu firma para cada pago.",
   "status.agent.nearSummaryPayment": "Aprobar el pago de {amount} a {recipient}.",
   "status.agent.nearSummaryFreeze": "Los agentes no podrán pagar desde esta cartera hasta que reanudes los pagos.",
   "status.agent.nearSummaryUnfreeze": "Los agentes pueden volver a pagar desde esta cartera, dentro de tus reglas.",
@@ -189,8 +189,8 @@ export const messages = {
   "status.agent.planStopped": "El agente se detuvo con pasos pendientes en su plan. Envía un mensaje para continuar.",
   "status.agent.turnStopped": "El agente se detuvo.",
   "status.agent.restartStopped":
-    "OpenBot se reinició antes de que el agente terminara. Envía un mensaje para continuar.",
-  "status.agent.restartContinues": "OpenBot se reinició antes de que el agente terminara. El agente continúa.",
+    "BrewBot se reinició antes de que el agente terminara. Envía un mensaje para continuar.",
+  "status.agent.restartContinues": "BrewBot se reinició antes de que el agente terminara. El agente continúa.",
   "status.agent.continuationLimitReached":
     "El agente se detuvo antes de terminar la solicitud. No puede continuar solo otra vez. Envía un mensaje para continuar.",
   "status.agent.compactionContinues":

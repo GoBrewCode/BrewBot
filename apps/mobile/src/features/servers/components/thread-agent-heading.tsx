@@ -24,7 +24,7 @@ export const ThreadAgentHeading = memo(function ThreadAgentHeading({
   onOpen: (agentId: string) => void;
 }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const count = group.tasks.length;
   return (
     <Pressable

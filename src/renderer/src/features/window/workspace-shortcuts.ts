@@ -2,7 +2,7 @@ import {
   fixedShortcutChords,
   type NumberedShortcut,
   SHORTCUT_COMMANDS,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { createHotkeys, normalizeHotkey } from "@tanstack/solid-hotkeys";
 import {
   createShortcut,

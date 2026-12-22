@@ -11,7 +11,7 @@ import { Check, Copy } from "@/shared/ui/icons";
 
 function useCopyDraft(text: string) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState<unknown>(null);
   const done = copied === text;

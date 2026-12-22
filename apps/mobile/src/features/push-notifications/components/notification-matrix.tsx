@@ -2,7 +2,7 @@ import {
   type AgentNotificationLevelsSnapshot,
   agentNotificationLevelMap,
   type ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { type PropsWithChildren, type ReactNode, useCallback, useEffect, useState } from "react";

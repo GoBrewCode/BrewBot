@@ -569,7 +569,7 @@ desktop, web and mobile, and Signal answers neither `monthly_limit` nor `daily_l
 v0.88.0 do not buy credits before that month, so Signal must not stop them.
 
 When the meter refuses an agent's call with `limit` or `credits`, the host also posts one system
-message in the agent's main chat for each turn (`OpenBotToolRouter.postGoogleAppsStop`). Its
+message in the agent's main chat for each turn (`BrewBotToolRouter.postGoogleAppsStop`). Its
 `itemType` is `google-apps-stop:<stop>:<app>` (`packages/contracts/src/google-apps-stop-events.ts`)
 and its text is the refusal message, so a client that does not know the item type shows the text.
 The item type does not count as unread and search skips it. The desktop and the web client show
@@ -1027,7 +1027,7 @@ Team API adapters stay while a release in the support window speaks them (see [T
    [`team-admin-requests.ts`](../../packages/team-client/src/team-admin-requests.ts), and gate them
    on the host's capabilities in the web client.
 8. **Bootstrap.** Make sure that the capability is not in bootstrap.
-9. **Text.** Error messages use `sourceText(key)` with keys in all languages of `@openbot/i18n`.
+9. **Text.** Error messages use `sourceText(key)` with keys in all languages of `@brewbot/i18n`.
 
 ## Test a sign-in through a joined server
 

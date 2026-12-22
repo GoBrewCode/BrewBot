@@ -1,7 +1,7 @@
-import type { AttachmentSupport } from "@openbot/contracts/attachment-files";
-import type { CustomWidgetAction, CustomWidgetPicture, CustomWidgetSnapshot } from "@openbot/contracts/custom-widgets";
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { GoogleAppsLimitUpdate, GoogleAppsUsage } from "@openbot/contracts/google-apps-usage";
+import type { AttachmentSupport } from "@brewbot/contracts/attachment-files";
+import type { CustomWidgetAction, CustomWidgetPicture, CustomWidgetSnapshot } from "@brewbot/contracts/custom-widgets";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { GoogleAppsLimitUpdate, GoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
 import type {
   AddAgentFolderInput,
   AddedAgent,
@@ -240,7 +240,7 @@ import type {
   WorkflowVersion,
   WorkflowVersionInput,
   WorkflowWebhookSecret,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type {
   AgentWebhookSecret,
   EventActivity,
@@ -251,33 +251,33 @@ import type {
   SaveEventRoutineInput,
   SaveEventRoutineResult,
   WebhookSecret,
-} from "@openbot/contracts/ipc-events";
-import type { McpManagementInput, McpManagementState } from "@openbot/contracts/openbot-mcp";
-import type { AgentUsageLimits } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
-import type { AttentionQueueSnapshot } from "@openbot/contracts/team-protocol/attention-queue-v1";
+} from "@brewbot/contracts/ipc-events";
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
+import type { AgentUsageLimits } from "@brewbot/contracts/team-protocol/agent-usage-limit-v1";
+import type { AttentionQueueSnapshot } from "@brewbot/contracts/team-protocol/attention-queue-v1";
 import type {
   FollowUpChange,
   FollowUpInclusion,
   FollowUpServerStatus,
   FollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { LiveVoiceSessionResponse, LiveVoiceStartRequest } from "@openbot/contracts/team-protocol/live-voice-v1";
-import type { AssistanceChange, AssistanceSnapshot } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import type { QueueEditRequest } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import type { RoutineCalendarPage } from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
-import type { CompactRoutineCalendar } from "@openbot/contracts/team-protocol/routine-calendar-v1";
-import type { RoutineCheckScriptEntry } from "@openbot/contracts/team-protocol/routine-check-scripts-v1";
-import type { RoutineEndTimeEntry } from "@openbot/contracts/team-protocol/routine-end-times-v1";
-import type { RemoteConnectionFailure, RemoteRecoveryStatus, RemoteTeamDirectoryClient } from "@openbot/team-client";
-import type { PlanLimits } from "@openbot/team-client/plan-limits";
-import type { RemoteDownloadWatch, RemoteFileUpload, RemoteLargeDownload } from "@openbot/team-client/remote-peer";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import type { LiveVoiceSessionResponse, LiveVoiceStartRequest } from "@brewbot/contracts/team-protocol/live-voice-v1";
+import type { AssistanceChange, AssistanceSnapshot } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import type { QueueEditRequest } from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import type { RoutineCalendarPage } from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
+import type { CompactRoutineCalendar } from "@brewbot/contracts/team-protocol/routine-calendar-v1";
+import type { RoutineCheckScriptEntry } from "@brewbot/contracts/team-protocol/routine-check-scripts-v1";
+import type { RoutineEndTimeEntry } from "@brewbot/contracts/team-protocol/routine-end-times-v1";
+import type { RemoteConnectionFailure, RemoteRecoveryStatus, RemoteTeamDirectoryClient } from "@brewbot/team-client";
+import type { PlanLimits } from "@brewbot/team-client/plan-limits";
+import type { RemoteDownloadWatch, RemoteFileUpload, RemoteLargeDownload } from "@brewbot/team-client/remote-peer";
 import type {
   HostLocalServer,
   HostLocalServerList,
   MessagingConnectorPage,
-} from "@openbot/team-client/team-admin-requests";
-import type { AgentExportParts, AgentThreadUnread, TransferFileParts } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { AgentExportParts, AgentThreadUnread, TransferFileParts } from "@brewbot/team-client/team-api-requests";
 import type { NewAgentInput } from "@/features/agents/model/agent-initial-message";
 import type { MobileBrowserTab } from "@/features/browser/model/browser-tabs";
 import type { BrowserViewBridgeEvent, RemoteBrowserViewSession } from "@/features/browser/model/browser-view-bridge";

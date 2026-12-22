@@ -1,13 +1,13 @@
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@brewbot/contracts/runtime-values";
 import {
   deflateTeamFrame,
   FRAME_DEFLATE_MIN_BYTES,
   inflateTeamFrame,
-} from "@openbot/contracts/team-protocol/frame-deflate-v1";
+} from "@brewbot/contracts/team-protocol/frame-deflate-v1";
 import {
   TEAM_PROTOCOL_V2_MAX_BINARY_FRAME_BYTES,
   TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES,
-} from "@openbot/contracts/team-protocol/v2";
+} from "@brewbot/contracts/team-protocol/v2";
 
 const FRAME_MAGIC = 0x4f425732;
 const FRAME_HEADER_BYTES = 17;

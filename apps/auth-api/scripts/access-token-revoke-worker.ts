@@ -3,7 +3,7 @@ import "../src/routes/v1/auth/logout";
 import "../src/routes/v1/me";
 import "../src/routes/v2/hosting/servers/$serverId/activity";
 import "../src/routes/v2/remote/sessions/$sessionId/ticket";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import { accessTokenLifetimeMs } from "../src/server/access-tokens";
 import { accountLiveResponse } from "../src/server/account-live-route";
 import { withD1RequestSession } from "../src/server/d1-request-session";

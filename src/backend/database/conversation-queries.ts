@@ -1,6 +1,6 @@
-import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@openbot/contracts/chat-visual";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@openbot/contracts/custom-widgets";
+import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@brewbot/contracts/chat-visual";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@brewbot/contracts/custom-widgets";
 import type {
   ConversationFileSearchPage,
   ConversationFileSearchResult,
@@ -11,7 +11,7 @@ import type {
   ConversationSearchPage,
   ConversationSnapshot,
   SentMessageStats,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_WELCOME_ITEM_TYPE,
   CHANNEL_RESUME_ITEM_TYPE,
@@ -25,8 +25,8 @@ import {
   ROUTINE_RUN_EVENT_ITEM_TYPE_PREFIX,
   SETTING_LINK_ITEM_TYPE_PREFIX,
   SKILL_EVENT_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   agentExclusion,
   decodeSearchCursor,

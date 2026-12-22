@@ -8,9 +8,9 @@ import {
   type HostLiveActivityResult,
   type HostLiveFeature,
   hostLivePath,
-} from "@openbot/contracts/account-live";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { ACCOUNT_LIVE_RETRY_LIMIT } from "@openbot/team-client/account-live";
+} from "@brewbot/contracts/account-live";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { ACCOUNT_LIVE_RETRY_LIMIT } from "@brewbot/team-client/account-live";
 import { Context, Effect, Fiber, Layer, Option, Schema, Scope, Semaphore } from "effect";
 import WebSocket from "ws";
 import { liveMessageText, openLiveWebSocket } from "./live-websocket";

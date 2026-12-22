@@ -4,10 +4,10 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "large-chat-save-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
@@ -64,14 +64,14 @@ function message(index: number, start: number, status: ConversationMessage["stat
   };
 }
 
-function storedOrdinal(database: OpenBotDatabase, messageId: string): number {
+function storedOrdinal(database: BrewBotDatabase, messageId: string): number {
   const row = database.connection
     .prepare("SELECT ordinal FROM projection_thread_messages WHERE thread_id = ? AND message_id = ?")
     .get(THREAD_ID, messageId);
   return Number(row?.ordinal);
 }
 
-function seed(database: OpenBotDatabase): { messages: number; events: number } {
+function seed(database: BrewBotDatabase): { messages: number; events: number } {
   const start = Date.now() - (TARGET_EVENTS + 1_000) * 1_000;
   let events = 0;
   let index = 0;
@@ -106,7 +106,7 @@ function seed(database: OpenBotDatabase): { messages: number; events: number } {
 
 const root = await mkdtemp(join(tmpdir(), "openbot-large-chat-"));
 const timings: Timing[] = [];
-let database: OpenBotDatabase | undefined;
+let database: BrewBotDatabase | undefined;
 try {
   mkdirSync(OUT, { recursive: true });
   const userData = join(root, "user-data");
@@ -116,7 +116,7 @@ try {
     cpSync(cachedSeed, userData, { recursive: true });
     print(`Reused the seeded chat in ${cachedSeed}.`);
   } else {
-    const seeding = new OpenBotDatabase(userData);
+    const seeding = new BrewBotDatabase(userData);
     database = seeding;
     await runCauseEffect(seeding.initialize());
     seeding.replaceAgents("large-chat:agent", [agentSummary()], "agent.created");
@@ -135,7 +135,7 @@ try {
     }
   }
 
-  const opened = new OpenBotDatabase(userData);
+  const opened = new BrewBotDatabase(userData);
   database = opened;
   const openStarted = performance.now();
   await runCauseEffect(opened.initialize());

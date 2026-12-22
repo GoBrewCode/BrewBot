@@ -343,7 +343,7 @@ returned. The response has three arrays:
 {
   "prompts": [{
     "requestId": "opaque-request-id",
-    "requiresOpenBot": false,
+    "requiresBrewBot": false,
     "questions": [{ "id": "build", "header": "Build", "question": "Which build?",
       "options": [{ "label": "Debug", "description": "Use debug settings" }] }]
   }],
@@ -357,14 +357,14 @@ An approval has `requestId`, `agentId`, `threadId`, `turnId`, `kind`, `command`,
 secret-redacted. For a `file-change` approval, `grantRoot` is the place that the change writes to,
 when OpenBot knows it: the folder that the provider asks to write in, the one changed file, or the
 folder that holds all changed files. It is `null` when OpenBot does not know the place. It is only a
-description: accepting the approval allows the same change with or without it. A browser takeover has only `requestId` and `requiresOpenBot: true`.
+description: accepting the approval allows the same change with or without it. A browser takeover has only `requestId` and `requiresBrewBot: true`.
 A question can also have `detail`, more text to show under the question, and `multiSelect: true`
 when the person can pick more than one option. Without `multiSelect`, the person picks one option.
 A question has `detached: true` when it does not hold the agent's turn: the agent went on without the
 answer, or a background subagent asked it and that turn ended. The person can still answer it. Without
 `detached`, the turn waits for the answer.
 A secret question, or a question whose IDs or choice labels need redaction, has
-`requiresOpenBot: true` and an empty `questions` array.
+`requiresBrewBot: true` and an empty `questions` array.
 Direct the person to the agent in OpenBot for these requests.
 
 Request IDs are opaque. Keep them unchanged. They identify one pending request and expire when

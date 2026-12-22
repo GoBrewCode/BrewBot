@@ -1,5 +1,5 @@
-import { attachmentMimeTypeForName, rasterImageMimeType } from "@openbot/contracts/attachment-files";
-import { ATTACHMENT_LIMITS } from "@openbot/contracts/input-limits";
+import { attachmentMimeTypeForName, rasterImageMimeType } from "@brewbot/contracts/attachment-files";
+import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 
 export function composerFilePreview(file: File, name = file.name): Promise<string | null> | undefined {
   if (!file.size || file.size > ATTACHMENT_LIMITS.fileBytes) return;

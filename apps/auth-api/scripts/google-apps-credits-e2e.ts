@@ -1,20 +1,20 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
-import { parseCreditActivity } from "@openbot/contracts/credits";
+import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@brewbot/contracts/credit-media";
+import { parseCreditActivity } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS_CREDITS_PATH,
   GOOGLE_APPS_MODEL_ID,
   googleAppsJobPrefix,
   googleAppsMonth,
   parseGoogleAppsCredits,
-} from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/google-apps-usage";
 import {
   GOOGLE_APPS_RECEIPT_AUDIENCE,
   GOOGLE_APPS_RECEIPT_TTL_SECONDS,
-} from "@openbot/contracts/signal-protocol/google-oauth";
-import { REMOTE_TICKET_AUDIENCE } from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
+import { REMOTE_TICKET_AUDIENCE } from "@brewbot/contracts/signal-protocol/ticket";
 import { Effect, Exit } from "effect";
 import { createLocalJWKSet, decodeProtectedHeader, errors, jwtVerify } from "jose";
 import { creditActivity } from "../src/server/credit-activity";

@@ -1,4 +1,4 @@
-import { ONE_TIME_CODE_LENGTH } from "@openbot/contracts/validation";
+import { ONE_TIME_CODE_LENGTH } from "@brewbot/contracts/validation";
 import { Button, Spinner, Typography } from "heroui-native";
 import { type ReactNode, type Ref, useEffect } from "react";
 import { Pressable, type TextInputInstance, View } from "react-native";

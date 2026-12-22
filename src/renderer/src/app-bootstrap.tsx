@@ -1,5 +1,5 @@
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import type { McpInstallRequest } from "@openbot/contracts/mcp-install-links";
+import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
+import type { McpInstallRequest } from "@brewbot/contracts/mcp-install-links";
 import { createEffect, flush, onSettled, Show } from "solid-js";
 import { appPort } from "./app-port";
 import { useAuth } from "./features/account/account-context";

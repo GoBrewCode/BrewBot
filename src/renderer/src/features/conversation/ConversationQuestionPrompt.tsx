@@ -1,6 +1,6 @@
-import { UI_BLOCK_PREVIEW_EDIT_CAPABILITY } from "@openbot/contracts/team-protocol/ui-block-preview-edit-v1";
-import { withWholePromptText } from "@openbot/team-client/runtime-attention";
-import type { QuestionPromptComposerAnswer } from "@openbot/ui/components/QuestionPromptBubble";
+import { UI_BLOCK_PREVIEW_EDIT_CAPABILITY } from "@brewbot/contracts/team-protocol/ui-block-preview-edit-v1";
+import { withWholePromptText } from "@brewbot/team-client/runtime-attention";
+import type { QuestionPromptComposerAnswer } from "@brewbot/ui/components/QuestionPromptBubble";
 import { createMemo, Loading, Show } from "solid-js";
 import { deviceSendShortcut } from "../../send-shortcut-preference";
 import { serverSupportsCapability } from "../servers/server-capabilities";

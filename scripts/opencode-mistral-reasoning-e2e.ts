@@ -5,7 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { composedCustomModelId } from "@openbot/contracts/ipc";
+import { composedCustomModelId } from "@brewbot/contracts/ipc";
 import {
   CUSTOM_ENDPOINT_SILENCE_MS,
   type CustomProviderConfig,

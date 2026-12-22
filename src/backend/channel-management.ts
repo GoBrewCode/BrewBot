@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentAccessLevel,
   type AgentSummary,
@@ -12,10 +12,10 @@ import {
   type DeleteChannelRoutineInput,
   isReleasedRoutineSchedule,
   type UpdateChannelRoutineInput,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isBoolean, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import {
   routineToolArguments,
   routineToolPolicies,
@@ -157,7 +157,7 @@ export function channelRoutineTool(
     const parsed = routineToolSchedule(input);
     if (remotePerson && !isReleasedRoutineSchedule(parsed))
       throw new RoutineInputError(
-        "The person who asked uses OpenBot on another computer, which cannot show a one-time channel routine. Use a repeating schedule.",
+        "The person who asked uses BrewBot on another computer, which cannot show a one-time channel routine. Use a repeating schedule.",
       );
     return parsed;
   };

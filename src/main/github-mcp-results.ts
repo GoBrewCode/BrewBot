@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { redactSecrets, toSecretSafeValue } from "@brewbot/logging";
 import type { CallToolResult, ContentBlock, Tool } from "@modelcontextprotocol/sdk/types.js";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { redactSecrets, toSecretSafeValue } from "@openbot/logging";
 
 export const GITHUB_PAGE_TOOL = {
   name: "openbot_read_result_page",
@@ -88,7 +88,7 @@ export function safeGitHubResult(result: CallToolResult): CallToolResult {
   const { content, ...details } = result;
   const masked = toSecretSafeValue(details);
   if (!isDynamicRecord(masked) || (result.structuredContent && !isDynamicRecord(masked.structuredContent)))
-    return failed(`${outcome(result)} OpenBot could not mask the reply.`);
+    return failed(`${outcome(result)} BrewBot could not mask the reply.`);
   return { ...masked, content: content.map(safeBlock) };
 }
 
@@ -204,6 +204,6 @@ export class GitHubMcpResults {
 }
 
 function withCursor(page: CallToolResult, id: string, next: number): CallToolResult {
-  const text = `[OpenBot split this result. Join text fragments in order. Call ${GITHUB_PAGE_TOOL.name} with cursor "${id}.${next}" within 5 minutes. Do not repeat the original call.]`;
+  const text = `[BrewBot split this result. Join text fragments in order. Call ${GITHUB_PAGE_TOOL.name} with cursor "${id}.${next}" within 5 minutes. Do not repeat the original call.]`;
   return { ...page, content: [...page.content, { type: "text", text }] };
 }

@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { type AgentProviderId, agentProviderDescriptor } from "@openbot/contracts/agent-providers";
-import { sourceText } from "@openbot/i18n/source";
+import { type AgentProviderId, agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
+import { sourceText } from "@brewbot/i18n/source";
 import { workspaceTemporaryPaths } from "./agent/workspace-sandbox";
 import { isPathInside } from "./path-containment";
 

@@ -4,11 +4,11 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Schema } from "effect";
 import type { Unstable_RawConfig } from "wrangler";
 
-const logger = createOpenBotLogger("auth-api-objects-worker");
+const logger = createBrewBotLogger("auth-api-objects-worker");
 
 const TRANSFERRED_CLASSES = ["HostState", "AccountLive", "ApnsProviderToken"] as const;
 

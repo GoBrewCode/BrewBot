@@ -1,6 +1,6 @@
+import { isOutlookMcpUrl, type OutlookMcpKind, outlookMcpKind } from "@brewbot/contracts/outlook-mcp";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { isOutlookMcpUrl, type OutlookMcpKind, outlookMcpKind } from "@openbot/contracts/outlook-mcp";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { z } from "zod";
 import { runCauseEffect } from "./effect-boundary";
@@ -1196,7 +1196,7 @@ const ensureIsDraft = Effect.fn("MicrosoftGraphMcp.ensureIsDraft")(function* (
   );
   if (booleanField(existing, "isDraft") !== true) {
     return yield* new GraphToolError({
-      message: "This message is not a draft. OpenBot only edits or deletes draft messages.",
+      message: "This message is not a draft. BrewBot only edits or deletes draft messages.",
     });
   }
 });

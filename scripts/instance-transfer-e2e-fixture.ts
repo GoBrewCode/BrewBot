@@ -1,12 +1,12 @@
 import { dirname, join } from "node:path";
-import { GOOGLE_APPS_DEFAULT_LIMIT, NO_GOOGLE_APP_CALLS } from "@openbot/contracts/google-apps-usage";
+import { GOOGLE_APPS_DEFAULT_LIMIT, NO_GOOGLE_APP_CALLS } from "@brewbot/contracts/google-apps-usage";
 import {
   type ContextCompactionSize,
   DEFAULT_AGENT_DEFAULTS,
   DEFAULT_MACHINE_ALERT_SETTINGS,
   DEFAULT_MEDIA_APPROVAL_CREDITS_SETTING,
   type HostTurnLimitsInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { type InstanceTransferOptions, InstanceTransferService } from "../src/main/instance-transfer-service";
 import { LocalSkillFailure } from "../src/main/local-skill-library";

@@ -1,11 +1,11 @@
-import { TRANSLATED_LOCALES } from "@openbot/i18n/locale";
-import { fixedErrorTexts, sourceTranslateFor } from "@openbot/i18n/source";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n/locale";
+import { fixedErrorTexts, sourceTranslateFor } from "@brewbot/i18n/source";
 import { CANCEL_TEXT, chatFailureReason } from "../messaging-types";
 import { whatsAppText } from "./whatsapp-render";
 
 const OLD_SPACER = /\n⠀{8,}\s*$/u;
-const OLD_QUEUED = "Waiting: OpenBot is working on another request. The answer comes here.";
-export const GROUP_FAILURE_PREFIX = "OpenBot · ";
+const OLD_QUEUED = "Waiting: BrewBot is working on another request. The answer comes here.";
+export const GROUP_FAILURE_PREFIX = "BrewBot · ";
 export const FAILURE_NOTICE_SUFFIX = Buffer.from("OB-Notice").toString("hex").toUpperCase();
 const NAMED_POSTS = ["status.messaging.delegatedTo", "status.messaging.delegatedToBusy"] as const;
 const SELF_CHAT_SPAN_MS = 10_000;
@@ -30,7 +30,7 @@ export function isFailureNoticeId(id: string): boolean {
   return id.length === 40 && id.startsWith("3EB0") && id.endsWith(FAILURE_NOTICE_SUFFIX);
 }
 
-function openBotPosts() {
+function brewBotPosts() {
   const posts = new Set([OLD_QUEUED]);
   const menus = new Set<string>();
   const named: { start: string; end: string }[] = [];
@@ -67,10 +67,10 @@ function openBotPosts() {
   return { posts, menus: [...menus], named };
 }
 
-let known: ReturnType<typeof openBotPosts> | undefined;
+let known: ReturnType<typeof brewBotPosts> | undefined;
 
-export function isOtherOpenBotPost(text: string): boolean {
-  known ??= openBotPosts();
+export function isOtherBrewBotPost(text: string): boolean {
+  known ??= brewBotPosts();
   const { posts, menus, named } = known;
   const trimmed = text.trim();
   return (

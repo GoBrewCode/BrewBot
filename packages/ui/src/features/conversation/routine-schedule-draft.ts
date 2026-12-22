@@ -1,4 +1,4 @@
-import type { AppMessages, AppTextKey } from "@openbot/i18n";
+import type { AppMessages, AppTextKey } from "@brewbot/i18n";
 import {
   parseRoutineDateKey,
   ROUTINE_EVERY_DAY,
@@ -16,7 +16,7 @@ import {
   routineIntervalStartFormat,
   routineRunsPerDay,
   sameRoutineDays,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { currentText } from "../../text";
 import {
   formatRoutineClock,
@@ -45,7 +45,7 @@ export {
   routineYearlyDaysInMonth,
   switchDraftKind,
   toggleRoutineDay,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 
 export interface RoutineDraftKindOption {
   value: RoutineDraftKind;

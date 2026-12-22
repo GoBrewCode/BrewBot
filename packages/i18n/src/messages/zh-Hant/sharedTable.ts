@@ -10,7 +10,7 @@ export const messages = {
   "sharedTable.empty": "還沒有資料表。當任務需要在不同回合之間儲存記錄時，助手會自己建立，所有助手都可以使用。",
   "sharedTable.loadFailed": "無法載入表格。",
   "sharedTable.deleteFailed": "無法刪除。",
-  "sharedTable.madeOutside": "在 OpenBot 之外建立 · 任何智慧體都可以刪除",
+  "sharedTable.madeOutside": "在 BrewBot 之外建立 · 任何智慧體都可以刪除",
   "sharedTable.keptBy": "由 {name} 保管",
   "sharedTable.keptByDeleted": "由一個已不存在的助手保管",
   "sharedTable.deleteName": "刪掉 {name}",

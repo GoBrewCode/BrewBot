@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { ANALYTICS_GENERATIONS } from "@openbot/telemetry";
+import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
 import { Effect } from "effect";
 import { app, BrowserWindow, protocol, type WebContents } from "electron";
 import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";

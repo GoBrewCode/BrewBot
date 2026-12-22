@@ -4,12 +4,12 @@ import {
   decodeAgentInstructionsFileFromMain,
   isAgentMemory,
   type TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_INSTRUCTIONS_ROUTES } from "@openbot/contracts/team-protocol/agent-instructions-v1";
-import { AGENT_MEMORIES_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memories-v1";
-import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memory-archive-v1";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_INSTRUCTIONS_ROUTES } from "@brewbot/contracts/team-protocol/agent-instructions-v1";
+import { AGENT_MEMORIES_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memories-v1";
+import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memory-archive-v1";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   addAgentFolder,
   addChannelFolder,
@@ -25,7 +25,7 @@ import {
   removeAgentFolder,
   removeChannelFolder,
   setRoutineResultDestination,
-} from "@openbot/team-client/team-admin-requests";
+} from "@brewbot/team-client/team-admin-requests";
 import {
   type AgentMemoriesRequest,
   archiveAgentMemory,
@@ -35,7 +35,7 @@ import {
   restoreAgentMemory,
   setAgentMemoryInclusion,
   type TeamApiRequest,
-} from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { ChannelFoldersApi } from "../channels/channel-folders-port";
 import type { AgentFoldersApi, AgentInstructionsApi } from "../conversation/agent-folders-port";

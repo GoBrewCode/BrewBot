@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 import { isDynamicRecord } from "./runtime-values";
 
 export const V85_AGENT_MEMORY_ARCHIVE_COLUMNS = ["archived_at TEXT", "last_used_at TEXT"] as const;
@@ -27,7 +27,7 @@ function addAgentMemoryArchive(db: DatabaseSync): void {
   db.exec(V85_AGENT_MEMORY_UPDATE_TRIGGER_SQL);
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 85,
   name: "agent-memory-archive",
   up: addAgentMemoryArchive,

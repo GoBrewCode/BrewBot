@@ -10,8 +10,8 @@ import {
   type EmailTag,
   type EmailThreadSummary,
   emailDraftsFolder,
-} from "@openbot/contracts/ipc";
-import type { AppFormat, MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { AppFormat, MobileTextKey } from "@brewbot/i18n/mobile";
 
 export const EMAIL_SYSTEM_PLACES = ["inbox", "unread", "starred", "drafts", "sent", "archive"] as const;
 export type EmailSystemPlace = (typeof EMAIL_SYSTEM_PLACES)[number];

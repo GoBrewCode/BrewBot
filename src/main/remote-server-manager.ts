@@ -3,11 +3,11 @@ import { EventEmitter } from "node:events";
 import { open } from "node:fs/promises";
 import { hostname } from "node:os";
 import { basename, dirname, join } from "node:path";
-import type { AccountLivePresence } from "@openbot/contracts/account-live";
-import { isValidAvatarImage } from "@openbot/contracts/avatar-images";
-import type { BillingPlanId } from "@openbot/contracts/billing";
-import { FEEDBACK_CHECK_CAPABILITY, feedbackChatPath } from "@openbot/contracts/feedback";
-import { type InviteLinkOptions, type InviteLinkPayload, parseInviteUrl } from "@openbot/contracts/invite-links";
+import type { AccountLivePresence } from "@brewbot/contracts/account-live";
+import { isValidAvatarImage } from "@brewbot/contracts/avatar-images";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
+import { FEEDBACK_CHECK_CAPABILITY, feedbackChatPath } from "@brewbot/contracts/feedback";
+import { type InviteLinkOptions, type InviteLinkPayload, parseInviteUrl } from "@brewbot/contracts/invite-links";
 import type {
   AgentEvent,
   AgentImportPreview,
@@ -58,7 +58,7 @@ import type {
   TeamRealtimeEvent,
   TeamRole,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentNotificationLevelsSnapshot,
   agentVoiceChangeBody,
@@ -78,95 +78,95 @@ import {
   type RemoveNotificationExceptionInput,
   type SetNotificationDefaultsInput,
   type SetNotificationExceptionInput,
-} from "@openbot/contracts/ipc";
-import { isMobileConnectHostBinding, type MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES, WORKSPACE_FILE_EXACT_PATH_QUERY } from "@openbot/contracts/team-api-routes";
-import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/agent-colors-v1";
-import { AGENT_IMPORT_ROUTES } from "@openbot/contracts/team-protocol/agent-import-v1";
+} from "@brewbot/contracts/ipc";
+import { isMobileConnectHostBinding, type MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES, WORKSPACE_FILE_EXACT_PATH_QUERY } from "@brewbot/contracts/team-api-routes";
+import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@brewbot/contracts/team-protocol/agent-colors-v1";
+import { AGENT_IMPORT_ROUTES } from "@brewbot/contracts/team-protocol/agent-import-v1";
 import {
   AGENT_IMPORT_V2_CHUNK_BYTES,
   AGENT_IMPORT_V2_ROUTES,
   agentImportV2ChunkPath,
-} from "@openbot/contracts/team-protocol/agent-import-v2";
+} from "@brewbot/contracts/team-protocol/agent-import-v2";
 import {
   AGENT_NOTIFICATION_LEVELS_CAPABILITY,
   AGENT_NOTIFICATION_LEVELS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { AGENT_USAGE_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
+} from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_USAGE_LIMIT_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-usage-limit-v1";
 import {
   AGENT_VOICES_CAPABILITY,
   AGENT_VOICES_ROUTES,
   decodeAgentVoicesSnapshot,
-} from "@openbot/contracts/team-protocol/agent-voices-v1";
-import { AGENT_WAITS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-waits-v1";
-import { ATTACHMENT_PREVIEW_CAPABILITY } from "@openbot/contracts/team-protocol/attachment-preview-v1";
+} from "@brewbot/contracts/team-protocol/agent-voices-v1";
+import { AGENT_WAITS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-waits-v1";
+import { ATTACHMENT_PREVIEW_CAPABILITY } from "@brewbot/contracts/team-protocol/attachment-preview-v1";
 import {
   ATTACHMENT_RANGES_CAPABILITY,
   attachmentRangePath,
-} from "@openbot/contracts/team-protocol/attachment-ranges-v1";
-import { BROWSER_EGRESS_CAPABILITY } from "@openbot/contracts/team-protocol/browser-egress-v1";
-import { BROWSER_PROXIES_ROUTES } from "@openbot/contracts/team-protocol/browser-proxies-v1";
-import { decodeBrowserViewSessionResponse } from "@openbot/contracts/team-protocol/browser-view-v1";
+} from "@brewbot/contracts/team-protocol/attachment-ranges-v1";
+import { BROWSER_EGRESS_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-egress-v1";
+import { BROWSER_PROXIES_ROUTES } from "@brewbot/contracts/team-protocol/browser-proxies-v1";
+import { decodeBrowserViewSessionResponse } from "@brewbot/contracts/team-protocol/browser-view-v1";
 import {
   CHANNEL_PICTURE_CAPABILITY,
   CHANNEL_PICTURE_ROUTES,
-} from "@openbot/contracts/team-protocol/channel-picture-v1";
-import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
+} from "@brewbot/contracts/team-protocol/channel-picture-v1";
+import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@brewbot/contracts/team-protocol/chat-colors-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
   CLIENT_COMPUTER_LIMITS,
   type ClientComputerAccess,
   type ClientComputerEvent,
   clientComputerName,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   COMPUTER_ACTIVITY_CAPABILITY,
   COMPUTER_ACTIVITY_ROUTES,
-} from "@openbot/contracts/team-protocol/computer-activity-v1";
-import { TEAM_MEMBER_LEAVE_CAPABILITY, type TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
-import { EMAIL_ROUTES } from "@openbot/contracts/team-protocol/email-v1";
-import { FOCUS_USE_CAPABILITY, FOCUS_USE_ROUTES } from "@openbot/contracts/team-protocol/focus-use-v1";
-import type { GeminiLiveVoiceEvent } from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
-import type { HostAppearanceEvent, ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { HostRestartEvent } from "@openbot/contracts/team-protocol/host-update-v1";
-import { INSTANCE_TRANSFER_CHUNKS_ROUTES } from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
-import { INSTANCE_TRANSFER_ROUTES } from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import type { LiveVoiceEvent } from "@openbot/contracts/team-protocol/live-voice-v1";
-import type { MachineAlertEvent } from "@openbot/contracts/team-protocol/machine-resources-v1";
+} from "@brewbot/contracts/team-protocol/computer-activity-v1";
+import { TEAM_MEMBER_LEAVE_CAPABILITY, type TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
+import { EMAIL_ROUTES } from "@brewbot/contracts/team-protocol/email-v1";
+import { FOCUS_USE_CAPABILITY, FOCUS_USE_ROUTES } from "@brewbot/contracts/team-protocol/focus-use-v1";
+import type { GeminiLiveVoiceEvent } from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
+import type { HostAppearanceEvent, ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import type { HostRestartEvent } from "@brewbot/contracts/team-protocol/host-update-v1";
+import { INSTANCE_TRANSFER_CHUNKS_ROUTES } from "@brewbot/contracts/team-protocol/instance-transfer-chunks-v1";
+import { INSTANCE_TRANSFER_ROUTES } from "@brewbot/contracts/team-protocol/instance-transfer-v1";
+import type { LiveVoiceEvent } from "@brewbot/contracts/team-protocol/live-voice-v1";
+import type { MachineAlertEvent } from "@brewbot/contracts/team-protocol/machine-resources-v1";
 import {
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
-} from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { PROVIDER_MODEL_SOURCE_CAPABILITY } from "@openbot/contracts/team-protocol/provider-model-source-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import type { SyncClientMessage } from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { PROVIDER_MODEL_SOURCE_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-model-source-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
+import type { SyncClientMessage } from "@brewbot/contracts/team-protocol/sync-v1";
 import {
   decodeThreadMessageSearchResponse,
   THREAD_MESSAGE_SEARCH_CAPABILITY,
   THREAD_MESSAGE_SEARCH_PAGE_LIMIT,
   THREAD_MESSAGE_SEARCH_ROUTES,
   type ThreadMessageSearchRequest,
-} from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { decodeTeamProtocolV1CurrentHttpResponse } from "@openbot/contracts/team-protocol/v1-adapter";
+} from "@brewbot/contracts/team-protocol/thread-message-search-v1";
+import { decodeTeamProtocolV1CurrentHttpResponse } from "@brewbot/contracts/team-protocol/v1-adapter";
 import {
   WORKFLOW_PRESENCE_CAPABILITY,
   WORKFLOW_SPOT_CONTROL,
   type WorkflowSpotControl,
   type WorkflowSpotInput,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createHostPresenceRouter } from "@openbot/team-client/account-live-presence";
-import { createFocusUsePing } from "@openbot/team-client/focus-use";
-import { followHostKeyHandovers } from "@openbot/team-client/host-key-handover";
+} from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createHostPresenceRouter } from "@brewbot/team-client/account-live-presence";
+import { createFocusUsePing } from "@brewbot/team-client/focus-use";
+import { followHostKeyHandovers } from "@brewbot/team-client/host-key-handover";
 import {
   HOSTED_HOST_READY_LIMIT_MS,
   HOSTED_START_FAILED_READS,
   HOSTED_START_POLL_MS,
   hostedStartStep,
   WAKE_RECONNECT_STATES,
-} from "@openbot/team-client/hosted-server-wake";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
+} from "@brewbot/team-client/hosted-server-wake";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { Deferred, Effect, Exit, Layer, Option, Result, Scope, Semaphore } from "effect";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import { ComputerActivityReport } from "./computer-activity-report";

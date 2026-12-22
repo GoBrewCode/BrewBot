@@ -10,7 +10,7 @@ export const messages = {
   "routine.kind.yearly": "По годам",
   "routine.kind.custom": "Своё",
   "routine.kind.interval": "Интервал",
-  "routine.feed.calendarName": "Автозадачи OpenBot",
+  "routine.feed.calendarName": "Автозадачи BrewBot",
   "routine.feed.eventAgent": "Агент — {name}",
   "routine.feed.eventChannel": "Канал — {name}",
   "routine.feed.eventTimezone": "Часовой пояс — {timezone}",
@@ -187,7 +187,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "подключение выключено или удалено",
   "routine.delivery.reason.refused": "нельзя публиковать в этом месте",
   "routine.delivery.reason.sendFailed": "платформа не приняла сообщение",
-  "routine.delivery.reason.restart": "OpenBot остановился во время отправки",
+  "routine.delivery.reason.restart": "BrewBot остановился во время отправки",
   "routine.delivery.reason.stopped": "отправка в это место была отключена",
   "routine.delivery.resend": "Отправить снова",
   "routine.delivery.resending": "Отправка…",
@@ -353,9 +353,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "Хост не в сети. Запросы к этому эндпоинту будут отклоняться, пока он не подключится.",
   "routine.webhook.hostRemoved":
-    "Этот OpenBot удалён из вашего аккаунта, поэтому этот эндпоинт больше не работает. Подключите его снова, чтобы получить новый эндпоинт, и передайте его отправителю.",
+    "Этот BrewBot удалён из вашего аккаунта, поэтому этот эндпоинт больше не работает. Подключите его снова, чтобы получить новый эндпоинт, и передайте его отправителю.",
   "routine.webhook.connectAgain": "Подключить снова",
-  "routine.webhook.connectAgainFailed": "Не удалось снова подключить этот OpenBot. Попробуйте ещё раз.",
+  "routine.webhook.connectAgainFailed": "Не удалось снова подключить этот BrewBot. Попробуйте ещё раз.",
   "routine.webhook.events": "События",
   "routine.webhook.filterEvents": "Фильтровать события",
   "routine.webhook.eventsAll": "Любые события",
@@ -383,7 +383,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL с секретом",
   "routine.webhook.copySecretUrl": "Копировать URL с секретом",
   "routine.webhook.secretUrlHint":
-    "Дайте этот URL отправителю, который не может создать подпись OpenBot, например Tally или Gumroad. Он принимает любое тело JSON или тело формы.",
+    "Дайте этот URL отправителю, который не может создать подпись BrewBot, например Tally или Gumroad. Он принимает любое тело JSON или тело формы.",
   "routine.webhook.regenerateSecret": "Заново создать секрет подписи",
   "routine.webhook.regenerateTitle": "Заново создать секрет подписи?",
   "routine.webhook.regenerateDescription":
@@ -413,16 +413,16 @@ export const messages = {
   "routine.settings.limitPolicy": "Если достигнут лимит аккаунта",
   "routine.settings.limitPolicy.wait": "Дождаться сброса и запустить",
   "routine.settings.limitPolicy.skip": "Пропустить запуск",
-  "routine.settings.missedPolicy": "Если OpenBot был закрыт в запланированное время",
+  "routine.settings.missedPolicy": "Если BrewBot был закрыт в запланированное время",
   "routine.settings.missedPolicy.skip": "Пропустить запуск",
-  "routine.settings.missedPolicy.runOnce": "Запустить один раз при открытии OpenBot",
+  "routine.settings.missedPolicy.runOnce": "Запустить один раз при открытии BrewBot",
   "routine.settings.runInThread": "Запускать в отдельной ветке",
   "routine.settings.keepReportsInThread": "Оставлять отчёты в ветке задачи",
   "routine.settings.runInSaveFailed":
     "Регулярная задача сохранена, но настройка отдельной ветки — нет. Повторите попытку.",
   "routine.settings.checkScript.label": "Скрипт проверки",
   "routine.settings.checkScript.help":
-    "Перед каждым запуском по расписанию OpenBot выполняет этот скрипт из папки скриптов агента. Если скрипт не находит ничего нового, запуск завершается без модели.",
+    "Перед каждым запуском по расписанию BrewBot выполняет этот скрипт из папки скриптов агента. Если скрипт не находит ничего нового, запуск завершается без модели.",
   "routine.settings.checkScript.remove": "Удалить скрипт",
   "routine.settings.checkScript.removeFailed": "Скрипт проверки не удален. Повторите попытку.",
   "routine.settings.resultDestination": "Отправлять ответы в",
@@ -448,7 +448,7 @@ export const messages = {
     "Регулярная задача «{name}» достигла времени окончания и остановлена. Новых проверок не будет.",
   "routine.settings.endTime.label": "Время окончания",
   "routine.settings.endTime.help":
-    "В это время OpenBot останавливает регулярную задачу и публикует одно сообщение в чате. Агент может завершить ее раньше, когда работа выполнена.",
+    "В это время BrewBot останавливает регулярную задачу и публикует одно сообщение в чате. Агент может завершить ее раньше, когда работа выполнена.",
   "routine.settings.endTime.add": "Добавить время окончания",
   "routine.settings.endTime.remove": "Удалить время окончания",
   "routine.settings.endsAt": "Завершится {time}",

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentEvent,
   AgentSummary,
@@ -20,19 +20,19 @@ import type {
   TestRoutineInput,
   UpdateRoutineInput,
   WorkflowRunSource,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   ROUTINE_MISSED_COUNT_LIMIT,
   routineConversationEventItemType,
   routineRunConversationEventItemType,
   TURN_FAILURE_NOTICE_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
-import type { EventRoutine } from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isBoolean } from "@openbot/contracts/runtime-values";
-import { translateFor } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/ipc";
+import type { EventRoutine } from "@brewbot/contracts/ipc-events";
+import { type DynamicRecord, isBoolean } from "@brewbot/contracts/runtime-values";
+import { translateFor } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect, Schema } from "effect";
 import { AgentRoutineStore } from "../agent-routine-store";
 import type { AgentStore } from "../agent-store";
@@ -63,11 +63,11 @@ import { OTHER_WORK_HOLDS } from "./drain-scheduler";
 import { RoutineCards, type RoutineProviderFailure } from "./routine-cards";
 import { quietRoutineRun } from "./routine-quiet-runs";
 import {
+  type BrewBotToolResponse,
+  brewBotToolFailure,
+  brewBotToolResult,
   COMPLETE_ROUTINE_TOOL,
   localTimezone,
-  type OpenBotToolResponse,
-  openBotToolFailure,
-  openBotToolResult,
   ROUTINE_LIST_OMITTED_NOTE,
   routineListInstruction,
   routineToolAgentId,
@@ -129,7 +129,7 @@ export interface RoutineHooks {
   forkRun: ForkRoutineRun;
 }
 
-const logger = createOpenBotLogger("routine-scheduler");
+const logger = createBrewBotLogger("routine-scheduler");
 
 const DELIVERY_TIMEZONE_LIMIT = 10_000;
 const LONG_PROMPT_CACHE_MS = 60 * 60_000;
@@ -147,15 +147,15 @@ const PROVIDER_START_HOLDS: ReadonlySet<string> = new Set([
   "provider-start",
 ]);
 const SKIPPED_WITHOUT_KNOWN_CAUSE =
-  "Skipped: OpenBot did not start the routine at the scheduled time. OpenBot does not know why.";
+  "Skipped: BrewBot did not start the routine at the scheduled time. BrewBot does not know why.";
 const QUEUED_RUN_REASONS: Record<string, string> = {
   "active-turn": "Waiting: another turn still runs in the same chat. This run starts when that turn ends.",
-  "provider-start": "Waiting: the provider did not start a new chat in time. OpenBot tries again later.",
+  "provider-start": "Waiting: the provider did not start a new chat in time. BrewBot tries again later.",
   "usage-limit": "Waiting: the provider usage limit is reached. This run starts when the limit resets.",
   "provider-failover": "Waiting: the model failed. This run starts when the agent moves to its backup.",
   "backup-wait":
     "Waiting: the provider refused a request because of a rate limit, and the backup model is not ready. This run starts in a few minutes.",
-  "sign-in": "Waiting: the provider needs sign-in on the computer that runs OpenBot. This run starts after sign-in.",
+  "sign-in": "Waiting: the provider needs sign-in on the computer that runs BrewBot. This run starts after sign-in.",
   "stopped-turn":
     "Waiting: the provider restarts when its running tasks end. This run starts after the other agents finish their turns.",
 };
@@ -475,7 +475,7 @@ export class RoutineScheduler implements RoutineDueSource {
     try {
       this.#routines.markPausedByRun(routineId, { scheduledFor });
     } catch (error) {
-      logger.warn("OpenBot could not keep why a run paused its routine.", {
+      logger.warn("BrewBot could not keep why a run paused its routine.", {
         error: error instanceof Error ? error.message : String(error),
       });
       return;
@@ -789,12 +789,12 @@ export class RoutineScheduler implements RoutineDueSource {
     params: DynamicToolCallParams,
     senderAgentId: string,
     requestedByPerson: () => boolean,
-  ): Effect.Effect<OpenBotToolResponse | null, RoutineOperationFailed> {
+  ): Effect.Effect<BrewBotToolResponse | null, RoutineOperationFailed> {
     return this.#handleTool(params, senderAgentId, requestedByPerson).pipe(
       Effect.catchDefect((cause) => Effect.fail(new RoutineOperationFailed({ cause }))),
       Effect.catch((failure) =>
         failure.cause instanceof RoutineInputError
-          ? Effect.succeed(openBotToolFailure(failure.cause.message))
+          ? Effect.succeed(brewBotToolFailure(failure.cause.message))
           : Effect.fail(failure),
       ),
     );
@@ -846,7 +846,7 @@ export class RoutineScheduler implements RoutineDueSource {
           ...(onlyId === null ? routineListInstruction(instruction) : { instruction }),
           lastRun: this.#lastRun(agentId, routine.id),
         }));
-      return openBotToolResult({
+      return brewBotToolResult({
         routines,
         ...(routines.some((routine) => "instructionLength" in routine)
           ? { omittedInstructions: ROUTINE_LIST_OMITTED_NOTE }
@@ -915,7 +915,7 @@ export class RoutineScheduler implements RoutineDueSource {
         },
         this.#toolMutationOptions(agentId, senderAgentId, params),
       );
-      return openBotToolResult(routine);
+      return brewBotToolResult(routine);
     }
 
     if (params.tool === CREATE_WEBHOOK_ROUTINE_TOOL) {
@@ -945,7 +945,7 @@ export class RoutineScheduler implements RoutineDueSource {
       });
       const { turnId, sideThreadId } = this.#toolMutationOptions(agentId, senderAgentId, params);
       const recorded = this.#recordWebhookEvent(agentId, "created", routine, turnId, sideThreadId);
-      return openBotToolResult(
+      return brewBotToolResult(
         webhookRoutineToolResult(
           routine,
           recorded && turnId !== undefined,
@@ -1000,7 +1000,7 @@ export class RoutineScheduler implements RoutineDueSource {
       });
       const { turnId, sideThreadId } = this.#toolMutationOptions(agentId, senderAgentId, params);
       const recorded = this.#recordWebhookEvent(agentId, "updated", routine, turnId, sideThreadId);
-      return openBotToolResult(
+      return brewBotToolResult(
         webhookRoutineToolResult(
           routine,
           recorded && turnId !== undefined,
@@ -1065,7 +1065,7 @@ export class RoutineScheduler implements RoutineDueSource {
         throw new RoutineInputError(`Routine ${input.routineId} is a webhook routine. Use update_webhook_routine.`);
       }
       if (!requestedByPerson()) refuseEndTimeExtension(current, input);
-      return openBotToolResult(this.update(input, this.#toolMutationOptions(input.agentId, senderAgentId, params)));
+      return brewBotToolResult(this.update(input, this.#toolMutationOptions(input.agentId, senderAgentId, params)));
     }
 
     if (params.tool === "delete_routine") {
@@ -1082,7 +1082,7 @@ export class RoutineScheduler implements RoutineDueSource {
       } else {
         yield* this.delete({ agentId, routineId }, agentId === senderAgentId ? { turnId: params.turnId } : {});
       }
-      return openBotToolResult({ deleted: true, agentId, routineId });
+      return brewBotToolResult({ deleted: true, agentId, routineId });
     }
 
     if (params.tool === COMPLETE_ROUTINE_TOOL) {
@@ -1094,7 +1094,7 @@ export class RoutineScheduler implements RoutineDueSource {
         "routineId is required.",
       );
       const current = this.#requireToolRoutine(senderAgentId, routineId);
-      if (current.ended) return openBotToolResult({ routineId, completed: false, ended: current.ended });
+      if (current.ended) return brewBotToolResult({ routineId, completed: false, ended: current.ended });
       if (!current.endsAt) {
         throw new RoutineInputError(
           `Routine ${routineId} has no end time. Pause it with update_routine active false, or delete it when the user asks.`,
@@ -1106,7 +1106,7 @@ export class RoutineScheduler implements RoutineDueSource {
         this.stateChanged(senderAgentId);
         this.arm();
       }
-      return openBotToolResult({ routineId, completed: ended !== null, ended: ended?.ended ?? null });
+      return brewBotToolResult({ routineId, completed: ended !== null, ended: ended?.ended ?? null });
     }
 
     if (params.tool === "test_routine") {
@@ -1125,7 +1125,7 @@ export class RoutineScheduler implements RoutineDueSource {
       }
       const source = this.#toolMutationOptions(agentId, senderAgentId, params);
       const access = agentId === senderAgentId ? { sideThreadId: source.sideThreadId ?? null } : {};
-      return openBotToolResult(yield* this.test({ agentId, routineId }, access));
+      return brewBotToolResult(yield* this.test({ agentId, routineId }, access));
     }
 
     return null;
@@ -1842,7 +1842,7 @@ export class RoutineScheduler implements RoutineDueSource {
     if (!webhooks) throw new RoutineInputError("This server cannot create webhook routines.");
     if (!requestedByPerson()) {
       throw new RoutineInputError(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can create, change or delete a webhook routine. Ask the user to request it there.",
+        "Only a person's message, in your BrewBot chat or a thread they opened, can create, change or delete a webhook routine. Ask the user to request it there.",
       );
     }
     return webhooks;

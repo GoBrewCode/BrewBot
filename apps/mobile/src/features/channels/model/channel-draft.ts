@@ -1,5 +1,5 @@
-import { chatTagReferences } from "@openbot/contracts/chat-tag-references";
-import type { ChannelDraft } from "@openbot/contracts/ipc";
+import { chatTagReferences } from "@brewbot/contracts/chat-tag-references";
+import type { ChannelDraft } from "@brewbot/contracts/ipc";
 
 export function toggleChannelMember(draft: ChannelDraft, agentId: string): ChannelDraft {
   const selected = draft.members.some((member) => member.agentId === agentId);

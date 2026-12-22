@@ -59,10 +59,10 @@ export const messages = {
   "browser.pip.reattach": "Закрепить браузер обратно в правой боковой панели",
   "browser.pip.reattachTitle": "Закрепить браузер",
   "browser.pip.close": "Закрыть всплывающий браузер",
-  "browser.pip.reattachFailed": "OpenBot не удалось вернуть браузер в боковую панель.",
-  "browser.pip.closeFailed": "OpenBot не удалось закрыть окно браузера.",
+  "browser.pip.reattachFailed": "BrewBot не удалось вернуть браузер в боковую панель.",
+  "browser.pip.closeFailed": "BrewBot не удалось закрыть окно браузера.",
   "browser.window.open": "Открыть браузер в новом окне",
-  "browser.window.openFailed": "OpenBot не удалось открыть окно браузера.",
+  "browser.window.openFailed": "BrewBot не удалось открыть окно браузера.",
   "browser.popupBlocked.title": "Всплывающее окно было заблокировано",
   "browser.popupBlocked.dismiss": "Закрыть сообщение о всплывающем окне",
   "browser.liveView.label": "Страница на сервере в реальном времени",
@@ -106,17 +106,17 @@ export const messages = {
   "browser.secret.failed": "Не удалось выполнить запрос. Проверьте подключение и повторите попытку.",
   "browser.secret.ended": "Этот запрос на вход завершён. Попросите агента повторить попытку.",
   "browser.secret.vaultSkip.agentScript":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этом сайте. Чтобы их использовать, закройте другие вкладки этого сайта, а затем попросите агента перезагрузить страницу и попробовать снова.",
+    "BrewBot не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этом сайте. Чтобы их использовать, закройте другие вкладки этого сайта, а затем попросите агента перезагрузить страницу и попробовать снова.",
   "browser.secret.vaultSkip.fieldKind":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
+    "BrewBot не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
   "browser.secret.vaultSkip.loginChoice":
-    "OpenBot не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
+    "BrewBot не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
   "browser.secret.vaultSkip.noPassword":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
+    "BrewBot не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
   "browser.secret.vaultSkip.noAuthenticatorKey":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
+    "BrewBot не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
   "browser.secret.vaultSkip.vaultUnreadable":
-    "OpenBot не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
+    "BrewBot не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
   "browser.error.openAddress": "Адрес не удалось открыть в этой вкладке.",
   "browser.error.channelNoBrowserMember": "Ни один участник не может открыть новую вкладку в этом канале.",
   "browser.error.closeTab": "Вкладку браузера не удалось закрыть.",
@@ -186,7 +186,7 @@ export const messages = {
   "browser.signIn.local": "Войти на этом компьютере",
   "browser.signIn.title": "Вход в {site}",
   "browser.signIn.description":
-    "Некоторые сайты отклоняют вход с сервера. Войдите на этом компьютере, и OpenBot отправит вход в {site} на {server}. Все агенты и участники на {server} смогут использовать его в браузере.",
+    "Некоторые сайты отклоняют вход с сервера. Войдите на этом компьютере, и BrewBot отправит вход в {site} на {server}. Все агенты и участники на {server} смогут использовать его в браузере.",
   "browser.signIn.windowOpen":
     "Войдите в открывшемся окне и пройдите все шаги, например код подтверждения. Затем выберите «Готово».",
   "browser.signIn.windowClosed":
@@ -194,8 +194,8 @@ export const messages = {
   "browser.signIn.reopen": "Открыть окно входа",
   "browser.signIn.sending": "Отправка на {server}…",
   "browser.signIn.sent": "Вход в {site} отправлен на {server}",
-  "browser.signIn.notFound": "OpenBot не нашёл вход в {site}. Войдите в окне, затем выберите «Готово».",
-  "browser.signIn.failed": "OpenBot не удалось отправить вход.",
+  "browser.signIn.notFound": "BrewBot не нашёл вход в {site}. Войдите в окне, затем выберите «Готово».",
+  "browser.signIn.failed": "BrewBot не удалось отправить вход.",
   "browser.httpSignIn.title": "Вход в {site}",
   "browser.httpSignIn.description": "Этот сайт запрашивает собственное имя пользователя и пароль.",
   "browser.httpSignIn.refused": "Сайт не принял это имя пользователя или пароль.",
@@ -204,7 +204,7 @@ export const messages = {
   "browser.httpSignIn.submit": "Войти",
   "browser.profiles.title": "Профили браузера",
   "browser.profiles.subtitle":
-    "Каждый профиль хранит свои входы в аккаунты, cookie и данные сайтов на компьютере, где работает OpenBot.",
+    "Каждый профиль хранит свои входы в аккаунты, cookie и данные сайтов на компьютере, где работает BrewBot.",
   "browser.profiles.label": "Профили браузера",
   "browser.profiles.newName": "Имя профиля",
   "browser.profiles.create": "Добавить",
@@ -233,8 +233,8 @@ export const messages = {
   "browser.profiles.deleteDescription":
     "Это удалит входы в аккаунты, cookie и данные сайтов этого профиля. Его открытые вкладки закроются.",
   "browser.profiles.deleteAgents": "Эти агенты перейдут на общий профиль: {agents}.",
-  "browser.profiles.failed": "OpenBot не удалось изменить профили браузера.",
-  "browser.profiles.loadFailed": "OpenBot не удалось загрузить профили браузера.",
+  "browser.profiles.failed": "BrewBot не удалось изменить профили браузера.",
+  "browser.profiles.loadFailed": "BrewBot не удалось загрузить профили браузера.",
   "browser.profiles.tabLabel": "Профиль: {name}",
   "browser.profiles.tabLabelProxy": "Профиль: {name} · Прокси: {proxy}",
   "browser.profiles.agentTabLabel": "Собственный профиль агента",
@@ -254,7 +254,7 @@ export const messages = {
   "browser.proxies.addTitle": "Добавить прокси",
   "browser.proxies.editTitle": "Изменить «{name}»",
   "browser.proxies.dialogDescription":
-    "Используйте socks5, http или https. Имя пользователя и пароль необязательны для любого типа. Пароль хранится в зашифрованном виде на компьютере, где работает OpenBot.",
+    "Используйте socks5, http или https. Имя пользователя и пароль необязательны для любого типа. Пароль хранится в зашифрованном виде на компьютере, где работает BrewBot.",
   "browser.proxies.address": "Адрес",
   "browser.proxies.addressPlaceholder": "socks5://user:password@host:1080",
   "browser.proxies.deleteUsed": {
@@ -266,7 +266,7 @@ export const messages = {
   "browser.proxies.deleteUnused": "Ни один профиль не использует этот прокси.",
   "browser.proxies.failing": "{name} не отвечает",
   "browser.proxies.signInRefused": "{name} отклонил вход",
-  "browser.proxies.unsupported": "Этот сервер не может использовать прокси. Обновите OpenBot на этом сервере.",
+  "browser.proxies.unsupported": "Этот сервер не может использовать прокси. Обновите BrewBot на этом сервере.",
   "browser.proxies.yourComputer": "Ваш компьютер",
   "browser.proxies.memberComputer": "Компьютер участника {name}",
   "browser.proxies.unknownComputer": "Компьютер участника",
@@ -277,7 +277,7 @@ export const messages = {
   "browser.proxies.offlineBadge": "{name} не в сети",
   "browser.proxies.shareTitle": "Поделиться подключением этого компьютера?",
   "browser.proxies.shareDescription":
-    "Профили, которые используют ваш компьютер, открывают общедоступные сайты через интернет-подключение этого компьютера. Это работает, только пока OpenBot открыт здесь. Сервер не может открывать адреса в вашей локальной сети.",
+    "Профили, которые используют ваш компьютер, открывают общедоступные сайты через интернет-подключение этого компьютера. Это работает, только пока BrewBot открыт здесь. Сервер не может открывать адреса в вашей локальной сети.",
   "browser.proxies.share": "Поделиться",
   "browser.proxies.stopSharing": "Перестать делиться",
   "browser.proxies.closesTabs": {

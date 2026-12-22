@@ -13,57 +13,57 @@ import {
   type ListEventRoutinesInput,
   type SaveEventRoutineInput,
   type SaveEventRoutineResult,
-} from "@openbot/contracts/ipc-events";
-import { EVENTS_CAPABILITY, EVENTS_ROUTES } from "@openbot/contracts/team-protocol/events-v1";
+} from "@brewbot/contracts/ipc-events";
+import { EVENTS_CAPABILITY, EVENTS_ROUTES } from "@brewbot/contracts/team-protocol/events-v1";
 import {
   decodeRoutineEndTime,
   decodeRoutineEndTimes,
   ROUTINE_END_TIMES_CAPABILITY,
   ROUTINE_END_TIMES_ROUTES,
   type RoutineEndTimeEntry,
-} from "@openbot/contracts/team-protocol/routine-end-times-v1";
+} from "@brewbot/contracts/team-protocol/routine-end-times-v1";
 import {
   decodeRoutinePauseReasons,
   ROUTINE_PAUSE_REASONS_CAPABILITY,
   ROUTINE_PAUSE_REASONS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-pause-reasons-v1";
+} from "@brewbot/contracts/team-protocol/routine-pause-reasons-v1";
 import {
   ROUTINE_RECOVERY_CAPABILITY,
   ROUTINE_RECOVERY_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-recovery-v1";
+} from "@brewbot/contracts/team-protocol/routine-recovery-v1";
 import {
   decodeRoutineRunPlace,
   decodeRoutineRunPlaces,
   ROUTINE_RUN_PLACE_CAPABILITY,
   ROUTINE_RUN_PLACE_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { ROUTINES_ONCE_CAPABILITY } from "@openbot/contracts/team-protocol/routines-once-v1";
+} from "@brewbot/contracts/team-protocol/routine-run-place-v1";
+import { ROUTINES_ONCE_CAPABILITY } from "@brewbot/contracts/team-protocol/routines-once-v1";
 import {
   WEBHOOK_AGENT_SECRET_CAPABILITY,
   WEBHOOK_AGENT_SECRET_ROUTES,
-} from "@openbot/contracts/team-protocol/webhook-agent-secret-v1";
-import { WEBHOOK_DOMAIN_CAPABILITY, WEBHOOK_DOMAIN_ROUTES } from "@openbot/contracts/team-protocol/webhook-domain-v1";
+} from "@brewbot/contracts/team-protocol/webhook-agent-secret-v1";
+import { WEBHOOK_DOMAIN_CAPABILITY, WEBHOOK_DOMAIN_ROUTES } from "@brewbot/contracts/team-protocol/webhook-domain-v1";
 import {
   WEBHOOK_SENDER_SECRET_CAPABILITY,
   WEBHOOK_SENDER_SECRET_ROUTES,
-} from "@openbot/contracts/team-protocol/webhook-sender-secret-v1";
-import { WEBHOOK_TESTS_CAPABILITY, WEBHOOK_TESTS_ROUTES } from "@openbot/contracts/team-protocol/webhook-tests-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/webhook-sender-secret-v1";
+import { WEBHOOK_TESTS_CAPABILITY, WEBHOOK_TESTS_ROUTES } from "@brewbot/contracts/team-protocol/webhook-tests-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   isOnceSchedule,
   listOnceEventRoutines,
   type RoutinesOncePost,
   requireReleasedScheduleOn,
   saveOnceEventRoutine,
-} from "@openbot/team-client/routines-once";
+} from "@brewbot/team-client/routines-once";
 import {
   routineEndTimeInput,
   withRoutineEndTime,
   withRoutineEndTimes,
   withRoutinePauseReasons,
   withRoutineRunPlaces,
-} from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-api-requests";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { HostEventsApi, HostEventsFailure } from "../host-events-api";
@@ -82,7 +82,7 @@ import type { RemoteWorkflowError } from "../remote-service-effects";
 import { handler, type IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 
-const runPlaceLogger = createOpenBotLogger("routine-run-place");
+const runPlaceLogger = createBrewBotLogger("routine-run-place");
 const WEBHOOK_DOMAIN_REQUEST_TIMEOUT_MS = 60_000;
 
 interface EventsRemoteServers {

@@ -6,7 +6,7 @@ import {
   type EmailOverview,
   emailReplyAllAddresses,
   emailReplyFrom,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

@@ -1,18 +1,18 @@
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import type {
   AgentExchangeSummary,
   AgentProviderId,
   ConversationMessage,
   ConversationSnapshot,
   QueueDelivery,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_EXCHANGE_ITEM_TYPE,
   mergeImageGenerationInfo,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
   ROUTINE_REPORTED_ANSWER_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { displayMessageReferences, type TeammatePrompt, teammatePrompts } from "./agent/delivery-content";
 import {
   imageGenerationAspectRatio,

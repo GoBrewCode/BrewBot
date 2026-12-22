@@ -4,13 +4,13 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
-import { isAgentTemplateSnapshot } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isAgentTemplateSnapshot } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { chromium } from "playwright-core";
 import { readAppsD1Truth, requireAppsD1TruthOnMain } from "./apps-d1-truth";
 import { resolvePackageBin } from "./package-bin";
 
-const logger = createOpenBotLogger("agent-template-page-e2e");
+const logger = createBrewBotLogger("agent-template-page-e2e");
 const run = promisify(execFile);
 
 const ROOT = resolve(import.meta.dirname, "..");

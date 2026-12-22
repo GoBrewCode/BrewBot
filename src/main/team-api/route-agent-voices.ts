@@ -5,9 +5,9 @@ import {
   agentVoiceEntryOf,
   agentVoiceUpdateOf,
   parseAgentVoiceChanges,
-} from "@openbot/contracts/ipc";
-import { AGENT_VOICES_CAPABILITY, AGENT_VOICES_ROUTES } from "@openbot/contracts/team-protocol/agent-voices-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { AGENT_VOICES_CAPABILITY, AGENT_VOICES_ROUTES } from "@brewbot/contracts/team-protocol/agent-voices-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

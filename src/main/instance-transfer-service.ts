@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
-import { type AgentProviderId, MANAGED_SKILL_FOLDERS } from "@openbot/contracts/agent-providers";
-import { AVATAR_IMAGE_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { type AgentProviderId, MANAGED_SKILL_FOLDERS } from "@brewbot/contracts/agent-providers";
+import { AVATAR_IMAGE_LIMITS, INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_IMPORT_LIMITS,
   type AgentImportPreviewAgent,
@@ -74,20 +74,20 @@ import {
   type UpdateAgentInput,
   type UpdateHostIdentityInput,
   withoutWorkflowBuilder,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type EventRoutine,
   type EventRoutineOwner,
   isEventRoutineTriggerInput,
   type SaveEventRoutineInput,
-} from "@openbot/contracts/ipc-events";
-import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { INSTANCE_TRANSFER_CHUNKS_V1_LIMITS } from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
-import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
-import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@openbot/team-client/instance-transfer-copy";
+} from "@brewbot/contracts/ipc-events";
+import { withoutMcpAccountFragment } from "@brewbot/contracts/mcp-accounts";
+import { isDynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
+import { INSTANCE_TRANSFER_CHUNKS_V1_LIMITS } from "@brewbot/contracts/team-protocol/instance-transfer-chunks-v1";
+import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@brewbot/contracts/team-protocol/instance-transfer-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
+import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@brewbot/team-client/instance-transfer-copy";
 import { Cause, Deferred, Effect, Result } from "effect";
 import { zipSync } from "fflate";
 import { isMissingFileError } from "../backend/file-errors";
@@ -188,7 +188,7 @@ const REMOTE_ARCHIVE: ArchiveLimits = {
   expandedTooLarge: sourceText("error.import.transferRemoteTooLarge"),
   invalid: sourceText("error.import.transferNotFile"),
 };
-const logger = createOpenBotLogger("instance-transfer");
+const logger = createBrewBotLogger("instance-transfer");
 const LOCAL_OWNER = "local";
 
 export interface MemberPreferences<Id> {

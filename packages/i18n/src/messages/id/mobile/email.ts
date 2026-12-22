@@ -7,7 +7,7 @@ export const messages = {
   "mobile.email.mailboxes.done": "Selesai mengedit",
   "mobile.email.title": "Email",
   "mobile.email.title.switch": "{place}. Pilih kotak surat",
-  "mobile.email.unsupported": "Perbarui OpenBot di server ini untuk menggunakan email di ponsel.",
+  "mobile.email.unsupported": "Perbarui BrewBot di server ini untuk menggunakan email di ponsel.",
   "mobile.email.offline": "Hubungkan ke server ini untuk melihat emailnya.",
   "mobile.email.folder.title": "Folder",
   "mobile.email.folderIcon.title": "Ikon",
@@ -162,5 +162,5 @@ export const messages = {
   "mobile.email.toast.syncTitle": "Memuat email untuk {address}",
   "mobile.email.toast.syncProgress": "{loaded} dari {total}",
   "mobile.email.toast.limitedTitle": "Server email membatasi {address}",
-  "mobile.email.toast.limitedRetry": "OpenBot akan mencoba lagi pada {time}",
+  "mobile.email.toast.limitedRetry": "BrewBot akan mencoba lagi pada {time}",
 } as const satisfies PartialTranslation<typeof source>;

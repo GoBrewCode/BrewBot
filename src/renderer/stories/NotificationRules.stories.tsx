@@ -1,7 +1,7 @@
-import type { Channel, ServerSummary } from "@openbot/contracts/ipc";
-import { NOTIFICATION_RULES_CAPABILITY } from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { Toaster, toast } from "@openbot/ui";
-import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
+import type { Channel, ServerSummary } from "@brewbot/contracts/ipc";
+import { NOTIFICATION_RULES_CAPABILITY } from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { Toaster, toast } from "@brewbot/ui";
+import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { SettingsModal } from "../src/features/settings/SettingsModal";
@@ -9,7 +9,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_SERVERS } from "../src/preview/fixtures";
 import type { MockChannelSeed } from "../src/preview/mock-channels";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 import { SettingsPageStory } from "./settings-page-story";
 
 const storyLocalServer = requireFixture(STORY_SERVERS[0], "local server");
@@ -67,7 +67,7 @@ function NotificationRulesStory(props: {
   load?: RulesLoad;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ channels: storyChannels });
+  const mock = createMockBrewBot({ channels: storyChannels });
   const load = props.load ?? "ready";
   const getRules = mock.api.agent.getNotificationRules;
   window.openbot = {

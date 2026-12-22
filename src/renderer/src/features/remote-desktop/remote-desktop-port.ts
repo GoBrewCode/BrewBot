@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface RemoteDesktopPort {
   remoteDesktop: Pick<
-    OpenBotDesktopApi["remoteDesktop"],
+    BrewBotDesktopApi["remoteDesktop"],
     "connect" | "disconnect" | "list" | "onEvent" | "selectDisplay"
   >;
 }

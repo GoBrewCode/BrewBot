@@ -1,12 +1,12 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface SidebarPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     "getSidebarLayout" | "mutateSidebarLayout" | "getSidebarPins" | "setSidebarPins" | "seedSidebarPins"
   >;
-  storage: Pick<OpenBotDesktopApi["storage"], "getDisk" | "getMachineMetrics">;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getMachineAlerts">;
+  storage: Pick<BrewBotDesktopApi["storage"], "getDisk" | "getMachineMetrics">;
+  hostAdmin: Pick<BrewBotDesktopApi["hostAdmin"], "getMachineAlerts">;
 }
 
 export type SidebarCardsPort = Pick<SidebarPort, "storage" | "hostAdmin">;

@@ -2,15 +2,15 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/server";
 
 export const messages = {
-  "mobile.server.incomingMcp.relayHint": "Запросы и ответы проходят через OpenBot. OpenBot их не хранит.",
+  "mobile.server.incomingMcp.relayHint": "Запросы и ответы проходят через BrewBot. BrewBot их не хранит.",
   "mobile.server.drawer.local": "Локальный",
   "mobile.server.remoteDesktop.title": "Управление компьютером",
   "mobile.server.remoteDesktop.unlockPrompt": "Разблокируйте, чтобы управлять компьютером",
   "mobile.server.remoteDesktop.connecting": "Подключение к компьютеру…",
   "mobile.server.remoteDesktop.unsupported":
-    "Этот сервер не может показать свой экран. Обновите OpenBot на компьютере.",
+    "Этот сервер не может показать свой экран. Обновите BrewBot на компьютере.",
   "mobile.server.remoteDesktop.notReady":
-    "Удалённый рабочий стол не настроен на этом компьютере. Настройте его в OpenBot на компьютере, в разделе «Настройки».",
+    "Удалённый рабочий стол не настроен на этом компьютере. Настройте его в BrewBot на компьютере, в разделе «Настройки».",
   "mobile.server.remoteDesktop.offline": "Сервер не подключён. Повторите попытку, когда он будет в сети.",
   "mobile.server.remoteDesktop.appUpdate": "Обновите приложение, чтобы управлять компьютером.",
   "mobile.server.remoteDesktop.streamNotReady": "Компьютер не передал изображение экрана. Повторите попытку.",
@@ -121,10 +121,10 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Скрытые серверы",
   "mobile.server.drawer.hideFailed": "Не удалось скрыть {name}",
   "mobile.server.drawer.showFailed": "Не удалось показать {name}",
-  "mobile.server.drawer.actionFailed": "OpenBot не смог выполнить это действие. Повторите попытку.",
+  "mobile.server.drawer.actionFailed": "BrewBot не смог выполнить это действие. Повторите попытку.",
   "mobile.server.drawer.moveUp": "Переместить выше",
   "mobile.server.drawer.moveDown": "Переместить ниже",
-  "mobile.server.drawer.orderHint": "OpenBot открывается на первом сервере. Порядок сохраняется на этом устройстве.",
+  "mobile.server.drawer.orderHint": "BrewBot открывается на первом сервере. Порядок сохраняется на этом устройстве.",
   "mobile.server.drawer.title": "Серверы",
   "mobile.server.drawer.serverSettings": "Настройки сервера",
   "mobile.server.drawer.serverListHint": "Показывает или скрывает серверы",
@@ -156,8 +156,8 @@ export const messages = {
   "mobile.server.drawer.close": "Скрыть панель серверов",
   "mobile.server.invite.noExpiry": "{role} · Без срока действия",
   "mobile.server.invite.expires": "{role} · истекает {date}",
-  "mobile.server.invite.loadFailed": "OpenBot не смог загрузить это приглашение.",
-  "mobile.server.invite.joinFailed": "OpenBot не удалось присоединиться к этому серверу.",
+  "mobile.server.invite.loadFailed": "BrewBot не смог загрузить это приглашение.",
+  "mobile.server.invite.joinFailed": "BrewBot не удалось присоединиться к этому серверу.",
   "mobile.server.invite.checking": "Приглашение проверяется…",
   "mobile.server.invite.unavailable": "Это приглашение недоступно",
   "mobile.server.invite.verifying": "Проверка подлинности сервера.",
@@ -216,7 +216,7 @@ export const messages = {
   "mobile.server.local.optionHint": "На компьютере, где работает {name}, со своими агентами, чатами и файлами.",
   "mobile.server.local.title": "Новый сервер",
   "mobile.server.local.description":
-    "Сервер работает на компьютере, где работает {name}, со своими агентами, чатами и файлами. Он доступен, пока OpenBot работает на этом компьютере.",
+    "Сервер работает на компьютере, где работает {name}, со своими агентами, чатами и файлами. Он доступен, пока BrewBot работает на этом компьютере.",
   "mobile.server.local.nameLabel": "Имя сервера",
   "mobile.server.local.nameTooShort": "Используйте не менее {limit} символов.",
   "mobile.server.local.create": "Создать",
@@ -228,15 +228,15 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} работает на том же компьютере, что и {computer}.",
   "mobile.server.local.waiting": "Ожидание, пока {name} будет в сети…",
   "mobile.server.local.notPublished":
-    "{name} работает, но этот телефон пока не может его открыть. Убедитесь, что в OpenBot на компьютере, где работает {computer}, выполнен вход и он в сети.",
+    "{name} работает, но этот телефон пока не может его открыть. Убедитесь, что в BrewBot на компьютере, где работает {computer}, выполнен вход и он в сети.",
   "mobile.server.local.open": "Открыть сервер",
   "mobile.server.local.ownerOnly": "Только владелец может создать сервер на этом компьютере.",
-  "mobile.server.local.unsupported": "Обновите OpenBot на этом компьютере, чтобы создать здесь сервер.",
+  "mobile.server.local.unsupported": "Обновите BrewBot на этом компьютере, чтобы создать здесь сервер.",
   "mobile.server.local.deleteOffline":
-    "Удалить этот сервер может только его компьютер. Откройте OpenBot на этом компьютере и повторите попытку.",
+    "Удалить этот сервер может только его компьютер. Откройте BrewBot на этом компьютере и повторите попытку.",
   "mobile.server.hosted.intro.title": "Ваши агенты всегда на связи",
   "mobile.server.hosted.intro.description":
-    "Облачный сервер выполняет ваших агентов и регулярные задачи, когда компьютер выключен. OpenBot настраивает его и поддерживает в рабочем состоянии.",
+    "Облачный сервер выполняет ваших агентов и регулярные задачи, когда компьютер выключен. BrewBot настраивает его и поддерживает в рабочем состоянии.",
   "mobile.server.hosted.yourServers": "Ваши серверы",
   "mobile.server.hosted.soldOut": "Распродано",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -254,7 +254,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "Ожидание оплаты",
   "mobile.server.hosted.paymentDescription": "Настройка начнётся, когда оплата будет подтверждена.",
   "mobile.server.hosted.progressTitle": "Настройка сервера {name}",
-  "mobile.server.hosted.progressDescription": "OpenBot подготавливает для вас отдельную машину.",
+  "mobile.server.hosted.progressDescription": "BrewBot подготавливает для вас отдельную машину.",
   "mobile.server.hosted.closeHint":
     "Эту панель можно закрыть. Настройка продолжится, и сервер появится в списке, когда будет готов.",
   "mobile.server.hosted.readyTitle": "Сервер {name} готов",
@@ -263,21 +263,21 @@ export const messages = {
   "mobile.server.hosted.open": "Перейти к серверу",
   "mobile.server.hosted.failedTitle": "Сервер не запустился",
   "mobile.server.hosted.failedDescription":
-    "Попробуйте ещё раз. Если не получится, удалите сервер в настройках OpenBot на компьютере.",
+    "Попробуйте ещё раз. Если не получится, удалите сервер в настройках BrewBot на компьютере.",
   "mobile.server.hosted.retrying": "Запускаем…",
   "mobile.server.hosted.expiredTitle": "Страница оплаты больше не действует",
   "mobile.server.hosted.expiredDescription": "Сервер не был оплачен, поэтому он удалён.",
   "mobile.server.hosted.step.payment": "Подтверждение оплаты",
   "mobile.server.hosted.step.create": "Создание машины",
-  "mobile.server.hosted.step.start": "Запуск OpenBot",
+  "mobile.server.hosted.step.start": "Запуск BrewBot",
   "mobile.server.hosted.step.connect": "Подключить к вашему аккаунту",
   "mobile.server.hosted.detail.payment": "Ожидание Stripe",
   "mobile.server.hosted.detail.reserve": "Резервирование отдельной машины",
-  "mobile.server.hosted.detail.copy": "Копирование OpenBot на машину",
+  "mobile.server.hosted.detail.copy": "Копирование BrewBot на машину",
   "mobile.server.hosted.detail.key": "Добавление одноразового ключа входа",
   "mobile.server.hosted.detail.boot": "Включение машины",
-  "mobile.server.hosted.detail.app": "Запуск OpenBot",
-  "mobile.server.hosted.detail.wait": "Ожидание ответа OpenBot",
+  "mobile.server.hosted.detail.app": "Запуск BrewBot",
+  "mobile.server.hosted.detail.wait": "Ожидание ответа BrewBot",
   "mobile.server.hosted.detail.signIn": "Вход от вашего имени",
   "mobile.server.hosted.detail.publish": "Добавление сервера в ваш аккаунт",
   "mobile.server.hosted.detail.check": "Проверка подключения",
@@ -285,7 +285,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "в процессе",
   "mobile.server.hosted.stepPending": "ожидает",
   "mobile.server.hosted.stepFailed": "сбой",
-  "mobile.server.scan.notInvitation": "Этот QR-код не содержит приглашения OpenBot.",
+  "mobile.server.scan.notInvitation": "Этот QR-код не содержит приглашения BrewBot.",
   "mobile.server.scan.title": "Сканирование приглашения",
   "mobile.server.role.owner": "владелец",
   "mobile.server.role.admin": "админ",
@@ -338,7 +338,7 @@ export const messages = {
   "mobile.server.routines.status.paused": "На паузе",
   "mobile.server.routines.status.failed": "Сбой",
   "mobile.server.routines.status.completed": "Выполнена",
-  "mobile.server.threads.unsupported": "Этот хост не поддерживает ветки. Обновите OpenBot на хосте.",
+  "mobile.server.threads.unsupported": "Этот хост не поддерживает ветки. Обновите BrewBot на хосте.",
   "mobile.server.threads.agentLabel": "Начать ветку с {name}",
   "mobile.server.threads.section.needsYou": "Ждёт вас",
   "mobile.server.threads.section.closed": "В архиве",
@@ -427,19 +427,19 @@ export const messages = {
   "mobile.server.settings.restartConfirm": "Перезапустить",
   "mobile.server.settings.restarted": "{name} перезапускается",
   "mobile.server.settings.restartFailedTitle": "Не удалось перезапустить {name}",
-  "mobile.server.settings.restartUnsupported": "Обновите OpenBot на этом сервере, чтобы перезапускать его отсюда.",
+  "mobile.server.settings.restartUnsupported": "Обновите BrewBot на этом сервере, чтобы перезапускать его отсюда.",
   "mobile.server.settings.leaveTitle": "Покинуть сервер {name}?",
   "mobile.server.settings.leaveBody": "Чтобы вернуться, потребуется другое приглашение.",
   "mobile.server.settings.leave": "Выйти с сервера",
   "mobile.server.settings.removeTitle": "Удалить «{name}»?",
   "mobile.server.settings.removeBody":
-    "Сервер будет удалён из вашего аккаунта на всех ваших устройствах и для всех участников. Файлы и чаты на его компьютере останутся. Чтобы снова использовать сервер, включите «Сделать этот сервер публичным» в разделе Параметры сервера > Участники в приложении OpenBot на том компьютере. Если на том компьютере нет окна OpenBot, запустите на нём openbot mobile-connect. Другим участникам понадобится новое приглашение.",
+    "Сервер будет удалён из вашего аккаунта на всех ваших устройствах и для всех участников. Файлы и чаты на его компьютере останутся. Чтобы снова использовать сервер, включите «Сделать этот сервер публичным» в разделе Параметры сервера > Участники в приложении BrewBot на том компьютере. Если на том компьютере нет окна BrewBot, запустите на нём openbot mobile-connect. Другим участникам понадобится новое приглашение.",
   "mobile.server.settings.remove": "Удалить сервер",
   "mobile.server.settings.hide": "Скрыть сервер",
   "mobile.server.settings.show": "Показать сервер",
   "mobile.server.settings.deleteTitle": "Удалить {name}?",
   "mobile.server.settings.deleteBody":
-    "OpenBot останавливает сервер на его компьютере и перемещает его агентов, чаты и файлы в корзину этого компьютера. Сервер исчезнет из списка серверов на всех ваших устройствах.",
+    "BrewBot останавливает сервер на его компьютере и перемещает его агентов, чаты и файлы в корзину этого компьютера. Сервер исчезнет из списка серверов на всех ваших устройствах.",
   "mobile.server.settings.delete": "Удалить сервер",
   "mobile.server.settings.name": "Имя сервера",
   "mobile.server.settings.nameLength": "Допустимо от {min} до {max} символов.",
@@ -453,7 +453,7 @@ export const messages = {
   "mobile.server.settings.identityNotAllowed":
     "Изменить название и логотип сервера могут только владелец или администратор.",
   "mobile.server.settings.identityUnsupported":
-    "Чтобы менять название и логотип сервера здесь, обновите на нём OpenBot.",
+    "Чтобы менять название и логотип сервера здесь, обновите на нём BrewBot.",
   "mobile.server.settings.identityOffline": "Подключитесь к этому серверу, чтобы менять его название и логотип.",
   "mobile.server.settings.appearance": "Форма и цвет",
   "mobile.server.settings.appearanceShape": "Форма",
@@ -524,7 +524,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "Кэш файлов сервера",
   "mobile.server.storage.category.runtimes": "Среды выполнения провайдеров",
   "mobile.server.storage.category.logs": "Журналы",
-  "mobile.server.storage.total": "OpenBot · {name}",
+  "mobile.server.storage.total": "BrewBot · {name}",
   "mobile.server.storage.used": "Занято",
   "mobile.server.storage.byType": "Хранилище по типам",
   "mobile.server.storage.free": "Свободно на этом диске: {size}",
@@ -549,10 +549,10 @@ export const messages = {
   "mobile.server.storage.clearCategory": "Очистить: {category}",
   "mobile.server.storage.clearTitle.caches": "Очистить кэш файлов сервера?",
   "mobile.server.storage.clearTitle.logs": "Очистить журналы?",
-  "mobile.server.storage.clearBody.caches": "Копии файлов сервера. OpenBot скачает их снова, когда вы их откроете.",
+  "mobile.server.storage.clearBody.caches": "Копии файлов сервера. BrewBot скачает их снова, когда вы их откроете.",
   "mobile.server.storage.clearBody.logs": "Диагностические журналы. Новые начнут вестись сразу.",
   "mobile.server.storage.clearFailed": "Не удалось очистить данные",
-  "mobile.server.storage.clearFailedBody": "OpenBot не удалось очистить эти данные на сервере.",
+  "mobile.server.storage.clearFailedBody": "BrewBot не удалось очистить эти данные на сервере.",
   "mobile.server.storage.noFiles": "На этом сервере нет сохранённых файлов.",
   "mobile.server.library.type.all": "Все",
   "mobile.server.library.type.images": "Изображения",
@@ -643,14 +643,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoadFailed": "Не удалось загрузить часовой пояс сервера.",
   "mobile.server.settings.timezoneSaveFailed": "Не удалось сохранить часовой пояс. Повторите попытку.",
   "mobile.server.settings.timezoneUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь его часовой пояс.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь его часовой пояс.",
   "mobile.server.settings.signalHomeAutomatic": "Автоматически",
   "mobile.server.settings.signalHomeNearest": "Ближайший сервер Signal",
   "mobile.server.settings.signalHomeInUse": "Используется: {name}",
   "mobile.server.settings.signalHomeLoading": "Измерение серверов Signal…",
   "mobile.server.settings.signalHomeSaveFailed": "Не удалось сменить сервер Signal. Попробуйте ещё раз.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы сменить здесь его сервер Signal.",
+    "Обновите BrewBot на этом сервере, чтобы сменить здесь его сервер Signal.",
   "mobile.server.settings.signalHomeDescription":
     "Участники подключаются к этому серверу через этот сервер Signal. Сервер Signal с меньшей задержкой даёт более быстрые подключения.",
   "mobile.server.settings.signalHomeFallback":
@@ -674,7 +674,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoadFailed": "Не удалось загрузить модель распознавания речи сервера.",
   "mobile.server.settings.voiceModelSaveFailed": "Не удалось изменить модель распознавания речи. Попробуйте ещё раз.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь распознавание речи.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь распознавание речи.",
   "mobile.server.settings.voiceModelReady": "Готово",
   "mobile.server.settings.voiceModelDownloading": "Загрузка: {percent}",
   "mobile.server.settings.voiceModelSize": "Загрузка {size}",
@@ -695,7 +695,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Не удалось сменить ключ сервера. Попробуйте ещё раз.",
   "mobile.server.settings.keyChangeFailedTitle": "Не удалось сменить ключ сервера",
   "mobile.server.settings.keyOwnerOnly": "Сменить ключ сервера может только владелец.",
-  "mobile.server.settings.keyUnsupported": "Обновите OpenBot на этом сервере, чтобы сменить его ключ здесь.",
+  "mobile.server.settings.keyUnsupported": "Обновите BrewBot на этом сервере, чтобы сменить его ключ здесь.",
   "mobile.server.settings.turnLimit": "Ветки одновременно",
   "mobile.server.settings.turnLimitDescription":
     "Сколько веток агентов может выполняться одновременно на этом сервере. Больше веток — больше памяти.",
@@ -706,7 +706,7 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Не удалось загрузить ограничения веток этого сервера.",
   "mobile.server.settings.turnLimitsSaveFailed": "Не удалось сохранить ограничение веток. Повторите попытку.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь его ограничение веток.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь его ограничение веток.",
   "mobile.server.settings.agentTaskLimit": "Параллельные ветки на агента",
   "mobile.server.settings.agentTaskLimitDescription":
     "Сколько веток одновременно может выполнять каждый агент без собственного ограничения.",
@@ -720,17 +720,17 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "По умолчанию ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Когда на этом сервере больше {count} агентов, устаревшие приложения OpenBot не могут к нему подключиться, пока не обновятся.",
+    "Когда на этом сервере больше {count} агентов, устаревшие приложения BrewBot не могут к нему подключиться, пока не обновятся.",
   "mobile.server.settings.agentLimitLoadFailed": "Не удалось загрузить ограничение числа агентов этого сервера.",
   "mobile.server.settings.agentLimitSaveFailed": "Не удалось сохранить ограничение числа агентов. Повторите попытку.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь ограничение числа агентов.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь ограничение числа агентов.",
   "mobile.server.settings.memoryLimit": "Записей памяти на агента",
   "mobile.server.settings.memoryLimitDescription": "Сколько записей памяти может хранить каждый агент на этом сервере.",
   "mobile.server.settings.memoryLimitLoadFailed": "Не удалось загрузить лимит памяти этого сервера.",
   "mobile.server.settings.memoryLimitSaveFailed": "Не удалось сохранить лимит воспоминаний. Повторите попытку.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь его лимит воспоминаний.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь его лимит воспоминаний.",
   "mobile.server.settings.mediaApprovalCredits": "Спрашивать, если больше",
   "mobile.server.settings.mediaApprovalCreditsUnit": "кредитов",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed":
@@ -738,7 +738,7 @@ export const messages = {
   "mobile.server.settings.mediaApprovalCreditsSaveFailed":
     "Не удалось сохранить порог подтверждения кредитов. Повторите попытку.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь его порог подтверждения кредитов.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь его порог подтверждения кредитов.",
   "mobile.server.settings.mediaApprovalAgents": "Агенты могут использовать кредиты",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed":
     "Не удалось изменить использование кредитов агентами. Повторите попытку.",
@@ -771,7 +771,7 @@ export const messages = {
     "Показывать в чатах изображения и значки сайтов с других веб-сайтов. Когда это выключено, они показаны как ссылки, а диаграммы и страницы загружаются только по нажатию. Это действует для всех на этом сервере.",
   "mobile.server.settings.remoteChatContentLoadFailed": "Не удалось загрузить настройку внешнего контента.",
   "mobile.server.settings.learningSaveFailed": "Не удалось сохранить этот параметр. Повторите попытку.",
-  "mobile.server.settings.learningUnsupported": "Обновите OpenBot на этом сервере, чтобы изменить здесь этот параметр.",
+  "mobile.server.settings.learningUnsupported": "Обновите BrewBot на этом сервере, чтобы изменить здесь этот параметр.",
   "mobile.server.settings.responseStyleDescription":
     "Естественный: агенты присылают короткие обновления во время работы, и чат их показывает. Классический: агенты отвечают один раз, когда закончат.",
   "mobile.server.settings.responseStyleNatural": "Естественный",
@@ -788,19 +788,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Не удалось загрузить «Обо мне» и правила.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Не удалось сохранить текст. Повторите попытку.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь «Обо мне» и правила.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь «Обо мне» и правила.",
   "mobile.server.settings.personalityLoadFailed": "Не удалось загрузить характер сервера.",
   "mobile.server.settings.personalitySaveFailed": "Не удалось сохранить стиль ответов. Повторите попытку.",
   "mobile.server.settings.personalityUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы изменить здесь его стиль ответов.",
+    "Обновите BrewBot на этом сервере, чтобы изменить здесь его стиль ответов.",
   "mobile.server.route.browserProfiles": "Профили браузера",
   "mobile.server.browserProfiles.unavailable":
     "Управлять профилями браузера сервера в сети может только владелец или администратор.",
   "mobile.server.browserProfiles.unsupported":
-    "Обновите OpenBot на этом сервере, чтобы управлять его профилями браузера здесь.",
+    "Обновите BrewBot на этом сервере, чтобы управлять его профилями браузера здесь.",
   "mobile.server.browserProfiles.loading": "Загрузка профилей браузера…",
-  "mobile.server.browserProfiles.loadFailed": "OpenBot не удалось загрузить профили браузера.",
-  "mobile.server.browserProfiles.saveFailed": "OpenBot не удалось изменить профиль браузера.",
+  "mobile.server.browserProfiles.loadFailed": "BrewBot не удалось загрузить профили браузера.",
+  "mobile.server.browserProfiles.saveFailed": "BrewBot не удалось изменить профиль браузера.",
   "mobile.server.browserProfiles.description":
     "Каждый профиль хранит свои входы, файлы cookie и данные сайтов на компьютере, где работает сервер. Агенты с одним профилем используют общие входы.",
   "mobile.server.browserProfiles.shared": "Общий",
@@ -845,13 +845,13 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "Будут удалены входы, файлы cookie и данные сайтов профиля. Его открытые вкладки закроются.",
   "mobile.server.browserProfiles.deleteAgents": "Эти агенты перейдут в общий профиль: {agents}.",
-  "mobile.server.browserProxies.unsupported": "Обновите OpenBot на этом сервере, чтобы управлять его прокси здесь.",
+  "mobile.server.browserProxies.unsupported": "Обновите BrewBot на этом сервере, чтобы управлять его прокси здесь.",
   "mobile.server.browserProxies.loading": "Загрузка прокси…",
-  "mobile.server.browserProxies.loadFailed": "OpenBot не удалось загрузить прокси.",
-  "mobile.server.browserProxies.saveFailed": "OpenBot не удалось изменить прокси.",
+  "mobile.server.browserProxies.loadFailed": "BrewBot не удалось загрузить прокси.",
+  "mobile.server.browserProxies.saveFailed": "BrewBot не удалось изменить прокси.",
   "mobile.server.browserProxies.title": "Прокси",
   "mobile.server.browserProxies.sectionHint":
-    "Профиль с прокси открывает свои страницы через этот прокси. Участник предоставляет компьютер из настольного приложения OpenBot.",
+    "Профиль с прокси открывает свои страницы через этот прокси. Участник предоставляет компьютер из настольного приложения BrewBot.",
   "mobile.server.browserProxies.limit": "У сервера может быть не более {limit} прокси.",
   "mobile.server.browserProxies.add": "Добавить прокси",
   "mobile.server.browserProxies.new": "Новый прокси",
@@ -884,7 +884,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "Это не адрес прокси. Используйте socks5://host:1080, http://user:password@host:3128 или host:port:user:password.",
   "mobile.server.browserProxies.computerHint":
-    "Страницы профилей, которые используют этот компьютер, идут через его интернет-подключение, пока его участник предоставляет его в настольном приложении OpenBot. Компьютер открывает только общедоступные интернет-адреса.",
+    "Страницы профилей, которые используют этот компьютер, идут через его интернет-подключение, пока его участник предоставляет его в настольном приложении BrewBot. Компьютер открывает только общедоступные интернет-адреса.",
   "mobile.server.browserProxies.profilesTitle": "Профили",
   "mobile.server.browserProxies.delete": "Удалить прокси",
   "mobile.server.browserProxies.deleteHint": "Удаление переводит профили этого прокси на «Автоматически».",
@@ -906,12 +906,12 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "«Автоматически» использует настройки прокси компьютера, на котором работает сервер. Изменение закрывает открытые вкладки профиля.",
   "mobile.server.browserProxies.shareHint":
-    "Чтобы использовать свой компьютер, откройте к нему доступ в настольном приложении OpenBot.",
+    "Чтобы использовать свой компьютер, откройте к нему доступ в настольном приложении BrewBot.",
   "mobile.server.vault.importFailedTitle": "Не удалось импортировать пароли",
   "mobile.server.route.connectors": "Коннекторы",
   "mobile.server.connectors.unavailable":
     "Подключитесь к этому серверу как владелец или администратор, чтобы управлять его коннекторами.",
-  "mobile.server.connectors.unsupported": "Обновите OpenBot на этом сервере, чтобы управлять его коннекторами здесь.",
+  "mobile.server.connectors.unsupported": "Обновите BrewBot на этом сервере, чтобы управлять его коннекторами здесь.",
   "mobile.server.connectors.loading": "Загрузка коннекторов…",
   "mobile.server.connectors.localOnly": "Только в приложении для компьютера",
   "mobile.server.connectors.statusConnected": "Подключено",
@@ -961,7 +961,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "Каждый агент на сервере {host} может работать с вашими репозиториями, задачами и пул-реквестами GitHub, а также с gh и git.",
-  "mobile.server.connectors.github.unavailable": "OpenBot на этом сервере не может подключить GitHub.",
+  "mobile.server.connectors.github.unavailable": "BrewBot на этом сервере не может подключить GitHub.",
   "mobile.server.connectors.github.connect": "Подключить GitHub",
   "mobile.server.connectors.github.codeTitle": "Введите этот код на GitHub",
   "mobile.server.connectors.github.codeFooter":
@@ -974,7 +974,7 @@ export const messages = {
     "Агенты могут использовать только те репозитории, где установлено приложение OpenBot GitHub App.",
   "mobile.server.connectors.github.repositoriesTitle": "Репозитории",
   "mobile.server.connectors.github.repositoriesLoading": "Чтение репозиториев с GitHub",
-  "mobile.server.connectors.github.repositoriesFailed": "OpenBot не удалось прочитать репозитории с GitHub.",
+  "mobile.server.connectors.github.repositoriesFailed": "BrewBot не удалось прочитать репозитории с GitHub.",
   "mobile.server.connectors.github.noRepositories":
     "Приложение OpenBot GitHub App пока не установлено ни в один репозиторий.",
   "mobile.server.connectors.github.moreRepositories": {
@@ -992,7 +992,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "Отключить GitHub",
   "mobile.server.connectors.github.disconnectTitle": "Отключить GitHub?",
   "mobile.server.connectors.github.disconnectBody":
-    "Вход @{login} будет удалён с {host}, и все агенты потеряют инструменты GitHub, gh и git. Затем откроется GitHub, где можно отозвать доступ OpenBot.",
+    "Вход @{login} будет удалён с {host}, и все агенты потеряют инструменты GitHub, gh и git. Затем откроется GitHub, где можно отозвать доступ BrewBot.",
   "mobile.server.connectors.github.accountsTitle": "Аккаунты",
   "mobile.server.connectors.github.accountsFooter":
     "Агенты используют аккаунт, у которого есть доступ к нужному репозиторию. Первый аккаунт используется по умолчанию.",
@@ -1003,14 +1003,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "Удалить @{login}?",
   "mobile.server.connectors.github.expiredAccountTitle": "Вход @{login} истёк",
   "mobile.server.connectors.github.removeAccountBody":
-    "Агенты на {host} потеряют репозитории, к которым есть доступ только у @{login}. Другие аккаунты GitHub останутся подключены. Затем откроется GitHub, где можно отозвать доступ OpenBot.",
+    "Агенты на {host} потеряют репозитории, к которым есть доступ только у @{login}. Другие аккаунты GitHub останутся подключены. Затем откроется GitHub, где можно отозвать доступ BrewBot.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "Это удалит все аккаунты GitHub с {host}, и все агенты потеряют инструменты GitHub, gh и git. Затем откроется GitHub, где можно отозвать доступ OpenBot.",
+    "Это удалит все аккаунты GitHub с {host}, и все агенты потеряют инструменты GitHub, gh и git. Затем откроется GitHub, где можно отозвать доступ BrewBot.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Предоставьте OpenBot на {host} доступ к отдельному хранилищу 1Password через сервисный аккаунт, чтобы агенты на {host} могли входить на сайты в его браузере.",
+    "Предоставьте BrewBot на {host} доступ к отдельному хранилищу 1Password через сервисный аккаунт, чтобы агенты на {host} могли входить на сайты в его браузере.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "На 1Password.com создайте сервисный аккаунт, который может читать только хранилище, открытое для OpenBot, и вставьте сюда его токен. {host} проверяет токен и хранит его; этот телефон его не хранит. Агенты никогда не видят пароль.",
+    "На 1Password.com создайте сервисный аккаунт, который может читать только хранилище, открытое для BrewBot, и вставьте сюда его токен. {host} проверяет токен и хранит его; этот телефон его не хранит. Агенты никогда не видят пароль.",
   "mobile.server.connectors.onePassword.token": "Токен сервисного аккаунта",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "Подключить 1Password",
@@ -1032,9 +1032,9 @@ export const messages = {
     "{host} забудет токен. Хранилище и сервисный аккаунт останутся в 1Password; если они больше не нужны, удалите их там.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Откройте OpenBot на {host} доступ к одному хранилищу Proton Pass, чтобы агенты на {host} могли входить на сайты в его браузере.",
+    "Откройте BrewBot на {host} доступ к одному хранилищу Proton Pass, чтобы агенты на {host} могли входить на сайты в его браузере.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "Создайте в Proton Pass ключ доступа, который может читать только хранилище, открытое для OpenBot, и вставьте его сюда. {host} хранит ключ; этот телефон — нет.",
+    "Создайте в Proton Pass ключ доступа, который может читать только хранилище, открытое для BrewBot, и вставьте его сюда. {host} хранит ключ; этот телефон — нет.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Ваш тариф Proton не включает инструмент командной строки Proton Pass. Нужен тариф Proton, который включает Pass Plus. Другие платные тарифы, например Mail Plus, его не включают. Измените тариф аккаунта, затем подключитесь снова.",
@@ -1089,7 +1089,7 @@ export const messages = {
   },
   "mobile.server.connectors.slack.connect": "Подключить Slack",
   "mobile.server.connectors.slack.connectFooter":
-    "Slack откроется в браузере. Выберите рабочее пространство в правом верхнем углу, затем нажмите «Разрешить». OpenBot устанавливает одно приложение с названием OpenBot, и оно присоединяется ко всем публичным каналам.",
+    "Slack откроется в браузере. Выберите рабочее пространство в правом верхнем углу, затем нажмите «Разрешить». BrewBot устанавливает одно приложение с названием BrewBot, и оно присоединяется ко всем публичным каналам.",
   "mobile.server.connectors.slack.add": "Добавить пространство",
   "mobile.server.connectors.slack.limit": {
     one: "Можно подключить не более {count} рабочего пространства.",
@@ -1100,14 +1100,14 @@ export const messages = {
   "mobile.server.connectors.slack.workspaceTitle": "Рабочее пространство",
   "mobile.server.connectors.slack.workspaceDescription": "Люди упоминают @OpenBot или пишут ему личным сообщением.",
   "mobile.server.connectors.slack.missingScopes":
-    "У OpenBot нет этих разрешений в Slack: {scopes}. Отключите рабочее пространство и подключите его снова.",
-  "mobile.server.connectors.slack.retryAt": "Slack попросил OpenBot подождать. Следующая попытка в {time}.",
+    "У BrewBot нет этих разрешений в Slack: {scopes}. Отключите рабочее пространство и подключите его снова.",
+  "mobile.server.connectors.slack.retryAt": "Slack попросил BrewBot подождать. Следующая попытка в {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "Slack больше не принимает OpenBot в этом рабочем пространстве. Возможно, приложение удалили. Подключите рабочее пространство заново.",
+    "Slack больше не принимает BrewBot в этом рабочем пространстве. Возможно, приложение удалили. Подключите рабочее пространство заново.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "OpenBot не может прочитать сохранённые токены на {host}. Отключите рабочее пространство и подключите его снова.",
+    "BrewBot не может прочитать сохранённые токены на {host}. Отключите рабочее пространство и подключите его снова.",
   "mobile.server.connectors.slack.helpRelay":
-    "OpenBot на {host} не может получать события Slack. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте OpenBot.",
+    "BrewBot на {host} не может получать события Slack. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте BrewBot.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Это рабочее пространство не связано с {host}. Нажмите «Переподключить», чтобы связать его.",
   "mobile.server.connectors.slack.orchestratorTitle": "Оркестратор Slack",
@@ -1116,12 +1116,12 @@ export const messages = {
   "mobile.server.connectors.slack.orchestratorNone": "Добавьте Оркестратора Slack, иначе Slack не получит ответа.",
   "mobile.server.connectors.slack.addAgent": "Добавить Оркестратора Slack",
   "mobile.server.connectors.slack.note":
-    "OpenBot сам присоединяется ко всем публичным каналам и к каждому новому. В закрытый канал его нужно пригласить: /invite @OpenBot.",
+    "BrewBot сам присоединяется ко всем публичным каналам и к каждому новому. В закрытый канал его нужно пригласить: /invite @OpenBot.",
   "mobile.server.connectors.slack.disconnectTitle": "Отключить {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
-    "OpenBot перестанет отвечать в {workspace} и удалит свой токен Slack с {host}.",
-  "mobile.server.connectors.slack.disconnectKept": "Диалоги и Оркестратор Slack останутся в OpenBot.",
-  "mobile.server.connectors.slack.disconnectDeleted": "Оркестратор Slack и его диалоги будут удалены из OpenBot.",
+    "BrewBot перестанет отвечать в {workspace} и удалит свой токен Slack с {host}.",
+  "mobile.server.connectors.slack.disconnectKept": "Диалоги и Оркестратор Slack останутся в BrewBot.",
+  "mobile.server.connectors.slack.disconnectDeleted": "Оркестратор Slack и его диалоги будут удалены из BrewBot.",
   "mobile.server.connectors.slack.agentPromptTitle": "Добавить Оркестратора Slack?",
   "mobile.server.connectors.slack.agentPromptBody":
     "Этот новый агент отвечает на всё, что люди отправляют @OpenBot в {workspace}.",
@@ -1137,7 +1137,7 @@ export const messages = {
   },
   "mobile.server.connectors.discord.connect": "Подключить Discord",
   "mobile.server.connectors.discord.connectFooter":
-    "Discord откроется в браузере. Выберите сервер Discord, затем нажмите «Авторизовать». OpenBot добавляет одного бота с названием OpenBot.",
+    "Discord откроется в браузере. Выберите сервер Discord, затем нажмите «Авторизовать». BrewBot добавляет одного бота с названием BrewBot.",
   "mobile.server.connectors.discord.add": "Добавить сервер Discord",
   "mobile.server.connectors.discord.limit": {
     one: "Можно подключить не более {count} сервера Discord.",
@@ -1147,16 +1147,16 @@ export const messages = {
   },
   "mobile.server.connectors.discord.workspaceTitle": "Сервер Discord",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Упомяните @OpenBot в канале. Ответьте OpenBot, чтобы продолжить.",
+    "Упомяните @OpenBot в канале. Ответьте BrewBot, чтобы продолжить.",
   "mobile.server.connectors.discord.missingScopes":
-    "У OpenBot нет этих разрешений в Discord: {scopes}. Отключите сервер Discord и подключите его снова.",
-  "mobile.server.connectors.discord.retryAt": "Discord попросил OpenBot подождать. Следующая попытка в {time}.",
+    "У BrewBot нет этих разрешений в Discord: {scopes}. Отключите сервер Discord и подключите его снова.",
+  "mobile.server.connectors.discord.retryAt": "Discord попросил BrewBot подождать. Следующая попытка в {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "Discord больше не принимает OpenBot на этом сервере Discord. Возможно, приложение удалили. Подключите сервер Discord заново.",
+    "Discord больше не принимает BrewBot на этом сервере Discord. Возможно, приложение удалили. Подключите сервер Discord заново.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "OpenBot не может прочитать сохранённые токены на {host}. Отключите сервер Discord и подключите его снова.",
+    "BrewBot не может прочитать сохранённые токены на {host}. Отключите сервер Discord и подключите его снова.",
   "mobile.server.connectors.discord.helpRelay":
-    "OpenBot на {host} не может получать события Discord. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте OpenBot.",
+    "BrewBot на {host} не может получать события Discord. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте BrewBot.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Этот сервер Discord не связан с {host}. Нажмите «Переподключить», чтобы связать его.",
   "mobile.server.connectors.discord.orchestratorTitle": "Оркестратор Discord",
@@ -1165,19 +1165,19 @@ export const messages = {
   "mobile.server.connectors.discord.orchestratorNone":
     "Добавьте Оркестратора Discord, иначе Discord не получит ответа.",
   "mobile.server.connectors.discord.addAgent": "Добавить Оркестратора Discord",
-  "mobile.server.connectors.discord.note": "OpenBot видит каналы, доступные его роли.",
+  "mobile.server.connectors.discord.note": "BrewBot видит каналы, доступные его роли.",
   "mobile.server.connectors.discord.disconnectTitle": "Отключить {workspace}?",
   "mobile.server.connectors.discord.disconnectBody":
-    "OpenBot перестанет отвечать в {workspace} и удалит подключение к Discord с {host}.",
-  "mobile.server.connectors.discord.disconnectKept": "Диалоги и Оркестратор Discord останутся в OpenBot.",
-  "mobile.server.connectors.discord.disconnectDeleted": "Оркестратор Discord и его диалоги будут удалены из OpenBot.",
+    "BrewBot перестанет отвечать в {workspace} и удалит подключение к Discord с {host}.",
+  "mobile.server.connectors.discord.disconnectKept": "Диалоги и Оркестратор Discord останутся в BrewBot.",
+  "mobile.server.connectors.discord.disconnectDeleted": "Оркестратор Discord и его диалоги будут удалены из BrewBot.",
   "mobile.server.connectors.discord.agentPromptTitle": "Добавить Оркестратора Discord?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Этот новый агент отвечает на всё, что люди отправляют @OpenBot в {workspace}.",
   "mobile.server.connectors.discord.installFailed": "Discord не завершил авторизацию. Повторите попытку.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "Добавьте бота OpenBot в группу Telegram или откройте с ним личный чат. Оркестратор Telegram спрашивает нужного агента и отвечает.",
+    "Добавьте бота BrewBot в группу Telegram или откройте с ним личный чат. Оркестратор Telegram спрашивает нужного агента и отвечает.",
   "mobile.server.connectors.telegram.attention": {
     one: "{count} чат требует внимания",
     few: "{count} чата требуют внимания",
@@ -1191,12 +1191,12 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "Бота удалили, или группа стала супергруппой. Привяжите её снова через «Привязать ещё один чат».",
   "mobile.server.connectors.telegram.helpRelay":
-    "OpenBot на {host} не может получать сообщения Telegram. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте OpenBot.",
+    "BrewBot на {host} не может получать сообщения Telegram. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте BrewBot.",
   "mobile.server.connectors.telegram.helpError":
-    "OpenBot не может связаться с этим чатом. Подключите его заново или отключите чат.",
+    "BrewBot не может связаться с этим чатом. Подключите его заново или отключите чат.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Этот чат не связан с {host}. Нажмите «Переподключить», чтобы связать его.",
-  "mobile.server.connectors.telegram.retryAt": "Telegram попросил OpenBot подождать. Следующая попытка в {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram попросил BrewBot подождать. Следующая попытка в {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Привязать чат",
   "mobile.server.connectors.telegram.linkAnother": "Привязать ещё один чат",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1211,15 +1211,15 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Открыть личный чат",
   "mobile.server.connectors.telegram.orchestratorTitle": "Оркестратор Telegram",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Этот агент получает сообщения для OpenBot из всех ваших чатов Telegram. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и публикует ответ в чате.",
+    "Этот агент получает сообщения для BrewBot из всех ваших чатов Telegram. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и публикует ответ в чате.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Добавьте Оркестратора Telegram, иначе Telegram не получит ответа.",
   "mobile.server.connectors.telegram.addAgent": "Добавить Оркестратора Telegram",
   "mobile.server.connectors.telegram.disconnectTitle": "Отключить {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody": "Бот OpenBot покинет {chat}, и OpenBot перестанет там отвечать.",
-  "mobile.server.connectors.telegram.disconnectKept": "Диалоги и Оркестратор Telegram останутся в OpenBot.",
+  "mobile.server.connectors.telegram.disconnectBody": "Бот BrewBot покинет {chat}, и BrewBot перестанет там отвечать.",
+  "mobile.server.connectors.telegram.disconnectKept": "Диалоги и Оркестратор Telegram останутся в BrewBot.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "Это последний чат, поэтому Оркестратор Telegram и его диалоги будут удалены из OpenBot.",
+    "Это последний чат, поэтому Оркестратор Telegram и его диалоги будут удалены из BrewBot.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
   "mobile.server.connectors.whatsapp.description":
     "Привяжите номер WhatsApp к этому серверу. Оркестратор WhatsApp спрашивает нужного агента и отвечает.",
@@ -1232,35 +1232,35 @@ export const messages = {
   "mobile.server.connectors.whatsapp.numbersTitle": "Номера",
   "mobile.server.connectors.whatsapp.linkNumber": "Привязать номер",
   "mobile.server.connectors.whatsapp.ownNumberNote":
-    "OpenBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать.",
+    "BrewBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать.",
   "mobile.server.connectors.whatsapp.dedicatedNote":
-    "OpenBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать. Остальные получают код, который нужно передать вам.",
+    "BrewBot получает сообщения из вашего чата «Сообщение себе» и от людей, которым вы разрешили писать. Остальные получают код, который нужно передать вам.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp удалил этот сервер из связанных устройств. Привяжите номер заново.",
   "mobile.server.connectors.whatsapp.helpError":
-    "OpenBot не может связаться с WhatsApp на этом номере. Переподключите или отключите номер.",
+    "BrewBot не может связаться с WhatsApp на этом номере. Переподключите или отключите номер.",
   "mobile.server.connectors.whatsapp.helpReconnecting":
-    "OpenBot потерял связь с WhatsApp и сам подключается снова. Сообщения агентов ждут несколько минут.",
+    "BrewBot потерял связь с WhatsApp и сам подключается снова. Сообщения агентов ждут несколько минут.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "OpenBot не может прочитать сохранённые ключи этого номера. Привяжите номер заново.",
-  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp попросил OpenBot подождать. Следующая попытка в {time}.",
+    "BrewBot не может прочитать сохранённые ключи этого номера. Привяжите номер заново.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp попросил BrewBot подождать. Следующая попытка в {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Привязать заново",
   "mobile.server.connectors.whatsapp.ownNumber": "Личный номер",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Писать могут только вы в чате «Сообщение себе» и люди, которым вы разрешили. Другие люди не получают ответа. Если выключено, OpenBot отвечает незнакомым людям кодом.",
+    "Писать могут только вы в чате «Сообщение себе» и люди, которым вы разрешили. Другие люди не получают ответа. Если выключено, BrewBot отвечает незнакомым людям кодом.",
   "mobile.server.connectors.whatsapp.workingMessage": "Сообщение «Уже работаю…»",
   "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "OpenBot отправляет его, пока агент работает, а затем заменяет ответом. Запрос, который ждёт предыдущий, тоже получает сообщение об ожидании. Эти сообщения получает только чат «Сообщение себе», а не другие чаты и группы. Выключите, чтобы отправлять только ответ.",
+    "BrewBot отправляет его, пока агент работает, а затем заменяет ответом. Запрос, который ждёт предыдущий, тоже получает сообщение об ожидании. Эти сообщения получает только чат «Сообщение себе», а не другие чаты и группы. Выключите, чтобы отправлять только ответ.",
   "mobile.server.connectors.whatsapp.statusReactions": "Реакции статуса",
   "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "OpenBot ставит 👀, когда приходит сообщение, и ✅, когда ответ готов. Выключите, чтобы не отправлять реакции.",
+    "BrewBot ставит 👀, когда приходит сообщение, и ✅, когда ответ готов. Выключите, чтобы не отправлять реакции.",
   "mobile.server.connectors.whatsapp.privateGroupFailures": "Отправлять уведомления об ошибках в группах лично",
   "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
-    "OpenBot отправляет уведомление, название группы и время в чат «Сообщение себе». Группа не получает ни уведомления, ни реакции ❌.",
+    "BrewBot отправляет уведомление, название группы и время в чат «Сообщение себе». Группа не получает ни уведомления, ни реакции ❌.",
   "mobile.server.connectors.whatsapp.failureLanguage": "Язык уведомления",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "Оркестратор WhatsApp",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Этот агент получает сообщения для OpenBot со всех ваших привязанных номеров. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и отвечает в WhatsApp.",
+    "Этот агент получает сообщения для BrewBot со всех ваших привязанных номеров. Короткие он обрабатывает сам, остальную работу передаёт нужному агенту и отвечает в WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "Добавьте Оркестратора WhatsApp, иначе WhatsApp не получит ответа.",
   "mobile.server.connectors.whatsapp.addAgent": "Добавьте Оркестратора WhatsApp",
@@ -1270,14 +1270,14 @@ export const messages = {
   "mobile.server.connectors.whatsapp.linkDescription":
     "Выберите номер, затем привяжите этот сервер в WhatsApp на телефоне.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "На телефоне привяжите номер кодом привязки. Чтобы сканировать QR-код, используйте OpenBot на компьютере.",
+    "На телефоне привяжите номер кодом привязки. Чтобы сканировать QR-код, используйте BrewBot на компьютере.",
   "mobile.server.connectors.whatsapp.kindLabel": "Номер",
   "mobile.server.connectors.whatsapp.kindPersonal": "Мой личный номер",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "OpenBot отвечает только в вашем чате «Сообщение себе» и людям, которым вы разрешили. Другие люди не получают ответа.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Номер только для OpenBot",
+    "BrewBot отвечает только в вашем чате «Сообщение себе» и людям, которым вы разрешили. Другие люди не получают ответа.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Номер только для BrewBot",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "OpenBot отвечает с этого номера каждому незнакомому человеку кодом, который нужно передать вам. Вы одобряете их здесь.",
+    "BrewBot отвечает с этого номера каждому незнакомому человеку кодом, который нужно передать вам. Вы одобряете их здесь.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Номер телефона",
   "mobile.server.connectors.whatsapp.phoneDescription": "С кодом страны, например +44 7700 900123.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Введите номер телефона с кодом страны.",
@@ -1297,20 +1297,20 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedBusy":
     "Уже идёт другая привязка. Дождитесь её завершения и повторите попытку.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "OpenBot не может связаться с WhatsApp. Проверьте подключение к интернету.",
+    "BrewBot не может связаться с WhatsApp. Проверьте подключение к интернету.",
   "mobile.server.connectors.whatsapp.tryAgain": "Повторить",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Этот новый агент отвечает на сообщения для OpenBot на {number} и на каждом номере, который вы привяжете позже.",
-  "mobile.server.connectors.whatsapp.doneTitle": "OpenBot привязан к {number}",
+    "Этот новый агент отвечает на сообщения для BrewBot на {number} и на каждом номере, который вы привяжете позже.",
+  "mobile.server.connectors.whatsapp.doneTitle": "BrewBot привязан к {number}",
   "mobile.server.connectors.whatsapp.done": "Готово",
   "mobile.server.connectors.whatsapp.disconnectTitle": "Отключить {number}?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "OpenBot выйдет из WhatsApp на {number}. Если OpenBot был выключен, также удалите устройство в WhatsApp > Связанные устройства.",
+    "BrewBot выйдет из WhatsApp на {number}. Если BrewBot был выключен, также удалите устройство в WhatsApp > Связанные устройства.",
   "mobile.server.connectors.whatsapp.disconnectEffect":
     "Люди больше не смогут обращаться к вашим агентам через {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept": "Диалоги и Оркестратор WhatsApp останутся в OpenBot.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "Диалоги и Оркестратор WhatsApp останутся в BrewBot.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "Это последний номер, поэтому Оркестратор WhatsApp и его диалоги будут удалены из OpenBot.",
+    "Это последний номер, поэтому Оркестратор WhatsApp и его диалоги будут удалены из BrewBot.",
   "mobile.server.connectors.whatsapp.keep": "Оставить привязанным",
   "mobile.server.connectors.whatsapp.sendersTitle": "Кто может писать на {number}",
   "mobile.server.connectors.whatsapp.sendersDescription": "Эти контакты и группы могут поручать работу вашим агентам.",
@@ -1322,7 +1322,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.makeReadOnly": "Сделать только для чтения",
   "mobile.server.connectors.whatsapp.allowWork": "Разрешить давать задачи",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Только чтение: агенты могут читать этот чат, а OpenBot никогда в нём не пишет.",
+    "Только чтение: агенты могут читать этот чат, а BrewBot никогда в нём не пишет.",
   "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Каждое сообщение",
   "mobile.server.connectors.whatsapp.answerEveryMessage": "Отвечать на каждое сообщение",
   "mobile.server.connectors.whatsapp.answerMentionsOnly": "Отвечать только на упоминания",
@@ -1342,7 +1342,7 @@ export const messages = {
     "Участники этой группы могут поручать работу вашим агентам, когда упоминают этот номер или отвечают на его сообщения.",
   "mobile.server.connectors.whatsapp.groupSearch": "Поиск групп",
   "mobile.server.connectors.whatsapp.groupsLoading": "Загрузка групп…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "OpenBot не смог прочитать группы",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "BrewBot не смог прочитать группы",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Этот номер не состоит ни в одной группе.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Нет группы с таким названием.",
   "mobile.server.connectors.whatsapp.groupAdded": "Добавлена",
@@ -1373,9 +1373,9 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Не удалось получить загрузки этого сервера.",
   "mobile.server.providers.unavailable":
     "Подключитесь к этому серверу как владелец или администратор, чтобы управлять его провайдерами.",
-  "mobile.server.providers.unsupported": "Обновите OpenBot на этом сервере, чтобы управлять здесь его провайдерами.",
+  "mobile.server.providers.unsupported": "Обновите BrewBot на этом сервере, чтобы управлять здесь его провайдерами.",
   "mobile.server.providers.signInUnsupported": "Этот сервер не может выполнить вход в этого провайдера с телефона.",
-  "mobile.server.providers.actionFailed": "OpenBot не удалось выполнить это действие. Повторите попытку.",
+  "mobile.server.providers.actionFailed": "BrewBot не удалось выполнить это действие. Повторите попытку.",
   "mobile.server.providers.actionFailedTitle": "Не удалось завершить действие",
   "mobile.server.providers.openFailed": "Не удалось открыть страницу входа.",
   "mobile.server.providers.copyFailed": "Не удалось скопировать код.",
@@ -1385,11 +1385,11 @@ export const messages = {
   "mobile.server.providers.connect": "Подключить",
   "mobile.server.providers.reconnect": "Переподключить",
   "mobile.server.providers.connectHint":
-    "Сервер начинает вход. Затем OpenBot показывает шаги, и вы завершаете их на этом телефоне.",
+    "Сервер начинает вход. Затем BrewBot показывает шаги, и вы завершаете их на этом телефоне.",
   "mobile.server.providers.relayHint":
-    "OpenBot открывает страницу входа провайдера на этом телефоне. Если нужно скопировать что-то обратно, OpenBot сначала показывает шаги.",
-  "mobile.server.providers.connectOnComputer": "Подключите этого провайдера в OpenBot на компьютере.",
-  "mobile.server.providers.turnOnOnComputer": "Включите этого провайдера в OpenBot на компьютере.",
+    "BrewBot открывает страницу входа провайдера на этом телефоне. Если нужно скопировать что-то обратно, BrewBot сначала показывает шаги.",
+  "mobile.server.providers.connectOnComputer": "Подключите этого провайдера в BrewBot на компьютере.",
+  "mobile.server.providers.turnOnOnComputer": "Включите этого провайдера в BrewBot на компьютере.",
   "mobile.server.providers.signInTo": "Вход в {name}",
   "mobile.server.providers.starting": "Запуск входа на сервере…",
   "mobile.server.providers.openPage": "Открыть страницу входа",
@@ -1400,15 +1400,15 @@ export const messages = {
     "В ChatGPT на компьютере откройте настройки безопасности и включите вход по коду устройства для Codex. Для рабочего аккаунта его включает администратор рабочего пространства.",
   "mobile.server.providers.codeStepCopy": "Скопируйте код.",
   "mobile.server.providers.codeStepEnter": "Откройте страницу входа и введите код.",
-  "mobile.server.providers.codeStepReturn": "Вернитесь в OpenBot. Вход завершится сам.",
+  "mobile.server.providers.codeStepReturn": "Вернитесь в BrewBot. Вход завершится сам.",
   "mobile.server.providers.pasteStepSignIn": "Откройте страницу входа и войдите.",
   "mobile.server.providers.pasteStepCopy": "Скопируйте код, который показывает страница.",
-  "mobile.server.providers.pasteStepReturn": "Вернитесь в OpenBot и вставьте код ниже.",
+  "mobile.server.providers.pasteStepReturn": "Вернитесь в BrewBot и вставьте код ниже.",
   "mobile.server.providers.relayStepSignIn": "Откройте страницу входа и войдите.",
   "mobile.server.providers.relayStepBlank": "Последняя страница не загрузится. Так и должно быть.",
   "mobile.server.providers.relayStepCopy": "Нажмите на адресную строку и скопируйте весь адрес.",
-  "mobile.server.providers.relayStepReturn": "Вернитесь в OpenBot и вставьте адрес ниже.",
-  "mobile.server.providers.linkHint": "Войдите на странице. OpenBot продолжит сам.",
+  "mobile.server.providers.relayStepReturn": "Вернитесь в BrewBot и вставьте адрес ниже.",
+  "mobile.server.providers.linkHint": "Войдите на странице. BrewBot продолжит сам.",
   "mobile.server.providers.relayWaiting": "Ожидание страницы входа от сервера…",
   "mobile.server.providers.code": "Код со страницы",
   "mobile.server.providers.codePlaceholder": "Вставьте код сюда",
@@ -1488,7 +1488,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Агенты используют эти аккаунты вместе. Новый аккаунт входит на своей странице на этом телефоне.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Агенты используют эти аккаунты вместе. Добавьте аккаунт в OpenBot на компьютере.",
+    "Агенты используют эти аккаунты вместе. Добавьте аккаунт в BrewBot на компьютере.",
   "mobile.server.providers.inUse": "Используется",
   "mobile.server.providers.notInPool": "Вне пула",
   "mobile.server.providers.leaveOutOfPool": "Исключить из пула",
@@ -1534,7 +1534,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "Claude Code кратко излагает старые ходы чата, когда чат достигает этого размера. Меньше — ходы быстрее и дешевле. Больше — сохраняется больше деталей. Модель с меньшим окном сжимает на своём пределе.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "OpenBot кратко излагает старые ходы чата, когда чат достигает этого размера. Меньше — ходы быстрее и дешевле. Больше — сохраняется больше деталей. Модель с меньшим окном сжимает на своём пределе.",
+    "BrewBot кратко излагает старые ходы чата, когда чат достигает этого размера. Меньше — ходы быстрее и дешевле. Больше — сохраняется больше деталей. Модель с меньшим окном сжимает на своём пределе.",
   "mobile.server.providers.compactWindowDefault": "По умолчанию Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Лимит модели",
   "mobile.server.providers.compactWindowTokens": "{size} токенов",
@@ -1558,9 +1558,9 @@ export const messages = {
   "mobile.server.providers.disconnect": "Отключить",
   "mobile.server.providers.disconnectTitle": "Отключить {name}?",
   "mobile.server.providers.disconnectBody":
-    "OpenBot выходит из {provider} на сервере. Агенты ждут, пока вы снова не подключите {provider}.",
+    "BrewBot выходит из {provider} на сервере. Агенты ждут, пока вы снова не подключите {provider}.",
   "mobile.server.providers.disconnectUsesKeyBody":
-    "OpenBot выходит из {provider} на сервере. Затем агенты используют сохранённый API-ключ, и Anthropic списывает API-кредит ключа.",
+    "BrewBot выходит из {provider} на сервере. Затем агенты используют сохранённый API-ключ, и Anthropic списывает API-кредит ключа.",
   "mobile.server.providers.resetUsage": "Сбросить использование",
   "mobile.server.providers.resettingUsage": "Сброс…",
   "mobile.server.providers.resetUsageTitle": "Сбросить использование {name}?",
@@ -1579,7 +1579,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Среда выполнения",
   "mobile.server.providers.updateTo": "Обновить до {version}",
   "mobile.server.providers.versionInstalledByUser": "{version} · установлена вами",
-  "mobile.server.providers.versionDownloaded": "{version} · загружена OpenBot",
+  "mobile.server.providers.versionDownloaded": "{version} · загружена BrewBot",
   "mobile.server.providers.keyFree": "Бесплатно",
   "mobile.server.providers.keyOptional": "Необязательно. Ключ добавляет платные модели.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1614,9 +1614,9 @@ export const messages = {
   "mobile.server.acpRegistry.removeFailedTitle": "Не удалось удалить среду выполнения",
   "mobile.server.acpRegistry.cancelFailedTitle": "Не удалось отменить установку",
   "mobile.server.customProviders.removeFailedTitle": "Не удалось удалить эндпоинт",
-  "mobile.server.mcp.unsupported": "Обновите OpenBot на этом сервере, чтобы управлять его серверами MCP здесь.",
+  "mobile.server.mcp.unsupported": "Обновите BrewBot на этом сервере, чтобы управлять его серверами MCP здесь.",
   "mobile.server.mcp.accessUnsupported":
-    "Обновите OpenBot на этом сервере, чтобы выбирать, кто получает его серверы MCP.",
+    "Обновите BrewBot на этом сервере, чтобы выбирать, кто получает его серверы MCP.",
   "mobile.server.mcp.loading": "Загрузка серверов MCP…",
   "mobile.server.mcp.loadFailed": "Не удалось загрузить серверы MCP этого сервера.",
   "mobile.server.mcp.gone": "Этого сервера MCP больше нет на этом сервере.",
@@ -1626,7 +1626,7 @@ export const messages = {
     "Эти значения взяты из внешней ссылки. Проверьте имя и адрес перед добавлением сервера.",
   "mobile.server.mcp.name": "Название",
   "mobile.server.mcp.namePlaceholder": "Название сервера MCP",
-  "mobile.server.mcp.nameReserved": "OpenBot уже использует название {name}.",
+  "mobile.server.mcp.nameReserved": "BrewBot уже использует название {name}.",
   "mobile.server.mcp.transport": "Транспорт",
   "mobile.server.mcp.stdio": "Команда (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1636,12 +1636,12 @@ export const messages = {
   "mobile.server.mcp.command": "Команда",
   "mobile.server.mcp.commandHint": "Только программа. Каждое следующее слово укажите в аргументах.",
   "mobile.server.mcp.arguments": "Аргументы",
-  "mobile.server.mcp.argumentsHint": "OpenBot передаёт программе каждый аргумент как одно слово.",
+  "mobile.server.mcp.argumentsHint": "BrewBot передаёт программе каждый аргумент как одно слово.",
   "mobile.server.mcp.addArgument": "Добавить аргумент",
   "mobile.server.mcp.argument": "Аргумент {position}",
   "mobile.server.mcp.removeArgument": "Удалить аргумент {position}",
   "mobile.server.mcp.environment": "Переменные окружения",
-  "mobile.server.mcp.environmentHint": "OpenBot передаёт эти переменные серверу MCP при запуске.",
+  "mobile.server.mcp.environmentHint": "BrewBot передаёт эти переменные серверу MCP при запуске.",
   "mobile.server.mcp.addVariable": "Добавить переменную",
   "mobile.server.mcp.variableKey": "Имя переменной {position}",
   "mobile.server.mcp.variableValue": "Значение переменной {position}",
@@ -1657,7 +1657,7 @@ export const messages = {
   "mobile.server.mcp.url": "URL сервера",
   "mobile.server.mcp.urlInvalid": "Введите адрес http или https.",
   "mobile.server.mcp.headers": "Заголовки",
-  "mobile.server.mcp.headersHint": "OpenBot отправляет эти заголовки с каждым запросом.",
+  "mobile.server.mcp.headersHint": "BrewBot отправляет эти заголовки с каждым запросом.",
   "mobile.server.mcp.addHeader": "Добавить заголовок",
   "mobile.server.mcp.headerName": "Имя заголовка {position}",
   "mobile.server.mcp.headerValue": "Значение заголовка {position}",
@@ -1681,15 +1681,15 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Подключено, но сервер не предлагает инструментов. Посмотрите в настройках самого сервиса, какие инструменты включены, и проверьте снова.",
   "mobile.server.mcp.signInOnComputer":
-    "Этот сервер MCP просит войти. Войдите через OpenBot на компьютере и проверьте снова.",
+    "Этот сервер MCP просит войти. Войдите через BrewBot на компьютере и проверьте снова.",
   "mobile.server.mcp.signIn": "Войти",
   "mobile.server.mcp.signInHere": "Этот сервер MCP просит войти. Нажмите «Войти», затем проверьте снова.",
   "mobile.server.mcp.signInNotOffered":
-    "Этот сервер не позволяет OpenBot войти. Серверу, который принимает ключ в адресе или в заголовках, вход не нужен: нажмите «Проверить подключение», чтобы узнать, находит ли он инструменты. Если инструментов нет, подключитесь другим способом, например через локальный сервер MCP.",
+    "Этот сервер не позволяет BrewBot войти. Серверу, который принимает ключ в адресе или в заголовках, вход не нужен: нажмите «Проверить подключение», чтобы узнать, находит ли он инструменты. Если инструментов нет, подключитесь другим способом, например через локальный сервер MCP.",
   "mobile.server.mcp.signedInDescription": "{server} выполнил вход на этот сервер MCP.",
   "mobile.server.mcp.signOut": "Выйти",
   "mobile.server.mcp.saveFailed": "Не удалось сохранить изменение. Повторите попытку.",
-  "mobile.server.mcp.actionFailed": "OpenBot не удалось выполнить это действие. Попробуйте ещё раз.",
+  "mobile.server.mcp.actionFailed": "BrewBot не удалось выполнить это действие. Попробуйте ещё раз.",
   "mobile.server.mcp.toggleFailedTitle": "Не удалось изменить {name}",
   "mobile.server.mcp.signOutFailedTitle": "Не удалось выйти из {name}",
   "mobile.server.mcp.removeFailedTitle": "Не удалось удалить {name}",
@@ -1757,8 +1757,8 @@ export const messages = {
   "mobile.server.settings.updates": "Обновления",
   "mobile.server.settings.updateAvailable": "Доступно обновление",
   "mobile.server.route.updates": "Обновления",
-  "mobile.server.update.hostTitle": "OpenBot · {name}",
-  "mobile.server.update.version": "OpenBot {version}",
+  "mobile.server.update.hostTitle": "BrewBot · {name}",
+  "mobile.server.update.version": "BrewBot {version}",
   "mobile.server.update.status.idle": "Проверьте обновления, чтобы найти последний релиз.",
   "mobile.server.update.status.checking": "Проверка обновлений…",
   "mobile.server.update.status.available": "Доступна версия {version}.",
@@ -1766,28 +1766,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "Скачивание {version}…",
   "mobile.server.update.status.ready": "Версия {version} скачана.",
   "mobile.server.update.status.installing": "{name} перезапускается, чтобы установить обновление.",
-  "mobile.server.update.status.upToDate": "На {name} установлена последняя версия OpenBot.",
+  "mobile.server.update.status.upToDate": "На {name} установлена последняя версия BrewBot.",
   "mobile.server.update.status.checkFailed": "{name} не удалось проверить обновления. Повторите попытку.",
   "mobile.server.update.status.downloadFailed": "{name} не удалось скачать обновление. Повторите попытку.",
   "mobile.server.update.status.installFailed":
-    "{name} не удалось установить обновление. Убедитесь, что другие пользователи этого компьютера не запускают OpenBot, и повторите попытку.",
+    "{name} не удалось установить обновление. Убедитесь, что другие пользователи этого компьютера не запускают BrewBot, и повторите попытку.",
   "mobile.server.update.releaseCheckFailed":
     "{name} не удалось прочитать ленту релизов. Проверьте сетевое подключение хоста и повторите попытку.",
   "mobile.server.update.releaseUnavailable":
     "Для этой сборки проверка релизов недоступна. Попросите администратора хоста проверить совместимый релиз.",
   "mobile.server.update.externalTitle": "Установкой управляет хост",
   "mobile.server.update.path.hostManager":
-    "OpenBot Host Manager ставит обновления, когда все пользователи свободны. Если обновление не начинается, попросите администратора проверить статус Host Manager.",
+    "BrewBot Host Manager ставит обновления, когда все пользователи свободны. Если обновление не начинается, попросите администратора проверить статус Host Manager.",
   "mobile.server.update.path.hosted":
     "Облачный сервис скачивает обновления в фоне. Скачанное обновление ставится при следующем запуске сервера. Дождитесь окончания текущей работы, прежде чем остановить и снова запустить сервер. Если версия не меняется, свяжитесь с администратором хоста.",
   "mobile.server.update.path.system":
-    "На хосте выполните sudo openbot update, чтобы поставить последний релиз. Команда останавливает OpenBot, поэтому сначала дождитесь окончания текущей работы. Автоматически скачанные обновления ставятся при следующей загрузке.",
+    "На хосте выполните sudo openbot update, чтобы поставить последний релиз. Команда останавливает BrewBot, поэтому сначала дождитесь окончания текущей работы. Автоматически скачанные обновления ставятся при следующей загрузке.",
   "mobile.server.update.path.container":
-    "На Docker-хосте скачайте новый образ OpenBot и пересоздайте контейнер с теми же томами данных. Сначала дождитесь окончания текущей работы. Сохраните существующие тома, чтобы не потерять данные.",
+    "На Docker-хосте скачайте новый образ BrewBot и пересоздайте контейнер с теми же томами данных. Сначала дождитесь окончания текущей работы. Сохраните существующие тома, чтобы не потерять данные.",
   "mobile.server.update.path.manual":
-    "Эта установка не может обновить себя сама. Попросите администратора хоста поставить совместимый релиз с github.com/openbot-hub/openbot/releases. Сохраните существующие данные OpenBot.",
+    "Эта установка не может обновить себя сама. Попросите администратора хоста поставить совместимый релиз с github.com/openbot-hub/openbot/releases. Сохраните существующие данные BrewBot.",
   "mobile.server.update.path.unavailable":
-    "Это сборка для разработки. Чтобы проверять обновления, используйте установленный релиз OpenBot.",
+    "Это сборка для разработки. Чтобы проверять обновления, используйте установленный релиз BrewBot.",
   "mobile.server.update.check": "Проверить обновления",
   "mobile.server.update.start": "Обновить при простое",
   "mobile.server.update.restartNow": "Перезапустить сейчас",
@@ -1798,7 +1798,7 @@ export const messages = {
   "mobile.server.update.automatic": "{name} устанавливает обновления автоматически.",
   "mobile.server.update.autoDownloadTitle": "Скачивать обновления автоматически",
   "mobile.server.update.autoDownloadDescription":
-    "{name} скачивает каждую новую версию OpenBot, как только она выходит.",
+    "{name} скачивает каждую новую версию BrewBot, как только она выходит.",
   "mobile.server.update.autoInstallTitle": "Устанавливать обновления автоматически",
   "mobile.server.update.autoInstallDescription":
     "{name} перезапустится со скачанным обновлением, когда его агенты простаивают. Участники ненадолго отключатся и подключатся снова автоматически.",
@@ -1808,20 +1808,20 @@ export const messages = {
   "mobile.server.update.waitingFor": "Ожидание: {reasons}.",
   "mobile.server.update.disabledTitle": "Удалённые обновления отключены",
   "mobile.server.update.disabledDescription":
-    "Пользователь {name} отключил обновления от участников сервера. Попросите его обновить OpenBot или открыть на своём компьютере «Настройки» > «Обновления» и включить «Разрешить обновления от участников сервера».",
+    "Пользователь {name} отключил обновления от участников сервера. Попросите его обновить BrewBot или открыть на своём компьютере «Настройки» > «Обновления» и включить «Разрешить обновления от участников сервера».",
   "mobile.server.update.managedTitle": "Обновлениями управляет Host Manager",
   "mobile.server.update.managedDescription":
-    "OpenBot Host Manager обновляет {name}. Обратитесь к администратору хоста.",
+    "BrewBot Host Manager обновляет {name}. Обратитесь к администратору хоста.",
   "mobile.server.update.unsupportedTitle": "{name} не может обновляться сам",
   "mobile.server.update.unsupportedDescription":
-    "В этой сборке OpenBot нет средства обновления. Установите новую версию на {name}.",
+    "В этой сборке BrewBot нет средства обновления. Установите новую версию на {name}.",
   "mobile.server.update.restarting": "Перезапуск…",
   "mobile.server.update.loadFailed": "Не удалось загрузить статус обновления {name}.",
-  "mobile.server.update.dialog.offerTitle": "Обновить {name} до OpenBot {version}",
+  "mobile.server.update.dialog.offerTitle": "Обновить {name} до BrewBot {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} использует OpenBot {current}. Сначала скачивается обновление, затем сервер перезапускается.",
+    "{name} использует BrewBot {current}. Сначала скачивается обновление, затем сервер перезапускается.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} использует OpenBot {current}. Обновление скачано. {name} перезапустится, чтобы установить его.",
+    "{name} использует BrewBot {current}. Обновление скачано. {name} перезапустится, чтобы установить его.",
   "mobile.server.update.dialog.waitIdleDescription":
     "Перезапуск ждёт завершения ходов агентов и запусков регулярных задач.",
   "mobile.server.update.dialog.updateNow": "Обновить сейчас",
@@ -1837,11 +1837,11 @@ export const messages = {
   "mobile.server.update.reason.fileTransfer": "передача файла",
   "mobile.server.update.reason.browserControl": "управление браузером агентом",
   "mobile.server.update.reason.updateOperation": "другой шаг обновления",
-  "mobile.server.update.reason.initialization": "запуск OpenBot",
+  "mobile.server.update.reason.initialization": "запуск BrewBot",
   "mobile.server.update.reason.other": "другая работа",
   "mobile.server.update.actionFailed": "Не удалось выполнить действие с сервером.",
   "mobile.server.update.actionFailedTitle": "Не удалось выполнить действие обновления",
-  "mobile.server.update.unavailable": "Подключитесь к этому серверу, чтобы увидеть его обновления OpenBot.",
+  "mobile.server.update.unavailable": "Подключитесь к этому серверу, чтобы увидеть его обновления BrewBot.",
   "mobile.server.update.loading": "Загрузка обновлений…",
   "mobile.server.route.sites": "Сайты",
   "mobile.server.settings.sites": "Сайты",
@@ -1869,13 +1869,13 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Этот адрес сразу начнёт возвращать 410 Gone.",
   "mobile.server.sites.deleteFailed": "Не удалось удалить сайт.",
   "mobile.server.sites.openFailed": "Не удалось открыть сайт.",
-  "mobile.server.sites.unsupported": "Обновите OpenBot на этом сервере, чтобы видеть его сайты здесь.",
+  "mobile.server.sites.unsupported": "Обновите BrewBot на этом сервере, чтобы видеть его сайты здесь.",
   "mobile.server.sites.offline": "Подключитесь к серверу, чтобы увидеть его сайты.",
   "mobile.server.route.roles": "Права доступа",
   "mobile.server.route.role": "Роль",
   "mobile.server.roles.description":
     "Выберите агентов, которыми могут пользоваться участники. Владельцы и администраторы могут пользоваться всеми агентами.",
-  "mobile.server.roles.unsupported": "Обновите OpenBot на этом сервере, чтобы управлять ролями.",
+  "mobile.server.roles.unsupported": "Обновите BrewBot на этом сервере, чтобы управлять ролями.",
   "mobile.server.roles.loading": "Загрузка ролей…",
   "mobile.server.roles.loadFailed": "Не удалось загрузить роли этого сервера.",
   "mobile.server.roles.saveFailed": "Не удалось сохранить роли. Попробуйте снова.",
@@ -1953,7 +1953,7 @@ export const messages = {
   "mobile.server.route.audit": "Журнал аудита",
   "mobile.server.audit.description":
     "Изменения участников, ролей и доступа к агентам этого сервера, сначала новые. Хост хранит 500 последних изменений.",
-  "mobile.server.audit.unsupported": "Обновите OpenBot на этом сервере, чтобы увидеть журнал аудита.",
+  "mobile.server.audit.unsupported": "Обновите BrewBot на этом сервере, чтобы увидеть журнал аудита.",
   "mobile.server.audit.loading": "Загрузка изменений…",
   "mobile.server.audit.loadFailed": "Не удалось загрузить журнал аудита этого сервера.",
   "mobile.server.audit.filter": "Тип изменения",
@@ -1979,7 +1979,7 @@ export const messages = {
   "mobile.server.audit.agentLevel": "{agent} для {role}: {change}",
   "mobile.server.settings.importAgents": "Импорт агентов",
   "mobile.server.route.import": "Импорт агентов",
-  "mobile.server.import.unsupported": "Обновите OpenBot на этом сервере, чтобы импортировать агентов отсюда.",
+  "mobile.server.import.unsupported": "Обновите BrewBot на этом сервере, чтобы импортировать агентов отсюда.",
   "mobile.server.import.unavailable": "Подключитесь к этому серверу, чтобы импортировать агентов.",
   "mobile.server.import.count.agent": {
     one: "{count} агент",
@@ -2019,10 +2019,10 @@ export const messages = {
   },
   "mobile.server.import.sourceTitle": "Где сейчас ваши агенты?",
   "mobile.server.import.sourceLede":
-    "OpenBot скопирует их на этот сервер. Вы увидите каждый элемент, прежде чем что-либо изменится.",
+    "BrewBot скопирует их на этот сервер. Вы увидите каждый элемент, прежде чем что-либо изменится.",
   "mobile.server.import.hermesNote": "Экспортируйте файл .zip из Hermes.",
   "mobile.server.import.grokNote": "В облаке. Агент экспорта там создаст файл .zip.",
-  "mobile.server.import.transfer": "Другой сервер OpenBot",
+  "mobile.server.import.transfer": "Другой сервер BrewBot",
   "mobile.server.import.transferNote": "Используйте «Перенос», чтобы перенести агентов и настройки вместе.",
   "mobile.server.import.grokLede":
     "Агент экспорта в Grok Bot упаковывает имена, инструкции, аватары, навыки, регулярные задачи, записи памяти и выбранные вами файлы в один файл .zip.",
@@ -2084,7 +2084,7 @@ export const messages = {
   "mobile.server.route.transferExport": "Экспорт",
   "mobile.server.route.transferImport": "Импорт",
   "mobile.server.route.transferCopy": "Копировать на другой сервер",
-  "mobile.server.transfer.unsupported": "Обновите OpenBot на этом сервере, чтобы выполнить перенос отсюда.",
+  "mobile.server.transfer.unsupported": "Обновите BrewBot на этом сервере, чтобы выполнить перенос отсюда.",
   "mobile.server.transfer.unavailable":
     "Подключитесь к этому серверу как владелец или администратор, чтобы выполнить перенос.",
   "mobile.server.transfer.title": "Перенос сервера на другой компьютер",
@@ -2127,8 +2127,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Чтение файла…",
   "mobile.server.transfer.sending": "Отправка файла… {percent}%",
   "mobile.server.transfer.openFailed": "Не удалось открыть файл.",
-  "mobile.server.transfer.source": "OpenBot {version} · экспорт {date}",
-  "mobile.server.transfer.sourceNoDate": "OpenBot {version}",
+  "mobile.server.transfer.source": "BrewBot {version} · экспорт {date}",
+  "mobile.server.transfer.sourceNoDate": "BrewBot {version}",
   "mobile.server.transfer.importWarnings": "Перед началом импорта",
   "mobile.server.transfer.importAgents": "Агенты в файле",
   "mobile.server.transfer.nameExists": "Имя уже занято",
@@ -2189,7 +2189,7 @@ export const messages = {
     "Подключитесь к другому серверу как владелец или администратор, чтобы скопировать на него агентов.",
   "mobile.server.route.ownerTransfer": "Передать владение",
   "mobile.server.ownerTransfer.unavailable": "Подключитесь к этому серверу как владелец, чтобы передать владение.",
-  "mobile.server.ownerTransfer.hosted": "Этот сервер размещает OpenBot, поэтому его владелец не может смениться.",
+  "mobile.server.ownerTransfer.hosted": "Этот сервер размещает BrewBot, поэтому его владелец не может смениться.",
   "mobile.server.ownerTransfer.lede":
     "Новый владелец получит письмо и должен принять запрос, войдя с этим адресом. После этого вы будете удалены с сервера.",
   "mobile.server.ownerTransfer.email": "Email нового владельца",
@@ -2215,7 +2215,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "Передача не отменена.",
   "mobile.server.ownerTransfer.incomingTitle": "Стать владельцем {server}?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} хочет сделать вас владельцем {server}. Вы получите полный контроль над сервером, а его агенты, чаты, регулярные задачи и сохранённые входы останутся на нём. {name} теряет доступ. Любой, кто ещё может войти на компьютер, где работает сервер, может пользоваться вашим аккаунтом OpenBot. Смените на нём пароли и SSH-ключи.",
+    "{name} хочет сделать вас владельцем {server}. Вы получите полный контроль над сервером, а его агенты, чаты, регулярные задачи и сохранённые входы останутся на нём. {name} теряет доступ. Любой, кто ещё может войти на компьютер, где работает сервер, может пользоваться вашим аккаунтом BrewBot. Смените на нём пароли и SSH-ключи.",
   "mobile.server.ownerTransfer.accept": "Принять",
   "mobile.server.ownerTransfer.decline": "Отклонить",
   "mobile.server.ownerTransfer.accepted": "Теперь вы владелец {server}.",
@@ -2268,7 +2268,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Некоторые обновления не запустились",
   "mobile.server.route.googleApps": "Приложения Google",
   "mobile.server.googleApps.unsupported":
-    "Этот сервер не может показать использование приложений Google. Обновите OpenBot на сервере.",
+    "Этот сервер не может показать использование приложений Google. Обновите BrewBot на сервере.",
   "mobile.server.googleApps.loadFailed": "Не удалось загрузить использование приложений Google.",
   "mobile.server.googleApps.loading": "Загрузка использования приложений Google…",
   "mobile.server.googleApps.limitSaveFailed": "Не удалось сохранить месячный лимит кредитов. Попробуйте снова.",

@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V78_THREAD_FILE_HISTORY_SQL = `
   CREATE TABLE IF NOT EXISTS thread_file_history (
@@ -11,7 +11,7 @@ export const V78_THREAD_FILE_HISTORY_SQL = `
   CREATE INDEX IF NOT EXISTS thread_file_history_agent ON thread_file_history(agent_id);
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 78,
   name: "thread-file-history",
   up: (db) => db.exec(V78_THREAD_FILE_HISTORY_SQL),

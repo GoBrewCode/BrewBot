@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "BrewBot",
   "mobile.liveActivity.badge.working": "工作中",
   "mobile.liveActivity.badge.message": "新消息",
   "mobile.liveActivity.badge.question": "问题",
@@ -28,7 +28,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "同意",
   "mobile.liveActivity.button.openDetails": "打开详情",
   "mobile.liveActivity.stale.label": "非最新",
-  "mobile.liveActivity.stale.detail": "打开 OpenBot 查看当前状态。",
+  "mobile.liveActivity.stale.detail": "打开 BrewBot 查看当前状态。",
   "mobile.liveActivity.confirm.title": "批准此命令？",
   "mobile.liveActivity.confirm.cancel": "返回",
   "mobile.liveActivity.confirm.approve": "确认批准",
@@ -43,7 +43,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "请到桌面端处理这个请求。",
   "mobile.liveActivity.island.taskWorking": "正在处理你的请求…",
   "mobile.liveActivity.island.questionHeader": "来自智能体的问题",
-  "mobile.liveActivity.island.questionText": "打开 OpenBot 回答此问题。",
+  "mobile.liveActivity.island.questionText": "打开 BrewBot 回答此问题。",
   "mobile.liveActivity.island.optionFallback": "第 {number} 项",
   "mobile.liveActivity.island.takeoverTitle": "浏览器步骤需要你",
   "mobile.liveActivity.island.takeoverDetail": "请在浏览器里完成登录、验证或授权操作。",

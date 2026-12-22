@@ -1,4 +1,4 @@
-import type { BrowserViewCursor } from "@openbot/contracts/team-protocol/browser-view-v1";
+import type { BrowserViewCursor } from "@brewbot/contracts/team-protocol/browser-view-v1";
 import { View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";

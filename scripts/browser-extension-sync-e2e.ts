@@ -3,16 +3,16 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
-import { type RemoteRequestRecord, routeTemplate } from "@openbot/team-client/sync-profile";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { type RemoteRequestRecord, routeTemplate } from "@brewbot/team-client/sync-profile";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { argument, connectChannelE2e, WAIT_MS, writeReport } from "./channel-e2e-support";
 import { instrumentRemotePeer, literal, pageNow, settleNetwork, signInDevHost, waitMark } from "./remote-perf-support";
@@ -28,7 +28,7 @@ const NAME = "browser-extension-sync-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 const authApi = argument("auth-api")?.replace(/\/$/, "");
 assert.ok(authApi, "Pass --auth-api=<url> from the dev stack log.");
 const browserExecutable = argument("browser-executable");

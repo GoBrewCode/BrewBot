@@ -1,34 +1,34 @@
 .google-apps-usage {
   display: grid;
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
 }
 
 .google-apps-usage-loading {
   display: flex;
   justify-content: center;
-  padding-block: var(--openbot-space-6);
+  padding-block: var(--brewbot-space-6);
 }
 
 .google-apps-app-bar {
   max-width: 280px;
-  margin-block-start: var(--openbot-space-1-5);
+  margin-block-start: var(--brewbot-space-1-5);
 }
 
 .google-apps-app-calls {
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
 .google-apps-bar {
   min-width: 0;
-  --google-apps-bar-free: var(--openbot-text-secondary);
-  --google-apps-bar-credits: var(--openbot-chart-1);
-  --google-apps-bar-over: var(--openbot-warning);
+  --google-apps-bar-free: var(--brewbot-text-secondary);
+  --google-apps-bar-credits: var(--brewbot-chart-1);
+  --google-apps-bar-over: var(--brewbot-warning);
   display: grid;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   width: 100%;
-  margin-block: var(--openbot-space-2) var(--openbot-space-1);
+  margin-block: var(--brewbot-space-2) var(--brewbot-space-1);
 }
 
 .google-apps-bar [data-part="free"] {
@@ -40,11 +40,11 @@
 }
 
 .google-apps-bar [data-part="expected"] {
-  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-credits) 35%, var(--openbot-transparent));
+  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-credits) 35%, var(--brewbot-transparent));
 }
 
 .google-apps-bar [data-part="over"] {
-  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-over) 60%, var(--openbot-transparent));
+  --google-apps-part: color-mix(in srgb, var(--google-apps-bar-over) 60%, var(--brewbot-transparent));
 }
 
 .google-apps-bar-head {
@@ -52,65 +52,65 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--openbot-space-1) var(--openbot-space-3);
+  gap: var(--brewbot-space-1) var(--brewbot-space-3);
 }
 
 .google-apps-bar-value {
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-lg);
-  font-weight: var(--openbot-weight-semibold);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
 .google-apps-bar-pace {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .google-apps-bar-need {
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
 .google-apps-bar-plot {
   position: relative;
-  padding-block-end: var(--openbot-space-4);
+  padding-block-end: var(--brewbot-space-4);
 }
 
 .google-apps-bar-track {
   display: flex;
   height: 10px;
-  gap: var(--openbot-space-0-5);
+  gap: var(--brewbot-space-0-5);
 }
 
 .google-apps-bar-segment {
   min-width: 4px;
   flex-basis: 0;
-  border-radius: var(--openbot-radius-xs);
+  border-radius: var(--brewbot-radius-xs);
   background: var(--google-apps-part);
-  transition: opacity var(--openbot-duration-fast) ease;
+  transition: opacity var(--brewbot-duration-fast) ease;
 }
 
 .google-apps-bar-segment[data-part="room"] {
-  background: var(--openbot-chart-grid);
+  background: var(--brewbot-chart-grid);
 }
 
 .google-apps-bar-marker {
   position: absolute;
   inset-block: -3px 0;
   width: 0;
-  border-inline-start: 1px solid var(--openbot-text-secondary);
+  border-inline-start: 1px solid var(--brewbot-text-secondary);
 }
 
 .google-apps-bar-marker-label {
   position: absolute;
   inset-block-end: 0;
-  inset-inline-end: var(--openbot-space-1);
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-xs);
+  inset-inline-end: var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
   line-height: 1;
   white-space: nowrap;
 }
@@ -123,7 +123,7 @@
 .google-apps-bar-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--openbot-space-1) var(--openbot-space-6);
+  gap: var(--brewbot-space-1) var(--brewbot-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -132,25 +132,25 @@
 .google-apps-bar-legend-row {
   display: flex;
   align-items: baseline;
-  gap: var(--openbot-space-2);
-  font-size: var(--openbot-text-sm);
-  transition: opacity var(--openbot-duration-fast) ease;
+  gap: var(--brewbot-space-2);
+  font-size: var(--brewbot-text-sm);
+  transition: opacity var(--brewbot-duration-fast) ease;
 }
 
 .google-apps-bar-swatch {
-  width: var(--openbot-space-2);
-  height: var(--openbot-space-2);
+  width: var(--brewbot-space-2);
+  height: var(--brewbot-space-2);
   align-self: center;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--google-apps-part);
 }
 
 .google-apps-bar-legend-label {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .google-apps-bar-legend-value {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -158,21 +158,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-3);
-  min-height: var(--openbot-space-8);
+  gap: var(--brewbot-space-3);
+  min-height: var(--brewbot-space-8);
 }
 
 .google-apps-balance {
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
 }
 
 .google-apps-balance-value {
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .google-apps-balance-value[data-tone="low"] {
-  color: var(--openbot-warning);
+  color: var(--brewbot-warning);
 }

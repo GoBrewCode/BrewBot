@@ -6,15 +6,15 @@ import {
   relayCallbackQuery,
   relayPageUrl,
   type SignInRelayStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeWebMcpSignInReturn,
   mcpSignInReturnClient,
   WEB_MCP_SIGN_IN_CHANNEL,
   webMcpSignInReceipt,
-} from "@openbot/contracts/mcp-sign-in-return";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/mcp-sign-in-return";
+import { sourceText } from "@brewbot/i18n/source";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   cancelSignInRelay,
   completeSignInRelay,
@@ -23,8 +23,8 @@ import {
   startMcpSignInRelay,
   startMcpSignInRelayWithReturn,
   type TeamAdminRequestError,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 
 const POLL_MS = 1_000;

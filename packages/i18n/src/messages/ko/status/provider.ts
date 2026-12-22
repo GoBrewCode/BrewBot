@@ -21,13 +21,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "모델 제공자가 요청 수를 제한하고 있습니다. {provider}이(가) 다시 시도하는 중: {attempt}번째.",
   "status.provider.endpointRetryNotFound":
-    'OpenBot이 "{provider}"의 주소 {host}을(를) 찾을 수 없습니다. 다시 시도하는 중: {attempt}번째.',
+    'BrewBot이 "{provider}"의 주소 {host}을(를) 찾을 수 없습니다. 다시 시도하는 중: {attempt}번째.',
   "status.provider.endpointRetryRefused":
-    '{host}의 "{provider}"이(가) 연결을 받지 않습니다. OpenBot이 다시 시도하는 중: {attempt}번째.',
+    '{host}의 "{provider}"이(가) 연결을 받지 않습니다. BrewBot이 다시 시도하는 중: {attempt}번째.',
   "status.provider.endpointRetryCertificate":
-    '{host}의 "{provider}" 보안 인증서를 신뢰할 수 없습니다. OpenBot이 다시 시도하는 중: {attempt}번째.',
+    '{host}의 "{provider}" 보안 인증서를 신뢰할 수 없습니다. BrewBot이 다시 시도하는 중: {attempt}번째.',
   "status.provider.endpointRetryUnreachable":
-    'OpenBot이 {host}의 "{provider}"에 연결할 수 없습니다. 다시 시도하는 중: {attempt}번째.',
+    'BrewBot이 {host}의 "{provider}"에 연결할 수 없습니다. 다시 시도하는 중: {attempt}번째.',
   "status.provider.modelRetryRecovered": "모델 제공자가 다시 응답합니다.",
   "status.provider.modelAttemptRetried": "모델이 끝나기 전에 멈췄습니다. {provider}이(가) 다시 시도했습니다.",
   "status.provider.retryRecovered": "{provider}이(가) 서버에서 다시 응답을 받고 있습니다.",
@@ -44,7 +44,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude가 표준 속도로 답했어요. Claude Code가 이번 턴에서 빠른 모드를 쓸 수 없었어요.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code가 Anthropic API 키를 사용하도록 설정되어 있습니다. Anthropic은 각 요청을 Claude 플랜이 아니라 키의 API 크레딧으로 청구합니다. 플랜을 사용하려면 Claude Code 설정 또는 환경 변수에서 키를 제거한 다음 OpenBot을 다시 시작하세요.",
+    "Claude Code가 Anthropic API 키를 사용하도록 설정되어 있습니다. Anthropic은 각 요청을 Claude 플랜이 아니라 키의 API 크레딧으로 청구합니다. 플랜을 사용하려면 Claude Code 설정 또는 환경 변수에서 키를 제거한 다음 BrewBot을 다시 시작하세요.",
   "status.provider.accountRemovesAfterTurn":
-    "진행 중인 턴이 끝나면 OpenBot이 이 계정을 제거해요. 그다음 에이전트는 다른 계정을 써요.",
+    "진행 중인 턴이 끝나면 BrewBot이 이 계정을 제거해요. 그다음 에이전트는 다른 계정을 써요.",
 } as const satisfies PartialTranslation<typeof source>;

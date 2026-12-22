@@ -16,8 +16,8 @@ import {
   canAdministerServer,
   type UpdateAgentHostSettingsInput,
   type UpdateAgentSpeedInput,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import type { AgentEvent } from "@openbot/contracts/ipc";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
 
 type CrmChangedEvent = Extract<AgentEvent, { type: "crm-changed" }>;
 

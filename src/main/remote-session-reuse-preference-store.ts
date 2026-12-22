@@ -1,4 +1,4 @@
-import { DEFAULT_REMOTE_SESSION_REUSE_PREFERENCE, type RemoteSessionReusePreference } from "@openbot/contracts/ipc";
+import { DEFAULT_REMOTE_SESSION_REUSE_PREFERENCE, type RemoteSessionReusePreference } from "@brewbot/contracts/ipc";
 import { Schema } from "effect";
 import { PreferenceStore } from "./preference-file";
 

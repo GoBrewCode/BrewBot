@@ -6,7 +6,7 @@ import { connect, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Readable } from "node:stream";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { CuaDriverActionTap } from "../src/main/cua-driver-action-tap";
 import { parseAnswerLine } from "../src/main/cua-driver-structured-text";

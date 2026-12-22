@@ -1,4 +1,4 @@
-import { ContextMenu, Pin, PinOff } from "@openbot/ui";
+import { ContextMenu, Pin, PinOff } from "@brewbot/ui";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import type { SidebarPinnedItem } from "./sidebar-pins";

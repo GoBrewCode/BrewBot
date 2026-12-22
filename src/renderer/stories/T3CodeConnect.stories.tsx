@@ -2,7 +2,7 @@ import {
   T3CodeAgentsDialog,
   type T3CodeFound,
   T3CodeWhereDialog,
-} from "@openbot/ui/features/marketplace/T3CodeConnect";
+} from "@brewbot/ui/features/marketplace/T3CodeConnect";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { T3_CODE_ICON, T3_CODE_NAME } from "../src/features/settings/t3-code-app";
 import { MANY_AGENTS } from "./marketplace-story-support";

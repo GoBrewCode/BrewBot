@@ -1,5 +1,5 @@
-import type { AgentMessage, ChatActionMarkerModel } from "@openbot/ui/data";
-import { DashboardPageChatCard } from "@openbot/ui/features/dashboard/DashboardPageChatCard";
+import type { AgentMessage, ChatActionMarkerModel } from "@brewbot/ui/data";
+import { DashboardPageChatCard } from "@brewbot/ui/features/dashboard/DashboardPageChatCard";
 import { useConversationViewScope } from "./conversation-scope";
 import type { ConversationProps } from "./conversation-types";
 

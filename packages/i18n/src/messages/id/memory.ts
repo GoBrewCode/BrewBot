@@ -51,7 +51,7 @@ export const messages = {
   "memory.clearAll": "Hapus semua memori",
   "memory.clearTitle": "Hapus semua memori?",
   "memory.clearDescription":
-    "OpenBot akan menghapus secara permanen semua memori yang tersimpan untuk {name} ({total}). Pesan asli tetap ada di riwayat percakapan.",
+    "BrewBot akan menghapus secara permanen semua memori yang tersimpan untuk {name} ({total}). Pesan asli tetap ada di riwayat percakapan.",
   "memory.loadFailed": "Gagal memuat memori.",
   "memory.saveFailed": "Gagal menyimpan memori.",
   "memory.updateFailed": "Gagal memperbarui memori.",

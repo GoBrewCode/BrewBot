@@ -2,12 +2,12 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import electronPath from "electron";
 import { completeLines } from "./complete-lines";
 
 const NAME = "main-stall-stack-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 const ROOT = join(import.meta.dirname, "..");
 const BUILD_DIRECTORY = join(ROOT, ".openbot-build", NAME);
 const BUNDLE_DIRECTORY = join(BUILD_DIRECTORY, "bundle");

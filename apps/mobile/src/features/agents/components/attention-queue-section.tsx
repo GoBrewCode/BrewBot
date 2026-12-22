@@ -1,14 +1,14 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
 import {
   type AttentionQueueItem,
   type AttentionQueueKind,
   type AttentionQueuePicture,
   type AttentionQueueSnapshot,
   isAttentionQueueKind,
-} from "@openbot/contracts/team-protocol/attention-queue-v1";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/team-protocol/attention-queue-v1";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { type Href, Link, router } from "expo-router";
@@ -437,10 +437,10 @@ function ErrorBody({ onRetry }: { onRetry: () => void }) {
 
 function useKindColors(kind: AttentionQueueKind): { strong: string; soft: string } {
   const [warning, warningSoft, danger, dangerSoft] = useCSSVariable([
-    "--openbot-warning",
-    "--openbot-warning-soft",
-    "--openbot-danger",
-    "--openbot-danger-soft",
+    "--brewbot-warning",
+    "--brewbot-warning-soft",
+    "--brewbot-danger",
+    "--brewbot-danger-soft",
   ]);
   return kind === "failed"
     ? { strong: String(danger), soft: String(dangerSoft) }
@@ -449,7 +449,7 @@ function useKindColors(kind: AttentionQueueKind): { strong: string; soft: string
 
 function KindBadge({ kind }: { kind: AttentionQueueKind }) {
   const [background] = useThemeColor(["background"]);
-  const [cream] = useCSSVariable(["--openbot-felt-cream"]);
+  const [cream] = useCSSVariable(["--brewbot-felt-cream"]);
   const { strong } = useKindColors(kind);
   const Icon = KIND_ICON[kind];
   const size = 20;

@@ -1,6 +1,6 @@
-import { hostSkillLearning, isSkillLearningMode } from "@openbot/contracts/ipc";
-import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { hostSkillLearning, isSkillLearningMode } from "@brewbot/contracts/ipc";
+import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@brewbot/contracts/team-protocol/skill-learning-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

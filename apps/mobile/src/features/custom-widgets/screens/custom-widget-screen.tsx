@@ -2,7 +2,7 @@ import {
   CUSTOM_WIDGET_REFRESH_MINUTES,
   type CustomWidget,
   type CustomWidgetRefreshMinutes,
-} from "@openbot/contracts/custom-widgets";
+} from "@brewbot/contracts/custom-widgets";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

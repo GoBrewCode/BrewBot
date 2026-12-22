@@ -7,14 +7,14 @@ import { homedir, hostname, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import type { Readable } from "node:stream";
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { HostLiveActivityResult } from "@openbot/contracts/account-live";
-import { isKeyOnlyProvider, isManagedRuntimeProvider } from "@openbot/contracts/agent-providers";
-import { agentTemplateShareOrigin } from "@openbot/contracts/agent-template-links";
-import { leadingAddress } from "@openbot/contracts/chat-tag-references";
-import { emailLinkWebOrigin } from "@openbot/contracts/email-links";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { selfHostedApiOrigin } from "@openbot/contracts/invite-links";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import type { HostLiveActivityResult } from "@brewbot/contracts/account-live";
+import { isKeyOnlyProvider, isManagedRuntimeProvider } from "@brewbot/contracts/agent-providers";
+import { agentTemplateShareOrigin } from "@brewbot/contracts/agent-template-links";
+import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
+import { emailLinkWebOrigin } from "@brewbot/contracts/email-links";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
 import type {
   AgentEvent,
   AgentStatus,
@@ -33,11 +33,11 @@ import type {
   VoiceModelStatus,
   VoiceServerSettings,
   VoiceStreamTranscript,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   agentAccessRank,
+  agentBrewBotMemoryActive,
   agentBrowserProfile,
-  agentOpenBotMemoryActive,
   type ChannelCommand,
   DEFAULT_APP_LANGUAGE,
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
@@ -53,27 +53,27 @@ import {
   latestTurnAnswer,
   type SidebarPin,
   sidebarPinKey,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
-import { OUTLOOK_MCP_PLUGINS } from "@openbot/contracts/outlook-mcp";
-import { isValidSemver } from "@openbot/contracts/release-version";
-import { AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_FILES_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CLIENT_COMPUTER_USE_CAPABILITY } from "@openbot/contracts/team-protocol/client-computer-v1";
-import { OPENBOT_MCP_LINK_ROUTE } from "@openbot/contracts/team-protocol/openbot-mcp-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, registerSecretValue, toLogValue } from "@openbot/logging";
-import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client";
-import { ACCOUNT_LIVE_CHECK_INTERVAL_MS } from "@openbot/team-client/account-live";
-import { agentEventRequestThread } from "@openbot/team-client/agent-notifications";
-import { installRemoteSyncProfileSink } from "@openbot/team-client/sync-profile";
-import { ANALYTICS_GENERATIONS, openPanelTransport, ReportQueue } from "@openbot/telemetry";
-import { fileReportStorage } from "@openbot/telemetry/node";
-import { makeWASocket } from "@openbot/whatsapp/baileys";
-import { makeOpenBotSignalRepository } from "@openbot/whatsapp/signal-repository";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { decodeMcpLinkResult } from "@brewbot/contracts/openbot-mcp";
+import { OUTLOOK_MCP_PLUGINS } from "@brewbot/contracts/outlook-mcp";
+import { isValidSemver } from "@brewbot/contracts/release-version";
+import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_FILES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-files-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { CLIENT_COMPUTER_USE_CAPABILITY } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { OPENBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactSecrets, registerSecretValue, toLogValue } from "@brewbot/logging";
+import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@brewbot/team-client";
+import { ACCOUNT_LIVE_CHECK_INTERVAL_MS } from "@brewbot/team-client/account-live";
+import { agentEventRequestThread } from "@brewbot/team-client/agent-notifications";
+import { installRemoteSyncProfileSink } from "@brewbot/team-client/sync-profile";
+import { ANALYTICS_GENERATIONS, openPanelTransport, ReportQueue } from "@brewbot/telemetry";
+import { fileReportStorage } from "@brewbot/telemetry/node";
+import { makeWASocket } from "@brewbot/whatsapp/baileys";
+import { makeBrewBotSignalRepository } from "@brewbot/whatsapp/signal-repository";
 import { Effect, Fiber, ManagedRuntime, Schema, Semaphore } from "effect";
 import {
   app,
@@ -137,7 +137,7 @@ import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
 import { microsoftSignIn } from "../backend/microsoft-mcp-sign-in";
-import { OpenBotDatabase } from "../backend/openbot-database";
+import { BrewBotDatabase } from "../backend/openbot-database";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
 import { perfTime } from "../backend/perf-probe-hooks";
@@ -283,10 +283,10 @@ import {
   pointerOnDesktop,
 } from "./computer-use-target-window";
 import {
+  brewBotContextCompactionSize,
   type ContextCompactionSizesControl,
   contextCompactionSizesControl,
   createContextCompactionSizesPreferenceStore,
-  openBotContextCompactionSize,
   transferredContextCompactionSizes,
 } from "./context-compaction-sizes-preference-store";
 import { createCreditMediaGateway } from "./credit-media-gateway";
@@ -331,7 +331,7 @@ import {
   ExternalLinkOpener,
   type ExternalLinkPreferenceStore,
 } from "./external-link-opener";
-import { feedbackFacts, feedbackSender } from "./feedback";
+import { feedbackFacts } from "./feedback";
 import { geminiLiveHost } from "./gemini-live-host";
 import { githubAppConfig } from "./github-connector-config";
 import { GitHubConnectorService } from "./github-connector-service";
@@ -625,7 +625,7 @@ import {
   UpdateOperationFailure,
   UpdateService,
 } from "./update-service";
-import { listSiblingOpenBotInstances } from "./update-sibling-instances";
+import { listSiblingBrewBotInstances } from "./update-sibling-instances";
 import { VaultService } from "./vault-service";
 import { VaultStore } from "./vault-store";
 import { VideoReader } from "./video-reader";
@@ -670,7 +670,7 @@ import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflo
 import { WorkflowFoldersService } from "./workflow-folders-service";
 import { sizeWorkflowPicture } from "./workflow-picture-size";
 
-const logger = createOpenBotLogger("application-services");
+const logger = createBrewBotLogger("application-services");
 const SETUP_FILE = "openbot-setup-v2.json";
 const SHARED_COMPUTER_USE_HIGHLIGHT_ID = "shared";
 const ANALYTICS_PREFERENCE_FILE = "openbot-analytics-preference-v1.json";
@@ -739,7 +739,7 @@ const PROTONPASS_CONNECTOR_FILE = "openbot-protonpass-connector-v1.json";
 const VAULT_FILE = "openbot-vault-v1.json";
 const HERMES_IMPORT_LINKS_FILE = "openbot-hermes-imports-v1.json";
 
-const PACKAGED_BUNDLE_IDENTIFIER = "app.openbot.desktop";
+const PACKAGED_BUNDLE_IDENTIFIER = "app.brewbot.desktop";
 const DEVELOPMENT_BUNDLE_IDENTIFIER = "com.github.Electron";
 
 const TEARDOWN_ORDER = {
@@ -1066,7 +1066,7 @@ interface MessagingServicesContext {
 function resolveSessionProxy(url: string): Effect.Effect<string> {
   return Effect.tryPromise(() => session.defaultSession.resolveProxy(url)).pipe(
     Effect.tapError(() =>
-      Effect.sync(() => logger.warn("OpenBot could not read the proxy settings. It connects directly.")),
+      Effect.sync(() => logger.warn("BrewBot could not read the proxy settings. It connects directly.")),
     ),
     Effect.orElseSucceed(() => "DIRECT"),
   );
@@ -1091,7 +1091,7 @@ async function createMessagingServices({
   );
   const messagingCredentialLoadError = await Effect.runPromise(messagingCredentials.load());
   if (messagingCredentialLoadError)
-    logger.warn(`OpenBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
+    logger.warn(`BrewBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
   const signalIngress = new SignalIngress({
     hostId: readHostId,
     signedIn: () => {
@@ -1122,7 +1122,7 @@ async function createMessagingServices({
   const whatsapp = new WhatsAppRuntime({
     root: join(workspaceData, "whatsapp"),
     createSocket: (config) => makeWASocket(config),
-    makeSignalRepository: makeOpenBotSignalRepository,
+    makeSignalRepository: makeBrewBotSignalRepository,
   });
   const whatsappAgent = new WhatsAppAgentRuntime({
     origin: app.isPackaged ? undefined : process.env.OPENBOT_DEV_WHATSAPP_AGENT_API_URL || undefined,
@@ -1708,7 +1708,7 @@ export async function createApplicationServices({
   const store = new AgentStore(
     workspaceData,
     homedir(),
-    new OpenBotDatabase(workspaceData, (databasePath) =>
+    new BrewBotDatabase(workspaceData, (databasePath) =>
       showsStartWindows
         ? whileDatabaseCheckWindowShows(
             {
@@ -1906,7 +1906,7 @@ export async function createApplicationServices({
   const agentThreads = new AgentThreadStore(store.database);
   const agentMemoryOn = (agentId: string) => {
     const agent = store.get(agentId);
-    return agent === undefined || agentOpenBotMemoryActive(agent);
+    return agent === undefined || agentBrewBotMemoryActive(agent);
   };
   const browser = new BrowserHost(mainWindow, store.downloadsRoot, join(app.getPath("userData"), BROWSER_STATE_FILE), {
     memoryLow: () => (hostMemory?.level() ?? "ok") !== "ok",
@@ -2171,7 +2171,7 @@ export async function createApplicationServices({
     runCauseEffect(mcpAccessStore.load()),
     runCauseEffect(loadPreferences),
   ]);
-  createOpenBotLogger("main").info("Loaded the local profile.", {
+  createBrewBotLogger("main").info("Loaded the local profile.", {
     databaseAtStartup,
     setupCompleted: setupState.completed,
     hasAgents: store.agentCount() > 0,
@@ -2306,7 +2306,7 @@ export async function createApplicationServices({
   performance.mark("openbot:services.provider-detection");
   const credentialLoadError = await Effect.runPromise(providerCredentials.load());
   if (credentialLoadError) {
-    logger.warn(`OpenBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
+    logger.warn(`BrewBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
   }
   const providerEnvironmentSetting = providerEnvironmentControl(providerEnvironment, providerCredentials, (provider) =>
     service.providerSpawnSettingsChanged(provider).pipe(
@@ -2322,7 +2322,7 @@ export async function createApplicationServices({
   const mcpOAuthStore = new McpOAuthStore(join(app.getPath("userData"), MCP_OAUTH_FILE), secretCipher);
   const mcpOAuthLoadError = await Effect.runPromise(mcpOAuthStore.load());
   if (mcpOAuthLoadError) {
-    logger.warn(`OpenBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
+    logger.warn(`BrewBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
   }
   const mcpOAuthProxySettings = new McpOAuthProxySettingsFile(
     join(app.getPath("userData"), MCP_OAUTH_PROXY_FILE),
@@ -2331,7 +2331,7 @@ export async function createApplicationServices({
   const mcpOAuthProxyLoadError = await Effect.runPromise(mcpOAuthProxySettings.load());
   if (mcpOAuthProxyLoadError) {
     logger.warn(
-      `OpenBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
+      `BrewBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
     );
   }
   let mcpOAuthAuthority: McpOAuth | null = null;
@@ -2367,7 +2367,7 @@ export async function createApplicationServices({
     },
   }).catch((error: unknown) => {
     logger.warn(
-      "OpenBot could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
+      "BrewBot could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
       toLogValue(error),
     );
     return null;
@@ -2409,7 +2409,7 @@ export async function createApplicationServices({
     openExternal: openLink,
     redirectUrl: mcpOAuthRedirect?.redirectUrl ?? MCP_OAUTH_REDIRECT_URL,
     deepLinkRedirectUrl: mcpOAuthDeepLink,
-    logger: createOpenBotLogger("mcp-oauth"),
+    logger: createBrewBotLogger("mcp-oauth"),
     ...(mcpGoogleSignIn ? { googleSignIn: mcpGoogleSignIn } : {}),
     ...(mcpMicrosoftSignIn ? { microsoftSignIn: mcpMicrosoftSignIn } : {}),
   });
@@ -2816,7 +2816,7 @@ export async function createApplicationServices({
     cacheExpiryCompaction: () => cacheExpiryCompaction.get().enabled,
     backgroundCompaction: () => backgroundCompaction.get().enabled,
     promptSuggestions: () => promptSuggestions.get().enabled,
-    contextCompactionSize: (provider) => openBotContextCompactionSize(contextCompactionSizes, provider),
+    contextCompactionSize: (provider) => brewBotContextCompactionSize(contextCompactionSizes, provider),
     mediaApprovalCredits: () => mediaApprovalCredits.get(),
     creditAsks,
     visualPreview: new ChatVisualPreviewer(),
@@ -2859,14 +2859,6 @@ export async function createApplicationServices({
     }),
     feedbackFacts: feedbackFacts(
       hostedServer ? "Hosted server" : serverModeEnvironment || localServerChild ? "Server" : "Desktop app",
-    ),
-    feedback: feedbackSender(
-      localServerChild
-        ? localServerMarketplace
-        : {
-            signedIn: () => centralAuth.getState().status === "signed_in",
-            requestAuthorized: (path, init, decoder) => centralAuth.requestAuthorized(path, init, decoder),
-          },
     ),
     creditMedia: createCreditMediaGateway({
       auth: centralAuth,
@@ -2986,7 +2978,7 @@ export async function createApplicationServices({
       { prefix: "", name: PASSWORD_MANAGER_BRANDS.onepassword, vault: onePasswordConnector },
       { prefix: "bitwarden:", name: PASSWORD_MANAGER_BRANDS.bitwarden, vault: bitwardenConnector },
       ...passwordManagers.routes(),
-      { prefix: "openbot:", name: "the OpenBot Vault", vault: vault.logins },
+      { prefix: "openbot:", name: "the BrewBot Vault", vault: vault.logins },
     ]),
     vaultItems: vault.items,
     linkWallet: linkAccount,
@@ -3270,7 +3262,7 @@ export async function createApplicationServices({
       instructions: agentInstructions,
     }),
   });
-  teardown.push(TEARDOWN_ORDER.openbotMcp, "the OpenBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
+  teardown.push(TEARDOWN_ORDER.openbotMcp, "the BrewBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
   const automation = new AutomationServer({
     root: store.automationRoot,
     listAgents: () => service.listAgents(),
@@ -3568,11 +3560,11 @@ export async function createApplicationServices({
       Effect.tap((found) =>
         found
           ? Effect.void
-          : Effect.sync(() => logger.warn("OpenBot could not find a new email on the mail server for the workflows.")),
+          : Effect.sync(() => logger.warn("BrewBot could not find a new email on the mail server for the workflows.")),
       ),
       Effect.catch((failure) =>
         Effect.sync(() => {
-          logger.warn("OpenBot could not read a new email for the workflows.", { code: failure.code });
+          logger.warn("BrewBot could not read a new email for the workflows.", { code: failure.code });
           return null;
         }),
       ),
@@ -4952,7 +4944,8 @@ export async function createApplicationServices({
     throw new Error(`Unsupported analytics platform: ${analyticsPlatform}`);
   }
   performance.mark("openbot:services.remote-desktop");
-  const analyticsEnabled = (app.isPackaged && appVariant === "production") || analyticsCaptureUrl !== null;
+  // BrewBot has no analytics server of its own, so reports go only to a local capture address.
+  const analyticsEnabled = analyticsCaptureUrl !== null;
   const analyticsInstallIdFile = join(app.getPath("userData"), ANALYTICS_INSTALL_ID_FILE);
   const readInstallId = () =>
     analyticsEnabled ? readAnalyticsInstallId(analyticsInstallIdFile, Date.now()) : Effect.succeed(null);
@@ -5661,7 +5654,7 @@ export async function createApplicationServices({
     (hostedInstaller || (supportsInstalledUpdates(process.platform) && updateMetadataAvailable)) &&
     isValidSemver(currentVersion);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
-    logger.warn(`OpenBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
+    logger.warn(`BrewBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
   }
   let updateAdapter: UpdateAdapter = createDisabledUpdateAdapter();
   let updaterEnabled = updatesEnabled;
@@ -5698,7 +5691,7 @@ export async function createApplicationServices({
     ...(app.isPackaged
       ? {
           checkSiblingInstances: () =>
-            listSiblingOpenBotInstances({
+            listSiblingBrewBotInstances({
               executablePath: app.getPath("exe"),
               currentPid: process.pid,
               platform: process.platform,
@@ -5709,7 +5702,7 @@ export async function createApplicationServices({
                   if (siblings.length === 0) return;
                   const list = siblings.map(({ pid, uid }) => `pid ${pid} (uid ${uid})`).join(", ");
                   logger.warn(
-                    `OpenBot update install refused: other OpenBot processes run from this application: ${list}`,
+                    `BrewBot update install refused: other BrewBot processes run from this application: ${list}`,
                   );
                 }),
               ),
@@ -5945,7 +5938,7 @@ export async function createApplicationServices({
     const setupPagePort = serverModeEnvironment?.setupPagePort ?? null;
     let setupPage: ServerSetupPage | null = null;
     if (setupPagePort !== null && installationMode !== "container") {
-      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the OpenBot container. The setup page did not start.");
+      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the BrewBot container. The setup page did not start.");
     } else if (setupPagePort !== null) {
       const page = new ServerSetupPage({
         port: setupPagePort,

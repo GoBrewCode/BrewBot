@@ -83,7 +83,7 @@ export const messages = {
   "dashboard.doc.password.change": "Parolayı değiştir",
   "dashboard.doc.password.remove": "Parolayı kaldır",
   "dashboard.doc.password.title": "“{title}” için parola",
-  "dashboard.doc.password.text": "Herkese açık bağlantı değişmez. OpenBot parolayı tekrar gösteremez.",
+  "dashboard.doc.password.text": "Herkese açık bağlantı değişmez. BrewBot parolayı tekrar gösteremez.",
   "dashboard.doc.password.save": "Kaydet",
   "dashboard.doc.unpublishConfirm.title": "“{title}” yayımlanması durdurulsun mu?",
   "dashboard.doc.unpublishConfirm.text":

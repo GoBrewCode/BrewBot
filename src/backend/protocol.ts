@@ -3,8 +3,8 @@ import {
   isAgentProvider,
   PROVIDER_USAGE_RESET_OUTCOMES,
   type ProviderUsageResetOutcome,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
 import {
   type DynamicRecord,
   isBoolean,
@@ -12,8 +12,8 @@ import {
   isNumber,
   isOneOf,
   isString,
-} from "@openbot/contracts/runtime-values";
-import { piOpenBotToolName } from "./pi-mcp-names";
+} from "@brewbot/contracts/runtime-values";
+import { piBrewBotToolName } from "./pi-mcp-names";
 
 export type RequestId = string | number;
 
@@ -561,7 +561,7 @@ export function getRecord(record: unknown, key: string): DynamicRecord | null {
 
 export function bridgedToolName(item: ThreadItem): string | null {
   const tool = getString(item, "tool") ?? getString(item, "name");
-  if (tool !== "tool_call" && tool !== "mcp__openbot__tool_call" && piOpenBotToolName(tool) !== "tool_call")
+  if (tool !== "tool_call" && tool !== "mcp__openbot__tool_call" && piBrewBotToolName(tool) !== "tool_call")
     return null;
   const args = getRecord(item, "arguments");
   const name = getString(args, "name") ?? getString(args, "tool");

@@ -4,7 +4,7 @@ import {
   type AgentAccessLevels,
   type AgentAccessRole,
   canAdministerServer,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

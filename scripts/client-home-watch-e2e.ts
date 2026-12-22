@@ -9,8 +9,8 @@ import {
   decodeTeamProtocolV2RpcFrame,
   encodeTeamProtocolV2Frame,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/webrtc-framing";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";

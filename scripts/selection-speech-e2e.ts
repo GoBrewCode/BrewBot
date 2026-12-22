@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { SELECTION_SPEECH_LIMIT } from "@openbot/contracts/ipc";
-import { createFormat, resolveLocale, translateFor } from "@openbot/i18n";
-import { parseShortcutOverrides } from "@openbot/ui/features/settings/keyboard-shortcuts";
+import { SELECTION_SPEECH_LIMIT } from "@brewbot/contracts/ipc";
+import { createFormat, resolveLocale, translateFor } from "@brewbot/i18n";
+import { parseShortcutOverrides } from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const service = argument("service") ?? "app";

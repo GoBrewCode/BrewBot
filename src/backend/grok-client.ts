@@ -2,9 +2,9 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { ClientSideConnection, ContentBlock, InitializeResponse } from "@agentclientprotocol/sdk";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { type DynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { type DynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { parse as parseToml } from "smol-toml";
 import { AcpAgentClient, type AcpHistoryPersistence } from "./acp-client";
@@ -92,7 +92,7 @@ export class GrokAgentClient extends AcpAgentClient {
             ]
           : profileGeneration
             ? ["--tools=", "--deny", "*", "--no-subagents", "--disable-web-search"]
-            : // Grok asks OpenBot before a tool that needs approval, and the agent's access decides.
+            : // Grok asks BrewBot before a tool that needs approval, and the agent's access decides.
               ["--permission-mode", "default"]),
         "agent",
         "stdio",

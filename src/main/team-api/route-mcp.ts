@@ -1,10 +1,10 @@
-import { isAgentMemoryAppServerId, MCP_SERVERS_CAPABILITY } from "@openbot/contracts/ipc";
+import { isAgentMemoryAppServerId, MCP_SERVERS_CAPABILITY } from "@brewbot/contracts/ipc";
 import {
   MCP_FROZEN_SERVERS_LIST_LIMIT,
   MCP_MANY_SERVERS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/mcp-many-servers-v1";
-import { MCP_ROUTES, mcpRequest } from "@openbot/contracts/team-protocol/mcp-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/mcp-many-servers-v1";
+import { MCP_ROUTES, mcpRequest } from "@brewbot/contracts/team-protocol/mcp-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import {
   parseRemoveMcpServer,

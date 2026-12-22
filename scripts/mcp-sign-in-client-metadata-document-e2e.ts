@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
@@ -14,7 +14,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthRecordSchema } from "../src/backend/mcp-oauth-provider";
 import { testMcpServer } from "../src/backend/mcp-probe";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const out = resolve(import.meta.dirname, "../.openbot-build/mcp-sign-in-client-metadata-document-e2e");
@@ -322,7 +322,7 @@ async function runTestConnection(name: string, registration: boolean, signInApp:
   const server = await fakeServer(registration, false, false);
   const oauth = oauthOn(new Map<string, McpOAuthRecord>(), server);
   const root = await mkdtemp(join(tmpdir(), "openbot-mcp-sign-in-app-test-"));
-  const database = new OpenBotDatabase(root);
+  const database = new BrewBotDatabase(root);
   let gateway: McpGateway | null = null;
   try {
     await runCauseEffect(database.initialize());
@@ -334,7 +334,7 @@ async function runTestConnection(name: string, registration: boolean, signInApp:
       servers: store,
       credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth },
       computerUseMcpServer: () => null,
-      logger: createOpenBotLogger("agent-service", () => undefined),
+      logger: createBrewBotLogger("agent-service", () => undefined),
       hooks: { emitError: () => undefined, refreshAllAgentRuntimes: () => Effect.void },
     });
     const tests: TestConnectionCase["tests"] = [];

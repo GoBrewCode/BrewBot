@@ -5,13 +5,13 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { IncomingMessage, type RequestOptions, ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import { join, resolve } from "node:path";
-import type { TeamMemberSummary, UpdatePreference, UpdatePreferenceChange, UpdateStatus } from "@openbot/contracts/ipc";
+import type { TeamMemberSummary, UpdatePreference, UpdatePreferenceChange, UpdateStatus } from "@brewbot/contracts/ipc";
 import {
   HOST_UPDATE_EARLY_ACCESS_CAPABILITY,
   HOST_UPDATE_EARLY_ACCESS_CODECS,
   HOST_UPDATE_EARLY_ACCESS_ROUTES,
-} from "@openbot/contracts/team-protocol/host-update-early-access-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/host-update-early-access-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { AppUpdater } from "electron-updater/out/AppUpdater";
 import { parseUpdateInfo } from "electron-updater/out/providers/Provider";
@@ -34,7 +34,7 @@ import {
   type UpdateManifest,
 } from "./update-rollout";
 
-const logger = createOpenBotLogger("update-rollout-e2e");
+const logger = createBrewBotLogger("update-rollout-e2e");
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build/update-rollout-e2e");
 const RELEASE_TAG = "v0.67.0";

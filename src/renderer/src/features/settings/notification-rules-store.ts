@@ -6,20 +6,20 @@ import type {
   NotificationRules,
   NotificationScope,
   ServerSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   NOTIFICATION_ONLY_MY_AGENTS_CAPABILITY,
   NOTIFICATION_RULES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   newestNotificationDefaultsOf,
   putNotificationException,
   removeNotificationException,
   sameNotificationDefaults,
   showsOnlyMyAgents,
-} from "@openbot/team-client/notification-rules";
-import type { NotificationRulesServer } from "@openbot/ui/features/settings/NotificationRules";
+} from "@brewbot/team-client/notification-rules";
+import type { NotificationRulesServer } from "@brewbot/ui/features/settings/NotificationRules";
 import { createEffect, createMemo, createStore, onSettled } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { settingsPort } from "./settings-port";

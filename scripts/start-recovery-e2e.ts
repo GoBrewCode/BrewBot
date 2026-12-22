@@ -14,8 +14,8 @@ import {
   writeSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { TRANSLATED_LOCALES, translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { TRANSLATED_LOCALES, translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Option, Schema } from "effect";
 import { LATEST_SCHEMA_VERSION } from "../src/backend/openbot-database-schema";
 import { developmentUserDataName } from "../src/main/development-profile";
@@ -27,7 +27,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", NAME);
 const POLL_MS = 250;
 const RUN_TIMEOUT_MS = 5 * 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const instanceId = `wt-${createHash("sha256").update(`openbot:${NAME}:${ROOT}`).digest("hex")}`;
 const profile = join(resolveDevelopmentAppDataRoot(), developmentUserDataName("app", instanceId));

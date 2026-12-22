@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, agentProviderDescriptor, TURN_FAILURE_NOTICE_ITEM_TYPE } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { AGENT_PROVIDERS, agentProviderDescriptor, TURN_FAILURE_NOTICE_ITEM_TYPE } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -42,7 +42,7 @@ const { isNoUpdateToolCall } = await import("../src/backend/agent/routine-quiet-
 const { piMcpServerName } = await import("../src/backend/pi-mcp-names");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -175,7 +175,7 @@ const promptEntries = (): { text: string; sessionFile: string }[] =>
     : [];
 const prompts = (): string[] => promptEntries().map((entry) => entry.text);
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -351,7 +351,7 @@ try {
     );
   await runCauseEffect(agents.stop());
   database.close();
-  const reopened = new OpenBotDatabase(userData);
+  const reopened = new BrewBotDatabase(userData);
   await runCauseEffect(reopened.initialize());
   report.failureNotices.afterRestart = failureNotices(
     reopened.readConversationPage(agent.id, threadId, { type: "latest" }, 200).messages,

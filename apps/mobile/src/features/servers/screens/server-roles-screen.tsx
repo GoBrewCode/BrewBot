@@ -1,4 +1,4 @@
-import type { AgentAccessRole } from "@openbot/contracts/ipc";
+import type { AgentAccessRole } from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useRef, useState } from "react";
@@ -43,7 +43,7 @@ function shownOrder(roles: readonly AgentAccessRole[], pending: readonly string[
 
 export function ServerRolesScreen() {
   const { t, format } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const fontScale = useFontScale();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const { available, roles, action, everyone, list, agents, save } = useServerRoles(serverId);

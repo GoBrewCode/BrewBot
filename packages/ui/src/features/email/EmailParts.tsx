@@ -1,4 +1,4 @@
-import type { EmailPerson, EmailTag } from "@openbot/contracts/ipc";
+import type { EmailPerson, EmailTag } from "@brewbot/contracts/ipc";
 import {
   AtSign,
   buttonVariants,
@@ -12,8 +12,8 @@ import {
   LabelTooltip,
   LabelTooltipTrigger,
   toast,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createContext, createSignal, For, Show, untrack, useContext } from "solid-js";
 import { prefersReducedMotion } from "../../utils";

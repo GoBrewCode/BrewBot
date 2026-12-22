@@ -1,11 +1,11 @@
-import { providerDisplayName } from "@openbot/contracts/agent-providers";
+import { providerDisplayName } from "@brewbot/contracts/agent-providers";
 import {
   type AgentEvent,
   type AgentRuntimeSnapshot,
   type AttachmentSummary,
   type ConversationMessage,
   LOCAL_SERVER_ID,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENTS_SYNC_COLLECTION,
   CONVERSATION_READS_SYNC_COLLECTION,
@@ -14,16 +14,16 @@ import {
   ROUTINES_SYNC_COLLECTION,
   SIDEBAR_LAYOUT_SYNC_COLLECTION,
   SIDEBAR_PINS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import { parseSyncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { agentNotificationLevel } from "@openbot/team-client/agent-notifications";
-import { reconcileQueuesWithRuntimeWork } from "@openbot/team-client/dynamic-island-coordinator";
-import { approvalIsCut } from "@openbot/team-client/runtime-attention";
-import { classifyFailure, type NotificationMetadata } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@brewbot/contracts/team-protocol/sync-collections";
+import { parseSyncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import { agentNotificationLevel } from "@brewbot/team-client/agent-notifications";
+import { reconcileQueuesWithRuntimeWork } from "@brewbot/team-client/dynamic-island-coordinator";
+import { approvalIsCut } from "@brewbot/team-client/runtime-attention";
+import { classifyFailure, type NotificationMetadata } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
+import { classifyUserError } from "@brewbot/user-errors";
 import { flush, onSettled } from "solid-js";
 import { agentBackdropPages, showNewAgentBackdrop } from "../../agent-backdrops";
 import { withoutAgent } from "../../app-message-projection";

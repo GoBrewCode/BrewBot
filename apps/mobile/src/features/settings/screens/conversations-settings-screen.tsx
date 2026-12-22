@@ -1,4 +1,4 @@
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
+import { MOBILE_ATTACHMENT_BYTES } from "@brewbot/team-client/remote-peer";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

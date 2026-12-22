@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import * as OpenCC from "opencc-js";
 import { ENGLISH_FILE, type Release, readReleases } from "./whats-new-translations";
 
@@ -275,7 +275,7 @@ export function writeHantCatalog() {
 }
 
 if (import.meta.main) {
-  const logger = createOpenBotLogger("i18n-hant");
+  const logger = createBrewBotLogger("i18n-hant");
   if (process.argv.includes("--check")) {
     const stale = staleHantFiles();
     if (stale.length > 0) {

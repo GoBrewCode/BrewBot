@@ -5,14 +5,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { decodeHostKeyHandover, type HostKeyHandover } from "@openbot/contracts/host-key-handover";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
-import { verifyEd25519Base64Url } from "@openbot/team-client/ed25519";
+import { decodeHostKeyHandover, type HostKeyHandover } from "@brewbot/contracts/host-key-handover";
+import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
+import { verifyEd25519Base64Url } from "@brewbot/team-client/ed25519";
 import {
   followHostKeyHandovers,
   hostKeyChangedAt,
   remoteHostFingerprint,
-} from "@openbot/team-client/host-key-handover";
+} from "@brewbot/team-client/host-key-handover";
 import { Effect } from "effect";
 import { verifyHostKeySignature } from "../src/main/remote-server-host-directory";
 

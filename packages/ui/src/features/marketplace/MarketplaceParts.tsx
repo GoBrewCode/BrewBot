@@ -1,5 +1,5 @@
-import type { MarketplaceSkillSummary } from "@openbot/contracts/ipc";
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
+import type { MarketplaceSkillSummary } from "@brewbot/contracts/ipc";
+import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
 import {
   ArrowRight,
   Button,
@@ -13,10 +13,10 @@ import {
   Skeleton,
   Sparkles,
   Text,
-} from "@openbot/ui";
-import { ReferenceChip } from "@openbot/ui/reference-chip";
-import { SkillGradient } from "@openbot/ui/skill-gradient";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { ReferenceChip } from "@brewbot/ui/reference-chip";
+import { SkillGradient } from "@brewbot/ui/skill-gradient";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { CONNECTOR_LISTINGS } from "../connectors/connector-catalog";

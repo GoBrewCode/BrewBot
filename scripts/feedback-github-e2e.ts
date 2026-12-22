@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { FEEDBACK_REPOSITORY, feedbackSearchTerms } from "@openbot/contracts/feedback";
+import { FEEDBACK_REPOSITORY, feedbackSearchTerms } from "@brewbot/contracts/feedback";
 import { Effect } from "effect";
 import { feedbackOwner } from "../apps/auth-api/src/server/feedback-owner";
 import { GitHubInstallationTokens } from "../apps/auth-api/src/server/github-installation-tokens";

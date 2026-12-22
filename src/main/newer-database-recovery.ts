@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { isNewerRelease, isValidSemver } from "@openbot/contracts/release-version";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { isNewerRelease, isValidSemver } from "@brewbot/contracts/release-version";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, shell } from "electron";
 import { runCauseEffect } from "../backend/effect-boundary";
@@ -18,9 +18,9 @@ import {
   UPDATE_INSTALL_TIMEOUT_MS,
   UpdateService,
 } from "./update-service";
-import { listSiblingOpenBotInstances } from "./update-sibling-instances";
+import { listSiblingBrewBotInstances } from "./update-sibling-instances";
 
-const logger = createOpenBotLogger("update");
+const logger = createBrewBotLogger("update");
 const STALLED_INSTALL_DIALOG_MS = 10 * 60_000;
 const GUIDE_URL =
   "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
@@ -44,7 +44,7 @@ export async function recoverFromBlockedWindow({ translate, updater }: BlockedWi
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating({ window: null, translate }, "startup.windowBlockedUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, null, "The OpenBot window was blocked at start.");
+    await installLatest(updater, quit, null, "The BrewBot window was blocked at start.");
     progress.abort();
     if (quit.chosen) return;
   }
@@ -64,14 +64,14 @@ export async function recoverFromNewerDatabase(options: NewerDatabaseRecoveryOpt
     const progress = new AbortController();
     const quit = { chosen: false };
     void showUpdating(options, "startup.newerDataUpdatingBody", progress.signal, quit);
-    await installLatest(updater, quit, loopVersion, "An older OpenBot started over newer data.");
+    await installLatest(updater, quit, loopVersion, "An older BrewBot started over newer data.");
     progress.abort();
     if (quit.chosen) return;
     await Effect.runPromise(updater.stop());
   }
   if (loopVersion) {
     logger.warn(
-      `An older OpenBot started over newer data, and OpenBot ${loopVersion} did not start. Not installing it.`,
+      `An older BrewBot started over newer data, and BrewBot ${loopVersion} did not start. Not installing it.`,
     );
     await showLatestDidNotStart(options.translate, loopVersion);
   } else {
@@ -110,7 +110,7 @@ async function createRecoveryUpdater(
     earlyAccess: preference.earlyAccess,
     beforeInstall: () => beforeInstall(UPDATE_INSTALL_TIMEOUT_MS + STALLED_INSTALL_DIALOG_MS),
     checkSiblingInstances: () =>
-      listSiblingOpenBotInstances({
+      listSiblingBrewBotInstances({
         executablePath: app.getPath("exe"),
         currentPid: process.pid,
         platform: process.platform,

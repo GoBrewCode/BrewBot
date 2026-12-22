@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   RoutineCalendarOwner,
   RoutineEnded,
@@ -13,7 +13,7 @@ import type {
   RoutineRunSource,
   RoutineRunStatus,
   RoutineSchedule,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   isRoutineCheckScriptName,
   isRoutineEndTime,
@@ -25,11 +25,11 @@ import {
   ROUTINE_MISSED_POLICIES,
   ROUTINE_RUN_PLACES,
   ROUTINE_RUN_SOURCES,
-} from "@openbot/contracts/ipc";
-import type { EventFilter, EventJsonValue, EventRoutineOwner } from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import type { CalendarRange, CalendarRow } from "@openbot/team-client/routine-calendar";
+} from "@brewbot/contracts/ipc";
+import type { EventFilter, EventJsonValue, EventRoutineOwner } from "@brewbot/contracts/ipc-events";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import type { CalendarRange, CalendarRow } from "@brewbot/team-client/routine-calendar";
 import {
   collapseMissedOccurrences,
   nextRoutineOccurrence,
@@ -39,7 +39,7 @@ import {
   routineOnceInstant,
   validateRoutineSchedule,
   validateStoredRoutineSchedule,
-} from "@openbot/team-client/routine-schedule";
+} from "@brewbot/team-client/routine-schedule";
 import {
   databaseRow,
   databaseRows,
@@ -49,7 +49,7 @@ import {
 } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { BrewBotDatabase } from "./openbot-database";
 import { ROUTINE_TABLES } from "./routine-tables";
 import { hasWebhookReceipt, insertWebhookReceipt, revokeRoutineWebhooks } from "./webhook-route-store";
 import {
@@ -210,7 +210,7 @@ export function routineHoldUntilStart(
 
 export class RoutineStore {
   constructor(
-    protected readonly database: OpenBotDatabase,
+    protected readonly database: BrewBotDatabase,
     protected readonly tables: RoutineTables,
   ) {}
 
@@ -1255,7 +1255,7 @@ export class RoutineStore {
   }
 
   #insertRun(
-    db: OpenBotDatabase["connection"],
+    db: BrewBotDatabase["connection"],
     runId: string,
     routine: RunSource,
     triggerId: string | null,
@@ -1397,7 +1397,7 @@ export class RoutineStore {
     return { runIn };
   }
 
-  #writeRunIn(db: OpenBotDatabase["connection"], routineId: string, runIn: RoutineRunPlace): void {
+  #writeRunIn(db: BrewBotDatabase["connection"], routineId: string, runIn: RoutineRunPlace): void {
     if (!this.tables.runInColumn) return;
     db.prepare(`UPDATE ${this.tables.routineTable} SET run_in = ? WHERE routine_id = ?`).run(runIn, routineId);
   }
@@ -1415,7 +1415,7 @@ export class RoutineStore {
     }
   }
 
-  #writeCheckScript(db: OpenBotDatabase["connection"], routineId: string, checkScript: string | null): void {
+  #writeCheckScript(db: BrewBotDatabase["connection"], routineId: string, checkScript: string | null): void {
     if (!this.tables.checkScriptColumn) return;
     db.prepare(`UPDATE ${this.tables.routineTable} SET check_script = ? WHERE routine_id = ?`).run(
       checkScript,
@@ -1455,7 +1455,7 @@ export class RoutineStore {
   }
 
   #writeEndTime(
-    db: OpenBotDatabase["connection"],
+    db: BrewBotDatabase["connection"],
     routineId: string,
     endsAt: string | null | undefined,
     reopen: boolean,
@@ -1560,7 +1560,7 @@ export class RoutineStore {
   #mutateRun(
     runId: string,
     eventType: string,
-    mutate: (db: OpenBotDatabase["connection"], sequence: number, now: string) => void,
+    mutate: (db: BrewBotDatabase["connection"], sequence: number, now: string) => void,
     providerFailures = 0,
   ): OwnedRoutineRun {
     const current = this.#requireRun(runId);
@@ -1576,7 +1576,7 @@ export class RoutineStore {
   }
 
   #insertTrigger(
-    db: OpenBotDatabase["connection"],
+    db: BrewBotDatabase["connection"],
     routineId: string,
     timezone: string,
     schedule: RoutineSchedule,
@@ -1682,7 +1682,7 @@ function defaultMissedPolicy(schedule: RoutineSchedule): RoutineMissedPolicy {
 }
 
 export function readRoutineCalendarRows(
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   owners: RoutineCalendarOwner[],
   range: CalendarRange | null,
 ): CalendarRow[] {

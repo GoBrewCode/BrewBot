@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { ThreadFileHistory } from "../src/backend/agent/thread-file-history";
 import { THREAD_FILE_HISTORY_THREAD_LIMIT } from "../src/backend/database/thread-file-history";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { resolveWorkspaceFile } from "../src/backend/workspace-paths";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-file-history-restart-e2e");
@@ -17,12 +17,12 @@ const agent = { id: "chief", workspacePath };
 const threadId = "main-thread";
 
 interface OpenedHistory {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   history: ThreadFileHistory;
 }
 
 async function open(): Promise<OpenedHistory> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   await Effect.runPromise(database.initialize());
   return { database, history: new ThreadFileHistory(() => database) };
 }

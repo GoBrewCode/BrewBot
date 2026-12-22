@@ -1,5 +1,5 @@
-import type { EmailHtmlContent } from "@openbot/brand/email-html";
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import type { EmailHtmlContent } from "@brewbot/brand/email-html";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { EMAIL_READER_SCRIPT } from "./email-reader-script.generated";
 
 export function emailReaderDocument(source: string | EmailHtmlContent, title: string, prepare = true) {

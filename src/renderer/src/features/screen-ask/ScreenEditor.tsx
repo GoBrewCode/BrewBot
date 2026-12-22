@@ -1,6 +1,6 @@
-import type { ScreenAskRect } from "@openbot/contracts/ipc";
-import { ArrowUp, Check, EyeOff, Highlighter, IconButton, Pencil, Redo2, Separator, Square, Undo2 } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { ScreenAskRect } from "@brewbot/contracts/ipc";
+import { ArrowUp, Check, EyeOff, Highlighter, IconButton, Pencil, Redo2, Separator, Square, Undo2 } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, onSettled } from "solid-js";
 import { drawSelection } from "./screen-image";

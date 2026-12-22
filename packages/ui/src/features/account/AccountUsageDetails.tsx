@@ -1,5 +1,5 @@
-import { usagePaceRemainingPercent } from "@openbot/team-client/plan-limits";
-import { Button, Eye, EyeOff } from "@openbot/ui";
+import { usagePaceRemainingPercent } from "@brewbot/team-client/plan-limits";
+import { Button, Eye, EyeOff } from "@brewbot/ui";
 import { Portal } from "@solidjs/web";
 import { createSignal, For, onCleanup, Show } from "solid-js";
 import { useText } from "../../text";

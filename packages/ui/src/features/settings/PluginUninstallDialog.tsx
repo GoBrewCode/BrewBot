@@ -1,5 +1,5 @@
-import { ConfirmDialog, Text } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { ConfirmDialog, Text } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
 
 export interface PluginUninstallPlan {

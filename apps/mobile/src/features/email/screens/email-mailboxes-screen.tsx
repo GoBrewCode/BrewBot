@@ -1,4 +1,4 @@
-import type { EmailAccount, EmailSyncStatus } from "@openbot/contracts/ipc";
+import type { EmailAccount, EmailSyncStatus } from "@brewbot/contracts/ipc";
 import { Stack, useLocalSearchParams, useNavigation } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

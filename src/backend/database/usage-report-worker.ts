@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { parentPort, workerData } from "node:worker_threads";
-import { type HostAnalyticsInput, parseHostAnalyticsInput } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type HostAnalyticsInput, parseHostAnalyticsInput } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { readServerRecaps, type ServerRecapPerson, type ServerRecapQuery } from "./server-recap";
 import { readMemberMessageStats, readUsageReport } from "./usage-report";
 

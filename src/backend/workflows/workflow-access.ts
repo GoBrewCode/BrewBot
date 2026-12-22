@@ -6,7 +6,7 @@ import {
   WORKFLOW_STEP_NAME_FIELD,
   type WorkflowGraph,
   workflowNeedsAdmin,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface WorkflowMemberAccess {
   readonly admin: boolean;

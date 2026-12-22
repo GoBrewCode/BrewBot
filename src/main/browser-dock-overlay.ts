@@ -5,14 +5,14 @@ import type {
   BrowserDockFrame,
   BrowserDockGlass,
   BrowserDockPresentation,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   BROWSER_DOCK_LIMITS,
   BROWSER_DOCK_OVERLAY_WIDTH,
   BROWSER_DOCK_STRIP_HEIGHT,
   IPC_ENDPOINTS,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Cause, Effect, Schema, Semaphore } from "effect";
 import {
   type BrowserWindow,
@@ -29,7 +29,7 @@ import { onTilingLinuxDesktop } from "./linux-tiling-desktop";
 import { sendToRenderer } from "./renderer-ipc";
 import { isTrustedRendererUrl } from "./trusted-renderer";
 
-const logger = createOpenBotLogger("browser-dock-overlay");
+const logger = createBrewBotLogger("browser-dock-overlay");
 
 const INITIAL_HEIGHT = 160;
 const SHRINK_DELAY_MS = 500;

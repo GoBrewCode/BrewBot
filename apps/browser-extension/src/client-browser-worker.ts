@@ -1,4 +1,4 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_BROWSER_COMMAND_TIMEOUT_MS,
   CLIENT_BROWSER_LIMITS,
@@ -6,7 +6,7 @@ import {
   type ClientBrowserCommandEvent,
   type ClientBrowserPresence,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@brewbot/contracts/team-protocol/client-browser-v1";
 import { track } from "./analytics";
 import {
   BrowserCommandError,

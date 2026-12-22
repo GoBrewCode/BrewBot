@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { DatabaseSync } from "node:sqlite";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { isAccessToken } from "../src/server/access-tokens";
 import { AuthService, AuthServiceError, analyticsRegionDefault, readAnalyticsAnswer } from "../src/server/auth-service";

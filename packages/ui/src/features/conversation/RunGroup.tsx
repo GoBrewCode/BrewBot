@@ -1,4 +1,4 @@
-import type { ConversationSubagentStatus, ConversationSubagentStepKind } from "@openbot/contracts/ipc";
+import type { ConversationSubagentStatus, ConversationSubagentStepKind } from "@brewbot/contracts/ipc";
 import {
   Badge,
   Brain,
@@ -21,9 +21,9 @@ import {
   Search,
   TriangleAlert,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, Match, Show, Switch, untrack } from "solid-js";
 import { ActivityShine } from "./ActivityShine";

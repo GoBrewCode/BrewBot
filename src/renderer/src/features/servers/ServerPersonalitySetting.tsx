@@ -1,4 +1,4 @@
-import { type HostPersonality, RESPONSE_STYLES, type ResponseStyle } from "@openbot/contracts/ipc";
+import { type HostPersonality, RESPONSE_STYLES, type ResponseStyle } from "@brewbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -10,8 +10,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { type HostPersonalityCalls, rememberServerPersonality } from "./server-personality";
 

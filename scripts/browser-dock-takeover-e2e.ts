@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { BrowserDockIsland } from "@openbot/contracts/ipc";
+import type { BrowserDockIsland } from "@brewbot/contracts/ipc";
 import { chromium, type Page } from "playwright-core";
 import { dockStoryOptions } from "./browser-fixture";
 import { updateStoryArgs } from "./storybook-args";

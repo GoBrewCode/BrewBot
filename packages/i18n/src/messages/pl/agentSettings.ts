@@ -53,7 +53,7 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "Folder {folder} jest w obszarze roboczym, więc {agent} już może go zmieniać",
   "agentSettings.folders.inShared": "Folder {folder} jest w folderze współdzielonym, więc {agent} już może go zmieniać",
   "agentSettings.folders.inFolder": "Folder {folder} jest w folderze {parent}, który jest już dodany",
-  "agentSettings.folders.protected": "Nie możesz dodać folderu {folder}: zawiera dane OpenBot lub pliki innych agentów",
+  "agentSettings.folders.protected": "Nie możesz dodać folderu {folder}: zawiera dane BrewBot lub pliki innych agentów",
   "agentSettings.folders.wholeDrive": "{folder} to cały dysk. Dodaj folder w nim",
   "agentSettings.folders.missing": "{folder} nie jest folderem na tym komputerze",
   "agentSettings.folders.limit": {
@@ -193,7 +193,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "Agent działa z pełnym dostępem do komputera ze swojego obszaru roboczego i folderu współdzielonego.",
   "agentSettings.runtime.askNote":
-    "Pyta cię, zanim użyje narzędzia OpenBot lub opublikuje witrynę, oraz gdy jego dostawca prosi o zgodę.",
+    "Pyta cię, zanim użyje narzędzia BrewBot lub opublikuje witrynę, oraz gdy jego dostawca prosi o zgodę.",
   "agentSettings.runtime.fullNote": "Działa bez pytania, z wyjątkiem pytań, które ci zadaje.",
   "agentSettings.access.workspace": "Tylko obszar roboczy",
   "agentSettings.access.ask": "Najpierw pytaj",
@@ -226,11 +226,11 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Usuń",
   "agentSettings.deleteHistory.confirmTitle": "Usunąć historię czatu z {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Wszystkie wiadomości i pliki tego czatu znikną z OpenBot, a agent o nich zapomni. Nie można tego cofnąć. Wątki poboczne, instrukcje, model, narzędzia, wspomnienia, przestrzeń robocza i przeglądarka się nie zmienią.",
+    "Wszystkie wiadomości i pliki tego czatu znikną z BrewBot, a agent o nich zapomni. Nie można tego cofnąć. Wątki poboczne, instrukcje, model, narzędzia, wspomnienia, przestrzeń robocza i przeglądarka się nie zmienią.",
   "agentSettings.deleteHistory.confirm": "Usuń historię",
   "agentSettings.deleteHistory.failed": "Nie udało się usunąć historii.",
   "agentSettings.deleteAgent.title": "Usuń agenta",
-  "agentSettings.deleteAgent.description": "Agent, jego czat, wspomnienia, rutyny i obszar roboczy znikają z OpenBot.",
+  "agentSettings.deleteAgent.description": "Agent, jego czat, wspomnienia, rutyny i obszar roboczy znikają z BrewBot.",
   "agentSettings.deleteAgent.button": "Usuń",
   "agentSettings.fullAccess.title": "Dać temu agentowi pełny dostęp?",
   "agentSettings.fullAccess.askTitle": "Pozwolić temu agentowi pracować poza obszarem roboczym?",
@@ -282,7 +282,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Edycja pliku poza tymi folderami najpierw zapyta cię o zgodę. Polecenie nie może zapisać poza nimi.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Sterowanie komputerem i przeglądarka OpenBot nie są ograniczone; Sterowanie komputerem możesz wyłączyć poniżej.",
+    "Sterowanie komputerem i przeglądarka BrewBot nie są ograniczone; Sterowanie komputerem możesz wyłączyć poniżej.",
   "agentSettings.computerUse.title": "Sterowanie komputerem",
   "agentSettings.computerUse.description": "Pozwól temu agentowi sterować aplikacjami na tym komputerze",
   "agentSettings.automation.title": "Lokalne skrypty",
@@ -297,11 +297,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "Agent wysyła e-maile z Twoich kont bez karty potwierdzenia. Każdy wysłany e-mail widzisz na czacie.",
   "agentSettings.emailSendWithoutAsking.failed": "Nie udało się zmienić ustawienia e-maila. Spróbuj ponownie.",
-  "agentSettings.builtinMemory.title": "Pamięć OpenBot",
+  "agentSettings.builtinMemory.title": "Pamięć BrewBot",
   "agentSettings.builtinMemory.description":
     "Agent zapisuje i czyta własne wspomnienia. Wyłącz, aby używać tylko aplikacji pamięci, takiej jak Mem0. Zapisane wspomnienia zostają.",
   "agentSettings.memorySource.title": "Pamięć",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "Wyłączona",
   "agentSettings.memorySource.account": "Konto {name}",
   "agentSettings.memorySource.server": "Serwer {name}",
@@ -315,10 +315,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Serwer lokalny",
   "agentSettings.memorySource.signInTitle": "Zaloguj się do {name} dla agenta {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} zapisuje i wyszukuje swoje wspomnienia na twoim koncie {name}. Każdy agent używa własnego logowania. Wspomnienia zapisane przez OpenBot zostają.",
+    "{agent} zapisuje i wyszukuje swoje wspomnienia na twoim koncie {name}. Każdy agent używa własnego logowania. Wspomnienia zapisane przez BrewBot zostają.",
   "agentSettings.memorySource.localTitle": "Połącz {name} dla {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} zapisuje i wyszukuje swoje wspomnienia na twoim serwerze {name}. Wspomnienia zapisane przez OpenBot zostają.",
+    "{agent} zapisuje i wyszukuje swoje wspomnienia na twoim serwerze {name}. Wspomnienia zapisane przez BrewBot zostają.",
   "agentSettings.memorySource.serverAddress": "Adres serwera",
   "agentSettings.memorySource.apiKey": "Klucz API (opcjonalnie)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Zostaw puste, jeśli nie jest potrzebny",

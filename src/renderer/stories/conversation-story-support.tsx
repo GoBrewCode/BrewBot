@@ -1,6 +1,6 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import type { AvatarImageInput, UpdateAgentInput } from "@openbot/contracts/ipc";
-import type { AgentMessage as RendererAgentMessage } from "@openbot/ui/data";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import type { AvatarImageInput, UpdateAgentInput } from "@brewbot/contracts/ipc";
+import type { AgentMessage as RendererAgentMessage } from "@brewbot/ui/data";
 import { onCleanup, type ParentProps } from "solid-js";
 import { fn } from "storybook/test";
 import { AuthProvider } from "../src/features/account/account-context";
@@ -23,7 +23,7 @@ import {
   STORY_REMOTE_DESKTOP_SESSION,
   STORY_SERVERS,
 } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 export const CONVERSATION_STORY_ATTACHMENT = requireFixture(STORY_ATTACHMENTS[0], "Story attachment");
 
@@ -134,7 +134,7 @@ export const CONVERSATION_STORY_ARGS: Parameters<typeof Conversation>[0] = {
 
 export function StoryConversation(props: Partial<Parameters<typeof ConversationView>[0]>) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   const controller = createConversationController({ onTypingChange: CONVERSATION_STORY_ARGS.onTypingChange });
   window.openbot = mock.api;
   onCleanup(() => {

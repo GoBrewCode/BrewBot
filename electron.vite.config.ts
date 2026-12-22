@@ -29,14 +29,14 @@ export default defineConfig({
       benchBuildMarker(),
       externalizeDepsPlugin({
         exclude: [
-          "@openbot/brand",
-          "@openbot/contracts",
-          "@openbot/i18n",
-          "@openbot/logging",
-          "@openbot/team-client",
-          "@openbot/telemetry",
-          "@openbot/user-errors",
-          "@openbot/whatsapp",
+          "@brewbot/brand",
+          "@brewbot/contracts",
+          "@brewbot/i18n",
+          "@brewbot/logging",
+          "@brewbot/team-client",
+          "@brewbot/telemetry",
+          "@brewbot/user-errors",
+          "@brewbot/whatsapp",
         ],
       }),
     ],
@@ -60,7 +60,7 @@ export default defineConfig({
     },
   },
   preload: {
-    plugins: [externalizeDepsPlugin({ exclude: ["@openbot/contracts"] })],
+    plugins: [externalizeDepsPlugin({ exclude: ["@brewbot/contracts"] })],
     build: {
       watch: devWatch,
       rollupOptions: {

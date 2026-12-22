@@ -4,7 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { resolve } from "node:path";
-import type { McpServerConfig, McpTestResult, SignInRelayStatus } from "@openbot/contracts/ipc";
+import type { McpServerConfig, McpTestResult, SignInRelayStatus } from "@brewbot/contracts/ipc";
 import {
   MCP_SIGN_IN_RETURN_PATHS,
   MCP_SIGN_IN_RETURN_URLS,
@@ -12,8 +12,8 @@ import {
   MOBILE_MCP_SIGN_IN_RETURN,
   mcpSignInReturnQuery,
   WEB_MCP_SIGN_IN_CHANNEL,
-} from "@openbot/contracts/mcp-sign-in-return";
-import { translateFor } from "@openbot/i18n";
+} from "@brewbot/contracts/mcp-sign-in-return";
+import { translateFor } from "@brewbot/i18n";
 import { Effect, Fiber } from "effect";
 import { chromium } from "playwright-core";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";

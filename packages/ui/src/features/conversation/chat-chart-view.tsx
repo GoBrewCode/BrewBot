@@ -1,6 +1,6 @@
-import { type ChatChartSpec, isChatChartLanguage } from "@openbot/contracts/chat-chart";
-import { type ChatPreviewKind, chatPreviewKind } from "@openbot/contracts/chat-preview";
-import type { DashboardSparkline } from "@openbot/contracts/ipc";
+import { type ChatChartSpec, isChatChartLanguage } from "@brewbot/contracts/chat-chart";
+import { type ChatPreviewKind, chatPreviewKind } from "@brewbot/contracts/chat-preview";
+import type { DashboardSparkline } from "@brewbot/contracts/ipc";
 import type { JSX } from "@solidjs/web";
 import { createContext, type ParentProps, useContext } from "solid-js";
 

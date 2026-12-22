@@ -1,13 +1,13 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_DOCK_LIMITS,
   type ScreenAskReplies,
   type ScreenAskTarget,
   type ScreenAskWorkspace,
-} from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { isDockMessage } from "@openbot/ui/features/agent-dock/AgentDockChat";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
+} from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { isDockMessage } from "@brewbot/ui/features/agent-dock/AgentDockChat";
+import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import { toAgentMessages } from "../../app-message-projection";
 import { screenShortcut } from "../../global-shortcut-preference";

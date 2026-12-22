@@ -1,5 +1,5 @@
-import { type AgentProviderId, type AgentStatus, isAgentProvider, relayCallbackQuery } from "@openbot/contracts/ipc";
-import { sourceText as englishSourceText } from "@openbot/i18n/mobile";
+import { type AgentProviderId, type AgentStatus, isAgentProvider, relayCallbackQuery } from "@brewbot/contracts/ipc";
+import { sourceText as englishSourceText } from "@brewbot/i18n/mobile";
 import * as Clipboard from "expo-clipboard";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
@@ -511,7 +511,7 @@ function SignInSection({
   onCancel: () => void;
 }) {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const waiting =
     signIn.kind === "starting"
       ? t("mobile.server.providers.starting")

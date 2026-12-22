@@ -1,7 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { isDynamicRecord, type DynamicRecord as RpcRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, type DynamicRecord as RpcRecord } from "@brewbot/contracts/runtime-values";
 
 const sessionArgument = process.argv.indexOf("--session");
 const sessionDirectory = process.env.FAKE_SESSIONS ?? process.cwd();

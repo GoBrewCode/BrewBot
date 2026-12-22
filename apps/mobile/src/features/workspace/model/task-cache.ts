@@ -5,11 +5,11 @@ import type {
   ConversationMessage,
   ConversationSnapshot,
   TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentThreadBranchLink,
   withAgentThreadBranches,
-} from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
 import type { QueryClient } from "@tanstack/react-query";
 import { type QueryScope, queryKeys } from "./query-keys";
 

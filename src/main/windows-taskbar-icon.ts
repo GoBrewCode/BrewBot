@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { access, mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { type BrowserWindow, type NativeImage, shell } from "electron";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("windows-taskbar-icon");
+const logger = createBrewBotLogger("windows-taskbar-icon");
 
 const ICON_FOLDER = "taskbar-icons";
 const ICON_SIZES = [16, 24, 32, 48, 64, 128, 256] as const;
@@ -90,7 +90,7 @@ function isInFolder(path: string | undefined, folder: string): boolean {
   );
 }
 
-function isOpenBotShortcutName(name: string): boolean {
+function isBrewBotShortcutName(name: string): boolean {
   const lowerName = name.toLowerCase();
   return lowerName.endsWith(".lnk") && lowerName.includes("openbot");
 }
@@ -111,7 +111,7 @@ const updateShortcutsIn = Effect.fn("WindowsTaskbarIcon.updateShortcutsIn")(func
 ) {
   const names = yield* taskbarIconIO(() => readdir(folder)).pipe(Effect.catch(() => Effect.succeed<string[]>([])));
   let failed = false;
-  for (const name of names.filter(isOpenBotShortcutName)) {
+  for (const name of names.filter(isBrewBotShortcutName)) {
     const path = join(folder, name);
     const details = yield* taskbarIconSync(() => shell.readShortcutLink(path)).pipe(
       Effect.catch(() => Effect.succeed(null)),
@@ -174,7 +174,7 @@ export function setWindowTaskbarIdentity(window: BrowserWindow, identity: Window
       appIconPath: identity.iconPath,
       appIconIndex: 0,
       relaunchCommand: `"${identity.executablePath}"`,
-      relaunchDisplayName: "OpenBot",
+      relaunchDisplayName: "BrewBot",
     });
     window.setAppDetails({ appId: identity.appId });
   } catch (error) {

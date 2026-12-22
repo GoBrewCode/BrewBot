@@ -1,20 +1,20 @@
-import { type ServerSummary, settingLinkItemType } from "@openbot/contracts/ipc";
+import { type ServerSummary, settingLinkItemType } from "@brewbot/contracts/ipc";
 import {
   defaultFollowUpSettings,
   FOLLOW_UPS_CAPABILITY,
   type FollowUpItem,
   type FollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   ASSISTANCE_CAPABILITY,
   defaultAssistanceSettings,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { onSettled, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { useI18n } from "../src/i18n-context";
 import { STORY_AGENTS, STORY_SERVERS, STORY_SNAPSHOTS } from "../src/preview/fixtures";
-import type { MockOpenBotControls, MockOpenBotOptions } from "../src/preview/mock-openbot";
+import type { MockBrewBotControls, MockBrewBotOptions } from "../src/preview/mock-openbot";
 import { PrototypeApp } from "./prototype-support";
 
 const meta = {
@@ -26,7 +26,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 type Example = "empty" | "busy" | "offline" | "many" | "limited" | "link";
 
-function example(scenario: Example): MockOpenBotOptions {
+function example(scenario: Example): MockBrewBotOptions {
   const now = new Date();
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const at = (days: number, hour: number) => {
@@ -257,7 +257,7 @@ function ProactivityPage(props: { scenario: Example; notice?: boolean }) {
   const { language, t } = useI18n();
   const options = untrack(() => ({ ...example(props.scenario), languagePreference: { language: language() } }));
   let host!: HTMLDivElement;
-  let mock: MockOpenBotControls | undefined;
+  let mock: MockBrewBotControls | undefined;
   onSettled(() => {
     if (props.scenario === "link") return;
     let opened = false;

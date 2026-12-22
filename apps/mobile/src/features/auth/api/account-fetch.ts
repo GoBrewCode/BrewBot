@@ -1,6 +1,6 @@
-import { runTeamEffect } from "@openbot/team-client";
-import { accountAccessTokens } from "@openbot/team-client/account-access-token";
-import { accountBookmarkHeaders, rememberAccountBookmark } from "@openbot/team-client/account-bookmark";
+import { runTeamEffect } from "@brewbot/team-client";
+import { accountAccessTokens } from "@brewbot/team-client/account-access-token";
+import { accountBookmarkHeaders, rememberAccountBookmark } from "@brewbot/team-client/account-bookmark";
 import { Effect } from "effect";
 import { fetch } from "../../support/model/logged-fetch";
 

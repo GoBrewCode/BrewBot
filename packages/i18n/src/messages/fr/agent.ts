@@ -67,12 +67,12 @@ export const messages = {
   "agent.screenAsk.cover": "Masquer des détails",
   "agent.screenAsk.shortcut": "Cliquez sur les touches pour définir un raccourci utilisable dans toutes les apps.",
   "agent.screenAsk.taken": "{shortcut} est indisponible. Essayez un autre raccourci.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} n’ouvre pas OpenBot",
+  "agent.screenAsk.takenNotice.title": "{shortcut} n’ouvre pas BrewBot",
   "agent.screenAsk.takenNotice.description":
     "Une autre app utilise {shortcut}. Choisissez un autre raccourci pour poser une question sur l’écran.",
   "agent.screenAsk.takenNotice.action": "Choisir un raccourci",
   "agent.screenAsk.permission":
-    "Dans Réglages Système, autorisez OpenBot à enregistrer l’écran. Quittez OpenBot, puis rouvrez-le.",
+    "Dans Réglages Système, autorisez BrewBot à enregistrer l’écran. Quittez BrewBot, puis rouvrez-le.",
   "agent.dock.label": "Dock des agents",
   "agent.dock.chatWith": "Discuter avec {name}",
   "agent.dock.add": "Ajouter au dock",

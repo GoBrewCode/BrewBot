@@ -4,16 +4,16 @@ import {
   type ClientAgentSummary,
   type ServerNotificationLevel,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
+} from "@brewbot/contracts/ipc";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   NOTIFICATION_LEVELS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/team-protocol/sync-collections";
 import type {
   NotificationMatrixAgents,
   NotificationMatrixServer,
-} from "@openbot/ui/features/settings/NotificationMatrix";
+} from "@brewbot/ui/features/settings/NotificationMatrix";
 import { createEffect, createMemo, createStore, onSettled } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { settingsPort } from "./settings-port";

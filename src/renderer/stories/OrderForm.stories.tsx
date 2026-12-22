@@ -1,7 +1,7 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import { Button } from "@openbot/ui";
-import { OrderForm, type OrderFormOrder, type OrderFormProps } from "@openbot/ui/features/billing/OrderForm";
-import { useText } from "@openbot/ui/text";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
+import { Button } from "@brewbot/ui";
+import { OrderForm, type OrderFormOrder, type OrderFormProps } from "@brewbot/ui/features/billing/OrderForm";
+import { useText } from "@brewbot/ui/text";
 import type { Accessor } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { MOCK_HOSTED_SERVER_CATALOG } from "../src/preview/mock-hosted-servers";

@@ -1,11 +1,11 @@
 import { spawn } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import electronPath from "electron";
 
 const NAME = "hung-renderer-stop-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 const ROOT = join(import.meta.dirname, "..");
 const BUILD_DIRECTORY = join(ROOT, ".openbot-build", NAME);
 const MAX_KILL_CALL_MS = 50;

@@ -1,5 +1,5 @@
-import type { CentralAuthUser, ServerRecap, ServerSummary } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { CentralAuthUser, ServerRecap, ServerSummary } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { Button, IconButton } from "../../button";
@@ -1163,13 +1163,13 @@ function downloadShareCard(element: Element, lines: { kicker: string; title: str
   const context = canvas.getContext("2d");
   if (!context) return false;
   const gradient = context.createLinearGradient(0, 0, 1200, 675);
-  gradient.addColorStop(0, tokenColor(element, "--openbot-credit-plus"));
-  gradient.addColorStop(0.55, tokenColor(element, "--openbot-credit-max"));
-  gradient.addColorStop(1, tokenColor(element, "--openbot-price-sheen-warm"));
+  gradient.addColorStop(0, tokenColor(element, "--brewbot-credit-plus"));
+  gradient.addColorStop(0.55, tokenColor(element, "--brewbot-credit-max"));
+  gradient.addColorStop(1, tokenColor(element, "--brewbot-price-sheen-warm"));
   context.fillStyle = gradient;
   context.fillRect(0, 0, 1200, 675);
-  const family = tokenColor(element, "--openbot-font-sans") || "sans-serif";
-  context.fillStyle = tokenColor(element, "--openbot-credit-tile-ink");
+  const family = tokenColor(element, "--brewbot-font-sans") || "sans-serif";
+  context.fillStyle = tokenColor(element, "--brewbot-credit-tile-ink");
   context.direction = getComputedStyle(element).direction === "rtl" ? "rtl" : "ltr";
   context.textAlign = "start";
   const x = context.direction === "rtl" ? 1120 : 80;
@@ -1203,11 +1203,11 @@ function videoInput(
     daily: story.days.map((day) => day.messages),
     weeks: story.activeWeeks,
     look: {
-      start: tokenColor(element, "--openbot-credit-plus"),
-      middle: tokenColor(element, "--openbot-credit-max"),
-      end: tokenColor(element, "--openbot-price-sheen-warm"),
-      ink: tokenColor(element, "--openbot-credit-tile-ink"),
-      font: tokenColor(element, "--openbot-font-sans") || "sans-serif",
+      start: tokenColor(element, "--brewbot-credit-plus"),
+      middle: tokenColor(element, "--brewbot-credit-max"),
+      end: tokenColor(element, "--brewbot-price-sheen-warm"),
+      ink: tokenColor(element, "--brewbot-credit-tile-ink"),
+      font: tokenColor(element, "--brewbot-font-sans") || "sans-serif",
       direction: getComputedStyle(element).direction === "rtl" ? "rtl" : "ltr",
     },
   };

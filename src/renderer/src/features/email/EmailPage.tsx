@@ -1,5 +1,5 @@
-import { OPENBOT_AGENT_TEMPLATE_ORIGIN } from "@openbot/contracts/agent-template-links";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
+import { OPENBOT_AGENT_TEMPLATE_ORIGIN } from "@brewbot/contracts/agent-template-links";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { Show } from "solid-js";
 import { appPort } from "../../app-port";
 import { writeClipboardText } from "../../clipboard";

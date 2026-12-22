@@ -2,7 +2,7 @@ import {
   LIVE_ACTIVITY_SEALED_LIMIT,
   LIVE_ACTIVITY_TOKEN_PATTERN,
   type LiveActivityRelayPush,
-} from "@openbot/contracts/live-activity-relay";
+} from "@brewbot/contracts/live-activity-relay";
 import {
   NOTIFICATION_FALLBACK_BODY_LIMIT,
   NOTIFICATION_SEALED_LIMIT,
@@ -11,9 +11,9 @@ import {
   NOTIFICATION_TOKEN_PATTERN,
   type NotificationRelayPush,
   type NotificationSound,
-} from "@openbot/contracts/notification-relay";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { WATCH_WIDGET_PUSH_TOKEN_PATTERN } from "@openbot/contracts/watch-protocol";
+} from "@brewbot/contracts/notification-relay";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { WATCH_WIDGET_PUSH_TOKEN_PATTERN } from "@brewbot/contracts/watch-protocol";
 import { Effect, Schema } from "effect";
 import {
   APNS_PROVIDER_TOKEN_RENEW_SECONDS,

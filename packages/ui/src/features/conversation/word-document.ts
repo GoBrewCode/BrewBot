@@ -1,4 +1,4 @@
-import { unzipOfficeOptionalEntries, unzipOfficeXml } from "@openbot/contracts/office-zip";
+import { unzipOfficeOptionalEntries, unzipOfficeXml } from "@brewbot/contracts/office-zip";
 
 const WORD_DOCUMENT_MAX_BLOCKS = 5000;
 const WORD_DOCUMENT_MAX_IMAGES = 100;

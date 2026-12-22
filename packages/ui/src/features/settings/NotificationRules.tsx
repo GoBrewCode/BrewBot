@@ -13,16 +13,16 @@ import {
   type NotificationRules as NotificationRuleSet,
   type NotificationScope,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   effectiveNotificationKinds,
   findNotificationException,
   kindsForLevel,
   notificationException,
   notificationMuteActive,
-} from "@openbot/team-client/notification-rules";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/team-client/notification-rules";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   Button,
   Check,
@@ -50,7 +50,7 @@ import {
   Trash2,
   toast,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { type TextValue, useText } from "../../text";

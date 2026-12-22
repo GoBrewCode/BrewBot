@@ -3,8 +3,8 @@ import {
   WIDGET_CORNER_RADIUS,
   WIDGET_FAMILY_SIZES,
   type WidgetDesignFamily,
-} from "@openbot/contracts/custom-widget-design";
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+} from "@brewbot/contracts/custom-widget-design";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import { Typography } from "heroui-native";
 import { type ReactNode, useMemo } from "react";
 import { type TextStyle, View } from "react-native";

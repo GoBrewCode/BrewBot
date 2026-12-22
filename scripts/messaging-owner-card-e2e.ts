@@ -9,10 +9,10 @@ import {
   type FeedbackPhone,
   feedbackIssue,
   parseFeedback,
-} from "@openbot/contracts/feedback";
-import { AGENT_PROVIDERS, settingLinkEvent } from "@openbot/contracts/ipc";
-import { TRANSLATED_LOCALES, translateFor } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/feedback";
+import { AGENT_PROVIDERS, settingLinkEvent } from "@brewbot/contracts/ipc";
+import { TRANSLATED_LOCALES, translateFor } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
@@ -33,7 +33,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 
@@ -221,7 +221,7 @@ await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 const sent: Feedback[] = [];
 const questionReady = Promise.withResolvers<void>();
 const checkedIssues: number[] = [];
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import { isChatChartLanguage } from "@openbot/contracts/chat-chart";
-import { CHART_THEME_COLORS, type ChatVisualAppearance } from "@openbot/contracts/chat-visual";
-import { type DashboardPage, dashboardPageActionId, parseDashboardStats } from "@openbot/contracts/ipc";
-import { type AppTranslate, localeDirection, type TranslatedLocale } from "@openbot/i18n";
-import { redactSecrets } from "@openbot/logging";
+import { isChatChartLanguage } from "@brewbot/contracts/chat-chart";
+import { CHART_THEME_COLORS, type ChatVisualAppearance } from "@brewbot/contracts/chat-visual";
+import { type DashboardPage, dashboardPageActionId, parseDashboardStats } from "@brewbot/contracts/ipc";
+import { type AppTranslate, localeDirection, type TranslatedLocale } from "@brewbot/i18n";
+import { redactSecrets } from "@brewbot/logging";
 import { Marked, type Token, type Tokens } from "marked";
 import { STATIC_CHART_STYLE, staticChartHtml } from "./dashboard-page-chart";
 

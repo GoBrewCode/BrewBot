@@ -1,4 +1,4 @@
-import { type AgentProviderId, providerDisplayName } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, providerDisplayName } from "@brewbot/contracts/agent-providers";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { useServerProviderStatus } from "@/features/servers/model/use-server-providers";

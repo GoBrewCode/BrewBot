@@ -1,4 +1,4 @@
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppTextKey } from "@brewbot/i18n";
 
 export const TEXT_STYLE_OPTIONS = {
   textWeight: ["light", "regular", "medium"],

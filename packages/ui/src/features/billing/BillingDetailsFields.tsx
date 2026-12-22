@@ -7,8 +7,8 @@ import {
   normalizeVatId,
   parseBillingBusiness,
   vatIdPrefix,
-} from "@openbot/contracts/billing-details";
-import { Building, Button, ConfirmDialog, Field, Input, Label, Pencil, SearchSelect } from "@openbot/ui";
+} from "@brewbot/contracts/billing-details";
+import { Building, Button, ConfirmDialog, Field, Input, Label, Pencil, SearchSelect } from "@brewbot/ui";
 import { createMemo, createSignal, createUniqueId, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

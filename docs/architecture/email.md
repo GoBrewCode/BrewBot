@@ -618,7 +618,7 @@ signature per mailbox) is not read; the store drops it.
 A signature can also be a card (`EmailSignatureCard`): a logo, a full name, a job title, up to 6
 detail lines, up to 4 links (label and URL) and an accent color. The signature dialog has a Text/Card
 switch. The card form shows a preview, made with `renderSignatureCardEmail`
-(`@openbot/brand/email-designs`), the same call that the host uses. A link URL must be `https`,
+(`@brewbot/brand/email-designs`), the same call that the host uses. A link URL must be `https`,
 `http`, `mailto` or `tel`; the form adds `https://`, `mailto:` or `tel:` when the user types none.
 The host keeps the cards next to the signatures (`cards` in the library file, in the same byte
 budget), and a card logo stays as a kept picture. The signature `text` is the plain-text version of
@@ -643,7 +643,7 @@ the thread shows the message with the same design as the composer. For incoming 
 reader uses the HTML and inline pictures in the message. An `email-v1` client ignores the optional field.
 
 While a template is chosen, a preview of the HTML shows under the composer. The renderer makes it
-with the same `renderEmailDesign` call (`@openbot/brand/email-designs`) as the host, in a sandboxed
+with the same `renderEmailDesign` call (`@brewbot/brand/email-designs`) as the host, in a sandboxed
 `srcdoc` frame without scripts, and updates it 250 ms after the text stops changing. The preview
 reads the pictures from the host as data URLs.
 

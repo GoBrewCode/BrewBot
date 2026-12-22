@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "De e-mail blijft op de mailserver.",
   "email.scope.removeTitle": "{address} verwijderen?",
   "email.scope.removeBody":
-    "OpenBot leest deze mailbox niet meer. Agents en leden op deze server verliezen de toegang. De e-mail blijft op de mailserver.",
+    "BrewBot leest deze mailbox niet meer. Agents en leden op deze server verliezen de toegang. De e-mail blijft op de mailserver.",
   "email.scope.removeConfirm": "Mailbox verwijderen",
   "email.aliases.menu": "Aliassen",
   "email.aliases.title": "Aliassen van {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "E-mail van {address} laden",
   "email.toast.syncProgress": "{loaded} van {total}",
   "email.toast.limitedTitle": "De mailserver beperkt {address}",
-  "email.toast.limitedRetry": "OpenBot probeert het om {time} opnieuw",
+  "email.toast.limitedRetry": "BrewBot probeert het om {time} opnieuw",
 
   "email.compose.new": "Nieuwe e-mail",
   "email.compose.from": "Van",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "App-wachtwoord",
   "email.connect.found": "Instellingen voor {provider} gevonden.",
   "email.connect.foundServer": "Serverinstellingen gevonden.",
-  "email.connect.notFound": "OpenBot heeft de serverinstellingen niet gevonden. Vul ze hieronder in.",
+  "email.connect.notFound": "BrewBot heeft de serverinstellingen niet gevonden. Vul ze hieronder in.",
   "email.connect.appPasswordNeeded": "Dit account heeft een app-wachtwoord nodig.",
   "email.connect.appPasswordLink": "App-wachtwoord maken",
   "email.connect.servers": "Serverinstellingen",
@@ -318,7 +318,7 @@ export const messages = {
   "email.link.copyFailed": "De link kan niet worden gekopieerd.",
   "email.link.unavailable": "Deze e-mail heeft geen bericht-ID en kan dus geen link hebben.",
   "email.link.notFound":
-    "OpenBot kan deze e-mail niet vinden. Hij is verwijderd of staat in een mailbox die je niet kunt zien.",
+    "BrewBot kan deze e-mail niet vinden. Hij is verwijderd of staat in een mailbox die je niet kunt zien.",
   "email.link.openFailed": "De e-mail kan niet worden geopend.",
-  "email.link.noServer": "Je bent geen lid van de OpenBot-server van deze e-mail.",
+  "email.link.noServer": "Je bent geen lid van de BrewBot-server van deze e-mail.",
 } as const satisfies PartialTranslation<typeof source>;

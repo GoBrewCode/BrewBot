@@ -1,4 +1,4 @@
-import { pushNotificationKeys } from "@openbot/team-client/push-notification-seal";
+import { pushNotificationKeys } from "@brewbot/team-client/push-notification-seal";
 import { File } from "expo-file-system";
 import { liveActivityHostKeys } from "@/features/live-activity/model/live-activity-keys";
 import { appGroupDirectory } from "@/shared/lib/app-group";

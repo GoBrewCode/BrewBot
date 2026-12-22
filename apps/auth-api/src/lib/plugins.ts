@@ -1,6 +1,6 @@
-import { SKILL_CATEGORY_LABELS } from "@openbot/contracts/ipc-skills";
-import { createPluginShareUrl } from "@openbot/contracts/plugin-links";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { SKILL_CATEGORY_LABELS } from "@brewbot/contracts/ipc-skills";
+import { createPluginShareUrl } from "@brewbot/contracts/plugin-links";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { MARKETPLACE_APPS_ROUTE } from "./marketplace-routes";
 import { PLUGIN_CATALOG_DETAILS, PLUGIN_CATALOG_INDEX, type PluginCatalogDetail } from "./plugin-catalog.generated";
 import { OPENBOT_SITE_URL } from "./site-metadata";

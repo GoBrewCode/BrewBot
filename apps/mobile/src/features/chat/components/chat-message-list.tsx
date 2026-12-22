@@ -1,18 +1,18 @@
-import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
-import type { AnchoredEndSpaceConfig } from "@legendapp/list/react-native";
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
+import { expandAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import { expandChatTagReferences } from "@brewbot/contracts/chat-tag-references";
 import {
   type AgentModelChoice,
   type AttachmentSummary,
   agentProviderName,
   type BrowserTakeoverRequest,
   type TurnRetryOffer,
-} from "@openbot/contracts/ipc";
-import { markdownInlinePlainText, markdownPlainText } from "@openbot/contracts/markdown-preview-text";
-import { type MeetAction, meetLine } from "@openbot/team-client/meet-transcript";
+} from "@brewbot/contracts/ipc";
+import { markdownInlinePlainText, markdownPlainText } from "@brewbot/contracts/markdown-preview-text";
+import { type MeetAction, meetLine } from "@brewbot/team-client/meet-transcript";
+import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
+import type { AnchoredEndSpaceConfig } from "@legendapp/list/react-native";
 import * as Crypto from "expo-crypto";
 import { router, useIsFocused } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
@@ -2086,7 +2086,7 @@ export const ChatMessageList = memo(function ChatMessageList({
       );
     }
   }, [approvals, agentsById, target.name, t]);
-  const [themeForegroundColor, themeMutedColor] = useCSSVariable(["--openbot-text-primary", "--openbot-text-muted"]);
+  const [themeForegroundColor, themeMutedColor] = useCSSVariable(["--brewbot-text-primary", "--brewbot-text-muted"]);
   const themeForeground = String(themeForegroundColor);
   const themeMuted = String(themeMutedColor);
   const reducedMotion = useReducedMotion();
@@ -2125,7 +2125,7 @@ export const ChatMessageList = memo(function ChatMessageList({
   const backdropBubbleColor = useChatBackdrop((state) =>
     state.choice === "agent" ? state.agentPage?.bubbles?.yours : undefined,
   );
-  const [themeSurface, controlFill] = useCSSVariable(["--openbot-bg-surface", "--openbot-bg-control"]);
+  const [themeSurface, controlFill] = useCSSVariable(["--brewbot-bg-surface", "--brewbot-bg-control"]);
   const seeThroughSetting = useMessageColor((state) => state.seeThrough);
   const backdropShown = useChatBackdropBase() !== null;
   const seeThrough = seeThroughSetting && backdropShown;
@@ -2204,7 +2204,7 @@ export const ChatMessageList = memo(function ChatMessageList({
   const focusHandlers = useLatest({ openAt: motion.openAt, onFocusPlaced });
   const [highlightedRowId, setHighlightedRowId] = useState<string | null>(null);
   const [highlightShown] = useState(() => new Set<string>());
-  const highlightColor = String(useCSSVariable("--openbot-accent"));
+  const highlightColor = String(useCSSVariable("--brewbot-accent"));
   useEffect(() => {
     if (focusUnread && motion.userScrolled && placedFocus === null) {
       focusHandlers.current.onFocusPlaced?.();

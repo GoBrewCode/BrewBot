@@ -37,7 +37,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.routineSkippedRunWaitsUsageLimit": "Skipped: the last run waits for the usage limit to end",
   "status.agent.routineSkippedRunWaitsSignIn": "Skipped: the last run waits for a sign-in to the provider",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Skipped: the last run waits for free capacity on the computer that runs OpenBot",
+    "Skipped: the last run waits for free capacity on the computer that runs BrewBot",
   "status.agent.routineSkippedRunWaitsProvider": "Skipped: the last run waits for the provider to start",
   "status.agent.routineSkippedUsageLimit": "Skipped: usage limit reached",
   "status.agent.modelSwitchedForError": "Provider error. Switched to {model}.",
@@ -70,7 +70,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.creditMediaLateFailed": "The video or image that you started was not made. {reason}",
   "status.agent.creditsHoldBalance": "This uses {credits} credits, and the balance is {balance} credits.",
   "status.agent.creditsHoldAgentsOff": "Agents on this server cannot use credits.",
-  "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for OpenBot.",
+  "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for BrewBot.",
   "status.agent.screenCaptureDisplay": "Capture the display {name} and send the image to the agent's model.",
   "status.agent.screenCaptureWindow": "Capture the window {name} and send the image to the agent's model.",
   "status.agent.screenCaptureRegion":
@@ -87,30 +87,30 @@ export const messages = defineMessages("status.agent", {
   "status.agent.feedbackRecentErrors": "Recent errors in the chat:",
   "status.agent.feedbackSameAs": "Adds to issue #{issue}",
   "status.agent.feedbackError":
-    "OpenBot support asks about issue #{issue}. What error did you see? Reply here to add details.",
+    "BrewBot support asks about issue #{issue}. What error did you see? Reply here to add details.",
   "status.agent.feedbackFrequency":
-    "OpenBot support asks about issue #{issue}. How often does this happen? Reply here to add details.",
+    "BrewBot support asks about issue #{issue}. How often does this happen? Reply here to add details.",
   "status.agent.feedbackRecovery":
-    "OpenBot support asks about issue #{issue}. What happened when you tried to continue? Reply here to add details.",
+    "BrewBot support asks about issue #{issue}. What happened when you tried to continue? Reply here to add details.",
   "status.agent.feedbackRegression":
-    "OpenBot support asks about issue #{issue}. In which version did this last work? Reply here to add details.",
+    "BrewBot support asks about issue #{issue}. In which version did this last work? Reply here to add details.",
   "status.agent.feedbackSteps":
-    "OpenBot support asks about issue #{issue}. What did you do just before the problem? Reply here to add details.",
+    "BrewBot support asks about issue #{issue}. What did you do just before the problem? Reply here to add details.",
   "status.agent.feedbackSurface":
-    "OpenBot support asks about issue #{issue}. Did this happen in the desktop app, on the web or on your phone? Reply here to add details.",
-  "status.agent.feedbackSent": "Sent to the OpenBot team: {title}",
+    "BrewBot support asks about issue #{issue}. Did this happen in the desktop app, on the web or on your phone? Reply here to add details.",
+  "status.agent.feedbackSent": "Sent to the BrewBot team: {title}",
   "status.agent.feedbackWithdrawn": "Removed from GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Remove report #{issue} from GitHub",
   "status.agent.feedbackWithdrawReason":
     "Everyone loses access to this report on GitHub. You cannot undo this. To fix it, the agent can send a corrected report.",
   "status.agent.feedbackWithdrawing": "Removing your report from GitHub…",
   "status.agent.serverInstallCommand":
-    "Make a one-time command that installs OpenBot on another computer as the server {name} and signs it in to your account. The agent runs it there.",
+    "Make a one-time command that installs BrewBot on another computer as the server {name} and signs it in to your account. The agent runs it there.",
   "status.agent.serverInstallCard": "Install command for the server {name}",
   "status.agent.browserProfileNamed":
     "Move {agents} to the browser profile {profile}. They get its sign-ins and cookies. Their open tabs close.",
-  "status.agent.commitCoAuthorOff": "Stop adding OpenBot as a co-author to the commits of all agents.",
-  "status.agent.commitCoAuthorOn": "Add OpenBot as a co-author to the commits of all agents again.",
+  "status.agent.commitCoAuthorOff": "Stop adding BrewBot as a co-author to the commits of all agents.",
+  "status.agent.commitCoAuthorOn": "Add BrewBot as a co-author to the commits of all agents again.",
   "status.agent.browserProfileNew":
     "Make the new browser profile {profile} and move {agents} to it. It has no sign-ins. Their open tabs close.",
   "status.agent.browserProfileShared":
@@ -119,26 +119,26 @@ export const messages = defineMessages("status.agent", {
   "status.agent.addFolders": "Let {agent} change files in {folders}.",
   "status.agent.newAgentFolders": "Make the agent {agent} and let it change files in {folders}.",
   "status.agent.feedbackPreparing": "Preparing your feedback…",
-  "status.agent.feedbackSending": "Sending your feedback to the OpenBot team…",
+  "status.agent.feedbackSending": "Sending your feedback to the BrewBot team…",
   "status.agent.workflowDelete": "Delete the workflow {title} with its runs and versions. Its open steps stop.",
   "status.agent.deleteAgents": "Delete {agents} with their chats and files. You cannot undo this.",
   "status.agent.vaultCardFillFrames": "The card fields are in frames from {origins}.",
   "status.agent.linkCardFill":
     "Fill the one-time Link card {card} on {site}. You approved this payment in Link for {merchant}.",
-  "status.agent.nearSignatureReceived": "OpenBot received the signature. You can close this tab.",
-  "status.agent.nearSignatureUnknown": "OpenBot does not wait for this signature. Start it again in OpenBot.",
+  "status.agent.nearSignatureReceived": "BrewBot received the signature. You can close this tab.",
+  "status.agent.nearSignatureUnknown": "BrewBot does not wait for this signature. Start it again in BrewBot.",
   "status.agent.nearPayment": "Pay {amount} {symbol} to {recipient} from the crypto wallet, for {domain}: {reason}",
   "status.agent.nearPaymentSending": "Paying {amount} for {domain}: {reason}",
   "status.agent.nearPaymentPaid": "Paid {amount} for {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Not paid: {amount} for {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Not confirmed: {amount} for {domain}: {reason}",
-  "status.agent.nearSummaryCreate": "All agents can pay up to {amount} USD a day. You can change it later in OpenBot.",
-  "status.agent.nearSummaryGrant": "Let this OpenBot app pay from the wallet for {days} days, within your rules.",
+  "status.agent.nearSummaryCreate": "All agents can pay up to {amount} USD a day. You can change it later in BrewBot.",
+  "status.agent.nearSummaryGrant": "Let this BrewBot app pay from the wallet for {days} days, within your rules.",
   "status.agent.nearSummaryBudget": "Change the daily budget of the wallet to {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Let OpenBot pay without your signature when a payment rule allows it. Other payments still ask you in the chat.",
+    "Let BrewBot pay without your signature when a payment rule allows it. Other payments still ask you in the chat.",
   "status.agent.nearSummaryManualPay":
-    "No payment rule is left. OpenBot asks for your signature for each payment again.",
+    "No payment rule is left. BrewBot asks for your signature for each payment again.",
   "status.agent.nearSummaryPayment": "Approve the payment of {amount} to {recipient}.",
   "status.agent.nearSummaryFreeze": "Agents cannot pay from this wallet until you resume payments.",
   "status.agent.nearSummaryUnfreeze": "Agents can pay from this wallet again, within your rules.",
@@ -173,10 +173,10 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetMakingSheet": "I’m making the spreadsheet…",
   "status.agent.meetWritingDocument": "I’m writing the document…",
   "status.agent.meetSearchClarify": "Please say the public search terms in your request.",
-  "status.agent.meetSearchFailed": "I could not search the web. Check the search provider in OpenBot.",
+  "status.agent.meetSearchFailed": "I could not search the web. Check the search provider in BrewBot.",
   "status.agent.meetSources": "Public research for “{query}”\n{text}",
   "status.agent.meetFile": "Google Meet file {id} ({mode}) — {name}",
-  "status.agent.meetFileSaved": "I saved {name} in the OpenBot meeting thread.",
+  "status.agent.meetFileSaved": "I saved {name} in the BrewBot meeting thread.",
   "status.agent.meetFileLimit": "I reached the limit of 12 files for this call.",
   "status.agent.meetFileKept": "Kept Google Meet file {id} private.",
   "status.agent.meetFilePublished": "Published Google Meet file {id}.",
@@ -199,12 +199,12 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetModelUnavailable":
     "This speech model is unavailable. Check the models and provider keys in Voice settings.",
   "status.agent.meetJoined":
-    "Connected to Google Meet. Say “OpenBot” or the agent’s name before a question for a reply in Meet chat. Use /meet leave to stop.",
+    "Connected to Google Meet. Say “BrewBot” or the agent’s name before a question for a reply in Meet chat. Use /meet leave to stop.",
   "status.agent.meetLeaving": "Leaving Google Meet…",
   "status.agent.meetEnded": "The Google Meet transcript has ended.",
   "status.agent.meetDeclined": "Google Meet refused guest access. Ask the host to allow guests before you try again.",
   "status.agent.meetFailed": "Google Meet stopped. Check the link, guest access, and the local speech model.",
-  "status.agent.meetInterrupted": "OpenBot restarted during this call. Reconnect to join again.",
+  "status.agent.meetInterrupted": "BrewBot restarted during this call. Reconnect to join again.",
   "status.agent.meetMissing": "This call is unavailable. Send the Google Meet link again.",
   "status.agent.meetUsage":
     "Send a Google Meet link on its own or after /meet. Use /meet leave to stop or /meet reconnect to join again.",
@@ -269,9 +269,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.memoryChangesWithConflicts":
     "Memory: {saved} saved, {updated} updated, {forgotten} forgotten, {notChanged} not changed because another thread changed it first.",
   "status.agent.mcpServerAdd":
-    "Add the MCP server {name}: {target}. Every agent on this server gets its tools. OpenBot connects to it to test it.",
+    "Add the MCP server {name}: {target}. Every agent on this server gets its tools. BrewBot connects to it to test it.",
   "status.agent.mcpServerChange":
-    "Change the MCP server {name} to {target}. Every agent on this server gets its tools. OpenBot connects to it to test it.",
+    "Change the MCP server {name} to {target}. Every agent on this server gets its tools. BrewBot connects to it to test it.",
   "status.agent.mcpServerHeaders": "It also changes these headers: {names}.",
   "status.agent.mcpServerEnable": "Turn on the MCP server {name} for every agent on this server.",
   "status.agent.mcpServerDisable": "Turn off the MCP server {name} for every agent on this server.",
@@ -318,8 +318,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.planContinues": "The plan has open steps. The agent continues ({current} of {limit}).",
   "status.agent.planStopped": "The agent stopped with open steps in its plan. Send a message to continue.",
   "status.agent.turnStopped": "The agent stopped.",
-  "status.agent.restartStopped": "OpenBot restarted before the agent finished. Send a message to continue.",
-  "status.agent.restartContinues": "OpenBot restarted before the agent finished. The agent continues.",
+  "status.agent.restartStopped": "BrewBot restarted before the agent finished. Send a message to continue.",
+  "status.agent.restartContinues": "BrewBot restarted before the agent finished. The agent continues.",
   "status.agent.continuationLimitReached":
     "The agent stopped before the request was done. It cannot continue by itself again. Send a message to continue.",
   "status.agent.compactionContinues":

@@ -1,7 +1,7 @@
 import { type FileHandle, open } from "node:fs/promises";
 import { crc32 } from "node:zlib";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { isMissingFileError } from "../backend/file-errors";
 
 export type TransferZipEntry = { name: string; describe?: (path: string) => string; executable?: boolean } & (
@@ -30,7 +30,7 @@ const READ_BYTES = 1024 * 1024;
 const WHOLE_FILE_BYTES = 1024 * 1024;
 const DIRECTORY_FLUSH_BYTES = 1024 * 1024;
 const LABEL_CHARACTERS = 160;
-const logger = createOpenBotLogger("instance-transfer");
+const logger = createBrewBotLogger("instance-transfer");
 
 interface WrittenEntry {
   name: Uint8Array;

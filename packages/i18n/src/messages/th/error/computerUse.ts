@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "OpenBot รุ่นนี้ไม่มีแอปพลิเคชันให้ลาก",
+  "error.computerUse.noAppToDrag": "BrewBot รุ่นนี้ไม่มีแอปพลิเคชันให้ลาก",
   "error.computerUse.helpWindowChanged": "หน้าต่างช่วยเหลือเรื่องสิทธิ์เปลี่ยนไปก่อนเริ่มลาก",
-  "error.computerUse.noAppToShow": "OpenBot รุ่นนี้ไม่มีแอปพลิเคชันให้แสดง",
+  "error.computerUse.noAppToShow": "BrewBot รุ่นนี้ไม่มีแอปพลิเคชันให้แสดง",
   "error.computerUse.noDriver": "คอมพิวเตอร์เครื่องนี้ไม่มีไดรเวอร์ควบคุมคอมพิวเตอร์",
   "error.computerUse.socketPathTooLong":
     "เส้นทางซ็อกเก็ตของการควบคุมคอมพิวเตอร์ยาว {length} อักขระ แต่ระบบนี้อนุญาต {limit} อักขระ",

@@ -65,16 +65,16 @@
         "@electron/fuses": "1.8.0",
         "@fontsource-variable/inter": "catalog:",
         "@kobalte/core": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/charts": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/logging": "workspace:*",
-        "@openbot/team-client": "workspace:*",
-        "@openbot/telemetry": "workspace:*",
-        "@openbot/ui": "workspace:*",
-        "@openbot/user-errors": "workspace:*",
-        "@openbot/whatsapp": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/charts": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/logging": "workspace:*",
+        "@brewbot/team-client": "workspace:*",
+        "@brewbot/telemetry": "workspace:*",
+        "@brewbot/ui": "workspace:*",
+        "@brewbot/user-errors": "workspace:*",
+        "@brewbot/whatsapp": "workspace:*",
         "@paper-design/shaders": "catalog:",
         "@solidjs/testing-library": "catalog:",
         "@solidjs/vite-plugin": "catalog:",
@@ -116,15 +116,15 @@
       },
     },
     "apps/auth-api": {
-      "name": "@openbot/auth-api",
+      "name": "@brewbot/auth-api",
       "version": "0.0.0",
       "dependencies": {
         "@fontsource-variable/inter": "catalog:",
         "@kobalte/core": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/telemetry": "workspace:*",
-        "@openbot/ui": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/telemetry": "workspace:*",
+        "@brewbot/ui": "workspace:*",
         "@openpanel/web": "catalog:",
         "@paper-design/shaders": "catalog:",
         "@solidjs/signals": "catalog:",
@@ -154,16 +154,16 @@
       },
     },
     "apps/browser-extension": {
-      "name": "@openbot/browser-extension",
+      "name": "@brewbot/browser-extension",
       "version": "0.0.0",
       "dependencies": {
         "@fontsource-variable/inter": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/team-client": "workspace:*",
-        "@openbot/telemetry": "workspace:*",
-        "@openbot/ui": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/team-client": "workspace:*",
+        "@brewbot/telemetry": "workspace:*",
+        "@brewbot/ui": "workspace:*",
         "@solidjs/signals": "catalog:",
         "@solidjs/web": "catalog:",
         "solid-js": "2.0.3",
@@ -176,7 +176,7 @@
       },
     },
     "apps/mobile": {
-      "name": "@openbot/mobile",
+      "name": "@brewbot/mobile",
       "version": "1.4.18",
       "dependencies": {
         "@bacons/apple-targets": "5.0.0",
@@ -186,13 +186,13 @@
         "@legendapp/list": "3.9.4",
         "@noble/hashes": "catalog:",
         "@norbert_bodziony/bloub": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/logging": "workspace:*",
-        "@openbot/team-client": "workspace:*",
-        "@openbot/telemetry": "workspace:*",
-        "@openbot/user-errors": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/logging": "workspace:*",
+        "@brewbot/team-client": "workspace:*",
+        "@brewbot/telemetry": "workspace:*",
+        "@brewbot/user-errors": "workspace:*",
         "@openpanel/react-native": "1.5.0",
         "@react-native-masked-view/masked-view": "0.3.2",
         "@shopify/react-native-skia": "2.14.0",
@@ -275,7 +275,7 @@
       },
     },
     "apps/mobile-updates": {
-      "name": "@openbot/mobile-updates",
+      "name": "@brewbot/mobile-updates",
       "version": "0.0.0",
       "dependencies": {
         "effect": "catalog:",
@@ -287,14 +287,14 @@
       },
     },
     "apps/obsidian-plugin": {
-      "name": "@openbot/obsidian-plugin",
+      "name": "@brewbot/obsidian-plugin",
       "version": "0.0.0",
       "dependencies": {
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/logging": "workspace:*",
-        "@openbot/team-client": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/logging": "workspace:*",
+        "@brewbot/team-client": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "catalog:",
@@ -306,10 +306,10 @@
       },
     },
     "apps/site-router": {
-      "name": "@openbot/site-router",
+      "name": "@brewbot/site-router",
       "version": "0.0.0",
       "dependencies": {
-        "@openbot/contracts": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -319,13 +319,13 @@
       },
     },
     "apps/status": {
-      "name": "@openbot/status",
+      "name": "@brewbot/status",
       "version": "0.0.0",
       "dependencies": {
         "@fontsource-variable/inter": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/logging": "workspace:*",
-        "@openbot/ui": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/logging": "workspace:*",
+        "@brewbot/ui": "workspace:*",
         "@solidjs/web": "catalog:",
         "effect": "catalog:",
         "solid-js": "2.0.3",
@@ -338,11 +338,11 @@
       },
     },
     "packages/brand": {
-      "name": "@openbot/brand",
+      "name": "@brewbot/brand",
       "version": "0.0.0",
       "dependencies": {
         "@norbert_bodziony/bloub": "catalog:",
-        "@openbot/contracts": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
@@ -353,14 +353,14 @@
       },
     },
     "packages/charts": {
-      "name": "@openbot/charts",
+      "name": "@brewbot/charts",
       "version": "0.0.0",
       "dependencies": {
         "@fontsource-variable/inter": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/ui": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/ui": "workspace:*",
         "d3-array": "catalog:",
         "d3-hierarchy": "catalog:",
         "d3-sankey": "catalog:",
@@ -382,7 +382,7 @@
       },
     },
     "packages/contracts": {
-      "name": "@openbot/contracts",
+      "name": "@brewbot/contracts",
       "version": "0.0.0",
       "dependencies": {
         "@betteroffice/xlsx": "0.6.1",
@@ -395,10 +395,10 @@
       },
     },
     "packages/i18n": {
-      "name": "@openbot/i18n",
+      "name": "@brewbot/i18n",
       "version": "0.0.0",
       "dependencies": {
-        "@openbot/contracts": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "catalog:",
@@ -406,7 +406,7 @@
       },
     },
     "packages/logging": {
-      "name": "@openbot/logging",
+      "name": "@brewbot/logging",
       "version": "0.0.0",
       "dependencies": {
         "ts-log": "3.0.3",
@@ -417,16 +417,16 @@
       },
     },
     "packages/team-client": {
-      "name": "@openbot/team-client",
+      "name": "@brewbot/team-client",
       "version": "0.0.0",
       "dependencies": {
         "@noble/ciphers": "2.4.0",
         "@noble/curves": "catalog:",
         "@noble/ed25519": "3.2.0",
         "@noble/hashes": "catalog:",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/user-errors": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/user-errors": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -434,10 +434,10 @@
       },
     },
     "packages/telemetry": {
-      "name": "@openbot/telemetry",
+      "name": "@brewbot/telemetry",
       "version": "0.0.0",
       "dependencies": {
-        "@openbot/contracts": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -446,18 +446,18 @@
       },
     },
     "packages/ui": {
-      "name": "@openbot/ui",
+      "name": "@brewbot/ui",
       "version": "0.0.0",
       "dependencies": {
         "@betteroffice/xlsx": "0.6.1",
         "@kobalte/core": "catalog:",
         "@norbert_bodziony/bloub": "catalog:",
-        "@openbot/brand": "workspace:*",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/team-client": "workspace:*",
-        "@openbot/telemetry": "workspace:*",
-        "@openbot/user-errors": "workspace:*",
+        "@brewbot/brand": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/team-client": "workspace:*",
+        "@brewbot/telemetry": "workspace:*",
+        "@brewbot/user-errors": "workspace:*",
         "@speed-highlight/core": "catalog:",
         "@tanstack/hotkeys": "catalog:",
         "@tanstack/solid-hotkeys": "catalog:",
@@ -478,12 +478,12 @@
       },
     },
     "packages/user-errors": {
-      "name": "@openbot/user-errors",
+      "name": "@brewbot/user-errors",
       "version": "0.0.0",
       "dependencies": {
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
-        "@openbot/logging": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
+        "@brewbot/logging": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "catalog:",
@@ -491,7 +491,7 @@
       },
     },
     "packages/whatsapp": {
-      "name": "@openbot/whatsapp",
+      "name": "@brewbot/whatsapp",
       "version": "0.0.0",
       "dependencies": {
         "@cacheable/node-cache": "catalog:",
@@ -515,13 +515,13 @@
       },
     },
     "remote/api": {
-      "name": "@openbot/remote-api",
+      "name": "@brewbot/remote-api",
       "version": "0.0.0",
       "dependencies": {
         "@discordjs/rest": "2.6.3",
         "@discordjs/ws": "2.0.4",
-        "@openbot/contracts": "workspace:*",
-        "@openbot/i18n": "workspace:*",
+        "@brewbot/contracts": "workspace:*",
+        "@brewbot/i18n": "workspace:*",
         "discord-api-types": "0.38.57",
         "effect": "catalog:",
         "elysia": "1.4.30",
@@ -1385,41 +1385,41 @@
 
     "@oozcitak/util": ["@oozcitak/util@10.0.0", "", {}, "sha512-hAX0pT/73190NLqBPPWSdBVGtbY6VOhWYK3qqHqtXQ1gK7kS2yz4+ivsN07hpJ6I3aeMtKP6J6npsEKOAzuTLA=="],
 
-    "@openbot/auth-api": ["@openbot/auth-api@workspace:apps/auth-api"],
+    "@brewbot/auth-api": ["@brewbot/auth-api@workspace:apps/auth-api"],
 
-    "@openbot/brand": ["@openbot/brand@workspace:packages/brand"],
+    "@brewbot/brand": ["@brewbot/brand@workspace:packages/brand"],
 
-    "@openbot/browser-extension": ["@openbot/browser-extension@workspace:apps/browser-extension"],
+    "@brewbot/browser-extension": ["@brewbot/browser-extension@workspace:apps/browser-extension"],
 
-    "@openbot/charts": ["@openbot/charts@workspace:packages/charts"],
+    "@brewbot/charts": ["@brewbot/charts@workspace:packages/charts"],
 
-    "@openbot/contracts": ["@openbot/contracts@workspace:packages/contracts"],
+    "@brewbot/contracts": ["@brewbot/contracts@workspace:packages/contracts"],
 
-    "@openbot/i18n": ["@openbot/i18n@workspace:packages/i18n"],
+    "@brewbot/i18n": ["@brewbot/i18n@workspace:packages/i18n"],
 
-    "@openbot/logging": ["@openbot/logging@workspace:packages/logging"],
+    "@brewbot/logging": ["@brewbot/logging@workspace:packages/logging"],
 
-    "@openbot/mobile": ["@openbot/mobile@workspace:apps/mobile"],
+    "@brewbot/mobile": ["@brewbot/mobile@workspace:apps/mobile"],
 
-    "@openbot/mobile-updates": ["@openbot/mobile-updates@workspace:apps/mobile-updates"],
+    "@brewbot/mobile-updates": ["@brewbot/mobile-updates@workspace:apps/mobile-updates"],
 
-    "@openbot/obsidian-plugin": ["@openbot/obsidian-plugin@workspace:apps/obsidian-plugin"],
+    "@brewbot/obsidian-plugin": ["@brewbot/obsidian-plugin@workspace:apps/obsidian-plugin"],
 
-    "@openbot/remote-api": ["@openbot/remote-api@workspace:remote/api"],
+    "@brewbot/remote-api": ["@brewbot/remote-api@workspace:remote/api"],
 
-    "@openbot/site-router": ["@openbot/site-router@workspace:apps/site-router"],
+    "@brewbot/site-router": ["@brewbot/site-router@workspace:apps/site-router"],
 
-    "@openbot/status": ["@openbot/status@workspace:apps/status"],
+    "@brewbot/status": ["@brewbot/status@workspace:apps/status"],
 
-    "@openbot/team-client": ["@openbot/team-client@workspace:packages/team-client"],
+    "@brewbot/team-client": ["@brewbot/team-client@workspace:packages/team-client"],
 
-    "@openbot/telemetry": ["@openbot/telemetry@workspace:packages/telemetry"],
+    "@brewbot/telemetry": ["@brewbot/telemetry@workspace:packages/telemetry"],
 
-    "@openbot/ui": ["@openbot/ui@workspace:packages/ui"],
+    "@brewbot/ui": ["@brewbot/ui@workspace:packages/ui"],
 
-    "@openbot/user-errors": ["@openbot/user-errors@workspace:packages/user-errors"],
+    "@brewbot/user-errors": ["@brewbot/user-errors@workspace:packages/user-errors"],
 
-    "@openbot/whatsapp": ["@openbot/whatsapp@workspace:packages/whatsapp"],
+    "@brewbot/whatsapp": ["@brewbot/whatsapp@workspace:packages/whatsapp"],
 
     "@openpanel/react-native": ["@openpanel/react-native@1.5.0", "", { "dependencies": { "@openpanel/sdk": "1.4.0" }, "peerDependencies": { "expo-application": "5 - 7 || 55", "expo-constants": "14 - 18 || 55", "react-native": "*" } }, "sha512-olfVrG7ZHfEcCwKp4dmILcZ82ND0DO3LbzQ8u6ED0sopOIw0EU0LshJUTV/7GHnD3E5ZAT6yctegw8KIYxp7aA=="],
 

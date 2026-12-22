@@ -8,8 +8,8 @@ import {
   ItemGroup,
   ItemTitle,
   SettingsSection,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { RestoreServerButton } from "./EmptyWorkspace";
 import { useServers } from "./servers-context";

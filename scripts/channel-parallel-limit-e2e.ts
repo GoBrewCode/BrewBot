@@ -4,14 +4,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type AgentSummary, CHANNEL_PARALLEL_LIMIT, parseChannelCommand } from "@openbot/contracts/ipc";
+import { type AgentSummary, CHANNEL_PARALLEL_LIMIT, parseChannelCommand } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-parallel-limit-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -59,7 +59,7 @@ const narrow = ["narrow-1", "narrow-2", "narrow-3"].map(agent);
 const agents = [...wide, ...narrow];
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-parallel-limit-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let channels: ChannelService | null = null;
 
 const active = (assignment: ChannelAssignment) =>

@@ -4,8 +4,8 @@ import {
   type GitHubConnectorStatus,
   githubConnectorAccountsState,
   MAX_GITHUB_CONNECTOR_ACCOUNTS,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertActions,
@@ -34,7 +34,7 @@ import {
   Text,
   TriangleAlert,
   UserAvatar,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { GitHubTile } from "./brand-marks";

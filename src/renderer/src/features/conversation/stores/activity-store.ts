@@ -4,17 +4,17 @@ import {
   type AgentReasoningEffort,
   type AgentStepActivity,
   agentStepActivity,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewSource, markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { sourceText } from "@openbot/i18n/source";
-import type { AgentProfile } from "@openbot/ui/data";
-import { type AgentActivityLabel, nextAgentActivityLabel } from "@openbot/ui/features/conversation/AgentActivity";
+} from "@brewbot/contracts/ipc";
+import { markdownPreviewSource, markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
+import { sourceText } from "@brewbot/i18n/source";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { type AgentActivityLabel, nextAgentActivityLabel } from "@brewbot/ui/features/conversation/AgentActivity";
 import {
   agentActivityExitDelay,
   agentActivityExitDuration,
   agentActivityShowDelay,
-} from "@openbot/ui/features/conversation/activity-timing";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/activity-timing";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import { agentConversationKey } from "../conversation-keys";
 import type { ConversationProps } from "../conversation-types";

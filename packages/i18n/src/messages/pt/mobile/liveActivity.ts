@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "BrewBot",
   "mobile.liveActivity.badge.working": "Em andamento",
   "mobile.liveActivity.badge.message": "Mensagem",
   "mobile.liveActivity.badge.question": "Perguntas",
@@ -31,7 +31,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "Aprovar",
   "mobile.liveActivity.button.openDetails": "Ver detalhes",
   "mobile.liveActivity.stale.label": "Não atualizado",
-  "mobile.liveActivity.stale.detail": "Abra o OpenBot para ver o que está acontecendo agora.",
+  "mobile.liveActivity.stale.detail": "Abra o BrewBot para ver o que está acontecendo agora.",
   "mobile.liveActivity.confirm.title": "Você aprova este comando?",
   "mobile.liveActivity.confirm.cancel": "Cancelar",
   "mobile.liveActivity.confirm.approve": "Aprovar",
@@ -46,7 +46,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "Abra o pedido no computador.",
   "mobile.liveActivity.island.taskWorking": "Trabalhando no seu pedido",
   "mobile.liveActivity.island.questionHeader": "Seu agente tem uma pergunta",
-  "mobile.liveActivity.island.questionText": "Abra o OpenBot para responder.",
+  "mobile.liveActivity.island.questionText": "Abra o BrewBot para responder.",
   "mobile.liveActivity.island.optionFallback": "Opção {number}",
   "mobile.liveActivity.island.takeoverTitle": "A etapa do navegador precisa de você",
   "mobile.liveActivity.island.takeoverDetail": "Conclua o login, a verificação ou o consentimento no navegador.",

@@ -1,4 +1,4 @@
-import { hasImageSignature } from "@openbot/contracts/avatar-images";
+import { hasImageSignature } from "@brewbot/contracts/avatar-images";
 import {
   CREDIT_MEDIA_FAILURE_REASONS,
   CREDIT_MEDIA_INPUT_LIMIT_BYTES,
@@ -22,10 +22,10 @@ import {
   isCreditMediaOutput,
   parseCreditMediaJobRequest,
   parseCreditMediaModel,
-} from "@openbot/contracts/credit-media";
-import { creditsFromTenths } from "@openbot/contracts/credits";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/credit-media";
+import { creditsFromTenths } from "@brewbot/contracts/credits";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import type { AccountAnalytics } from "./account-analytics";
 import { BillingError, BillingOperationError, billingCall } from "./billing-errors";

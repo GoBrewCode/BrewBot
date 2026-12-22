@@ -1,8 +1,8 @@
 import { homedir } from "node:os";
 import { basename } from "node:path";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { bridgedToolName, getArray, getRecord, getString, isRecord, type ThreadItem } from "../protocol";
 
 const QUOTE_LIMIT = 48;

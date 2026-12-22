@@ -5,50 +5,50 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   type AgentEvent,
   type CentralAuthUser,
   CHANNEL_CHATS_CAPABILITY,
   type ConversationMessage,
   type ConversationPage,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { encodeTeamCapabilitiesV10 } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/team-protocol";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { encodeTeamCapabilitiesV10 } from "@brewbot/contracts/team-protocol/current";
 import {
   FOLLOW_UPS_CAPABILITY,
   type FollowUpsEvent,
   followUpsEvent,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
+} from "@brewbot/contracts/team-protocol/sync-logs";
 import {
   decodeSyncServerMessage,
   SYNC_CAPABILITY,
   type SyncClientMessage,
   type SyncServerMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
 import {
   requestFollowUpServer,
   requestFollowUpStatus,
   requestFollowUps,
   withFollowUpTopic,
-} from "@openbot/team-client/follow-ups";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/follow-ups";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { type QueryScope, queryKeys } from "../apps/mobile/src/features/workspace/model/query-keys";
@@ -58,7 +58,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { decodeCentralAuthUser } from "../src/main/central-auth-records";
@@ -335,7 +335,7 @@ const { createConversationLogs }: MessageLogsModule = await import(
 
 const root = await mkdtemp(join(tmpdir(), "openbot-mobile-server-sync-"));
 const userData = join(root, "user-data");
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

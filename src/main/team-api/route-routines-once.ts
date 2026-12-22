@@ -1,9 +1,9 @@
-import { CHANNEL_CHATS_CAPABILITY, canAdministerServer, isReleasedRoutineSchedule } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@openbot/contracts/team-protocol/routines-once-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+import { CHANNEL_CHATS_CAPABILITY, canAdministerServer, isReleasedRoutineSchedule } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@brewbot/contracts/team-protocol/routines-once-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import type { ChannelService } from "../../backend/channel-service";
 import {
   parseCreateChannelRoutine,

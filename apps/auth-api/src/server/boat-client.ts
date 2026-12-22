@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Context, Effect, Layer, Schema } from "effect";
 import { hexToBytes, importHmacSha256Key } from "./crypto";
 
@@ -51,7 +51,7 @@ class BoatTransport extends Context.Service<
     apiKey: string;
     baseUrl: string;
   }
->()("@openbot/auth-api/BoatTransport") {}
+>()("@brewbot/auth-api/BoatTransport") {}
 
 const boatRequest = Effect.fn("BoatClient.request")(function* (
   method: string,

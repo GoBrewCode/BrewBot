@@ -10,16 +10,16 @@ import type {
   AgentSummary,
   ConversationPage,
   ConversationSnapshot,
-} from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
-import { pushNotificationKeys } from "@openbot/team-client/push-notification-seal";
+} from "@brewbot/team-client/live-activity-seal";
+import { pushNotificationKeys } from "@brewbot/team-client/push-notification-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
@@ -36,7 +36,7 @@ const ROUTINE_THREAD = "fixture-routine-thread";
 const ROUTINE_ANSWER = "The nightly report is ready. Two builds failed on Linux.";
 const SECRET_COMMAND =
   "curl -H 'Authorization: Bearer sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c' https://api.example.com";
-const logger = createOpenBotLogger("notification-summary-e2e");
+const logger = createBrewBotLogger("notification-summary-e2e");
 
 const REPLIES = [
   {

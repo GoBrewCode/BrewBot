@@ -1,10 +1,10 @@
-import type { AgentModelId, AgentProviderId, OpenBotDesktopApi, ProviderModelVisibility } from "@openbot/contracts/ipc";
-import type { ProviderModelVisibilityControl } from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+import type { AgentModelId, AgentProviderId, BrewBotDesktopApi, ProviderModelVisibility } from "@brewbot/contracts/ipc";
+import type { ProviderModelVisibilityControl } from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, untrack } from "solid-js";
 
 export type HostModelVisibilityCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getModelVisibility" | "setModelVisibility"
 >;
 

@@ -4,8 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent } from "@openbot/contracts/ipc";
-import { uiBlockAnswersFromResponse } from "@openbot/contracts/ui-blocks";
+import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
+import { uiBlockAnswersFromResponse } from "@brewbot/contracts/ui-blocks";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -28,7 +28,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { handleChannelAgentTool } = await import("../src/backend/agent/channel-agent-tools");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { API_KEY_FIELD_ID, API_KEY_SCOPE_FIELD_ID, apiKeyFormSpec } = await import("../src/backend/agent/prompts");
 const { AgentApiKeys } = await import("../src/backend/agent-api-keys");
 const { VaultService } = await import("../src/main/vault-service");
@@ -223,7 +223,7 @@ const vault = new VaultService({
   canPersist: () => true,
 });
 await Effect.runPromise(vault.load());
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

@@ -29,9 +29,9 @@ import {
   WHISPER_LANGUAGES,
   whisperModelBytes,
   XAI_SPEECH_VOICES,
-} from "@openbot/contracts/ipc";
-import { shortVoiceServerModel, voiceServerHost } from "@openbot/contracts/voice-server";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import { shortVoiceServerModel, voiceServerHost } from "@brewbot/contracts/voice-server";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Button,
   buttonVariants,
@@ -53,9 +53,9 @@ import {
   SettingsSection,
   Stop,
   SwitchField,
-} from "@openbot/ui";
-import { TalkKeyRecorder } from "@openbot/ui/features/settings/TalkKeyRecorder";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { TalkKeyRecorder } from "@brewbot/ui/features/settings/TalkKeyRecorder";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createStore, Show } from "solid-js";
 import { setVoiceTalkKey, useVoiceTalkKey } from "../conversation/voice-talk-key";
 import type { CodexLiveAccess } from "../speech/codex-live-access";

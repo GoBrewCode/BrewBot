@@ -10,40 +10,40 @@ import {
   decodeAgentAccessSnapshot,
   decodeServerAuditLog,
   type ServerAuditLog,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   AGENT_ACCESS_CAPABILITY,
   AGENT_ACCESS_CODECS,
   AGENT_ACCESS_ROUTES,
   agentAccessEvent,
-} from "@openbot/contracts/team-protocol/agent-access-v1";
-import { AGENT_MEMORY_INCLUSION_ROUTE } from "@openbot/contracts/team-protocol/agent-memories-v1";
-import { CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
+} from "@brewbot/contracts/team-protocol/agent-access-v1";
+import { AGENT_MEMORY_INCLUSION_ROUTE } from "@brewbot/contracts/team-protocol/agent-memories-v1";
+import { CHAT_COLORS_ROUTES } from "@brewbot/contracts/team-protocol/chat-colors-v1";
 import {
   CONVERSATION_FILE_SEARCH_CAPABILITY,
   CONVERSATION_FILE_SEARCH_ROUTES,
-} from "@openbot/contracts/team-protocol/conversation-file-search-v1";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/team-protocol/conversation-file-search-v1";
+import { teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
 import {
   SERVER_AUDIT_CAPABILITY,
   SERVER_AUDIT_CODECS,
   SERVER_AUDIT_ROUTES,
-} from "@openbot/contracts/team-protocol/server-audit-v1";
-import { STORAGE_ROUTES } from "@openbot/contracts/team-protocol/storage-v1";
+} from "@brewbot/contracts/team-protocol/server-audit-v1";
+import { STORAGE_ROUTES } from "@brewbot/contracts/team-protocol/storage-v1";
 import {
   THREAD_MESSAGE_SEARCH_CAPABILITY,
   THREAD_MESSAGE_SEARCH_ROUTES,
-} from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { TEAM_PROTOCOL_V7 } from "@openbot/contracts/team-protocol/v7";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/thread-message-search-v1";
+import { TEAM_PROTOCOL_V7 } from "@brewbot/contracts/team-protocol/v7";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { sourceText } from "@brewbot/i18n/source";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -51,7 +51,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -210,7 +210,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agentStore: AgentStore;
   agents: AgentService;
   mailbox: MailboxStore;
@@ -226,7 +226,7 @@ let host: Host | null = null;
 const sockets: WebSocket[] = [];
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -1,6 +1,6 @@
-import { Button, Heading } from "@openbot/ui";
-import type { VoicePhase } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { currentText } from "@openbot/ui/text";
+import { Button, Heading } from "@brewbot/ui";
+import type { VoicePhase } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { currentText } from "@brewbot/ui/text";
 import { createSignal, For, onCleanup, onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { createConversationController } from "../src/features/conversation/Conversation";
@@ -18,7 +18,7 @@ import type { ConversationProps } from "../src/features/conversation/conversatio
 import { VOICE_LEVEL_COUNT } from "../src/features/conversation/stores/voice-store";
 import { CONVERSATION_STORY_ARGS, StoryAppProviders } from "./conversation-story-support";
 import { STORY_AGENT_STATUS } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 const SPEECH_LEVELS = Array.from({ length: VOICE_LEVEL_COUNT }, (_, index) =>
   Math.max(0, Math.sin(index * 0.9) * 0.5 + Math.sin(index * 2.3) * 0.3),
@@ -110,9 +110,9 @@ function VoiceInputComposer(props: { state: VoiceInputState }) {
   );
 }
 
-function useMockOpenBot() {
+function useMockBrewBot() {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   window.openbot = mock.api;
   onCleanup(() => {
     mock.dispose();
@@ -121,7 +121,7 @@ function useMockOpenBot() {
 }
 
 function VoiceInputStates() {
-  useMockOpenBot();
+  useMockBrewBot();
   return (
     <main class="foundation-story">
       <StoryAppProviders>
@@ -182,7 +182,7 @@ function VoiceMorphLoop() {
 }
 
 function VoiceMorph() {
-  useMockOpenBot();
+  useMockBrewBot();
   return (
     <main class="foundation-story">
       <StoryAppProviders>

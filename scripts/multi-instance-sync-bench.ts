@@ -3,14 +3,14 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ChatWindowTarget } from "@openbot/contracts/ipc";
-import { SYNC_SNAPSHOT_KEY } from "@openbot/contracts/team-protocol/sync-collections";
+import type { AgentEvent, ChatWindowTarget } from "@brewbot/contracts/ipc";
+import { SYNC_SNAPSHOT_KEY } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { type SyncClientMessage, type SyncServerMessage, syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { createFormat, translateFor } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import { type SyncClientMessage, type SyncServerMessage, syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { createFormat, translateFor } from "@brewbot/i18n";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { RemoteEventStreamOptions } from "../src/main/remote-server-event-stream";

@@ -1,6 +1,6 @@
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
-import { buttonVariants, Check, ChevronUp, Dialog, DropdownMenu, IconButton, Mail, Plus, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
+import { buttonVariants, Check, ChevronUp, Dialog, DropdownMenu, IconButton, Mail, Plus, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show } from "solid-js";
 import { ConnectAccount } from "./EmailConnect";
 import { senderName } from "./email-model";

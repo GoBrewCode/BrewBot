@@ -1,4 +1,4 @@
-import { type CreditServerWallet, creditsFromTenths, creditsMovable, creditTenths } from "@openbot/contracts/credits";
+import { type CreditServerWallet, creditsFromTenths, creditsMovable, creditTenths } from "@brewbot/contracts/credits";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -142,11 +142,11 @@ function MoveCreditsForm({
   const reducedMotion = useReducedMotion();
   const server = useMobileWorkspaceSelector((current) => current.servers.find((item) => item.id === wallet.serverId));
   const [foreground, muted, danger, grouped, starFill] = useCSSVariable([
-    "--openbot-text-primary",
-    "--openbot-text-grouped-secondary",
-    "--openbot-danger-text",
-    "--openbot-bg-grouped",
-    "--openbot-credit-star-fill",
+    "--brewbot-text-primary",
+    "--brewbot-text-grouped-secondary",
+    "--brewbot-danger-text",
+    "--brewbot-bg-grouped",
+    "--brewbot-credit-star-fill",
   ]);
   const [toServer, setToServer] = useState(() => movable > 0 || wallet.balance <= 0);
   const [turns, setTurns] = useState(0);

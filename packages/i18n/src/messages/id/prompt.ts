@@ -28,13 +28,13 @@ export const messages = {
   "prompt.approval.allowForRequest": "Izinkan untuk permintaan ini",
   "prompt.approval.deny": "Tolak",
   "prompt.approval.cut":
-    "Kartu ini hanya menampilkan bagian awal permintaan sehingga Anda hanya dapat memilih Tolak. Jika opsi Izinkan tidak segera muncul, perbarui OpenBot di server.",
+    "Kartu ini hanya menampilkan bagian awal permintaan sehingga Anda hanya dapat memilih Tolak. Jika opsi Izinkan tidak segera muncul, perbarui BrewBot di server.",
   "prompt.approval.report.bugHeadline": "Menemukan bug? Mari kita perbaiki.",
   "prompt.approval.report.ideaHeadline": "Punya ide? Mari kita wujudkan.",
   "prompt.approval.report.dontSend": "Nanti saja",
-  "prompt.approval.report.send": "Kirim ke tim OpenBot",
+  "prompt.approval.report.send": "Kirim ke tim BrewBot",
   "prompt.approval.report.phoneOnly":
-    "Buka obrolan ini di aplikasi OpenBot di ponsel dan kirim laporan dari sana. Ponsel akan menyertakan versi aplikasi, sistem, dan log dukungan. Jika ponsel tidak dapat terhubung, buka Pengaturan > Dukungan di aplikasi ponsel dan laporkan masalah di GitHub.",
+    "Buka obrolan ini di aplikasi BrewBot di ponsel dan kirim laporan dari sana. Ponsel akan menyertakan versi aplikasi, sistem, dan log dukungan. Jika ponsel tidak dapat terhubung, buka Pengaturan > Dukungan di aplikasi ponsel dan laporkan masalah di GitHub.",
   "prompt.approval.title.command": "Jalankan perintah",
   "prompt.approval.title.fileChange": "Ubah file",
   "prompt.approval.title.permissions": "Berikan izin",
@@ -51,7 +51,7 @@ export const messages = {
   "prompt.browser.title.pending": "Selesaikan langkah di {host}",
   "prompt.browser.cancelled": "Dibatalkan",
   "prompt.browser.reload":
-    "OpenBot gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai dan selesaikan pemeriksaan yang diminta di halaman. Selesaikan proses masuk, lalu muat ulang halaman browser sebelum memilih “Saya sudah selesai”. Pemeriksaan halaman tetap diblokir hingga halaman dimuat ulang.",
+    "BrewBot gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai dan selesaikan pemeriksaan yang diminta di halaman. Selesaikan proses masuk, lalu muat ulang halaman browser sebelum memilih “Saya sudah selesai”. Pemeriksaan halaman tetap diblokir hingga halaman dimuat ulang.",
   "prompt.browser.continuing": "{name} melanjutkan pekerjaan.",
   "prompt.browser.cancelledBody": "Langkah di browser dibatalkan.",
   "prompt.browser.pendingBody":
@@ -64,9 +64,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} memblokir proses masuk dari {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Proses masuk ke {host} dibatalkan",
   "prompt.browser.signInBlocked.body":
-    "Masuk di komputer ini. OpenBot hanya mengirim data masuk {host} ke {server}, lalu {name} melanjutkan pekerjaan.",
+    "Masuk di komputer ini. BrewBot hanya mengirim data masuk {host} ke {server}, lalu {name} melanjutkan pekerjaan.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop OpenBot di komputer Anda, lalu masuk di sana. Setelah itu {name} melanjutkan pekerjaan.",
+    "{host} tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop BrewBot di komputer Anda, lalu masuk di sana. Setelah itu {name} melanjutkan pekerjaan.",
   "prompt.browser.signInBlocked.cancelledBody": "Proses masuk dibatalkan.",
   "prompt.browser.signInBlocked.waiting": "Menunggu Anda masuk",
   "prompt.browser.signInBlocked.waitingButton": "Menunggu Anda masuk…",

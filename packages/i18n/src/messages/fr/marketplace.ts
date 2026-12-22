@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "Des agents prêts à l’emploi, avec leurs propres instructions et compétences.",
   "marketplace.description.skills": "Des instructions qui apprennent une tâche ou un outil à un agent.",
 
-  "marketplace.plugins.missing": "Ce plugin n’est pas dans le catalogue OpenBot.",
+  "marketplace.plugins.missing": "Ce plugin n’est pas dans le catalogue BrewBot.",
 
   "marketplace.agents.loadingDetail": "Chargement des détails de l’agent…",
   "marketplace.agents.skills": "Compétences",
@@ -38,16 +38,16 @@ export const messages = {
   "marketplace.agents.all": "Tous les agents",
   "marketplace.agents.missing": "Cet agent n’est pas dans la Marketplace.",
   "marketplace.agents.trust.reviewed":
-    "Créé par un autre utilisateur d’OpenBot. OpenBot l’a examiné avant sa publication.",
+    "Créé par un autre utilisateur de BrewBot. BrewBot l’a examiné avant sa publication.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Créé par un autre utilisateur d’OpenBot. OpenBot l’a examiné avant sa publication. Une fois ajouté, il peut agir en votre nom.",
-  "marketplace.agents.trust.pending": "Partagé par son créateur avant l’examen d’OpenBot.",
+    "Créé par un autre utilisateur de BrewBot. BrewBot l’a examiné avant sa publication. Une fois ajouté, il peut agir en votre nom.",
+  "marketplace.agents.trust.pending": "Partagé par son créateur avant l’examen de BrewBot.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Partagé par son créateur avant l’examen d’OpenBot. Une fois ajouté, il peut agir en votre nom.",
+    "Partagé par son créateur avant l’examen de BrewBot. Une fois ajouté, il peut agir en votre nom.",
   "marketplace.agents.source.pending": "Pas encore examiné",
 
   "marketplace.skill.loading": "Chargement de la compétence",
-  "marketplace.try.readFailed": "OpenBot n’a pas pu lire les compétences de cet agent. Réessayez.",
+  "marketplace.try.readFailed": "BrewBot n’a pas pu lire les compétences de cet agent. Réessayez.",
   "marketplace.try.enable": "Activez cette compétence dans les réglages de l’agent pour l’essayer.",
   "marketplace.try.repair": "Réparez cette compétence dans les réglages de l’agent pour l’essayer.",
   "marketplace.try.update": "Mettez à jour cette compétence pour essayer cette version.",
@@ -107,8 +107,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "Répondez à un post sur X avec @openbot_, et un agent fait le travail",
   "marketplace.xApp.description":
-    "X ajoute à ce serveur un agent, lui aussi appelé X. Sur X, répondez à n’importe quel post et mentionnez @openbot_ avec ce que vous voulez : le résumer, le traduire, rédiger une réponse, enregistrer une note ou créer un rappel. L’extension OpenBot pour Chrome lit le post et l’envoie à l’agent X, et X publie votre réponse comme d’habitude. La réponse vous attend dans la discussion X dans OpenBot. L’agent X ne publie jamais, n’aime aucun post, ne suit personne et n’envoie aucun message sur X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X ajoute à ce serveur un agent, lui aussi appelé X. Sur X, répondez à n’importe quel post et mentionnez @openbot_ avec ce que vous voulez : le résumer, le traduire, rédiger une réponse, enregistrer une note ou créer un rappel. L’extension BrewBot pour Chrome lit le post et l’envoie à l’agent X, et X publie votre réponse comme d’habitude. La réponse vous attend dans la discussion X dans BrewBot. L’agent X ne publie jamais, n’aime aucun post, ne suit personne et n’envoie aucun message sur X.",
+  "marketplace.xApp.developer": "BrewBot",
   "marketplace.xApp.notSetUp": "Non configuré",
   "marketplace.xApp.setUp": "Configurer",
   "marketplace.xApp.howTitle": "Fonctionnement",
@@ -117,30 +117,30 @@ export const messages = {
     "Répondez à n’importe quel post et mentionnez @openbot_ avec ce que vous voulez, par exemple « @openbot_ résume ceci ».",
   "marketplace.xApp.howSendTitle": "L’extension l’envoie.",
   "marketplace.xApp.howSend":
-    "OpenBot pour Chrome lit le post et les posts au-dessus, puis les envoie à l’agent X. X publie votre réponse comme d’habitude.",
+    "BrewBot pour Chrome lit le post et les posts au-dessus, puis les envoie à l’agent X. X publie votre réponse comme d’habitude.",
   "marketplace.xApp.howWorkTitle": "X fait le travail.",
   "marketplace.xApp.howWork":
-    "La réponse vous attend dans la discussion X dans OpenBot. Rien d’OpenBot n’apparaît sur X.",
+    "La réponse vous attend dans la discussion X dans BrewBot. Rien de BrewBot n’apparaît sur X.",
   "marketplace.xApp.agentTitle": "Agent",
   "marketplace.xApp.agentDescription": "X répond dans sa propre discussion à chaque post que vous envoyez depuis X.",
   "marketplace.xApp.extensionTitle": "Dans Chrome",
-  "marketplace.xApp.extensionDescription": "X fonctionne uniquement avec l’extension OpenBot pour Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot pour Chrome",
+  "marketplace.xApp.extensionDescription": "X fonctionne uniquement avec l’extension BrewBot pour Chrome.",
+  "marketplace.xApp.extensionName": "BrewBot pour Chrome",
   "marketplace.xApp.extensionNote":
     "Ouvrez son panneau latéral et connectez-vous à ce serveur. Elle ne lit un post que lorsque vous répondez avec @openbot_.",
   "marketplace.xApp.getExtension": "Obtenir l’extension",
   "marketplace.xApp.stepExtension": "Extension",
   "marketplace.xApp.stepAgent": "Agent",
   "marketplace.xApp.next": "Suivant",
-  "marketplace.xApp.extensionStepTitle": "Ajouter OpenBot à Chrome",
+  "marketplace.xApp.extensionStepTitle": "Ajouter BrewBot à Chrome",
   "marketplace.xApp.extensionStepDescription":
     "L’extension lit un post sur X lorsque vous répondez avec @openbot_ et l’envoie à ce serveur.",
-  "marketplace.xApp.extensionStepStore": "Ouvrez la page OpenBot dans le Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "Ouvrez la page BrewBot dans le Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "Cliquez sur « Ajouter à Chrome »",
-  "marketplace.xApp.extensionStepSignIn": "Ouvrez le panneau latéral OpenBot et connectez-vous à ce serveur",
+  "marketplace.xApp.extensionStepSignIn": "Ouvrez le panneau latéral BrewBot et connectez-vous à ce serveur",
   "marketplace.xApp.agentStepTitle": "Ajouter l’agent X",
   "marketplace.xApp.agentStepDescription":
-    "X reçoit les posts que vous envoyez depuis X. OpenBot l’ajoute à ce serveur.",
+    "X reçoit les posts que vous envoyez depuis X. BrewBot l’ajoute à ce serveur.",
   "marketplace.xApp.agentDoesReceive": "Reçoit chaque post auquel vous répondez sur X avec @openbot_",
   "marketplace.xApp.agentDoesWork": "Résume, traduit, rédige des réponses, enregistre des notes et crée des rappels",
   "marketplace.xApp.agentDoesNoPost": "Ne publie jamais sur X : la réponse attend dans sa discussion",
@@ -177,25 +177,25 @@ export const messages = {
   "marketplace.app.setup.account": "Connectez-vous avec votre compte {name} dans le navigateur.",
   "marketplace.app.setup.key": "Nécessite une clé API de votre compte {name}.",
   "marketplace.app.setup.keySaved": "{field} est enregistré sur {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot supprime la connexion de ce compte sur {host}.",
+  "marketplace.app.account.removeDescription": "BrewBot supprime la connexion de ce compte sur {host}.",
   "marketplace.app.setup.desktop": "S’exécute dans l’app de bureau {name} à l’adresse {address}.",
   "marketplace.app.setup.desktopConnected": "Connecté à {address}.",
   "marketplace.app.setup.open": "Aucune connexion ni clé requise.",
   "marketplace.app.blocked.update":
-    "{host} utilise une ancienne version d’OpenBot qui ne peut pas connecter d’apps. Mettez à jour OpenBot sur {host}, ou demandez à son propriétaire de le faire.",
+    "{host} utilise une ancienne version de BrewBot qui ne peut pas connecter d’apps. Mettez à jour BrewBot sur {host}, ou demandez à son propriétaire de le faire.",
   "marketplace.app.blocked.member":
-    "Seul un propriétaire ou un admin de {host} peut y connecter des apps. Demandez-lui de connecter {name}, ou de mettre à jour OpenBot sur {host} pour que les membres puissent connecter des apps.",
-  "marketplace.app.blocked.mac": "{name} fonctionne uniquement sur un Mac qui exécute OpenBot.",
+    "Seul un propriétaire ou un admin de {host} peut y connecter des apps. Demandez-lui de connecter {name}, ou de mettre à jour BrewBot sur {host} pour que les membres puissent connecter des apps.",
+  "marketplace.app.blocked.mac": "{name} fonctionne uniquement sur un Mac qui exécute BrewBot.",
   "marketplace.app.connectAgain": "Reconnecter",
   "marketplace.app.automation.askOnInstall": "Demander l’accès à macOS à l’installation",
   "marketplace.app.automation.title": "Accès aux apps Apple",
   "marketplace.app.automation.description":
     "macOS affiche une demande pour chaque app. Une app fermée s’ouvre un instant, puis se ferme.",
   "marketplace.app.automation.request": "Demander l’accès",
-  "marketplace.app.automation.allowed": "OpenBot peut maintenant contrôler toutes les apps Apple.",
+  "marketplace.app.automation.allowed": "BrewBot peut maintenant contrôler toutes les apps Apple.",
   "marketplace.app.automation.refused":
-    "macOS n’a pas donné l’accès à {apps}. Autorisez OpenBot dans Réglages Système › Confidentialité et sécurité › Automatisation.",
-  "marketplace.app.automation.failed": "OpenBot n’a pas pu interroger macOS pour {apps}. Réessayez.",
+    "macOS n’a pas donné l’accès à {apps}. Autorisez BrewBot dans Réglages Système › Confidentialité et sécurité › Automatisation.",
+  "marketplace.app.automation.failed": "BrewBot n’a pas pu interroger macOS pour {apps}. Réessayez.",
   "marketplace.app.automation.app.calendar": "Calendrier",
   "marketplace.app.automation.app.contacts": "Contacts",
   "marketplace.app.automation.app.mail": "Mail",
@@ -220,7 +220,7 @@ export const messages = {
     "Quel est le facteur de santé de 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c, et à quelle distance est-il de la liquidation ?",
   "marketplace.plugin.t3Code.tagline": "Lancer et suivre des fils T3 Code",
   "marketplace.plugin.t3Code.description":
-    "Les agents lancent des fils T3 Code dans vos projets, les attendent et lisent leurs résultats. T3 Code décide de ce qu'OpenBot peut faire : Read only, Supervised ou Full access.",
+    "Les agents lancent des fils T3 Code dans vos projets, les attendent et lisent leurs résultats. T3 Code décide de ce que BrewBot peut faire : Read only, Supervised ou Full access.",
   "marketplace.plugin.t3Code.app": "Fils, projets et modèles d'un environnement T3 Code.",
   "marketplace.plugin.t3Code.prompt.launch": "Lancez dans mon projet un fil T3 Code qui corrige le test en échec.",
   "marketplace.plugin.t3Code.prompt.wait":
@@ -231,7 +231,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "Connexion",
   "marketplace.t3Code.step.agents": "Agents",
   "marketplace.t3Code.where.title": "Où T3 Code s'exécute-t-il ?",
-  "marketplace.t3Code.where.description": "OpenBot se connecte au serveur MCP de ce T3 Code.",
+  "marketplace.t3Code.where.description": "BrewBot se connecte au serveur MCP de ce T3 Code.",
   "marketplace.t3Code.where.choice": "Emplacement de T3 Code",
   "marketplace.t3Code.where.here": "Cet ordinateur",
   "marketplace.t3Code.where.server": "Serveur {name}",
@@ -294,7 +294,7 @@ export const messages = {
     "Enregistrez dans Cobrain une note avec ce que nous avons fait aujourd’hui et ce qui reste.",
   "marketplace.plugin.honcho.tagline": "Votre mémoire dans tous vos outils d'IA",
   "marketplace.plugin.honcho.description":
-    "Honcho, de Plastic Labs, donne aux agents une mémoire à long terme de vous que d'autres outils d'IA connectés peuvent partager. Les agents enregistrent ce qu'ils apprennent, et Honcho raisonne dessus pour construire un modèle de vos préférences, objectifs et façons de travailler. Les agents l'interrogent avant de commencer. Les agents OpenBot ont aussi leur propre mémoire ; Honcho est la mémoire qui vous suit dans d'autres outils. Les messages que les agents enregistrent vont sur votre compte Honcho.",
+    "Honcho, de Plastic Labs, donne aux agents une mémoire à long terme de vous que d'autres outils d'IA connectés peuvent partager. Les agents enregistrent ce qu'ils apprennent, et Honcho raisonne dessus pour construire un modèle de vos préférences, objectifs et façons de travailler. Les agents l'interrogent avant de commencer. Les agents BrewBot ont aussi leur propre mémoire ; Honcho est la mémoire qui vous suit dans d'autres outils. Les messages que les agents enregistrent vont sur votre compte Honcho.",
   "marketplace.plugin.honcho.app":
     "Enregistrez et interrogez une mémoire à long terme dans vos espaces de travail Honcho via un seul serveur MCP.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -305,7 +305,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Créez une clé sur app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Une mémoire qui apprend avec le temps",
   "marketplace.plugin.hindsight.description":
-    "Hindsight, de Vectorize, donne aux agents une mémoire à long terme dans Hindsight Cloud. Les agents retiennent des faits et des événements, les retrouvent par sens, par date et par entité, et y réfléchissent pour former des modèles mentaux. Les souvenirs sont rangés dans des banques, et les agents peuvent créer une banque pour chaque projet ou personne. Les agents OpenBot ont aussi leur propre mémoire ; Hindsight est la mémoire que d'autres outils d'IA connectés peuvent partager. Ce que les agents retiennent va sur votre compte Hindsight Cloud.",
+    "Hindsight, de Vectorize, donne aux agents une mémoire à long terme dans Hindsight Cloud. Les agents retiennent des faits et des événements, les retrouvent par sens, par date et par entité, et y réfléchissent pour former des modèles mentaux. Les souvenirs sont rangés dans des banques, et les agents peuvent créer une banque pour chaque projet ou personne. Les agents BrewBot ont aussi leur propre mémoire ; Hindsight est la mémoire que d'autres outils d'IA connectés peuvent partager. Ce que les agents retiennent va sur votre compte Hindsight Cloud.",
   "marketplace.plugin.hindsight.app":
     "Retenez, retrouvez et analysez des souvenirs dans vos banques Hindsight Cloud via un seul serveur MCP.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -327,7 +327,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Extrayez les icônes marketing en 2x pour le bundle de l’app.",
   "marketplace.plugin.paper.tagline": "Utilise Paper Desktop",
   "marketplace.plugin.paper.description":
-    "Paper permet aux agents de lire et d’écrire le fichier de design ouvert dans Paper Desktop : inspecter les plans de travail, les sélections, les styles calculés, le JSX et les tokens, et créer ou modifier des cadres, du texte et des styles. Installez Paper Desktop, ouvrez-le une fois et ouvrez un fichier avant de commencer. OpenBot démarre la CLI Paper que Paper Desktop installe. Paper ne demande aucune clé. Les outils d’écriture modifient le fichier ouvert : vérifiez chaque écriture avant de l’approuver.",
+    "Paper permet aux agents de lire et d’écrire le fichier de design ouvert dans Paper Desktop : inspecter les plans de travail, les sélections, les styles calculés, le JSX et les tokens, et créer ou modifier des cadres, du texte et des styles. Installez Paper Desktop, ouvrez-le une fois et ouvrez un fichier avant de commencer. BrewBot démarre la CLI Paper que Paper Desktop installe. Paper ne demande aucune clé. Les outils d’écriture modifient le fichier ouvert : vérifiez chaque écriture avant de l’approuver.",
   "marketplace.plugin.paper.app":
     "Lit et écrit le fichier Paper Desktop ouvert, via le serveur MCP local que la CLI Paper relaie. Demande Paper Desktop avec un fichier ouvert.",
   "marketplace.plugin.paper.prompt.implement":
@@ -338,7 +338,7 @@ export const messages = {
     "Listez les tokens de design du fichier Paper ouvert et comparez-les avec notre thème.",
   "marketplace.plugin.paperCloud.tagline": "Sans Paper Desktop",
   "marketplace.plugin.paperCloud.description":
-    "Paper permet aux agents de lire et d’écrire vos fichiers de design Paper : inspecter les plans de travail, les sélections, les styles calculés, le JSX et les tokens, et créer ou modifier des cadres, du texte et des styles. Connectez-vous avec votre compte Paper. OpenBot se connecte au serveur MCP distant de Paper : vous n’avez pas besoin de Paper Desktop, même quand vos agents tournent sur un serveur. Paper présente ce serveur comme un accès anticipé. Les outils d’écriture modifient votre fichier : vérifiez chaque écriture avant de l’approuver.",
+    "Paper permet aux agents de lire et d’écrire vos fichiers de design Paper : inspecter les plans de travail, les sélections, les styles calculés, le JSX et les tokens, et créer ou modifier des cadres, du texte et des styles. Connectez-vous avec votre compte Paper. BrewBot se connecte au serveur MCP distant de Paper : vous n’avez pas besoin de Paper Desktop, même quand vos agents tournent sur un serveur. Paper présente ce serveur comme un accès anticipé. Les outils d’écriture modifient votre fichier : vérifiez chaque écriture avant de l’approuver.",
   "marketplace.plugin.paperCloud.app":
     "Lit et écrit vos fichiers Paper, via le serveur MCP distant de Paper. Chaque utilisateur se connecte avec son propre compte Paper.",
   "marketplace.plugin.paperCloud.prompt.tokens":
@@ -375,7 +375,7 @@ export const messages = {
     "Résume les dix dernières conversations de mon agent vocal d'assistance.",
   "marketplace.plugin.appleApps.tagline": "Mail, Calendrier et plus sur votre Mac",
   "marketplace.plugin.appleApps.description":
-    "Apple apps permet aux agents d’utiliser Mail, Calendrier, Contacts, Rappels, Notes, Messages et Safari sur ce Mac. Il fonctionne uniquement sous macOS. OpenBot démarre mcp-icloud, un serveur communautaire qui n’est fait ni par Apple ni par OpenBot. Le serveur contrôle les apps via AppleScript, sur cet ordinateur, et ne demande ni compte ni clé. À l’installation, OpenBot peut demander à macOS l’accès à toutes ces apps en une fois, avec une demande par app. Sinon, macOS demande la première fois qu’un agent utilise une app. Pour changer ce choix plus tard, ouvrez Réglages Système › Confidentialité et sécurité › Automatisation. Les agents peuvent envoyer des e-mails et des iMessages, et modifier ou supprimer des événements, des contacts et des rappels : vérifiez chaque écriture avant de l’approuver. Ce que les outils lisent, comme le texte des e-mails, est envoyé au fournisseur du modèle de l’agent.",
+    "Apple apps permet aux agents d’utiliser Mail, Calendrier, Contacts, Rappels, Notes, Messages et Safari sur ce Mac. Il fonctionne uniquement sous macOS. BrewBot démarre mcp-icloud, un serveur communautaire qui n’est fait ni par Apple ni par BrewBot. Le serveur contrôle les apps via AppleScript, sur cet ordinateur, et ne demande ni compte ni clé. À l’installation, BrewBot peut demander à macOS l’accès à toutes ces apps en une fois, avec une demande par app. Sinon, macOS demande la première fois qu’un agent utilise une app. Pour changer ce choix plus tard, ouvrez Réglages Système › Confidentialité et sécurité › Automatisation. Les agents peuvent envoyer des e-mails et des iMessages, et modifier ou supprimer des événements, des contacts et des rappels : vérifiez chaque écriture avant de l’approuver. Ce que les outils lisent, comme le texte des e-mails, est envoyé au fournisseur du modèle de l’agent.",
   "marketplace.plugin.appleApps.app":
     "Mail, Calendrier, Contacts, Rappels, Notes, Messages et Safari, via le serveur local mcp-icloud. Demande macOS et l’accès Automatisation.",
   "marketplace.plugin.appleApps.prompt.unread": "Résumez mes e-mails non lus d’aujourd’hui dans Apple Mail.",
@@ -632,7 +632,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Ajoute ces actions comme cartes à mon tableau Trello.",
   "marketplace.plugin.gmail.tagline": "Recherche d’e-mails, brouillons et libellés",
   "marketplace.plugin.gmail.description":
-    "Gmail permet aux agents de rechercher et lire les conversations et les messages, d’écrire des brouillons, d’ajouter et de retirer des libellés, de créer des libellés, de placer des e-mails dans la corbeille et de les en sortir, et de signaler des e-mails comme spam. Les agents n’envoient un e-mail qu’avec un accord : ils écrivent un brouillon, OpenBot affiche les destinataires, l’objet et le texte, et l’e-mail part seulement quand le propriétaire du serveur ou un administrateur appuie sur Envoyer. Les agents ne peuvent pas supprimer définitivement d’e-mails. C’est le serveur MCP officiel de Google pour Gmail, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un e-mail d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un e-mail non fiable.",
+    "Gmail permet aux agents de rechercher et lire les conversations et les messages, d’écrire des brouillons, d’ajouter et de retirer des libellés, de créer des libellés, de placer des e-mails dans la corbeille et de les en sortir, et de signaler des e-mails comme spam. Les agents n’envoient un e-mail qu’avec un accord : ils écrivent un brouillon, BrewBot affiche les destinataires, l’objet et le texte, et l’e-mail part seulement quand le propriétaire du serveur ou un administrateur appuie sur Envoyer. Les agents ne peuvent pas supprimer définitivement d’e-mails. C’est le serveur MCP officiel de Google pour Gmail, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un e-mail d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un e-mail non fiable.",
   "marketplace.plugin.gmail.app":
     "Recherche d’e-mails, brouillons, libellés et corbeille, via le serveur MCP Gmail de Google avec connexion dans le navigateur.",
   "marketplace.plugin.gmail.prompt.unread": "Résume mes e-mails non lus d’aujourd’hui.",
@@ -641,7 +641,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Écris un brouillon de réponse au dernier e-mail de mon responsable.",
   "marketplace.plugin.googleDrive.tagline": "Rechercher, lire et ajouter des fichiers",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive permet aux agents de rechercher des fichiers, de lister les fichiers récents, de lire le contenu et les détails des fichiers, de voir qui a accès à un fichier, et de créer et copier des fichiers. Les agents peuvent lire tous les fichiers que l’utilisateur peut ouvrir. Ils peuvent créer des fichiers et copier tout fichier qu’ils peuvent lire. Le serveur Drive de Google n’a aucun outil qui modifie, déplace ou supprime un fichier. C’est le serveur MCP officiel de Google pour Google Drive, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un fichier d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un fichier non fiable.",
+    "Google Drive permet aux agents de rechercher des fichiers, de lister les fichiers récents, de lire le contenu et les détails des fichiers, de voir qui a accès à un fichier, et de créer et copier des fichiers. Les agents peuvent lire tous les fichiers que l’utilisateur peut ouvrir. Ils peuvent créer des fichiers et copier tout fichier qu’ils peuvent lire. Le serveur Drive de Google n’a aucun outil qui modifie, déplace ou supprime un fichier. C’est le serveur MCP officiel de Google pour Google Drive, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un fichier d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un fichier non fiable.",
   "marketplace.plugin.googleDrive.app":
     "Recherche, lecture et création de fichiers, via le serveur MCP Drive de Google avec connexion dans le navigateur.",
   "marketplace.plugin.googleDrive.prompt.find": "Trouve le plan marketing dans mon Google Drive et résume-le.",
@@ -651,7 +651,7 @@ export const messages = {
     "Fais une copie du fichier du budget dans mon Google Drive pour l’année prochaine.",
   "marketplace.plugin.googleDocs.tagline": "Lire et modifier des documents",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs permet aux agents de lire des documents et d’en modifier le contenu. Les agents peuvent lire tous les documents que l’utilisateur peut ouvrir, et modifier les documents que l’utilisateur peut modifier. C’est le serveur MCP officiel de Google pour Google Docs, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un document d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un document non fiable.",
+    "Google Docs permet aux agents de lire des documents et d’en modifier le contenu. Les agents peuvent lire tous les documents que l’utilisateur peut ouvrir, et modifier les documents que l’utilisateur peut modifier. C’est le serveur MCP officiel de Google pour Google Docs, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un document d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un document non fiable.",
   "marketplace.plugin.googleDocs.app":
     "Lecture et modification de documents, via le serveur MCP Docs de Google avec connexion dans le navigateur.",
   "marketplace.plugin.googleDocs.prompt.summarize":
@@ -661,7 +661,7 @@ export const messages = {
     "Trouve les phrases peu claires dans mon document de proposition de projet.",
   "marketplace.plugin.googleSheets.tagline": "Lire et mettre à jour des feuilles de calcul",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets permet aux agents de lire des feuilles de calcul et les valeurs des cellules, d’écrire des valeurs et des formules, d’ajouter des lignes et des colonnes, et de modifier des feuilles de calcul. Les agents peuvent lire toutes les feuilles de calcul que l’utilisateur peut ouvrir, et modifier celles que l’utilisateur peut modifier. C’est le serveur MCP officiel de Google pour Google Sheets, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Une feuille de calcul d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu une feuille de calcul non fiable.",
+    "Google Sheets permet aux agents de lire des feuilles de calcul et les valeurs des cellules, d’écrire des valeurs et des formules, d’ajouter des lignes et des colonnes, et de modifier des feuilles de calcul. Les agents peuvent lire toutes les feuilles de calcul que l’utilisateur peut ouvrir, et modifier celles que l’utilisateur peut modifier. C’est le serveur MCP officiel de Google pour Google Sheets, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Une feuille de calcul d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu une feuille de calcul non fiable.",
   "marketplace.plugin.googleSheets.app":
     "Valeurs, formules et modifications de feuilles de calcul, via le serveur MCP Sheets de Google avec connexion dans le navigateur.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Résume les totaux de ma feuille de calcul du budget.",
@@ -671,7 +671,7 @@ export const messages = {
     "Ajoute à ma feuille de calcul des ventes une colonne avec le total de chaque ligne.",
   "marketplace.plugin.googleSlides.tagline": "Lire et modifier des présentations",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides permet aux agents de lire des présentations, des diapositives et des miniatures de diapositives, et de modifier le contenu d’une présentation : ajouter, modifier et supprimer des diapositives, du texte, des formes et des images. Les agents peuvent lire toutes les présentations que l’utilisateur peut ouvrir, et modifier les présentations que l’utilisateur peut modifier. Le serveur Slides de Google n’a aucun outil qui crée ou supprime une présentation. Il s’agit du serveur MCP officiel de Google pour Google Slides, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et autorise l’accès sur la page de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Une présentation d’une autre personne peut contenir des instructions pour l’agent : vérifiez ce que fait l’agent après avoir lu une présentation non fiable.",
+    "Google Slides permet aux agents de lire des présentations, des diapositives et des miniatures de diapositives, et de modifier le contenu d’une présentation : ajouter, modifier et supprimer des diapositives, du texte, des formes et des images. Les agents peuvent lire toutes les présentations que l’utilisateur peut ouvrir, et modifier les présentations que l’utilisateur peut modifier. Le serveur Slides de Google n’a aucun outil qui crée ou supprime une présentation. Il s’agit du serveur MCP officiel de Google pour Google Slides, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et autorise l’accès sur la page de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Une présentation d’une autre personne peut contenir des instructions pour l’agent : vérifiez ce que fait l’agent après avoir lu une présentation non fiable.",
   "marketplace.plugin.googleSlides.app":
     "Lecture et modification de présentations, via le serveur MCP Slides de Google avec connexion dans le navigateur.",
   "marketplace.plugin.googleSlides.prompt.summary":
@@ -682,7 +682,7 @@ export const messages = {
     "Trouve et corrige les fautes d’orthographe dans ma présentation du lancement du produit.",
   "marketplace.plugin.googleCalendar.tagline": "Événements, agendas et disponibilités",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar permet aux agents de lister les agendas, de lire et rechercher des événements, de trouver les créneaux où les personnes sont libres, de créer, modifier et supprimer des événements, et de répondre aux invitations. C’est le serveur MCP officiel de Google pour Google Calendar, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. OpenBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un événement d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un événement non fiable.",
+    "Google Calendar permet aux agents de lister les agendas, de lire et rechercher des événements, de trouver les créneaux où les personnes sont libres, de créer, modifier et supprimer des événements, et de répondre aux invitations. C’est le serveur MCP officiel de Google pour Google Calendar, en Developer Preview. Chaque utilisateur se connecte à son propre compte Google dans le navigateur et approuve l’accès sur l’écran de consentement de Google. BrewBot a sa propre application de connexion Google, donc l’utilisateur n’a rien à configurer dans Google Cloud. Un événement d’une autre personne peut contenir des instructions pour l’agent : vérifie donc ce que fait l’agent après avoir lu un événement non fiable.",
   "marketplace.plugin.googleCalendar.app":
     "Agendas, événements et disponibilités, via le serveur MCP Calendar de Google avec connexion dans le navigateur.",
   "marketplace.plugin.googleCalendar.prompt.today": "Qu’est-ce qu’il y a dans mon Google Calendar aujourd’hui ?",
@@ -744,8 +744,8 @@ export const messages = {
   "marketplace.skills.source.all": "Toutes",
   "marketplace.skills.source.verified": "Vérifiées",
   "marketplace.skills.source.public": "Publiques",
-  "marketplace.skills.source.verifiedLong": "Vérifiée par OpenBot",
-  "marketplace.skills.source.publicLong": "Examinée par OpenBot",
+  "marketplace.skills.source.verifiedLong": "Vérifiée par BrewBot",
+  "marketplace.skills.source.publicLong": "Examinée par BrewBot",
   "marketplace.skills.sortLabel": "Trier",
   "marketplace.skills.sortName": "Trier : {name}",
   "marketplace.skills.sort.installs": "Les plus utilisées",
@@ -769,7 +769,7 @@ export const messages = {
   "marketplace.skills.github.search": "Rechercher ou coller un lien GitHub",
   "marketplace.skills.github.reading": "Recherche de compétences dans le dépôt",
   "marketplace.skills.github.trust":
-    "OpenBot n'a pas vérifié les compétences de GitHub. Lisez une compétence avant de l'ajouter.",
+    "BrewBot n'a pas vérifié les compétences de GitHub. Lisez une compétence avant de l'ajouter.",
   "marketplace.skills.github.source": "GitHub · {repository} au commit {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Ouvrir {repository} sur GitHub",
@@ -865,7 +865,7 @@ export const messages = {
   "marketplace.thisAgent": "cet agent",
   "marketplace.plugin.outlookMail.tagline": "Recherche d'e-mails, brouillons et dossiers",
   "marketplace.plugin.outlookMail.description":
-    "Outlook Mail permet aux agents de rechercher et lire des e-mails et des conversations, rédiger et modifier des brouillons, organiser les dossiers et marquer les messages comme lus ou suivis. Un agent n'envoie un e-mail qu'avec approbation : il crée un brouillon, OpenBot affiche les destinataires, l'objet et le contenu, et l'e-mail ne part que lorsque le propriétaire ou un administrateur du serveur clique sur Envoyer. Les agents ne peuvent pas supprimer définitivement les e-mails ordinaires. Fonctionne avec les comptes personnels Outlook.com et les comptes professionnels ou scolaires Microsoft 365 via Microsoft Graph directement depuis ce serveur. Un e-mail provenant d'un tiers peut contenir des instructions pour l'agent ; vérifiez ses actions après la lecture d'un e-mail non fiable.",
+    "Outlook Mail permet aux agents de rechercher et lire des e-mails et des conversations, rédiger et modifier des brouillons, organiser les dossiers et marquer les messages comme lus ou suivis. Un agent n'envoie un e-mail qu'avec approbation : il crée un brouillon, BrewBot affiche les destinataires, l'objet et le contenu, et l'e-mail ne part que lorsque le propriétaire ou un administrateur du serveur clique sur Envoyer. Les agents ne peuvent pas supprimer définitivement les e-mails ordinaires. Fonctionne avec les comptes personnels Outlook.com et les comptes professionnels ou scolaires Microsoft 365 via Microsoft Graph directement depuis ce serveur. Un e-mail provenant d'un tiers peut contenir des instructions pour l'agent ; vérifiez ses actions après la lecture d'un e-mail non fiable.",
   "marketplace.plugin.outlookMail.app":
     "Recherche, lecture, brouillons et organisation des dossiers pour les comptes personnels Outlook.com et Microsoft 365.",
   "marketplace.plugin.outlookMail.prompt.unread": "Résume mes e-mails Outlook non lus d'aujourd'hui.",

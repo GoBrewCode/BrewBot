@@ -1,5 +1,5 @@
-import type { ChatPreviewKind } from "@openbot/contracts/chat-preview";
-import { CHAT_VISUAL_MAX_HEIGHT, chatVisualFrameHeight } from "@openbot/contracts/chat-visual";
+import type { ChatPreviewKind } from "@brewbot/contracts/chat-preview";
+import { CHAT_VISUAL_MAX_HEIGHT, chatVisualFrameHeight } from "@brewbot/contracts/chat-visual";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Skeleton, Typography } from "heroui-native";

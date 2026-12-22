@@ -2,22 +2,22 @@ import type {
   AgentImportPreview,
   AgentImportResult,
   AgentImportSkillSource,
+  BrewBotDesktopApi,
   HermesImportPreview,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { AgentImportSources } from "@openbot/ui/features/import/AgentImportSources";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { AgentImportSources } from "@brewbot/ui/features/import/AgentImportSources";
 import {
   type AgentImportPhase,
   type AgentImportSetup,
   AgentImportView,
-} from "@openbot/ui/features/import/AgentImportView";
+} from "@brewbot/ui/features/import/AgentImportView";
 import {
   type HermesImportPhase,
   type HermesImportSelection,
   HermesImportView,
-} from "@openbot/ui/features/import/HermesImportView";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/import/HermesImportView";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, createStore, Match, onSettled, Switch } from "solid-js";
 import { actionToast } from "../../action-toast";
 
@@ -54,10 +54,10 @@ function readSetup(source: AgentImportSkillSource, folder: boolean): AgentImport
 
 type HermesCall = "readHermes" | "chooseHermes" | "applyHermes" | "discardHermes";
 
-export type AgentImportCalls = Omit<OpenBotDesktopApi["agentImport"], HermesCall> & {
+export type AgentImportCalls = Omit<BrewBotDesktopApi["agentImport"], HermesCall> & {
   openExportAgent(): void;
-  hermes?: Pick<OpenBotDesktopApi["agentImport"], Exclude<HermesCall, "chooseHermes">> &
-    Partial<Pick<OpenBotDesktopApi["agentImport"], "chooseHermes">>;
+  hermes?: Pick<BrewBotDesktopApi["agentImport"], Exclude<HermesCall, "chooseHermes">> &
+    Partial<Pick<BrewBotDesktopApi["agentImport"], "chooseHermes">>;
 };
 
 export type HermesFolderPlace = "computer" | "server";

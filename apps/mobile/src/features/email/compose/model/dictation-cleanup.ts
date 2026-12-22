@@ -1,4 +1,4 @@
-import { type AgentProviderRef, isAgentProviderRef } from "@openbot/contracts/ipc";
+import { type AgentProviderRef, isAgentProviderRef } from "@brewbot/contracts/ipc";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 

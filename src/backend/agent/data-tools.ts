@@ -1,12 +1,12 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { redactSecrets } from "@openbot/logging";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { redactSecrets } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { AGENT_DATABASE_LIMITS } from "../agent-data/agent-database-protocol";
 import { checkAgentParameters } from "../agent-data/agent-database-rules";
 import type { AgentDatabaseQueryResult, AgentTableSummary, AgentTables } from "../agent-data/agent-tables";
 import { profileToolErrorMessage } from "./profile-tools";
-import { openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toolStep } from "./tool-operation";
 
 const sql = z.string().min(1).max(AGENT_DATABASE_LIMITS.maxSqlLength);
@@ -64,34 +64,34 @@ export const handleDataTool = Effect.fn("DataTools.handle")(function* (
   tables: AgentTables | null,
 ) {
   if (!isDataTool(tool)) return null;
-  if (!tables) return openBotToolFailure("Shared data is unavailable.");
+  if (!tables) return brewBotToolFailure("Shared data is unavailable.");
 
   switch (tool) {
     case "list_tables": {
       const listed = yield* tables.list().pipe(Effect.mapError((cause) => new ToolOperationFailed({ cause })));
-      return listed.ok ? tableListResult(listed.value) : openBotToolFailure(listed.message);
+      return listed.ok ? tableListResult(listed.value) : brewBotToolFailure(listed.message);
     }
     case "delete_table": {
       const input = yield* toolStep(() => tableNameSchema.parse(args));
       const removed = yield* tables
         .remove(agentId, input.name)
         .pipe(Effect.mapError((cause) => new ToolOperationFailed({ cause })));
-      return removed.ok ? openBotToolResult({ deleted: removed.value }) : openBotToolFailure(removed.message);
+      return removed.ok ? brewBotToolResult({ deleted: removed.value }) : brewBotToolFailure(removed.message);
     }
     default: {
       const statement = yield* toolStep(() => dataStatementSchema.parse(args));
       const parameters = checkAgentParameters(statement.params, statement.sql);
-      if (!parameters.ok) return openBotToolFailure(parameters.message);
+      if (!parameters.ok) return brewBotToolFailure(parameters.message);
       if (tool === "execute_data") {
         const written = yield* tables
           .execute(agentId, statement.sql, parameters.value)
           .pipe(Effect.mapError((cause) => new ToolOperationFailed({ cause })));
-        return written.ok ? openBotToolResult(written.value) : openBotToolFailure(written.message);
+        return written.ok ? brewBotToolResult(written.value) : brewBotToolFailure(written.message);
       }
       const rows = yield* tables
         .query(statement.sql, parameters.value, QUERY_RESULT_BYTES)
         .pipe(Effect.mapError((cause) => new ToolOperationFailed({ cause })));
-      return rows.ok ? readResult(rows.value) : openBotToolFailure(redactSecrets(rows.message));
+      return rows.ok ? readResult(rows.value) : brewBotToolFailure(redactSecrets(rows.message));
     }
   }
 });
@@ -102,7 +102,7 @@ function tableListResult(listed: AgentTableSummary[]) {
     tables.every((table) => table.sql.length <= AGENT_DATABASE_LIMITS.maxCellChars) &&
     Buffer.byteLength(JSON.stringify({ tables })) <= QUERY_PAGE_BYTES
   )
-    return openBotToolResult({ tables });
+    return brewBotToolResult({ tables });
   const summary = {
     tables: tables.map(({ name, ownerAgentId, ownerDeleted, rowCount }) => ({
       name,
@@ -113,10 +113,10 @@ function tableListResult(listed: AgentTableSummary[]) {
     note: "The definitions exceed the page size. Use query_data with SELECT sql FROM sqlite_master WHERE type='table' AND name=? and the table name in params.",
   };
   if (Buffer.byteLength(JSON.stringify(summary)) > QUERY_PAGE_BYTES)
-    return openBotToolFailure(
+    return brewBotToolFailure(
       "The table names exceed the page size. Use query_data with SELECT name FROM sqlite_master WHERE type='table' ORDER BY name.",
     );
-  return openBotToolResult(summary);
+  return brewBotToolResult(summary);
 }
 
 function pageInfo(returnedRows: number) {
@@ -133,13 +133,13 @@ function readResult(result: AgentDatabaseQueryResult) {
   const rows: AgentDatabaseQueryResult["rows"] = [];
   let bytes = Buffer.byteLength(JSON.stringify({ columns, rows, truncated: false }));
   if (bytes > QUERY_RESULT_BYTES)
-    return openBotToolFailure("The column names exceed the page size. Select fewer columns or use shorter aliases.");
+    return brewBotToolFailure("The column names exceed the page size. Select fewer columns or use shorter aliases.");
   for (const row of result.rows) {
     const masked = row.map((cell) => (typeof cell === "string" ? redactSecrets(cell) : cell));
     bytes += Buffer.byteLength(JSON.stringify(masked)) + (rows.length === 0 ? 0 : 1);
     if (bytes > QUERY_RESULT_BYTES) {
       if (!rows.length)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "The first row exceeds the page size. Select fewer columns or read long text in parts with substr().",
         );
       break;
@@ -147,7 +147,7 @@ function readResult(result: AgentDatabaseQueryResult) {
     rows.push(masked);
   }
   const truncated = result.truncated || rows.length < result.rows.length;
-  return openBotToolResult({
+  return brewBotToolResult({
     columns,
     rows,
     truncated,

@@ -1,4 +1,4 @@
-import { poolsProviderAccounts, suggestsNextMessage } from "@openbot/contracts/agent-providers";
+import { poolsProviderAccounts, suggestsNextMessage } from "@brewbot/contracts/agent-providers";
 import {
   type AgentProviderId,
   type AgentProviderStatus,
@@ -17,7 +17,7 @@ import {
   type ProviderAccountPoolStrategy,
   type ProviderAccountStatus,
   type ProviderApiKeyStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Chip, Typography } from "heroui-native";
 import { useRef, useState } from "react";

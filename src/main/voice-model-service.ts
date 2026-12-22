@@ -4,7 +4,7 @@ import { createReadStream, existsSync } from "node:fs";
 import { mkdir, open, rename, rm, stat } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import type { LocalSpeechModelId, LocalVoiceModelId, VoiceModelStatus } from "@openbot/contracts/ipc";
+import type { LocalSpeechModelId, LocalVoiceModelId, VoiceModelStatus } from "@brewbot/contracts/ipc";
 import {
   LOMASUB_OPEN_MODEL_FILES,
   PARAKEET_MODEL_FILES,
@@ -15,13 +15,13 @@ import {
   SUPERTONIC_MODEL_FILES,
   WHISPER_TURBO_MODEL_FILES,
   ZIPFORMER_THAI_MODEL_FILES,
-} from "@openbot/contracts/speech-models";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/speech-models";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Exit, Fiber, Result, Schema, Scope, Stream } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("voice-model-service");
+const logger = createBrewBotLogger("voice-model-service");
 
 export const VOICE_RUNTIME_ADDON = "sherpa-onnx.node";
 export const VOICE_SPEECH_DETECTOR = "silero_vad_v5.onnx";
@@ -135,7 +135,7 @@ export {
   SUPERTONIC_MODEL_DIRECTORY,
   WHISPER_TURBO_MODEL_DIRECTORY,
   ZIPFORMER_THAI_MODEL_DIRECTORY,
-} from "@openbot/contracts/speech-models";
+} from "@brewbot/contracts/speech-models";
 
 const VOICE_MODEL_FILES: Record<DownloadedModelId, readonly VoiceModelFile[]> = {
   "parakeet-tdt-0.6b-v3": PARAKEET_MODEL_FILES,

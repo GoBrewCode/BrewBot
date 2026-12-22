@@ -1,7 +1,7 @@
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import type { MockOpenBotOptions } from "../src/preview/mock-openbot";
+import type { MockBrewBotOptions } from "../src/preview/mock-openbot";
 import {
   AGENT_ID,
   ARCHIVED_MEETING_OPTIONS,
@@ -16,7 +16,7 @@ import {
 import { createAppDom, openChat, PrototypeApp } from "./prototype-support";
 import "./agent-threads-story.css";
 
-function AgentThreadsApp(props: { open: string[]; active: string | null; options?: MockOpenBotOptions }) {
+function AgentThreadsApp(props: { open: string[]; active: string | null; options?: MockBrewBotOptions }) {
   const options = props.options ?? THREAD_OPTIONS;
   localStorage.setItem(
     TABS_KEY,

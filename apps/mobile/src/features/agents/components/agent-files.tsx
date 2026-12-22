@@ -1,5 +1,5 @@
-import type { StorageCategory, StorageUsage, StoredFileRow } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { StorageCategory, StorageUsage, StoredFileRow } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useState } from "react";

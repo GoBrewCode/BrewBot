@@ -1,7 +1,7 @@
 .server-roles {
   display: grid;
   grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
   align-items: start;
   min-width: 0;
 }
@@ -13,20 +13,20 @@
 .server-roles-nav {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   min-width: 0;
 }
 
 .server-roles-search {
-  height: var(--openbot-control-md);
-  border-radius: var(--openbot-radius-pill);
-  padding: 0 var(--openbot-space-3);
+  height: var(--brewbot-control-md);
+  border-radius: var(--brewbot-radius-pill);
+  padding: 0 var(--brewbot-space-3);
 }
 
 .server-roles-search > svg {
   flex: none;
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .server-roles-search input {
@@ -38,27 +38,27 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: var(--openbot-space-1);
+  padding: var(--brewbot-space-1);
   list-style: none;
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-surface);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface);
 }
 
 .server-roles-nav-item.ui-button {
   width: 100%;
   height: auto;
   justify-content: flex-start;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-2);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-2);
   text-align: start;
 }
 
 .server-roles-nav-item.ui-button[data-selected] {
-  background: var(--openbot-bg-control-active);
+  background: var(--brewbot-bg-control-active);
 }
 
 .server-roles-nav-icon {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .server-roles-nav-text {
@@ -76,26 +76,26 @@
 }
 
 .server-roles-nav-name {
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .server-roles-nav-detail {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-xs);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .server-roles-nav-count {
   flex: none;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-xs);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
   font-variant-numeric: tabular-nums;
 }
 
 .server-roles-nav-none {
-  padding: var(--openbot-space-3);
+  padding: var(--brewbot-space-3);
 }
 
 .server-roles-nav-create.ui-button {
@@ -106,22 +106,22 @@
   container: server-roles-detail / inline-size;
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
   min-width: 0;
 }
 
 .server-roles-detail-head {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   min-width: 0;
 }
 
 .server-roles-detail-icon {
   flex: none;
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
-  color: var(--openbot-text-secondary);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
+  color: var(--brewbot-text-secondary);
 }
 
 .server-roles-detail-title {
@@ -143,7 +143,7 @@
 }
 
 .server-roles-agents.settings-modal-card {
-  padding: var(--openbot-space-2);
+  padding: var(--brewbot-space-2);
 }
 
 .server-roles-folder,
@@ -154,21 +154,21 @@
 }
 
 .server-roles-folder:not([data-depth="0"]) {
-  margin-inline-start: var(--openbot-space-4);
+  margin-inline-start: var(--brewbot-space-4);
 }
 
 .server-roles-folder-toggle.ui-button {
   justify-content: flex-start;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   width: 100%;
   background: transparent;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .server-roles-folder-toggle.ui-button:hover {
-  background: var(--openbot-bg-control-hover);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .server-roles-folder-toggle > svg {
@@ -182,13 +182,13 @@
 }
 
 .server-roles-folder-count {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .server-roles-folder-toggle > .server-roles-folder-chevron {
   margin-inline-start: auto;
-  color: var(--openbot-text-muted);
-  transition: rotate var(--openbot-duration-fast) var(--openbot-ease-out);
+  color: var(--brewbot-text-muted);
+  transition: rotate var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .server-roles-folder-chevron[data-collapsed] {
@@ -198,27 +198,27 @@
 .server-roles-agent {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   min-width: 0;
-  min-height: var(--openbot-control-xl);
-  padding: var(--openbot-space-1) var(--openbot-space-2);
-  padding-inline-start: var(--openbot-space-6);
-  border-radius: var(--openbot-radius-md);
+  min-height: var(--brewbot-control-xl);
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
+  padding-inline-start: var(--brewbot-space-6);
+  border-radius: var(--brewbot-radius-md);
 }
 
 .server-roles-agents > .server-roles-agent {
-  padding-inline-start: var(--openbot-space-2);
+  padding-inline-start: var(--brewbot-space-2);
 }
 
 .server-roles-agent:hover {
-  background: var(--openbot-bg-control-hover);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .server-roles-agent-text {
   display: flex;
   flex: 1 1 auto;
   align-items: baseline;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   min-width: 0;
 }
 
@@ -233,20 +233,20 @@
 .server-roles-agent-name {
   flex: none;
   max-width: 100%;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
 }
 
 .server-roles-agent-note {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-xs);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
 }
 
 .server-roles-agent-actions {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 @container server-roles-detail (max-width: 600px) {
@@ -263,16 +263,16 @@
 
 @container server-roles-detail (max-width: 440px) {
   .server-roles-agents.settings-modal-card {
-    padding: var(--openbot-space-1);
+    padding: var(--brewbot-space-1);
   }
 
   .server-roles-agent {
-    gap: var(--openbot-space-2);
-    padding-inline-start: var(--openbot-space-2);
+    gap: var(--brewbot-space-2);
+    padding-inline-start: var(--brewbot-space-2);
   }
 
   .server-roles-folder:not([data-depth="0"]) {
-    margin-inline-start: var(--openbot-space-2);
+    margin-inline-start: var(--brewbot-space-2);
   }
 
   .server-roles-agent-text {
@@ -288,7 +288,7 @@
 .server-roles-add-foot {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .server-roles-add-foot > .ui-button:first-child {
@@ -331,7 +331,7 @@
 }
 
 .server-roles-icon {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .server-roles-member-count {
@@ -348,7 +348,7 @@
 }
 
 .server-roles-level-source {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .server-roles-agent .server-roles-row-level {

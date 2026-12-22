@@ -1,10 +1,10 @@
-import { isManagedRuntimeProvider, type ManagedProviderId } from "@openbot/contracts/agent-providers";
-import type { AgentProviderId, ProviderRuntimeStatus } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { Button, Checkbox, Heading, Text, Toaster, toast } from "@openbot/ui";
-import type { ProviderPickerOption } from "@openbot/ui/components/ProviderPicker";
-import { ProviderPicker } from "@openbot/ui/components/ProviderPicker";
-import { type ProviderUpdate, providerUpdatesToAnnounce } from "@openbot/ui/features/provider-updates/provider-update";
+import { isManagedRuntimeProvider, type ManagedProviderId } from "@brewbot/contracts/agent-providers";
+import type { AgentProviderId, ProviderRuntimeStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { Button, Checkbox, Heading, Text, Toaster, toast } from "@brewbot/ui";
+import type { ProviderPickerOption } from "@brewbot/ui/components/ProviderPicker";
+import { ProviderPicker } from "@brewbot/ui/components/ProviderPicker";
+import { type ProviderUpdate, providerUpdatesToAnnounce } from "@brewbot/ui/features/provider-updates/provider-update";
 import { createEffect, createSignal, createUniqueId, onCleanup, onSettled, Show, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {

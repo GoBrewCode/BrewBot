@@ -8,8 +8,8 @@ import {
   type NearWalletStatus,
   parseNearWalletCreateInput,
   parseNearWalletStatus,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { z } from "zod";
 import { NearWalletService } from "../src/main/near-wallet-service";

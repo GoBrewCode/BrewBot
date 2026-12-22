@@ -1,7 +1,7 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { currentText } from "@openbot/ui/text";
+import { isAvatarMimeType } from "@brewbot/contracts/avatar-images";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { currentText } from "@brewbot/ui/text";
 
 const HOST_PICTURE_SCHEME = "openbot-avatar:";
 const PICTURE_CACHE = "openbot-agent-pictures-v1";

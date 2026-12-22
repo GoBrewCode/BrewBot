@@ -1,6 +1,6 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { leadingAddress } from "@openbot/contracts/chat-tag-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import type { AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_DOCK_LIMITS,
   type AgentApproval,
@@ -24,12 +24,12 @@ import {
   isAttachmentSummary,
   LOCAL_SERVER_ID,
   sameAgentModelChoice,
-  withOpenBotSource,
-} from "@openbot/contracts/ipc";
-import { isAgentTaskActive } from "@openbot/team-client/agent-tasks";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import { approvalIsCut } from "@openbot/team-client/runtime-attention";
-import type { AgentMessage } from "@openbot/ui/data";
+  withBrewBotSource,
+} from "@brewbot/contracts/ipc";
+import { isAgentTaskActive } from "@brewbot/team-client/agent-tasks";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
+import { approvalIsCut } from "@brewbot/team-client/runtime-attention";
+import type { AgentMessage } from "@brewbot/ui/data";
 import {
   AgentDock,
   type AgentDockChatAnswers,
@@ -40,16 +40,16 @@ import {
   type AgentDockChannel as AgentDockUiChannel,
   type AgentDockSeat as AgentDockUiSeat,
   agentDockSeatKey,
-} from "@openbot/ui/features/agent-dock/AgentDock";
-import { isDockAnswer, isDockMessage } from "@openbot/ui/features/agent-dock/AgentDockChat";
-import type { UsageLimitAskCardProps } from "@openbot/ui/features/conversation/BackupModels";
-import { markdownPlainText } from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { threadLists } from "@openbot/ui/features/conversation/threads/thread-items";
-import { DRAFT_THREAD_ID, type ThreadItem } from "@openbot/ui/features/conversation/threads/thread-types";
-import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
-import { sidebarChannelWaits, sidebarUnreadBadge } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import type { SidebarAgentState } from "@openbot/ui/features/sidebar/sidebar-types";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/agent-dock/AgentDock";
+import { isDockAnswer, isDockMessage } from "@brewbot/ui/features/agent-dock/AgentDockChat";
+import type { UsageLimitAskCardProps } from "@brewbot/ui/features/conversation/BackupModels";
+import { markdownPlainText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
+import { threadLists } from "@brewbot/ui/features/conversation/threads/thread-items";
+import { DRAFT_THREAD_ID, type ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
+import { sidebarChannelWaits, sidebarUnreadBadge } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
+import type { SidebarAgentState } from "@brewbot/ui/features/sidebar/sidebar-types";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Match, onCleanup, onSettled, Show, Switch, untrack } from "solid-js";
 import { toAgentMessages } from "../../app-message-projection";
 import { appPort } from "../../app-port";
@@ -913,7 +913,7 @@ function WindowAgentDock(props: { serverId: string }) {
       voice={voice}
       agents={dock.agents()}
       onSelectAgent={(agentId) => selectAgent(agentId)}
-      onOpenLink={(url) => void appPort().openUrl(withOpenBotSource(url))}
+      onOpenLink={(url) => void appPort().openUrl(withBrewBotSource(url))}
       onOpenSettings={() => openAppSettings(null, "agent-dock")}
       onHide={() => setAgentDockPreference({ shown: false })}
       results={dock.results()}
@@ -998,7 +998,7 @@ function ScreenAgentDock(props: { serverId: string }) {
   onSettled(() => {
     const unsubscribe = agentDockPort().agentDock.onAction((action) => {
       if (action.type === "open-link") {
-        void appPort().openUrl(withOpenBotSource(action.url));
+        void appPort().openUrl(withBrewBotSource(action.url));
         return;
       }
       if (action.type === "open-settings") {

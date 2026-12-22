@@ -10,8 +10,8 @@ import {
   Lock,
   Spinner,
   WifiOff,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show } from "solid-js";
 import type { ConnectionBlock } from "./account";
 

@@ -5,12 +5,12 @@ import {
   type ExportInstanceInput,
   INSTANCE_TRANSFER_LIMITS,
   type InstanceTransferPreview,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   INSTANCE_TRANSFER_CHUNK_BYTES,
   INSTANCE_TRANSFER_CHUNKS_V1_LIMITS,
-} from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/instance-transfer-chunks-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Exit } from "effect";
 import { diskSpace } from "../backend/storage-usage";
 import { type ArchiveOperationError, archiveCall, archiveFailure } from "./archive-effects";

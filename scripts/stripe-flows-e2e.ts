@@ -18,16 +18,16 @@ import {
   parseBillingLookupKey,
   storageTierGb,
   storageTierOf,
-} from "@openbot/contracts/billing";
-import { type BillingDetailsRequest, VAT_TAX_RATE } from "@openbot/contracts/billing-details";
+} from "@brewbot/contracts/billing";
+import { type BillingDetailsRequest, VAT_TAX_RATE } from "@brewbot/contracts/billing-details";
 import {
   CREDIT_METADATA,
   CREDIT_METADATA_KIND,
   type CreditCheckoutRequest,
   creditLookupKey,
   creditStops,
-} from "@openbot/contracts/credits";
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/credits";
+import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
 import {
   LICENSE_INCLUDED_USERS,
   LICENSE_LOOKUP_KEYS,
@@ -47,9 +47,9 @@ import {
   licensePeriodAmount,
   licensePlanPrice,
   ORDER_METADATA,
-} from "@openbot/contracts/license";
-import { referralShare } from "@openbot/contracts/referral";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/license";
+import { referralShare } from "@brewbot/contracts/referral";
+import { redactText } from "@brewbot/logging";
 import { type Browser, chromium } from "playwright-core";
 import { z } from "zod";
 import { readLocalRuntimeVars } from "../apps/auth-api/src/server/runtime-env";

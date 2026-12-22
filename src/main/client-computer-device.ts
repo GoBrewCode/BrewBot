@@ -1,8 +1,8 @@
 import {
   CLIENT_COMPUTER_LIMITS,
   type ClientComputerCommand,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
-import type { AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
+import type { AppTranslate } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { type Dialog, type NativeImage, nativeImage, type Shell } from "electron";
 import type { ScreenCaptureFailed } from "../backend/agent/screen-capture";

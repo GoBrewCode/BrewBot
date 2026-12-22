@@ -2,8 +2,8 @@ import {
   BROWSER_ELEMENT_NOTE_LIMITS,
   type BrowserElementNote,
   type BrowserElementPickerLabels,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export const PICKER_WORLD = 1_020;
 export const PICKER_POLL_TIMEOUT_MS = 25_000;

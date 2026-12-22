@@ -1,16 +1,16 @@
-import type { HostedServerEntryPoint } from "@openbot/contracts/hosted-servers";
+import type { HostedServerEntryPoint } from "@brewbot/contracts/hosted-servers";
 import {
   type HostStatus,
   LOCAL_SERVER_ID,
   type ServerNotificationLevel,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import type { TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
-import { WAKE_RECONNECT_STATES } from "@openbot/team-client/hosted-server-wake";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { serverPlanDeletionDates } from "@openbot/ui/features/servers/ServerPlanEnd";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
+import { WAKE_RECONNECT_STATES } from "@brewbot/team-client/hosted-server-wake";
+import { classifyFailure } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import { serverPlanDeletionDates } from "@brewbot/ui/features/servers/ServerPlanEnd";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, onSettled, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { FALLBACK_HOST_STATUS } from "../../app-defaults";

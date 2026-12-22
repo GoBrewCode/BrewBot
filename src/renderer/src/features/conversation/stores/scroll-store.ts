@@ -1,28 +1,28 @@
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import type { AgentMessage } from "@openbot/ui/data";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import type { AgentMessage } from "@brewbot/ui/data";
 import type {
   ActivityGroupMarkerModel,
   RoutineRunToggleMarkerModel,
-} from "@openbot/ui/features/conversation/ChatActionMarker";
-import { groupedMessageIds, groupRoutineCards } from "@openbot/ui/features/conversation/chat-grouping";
+} from "@brewbot/ui/features/conversation/ChatActionMarker";
+import { groupedMessageIds, groupRoutineCards } from "@brewbot/ui/features/conversation/chat-grouping";
 import {
   calculateChatScrollMargin,
   chatHistoryBoundaryReached,
   createChatVirtualizer,
-} from "@openbot/ui/features/conversation/createChatVirtualizer";
-import { scrollToLatestMessage } from "@openbot/ui/features/conversation/MessageNavigation";
+} from "@brewbot/ui/features/conversation/createChatVirtualizer";
+import { scrollToLatestMessage } from "@brewbot/ui/features/conversation/MessageNavigation";
 import {
   anchorNewMessages,
   countableTimelineMessage,
   type NewMessageTally,
   silentAgentAnswer,
   tallyNewMessages,
-} from "@openbot/ui/features/conversation/new-message-tally";
+} from "@brewbot/ui/features/conversation/new-message-tally";
 import {
   scrollToUnreadBoundary,
   unreadMessagesDividerIsVisible,
-} from "@openbot/ui/features/conversation/UnreadMessages";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/UnreadMessages";
+import { currentText } from "@brewbot/ui/text";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, createMemo, createSignal, mapArray, onCleanup, untrack } from "solid-js";
 import { useShowAcpNotes } from "../../../acp-notes-preference";

@@ -1,6 +1,6 @@
-import { ProviderLogo } from "@openbot/brand";
-import type { AppTextKey } from "@openbot/i18n";
-import { Bot, Button, buttonVariants, ChevronDown, DropdownMenu, Play, TriangleAlert } from "@openbot/ui";
+import { ProviderLogo } from "@brewbot/brand";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Bot, Button, buttonVariants, ChevronDown, DropdownMenu, Play, TriangleAlert } from "@brewbot/ui";
 import { Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

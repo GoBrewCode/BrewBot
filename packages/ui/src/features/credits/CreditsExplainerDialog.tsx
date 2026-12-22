@@ -1,5 +1,5 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import { type CreditMediaModel, creditModelCostsLive } from "@openbot/contracts/credit-media";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
+import { type CreditMediaModel, creditModelCostsLive } from "@brewbot/contracts/credit-media";
 import {
   CREDIT_CLIP_SECONDS,
   CREDIT_MODEL_COSTS,
@@ -7,9 +7,9 @@ import {
   type CreditModelCost,
   creditStopPrice,
   creditStops,
-} from "@openbot/contracts/credits";
-import { LICENSE_MONTHLY_CREDITS } from "@openbot/contracts/license";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/credits";
+import { LICENSE_MONTHLY_CREDITS } from "@brewbot/contracts/license";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   ArrowRight,
   AudioLines,
@@ -23,9 +23,9 @@ import {
   Image,
   MessageCircle,
   X,
-} from "@openbot/ui";
-import { RollingPrice } from "@openbot/ui/rolling-price";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { RollingPrice } from "@brewbot/ui/rolling-price";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { formatMinorMoney } from "../billing/money";
 import { CreditIcon } from "./CreditIcon";

@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { completeLines } from "./complete-lines";
 
@@ -27,7 +27,7 @@ const { ConversationRuntime } = await import("../src/backend/agent/conversation-
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const FAKE_CODEX = `#!/usr/bin/env node
@@ -117,7 +117,7 @@ async function installFakeCodex(directory: string): Promise<string> {
 }
 
 function runtime(executable: string) {
-  const store = new AgentStore(join(root, "profile"), home, new OpenBotDatabase(join(root, "profile")));
+  const store = new AgentStore(join(root, "profile"), home, new BrewBotDatabase(join(root, "profile")));
   const providers = new ProviderRuntime({
     offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter(
       (id) => id !== "codex" && id !== "opencode",

@@ -1,5 +1,5 @@
-import type { ConversationMemoryChange, ConversationMemoryChangeAction } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { ConversationMemoryChange, ConversationMemoryChangeAction } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { View } from "react-native";

@@ -1,6 +1,6 @@
-import type { AppTranslate, MessageCatalog, TranslatedLocale } from "@openbot/i18n";
-import { localeDirection, resolveLocale } from "@openbot/i18n/locale";
-import { createTranslate } from "@openbot/i18n/message";
+import type { AppTranslate, MessageCatalog, TranslatedLocale } from "@brewbot/i18n";
+import { localeDirection, resolveLocale } from "@brewbot/i18n/locale";
+import { createTranslate } from "@brewbot/i18n/message";
 import { getLanguage } from "obsidian";
 
 declare const OPENBOT_CATALOGS: Record<TranslatedLocale, MessageCatalog>;

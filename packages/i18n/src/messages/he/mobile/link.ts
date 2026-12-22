@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "OpenBot לא הצליח להתחבר. יש לנסות שוב.",
+  "mobile.link.connectFailed": "BrewBot לא הצליח להתחבר. יש לנסות שוב.",
   "mobile.link.invite.signInTitle": "התחברות להצטרפות לשרת הזה",
   "mobile.link.invite.signInDescription": "יש לסרוק את קוד ה-QR ב-OpenBot במחשב. לאחר מכן אפשר לעיין בהזמנה.",
   "mobile.link.invite.cancel": "ביטול ההזמנה",
@@ -10,10 +10,10 @@ export const messages = {
   "mobile.link.pairing.alreadySignedIn": "כבר התחברת. יש להתנתק בהגדרות לפני חיבור חשבון אחר.",
   "mobile.link.pairing.description": "יש להמשיך רק אם ביקשת את קישור Mobile Connect הזה מהמחשב.",
   "mobile.link.pairing.accountService":
-    "הקישור הזה מתחבר לשירות החשבונות בכתובת {origin}, ולא לשירות החשבונות של OpenBot.",
+    "הקישור הזה מתחבר לשירות החשבונות בכתובת {origin}, ולא לשירות החשבונות של BrewBot.",
   "mobile.link.pairing.connect": "חיבור",
   "mobile.link.plugin.title": "פתיחת דף התוסף",
-  "mobile.link.plugin.description": "הצגת התוסף הזה באתר של OpenBot.",
+  "mobile.link.plugin.description": "הצגת התוסף הזה באתר של BrewBot.",
   "mobile.link.plugin.openFailed": "לא ניתן לפתוח את דף התוסף.",
   "mobile.link.plugin.view": "הצגת התוסף",
   "mobile.link.email.title": "פתיחת ההודעה במחשב",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "מיומנות מהחנות, גרסה {version}",
   "mobile.link.template.server.title": "הוספה לשרת",
   "mobile.link.template.server.footer": "מוצגים רק שרתים שבהם יש לך תפקיד של בעלים או מנהל.",
-  "mobile.link.template.server.updateRequired": "יש לעדכן את OpenBot בשרת הזה כדי להוסיף סוכנים משותפים.",
+  "mobile.link.template.server.updateRequired": "יש לעדכן את BrewBot בשרת הזה כדי להוסיף סוכנים משותפים.",
   "mobile.link.template.server.none": "כדי להוסיף סוכן משותף צריך להיות בעלים או מנהל של שרת.",
   "mobile.link.template.install.action": "הוספת סוכן",
   "mobile.link.template.install.pending": "מוסיף…",
@@ -47,17 +47,17 @@ export const messages = {
   "mobile.link.template.error.title": "לא ניתן לטעון את הסוכן",
   "mobile.link.template.error.loadFailed": "לא ניתן לקרוא את הסוכן המשותף. יש לנסות שוב.",
   "mobile.link.template.error.unsupported":
-    "השרת הזה לא יכול להוסיף סוכנים משותפים. יש לעדכן את OpenBot במחשב שמריץ את השרת.",
+    "השרת הזה לא יכול להוסיף סוכנים משותפים. יש לעדכן את BrewBot במחשב שמריץ את השרת.",
   "mobile.link.mcpInstall.signInTitle": "התחבר כדי להוסיף את שרת ה-MCP הזה",
   "mobile.link.mcpInstall.signInDescription":
     "סרוק את קוד ה-QR ב-OpenBot במחשב. אחר כך תוכל לבדוק את שרת ה-MCP לפני שתוסיף אותו.",
   "mobile.link.mcpInstall.description": "קישור חיצוני מבקש להוסיף את שרת ה-MCP ‏{name} בכתובת {url}.",
   "mobile.link.mcpInstall.notSaved":
-    "OpenBot לא שומר דבר עד שתבדוק את הפרטים ותקיש על הוספה בעמוד הבא. המשך רק אם אתה סומך על הקישור הזה.",
+    "BrewBot לא שומר דבר עד שתבדוק את הפרטים ותקיש על הוספה בעמוד הבא. המשך רק אם אתה סומך על הקישור הזה.",
   "mobile.link.mcpInstall.server.title": "הוספה לשרת",
   "mobile.link.mcpInstall.server.footer": "מוצגים רק שרתים שבהם אתה יכול לנהל שרתי MCP.",
   "mobile.link.mcpInstall.server.none":
-    "אינך יכול להוסיף שרתי MCP בשרתים שלך. בקש מבעלים או ממנהל, או עדכן את OpenBot בשרת.",
+    "אינך יכול להוסיף שרתי MCP בשרתים שלך. בקש מבעלים או ממנהל, או עדכן את BrewBot בשרת.",
   "mobile.link.mcpInstall.refused.title": "לא ניתן להוסיף את שרת ה-MCP הזה",
   "mobile.link.mcpInstall.refused.config": "הקישור הזה פגום או בתבנית ש-OpenBot לא יכול לקרוא.",
   "mobile.link.mcpInstall.refused.name": "בקישור הזה אין שם שרת תקין.",
@@ -66,6 +66,6 @@ export const messages = {
   "mobile.link.mcpInstall.refused.transport":
     "הקישור הזה משתמש בתעבורת SSE. קישורים יכולים להוסיף רק שרתי MCP שמשתמשים ב-Streamable HTTP.",
   "mobile.link.mcpInstall.refused.credentials":
-    "הקישור הזה מכיל כותרות או ערכי סביבה, למשל מפתחות. OpenBot לא לוקח אותם מקישור. הוסף את השרת ידנית.",
+    "הקישור הזה מכיל כותרות או ערכי סביבה, למשל מפתחות. BrewBot לא לוקח אותם מקישור. הוסף את השרת ידנית.",
   "mobile.link.mcpInstall.refused.url": "בקישור הזה אין כתובת שרת http או https תקינה.",
 } as const satisfies PartialTranslation<typeof source>;

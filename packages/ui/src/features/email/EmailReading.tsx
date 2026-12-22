@@ -1,4 +1,4 @@
-import { EMAIL_READER_INPUTS, emailTextSegments } from "@openbot/brand/email-html";
+import { EMAIL_READER_INPUTS, emailTextSegments } from "@brewbot/brand/email-html";
 import {
   canSendFromEmailAddress,
   EMAIL_LIMITS,
@@ -8,7 +8,7 @@ import {
   type EmailPerson,
   emailReplyAllAddresses,
   emailReplyFrom,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AppWindow,
   Archive,
@@ -39,8 +39,8 @@ import {
   Star,
   Tag,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { Composer, composeContent, type EmailDraft, FromMenu } from "./EmailCompose";
 import { DictationGlow } from "./EmailDictation";

@@ -1,7 +1,7 @@
-import type { WithdrawFeedbackStatus } from "@openbot/contracts/ipc";
-import { Heading, Text } from "@openbot/ui";
-import type { AgentMessage, AgentProfile, ChatActionMarkerModel } from "@openbot/ui/data";
-import { ChatActionMarker } from "@openbot/ui/features/conversation/ChatActionMarker";
+import type { WithdrawFeedbackStatus } from "@brewbot/contracts/ipc";
+import { Heading, Text } from "@brewbot/ui";
+import type { AgentMessage, AgentProfile, ChatActionMarkerModel } from "@brewbot/ui/data";
+import { ChatActionMarker } from "@brewbot/ui/features/conversation/ChatActionMarker";
 import { createSignal, For } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

@@ -19,21 +19,21 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as sleep } from "node:timers/promises";
-import { LOCAL_SERVER_ID, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { isNumber } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type BrewBotDesktopApi, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { isNumber } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { z } from "zod";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 import { RUN_MARKER_FILE } from "../src/main/run-marker";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
-const logger = createOpenBotLogger("release-upgrade-e2e");
+const logger = createBrewBotLogger("release-upgrade-e2e");
 const REPOSITORY = "openbot-hub/openbot";
 const OUT = resolve(import.meta.dirname, "../.openbot-build/release-upgrade-e2e");
 const LAUNCH_LIMIT_MS = 5 * 60_000;
@@ -825,7 +825,7 @@ async function checkDatabase(
   previousRowCounts: ReadonlyMap<string, number>,
 ): Promise<DatabaseReport> {
   const fresh = new DatabaseSync(":memory:");
-  migrateOpenBotDatabase(fresh);
+  migrateBrewBotDatabase(fresh);
   const expectedVersions = appliedVersions(fresh);
   const expectedTables = tableColumns(fresh);
   fresh.close();

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -14,7 +14,7 @@ function databaseAt(version: number): DatabaseSync {
   db.exec(`CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
     CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
   return db;
 }
@@ -22,7 +22,7 @@ function databaseAt(version: number): DatabaseSync {
 function latestDatabase(): DatabaseSync {
   const db = new DatabaseSync(":memory:");
   databases.push(db);
-  migrateOpenBotDatabase(db);
+  migrateBrewBotDatabase(db);
   return db;
 }
 
@@ -70,7 +70,7 @@ describe("migration guards", () => {
       const violationsBefore = db.prepare("PRAGMA foreign_key_check").all();
       expect(violationsBefore).toHaveLength(2);
 
-      migrateOpenBotDatabase(db);
+      migrateBrewBotDatabase(db);
 
       expect(versions(db)).toEqual(range(8, LATEST_SCHEMA_VERSION));
       expect(contents(db)).toMatchObject(before);
@@ -91,12 +91,12 @@ describe("migration guards", () => {
     const threadsBefore = db.prepare("SELECT * FROM projection_threads").all();
     const schemaBefore = db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all();
 
-    expect(() => migrateOpenBotDatabase(db)).toThrow(
+    expect(() => migrateBrewBotDatabase(db)).toThrow(
       expect.objectContaining({
-        message: "OpenBot database migration to version 28 failed.",
+        message: "BrewBot database migration to version 28 failed.",
         cause: expect.objectContaining({
           message:
-            "OpenBot database migration produced 1 foreign-key violation(s) in projection_turns -> projection_threads.",
+            "BrewBot database migration produced 1 foreign-key violation(s) in projection_turns -> projection_threads.",
         }),
       }),
     );
@@ -106,11 +106,11 @@ describe("migration guards", () => {
     expect(contents(db)).toEqual(before);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
 
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 28 failed");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 28 failed");
     expect(contents(db)).toEqual(before);
 
     db.exec("DROP TRIGGER break_reference");
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(versions(db)).toEqual(range(8, LATEST_SCHEMA_VERSION));
     expect(contents(db)).toMatchObject(before);
   });
@@ -120,8 +120,8 @@ describe("migration guards", () => {
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(missing);
     const schemaBefore = db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all();
 
-    expect(() => migrateOpenBotDatabase(db)).toThrow(
-      `OpenBot database migration history is missing version ${missing}.`,
+    expect(() => migrateBrewBotDatabase(db)).toThrow(
+      `BrewBot database migration history is missing version ${missing}.`,
     );
     expect(versions(db)).toEqual(range(8, LATEST_SCHEMA_VERSION).filter((version) => version !== missing));
     expect(db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all()).toEqual(schemaBefore);

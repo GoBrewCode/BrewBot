@@ -20,7 +20,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "추가한 사용자의 결제에 실패했어요. 결제 수단을 업데이트한 후 다시 시도해 주세요.",
   "error.billing.licenseUnavailable": "지금은 라이선스를 사용할 수 없어요.",
-  "error.billing.googleAppsHostRequired": "OpenBot 서버만 Google 앱 호출을 구매할 수 있습니다.",
+  "error.billing.googleAppsHostRequired": "BrewBot 서버만 Google 앱 호출을 구매할 수 있습니다.",
   "error.billing.googleAppsRequestInvalid": "Google 앱 호출 요청이 잘못되었습니다.",
   "error.billing.googleAppsMonthInvalid": "Google 앱 호출은 이번 달 또는 지난달 분만 구매할 수 있습니다.",
   "error.billing.googleAppsBlockReleased": "이 Google 앱 호출 구매가 중지되었습니다. 새 요청 ID로 다시 보내세요.",
@@ -31,7 +31,7 @@ export const messages = {
   "error.billing.licensePlanChange":
     "이 라이선스는 해당 요금제로 변경할 수 없어요. 라이선스를 취소한 후 새 요금제를 구매해 주세요.",
   "error.billing.noLicense": "이 계정에는 라이선스가 없어요.",
-  "error.billing.countryRequired": "결제 전에 청구 국가를 입력해 주세요. OpenBot을 업데이트한 다음 다시 시도해 주세요.",
+  "error.billing.countryRequired": "결제 전에 청구 국가를 입력해 주세요. BrewBot을 업데이트한 다음 다시 시도해 주세요.",
   "error.billing.detailsInvalid": "국가와 VAT ID를 확인해 주세요. VAT ID는 선택한 국가의 것이어야 해요.",
   "error.billing.vatIdInvalid":
     "EU VAT 시스템에서 이 VAT ID를 찾을 수 없어요. 번호를 확인하거나 VAT ID 없이 계속해 주세요.",

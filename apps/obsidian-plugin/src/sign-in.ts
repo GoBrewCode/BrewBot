@@ -1,5 +1,5 @@
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
-import { normalizeEmailAddress, normalizeOneTimeCode } from "@openbot/contracts/validation";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
+import { normalizeEmailAddress, normalizeOneTimeCode } from "@brewbot/contracts/validation";
 import { type App, Notice, setIcon } from "obsidian";
 import { accountOrigin, requestCode, revokeSession, type Session, verifyCode } from "./account";
 import { CHAT_ICON } from "./controls";

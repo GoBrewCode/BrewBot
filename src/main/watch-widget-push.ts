@@ -1,6 +1,6 @@
-import type { ChannelSummary, TeamMemberSummary, TeamRole } from "@openbot/contracts/ipc";
-import type { WatchPushEnvironment } from "@openbot/contracts/watch-protocol";
-import { toLogValue } from "@openbot/logging";
+import type { ChannelSummary, TeamMemberSummary, TeamRole } from "@brewbot/contracts/ipc";
+import type { WatchPushEnvironment } from "@brewbot/contracts/watch-protocol";
+import { toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Schema, Scope } from "effect";
 import type { TeamApiAgents } from "./team-api/dependencies";
 import { WATCH_READ_OPTIONS, type WatchRelayMember } from "./watch-relay-commands";

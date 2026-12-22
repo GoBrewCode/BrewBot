@@ -1,4 +1,4 @@
-import type { AccountLivePresence } from "@openbot/contracts/account-live";
+import type { AccountLivePresence } from "@brewbot/contracts/account-live";
 import { type ClientTimer, clientRuntime } from "./client-runtime";
 
 export const HOST_PRESENCE_ONLINE_SPREAD_MS = 1_000;

@@ -1,4 +1,4 @@
-import type { WidgetIconName } from "@openbot/contracts/custom-widget-design";
+import type { WidgetIconName } from "@brewbot/contracts/custom-widget-design";
 import type { IconShape } from "./icon-shape";
 import {
   Activity,

@@ -1,4 +1,4 @@
-import type { FilePreview } from "@openbot/contracts/ipc";
+import type { FilePreview } from "@brewbot/contracts/ipc";
 import { strToU8, zipSync } from "fflate";
 import { createSignal, onCleanup } from "solid-js";
 import { buildPdf } from "../src/preview/mock-pdf";

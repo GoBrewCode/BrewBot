@@ -2,7 +2,7 @@ import {
   type NumberedShortcut,
   numberedShortcutIndex,
   SHORTCUT_COMMANDS,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { matchesShortcut, shortcutEnvironment } from "../../keyboard-shortcut-preference";
 import { isOpenSettingsShortcut } from "../settings/settings-shortcut";
 

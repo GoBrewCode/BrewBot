@@ -1,6 +1,5 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AccountUsage,
   AgentModelId,
@@ -13,9 +12,10 @@ import type {
   CustomAgentSummary,
   CustomProviderSummary,
   ProviderRuntimeStatus,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { Button, Field, Input, Textarea } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
+import { Button, Field, Input, Textarea } from "@brewbot/ui";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import { createHotkey } from "@tanstack/solid-hotkeys";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import {

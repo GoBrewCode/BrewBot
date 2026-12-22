@@ -1,4 +1,4 @@
-import { isMobileMcpSignInReturn, mcpSignInReturnQuery } from "@openbot/contracts/mcp-sign-in-return";
+import { isMobileMcpSignInReturn, mcpSignInReturnQuery } from "@brewbot/contracts/mcp-sign-in-return";
 import * as SecureStore from "expo-secure-store";
 import { Linking } from "react-native";
 import { z } from "zod";

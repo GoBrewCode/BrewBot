@@ -2,7 +2,7 @@
 
 ## iPhone Live Activity updates
 
-The phone and a host build the same Live Activity view with `@openbot/team-client`:
+The phone and a host build the same Live Activity view with `@brewbot/team-client`:
 `dynamic-island-coordinator.ts` gives the state, and `live-activity-props.ts` turns it into the props
 that the widget shows. While the app runs, `use-live-activity.ts` publishes them itself.
 
@@ -73,7 +73,7 @@ A host sends an iOS notification when an agent finishes a turn, stops with an er
 message or a routine run (`error` with the code `delivery_start_failed`), or waits for input, an
 approval, or a step in the browser (`browser-takeover-requested`, also for a password or a code).
 The desktop and the web client notify about the same events (`agentEventCanNotify`), and all three
-decide as one: `notificationForAgentEvent` in `@openbot/team-client` applies the level of the server
+decide as one: `notificationForAgentEvent` in `@brewbot/team-client` applies the level of the server
 (`all`, or `needs-me` for the events that wait for the user), or the member's own level of the agent
 (`agent-notification-levels-v1`, see [servers](servers.md)), the switch of the agent, and the quiet
 routine runs. The desktop and the web client close the notification of a request when an
@@ -591,7 +591,7 @@ a resource are read again, so the note stays current.
 `taskWaits` leaves out a task that waits because its owner, or the lead that must route it, is at a
 usage limit (#24399). Each client makes this note itself, from the agent usage limits that it already
 reads (`agent-usage-limit-v1` on a joined server), with `channelLimitWaits` in
-`@openbot/team-client/channel-limit-waits`: "Waiting - {name} is at its usage limit until {reset}",
+`@brewbot/team-client/channel-limit-waits`: "Waiting - {name} is at its usage limit until {reset}",
 or the form with no time when the reset time is unknown or past. It takes each queued task whose root
 task is not stopped and whose dependencies are all on the page and completed, and the agent of the
 task (or the lead when the task has no owner). The notes above the composer and on the phone show
@@ -699,7 +699,7 @@ the person asks for another member or for help, or when a part clearly needs ano
   review does. When the lead's provider or model is not available, the summary uses the model of
   another visible member (#3957).
 - An isolated channel (`Channel.isolated`, off by default, in `channel_json`, so no migration) keeps
-  what its members learn there (#4332). `OpenBotToolRouter` saves `openbot.remember` of a channel turn
+  what its members learn there (#4332). `BrewBotToolRouter` saves `openbot.remember` of a channel turn
   as a channel memory (`channel_remember`), and refuses a `memoryId`, so a channel cannot change an
   agent memory. Agent memories still reach the channel. The packet gives `isolated: true` in the
   channel facts with a rule line, and a line when a person turns it off. A save without the field
@@ -721,7 +721,7 @@ the person asks for another member or for help, or when a part clearly needs ano
   do not move them, because the paths belong to the old computer; agent folders do the same.
 - The Browser setting of a channel (`Channel.browser`, in `channel_json`, so no migration) says which
   members can use the browser there (#4135): every member (absent, or `{ kind: "members" }`), one
-  member (`{ kind: "member", agentId }`), or no member (`{ kind: "none" }`). `OpenBotToolRouter`
+  member (`{ kind: "member", agentId }`), or no member (`{ kind: "none" }`). `BrewBotToolRouter`
   refuses an `openbot_browser` call of a channel thread that the setting forbids, and the answer tells
   the agent to give the browser step to the browser member with `channel_assign`. The packet gives
   `browser` in the channel facts with a rule line for each member, and a line when a person gives the
@@ -864,7 +864,7 @@ the answer. Every answer comes from OpenBot.
 - **Install.** The desktop asks `POST /v2/slack/authorize` for Slack's install URL, with a one-use host
   key. The Worker exchanges the code at `/v2/slack/callback`, because the app's client secret lives
   there. It links the workspace to the host in D1 (`slack_workspace_routes`: team, host, account; no
-  token) and seals the bot token to the host key (`@openbot/contracts/slack-workspace-grant`). The
+  token) and seals the bot token to the host key (`@brewbot/contracts/slack-workspace-grant`). The
   page `/slack/connect` opens `openbot://slack-workspace`. Only the account that linked a workspace
   can move it to another of its hosts; another account gets `slack_workspace_taken`.
 - **Events.** Slack posts every workspace's events and button presses to one URL,
@@ -905,7 +905,7 @@ the answer. Every answer comes from OpenBot.
 
 Telegram uses the same socket with one difference: one OpenBot bot serves every user, so its token
 must not reach any host. Only Signal has it (`TELEGRAM_BOT_TOKENS`), and the contract is
-`@openbot/contracts/signal-protocol/telegram-route`.
+`@brewbot/contracts/signal-protocol/telegram-route`.
 
 - **Link.** A connection is one chat. The desktop asks `POST /v2/remote/hosts/<id>/telegram-link`
   (machine token) for a one-use code, and opens `t.me/<bot>?startgroup=<code>` or `?start=<code>`.
@@ -1006,7 +1006,7 @@ transport for its events. `messaging-types.ts` is the seam; the core never reads
   `MessagingService.#receive` names each user mention (`InboundMessage.mentionedUserIds`) with the
   adapter's name cache; the adapters do the same for context messages.
 - **Tools.** `messaging_remember`, `messaging_forget_memory` and `messaging_history` are deferred
-  `openbot` tools. `OpenBotToolRouter` finds the link from the calling turn's execution thread and
+  `openbot` tools. `BrewBotToolRouter` finds the link from the calling turn's execution thread and
   refuses a call from any other thread; no argument names a connection or a channel. The history
   tool calls the adapter's `recent` through `MessagingThreads.setHistorySource`. A fact is not saved
   from a direct message. The two outbound tools, `messaging_list_places` and `messaging_post`, are
@@ -1091,7 +1091,7 @@ the token and does the platform work for the hosts:
 - **Install.** As for Slack: `POST /v2/discord/authorize`, `/v2/discord/callback` (scope `bot`, the
   Worker exchanges the code, revokes the user token it gets, and links the guild in D1
   `discord_guild_routes`), the page `/discord/connect` and `openbot://discord-guild`. The sealed grant
-  (`@openbot/contracts/discord-guild-grant`, on `host-grant.ts`) names the guild and holds no token.
+  (`@brewbot/contracts/discord-guild-grant`, on `host-grant.ts`) names the guild and holds no token.
   Another account gets `discord_guild_taken`.
 - **Events.** Signal keeps one Gateway connection (`@discordjs/ws`) with the guilds, guild messages
   and direct messages intents, and no privileged intent. It passes on only a guild message that
@@ -1099,7 +1099,7 @@ the token and does the platform work for the hosts:
   Discord at once. Discord makes that role, with the bot's name, when the bot joins a guild, and its
   autocomplete can choose it instead of the bot. Signal finds the role by its `tags.bot_id` in the
   guild and role events, and keeps only its ID in memory. It normalizes each message into
-  `DiscordDelivery` (`@openbot/contracts/signal-protocol/discord-api`), takes the bot's own mention
+  `DiscordDelivery` (`@brewbot/contracts/signal-protocol/discord-api`), takes the bot's own mention
   and role mention out, and sends a `discord-delivery` frame to the `ingress` socket that holds a
   Discord route ticket for the guild. The ticket mirrors the Slack one (audience
   `openbot-discord-route`, `/v2/remote/hosts/:id/discord-route`, `discord-route-revoked`,

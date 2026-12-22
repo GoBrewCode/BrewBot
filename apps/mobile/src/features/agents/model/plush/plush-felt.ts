@@ -1,3 +1,5 @@
+import { plushAvatarExpression } from "@brewbot/brand/bloub-avatar";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
 import {
   type BotExpression,
   dotPulse,
@@ -8,8 +10,6 @@ import {
   type StateId,
 } from "@norbert_bodziony/bloub";
 import { tintRamp as baseTintRamp, bodyTintRamp } from "@norbert_bodziony/bloub/plush/appearance";
-import { plushAvatarExpression } from "@openbot/brand/bloub-avatar";
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
 
 const clamp01 = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;

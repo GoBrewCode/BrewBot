@@ -89,7 +89,7 @@ export const messages = {
     "“{name}” akan dihapus dari disk. Pesan yang menampilkannya tetap ada di obrolan tanpa file tersebut.",
   "mobile.agent.files.keep": "Pertahankan",
   "mobile.agent.files.deleteFailed": "Gagal menghapus file",
-  "mobile.agent.files.deleteFailedBody": "OpenBot gagal menghapus file ini.",
+  "mobile.agent.files.deleteFailedBody": "BrewBot gagal menghapus file ini.",
   "mobile.agent.files.downloading": "Mengunduh…",
   "mobile.agent.files.removeNamed": "Hapus {name}",
   "mobile.agent.files.deleteNamed": "Hapus {name}",
@@ -146,12 +146,12 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Dijeda",
   "mobile.agent.info.noRoutines": "Belum ada rutinitas.",
   "mobile.agent.info.addRoutine": "Tambahkan rutinitas",
-  "mobile.agent.info.skillsUnsupported": "Host ini tidak mendukung keahlian. Perbarui OpenBot di host.",
+  "mobile.agent.info.skillsUnsupported": "Host ini tidak mendukung keahlian. Perbarui BrewBot di host.",
   "mobile.agent.info.noSkills": "Belum ada keahlian.",
   "mobile.agent.info.skillsManaged": "Keahlian agen ini dikelola di host.",
   "mobile.agent.info.skillsAddOnComputer":
-    "Gunakan + untuk membuat keahlian bersama agen ini. Tambahkan keahlian dari Marketplace melalui OpenBot di komputer atau aplikasi web.",
-  "mobile.agent.info.filesUnsupported": "Host ini tidak mendukung pengelolaan file. Perbarui OpenBot di host.",
+    "Gunakan + untuk membuat keahlian bersama agen ini. Tambahkan keahlian dari Marketplace melalui BrewBot di komputer atau aplikasi web.",
+  "mobile.agent.info.filesUnsupported": "Host ini tidak mendukung pengelolaan file. Perbarui BrewBot di host.",
   "mobile.agent.info.memoryGone": "Memori ini tidak lagi tersedia.",
   "mobile.agent.info.routineGone": "Rutinitas ini tidak lagi tersedia.",
   "mobile.agent.skill.workspaceFolder": "Folder ruang kerja",
@@ -163,7 +163,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Hapus instalasi",
   "mobile.agent.skill.uninstallNamed": "Hapus instalasi {name}",
   "mobile.agent.skill.uninstallTitle": "Hapus instalasi {name}?",
-  "mobile.agent.skill.uninstallBody": "OpenBot akan menghapus keahlian ini dari agen. Riwayat obrolan tetap ada.",
+  "mobile.agent.skill.uninstallBody": "BrewBot akan menghapus keahlian ini dari agen. Riwayat obrolan tetap ada.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Keahlian ini memiliki perubahan lokal di ruang kerja agen. Menghapus instalasi akan menghapus file tersebut. Riwayat obrolan tetap ada.",
   "mobile.agent.skill.uninstalling": "Menghapus instalasi…",
@@ -176,11 +176,11 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "Gagal memperbarui {name}.",
   "mobile.agent.skill.replaceTitle": "Ganti perubahan lokal pada {name}?",
   "mobile.agent.skill.replaceBody":
-    "Keahlian ini memiliki perubahan lokal di ruang kerja agen. OpenBot akan menggantinya dengan v{version}. Perubahan Anda akan hilang. Riwayat obrolan tetap ada.",
+    "Keahlian ini memiliki perubahan lokal di ruang kerja agen. BrewBot akan menggantinya dengan v{version}. Perubahan Anda akan hilang. Riwayat obrolan tetap ada.",
   "mobile.agent.skill.replace": "Ganti",
   "mobile.agent.skill.enableFailed": "Gagal mengaktifkan {name}.",
   "mobile.agent.skill.disableFailed": "Gagal menonaktifkan {name}.",
-  "mobile.agent.skill.manageUnsupported": "Host ini tidak dapat mengubah keahlian. Perbarui OpenBot di host.",
+  "mobile.agent.skill.manageUnsupported": "Host ini tidak dapat mengubah keahlian. Perbarui BrewBot di host.",
   "mobile.agent.discard.title": "Buang perubahan?",
   "mobile.agent.discard.body": "Perubahan Anda belum disimpan.",
   "mobile.agent.discard.keepEditing": "Lanjutkan mengedit",
@@ -221,7 +221,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "Tambah filter",
   "mobile.agent.record.removeEventFilter": "Hapus filter",
   "mobile.agent.record.eventsUnsupported":
-    "Host ini tidak mendukung rutinitas berdasarkan peristiwa. Perbarui OpenBot di host.",
+    "Host ini tidak mendukung rutinitas berdasarkan peristiwa. Perbarui BrewBot di host.",
   "mobile.agent.webhook.url": "Endpoint",
   "mobile.agent.webhook.urlNew": "Simpan rutinitas untuk mendapatkan endpoint dan rahasia penandatanganannya.",
   "mobile.agent.webhook.urlPending": "Host belum membuat endpoint. Buka kembali rutinitas ini nanti.",
@@ -233,7 +233,7 @@ export const messages = {
   "mobile.agent.webhook.secretUrl": "URL dengan rahasia",
   "mobile.agent.webhook.copySecretUrl": "Salin URL dengan rahasia",
   "mobile.agent.webhook.secretUrlHint":
-    "Berikan URL ini kepada pengirim yang tidak dapat membuat tanda tangan OpenBot, seperti Tally atau Gumroad. URL ini menerima isi permintaan berupa JSON apa pun atau data formulir.",
+    "Berikan URL ini kepada pengirim yang tidak dapat membuat tanda tangan BrewBot, seperti Tally atau Gumroad. URL ini menerima isi permintaan berupa JSON apa pun atau data formulir.",
   "mobile.agent.webhook.copyFailed": "Gagal menyalin. Coba lagi.",
   "mobile.agent.webhook.rotate": "Buat ulang rahasia penandatanganan",
   "mobile.agent.webhook.events": "Peristiwa",
@@ -305,12 +305,12 @@ export const messages = {
   "mobile.agent.record.missedPolicy.runOnce": "Jalankan sekali saat server aktif kembali",
   "mobile.agent.record.checkScript": "Skrip pemeriksaan",
   "mobile.agent.record.checkScript.help":
-    "Sebelum setiap pelaksanaan terjadwal, OpenBot menjalankan skrip ini dari folder skrip agen. Jika skrip tidak menemukan hal baru, pelaksanaan berakhir tanpa menggunakan model.",
+    "Sebelum setiap pelaksanaan terjadwal, BrewBot menjalankan skrip ini dari folder skrip agen. Jika skrip tidak menemukan hal baru, pelaksanaan berakhir tanpa menggunakan model.",
   "mobile.agent.record.checkScript.remove": "Hapus skrip",
   "mobile.agent.record.checkScript.removeFailed": "Skrip pemeriksaan gagal dihapus. Coba lagi.",
   "mobile.agent.record.endTime": "Waktu selesai",
   "mobile.agent.record.endTime.help":
-    "Pada waktu ini, OpenBot menghentikan rutinitas dan mengirim satu pembaruan di obrolan. Agen dapat mengakhirinya lebih awal jika tugas sudah selesai.",
+    "Pada waktu ini, BrewBot menghentikan rutinitas dan mengirim satu pembaruan di obrolan. Agen dapat mengakhirinya lebih awal jika tugas sudah selesai.",
   "mobile.agent.record.endTime.set": "Atur waktu selesai",
   "mobile.agent.record.endTime.remove": "Hapus waktu selesai",
   "mobile.agent.record.endTime.passed": "Waktu selesai harus di masa mendatang.",
@@ -328,7 +328,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "Rutinitas disimpan, tetapi tujuan pesannya gagal disimpan. Buka rutinitas untuk memilih tujuan lagi.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Host ini tidak dapat mengirim jawaban rutinitas ke tujuan pesan. Perbarui OpenBot di host.",
+    "Host ini tidak dapat mengirim jawaban rutinitas ke tujuan pesan. Perbarui BrewBot di host.",
   "mobile.agent.record.enabled": "Aktif",
   "mobile.agent.record.routine": "Rutinitas",
   "mobile.agent.record.testStarting": "Memulai…",
@@ -344,7 +344,7 @@ export const messages = {
   "mobile.agent.permissions.title": "Izin",
   "mobile.agent.advanced.title": "Lanjutan",
   "mobile.agent.runtime.unavailable": "Tidak tersedia",
-  "mobile.agent.runtime.updateToUse": "Perbarui OpenBot untuk menggunakan {name}",
+  "mobile.agent.runtime.updateToUse": "Perbarui BrewBot untuk menggunakan {name}",
   "mobile.agent.runtime.hostDefault": "Bawaan host",
   "mobile.agent.runtime.provider": "Penyedia",
   "mobile.agent.runtime.customProvider": "Khusus",
@@ -387,7 +387,7 @@ export const messages = {
     "Mode Turbo aktif di host ini sehingga setiap agen memberikan persetujuan otomatis.",
   "mobile.agent.access.workspaceNote": "Agen bekerja di ruang kerjanya dan di folder bersama di host.",
   "mobile.agent.access.askNote":
-    "Agen meminta izin Anda sebelum menggunakan alat OpenBot atau memublikasikan situs, serta saat penyedianya meminta persetujuan.",
+    "Agen meminta izin Anda sebelum menggunakan alat BrewBot atau memublikasikan situs, serta saat penyedianya meminta persetujuan.",
   "mobile.agent.access.fullNote": "Agen bertindak tanpa meminta izin, kecuali saat mengajukan pertanyaan kepada Anda.",
   "mobile.agent.access.fullTitle": "Beri agen ini akses penuh?",
   "mobile.agent.access.askTitle": "Izinkan agen ini bekerja di luar ruang kerjanya?",
@@ -454,7 +454,7 @@ export const messages = {
     "Setiap profil menyimpan data masuk dan cookie sendiri. Perubahan akan menutup tab agen yang terbuka.",
   "mobile.agent.browserProfile.movedNote":
     "Data masuk situs tetap ada di profil lama. Agen harus masuk lagi ke situs tersebut.",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot gagal mengubah profil browser agen.",
+  "mobile.agent.browserProfile.saveFailed": "BrewBot gagal mengubah profil browser agen.",
   "mobile.agent.emailSend.label": "Kirim email tanpa bertanya",
   "mobile.agent.emailSend.footer":
     "Agen mengirim email dari akun Anda tanpa kartu konfirmasi. Anda dapat melihat tiap email yang dikirim di obrolan.",
@@ -462,7 +462,7 @@ export const messages = {
   "mobile.agent.planCard.footer":
     "Sebelum tugas panjang, agen menampilkan rencananya. Agen mulai setelah 10 detik atau saat Anda menekan Mulai.",
   "mobile.agent.memorySource.title": "Memori",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "BrewBot",
   "mobile.agent.memorySource.off": "Nonaktif",
   "mobile.agent.memorySource.account": "Akun {name}",
   "mobile.agent.memorySource.server": "Server {name}",
@@ -476,10 +476,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Gunakan Cloud sebagai gantinya",
   "mobile.agent.memorySource.signInTitle": "Masuk ke {name} untuk {agent}",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} menyimpan dan mencari memorinya di akun {name} Anda. Setiap agen masuk secara terpisah. Memori yang disimpan OpenBot tetap ada.",
+    "{agent} menyimpan dan mencari memorinya di akun {name} Anda. Setiap agen masuk secara terpisah. Memori yang disimpan BrewBot tetap ada.",
   "mobile.agent.memorySource.connectTitle": "Hubungkan {name} untuk {agent}",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} menyimpan dan mencari memorinya di {name}. Pilih Cloud atau server lokal Anda. Memori yang disimpan OpenBot tetap ada.",
+    "{agent} menyimpan dan mencari memorinya di {name}. Pilih Cloud atau server lokal Anda. Memori yang disimpan BrewBot tetap ada.",
   "mobile.agent.memorySource.serverAddress": "Alamat server",
   "mobile.agent.memorySource.apiKey": "Kunci API (opsional)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Kosongkan jika tidak perlu",
@@ -489,7 +489,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Bawaan untuk agen ini",
   "mobile.agent.memorySource.urlInvalid": "Masukkan alamat server http:// atau https://.",
   "mobile.agent.memorySource.bankInvalid": "Gunakan nama bank memori yang lebih pendek.",
-  "mobile.agent.builtinMemory.label": "Memori OpenBot",
+  "mobile.agent.builtinMemory.label": "Memori BrewBot",
   "mobile.agent.builtinMemory.footer":
     "Agen menyimpan dan membaca memorinya sendiri. Nonaktifkan untuk hanya menggunakan aplikasi memori seperti Mem0. Memori yang tersimpan tetap ada.",
   "mobile.agent.workspace.title": "Folder ruang kerja",
@@ -507,14 +507,14 @@ export const messages = {
     "Semua orang yang melakukan percakapan suara dengan {name} mendengar suara ini. Jika memilih Bawaan, setiap orang mendengar suara GPT Live Voice yang dipilih di pengaturannya sendiri. Hanya orang yang dapat mengelola {name} yang dapat mengubahnya.",
   "mobile.agent.voice.loadFailed": "Gagal memuat suara.",
   "mobile.agent.voice.saveFailed": "Gagal mengubah suara. Coba lagi.",
-  "mobile.agent.voice.unsupported": "Host ini tidak mendukung suara agen. Perbarui OpenBot di host.",
+  "mobile.agent.voice.unsupported": "Host ini tidak mendukung suara agen. Perbarui BrewBot di host.",
   "mobile.agent.notificationLevel.title": "Beri tahu saya tentang",
   "mobile.agent.notificationLevel.server": "Pengaturan server",
   "mobile.agent.notificationLevel.serverValue": "Pengaturan server ({level})",
   "mobile.agent.notificationLevel.footer":
     "“Beri tahu saya tentang” hanya untuk Anda dan berlaku di semua perangkat Anda.",
   "mobile.agent.notificationLevel.unsupported":
-    "Server ini tidak dapat menyimpan tingkat notifikasi pribadi Anda untuk agen. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak dapat menyimpan tingkat notifikasi pribadi Anda untuk agen. Perbarui BrewBot di komputer yang menjalankannya.",
   "mobile.agent.newChat.title": "Obrolan baru",
   "mobile.agent.newChat.starting": "Memulai obrolan baru…",
   "mobile.agent.newChat.footer":
@@ -536,7 +536,7 @@ export const messages = {
     "Belum ada tabel. Agen membuat tabel sendiri jika suatu tugas memerlukan catatan di antara giliran. Semua agen dapat menggunakannya.",
   "mobile.agent.tables.note":
     "Semua agen di host ini menggunakan tabel ini bersama-sama. Tabel yang dihapus akan hilang bagi semua agen.",
-  "mobile.agent.tables.madeOutside": "Dibuat di luar OpenBot · agen mana pun dapat menghapusnya",
+  "mobile.agent.tables.madeOutside": "Dibuat di luar BrewBot · agen mana pun dapat menghapusnya",
   "mobile.agent.tables.keptBy": "Disimpan oleh {name}",
   "mobile.agent.tables.keptByDeleted": "Disimpan oleh agen yang sudah tidak ada",
   "mobile.agent.tables.notCounted": "Tidak dihitung",
@@ -546,7 +546,7 @@ export const messages = {
   "mobile.agent.tables.deleteBody": "Tabel dihapus untuk semua agen. Catatan tidak dapat dipulihkan.",
   "mobile.agent.tables.keep": "Pertahankan",
   "mobile.agent.tables.deleteFailed": "Gagal menghapus tabel",
-  "mobile.agent.tables.deleteFailedBody": "OpenBot gagal menghapus tabel ini.",
+  "mobile.agent.tables.deleteFailedBody": "BrewBot gagal menghapus tabel ini.",
   "mobile.agent.tables.unsupported": "Host ini tidak dapat menampilkan tabelnya di perangkat jarak jauh.",
   "mobile.agent.publish.title": "Terbitkan",
   "mobile.agent.publish.loading": "Memuat…",
@@ -664,7 +664,7 @@ export const messages = {
   "mobile.agent.attention.open": "Buka percakapan",
   "mobile.agent.attention.showInThreads": "Tampilkan di utas",
   "mobile.agent.attention.pictures": "Gambar: {total}",
-  "mobile.agent.add.failed": "OpenBot gagal membuat agen ini.",
+  "mobile.agent.add.failed": "BrewBot gagal membuat agen ini.",
   "mobile.agent.add.create": "Buat agen",
   "mobile.agent.add.creating": "Membuat…",
   "mobile.agent.form.name": "Nama",
@@ -679,7 +679,7 @@ export const messages = {
   "mobile.agent.add.openProviders": "Buka Penyedia",
   "mobile.agent.edit.loading": "Memuat agen…",
   "mobile.agent.edit.gone": "Agen ini tidak lagi tersedia di host ini.",
-  "mobile.agent.edit.failed": "OpenBot gagal memperbarui agen ini.",
+  "mobile.agent.edit.failed": "BrewBot gagal memperbarui agen ini.",
   "mobile.agent.edit.appearance": "Edit tampilan",
   "mobile.agent.edit.title": "Jabatan",
   "mobile.agent.edit.titlePlaceholder": "Jelaskan pekerjaan agen Anda",
@@ -714,7 +714,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Pastikan aplikasi desktop berjalan dan coba lagi.",
   "mobile.agent.home.noServers": "Tidak ada server yang tersedia",
   "mobile.agent.home.noServersBody":
-    "Buka OpenBot di komputer Anda dengan akun ini dan aktifkan Publikasikan server ini di Pengaturan server → Anggota. Atau bergabung ke server jarak jauh.",
+    "Buka BrewBot di komputer Anda dengan akun ini dan aktifkan Publikasikan server ini di Pengaturan server → Anggota. Atau bergabung ke server jarak jauh.",
   "mobile.agent.home.chooseServer": "Pilih server",
   "mobile.agent.home.openServers": "Buka daftar server",
   "mobile.agent.home.noChatOpen": "Tidak ada obrolan yang terbuka",
@@ -723,7 +723,7 @@ export const messages = {
   "mobile.agent.home.waiting": "Menunggu koneksi",
   "mobile.agent.home.waitingBody": "Daftar agen dimuat setelah server ini terhubung.",
   "mobile.agent.home.waitingOwnerBody":
-    "Pastikan komputer {name} menyala dan OpenBot terbuka di sana. Jika server ini berjalan di aplikasi desktop OpenBot, pastikan juga Publikasikan server ini aktif di Pengaturan server → Anggota.",
+    "Pastikan komputer {name} menyala dan BrewBot terbuka di sana. Jika server ini berjalan di aplikasi desktop BrewBot, pastikan juga Publikasikan server ini aktif di Pengaturan server → Anggota.",
   "mobile.agent.home.noAgents": "Tidak ada agen di server ini",
   "mobile.agent.home.noAgentsBody": "Tambahkan agen untuk mulai bekerja dari ponsel Anda.",
   "mobile.agent.home.chatOptions": "Opsi obrolan",
@@ -770,7 +770,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} ada di folder bersama sehingga {agent} sudah dapat mengubahnya",
   "mobile.agent.folders.inFolder": "{folder} ada di {parent} yang sudah ditambahkan",
   "mobile.agent.folders.protected":
-    "Anda tidak dapat menambahkan {folder} karena berisi data OpenBot atau file agen lain",
+    "Anda tidak dapat menambahkan {folder} karena berisi data BrewBot atau file agen lain",
   "mobile.agent.folders.wholeDrive": "{folder} adalah seluruh drive. Tambahkan folder di dalamnya",
   "mobile.agent.folders.missing": "{folder} bukan folder di komputer host",
   "mobile.agent.folders.limit": { other: "Anda dapat menambahkan maksimal {count} folder" },
@@ -822,7 +822,7 @@ export const messages = {
     "Pesan dalam obrolan ini dihapus dan agen melupakannya. Konfigurasinya tetap sama.",
   "mobile.agent.deleteHistory.confirmTitle": "Hapus riwayat obrolan dengan {name}?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Semua pesan dan file obrolan ini dihapus dari OpenBot dan agen melupakannya. Tindakan ini tidak dapat diurungkan. Utas samping, instruksi, model, alat, memori, ruang kerja, dan browser tidak berubah.",
+    "Semua pesan dan file obrolan ini dihapus dari BrewBot dan agen melupakannya. Tindakan ini tidak dapat diurungkan. Utas samping, instruksi, model, alat, memori, ruang kerja, dan browser tidak berubah.",
   "mobile.agent.deleteHistory.confirm": "Hapus riwayat",
   "mobile.agent.deleteHistory.failed": "Gagal menghapus riwayat",
   "mobile.agent.deleteHistory.failedBody": "Host gagal menghapus riwayat.",

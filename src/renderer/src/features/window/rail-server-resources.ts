@@ -1,5 +1,5 @@
-import type { MachineMetrics, StorageDisk } from "@openbot/contracts/ipc";
-import type { RailServerResourcesData } from "@openbot/ui/features/window/RailServerResources";
+import type { MachineMetrics, StorageDisk } from "@brewbot/contracts/ipc";
+import type { RailServerResourcesData } from "@brewbot/ui/features/window/RailServerResources";
 import { type Accessor, createMemo, createSignal, untrack } from "solid-js";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
 import { createHostedPlanMetrics } from "../usage/hosted-plan-metrics";

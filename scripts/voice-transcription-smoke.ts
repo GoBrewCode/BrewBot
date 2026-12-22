@@ -8,8 +8,8 @@ import {
   type LocalVoiceModelId,
   VOICE_MODELS,
   type VoiceLanguage,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
 import { openScribeSocket } from "../src/main/voice-cloud-stream";
@@ -56,7 +56,7 @@ const MAXIMUM_WORD_ERROR_RATE = 0.15;
 const PCM_FROM_JSON = `data:text/javascript,process.prependListener("message",(m)=>{if(m&&typeof m==="object"&&Array.isArray(m.pcm))m.pcm=Uint8Array.from(m.pcm)});`;
 const FAILURES: readonly VoiceTranscriptionFailure[] = ["runtime-unavailable", "model-load-failed", "inference-failed"];
 
-const logger = createOpenBotLogger("voice-transcription-smoke");
+const logger = createBrewBotLogger("voice-transcription-smoke");
 
 const BRIEFING_SENTENCES = [
   "Please open the settings and turn on dark mode.",

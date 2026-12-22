@@ -1,4 +1,4 @@
-import type { AppAppearance } from "@openbot/contracts/app-appearance";
+import type { AppAppearance } from "@brewbot/contracts/app-appearance";
 
 const LIGHT_QUERY = "(prefers-color-scheme: light)";
 

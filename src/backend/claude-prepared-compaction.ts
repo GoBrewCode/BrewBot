@@ -1,10 +1,10 @@
 import { constants, type Stats } from "node:fs";
 import { open, stat } from "node:fs/promises";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { readTranscriptLines } from "./claude-history";
 import { getArray, getString, isRecord } from "./protocol";
 
-export const CLAUDE_COMPACTION_TITLE = "OpenBot (background compaction)";
+export const CLAUDE_COMPACTION_TITLE = "BrewBot (background compaction)";
 
 type Entry = DynamicRecord;
 

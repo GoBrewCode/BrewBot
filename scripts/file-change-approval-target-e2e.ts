@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join, resolve, sep } from "node:path";
-import type { AgentApproval, AgentEvent, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentApproval, AgentEvent, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";

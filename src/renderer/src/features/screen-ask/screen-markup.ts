@@ -1,4 +1,4 @@
-import type { ScreenAskRect } from "@openbot/contracts/ipc";
+import type { ScreenAskRect } from "@brewbot/contracts/ipc";
 import { type ScreenPoint, selectionBetween } from "./screen-targets";
 
 export type ScreenTool = "arrow" | "box" | "pen" | "highlight" | "cover";

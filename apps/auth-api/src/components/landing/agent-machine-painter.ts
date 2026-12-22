@@ -1,5 +1,5 @@
-import { APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
-import { providerLogoShape } from "@openbot/brand/provider-logo-shape";
+import { APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { providerLogoShape } from "@brewbot/brand/provider-logo-shape";
 import { LANDING_TEAM } from "../../lib/landing-content";
 import {
   type Box,

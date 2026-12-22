@@ -1,4 +1,4 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import type {
   EventRoutine,
   EventRoutineOwner,
@@ -6,7 +6,7 @@ import type {
   EventStatus,
   ListEventRoutineRunsInput,
   SaveEventRoutineInput,
-} from "@openbot/contracts/ipc-events";
+} from "@brewbot/contracts/ipc-events";
 import { clone } from "./mock-support";
 
 function sameOwner(left: EventRoutineOwner, right: EventRoutineOwner): boolean {
@@ -28,7 +28,7 @@ export function mockWebhookUrlToken(): string {
 
 export function createMockEvents(
   listRuns: (input: ListEventRoutineRunsInput) => Promise<EventRoutineRun[]>,
-): OpenBotDesktopApi["events"] {
+): BrewBotDesktopApi["events"] {
   let routines: EventRoutine[] = [];
   let sequence = 0;
   const status: EventStatus = { supported: true, connected: true };

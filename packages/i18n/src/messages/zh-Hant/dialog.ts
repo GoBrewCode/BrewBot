@@ -22,9 +22,9 @@ export const messages = {
   "dialog.saveExportSkill": "儲存匯出技能",
   "dialog.saveTransfer": "儲存遷移檔案",
   "dialog.chooseTransfer": "請選擇遷移檔案",
-  "dialog.filter.transfer": "OpenBot 遷移檔案",
+  "dialog.filter.transfer": "BrewBot 遷移檔案",
   "dialog.saveWorkflow": "儲存工作流檔案",
-  "dialog.filter.workflow": "OpenBot 工作流檔案",
+  "dialog.filter.workflow": "BrewBot 工作流檔案",
   "dialog.chooseExternalLinkApp": "選擇瀏覽器",
   "dialog.filter.applications": "應用程式",
 } as const satisfies PartialTranslation<typeof source>;

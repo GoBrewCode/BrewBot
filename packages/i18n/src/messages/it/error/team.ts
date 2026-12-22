@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Questo host non è collegato a un account proprietario OpenBot.",
-  "error.team.ownerEmailRequired": "Accedi con l’email di OpenBot che ha creato questo host.",
+  "error.team.ownerNotLinked": "Questo host non è collegato a un account proprietario BrewBot.",
+  "error.team.ownerEmailRequired": "Accedi con l’email di BrewBot che ha creato questo host.",
   "error.team.hostNotConfigured": "L’host del team non è configurato.",
   "error.team.alreadyConfigured": "Il server del team risulta già configurato.",
   "error.team.identityCreateFailed": "Non è stato possibile creare l’identità del team.",
   "error.team.accountChangedDuringCreate":
     "L'account con cui hai effettuato l'accesso è cambiato mentre il server veniva creato.",
-  "error.team.notConfigured": "Questa installazione di OpenBot non è stata configurata.",
+  "error.team.notConfigured": "Questa installazione di BrewBot non è stata configurata.",
   "error.team.keyRotationMissing": "Nessun cambio della chiave del server è in attesa.",
   "error.team.serverNotActive": "Questo server non è più quello attivo per l’account con cui hai effettuato l’accesso.",
   "error.team.logoInvalid": "Scegli un'immagine PNG, JPEG o WebP valida fino a 512 KB.",
@@ -23,9 +23,9 @@ export const messages = {
   "error.team.inviteEmailMismatch": "Questo invito è associato a un altro indirizzo email.",
   "error.team.memberDisabled": "Questo membro del team è stato disattivato.",
   "error.team.memberLimit": "Un host può avere al massimo {limit} membri.",
-  "error.team.accountNotMember": "Questo account OpenBot non fa parte del team.",
+  "error.team.accountNotMember": "Questo account BrewBot non fa parte del team.",
   "error.team.usernameTaken": "Nome utente già occupato.",
-  "error.team.inviteRequiresAccount": "Per questo invito serve un account OpenBot verificato.",
+  "error.team.inviteRequiresAccount": "Per questo invito serve un account BrewBot verificato.",
   "error.team.loginIncorrect": "Il nome utente o la password non sono corretti.",
   "error.team.currentPasswordIncorrect": "La password in uso non è corretta.",
   "error.team.memberNotFound": "Nessun membro del team trovato.",
@@ -48,24 +48,24 @@ export const messages = {
     "Il nome utente deve contenere da 3 a 32 lettere, numeri, punti, trattini o trattini bassi.",
   "error.team.passwordLength": "La password deve avere tra 12 e 256 caratteri.",
   "error.team.bindFailed": "Impossibile mettere in ascolto l'API del team.",
-  "error.team.signInRequired": "È richiesto l'accesso a OpenBot.",
+  "error.team.signInRequired": "È richiesto l'accesso a BrewBot.",
   "error.team.authenticationRequired": "È necessaria l’autenticazione.",
   "error.team.agentNotFound": "Nessun agente trovato.",
   "error.team.routeNotFound": "Route non trovata.",
   "error.team.requestFailed": "La richiesta è fallita.",
   "error.team.tooManySignInAttempts": "Hai fatto troppi tentativi di accesso. Riprova più tardi.",
   "error.team.newAddressSignInLimit":
-    "Questo indirizzo email non ha ancora un account OpenBot, quindi riceve solo pochi codici di accesso. Riprova più tardi.",
-  "error.team.clientUpdateRequired": "Per connetterti a questo host devi prima aggiornare questo client OpenBot.",
-  "error.team.hostUpdateRequired": "Aggiorna OpenBot sull’host prima di connetterti.",
-  "error.team.serverSafeMode": "Questo server è in modalità provvisoria perché OpenBot non si avvia.",
+    "Questo indirizzo email non ha ancora un account BrewBot, quindi riceve solo pochi codici di accesso. Riprova più tardi.",
+  "error.team.clientUpdateRequired": "Per connetterti a questo host devi prima aggiornare questo client BrewBot.",
+  "error.team.hostUpdateRequired": "Aggiorna BrewBot sull’host prima di connetterti.",
+  "error.team.serverSafeMode": "Questo server è in modalità provvisoria perché BrewBot non si avvia.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} su questo server non può aprire i suoi dati perché una versione più recente di OpenBot li ha salvati. Una versione più recente di OpenBot sul server risolve il problema.",
+    "BrewBot {version} su questo server non può aprire i suoi dati perché una versione più recente di BrewBot li ha salvati. Una versione più recente di BrewBot sul server risolve il problema.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} su questo server si è fermato dopo molti avvii non riusciti. Una versione più recente di OpenBot sul server risolve il problema.",
+    "BrewBot {version} su questo server si è fermato dopo molti avvii non riusciti. Una versione più recente di BrewBot sul server risolve il problema.",
   "error.team.sidebarLayoutUnavailable": "La disposizione della barra laterale non è disponibile.",
   "error.team.providersUnsupported": "Questa connessione non gestisce le impostazioni dei provider.",
-  "error.team.providerNotManaged": "La CLI di questo provider non è gestita da OpenBot.",
+  "error.team.providerNotManaged": "La CLI di questo provider non è gestita da BrewBot.",
   "error.team.channelsUnsupported": "Questa connessione non gestisce le chat dei canali.",
   "error.team.channelContextUnsupported":
     "Questa connessione non supporta una nuova conversazione né la compattazione in un canale.",
@@ -118,11 +118,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Le pagine della Dashboard non sono supportate da questa connessione.",
   "error.team.workflowFoldersUnsupported": "Questa connessione non supporta le cartelle di workflow.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Questo server non può salvare il tuo livello di notifiche per ogni agente. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non può salvare il tuo livello di notifiche per ogni agente. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.notificationRulesUnsupported":
-    "Questo server non può salvare le tue regole di notifica. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non può salvare le tue regole di notifica. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.sidebarPinsUnsupported":
-    "Questo server non può salvare le chat fissate per tutti i tuoi dispositivi. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non può salvare le chat fissate per tutti i tuoi dispositivi. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.agentInstructionsUnsupported":
     "La modifica delle istruzioni degli agenti non è supportata da questa connessione.",
   "error.team.agentPublishUnsupported": "La pubblicazione degli agenti non è supportata da questa connessione.",
@@ -136,14 +136,14 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Questa connessione non supporta la ricerca nei thread secondari.",
   "error.team.sideQuestionUnsupported": "Questa connessione non supporta le domande a parte.",
   "error.team.liveVoiceUnsupported":
-    "Questo server non supporta la voce dal vivo di Codex. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non supporta la voce dal vivo di Codex. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Questo server non supporta la voce dal vivo di Gemini. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non supporta la voce dal vivo di Gemini. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.clientComputerUnsupported":
-    "Questo server non supporta i computer condivisi. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non supporta i computer condivisi. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.clientComputerCommandUnknown": "L’agente non attende più questa azione sul tuo computer.",
   "error.team.routineFlowsUnsupported":
-    "Questo server non supporta i flussi delle routine. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non supporta i flussi delle routine. Aggiorna BrewBot sul computer che lo esegue.",
   "error.team.routineCanvasTooLarge":
     "Questo canvas della routine è troppo grande per essere inviato a questo dispositivo. Accorcia le istruzioni della routine sul computer che esegue il server.",
   "error.team.conversationPageTooLarge":
@@ -203,15 +203,15 @@ export const messages = {
   "error.team.browserSessionNotFound": "Nessuna sessione della vista browser trovata.",
   "error.team.mcpUnsupported": "Questa connessione non gestisce i server MCP.",
   "error.team.mcpServerListNeedsUpdate":
-    "Aggiorna OpenBot su questo dispositivo per usare più di {limit} server MCP su questo server.",
+    "Aggiorna BrewBot su questo dispositivo per usare più di {limit} server MCP su questo server.",
   "error.team.providerAccountListNeedsUpdate":
-    "Aggiorna OpenBot su questo dispositivo per usare più di {limit} account di un provider su questo server.",
+    "Aggiorna BrewBot su questo dispositivo per usare più di {limit} account di un provider su questo server.",
   "error.team.storageUnsupported": "L’archiviazione non è supportata da questa connessione.",
   "error.team.machineResourcesUnsupported": "L'uso della macchina non è supportato da questa connessione.",
   "error.team.machineAlertMemberInvalid":
     "Solo un proprietario o un amministratore di questo server può ricevere gli avvisi della macchina.",
   "error.team.hostedSitesUnsupported": "Questa connessione non gestisce i siti.",
-  "error.team.hostedSitesUnregistered": "Questo server non è registrato in OpenBot, quindi non ha siti.",
+  "error.team.hostedSitesUnregistered": "Questo server non è registrato in BrewBot, quindi non ha siti.",
   "error.team.hostedSiteNotFound": "Nessun sito trovato.",
   "error.team.markUnreadUnsupported": "Questo client non supporta il segnare le conversazioni come non lette.",
   "error.team.inviteServiceUnavailable": "Il servizio degli inviti non è raggiungibile.",
@@ -236,12 +236,12 @@ export const messages = {
     "Solo la persona che ha aggiunto questo server MCP, o un amministratore, può modificarlo.",
   "error.team.ownerRequired": "Solo il proprietario di questo server può farlo.",
   "error.team.requestTooLarge": "Il corpo della richiesta ha dimensioni eccessive.",
-  "error.team.signInRelayUnsupported": "Questo server non può inoltrare gli accessi. Aggiorna OpenBot sull’host.",
+  "error.team.signInRelayUnsupported": "Questo server non può inoltrare gli accessi. Aggiorna BrewBot sull’host.",
   "error.team.connectorsUnsupported":
-    "Questo server non può gestire da qui le sue connessioni. Aggiorna OpenBot sull'host.",
+    "Questo server non può gestire da qui le sue connessioni. Aggiorna BrewBot sull'host.",
   "error.team.discordAccessUnsupported":
-    "Questo server non può impostare i ruoli di Discord. Aggiorna OpenBot sul server.",
-  "error.team.connectorPageRefused": "OpenBot non apre la pagina inviata dal server.",
+    "Questo server non può impostare i ruoli di Discord. Aggiorna BrewBot sul server.",
+  "error.team.connectorPageRefused": "BrewBot non apre la pagina inviata dal server.",
   "error.team.signInRelayUnknown": "Questo accesso si è concluso oppure non c’è.",
   "error.team.signInRelayUsed": "Questo accesso è già stato trasmesso.",
   "error.team.signInRelayMismatch": "Questo indirizzo non proviene da questo accesso.",
@@ -263,11 +263,11 @@ export const messages = {
     "Questa connessione non supporta l’attivazione e la disattivazione dei provider.",
   "error.team.providerUseInvalid": "Questo provider non ha un interruttore di attivazione.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Questo server non supporta la scelta del modello nelle approvazioni dei contenuti multimediali. Aggiorna OpenBot sul server.",
+    "Questo server non supporta la scelta del modello nelle approvazioni dei contenuti multimediali. Aggiorna BrewBot sul server.",
   "error.team.mediaApprovalChoiceInvalid": "La scelta dell'approvazione multimediale non è valida.",
   "error.team.remoteChatContentUnsupported":
-    "Questa connessione non supporta l'impostazione dei contenuti remoti. Aggiorna OpenBot sul server.",
+    "Questa connessione non supporta l'impostazione dei contenuti remoti. Aggiorna BrewBot sul server.",
   "error.team.remoteChatContentRequired": "L'impostazione dei contenuti remoti deve essere attiva o disattiva.",
-  "error.team.turnRetryUnsupported": "Questo server non può ripetere un turno. Aggiorna OpenBot sul server.",
+  "error.team.turnRetryUnsupported": "Questo server non può ripetere un turno. Aggiorna BrewBot sul server.",
   "error.team.retryModelInvalid": "Il modello per il nuovo tentativo non è valido.",
 } as const satisfies PartialTranslation<typeof source>;

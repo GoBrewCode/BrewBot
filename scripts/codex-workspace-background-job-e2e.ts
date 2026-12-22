@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
@@ -25,7 +25,7 @@ Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, OPENBOT_CODEX_PA
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const JOB = "echo started > job.start; while [ ! -e job.release ]; do sleep 0.1; done; echo done > job.finish";
 const STARTED = "The job runs.";
@@ -152,7 +152,7 @@ const browser: AgentBrowserHost = {
   agentTab: () => null,
 };
 
-const database = new OpenBotDatabase(join(root, "data"));
+const database = new BrewBotDatabase(join(root, "data"));
 const store = new AgentStore(database.userDataPath, home, database);
 const mailbox = new MailboxStore(database.userDataPath, store.sharedRoot, database);
 const service = new AgentService({

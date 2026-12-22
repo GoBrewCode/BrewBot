@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "El correo sigue en el servidor de correo.",
   "email.scope.removeTitle": "¿Quitar {address}?",
   "email.scope.removeBody":
-    "OpenBot deja de leer este buzón. Los agentes y miembros de este servidor pierden el acceso. El correo sigue en el servidor de correo.",
+    "BrewBot deja de leer este buzón. Los agentes y miembros de este servidor pierden el acceso. El correo sigue en el servidor de correo.",
   "email.scope.removeConfirm": "Quitar buzón",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias de {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "Cargando el correo de {address}",
   "email.toast.syncProgress": "{loaded} de {total}",
   "email.toast.limitedTitle": "El servidor de correo limita {address}",
-  "email.toast.limitedRetry": "OpenBot lo intenta de nuevo a las {time}",
+  "email.toast.limitedRetry": "BrewBot lo intenta de nuevo a las {time}",
 
   "email.compose.new": "Nuevo correo",
   "email.compose.from": "De",
@@ -294,7 +294,7 @@ export const messages = {
   "email.connect.appPassword": "Contraseña de aplicación",
   "email.connect.found": "Se encontraron los ajustes de {provider}.",
   "email.connect.foundServer": "Se encontraron los ajustes del servidor.",
-  "email.connect.notFound": "OpenBot no encontró los ajustes del servidor. Introdúcelos abajo.",
+  "email.connect.notFound": "BrewBot no encontró los ajustes del servidor. Introdúcelos abajo.",
   "email.connect.appPasswordNeeded": "Esta cuenta necesita una contraseña de aplicación.",
   "email.connect.appPasswordLink": "Crear una contraseña de aplicación",
   "email.connect.servers": "Ajustes del servidor",
@@ -316,7 +316,7 @@ export const messages = {
   "email.link.copied": "Enlace copiado",
   "email.link.copyFailed": "No se pudo copiar el enlace.",
   "email.link.unavailable": "Este correo no tiene ID de mensaje, así que no puede tener enlace.",
-  "email.link.notFound": "OpenBot no encuentra este correo. Se eliminó o está en un buzón que no puedes ver.",
+  "email.link.notFound": "BrewBot no encuentra este correo. Se eliminó o está en un buzón que no puedes ver.",
   "email.link.openFailed": "No se pudo abrir el correo.",
-  "email.link.noServer": "No eres miembro del servidor de OpenBot de este correo.",
+  "email.link.noServer": "No eres miembro del servidor de BrewBot de este correo.",
 } as const satisfies PartialTranslation<typeof source>;

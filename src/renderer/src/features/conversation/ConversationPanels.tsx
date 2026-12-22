@@ -1,24 +1,24 @@
-import { LOCAL_SERVER_ID, type ServerSummary, type SpreadsheetFileTarget } from "@openbot/contracts/ipc";
-import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memory-archive-v1";
-import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memory-limit-v1";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
-import { AGENT_MEET_CAPABILITY, AGENT_MEET_RECOVERY_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@openbot/contracts/team-protocol/routine-run-command-v1";
-import { SPREADSHEET_CELLS_CAPABILITY } from "@openbot/contracts/team-protocol/spreadsheet-cells-v1";
-import { WORKSPACE_DIRECTORY_CAPABILITY } from "@openbot/contracts/team-protocol/workspace-directory-v1";
-import type { MeetAction } from "@openbot/team-client/meet-transcript";
-import { classifyFailure } from "@openbot/telemetry";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { settingsPanelMaxWidth } from "@openbot/ui/components/SettingsPanel";
+import { LOCAL_SERVER_ID, type ServerSummary, type SpreadsheetFileTarget } from "@brewbot/contracts/ipc";
+import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memory-archive-v1";
+import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memory-limit-v1";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { BROWSER_PROFILES_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-profiles-v1";
+import { AGENT_MEET_CAPABILITY, AGENT_MEET_RECOVERY_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-run-command-v1";
+import { SPREADSHEET_CELLS_CAPABILITY } from "@brewbot/contracts/team-protocol/spreadsheet-cells-v1";
+import { WORKSPACE_DIRECTORY_CAPABILITY } from "@brewbot/contracts/team-protocol/workspace-directory-v1";
+import type { MeetAction } from "@brewbot/team-client/meet-transcript";
+import { classifyFailure } from "@brewbot/telemetry";
+import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
+import { settingsPanelMaxWidth } from "@brewbot/ui/components/SettingsPanel";
 import {
   BrowserPageCover,
   type BrowserPageMenu,
   type CoverBrowserPage,
-} from "@openbot/ui/features/browser/browser-page-cover";
-import { BROWSER_NEW_TAB_URL, browserDisplayUrl } from "@openbot/ui/features/browser/browser-suggestions";
-import { AgentSettingsUnavailable } from "@openbot/ui/features/conversation/AgentSettingsUnavailable";
-import { MeetTranscriptPanel } from "@openbot/ui/features/conversation/MeetTranscript";
+} from "@brewbot/ui/features/browser/browser-page-cover";
+import { BROWSER_NEW_TAB_URL, browserDisplayUrl } from "@brewbot/ui/features/browser/browser-suggestions";
+import { AgentSettingsUnavailable } from "@brewbot/ui/features/conversation/AgentSettingsUnavailable";
+import { MeetTranscriptPanel } from "@brewbot/ui/features/conversation/MeetTranscript";
 import {
   type PaneTabArea,
   type SidePanelBrowsers,
@@ -29,17 +29,17 @@ import {
   type SidePanelPaneBadge,
   type SidePanelPaneDrag,
   SidePanelToggle,
-} from "@openbot/ui/features/conversation/SidePanel";
-import { SideQuestionPanel } from "@openbot/ui/features/conversation/SideQuestionPanel";
+} from "@brewbot/ui/features/conversation/SidePanel";
+import { SideQuestionPanel } from "@brewbot/ui/features/conversation/SideQuestionPanel";
 import type {
   OpenSpreadsheetCanvas,
   SpreadsheetCellEditing,
-} from "@openbot/ui/features/conversation/SpreadsheetFilePreview";
-import { SubagentPanel } from "@openbot/ui/features/conversation/Subagents";
-import { ThreadsPane } from "@openbot/ui/features/conversation/threads/ThreadsPane";
-import { VoicePill } from "@openbot/ui/features/conversation/VoicePill";
-import { McpSignInRelayDialog } from "@openbot/ui/features/settings/McpSignInPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/SpreadsheetFilePreview";
+import { SubagentPanel } from "@brewbot/ui/features/conversation/Subagents";
+import { ThreadsPane } from "@brewbot/ui/features/conversation/threads/ThreadsPane";
+import { VoicePill } from "@brewbot/ui/features/conversation/VoicePill";
+import { McpSignInRelayDialog } from "@brewbot/ui/features/settings/McpSignInPage";
+import { useText } from "@brewbot/ui/text";
 import { actionToast } from "../../action-toast";
 import { useChatBubbleStyle } from "../../chat-bubble-style-preference";
 import {
@@ -95,7 +95,7 @@ import { useVoiceControls } from "./voice-talk-mode";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
 
-import { type HostFolderPick, HostFolderPicker } from "@openbot/ui/features/conversation/HostFolderPicker";
+import { type HostFolderPick, HostFolderPicker } from "@brewbot/ui/features/conversation/HostFolderPicker";
 import { type JSX, Portal } from "@solidjs/web";
 import {
   createEffect,

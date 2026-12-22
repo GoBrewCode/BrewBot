@@ -4,8 +4,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { googleAppsMonth, googleAppsTierChanged } from "@openbot/contracts/google-apps-usage";
-import { GOOGLE_MCP_SCOPES } from "@openbot/contracts/google-mcp";
+import { googleAppsMonth, googleAppsTierChanged } from "@brewbot/contracts/google-apps-usage";
+import { GOOGLE_MCP_SCOPES } from "@brewbot/contracts/google-mcp";
 import {
   GOOGLE_APPS_RECEIPT_AUDIENCE,
   GOOGLE_MCP_DAILY_UNITS_HEADER,
@@ -13,9 +13,9 @@ import {
   GOOGLE_MCP_UNITS_TODAY_HEADER,
   GOOGLE_OAUTH_TOKEN_PATH,
   googleMcpDay,
-} from "@openbot/contracts/signal-protocol/google-oauth";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/ticket";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { exportJWK, SignJWT } from "jose";
 import { runCauseEffect } from "../src/backend/effect-boundary";

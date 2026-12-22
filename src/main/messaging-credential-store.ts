@@ -1,7 +1,7 @@
 import { readFile, rm } from "node:fs/promises";
-import type { MessagingCredentialState } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+import type { MessagingCredentialState } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
 import { writeFileAtomically } from "../backend/atomic-json-file";

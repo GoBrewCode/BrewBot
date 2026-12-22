@@ -1,4 +1,4 @@
-import type { EmailFolder } from "@openbot/contracts/ipc";
+import type { EmailFolder } from "@brewbot/contracts/ipc";
 import {
   AppWindow,
   Archive,
@@ -30,8 +30,8 @@ import {
   UserRound,
   UsersRound,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { AliasDialog } from "./EmailAliases";
 import { FolderMark, MenuMark, RowTags, SenderMark, TagMark, useEmailTime } from "./EmailParts";

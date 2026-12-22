@@ -1,4 +1,4 @@
-import type { DashboardPageSummary } from "@openbot/contracts/ipc";
+import type { DashboardPageSummary } from "@brewbot/contracts/ipc";
 
 export const DASHBOARD_CARDS_VIEW = ":cards";
 

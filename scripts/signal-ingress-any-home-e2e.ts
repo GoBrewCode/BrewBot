@@ -5,13 +5,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/ticket";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_ROUTE_AUDIENCE,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -38,7 +38,7 @@ const HELD_ROUTES = [ROUTE_FORWARD, ROUTE_REPLAY, ROUTE_NO_HOME, ROUTE_DEAD_HOME
 const FORWARD_KEY_DOMAIN = "openbot-signal-ingress-forward-key-v1";
 const FORWARD_SIGNATURE_DOMAIN = "openbot-signal-ingress-forward-v1";
 
-const logger = createOpenBotLogger("signal-ingress-any-home-e2e");
+const logger = createBrewBotLogger("signal-ingress-any-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");

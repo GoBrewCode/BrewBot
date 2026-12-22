@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseTwoStepKey, twoStepCode } from "@openbot/contracts/two-step-code";
+import { parseTwoStepKey, twoStepCode } from "@brewbot/contracts/two-step-code";
 import { Effect, Result } from "effect";
 import { webContents } from "electron";
 import type { BrowserHost } from "../src/backend/browser-host";

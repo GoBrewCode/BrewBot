@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { type AgentSummary, isWorkflowBuilderAgentId } from "@openbot/contracts/ipc";
-import { MCP_GRANT_AGENT_LIMIT } from "@openbot/contracts/openbot-mcp";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { type AgentSummary, isWorkflowBuilderAgentId } from "@brewbot/contracts/ipc";
+import { MCP_GRANT_AGENT_LIMIT } from "@brewbot/contracts/openbot-mcp";
 import { Effect } from "effect";
 import { z } from "zod";
 import { mcpCall, mcpSync } from "../mcp-effects";

@@ -28,7 +28,7 @@ export function ShortcutAgentPickerScreen() {
   const { t } = useText();
   const { session } = useMobileSession();
   const ink = String(useThemeColor("foreground"));
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const servers = useMobileWorkspaceSelector((current) => current.servers);
   const agents = useMobileWorkspaceSelector((current) => current.agents);
   const target = useShortcutAgent((state) => state.target);

@@ -1,4 +1,4 @@
-import { Bot, Button, CheckCheck, ContextMenu, Hash } from "@openbot/ui";
+import { Bot, Button, CheckCheck, ContextMenu, Hash } from "@brewbot/ui";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarChannelRow } from "./SidebarChannelRow";

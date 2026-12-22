@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
+import type { OwnerTransfer } from "@brewbot/contracts/owner-transfer";
 import { plugin } from "bun";
 import { Effect } from "effect";
 
@@ -63,7 +63,7 @@ const { RemoteServerManager } = await import("../src/main/remote-server-manager"
 const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
 const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
 const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { RemoteTeamDirectoryClient } = await import("@openbot/team-client/remote-directory");
+const { RemoteTeamDirectoryClient } = await import("@brewbot/team-client/remote-directory");
 
 const steps: { name: string; passed: boolean; detail?: unknown; error?: string }[] = [];
 const requests = new Map<string, number>();

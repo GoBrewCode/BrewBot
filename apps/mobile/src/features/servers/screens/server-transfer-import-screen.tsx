@@ -1,5 +1,5 @@
-import { agentProviderName } from "@openbot/contracts/agent-providers";
-import type { InstanceTransferPreview, RemoteInstanceTransferResult } from "@openbot/contracts/ipc";
+import { agentProviderName } from "@brewbot/contracts/agent-providers";
+import type { InstanceTransferPreview, RemoteInstanceTransferResult } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { DirectConversationSnapshot, DirectMessage, TeamPresenceMember } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { DirectConversationSnapshot, DirectMessage, TeamPresenceMember } from "@brewbot/contracts/ipc";
 import {
   Bubble,
   BubbleContent,
@@ -10,18 +10,18 @@ import {
   MessageFooter,
   MessageGroup,
   Textarea,
-} from "@openbot/ui";
-import { TypingDots } from "@openbot/ui/components/TypingDots";
-import { formatChatTimestamp } from "@openbot/ui/features/conversation/chat-timestamp";
-import { ScrollToLatestButton, scrollToLatestMessage } from "@openbot/ui/features/conversation/MessageNavigation";
+} from "@brewbot/ui";
+import { TypingDots } from "@brewbot/ui/components/TypingDots";
+import { formatChatTimestamp } from "@brewbot/ui/features/conversation/chat-timestamp";
+import { ScrollToLatestButton, scrollToLatestMessage } from "@brewbot/ui/features/conversation/MessageNavigation";
 import {
   scrollToUnreadBoundary,
   UnreadMessagesBanner,
   UnreadMessagesDivider,
   unreadMessagesDividerIsVisible,
-} from "@openbot/ui/features/conversation/UnreadMessages";
-import { TeamPersonAvatar, teamMemberName } from "@openbot/ui/features/team/TeamPersonAvatar";
-import { type TextValue, useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/UnreadMessages";
+import { TeamPersonAvatar, teamMemberName } from "@brewbot/ui/features/team/TeamPersonAvatar";
+import { type TextValue, useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { ChatScrollRail, createChatScrollRail, type UnloadedHistory } from "./ChatScrollRail";
 import { calculateChatScrollMargin, chatHistoryBoundaryReached, createChatVirtualizer } from "./createChatVirtualizer";

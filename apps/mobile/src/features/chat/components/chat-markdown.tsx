@@ -3,17 +3,17 @@ import {
   fileReferenceBadge,
   fileReferenceName,
   fileReferenceTone,
-} from "@openbot/brand/file-reference";
-import { type ChatChartSpec, chatChartHeading, chatChartSource } from "@openbot/contracts/chat-chart";
-import { chatMathStart } from "@openbot/contracts/chat-math";
-import { chatPreviewKind } from "@openbot/contracts/chat-preview";
-import { chatTagReferences } from "@openbot/contracts/chat-tag-references";
+} from "@brewbot/brand/file-reference";
+import { type ChatChartSpec, chatChartHeading, chatChartSource } from "@brewbot/contracts/chat-chart";
+import { chatMathStart } from "@brewbot/contracts/chat-math";
+import { chatPreviewKind } from "@brewbot/contracts/chat-preview";
+import { chatTagReferences } from "@brewbot/contracts/chat-tag-references";
 import {
   isWordStarEmphasis,
   markdownInlinePlainText,
   markdownInlineTokensText,
-} from "@openbot/contracts/markdown-preview-text";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/markdown-preview-text";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
@@ -241,14 +241,14 @@ function sourceEntries<T>(values: T[], source: (value: T) => string) {
 }
 
 const FILE_TONE_COLORS: Record<FileReferenceTone, [string, string]> = {
-  source: ["--openbot-file-blue", "--openbot-file-blue-soft"],
-  script: ["--openbot-file-yellow", "--openbot-file-yellow-soft"],
-  markup: ["--openbot-file-orange", "--openbot-file-orange-soft"],
-  style: ["--openbot-file-teal", "--openbot-file-teal-soft"],
-  data: ["--openbot-file-green", "--openbot-file-green-soft"],
-  document: ["--openbot-file-red", "--openbot-file-red-soft"],
-  media: ["--openbot-file-pink", "--openbot-file-pink-soft"],
-  default: ["--openbot-file-default", "--openbot-file-default-soft"],
+  source: ["--brewbot-file-blue", "--brewbot-file-blue-soft"],
+  script: ["--brewbot-file-yellow", "--brewbot-file-yellow-soft"],
+  markup: ["--brewbot-file-orange", "--brewbot-file-orange-soft"],
+  style: ["--brewbot-file-teal", "--brewbot-file-teal-soft"],
+  data: ["--brewbot-file-green", "--brewbot-file-green-soft"],
+  document: ["--brewbot-file-red", "--brewbot-file-red-soft"],
+  media: ["--brewbot-file-pink", "--brewbot-file-pink-soft"],
+  default: ["--brewbot-file-default", "--brewbot-file-default-soft"],
 };
 
 function CodeFileReference({
@@ -402,7 +402,7 @@ function codePieces(text: string): string[] {
 }
 
 function CodeHighlight({ text, presentation }: { text: string; presentation: TextPresentation }) {
-  const control = useCSSVariable("--openbot-bg-control");
+  const control = useCSSVariable("--brewbot-bg-control");
   return (
     <Text
       style={[
@@ -803,7 +803,7 @@ function longestTableWordEms(cell: Tokens.TableCell | undefined): number {
 }
 
 function useTableCardColor(presentation: TextPresentation): string {
-  const [textColor = "", control = ""] = useCSSVariable(["--openbot-text-primary", "--openbot-bg-control"]).map(
+  const [textColor = "", control = ""] = useCSSVariable(["--brewbot-text-primary", "--brewbot-bg-control"]).map(
     (value) => (value === undefined ? "" : String(value)),
   );
   const { tone } = presentation;
@@ -822,9 +822,9 @@ function MarkdownTable({
   copyActions?: boolean;
 }) {
   const [canvas, headerText, text] = useCSSVariable([
-    "--openbot-bg-native-canvas",
-    "--openbot-data-table-header-text",
-    "--openbot-data-table-text",
+    "--brewbot-bg-native-canvas",
+    "--brewbot-data-table-header-text",
+    "--brewbot-data-table-text",
   ]).map((value) => (value === undefined ? "" : String(value)));
   const { tone } = presentation;
   const card = useTableCardColor(presentation);
@@ -997,7 +997,7 @@ function ChatChart({
   presentation: TextPresentation;
 }) {
   const { t, format } = useText();
-  const headerText = String(useCSSVariable("--openbot-data-table-header-text") ?? "");
+  const headerText = String(useCSSVariable("--brewbot-data-table-header-text") ?? "");
   const card = useTableCardColor(presentation);
   const table = useMemo(
     () => chatChartTable(spec, token.raw, format.number, t("mobile.chat.chart.forecast")),
@@ -1472,7 +1472,7 @@ export const ChatMarkdown = memo(function ChatMarkdown({
   );
   const { tokens: visibleTokens, playing, flushed } = useReplyPlayback(reveal, playback);
   const themeForeground = useThemeColor("foreground");
-  const textColor = String(useCSSVariable("--openbot-text-primary"));
+  const textColor = String(useCSSVariable("--brewbot-text-primary"));
   const chipBackground = tone?.chip ?? withAlpha(textColor, "14");
   const codeColor = tone?.foreground ?? themeForeground;
   const animateTail = (streaming || playing) && !flushed && animationEnabled && textReveal;

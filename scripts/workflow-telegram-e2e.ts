@@ -3,12 +3,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { WorkflowGraph, WorkflowNode, WorkflowRunDetail } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { WorkflowGraph, WorkflowNode, WorkflowRunDetail } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingTelegramMention, MessagingTelegramSend } from "../src/backend/messaging/messaging-threads";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { EXTERNAL_EVENT_START } from "../src/backend/webhook-trigger";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -83,7 +83,7 @@ const mentionOf = (text: string, direct = false): MessagingTelegramMention => {
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-telegram-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function open() {

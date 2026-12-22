@@ -1,5 +1,5 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import { CREDIT_PACK_INDEXES, CREDIT_POPULAR_INDEX, creditEstimates, creditStopAt } from "@openbot/contracts/credits";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
+import { CREDIT_PACK_INDEXES, CREDIT_POPULAR_INDEX, creditEstimates, creditStopAt } from "@brewbot/contracts/credits";
 import { useFont } from "@shopify/react-native-skia";
 import { Typography } from "heroui-native";
 import { useMemo, useState } from "react";
@@ -82,11 +82,11 @@ function CreditPacks({
   const unitFont = useFont(interBold, STICKER_UNIT_SIZE);
   const fonts = { number: numberFont, unit: unitFont };
   const [basic, plus, max, light, ink] = useCSSVariable([
-    "--openbot-credit-basic",
-    "--openbot-credit-plus",
-    "--openbot-credit-max",
-    "--openbot-credit-card-light",
-    "--openbot-credit-card-ink",
+    "--brewbot-credit-basic",
+    "--brewbot-credit-plus",
+    "--brewbot-credit-max",
+    "--brewbot-credit-card-light",
+    "--brewbot-credit-card-ink",
   ]);
   const colors = useMemo(
     () => ({ basic: String(basic), plus: String(plus), max: String(max), light: String(light), ink: String(ink) }),

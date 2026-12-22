@@ -1,5 +1,5 @@
-import type { CreditMediaGenerationKind } from "@openbot/contracts/credit-media";
-import { mediaApprovalDefaultModelUpdate } from "@openbot/contracts/ipc";
+import type { CreditMediaGenerationKind } from "@brewbot/contracts/credit-media";
+import { mediaApprovalDefaultModelUpdate } from "@brewbot/contracts/ipc";
 import { saveMediaApprovalCredits } from "../servers/media-approval-credits-store";
 
 export function desktopMediaApprovalDefault(serverId: () => string) {

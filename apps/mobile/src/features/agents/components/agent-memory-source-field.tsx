@@ -14,7 +14,7 @@ import {
   isAgentMemoryBankId,
   isValidMemoryAppUrl,
   type UpdateAgentMemorySourceInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { useState } from "react";

@@ -1,8 +1,8 @@
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { base64ToBytes, bytesToBase64 } from "@openbot/team-client/base64";
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
+import { attachmentMimeTypeForName, playableMediaKind } from "@brewbot/contracts/attachment-files";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { base64ToBytes, bytesToBase64 } from "@brewbot/team-client/base64";
+import { MOBILE_ATTACHMENT_BYTES } from "@brewbot/team-client/remote-peer";
+import type { AttachmentMediaSource } from "@brewbot/ui/features/conversation/AttachmentCards";
 import { createSignal } from "solid-js";
 
 export interface HostFile {

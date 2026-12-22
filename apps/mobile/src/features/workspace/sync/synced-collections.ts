@@ -1,12 +1,12 @@
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { toCurrentAgentKeys } from "@openbot/contracts/team-protocol/current-agent-keys";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { toCurrentAgentKeys } from "@brewbot/contracts/team-protocol/current-agent-keys";
 import {
   AGENTS_SYNC_COLLECTION,
   CONVERSATION_READS_SYNC_COLLECTION,
   type SyncCollectionSpec,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import type { TeamProtocolV1JsonValue } from "@openbot/contracts/team-protocol/v1";
-import type { SyncCollection } from "@openbot/team-client/sync-client";
+} from "@brewbot/contracts/team-protocol/sync-collections";
+import type { TeamProtocolV1JsonValue } from "@brewbot/contracts/team-protocol/v1";
+import type { SyncCollection } from "@brewbot/team-client/sync-client";
 import { decodeAgent, type MobileConversationRead, type RemoteAgent } from "../model/workspace-records";
 import type { MobileServerSync, SyncBinding } from "./server-sync";
 import type { SyncWriteScope } from "./write-scopes";

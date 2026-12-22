@@ -8,8 +8,8 @@ import {
   IPC_GROUP_PATHS,
   type IpcEndpoint,
   type IpcGroupName,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 
 const HAND_WRITTEN_METHODS: ReadonlyMap<string, IpcEndpoint | null> = new Map<string, IpcEndpoint | null>([
   ["agent.onAttachmentImport", null],
@@ -45,7 +45,7 @@ interface PreloadRun {
   readonly mainWorldScripts: unknown[];
 }
 
-const logger = createOpenBotLogger("verify-preload-bundle");
+const logger = createBrewBotLogger("verify-preload-bundle");
 const failures: string[] = [];
 
 const main = runPreload("index.cjs");

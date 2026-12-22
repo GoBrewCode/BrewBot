@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentAccess, Routine, RoutineRun } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import type { AgentAccess, Routine, RoutineRun } from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import {
@@ -17,7 +17,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { startTestScheduler } from "./routine-scheduler-fixture";
@@ -62,7 +62,7 @@ const cases: CaseResult[] = [];
 async function openFixture(access: AgentAccess = "full", limited = false): Promise<Fixture> {
   const root = await mkdtemp(join(tmpdir(), "openbot-routine-check-script-"));
   ownedRoots.push(root);
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
   await runCauseEffect(store.initialize());

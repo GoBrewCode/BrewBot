@@ -40,7 +40,7 @@ function webShell(): Plugin {
 export default defineConfig({
   resolve: {
     dedupe: ["solid-js", "@solidjs/web", "@solidjs/signals"],
-    alias: { "@openbot/renderer-web": rendererWebAlias },
+    alias: { "@brewbot/renderer-web": rendererWebAlias },
   },
   build: {
     assetsDir: "app-assets/assets",

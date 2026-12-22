@@ -1,4 +1,4 @@
-import { currentText } from "@openbot/ui/text";
+import { currentText } from "@brewbot/ui/text";
 import { defaultPreferredLanguages } from "../settings/voice-model-catalog";
 
 const STORAGE_KEY = "openbot:voice-language-notice";

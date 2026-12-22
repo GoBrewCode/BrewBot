@@ -1,7 +1,7 @@
-import type { GeminiLiveEvent, GeminiLiveLine, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import type { VoicePhase } from "@openbot/ui/features/conversation/VoicePill";
-import { currentText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi, GeminiLiveEvent, GeminiLiveLine } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import type { VoicePhase } from "@brewbot/ui/features/conversation/VoicePill";
+import { currentText } from "@brewbot/ui/text";
 import { Option, Schema } from "effect";
 import { createStore, onCleanup } from "solid-js";
 import { SPEECH_LEVEL_COUNT } from "../../speech/speech-playback";
@@ -24,7 +24,7 @@ const RECONNECT_LIMIT = 3;
 const REFUSED_CLOSE_CODES: ReadonlySet<number> = new Set([1007, 1008]);
 
 export type GeminiLivePort = Pick<
-  OpenBotDesktopApi["voice"],
+  BrewBotDesktopApi["voice"],
   "startGeminiLive" | "askGeminiLive" | "stopGeminiLive" | "onGeminiLiveEvent"
 >;
 

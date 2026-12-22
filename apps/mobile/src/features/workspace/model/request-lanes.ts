@@ -1,13 +1,13 @@
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_BRANCHES_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
-import { AGENT_THREAD_READS_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { MCP_ROUTES } from "@openbot/contracts/team-protocol/mcp-v1";
-import { PROVIDER_ACCOUNTS_ROUTES } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import { ROUTINES_ONCE_ROUTES } from "@openbot/contracts/team-protocol/routines-once-v1";
-import { SKILLS_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/skills-admin-v1";
-import { USAGE_CREDITS_ROUTES } from "@openbot/contracts/team-protocol/usage-credits-v1";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_BRANCHES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
+import { AGENT_THREAD_READS_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { MCP_ROUTES } from "@brewbot/contracts/team-protocol/mcp-v1";
+import { PROVIDER_ACCOUNTS_ROUTES } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
+import { ROUTINES_ONCE_ROUTES } from "@brewbot/contracts/team-protocol/routines-once-v1";
+import { SKILLS_ADMIN_ROUTES } from "@brewbot/contracts/team-protocol/skills-admin-v1";
+import { USAGE_CREDITS_ROUTES } from "@brewbot/contracts/team-protocol/usage-credits-v1";
 
 const postReads = new Set<string>([
   CHANNEL_ROUTES.routines,

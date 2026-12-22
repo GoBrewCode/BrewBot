@@ -1,16 +1,16 @@
-import { DEFAULT_APP_LANGUAGE } from "@openbot/contracts/app-language";
-import { loadLocale, resolveLocale } from "@openbot/i18n";
+import { DEFAULT_APP_LANGUAGE } from "@brewbot/contracts/app-language";
+import { loadLocale, resolveLocale } from "@brewbot/i18n";
 import { createLazyFileRoute } from "@tanstack/solid-router";
 import { createClientOnlyFn } from "@tanstack/solid-start";
 import { createSignal, lazy, onSettled, Show } from "solid-js";
 
-const loadPlayground = createClientOnlyFn(() => import("@openbot/renderer-preview"));
+const loadPlayground = createClientOnlyFn(() => import("@brewbot/renderer-preview"));
 
-const OpenBotPlayground = lazy(() =>
+const BrewBotPlayground = lazy(() =>
   Promise.all([
     loadPlayground(),
     loadLocale(resolveLocale(DEFAULT_APP_LANGUAGE, navigator.language)).catch(() => undefined),
-  ]).then(([module]) => ({ default: module.OpenBotPlayground })),
+  ]).then(([module]) => ({ default: module.BrewBotPlayground })),
 );
 
 export const Route = createLazyFileRoute("/app-preview")({ component: AppPreviewPage });
@@ -27,7 +27,7 @@ export function AppPreviewPage() {
         when={mounted()}
         fallback={<div class="openbot-playground-loading" role="status" aria-label="Loading OpenBot preview" />}
       >
-        <OpenBotPlayground variant="landing" />
+        <BrewBotPlayground variant="landing" />
       </Show>
     </div>
   );

@@ -1,6 +1,6 @@
-import type { BillingCurrency, BillingPlanId } from "@openbot/contracts/billing";
-import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@openbot/contracts/license";
-import { sourceText } from "@openbot/i18n/source-english";
+import type { BillingCurrency, BillingPlanId } from "@brewbot/contracts/billing";
+import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@brewbot/contracts/license";
+import { sourceText } from "@brewbot/i18n/source-english";
 import { OPENBOT_DOWNLOAD_PAGE_LINKS, OPENBOT_LINKS } from "../lib/landing-links";
 
 export interface RenderedEmail {

@@ -1,4 +1,4 @@
-import { isSkillLearningMode, RESPONSE_STYLES, type ResponseStyle } from "@openbot/contracts/ipc";
+import { isSkillLearningMode, RESPONSE_STYLES, type ResponseStyle } from "@brewbot/contracts/ipc";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

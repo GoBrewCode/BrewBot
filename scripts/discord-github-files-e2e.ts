@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { WorkflowGraph, WorkflowNode, WorkflowRunDetail } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { WorkflowGraph, WorkflowNode, WorkflowRunDetail } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingDiscordMention } from "../src/backend/messaging/messaging-threads";
 import { type InboundFile, MessagingAdapterError } from "../src/backend/messaging/messaging-types";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -195,7 +195,7 @@ const mentionOf = (text: string, files: InboundFile[]): MessagingDiscordMention 
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-discord-github-files-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 async function runEnded(workflows: WorkflowsHandle, workflowId: string, after: string | null) {

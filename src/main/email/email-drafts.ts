@@ -1,5 +1,5 @@
-import type { EmailDraftInput, EmailMessageRef } from "@openbot/contracts/ipc";
-import { emailDraftsFolder } from "@openbot/contracts/ipc";
+import type { EmailDraftInput, EmailMessageRef } from "@brewbot/contracts/ipc";
+import { emailDraftsFolder } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { StoredEmailAccount } from "./email-account-store";
 import { emailError } from "./email-errors";

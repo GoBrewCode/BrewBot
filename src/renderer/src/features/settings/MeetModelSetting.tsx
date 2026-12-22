@@ -1,12 +1,12 @@
 import {
+  type BrewBotDesktopApi,
   isMeetModelId,
   type MeetModelChoice,
   type MeetModelId,
   type MeetModelSettings,
   meetModelChoices,
-  type OpenBotDesktopApi,
   VOICE_MODELS,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   buttonVariants,
   Check,
@@ -24,13 +24,13 @@ import {
   SettingsSection,
   SlidersHorizontal,
   Spinner,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type { SettingsVoiceStore } from "./settings-voice-store";
 
-export type MeetModelCall = OpenBotDesktopApi["agent"]["meetModelSettings"];
+export type MeetModelCall = BrewBotDesktopApi["agent"]["meetModelSettings"];
 
 interface MeetModelSettingProps {
   serverId: string;

@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { TERMINAL_INPUT_LIMIT } from "@openbot/contracts/ipc";
+import { TERMINAL_INPUT_LIMIT } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { terminalIpcHandlers } from "./terminal-handlers";

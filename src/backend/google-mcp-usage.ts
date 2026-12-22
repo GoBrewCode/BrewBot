@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { GoogleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
-import type { GoogleApp } from "@openbot/contracts/google-apps-usage";
+import type { GoogleAppsStopEvent } from "@brewbot/contracts/google-apps-stop-events";
+import type { GoogleApp } from "@brewbot/contracts/google-apps-usage";
 import {
   GOOGLE_MCP_DAILY_UNITS_HEADER,
   GOOGLE_MCP_FREE_DAILY_UNITS,
@@ -9,8 +9,8 @@ import {
   type GoogleAppsUsageReport,
   type GoogleMcpUsageReport,
   googleMcpDay,
-} from "@openbot/contracts/signal-protocol/google-oauth";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 
 interface GoogleMcpService {

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type IngressRoute, ROUTE_HOST_STATES } from "@openbot/contracts/signal-protocol/ingress-queue";
+import { type IngressRoute, ROUTE_HOST_STATES } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import type { Server } from "bun";
 import { Context, Effect, Layer, ManagedRuntime, Option, Schema, Semaphore } from "effect";
 import { goAwayRoute } from "./admin-go-away";
@@ -108,23 +108,23 @@ class ControlPlane extends Context.Service<
     validateResume(claims: import("./protocol").RemoteTicketClaims): Effect.Effect<boolean, ControlPlaneError>;
     validateSlackRoute(
       hostId: string,
-      teams: import("@openbot/contracts/signal-protocol/slack-route").SlackRouteTeam[],
+      teams: import("@brewbot/contracts/signal-protocol/slack-route").SlackRouteTeam[],
     ): Effect.Effect<string[], ControlPlaneError>;
     validateTelegramRoute(
       hostId: string,
-      chats: import("@openbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
+      chats: import("@brewbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
     ): Effect.Effect<
-      import("@openbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
+      import("@brewbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
       ControlPlaneError
     >;
     linkTelegramChat(botId: string, chatId: string, code: string): Effect.Effect<TelegramLinkAnswer, ControlPlaneError>;
     validateDiscordRoute(
       hostId: string,
-      guilds: import("@openbot/contracts/signal-protocol/discord-route").DiscordRouteGuild[],
+      guilds: import("@brewbot/contracts/signal-protocol/discord-route").DiscordRouteGuild[],
     ): Effect.Effect<string[], ControlPlaneError>;
     validateWebhookRoute(
       hostId: string,
-      routes: import("@openbot/contracts/signal-protocol/webhook-route").WebhookRoute[],
+      routes: import("@brewbot/contracts/signal-protocol/webhook-route").WebhookRoute[],
     ): Effect.Effect<string[], ControlPlaneError>;
     discordGuildRemoved(guildId: string): Effect.Effect<void, ControlPlaneError>;
     slackWorkspaceRemoved(removal: SlackWorkspaceRemoval): Effect.Effect<void, ControlPlaneError>;
@@ -141,7 +141,7 @@ class ControlPlane extends Context.Service<
       timeoutMilliseconds: number,
     ): Effect.Effect<typeof AuthEventPage.Type, ControlPlaneError>;
   }
->()("@openbot/remote-api/ControlPlane") {
+>()("@brewbot/remote-api/ControlPlane") {
   static layer = Layer.effect(
     ControlPlane,
     Effect.gen(function* () {

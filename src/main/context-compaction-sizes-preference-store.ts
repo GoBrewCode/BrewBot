@@ -7,8 +7,8 @@ import {
   DEFAULT_CONTEXT_COMPACTION_SIZE,
   isClaudeCompactWindowTokens,
   isContextCompactionSizeProvider,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import type { ClaudeCompactWindowControl } from "./claude-compact-window-preference-store";
 import { PreferenceStore } from "./preference-file";
@@ -42,7 +42,7 @@ export function createContextCompactionSizesPreferenceStore(path: string): Conte
   });
 }
 
-export function openBotContextCompactionSize(
+export function brewBotContextCompactionSize(
   store: ContextCompactionSizesPreferenceStore,
   provider: string,
 ): number | null {
@@ -60,7 +60,7 @@ export function contextCompactionSizesControl(
 ) {
   const changes = Semaphore.makeUnsafe(1);
   const size = (provider: ContextCompactionSizeProvider): number | null => {
-    return provider === "claude" ? claude.get().tokens : openBotContextCompactionSize(store, provider);
+    return provider === "claude" ? claude.get().tokens : brewBotContextCompactionSize(store, provider);
   };
   const get = (): ContextCompactionSizes => ({
     sizes: CONTEXT_COMPACTION_SIZE_PROVIDERS.map((provider) => ({ provider, tokens: size(provider) })),

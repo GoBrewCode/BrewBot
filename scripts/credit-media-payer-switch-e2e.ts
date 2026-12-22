@@ -6,7 +6,7 @@ import {
   type CreditMediaJob,
   type CreditMediaModel,
   parseCreditMediaJobRequest,
-} from "@openbot/contracts/credit-media";
+} from "@brewbot/contracts/credit-media";
 import { Effect, Result } from "effect";
 import { CreditMediaWorkflows } from "../src/backend/workflows/credit-media";
 import { CentralAuthOperationError } from "../src/main/central-auth-effects";

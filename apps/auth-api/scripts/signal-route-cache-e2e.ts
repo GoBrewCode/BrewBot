@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+import type { IngressRoute } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import { type Unstable_DevWorker, unstable_dev } from "wrangler";
 import type { ProbeOptions, ProbeRequest } from "./signal-route-cache-worker";
 

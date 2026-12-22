@@ -1,6 +1,6 @@
-import { type ChatBackdropScene, isChatBackdropScene } from "@openbot/brand/chat-backdrop-scenes";
-import { type ChatBackdropBubbles, chatBackdropBubbles } from "@openbot/contracts/chat-visual";
-import { isAvatarColor } from "@openbot/contracts/ipc";
+import { type ChatBackdropScene, isChatBackdropScene } from "@brewbot/brand/chat-backdrop-scenes";
+import { type ChatBackdropBubbles, chatBackdropBubbles } from "@brewbot/contracts/chat-visual";
+import { isAvatarColor } from "@brewbot/contracts/ipc";
 import { Directory, File, Paths } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";

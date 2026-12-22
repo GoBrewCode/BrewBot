@@ -15,26 +15,26 @@ import {
   decodeChannelSummaries,
   isQueueSnapshot,
   type TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CAPABILITIES_REQUIRED_CODE } from "@openbot/contracts/team-protocol/capability-session-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { INLINE_FILE_BODY_MAX_BYTES } from "@openbot/contracts/team-protocol/inline-file-bodies-v1";
-import { CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { AGENT_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CAPABILITIES_REQUIRED_CODE } from "@brewbot/contracts/team-protocol/capability-session-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { INLINE_FILE_BODY_MAX_BYTES } from "@brewbot/contracts/team-protocol/inline-file-bodies-v1";
+import { CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
+import { AGENT_MESSAGES_SYNC_LOG } from "@brewbot/contracts/team-protocol/sync-logs";
 import {
   decodeSyncServerMessage,
   isSyncClientMessage,
   type SyncServerMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
 import {
   decodeTeamProtocolV2EventFrame,
   type TeamProtocolV2EventFrame,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
-import { reconcilePendingRequests } from "@openbot/team-client/runtime-attention";
-import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@openbot/team-client/webrtc-framing";
+} from "@brewbot/contracts/team-protocol/webrtc-framing";
+import { reconcilePendingRequests } from "@brewbot/team-client/runtime-attention";
+import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@brewbot/team-client/webrtc-framing";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type Ws from "ws";
@@ -43,7 +43,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -659,7 +659,7 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

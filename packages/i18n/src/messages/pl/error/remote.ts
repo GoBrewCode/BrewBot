@@ -19,14 +19,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Zdalny pulpit wymaga systemu macOS {version} lub nowszego na hoście. Zaktualizuj macOS na hoście, a następnie spróbuj ponownie.",
   "error.remote.runtimeMissing":
-    "Brakuje środowiska Sunshine i Moonlight Web lub nie jest ono obsługiwane na tym hoście. Zainstaluj pełne wydanie OpenBot na Macu, hoście Windows x64 lub hoście Linux x64, a następnie uruchom ponownie OpenBot.",
+    "Brakuje środowiska Sunshine i Moonlight Web lub nie jest ono obsługiwane na tym hoście. Zainstaluj pełne wydanie BrewBot na Macu, hoście Windows x64 lub hoście Linux x64, a następnie uruchom ponownie BrewBot.",
   "error.remote.testActive": "Test zdalnego pulpitu jest aktywny. Spróbuj ponownie po jego zakończeniu.",
   "error.remote.screenRecordingDenied":
-    "Host nie zezwolił OpenBot na nagrywanie ekranu. Przyznaj na hoście uprawnienie do nagrywania ekranu, a następnie spróbuj ponownie.",
+    "Host nie zezwolił BrewBot na nagrywanie ekranu. Przyznaj na hoście uprawnienie do nagrywania ekranu, a następnie spróbuj ponownie.",
   "error.remote.windowsSessionDisconnected":
     "Sesja Windows na hoście jest rozłączona, więc nie ma ekranu do udostępnienia. Zaloguj się do Windows na ekranie hosta, a następnie spróbuj ponownie.",
   "error.remote.windowsCaptureDenied":
-    "Windows na hoście nie pozwala OpenBot nagrywać ekranu. Odblokuj Windows na ekranie hosta, zamknij wszystkie monity administratora, a następnie spróbuj ponownie. Jeśli problem nie ustąpi, uruchom ponownie host.",
+    "Windows na hoście nie pozwala BrewBot nagrywać ekranu. Odblokuj Windows na ekranie hosta, zamknij wszystkie monity administratora, a następnie spróbuj ponownie. Jeśli problem nie ustąpi, uruchom ponownie host.",
   "error.remote.macScreenLocked":
     "Mac jest zablokowany, więc nie może udostępnić ekranu. Odblokuj Maca na jego ekranie, a następnie spróbuj ponownie.",
   "error.remote.streamTooSlowLowerQuality":
@@ -47,7 +47,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "Moonlight Web nie uruchomił się na hoście. Sprawdź logi zdalnego pulpitu na hoście, a następnie spróbuj ponownie.",
   "error.remote.pairingFailed":
-    "Moonlight nie mógł sparować się z Sunshine na hoście. Spróbuj ponownie. Jeśli problem nie ustąpi, uruchom ponownie OpenBot na hoście.",
+    "Moonlight nie mógł sparować się z Sunshine na hoście. Spróbuj ponownie. Jeśli problem nie ustąpi, uruchom ponownie BrewBot na hoście.",
   "error.remote.runtimeStartFailed":
     "Środowisko zdalnego pulpitu nie uruchomiło się na hoście. Sprawdź logi zdalnego pulpitu na hoście, a następnie spróbuj ponownie.",
   "error.remote.hostUnreachable": "Host jest nieosiągalny.",
@@ -55,7 +55,7 @@ export const messages = {
   "error.remote.invalidData": "Host zwrócił nieprawidłowe dane.",
   "error.remote.unsafeData": "Host zwrócił dane, których ta aplikacja nie może bezpiecznie użyć.",
   "error.remote.requestFailedStatus": "Żądanie do zdalnego serwera nie powiodło się ({status}).",
-  "error.remote.appUpdateRequired": "Zaktualizuj tę aplikację OpenBot, zanim połączysz się z hostem.",
+  "error.remote.appUpdateRequired": "Zaktualizuj tę aplikację BrewBot, zanim połączysz się z hostem.",
   "error.remote.identityNotVerified": "Nie udało się zweryfikować tożsamości serwera.",
   "error.remote.webRtcUnavailable": "Transport WebRTC jest niedostępny.",
   "error.remote.invalidCompatibility": "Host zwrócił nieprawidłowe informacje o zgodności.",
@@ -73,9 +73,9 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "Usługa kont zaakceptowała inny host.",
   "error.remote.inviteIdentityChanged": "Tożsamość hosta zaproszenia zmieniła się podczas akceptacji.",
   "error.remote.localServerRemove": "Nie można usunąć lokalnego serwera.",
-  "error.remote.desktopSetupHostUpdate": "Zaktualizuj OpenBot na hoście, aby sprawdzić konfigurację zdalnego pulpitu.",
+  "error.remote.desktopSetupHostUpdate": "Zaktualizuj BrewBot na hoście, aby sprawdzić konfigurację zdalnego pulpitu.",
   "error.remote.desktopTestHostUpdate":
-    "Zaktualizuj OpenBot na hoście, aby przetestować konfigurację zdalnego pulpitu.",
+    "Zaktualizuj BrewBot na hoście, aby przetestować konfigurację zdalnego pulpitu.",
   "error.remote.viewerProxyUnavailable": "Lokalny serwer proxy zdalnego podglądu jest niedostępny.",
   "error.remote.viewerTransportInvalid": "Transport zdalnego podglądu jest nieprawidłowy.",
   "error.remote.viewerProxyNoPort": "Lokalny serwer proxy zdalnego podglądu nie otrzymał portu.",
@@ -94,14 +94,14 @@ export const messages = {
   "error.remote.requestTimeout": "Przekroczono limit czasu zdalnego żądania.",
   "error.remote.requestFailed": "Zdalne żądanie nie powiodło się.",
   "error.remote.hostKeyMissing":
-    "OpenBot nie może zweryfikować tego serwera, ponieważ brakuje jego klucza bezpieczeństwa lub klucz się zmienił. Poproś właściciela serwera o sprawdzenie serwera.",
+    "BrewBot nie może zweryfikować tego serwera, ponieważ brakuje jego klucza bezpieczeństwa lub klucz się zmienił. Poproś właściciela serwera o sprawdzenie serwera.",
   "error.remote.connectionNotStarted":
-    "OpenBot nie mógł nawiązać połączenia z tym serwerem. Jeśli problem się powtarza, zamknij OpenBot i otwórz go ponownie.",
+    "BrewBot nie mógł nawiązać połączenia z tym serwerem. Jeśli problem się powtarza, zamknij BrewBot i otwórz go ponownie.",
   "error.remote.connectionServiceUnreachable":
-    "Ten komputer nie może połączyć się z usługą połączeń OpenBot. Sprawdź jego połączenie z internetem. OpenBot połączy się ponownie automatycznie.",
+    "Ten komputer nie może połączyć się z usługą połączeń BrewBot. Sprawdź jego połączenie z internetem. BrewBot połączy się ponownie automatycznie.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "To urządzenie nie może połączyć się z usługą połączeń OpenBot. Sprawdź jego połączenie z internetem i VPN. OpenBot połączy się ponownie automatycznie.",
-  "error.remote.serverAnswerTimeout": "Serwer nie odpowiedział na czas. OpenBot połączy się ponownie automatycznie.",
+    "To urządzenie nie może połączyć się z usługą połączeń BrewBot. Sprawdź jego połączenie z internetem i VPN. BrewBot połączy się ponownie automatycznie.",
+  "error.remote.serverAnswerTimeout": "Serwer nie odpowiedział na czas. BrewBot połączy się ponownie automatycznie.",
   "error.remote.signInConnectionClosed":
     "Połączenie z serwerem zostało zamknięte podczas logowania. Jeśli to się powtarza, sprawdź datę i godzinę na serwerze i na tym urządzeniu.",
   "error.remote.connectionCancelled": "Zdalne połączenie zostało anulowane.",
@@ -157,11 +157,11 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Stałych zaproszeń nie można wysyłać e-mailem.",
   "error.remote.selfHostedInviteNoEmail":
     "Zaproszenia z samodzielnie hostowanej usługi kont nie można wysłać e-mailem. Skopiuj link.",
-  "error.remote.inviteOtherService": "To zaproszenie należy do innej usługi OpenBot.",
+  "error.remote.inviteOtherService": "To zaproszenie należy do innej usługi BrewBot.",
   "error.remote.inviteFingerprintMismatch": "Tożsamość hosta zaproszenia nie pasuje do jego odcisku.",
   "error.remote.inviteHostKeyMissing": "Brakuje klucza hosta zaproszenia.",
   "error.remote.inviteKeyConflict": "Zaproszenie koliduje z zaufanym kluczem hosta.",
-  "error.remote.serviceRequestFailed": "Żądanie do usługi OpenBot nie powiodło się.",
+  "error.remote.serviceRequestFailed": "Żądanie do usługi BrewBot nie powiodło się.",
   "error.remote.downloadTimeout": "Przekroczono limit czasu pobierania załącznika. Spróbuj ponownie.",
   "error.remote.attachmentConnectionClosed": "Połączenie załączników zostało zamknięte.",
   "error.remote.tooManyDownloads": "Zbyt wiele pobierań załączników.",
@@ -187,7 +187,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "Signal zwrócił nieprawidłową wiadomość.",
   "error.remote.sessionInvalid": "Zdalna sesja jest nieprawidłowa.",
   "error.remote.ticketInvalid": "Bilet połączenia jest nieprawidłowy.",
-  "error.remote.mobileUpdateRequired": "Zaktualizuj OpenBot Mobile lub aplikację desktopową przed połączeniem.",
+  "error.remote.mobileUpdateRequired": "Zaktualizuj BrewBot Mobile lub aplikację desktopową przed połączeniem.",
   "error.remote.connectionStepFailed": "Nie udało się ukończyć tego kroku połączenia.",
   "error.remote.signalNotConnected": "Signal nie jest połączony.",
   "error.remote.signalFrameUnreadable": "Signal wysłał ramkę, której ten węzeł nie może odczytać.",
@@ -195,9 +195,9 @@ export const messages = {
   "error.remote.dataChannelFailed": "Kanał {kind} uległ awarii.",
   "error.remote.hostBusy": "Host obsługuje inne połączenie. Spróbuj ponownie za chwilę.",
   "error.remote.signalPermissionDenied": "Twoje konto nie ma dostępu do tego hosta. Poproś właściciela o dostęp.",
-  "error.remote.signalRateLimited": "Zbyt wiele prób połączenia. OpenBot spróbuje ponownie za {seconds} s.",
+  "error.remote.signalRateLimited": "Zbyt wiele prób połączenia. BrewBot spróbuje ponownie za {seconds} s.",
   "error.remote.signalProtocolError":
-    "Signal i ta aplikacja nie zgadzają się co do protokołu połączenia. Zaktualizuj OpenBot, a następnie spróbuj ponownie.",
+    "Signal i ta aplikacja nie zgadzają się co do protokołu połączenia. Zaktualizuj BrewBot, a następnie spróbuj ponownie.",
   "error.remote.signalRefused": "Signal odrzucił połączenie.",
   "error.remote.signalClosed": "Połączenie z Signal zamknęło się, zanim host odpowiedział.",
   "error.remote.relayUnavailable":
@@ -205,30 +205,30 @@ export const messages = {
   "error.remote.iceFailed":
     "Nie udało się nawiązać bezpośredniego połączenia z hostem. Może je blokować zapora, VPN lub serwer proxy.",
   "error.remote.hostPrivateNetwork":
-    "Host podał tylko adresy sieci prywatnej (Tailscale lub ta sama sieć Wi-Fi), a to urządzenie nie może się z nimi połączyć. Połącz to urządzenie z tą siecią. Jeśli host używa opcji Sieć prywatna, ustaw na hoście Mobile Connect > Jak łączą się urządzenia na Przez OpenBot.",
+    "Host podał tylko adresy sieci prywatnej (Tailscale lub ta sama sieć Wi-Fi), a to urządzenie nie może się z nimi połączyć. Połącz to urządzenie z tą siecią. Jeśli host używa opcji Sieć prywatna, ustaw na hoście Mobile Connect > Jak łączą się urządzenia na Przez BrewBot.",
   "error.remote.iceDisconnected": "Bezpośrednie połączenie z hostem zostało utracone.",
   "error.remote.webrtcBlocked":
-    "To urządzenie blokuje połączenie, którego potrzebuje OpenBot. Jeśli tryb blokady jest włączony, wyłącz go dla OpenBot w Ustawienia > Prywatność i ochrona > Tryb blokady.",
-  "error.remote.directoryUnreachable": "OpenBot nie mógł połączyć się z usługą OpenBot. Sprawdź połączenie.",
-  "error.remote.directoryTimeout": "Usługa OpenBot nie odpowiedziała na czas. Spróbuj ponownie.",
+    "To urządzenie blokuje połączenie, którego potrzebuje BrewBot. Jeśli tryb blokady jest włączony, wyłącz go dla BrewBot w Ustawienia > Prywatność i ochrona > Tryb blokady.",
+  "error.remote.directoryUnreachable": "BrewBot nie mógł połączyć się z usługą BrewBot. Sprawdź połączenie.",
+  "error.remote.directoryTimeout": "Usługa BrewBot nie odpowiedziała na czas. Spróbuj ponownie.",
   "error.remote.inviteAlreadyUsed": "To zaproszenie zostało już użyte. Poproś o nowe zaproszenie.",
   "error.remote.inviteNotFound": "To zaproszenie nie istnieje lub wygasło. Poproś o nowe zaproszenie.",
   "error.remote.licenseUsersFull":
     "Licencja właściciela serwera nie ma wolnego użytkownika. Poproś właściciela o dodanie użytkownika do licencji.",
   "error.remote.memberLimitReached": "Ten host osiągnął limit członków. Poproś właściciela o zwolnienie miejsca.",
-  "error.remote.hostNotRegistered": "Ten host nie jest już zarejestrowany w usłudze OpenBot.",
+  "error.remote.hostNotRegistered": "Ten host nie jest już zarejestrowany w usłudze BrewBot.",
   "error.remote.membershipEnded": "Nie jesteś już członkiem tego hosta. Poproś właściciela o nowe zaproszenie.",
   "error.remote.membershipChanged":
     "Ktoś inny zmienił tego członka w tym samym czasie. Wczytaj członków ponownie i spróbuj jeszcze raz.",
   "error.remote.accountSessionInactive": "Twoje logowanie nie jest już aktywne. Zaloguj się ponownie.",
   "error.remote.hostOtherAccount": "Ten host należy do innego konta.",
-  "error.remote.remoteNotConfigured": "Zdalne połączenia nie są skonfigurowane w tej usłudze OpenBot.",
+  "error.remote.remoteNotConfigured": "Zdalne połączenia nie są skonfigurowane w tej usłudze BrewBot.",
   "error.remote.hostRefused": "Host odrzucił żądanie ({status}).",
   "error.remote.formUnavailable": "Ten formularz nie jest już dostępny.",
   "error.remote.hostedServerRemoval": "Użyj sekcji Rozliczenia, aby usunąć hostowany serwer.",
   "error.remote.hostRemoved": "Właściciel usunął ten serwer z konta.",
   "error.remote.ownerTransferSelf": "Ten serwer już należy do Ciebie. Wpisz e-mail nowego właściciela.",
-  "error.remote.ownerTransferHosted": "Serwer hostowany przez OpenBot nie może zmienić właściciela.",
+  "error.remote.ownerTransferHosted": "Serwer hostowany przez BrewBot nie może zmienić właściciela.",
   "error.remote.ownerTransferInvalid":
     "To przekazanie własności nie jest już dostępne. Poproś właściciela, aby wysłał je ponownie.",
   "error.remote.channelsUnsupported": "Zaktualizuj ten serwer desktopowy, aby używać kanałów.",
@@ -237,13 +237,13 @@ export const messages = {
   "error.remote.taskHistoryRefreshFailed": "Zadanie zostało zmienione, ale nie udało się odświeżyć historii czatu.",
   "error.remote.serverNotLoaded": "Nie udało się wczytać serwera. Spróbuj ponownie.",
   "error.remote.localServerNotStarted":
-    "Serwer na tym komputerze się nie uruchomił. Spróbuj ponownie. Jeśli nadal się nie uruchamia, uruchom ponownie OpenBot na tym komputerze.",
+    "Serwer na tym komputerze się nie uruchomił. Spróbuj ponownie. Jeśli nadal się nie uruchamia, uruchom ponownie BrewBot na tym komputerze.",
   "error.remote.restoreConflict":
-    "Brakuje niektórych plików serwera lub ich zawartość się zmieniła. OpenBot nie może bezpiecznie przywrócić serwera.",
+    "Brakuje niektórych plików serwera lub ich zawartość się zmieniła. BrewBot nie może bezpiecznie przywrócić serwera.",
   "error.remote.localServerShared":
-    "Inne konto używa tego lokalnego obszaru roboczego. OpenBot nie może go usunąć z tego konta.",
+    "Inne konto używa tego lokalnego obszaru roboczego. BrewBot nie może go usunąć z tego konta.",
   "error.remote.localServerCleanupPending":
-    "Nie udało się przenieść wszystkich plików serwera. OpenBot spróbuje ponownie przy następnym uruchomieniu.",
+    "Nie udało się przenieść wszystkich plików serwera. BrewBot spróbuje ponownie przy następnym uruchomieniu.",
   "error.remote.localServerBusy":
     "Poczekaj, aż agenci, przepływy pracy i transfery plików na tym komputerze zakończą działanie. Następnie spróbuj ponownie.",
   "error.remote.localServerAccountRemovalFailed":

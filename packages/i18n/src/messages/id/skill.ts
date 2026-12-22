@@ -14,7 +14,7 @@ export const messages = {
   "skill.loadingDetails": "Memuat detail…",
   "skill.emptyEnabled": "Agen ini tidak memiliki keahlian aktif.",
   "skill.emptyAssigned": "Belum ada keahlian yang ditetapkan untuk agen ini.",
-  "skill.folderSkill": "OpenBot tidak memasang keahlian ini. Edit atau hapus di {location}.",
+  "skill.folderSkill": "BrewBot tidak memasang keahlian ini. Edit atau hapus di {location}.",
   "skill.moreFor": "Opsi lain untuk {name}",
   "skill.update": "Perbarui",
   "skill.updateName": "Perbarui {name}",
@@ -35,7 +35,7 @@ export const messages = {
     "Pembaruan keahlian ini akan mengganti file lokal dengan paket keahlian terbaru. Perubahan Anda di folder keahlian ini akan hilang.",
   "skill.confirm.removeModifiedBody":
     "Ada perubahan lokal pada keahlian ini di ruang kerja agen. Jika Anda memilih Hapus, file tersebut akan dihapus. Pesan obrolan asli tetap ada.",
-  "skill.confirm.removeBody": "OpenBot akan menghapus keahlian ini dari agen. Riwayat obrolan tetap ada.",
+  "skill.confirm.removeBody": "BrewBot akan menghapus keahlian ini dari agen. Riwayat obrolan tetap ada.",
   "skill.confirm.replace": "Ganti keahlian",
   "skill.confirm.remove": "Hapus keahlian",
   "skill.unavailable.readOnly": "Keahlian jarak jauh hanya dapat dibaca.",
@@ -69,5 +69,5 @@ export const messages = {
   "skill.marketplace.confirmAgents": "Agen: {agents}.",
   "skill.marketplace.limitReason": "Agen dapat memiliki maksimal {limit} keahlian.",
   "skill.marketplace.cannotRemove":
-    "OpenBot tidak dapat menghapus keahlian bawaan atau keahlian yang tidak dipasang oleh OpenBot.",
+    "BrewBot tidak dapat menghapus keahlian bawaan atau keahlian yang tidak dipasang oleh BrewBot.",
 } as const satisfies PartialTranslation<typeof source>;

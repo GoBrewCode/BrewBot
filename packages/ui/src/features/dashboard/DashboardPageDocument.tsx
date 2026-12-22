@@ -3,7 +3,7 @@ import {
   chatChartHeading,
   isChatChartLanguage,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
+} from "@brewbot/contracts/chat-chart";
 import {
   type DashboardPageIcon,
   type DashboardPageView,
@@ -11,8 +11,8 @@ import {
   dashboardPageActionId,
   isDashboardPagePassword,
   parseDashboardStats,
-} from "@openbot/contracts/ipc";
-import { markdownPlainText as blockPlainText } from "@openbot/contracts/markdown-preview-text";
+} from "@brewbot/contracts/ipc";
+import { markdownPlainText as blockPlainText } from "@brewbot/contracts/markdown-preview-text";
 import {
   ArrowUp,
   Bot,
@@ -44,17 +44,17 @@ import {
   Trash2,
   TriangleAlert,
   X,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { ProviderModelPicker } from "@openbot/ui/components/ProviderModelPicker";
-import { ChatVisual } from "@openbot/ui/features/conversation/ChatVisual";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { ProviderModelPicker } from "@brewbot/ui/components/ProviderModelPicker";
+import { ChatVisual } from "@brewbot/ui/features/conversation/ChatVisual";
 import {
   type MarkdownActionState,
   MarkdownMessageText,
   markdownBlocks,
   markdownPlainText,
-} from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/MarkdownMessageText";
+import { useText } from "@brewbot/ui/text";
 import { type JSX, Portal } from "@solidjs/web";
 import {
   type ComponentProps,

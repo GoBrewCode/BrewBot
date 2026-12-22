@@ -1,4 +1,4 @@
-import type { InstalledSkill } from "@openbot/contracts/ipc";
+import type { InstalledSkill } from "@brewbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -10,7 +10,7 @@ import {
   STORY_MODELS,
   storyRuntimeSettings,
 } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 const storyAgent = STORY_AGENT;
 
@@ -20,7 +20,7 @@ function AgentSkillsStory(props: {
   onAddFromMarketplace?: (agentId: string) => void;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ installedSkills: { chief: props.skills } });
+  const mock = createMockBrewBot({ installedSkills: { chief: props.skills } });
   window.openbot = mock.api;
 
   onCleanup(() => {

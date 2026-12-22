@@ -4,17 +4,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ChannelTask, ChannelTaskState } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentSummary, ChannelTask, ChannelTaskState } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const logger = createOpenBotLogger("channel-update-gate-e2e");
+const logger = createBrewBotLogger("channel-update-gate-e2e");
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-update-gate-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
 
@@ -48,7 +48,7 @@ const writer = agent("agent-writer", "Writer");
 const agents = [lead, writer];
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-update-gate-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let channels: ChannelService | null = null;
 let liveAgents = agents;
 const failedOver = new Set<string>();

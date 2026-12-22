@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { readAppliedVersions, readNormalizedDeclarations } from "./migration-harness";
-import { migrateOpenBotDatabase } from "./openbot-database-schema";
+import { migrateBrewBotDatabase } from "./openbot-database-schema";
 import recordedSchemaHistory from "./openbot-database-schema-history.json";
 
 const appliedAt = "2026-09-03T10:00:00.000Z";
@@ -129,7 +129,7 @@ async function schemaChangesByVersion(): Promise<Record<string, SchemaChanges>> 
       BEGIN SELECT RAISE(ABORT, '${STOP_MESSAGE}'); END;
     `);
     try {
-      migrateOpenBotDatabase(database, { appliedAt });
+      migrateBrewBotDatabase(database, { appliedAt });
     } catch (error) {
       if (!(error instanceof Error && error.cause instanceof Error && error.cause.message.includes(STOP_MESSAGE))) {
         throw error;
@@ -163,7 +163,7 @@ function diffDeclarations(before: ReadonlyMap<string, string>, after: ReadonlyMa
 
 async function newInstallDatabase(): Promise<DatabaseSync> {
   const database = await openDatabase();
-  migrateOpenBotDatabase(database, { appliedAt });
+  migrateBrewBotDatabase(database, { appliedAt });
   return database;
 }
 

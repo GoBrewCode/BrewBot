@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("leaseweb-bootstrap-e2e");
+const logger = createBrewBotLogger("leaseweb-bootstrap-e2e");
 const BOOTSTRAP = join(import.meta.dirname, "leaseweb-bootstrap.sh");
 const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", "leaseweb-bootstrap");
 const SSH_OPTIONS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=15"];

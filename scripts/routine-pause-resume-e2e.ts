@@ -10,8 +10,8 @@ import {
   isTurnFailureNotice,
   type Routine,
   type UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Fiber } from "effect";
 import { projectChatMessages } from "../apps/mobile/src/features/chat/model/chat-messages";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";

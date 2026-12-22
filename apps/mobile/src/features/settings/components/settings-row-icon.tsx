@@ -2,9 +2,9 @@ import { useCSSVariable } from "uniwind";
 import type { OpenBotIcon } from "@/shared/ui/icons";
 
 const TONE_COLORS = {
-  muted: "--openbot-text-grouped-secondary",
-  accent: "--openbot-accent",
-  danger: "--openbot-danger-text",
+  muted: "--brewbot-text-grouped-secondary",
+  accent: "--brewbot-accent",
+  danger: "--brewbot-danger-text",
 } as const;
 
 export function RowIcon({ icon: Icon, tone = "muted" }: { icon: OpenBotIcon; tone?: keyof typeof TONE_COLORS }) {

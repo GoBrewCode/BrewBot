@@ -1,4 +1,4 @@
-import { chatChartSource, parseChatChart } from "@openbot/contracts/chat-chart";
+import { chatChartSource, parseChatChart } from "@brewbot/contracts/chat-chart";
 import { GlassView } from "expo-glass-effect";
 import * as Linking from "expo-linking";
 import { router, useLocalSearchParams } from "expo-router";

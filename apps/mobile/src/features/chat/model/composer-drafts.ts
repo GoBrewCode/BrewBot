@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Directory, File, Paths } from "expo-file-system";
 import { type SetStateAction, useCallback } from "react";
 import { AppState } from "react-native";

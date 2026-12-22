@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { type StoredThreadFileHistory, THREAD_FILE_HISTORY_THREAD_LIMIT } from "../database/thread-file-history";
 import { getArray, getString, isRecord } from "../protocol";
 import { COMMAND_SEPARATOR, shownFileCommands } from "./skill-loads";
@@ -23,7 +23,7 @@ const FOLDER_COMMANDS = new Set([
 ]);
 const FILE_LIMIT = 200;
 const FOLDER_LIMIT = 50;
-const logger = createOpenBotLogger("thread-file-history");
+const logger = createBrewBotLogger("thread-file-history");
 
 export function shellReadPaths(item: unknown): string[] {
   if (!isRecord(item) || getString(item, "status") !== "completed") return [];
@@ -182,7 +182,7 @@ export class ThreadFileHistory {
     try {
       return write();
     } catch (error) {
-      logger.warn("OpenBot could not keep the file history of a chat.", { operation, error });
+      logger.warn("BrewBot could not keep the file history of a chat.", { operation, error });
       return null;
     }
   }

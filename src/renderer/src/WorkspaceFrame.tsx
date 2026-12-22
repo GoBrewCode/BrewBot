@@ -1,7 +1,7 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { RemoteCompatibilityScreen } from "@openbot/ui/features/remote-desktop/RemoteCompatibilityScreen";
-import { type ServerPaywall, ServerPaywallScreen } from "@openbot/ui/features/servers/ServerPaywall";
-import { ServerPlanEndedScreen, serverPlanScreenShown } from "@openbot/ui/features/servers/ServerPlanEnd";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { RemoteCompatibilityScreen } from "@brewbot/ui/features/remote-desktop/RemoteCompatibilityScreen";
+import { type ServerPaywall, ServerPaywallScreen } from "@brewbot/ui/features/servers/ServerPaywall";
+import { ServerPlanEndedScreen, serverPlanScreenShown } from "@brewbot/ui/features/servers/ServerPlanEnd";
 import type { JSX } from "@solidjs/web";
 import { omit, type ParentProps, Show } from "solid-js";
 import type { NarrowPane } from "./features/window/narrow-window";

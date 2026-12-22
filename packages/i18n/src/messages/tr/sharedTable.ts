@@ -10,7 +10,7 @@ export const messages = {
     "Henüz tablo yok. Bir görev turlar arasında kayıt gerektirdiğinde ajan kendisi bir tablo oluşturur ve her ajan onu kullanabilir.",
   "sharedTable.loadFailed": "Tablolar getirilemedi.",
   "sharedTable.deleteFailed": "Bu öğe silinemedi.",
-  "sharedTable.madeOutside": "OpenBot dışında oluşturuldu · her ajan silebilir",
+  "sharedTable.madeOutside": "BrewBot dışında oluşturuldu · her ajan silebilir",
   "sharedTable.keptBy": "Sahibi: {name}",
   "sharedTable.keptByDeleted": "Sahibi olan ajan artık yok",
   "sharedTable.deleteName": "{name} öğesini sil",

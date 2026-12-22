@@ -1,4 +1,4 @@
-import type { AgentLiveActivityProps } from "@openbot/team-client/live-activity-props";
+import type { AgentLiveActivityProps } from "@brewbot/team-client/live-activity-props";
 import { File, Paths } from "expo-file-system";
 import { PLUSH_STYLE, renderPlushPicture } from "@/features/agents/model/plush/plush-picture";
 import { writeKeysFile } from "@/features/push-notifications/push-notification-files";

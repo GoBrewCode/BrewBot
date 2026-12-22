@@ -12,9 +12,9 @@ import {
   type MarketplaceSkillPage,
   type MarketplaceSkillQuery,
   marketplaceQueryParams,
-} from "@openbot/contracts/ipc";
-import { decodePluginCatalog, PLUGIN_CATALOG_PATH, type PluginCatalog } from "@openbot/contracts/plugin-catalog";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { decodePluginCatalog, PLUGIN_CATALOG_PATH, type PluginCatalog } from "@brewbot/contracts/plugin-catalog";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 
 class MarketplaceCatalogError extends Schema.TaggedError<MarketplaceCatalogError>()("MarketplaceCatalogError", {

@@ -1,4 +1,4 @@
-import { BILLING_PLANS, type BillingServerPlan } from "@openbot/contracts/billing";
+import { BILLING_PLANS, type BillingServerPlan } from "@brewbot/contracts/billing";
 import { Canvas, RadialGradient, Rect } from "@shopify/react-native-skia";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
@@ -23,7 +23,7 @@ const AVATAR_SIZE = 18;
 const FACT_ICON = 13;
 
 function FactPill({ icon: Icon, label }: { icon: OpenBotIcon; label: string }) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <View className="flex-row items-center gap-1.5 rounded-full bg-control px-2.5 py-1">
       <Icon size={FACT_ICON} color={muted} />
@@ -36,7 +36,7 @@ function FactPill({ icon: Icon, label }: { icon: OpenBotIcon; label: string }) {
 
 function ServerLine({ plan }: { plan: BillingServerPlan }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const server = useMobileWorkspaceSelector((current) =>
     plan.serverId === null ? undefined : current.servers.find((item) => item.id === plan.serverId),
   );
@@ -66,7 +66,7 @@ export function CurrentPlanCard({
   const { t } = useText();
   const planPrice = usePlanPrice();
   const highlight = useOfferHighlightColor();
-  const surface = String(useCSSVariable("--openbot-bg-grouped"));
+  const surface = String(useCSSVariable("--brewbot-bg-grouped"));
   const cloud = useServerPlush(CLOUD_PLUSH_ID, { shape: "nuage", color: hexColor(highlight) }, CLOUD_SIZE, 1).uri;
   const [size, setSize] = useState({ width: 0, height: 0 });
   const measure = (event: LayoutChangeEvent) => {

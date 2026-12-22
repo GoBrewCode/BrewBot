@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { antigravitySignInRefusal } from "../src/backend/acp-flavor-antigravity";
 import { isGoogleLocalSignInPage, startAcpAuthentication } from "../src/backend/acp-sign-in";

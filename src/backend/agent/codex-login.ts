@@ -1,7 +1,7 @@
-import type { ProviderCodeLoginStart } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { classifyUserError } from "@openbot/user-errors";
+import type { ProviderCodeLoginStart } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
 import type { AgentClient } from "./../agent-client";
 import { AppServerError } from "./../app-server-client";
@@ -20,7 +20,7 @@ import {
 import { ProviderSignInError, signInReason } from "../provider-client-effects";
 import { recordRestartActivity } from "../restart-activity";
 
-const logger = createOpenBotLogger("codex-login");
+const logger = createBrewBotLogger("codex-login");
 const CODEX_LOGIN_TIMEOUT_MS = 10 * 60_000;
 export const CHATGPT_BROWSER_LOGIN = {
   type: "chatgpt",
@@ -28,7 +28,7 @@ export const CHATGPT_BROWSER_LOGIN = {
   codexStreamlinedLogin: true,
   useHostedLoginSuccessPage: true,
 } as const;
-const UNVERIFIED_MESSAGE = "OpenBot could not verify the ChatGPT connection. Try again.";
+const UNVERIFIED_MESSAGE = "BrewBot could not verify the ChatGPT connection. Try again.";
 const CODEX_WORKSPACE_MISSING = "selected workspace missing from routing discovery";
 
 function isCodexWorkspaceMissing(cause: unknown): boolean {
@@ -127,7 +127,7 @@ export class CodexLoginFlow {
         this.#track(client, cli, login.loginId);
         const opened = yield* Effect.result(loginIo(() => openExternal(login.authUrl)));
         if (Result.isFailure(opened)) {
-          yield* this.cancel("OpenBot could not open the ChatGPT connection page.");
+          yield* this.cancel("BrewBot could not open the ChatGPT connection page.");
           return yield* new CodexLoginFailed({ cause: new Error(sourceText("error.provider.chatgptPageFailed")) });
         }
       }),

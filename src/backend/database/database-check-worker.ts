@@ -1,10 +1,10 @@
 import { basename } from "node:path";
 import { Worker } from "node:worker_threads";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { DamagedDatabaseError } from "../openbot-database-schema";
 
-const logger = createOpenBotLogger("database-check");
+const logger = createBrewBotLogger("database-check");
 
 const DAMAGED_DATABASE_CODES: ReadonlySet<number> = new Set([11, 26]);
 const MAX_CAUSE_DEPTH = 8;

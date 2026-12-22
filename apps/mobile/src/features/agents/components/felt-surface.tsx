@@ -91,8 +91,8 @@ export function FeltSurface({ tone }: { tone: FeltTone }) {
 export function FeltCount({ tone, count }: { tone: "plum" | "amber"; count: number }) {
   const { format } = useText();
   const [fallback, cream] = useCSSVariable([
-    tone === "plum" ? "--openbot-felt-plum-bottom" : "--openbot-felt-amber-bottom",
-    "--openbot-felt-cream",
+    tone === "plum" ? "--brewbot-felt-plum-bottom" : "--brewbot-felt-amber-bottom",
+    "--brewbot-felt-cream",
   ]);
   return (
     <View

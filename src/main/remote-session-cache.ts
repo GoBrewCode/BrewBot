@@ -1,5 +1,5 @@
 import { readFile, rm } from "node:fs/promises";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Schema, Semaphore } from "effect";
 import { writeFileAtomically } from "../backend/atomic-json-file";
 

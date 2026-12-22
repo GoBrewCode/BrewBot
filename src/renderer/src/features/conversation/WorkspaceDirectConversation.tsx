@@ -1,6 +1,6 @@
-import type { TeamPresenceMember } from "@openbot/contracts/ipc";
-import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
-import { useText } from "@openbot/ui/text";
+import type { TeamPresenceMember } from "@brewbot/contracts/ipc";
+import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
+import { useText } from "@brewbot/ui/text";
 import { Loading } from "solid-js";
 import { DirectConversation } from "../../lazy-views";
 import { usePlatform } from "../../platform";

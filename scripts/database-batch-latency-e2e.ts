@@ -1,14 +1,14 @@
 import { mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { isNumber } from "@openbot/contracts/runtime-values";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { isNumber } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { FIRST_RETENTION_PRUNE_CURSOR, type RetentionPruneCursor } from "../src/backend/database/retention-pruner";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/openbot-database";
+import { BrewBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/openbot-database";
 import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/database-batch-latency");
@@ -65,7 +65,7 @@ function quickCheck(path: string): string {
   }
 }
 
-function count(database: OpenBotDatabase, sql: string): number {
+function count(database: BrewBotDatabase, sql: string): number {
   const value = database.connection.prepare(sql).get()?.n;
   return isNumber(value) ? value : 0;
 }
@@ -78,7 +78,7 @@ interface SeedShape {
 }
 
 async function seed(root: string, { threads, updates, activities, recentActivities }: SeedShape): Promise<void> {
-  const database = new OpenBotDatabase(root);
+  const database = new BrewBotDatabase(root);
   const store = new AgentStore(root, join(OUT, "home"), database);
   await runCauseEffect(store.initialize());
   const db = database.connection;
@@ -137,7 +137,7 @@ async function seed(root: string, { threads, updates, activities, recentActiviti
   database.close();
 }
 
-async function prune(database: OpenBotDatabase): Promise<number[]> {
+async function prune(database: BrewBotDatabase): Promise<number[]> {
   const batchMs: number[] = [];
   let cursor: RetentionPruneCursor | null = FIRST_RETENTION_PRUNE_CURSOR;
   while (cursor) {
@@ -150,7 +150,7 @@ async function prune(database: OpenBotDatabase): Promise<number[]> {
   return batchMs;
 }
 
-async function compact(database: OpenBotDatabase) {
+async function compact(database: BrewBotDatabase) {
   const batchMs: number[] = [];
   const timed = {
     compactThreadEvents(): ThreadEventCompactionBatch {
@@ -177,7 +177,7 @@ await seed(root, { threads, updates, activities, recentActivities });
 const seedSeconds = (performance.now() - seedStarted) / 1000;
 const databaseBytes = statSync(join(root, "openbot.db")).size;
 
-const database = new OpenBotDatabase(root);
+const database = new BrewBotDatabase(root);
 await runCauseEffect(database.initialize());
 const eventsBefore = count(database, "SELECT COUNT(*) AS n FROM orchestration_events");
 drainCommitDurations();

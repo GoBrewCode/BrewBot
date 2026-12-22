@@ -1,4 +1,4 @@
-import type { CreditServerWallet } from "@openbot/contracts/credits";
+import type { CreditServerWallet } from "@brewbot/contracts/credits";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
@@ -38,7 +38,7 @@ export function CreditServerPicker({ wallets }: { wallets: readonly CreditServer
 
 export function CreditServerRow({ wallet, action }: { wallet: CreditServerWallet; action: "move" | "switch" }) {
   const { t, format } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const stored = useCreditMoveHighlight((state) => state.highlight);
   const clear = useCreditMoveHighlight((state) => state.clear);
   const highlighted =

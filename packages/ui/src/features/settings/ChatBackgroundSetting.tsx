@@ -1,6 +1,6 @@
-import { CHAT_BACKGROUND_PRESETS, type ChatBackgroundScheme } from "@openbot/brand/chat-colors";
-import type { AvatarColor } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { CHAT_BACKGROUND_PRESETS, type ChatBackgroundScheme } from "@brewbot/brand/chat-colors";
+import type { AvatarColor } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import { createMemo, Show } from "solid-js";
 import { ColorPicker, ColorPickerTrigger } from "../../color-picker";
 import { useText } from "../../text";

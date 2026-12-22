@@ -1,6 +1,6 @@
-import { isMediaApprovalCredits, type MediaApprovalCreditsUpdate } from "@openbot/contracts/ipc";
-import { Input, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { isMediaApprovalCredits, type MediaApprovalCreditsUpdate } from "@brewbot/contracts/ipc";
+import { Input, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import {
   forgetMediaApprovalCredits,

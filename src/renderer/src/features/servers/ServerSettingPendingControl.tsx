@@ -1,5 +1,5 @@
-import { ItemActions, Skeleton } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { ItemActions, Skeleton } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 
 export function ServerSettingPendingControl(props: { wide?: boolean }) {
   const { t } = useText();

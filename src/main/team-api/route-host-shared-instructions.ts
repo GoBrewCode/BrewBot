@@ -1,8 +1,8 @@
 import {
   HOST_SHARED_INSTRUCTIONS_CAPABILITY,
   HOST_SHARED_INSTRUCTIONS_ROUTES,
-} from "@openbot/contracts/team-protocol/host-shared-instructions-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/host-shared-instructions-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseServerSharedInstructions } from "../server-shared-instructions-preference-store";
 import type { TeamApiAdmin } from "./dependencies";

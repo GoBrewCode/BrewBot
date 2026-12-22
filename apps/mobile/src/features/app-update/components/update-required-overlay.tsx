@@ -1,4 +1,4 @@
-import { isBelowMinimumVersion } from "@openbot/contracts/app-minimum-version";
+import { isBelowMinimumVersion } from "@brewbot/contracts/app-minimum-version";
 import { Typography } from "heroui-native";
 import { useState } from "react";
 import { openStorePage } from "@/features/app-update/model/app-update";

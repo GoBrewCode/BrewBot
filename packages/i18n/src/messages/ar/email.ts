@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "يبقى البريد على خادم البريد.",
   "email.scope.removeTitle": "هل تريد إزالة {address}؟",
   "email.scope.removeBody":
-    "يتوقف OpenBot عن قراءة صندوق البريد هذا. يفقد الوكلاء والأعضاء على هذا الخادم الوصول إليه. يبقى البريد على خادم البريد.",
+    "يتوقف BrewBot عن قراءة صندوق البريد هذا. يفقد الوكلاء والأعضاء على هذا الخادم الوصول إليه. يبقى البريد على خادم البريد.",
   "email.scope.removeConfirm": "إزالة صندوق البريد",
   "email.aliases.menu": "الأسماء البديلة",
   "email.aliases.title": "الأسماء البديلة لـ {address}",
@@ -190,7 +190,7 @@ export const messages = {
   "email.toast.syncTitle": "تحميل بريد {address}",
   "email.toast.syncProgress": "{loaded} من {total}",
   "email.toast.limitedTitle": "خادم البريد يحدّ من {address}",
-  "email.toast.limitedRetry": "يحاول OpenBot مرة أخرى في {time}",
+  "email.toast.limitedRetry": "يحاول BrewBot مرة أخرى في {time}",
 
   "email.compose.new": "رسالة جديدة",
   "email.compose.from": "من",
@@ -312,7 +312,7 @@ export const messages = {
   "email.connect.appPassword": "كلمة مرور التطبيق",
   "email.connect.found": "تم العثور على إعدادات {provider}.",
   "email.connect.foundServer": "تم العثور على إعدادات الخادم.",
-  "email.connect.notFound": "لم يعثر OpenBot على إعدادات الخادم. أدخلها أدناه.",
+  "email.connect.notFound": "لم يعثر BrewBot على إعدادات الخادم. أدخلها أدناه.",
   "email.connect.appPasswordNeeded": "يحتاج هذا الحساب إلى كلمة مرور للتطبيق.",
   "email.connect.appPasswordLink": "إنشاء كلمة مرور للتطبيق",
   "email.connect.servers": "إعدادات الخادم",
@@ -334,7 +334,7 @@ export const messages = {
   "email.link.copied": "تم نسخ الرابط",
   "email.link.copyFailed": "تعذّر نسخ الرابط.",
   "email.link.unavailable": "لا يحتوي هذا البريد على معرّف رسالة، لذا لا يمكن أن يكون له رابط.",
-  "email.link.notFound": "لا يجد OpenBot هذا البريد. تم حذفه أو هو في صندوق بريد لا يمكنك رؤيته.",
+  "email.link.notFound": "لا يجد BrewBot هذا البريد. تم حذفه أو هو في صندوق بريد لا يمكنك رؤيته.",
   "email.link.openFailed": "تعذّر فتح البريد.",
-  "email.link.noServer": "لست عضوًا في خادم OpenBot الخاص بهذا البريد.",
+  "email.link.noServer": "لست عضوًا في خادم BrewBot الخاص بهذا البريد.",
 } as const satisfies PartialTranslation<typeof source>;

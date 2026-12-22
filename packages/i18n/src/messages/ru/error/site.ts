@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Укажите абсолютный путь к папке сайта.",
   "error.site.rootSymlink": "В размещённых сайтах нельзя использовать символические ссылки.",
   "error.site.notDirectory": "Источником сайта должна быть папка.",
-  "error.site.outsideWorkspace": "Сайт должен лежать в рабочем пространстве этого агента или в OpenBot Shared.",
+  "error.site.outsideWorkspace": "Сайт должен лежать в рабочем пространстве этого агента или в BrewBot Shared.",
   "error.site.packageJsonInvalid": "Файл package.json сайта недопустим.",
   "error.site.astroServerOutput": "Astro должен использовать статическую сборку.",
   "error.site.astroAdapter": "Серверные адаптеры Astro и интеграция с React не разрешены.",

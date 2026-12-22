@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { HistoryTools } from "../src/backend/agent/history-tools";
 import { toolProgressText, toolTraceDetail } from "../src/backend/agent/thread-items";
@@ -11,7 +11,7 @@ import { claudeBridgedToolName } from "../src/backend/agent/tool-catalog";
 import { TurnTraces } from "../src/backend/agent/turn-traces";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const root = await mkdtemp(join(tmpdir(), "openbot-tool-history-"));
 const out = resolve(import.meta.dirname, "../.openbot-build/history-tool-steps-e2e");
@@ -72,7 +72,7 @@ function reply(turnId: string, createdAt: string, text: string, names: ToolFixtu
   };
 }
 
-const database = new OpenBotDatabase(root);
+const database = new BrewBotDatabase(root);
 try {
   await runCauseEffect(database.initialize());
   database.replaceAgents("tool-history", [agent], "agents.imported");

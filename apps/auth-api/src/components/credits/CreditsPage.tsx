@@ -4,11 +4,11 @@ import {
   type CreditMediaModel,
   type CreditMediaPrice,
   creditMediaPrice,
-} from "@openbot/contracts/credit-media";
-import { creditModelMakerNamed } from "@openbot/contracts/credits";
-import { CreditIcon } from "@openbot/ui/features/credits/CreditIcon";
-import { MakerLogo } from "@openbot/ui/features/credits/MakerLogo";
-import { ChevronDown, CreditCard, Gift, Search } from "@openbot/ui/icons";
+} from "@brewbot/contracts/credit-media";
+import { creditModelMakerNamed } from "@brewbot/contracts/credits";
+import { CreditIcon } from "@brewbot/ui/features/credits/CreditIcon";
+import { MakerLogo } from "@brewbot/ui/features/credits/MakerLogo";
+import { ChevronDown, CreditCard, Gift, Search } from "@brewbot/ui/icons";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { CREDITS_ROUTE } from "../../lib/credits-page";

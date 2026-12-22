@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface BrowserPort {
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    BrewBotDesktopApi["browser"],
     | "activate"
     | "answerPermission"
     | "answerHttpSignIn"

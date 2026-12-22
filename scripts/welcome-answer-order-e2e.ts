@@ -4,9 +4,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { agentWelcomeMessage } from "@openbot/contracts/agent-welcome";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { AGENT_PROVIDERS, AGENT_WELCOME_ITEM_TYPE, defaultProviderModel } from "@openbot/contracts/ipc";
+import { agentWelcomeMessage } from "@brewbot/contracts/agent-welcome";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { AGENT_PROVIDERS, AGENT_WELCOME_ITEM_TYPE, defaultProviderModel } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -42,7 +42,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -261,7 +261,7 @@ const standInEvents = () =>
     : [];
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

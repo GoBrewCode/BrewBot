@@ -1,8 +1,8 @@
-import { nextSpeechSpeed } from "@openbot/contracts/ipc";
-import { Button } from "@openbot/ui";
-import { defaultTalkKey } from "@openbot/ui/features/conversation/talk-key";
-import { VoicePill, type VoiceTalkMode } from "@openbot/ui/features/conversation/VoicePill";
-import { useText } from "@openbot/ui/text";
+import { nextSpeechSpeed } from "@brewbot/contracts/ipc";
+import { Button } from "@brewbot/ui";
+import { defaultTalkKey } from "@brewbot/ui/features/conversation/talk-key";
+import { VoicePill, type VoiceTalkMode } from "@brewbot/ui/features/conversation/VoicePill";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, createStore, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

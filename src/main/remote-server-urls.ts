@@ -1,7 +1,7 @@
-import { playableMediaKind } from "@openbot/contracts/attachment-files";
-import type { ConversationPageAnchor, DirectConversationPageAnchor } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { isUuidV4 } from "@openbot/contracts/validation";
+import { playableMediaKind } from "@brewbot/contracts/attachment-files";
+import type { ConversationPageAnchor, DirectConversationPageAnchor } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { isUuidV4 } from "@brewbot/contracts/validation";
 
 export function pageQuery(anchor: ConversationPageAnchor | DirectConversationPageAnchor, limit: number): string {
   const query = new URLSearchParams({ limit: String(limit) });

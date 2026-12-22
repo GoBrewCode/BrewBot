@@ -1,4 +1,4 @@
-import { X_EXTENSION_URL } from "@openbot/contracts/browser-extension-x";
+import { X_EXTENSION_URL } from "@brewbot/contracts/browser-extension-x";
 import { OPENBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta, siteUrlForPage } from "../lib/site-metadata";
 
 const EXTENSION_TITLE = "OpenBot for Chrome";

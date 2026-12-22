@@ -1,4 +1,4 @@
-import * as iconShapes from "@openbot/brand/icons";
+import * as iconShapes from "@brewbot/brand/icons";
 import { addIcon, type Plugin, removeIcon, setIcon } from "obsidian";
 
 export const CHAT_ICON = "openbot-chat";

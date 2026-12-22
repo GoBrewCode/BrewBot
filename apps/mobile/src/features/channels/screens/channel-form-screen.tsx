@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   CHANNEL_PARALLEL_LIMIT,
   CHANNEL_PARALLEL_LIMIT_MAX,
@@ -8,7 +8,7 @@ import {
   canAdministerServer,
   channelParallelLimit,
   isChannelDraft,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import * as Crypto from "expo-crypto";
 import { router, useLocalSearchParams } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";

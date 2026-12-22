@@ -1,4 +1,4 @@
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import type { MobileText } from "@/shared/lib/text";
 import type { CustomWidgetDesignProps } from "./custom-widget-design";
 import { type CustomWidgetView, customWidgetView } from "./custom-widget-view";

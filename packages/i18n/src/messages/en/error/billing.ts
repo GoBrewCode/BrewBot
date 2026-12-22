@@ -27,7 +27,7 @@ export const messages = defineMessages("error.billing", {
   "error.billing.creditsSpendNotEnough": "There are not enough credits for this generation.",
   "error.billing.creditsSpendMember": "You can use only the credits of a server that you are a member of.",
   "error.billing.creditsJobConflict": "This generation already uses other credits.",
-  "error.billing.googleAppsHostRequired": "Only an OpenBot server can buy Google app calls.",
+  "error.billing.googleAppsHostRequired": "Only a BrewBot server can buy Google app calls.",
   "error.billing.googleAppsRequestInvalid": "The request for Google app calls is invalid.",
   "error.billing.googleAppsMonthInvalid": "You can buy Google app calls only for this month or the last month.",
   "error.billing.googleAppsBlockReleased":
@@ -54,7 +54,7 @@ export const messages = defineMessages("error.billing", {
   "error.billing.licensePlanChange": "This license cannot change to that plan. Cancel it and buy the new plan.",
   "error.billing.noLicense": "This account has no license.",
   "error.billing.countryRequired":
-    "Give your billing country before you pay. Update OpenBot to do this, then try again.",
+    "Give your billing country before you pay. Update BrewBot to do this, then try again.",
   "error.billing.detailsInvalid": "Check the country and the VAT ID. The VAT ID must be one of the selected country.",
   "error.billing.vatIdInvalid":
     "The EU VAT system does not know this VAT ID. Check the number, or continue without a VAT ID.",

@@ -1,7 +1,7 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface TeamPort {
-  servers: Pick<OpenBotDesktopApi["servers"], "onPresence" | "setTyping">;
+  servers: Pick<BrewBotDesktopApi["servers"], "onPresence" | "setTyping">;
 }
 
 export function teamPort(): TeamPort {

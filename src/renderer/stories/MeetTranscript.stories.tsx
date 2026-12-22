@@ -1,6 +1,6 @@
-import { sourceText } from "@openbot/i18n/source";
-import type { AgentMessage, MeetTranscriptModel } from "@openbot/ui/data";
-import { MeetTranscriptPanel } from "@openbot/ui/features/conversation/MeetTranscript";
+import { sourceText } from "@brewbot/i18n/source";
+import type { AgentMessage, MeetTranscriptModel } from "@brewbot/ui/data";
+import { MeetTranscriptPanel } from "@brewbot/ui/features/conversation/MeetTranscript";
 import { createMemo } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

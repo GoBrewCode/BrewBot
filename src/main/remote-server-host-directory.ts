@@ -3,7 +3,7 @@ import {
   followHostKeyHandovers,
   type HostKeySignatureCheck,
   hostKeyChangedAt,
-} from "@openbot/team-client/host-key-handover";
+} from "@brewbot/team-client/host-key-handover";
 import { Effect } from "effect";
 import type { RemoteHostSummary } from "./central-auth-records";
 import type { PreservedHostIdentity, StoredRemoteServerView } from "./remote-server-store";

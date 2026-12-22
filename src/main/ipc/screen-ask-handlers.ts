@@ -4,7 +4,7 @@ import {
   isScreenAskDraft,
   isScreenAskReplies,
   isScreenAskWorkspace,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { IpcMainInvokeEvent } from "electron";
 import type { ScreenAskWindowController } from "../screen-ask-window";

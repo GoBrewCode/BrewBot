@@ -1,6 +1,6 @@
-import { type MachineMetric, type MachineMetrics, machineMetricPercent } from "@openbot/contracts/ipc";
-import { buttonVariants, Gauge, Popover, SwitchField } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { type MachineMetric, type MachineMetrics, machineMetricPercent } from "@brewbot/contracts/ipc";
+import { buttonVariants, Gauge, Popover, SwitchField } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onCleanup, Show } from "solid-js";
 import { MachineDiskButton, MachineMetricDetail } from "../usage/UsageMachineMeter";
 

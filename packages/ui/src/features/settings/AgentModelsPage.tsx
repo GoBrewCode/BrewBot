@@ -1,5 +1,5 @@
-import { foreignProvider, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
-import { type AgentReasoningEffort, agentNextProviderAccountId, workspaceAccessEnforced } from "@openbot/contracts/ipc";
+import { foreignProvider, isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
+import { type AgentReasoningEffort, agentNextProviderAccountId, workspaceAccessEnforced } from "@brewbot/contracts/ipc";
 import {
   Button,
   buttonVariants,
@@ -19,7 +19,7 @@ import {
   Search,
   SettingsSection,
   Text,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createMemo, createSignal, createStore, For, Show } from "solid-js";
 import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import { useText } from "../../text";

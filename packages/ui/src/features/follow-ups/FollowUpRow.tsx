@@ -2,7 +2,7 @@ import {
   FOLLOW_UP_LIMITS,
   type FollowUpChange,
   type FollowUpItem,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   followUpCheckBack,
   followUpDueText,
@@ -12,7 +12,7 @@ import {
   snoozeLabel,
   snoozeUntil,
   topicLabel,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import {
   AlarmClock,
   Button,
@@ -31,8 +31,8 @@ import {
   PinOff,
   RotateCcw,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import type { FollowUpControls } from "./FollowUpSettingsForm";
 

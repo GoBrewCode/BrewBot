@@ -1,5 +1,5 @@
-import { hostedPlanMachineMetrics } from "@openbot/contracts/hosted-servers";
-import type { MachineMetrics, StorageDisk } from "@openbot/contracts/ipc";
+import { hostedPlanMachineMetrics } from "@brewbot/contracts/hosted-servers";
+import type { MachineMetrics, StorageDisk } from "@brewbot/contracts/ipc";
 import { type Accessor, createMemo, createSignal, untrack } from "solid-js";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
 

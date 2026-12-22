@@ -15,7 +15,7 @@ import {
   agentExclusionCoverage,
   agentFolderCoverage,
   folderInside,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { AgentFolderCheck } from "../backend/agent/agent-folders-tool";
 import { effectiveAgentFolders } from "../backend/agent/workspace-sandbox";
 import type { AgentService } from "../backend/agent-service";

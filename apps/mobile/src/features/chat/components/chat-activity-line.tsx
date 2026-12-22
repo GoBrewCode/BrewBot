@@ -22,11 +22,11 @@ export type ActivityColors = {
 
 export function useActivityColors(): ActivityColors {
   const [muted, dim, name, danger, running] = useCSSVariable([
-    "--openbot-text-muted",
-    "--openbot-text-dim",
-    "--openbot-text-secondary",
-    "--openbot-danger-text",
-    "--openbot-accent-text",
+    "--brewbot-text-muted",
+    "--brewbot-text-dim",
+    "--brewbot-text-secondary",
+    "--brewbot-danger-text",
+    "--brewbot-accent-text",
   ]);
   return {
     muted: String(muted),

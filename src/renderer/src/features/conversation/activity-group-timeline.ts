@@ -1,4 +1,4 @@
-import type { AgentMessage, ChatActionMarkerModel, RoutineRunMarkerModel } from "@openbot/ui/data";
+import type { AgentMessage, ChatActionMarkerModel, RoutineRunMarkerModel } from "@brewbot/ui/data";
 import { startsDay } from "./agent-message-timeline";
 
 const ACTIVITY_GROUP_MIN_ROWS = 3;

@@ -1,4 +1,4 @@
-import { AVATAR_MIME_TYPES, avatarFileExtension } from "@openbot/contracts/avatar-images";
+import { AVATAR_MIME_TYPES, avatarFileExtension } from "@brewbot/contracts/avatar-images";
 import { Directory, File, Paths } from "expo-file-system";
 import { AppState } from "react-native";
 

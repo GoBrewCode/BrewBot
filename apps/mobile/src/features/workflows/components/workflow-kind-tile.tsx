@@ -3,7 +3,7 @@ import {
   type WorkflowNodeKind,
   type WorkflowTriggerType,
   workflowMediaKind,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { View } from "react-native";
 import { useCSSVariable } from "uniwind";
 import {
@@ -81,7 +81,7 @@ export function WorkflowKindTile({
   size?: number;
 }) {
   const tint = KIND_TINT[kind];
-  const [color, background] = useCSSVariable([`--openbot-file-${tint}`, `--openbot-file-${tint}-soft`]);
+  const [color, background] = useCSSVariable([`--brewbot-file-${tint}`, `--brewbot-file-${tint}-soft`]);
   const Icon =
     kind === "trigger" && trigger
       ? TRIGGER_ICON[trigger]

@@ -1,9 +1,9 @@
+import { GOOGLE_MCP_SCOPES } from "@brewbot/contracts/google-mcp";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { GOOGLE_TOKEN_ENDPOINT, type GoogleOAuthTokenRequest } from "@brewbot/contracts/signal-protocol/google-oauth";
+import { sourceText } from "@brewbot/i18n/source";
+import type { Logger } from "@brewbot/logging";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { GOOGLE_MCP_SCOPES } from "@openbot/contracts/google-mcp";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { GOOGLE_TOKEN_ENDPOINT, type GoogleOAuthTokenRequest } from "@openbot/contracts/signal-protocol/google-oauth";
-import { sourceText } from "@openbot/i18n/source";
-import type { Logger } from "@openbot/logging";
 import type { Effect } from "effect";
 import type { GoogleMcpUsage } from "./google-mcp-usage";
 

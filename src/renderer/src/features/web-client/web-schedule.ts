@@ -1,27 +1,27 @@
-import { CHANNEL_CHATS_CAPABILITY, type RoutineCalendarOwner } from "@openbot/contracts/ipc";
+import { CHANNEL_CHATS_CAPABILITY, type RoutineCalendarOwner } from "@brewbot/contracts/ipc";
 import {
   decodeRoutineCalendarPage,
   ROUTINE_CALENDAR_PAGE_ROUTE,
   ROUTINE_CALENDAR_PAGES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
 import {
   decodeRoutineCalendarResponse,
   ROUTINE_CALENDAR_CAPABILITY,
   ROUTINE_CALENDAR_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-calendar-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-v1";
 import {
   decodeRoutineCalendarWorkflowsResponse,
   ROUTINE_CALENDAR_WORKFLOWS_CAPABILITY,
   ROUTINE_CALENDAR_WORKFLOWS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-calendar-workflows-v1";
-import { ROUTINES_ONCE_CAPABILITY } from "@openbot/contracts/team-protocol/routines-once-v1";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/team-protocol/routine-calendar-workflows-v1";
+import { ROUTINES_ONCE_CAPABILITY } from "@brewbot/contracts/team-protocol/routines-once-v1";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   buildRoutineCalendar,
   type RoutineCalendarSource,
   readCalendarRecords,
-} from "@openbot/team-client/routine-calendar";
-import { type TeamApiRequest, TeamRequestError, teamAgentRoutinesApi } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/routine-calendar";
+import { type TeamApiRequest, TeamRequestError, teamAgentRoutinesApi } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import { type ScheduleSource, scheduleChange } from "../schedule/schedule-port";
 import type { WebWorkspace } from "./web-client-context";

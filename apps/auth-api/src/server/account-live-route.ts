@@ -1,4 +1,4 @@
-import { ACCOUNT_LIVE_BROWSER_PATH } from "@openbot/contracts/account-live";
+import { ACCOUNT_LIVE_BROWSER_PATH } from "@brewbot/contracts/account-live";
 import { Effect } from "effect";
 import { isAccessToken } from "./access-tokens";
 import { ACCOUNT_LIVE_ACCOUNT_HEADER, type AccountLiveBindings, accountLiveNamespace } from "./account-live";

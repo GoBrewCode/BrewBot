@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
-import { resolveLocale, translateFor } from "@openbot/i18n";
+import { resolveLocale, translateFor } from "@brewbot/i18n";
 import {
   defaultShortcut,
   parseShortcutOverrides,
   shortcutText,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import type { Page } from "playwright-core";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 import { findBrowserProcessId } from "./dev-automation/cdp-client";

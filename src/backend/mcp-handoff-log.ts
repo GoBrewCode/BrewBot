@@ -1,4 +1,4 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { mcpModelTextValues, mcpSecretValues } from "./mcp-redaction";
 
 export class McpHandoffLog {

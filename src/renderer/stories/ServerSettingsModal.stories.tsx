@@ -12,10 +12,10 @@ import {
   parseBrowserProxyAddress,
   type ServerAuditEntry,
   type SidebarLayoutSnapshot,
-} from "@openbot/contracts/ipc";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { sourceText } from "@openbot/i18n/source";
-import { Toaster } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import type { OwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { sourceText } from "@brewbot/i18n/source";
+import { Toaster } from "@brewbot/ui";
 import { createSignal, createStore } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

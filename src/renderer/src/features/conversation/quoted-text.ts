@@ -1,5 +1,5 @@
-import { type FileQuoteTarget, fileQuoteId } from "@openbot/contracts/chat-tag-references";
-import type { AgentProfile } from "@openbot/ui/data";
+import { type FileQuoteTarget, fileQuoteId } from "@brewbot/contracts/chat-tag-references";
+import type { AgentProfile } from "@brewbot/ui/data";
 import { findChatSearchMatches } from "./chat-search";
 import type { SidebarFilePreview } from "./conversation-types";
 

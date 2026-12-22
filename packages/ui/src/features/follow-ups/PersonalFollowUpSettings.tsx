@@ -1,14 +1,14 @@
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { FollowUpChange } from "@openbot/contracts/team-protocol/follow-ups-v1";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { FollowUpChange } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type FollowUpGroup,
   followUpDateFormat,
   followUpSourceStatus,
   followUpSummary,
   unavailableReason,
-} from "@openbot/team-client/follow-ups";
-import { Button, ChevronLeft, ItemContent, ItemDescription, ItemTitle, RefreshCw } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/team-client/follow-ups";
+import { Button, ChevronLeft, ItemContent, ItemDescription, ItemTitle, RefreshCw } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { ServerLogo } from "../servers/ServerLogo";

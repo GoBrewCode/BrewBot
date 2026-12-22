@@ -3,31 +3,31 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent } from "@openbot/contracts/ipc";
-import { isDynamicRecord as isRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
+import { isDynamicRecord as isRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_CREATE_OPERATION_CAPABILITY } from "@openbot/contracts/team-protocol/agent-create-operation-v1";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { TEAM_PROTOCOL_V8 } from "@openbot/contracts/team-protocol/v8";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_CREATE_OPERATION_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-create-operation-v1";
+import { teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { TEAM_PROTOCOL_V8 } from "@brewbot/contracts/team-protocol/v8";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
 import {
   decodeTeamProtocolV9WebRtcHttpRequest,
   encodeTeamProtocolV9WebRtcHttpRequest,
-} from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
-import { sourceText } from "@openbot/i18n/source";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
+} from "@brewbot/contracts/team-protocol/v9-webrtc-adapter";
+import { sourceText } from "@brewbot/i18n/source";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
 import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox-store";
-import type { OpenBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
+import type { BrewBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { completeLines } from "./complete-lines";
 
@@ -121,7 +121,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
 plugin({
@@ -262,7 +262,7 @@ let host: Host | null = null;
 let agentLimit = 500;
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database, undefined, undefined, () => agentLimit);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

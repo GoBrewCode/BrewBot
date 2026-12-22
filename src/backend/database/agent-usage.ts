@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { KEY_ONLY_PROVIDERS } from "@openbot/contracts/agent-providers";
+import { KEY_ONLY_PROVIDERS } from "@brewbot/contracts/agent-providers";
 import {
   type AgentAnalytics,
   type AgentAnalyticsInput,
@@ -11,7 +11,7 @@ import {
   parseAgentAnalyticsInput,
   type ServerRecap,
   type UsageTokens,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { estimateUsageCost } from "../agent/usage-pricing";
 import { type DatabaseCore, supersedeAggregateEvents } from "./database-core";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database-rows";

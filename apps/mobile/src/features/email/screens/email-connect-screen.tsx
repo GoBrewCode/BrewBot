@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, type EmailDetectResult, isEmailAddress } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, type EmailDetectResult, isEmailAddress } from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Linking from "expo-linking";
 import { useLocalSearchParams } from "expo-router";
@@ -57,7 +57,7 @@ function ConnectForm({ serverId, blocked }: { serverId: string; blocked: string 
   const queryClient = useQueryClient();
   const queryScope = useQueryScope();
   const toast = useEmailToast();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [address, setAddress] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");

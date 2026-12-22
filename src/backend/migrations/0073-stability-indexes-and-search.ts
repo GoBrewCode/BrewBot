@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V73_STABILITY_INDEXES_AND_SEARCH_SQL = `
   CREATE INDEX IF NOT EXISTS projection_turns_thread
@@ -74,7 +74,7 @@ export const V73_STABILITY_INDEXES_AND_SEARCH_SQL = `
   END;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 73,
   name: "stability-indexes-and-search",
   up: (db) => {

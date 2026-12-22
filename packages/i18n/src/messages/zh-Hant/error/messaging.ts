@@ -5,21 +5,21 @@ import type { messages as source } from "../../en/error/messaging";
 export const messages = {
   "error.messaging.notConnected": "此 Slack 工作區未連線。",
   "error.messaging.unsupported": "這台電腦連線不了 Slack。",
-  "error.messaging.relayUnavailable": "OpenBot 無法在這台電腦上接收 Slack 事件。請登入，給這台電腦起個名字，然後重試。",
+  "error.messaging.relayUnavailable": "BrewBot 無法在這台電腦上接收 Slack 事件。請登入，給這台電腦起個名字，然後重試。",
   "error.messaging.discordNotConnected": "此 Discord 伺服器未連線。",
   "error.messaging.discordUnsupported": "這台電腦連線不了 Discord。",
   "error.messaging.discordRelayUnavailable":
-    "OpenBot 無法在這台電腦上接收 Discord 事件。請登入，給這台電腦起個名字，然後重試。",
-  "error.messaging.discordRolesUnsupported": "OpenBot 暫時無法列出 Discord 角色。請稍後再試。",
+    "BrewBot 無法在這台電腦上接收 Discord 事件。請登入，給這台電腦起個名字，然後重試。",
+  "error.messaging.discordRolesUnsupported": "BrewBot 暫時無法列出 Discord 角色。請稍後再試。",
   "error.messaging.telegramNotConnected": "此 Telegram 聊天未連線。",
   "error.messaging.telegramUnsupported": "這台電腦連線不了 Telegram。",
   "error.messaging.telegramRelayUnavailable":
-    "OpenBot 無法在這台電腦上連線 Telegram。請登入，給這台電腦起個名字，然後重試。",
+    "BrewBot 無法在這台電腦上連線 Telegram。請登入，給這台電腦起個名字，然後重試。",
   "error.messaging.telegramRelayUnreachable":
-    "OpenBot 無法從這台電腦連線到它的服務。請檢查網路連線、VPN、代理或防火牆，然後重試。",
+    "BrewBot 無法從這台電腦連線到它的服務。請檢查網路連線、VPN、代理或防火牆，然後重試。",
   "error.messaging.telegramRelayCertificate":
-    "OpenBot 無法從這台電腦與其服務建立安全連線。掃描 HTTPS 流量的安全軟體，或這台電腦上錯誤的日期和時間，可能導致此問題。請檢查後重試。",
-  "error.messaging.telegramServiceUnavailable": "OpenBot 目前無法連線 Telegram。請稍後再試。",
+    "BrewBot 無法從這台電腦與其服務建立安全連線。掃描 HTTPS 流量的安全軟體，或這台電腦上錯誤的日期和時間，可能導致此問題。請檢查後重試。",
+  "error.messaging.telegramServiceUnavailable": "BrewBot 目前無法連線 Telegram。請稍後再試。",
   "error.messaging.whatsappNotConnected": "該 WhatsApp 號碼未連線。",
   "error.messaging.whatsappUnsupported": "這台電腦無法連線 WhatsApp。",
   "error.messaging.whatsappTooManySenders": "一個 WhatsApp 號碼最多可允許 200 個聯絡人和群組。",

@@ -1,8 +1,8 @@
-import { agentTemplateShareOrigin } from "@openbot/contracts/agent-template-links";
-import type { McpServerConfig, McpTestResult } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n";
-import { runTeamEffect } from "@openbot/team-client";
-import { createMarketplaceCatalog } from "@openbot/team-client/marketplace-catalog";
+import { agentTemplateShareOrigin } from "@brewbot/contracts/agent-template-links";
+import type { McpServerConfig, McpTestResult } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n";
+import { runTeamEffect } from "@brewbot/team-client";
+import { createMarketplaceCatalog } from "@brewbot/team-client/marketplace-catalog";
 import {
   cancelMcpSignIn,
   deleteLibrarySkills,
@@ -30,9 +30,9 @@ import {
   startMcpSignIn,
   testMcpServer,
   uninstallAgentSkill,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import type { AgentTemplateInstallCalls } from "../agent-templates/agent-templates-port";
 import type { MarketplaceCalls } from "../settings/marketplace-calls";

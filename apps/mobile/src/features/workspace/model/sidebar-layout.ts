@@ -1,12 +1,12 @@
-import type { ChannelSummary, SidebarLayoutAction, SidebarLayoutSnapshot, SidebarPin } from "@openbot/contracts/ipc";
+import type { ChannelSummary, SidebarLayoutAction, SidebarLayoutSnapshot, SidebarPin } from "@brewbot/contracts/ipc";
 import {
   SIDEBAR_UNASSIGNED_SECTION_ID,
   sidebarFolderAncestors,
   sidebarFolderParents,
   sidebarFolderPath,
   sidebarPinKey,
-} from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { currentText } from "@/shared/lib/text";
 import type { MobileAgent } from "./workspace-types";
 

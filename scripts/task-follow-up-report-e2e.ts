@@ -3,17 +3,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
-import type { OpenBotToolResponse } from "../src/backend/agent/routine-tools";
+import type { BrewBotToolResponse } from "../src/backend/agent/routine-tools";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentTasks, type ShownTaskReport } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "task-follow-up-report-e2e");
@@ -39,7 +39,7 @@ async function step<T>(name: string, run: () => Promise<T>): Promise<T> {
   }
 }
 
-function toolValue(response: OpenBotToolResponse | null): DynamicRecord {
+function toolValue(response: BrewBotToolResponse | null): DynamicRecord {
   assert.ok(response?.success, "The task tool succeeds.");
   const item = response.contentItems[0];
   assert.ok(item && item.type === "inputText", "The tool answers with text.");
@@ -49,7 +49,7 @@ function toolValue(response: OpenBotToolResponse | null): DynamicRecord {
 }
 
 const root = await mkdtemp(join(tmpdir(), "openbot-task-follow-up-report-"));
-const database = new OpenBotDatabase(join(root, "state"));
+const database = new BrewBotDatabase(join(root, "state"));
 const store = new AgentStore(join(root, "state"), join(root, "home"), database);
 const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
 const conversation = new ConversationRuntime(

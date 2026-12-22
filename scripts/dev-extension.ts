@@ -3,7 +3,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@brewbot/i18n";
 import { chromium } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { readDevStackRecords } from "./dev-automation/stack-registry";

@@ -1,4 +1,4 @@
-import type { ChatChartCell, ChatChartSpec } from "@openbot/contracts/chat-chart";
+import type { ChatChartCell, ChatChartSpec } from "@brewbot/contracts/chat-chart";
 
 const BASE_HEIGHT = 240;
 const MAX_HEIGHT = 960;

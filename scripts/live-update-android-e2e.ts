@@ -5,29 +5,29 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
-import type { AndroidLiveUpdateRelayPush } from "@openbot/contracts/live-activity-relay";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import type { AgentEvent, AgentRuntimeSnapshot } from "@brewbot/contracts/ipc";
+import type { AndroidLiveUpdateRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   ANDROID_LIVE_ACTIVITY_PUSH_CAPABILITY,
   ANDROID_LIVE_ACTIVITY_PUSH_CODECS,
   ANDROID_LIVE_ACTIVITY_PUSH_ROUTES,
   type AndroidLiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/live-activity-push-android-v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/team-client/live-activity-seal";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
@@ -36,7 +36,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -47,7 +47,7 @@ const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const FIXTURE_AGENT = "fixture-agent";
 const FCM_TOKEN = "fixture-fcm-token:".padEnd(64, "x");
-const logger = createOpenBotLogger("live-update-android-e2e");
+const logger = createBrewBotLogger("live-update-android-e2e");
 
 plugin({
   name: "live-update-android-electron-boundary",
@@ -262,7 +262,7 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { decodeIncomingOwnerTransfers, decodeListedOwnerTransfers } from "@openbot/contracts/owner-transfer";
+import { decodeIncomingOwnerTransfers, decodeListedOwnerTransfers } from "@brewbot/contracts/owner-transfer";
 import { Effect, Exit } from "effect";
 import { HOST_D1_TABLES } from "../src/server/host-d1-tables";
 import type { HostStateStore } from "../src/server/host-state";

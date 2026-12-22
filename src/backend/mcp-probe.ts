@@ -2,6 +2,11 @@ import { basename } from "node:path";
 import type { Readable } from "node:stream";
 import { StringDecoder } from "node:string_decoder";
 import { stripVTControlCharacters } from "node:util";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@brewbot/contracts/ipc";
+import { isOutlookMcpUrl } from "@brewbot/contracts/outlook-mcp";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   Client as ModernClient,
   StreamableHTTPClientTransport as ModernHttpTransport,
@@ -20,11 +25,6 @@ import {
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { type CallToolRequest, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@openbot/contracts/ipc";
-import { isOutlookMcpUrl } from "@openbot/contracts/outlook-mcp";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
 import { causeHelpers } from "./effect-boundary";
@@ -863,7 +863,7 @@ export function networkFailureCode(error: unknown): string | null {
 export const GITHUB_TOOL_SERVER_NETWORK_FAILURE = "github_network_unreachable";
 
 export const GITHUB_TOOL_SERVER_UNREACHABLE =
-  "The computer that runs OpenBot cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
+  "The computer that runs BrewBot cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
   "tools cannot run now. This is a different address from github.com and api.github.com, so those can still " +
   "work. Tell the user to check the internet connection of that computer, and to make sure that a VPN, a proxy, " +
   "a firewall or a DNS filter there does not block api.githubcopilot.com. Then try again. Do not try another " +

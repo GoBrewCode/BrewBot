@@ -1,5 +1,5 @@
-import type { BrowserElementNote } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
+import type { BrowserElementNote } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
 
 function oneLine(value: string): string {
   return value.replace(/\s+/g, " ").trim();

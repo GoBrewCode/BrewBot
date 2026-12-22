@@ -1,5 +1,5 @@
-import { DEFAULT_VOICE_MODEL_ID, isMeetModelId, type MeetModelId } from "@openbot/contracts/ipc";
-import { sourceText, sourceTextValues } from "@openbot/i18n/source";
+import { DEFAULT_VOICE_MODEL_ID, isMeetModelId, type MeetModelId } from "@brewbot/contracts/ipc";
+import { sourceText, sourceTextValues } from "@brewbot/i18n/source";
 
 interface MeetMessage {
   id: string;

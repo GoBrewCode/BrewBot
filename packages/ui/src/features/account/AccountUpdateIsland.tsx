@@ -1,6 +1,6 @@
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { isUpdateActivePhase, isUpdateBusyPhase } from "@openbot/contracts/ipc";
-import { Button, Download, RefreshCw, Spinner } from "@openbot/ui";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { isUpdateActivePhase, isUpdateBusyPhase } from "@brewbot/contracts/ipc";
+import { Button, Download, RefreshCw, Spinner } from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { createDigitRoll } from "../../digit-roll";
 import { useText } from "../../text";
@@ -8,7 +8,7 @@ import { rendererDuration } from "../conversation/activity-timing";
 import { needsManualDownload } from "../updates/update-status";
 
 function islandCloseDuration(): number {
-  return rendererDuration("--openbot-duration-slow", 200) + rendererDuration("--openbot-duration-normal", 160);
+  return rendererDuration("--brewbot-duration-slow", 200) + rendererDuration("--brewbot-duration-normal", 160);
 }
 
 interface AccountUpdateIslandProps {

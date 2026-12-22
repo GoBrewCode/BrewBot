@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { AgentSummary, ConversationMessage, ConversationSnapshot, QueueSnapshot } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage, ConversationSnapshot, QueueSnapshot } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Scope } from "effect";
 import { ConversationReader } from "../src/backend/agent/conversation-reader";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
@@ -15,7 +15,7 @@ import { withoutQueuePositions } from "../src/backend/database/conversation-writ
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-page-read-e2e");
@@ -162,7 +162,7 @@ const root = await mkdtemp(join(tmpdir(), "openbot-page-read-"));
 const scope = Scope.makeUnsafe();
 let cleanup = async () => {};
 try {
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   await runCauseEffect(store.initialize());
   const created: AgentSummary[] = [];

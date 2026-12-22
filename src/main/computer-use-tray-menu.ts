@@ -1,4 +1,4 @@
-import type { AppTranslate } from "@openbot/i18n";
+import type { AppTranslate } from "@brewbot/i18n";
 
 const COMPUTER_USE_TRAY_LIMIT = 10;
 

@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { basename, isAbsolute } from "node:path";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentEvent,
   AttachmentSummary,
@@ -9,7 +9,7 @@ import type {
   ConversationSnapshot,
   ImageGenerationInfo,
   VideoGenerationInfo,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Deferred, Effect, Result } from "effect";
 import {
   type AttachmentOperationError,
@@ -23,7 +23,7 @@ import type { GeneratedAttachmentSource, MailboxStore } from "../mailbox-store";
 import { isWithin, rebaseLegacyWorkspacePath, sharedPathFromInput, workspacePathFromInput } from "../workspace-paths";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { type AgentLibraryFolders, placeInLibraryFolder } from "./library-folder-tools";
-import { type OpenBotToolResponse, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolResult } from "./routine-tools";
 import { ToolOperationFailed, toToolOperationFailed } from "./tool-operation";
 import { effectiveAgentFolders } from "./workspace-sandbox";
 
@@ -61,7 +61,7 @@ export class AttachmentGateway {
   readonly #sharedRoot: string;
   readonly #libraryFolders: AgentLibraryFolders | null;
   readonly #hooks: AttachmentGatewayHooks;
-  readonly #inFlight = new Map<string, Deferred.Deferred<OpenBotToolResponse, AttachmentOperationError>>();
+  readonly #inFlight = new Map<string, Deferred.Deferred<BrewBotToolResponse, AttachmentOperationError>>();
 
   constructor(options: AttachmentGatewayOptions) {
     this.#conversation = options.conversation;
@@ -139,7 +139,7 @@ export class AttachmentGateway {
   ) {
     const inFlight = this.#inFlight.get(messageId);
     if (inFlight) return yield* Deferred.await(inFlight);
-    const completion = Deferred.makeUnsafe<OpenBotToolResponse, AttachmentOperationError>();
+    const completion = Deferred.makeUnsafe<BrewBotToolResponse, AttachmentOperationError>();
     this.#inFlight.set(messageId, completion);
     const exit = yield* Effect.exit(this.#attachFilesToResponse(senderAgentId, params, paths, messageId, folder));
     yield* Deferred.done(completion, exit);
@@ -246,7 +246,7 @@ export class AttachmentGateway {
     return { attachments, shown };
   });
 
-  pendingCommands(): Effect.Effect<OpenBotToolResponse, AttachmentOperationError>[] {
+  pendingCommands(): Effect.Effect<BrewBotToolResponse, AttachmentOperationError>[] {
     return [...this.#inFlight.values()].map(Deferred.await);
   }
 
@@ -261,7 +261,7 @@ export class AttachmentGateway {
     paths: string[],
     messageId: string,
     folder: string | undefined,
-  ): Effect.fn.Return<OpenBotToolResponse, AttachmentOperationError> {
+  ): Effect.fn.Return<BrewBotToolResponse, AttachmentOperationError> {
     const publicThreadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const snapshot = this.#conversation.ensureSnapshot(senderAgentId, publicThreadId);
     const existing = snapshot.messages.find((message) => message.id === messageId);
@@ -346,7 +346,7 @@ export class AttachmentGateway {
     attachments: readonly { id: string; name: string }[],
     alreadyShown: readonly { id: string; name: string }[],
     folder: string | undefined,
-  ): Effect.fn.Return<OpenBotToolResponse, AttachmentOperationError> {
+  ): Effect.fn.Return<BrewBotToolResponse, AttachmentOperationError> {
     const placed =
       folder === undefined
         ? null
@@ -357,7 +357,7 @@ export class AttachmentGateway {
             [...attachments, ...alreadyShown].map((attachment) => attachment.id),
           );
     return yield* attachmentCall(() =>
-      openBotToolResult({
+      brewBotToolResult({
         status: "attached",
         ...(messageId === null ? {} : { messageId }),
         attachments: attachments.map((attachment) => ({ id: attachment.id, name: attachment.name })),
@@ -473,8 +473,8 @@ export class AttachmentGateway {
       new Error(
         `${
           scope.allowAnyReadablePath
-            ? "Upload files must exist, be regular files, and be readable by OpenBot."
-            : "Attachment files must exist inside this agent's workspace, the OpenBot shared directory, or a folder that the user added in this agent's settings, under Folders."
+            ? "Upload files must exist, be regular files, and be readable by BrewBot."
+            : "Attachment files must exist inside this agent's workspace, the BrewBot shared directory, or a folder that the user added in this agent's settings, under Folders."
         } Reason: ${[...new Set(reasons)].join("; ")}.`,
       ),
     );

@@ -29,7 +29,7 @@ export const messages = {
   "error.billing.creditsSpendNotEnough": "Kredit tidak cukup untuk proses pembuatan ini.",
   "error.billing.creditsSpendMember": "Anda hanya dapat menggunakan kredit server tempat Anda menjadi anggota.",
   "error.billing.creditsJobConflict": "Proses pembuatan ini sudah menggunakan kredit lain.",
-  "error.billing.googleAppsHostRequired": "Hanya server OpenBot yang dapat membeli panggilan aplikasi Google.",
+  "error.billing.googleAppsHostRequired": "Hanya server BrewBot yang dapat membeli panggilan aplikasi Google.",
   "error.billing.googleAppsRequestInvalid": "Permintaan panggilan aplikasi Google tidak valid.",
   "error.billing.googleAppsMonthInvalid":
     "Anda hanya dapat membeli panggilan aplikasi Google untuk bulan ini atau bulan lalu.",
@@ -57,7 +57,7 @@ export const messages = {
     "Lisensi ini tidak dapat dialihkan ke paket itu. Batalkan lisensi dan beli paket baru.",
   "error.billing.noLicense": "Akun ini tidak memiliki lisensi.",
   "error.billing.countryRequired":
-    "Masukkan negara penagihan sebelum membayar. Perbarui OpenBot untuk melakukannya, lalu coba lagi.",
+    "Masukkan negara penagihan sebelum membayar. Perbarui BrewBot untuk melakukannya, lalu coba lagi.",
   "error.billing.detailsInvalid": "Periksa negara dan ID PPN. ID PPN harus berasal dari negara yang dipilih.",
   "error.billing.vatIdInvalid":
     "Sistem PPN Uni Eropa tidak mengenali ID PPN ini. Periksa nomornya atau lanjutkan tanpa ID PPN.",

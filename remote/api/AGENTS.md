@@ -75,7 +75,7 @@ the code exchange and the refresh. Signal adds the secret and returns Google's a
 request, the code, a token, the secret or Google's answer, never store them, and never accept another
 grant type, another client ID or a redirect that is not the host's loopback `/mcp-auth` address.
 
-- The message shapes come from `@openbot/contracts/signal-protocol`. `src/protocol.ts` only
+- The message shapes come from `@brewbot/contracts/signal-protocol`. `src/protocol.ts` only
   re-exports them for the server. Change them there, and keep released messages compatible.
 - `src/tokens.ts` holds the secrets. Compare secrets in constant time (`timingSafeEqual`), and keep
   the TTL limits. Never log a ticket, a token, a Slack, Discord, Telegram or GitHub route ticket, a request

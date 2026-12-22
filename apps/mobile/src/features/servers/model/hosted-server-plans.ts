@@ -1,6 +1,6 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
-import type { HostedServerSummary } from "@openbot/contracts/hosted-servers";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
+import type { HostedServerSummary } from "@brewbot/contracts/hosted-servers";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 
 export const HOSTED_PLAN_TEXT = {
   starter: { name: "mobile.server.hosted.plan.starter", summary: "mobile.server.hosted.plan.starterSummary" },

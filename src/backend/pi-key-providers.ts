@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import type { KeyOnlyProviderId } from "@openbot/contracts/agent-providers";
+import type { KeyOnlyProviderId } from "@brewbot/contracts/agent-providers";
 import { Effect, Semaphore } from "effect";
 import { isOpenRouterServiceTier, OPENROUTER_SERVICE_TIERS } from "./openrouter-service-tiers";
 import type { PiMcpExtension } from "./pi-mcp";

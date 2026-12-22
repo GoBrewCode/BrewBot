@@ -1,13 +1,13 @@
 import { mkdirSync, mkdtempSync, statfsSync } from "node:fs";
 import { readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
 import type { StreamedProcess } from "./process-launch";
 
-const logger = createOpenBotLogger("provider-temp");
+const logger = createBrewBotLogger("provider-temp");
 
 const PROVIDER_TEMP_FREE_BYTES = 1024 ** 3;
 

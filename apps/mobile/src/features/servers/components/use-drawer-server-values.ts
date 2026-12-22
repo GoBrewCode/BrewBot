@@ -1,5 +1,5 @@
-import { isAgentTaskOpen } from "@openbot/team-client/agent-tasks";
-import { addCalendarDays, calendarDayOf } from "@openbot/team-client/routine-calendar-dates";
+import { isAgentTaskOpen } from "@brewbot/team-client/agent-tasks";
+import { addCalendarDays, calendarDayOf } from "@brewbot/team-client/routine-calendar-dates";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { lastUsageDays } from "@/features/agents/components/usage-range-picker";

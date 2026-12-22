@@ -3,8 +3,8 @@ import {
   LICENSE_MAX_USERS,
   type LicenseOrder,
   licenseOrderFor,
-} from "@openbot/contracts/license";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/license";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertActions,
@@ -30,9 +30,9 @@ import {
   Text,
   TriangleAlert,
   X,
-} from "@openbot/ui";
-import { motionDuration, prefersReducedMotion } from "@openbot/ui/utils";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@brewbot/ui";
+import { motionDuration, prefersReducedMotion } from "@brewbot/ui/utils";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import {
   createEffect,
   createMemo,

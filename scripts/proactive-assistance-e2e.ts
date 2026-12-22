@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import {
   type AssistanceChange,
   type AssistanceSettings,
   CONTACT_FREQUENCIES,
   decodeAssistanceResponse,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { createFormat, TRANSLATED_LOCALES, type TranslatedLocale, translateFor } from "@openbot/i18n";
-import { followUpSourceStatus } from "@openbot/team-client/follow-ups";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { createFormat, TRANSLATED_LOCALES, type TranslatedLocale, translateFor } from "@brewbot/i18n";
+import { followUpSourceStatus } from "@brewbot/team-client/follow-ups";
 import { Effect } from "effect";
 import { sideSessionUsageObserver } from "../src/backend/agent/usage-collection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -19,13 +19,13 @@ import { DAY, HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import { prompt } from "../src/backend/follow-ups/review";
 import { FollowUps, type FollowUpsOptions } from "../src/backend/follow-ups/service";
 import type { MailCheck } from "../src/backend/follow-ups/sources";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { otherSchedules, schedules } from "./proactive-assistance-languages";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/proactive-assistance");
 mkdirSync(output, { recursive: true });
 const folder = mkdtempSync(join(output, "state-"));
-let database = new OpenBotDatabase(folder);
+let database = new BrewBotDatabase(folder);
 const agent: AgentSummary = {
   id: "ada",
   name: "Ada",
@@ -456,7 +456,7 @@ try {
     .prepare("UPDATE proactive_follow_ups SET next_due_at = ? WHERE member_id = ?")
     .run(iso(now), owner);
   database.close();
-  database = new OpenBotDatabase(folder);
+  database = new BrewBotDatabase(folder);
   await runCauseEffect(database.initialize());
   service = open();
   await fire(0);
@@ -977,7 +977,7 @@ try {
   assert.equal(starts.length, beforeLate);
   assert.equal((await snapshot()).account?.unknown, 1);
   database.close();
-  database = new OpenBotDatabase(folder);
+  database = new BrewBotDatabase(folder);
   await runCauseEffect(database.initialize());
   service = open();
   usage = true;
@@ -1280,7 +1280,7 @@ try {
   assert.ok(settled.usage.costMicros > 0);
   assert.equal(settled.usage.tokens, 500);
   database.close();
-  database = new OpenBotDatabase(checkpoint);
+  database = new BrewBotDatabase(checkpoint);
   await runCauseEffect(database.initialize());
   service = open();
   await fire(0);
@@ -1581,7 +1581,7 @@ try {
   assert.ok(twiceIgnored - onceIgnored > onceIgnored - unseenStart);
   const beforeReopen = starts.length;
   database.close();
-  database = new OpenBotDatabase(checkpoint);
+  database = new BrewBotDatabase(checkpoint);
   await runCauseEffect(database.initialize());
   service = open();
   assert.equal(await scheduled(), twiceIgnored);
@@ -2260,7 +2260,7 @@ try {
   assert.equal((await snapshot()).pending, 1);
   assert.equal((await snapshot()).issue, "mail");
   database.close();
-  database = new OpenBotDatabase(checkpoint);
+  database = new BrewBotDatabase(checkpoint);
   await runCauseEffect(database.initialize());
   service = open();
   await fire(HOUR);
@@ -2368,7 +2368,7 @@ try {
   assert.deepEqual(combined.sources, [{ messageId: jointSource.id, evidence: jointPlan, at: jointSource.createdAt }]);
   assert.equal(starts.length, jointReviews + 1);
   database.close();
-  database = new OpenBotDatabase(checkpoint);
+  database = new BrewBotDatabase(checkpoint);
   await runCauseEffect(database.initialize());
   service = open();
   assert.deepEqual((await snapshot()).offers, [combined]);

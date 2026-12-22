@@ -1,5 +1,5 @@
-import type { NearOwnerAction } from "@openbot/contracts/ipc";
-import { WEB_NEAR_SIGNATURE_PATH } from "@openbot/contracts/web-near-signature";
+import type { NearOwnerAction } from "@brewbot/contracts/ipc";
+import { WEB_NEAR_SIGNATURE_PATH } from "@brewbot/contracts/web-near-signature";
 import { OPENBOT_SITE_URL } from "./site-metadata";
 
 export type NearJsonValue = string | number | boolean | null | NearJsonValue[] | NearJsonObject;

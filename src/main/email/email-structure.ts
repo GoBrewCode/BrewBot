@@ -1,5 +1,5 @@
-import type { EmailAttachment, EmailInlinePart } from "@openbot/contracts/ipc";
-import { EMAIL_INLINE_PICTURE_TYPES, EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import type { EmailAttachment, EmailInlinePart } from "@brewbot/contracts/ipc";
+import { EMAIL_INLINE_PICTURE_TYPES, EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import type { FetchMessageObject, MessageStructureObject } from "imapflow";
 import { decodePart, htmlToText } from "./email-text";
 

@@ -6,8 +6,8 @@ import {
   type TelegramCallParams,
   type TelegramCallResult,
   type TelegramInlineKeyboard,
-} from "@openbot/contracts/signal-protocol/telegram-route";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import type { MessagingHistoryStore } from "../messaging-history-store";
 import type { MessagingAnswerFile } from "../messaging-threads";
@@ -220,7 +220,7 @@ class TelegramAdapter implements MessagingAdapter {
       id: postId,
       threadKey: this.#postThreadKey(target, postId),
       authorId: this.#botId,
-      authorName: "OpenBot",
+      authorName: "BrewBot",
       text,
       sentAt: new Date().toISOString(),
     });

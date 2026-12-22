@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import { createWriteStream, existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { CREDIT_METADATA, CREDIT_METADATA_KIND, creditStopAt, formatCreditCode } from "@openbot/contracts/credits";
+import { CREDIT_METADATA, CREDIT_METADATA_KIND, creditStopAt, formatCreditCode } from "@brewbot/contracts/credits";
 import { Schema } from "effect";
 import { BILLING_D1_TABLES } from "../src/server/billing-d1-tables";
 import { checkBillingD1 } from "./billing-d1-check";

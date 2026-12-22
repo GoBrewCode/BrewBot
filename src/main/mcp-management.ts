@@ -1,5 +1,5 @@
-import type { McpManagementInput } from "@openbot/contracts/openbot-mcp";
-import { isFixedSourceText, sourceText } from "@openbot/i18n/source";
+import type { McpManagementInput } from "@brewbot/contracts/openbot-mcp";
+import { isFixedSourceText, sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { McpOperationError } from "../backend/mcp-effects";
 import type { TeamApiOpenBotMcp } from "./team-api/dependencies";

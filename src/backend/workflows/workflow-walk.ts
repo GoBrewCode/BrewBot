@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   isWorkflowStepKind,
@@ -14,8 +14,8 @@ import {
   type WorkflowNode,
   type WorkflowStepSource,
   workflowLoopEdges,
-} from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { runtimeFields } from "./workflow-graph";
 import { isOpenStep, type StoredWorkflowStep } from "./workflow-run-store";
 

@@ -1,4 +1,4 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
 import { Directory, File, Paths } from "expo-file-system";
 import { router } from "expo-router";
 import { downloadMediaFile, mediaFile } from "@/features/chat/components/use-media-file";

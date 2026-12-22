@@ -1,11 +1,11 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
 import type {
   HostedServerIssue,
   HostedServerSleep,
   HostedServerStart,
   HostedServerStartStep,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { Button, IconButton } from "../../button";
 import { ErrorReference } from "../../error-reference";

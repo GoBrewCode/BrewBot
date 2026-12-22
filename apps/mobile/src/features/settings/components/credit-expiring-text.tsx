@@ -1,4 +1,4 @@
-import type { CreditExpiring } from "@openbot/contracts/credits";
+import type { CreditExpiring } from "@brewbot/contracts/credits";
 import { useText } from "@/shared/lib/text";
 
 const LONG_DATE = { dateStyle: "long" } as const satisfies Intl.DateTimeFormatOptions;

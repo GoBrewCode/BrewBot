@@ -1,6 +1,6 @@
-import { type AvatarColor, isAvatarColor } from "@openbot/contracts/avatar-color";
-import { type FollowUpPreferences, isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { AccountSession, MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
+import { type AvatarColor, isAvatarColor } from "@brewbot/contracts/avatar-color";
+import { type FollowUpPreferences, isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { AccountSession, MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
 import { Context, Duration, Effect, Fiber, Layer, Option, Result, Schema } from "effect";
 import {
   boundRemoteSessions,

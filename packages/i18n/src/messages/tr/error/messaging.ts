@@ -5,22 +5,22 @@ export const messages = {
   "error.messaging.notConnected": "Bu Slack çalışma alanıyla bağlantı yok.",
   "error.messaging.unsupported": "Bu bilgisayarın Slack ile bağlantı kurması mümkün değil.",
   "error.messaging.relayUnavailable":
-    "OpenBot bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "BrewBot bu bilgisayarda Slack olaylarını alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.discordNotConnected": "Bu Discord sunucusu bağlı değil.",
   "error.messaging.discordUnsupported": "Bu bilgisayar Discord'a bağlanamıyor.",
   "error.messaging.discordRelayUnavailable":
-    "OpenBot bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "BrewBot bu bilgisayarda Discord etkinliklerini alamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.discordRolesUnsupported":
-    "OpenBot henüz Discord rollerini listeleyemiyor. Daha sonra yeniden deneyin.",
+    "BrewBot henüz Discord rollerini listeleyemiyor. Daha sonra yeniden deneyin.",
   "error.messaging.telegramNotConnected": "Bu Telegram sohbeti bağlı değil.",
   "error.messaging.telegramUnsupported": "Bu bilgisayar Telegram'a bağlanamıyor.",
   "error.messaging.telegramRelayUnavailable":
-    "OpenBot bu bilgisayarda Telegram'a ulaşamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
+    "BrewBot bu bilgisayarda Telegram'a ulaşamıyor. Oturum açın, bu bilgisayara bir ad verin ve tekrar deneyin.",
   "error.messaging.telegramRelayUnreachable":
-    "OpenBot bu bilgisayardan hizmetine bağlanamıyor. İnternet bağlantısını, VPN'i, proxy'yi veya güvenlik duvarını kontrol edin ve tekrar deneyin.",
+    "BrewBot bu bilgisayardan hizmetine bağlanamıyor. İnternet bağlantısını, VPN'i, proxy'yi veya güvenlik duvarını kontrol edin ve tekrar deneyin.",
   "error.messaging.telegramRelayCertificate":
-    "OpenBot bu bilgisayardan hizmetine güvenli bir bağlantı kuramıyor. HTTPS trafiğini tarayan bir güvenlik yazılımı veya bu bilgisayardaki yanlış tarih ve saat buna neden olabilir. Bunları kontrol edin ve yeniden deneyin.",
-  "error.messaging.telegramServiceUnavailable": "OpenBot şu anda Telegram'ı bağlayamıyor. Daha sonra tekrar deneyin.",
+    "BrewBot bu bilgisayardan hizmetine güvenli bir bağlantı kuramıyor. HTTPS trafiğini tarayan bir güvenlik yazılımı veya bu bilgisayardaki yanlış tarih ve saat buna neden olabilir. Bunları kontrol edin ve yeniden deneyin.",
+  "error.messaging.telegramServiceUnavailable": "BrewBot şu anda Telegram'ı bağlayamıyor. Daha sonra tekrar deneyin.",
   "error.messaging.whatsappNotConnected": "Bu WhatsApp numarası bağlı değil.",
   "error.messaging.whatsappUnsupported": "Bu bilgisayar WhatsApp'a bağlanamıyor.",
   "error.messaging.whatsappTooManySenders": "Bir WhatsApp numarası en fazla 200 kişiye ve gruba izin verebilir.",

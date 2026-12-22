@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Mikrofon izni verilmemiş",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Mesajı dikte etmek için Ayarlar'da OpenBot'un mikrofonu ve konuşma tanımayı kullanmasına izin verin.",
+    "Mesajı dikte etmek için Ayarlar'da BrewBot'un mikrofonu ve konuşma tanımayı kullanmasına izin verin.",
   "mobile.chat.dictation.stopped": "Dikte durdu",
   "mobile.chat.dictation.tryAgain": "Yeniden deneyin.",
   "mobile.chat.dictation.unavailable": "Dikte şu anda yapılamıyor",
@@ -218,9 +218,9 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: görseller, MP3 ses, MOV veya MP4 video, ZIP arşivleri, PDF, Office belgeleri, EML, metin, Markdown, veri veya kaynak dosyaları seçin.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: ana makine bilgisayar {type} dosyalarını kabul etmiyor. Eklemek için oradaki OpenBot'u güncelleyin.",
+    "{name}: ana makine bilgisayar {type} dosyalarını kabul etmiyor. Eklemek için oradaki BrewBot'u güncelleyin.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: ana makine bilgisayar bu dosyaları kabul etmiyor. Eklemek için oradaki OpenBot'u güncelleyin.",
+    "{name}: ana makine bilgisayar bu dosyaları kabul etmiyor. Eklemek için oradaki BrewBot'u güncelleyin.",
   "mobile.chat.attachment.nameTooLong": "Adı daha kısa bir dosya seçin.",
   "mobile.chat.attachment.damaged": "Ek hasarlı. Yeniden seçin.",
   "mobile.chat.attachment.tooLarge": "{name} {limit}'tan daha büyük.",
@@ -278,13 +278,13 @@ export const messages = {
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs için ağ bağlantısı gerekir.",
   "mobile.chat.liveVoice.voiceServerFailed": "Ses sunucunuz yanıtı okuyamadı. Ayarlar > Ses bölümünden kontrol edin.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Bu sunucu GPT Live Voice'u desteklemiyor. Onu çalıştıran bilgisayarda OpenBot'u güncelleyin.",
+    "Bu sunucu GPT Live Voice'u desteklemiyor. Onu çalıştıran bilgisayarda BrewBot'u güncelleyin.",
   "mobile.chat.liveVoice.gptFailed": "GPT Live Voice başlatılamadı. Yeniden denemek için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice durdu. Yeniden başlatmak için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT Live Voice başlatılamadı",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice durdu",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Ayarlar'da OpenBot'un mikrofonu kullanmasına izin verin. Sonra yeniden denemek için mikrofonun sesini açın.",
+    "Ayarlar'da BrewBot'un mikrofonu kullanmasına izin verin. Sonra yeniden denemek için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT canlı ses bu sunucuda yok",
   "mobile.chat.liveVoice.gptCodexMissing":
     "Bu sunucuyu çalıştıran bilgisayarda ChatGPT indirilmemiş, bu yüzden GPT canlı ses başlatılamıyor. Bu sohbet bu telefonun sesini kullanır.",
@@ -347,7 +347,7 @@ export const messages = {
   "mobile.chat.sideQuestion.deleteBody": "Soruları ve yanıtları yalnızca bu telefonda. Geri getiremezsin.",
   "mobile.chat.sideQuestion.notFound": "Bu ajan artık sunucuda değil.",
   "mobile.chat.sideQuestion.unsupported":
-    "Bu ana bilgisayar yan soruları yanıtlayamıyor. Ana bilgisayardaki OpenBot'u güncelle.",
+    "Bu ana bilgisayar yan soruları yanıtlayamıyor. Ana bilgisayardaki BrewBot'u güncelle.",
   "mobile.chat.pins.title": "Sabitlenen mesajlar",
   "mobile.chat.pins.emptyTitle": "Sabitlenen mesaj yok",
   "mobile.chat.pins.emptyBody": "Bir mesaja dokunup basılı tutun ve burada tutmak için Sabitle'ye dokunun.",
@@ -356,7 +356,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Sabitlemeyi kaldır",
   "mobile.chat.pins.failed": "Sabitleme değişmedi.",
   "mobile.chat.pins.loadFailed": "Sabitlenen mesajlar yüklenemedi.",
-  "mobile.chat.pins.unsupported": "Bu ana bilgisayar mesaj sabitleyemiyor. Ana bilgisayarda OpenBot'u güncelleyin.",
+  "mobile.chat.pins.unsupported": "Bu ana bilgisayar mesaj sabitleyemiyor. Ana bilgisayarda BrewBot'u güncelleyin.",
   "mobile.chat.pins.mainChat": "Ana sohbet",
   "mobile.chat.pins.thread": "Yan ileti dizisi",
   "mobile.chat.pins.pinnedBy": "Sabitleyen: {name}",
@@ -485,28 +485,28 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Bu oturum açma isteği sona erdi. Ajandan tekrar denemesini isteyin.",
   "mobile.chat.browserSecret.oneTimeCode": "Tek kullanımlık kod",
   "mobile.chat.browserSecret.takeoverTitle": "Tarayıcıyı devralma",
-  "mobile.chat.browserSecret.takeoverBody": "Bu adımı OpenBot'u çalıştıran bilgisayardaki tarayıcıda tamamlayın.",
+  "mobile.chat.browserSecret.takeoverBody": "Bu adımı BrewBot'u çalıştıran bilgisayardaki tarayıcıda tamamlayın.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Bilgisayarınızda oturum açın",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Bu site sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki OpenBot masaüstü uygulamasında açın ve orada oturum açın.",
+    "Bu site sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki BrewBot masaüstü uygulamasında açın ve orada oturum açın.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot parolayı veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden girin, sayfadaki doğrulamaları tamamlayın ve oturum açın. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
+    "BrewBot parolayı veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden girin, sayfadaki doğrulamaları tamamlayın ve oturum açın. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
   "mobile.chat.browserSecret.takeoverFailed": "İstek yerine getirilemedi.",
   "mobile.chat.browserSecret.done": "İşim bitti",
   "mobile.chat.browserSecret.submitOnce": "{origin} adresine bir kez gönderilir. Bu değer sohbete eklenmez.",
   "mobile.chat.browserSecret.submitFailed": "İstek yerine getirilemedi. Bağlantıyı gözden geçirip yeniden deneyin.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Ajan bu sayfada bir betik çalıştırdığı için OpenBot kayıtlı oturum bilgilerinizi kullanmadı. Kullanmak için ajandan sayfayı yeniden yüklemesini ve tekrar denemesini isteyin.",
+    "Ajan bu sayfada bir betik çalıştırdığı için BrewBot kayıtlı oturum bilgilerinizi kullanmadı. Kullanmak için ajandan sayfayı yeniden yüklemesini ve tekrar denemesini isteyin.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Ajan sayfada yanlış alanı seçtiği için OpenBot kayıtlı oturum bilgilerinizi kullanmadı.",
+    "Ajan sayfada yanlış alanı seçtiği için BrewBot kayıtlı oturum bilgilerinizi kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Ajan bu site için kayıtlı oturum bilgilerinden birini seçmediği için OpenBot kayıtlı bir oturum bilgisi kullanmadı. Ajana hangi hesabı kullanacağını söyleyin.",
+    "Ajan bu site için kayıtlı oturum bilgilerinden birini seçmediği için BrewBot kayıtlı bir oturum bilgisi kullanmadı. Ajana hangi hesabı kullanacağını söyleyin.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Kayıtlı oturum bilgilerinizde bu site için şifre olmadığı için OpenBot bunları kullanmadı.",
+    "Kayıtlı oturum bilgilerinizde bu site için şifre olmadığı için BrewBot bunları kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Kayıtlı oturum bilgilerinizde kimlik doğrulayıcı anahtarı olmadığı için OpenBot bunları kullanmadı.",
+    "Kayıtlı oturum bilgilerinizde kimlik doğrulayıcı anahtarı olmadığı için BrewBot bunları kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Şifre yöneticiniz okunamadığı için OpenBot kayıtlı bir oturum bilgisi kullanmadı.",
+    "Şifre yöneticiniz okunamadığı için BrewBot kayıtlı bir oturum bilgisi kullanmadı.",
   "mobile.chat.browserSecret.submit": "İlet",
   "mobile.chat.browserSecret.takeOver": "Kontrolü al",
   "mobile.chat.starter.title": "Önce ne üzerinde çalışalım?",
@@ -585,14 +585,14 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "“İzin ver”, {name} ajanına {server} üzerinde bu izinleri verir. “Reddet” mevcut izinleri korur.",
   "mobile.chat.approval.partial":
-    "{server}, bu isteğin yalnızca başını telefona gönderiyor. İzin vermek için {server} üzerindeki OpenBot'u güncelleyin veya bu sohbeti OpenBot masaüstü uygulamasında açın. Burada reddedebilirsiniz.",
+    "{server}, bu isteğin yalnızca başını telefona gönderiyor. İzin vermek için {server} üzerindeki BrewBot'u güncelleyin veya bu sohbeti BrewBot masaüstü uygulamasında açın. Burada reddedebilirsiniz.",
   "mobile.chat.approval.loading": "Tam istek yükleniyor…",
   "mobile.chat.approval.loadFailed": "Tam istek yüklenemedi. Burada reddedebilirsiniz.",
   "mobile.chat.approval.retry": "Tekrar dene",
   "mobile.chat.approval.report.bugHeadline": "Bir hata mı buldun? Hadi düzeltelim.",
   "mobile.chat.approval.report.ideaHeadline": "Bir fikrin mi var? Hadi hayata geçirelim.",
   "mobile.chat.approval.report.dontSend": "Şimdi değil",
-  "mobile.chat.approval.report.send": "OpenBot ekibine gönder",
+  "mobile.chat.approval.report.send": "BrewBot ekibine gönder",
   "mobile.chat.approval.report.phoneAdds": "Bu telefon rapora şunları ekler:",
   "mobile.chat.approval.allow": "İzin ver",
   "mobile.chat.approval.allowForRequest": "Bu istekte izin ver",
@@ -696,7 +696,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Şimdi göndermek için çalışan bir tur gereklidir.",
   "mobile.chat.queue.stillHoldingTitle": "Mesaj hâlâ ayrılmış durumda",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot bu mesajı serbest bırakamadı, bu yüzden ajan onu beklemeyi sürdürüyor. Telefon yeniden bağlandıktan sonra tekrar deneyin.",
+    "BrewBot bu mesajı serbest bırakamadı, bu yüzden ajan onu beklemeyi sürdürüyor. Telefon yeniden bağlandıktan sonra tekrar deneyin.",
   "mobile.chat.queue.keepEditing": "Düzenlemeyi sürdür",
   "mobile.chat.queue.leaveAnyway": "Yine de çık",
   "mobile.chat.queue.discardTitle": "Değişiklikler silinsin mi?",
@@ -706,7 +706,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Ajan bu mesajı zaten aldı, bu yüzden değiştirilemez. Bu ekranı kapattığınızda metniniz mesaj kutusuna gider.",
   "mobile.chat.queue.holding": "Mesaj düzenlemeniz için ayrılıyor…",
-  "mobile.chat.queue.holdFailed": "OpenBot bu mesajı düzenleme için ayıramadı.",
+  "mobile.chat.queue.holdFailed": "BrewBot bu mesajı düzenleme için ayıramadı.",
   "mobile.chat.queue.messageLabel": "İleti",
   "mobile.chat.queue.messagePlaceholder": "Mesajın yazısı",
   "mobile.chat.queue.save": "Sıradaki mesajı kaydet",
@@ -741,15 +741,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Kaydet",
   "mobile.chat.threads.name": "Mesaj dizisi adı",
   "mobile.chat.threads.renameUnavailable":
-    "Bu diziyi şimdi yeniden adlandıramazsınız. Sunucuya bağlanın veya ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu diziyi şimdi yeniden adlandıramazsınız. Sunucuya bağlanın veya ana bilgisayardaki BrewBot'u güncelleyin.",
   "mobile.chat.threads.delete.action": "Sil",
   "mobile.chat.threads.delete.title": "Bu dizi silinsin mi?",
   "mobile.chat.threads.delete.body":
-    "OpenBot diziyi, mesajlarını ve dosyalarını kalıcı olarak siler. Ana sohbet değişmez.",
+    "BrewBot diziyi, mesajlarını ve dosyalarını kalıcı olarak siler. Ana sohbet değişmez.",
   "mobile.chat.threads.filesUnsupported":
-    "Bu ana bilgisayar bir dizide dosya alamaz. Ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu ana bilgisayar bir dizide dosya alamaz. Ana bilgisayardaki BrewBot'u güncelleyin.",
   "mobile.chat.threads.unsupported":
-    "Bu ana bilgisayar dizileri yeniden adlandıramaz veya silemez. Ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu ana bilgisayar dizileri yeniden adlandıramaz veya silemez. Ana bilgisayardaki BrewBot'u güncelleyin.",
   "mobile.chat.threads.error.rename": "Dizi yeniden adlandırılamadı.",
   "mobile.chat.threads.error.delete": "Dizi silinemedi.",
   "mobile.chat.channelWork.working": "{channel} kanalında çalışıyor",
@@ -766,7 +766,7 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Konum paylaşıldı",
   "mobile.chat.locationRequest.declined": "Paylaşılmadı",
   "mobile.chat.locationRequest.unavailable": "Telefonun konumunu bulamadı. Tekrar dene.",
-  "mobile.chat.locationRequest.denied": "Konumunu paylaşmak için Ayarlar’da OpenBot’un konumu kullanmasına izin ver.",
+  "mobile.chat.locationRequest.denied": "Konumunu paylaşmak için Ayarlar’da BrewBot’un konumu kullanmasına izin ver.",
   "mobile.chat.healthRequest.appName": "Sağlık",
   "mobile.chat.healthRequest.share": "Bir kez paylaş",
   "mobile.chat.healthRequest.save": "Bir kez kaydet",
@@ -781,7 +781,7 @@ export const messages = {
   "mobile.chat.healthRequest.notLoaded": "Sağlık isteği yüklenmedi. Yeniden deneyin.",
   "mobile.chat.healthRequest.saving": "Sağlık’a kaydediliyor…",
   "mobile.chat.healthRequest.readPrivate": "Telefonun bu verileri toplar ve sonucu bu ajana bir kez gönderir.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot bu kayıtları bu telefondaki Sağlık uygulamasına kaydeder.",
+  "mobile.chat.healthRequest.writePrivate": "BrewBot bu kayıtları bu telefondaki Sağlık uygulamasına kaydeder.",
   "mobile.chat.healthRequest.shared": "Sağlık verileri paylaşıldı",
   "mobile.chat.healthRequest.saved": "Sağlık’a kaydedildi",
   "mobile.chat.healthRequest.declined": "Paylaşılmadı",
@@ -790,7 +790,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Sağlık yanıt vermedi. Tekrar dene.",
   "mobile.chat.healthRequest.deniedTitle": "Sağlık erişimi kapalı",
   "mobile.chat.healthRequest.denied":
-    "Bazı kayıtlar kaydedilmedi. Kaydetmek için Sağlık ayarlarında OpenBot’a izin ver.",
+    "Bazı kayıtlar kaydedilmedi. Kaydetmek için Sağlık ayarlarında BrewBot’a izin ver.",
   "mobile.chat.healthRequest.openSettings": "Ayarlar’ı aç",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

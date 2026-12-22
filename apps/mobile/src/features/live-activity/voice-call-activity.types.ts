@@ -1,4 +1,4 @@
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
+import type { AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
 
 export interface VoiceCallActivityProps {
   callId: string;

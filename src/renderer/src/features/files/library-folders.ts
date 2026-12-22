@@ -4,9 +4,9 @@ import {
   type LibraryFolderContext,
   LibraryFolderRefusal,
   type LibraryFoldersSnapshot,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type FilesPort, filesPort } from "./files-port";

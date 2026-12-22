@@ -1,8 +1,8 @@
 import { access, constants, lstat, readlink, realpath, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, parse, resolve } from "node:path";
-import { type AgentProviderId, type AgentSummary, workspaceAccessEnforced } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { type AgentProviderId, type AgentSummary, workspaceAccessEnforced } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { isMissingFileError } from "../file-errors";
 import { isPathInside } from "../path-containment";

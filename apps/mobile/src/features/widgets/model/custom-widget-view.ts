@@ -3,7 +3,7 @@ import {
   type CustomWidgetAccent,
   type CustomWidgetLayout,
   customWidgetProgressShare,
-} from "@openbot/contracts/custom-widgets";
+} from "@brewbot/contracts/custom-widgets";
 import type { MobileText } from "@/shared/lib/text";
 
 interface CustomWidgetColors {

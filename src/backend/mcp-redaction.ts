@@ -1,5 +1,5 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { MASKED_VALUE } from "@openbot/contracts/masked-text";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { MASKED_VALUE } from "@brewbot/contracts/masked-text";
 import {
   isSecretName,
   type LogValue,
@@ -10,7 +10,7 @@ import {
   registerSecretValue,
   toSecretSafeValue,
   wholeTokenMask,
-} from "@openbot/logging";
+} from "@brewbot/logging";
 import { mcpEnvironment } from "./mcp-provider-shapes";
 
 const MASK = MASKED_VALUE;

@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/telemetry",
+  "name": "@brewbot/telemetry",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@openbot/contracts": "workspace:*",
+    "@brewbot/contracts": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

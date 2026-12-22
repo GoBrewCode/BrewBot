@@ -4,8 +4,8 @@ import {
   type CreditTransferDirection,
   creditsFromTenths,
   creditTenths,
-} from "@openbot/contracts/credits";
-import { ArrowLeftRight, Button, Dialog, IconButton, Input, X } from "@openbot/ui";
+} from "@brewbot/contracts/credits";
+import { ArrowLeftRight, Button, Dialog, IconButton, Input, X } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";

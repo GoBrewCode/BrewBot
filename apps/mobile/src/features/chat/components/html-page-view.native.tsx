@@ -4,7 +4,7 @@ import {
   chatVisualAppTheme,
   chatVisualDocument,
   chatVisualStaticDocument,
-} from "@openbot/contracts/chat-visual";
+} from "@brewbot/contracts/chat-visual";
 import * as Linking from "expo-linking";
 import { useMemo, useRef, useState } from "react";
 import { Platform, View } from "react-native";

@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("wal-checkpointer");
+const logger = createBrewBotLogger("wal-checkpointer");
 
 const IDLE = 0;
 const RUNNING = 1;

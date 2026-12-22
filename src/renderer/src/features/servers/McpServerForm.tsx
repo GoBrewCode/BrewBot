@@ -1,5 +1,5 @@
-import { sameSignInAddress, withOwnMcpAccount } from "@openbot/contracts/mcp-accounts";
-import type { McpInstallServer } from "@openbot/contracts/mcp-install-links";
+import { sameSignInAddress, withOwnMcpAccount } from "@brewbot/contracts/mcp-accounts";
+import type { McpInstallServer } from "@brewbot/contracts/mcp-install-links";
 import {
   Button,
   Field,
@@ -12,9 +12,9 @@ import {
   SlidingTabs,
   Text,
   Trash2,
-} from "@openbot/ui";
-import { McpSignInLinkCopy } from "@openbot/ui/features/settings/McpSignInDialog";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { McpSignInLinkCopy } from "@brewbot/ui/features/settings/McpSignInDialog";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, createUniqueId, For, onCleanup, Show, untrack } from "solid-js";
 import { McpRelaySignIn } from "./McpRelaySignIn";

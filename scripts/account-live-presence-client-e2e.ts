@@ -10,9 +10,9 @@ import {
   ACCOUNT_LIVE_PRESENCE_CAP,
   type AccountLivePresence,
   encodeAccountLivePresence,
-} from "@openbot/contracts/account-live";
-import { sourceText } from "@openbot/i18n/source";
-import { ACCOUNT_LIVE_RECONNECT_SPREAD_MS, ACCOUNT_LIVE_RETRY_MIN_MS } from "@openbot/team-client/account-live";
+} from "@brewbot/contracts/account-live";
+import { sourceText } from "@brewbot/i18n/source";
+import { ACCOUNT_LIVE_RECONNECT_SPREAD_MS, ACCOUNT_LIVE_RETRY_MIN_MS } from "@brewbot/team-client/account-live";
 import { plugin, type ServerWebSocket } from "bun";
 import { Effect } from "effect";
 
@@ -76,8 +76,8 @@ const { RemoteServerManager } = await import("../src/main/remote-server-manager"
 const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
 const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
 const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { createHostPresenceRouter } = await import("@openbot/team-client/account-live-presence");
-const { createRemoteConnectionRecovery } = await import("@openbot/team-client/remote-recovery");
+const { createHostPresenceRouter } = await import("@brewbot/team-client/account-live-presence");
+const { createRemoteConnectionRecovery } = await import("@brewbot/team-client/remote-recovery");
 
 const steps: { name: string; passed: boolean; detail?: unknown; error?: string }[] = [];
 const requests = new Map<string, number>();

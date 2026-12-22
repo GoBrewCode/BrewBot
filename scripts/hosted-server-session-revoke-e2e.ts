@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { DatabaseSync } from "node:sqlite";
-import type { AccountSession } from "@openbot/contracts/mobile-connect";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import type { AccountSession } from "@brewbot/contracts/mobile-connect";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 

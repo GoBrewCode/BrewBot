@@ -1,4 +1,4 @@
-import { createOpenBotEmailUrl, createWebAppEmailUrl } from "@openbot/contracts/email-links";
+import { createBrewBotEmailUrl, createWebAppEmailUrl } from "@brewbot/contracts/email-links";
 import {
   EMAIL_EMPTY_TEMPLATE_LIBRARY,
   EMAIL_LIMITS,
@@ -27,8 +27,8 @@ import {
   type EmailTemplateStyle,
   type EmailThreadSummary,
   emailDomainCovers,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
 import {
   accountById,
   EMAIL_ERROR_KEYS,
@@ -46,8 +46,8 @@ import {
   ruleOf,
   senderName,
   shownMailboxId,
-} from "@openbot/ui/features/email/email-model";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/email/email-model";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, flush, onCleanup, reconcile, snapshot } from "solid-js";
 import { createDraftSlots } from "./email-draft-slots";
 import type { EmailChangeCause, EmailFeatures, EmailHost, EmailLinkTarget } from "./email-port";
@@ -1387,7 +1387,7 @@ export function createEmailController(
       }
       const link = { serverId: destination.serverId, accountId: target.accountId, messageId };
       await destination.copy(
-        form === "app" ? createOpenBotEmailUrl(link) : createWebAppEmailUrl(link, destination.webOrigin),
+        form === "app" ? createBrewBotEmailUrl(link) : createWebAppEmailUrl(link, destination.webOrigin),
       );
       if (!disposed) toast.success(t("email.link.copied"));
     } catch (error) {

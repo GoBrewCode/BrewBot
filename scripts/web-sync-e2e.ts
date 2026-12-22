@@ -1,26 +1,26 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { SIDEBAR_PINS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   CHANNELS_SYNC_COLLECTION,
   QUEUE_SYNC_COLLECTION,
   SIDEBAR_PINS_SYNC_COLLECTION,
   WORKFLOWS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
-import { type RemoteRequestRecord, routeTemplate } from "@openbot/team-client/sync-profile";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import { WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { type RemoteRequestRecord, routeTemplate } from "@brewbot/team-client/sync-profile";
 import { type Browser, chromium, type Locator, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import {
@@ -37,7 +37,7 @@ const NAME = "web-sync";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build", `${NAME}-e2e`);
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const hostCdp = argument("host-cdp");

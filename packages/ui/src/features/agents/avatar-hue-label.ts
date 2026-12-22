@@ -1,6 +1,6 @@
-import type { AvatarColorChoice, AvatarColorPresetId } from "@openbot/brand/bloub-avatar";
-import type { AvatarHue } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AvatarColorChoice, AvatarColorPresetId } from "@brewbot/brand/bloub-avatar";
+import type { AvatarHue } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 
 export const AVATAR_HUE_LABEL = {
   0: "agent.color.red",

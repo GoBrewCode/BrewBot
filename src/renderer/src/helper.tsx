@@ -1,4 +1,4 @@
-import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
+import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
 import { syncAppearance, syncAppFonts } from "./appearance-choice";
 import "./dev-worktree";

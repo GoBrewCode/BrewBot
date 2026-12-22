@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { defaultProviderModel } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n";
+import { defaultProviderModel } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";

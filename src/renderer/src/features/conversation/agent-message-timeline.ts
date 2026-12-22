@@ -1,7 +1,7 @@
-import { ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@openbot/contracts/ipc";
-import { appendMeetMessage, isMeetSpeech, markMeetWindowEnd } from "@openbot/team-client/meet-transcript";
-import type { AgentMessage, AgentMessageMarkerModel, MeetTranscriptModel } from "@openbot/ui/data";
-import { dayMarkerLabel } from "@openbot/ui/features/conversation/chat-day-markers";
+import { ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@brewbot/contracts/ipc";
+import { appendMeetMessage, isMeetSpeech, markMeetWindowEnd } from "@brewbot/team-client/meet-transcript";
+import type { AgentMessage, AgentMessageMarkerModel, MeetTranscriptModel } from "@brewbot/ui/data";
+import { dayMarkerLabel } from "@brewbot/ui/features/conversation/chat-day-markers";
 
 interface AgentMessageRow {
   message: AgentMessage;

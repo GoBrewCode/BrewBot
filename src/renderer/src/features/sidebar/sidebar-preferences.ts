@@ -1,10 +1,10 @@
-import type { SetSidebarPinsInput, SidebarPin, SidebarPinsSnapshot } from "@openbot/contracts/ipc";
+import type { SetSidebarPinsInput, SidebarPin, SidebarPinsSnapshot } from "@brewbot/contracts/ipc";
 import {
   normalizeSidebarPinnedItems,
   reownSidebarPinnedItems,
   type SidebarPinnedItem,
   sidebarPinnedItemKey,
-} from "@openbot/ui/features/sidebar/sidebar-pins";
+} from "@brewbot/ui/features/sidebar/sidebar-pins";
 import { createMemo, createSignal } from "solid-js";
 import {
   readPendingSidebarPinScopes,

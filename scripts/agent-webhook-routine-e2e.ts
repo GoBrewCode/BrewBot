@@ -4,8 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent, routineConversationEvent } from "@openbot/contracts/ipc";
-import type { EventActivity, EventRoutine } from "@openbot/contracts/ipc-events";
+import { AGENT_PROVIDERS, type AgentEvent, routineConversationEvent } from "@brewbot/contracts/ipc";
+import type { EventActivity, EventRoutine } from "@brewbot/contracts/ipc-events";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   URL_TOKEN_WEBHOOK_FORMAT,
@@ -14,9 +14,9 @@ import {
   WEBHOOK_TIMESTAMP_HEADER,
   WEBHOOK_URL_TOKEN_LABEL,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { EVENTS_CODECS, EVENTS_ROUTES } from "@openbot/contracts/team-protocol/events-v1";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { EVENTS_CODECS, EVENTS_ROUTES } from "@brewbot/contracts/team-protocol/events-v1";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
@@ -38,7 +38,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { agentWebhookRoutineWriter, HostEventsService, hostAgentWebhookKeys } = await import(
   "../src/main/host-events-service"
 );
@@ -314,7 +314,7 @@ const vault = new VaultService({
 });
 await Effect.runPromise(vault.load());
 const apiKeys = new AgentApiKeys(join(root, "agent-api-keys"), vault.items);
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 let relayUp = true;

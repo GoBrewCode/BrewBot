@@ -1,6 +1,6 @@
-import type { ConversationQuestionPrompt } from "@openbot/contracts/ipc";
-import type { ConversationUiBlock, UiBlockVaultRequest, UiVaultRequestKind } from "@openbot/contracts/ui-blocks";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { ConversationQuestionPrompt } from "@brewbot/contracts/ipc";
+import type { ConversationUiBlock, UiBlockVaultRequest, UiVaultRequestKind } from "@brewbot/contracts/ui-blocks";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

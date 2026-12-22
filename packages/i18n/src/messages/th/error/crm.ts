@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "เซิร์ฟเวอร์นี้ไม่รองรับ CRM อัปเดต OpenBot บนคอมพิวเตอร์ที่ใช้งานเซิร์ฟเวอร์",
+  "error.crm.serverTooOld": "เซิร์ฟเวอร์นี้ไม่รองรับ CRM อัปเดต BrewBot บนคอมพิวเตอร์ที่ใช้งานเซิร์ฟเวอร์",
   "error.crm.tooLargeToSend": "หน้า CRM นี้ใหญ่เกินกว่าจะส่งไปยังไคลเอนต์นี้",
   "error.crm.customerMissing": "ลูกค้ารายนี้ไม่มีอยู่แล้ว",
   "error.crm.planMissing": "แพ็กเกจนี้ไม่มีอยู่แล้ว",
@@ -35,9 +35,9 @@ export const messages = {
   "error.crm.sourceInvalidKey": "Stripe ไม่ยอมรับคีย์นี้ คัดลอก restricted key อีกครั้ง",
   "error.crm.sourcePermission": "คีย์นี้อ่านลูกค้า ใบแจ้งหนี้ การสมัครสมาชิก เหตุการณ์ และสินค้าไม่ได้ ให้สิทธิ์อ่านรายการเหล่านี้",
   "error.crm.sourceRateLimited": "Stripe ได้รับคำขอมากเกินไป ลองอีกครั้งในอีกหนึ่งนาที",
-  "error.crm.sourceNetwork": "OpenBot ไม่สามารถเชื่อมต่อกับ Stripe ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
-  "error.crm.sourceFailed": "Stripe ส่งคำตอบที่ OpenBot อ่านไม่ได้ ลองอีกครั้งภายหลัง",
-  "error.crm.sourceKeySaveFailed": "OpenBot ไม่สามารถบันทึกคีย์ Stripe บนคอมพิวเตอร์นี้",
+  "error.crm.sourceNetwork": "BrewBot ไม่สามารถเชื่อมต่อกับ Stripe ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
+  "error.crm.sourceFailed": "Stripe ส่งคำตอบที่ BrewBot อ่านไม่ได้ ลองอีกครั้งภายหลัง",
+  "error.crm.sourceKeySaveFailed": "BrewBot ไม่สามารถบันทึกคีย์ Stripe บนคอมพิวเตอร์นี้",
   "error.crm.off": "CRM ปิดอยู่ เจ้าของหรือผู้ดูแลเปิดได้ใน การตั้งค่าเซิร์ฟเวอร์ > ทดลอง",
-  "error.crm.settingsSaveFailed": "OpenBot ไม่สามารถบันทึกการตั้งค่า CRM บนเซิร์ฟเวอร์นี้",
+  "error.crm.settingsSaveFailed": "BrewBot ไม่สามารถบันทึกการตั้งค่า CRM บนเซิร์ฟเวอร์นี้",
 } as const satisfies PartialTranslation<typeof source>;

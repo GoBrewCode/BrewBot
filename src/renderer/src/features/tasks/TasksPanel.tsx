@@ -1,6 +1,6 @@
-import { type AgentApproval, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+import { type AgentApproval, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { currentText } from "@brewbot/ui/text";
+import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import { createEffect, createSignal, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { appPort } from "../../app-port";

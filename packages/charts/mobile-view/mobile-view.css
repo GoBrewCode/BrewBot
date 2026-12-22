@@ -4,8 +4,8 @@ body {
   padding: 0;
   overflow: hidden;
   background: transparent;
-  color: var(--openbot-text-primary);
-  font-family: var(--openbot-font-sans);
+  color: var(--brewbot-text-primary);
+  font-family: var(--brewbot-font-sans);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;

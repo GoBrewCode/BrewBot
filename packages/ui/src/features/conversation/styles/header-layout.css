@@ -11,7 +11,7 @@
 }
 
 .tab-shape {
-  --tab-shape-curve: var(--openbot-radius-md);
+  --tab-shape-curve: var(--brewbot-radius-md);
 
   position: absolute;
   z-index: -1;
@@ -20,15 +20,15 @@
   right: var(--tab-shape-right, 100%);
   display: none;
   height: var(--tab-shape-height, 0);
-  border: 1px solid var(--openbot-border);
+  border: 1px solid var(--brewbot-border);
   border-bottom: 0;
-  border-start-start-radius: var(--openbot-radius-md);
-  border-start-end-radius: var(--openbot-radius-md);
+  border-start-start-radius: var(--brewbot-radius-md);
+  border-start-end-radius: var(--brewbot-radius-md);
   background: var(--tab-shape-fill);
   pointer-events: none;
   transition:
-    left var(--openbot-duration-overlay) var(--openbot-ease-out) var(--tab-shape-start-delay, 0ms),
-    right var(--openbot-duration-overlay) var(--openbot-ease-out) var(--tab-shape-end-delay, 0ms);
+    left var(--brewbot-duration-overlay) var(--brewbot-ease-out) var(--tab-shape-start-delay, 0ms),
+    right var(--brewbot-duration-overlay) var(--brewbot-ease-out) var(--tab-shape-end-delay, 0ms);
   -webkit-app-region: initial;
 }
 
@@ -53,7 +53,7 @@
     radial-gradient(
       circle at var(--tab-shape-corner-x) 0,
       transparent var(--tab-shape-edge-start),
-      var(--openbot-border) calc(var(--tab-shape-curve) + 0.2px) calc(var(--tab-shape-curve) + 0.8px),
+      var(--brewbot-border) calc(var(--tab-shape-curve) + 0.2px) calc(var(--tab-shape-curve) + 0.8px),
       transparent var(--tab-shape-edge-end)
     ),
     radial-gradient(
@@ -92,30 +92,30 @@
   width: min(308px, calc(100% - 32px));
   height: 34px;
   align-items: center;
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-control);
-  box-shadow: var(--openbot-shadow-raised);
-  color: var(--openbot-text-muted);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-raised);
+  color: var(--brewbot-text-muted);
 }
 
 .chat-search-icon {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
   flex: 0 0 auto;
   margin-inline-start: 11px;
 }
 
 .chat-search .chat-search-input {
   min-width: 0;
-  height: var(--openbot-control-md);
+  height: var(--brewbot-control-md);
   flex: 1;
   border: 0;
   background: transparent;
   padding: 0 8px;
   box-shadow: none;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-lg);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-lg);
 }
 
 .chat-search .chat-search-input:focus {
@@ -130,8 +130,8 @@
 
 .chat-search-position {
   min-width: 38px;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-md);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-md);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -140,12 +140,12 @@
   width: 1px;
   height: 20px;
   flex: 0 0 auto;
-  background: var(--openbot-border);
+  background: var(--brewbot-border);
 }
 
 .chat-search .chat-search-button {
   width: 26px;
-  height: var(--openbot-control-md);
+  height: var(--brewbot-control-md);
   flex: 0 0 auto;
   border: 0;
   border-radius: inherit;
@@ -153,8 +153,8 @@
 }
 
 .chat-search-button svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
 }
 
 .chat-search .chat-search-close {
@@ -162,16 +162,16 @@
 }
 
 ::highlight(openbot-chat-search-results) {
-  background: var(--openbot-accent-soft);
+  background: var(--brewbot-accent-soft);
 }
 
 ::highlight(openbot-chat-search-current) {
-  background: var(--openbot-warning);
-  color: var(--openbot-paper-text);
+  background: var(--brewbot-warning);
+  color: var(--brewbot-paper-text);
 }
 
 .conversation-title[aria-label="View agent settings"]:hover {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .browser-panel {
@@ -183,10 +183,10 @@
   display: flex;
   width: var(--browser-panel-width, 380px);
   flex-direction: column;
-  border-inline-start: 1px solid var(--openbot-border);
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  border-inline-start: 1px solid var(--brewbot-border);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
   transition:
-    border-color var(--openbot-duration-slow) ease,
-    box-shadow var(--openbot-duration-slow) ease;
+    border-color var(--brewbot-duration-slow) ease,
+    box-shadow var(--brewbot-duration-slow) ease;
 }

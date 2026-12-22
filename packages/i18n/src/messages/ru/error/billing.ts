@@ -21,7 +21,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "Оплата за добавленных пользователей не прошла. Обновите способ оплаты и попробуйте снова.",
   "error.billing.licenseUnavailable": "Лицензии сейчас недоступны.",
-  "error.billing.googleAppsHostRequired": "Покупать вызовы приложений Google может только сервер OpenBot.",
+  "error.billing.googleAppsHostRequired": "Покупать вызовы приложений Google может только сервер BrewBot.",
   "error.billing.googleAppsRequestInvalid": "Запрос на вызовы приложений Google недействителен.",
   "error.billing.googleAppsMonthInvalid": "Вызовы приложений Google можно купить только на этот или прошлый месяц.",
   "error.billing.googleAppsBlockReleased":
@@ -35,7 +35,7 @@ export const messages = {
   "error.billing.licensePlanChange": "Эту лицензию нельзя перевести на этот тариф. Отмените её и купите новый тариф.",
   "error.billing.noLicense": "У этого аккаунта нет лицензии.",
   "error.billing.countryRequired":
-    "Укажите страну для счёта перед оплатой. Обновите OpenBot, чтобы это сделать, и повторите попытку.",
+    "Укажите страну для счёта перед оплатой. Обновите BrewBot, чтобы это сделать, и повторите попытку.",
   "error.billing.detailsInvalid": "Проверьте страну и номер НДС. Номер НДС должен относиться к выбранной стране.",
   "error.billing.vatIdInvalid":
     "Система НДС ЕС не знает этот номер НДС. Проверьте номер или продолжите без номера НДС.",

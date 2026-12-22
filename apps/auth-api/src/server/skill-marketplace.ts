@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import { hasImageSignature } from "@openbot/contracts/avatar-images";
+import { hasImageSignature } from "@brewbot/contracts/avatar-images";
 import {
   isAgentTemplateCardPng,
   isSkillCategory,
   type MarketplaceSkillSort,
   SKILL_DESCRIPTION_MAX_LENGTH,
   type SkillCategory,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Schema } from "effect";
 import { unzipSync } from "fflate";
 import { parse as parseYaml } from "yaml";

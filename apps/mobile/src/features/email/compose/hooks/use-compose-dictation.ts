@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { useToast } from "heroui-native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {

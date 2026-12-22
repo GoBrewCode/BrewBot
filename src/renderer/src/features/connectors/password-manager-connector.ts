@@ -2,9 +2,9 @@ import {
   disconnectedPasswordManager,
   type PasswordManagerConnectMethod,
   type PasswordManagerStatus,
-} from "@openbot/contracts/ipc";
-import type { ProtonPassConnectorPanelProps } from "@openbot/ui/features/settings/ProtonPassConnectorPanel";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { ProtonPassConnectorPanelProps } from "@brewbot/ui/features/settings/ProtonPassConnectorPanel";
+import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, onSettled } from "solid-js";
 import {
   type ConnectorAnalyticsAction,

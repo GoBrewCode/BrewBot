@@ -1,6 +1,6 @@
-import type { McpInstallRefusal, McpInstallRequest } from "@openbot/contracts/mcp-install-links";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, Plug, RadioGroup, Text } from "@openbot/ui";
+import type { McpInstallRefusal, McpInstallRequest } from "@brewbot/contracts/mcp-install-links";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, Plug, RadioGroup, Text } from "@brewbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { WizardDialog } from "../settings/IntegrationLayout";

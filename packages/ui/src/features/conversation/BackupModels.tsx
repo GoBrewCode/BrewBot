@@ -1,5 +1,5 @@
-import { ProviderLogo } from "@openbot/brand";
-import { agentProviderName, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { ProviderLogo } from "@brewbot/brand";
+import { agentProviderName, isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   AGENT_BACKUP_MODEL_LIMIT,
   type AgentBackupModelChoice,
@@ -15,7 +15,7 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type ProviderRuntimeStatus,
   sameAgentModelChoice,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   ArrowLeftRight,
   Button,
@@ -29,9 +29,9 @@ import {
   Switch,
   Text,
   Trash2,
-} from "@openbot/ui";
-import { SettingsLinkGroup } from "@openbot/ui/components/SettingsPanel";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/ui";
+import { SettingsLinkGroup } from "@brewbot/ui/components/SettingsPanel";
+import { errorReference } from "@brewbot/user-errors";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import { findModelOption, providerAccountName } from "../../components/provider-accounts";

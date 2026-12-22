@@ -1,5 +1,5 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
-import { ContextMenu, Hash, Pin, PinOff, RotateCcw } from "@openbot/ui";
+import type { ChannelSummary } from "@brewbot/contracts/ipc";
+import { ContextMenu, Hash, Pin, PinOff, RotateCcw } from "@brewbot/ui";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarFolderPinItem } from "./SidebarFolderPinItem";

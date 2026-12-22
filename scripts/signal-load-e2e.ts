@@ -5,9 +5,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/ticket";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -21,7 +21,7 @@ const TICKET_CUTOFF_WAIT_MS = 7_000;
 const MAXIMUM_RSS_BYTES = 3 * 1024 ** 3;
 const FLAT_P99_RATIO = 3;
 
-const logger = createOpenBotLogger("signal-load-e2e");
+const logger = createBrewBotLogger("signal-load-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");

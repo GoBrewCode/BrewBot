@@ -1,7 +1,7 @@
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { utf8ToBytes } from "@noble/hashes/utils.js";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { LIVE_ACTIVITY_SECRET_BYTES, openLiveActivity, sealLiveActivity } from "./live-activity-seal";
 
 export interface PushNotificationKeys {

@@ -1,5 +1,5 @@
-import { AGENT_INSTRUCTION_FILE_NAMES } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { AGENT_INSTRUCTION_FILE_NAMES } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import {
   agentContextUpdate,
   type InstructionsFileText,
@@ -71,8 +71,8 @@ export class TurnContext {
   }
 
   take(threadId: string, params: unknown, command = false): string[] {
-    if (isDynamicRecord(params) && isString(params.openBotStopNote))
-      this.#stopNotes.set(threadId, params.openBotStopNote);
+    if (isDynamicRecord(params) && isString(params.brewBotStopNote))
+      this.#stopNotes.set(threadId, params.brewBotStopNote);
     if (
       !command &&
       isDynamicRecord(params) &&
@@ -100,7 +100,7 @@ export class TurnContext {
           logins ? savedLoginsUpdate(logins.delivered, logins.current) : null,
           this.#styleReminders.has(threadId) ? NATURAL_TURN_REMINDER : null,
           this.#compacted.has(threadId) ? compactionLanguageReminder(this.#userLanguageSamples.get(threadId)) : null,
-          isDynamicRecord(params) && isString(params.openBotApiReference) ? params.openBotApiReference : null,
+          isDynamicRecord(params) && isString(params.brewBotApiReference) ? params.brewBotApiReference : null,
         ].filter((block): block is string => block !== null);
     if (memory) memory.delivered = command ? null : memory.current;
     if (!command) {

@@ -1,6 +1,6 @@
-import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@openbot/contracts/ipc";
-import type { CreditsHoldAgent, CreditsHoldControls } from "@openbot/ui/features/conversation/CreditsHoldCard";
-import { type CreditsMenu, serverCreditPayment } from "@openbot/ui/features/credits/credits-store";
+import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@brewbot/contracts/ipc";
+import type { CreditsHoldAgent, CreditsHoldControls } from "@brewbot/ui/features/conversation/CreditsHoldCard";
+import { type CreditsMenu, serverCreditPayment } from "@brewbot/ui/features/credits/credits-store";
 import { adoptCreditAsksMuted, adoptMediaApprovalCredits } from "../servers/media-approval-credits-store";
 
 interface CreditsHoldSource {

@@ -1,5 +1,5 @@
-import { serverPlushHex } from "@openbot/brand/bloub-avatar";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
+import { serverPlushHex } from "@brewbot/brand/bloub-avatar";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 import { createSignal, For, Show } from "solid-js";
 import { Button } from "../../button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "../../item";

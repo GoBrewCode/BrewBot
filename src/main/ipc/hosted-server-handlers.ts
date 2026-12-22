@@ -1,15 +1,15 @@
 import {
   type CustomServerCheckoutRequest,
   parseCustomServerCheckoutRequest,
-} from "@openbot/contracts/custom-server-plans";
+} from "@brewbot/contracts/custom-server-plans";
 import {
   type CreateHostedServerInput,
   type DeleteHostedServerInput,
   parseCreateHostedServerInput,
   parseDeleteHostedServerInput,
   parseHostedServerLifecycleInput,
-} from "@openbot/contracts/hosted-servers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/hosted-servers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { measureServerLatency, parseTestSite } from "../hosted-server-latency";
 import type { HostedServerDesktopService } from "../hosted-server-service";

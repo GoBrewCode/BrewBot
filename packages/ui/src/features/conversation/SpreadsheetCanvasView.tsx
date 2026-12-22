@@ -14,9 +14,9 @@ import {
   selectionAt,
   selectionKeyReducer,
 } from "@betteroffice/xlsx/headless";
-import type { SpreadsheetCellValue } from "@openbot/contracts/ipc";
-import { Button, Input } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { SpreadsheetCellValue } from "@brewbot/contracts/ipc";
+import { Button, Input } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, flush, onCleanup, Show, untrack } from "solid-js";
 
 export interface SpreadsheetCanvasHandle {

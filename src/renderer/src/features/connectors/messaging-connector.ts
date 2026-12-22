@@ -8,17 +8,17 @@ import type {
   MessagingRole,
   MessagingStatusInput,
   MessagingStatusSettings,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import type { AgentProfile } from "@openbot/ui/data";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import type { AgentProfile } from "@brewbot/ui/data";
 import type {
   DiscordAccessControl,
   SlackOrchestratorChoice,
   SlackOrchestratorModels,
   WorkspacePlatform,
-} from "@openbot/ui/features/settings/SlackIntegrationPanel";
-import type { TelegramChatPlace } from "@openbot/ui/features/settings/TelegramIntegrationPanel";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/SlackIntegrationPanel";
+import type { TelegramChatPlace } from "@brewbot/ui/features/settings/TelegramIntegrationPanel";
+import { currentText } from "@brewbot/ui/text";
 import { createSignal, createStore, untrack } from "solid-js";
 import {
   type ConnectorAnalyticsAction,

@@ -3,8 +3,8 @@ import {
   type NearWalletDesktopApi,
   type NearWalletStatus,
   NO_NEAR_WALLET,
-} from "@openbot/contracts/ipc";
-import type { NearWalletActions } from "@openbot/ui/features/vault/VaultNearWallet";
+} from "@brewbot/contracts/ipc";
+import type { NearWalletActions } from "@brewbot/ui/features/vault/VaultNearWallet";
 import { createStore } from "solid-js";
 import { serverNearWalletApi } from "../near-wallet-port";
 

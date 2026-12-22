@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import type { WorkflowMediaCreditBalance, WorkflowMediaKind, WorkflowMediaSpecs } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import type { WorkflowMediaCreditBalance, WorkflowMediaKind, WorkflowMediaSpecs } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
 import { Duration, Effect } from "effect";
 import {
   callMediaTool,
@@ -74,7 +74,7 @@ const selectedTeam = Effect.fnUntraced(function* (client: Client) {
   return text(answer.selectedWorkspaceId);
 });
 
-const openBotProject = Effect.fnUntraced(function* (client: Client, team: string | null) {
+const brewBotProject = Effect.fnUntraced(function* (client: Client, team: string | null) {
   const listed = yield* callTool(client, "list_projects", { limit: 100 });
   const projects = Array.isArray(listed.projects) ? listed.projects.filter(isDynamicRecord) : [];
   const found = text(projects.find((project) => project.name === SUNRA_PROJECT_NAME)?.project_id);
@@ -181,7 +181,7 @@ export const generateSunraMedia = Effect.fn("generateSunraMedia")(function* (
       const client = yield* connectSignedIn(signIn, notSignedIn);
       const team = yield* selectedTeam(client);
       if (team && files.length > 0) return yield* mediaFail(sourceText("error.workflow.sunraTeamInputs"));
-      const project = yield* openBotProject(client, team);
+      const project = yield* brewBotProject(client, team);
       const uploaded = new Map<string, string>();
       for (const file of files) {
         if (uploaded.has(file.path)) continue;

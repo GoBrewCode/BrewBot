@@ -4,27 +4,18 @@ import {
   CHAT_VISUAL_MAX_HEIGHT,
   CHAT_VISUAL_MIN_HEIGHT,
   CHAT_VISUAL_TITLE_LIMIT,
-} from "@openbot/contracts/chat-visual";
-import {
-  BUG_REPORT_AREAS,
-  BUG_REPORT_FREQUENCIES,
-  BUG_REPORT_REGRESSIONS,
-  BUG_REPORT_SEVERITIES,
-  FEATURE_REQUEST_TYPES,
-  FEEDBACK_FINDERS,
-  FEEDBACK_SURFACES,
-} from "@openbot/contracts/feedback";
+} from "@brewbot/contracts/chat-visual";
 import {
   HEALTH_INTERVALS,
   HEALTH_LIMITS,
   HEALTH_TYPES,
   HEALTH_WORKOUT_ACTIVITIES,
   HEALTH_WRITABLE_TYPES,
-} from "@openbot/contracts/health";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { API_KEY_NAME_PATTERN, CONNECTOR_IDS, VAULT_API_KEY_LIMIT, VAULT_NOTES_LIMIT } from "@openbot/contracts/ipc";
-import { OUTLOOK_CALENDAR_SLUG, OUTLOOK_MAIL_SLUG } from "@openbot/contracts/outlook-mcp";
-import { isUiBlockId, UI_ACTION_STYLES, UI_BLOCK_LIMITS } from "@openbot/contracts/ui-blocks";
+} from "@brewbot/contracts/health";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { API_KEY_NAME_PATTERN, CONNECTOR_IDS, VAULT_API_KEY_LIMIT, VAULT_NOTES_LIMIT } from "@brewbot/contracts/ipc";
+import { OUTLOOK_CALENDAR_SLUG, OUTLOOK_MAIL_SLUG } from "@brewbot/contracts/outlook-mcp";
+import { isUiBlockId, UI_ACTION_STYLES, UI_BLOCK_LIMITS } from "@brewbot/contracts/ui-blocks";
 import { z } from "zod";
 import pluginCatalog from "../../resources/plugin-catalog/catalog.json";
 import { advertisedJsonSchema } from "./agent/advertised-json-schema";
@@ -110,7 +101,7 @@ import {
 } from "./routine-tool-schema";
 import { WORKFLOW_ANSWER_TOOL_DEFINITION, WORKFLOW_TOOL_DEFINITIONS } from "./workflows/workflow-tools";
 
-interface OpenBotToolDefinition {
+interface BrewBotToolDefinition {
   name: string;
   description: string;
   shape: z.ZodRawShape;
@@ -265,7 +256,7 @@ const confirmationSchema = z.strictObject({
 });
 
 export const askUiToolSchema = z.object({
-  blockId: uiBlockIdSchema.optional().describe("OpenBot sets the block ID if you omit it."),
+  blockId: uiBlockIdSchema.optional().describe("BrewBot sets the block ID if you omit it."),
   block: confirmationSchema,
 });
 
@@ -382,7 +373,7 @@ export const MARKETPLACE_APP_IDS: readonly string[] = [
   ...CONNECTOR_IDS,
 ];
 
-export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
+export const OPENBOT_TOOL_DEFINITIONS: readonly BrewBotToolDefinition[] = [
   ...CHANNEL_TOOL_DEFINITIONS,
   ...MESSAGING_TOOL_DEFINITIONS,
   ...HISTORY_TOOL_DEFINITIONS,
@@ -398,13 +389,13 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "list_sites",
     description:
-      "List the static sites of this OpenBot server, with its site limit and the slots in use. Use this before retrying a hosting mutation.",
+      "List the static sites of this BrewBot server, with its site limit and the slots in use. Use this before retrying a hosting mutation.",
     shape: {},
   },
   {
     name: "publish_site",
     description:
-      "Publish a new static site after the user explicitly asks to publish it. The source must be inside this agent's workspace or OpenBot Shared.",
+      "Publish a new static site after the user explicitly asks to publish it. The source must be inside this agent's workspace or BrewBot Shared.",
     shape: {
       sourcePath: z.string().min(1).max(INPUT_LIMITS.path),
       title: z.string().min(1).max(120),
@@ -432,7 +423,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "attach_files_to_response",
     description:
-      'Attach existing local files, such as screenshots, charts, reports or ZIP archives, to the current response for the user. OpenBot copies each file and shows image previews in the conversation. Pass folder, such as "Reports/2026", only when the user or your instructions name a Library folder; a missing folder is made.',
+      'Attach existing local files, such as screenshots, charts, reports or ZIP archives, to the current response for the user. BrewBot copies each file and shows image previews in the conversation. Pass folder, such as "Reports/2026", only when the user or your instructions name a Library folder; a missing folder is made.',
     shape: {
       paths: z.array(z.string().min(1).max(INPUT_LIMITS.path)).min(1).max(INPUT_LIMITS.attachments),
       folder: libraryFolderArgument.optional(),
@@ -473,7 +464,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   },
   {
     name: "set_backdrop",
-    description: `Put a full-screen HTML scene behind the user's whole OpenBot window. Use it only when the user asks to set or change the backdrop. Each call replaces your last page, so send the whole new page. It runs in the html_render sandbox with no clicks or keys: build no controls. Fill the frame and follow resize. Keep the center plain because the chat shows over it, and draw no text. Animate with requestAnimationFrame and stop for prefers-reduced-motion. The user can undo it. Do not repeat the page in your reply.`,
+    description: `Put a full-screen HTML scene behind the user's whole BrewBot window. Use it only when the user asks to set or change the backdrop. Each call replaces your last page, so send the whole new page. It runs in the html_render sandbox with no clicks or keys: build no controls. Fill the frame and follow resize. Keep the center plain because the chat shows over it, and draw no text. Animate with requestAnimationFrame and stop for prefers-reduced-motion. The user can undo it. Do not repeat the page in your reply.`,
     shape: setBackdropToolSchema.shape,
   },
   {
@@ -508,7 +499,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "create_server_install_command",
     description:
-      'Make a one-time command that installs OpenBot as a server on a Linux computer or VPS, signed in to the user\'s account. Get the SSH address from the user. Run it as root over SSH; it asks nothing and ends with "OpenBot is connected to your account." It works once, for 15 minutes: never save, show or share it.',
+      'Make a one-time command that installs BrewBot as a server on a Linux computer or VPS, signed in to the user\'s account. Get the SSH address from the user. Run it as root over SSH; it asks nothing and ends with "BrewBot is connected to your account." It works once, for 15 minutes: never save, show or share it.',
     shape: serverInstallCommandToolSchema.shape,
   },
   {
@@ -577,7 +568,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "list_agents",
     description:
-      "List local OpenBot agents: name, title, description (300 characters; read_agent has all), status, queuedMessages, turnStartedAt, waitingFor (approval, answer, browser), lastActivityAt, openWaits. Changed files are not tracked.",
+      "List local BrewBot agents: name, title, description (300 characters; read_agent has all), status, queuedMessages, turnStartedAt, waitingFor (approval, answer, browser), lastActivityAt, openWaits. Changed files are not tracked.",
     shape: {},
   },
   {
@@ -595,25 +586,25 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "read_agent",
     description:
-      "Read the setup of one local OpenBot agent, or your own when you omit agentId: profile, provider, model, reasoning effort, account, backup models, the model it returns to after a usage limit or a provider error, access, permissions, Computer Use, notifications, browser profile, installed skills, routines, and the MCP servers it gets. Read-only. Call it before you change another agent.",
+      "Read the setup of one local BrewBot agent, or your own when you omit agentId: profile, provider, model, reasoning effort, account, backup models, the model it returns to after a usage limit or a provider error, access, permissions, Computer Use, notifications, browser profile, installed skills, routines, and the MCP servers it gets. Read-only. Call it before you change another agent.",
     shape: readAgentToolSchema.shape,
   },
   {
     name: "create_agent",
     description:
-      "Create a persistent local OpenBot agent when the user asks for a new teammate. Choose its profile from the user's request and supply its first task. The new agent gets your provider, model, effort and account. Set provider, model, or reasoningEffort only when the user asks for different ones; call list_models first. Use update_profile for an existing agent. After it exists, add skills with install_local_skill and routines with create_routine as needed. A new agent gets your own access and Computer Use limits. Pass folders that its work needs outside its workspace.",
+      "Create a persistent local BrewBot agent when the user asks for a new teammate. Choose its profile from the user's request and supply its first task. The new agent gets your provider, model, effort and account. Set provider, model, or reasoningEffort only when the user asks for different ones; call list_models first. Use update_profile for an existing agent. After it exists, add skills with install_local_skill and routines with create_routine as needed. A new agent gets your own access and Computer Use limits. Pass folders that its work needs outside its workspace.",
     shape: createAgentToolSchema.shape,
   },
   {
     name: "update_profile",
     description:
-      "Update a local OpenBot agent’s name, title, description, avatar, provider, model, reasoning effort, account, backup models, access, Computer Use, or notifications from the user’s request. You can restrict access to workspace and turn Computer Use off; only the user can widen them again. For an avatar color, use avatarHue. For an image, use avatarPath with a PNG, JPEG, or WebP copy up to 512 KB. Call list_models before you change a model, an account, or the backup models. A new model, provider or account applies from the agent's next turn; other fields apply now. While it works, access with a provider change fails. backupModels replaces the whole list. To give several agents the same settings, use update_agents.",
+      "Update a local BrewBot agent’s name, title, description, avatar, provider, model, reasoning effort, account, backup models, access, Computer Use, or notifications from the user’s request. You can restrict access to workspace and turn Computer Use off; only the user can widen them again. For an avatar color, use avatarHue. For an image, use avatarPath with a PNG, JPEG, or WebP copy up to 512 KB. Call list_models before you change a model, an account, or the backup models. A new model, provider or account applies from the agent's next turn; other fields apply now. While it works, access with a provider change fails. backupModels replaces the whole list. To give several agents the same settings, use update_agents.",
     shape: updateProfileToolSchema.shape,
   },
   {
     name: "update_agents",
     description:
-      "Give several local OpenBot agents the same provider, model, reasoning effort, access, Computer Use, or notifications setting in one call, from the user's request. Each agent gets the checks of update_profile and its own change, one after the other. A failure for one agent does not stop the others and does not undo the earlier changes. The result has updated and failed counts and, for each agent id, ok with its new settings or the error. A provider or model that list_models does not list fails the whole call. Tell the user which agents failed and why. You can restrict access to workspace and turn Computer Use off; only the user can widen them again. Call list_models before you change a model.",
+      "Give several local BrewBot agents the same provider, model, reasoning effort, access, Computer Use, or notifications setting in one call, from the user's request. Each agent gets the checks of update_profile and its own change, one after the other. A failure for one agent does not stop the others and does not undo the earlier changes. The result has updated and failed counts and, for each agent id, ok with its new settings or the error. A provider or model that list_models does not list fails the whole call. Tell the user which agents failed and why. You can restrict access to workspace and turn Computer Use off; only the user can widen them again. Call list_models before you change a model.",
     shape: updateAgentsToolSchema.shape,
   },
   {
@@ -625,13 +616,13 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "add_agent_folders",
     description:
-      "Let a local agent, or yourself, change files in more folders on the computer that runs OpenBot, when the user asks. The owner approves them on a card. For a new agent, use folders of create_agent.",
+      "Let a local agent, or yourself, change files in more folders on the computer that runs BrewBot, when the user asks. The owner approves them on a card. For a new agent, use folders of create_agent.",
     shape: addAgentFoldersToolSchema.shape,
   },
   {
     name: "set_commit_co_author",
     description:
-      "Turn the OpenBot co-author trailer in the git commits of all agents off or on, when the user asks. The owner approves a card.",
+      "Turn the BrewBot co-author trailer in the git commits of all agents off or on, when the user asks. The owner approves a card.",
     shape: setCommitCoAuthorToolSchema.shape,
   },
   {
@@ -677,7 +668,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
         .min(1)
         .max(64)
         .describe(
-          "End time of a temporary routine, such as a follow-up. ISO 8601 with offset, e.g. 2026-12-24T18:00:00+01:00. OpenBot then stops it and tells the user, with no model turn. If done earlier, call complete_routine.",
+          "End time of a temporary routine, such as a follow-up. ISO 8601 with offset, e.g. 2026-12-24T18:00:00+01:00. BrewBot then stops it and tells the user, with no model turn. If done earlier, call complete_routine.",
         )
         .optional(),
     },
@@ -694,7 +685,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
         .min(1)
         .max(INPUT_LIMITS.routineInstruction)
         .describe(
-          `What to do with each request. OpenBot adds the request body to the run as untrusted data. ${ROUTINE_INSTRUCTION_RULE}`,
+          `What to do with each request. BrewBot adds the request body to the run as untrusted data. ${ROUTINE_INSTRUCTION_RULE}`,
         ),
       eventType: webhookEventTypeZodSchema.optional(),
       filters: webhookFiltersZodSchema.optional(),
@@ -778,13 +769,13 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: ROUTINE_REPORT_FAILURE_TOOL,
     description:
-      "Only in a routine run whose task could not be done, such as when a server, file or service it needs is not available. OpenBot ends the run as failed with your reason. Still give your answer. Not when the task was done, also when its result is bad news.",
+      "Only in a routine run whose task could not be done, such as when a server, file or service it needs is not available. BrewBot ends the run as failed with your reason. Still give your answer. Not when the task was done, also when its result is bad news.",
     shape: routineReportFailureToolSchema.shape,
   },
   {
     name: AWAIT_EVENT_TOOL,
     description:
-      "Open a wait when the current request waits for something outside this turn that takes over about 15 minutes, such as a long build or a later check. OpenBot shows the wait to the user until you close it. The next run of one of your routines wakes the wait, or a local script event that names its waitId. The run that wakes it repeats the request and your note. Give routineId to let only that routine wake it. Then tell the user what you wait for and end your turn.",
+      "Open a wait when the current request waits for something outside this turn that takes over about 15 minutes, such as a long build or a later check. BrewBot shows the wait to the user until you close it. The next run of one of your routines wakes the wait, or a local script event that names its waitId. The run that wakes it repeats the request and your note. Give routineId to let only that routine wake it. Then tell the user what you wait for and end your turn.",
     shape: awaitEventToolSchema.shape,
   },
   {
@@ -895,7 +886,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "request_api_key",
     description: [
-      "Ask the user for an API key, token or password that your task needs, and wait. The user enters it in a secure form; OpenBot saves it outside your workspace, for all agents or only you; you never get the value.",
+      "Ask the user for an API key, token or password that your task needs, and wait. The user enters it in a secure form; BrewBot saves it outside your workspace, for all agents or only you; you never get the value.",
       'Result JSON: {"status":"saved","name","path"}; {"status":"skipped"} when the user closed the form; or {"status":"expired"} when the turn ended first.',
       "Quote the key path: OPENAI_API_KEY=\"$(cat '<path>')\" python app.py. Pass a password by file or stdin (sshpass -f), not as an argument. Never print, trace (set -x), log, copy or store it in the workspace.",
       "Call list_api_keys first: do not ask again for a saved key. A new answer replaces the saved key. Only the server owner or an admin can answer. Not in an external chat.",
@@ -905,7 +896,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "send_gmail_draft",
     description: [
-      "Send a Gmail draft that Gmail create_draft wrote. OpenBot shows the user its sender, recipients, subject and body, and sends it only when the server owner or an admin presses Send.",
+      "Send a Gmail draft that Gmail create_draft wrote. BrewBot shows the user its sender, recipients, subject and body, and sends it only when the server owner or an admin presses Send.",
       'Result: {"status":"sent","messageId","threadId"}, {"actionId":"cancel"} when not sent, or {"status":"expired"}.',
       "A draft changed after the card is not sent. Needs Gmail signed in; not in external chats.",
     ].join(" "),
@@ -960,9 +951,9 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "save_api_key",
     description: [
-      "Save a key, token or password that you have, such as one the user pasted, in the OpenBot Vault for every agent; list_api_keys gives its path.",
+      "Save a key, token or password that you have, such as one the user pasted, in the BrewBot Vault for every agent; list_api_keys gives its path.",
       "It replaces a Vault key with this name and deletes your own key with this name.",
-      'Returns {"status":"added"|"updated","name","path"}, never the key. Do not repeat the key. Only for a request of a person in your OpenBot chat.',
+      'Returns {"status":"added"|"updated","name","path"}, never the key. Do not repeat the key. Only for a request of a person in your BrewBot chat.',
     ].join(" "),
     shape: saveApiKeyToolSchema.shape,
   },
@@ -983,7 +974,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "show_setting",
     description:
-      "When the user asks how to do something in OpenBot or for a feature, find the setting that does it and show a card that opens it: a row of OpenBot Settings or your agent settings, or the steps of a server action. Only the user changes it. Words return matches; then call again with one id.",
+      "When the user asks how to do something in BrewBot or for a feature, find the setting that does it and show a card that opens it: a row of BrewBot Settings or your agent settings, or the steps of a server action. Only the user changes it. Words return matches; then call again with one id.",
     shape: {
       setting: z
         .string()
@@ -991,48 +982,6 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
         .max(200)
         .describe("A setting id from an earlier result, or a few words for the feature, such as dark mode or speech."),
     },
-  },
-  {
-    name: "send_feedback",
-    description:
-      "Preview an OpenBot bug or idea in English for public GitHub submission. OpenBot adds diagnostics. The user approves. For bugs you find, set found_by=agent and verification. Omit unknowns.",
-    shape: {
-      kind: z.enum(["bug", "idea"]),
-      title: z
-        .string()
-        .min(1)
-        .max(200)
-        .describe("Short summary. For bugs name the operation, symptom and error code. No prefix or private data."),
-      text: z.string().min(1).max(1000).describe("Expected and actual behavior with exact error, or desired feature."),
-      details: z
-        .string()
-        .min(1)
-        .max(1000)
-        .describe("Numbered steps taken and last working version if known, or problem the idea solves.")
-        .optional(),
-      type: z.enum(FEATURE_REQUEST_TYPES).describe("Ideas only.").optional(),
-      area: z.enum(BUG_REPORT_AREAS).optional(),
-      severity: z.enum(BUG_REPORT_SEVERITIES).optional(),
-      occurrences: z.number().int().positive().describe("Exact count. Twice means 2, omit frequency.").optional(),
-      frequency: z.enum(BUG_REPORT_FREQUENCIES).describe("Only if explicit. Never infer from count.").optional(),
-      regression: z.enum(BUG_REPORT_REGRESSIONS).describe("Did it work before?").optional(),
-      verification: z
-        .enum(["observed", "reproduced", "at_risk", "external", "uncertain"])
-        .describe(
-          "observed for a direct mismatch, reproduced after a safe check, at_risk for a crash or possible lost work.",
-        )
-        .optional(),
-      operation: z.string().max(80).describe("Exact failed OpenBot tool name without arguments.").optional(),
-      found_by: z.enum(FEEDBACK_FINDERS).optional(),
-      surface: z.enum(FEEDBACK_SURFACES).optional(),
-      same_as: z.number().int().positive().describe("Comment on this matching open issue.").optional(),
-    },
-  },
-  {
-    name: "withdraw_feedback",
-    description:
-      "Remove a report that the user sent from GitHub, when they ask. The user approves first. To correct one, remove it, then send it again.",
-    shape: { issue: z.number().int().min(1).describe("Its issue number.") },
   },
   {
     name: "react_to_user_message",
@@ -1059,7 +1008,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "send_message",
     description:
-      "Queue a message and optional local files for one or more OpenBot agents. On a reply, pass the original message id as replyToMessageId. For an agent's new chat: start_new_chat with agentId.",
+      "Queue a message and optional local files for one or more BrewBot agents. On a reply, pass the original message id as replyToMessageId. For an agent's new chat: start_new_chat with agentId.",
     shape: {
       recipientAgentIds: z.array(z.string()).min(1).max(32),
       text: z.string().min(1).max(100_000),
@@ -1068,7 +1017,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
       expectsReply: z
         .boolean()
         .describe(
-          "True, the default, for a request, question or delegated task: OpenBot sends the recipient's result back. False for information that the recipient must not answer, such as a status or your own reply to a task; it ends the exchange.",
+          "True, the default, for a request, question or delegated task: BrewBot sends the recipient's result back. False for information that the recipient must not answer, such as a status or your own reply to a task; it ends the exchange.",
         )
         .optional(),
     },
@@ -1079,7 +1028,7 @@ export const OPENBOT_DYNAMIC_TOOLS = {
   type: "namespace",
   name: "openbot",
   description:
-    "Attach files to the current response, keep structured data in the shared SQLite database, and work with persistent OpenBot teammates.",
+    "Attach files to the current response, keep structured data in the shared SQLite database, and work with persistent BrewBot teammates.",
   tools: OPENBOT_TOOL_DEFINITIONS.map((definition) => ({
     type: "function" as const,
     name: definition.name,

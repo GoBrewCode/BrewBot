@@ -3,15 +3,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type AgentEvent, isAgentEvent } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
-import { TEAM_CURRENT_CAPABILITIES, teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { optionalTeamEvent, optionalTeamEventToCurrent } from "@openbot/contracts/team-protocol/optional-events";
-import { USER_ANSWER_TURN_CAPABILITY } from "@openbot/contracts/team-protocol/user-answer-turn-v1";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { teammateTurnCompleted } from "@openbot/team-client/agent-notifications";
+import { type AgentEvent, isAgentEvent } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@brewbot/contracts/team-protocol";
+import { TEAM_CURRENT_CAPABILITIES, teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
+import { optionalTeamEvent, optionalTeamEventToCurrent } from "@brewbot/contracts/team-protocol/optional-events";
+import { USER_ANSWER_TURN_CAPABILITY } from "@brewbot/contracts/team-protocol/user-answer-turn-v1";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { teammateTurnCompleted } from "@brewbot/team-client/agent-notifications";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -19,7 +19,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/user-answer-turn-e2e");
@@ -365,7 +365,7 @@ async function checkHostEvents(root: string): Promise<void> {
   const { TeamApiServer } = await import("../src/main/team-api-server");
   const { TeamStore } = await import("../src/main/team-store");
   const userData = join(root, "host");
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, join(root, "home"), database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
@@ -437,7 +437,7 @@ async function checkHostEvents(root: string): Promise<void> {
 
 const root = await mkdtemp(join(tmpdir(), "openbot-user-answer-turn-"));
 const path = join(root, "profile");
-const database = new OpenBotDatabase(path);
+const database = new BrewBotDatabase(path);
 try {
   const mailbox = new MailboxStore(path, join(root, "shared"), database);
   await runCauseEffect(mailbox.initialize());

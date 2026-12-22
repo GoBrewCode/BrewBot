@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 import { getHeapStatistics } from "node:v8";
-import type { AgentEvent } from "@openbot/contracts/ipc";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Option, Schema, Scope, Semaphore } from "effect";
 import {
   app,

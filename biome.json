@@ -237,8 +237,8 @@
                     "group": [
                       "electron",
                       "electron/**",
-                      "@openbot/renderer-preview",
-                      "@openbot/renderer-web",
+                      "@brewbot/renderer-preview",
+                      "@brewbot/renderer-web",
                       "**/src/main/**",
                       "**/src/backend/**",
                       "**/src/preload/**",

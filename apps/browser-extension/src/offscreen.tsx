@@ -1,8 +1,8 @@
-import type { XReplyPayload } from "@openbot/contracts/browser-extension-x";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { formatLocale, loadLocale, resolveLocale } from "@openbot/i18n";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { currentText, TextProvider } from "@openbot/ui/text";
+import type { XReplyPayload } from "@brewbot/contracts/browser-extension-x";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { formatLocale, loadLocale, resolveLocale } from "@brewbot/i18n";
+import type { RemoteTeamHost } from "@brewbot/team-client/remote-directory";
+import { currentText, TextProvider } from "@brewbot/ui/text";
 import { render } from "@solidjs/web";
 import { type ClientBrowserLink, createClientBrowserLink } from "./client-browser-link";
 import {

@@ -3,7 +3,7 @@ import {
   type EmailAccount,
   type EmailSignature,
   type EmailTemplateLibrary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { useState } from "react";

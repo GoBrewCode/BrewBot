@@ -1,6 +1,6 @@
+import type { AgentTemplatePreview, AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
+import { type AvatarStyle, avatarSeedForFace, type SupportedAvatarSilhouetteId } from "@brewbot/ui/bloub-avatar";
 import type { ExpressionId } from "@norbert_bodziony/bloub";
-import type { AgentTemplatePreview, AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
-import { type AvatarStyle, avatarSeedForFace, type SupportedAvatarSilhouetteId } from "@openbot/ui/bloub-avatar";
 import { loadImage } from "../src/avatar-canvas";
 import { renderAgentTemplateCard } from "../src/features/agent-templates/agent-template-card";
 
@@ -18,7 +18,7 @@ export interface AgentTemplateCardRequest {
 
 declare global {
   interface Window {
-    openBotAgentTemplateCard?: {
+    brewBotAgentTemplateCard?: {
       render: (request: AgentTemplateCardRequest) => Promise<string>;
       countColor: (base64: string, color: string, tolerance: number) => Promise<number>;
     };
@@ -75,4 +75,4 @@ async function countColor(base64: string, color: string, tolerance: number) {
   return count;
 }
 
-window.openBotAgentTemplateCard = { render: renderCard, countColor };
+window.brewBotAgentTemplateCard = { render: renderCard, countColor };

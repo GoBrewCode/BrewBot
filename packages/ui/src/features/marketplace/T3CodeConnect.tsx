@@ -1,4 +1,4 @@
-import { Badge, Button, Field, Input, RadioGroup } from "@openbot/ui";
+import { Badge, Button, Field, Input, RadioGroup } from "@brewbot/ui";
 import { createSignal, createStore, Show } from "solid-js";
 import { useText } from "../../text";
 import { Stepper, WizardDialog } from "../settings/IntegrationLayout";

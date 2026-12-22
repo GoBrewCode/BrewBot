@@ -1,6 +1,6 @@
-import { decodeWidgetValues, type WidgetValue } from "@openbot/contracts/custom-widget-design";
-import { type CustomWidget, decodeCustomWidgetSnapshot } from "@openbot/contracts/custom-widgets";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { decodeWidgetValues, type WidgetValue } from "@brewbot/contracts/custom-widget-design";
+import { type CustomWidget, decodeCustomWidgetSnapshot } from "@brewbot/contracts/custom-widgets";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { File } from "expo-file-system";
 import { create } from "zustand";
 import { useAppLock } from "@/features/app-lock/model/app-lock";

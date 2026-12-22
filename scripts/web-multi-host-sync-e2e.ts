@@ -1,31 +1,31 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { AgentEvent, ClientAgentSummary, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol";
-import { teamCapabilityLists } from "@openbot/contracts/team-protocol/current";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { AgentEvent, ClientAgentSummary, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol";
+import { teamCapabilityLists } from "@brewbot/contracts/team-protocol/current";
 import {
   FOLLOW_UP_ROUTES,
   FOLLOW_UPS_CAPABILITY,
   isFollowUpInclusion,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   ASSISTANCE_CAPABILITY,
   ASSISTANCE_ROUTES,
   type AssistanceSnapshot,
   defaultAssistanceSettings,
   isAssistanceChange,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import {
   SYNC_CAPABILITY,
   type SyncClientMessage,
   type SyncServerMessage,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import type { WorkflowSpotInput } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { requestAssistance, requestFollowUpServer, requestFollowUpStatus } from "@openbot/team-client/follow-ups";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/contracts/team-protocol/sync-v1";
+import type { WorkflowSpotInput } from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { requestAssistance, requestFollowUpServer, requestFollowUpStatus } from "@brewbot/team-client/follow-ups";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { plugin } from "bun";
 import type { RemoteTeamHost } from "../packages/team-client/src/remote-directory";
 import type {
@@ -48,7 +48,7 @@ const STEP_LIMIT_MS = 10_000;
 plugin({
   name: "web-multi-host-sync-e2e-stubs",
   setup(build) {
-    build.module("@openbot/ui/toast", () => ({
+    build.module("@brewbot/ui/toast", () => ({
       loader: "object",
       exports: { toast: Object.assign(() => undefined, { error: () => undefined }) },
     }));

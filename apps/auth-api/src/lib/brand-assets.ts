@@ -1,5 +1,5 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
-import { WORDMARK_PATHS, WORDMARK_WIDTH } from "@openbot/brand/wordmark-shape";
+import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { WORDMARK_PATHS, WORDMARK_WIDTH } from "@brewbot/brand/wordmark-shape";
 import { BRAND_ROUTE } from "./brand-page";
 
 export const BRAND_ZIP_FILE = "openbot-brand.zip";

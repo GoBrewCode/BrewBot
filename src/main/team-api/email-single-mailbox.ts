@@ -1,5 +1,5 @@
-import type { EmailOverview, EmailSyncStatus, EmailTemplateLibrary } from "@openbot/contracts/ipc";
-import { EMAIL_MULTI_ACCOUNT_CAPABILITY } from "@openbot/contracts/team-protocol/email-v1";
+import type { EmailOverview, EmailSyncStatus, EmailTemplateLibrary } from "@brewbot/contracts/ipc";
+import { EMAIL_MULTI_ACCOUNT_CAPABILITY } from "@brewbot/contracts/team-protocol/email-v1";
 
 export function seesEveryMailbox(capabilities: ReadonlySet<string>): boolean {
   return capabilities.has(EMAIL_MULTI_ACCOUNT_CAPABILITY);

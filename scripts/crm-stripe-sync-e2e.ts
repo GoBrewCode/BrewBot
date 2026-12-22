@@ -4,25 +4,25 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { CrmChange, CrmSource, CrmSourceKind } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import type { CrmChange, CrmSource, CrmSourceKind } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { CRM_CODECS, CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText, teeLogLines } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol";
+import { CRM_CODECS, CRM_ROUTES } from "@brewbot/contracts/team-protocol/crm-v1";
+import { teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText, teeLogLines } from "@brewbot/logging";
 import {
   decodeRemoteCrmActivityPage,
   decodeRemoteCrmApplyResult,
   decodeRemoteCrmCustomerPage,
   decodeRemoteCrmOverview,
   decodeRemoteCrmPaymentPage,
-} from "@openbot/team-client/crm-decoding";
+} from "@brewbot/team-client/crm-decoding";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -33,7 +33,7 @@ import { CrmError } from "../src/backend/crm/crm-handle";
 import { stripeSource } from "../src/backend/crm/crm-stripe";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -430,7 +430,7 @@ function nextChange(): Promise<void> {
 }
 
 interface Host {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agents: AgentService;
   crm: CrmHandle;
   server: InstanceType<typeof TeamApiServer>;
@@ -440,7 +440,7 @@ interface Host {
 let host: Host | null = null;
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

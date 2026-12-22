@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { z } from "zod";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -18,7 +18,7 @@ const LANES = {
   remote: ["scripts/signal-security-e2e.ts", "remote/api/src/index.ts"],
 };
 const metafileSchema = z.object({ inputs: z.record(z.string(), z.unknown()) });
-const logger = createOpenBotLogger("check-ci-lanes");
+const logger = createBrewBotLogger("check-ci-lanes");
 
 function loadedFiles(entries: readonly string[]): string[] {
   const output = mkdtempSync(join(tmpdir(), "openbot-ci-lanes-"));

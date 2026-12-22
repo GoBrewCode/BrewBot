@@ -1,4 +1,4 @@
-import { CHART_THEME_COLORS } from "@openbot/contracts/chat-visual";
+import { CHART_THEME_COLORS } from "@brewbot/contracts/chat-visual";
 import {
   type DashboardChangeDirection,
   type DashboardChangeTone,
@@ -10,8 +10,8 @@ import {
   dashboardProgressShare,
   dashboardTrendPoints,
   dashboardTrendReading,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useId, useMemo, useState } from "react";
 import { type GestureResponderEvent, View } from "react-native";
@@ -47,12 +47,12 @@ const CHANGE_LABELS = {
 const CHANGE_ICONS = { up: ArrowUp, down: ArrowDown, flat: Minus } as const;
 
 function useToneColors(tone: DashboardChangeTone | undefined) {
-  const success = String(useCSSVariable("--openbot-success-text"));
-  const successSoft = String(useCSSVariable("--openbot-success-soft"));
-  const danger = String(useCSSVariable("--openbot-danger-text"));
-  const dangerSoft = String(useCSSVariable("--openbot-danger-soft"));
-  const neutral = String(useCSSVariable("--openbot-text-grouped-secondary"));
-  const neutralSoft = String(useCSSVariable("--openbot-bg-control"));
+  const success = String(useCSSVariable("--brewbot-success-text"));
+  const successSoft = String(useCSSVariable("--brewbot-success-soft"));
+  const danger = String(useCSSVariable("--brewbot-danger-text"));
+  const dangerSoft = String(useCSSVariable("--brewbot-danger-soft"));
+  const neutral = String(useCSSVariable("--brewbot-text-grouped-secondary"));
+  const neutralSoft = String(useCSSVariable("--brewbot-bg-control"));
   const { theme } = useUniwind();
   const palette = CHART_THEME_COLORS[theme === "dark" ? "dark" : "light"];
   switch (tone) {
@@ -147,7 +147,7 @@ function StatTrend({
 }) {
   const { t } = useText();
   const fill = `trend${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const surface = String(useCSSVariable("--openbot-bg-grouped"));
+  const surface = String(useCSSVariable("--brewbot-bg-grouped"));
   const [width, setWidth] = useState(0);
   const plotWidth = Math.max(width - TREND_INSET * 2, 0);
   const bars = variant === "bar";
@@ -240,7 +240,7 @@ function StatTrend({
 }
 
 function StatBar({ progress, color, label }: { progress: DashboardStatProgress; color: string; label: string }) {
-  const track = String(useCSSVariable("--openbot-text-primary"));
+  const track = String(useCSSVariable("--brewbot-text-primary"));
   return (
     <View
       accessible
@@ -260,7 +260,7 @@ function StatBar({ progress, color, label }: { progress: DashboardStatProgress; 
 }
 
 function StatRing({ progress, color, label }: { progress: DashboardStatProgress; color: string; label: string }) {
-  const track = String(useCSSVariable("--openbot-text-primary"));
+  const track = String(useCSSVariable("--brewbot-text-primary"));
   const center = RING_SIZE / 2;
   const filled = (RING_LENGTH * progressPercent(progress)) / 100;
   return (

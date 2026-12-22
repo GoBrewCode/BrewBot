@@ -1,4 +1,4 @@
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { useSyncExternalStore } from "react";
 
 export interface RemoteDesktopStats {

@@ -28,13 +28,13 @@ export const messages = {
   "prompt.approval.alwaysAllow": "總是允許",
   "prompt.approval.allowForRequest": "本次請求中允許",
   "prompt.approval.deny": "不允許",
-  "prompt.approval.cut": "此卡片只顯示請求的開頭，因此只能拒絕。如果「允許」沒有很快出現，請更新伺服器上的 OpenBot。",
+  "prompt.approval.cut": "此卡片只顯示請求的開頭，因此只能拒絕。如果「允許」沒有很快出現，請更新伺服器上的 BrewBot。",
   "prompt.approval.report.bugHeadline": "發現了問題？我們來修復它。",
   "prompt.approval.report.ideaHeadline": "有想法？我們來實現它。",
   "prompt.approval.report.dontSend": "暫不",
-  "prompt.approval.report.send": "傳送給 OpenBot 團隊",
+  "prompt.approval.report.send": "傳送給 BrewBot 團隊",
   "prompt.approval.report.phoneOnly":
-    "請在 OpenBot 手機應用中開啟此對話，並在那裡傳送報告。手機會附上它的版本、系統資訊和支援日誌。如果手機無法連線，請在手機應用中開啟「設定」>「支援」，在 GitHub 上回饋問題。",
+    "請在 BrewBot 手機應用中開啟此對話，並在那裡傳送報告。手機會附上它的版本、系統資訊和支援日誌。如果手機無法連線，請在手機應用中開啟「設定」>「支援」，在 GitHub 上回饋問題。",
   "prompt.approval.title.command": "執行命令",
   "prompt.approval.title.fileChange": "更改檔案",
   "prompt.approval.title.permissions": "開放權限",
@@ -51,7 +51,7 @@ export const messages = {
   "prompt.browser.title.pending": "請到 {host} 完成這一步",
   "prompt.browser.cancelled": "已作廢",
   "prompt.browser.reload":
-    "OpenBot 無法完成密碼或驗證碼的輸入。這些欄位可能已再次變空。請重新輸入所有值，並完成頁面上的所有驗證。完成登入後，請先重新載入瀏覽器頁面，再選擇「我已完成」。在頁面重新載入之前，頁面檢查會一直被阻止。",
+    "BrewBot 無法完成密碼或驗證碼的輸入。這些欄位可能已再次變空。請重新輸入所有值，並完成頁面上的所有驗證。完成登入後，請先重新載入瀏覽器頁面，再選擇「我已完成」。在頁面重新載入之前，頁面檢查會一直被阻止。",
   "prompt.browser.continuing": "{name} 繼續執行中。",
   "prompt.browser.cancelledBody": "這個瀏覽器步驟已被取消。",
   "prompt.browser.pendingBody": "開啟頁面，完成登入、驗證或授權，然後讓 {name} 繼續。",
@@ -63,9 +63,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} 阻止了來自 {server} 的登入",
   "prompt.browser.signInBlocked.cancelledTitle": "{host} 的登入已取消",
   "prompt.browser.signInBlocked.body":
-    "請在這台電腦上登入。OpenBot 只會把 {host} 的登入資訊傳送給 {server}，然後 {name} 會繼續。",
+    "請在這台電腦上登入。BrewBot 只會把 {host} 的登入資訊傳送給 {server}，然後 {name} 會繼續。",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} 不接受來自伺服器的登入。請在你電腦上的 OpenBot 桌面應用中開啟此聊天，並在那裡登入。之後 {name} 會繼續。",
+    "{host} 不接受來自伺服器的登入。請在你電腦上的 BrewBot 桌面應用中開啟此聊天，並在那裡登入。之後 {name} 會繼續。",
   "prompt.browser.signInBlocked.cancelledBody": "這次登入已被取消。",
   "prompt.browser.signInBlocked.waiting": "等待登入",
   "prompt.browser.signInBlocked.waitingButton": "等待登入完成…",

@@ -1,4 +1,4 @@
-import type { MessagingPlatform } from "@openbot/contracts/ipc";
+import type { MessagingPlatform } from "@brewbot/contracts/ipc";
 import {
   INGRESS_TICKET_ROUTES,
   type IngressHomeRequest,
@@ -6,27 +6,27 @@ import {
   type IngressRouteTicket,
   type IngressTicketRoute,
   type IngressTickets,
-} from "@openbot/contracts/remote-control-plane";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import { type DiscordApiRequest, decodeDiscordApiError } from "@openbot/contracts/signal-protocol/discord-api";
-import { DISCORD_API_PATH } from "@openbot/contracts/signal-protocol/discord-route";
-import type { GitHubDeliveryStatus } from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/remote-control-plane";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
+import { type DiscordApiRequest, decodeDiscordApiError } from "@brewbot/contracts/signal-protocol/discord-api";
+import { DISCORD_API_PATH } from "@brewbot/contracts/signal-protocol/discord-route";
+import type { GitHubDeliveryStatus } from "@brewbot/contracts/signal-protocol/github-route";
 import {
   INGRESS_QUEUE_CAPABILITY,
   openQueuedDelivery,
   type QueuedSignalMessage,
-} from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@brewbot/contracts/signal-protocol/ingress-queue";
 import {
   INGRESS_RESUME_CAPABILITY,
   INGRESS_RESUME_ROUTE_KINDS,
   type IngressResumeRouteKind,
-} from "@openbot/contracts/signal-protocol/ingress-resume";
+} from "@brewbot/contracts/signal-protocol/ingress-resume";
 import {
   MCP_RELAY_CAPABILITY,
   MCP_RELAY_CHUNK_BYTES_LIMIT,
   type McpRelayHostStatus,
-} from "@openbot/contracts/signal-protocol/mcp-relay";
+} from "@brewbot/contracts/signal-protocol/mcp-relay";
 import {
   INGRESS_ROUTES_CAPABILITY,
   SIGNAL_PROTOCOL_VERSION,
@@ -34,20 +34,20 @@ import {
   type SignalServerMessage,
   SLACK_DELIVERY_RESPONSE_BYTES_LIMIT,
   type WebhookDeliveryStatus,
-} from "@openbot/contracts/signal-protocol/messages";
+} from "@brewbot/contracts/signal-protocol/messages";
 import {
   TELEGRAM_CAPABILITY,
   type TelegramCallMethod,
   type TelegramCallParams,
   type TelegramCallResult,
-} from "@openbot/contracts/signal-protocol/telegram-route";
-import type { WatchRelayHostStatus } from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
+import type { WatchRelayHostStatus } from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   WEBHOOK_SIGNATURE_FORMATS,
   type WebhookBodyType,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime, Option, Result, Scope, Semaphore } from "effect";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { decodeJwt } from "jose";
@@ -69,7 +69,7 @@ import type { IngressQueueKey } from "./ingress-queue-key";
 import { RemoteWorkflowError, remoteDecode } from "./remote-service-effects";
 import { downloadTelegramFile, signalHttpOrigin, uploadTelegramFile } from "./telegram-files";
 
-const logger = createOpenBotLogger("signal-ingress");
+const logger = createBrewBotLogger("signal-ingress");
 
 const CERTIFICATE_ERROR_CODES: ReadonlySet<string> = new Set([
   "CERT_CHAIN_TOO_LONG",
@@ -997,7 +997,7 @@ export class SignalIngress implements MessagingIngress {
           this.#telegramBackoffMs = BACKOFF_START_MS;
           this.#setLinkedRoutes({ ...this.#linkedRoutes, telegram: linkedRouteIds(request.telegram) });
         }
-      } else logger.warn("Signal refused the missing route tickets. OpenBot tries again later.");
+      } else logger.warn("Signal refused the missing route tickets. BrewBot tries again later.");
       if (this.#routesMissing()) this.#retryRoutes();
       return;
     }
@@ -1251,7 +1251,7 @@ export class SignalIngress implements MessagingIngress {
           return Effect.succeed({ bootstrap: issued, routes: decoded });
         }
         this.#combinedTickets = false;
-        logger.info("The account service has no combined ingress ticket route. OpenBot asks for each ticket.");
+        logger.info("The account service has no combined ingress ticket route. BrewBot asks for each ticket.");
         return separate;
       }),
     );
@@ -1306,10 +1306,10 @@ export class SignalIngress implements MessagingIngress {
 
   #logTelegramFailure(failure: RouteFailure): void {
     if (failure.error === TELEGRAM_NOT_CONFIGURED)
-      logger.warn("Telegram routing is not configured on the account service. OpenBot does not ask again now.");
+      logger.warn("Telegram routing is not configured on the account service. BrewBot does not ask again now.");
     else
       logger.warn(
-        "The Telegram route ticket is not available. OpenBot asks for it again later.",
+        "The Telegram route ticket is not available. BrewBot asks for it again later.",
         toLogValue(failure.cause),
       );
   }

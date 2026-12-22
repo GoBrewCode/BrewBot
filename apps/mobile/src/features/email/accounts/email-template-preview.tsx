@@ -7,8 +7,8 @@ import {
   signatureCardAccent,
   signatureCardLogoSize,
   signatureCardParagraphs,
-} from "@openbot/brand/email-designs";
-import type { EmailSignatureCard, EmailTemplatePicture, EmailTemplateStyle } from "@openbot/contracts/ipc";
+} from "@brewbot/brand/email-designs";
+import type { EmailSignatureCard, EmailTemplatePicture, EmailTemplateStyle } from "@brewbot/contracts/ipc";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import { memo, type ReactNode, useEffect, useMemo, useState } from "react";

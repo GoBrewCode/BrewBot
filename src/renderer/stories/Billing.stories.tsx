@@ -1,9 +1,9 @@
-import type { BillingServerPlan, BillingState } from "@openbot/contracts/billing";
-import { BillingDialog } from "@openbot/ui/features/billing/BillingDialog";
-import { BillingPanel } from "@openbot/ui/features/billing/BillingPanel";
-import { BillingStorageDialog } from "@openbot/ui/features/billing/BillingStorageDialog";
-import { type BillingCalls, createBillingStore } from "@openbot/ui/features/billing/billing-store";
-import { PlanChangeDialog, type PlanMoveProgress } from "@openbot/ui/features/billing/PlanChangeDialog";
+import type { BillingServerPlan, BillingState } from "@brewbot/contracts/billing";
+import { BillingDialog } from "@brewbot/ui/features/billing/BillingDialog";
+import { BillingPanel } from "@brewbot/ui/features/billing/BillingPanel";
+import { BillingStorageDialog } from "@brewbot/ui/features/billing/BillingStorageDialog";
+import { type BillingCalls, createBillingStore } from "@brewbot/ui/features/billing/billing-store";
+import { PlanChangeDialog, type PlanMoveProgress } from "@brewbot/ui/features/billing/PlanChangeDialog";
 import { createSignal, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { createMockBilling, previewBillingServers, previewPlanOptions } from "../src/preview/mock-billing";

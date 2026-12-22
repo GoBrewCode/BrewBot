@@ -1,5 +1,5 @@
-import { GOOGLE_CLIENT_ID_PATTERN, GOOGLE_TOKEN_ENDPOINT } from "@openbot/contracts/signal-protocol/google-oauth";
-import { TELEGRAM_BOT_ID_PATTERN } from "@openbot/contracts/signal-protocol/telegram-route";
+import { GOOGLE_CLIENT_ID_PATTERN, GOOGLE_TOKEN_ENDPOINT } from "@brewbot/contracts/signal-protocol/google-oauth";
+import { TELEGRAM_BOT_ID_PATTERN } from "@brewbot/contracts/signal-protocol/telegram-route";
 
 export interface RemoteApiConfig {
   host: string;

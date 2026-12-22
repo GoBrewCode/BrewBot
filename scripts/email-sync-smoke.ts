@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { EmailFolder, EmailListInput, EmailOverview } from "@openbot/contracts/ipc";
+import type { EmailFolder, EmailListInput, EmailOverview } from "@brewbot/contracts/ipc";
 import { ImapFlow } from "imapflow";
 import { chromium, type Page } from "playwright-core";
 

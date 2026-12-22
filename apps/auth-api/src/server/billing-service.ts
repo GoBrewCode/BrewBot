@@ -28,20 +28,20 @@ import {
   storageTierGb,
   storageTierLookupKey,
   storageTierOf,
-} from "@openbot/contracts/billing";
-import type { BillingDetails, BillingDetailsRequest } from "@openbot/contracts/billing-details";
-import { parseConfiguredServer } from "@openbot/contracts/configured-server";
+} from "@brewbot/contracts/billing";
+import type { BillingDetails, BillingDetailsRequest } from "@brewbot/contracts/billing-details";
+import { parseConfiguredServer } from "@brewbot/contracts/configured-server";
 import {
   CUSTOM_SERVER_METADATA_KIND,
   CUSTOM_SERVER_PAID_STATUSES,
   type CustomServerPlan,
-} from "@openbot/contracts/custom-server-plans";
+} from "@brewbot/contracts/custom-server-plans";
 import type {
   HostedServerCatalog,
   HostedServerCatalogPlan,
   HostedServerEntryPoint,
   HostedServerPlanPrices,
-} from "@openbot/contracts/hosted-servers";
+} from "@brewbot/contracts/hosted-servers";
 import {
   LICENSE_METADATA,
   LICENSE_METADATA_KIND,
@@ -49,10 +49,10 @@ import {
   licensePeriodAmount,
   ORDER_METADATA,
   parseLicenseOrder,
-} from "@openbot/contracts/license";
-import type { ReferralMoney } from "@openbot/contracts/referral";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/license";
+import type { ReferralMoney } from "@brewbot/contracts/referral";
+import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Exit, Layer } from "effect";
 import { SOLD_OUT_PLANS } from "../lib/pricing-page";
 import {

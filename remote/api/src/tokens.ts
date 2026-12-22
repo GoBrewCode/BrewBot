@@ -1,30 +1,30 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { GOOGLE_APPS_MONTH_PATTERN } from "@openbot/contracts/google-apps-usage";
+import { GOOGLE_APPS_MONTH_PATTERN } from "@brewbot/contracts/google-apps-usage";
 import {
   DISCORD_ROUTE_AUDIENCE,
   DISCORD_ROUTE_GUILDS_LIMIT,
   type DiscordRouteGuild,
-} from "@openbot/contracts/signal-protocol/discord-route";
+} from "@brewbot/contracts/signal-protocol/discord-route";
 import {
   GITHUB_ROUTE_AUDIENCE,
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
 import {
   GOOGLE_APPS_MAXIMUM_MONTHLY_CALLS,
   GOOGLE_APPS_RECEIPT_AUDIENCE,
   GOOGLE_MCP_MAXIMUM_DAILY_UNITS,
-} from "@openbot/contracts/signal-protocol/google-oauth";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
 import {
   INGRESS_RESUME_AUDIENCE,
   INGRESS_RESUME_TTL_SECONDS,
   type IngressResumeRoutes,
-} from "@openbot/contracts/signal-protocol/ingress-resume";
+} from "@brewbot/contracts/signal-protocol/ingress-resume";
 import {
   SLACK_ROUTE_AUDIENCE,
   SLACK_ROUTE_TEAMS_LIMIT,
   type SlackRouteTeam,
-} from "@openbot/contracts/signal-protocol/slack-route";
+} from "@brewbot/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_BOT_ID_PATTERN,
   TELEGRAM_CHAT_ID_PATTERN,
@@ -33,17 +33,17 @@ import {
   TELEGRAM_ROUTE_CHATS_LIMIT,
   type TelegramReplyParameters,
   type TelegramRouteChat,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   WATCH_TICKET_AUDIENCE,
   WATCH_TICKET_TTL_SECONDS,
   type WatchTicketClaims,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   WEBHOOK_ROUTE_AUDIENCE,
   WEBHOOK_ROUTES_LIMIT,
   type WebhookRoute,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect, Result, Schema } from "effect";
 import {
   createLocalJWKSet,

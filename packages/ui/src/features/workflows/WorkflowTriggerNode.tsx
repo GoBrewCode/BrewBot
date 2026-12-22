@@ -1,11 +1,11 @@
-import type { WorkflowWebhookSecret } from "@openbot/contracts/ipc";
+import type { WorkflowWebhookSecret } from "@brewbot/contracts/ipc";
 import {
   type RoutineScheduleDraft,
   routineDraftProblemCode,
   routineScheduleFromDraft,
   routineScheduleToDraft,
-} from "@openbot/team-client/routine-schedule-draft";
-import { Button, CopyButton, Play, toast, Zap } from "@openbot/ui";
+} from "@brewbot/team-client/routine-schedule-draft";
+import { Button, CopyButton, Play, toast, Zap } from "@brewbot/ui";
 import { createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { RoutineSchedulePicker } from "../conversation/RoutineSchedulePicker";

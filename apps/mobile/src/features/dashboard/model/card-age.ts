@@ -1,4 +1,4 @@
-import type { AppFormat, MobileTranslate } from "@openbot/i18n/mobile";
+import type { AppFormat, MobileTranslate } from "@brewbot/i18n/mobile";
 import { useSyncExternalStore } from "react";
 import { AppState, type AppStateStatus, type NativeEventSubscription } from "react-native";
 import { formatUpdatedAt } from "@/shared/lib/format-updated-at";

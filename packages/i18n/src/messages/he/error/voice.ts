@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "לא ניתן להוריד את מודל הקול. יש לנסות שוב.",
   "error.voice.downloadUnreachable":
-    "OpenBot לא הצליח להתחבר ל-huggingface.co כדי להוריד את מודל הקול. יש לבדוק את חיבור האינטרנט ואת הגדרות ה-Proxy ולנסות שוב.",
+    "BrewBot לא הצליח להתחבר ל-huggingface.co כדי להוריד את מודל הקול. יש לבדוק את חיבור האינטרנט ואת הגדרות ה-Proxy ולנסות שוב.",
   "error.voice.downloadDiskSpace": "אין מספיק שטח דיסק פנוי בשביל מודל הקול. יש לפנות מקום ולנסות שוב.",
   "error.voice.downloadDamaged": "ההורדה של מודל הקול פגומה. יש לנסות שוב.",
   "error.voice.downloadUnavailable": "huggingface.co לא יכול לשלוח את מודל הקול כרגע. יש לנסות שוב מאוחר יותר.",
@@ -14,12 +14,12 @@ export const messages = {
   "error.voice.runtimeUnavailable": "תמלול קול מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.modelUnavailable": "מודל הקול אינו זמין.",
   "error.voice.transcriptionTimedOut": "תמלול הקול חרג מהזמן המותר.",
-  "error.voice.prepareRequired": "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את OpenBot.",
+  "error.voice.prepareRequired": "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את BrewBot.",
   "error.voice.runtimeLoadFailed":
-    "לא ניתן היה להפעיל תמלול קול מקומי. יש לעדכן את OpenBot, או לבחור מודל הכתבה בענן או שרת קול בהגדרות ← קול.",
-  "error.voice.transcriptionFailed": "OpenBot לא הצליח לתמלל את ההקלטה הזו.",
+    "לא ניתן היה להפעיל תמלול קול מקומי. יש לעדכן את BrewBot, או לבחור מודל הכתבה בענן או שרת קול בהגדרות ← קול.",
+  "error.voice.transcriptionFailed": "BrewBot לא הצליח לתמלל את ההקלטה הזו.",
   "error.voice.notUnderstood":
-    "OpenBot לא הצליח להבין את ההקלטה הזו. יש לדבר שוב או לבדוק את השפה ואת מודל זיהוי הדיבור בהגדרות ← קול.",
+    "BrewBot לא הצליח להבין את ההקלטה הזו. יש לדבר שוב או לבדוק את השפה ואת מודל זיהוי הדיבור בהגדרות ← קול.",
   "error.voice.videoModelMissing": "לא הוגדר מודל זיהוי דיבור להקלטות בהגדרות ← קול.",
   "error.voice.videoModelMissingServer":
     "לא הוגדר מודל זיהוי דיבור בשרת הזה. בעלים או מנהל יכולים להגדיר מודל בהגדרות השרת, בזיהוי דיבור.",
@@ -34,9 +34,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "דיבור מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.speech.modelRequired": "יש להוריד את מודל הדיבור בהגדרות ← קול.",
   "error.voice.speech.timedOut": "הקראת התשובה חרגה מהזמן המותר.",
-  "error.voice.speech.failed": "OpenBot לא הצליח להקריא את התשובה.",
+  "error.voice.speech.failed": "BrewBot לא הצליח להקריא את התשובה.",
   "error.voice.speech.providerRefused": "{provider} סירבה ליצור את השמע: {reason}",
-  "error.voice.recordingNotKept": "OpenBot לא הצליח לשמור את הקלטת הקול.",
+  "error.voice.recordingNotKept": "BrewBot לא הצליח לשמור את הקלטת הקול.",
   "error.voice.live.timedOut": "הקול החי של Codex לא התחיל בזמן. יש לנסות שוב.",
   "error.voice.live.failed": "הקול החי נעצר: {reason}",
   "error.voice.live.disconnected": "הקול החי התנתק.",
@@ -44,7 +44,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "לא ניתן היה להפעיל את הקול החי. יש לנסות שוב מאוחר יותר, או לכבות את הקול החי בהגדרות כדי לדבר בקול. סיבה: {reason}",
   "error.voice.live.hostFailed":
-    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של OpenBot, בקשו מהבעלים לעדכן את OpenBot במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
+    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של BrewBot, בקשו מהבעלים לעדכן את BrewBot במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
   "error.voice.live.signIn": "יש להתחבר ל-Codex עם חשבון ChatGPT כדי להשתמש בקול חי.",
   "error.voice.live.chooseAccount":
     "חשבון ChatGPT זה לא יכול להשתמש בקול חי. בהגדרות ← קול יש לבחור חשבון שהמינוי שלו כולל קול.",

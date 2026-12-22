@@ -4,8 +4,8 @@ import {
   type XPageRules,
   type XReplyPayload,
   xPageRulesHash,
-} from "@openbot/contracts/browser-extension-x";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/browser-extension-x";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { track } from "./analytics";
 import { startClientBrowser } from "./client-browser-worker";
 import { openXChat, readSession, readSharingEnabled } from "./extension-storage";

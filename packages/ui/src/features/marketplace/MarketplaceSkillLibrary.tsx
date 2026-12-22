@@ -1,4 +1,4 @@
-import type { LibrarySkill } from "@openbot/contracts/ipc";
+import type { LibrarySkill } from "@brewbot/contracts/ipc";
 import {
   Button,
   Checkbox,
@@ -12,9 +12,9 @@ import {
   SettingsSection,
   Text,
   Trash2,
-} from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createStore, For, Show } from "solid-js";
 import { SkillMark } from "./MarketplaceParts";
 import type { MarketplaceAgent, MarketplaceModel } from "./marketplace-model";

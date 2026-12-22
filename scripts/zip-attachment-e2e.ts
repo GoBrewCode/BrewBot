@@ -6,7 +6,7 @@ import {
   isOpenableAttachmentName,
   isSupportedAttachmentNameFor,
   supportedAttachmentExtensions,
-} from "@openbot/contracts/attachment-files";
+} from "@brewbot/contracts/attachment-files";
 import { Effect } from "effect";
 import { unzipSync, zipSync } from "fflate";
 import { digest, runAttachmentCase } from "./attachment-e2e-fixture";

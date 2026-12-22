@@ -1,20 +1,20 @@
-import type { ChannelSummary, HiddenAgent, SidebarLayoutSnapshot } from "@openbot/contracts/ipc";
-import { Button } from "@openbot/ui";
-import type { AvatarMood } from "@openbot/ui/bloub-avatar";
-import type { ThreadItem } from "@openbot/ui/features/conversation/threads/thread-types";
-import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { SidebarChromeExtensionCard } from "@openbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
-import { SidebarMachineCard } from "@openbot/ui/features/sidebar/SidebarMachineCard";
-import { SidebarMobileAppCard } from "@openbot/ui/features/sidebar/SidebarMobileAppCard";
-import { SidebarPromoDeck } from "@openbot/ui/features/sidebar/SidebarPromoDeck";
-import { SidebarStorageCard } from "@openbot/ui/features/sidebar/SidebarStorageCard";
-import { normalizeSidebarPinnedItems, type SidebarPinnedItem } from "@openbot/ui/features/sidebar/sidebar-pins";
+import type { ChannelSummary, HiddenAgent, SidebarLayoutSnapshot } from "@brewbot/contracts/ipc";
+import { Button } from "@brewbot/ui";
+import type { AvatarMood } from "@brewbot/ui/bloub-avatar";
+import type { ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
+import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
+import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
+import { SidebarMachineCard } from "@brewbot/ui/features/sidebar/SidebarMachineCard";
+import { SidebarMobileAppCard } from "@brewbot/ui/features/sidebar/SidebarMobileAppCard";
+import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
+import { SidebarStorageCard } from "@brewbot/ui/features/sidebar/SidebarStorageCard";
+import { normalizeSidebarPinnedItems, type SidebarPinnedItem } from "@brewbot/ui/features/sidebar/sidebar-pins";
 import {
   SIDEBAR_HIDDEN_GROUP_OPEN_ID,
   type SidebarAgentState,
   type SidebarAgentThreads,
-} from "@openbot/ui/features/sidebar/sidebar-types";
+} from "@brewbot/ui/features/sidebar/sidebar-types";
 import { createSignal, For, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

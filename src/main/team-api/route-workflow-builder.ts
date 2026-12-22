@@ -3,12 +3,12 @@ import {
   parseSendWorkflowBuilderInput,
   parseSetWorkflowBuilderRuntimeInput,
   type WorkflowBuilderSession,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   WORKFLOW_BUILDER_CAPABILITY,
   WORKFLOW_BUILDER_ROUTES,
-} from "@openbot/contracts/team-protocol/workflow-builder-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/workflow-builder-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { TeamApiWorkflowBuilder } from "./dependencies";
 import { HttpError } from "./http-error";
 import { countSentMessage, type RouteOutcome, type TeamApiRequestContext } from "./request-context";

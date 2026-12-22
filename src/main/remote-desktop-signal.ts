@@ -3,4 +3,4 @@ export {
   decodeRemoteDesktopSignalControl,
   encodeRemoteDesktopSignalBinary,
   encodeRemoteDesktopSignalControl,
-} from "@openbot/contracts/team-protocol/remote-stream-v1";
+} from "@brewbot/contracts/team-protocol/remote-stream-v1";

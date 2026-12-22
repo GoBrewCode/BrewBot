@@ -4,8 +4,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
-import { redactPostText } from "@openbot/logging";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
+import { redactPostText } from "@brewbot/logging";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { isRecord } from "../src/backend/protocol";
@@ -110,7 +110,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { claudeHistoryReader } = await import("../src/backend/claude-history");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { importProviderHistory } = await import("../src/backend/provider-history-import");
 
 const unused = () => Effect.die(new Error("The browser is not part of this check."));
@@ -151,7 +151,7 @@ async function importedUserTexts(agentId: string): Promise<string[]> {
     (path) => path.endsWith(".jsonl") && path.includes(agentId),
   );
   const state = join(root, "import");
-  const target = new OpenBotDatabase(state);
+  const target = new BrewBotDatabase(state);
   try {
     const agentStore = new AgentStore(state, join(root, "import-home"), target);
     await runCauseEffect(agentStore.initialize());
@@ -188,7 +188,7 @@ async function importedUserTexts(agentId: string): Promise<string[]> {
   }
 }
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

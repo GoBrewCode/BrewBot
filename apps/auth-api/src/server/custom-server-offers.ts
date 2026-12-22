@@ -3,9 +3,9 @@ import {
   type CustomServerCheckout,
   type CustomServerPlan,
   parseCustomServerPlan,
-} from "@openbot/contracts/custom-server-plans";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source-account";
+} from "@brewbot/contracts/custom-server-plans";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source-account";
 import { Effect } from "effect";
 import { BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 import type { BillingReturnTarget, BillingService } from "./billing-service";

@@ -26,19 +26,19 @@ import {
   type SessionUpdate,
   type ToolCallLocation,
 } from "@agentclientprotocol/sdk";
-import { agentProviderName } from "@openbot/contracts/agent-providers";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
+import { agentProviderName } from "@brewbot/contracts/agent-providers";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
 import {
   type AgentSessionSettingsSnapshot,
   type AgentSessionSettingValue,
   COMPUTER_USE_MCP_SERVER_ID,
   type McpServerConfig,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isString } from "@openbot/contracts/runtime-values";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { type CauseCode, classifyFailure, httpStatusCause, structuredCause } from "@openbot/telemetry";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isBoolean, isString } from "@brewbot/contracts/runtime-values";
+import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
+import { type CauseCode, classifyFailure, httpStatusCause, structuredCause } from "@brewbot/telemetry";
+import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Exit, Fiber, Option, Result, Scope, Semaphore } from "effect";
 import {
   AcpConfiguration,
@@ -181,7 +181,7 @@ import type {
 import { isSlashCommand } from "./slash-command";
 import { TimeoutError } from "./with-timeout";
 
-const logger = createOpenBotLogger("acp-client");
+const logger = createBrewBotLogger("acp-client");
 
 const RESTORE_LIST_RETRY_MS = 500;
 
@@ -364,7 +364,7 @@ interface AcpTurn {
   providerError: string | null;
   signInLost: boolean;
   failureCause: CauseCode | null;
-  stoppedByOpenBot: boolean;
+  stoppedByBrewBot: boolean;
   quietStop: boolean;
   stoppedAtUsageLimit: boolean;
   refusedTool: boolean;
@@ -1389,7 +1389,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           orElse: () =>
             Effect.sync(() => {
               if (this.#closingSessions.get(sessionId) === closing) this.#closingSessions.delete(sessionId);
-              logger.warn("An ACP session did not close in time. OpenBot opens it again.", {
+              logger.warn("An ACP session did not close in time. BrewBot opens it again.", {
                 provider: this.provider,
               });
             }),
@@ -2137,7 +2137,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     );
   }
 
-  #openBotToolsDropped(thread: AcpThread): boolean {
+  #brewBotToolsDropped(thread: AcpThread): boolean {
     const limit = this.#flavor.mcpConnectLimitMs;
     if (limit === undefined || !this.#supportsSessionResume || Date.now() - thread.mcpSentAt < limit) return false;
     if (thread.mcp.servers.length === 0 || thread.mcp.listedWithin(0, Number.POSITIVE_INFINITY)) return false;
@@ -2303,7 +2303,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     );
     held.needsResume = false;
     held.abandonedTurn = false;
-    logger.warn("An ACP agent still holds a session after a stopped turn. OpenBot keeps using it.", {
+    logger.warn("An ACP agent still holds a session after a stopped turn. BrewBot keeps using it.", {
       provider: this.provider,
     });
     return { thread: { id: held.id } };
@@ -2432,7 +2432,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                   Effect.sync(() =>
                     this.emit(
                       "diagnostic",
-                      this.#redact(`OpenBot could not trust the ${this.#label} folder: ${error}`),
+                      this.#redact(`BrewBot could not trust the ${this.#label} folder: ${error}`),
                     ),
                   ),
                 ),
@@ -2446,7 +2446,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                   Effect.sync(() =>
                     this.emit(
                       "diagnostic",
-                      this.#redact(`OpenBot could not turn on its ${this.#label} MCP servers: ${error}`),
+                      this.#redact(`BrewBot could not turn on its ${this.#label} MCP servers: ${error}`),
                     ),
                   ),
                 ),
@@ -2490,7 +2490,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
             let mcpSentAt = sentAt;
             let mcpDropped = false;
             if (connectLimit !== undefined && this.#supportsSessionResume && mcp.dropped(sentAt, connectLimit)) {
-              this.emit("diagnostic", `${this.#label} did not load OpenBot's tools in time. The session opens again.`);
+              this.emit("diagnostic", `${this.#label} did not load BrewBot's tools in time. The session opens again.`);
               mcpServers = [...given, ...mcp.renew()];
               const retriedAt = Date.now();
               mcpSentAt = retriedAt;
@@ -2502,7 +2502,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
               const retried = yield* Effect.result(this.#boundSessionOpen(retry, "session/resume", sessionTransport));
               mcpDropped = mcp.dropped(retriedAt, connectLimit);
               if (Result.isFailure(retried) || mcpDropped)
-                this.emit("diagnostic", `${this.#label} still did not load OpenBot's tools.`);
+                this.emit("diagnostic", `${this.#label} still did not load BrewBot's tools.`);
             }
             if (this.#flavor.mcpServersLoadWithSession && !mcp.reached())
               throw new Error(sourceText("error.provider.acpMcpNotLoaded", { provider: this.#label }));
@@ -2724,7 +2724,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (this.#flavor.sessionBusy?.(error)) return yield* providerFailure(new ProviderSessionBusyError(this.#label));
       recovery = this.#flavor.restoreFailure?.(error, method) ?? null;
       if (!recovery && isUnloadableSession(error, method)) {
-        logger.warn("An ACP agent could not open a saved session. OpenBot starts a new one.", {
+        logger.warn("An ACP agent could not open a saved session. BrewBot starts a new one.", {
           provider: this.provider,
           method,
           reason: this.#redact(failureText(error)),
@@ -3211,7 +3211,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       providerError: null,
       signInLost: false,
       failureCause: null,
-      stoppedByOpenBot: false,
+      stoppedByBrewBot: false,
       quietStop: false,
       stoppedAtUsageLimit: false,
       refusedTool: false,
@@ -3540,12 +3540,12 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         !turn.providerError &&
         !turn.stopped &&
         response.stopReason === "end_turn" &&
-        (!thread.mcpListed || this.#openBotToolsDropped(thread))
+        (!thread.mcpListed || this.#brewBotToolsDropped(thread))
       ) {
         turn.failureCause = "unknown";
         turn.providerError = sourceText("error.provider.acpToolsNotLoaded", { provider: this.#label });
         thread.needsResume = true;
-        logger.warn("An ACP agent ran a message without OpenBot's tools.", {
+        logger.warn("An ACP agent ran a message without BrewBot's tools.", {
           provider: this.provider,
           version: this.#initialization?.agentInfo?.version ?? null,
           listed: thread.mcpListed,
@@ -3863,13 +3863,13 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (Result.isFailure(resumed)) {
         if (resumed.failure.cause instanceof TimeoutError)
           yield* Effect.forkIn(this.#endIfUnresponsive(thread), this.#scope);
-        logger.warn("OpenBot ended a turn whose prompt got no update.", {
+        logger.warn("BrewBot ended a turn whose prompt got no update.", {
           provider: this.provider,
           reason: this.#redact(failureText(resumed.failure.cause)),
         });
         thread.needsResume = true;
         turn.failureCause = "stalled";
-        turn.stoppedByOpenBot = true;
+        turn.stoppedByBrewBot = true;
         turn.needsFreshSession = true;
         return Result.fail(
           providerFailure(
@@ -3912,7 +3912,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     params: unknown,
     send: () => Effect.Effect<Result.Result<PromptResponse, ProviderClientOperationError>>,
   ): Effect.fn.Return<Result.Result<PromptResponse, ProviderClientOperationError>> {
-    logger.warn("An ACP agent refused a prompt for a stale session. OpenBot opens it again.", {
+    logger.warn("An ACP agent refused a prompt for a stale session. BrewBot opens it again.", {
       provider: this.provider,
     });
     yield* providerCall(() => this.#sessionConnection(thread).closeSession({ sessionId: thread.id })).pipe(
@@ -3929,7 +3929,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (Result.isSuccess(sent) || !this.#flavor.staleSession?.(sent.failure.cause, thread.id)) return sent;
     } else {
       thread.needsResume = true;
-      logger.warn("OpenBot could not open again a stale session.", {
+      logger.warn("BrewBot could not open again a stale session.", {
         provider: this.provider,
         reason: this.#redact(failureText(reopened.failure.cause)),
       });
@@ -3949,13 +3949,13 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     const transport = this.#threads.get(sessionId)?.transport ?? this.#transport;
     const discarded = yield* Effect.result(transport.run(lostTurns.discard(sessionId), this.#requestTimeoutMs));
     if (Result.isFailure(discarded)) {
-      logger.warn("OpenBot could not discard the turns that an ACP agent lost.", {
+      logger.warn("BrewBot could not discard the turns that an ACP agent lost.", {
         provider: this.provider,
         reason: this.#redact(failureText(discarded.failure.cause)),
       });
       return false;
     }
-    logger.info("OpenBot discarded the turns that an ACP agent lost.", { provider: this.provider });
+    logger.info("BrewBot discarded the turns that an ACP agent lost.", { provider: this.provider });
     return true;
   });
 
@@ -4046,7 +4046,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     const server = thread.restore.mcpServers.find((entry) => entry.name === name);
     if (!server) return;
     if (thread.mcp.servers.some((bridge) => bridge === server)) {
-      this.emit("diagnostic", this.#redact(`${this.#label} could not start OpenBot's MCP server ${name}: ${reason}`));
+      this.emit("diagnostic", this.#redact(`${this.#label} could not start BrewBot's MCP server ${name}: ${reason}`));
       return;
     }
     const kind = mcpProviderFailureKind(reason);
@@ -5029,10 +5029,10 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
   }
 
   #stopRepeatingTurn(thread: AcpThread, turn: AcpTurn, reason: RepeatedStepStop): void {
-    if (turn.stopped || turn.stoppedByOpenBot) return;
+    if (turn.stopped || turn.stoppedByBrewBot) return;
     turn.quietStop = turn.quietNoUpdate;
     if (!turn.quietStop) turn.failureCause = "turn_limit";
-    turn.stoppedByOpenBot = true;
+    turn.stoppedByBrewBot = true;
     Effect.runFork(
       Effect.gen({ self: this }, function* () {
         yield* providerCall(() => this.#sessionConnection(thread).cancel({ sessionId: thread.id })).pipe(Effect.ignore);
@@ -5053,7 +5053,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
   }
 
   #stopAtUsageLimit(thread: AcpThread, turn: AcpTurn): void {
-    if (turn.stopped || turn.stoppedByOpenBot || turn.stoppedAtUsageLimit || turn.completing) return;
+    if (turn.stopped || turn.stoppedByBrewBot || turn.stoppedAtUsageLimit || turn.completing) return;
     turn.stoppedAtUsageLimit = true;
     Effect.runFork(this.#endAtUsageLimit(thread, turn).pipe(Effect.forkIn(this.#scope, { startImmediately: true })));
   }
@@ -5142,7 +5142,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     if (turn.task) yield* Fiber.await(turn.task).pipe(Effect.timeoutOption(Math.min(ACP_STOP_GRACE_MS, limit)));
     if (thread.activeTurn !== turn || turn.completing || turn.stopped) return;
     turn.failureCause = "stalled";
-    turn.stoppedByOpenBot = true;
+    turn.stoppedByBrewBot = true;
     yield* this.#abandonTurn(thread, turn, "failed", failure);
   });
 
@@ -5201,7 +5201,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
             turn.text.length > 0 || turn.reasoned || turn.toolNames.size > 0 || this.#answeredOnModel(thread),
           ) ?? cause)
         : cause;
-    turn.stoppedByOpenBot = true;
+    turn.stoppedByBrewBot = true;
     const failure = logged && sdkHarness ? sdkHarness.turnFailure(logged) : this.#stallFailure(thread, turn);
     yield* providerCall(() => this.#sessionConnection(thread).cancel({ sessionId: thread.id })).pipe(Effect.ignore);
     yield* this.#abandonTurn(thread, turn, "failed", failure);
@@ -5279,7 +5279,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     this.#backgroundReplays.delete(thread.id);
     Deferred.doneUnsafe(replay, Exit.void);
     thread.needsResume = true;
-    logger.warn("An ACP agent did not end a background session read in time, so OpenBot opens the session again.", {
+    logger.warn("An ACP agent did not end a background session read in time, so BrewBot opens the session again.", {
       provider: this.provider,
       limitMs: limit,
     });
@@ -5311,7 +5311,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       const silentFor = Date.now() - Math.max(startedAt, this.#transport.lastOutputAt);
       if (silentFor < limit || busy()) return yield* this.#sessionOpenTimedOut(method, limit);
       const message = sourceText("error.provider.acpUnresponsive", { provider: this.#label });
-      logger.warn("An ACP agent wrote nothing while a session opened, so OpenBot ended its process.", {
+      logger.warn("An ACP agent wrote nothing while a session opened, so BrewBot ended its process.", {
         provider: this.provider,
         method,
         silentMs: limit,
@@ -5796,7 +5796,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                 )
               : message,
           causeCode,
-          ...(turn.stoppedByOpenBot ? { stoppedBy: "openbot" } : {}),
+          ...(turn.stoppedByBrewBot ? { stoppedBy: "openbot" } : {}),
           ...(turn.accountLink ? { link: turn.accountLink } : {}),
           ...(turn.needsFreshSession ? { freshSession: true } : {}),
         },
@@ -6320,7 +6320,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         ),
       );
     if (!isDynamicToolResult(result))
-      return yield* providerFailure(new Error("OpenBot returned an invalid dynamic tool result."));
+      return yield* providerFailure(new Error("BrewBot returned an invalid dynamic tool result."));
     if (turn?.id === params.turnId && params.tool === ROUTINE_NO_UPDATE_TOOL) turn.quietNoUpdate = endsQuiet(result);
     return yield* providerSync(() => result);
   });

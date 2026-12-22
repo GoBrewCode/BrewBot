@@ -1,8 +1,8 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
-import type { DraftAttachment, InstalledSkill } from "@openbot/contracts/ipc";
-import type { ComposerBrowserTab, ComposerThread } from "@openbot/ui/data";
-import { ComposerEditor } from "@openbot/ui/features/conversation/ComposerEditor";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
+import type { DraftAttachment, InstalledSkill } from "@brewbot/contracts/ipc";
+import type { ComposerBrowserTab, ComposerThread } from "@brewbot/ui/data";
+import { ComposerEditor } from "@brewbot/ui/features/conversation/ComposerEditor";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

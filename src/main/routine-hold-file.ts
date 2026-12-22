@@ -1,5 +1,5 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { isMissingFileError } from "../backend/file-errors";
 import { ROUTINE_HOLD_RESTART_LIMIT_MS, type RoutineHoldWindow } from "../backend/routine-store";
 

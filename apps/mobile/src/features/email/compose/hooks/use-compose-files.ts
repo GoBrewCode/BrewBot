@@ -1,6 +1,6 @@
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { type AttachmentSummary, EMAIL_LIMITS } from "@openbot/contracts/ipc";
-import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@openbot/team-client/remote-peer";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
+import { type AttachmentSummary, EMAIL_LIMITS } from "@brewbot/contracts/ipc";
+import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@brewbot/team-client/remote-peer";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";

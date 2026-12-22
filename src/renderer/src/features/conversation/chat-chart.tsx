@@ -2,12 +2,12 @@ import {
   type ChatChartViewProps,
   ChatChartViewProvider,
   type SparklineViewProps,
-} from "@openbot/ui/features/conversation/chat-chart-view";
+} from "@brewbot/ui/features/conversation/chat-chart-view";
 import type { JSX } from "@solidjs/web";
 import { Loading, lazy, type ParentProps } from "solid-js";
 
-const ChatChart = lazy(() => import("@openbot/charts/chat-chart").then((module) => ({ default: module.ChatChart })));
-const Sparkline = lazy(() => import("@openbot/charts/sparkline").then((module) => ({ default: module.Sparkline })));
+const ChatChart = lazy(() => import("@brewbot/charts/chat-chart").then((module) => ({ default: module.ChatChart })));
+const Sparkline = lazy(() => import("@brewbot/charts/sparkline").then((module) => ({ default: module.Sparkline })));
 
 function LazySparkline(props: SparklineViewProps): JSX.Element {
   const crosshair = () => (props.variant === "bar" ? "none" : "dashed");

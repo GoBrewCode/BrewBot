@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V84_DEFERRED_MESSAGE_SEARCH_SQL = `
   CREATE TABLE IF NOT EXISTS thread_message_search_pending (
@@ -42,7 +42,7 @@ export const V84_DEFERRED_MESSAGE_SEARCH_SQL = `
   END;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 84,
   name: "deferred-message-search",
   up: (db) => db.exec(V84_DEFERRED_MESSAGE_SEARCH_SQL),

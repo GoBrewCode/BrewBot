@@ -1,11 +1,11 @@
-import { type AgentDockAgent, type ScreenAskReplies, withOpenBotSource } from "@openbot/contracts/ipc";
-import { Bubble, BubbleContent, Button, CopyButton } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { TypingDots } from "@openbot/ui/components/TypingDots";
-import { MarkdownMessageText } from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { scrollToLatestMessage } from "@openbot/ui/features/conversation/MessageNavigation";
-import { SIDEBAR_WAIT_ACTION, SIDEBAR_WAIT_TITLE } from "@openbot/ui/features/sidebar/sidebar-filtering";
-import { useText } from "@openbot/ui/text";
+import { type AgentDockAgent, type ScreenAskReplies, withBrewBotSource } from "@brewbot/contracts/ipc";
+import { Bubble, BubbleContent, Button, CopyButton } from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { TypingDots } from "@brewbot/ui/components/TypingDots";
+import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
+import { scrollToLatestMessage } from "@brewbot/ui/features/conversation/MessageNavigation";
+import { SIDEBAR_WAIT_ACTION, SIDEBAR_WAIT_TITLE } from "@brewbot/ui/features/sidebar/sidebar-filtering";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, For, onCleanup, Show } from "solid-js";
 import { screenAskPort } from "./screen-ask-port";
 
@@ -102,7 +102,7 @@ export function ScreenAskConversation(props: {
                         remoteContent={false}
                         onSelectAgent={props.onOpenChat}
                         onOpenAttachment={() => props.onOpenChat()}
-                        onOpenLink={(url) => void screenAskPort().openUrl(withOpenBotSource(url))}
+                        onOpenLink={(url) => void screenAskPort().openUrl(withBrewBotSource(url))}
                       />
                     </div>
                     <Show when={!own() && message().attachments.length > 0}>

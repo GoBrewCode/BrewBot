@@ -1,7 +1,7 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface TerminalPort {
-  terminal: OpenBotDesktopApi["terminal"];
+  terminal: BrewBotDesktopApi["terminal"];
 }
 
 export function terminalPort(): TerminalPort {

@@ -19,7 +19,7 @@ import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
-} from "@openbot/contracts/signal-protocol/auth-events";
+} from "@brewbot/contracts/signal-protocol/auth-events";
 import { AccountLive } from "../src/server/account-live-object";
 import { ACTIVITY_COPY_GAP_MS } from "../src/server/activity-truth";
 import { ApnsProviderToken } from "../src/server/apns-provider-token-object";

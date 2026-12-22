@@ -1,4 +1,4 @@
-import { cloudSpeechModel, SPEECH_MODEL_ID, type SpeechModelStatus } from "@openbot/contracts/ipc";
+import { cloudSpeechModel, SPEECH_MODEL_ID, type SpeechModelStatus } from "@brewbot/contracts/ipc";
 import { createSignal } from "solid-js";
 import { speechPort } from "./speech-port";
 import { voiceServer } from "./voice-server";

@@ -1,4 +1,5 @@
 import {
+  type BrewBotDesktopApi,
   type DashboardPageView,
   decodeDashboardPageList,
   decodeDashboardPageView,
@@ -9,33 +10,32 @@ import {
   decodeMachineMetrics,
   decodeStorageDisk,
   type MachineAlertSettings,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   DASHBOARD_PAGES_CAPABILITY,
   DASHBOARD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/dashboard-pages-v1";
+} from "@brewbot/contracts/team-protocol/dashboard-pages-v1";
 import {
   DASHBOARD_CAPABILITY,
   DASHBOARD_REFRESH_CAPABILITY,
   DASHBOARD_ROUTES,
-} from "@openbot/contracts/team-protocol/dashboard-v1";
+} from "@brewbot/contracts/team-protocol/dashboard-v1";
 import {
   LIBRARY_FOLDERS_CAPABILITY,
   LIBRARY_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/library-folders-v1";
+} from "@brewbot/contracts/team-protocol/library-folders-v1";
 import {
   MACHINE_RESOURCES_CAPABILITY,
   MACHINE_RESOURCES_ROUTES,
-} from "@openbot/contracts/team-protocol/machine-resources-v1";
-import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@openbot/contracts/team-protocol/storage-disk-v1";
+} from "@brewbot/contracts/team-protocol/machine-resources-v1";
+import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@brewbot/contracts/team-protocol/storage-disk-v1";
 import {
   STORAGE_USER_FILES_CAPABILITY,
   STORAGE_USER_FILES_ROUTES,
-} from "@openbot/contracts/team-protocol/storage-user-files-v1";
-import { decodeTeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/team-protocol/storage-user-files-v1";
+import { decodeTeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import type { FilesPort } from "../files/files-port";
 import type { SidebarCardsPort } from "../sidebar/sidebar-port";
 
@@ -50,7 +50,7 @@ export function webMachineCalls(
   hasCapability: (capability: string) => boolean,
 ): SidebarCardsPort & {
   storage: Pick<
-    OpenBotDesktopApi["storage"],
+    BrewBotDesktopApi["storage"],
     | "getLibraryFolders"
     | "changeLibraryFolders"
     | "getDashboard"

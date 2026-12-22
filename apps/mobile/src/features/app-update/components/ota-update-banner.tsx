@@ -1,4 +1,4 @@
-import type { MobileReleaseNotes } from "@openbot/contracts/mobile-features";
+import type { MobileReleaseNotes } from "@brewbot/contracts/mobile-features";
 import { StatusBar } from "expo-status-bar";
 import { Button, Spinner, Typography } from "heroui-native";
 import { type PropsWithChildren, useCallback, useEffect, useState } from "react";

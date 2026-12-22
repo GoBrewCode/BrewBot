@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} klasörü paylaşılan klasörde olduğu için {agent} onu zaten değiştirebilir",
   "agentSettings.folders.inFolder": "{folder} klasörü, zaten eklenmiş olan {parent} klasörünün içinde",
   "agentSettings.folders.protected":
-    "{folder} klasörü eklenemez: OpenBot verilerini veya diğer ajanların dosyalarını içeriyor",
+    "{folder} klasörü eklenemez: BrewBot verilerini veya diğer ajanların dosyalarını içeriyor",
   "agentSettings.folders.wholeDrive": "{folder} bir sürücünün tamamı. İçindeki bir klasörü ekle",
   "agentSettings.folders.missing": "{folder} bu bilgisayarda bir klasör değil",
   "agentSettings.folders.limit": {
@@ -173,7 +173,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "Ajan, çalışma alanı ve paylaşılan klasör üzerinden bilgisayara tam erişimle çalışır.",
   "agentSettings.runtime.askNote":
-    "Bir OpenBot aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
+    "Bir BrewBot aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
   "agentSettings.runtime.fullNote": "Size sorduğu sorular hariç, sormadan hareket eder.",
   "agentSettings.access.workspace": "Sadece çalışma alanı",
   "agentSettings.access.ask": "Önce sor",
@@ -206,11 +206,11 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Sil",
   "agentSettings.deleteHistory.confirmTitle": "{name} ile sohbet geçmişi silinsin mi?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Bu sohbetin tüm mesajları ve dosyaları OpenBot'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
+    "Bu sohbetin tüm mesajları ve dosyaları BrewBot'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
   "agentSettings.deleteHistory.confirm": "Geçmişi sil",
   "agentSettings.deleteHistory.failed": "Geçmiş silinemedi.",
   "agentSettings.deleteAgent.title": "Ajanı sil",
-  "agentSettings.deleteAgent.description": "Ajan, sohbeti, bellekleri, rutinleri ve çalışma alanı OpenBot’tan silinir.",
+  "agentSettings.deleteAgent.description": "Ajan, sohbeti, bellekleri, rutinleri ve çalışma alanı BrewBot’tan silinir.",
   "agentSettings.deleteAgent.button": "Sil",
   "agentSettings.fullAccess.title": "Bu ajana tam erişim tanınsın mı?",
   "agentSettings.fullAccess.askTitle": "Bu ajan çalışma alanının dışında çalışabilsin mi?",
@@ -244,7 +244,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Dışarıdaki bir dosya düzenlemesi önce size sorar. Bir komut dışarıya yazamaz.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Bilgisayar Kullanımı ve OpenBot tarayıcısı sınırlanmaz; Bilgisayar Kullanımı'nı aşağıdan kapatabilirsiniz.",
+    "Bilgisayar Kullanımı ve BrewBot tarayıcısı sınırlanmaz; Bilgisayar Kullanımı'nı aşağıdan kapatabilirsiniz.",
   "agentSettings.computerUse.title": "Bilgisayar Kullanımı",
   "agentSettings.computerUse.description": "Bu ajanın bu bilgisayardaki uygulamaları kontrol etmesine izin ver",
   "agentSettings.automation.title": "Yerel komut dosyaları",
@@ -259,11 +259,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "Ajan, onay kartı olmadan hesaplarınızdan e-posta gönderir. Gönderilen her e-postayı sohbette görürsünüz.",
   "agentSettings.emailSendWithoutAsking.failed": "E-posta ayarı değiştirilemedi. Yeniden deneyin.",
-  "agentSettings.builtinMemory.title": "OpenBot belleği",
+  "agentSettings.builtinMemory.title": "BrewBot belleği",
   "agentSettings.builtinMemory.description":
     "Ajan kendi belleklerini kaydeder ve okur. Yalnızca Mem0 gibi bir bellek uygulaması kullanmak için kapatın. Kayıtlı bellekler kalır.",
   "agentSettings.memorySource.title": "Bellek",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "Kapalı",
   "agentSettings.memorySource.account": "{name} hesabı",
   "agentSettings.memorySource.server": "{name} sunucusu",
@@ -277,10 +277,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Yerel sunucu",
   "agentSettings.memorySource.signInTitle": "{agent} için {name} oturumu aç",
   "agentSettings.memorySource.signInDescription":
-    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. OpenBot'un kaydettiği bellekler kalır.",
+    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. BrewBot'un kaydettiği bellekler kalır.",
   "agentSettings.memorySource.localTitle": "{agent} için {name} bağla",
   "agentSettings.memorySource.localDescription":
-    "{agent}, belleklerini {name} sunucunuza kaydeder ve orada bulur. OpenBot'un kaydettiği bellekler kalır.",
+    "{agent}, belleklerini {name} sunucunuza kaydeder ve orada bulur. BrewBot'un kaydettiği bellekler kalır.",
   "agentSettings.memorySource.serverAddress": "Sunucu adresi",
   "agentSettings.memorySource.apiKey": "API anahtarı (isteğe bağlı)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Gerekmiyorsa boş bırakın",

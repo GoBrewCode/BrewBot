@@ -5,9 +5,9 @@ import {
   type NotificationException,
   type NotificationKind,
   type NotificationRuleLevel,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { notificationMuteActive } from "@openbot/team-client/notification-rules";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { notificationMuteActive } from "@brewbot/team-client/notification-rules";
 import { useUniwind } from "uniwind";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { SettingsSwitch } from "@/features/settings/components/settings-controls";

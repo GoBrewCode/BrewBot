@@ -1,9 +1,9 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { mcpFlowFields } from "@openbot/contracts/mcp-connect-flows";
-import type { McpInstallServer } from "@openbot/contracts/mcp-install-links";
-import { pluginLinkText } from "@openbot/contracts/plugin-links";
-import type { AppTextKey } from "@openbot/i18n";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { mcpFlowFields } from "@brewbot/contracts/mcp-connect-flows";
+import type { McpInstallServer } from "@brewbot/contracts/mcp-install-links";
+import { pluginLinkText } from "@brewbot/contracts/plugin-links";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertContent,
@@ -33,8 +33,8 @@ import {
   Text,
   Trash2,
   TriangleAlert,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Match, onSettled, Show, Switch, untrack } from "solid-js";
 import { ProviderAccountRenameField } from "../../components/ProviderAccountList";
 import { type ConnectorDetail, ConnectorDetailPanel, connectorDescription } from "../connectors/ConnectorDetailPanel";

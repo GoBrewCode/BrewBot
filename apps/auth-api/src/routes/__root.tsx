@@ -2,10 +2,10 @@ import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-no
 import type { JSX } from "@solidjs/web";
 import { createRootRoute, type ErrorComponentProps, HeadContent, Outlet, Scripts } from "@tanstack/solid-router";
 import { createSignal, onSettled, Show } from "solid-js";
-import "@openbot/brand/logo.css";
-import { rememberPromotionCode } from "@openbot/contracts/promotion-code";
-import { rememberReferralCode } from "@openbot/contracts/referral";
-import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
+import "@brewbot/brand/logo.css";
+import { rememberPromotionCode } from "@brewbot/contracts/promotion-code";
+import { rememberReferralCode } from "@brewbot/contracts/referral";
+import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
 import "../styles.css";
 import { NotFoundPage } from "../components/landing/NotFoundPage";
 import { PageError } from "../components/landing/PageError";

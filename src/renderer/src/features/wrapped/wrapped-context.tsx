@@ -1,5 +1,5 @@
-import { SERVER_RECAP_EDITION } from "@openbot/contracts/ipc";
-import { SERVER_RECAP_CAPABILITY } from "@openbot/contracts/team-protocol/server-recap-v1";
+import { SERVER_RECAP_EDITION } from "@brewbot/contracts/ipc";
+import { SERVER_RECAP_CAPABILITY } from "@brewbot/contracts/team-protocol/server-recap-v1";
 import { untrack } from "solid-js";
 import { usePlatform } from "../../platform";
 import { createSimpleContext } from "../../simple-context";

@@ -11,7 +11,7 @@ import type {
   CustomProviderSummary,
   ProviderModelVisibility,
   ProviderModelVisibilityChange,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_MODEL_INPUTS,
   DEFAULT_CUSTOM_PROVIDER_HARNESS,
@@ -19,8 +19,8 @@ import {
   isCustomProviderMaxOutput,
   OPENCODE_RECOMMENDED_FREE_MODELS,
   savedCustomModelId,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Clock, Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { OPENCODE_CONFINED_ENV } from "../backend/process-confinement";

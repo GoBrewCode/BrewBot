@@ -1,13 +1,13 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { REMOTE_TICKET_AUDIENCE } from "@openbot/contracts/signal-protocol/ticket";
+import { REMOTE_TICKET_AUDIENCE } from "@brewbot/contracts/signal-protocol/ticket";
 import {
   WATCH_SESSION_TTL_MS,
   WATCH_TICKET_AUDIENCE,
   WATCH_TICKET_TTL_SECONDS,
   watchTicketProofMessage,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import { Effect } from "effect";
 import { createLocalJWKSet, jwtVerify } from "jose";
 import { encodeBase64Url, sha256 } from "../src/server/crypto";

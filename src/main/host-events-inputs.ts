@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isRoutineEndTime } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isRoutineEndTime } from "@brewbot/contracts/ipc";
 import {
   type EventRoutineOwner,
   type EventRoutineRef,
@@ -11,10 +11,10 @@ import {
   type SaveEventRoutineInput,
   type SetWebhookSecretInput,
   type WebhookDomainSettings,
-} from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { WEBHOOK_DOMAIN_MAX_LENGTH } from "@openbot/contracts/team-protocol/webhook-domain-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc-events";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { WEBHOOK_DOMAIN_MAX_LENGTH } from "@brewbot/contracts/team-protocol/webhook-domain-v1";
+import { sourceText } from "@brewbot/i18n/source";
 
 const invalidEventInput = () => new Error(sourceText("error.backend.webhookSettingsInvalid"));
 

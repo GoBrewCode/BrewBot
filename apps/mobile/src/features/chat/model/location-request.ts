@@ -1,8 +1,8 @@
 import {
   SHARED_LOCATION_ACCURACY_LIMIT,
   type SharedLocation,
-} from "@openbot/contracts/team-protocol/ui-block-location-v1";
-import type { ConversationUiBlock } from "@openbot/contracts/ui-blocks";
+} from "@brewbot/contracts/team-protocol/ui-block-location-v1";
+import type { ConversationUiBlock } from "@brewbot/contracts/ui-blocks";
 import * as Location from "expo-location";
 import { Platform } from "react-native";
 import type { ChatMessage } from "@/features/chat/model/chat-messages";

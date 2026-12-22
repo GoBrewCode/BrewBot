@@ -144,7 +144,7 @@ export const messages = {
   "mobile.channel.deleteHistory.footer": "ข้อความจะถูกลบ และสมาชิกจะลืมข้อความเหล่านั้น การตั้งค่าช่องจะยังอยู่",
   "mobile.channel.deleteHistory.confirmTitle": "ลบประวัติของ {name} ไหม",
   "mobile.channel.deleteHistory.confirmBody":
-    "ข้อความและไฟล์ทั้งหมดของช่องนี้จะถูกลบออกจาก OpenBot และสมาชิกจะลืมสิ่งเหล่านั้น คุณเลิกทำไม่ได้ สมาชิก คำสั่ง ความจำ งานประจำ และงานจะไม่เปลี่ยนแปลง",
+    "ข้อความและไฟล์ทั้งหมดของช่องนี้จะถูกลบออกจาก BrewBot และสมาชิกจะลืมสิ่งเหล่านั้น คุณเลิกทำไม่ได้ สมาชิก คำสั่ง ความจำ งานประจำ และงานจะไม่เปลี่ยนแปลง",
   "mobile.channel.deleteHistory.confirm": "ลบประวัติ",
   "mobile.channel.deleteHistory.failed": "ลบประวัติไม่สำเร็จ",
   "mobile.channel.deleteHistory.failedBody": "โฮสต์ลบประวัติไม่สำเร็จ",

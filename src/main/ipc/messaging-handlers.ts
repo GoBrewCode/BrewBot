@@ -26,45 +26,45 @@ import {
   type WhatsAppStatusReactionsList,
   type WhatsAppWorkingMessageList,
   withWhatsAppSettings,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, nullableString } from "@openbot/contracts/ipc-decoding";
-import { CONNECTORS_CAPABILITY, CONNECTORS_ROUTES } from "@openbot/contracts/team-protocol/connectors-v1";
-import type { TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
-import { DISCORD_ACCESS_CAPABILITY, DISCORD_ACCESS_ROUTES } from "@openbot/contracts/team-protocol/discord-access-v1";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, nullableString } from "@brewbot/contracts/ipc-decoding";
+import { CONNECTORS_CAPABILITY, CONNECTORS_ROUTES } from "@brewbot/contracts/team-protocol/connectors-v1";
+import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
+import { DISCORD_ACCESS_CAPABILITY, DISCORD_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/discord-access-v1";
 import {
   MESSAGING_STATUS_CAPABILITY,
   MESSAGING_STATUS_ROUTE,
-} from "@openbot/contracts/team-protocol/messaging-status-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+} from "@brewbot/contracts/team-protocol/messaging-status-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
 import {
   WHATSAPP_AGENT_CONNECTOR_CAPABILITY,
   WHATSAPP_AGENT_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-agent-connector-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-agent-connector-v1";
 import {
   WHATSAPP_CONNECTOR_CAPABILITY,
   WHATSAPP_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-connector-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-connector-v1";
 import {
   WHATSAPP_EVERY_MESSAGE_CAPABILITY,
   WHATSAPP_EVERY_MESSAGE_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-every-message-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-every-message-v1";
 import {
   WHATSAPP_FAILURE_NOTICES_CAPABILITY,
   WHATSAPP_FAILURE_NOTICES_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-failure-notices-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-failure-notices-v1";
 import {
   WHATSAPP_READ_ONLY_CAPABILITY,
   WHATSAPP_READ_ONLY_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-read-only-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-read-only-v1";
 import {
   WHATSAPP_STATUS_REACTIONS_CAPABILITY,
   WHATSAPP_STATUS_REACTIONS_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-status-reactions-v1";
+} from "@brewbot/contracts/team-protocol/whatsapp-status-reactions-v1";
 import {
   WHATSAPP_WORKING_MESSAGE_CAPABILITY,
   WHATSAPP_WORKING_MESSAGE_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-working-message-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/whatsapp-working-message-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { MessagingService } from "../../backend/messaging/messaging-service";

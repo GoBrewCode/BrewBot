@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 import { isDynamicRecord } from "./runtime-values";
 
 export const V87_AGENT_ROUTINE_END_COLUMNS_SQL = [
@@ -16,7 +16,7 @@ function addAgentRoutineEndColumns(db: DatabaseSync): void {
   }
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 87,
   name: "agent-routine-end-time",
   up: addAgentRoutineEndColumns,

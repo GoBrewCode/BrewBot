@@ -3,11 +3,11 @@ import type {
   AgentMemorySelectionState,
   ArchivedAgentMemory,
   MemoryEntry,
-} from "@openbot/contracts/ipc";
-import { ConfirmDialog, toast } from "@openbot/ui";
-import { AGENT_DELETE_UNDO_MS } from "@openbot/ui/features/agents/AgentDeleteUndoToast";
-import { AgentMemoriesView } from "@openbot/ui/features/conversation/AgentMemoriesView";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { ConfirmDialog, toast } from "@brewbot/ui";
+import { AGENT_DELETE_UNDO_MS } from "@brewbot/ui/features/agents/AgentDeleteUndoToast";
+import { AgentMemoriesView } from "@brewbot/ui/features/conversation/AgentMemoriesView";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

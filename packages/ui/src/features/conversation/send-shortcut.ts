@@ -1,4 +1,4 @@
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppTextKey } from "@brewbot/i18n";
 
 export const SEND_SHORTCUT_MODES = ["enter", "mod-enter"] as const;
 export type SendShortcutMode = (typeof SEND_SHORTCUT_MODES)[number];

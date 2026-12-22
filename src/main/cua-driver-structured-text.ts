@@ -1,7 +1,7 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { withBrowserSetupHint } from "./cua-driver-browser-setup";
 
-const STRUCTURED_TEXT_LABEL = "structuredContent as JSON, copied by OpenBot for clients that show only text:";
+const STRUCTURED_TEXT_LABEL = "structuredContent as JSON, copied by BrewBot for clients that show only text:";
 
 const MAX_STRUCTURED_TEXT_CHARS = 65_536;
 
@@ -121,5 +121,5 @@ function structuredText(copy: DynamicRecord): string {
   if (json.length <= MAX_STRUCTURED_TEXT_CHARS) return `${STRUCTURED_TEXT_LABEL}\n${json}`;
   const lastKept = json.charCodeAt(MAX_STRUCTURED_TEXT_CHARS - 1);
   const end = lastKept >= 0xd800 && lastKept <= 0xdbff ? MAX_STRUCTURED_TEXT_CHARS - 1 : MAX_STRUCTURED_TEXT_CHARS;
-  return `${STRUCTURED_TEXT_LABEL}\n${json.slice(0, end)}\n[OpenBot cut this copy at ${MAX_STRUCTURED_TEXT_CHARS} of ${json.length} characters. Ask the tool for less: get_window_state takes query and max_elements.]`;
+  return `${STRUCTURED_TEXT_LABEL}\n${json.slice(0, end)}\n[BrewBot cut this copy at ${MAX_STRUCTURED_TEXT_CHARS} of ${json.length} characters. Ask the tool for less: get_window_state takes query and max_elements.]`;
 }

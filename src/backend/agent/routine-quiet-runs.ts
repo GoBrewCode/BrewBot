@@ -1,5 +1,5 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { isNarrationItemId, showsNarration } from "@openbot/contracts/conversation-narration";
+import type { AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import { isNarrationItemId, showsNarration } from "@brewbot/contracts/conversation-narration";
 import {
   CONVERSATION_PLAN_ITEM_TYPE,
   CONVERSATION_SUBAGENTS_ITEM_TYPE,
@@ -11,8 +11,8 @@ import {
   type RoutineRun,
   routineQuietStepsItemId,
   isTeammateRequest as teammateRequest,
-} from "@openbot/contracts/ipc";
-import { piOpenBotToolName } from "../pi-mcp-names";
+} from "@brewbot/contracts/ipc";
+import { piBrewBotToolName } from "../pi-mcp-names";
 import { bridgedToolName, getString, type ThreadItem } from "../protocol";
 
 export const ROUTINE_NO_UPDATE_MARKER = "[[no-update]]";
@@ -42,7 +42,7 @@ export function isNoUpdateToolCall(item: ThreadItem): boolean {
   if (item.type === "toolCall") return getString(item, "name") === `mcp__openbot__${ROUTINE_NO_UPDATE_TOOL}`;
   if (item.type !== "dynamicToolCall" && item.type !== "mcpToolCall") return false;
   const tool = getString(item, "tool");
-  return (piOpenBotToolName(tool) ?? tool) === ROUTINE_NO_UPDATE_TOOL;
+  return (piBrewBotToolName(tool) ?? tool) === ROUTINE_NO_UPDATE_TOOL;
 }
 
 export function quietRoutineRun(run: Pick<RoutineRun, "kind" | "source">): boolean {

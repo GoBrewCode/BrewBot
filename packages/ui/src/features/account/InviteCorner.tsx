@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { referralCodeFromInput } from "@openbot/contracts/referral";
-import { ArrowRight, Button, Gift, Input, Popover, X } from "@openbot/ui";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { referralCodeFromInput } from "@brewbot/contracts/referral";
+import { ArrowRight, Button, Gift, Input, Popover, X } from "@brewbot/ui";
 import { createSignal, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

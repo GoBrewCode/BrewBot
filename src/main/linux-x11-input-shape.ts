@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { BrowserWindow, Rectangle } from "electron";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("linux-x11-input-shape");
+const logger = createBrewBotLogger("linux-x11-input-shape");
 const requireModule = createRequire(import.meta.url);
 
 const SHAPE_INPUT = 2;

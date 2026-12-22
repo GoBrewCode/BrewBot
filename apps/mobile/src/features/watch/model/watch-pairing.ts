@@ -1,11 +1,11 @@
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   decodeWatchRelaySetup,
   WATCH_RELAY_ROUTES,
   WATCH_RELAY_TEAM_CAPABILITY,
-} from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WatchDirectCredentials, WatchDirectServer } from "@openbot/contracts/watch-protocol";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/contracts/team-protocol/watch-relay-v1";
+import type { WatchDirectCredentials, WatchDirectServer } from "@brewbot/contracts/watch-protocol";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { fetch } from "@/features/support/model/logged-fetch";
 
 const WATCH_SESSIONS_PATH = "/v2/remote/watch/sessions";

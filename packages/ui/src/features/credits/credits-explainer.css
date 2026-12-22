@@ -5,7 +5,7 @@
 }
 
 .credits-explainer {
-  --credits-explainer-tone: var(--openbot-credit-plus);
+  --credits-explainer-tone: var(--brewbot-credit-plus);
   position: relative;
   overflow: hidden;
   background:
@@ -14,22 +14,22 @@
       color-mix(in srgb, var(--credits-explainer-tone) 24%, transparent),
       transparent 70%
     ),
-    radial-gradient(40% 40% at 0% 0%, color-mix(in srgb, var(--openbot-credit-basic) 10%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 100% 0%, color-mix(in srgb, var(--openbot-credit-max) 8%, transparent), transparent 70%),
-    var(--openbot-bg-sidebar);
-  transition: --credits-explainer-tone var(--openbot-duration-island-content) var(--openbot-ease-in-out);
+    radial-gradient(40% 40% at 0% 0%, color-mix(in srgb, var(--brewbot-credit-basic) 10%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 100% 0%, color-mix(in srgb, var(--brewbot-credit-max) 8%, transparent), transparent 70%),
+    var(--brewbot-bg-sidebar);
+  transition: --credits-explainer-tone var(--brewbot-duration-island-content) var(--brewbot-ease-in-out);
 }
 
 .credits-explainer[data-scene="chat"] {
-  --credits-explainer-tone: var(--openbot-success);
+  --credits-explainer-tone: var(--brewbot-success);
 }
 
 .credits-explainer[data-scene="models"] {
-  --credits-explainer-tone: var(--openbot-credit-basic);
+  --credits-explainer-tone: var(--brewbot-credit-basic);
 }
 
 .credits-explainer[data-scene="get"] {
-  --credits-explainer-tone: var(--openbot-credit-max);
+  --credits-explainer-tone: var(--brewbot-credit-max);
 }
 
 .hosted-upsell-modal.credits-explainer {
@@ -42,8 +42,8 @@
 .credits-explainer-close {
   position: absolute;
   z-index: 1;
-  top: var(--openbot-space-3);
-  right: var(--openbot-space-3);
+  top: var(--brewbot-space-3);
+  right: var(--brewbot-space-3);
 }
 
 .credits-explainer-scene {
@@ -51,15 +51,15 @@
   display: grid;
   height: 260px;
   place-items: center;
-  padding: var(--openbot-space-6);
-  border-bottom: 1px solid var(--openbot-border);
+  padding: var(--brewbot-space-6);
+  border-bottom: 1px solid var(--brewbot-border);
   background:
     radial-gradient(
       45% 60% at 50% 55%,
       color-mix(in srgb, var(--credits-explainer-tone) 16%, transparent),
       transparent 70%
     ),
-    color-mix(in srgb, var(--openbot-bg-surface) 60%, transparent);
+    color-mix(in srgb, var(--brewbot-bg-surface) 60%, transparent);
 }
 
 .credits-explainer-scene-in {
@@ -79,12 +79,12 @@
 .credits-explainer-orb-glow {
   position: absolute;
   inset: 4px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: conic-gradient(
-    var(--openbot-credit-basic),
-    var(--openbot-credit-plus),
-    var(--openbot-credit-max),
-    var(--openbot-credit-basic)
+    var(--brewbot-credit-basic),
+    var(--brewbot-credit-plus),
+    var(--brewbot-credit-max),
+    var(--brewbot-credit-basic)
   );
   filter: blur(18px);
   opacity: 0.6;
@@ -95,7 +95,7 @@
   position: relative;
   width: 60px;
   height: 60px;
-  animation: credit-pop var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  animation: credit-pop var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
 }
 
 @keyframes credits-explainer-spin {
@@ -121,9 +121,9 @@
 .credits-explainer-orbit-path {
   position: absolute;
   inset: 22px;
-  border: 1px dashed var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-pill);
-  animation: credit-pop var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  border: 1px dashed var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-pill);
+  animation: credit-pop var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
 }
 
 .credits-explainer-orbit-ring {
@@ -133,7 +133,7 @@
 }
 
 .credits-explainer-orbit-item {
-  --tone: var(--openbot-credit-basic);
+  --tone: var(--brewbot-credit-basic);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -144,11 +144,11 @@
 }
 
 .credits-explainer-orbit-item[data-kind="video"] {
-  --tone: var(--openbot-credit-max);
+  --tone: var(--brewbot-credit-max);
 }
 
 .credits-explainer-orbit-item[data-kind="voice"] {
-  --tone: var(--openbot-credit-plus);
+  --tone: var(--brewbot-credit-plus);
 }
 
 .credits-explainer-orbit-tile {
@@ -157,11 +157,11 @@
   height: 100%;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
-  border-radius: var(--openbot-radius-lg);
-  background: color-mix(in srgb, var(--tone) 16%, var(--openbot-bg-sidebar));
+  border-radius: var(--brewbot-radius-lg);
+  background: color-mix(in srgb, var(--tone) 16%, var(--brewbot-bg-sidebar));
   color: var(--tone);
   animation:
-    credit-pop var(--openbot-duration-island-content) var(--openbot-ease-out) both,
+    credit-pop var(--brewbot-duration-island-content) var(--brewbot-ease-out) both,
     credits-explainer-spin-back 24s linear infinite;
   animation-delay: calc(var(--item) * 90ms + 120ms), 0s;
 }
@@ -174,23 +174,23 @@
 .credits-explainer-thread {
   display: grid;
   width: min(320px, 100%);
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .credits-explainer-thread-bubble {
   display: grid;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-3) var(--openbot-space-4);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-bubble);
-  background: var(--openbot-bg-surface);
-  animation: credit-rise var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-bubble);
+  background: var(--brewbot-bg-surface);
+  animation: credit-rise var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
 }
 
 .credits-explainer-thread-bubble[data-side="user"] {
   width: 58%;
   justify-self: end;
-  background: color-mix(in srgb, var(--openbot-text-primary) 8%, var(--openbot-bg-surface));
+  background: color-mix(in srgb, var(--brewbot-text-primary) 8%, var(--brewbot-bg-surface));
 }
 
 .credits-explainer-thread-bubble[data-side="agent"] {
@@ -201,25 +201,25 @@
 .credits-explainer-thread-line {
   width: var(--line);
   height: 6px;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-border-strong);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-border-strong);
 }
 
 .credits-explainer-zero {
   display: inline-flex;
   align-items: center;
   justify-self: center;
-  gap: var(--openbot-space-2);
-  margin-top: var(--openbot-space-2);
-  padding: var(--openbot-space-1) var(--openbot-space-3);
-  border: 1px solid color-mix(in srgb, var(--openbot-success) 40%, transparent);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-success-soft);
-  color: var(--openbot-success-text);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-semibold);
-  line-height: var(--openbot-leading-sm);
-  animation: credit-pop var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  gap: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-2);
+  padding: var(--brewbot-space-1) var(--brewbot-space-3);
+  border: 1px solid color-mix(in srgb, var(--brewbot-success) 40%, transparent);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-success-soft);
+  color: var(--brewbot-success-text);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
+  line-height: var(--brewbot-leading-sm);
+  animation: credit-pop var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
   animation-delay: 320ms;
 }
 
@@ -232,7 +232,7 @@
   display: grid;
   width: 100%;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -243,9 +243,9 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
-  animation: credit-rise var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
+  animation: credit-rise var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
   animation-delay: calc(var(--item) * 70ms);
 }
 
@@ -253,7 +253,7 @@
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   white-space: nowrap;
 }
 
@@ -265,8 +265,8 @@
 
 .credits-explainer-bar-track {
   height: 6px;
-  border-radius: var(--openbot-radius-pill);
-  background: color-mix(in srgb, var(--openbot-text-primary) 8%, transparent);
+  border-radius: var(--brewbot-radius-pill);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 8%, transparent);
 }
 
 .credits-explainer-bar-fill {
@@ -274,21 +274,21 @@
   width: calc(var(--share) * 100%);
   height: 100%;
   border-radius: inherit;
-  background: var(--openbot-credit-basic);
+  background: var(--brewbot-credit-basic);
   transform-origin: left center;
-  animation: credit-strike var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  animation: credit-strike var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
   animation-delay: calc(var(--item) * 70ms + 140ms);
 }
 
 .credits-explainer-bar-fill[data-kind="video"] {
-  background: var(--openbot-credit-max);
+  background: var(--brewbot-credit-max);
 }
 
 .credits-explainer-bar-cost {
   display: inline-flex;
   align-items: center;
   gap: 0.25em;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -299,44 +299,44 @@
 }
 
 .credits-explainer-bar-unit {
-  color: var(--openbot-text-muted);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-muted);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .credits-explainer-get {
   display: grid;
   justify-items: center;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
 }
 
 .credits-explainer-pack {
   display: inline-flex;
   align-items: center;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-3) var(--openbot-space-6);
-  border: 1px solid color-mix(in srgb, var(--openbot-credit-max) 35%, var(--openbot-border));
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-surface);
-  font-size: var(--openbot-text-display);
-  font-weight: var(--openbot-weight-semibold);
-  line-height: var(--openbot-leading-display);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-3) var(--brewbot-space-6);
+  border: 1px solid color-mix(in srgb, var(--brewbot-credit-max) 35%, var(--brewbot-border));
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-surface);
+  font-size: var(--brewbot-text-display);
+  font-weight: var(--brewbot-weight-semibold);
+  line-height: var(--brewbot-leading-display);
   font-variant-numeric: tabular-nums;
-  animation: credit-pop var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  animation: credit-pop var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
 }
 
 .credits-explainer .credits-explainer-pack-arrow {
   width: 22px;
   height: 22px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .credits-explainer-pack-credits {
   display: inline-flex;
   align-items: center;
   gap: 0.2em;
-  background: linear-gradient(90deg, var(--openbot-credit-plus), var(--openbot-credit-max));
+  background: linear-gradient(90deg, var(--brewbot-credit-plus), var(--brewbot-credit-max));
   background-clip: text;
-  color: var(--openbot-transparent);
+  color: var(--brewbot-transparent);
 }
 
 .credits-explainer-pack-credits .credit-icon {
@@ -345,41 +345,41 @@
 }
 
 .credits-explainer-pack-credits .credit-star {
-  fill: var(--openbot-credit-max);
+  fill: var(--brewbot-credit-max);
 }
 
 .credits-explainer-gifts {
   display: grid;
   justify-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .credits-explainer-gift {
   display: inline-flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
-  animation: credit-rise var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  gap: var(--brewbot-space-2);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
+  animation: credit-rise var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
   animation-delay: 200ms;
 }
 
 .credits-explainer-gift svg {
   width: 16px;
   height: 16px;
-  color: var(--openbot-credit-max);
+  color: var(--brewbot-credit-max);
 }
 
 .credits-explainer-text {
   display: grid;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-6) var(--openbot-space-6) 0;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-6) var(--brewbot-space-6) 0;
 }
 
 .credits-explainer-scene-in,
 .credits-explainer-text {
-  animation: credit-from-end var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  animation: credit-from-end var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
 }
 
 .credits-explainer[data-direction="back"] .credits-explainer-scene-in,
@@ -390,10 +390,10 @@
 .credits-explainer-kicker {
   display: inline-flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  gap: var(--brewbot-space-2);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .credits-explainer-kicker .credit-icon {
@@ -402,27 +402,27 @@
 }
 
 .credits-explainer-count {
-  padding-left: var(--openbot-space-2);
-  border-left: 1px solid var(--openbot-border-strong);
-  color: var(--openbot-text-muted);
+  padding-left: var(--brewbot-space-2);
+  border-left: 1px solid var(--brewbot-border-strong);
+  color: var(--brewbot-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .credits-explainer .credits-explainer-title {
   margin: 0;
-  font-size: var(--openbot-text-3xl);
-  font-weight: var(--openbot-weight-semibold);
-  line-height: var(--openbot-leading-3xl);
+  font-size: var(--brewbot-text-3xl);
+  font-weight: var(--brewbot-weight-semibold);
+  line-height: var(--brewbot-leading-3xl);
   text-wrap: balance;
 }
 
 .credits-explainer .credits-explainer-lead {
-  min-height: calc(var(--openbot-leading-md) * 2);
+  min-height: calc(var(--brewbot-leading-md) * 2);
   max-width: 44ch;
   margin: 0;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
   text-wrap: pretty;
 }
 
@@ -430,12 +430,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--openbot-space-6);
+  padding: var(--brewbot-space-6);
 }
 
 .credits-explainer-buttons {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .credits-explainer .credits-explainer-primary {
@@ -444,7 +444,7 @@
 
 .credits-explainer-dots {
   display: flex;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -455,16 +455,16 @@
   height: 4px;
   padding: 0;
   border: 0;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-border-strong);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-border-strong);
   cursor: pointer;
   transition:
-    width var(--openbot-duration-normal) var(--openbot-ease-out),
-    background-color var(--openbot-duration-normal) var(--openbot-ease-out);
+    width var(--brewbot-duration-normal) var(--brewbot-ease-out),
+    background-color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .credits-explainer-dot[data-seen] {
-  background: color-mix(in srgb, var(--credits-explainer-tone) 45%, var(--openbot-border-strong));
+  background: color-mix(in srgb, var(--credits-explainer-tone) 45%, var(--brewbot-border-strong));
 }
 
 .credits-explainer-dot[aria-current="step"] {
@@ -488,11 +488,11 @@
 
 .credits-explainer .credits-explainer-prices {
   position: absolute;
-  right: var(--openbot-space-4);
-  bottom: var(--openbot-space-3);
-  gap: var(--openbot-space-1);
-  color: var(--openbot-text-muted);
-  animation: credit-rise var(--openbot-duration-island-content) var(--openbot-ease-out) both;
+  right: var(--brewbot-space-4);
+  bottom: var(--brewbot-space-3);
+  gap: var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
+  animation: credit-rise var(--brewbot-duration-island-content) var(--brewbot-ease-out) both;
   animation-delay: 280ms;
 }
 
@@ -505,7 +505,7 @@
   .credits-explainer-scene,
   .credits-explainer-text,
   .credits-explainer-foot {
-    padding-inline: var(--openbot-space-4);
+    padding-inline: var(--brewbot-space-4);
   }
 
   .credits-explainer-bars {
@@ -513,7 +513,7 @@
   }
 
   .credits-explainer-bars li {
-    row-gap: var(--openbot-space-1);
+    row-gap: var(--brewbot-space-1);
   }
 
   .credits-explainer-bar-track {

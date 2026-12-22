@@ -1,7 +1,7 @@
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { AccountUpdateIsland } from "@openbot/ui/features/account/AccountUpdateIsland";
-import { useText } from "@openbot/ui/text";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { AccountUpdateIsland } from "@brewbot/ui/features/account/AccountUpdateIsland";
+import { useText } from "@brewbot/ui/text";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

@@ -1,4 +1,4 @@
-import type { CompanySignInSettings, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, CompanySignInSettings } from "@brewbot/contracts/ipc";
 import {
   Badge,
   Button,
@@ -22,13 +22,13 @@ import {
   Text,
   toast,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, Show } from "solid-js";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type CompanySignInCalls = Pick<
-  OpenBotDesktopApi["auth"],
+  BrewBotDesktopApi["auth"],
   | "getCompanySignIn"
   | "testCompanySignIn"
   | "cancelCompanySignInTest"

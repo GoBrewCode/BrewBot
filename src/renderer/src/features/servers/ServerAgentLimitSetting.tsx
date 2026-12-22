@@ -1,5 +1,5 @@
-import { HOST_AGENT_LIMIT_MAX, type HostAgentLimit, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
+import { type BrewBotDesktopApi, HOST_AGENT_LIMIT_MAX, type HostAgentLimit } from "@brewbot/contracts/ipc";
+import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@brewbot/contracts/team-protocol/large-agent-lists-v1";
 import {
   Item,
   ItemActions,
@@ -11,12 +11,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { ServerSettingPendingControl, ServerSettingPendingLine } from "./ServerSettingPendingControl";
 
-export type HostAgentLimitCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAgentLimit" | "setAgentLimit">;
+export type HostAgentLimitCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getAgentLimit" | "setAgentLimit">;
 
 export interface ServerAgentLimitOptions {
   calls?: HostAgentLimitCalls;

@@ -1,5 +1,5 @@
-import type { AppMessages, AppTextKey } from "@openbot/i18n";
-import { Button, Plus, Trash2 } from "@openbot/ui";
+import type { AppMessages, AppTextKey } from "@brewbot/i18n";
+import { Button, Plus, Trash2 } from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, For, onSettled } from "solid-js";
 import { useAmbientMotion } from "../../ambient-motion";
 import { useText } from "../../text";

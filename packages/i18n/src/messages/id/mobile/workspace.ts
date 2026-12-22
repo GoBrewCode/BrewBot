@@ -23,7 +23,7 @@ export const messages = {
   "mobile.workspace.error.leaveOwnServer": "Anda hanya dapat keluar dari server jarak jauh yang Anda ikuti.",
   "mobile.workspace.error.removeOwnedServerOnly": "Hanya pemilik yang dapat menghapus server ini.",
   "mobile.workspace.error.agentNotOnHost": "Agen tidak ada di host ini.",
-  "mobile.workspace.error.filesUnsupported": "Host ini tidak mendukung pengelolaan file. Perbarui OpenBot di host.",
+  "mobile.workspace.error.filesUnsupported": "Host ini tidak mendukung pengelolaan file. Perbarui BrewBot di host.",
   "mobile.workspace.error.agentUnavailableOnHost": "Agen tidak tersedia di host ini.",
   "mobile.workspace.error.agentUnavailable": "Agen tidak tersedia.",
   "mobile.workspace.error.formUnavailable": "Formulir ini sudah tidak tersedia.",

@@ -1,5 +1,5 @@
-import type { AgentTask } from "@openbot/contracts/ipc";
-import { isAgentTaskOpen, TASKS_CLOSED_SHOWN } from "@openbot/team-client/agent-tasks";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import { isAgentTaskOpen, TASKS_CLOSED_SHOWN } from "@brewbot/team-client/agent-tasks";
 import type { MobileAgentWaitReason } from "@/features/workspace/model/agent-activity";
 
 const THREADS_PER_AGENT = 3;

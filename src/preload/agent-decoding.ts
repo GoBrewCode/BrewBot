@@ -58,9 +58,9 @@ import {
   type SidebarLayoutSnapshot,
   type SidebarPinsSnapshot,
   VOICE_MODEL_IDS,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord, isHttpsUrl, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isDynamicRecord, isHttpsUrl, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import {
   type FollowUpServerStatus,
   type FollowUpSnapshot,
@@ -68,11 +68,11 @@ import {
   isFollowUpServerStatus,
   isFollowUpSnapshot,
   isFollowUpStatus,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type AssistanceSnapshot,
   isAssistanceSnapshot,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 
 export const decodeRoutine = guardedDecoder(isRoutine, "routine response");
 export const decodeAgentHostSettingsFromMain = guardedDecoder(isAgentHostSettings, "agent host settings response");

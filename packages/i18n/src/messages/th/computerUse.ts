@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "การบันทึกหน้าจอ",
-  "computerUse.permission.screenRecording.description": "ให้ OpenBot เห็นหน้าต่างแอป",
+  "computerUse.permission.screenRecording.description": "ให้ BrewBot เห็นหน้าต่างแอป",
   "computerUse.permission.screenRecording.stillMissing":
-    "หากสวิตช์เปิดอยู่แล้ว ให้นำ OpenBot ออกจาก “การบันทึกหน้าจอและเสียงระบบ” ด้วยปุ่ม − แล้วเพิ่มกลับเข้าไปใหม่ จากนั้นรีสตาร์ต OpenBot",
+    "หากสวิตช์เปิดอยู่แล้ว ให้นำ BrewBot ออกจาก “การบันทึกหน้าจอและเสียงระบบ” ด้วยปุ่ม − แล้วเพิ่มกลับเข้าไปใหม่ จากนั้นรีสตาร์ต BrewBot",
   "computerUse.permission.screenRecording.pane": "การบันทึกหน้าจอและเสียงระบบ",
   "computerUse.permission.accessibility.title": "การช่วยการเข้าถึง",
-  "computerUse.permission.accessibility.description": "ให้ OpenBot คลิกและพิมพ์ได้",
+  "computerUse.permission.accessibility.description": "ให้ BrewBot คลิกและพิมพ์ได้",
   "computerUse.permission.accessibility.stillMissing":
-    "หากสวิตช์เปิดอยู่แล้ว ให้นำ OpenBot ออกจาก “การช่วยการเข้าถึง” ด้วยปุ่ม − แล้วเพิ่มกลับเข้าไปใหม่",
+    "หากสวิตช์เปิดอยู่แล้ว ให้นำ BrewBot ออกจาก “การช่วยการเข้าถึง” ด้วยปุ่ม − แล้วเพิ่มกลับเข้าไปใหม่",
   "computerUse.permission.accessibility.pane": "การช่วยการเข้าถึง",
-  "computerUse.error.check": "OpenBot ไม่สามารถตรวจสอบการควบคุมคอมพิวเตอร์ได้",
-  "computerUse.error.openSettings": "OpenBot ไม่สามารถเปิดการตั้งค่าระบบได้",
-  "computerUse.error.startDriver": "OpenBot ไม่สามารถเริ่มไดรเวอร์ควบคุมคอมพิวเตอร์ได้",
+  "computerUse.error.check": "BrewBot ไม่สามารถตรวจสอบการควบคุมคอมพิวเตอร์ได้",
+  "computerUse.error.openSettings": "BrewBot ไม่สามารถเปิดการตั้งค่าระบบได้",
+  "computerUse.error.startDriver": "BrewBot ไม่สามารถเริ่มไดรเวอร์ควบคุมคอมพิวเตอร์ได้",
   "computerUse.checkAgain": "ตรวจสอบอีกครั้ง",
   "computerUse.checking": "กำลังตรวจสอบการควบคุมคอมพิวเตอร์",
   "computerUse.unavailable.title": "การควบคุมคอมพิวเตอร์ยังไม่พร้อมใช้งาน",
@@ -24,15 +24,15 @@ export const messages = {
   "computerUse.browserProfileAccess.description":
     "เอเจนต์ทุกตัวที่มีสิทธิ์ใช้คอมพิวเตอร์เครื่องนี้สามารถใช้การแก้ไขข้อบกพร่องระยะไกลเพื่อเข้าถึงบัญชีใน Chrome และเบราว์เซอร์อื่นที่รองรับได้ เมื่อเปลี่ยนการตั้งค่านี้ ระบบจะเริ่มฟีเจอร์การใช้คอมพิวเตอร์ใหม่",
   "computerUse.ready.title": "การควบคุมคอมพิวเตอร์พร้อมแล้ว",
-  "computerUse.ready.description": "OpenBot มองเห็นและใช้งานแอปบนคอมพิวเตอร์เครื่องนี้ได้ ระบบนี้ไม่ขอสิทธิ์เพิ่มเติม",
+  "computerUse.ready.description": "BrewBot มองเห็นและใช้งานแอปบนคอมพิวเตอร์เครื่องนี้ได้ ระบบนี้ไม่ขอสิทธิ์เพิ่มเติม",
   "computerUse.limited.title": "การควบคุมคอมพิวเตอร์บนเดสก์ท็อปนี้มีข้อจำกัด",
   "computerUse.openSettingsFailed.title": "ไม่สามารถเปิดการตั้งค่าระบบได้",
   "computerUse.restartRequired.title": "ต้องรีสตาร์ต",
   "computerUse.restartRequired.description":
-    "macOS ยังบล็อกการคลิกและการพิมพ์ หากยังเกิดขึ้นอีกหลังรีสตาร์ต ให้นำ OpenBot ออกจาก “การช่วยการเข้าถึง” แล้วเพิ่มกลับเข้าไปใหม่",
-  "computerUse.restartRequired.action": "รีสตาร์ต OpenBot",
+    "macOS ยังบล็อกการคลิกและการพิมพ์ หากยังเกิดขึ้นอีกหลังรีสตาร์ต ให้นำ BrewBot ออกจาก “การช่วยการเข้าถึง” แล้วเพิ่มกลับเข้าไปใหม่",
+  "computerUse.restartRequired.action": "รีสตาร์ต BrewBot",
   "computerUse.compact.title": "เปิดใช้การควบคุมคอมพิวเตอร์",
-  "computerUse.compact.description": "ให้ OpenBot มองเห็นและใช้งานแอปบนคอมพิวเตอร์เครื่องนี้",
+  "computerUse.compact.description": "ให้ BrewBot มองเห็นและใช้งานแอปบนคอมพิวเตอร์เครื่องนี้",
   "computerUse.granted": "อนุญาตแล้ว",
   "computerUse.opening": "กำลังเปิด…",
   "computerUse.manage": "จัดการ",
@@ -49,5 +49,5 @@ export const messages = {
   "computerUse.help.showInFinder": "แสดงใน Finder",
   "computerUse.help.revealFailed": "ไม่สามารถแสดงแอปพลิเคชันใน Finder ได้",
   "computerUse.help.dragFailed": "ไม่สามารถลากแอปพลิเคชันได้",
-  "computerUse.highlight.working": "OpenBot กำลังทำงานใน {title}",
+  "computerUse.highlight.working": "BrewBot กำลังทำงานใน {title}",
 } as const satisfies PartialTranslation<typeof source>;

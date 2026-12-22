@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const directory = resolve(import.meta.dirname, "../.openbot-build/agent-pending-runtime-e2e");
 const sandbox = await mkdtemp(join(tmpdir(), "openbot-pending-runtime-"));
@@ -26,7 +26,7 @@ function record(detail: unknown) {
 }
 
 async function withStore<T>(visit: (store: AgentStore) => T | Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(statePath);
+  const database = new BrewBotDatabase(statePath);
   try {
     const store = new AgentStore(statePath, homePath, database);
     await runCauseEffect(store.initialize());

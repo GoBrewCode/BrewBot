@@ -1,16 +1,16 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import type { AgentEvent, AttachmentSummary, DraftAttachment, QueueSnapshot } from "@openbot/contracts/ipc";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import type { AgentEvent, AttachmentSummary, DraftAttachment, QueueSnapshot } from "@brewbot/contracts/ipc";
 import {
   type UiBlockResponse,
   type UiBlockSpec,
   type UiConfirmBlock,
   uiBlockFallbackQuestions,
   uiBlockOutcomeText,
-} from "@openbot/contracts/ui-blocks";
-import type { AgentMessage as RendererAgentMessage } from "@openbot/ui/data";
-import { BrowserTakeoverCard } from "@openbot/ui/features/conversation/ConversationPrompts";
-import type { VoicePhase } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ui-blocks";
+import type { AgentMessage as RendererAgentMessage } from "@brewbot/ui/data";
+import { BrowserTakeoverCard } from "@brewbot/ui/features/conversation/ConversationPrompts";
+import type { VoicePhase } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { currentText } from "@brewbot/ui/text";
 import { Portal } from "@solidjs/web";
 import { createEffect, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { fn } from "storybook/test";
@@ -36,7 +36,7 @@ import {
   STORY_QUEUES,
   STORY_REPLY_QUOTE_BODY,
 } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 const storyAttachment = CONVERSATION_STORY_ATTACHMENT;
 const messages = CONVERSATION_STORY_MESSAGES;
@@ -1070,7 +1070,7 @@ function MockedConversation(props: {
   replyToMessageId?: string;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   const controller = createConversationController({ onTypingChange: props.args.onTypingChange });
   const previewUrls = new Set<string>();
   let storyFrameElement: HTMLDivElement | undefined;

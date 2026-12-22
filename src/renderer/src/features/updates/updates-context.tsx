@@ -1,5 +1,5 @@
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { needsManualDownload } from "@openbot/ui/features/updates/update-status";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { needsManualDownload } from "@brewbot/ui/features/updates/update-status";
 import { createSignal, flush, onSettled } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { FALLBACK_UPDATE_STATUS } from "../../app-defaults";

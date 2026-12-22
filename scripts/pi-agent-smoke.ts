@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { openBotToolFailure, openBotToolResult } from "../src/backend/agent/routine-tools";
+import { brewBotToolFailure, brewBotToolResult } from "../src/backend/agent/routine-tools";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
@@ -117,18 +117,18 @@ client.on("request", (request) => {
   try {
     if (params.tool === "tool_search") {
       hostTools.push("tool_search");
-      return client.respond(request.id, openBotToolResult(discoverTools(params, "pi")));
+      return client.respond(request.id, brewBotToolResult(discoverTools(params, "pi")));
     }
     if (params.tool === "tool_call") {
       const resolved = resolveDeferredTool(params, "pi");
       hostTools.push(resolved?.tool ?? "tool_call:invalid");
-      if (!resolved) return client.respond(request.id, openBotToolFailure("Unknown tool."));
-      return client.respond(request.id, openBotToolResult({ shown: true, tool: resolved.tool }));
+      if (!resolved) return client.respond(request.id, brewBotToolFailure("Unknown tool."));
+      return client.respond(request.id, brewBotToolResult({ shown: true, tool: resolved.tool }));
     }
     hostTools.push(params.tool);
-    return client.respond(request.id, openBotToolFailure("This smoke answers only tool_search and tool_call."));
+    return client.respond(request.id, brewBotToolFailure("This smoke answers only tool_search and tool_call."));
   } catch (error) {
-    return client.respond(request.id, openBotToolFailure(error instanceof Error ? error.message : String(error)));
+    return client.respond(request.id, brewBotToolFailure(error instanceof Error ? error.message : String(error)));
   }
 });
 client.start();

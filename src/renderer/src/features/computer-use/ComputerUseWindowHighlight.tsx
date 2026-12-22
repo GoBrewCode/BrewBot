@@ -1,5 +1,5 @@
-import type { ComputerUseCoveredArea } from "@openbot/contracts/ipc";
-import { useText } from "@openbot/ui/text";
+import type { ComputerUseCoveredArea } from "@brewbot/contracts/ipc";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 
 export interface ComputerUseWindowHighlightProps {

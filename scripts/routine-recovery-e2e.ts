@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { EventRoutine, EventRoutineRun, SaveEventRoutineInput } from "@openbot/contracts/ipc-events";
-import { ROUTINE_RECOVERY_CAPABILITY } from "@openbot/contracts/team-protocol/routine-recovery-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import type { EventRoutine, EventRoutineRun, SaveEventRoutineInput } from "@brewbot/contracts/ipc-events";
+import { ROUTINE_RECOVERY_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-recovery-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -35,7 +35,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("routine-recovery-e2e");
+const logger = createBrewBotLogger("routine-recovery-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,

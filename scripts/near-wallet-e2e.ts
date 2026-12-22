@@ -12,8 +12,8 @@ import {
   parseNearRuleInput,
   parseNearWalletCreateInput,
   parseNearWalletStatus,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import type { NearPaymentPlan, NearPaymentRequest, NearPaymentResult } from "../src/backend/near-wallet";

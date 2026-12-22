@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "تعذّر تنزيل نموذج الصوت. أعد المحاولة.",
   "error.voice.downloadUnreachable":
-    "تعذّر على OpenBot الاتصال بـ huggingface.co لتنزيل نموذج الصوت. تحقق من اتصال الإنترنت وإعدادات الوكيل (proxy)، ثم حاول مرة أخرى.",
+    "تعذّر على BrewBot الاتصال بـ huggingface.co لتنزيل نموذج الصوت. تحقق من اتصال الإنترنت وإعدادات الوكيل (proxy)، ثم حاول مرة أخرى.",
   "error.voice.downloadDiskSpace": "لا توجد مساحة قرص فارغة كافية لنموذج الصوت. أفرغ بعض المساحة، ثم حاول مرة أخرى.",
   "error.voice.downloadDamaged": "تلف تنزيل نموذج الصوت. أعد المحاولة.",
   "error.voice.downloadUnavailable": "لا يستطيع huggingface.co إرسال نموذج الصوت الآن. حاول مرة أخرى لاحقًا.",
@@ -14,12 +14,12 @@ export const messages = {
   "error.voice.runtimeUnavailable": "التفريغ الصوتي المحلي غير متاح على هذا النظام.",
   "error.voice.modelUnavailable": "نموذج الصوت غير متاح.",
   "error.voice.transcriptionTimedOut": "انتهت مهلة التفريغ الصوتي.",
-  "error.voice.prepareRequired": "التفريغ الصوتي المحلي غير متاح. شغّل `bun run voice:prepare` وأعد تشغيل OpenBot.",
+  "error.voice.prepareRequired": "التفريغ الصوتي المحلي غير متاح. شغّل `bun run voice:prepare` وأعد تشغيل BrewBot.",
   "error.voice.runtimeLoadFailed":
-    "تعذّر بدء التفريغ الصوتي المحلي. حدّث OpenBot، أو اختر نموذج إملاء سحابيًا أو خادم صوت في الإعدادات → الصوت.",
-  "error.voice.transcriptionFailed": "تعذّر على OpenBot تفريغ هذا التسجيل.",
+    "تعذّر بدء التفريغ الصوتي المحلي. حدّث BrewBot، أو اختر نموذج إملاء سحابيًا أو خادم صوت في الإعدادات → الصوت.",
+  "error.voice.transcriptionFailed": "تعذّر على BrewBot تفريغ هذا التسجيل.",
   "error.voice.notUnderstood":
-    "تعذّر على OpenBot فهم هذا التسجيل. تحدّث مرة أخرى، أو تحقّق من اللغة ونموذج التعرّف على الكلام في الإعدادات → الصوت.",
+    "تعذّر على BrewBot فهم هذا التسجيل. تحدّث مرة أخرى، أو تحقّق من اللغة ونموذج التعرّف على الكلام في الإعدادات → الصوت.",
   "error.voice.videoModelMissing": "لم يتم إعداد نموذج للتعرّف على الكلام في التسجيلات في الإعدادات → الصوت.",
   "error.voice.videoModelMissingServer":
     "لم يتم إعداد نموذج للتعرّف على الكلام على هذا الخادم. يمكن للمالك أو المسؤول إعداد نموذج في إعدادات الخادم، في قسم التعرّف على الكلام.",
@@ -34,9 +34,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "النطق المحلي غير متاح على هذا النظام.",
   "error.voice.speech.modelRequired": "نزّل نموذج النطق في الإعدادات → الصوت.",
   "error.voice.speech.timedOut": "انتهت مهلة قراءة الرد بصوت عالٍ.",
-  "error.voice.speech.failed": "تعذّر على OpenBot قراءة الرد بصوت عالٍ.",
+  "error.voice.speech.failed": "تعذّر على BrewBot قراءة الرد بصوت عالٍ.",
   "error.voice.speech.providerRefused": "رفضت {provider} إنشاء الصوت: {reason}",
-  "error.voice.recordingNotKept": "تعذّر على OpenBot الاحتفاظ بالتسجيل الصوتي.",
+  "error.voice.recordingNotKept": "تعذّر على BrewBot الاحتفاظ بالتسجيل الصوتي.",
   "error.voice.live.timedOut": "لم يبدأ صوت Codex المباشر في الوقت المحدد. حاول مرة أخرى.",
   "error.voice.live.failed": "توقف الصوت المباشر: {reason}",
   "error.voice.live.disconnected": "انقطع اتصال الصوت المباشر.",
@@ -44,7 +44,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "تعذّر بدء الصوت المباشر. حاول مرة أخرى لاحقًا، أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت. السبب: {reason}",
   "error.voice.live.hostFailed":
-    "لم يتمكن الخادم من بدء الصوت المباشر. إذا كان يشغّل إصدارًا قديمًا من OpenBot، فاطلب من مالكه تحديث OpenBot على ذلك الكمبيوتر، ثم حاول مرة أخرى. أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت.",
+    "لم يتمكن الخادم من بدء الصوت المباشر. إذا كان يشغّل إصدارًا قديمًا من BrewBot، فاطلب من مالكه تحديث BrewBot على ذلك الكمبيوتر، ثم حاول مرة أخرى. أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت.",
   "error.voice.live.signIn": "سجّل الدخول إلى Codex بحساب ChatGPT لاستخدام الصوت المباشر.",
   "error.voice.live.chooseAccount":
     "لا يمكن لحساب ChatGPT هذا استخدام الصوت المباشر. في الإعدادات ← الصوت، اختر حسابًا تتضمن خطته الصوت.",
@@ -59,12 +59,12 @@ export const messages = {
     "لم يقبل Google مفتاح Gemini API لهذا الخادم. يغيّره المالك أو مسؤول في إعدادات الخادم ← الإعدادات الافتراضية للوكلاء.",
   "error.voice.geminiLive.unavailable": "لا يمكن لمفتاح Gemini API هذا استخدام Gemini 4 Live.",
   "error.voice.geminiLive.failed": "تعذّر بدء صوت Gemini المباشر: {reason}",
-  "error.voice.geminiLive.badAnswer": "أرسلت Google إجابة لا يستطيع OpenBot قراءتها. حاول مرة أخرى.",
+  "error.voice.geminiLive.badAnswer": "أرسلت Google إجابة لا يستطيع BrewBot قراءتها. حاول مرة أخرى.",
   "error.voice.geminiLive.connectionLost": "انقطع اتصال صوت Gemini المباشر. ألغِ كتم الميكروفون لبدئه مرة أخرى.",
   "error.voice.server.routeOff": "خادم الصوت غير مُعدّ لهذا. تحقّق من الإعدادات → الصوت.",
   "error.voice.server.keyRefused": "رفض {host} مفتاح API.",
   "error.voice.server.invalidAnswer": "لم يرسل {host} ردًا متوافقًا مع OpenAI.",
-  "error.voice.server.invalidAudio": "أرسل {host} صوتًا لا يمكن لـ OpenBot تشغيله. استخدم خادمًا يرسل WAV.",
+  "error.voice.server.invalidAudio": "أرسل {host} صوتًا لا يمكن لـ BrewBot تشغيله. استخدم خادمًا يرسل WAV.",
   "error.voice.server.tooLarge": "الرد من {host} كبير جدًا.",
   "error.voice.server.modelUnsupported":
     "لا يستطيع {host} التفريغ النصي باستخدام {model}. في الإعدادات ← الصوت، اختر نموذج إملاء آخر لخادم الصوت.",

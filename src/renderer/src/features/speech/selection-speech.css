@@ -17,16 +17,16 @@
   width: max-content;
   height: var(--player-button-size);
   align-items: center;
-  padding-inline: calc(var(--player-width) * var(--openbot-space-3));
+  padding-inline: calc(var(--player-width) * var(--brewbot-space-3));
   user-select: none;
 }
 
 .selection-speech-popup::before {
   position: absolute;
-  inset: calc(var(--openbot-space-0-5) + var(--player-open) * var(--openbot-space-1));
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: inset 0 0 0 1px var(--openbot-dialog-ring);
+  inset: calc(var(--brewbot-space-0-5) + var(--player-open) * var(--brewbot-space-1));
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--brewbot-dialog-ring);
   content: "";
 }
 
@@ -39,30 +39,30 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: var(--openbot-radius-pill);
-  color: var(--openbot-text-secondary);
+  border-radius: var(--brewbot-radius-pill);
+  color: var(--brewbot-text-secondary);
   cursor: pointer;
   transition:
-    color var(--openbot-duration-fast) var(--openbot-ease-out),
-    scale var(--openbot-duration-fast) var(--openbot-ease-out);
+    color var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    scale var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .selection-speech-popup .ui-button::before {
   position: absolute;
-  inset: calc(var(--openbot-space-1-5) - var(--player-open) * var(--openbot-space-0-5));
+  inset: calc(var(--brewbot-space-1-5) - var(--player-open) * var(--brewbot-space-0-5));
   border-radius: inherit;
-  background-color: var(--openbot-dialog-ring);
+  background-color: var(--brewbot-dialog-ring);
   content: "";
   opacity: 0;
   transition:
-    opacity var(--openbot-duration-fast) var(--openbot-ease-out),
-    background-color var(--openbot-duration-fast) var(--openbot-ease-out);
+    opacity var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    background-color var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .selection-speech-popup .ui-button:hover,
 .selection-speech-popup .ui-button:focus-visible {
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   box-shadow: none;
   outline: none;
 }
@@ -72,7 +72,7 @@
 }
 
 .selection-speech-popup .ui-button:focus-visible::before {
-  box-shadow: var(--openbot-focus-ring);
+  box-shadow: var(--brewbot-focus-ring);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -82,31 +82,31 @@
 }
 
 .selection-speech-popup .ui-button:first-child {
-  color: var(--openbot-accent-text);
+  color: var(--brewbot-accent-text);
 }
 
 .selection-speech-popup .ui-button:first-child::before {
-  inset: calc(var(--openbot-space-1-5) - var(--player-open) * var(--openbot-space-1));
-  background-color: var(--openbot-accent-soft);
+  inset: calc(var(--brewbot-space-1-5) - var(--player-open) * var(--brewbot-space-1));
+  background-color: var(--brewbot-accent-soft);
   opacity: 1;
 }
 
 .selection-speech-popup .ui-button:first-child:is(:hover, :focus-visible)::before {
-  background-color: var(--openbot-accent-strong);
+  background-color: var(--brewbot-accent-strong);
 }
 
 .selection-speech-popup[data-reading="true"] .ui-button:first-child::before {
-  background-color: var(--openbot-accent);
+  background-color: var(--brewbot-accent);
 }
 
 .selection-speech-popup[data-reading="true"] .ui-button:first-child:is(:hover, :focus-visible)::before {
-  background-color: var(--openbot-accent-hover);
+  background-color: var(--brewbot-accent-hover);
 }
 
 .selection-speech-popup .ui-button > svg {
   position: relative;
-  width: calc(var(--openbot-icon-md) + var(--player-open) * 2px);
-  height: calc(var(--openbot-icon-md) + var(--player-open) * 2px);
+  width: calc(var(--brewbot-icon-md) + var(--player-open) * 2px);
+  height: calc(var(--brewbot-icon-md) + var(--player-open) * 2px);
 }
 
 .selection-speech-start,
@@ -120,8 +120,8 @@
 }
 
 .selection-speech-popup .selection-speech-start > svg {
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
+  width: var(--brewbot-icon-lg);
+  height: var(--brewbot-icon-lg);
 }
 
 .selection-speech-start {
@@ -131,7 +131,7 @@
 }
 
 .selection-speech-stop {
-  color: var(--openbot-text-on-accent);
+  color: var(--brewbot-text-on-accent);
   opacity: clamp(0, var(--player-open) * 2 - 0.5, 1);
   scale: calc(0.5 + var(--player-open) * 0.5);
 }
@@ -147,9 +147,9 @@
   overflow: hidden;
   width: 0;
   flex: 1 1 0;
-  margin-inline: calc(var(--player-width) * var(--openbot-space-2));
+  margin-inline: calc(var(--player-width) * var(--brewbot-space-2));
   -webkit-app-region: drag;
-  color: var(--openbot-accent-text);
+  color: var(--brewbot-accent-text);
   cursor: grab;
   direction: ltr;
   mask-image: linear-gradient(to right, transparent, currentColor 12%, currentColor 88%, transparent);

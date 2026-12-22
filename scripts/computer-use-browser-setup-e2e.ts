@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord, isValueArray } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isValueArray } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { RemoteComputerUse } from "../src/main/client-computer-use";
 import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";

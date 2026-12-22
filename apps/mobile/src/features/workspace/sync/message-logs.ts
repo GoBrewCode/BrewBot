@@ -4,9 +4,9 @@ import {
   type ChannelPage,
   type ConversationMessage,
   type ConversationPage,
-} from "@openbot/contracts/ipc";
-import { SYNC_SNAPSHOT_KEY } from "@openbot/contracts/team-protocol/sync-collections";
-import { SYNC_LOG_META_CAPABILITY } from "@openbot/contracts/team-protocol/sync-log-meta-v1";
+} from "@brewbot/contracts/ipc";
+import { SYNC_SNAPSHOT_KEY } from "@brewbot/contracts/team-protocol/sync-collections";
+import { SYNC_LOG_META_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-log-meta-v1";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
@@ -14,9 +14,9 @@ import {
   type ChannelPageMeta,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
   type ConversationPageMeta,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import type { SyncCollection, SyncLog } from "@openbot/team-client/sync-client";
-import { channelPageFromSync, conversationPageFromSync } from "@openbot/team-client/sync-pages";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import type { SyncCollection, SyncLog } from "@brewbot/team-client/sync-client";
+import { channelPageFromSync, conversationPageFromSync } from "@brewbot/team-client/sync-pages";
 import type { MobileServerSync, SyncBinding } from "./server-sync";
 import type { SyncWriteScope } from "./write-scopes";
 

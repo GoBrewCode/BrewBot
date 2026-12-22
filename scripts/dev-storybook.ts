@@ -2,7 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { withDevPortAllocation } from "./dev-automation/port-allocation";
 import {
   conflictingDevStacks,
@@ -16,7 +16,7 @@ import { stopGroupWhenSupervisorExits } from "./dev-automation/supervisor-guard"
 import { findAvailablePort, stopOwnedProcesses } from "./dev-services";
 import { packageCommand, resolvePackageBin } from "./package-bin";
 
-const logger = createOpenBotLogger("dev-storybook");
+const logger = createBrewBotLogger("dev-storybook");
 
 const scriptsRoot = dirname(fileURLToPath(import.meta.url));
 const projectRoot = dirname(scriptsRoot);

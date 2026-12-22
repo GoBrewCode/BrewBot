@@ -11,7 +11,7 @@ import {
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect, Schema } from "effect";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-service-effects";

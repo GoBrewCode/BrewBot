@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { HostAnalyticsInput } from "@openbot/contracts/ipc";
+import type { HostAnalyticsInput } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { build } from "esbuild";
 import { memberMessageStats } from "../src/backend/database/usage-report";
 import { readMemberMessageStatsInWorker, readUsageReportInWorker } from "../src/backend/database/usage-report-reader";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build/usage-report-worker-e2e");
@@ -42,7 +42,7 @@ function day(offset: number): string {
   return new Date(Date.now() + offset * DAY_MS).toISOString().slice(0, 10);
 }
 
-function seed(database: OpenBotDatabase): void {
+function seed(database: BrewBotDatabase): void {
   const db = database.connection;
   const start = Math.floor(Date.now() / DAY_MS) * DAY_MS - 20 * DAY_MS + 12_345;
   const tokens = JSON.stringify({ uncachedInput: 1200, cachedInput: 40000, cacheCreation: 300, output: 800 });
@@ -134,7 +134,7 @@ async function timeWorker(
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const root = await mkdtemp(join(tmpdir(), "openbot-usage-report-worker-"));
-  const database = new OpenBotDatabase(join(root, "profile"));
+  const database = new BrewBotDatabase(join(root, "profile"));
   try {
     await runCauseEffect(database.initialize());
     seed(database);

@@ -1,5 +1,5 @@
-import type { BrowserTab, BrowserTabLabel } from "@openbot/contracts/ipc";
-import type { BrowserHistoryEntry } from "@openbot/ui/features/browser/browser-suggestions";
+import type { BrowserTab, BrowserTabLabel } from "@brewbot/contracts/ipc";
+import type { BrowserHistoryEntry } from "@brewbot/ui/features/browser/browser-suggestions";
 
 export interface AddressScene {
   tabs: BrowserTab[];

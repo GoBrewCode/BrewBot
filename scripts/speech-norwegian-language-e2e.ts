@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { CLOUD_SPEECH_MODELS, type SpeechLanguage } from "@openbot/contracts/ipc";
-import { speechLanguageOf, writtenInNorwegian } from "@openbot/contracts/speech-language";
+import { CLOUD_SPEECH_MODELS, type SpeechLanguage } from "@brewbot/contracts/ipc";
+import { speechLanguageOf, writtenInNorwegian } from "@brewbot/contracts/speech-language";
 import { Effect, Schema } from "effect";
 import { type SpeechFetch, speakInCloud } from "../src/main/voice-cloud-speech";
 

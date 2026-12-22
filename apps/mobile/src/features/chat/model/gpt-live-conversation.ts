@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export interface GptLiveTurn {
   step: "user-started" | "user-done" | "request-started" | "reply-started" | "reply-done";

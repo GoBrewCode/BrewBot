@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 // Shared by migration v45 and the separate new-database schema. IF NOT EXISTS, because this text is
 // both the migration and the tail of the latest schema.
@@ -18,7 +18,7 @@ export const BROWSER_PROFILE_SCHEMA_SQL = `
   );
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 45,
   name: "browser-profiles",
   // Only creates a table, so no foreign-key pause and no vacuum. No agent names a profile yet, so

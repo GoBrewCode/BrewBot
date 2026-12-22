@@ -1,14 +1,14 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { AgentTask } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { taskTone } from "@openbot/team-client/agent-tasks";
-import { buttonVariants } from "@openbot/ui";
-import { SwapLabel } from "@openbot/ui/components/SwapLabel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { AgentTaskMark, agentTaskStatus } from "@openbot/ui/features/conversation/AgentTasks";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { taskTone } from "@brewbot/team-client/agent-tasks";
+import { buttonVariants } from "@brewbot/ui";
+import { SwapLabel } from "@brewbot/ui/components/SwapLabel";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { AgentTaskMark, agentTaskStatus } from "@brewbot/ui/features/conversation/AgentTasks";
+import { useText } from "@brewbot/ui/text";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, For } from "solid-js";
 import { useAmbientMotion } from "../../ambient-motion";
 

@@ -1,10 +1,10 @@
-import { sha256 } from "@noble/hashes/sha2.js";
 import {
   decodeTeamProtocolV2FileChunk,
   decodeTeamProtocolV2FileControlFrame,
   encodeTeamProtocolV2Frame,
-} from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/v2";
+import { sourceText } from "@brewbot/i18n/source";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Effect } from "effect";
 import { bytesToBase64 } from "./base64";
 import { type ClientTimer, clientRuntime } from "./client-runtime";

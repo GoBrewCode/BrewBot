@@ -3,16 +3,16 @@ import {
   type CreditMediaModel,
   creditMediaCost,
   creditMediaSpendable,
-} from "@openbot/contracts/credit-media";
-import { creditModelMakerNamed } from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credit-media";
+import { creditModelMakerNamed } from "@brewbot/contracts/credits";
 import type {
   AgentApproval,
   MediaApprovalBalance,
   MediaApprovalChoice,
   MediaApprovalOffer,
   MediaApprovalRead,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   Button,
   Check,
@@ -35,11 +35,11 @@ import {
   toast,
   Volume2,
   VolumeX,
-} from "@openbot/ui";
-import { CreditAmount } from "@openbot/ui/features/credits/CreditIcon";
-import { MakerLogo } from "@openbot/ui/features/credits/MakerLogo";
-import { createPickerFades } from "@openbot/ui/features/workflows/WorkflowPicker";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { CreditAmount } from "@brewbot/ui/features/credits/CreditIcon";
+import { MakerLogo } from "@brewbot/ui/features/credits/MakerLogo";
+import { createPickerFades } from "@brewbot/ui/features/workflows/WorkflowPicker";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createStore, Show, untrack } from "solid-js";
 import type { CreditsHoldControls } from "./CreditsHoldCard";

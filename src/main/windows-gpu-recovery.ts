@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app } from "electron";
 import { isMissingFileError } from "../backend/file-errors";
 import { APP_BEHAVIOR_PREFERENCE_FILE, gpuTurnedOff } from "./app-behavior-service";
 
-const SOFTWARE_SESSION_ARGUMENT = "--openbot-software-rendering-session";
+const SOFTWARE_SESSION_ARGUMENT = "--brewbot-software-rendering-session";
 const RESTART_LOOP_LIMIT = 10;
 const RESTART_LOOP_WINDOW_MS = 60_000;
 const REPEATED_FAILURE_LIMIT = 6;
 const REPEATED_FAILURE_WINDOW_MS = 30 * 60_000;
 
-const logger = createOpenBotLogger("windows-gpu");
+const logger = createBrewBotLogger("windows-gpu");
 
 export interface ConfigureWindowsGpuOptions {
   ownsInstance: boolean;
@@ -90,14 +90,14 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     const stopped = `The GPU process stopped (${details.reason}, exit code ${details.exitCode}).`;
     if (onCpu && restartLoop) {
       quitting = true;
-      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so OpenBot quits.`);
+      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so BrewBot quits.`);
       app.quit();
       return;
     }
     if (softwareRestartWanted && restartLoop && !onCpu) {
       quitting = true;
       logger.error(
-        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so OpenBot restarts on the CPU now.`,
+        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so BrewBot restarts on the CPU now.`,
       );
       if (restart) {
         restart.now();
@@ -113,7 +113,7 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     }
     softwareRestartWanted = true;
     recentExits = exitWindow(RESTART_LOOP_WINDOW_MS);
-    logger.warn(`${stopped} It stops too often, so OpenBot restarts on the CPU when the agents are idle.`);
+    logger.warn(`${stopped} It stops too often, so BrewBot restarts on the CPU when the agents are idle.`);
     restart?.whenIdle();
   });
   return recovery;

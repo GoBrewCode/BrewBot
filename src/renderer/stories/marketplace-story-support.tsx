@@ -1,4 +1,4 @@
-import { X_AGENT_LISTING_ID, X_EXTENSION_URL } from "@openbot/contracts/browser-extension-x";
+import { X_AGENT_LISTING_ID, X_EXTENSION_URL } from "@brewbot/contracts/browser-extension-x";
 import {
   AVATAR_HUES,
   type ClientAgentSummary,
@@ -14,12 +14,12 @@ import {
   type McpSignInApp,
   type McpSignInState,
   type SkillCategory,
-} from "@openbot/contracts/ipc";
-import type { McpConnectFlow } from "@openbot/contracts/mcp-connect-flows";
-import { sourceText } from "@openbot/i18n";
-import { CONNECTOR_LISTINGS } from "@openbot/ui/features/connectors/connector-catalog";
-import { Marketplace } from "@openbot/ui/features/marketplace/Marketplace";
-import { AgentsDialog } from "@openbot/ui/features/marketplace/MarketplaceAgentsDialog";
+} from "@brewbot/contracts/ipc";
+import type { McpConnectFlow } from "@brewbot/contracts/mcp-connect-flows";
+import { sourceText } from "@brewbot/i18n";
+import { CONNECTOR_LISTINGS } from "@brewbot/ui/features/connectors/connector-catalog";
+import { Marketplace } from "@brewbot/ui/features/marketplace/Marketplace";
+import { AgentsDialog } from "@brewbot/ui/features/marketplace/MarketplaceAgentsDialog";
 import {
   type MarketplaceAgent,
   type MarketplaceApp,
@@ -28,15 +28,15 @@ import {
   type MarketplaceAppsBlock,
   type MarketplaceModel,
   X_APP_ID,
-} from "@openbot/ui/features/marketplace/marketplace-model";
+} from "@brewbot/ui/features/marketplace/marketplace-model";
 import {
   createMarketplaceNavigation,
   type MarketplaceNavigation,
-} from "@openbot/ui/features/marketplace/marketplace-view";
-import { McpConnectDialog } from "@openbot/ui/features/settings/McpConnectDialog";
-import type { McpConnectSubject } from "@openbot/ui/features/settings/McpConnectShell";
-import type { MarketplacePluginApp } from "@openbot/ui/features/settings/marketplace-plugins";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/marketplace/marketplace-view";
+import { McpConnectDialog } from "@brewbot/ui/features/settings/McpConnectDialog";
+import type { McpConnectSubject } from "@brewbot/ui/features/settings/McpConnectShell";
+import type { MarketplacePluginApp } from "@brewbot/ui/features/settings/marketplace-plugins";
+import { currentText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, onSettled, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";

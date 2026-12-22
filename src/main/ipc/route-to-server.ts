@@ -1,5 +1,5 @@
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 let localAvailable = () => true;
 

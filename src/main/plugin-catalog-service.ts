@@ -1,10 +1,10 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { decodePluginCatalog, PLUGIN_CATALOG_PATH, type PluginCatalog } from "@openbot/contracts/plugin-catalog";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { decodePluginCatalog, PLUGIN_CATALOG_PATH, type PluginCatalog } from "@brewbot/contracts/plugin-catalog";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Clock, Effect, Schema } from "effect";
 import { type CatalogPluginServer, catalogPluginServersOf, catalogPluginSlug } from "./analytics-plugin-catalog";
 
-const logger = createOpenBotLogger("plugin-catalog");
+const logger = createBrewBotLogger("plugin-catalog");
 
 const CATALOG_LIFETIME_MS = 30 * 60 * 1000;
 const CATALOG_REQUEST_TIMEOUT_MS = 10_000;

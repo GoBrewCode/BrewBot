@@ -17,8 +17,8 @@ export const messages = {
   "notification.channelMessage": "Ha inviato un messaggio.",
   "notification.usageLimit.title": "L’account {provider} ha raggiunto il limite",
   "notification.usageLimit.body": {
-    one: "{count} agente aspetta. OpenBot riproverà più tardi.",
-    other: "{count} agenti aspettano. OpenBot riproverà più tardi.",
+    one: "{count} agente aspetta. BrewBot riproverà più tardi.",
+    other: "{count} agenti aspettano. BrewBot riproverà più tardi.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} agente è in attesa. Si azzera {reset}.",
@@ -30,7 +30,7 @@ export const messages = {
   "notification.machineAlert.body":
     "Ha superato la soglia di avviso di {level}. Vedi Impostazioni server > Archiviazione.",
   "notification.test": "Le notifiche sono attive.",
-  "notification.welcome": "Quando un agente ha bisogno di te, OpenBot ti avvisa qui.",
+  "notification.welcome": "Quando un agente ha bisogno di te, BrewBot ti avvisa qui.",
   "notification.toast.region": "Notifiche",
   "notification.toast.close": "Chiudi la notifica",
 } as const satisfies PartialTranslation<typeof source>;

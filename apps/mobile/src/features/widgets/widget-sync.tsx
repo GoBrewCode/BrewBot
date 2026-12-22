@@ -1,6 +1,6 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import { ROUTINE_MINIMUM_INTERVAL_MINUTES } from "@openbot/contracts/ipc";
-import type { RemoteWorkspacePreferences } from "@openbot/team-client";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import { ROUTINE_MINIMUM_INTERVAL_MINUTES } from "@brewbot/contracts/ipc";
+import type { RemoteWorkspacePreferences } from "@brewbot/team-client";
 import { useQueries } from "@tanstack/react-query";
 import { type ReactNode, useCallback, useEffect, useRef } from "react";
 import { useCSSVariable } from "uniwind";
@@ -149,7 +149,7 @@ function WidgetKitSync({
   preferences,
 }: WidgetSyncProps & { kit: WidgetKit }): null {
   const text = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const actions = useMobileWorkspaceActions();
   const liveState = actions.liveState;
   const sidebarByServer = useMobileWorkspaceSelector((current) => current.sidebarByServer);

@@ -1,5 +1,5 @@
-import type { RoutineCalendarInput } from "@openbot/contracts/ipc";
-import { addCalendarDays, type CalendarDay, calendarWeekStart } from "@openbot/team-client/routine-calendar-dates";
+import type { RoutineCalendarInput } from "@brewbot/contracts/ipc";
+import { addCalendarDays, type CalendarDay, calendarWeekStart } from "@brewbot/team-client/routine-calendar-dates";
 import type { QueryClient } from "@tanstack/react-query";
 import { type QueryScope, queryKeys } from "@/features/workspace/model/query-keys";
 import type { MobileWorkspaceContextValue } from "@/features/workspace/model/workspace-types";

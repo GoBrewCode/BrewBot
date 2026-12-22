@@ -3,8 +3,8 @@ import {
   canAdministerServer,
   type WorkflowNode,
   workflowReasoningEfforts,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { useQuery } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
@@ -95,7 +95,7 @@ function TextField({
 
 function AgentChoice({ node, agents }: { node: WorkflowNode; agents: readonly MobileAgent[] }) {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const setFields = useWorkflowDraft((state) => state.setFields);
   const selected = fieldText(node, "agentId");
   return (
@@ -227,7 +227,7 @@ const TARGET_DEFAULTS = {
 
 function OutputChoice({ node, draft }: { node: WorkflowNode; draft: WorkflowDraft }) {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const setFields = useWorkflowDraft((state) => state.setFields);
   const admin = useMobileWorkspaceSelector((current) =>
     canAdministerServer(current.servers.find((server) => server.id === draft.serverId)?.role),

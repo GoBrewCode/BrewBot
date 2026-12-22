@@ -1,7 +1,7 @@
-import { type BillingPlanId, memberLimitForPlan } from "@openbot/contracts/billing";
-import { LICENSE_INCLUDED_USERS } from "@openbot/contracts/license";
-import { REFERRAL_CODE_MAX_AGE_DAYS } from "@openbot/contracts/referral";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+import { type BillingPlanId, memberLimitForPlan } from "@brewbot/contracts/billing";
+import { LICENSE_INCLUDED_USERS } from "@brewbot/contracts/license";
+import { REFERRAL_CODE_MAX_AGE_DAYS } from "@brewbot/contracts/referral";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import { slot } from "./text-slots";
 
 const REFERRAL_SLOTS = {

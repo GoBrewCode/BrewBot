@@ -4,9 +4,9 @@ import type {
   AgentSessionSettings,
   AskSideQuestionInput,
   AttachmentSummary,
+  BrewBotDesktopApi,
   FilePreview,
   NearWalletDesktopApi,
-  OpenBotDesktopApi,
   ResetAgentSessionSettingInput,
   RetryTurnInput,
   SaveSkillSuggestionInput,
@@ -15,10 +15,10 @@ import type {
   TestRoutineInput,
   UpdateAgentEmailSendInput,
   WithdrawFeedbackResult,
-} from "@openbot/contracts/ipc";
-import type { AgentMemorySourceApi } from "@openbot/ui/features/conversation/AgentMemorySource";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
-import type { ImageCopies } from "@openbot/ui/features/conversation/ImageLightbox";
+} from "@brewbot/contracts/ipc";
+import type { AgentMemorySourceApi } from "@brewbot/ui/features/conversation/AgentMemorySource";
+import type { AttachmentMediaSource } from "@brewbot/ui/features/conversation/AttachmentCards";
+import type { ImageCopies } from "@brewbot/ui/features/conversation/ImageLightbox";
 import type { AgentSkillCalls, SkillCatalogCalls } from "../../skills-port";
 import type { AgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
 import type { BrowserProfileCalls } from "../browser/browser-profiles-port";
@@ -33,14 +33,14 @@ import type { CodexLivePort } from "./stores/codex-live-conversation-store";
 import type { GeminiLivePort } from "./stores/gemini-live-conversation-store";
 
 type DraftImportApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   "discardDraftAttachment" | "importAttachmentData" | "onAttachmentImport"
 >;
 
 export interface ConversationRuntime {
   agent: DraftImportApi &
     Pick<
-      OpenBotDesktopApi["agent"],
+      BrewBotDesktopApi["agent"],
       | "downloadAttachments"
       | "editQueuedMessage"
       | "listInstalledSkills"
@@ -54,14 +54,14 @@ export interface ConversationRuntime {
       | "respondToBrowserSecret"
       | "setMessageReaction"
     > &
-    Partial<Pick<OpenBotDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "testMcpServer">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "readSpreadsheetCell" | "editSpreadsheetCell">> &
+    Partial<Pick<BrewBotDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
+    Partial<Pick<BrewBotDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
+    Partial<Pick<BrewBotDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
+    Partial<Pick<BrewBotDesktopApi["agent"], "testMcpServer">> &
+    Partial<Pick<BrewBotDesktopApi["agent"], "readSpreadsheetCell" | "editSpreadsheetCell">> &
     Partial<
       Pick<
-        OpenBotDesktopApi["agent"],
+        BrewBotDesktopApi["agent"],
         | "openSpreadsheetPreview"
         | "renderSpreadsheetViewport"
         | "readSpreadsheetMedia"
@@ -70,7 +70,7 @@ export interface ConversationRuntime {
       >
     >;
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    BrewBotDesktopApi["browser"],
     | "capturePreview"
     | "closePictureInPicture"
     | "closeWindow"
@@ -95,7 +95,7 @@ export interface ConversationRuntime {
     | "takeControl"
   >;
   voice: Pick<
-    OpenBotDesktopApi["voice"],
+    BrewBotDesktopApi["voice"],
     | "getSettings"
     | "setSettings"
     | "getServer"
@@ -110,7 +110,7 @@ export interface ConversationRuntime {
     | "cancelStream"
     | "onStreamTranscript"
   >;
-  openUrl: OpenBotDesktopApi["openUrl"];
+  openUrl: BrewBotDesktopApi["openUrl"];
   askSideQuestion?: ((input: AskSideQuestionInput) => Promise<string>) | undefined;
   sideQuestionThreads?: boolean | undefined;
   dictation?: boolean | undefined;
@@ -145,7 +145,7 @@ export interface ConversationRuntime {
         eventRoutines?: EventRoutinesApi | undefined;
         memorySource?: AgentMemorySourceApi | undefined;
         emailSend?: AgentEmailSendCalls | undefined;
-        meetModelSettings?: OpenBotDesktopApi["agent"]["meetModelSettings"] | undefined;
+        meetModelSettings?: BrewBotDesktopApi["agent"]["meetModelSettings"] | undefined;
         sessionSettings?:
           | {
               read(agentId: string): Promise<AgentSessionSettings>;

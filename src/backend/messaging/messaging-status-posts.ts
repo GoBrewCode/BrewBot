@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { isMessagingStatusTexts, type MessagingStatusTexts } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isMessagingStatusTexts, type MessagingStatusTexts } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { writeJsonFileAtomically } from "../atomic-json-file";
 
-const logger = createOpenBotLogger("messaging-status-posts");
+const logger = createBrewBotLogger("messaging-status-posts");
 
 const Target = Schema.Struct({ platformChannelId: Schema.String, replyThreadId: Schema.NullOr(Schema.String) });
 

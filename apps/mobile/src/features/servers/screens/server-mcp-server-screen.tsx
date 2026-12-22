@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { McpServerConfig, McpTestResult, McpTransport } from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { McpServerConfig, McpTestResult, McpTransport } from "@brewbot/contracts/ipc";
+import { matchingSourceKeys } from "@brewbot/i18n/source";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";

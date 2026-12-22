@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "Поиск в OpenBot",
+  "conversation.globalSearch.title": "Поиск в BrewBot",
   "conversation.globalSearch.filter": "Отфильтровать результаты",
   "conversation.globalSearch.tab.all": "Все",
   "conversation.globalSearch.tab.messages": "Сообщения",
@@ -124,7 +124,7 @@ export const messages = {
   "conversation.threads.error.start": "Не удалось начать ветку.",
   "conversation.threads.error.branch": "Не удалось создать ответвление чата.",
   "conversation.threads.error.send": "Не удалось отправить сообщение в ветку.",
-  "conversation.threads.error.files": "Этот сервер не принимает файлы в ветках. Обновите на нём OpenBot.",
+  "conversation.threads.error.files": "Этот сервер не принимает файлы в ветках. Обновите на нём BrewBot.",
   "conversation.threads.error.stop": "Не удалось остановить ветку.",
   "conversation.threads.error.archive": "Не удалось архивировать ветку.",
   "conversation.threads.error.restore": "Не удалось восстановить ветку.",

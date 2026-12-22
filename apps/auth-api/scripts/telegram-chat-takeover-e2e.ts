@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Effect, Exit } from "effect";
 import { RemoteControlPlane, RemoteControlPlaneError } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
@@ -33,7 +33,7 @@ interface Check {
   evidence: string;
 }
 
-const logger = createOpenBotLogger("telegram-chat-takeover-e2e");
+const logger = createBrewBotLogger("telegram-chat-takeover-e2e");
 const checks: Check[] = [];
 
 async function check(name: string, run: () => Promise<string>) {

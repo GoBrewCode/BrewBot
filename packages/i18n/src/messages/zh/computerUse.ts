@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "屏幕录制",
-  "computerUse.permission.screenRecording.description": "让 OpenBot 查看应用窗口。",
+  "computerUse.permission.screenRecording.description": "让 BrewBot 查看应用窗口。",
   "computerUse.permission.screenRecording.stillMissing":
-    "如果开关已经打开，请用 − 从“屏幕与系统音频录制”中移除 OpenBot，然后重新添加。之后重启 OpenBot。",
+    "如果开关已经打开，请用 − 从“屏幕与系统音频录制”中移除 BrewBot，然后重新添加。之后重启 BrewBot。",
   "computerUse.permission.screenRecording.pane": "屏幕与系统音频录制",
   "computerUse.permission.accessibility.title": "辅助功能",
-  "computerUse.permission.accessibility.description": "让 OpenBot 可以点击和输入。",
+  "computerUse.permission.accessibility.description": "让 BrewBot 可以点击和输入。",
   "computerUse.permission.accessibility.stillMissing":
-    "如果开关已经打开，请用 − 从“辅助功能”中移除 OpenBot，然后重新添加。",
+    "如果开关已经打开，请用 − 从“辅助功能”中移除 BrewBot，然后重新添加。",
   "computerUse.permission.accessibility.pane": "辅助功能",
-  "computerUse.error.check": "OpenBot 未能检查 Computer Use。",
-  "computerUse.error.openSettings": "OpenBot 无法打开“系统设置”。",
-  "computerUse.error.startDriver": "OpenBot 无法启动 Computer Use 驱动程序。",
+  "computerUse.error.check": "BrewBot 未能检查 Computer Use。",
+  "computerUse.error.openSettings": "BrewBot 无法打开“系统设置”。",
+  "computerUse.error.startDriver": "BrewBot 无法启动 Computer Use 驱动程序。",
   "computerUse.checkAgain": "再检查一次",
   "computerUse.checking": "Computer Use 检查中",
   "computerUse.unavailable.title": "Computer Use 还不能使用",
@@ -24,15 +24,15 @@ export const messages = {
   "computerUse.browserProfileAccess.description":
     "获准使用这台电脑的所有智能体均可通过远程调试访问你在 Chrome 和其他受支持浏览器中的账号。更改此设置会重启电脑使用功能。",
   "computerUse.ready.title": "Computer Use 已准备好",
-  "computerUse.ready.description": "OpenBot 可以查看这台电脑上的应用并与之交互。此系统无需额外权限。",
+  "computerUse.ready.description": "BrewBot 可以查看这台电脑上的应用并与之交互。此系统无需额外权限。",
   "computerUse.limited.title": "Computer Use 在此桌面上受限",
   "computerUse.openSettingsFailed.title": "无法打开“系统设置”",
   "computerUse.restartRequired.title": "需要重启",
   "computerUse.restartRequired.description":
-    "macOS 仍在阻止点击和输入。如果重启后仍出现此问题，请从“辅助功能”中移除 OpenBot，然后重新添加。",
-  "computerUse.restartRequired.action": "重启 OpenBot",
+    "macOS 仍在阻止点击和输入。如果重启后仍出现此问题，请从“辅助功能”中移除 BrewBot，然后重新添加。",
+  "computerUse.restartRequired.action": "重启 BrewBot",
   "computerUse.compact.title": "打开 Computer Use",
-  "computerUse.compact.description": "让 OpenBot 查看这台电脑上的应用并与之交互。",
+  "computerUse.compact.description": "让 BrewBot 查看这台电脑上的应用并与之交互。",
   "computerUse.granted": "已授权",
   "computerUse.opening": "打开中…",
   "computerUse.manage": "管理",
@@ -49,5 +49,5 @@ export const messages = {
   "computerUse.help.showInFinder": "在 Finder 中显示",
   "computerUse.help.revealFailed": "无法在 Finder 中显示该应用程序。",
   "computerUse.help.dragFailed": "无法拖动该应用程序。",
-  "computerUse.highlight.working": "OpenBot 正在 {title} 里工作",
+  "computerUse.highlight.working": "BrewBot 正在 {title} 里工作",
 } as const satisfies PartialTranslation<typeof source>;

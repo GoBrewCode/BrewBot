@@ -6,7 +6,7 @@ import {
   chatVisualFrameUrl,
   chatVisualStaticDocument,
   chatVisualStaticFrameUrl,
-} from "@openbot/contracts/chat-visual";
+} from "@brewbot/contracts/chat-visual";
 import { createEffect, Match, onSettled, Switch } from "solid-js";
 import { useAmbientMotion } from "../../ambient-motion";
 import { documentColorScheme } from "../../document-color-scheme";

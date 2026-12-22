@@ -19,7 +19,7 @@ export const messages = {
   "error.billing.licenseUsersInUse": "لا يمكن أن يكون عدد مستخدمي الترخيص أقل من عدد من يستخدمونه الآن.",
   "error.billing.licensePaymentFailed": "أخفق الدفع مقابل المستخدمين المضافين. حدّث طريقة الدفع وأعد المحاولة.",
   "error.billing.licenseUnavailable": "التراخيص غير متاحة الآن.",
-  "error.billing.googleAppsHostRequired": "يمكن لخادم OpenBot فقط شراء استدعاءات تطبيقات Google.",
+  "error.billing.googleAppsHostRequired": "يمكن لخادم BrewBot فقط شراء استدعاءات تطبيقات Google.",
   "error.billing.googleAppsRequestInvalid": "طلب استدعاءات تطبيقات Google غير صالح.",
   "error.billing.googleAppsMonthInvalid": "يمكنك شراء استدعاءات تطبيقات Google لهذا الشهر أو الشهر الماضي فقط.",
   "error.billing.googleAppsBlockReleased": "توقف شراء استدعاءات تطبيقات Google هذا. أرسله مرة أخرى بمعرّف طلب جديد.",
@@ -29,7 +29,7 @@ export const messages = {
   "error.billing.licenseOneUser": "هذا الترخيص لمستخدم واحد. غيّره إلى Team لإضافة مستخدمين.",
   "error.billing.licensePlanChange": "لا يمكن تغيير هذا الترخيص إلى تلك الخطة. ألغِه واشترِ الخطة الجديدة.",
   "error.billing.noLicense": "لا ترخيص لهذا الحساب.",
-  "error.billing.countryRequired": "حدّد بلد الفوترة قبل الدفع. حدّث OpenBot لتفعل ذلك، ثم أعد المحاولة.",
+  "error.billing.countryRequired": "حدّد بلد الفوترة قبل الدفع. حدّث BrewBot لتفعل ذلك، ثم أعد المحاولة.",
   "error.billing.detailsInvalid": "تحقّق من البلد ورقم ضريبة القيمة المضافة. يجب أن يكون الرقم للبلد المختار.",
   "error.billing.vatIdInvalid":
     "لا يعرف نظام ضريبة القيمة المضافة في الاتحاد الأوروبي هذا الرقم. تحقّق من الرقم أو تابع بدون رقم ضريبي.",

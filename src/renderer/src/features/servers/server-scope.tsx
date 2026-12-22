@@ -1,13 +1,13 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { SIDEBAR_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import { SYNC_CAPABILITY } from "@openbot/contracts/team-protocol/sync-v1";
-import { createRemoteConnectionRecovery, type RemoteRecoveryStatus } from "@openbot/team-client/remote-recovery";
-import { markRemoteSync } from "@openbot/team-client/sync-profile";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+import type { ChannelSummary } from "@brewbot/contracts/ipc";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_HIDDEN_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { SIDEBAR_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
+import { SYNC_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-v1";
+import { createRemoteConnectionRecovery, type RemoteRecoveryStatus } from "@brewbot/team-client/remote-recovery";
+import { markRemoteSync } from "@brewbot/team-client/sync-profile";
+import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { currentText } from "@brewbot/ui/text";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import {
   createEffect,
   createMemo,

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { MARKDOWN_PREVIEW_SOURCE_LIMIT, markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { MARKDOWN_PREVIEW_SOURCE_LIMIT, markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
 import { createRoot } from "solid-js";
 import {
   parseFinishedChatMarkdown,

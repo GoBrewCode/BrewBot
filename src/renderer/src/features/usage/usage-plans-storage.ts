@@ -1,4 +1,4 @@
-import { isUsageSavingsProvider, type UsagePlanChoices, usagePlanIds } from "@openbot/ui/features/usage/usage-savings";
+import { isUsageSavingsProvider, type UsagePlanChoices, usagePlanIds } from "@brewbot/ui/features/usage/usage-savings";
 import { z } from "zod";
 
 export type UsagePlansByServer = Record<string, UsagePlanChoices>;

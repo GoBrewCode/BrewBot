@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
@@ -10,7 +10,7 @@ import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { refreshThreadOrder } from "../src/backend/database/thread-message-order";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 function option(name: string): string | undefined {
   return process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -62,7 +62,7 @@ function timed<Result>(run: () => Result): { ms: number; result: Result } {
 }
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-older-count-bench-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 interface Timing {
   olderCount: number | undefined;
   oldestAt: string | undefined;

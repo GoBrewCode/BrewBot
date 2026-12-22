@@ -1,4 +1,4 @@
-import { agentSteersTurns } from "@openbot/contracts/agent-providers";
+import { agentSteersTurns } from "@brewbot/contracts/agent-providers";
 import type {
   AgentSummary,
   ConversationMessageSender,
@@ -8,10 +8,10 @@ import type {
   SteerQueuedMessageInput,
   TeamRole,
   UpdateQueuedMessageInput,
-} from "@openbot/contracts/ipc";
-import type { ClientComputerInfo } from "@openbot/contracts/team-protocol/client-computer-v1";
-import { QueueEditRejectedError, type QueueEditRequest } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { QueueEditRejectedError, type QueueEditRequest } from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentProvider } from "../agent-client";
 import type { AgentStore } from "../agent-store";

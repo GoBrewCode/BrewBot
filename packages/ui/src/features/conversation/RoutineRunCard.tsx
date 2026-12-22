@@ -6,7 +6,7 @@ import {
   Ellipsis,
   MessageCircle,
   Square,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createMemo, Show } from "solid-js";
 import type { RoutineRunCardControls, RoutineRunMarkerModel } from "../../data";
 import { useText } from "../../text";

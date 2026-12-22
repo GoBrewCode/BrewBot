@@ -1,6 +1,6 @@
-import { referralCodeFromInput } from "@openbot/contracts/referral";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import { classifyFailure } from "@openbot/telemetry";
+import { referralCodeFromInput } from "@brewbot/contracts/referral";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
+import { classifyFailure } from "@brewbot/telemetry";
 import * as Crypto from "expo-crypto";
 import { openBrowserAsync } from "expo-web-browser";
 import { useRef, useState } from "react";

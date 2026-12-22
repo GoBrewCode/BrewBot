@@ -1,11 +1,11 @@
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import type { Browser } from "@e2e-dev/web";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
 import { expect } from "e2e";
 import { isLiveProvider, LIVE_MODELS, type LiveProvider } from "./targets";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 

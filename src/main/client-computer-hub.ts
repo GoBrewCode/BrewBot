@@ -13,7 +13,7 @@ import {
   clientComputerAgentColor,
   clientComputerNeedsComputerUse,
   clientComputerWaitMs,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect } from "effect";
 import { type ClientComputer, ClientComputerFailed } from "../backend/agent/client-computer-tools";
 

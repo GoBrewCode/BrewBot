@@ -1,6 +1,6 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 86,
   name: "proactive-assistance",
   up: (db) =>

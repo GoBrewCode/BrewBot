@@ -1,10 +1,10 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { playableMediaKind } from "@openbot/contracts/attachment-files";
-import { rewriteAttachmentReferences } from "@openbot/contracts/attachment-references";
-import type { ImageSize } from "@openbot/contracts/image-size";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { playableMediaKind } from "@brewbot/contracts/attachment-files";
+import { rewriteAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import type { ImageSize } from "@brewbot/contracts/image-size";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentRuntimeWorkItem,
   AgentTaskAwaitedReply,
@@ -22,7 +22,7 @@ import type {
   QueuedMessageReceipt,
   QueueSnapshot,
   QueueSteerFallback,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_EXCHANGE_ITEM_TYPE,
   AGENT_RUNTIME_ATTENTION_LIMIT,
@@ -33,11 +33,11 @@ import {
   isConversationMessageSender,
   isMessageReaction,
   QUEUE_STEER_FALLBACKS,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { QueueEditRejectedError } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { QueueEditRejectedError } from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
 import {
   AttachmentFiles,
@@ -59,12 +59,12 @@ import { withTransaction } from "./database/sqlite-transaction";
 import { type DeliveryTurnStarts, turnStartedAt } from "./delivery-turn-start";
 import { MailboxDeliveryGate } from "./mailbox-delivery-gate";
 import { runIdOrigins } from "./message-run-ids";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { BrewBotDatabase } from "./openbot-database";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
 import { isSlashCommand } from "./slash-command";
 
-const logger = createOpenBotLogger("mailbox-store");
+const logger = createBrewBotLogger("mailbox-store");
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;
 const FAILED_REQUEST_REASON_LIMIT = 2_000;
 const FAILED_REQUEST_KEY_PREFIX = "failed-request:";
@@ -407,7 +407,7 @@ export const MESSAGING_LANE = "\u0001messaging";
 export class MailboxStore {
   readonly #statePath: string;
   readonly #files: AttachmentFiles;
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
   readonly #queueUpdates = new Set<string>();
   readonly #draftsInUse = new Map<string, number>();
   readonly #holdEnqueueDrafts = <A, E>(effect: Effect.Effect<A, E>, input: EnqueueInput) =>
@@ -464,7 +464,7 @@ export class MailboxStore {
     idempotencyDeletes: new Set<string>(),
   };
 
-  constructor(userDataPath: string, sharedRoot: string, database: OpenBotDatabase) {
+  constructor(userDataPath: string, sharedRoot: string, database: BrewBotDatabase) {
     this.#statePath = join(userDataPath, "mailbox.json");
     this.#files = new AttachmentFiles({ userDataPath, sharedRoot });
     this.#database = database;
@@ -490,7 +490,7 @@ export class MailboxStore {
         this.#state = normalizeStoredState(persisted.state);
         for (const row of persisted.skippedRows) if (row.kind === "draft" && row.id) skippedDraftIds.push(row.id);
         if (persisted.skippedRows.length > 0) {
-          logger.warn("Stored mailbox rows that OpenBot cannot read were left out.", {
+          logger.warn("Stored mailbox rows that BrewBot cannot read were left out.", {
             skippedRows: persisted.skippedRows,
           });
         } else if (!sameJson(this.#state, stored)) {
@@ -3228,12 +3228,12 @@ export class MailboxStore {
       text: [
         "Status: blocked",
         workEvidence
-          ? `Result: OpenBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
+          ? `Result: BrewBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
           : outcome === "failed"
-            ? `Result: OpenBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
+            ? `Result: BrewBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
             : steered
-              ? "Result: OpenBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
-              : "Result: OpenBot note, not written by this teammate: the teammate's turn stopped when OpenBot or its provider restarted, before the teammate answered. Part of the work can be done.",
+              ? "Result: BrewBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
+              : "Result: BrewBot note, not written by this teammate: the teammate's turn stopped when BrewBot or its provider restarted, before the teammate answered. Part of the work can be done.",
         `Evidence: ${workEvidence ? workEvidence.lines.join(" ") : "none"}`,
         workEvidence
           ? `Unblock: ${workEvidence.unblock}`

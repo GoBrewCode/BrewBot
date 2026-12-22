@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AppMobileMessages, MobileTextKey } from "@openbot/i18n/mobile";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AppMobileMessages, MobileTextKey } from "@brewbot/i18n/mobile";
 import {
   ROUTINE_EVERY_DAY,
   ROUTINE_EVERY_HOURS,
@@ -14,7 +14,7 @@ import {
   routineYearlyDaysInMonth,
   sameRoutineDays,
   toggleRoutineDay,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { Typography } from "heroui-native";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";

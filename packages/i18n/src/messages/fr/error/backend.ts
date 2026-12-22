@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Les événements ne sont pas disponibles sur cet hôte.",
-  "error.backend.databaseIntegrity": "La base de données OpenBot a échoué à la vérification d’intégrité.",
+  "error.backend.databaseIntegrity": "La base de données BrewBot a échoué à la vérification d’intégrité.",
   "error.backend.creditsHoldAdminOnly":
     "Seul un propriétaire ou un administrateur de ce serveur peut autoriser les agents à utiliser des crédits.",
   "error.backend.creditsHoldShort": "Il n’y a pas encore assez de crédits.",
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Trop de vues de navigateur sont ouvertes sur cet hôte.",
   "error.backend.browserViewEnded": "La vue en direct de cette page est terminée.",
   "error.backend.browserViewFailed": "La vue en direct de cette page a échoué.",
-  "error.backend.windowTemporarilyUnavailable": "La fenêtre OpenBot est temporairement indisponible.",
-  "error.backend.windowUnavailable": "La fenêtre OpenBot est indisponible.",
+  "error.backend.windowTemporarilyUnavailable": "La fenêtre BrewBot est temporairement indisponible.",
+  "error.backend.windowUnavailable": "La fenêtre BrewBot est indisponible.",
   "error.backend.sunshineApiHttp": "L’API Sunshine a échoué avec HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "Impossible de réserver une famille de ports Sunshine libre pour le Bureau à distance.",
@@ -39,7 +39,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight a refusé l’appairage avec Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight n’a pas renvoyé de code PIN d’appairage.",
   "error.backend.moonlightPairingIncomplete": "L’appairage Moonlight ne s’est pas terminé.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web n’est pas une version intégrée d’OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web n’est pas une version intégrée de BrewBot.",
   "error.backend.moonlightEmptyResponse": "Moonlight a renvoyé une réponse vide.",
   "error.backend.remoteDesktopTimeout": "La demande de bureau à distance a expiré.",
   "error.backend.moonlightApiHttp": "L’API Moonlight a échoué avec HTTP {status}.",
@@ -61,12 +61,12 @@ export const messages = {
     "Cet hôte distant ne permet pas de prendre le contrôle d’un onglet du navigateur.",
   "error.backend.browserSignInUnsupported":
     "Cet hôte distant ne peut pas recevoir une connexion depuis cet ordinateur.",
-  "error.backend.browserSignInOpenFailed": "OpenBot n’a pas pu ouvrir la fenêtre de connexion.",
+  "error.backend.browserSignInOpenFailed": "BrewBot n’a pas pu ouvrir la fenêtre de connexion.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot n’a pas pu charger la page dans la fenêtre de connexion. Vérifiez la connexion internet, puis rouvrez la fenêtre de connexion.",
-  "error.backend.browserSignInReadFailed": "OpenBot n’a pas pu lire la connexion dans la fenêtre.",
+    "BrewBot n’a pas pu charger la page dans la fenêtre de connexion. Vérifiez la connexion internet, puis rouvrez la fenêtre de connexion.",
+  "error.backend.browserSignInReadFailed": "BrewBot n’a pas pu lire la connexion dans la fenêtre.",
   "error.backend.browserSignInSitePrompt":
-    "Ce site demande son propre nom d’utilisateur et son mot de passe. OpenBot ne peut pas envoyer ce type de connexion depuis cet ordinateur.",
+    "Ce site demande son propre nom d’utilisateur et son mot de passe. BrewBot ne peut pas envoyer ce type de connexion depuis cet ordinateur.",
   "error.backend.browserStopUnsupported": "Cet hôte distant ne peut pas arrêter le chargement d’une page.",
   "error.backend.browserLocationFailed": "Impossible de définir la position pour la page.",
   "error.backend.browserPermissionsUnsupported": "Cet hôte distant ne peut pas répondre aux demandes de position.",
@@ -81,23 +81,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine n’est pas devenu prêt. {reason}",
   "error.backend.channelLeadModelUnavailable": "Le modèle du responsable du canal est indisponible.",
   "error.backend.contextCompactionIneffective":
-    "La compaction ne réduit pas ce chat : après deux compactions, il utilise encore {percent} % de la fenêtre de contexte du modèle, donc OpenBot arrête de le compacter. Les outils et les instructions occupent la plus grande partie de la fenêtre. Désactive les serveurs MCP ou le contrôle de l'ordinateur dont cet agent n'a pas besoin, ou choisis un modèle avec une fenêtre plus grande. Puis démarre un nouveau chat.",
+    "La compaction ne réduit pas ce chat : après deux compactions, il utilise encore {percent} % de la fenêtre de contexte du modèle, donc BrewBot arrête de le compacter. Les outils et les instructions occupent la plus grande partie de la fenêtre. Désactive les serveurs MCP ou le contrôle de l'ordinateur dont cet agent n'a pas besoin, ou choisis un modèle avec une fenêtre plus grande. Puis démarre un nouveau chat.",
   "error.backend.contextCompactionStopped":
-    "Deux compactages de suite de cette discussion ont échoué, donc OpenBot ne la compacte plus automatiquement. Chaque essai envoie toute la discussion au modèle et consomme la limite de votre forfait. Sélectionnez « Compacter » pour réessayer, ou démarrez une nouvelle discussion.",
+    "Deux compactages de suite de cette discussion ont échoué, donc BrewBot ne la compacte plus automatiquement. Chaque essai envoie toute la discussion au modèle et consomme la limite de votre forfait. Sélectionnez « Compacter » pour réessayer, ou démarrez une nouvelle discussion.",
   "error.backend.contextCompactionRetrying":
-    "Le fournisseur n’a pas pu compacter cette discussion et réessaie. Les nouveaux messages de cette discussion attendent la fin du compactage. S’il ne se termine pas bientôt, OpenBot l’arrête et envoie vos messages.",
+    "Le fournisseur n’a pas pu compacter cette discussion et réessaie. Les nouveaux messages de cette discussion attendent la fin du compactage. S’il ne se termine pas bientôt, BrewBot l’arrête et envoie vos messages.",
   "error.backend.contextCompactionFailed":
     "Le compactage de cette discussion a échoué. La discussion n’a pas changé. Les messages en attente partent maintenant vers l’agent.",
   "error.backend.contextCompactionTimedOut":
-    "Le compactage de cette discussion a pris trop de temps, donc OpenBot l’a arrêté. La discussion n’a pas changé. Les messages en attente partent maintenant vers l’agent.",
+    "Le compactage de cette discussion a pris trop de temps, donc BrewBot l’a arrêté. La discussion n’a pas changé. Les messages en attente partent maintenant vers l’agent.",
   "error.backend.providerModelAtCapacity":
     "Le modèle est saturé. Le fournisseur réessaiera dans quelques minutes. Pour continuer maintenant, arrête le tour et choisis un autre modèle.",
   "error.backend.providerRetrying":
     "Le fournisseur a échoué {attempts} fois sur cette requête et réessaie. Si l'agent ne continue pas, arrête le tour.",
   "error.backend.providerRetryingLargeContext":
-    "Le fournisseur a échoué {attempts} fois sur cette requête et réessaie. Ce chat utilise {percent} % de la fenêtre de contexte du modèle. Si l'agent ne continue pas, arrête le tour : OpenBot compactera alors le chat avant le prochain message.",
+    "Le fournisseur a échoué {attempts} fois sur cette requête et réessaie. Ce chat utilise {percent} % de la fenêtre de contexte du modèle. Si l'agent ne continue pas, arrête le tour : BrewBot compactera alors le chat avant le prochain message.",
   "error.backend.sharedDataUnavailable": "Les données partagées sont indisponibles.",
-  "error.backend.shuttingDown": "OpenBot est en cours d’arrêt.",
+  "error.backend.shuttingDown": "BrewBot est en cours d’arrêt.",
   "error.backend.channelUnconfirmedStart":
     "Le canal a un démarrage de tâche non confirmé. Vérifiez son résultat avant de le supprimer.",
   "error.backend.channelNotFound": "Canal introuvable.",
@@ -191,7 +191,7 @@ export const messages = {
     "L’exécution s’est arrêtée sur une erreur, sans raison indiquée. Ouvrez l’exécution pour voir ce que l’agent a fait.",
   "error.backend.turnNotStarted": "Le fournisseur n’a pas démarré ce tour.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} n’a pas confirmé à temps qu’il a démarré ce message. OpenBot ne le renvoie pas, pour que le travail ne s’exécute pas deux fois. OpenBot attend jusqu’à 5 minutes que l’agent démarre.",
+    "{provider} n’a pas confirmé à temps qu’il a démarré ce message. BrewBot ne le renvoie pas, pour que le travail ne s’exécute pas deux fois. BrewBot attend jusqu’à 5 minutes que l’agent démarre.",
   "error.backend.turnStartAbandoned": "L’agent n’a pas démarré ce message en 5 minutes. Renvoyez le message.",
   "error.backend.routineResultConnectionOff":
     "Cette connexion de messagerie est désactivée ou supprimée. Choisissez un autre emplacement.",
@@ -237,7 +237,7 @@ export const messages = {
   "error.backend.fileGone": "Le fichier n’existe pas ou a déjà été supprimé.",
   "error.backend.managedAttachmentChanged": "La pièce jointe gérée est manquante ou a changé : {name}",
   "error.backend.mailboxStateCorrupt":
-    "L’état de la messagerie est corrompu ou provient d’une version plus récente d’OpenBot ; il ne sera pas écrasé.",
+    "L’état de la messagerie est corrompu ou provient d’une version plus récente de BrewBot ; il ne sera pas écrasé.",
   "error.backend.recipientDeleting":
     "Le destinataire est en cours de suppression. Réessayez une fois la suppression terminée.",
   "error.backend.recipientHidden": "Cet agent est masqué. Restaurez-le pour envoyer des messages.",
@@ -255,7 +255,7 @@ export const messages = {
   "error.backend.grokVideoNoQuota":
     "Votre compte Grok ne peut pas créer de vidéos. Générez plutôt la vidéo avec des crédits.",
   "error.backend.attachmentNotRegularFile": "Seuls les fichiers ordinaires peuvent être joints : {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot n’a pas pu copier {name}.",
+  "error.backend.attachmentCopyFailed": "BrewBot n’a pas pu copier {name}.",
   "error.backend.routineNameRequired": "Un nom de routine est requis.",
   "error.backend.routineNameTooLong": "Le nom de la routine est trop long.",
   "error.backend.routineInstructionRequired": "Une instruction de routine est requise.",
@@ -280,7 +280,7 @@ export const messages = {
   "error.backend.routineRunStarting":
     "Cette exécution de routine est encore en cours de démarrage. Réessayez après le début de son tour.",
   "error.backend.routineRunNoSession":
-    "OpenBot ne peut pas interrompre l’exécution de routine active, car sa session de fournisseur est indisponible.",
+    "BrewBot ne peut pas interrompre l’exécution de routine active, car sa session de fournisseur est indisponible.",
   "error.backend.interruptSelf": "Un agent ne peut pas s’interrompre lui-même.",
   "error.backend.interruptOtherWork":
     "Cet agent travaille sur une tâche que votre message n’a pas lancée. Seul l’utilisateur ou l’expéditeur de cette tâche peut l’arrêter.",
@@ -288,7 +288,7 @@ export const messages = {
     "Le tour de cet agent traite votre message et aussi un message de l’utilisateur ou d’un autre agent. Seul l’utilisateur peut l’arrêter, avec Arrêter l’agent dans le chat de cet agent.",
   "error.backend.interruptStarting": "Cet agent démarre encore un tour. Réessayez après le début du tour.",
   "error.backend.interruptNoSession":
-    "OpenBot ne peut pas interrompre cet agent, car sa session de fournisseur est indisponible.",
+    "BrewBot ne peut pas interrompre cet agent, car sa session de fournisseur est indisponible.",
   "error.backend.memoryTextRequired": "Le texte du souvenir est requis.",
   "error.backend.memoryTextTooLong": "Le texte du souvenir est trop long.",
   "error.backend.mcpServerGone": "Ce serveur MCP n’existe plus.",
@@ -309,7 +309,7 @@ export const messages = {
     "Ouvrez une attente dans votre propre discussion ou dans un fil secondaire. Une conversation de canal ou de messagerie ne peut pas attendre.",
   "error.backend.agentWaitNoteRequired": "Indiquez une courte note qui précise l’objet de l’attente.",
   "error.backend.agentWaitUnknownFields":
-    "{fields} : ce n’est pas un champ de openbot.await_event. Indiquez seulement note et, si besoin, routineId. OpenBot crée le waitId et le renvoie dans le résultat.",
+    "{fields} : ce n’est pas un champ de openbot.await_event. Indiquez seulement note et, si besoin, routineId. BrewBot crée le waitId et le renvoie dans le résultat.",
   "error.backend.agentWaitRoutineGone": "Cet agent n’a pas de routine avec cet identifiant.",
   "error.backend.agentWaitNoRoutine":
     "Seule une exécution de l’une de vos routines réveille une attente, et vous n’avez aucune routine. Créez-en une avec openbot.create_routine, puis ouvrez l’attente.",
@@ -323,9 +323,9 @@ export const messages = {
   "error.backend.messagePinLimit":
     "Cette discussion contient 50 messages épinglés. Désépinglez-en un avant d’en épingler un autre.",
   "error.backend.routineFlowHandoffFailed": "La routine n’a pas pu transmettre le travail à cet agent.",
-  "error.backend.mcpServerLimit": "OpenBot garde jusqu’à {limit} serveurs MCP.",
+  "error.backend.mcpServerLimit": "BrewBot garde jusqu’à {limit} serveurs MCP.",
   "error.backend.mcpServerNameTaken": "Un serveur MCP nommé {name} existe déjà.",
-  "error.backend.mcpServerInvalid": "OpenBot ne peut pas enregistrer cette configuration de serveur MCP.",
+  "error.backend.mcpServerInvalid": "BrewBot ne peut pas enregistrer cette configuration de serveur MCP.",
   "error.backend.mcpHeaderNameInvalid":
     "Les noms d’en-tête ne peuvent pas contenir d’espaces ni de symboles comme : ( ) /. Utilisez un nom comme Authorization et mettez la clé ou le jeton dans Valeur.",
   "error.backend.mcpServerNoAnswer": "Le serveur n’a pas répondu en {seconds} secondes.",
@@ -337,19 +337,19 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "Le serveur a refusé le compte avec lequel vous vous êtes connecté. Vérifiez que ce compte peut utiliser le service. Pour utiliser un autre compte, déconnectez-vous, puis reconnectez-vous.",
   "error.backend.mcpSignInClientRefused":
-    "Le serveur de connexion n’a pas accepté OpenBot à la fin de la connexion. Connectez-vous à nouveau : OpenBot s’enregistre de nouveau auprès du serveur.",
+    "Le serveur de connexion n’a pas accepté BrewBot à la fin de la connexion. Connectez-vous à nouveau : BrewBot s’enregistre de nouveau auprès du serveur.",
   "error.backend.googleSignInNeedsAccount":
-    "Connectez-vous d’abord à votre compte OpenBot. OpenBot en a besoin pour terminer une connexion à Google.",
-  "error.backend.googleSignInUnavailable": "OpenBot n’a pas pu terminer la connexion à Google. Réessayez plus tard.",
+    "Connectez-vous d’abord à votre compte BrewBot. BrewBot en a besoin pour terminer une connexion à Google.",
+  "error.backend.googleSignInUnavailable": "BrewBot n’a pas pu terminer la connexion à Google. Réessayez plus tard.",
   "error.backend.googleMcpDailyLimit":
-    "{service} a atteint la limite du jour d’OpenBot pour ce compte Google. Le service fonctionnera de nouveau demain.",
+    "{service} a atteint la limite du jour de BrewBot pour ce compte Google. Le service fonctionnera de nouveau demain.",
   "error.backend.googleMcpLimited": "Google limite l’utilisation de {service} pour le moment. Réessayez plus tard.",
   "error.backend.googleAppsLimitReached":
     "{service} est arrêté : ce serveur a utilisé sa limite mensuelle de crédits pour les apps Google. Un propriétaire ou un administrateur peut modifier la limite dans Paramètres du serveur > Apps Google.",
   "error.backend.googleAppsNoCredits":
     "{service} est arrêté : ce serveur n'a pas assez de crédits pour d'autres appels aux apps Google. Un propriétaire ou un administrateur peut acheter des crédits dans Paramètres du serveur > Apps Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "OpenBot ne peut pas obtenir de crédits pour les appels à {service} pour le moment. Réessayez plus tard.",
+    "BrewBot ne peut pas obtenir de crédits pour les appels à {service} pour le moment. Réessayez plus tard.",
   "error.backend.googleAppsMonthlyLimit":
     "Ce serveur n’a plus d’appels payés aux applications Google ce mois-ci. Ajoutez des crédits, puis réessayez.",
   "error.backend.mcpSignInAppRefused":
@@ -358,15 +358,15 @@ export const messages = {
     "Le serveur de connexion demande un secret client. Saisissez le secret client dans l’app de connexion de ce serveur, puis reconnectez-vous.",
   "error.backend.mcpCommandNotFound": "Commande introuvable : {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot ne trouve pas Paper. Installez Paper Desktop sur l’ordinateur qui exécute OpenBot. Lancez Paper Desktop, ouvrez un fichier, puis reconnectez-vous. Ou connectez l’app Paper Cloud, qui fonctionne sans Paper Desktop.",
+    "BrewBot ne trouve pas Paper. Installez Paper Desktop sur l’ordinateur qui exécute BrewBot. Lancez Paper Desktop, ouvrez un fichier, puis reconnectez-vous. Ou connectez l’app Paper Cloud, qui fonctionne sans Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Cet agent ne peut utiliser qu’un nombre limité de serveurs MCP. Pour utiliser ce serveur, désactivez un serveur MCP dont l’agent n’a pas besoin.",
   "error.backend.mcpRegistrationRefused":
-    "Le serveur de connexion n’accepte pas encore OpenBot comme application. Votre compte n’en est pas la cause. Utilisez un autre moyen de connexion, par exemple un serveur MCP local.",
+    "Le serveur de connexion n’accepte pas encore BrewBot comme application. Votre compte n’en est pas la cause. Utilisez un autre moyen de connexion, par exemple un serveur MCP local.",
   "error.backend.mcpRegistrationUnavailable":
-    "Le serveur de connexion ne peut pas enregistrer OpenBot comme application. Votre compte n’en est pas la cause. Pour vous connecter, enregistrez ce serveur dans Marketplace, Apps, puis ajoutez-lui une app de connexion.",
+    "Le serveur de connexion ne peut pas enregistrer BrewBot comme application. Votre compte n’en est pas la cause. Pour vous connecter, enregistrez ce serveur dans Marketplace, Apps, puis ajoutez-lui une app de connexion.",
   "error.backend.mcpSignInAppNeeded":
-    "Le serveur de connexion ne peut pas enregistrer OpenBot comme application. Votre compte n’en est pas la cause. Pour vous connecter, ouvrez ce serveur dans Marketplace, Apps, cliquez sur Tester la connexion, puis ajoutez une app de connexion.",
+    "Le serveur de connexion ne peut pas enregistrer BrewBot comme application. Votre compte n’en est pas la cause. Pour vous connecter, ouvrez ce serveur dans Marketplace, Apps, cliquez sur Tester la connexion, puis ajoutez une app de connexion.",
   "error.backend.mcpSignInAbandonedGeneric": "La connexion a été abandonnée.",
   "error.backend.mcpSignInForgotten": "La connexion MCP a été oubliée pendant son exécution.",
   "error.backend.mcpSignInAbandoned": "La connexion MCP a été abandonnée.",
@@ -375,11 +375,11 @@ export const messages = {
   "error.backend.mcpSignInRequired":
     "Ce serveur demande une connexion. Choisissez « Se connecter » pour continuer dans votre navigateur.",
   "error.backend.mcpSignInOnHost":
-    "Ce serveur demande une connexion. Connectez-vous-y dans OpenBot sur l’ordinateur hôte.",
+    "Ce serveur demande une connexion. Connectez-vous-y dans BrewBot sur l’ordinateur hôte.",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot n’a pas pu renouveler la connexion à ce serveur pour le moment, car son service de connexion n’a pas répondu. Vous êtes toujours connecté. Réessayez dans quelques minutes.",
+    "BrewBot n’a pas pu renouveler la connexion à ce serveur pour le moment, car son service de connexion n’a pas répondu. Vous êtes toujours connecté. Réessayez dans quelques minutes.",
   "error.backend.mcpSignInNeedsHttps":
-    "Ce serveur demande une connexion, et OpenBot ne se connecte qu’en https. Remplacez l’URL par {url}.",
+    "Ce serveur demande une connexion, et BrewBot ne se connecte qu’en https. Remplacez l’URL par {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Ce serveur ne permet la connexion qu’à {url}. Remplace l’URL par cette adresse, puis connecte-toi à nouveau.",
   "error.backend.mcpSignInCancelled": "La connexion a été annulée.",
@@ -387,9 +387,9 @@ export const messages = {
   "error.backend.mcpSignInRefused": "La page de connexion a refusé l’accès. Reconnectez-vous.",
   "error.backend.mcpSignInResponseTimedOut": "La réponse à la connexion n’est pas arrivée à temps.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot n’a pas pu lire les informations de connexion de ce serveur. Vérifiez l’adresse du serveur, puis réessayez.",
+    "BrewBot n’a pas pu lire les informations de connexion de ce serveur. Vérifiez l’adresse du serveur, puis réessayez.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "Le serveur de connexion a envoyé une réponse qu’OpenBot ne peut pas lire. Si le service vous donne une clé d’API ou un jeton, ajoutez-le dans les paramètres de ce serveur, puis testez de nouveau la connexion.",
+    "Le serveur de connexion a envoyé une réponse que BrewBot ne peut pas lire. Si le service vous donne une clé d’API ou un jeton, ajoutez-le dans les paramètres de ce serveur, puis testez de nouveau la connexion.",
   "error.backend.mcpServerExited":
     "Le serveur s’est arrêté avant de répondre. Exécutez la commande dans un terminal pour voir son erreur.",
   "error.backend.mcpServerExitedWithOutput": "Le serveur s’est arrêté avant de répondre. Il a écrit : {detail}",
@@ -397,13 +397,13 @@ export const messages = {
     "Le serveur n’a pas démarré, car son téléchargement a échoué. Vérifiez la connexion internet, puis réessayez.",
   "error.backend.mcpServerFailedToStart": "Le serveur n’a pas démarré : {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot n’a pas pu démarrer le serveur MCP {name}, car son programme n’est pas installé sur l’ordinateur qui exécute OpenBot. Installez l’application qui fournit {name} sur cet ordinateur, ou désactivez {name} dans Marketplace, Apps.",
+    "BrewBot n’a pas pu démarrer le serveur MCP {name}, car son programme n’est pas installé sur l’ordinateur qui exécute BrewBot. Installez l’application qui fournit {name} sur cet ordinateur, ou désactivez {name} dans Marketplace, Apps.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} ne peut pas utiliser le serveur MCP {name}, car il refuse le nom d’outil {tool}. Les autres fournisseurs peuvent toujours utiliser {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} ne peut pas utiliser le serveur MCP {name}, car son outil {tool} a un format d’entrée que {provider} ne prend pas en charge. Les agents {provider} fonctionnent sans {name}. Les agents avec d’autres fournisseurs peuvent toujours l’utiliser.",
   "error.backend.mcpServerToolCheckPending":
-    "Les agents {provider} n’utilisent pas le serveur MCP {name} dans ce chat, car {name} n’a pas envoyé sa liste d’outils à temps. Un chat ultérieur pourra utiliser {name} quand OpenBot aura vérifié ses outils.",
+    "Les agents {provider} n’utilisent pas le serveur MCP {name} dans ce chat, car {name} n’a pas envoyé sa liste d’outils à temps. Un chat ultérieur pourra utiliser {name} quand BrewBot aura vérifié ses outils.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} a cessé d’attendre avant le démarrage du serveur : ses agents n’ont donc pas les outils de ce serveur.",
   "error.backend.mcpServerStoppedDuringCall": "Le serveur MCP s’est arrêté avant de répondre à cet appel.",
@@ -416,7 +416,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} n’a pas pu démarrer le serveur MCP {name}. Ouvrez {name} dans Marketplace, Apps, et choisissez Tester la connexion pour voir la cause.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} n’a pas pu démarrer le serveur MCP {name}. Ses outils ne sont pas disponibles pour {provider}. {provider} démarre le serveur lui-même, donc le test de connexion dans OpenBot peut réussir. Commencez une nouvelle discussion pour réessayer.",
+    "{provider} n’a pas pu démarrer le serveur MCP {name}. Ses outils ne sont pas disponibles pour {provider}. {provider} démarre le serveur lui-même, donc le test de connexion dans BrewBot peut réussir. Commencez une nouvelle discussion pour réessayer.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} n’a pas pu démarrer le serveur MCP {name}, car le serveur n’a pas répondu à temps. Commencez une nouvelle discussion pour réessayer.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -426,18 +426,18 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} n’a pas pu obtenir les outils GitHub, car GitHub n’a pas répondu. Ouvrez GitHub dans Marketplace, Apps, et reconnectez-le s’il vous le demande. Commencez ensuite une nouvelle discussion pour réessayer.",
   "error.backend.computerUseNotStarted":
-    "{provider} n’a pas pu démarrer Computer Use, donc les agents ne peuvent pas utiliser d’autres apps pour le moment. Commencez une nouvelle discussion pour réessayer. Si cela échoue encore, redémarrez OpenBot et vérifiez la configuration dans Réglages, Computer Use.",
+    "{provider} n’a pas pu démarrer Computer Use, donc les agents ne peuvent pas utiliser d’autres apps pour le moment. Commencez une nouvelle discussion pour réessayer. Si cela échoue encore, redémarrez BrewBot et vérifiez la configuration dans Réglages, Computer Use.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot n’a pas pu démarrer sa connexion locale de connexion pour ce serveur. Redémarrez OpenBot, puis réessayez.",
+    "BrewBot n’a pas pu démarrer sa connexion locale de connexion pour ce serveur. Redémarrez BrewBot, puis réessayez.",
   "error.backend.mcpOAuthSignInNeeded":
-    "La connexion à ce serveur MCP a pris fin. L’utilisateur doit se reconnecter dans OpenBot.",
+    "La connexion à ce serveur MCP a pris fin. L’utilisateur doit se reconnecter dans BrewBot.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot n’a pas pu renouveler la connexion à ce serveur MCP pour le moment. La connexion est conservée, et la prochaine requête réessaiera. Si cette erreur persiste, l’utilisateur peut se déconnecter du serveur dans OpenBot, puis se reconnecter.",
+    "BrewBot n’a pas pu renouveler la connexion à ce serveur MCP pour le moment. La connexion est conservée, et la prochaine requête réessaiera. Si cette erreur persiste, l’utilisateur peut se déconnecter du serveur dans BrewBot, puis se reconnecter.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "Le serveur MCP a besoin de plus d’accès pour cette requête que la connexion Google d’OpenBot ne peut en donner. La connexion est conservée pour les autres outils, et une nouvelle connexion ne peut pas donner cet accès. L’utilisateur peut faire cette action dans l’app elle-même, par exemple sur sa page web, ou enregistrer sa propre app de connexion pour ce serveur dans OpenBot.",
-  "error.backend.mcpServerUnreachable": "OpenBot n’a pas pu joindre le serveur. Vérifiez l’URL et votre réseau.",
+    "Le serveur MCP a besoin de plus d’accès pour cette requête que la connexion Google de BrewBot ne peut en donner. La connexion est conservée pour les autres outils, et une nouvelle connexion ne peut pas donner cet accès. L’utilisateur peut faire cette action dans l’app elle-même, par exemple sur sa page web, ou enregistrer sa propre app de connexion pour ce serveur dans BrewBot.",
+  "error.backend.mcpServerUnreachable": "BrewBot n’a pas pu joindre le serveur. Vérifiez l’URL et votre réseau.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot ne fait pas confiance au certificat de sécurité de ce serveur. Vérifiez que l’ordinateur qui exécute OpenBot lui fait confiance. Si vous l’avez approuvé après le démarrage d’OpenBot, quittez OpenBot sur cet ordinateur et rouvrez-le.",
+    "BrewBot ne fait pas confiance au certificat de sécurité de ce serveur. Vérifiez que l’ordinateur qui exécute BrewBot lui fait confiance. Si vous l’avez approuvé après le démarrage de BrewBot, quittez BrewBot sur cet ordinateur et rouvrez-le.",
   "error.backend.mcpLocalServerOff":
     "Aucun serveur ne répond à {address} sur cet ordinateur. Démarrez le serveur ou activez-le dans l’app qui l’exécute, puis réessayez.",
   "error.backend.mcpServerBlocked":
@@ -446,7 +446,7 @@ export const messages = {
     "Quelque chose a répondu à cette adresse, mais pas comme un serveur MCP en Streamable HTTP. Vérifiez l’URL et mettez à jour l’app qui exécute le serveur.",
   "error.backend.mcpServerKeyNotAccepted": "Le serveur n’a pas accepté la clé API. Vérifiez la clé, puis réessayez.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Cette commande lance la passerelle mcp-remote. Choisissez plutôt Streamable HTTP avec l’URL {url}, et OpenBot vous connecte.",
+    "{reason} Cette commande lance la passerelle mcp-remote. Choisissez plutôt Streamable HTTP avec l’URL {url}, et BrewBot vous connecte.",
   "error.backend.oauthNotHttps":
     "Le point de terminaison OAuth {origin} n’utilise pas https : les identifiants n’ont pas été envoyés.",
   "error.backend.oauthTooManyRedirects": "Le point de terminaison OAuth a effectué trop de redirections.",
@@ -482,11 +482,11 @@ export const messages = {
     "La mise à jour automatique nécessite une commande et un intervalle de 10 secondes à 1 jour.",
   "error.backend.dashboardPageLimit": "Le Tableau de bord ne peut contenir que {limit} pages.",
   "error.backend.dashboardPageGone": "La page n’existe pas ou a déjà été retirée.",
-  "error.backend.dashboardPagePublishUnavailable": "Connectez-vous à OpenBot pour publier une page.",
+  "error.backend.dashboardPagePublishUnavailable": "Connectez-vous à BrewBot pour publier une page.",
   "error.backend.dashboardPageContent":
     "Le titre ou le texte de la page est vide ou trop long, ou ses sources ou sa routine ne sont pas valides.",
   "error.backend.dashboardPageMasked":
-    "OpenBot masque les secrets quand il affiche une page et masquerait une partie du texte de {field} à la ligne {line}, caractère {column}. À cet endroit, un mot de passe, un code PIN ou une clé enregistrés peuvent faire partie d’un mot ou d’une couleur, ou un champ peut avoir un nom secret comme key. Modifiez cette partie, puis écrivez de nouveau la page.",
+    "BrewBot masque les secrets quand il affiche une page et masquerait une partie du texte de {field} à la ligne {line}, caractère {column}. À cet endroit, un mot de passe, un code PIN ou une clé enregistrés peuvent faire partie d’un mot ou d’une couleur, ou un champ peut avoir un nom secret comme key. Modifiez cette partie, puis écrivez de nouveau la page.",
   "error.backend.workflowFolderLimit": "Un serveur peut avoir jusqu’à {limit} dossiers de workflows.",
   "error.backend.workflowFolderPlacementLimit": "Il y a trop de workflows dans les dossiers.",
   "error.backend.sectionNameDuplicate": "Les noms de section doivent être uniques.",
@@ -501,7 +501,7 @@ export const messages = {
   "error.backend.spreadsheetTooLarge":
     "Ce classeur est trop volumineux pour être modifié ici. Ouvrez-le dans une autre app.",
   "error.backend.spreadsheetSheetMissing": "Cette feuille n’est plus dans le classeur. Rouvrez le fichier.",
-  "error.backend.spreadsheetEditFailed": "OpenBot n’a pas pu modifier ce classeur.",
+  "error.backend.spreadsheetEditFailed": "BrewBot n’a pas pu modifier ce classeur.",
   "error.backend.sharedPathNotFile": "Le chemin partagé n’est pas un fichier.",
   "error.backend.workspaceFileOutside": "Le fichier doit se trouver dans l’espace de travail de l’agent.",
   "error.backend.workspacePathNotFile": "Le chemin de l’espace de travail n’est pas un fichier.",
@@ -527,14 +527,14 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Une réponse ne correspond à aucune question active.",
   "error.backend.approvalInactive": "Cette approbation n’est plus active.",
   "error.backend.feedbackNeedsPhone":
-    "Seule l'app OpenBot du téléphone peut envoyer ce rapport, car elle ajoute la version et le journal d'assistance du téléphone. Ouvre cette discussion sur le téléphone. Si tu y vois ce message, mets à jour l'app du téléphone.",
+    "Seule l'app BrewBot du téléphone peut envoyer ce rapport, car elle ajoute la version et le journal d'assistance du téléphone. Ouvre cette discussion sur le téléphone. Si tu y vois ce message, mets à jour l'app du téléphone.",
   "error.backend.takeoverInactive": "Cette prise de contrôle du navigateur n’est plus active.",
   "error.backend.authSubmitting": "L’envoi de l’authentification est déjà en cours.",
-  "error.backend.apiKeyListFailed": "OpenBot n’a pas pu lire les clés d’API enregistrées.",
-  "error.backend.apiKeySaveFailed": "OpenBot n’a pas pu enregistrer la clé d’API. Réessayez.",
+  "error.backend.apiKeyListFailed": "BrewBot n’a pas pu lire les clés d’API enregistrées.",
+  "error.backend.apiKeySaveFailed": "BrewBot n’a pas pu enregistrer la clé d’API. Réessayez.",
   "error.backend.apiKeySaving": "La clé d’API est déjà en cours d’enregistrement.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot n’a pas pu lire la clé d’API. Saisissez une clé de 8 000 caractères au plus, puis choisissez qui peut l’utiliser.",
+    "BrewBot n’a pas pu lire la clé d’API. Saisissez une clé de 8 000 caractères au plus, puis choisissez qui peut l’utiliser.",
   "error.backend.authRequestInactive": "Cette demande d’authentification sécurisée n’est plus active.",
   "error.backend.secureAuthUnavailable": "L’authentification sécurisée est indisponible.",
   "error.backend.browserUrlRequired": "Une URL de navigateur est requise.",
@@ -556,17 +556,17 @@ export const messages = {
   "error.backend.browserProxySignInRefused":
     "Le proxy {name} a refusé l’identification, la page ne s’est donc pas ouverte.",
   "error.backend.browserSystemProxyFailed":
-    "Le proxy des réglages de l’ordinateur qui exécute OpenBot ne répond pas ou a refusé la connexion, la page ne s’est donc pas ouverte. Vérifiez les réglages de proxy de cet ordinateur.",
+    "Le proxy des réglages de l’ordinateur qui exécute BrewBot ne répond pas ou a refusé la connexion, la page ne s’est donc pas ouverte. Vérifiez les réglages de proxy de cet ordinateur.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "Le site ou le proxy des réglages de l’ordinateur qui exécute OpenBot a fermé la connexion sans réponse, la page ne s’est donc pas ouverte. Si aucun site ne s’ouvre, vérifiez les réglages de proxy de cet ordinateur.",
+    "Le site ou le proxy des réglages de l’ordinateur qui exécute BrewBot a fermé la connexion sans réponse, la page ne s’est donc pas ouverte. Si aucun site ne s’ouvre, vérifiez les réglages de proxy de cet ordinateur.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "Le site ou le proxy de ce profil de navigateur a fermé la connexion sans réponse, la page ne s’est donc pas ouverte. Si aucun site ne s’ouvre, vérifiez le proxy du profil.",
   "error.backend.browserProxyComputerUnreachable":
     "L’ordinateur de ce profil ne répond pas, la page ne s’est donc pas ouverte.",
   "error.backend.browserProxyMemberComputerOffline":
-    "L’ordinateur de {name} est hors ligne, la page ne s’est donc pas ouverte. Ouvrez OpenBot sur cet ordinateur. Un propriétaire ou un administrateur peut aussi régler le proxy de ce profil de navigateur sur « Automatique ».",
+    "L’ordinateur de {name} est hors ligne, la page ne s’est donc pas ouverte. Ouvrez BrewBot sur cet ordinateur. Un propriétaire ou un administrateur peut aussi régler le proxy de ce profil de navigateur sur « Automatique ».",
   "error.backend.browserProxyComputerOffline":
-    "L’ordinateur de ce profil est hors ligne, la page ne s’est donc pas ouverte. Ouvrez OpenBot sur cet ordinateur. Un propriétaire ou un administrateur peut aussi régler le proxy de ce profil de navigateur sur « Automatique ».",
+    "L’ordinateur de ce profil est hors ligne, la page ne s’est donc pas ouverte. Ouvrez BrewBot sur cet ordinateur. Un propriétaire ou un administrateur peut aussi régler le proxy de ce profil de navigateur sur « Automatique ».",
   "error.backend.browserProxyComputerSiteNotFound":
     "L’ordinateur de ce profil ne trouve pas ce site, la page ne s’est donc pas ouverte. Vérifiez l’adresse. Si aucun site ne s’ouvre, vérifiez la connexion internet de cet ordinateur.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -606,13 +606,13 @@ export const messages = {
   "error.backend.mcpServerTemporaryFailure":
     "{host} rencontre un problème en ce moment. Réessayez dans quelques minutes.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} bloque les connexions depuis le réseau de l’ordinateur qui exécute OpenBot. Se reconnecter ne sert à rien. Réessayez plus tard ou utilisez un autre réseau.",
+    "{host} bloque les connexions depuis le réseau de l’ordinateur qui exécute BrewBot. Se reconnecter ne sert à rien. Réessayez plus tard ou utilisez un autre réseau.",
   "error.backend.mcpServerBearerKey":
     "Ce serveur utilise une clé d’API, pas une connexion. Dans En-têtes, mettez Authorization comme clé et, comme valeur, Bearer, une espace, puis votre clé d’API.",
   "error.backend.mcpSignInAppUrl": "L’app de connexion nécessite une URL de serveur valide.",
   "error.backend.mcpSignInAppClientId": "Saisissez l’ID client de l’app de connexion.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "Le serveur de connexion de ce serveur MCP a changé : OpenBot ne lui a pas envoyé l’app de connexion. Si ce changement est correct, supprimez l’app de connexion et ajoutez-la à nouveau.",
+    "Le serveur de connexion de ce serveur MCP a changé : BrewBot ne lui a pas envoyé l’app de connexion. Si ce changement est correct, supprimez l’app de connexion et ajoutez-la à nouveau.",
   "error.backend.mcpSignInAppNoServer":
     "Enregistrez ce serveur MCP comme serveur URL avant d’ajouter une app de connexion.",
   "error.backend.mcpSignInAppUnavailable": "Cet ordinateur ne peut pas conserver d’app de connexion.",
@@ -647,11 +647,11 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Cet agent a {count} tâches ouvertes. Fermez une tâche, puis lancez-en ou ouvrez-en une autre.",
   "error.backend.taskRemoteUnsupported": "Les tâches sont disponibles uniquement pour les agents de cet ordinateur.",
-  "error.backend.taskMessageFailed": "OpenBot n’a pas pu envoyer le message à la tâche. Réessayez plus tard.",
-  "error.backend.taskStartFailed": "OpenBot n’a pas pu lancer la tâche. Faites plutôt le travail dans ce tour.",
-  "error.backend.uiBlockActionRunning": "OpenBot est encore en train de le faire. Attends la fin.",
+  "error.backend.taskMessageFailed": "BrewBot n’a pas pu envoyer le message à la tâche. Réessayez plus tard.",
+  "error.backend.taskStartFailed": "BrewBot n’a pas pu lancer la tâche. Faites plutôt le travail dans ce tour.",
+  "error.backend.uiBlockActionRunning": "BrewBot est encore en train de le faire. Attends la fin.",
   "error.backend.gmailDraftChanged":
-    "Le brouillon a changé après qu'OpenBot l'a affiché, il n'a donc pas été envoyé. Demande à l'agent de l'afficher à nouveau.",
+    "Le brouillon a changé après que BrewBot l'a affiché, il n'a donc pas été envoyé. Demande à l'agent de l'afficher à nouveau.",
   "error.backend.gmailSendFailed": "Gmail n'a pas envoyé le brouillon : {reason}",
   "error.backend.outlookSendFailed": "Outlook n'a pas envoyé le brouillon : {reason}",
   "error.backend.memorySourceSignedOut":
@@ -660,7 +660,7 @@ export const messages = {
     "{name} n’est pas disponible pour cet agent. Demandez à l’utilisateur de le reconnecter dans vos réglages.",
   "error.backend.webhookDomainInvalid": "Saisissez un nom de domaine, par exemple hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot n’a pas pu joindre https://{domain}. Vérifiez l’enregistrement DNS et le certificat TLS, puis réessayez.",
+    "BrewBot n’a pas pu joindre https://{domain}. Vérifiez l’enregistrement DNS et le certificat TLS, puis réessayez.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} n’envoie pas les requêtes webhook sans modification à hooks.openbot.run. Vérifiez le proxy, puis réessayez.",
   "error.backend.dashboardPageChanged": "La page du tableau de bord a changé. Vérifiez-la et réessayez.",

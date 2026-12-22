@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { isAgentModel, type UsageTokens } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isAgentModel, type UsageTokens } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("antigravity-subagent-usage");
+const logger = createBrewBotLogger("antigravity-subagent-usage");
 const BUSY_TIMEOUT_MS = 100;
 const MAX_CHILDREN = 200;
 const IDLE_STATUS = "CASCADE_RUN_STATUS_IDLE";

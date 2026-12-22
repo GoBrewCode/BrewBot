@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import {
   type SankeyNode as LayoutNodeOf,

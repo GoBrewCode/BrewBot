@@ -5,7 +5,7 @@ import type {
   BillingPortalRequest,
   BillingState,
   BillingStorageRequest,
-} from "@openbot/contracts/billing";
+} from "@brewbot/contracts/billing";
 import { createEffect, createStore, untrack } from "solid-js";
 import { currentText } from "../../text";
 

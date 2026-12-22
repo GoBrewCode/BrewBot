@@ -13,7 +13,7 @@ import {
   seedEveryTable,
   type TableRows,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 87;
 const END_COLUMNS = ["ends_at", "ended_at", "end_reason"];
@@ -34,7 +34,7 @@ function open(version?: number): DatabaseSync {
   if (version !== undefined) {
     buildDatabaseAtVersion(db, version);
     seedEveryTable(db);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION - 1 });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION - 1 });
   }
   return db;
 }
@@ -65,7 +65,7 @@ describe("agent routine end time migration", () => {
     const db = open(version);
     const before = readTableRows(db);
     expect(before.get("projection_agent_routines")?.rows.length).toBeGreaterThan(0);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(withNoEndTime(before));
     expect(routineColumns(db, "projection_channel_routines")).not.toContain("ends_at");
     expectHealthy(db);
@@ -77,13 +77,13 @@ describe("agent routine end time migration", () => {
     const columnsBefore = routineColumns(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${VERSION}
       BEGIN SELECT RAISE(ABORT, 'fixture failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
     expect(latestAppliedVersion(db)).toBe(VERSION - 1);
     expect(routineColumns(db)).toEqual(columnsBefore);
     expect(readTableRows(db)).toEqual(before);
     expect(query(db, "PRAGMA foreign_keys")).toEqual([{ foreign_keys: 1 }]);
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(withNoEndTime(before));
     expectHealthy(db);
   });
@@ -92,7 +92,7 @@ describe("agent routine end time migration", () => {
     const db = open(VERSION - 1);
     db.exec("ALTER TABLE projection_agent_routines ADD COLUMN ends_at TEXT");
     db.exec("UPDATE projection_agent_routines SET ends_at = '2026-12-24T18:00:00.000Z'");
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(routineColumns(db).filter((name) => END_COLUMNS.includes(name))).toEqual(END_COLUMNS);
     const ends = query(db, "SELECT DISTINCT ends_at, ended_at, end_reason FROM projection_agent_routines");
     expect(ends).toEqual([{ ends_at: "2026-12-24T18:00:00.000Z", ended_at: null, end_reason: null }]);
@@ -104,17 +104,17 @@ describe("agent routine end time migration", () => {
     const before = readTableRows(db);
     const columnsBefore = routineColumns(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(readTableRows(db)).toEqual(before);
     expect(routineColumns(db)).toEqual(columnsBefore);
   });
 
   it("stores an end and refuses an unknown reason on a new install and when it runs again", () => {
     const db = open();
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     const stamp = "2026-12-19T09:00:00.000Z";
     db.prepare(
       `INSERT INTO projection_agent_routines (routine_id, agent_id, name, instruction, active, timezone, created_at,
@@ -126,7 +126,7 @@ describe("agent routine end time migration", () => {
     ).toThrow("CHECK");
     const before = readTableRows(db);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(VERSION);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expectHealthy(db);
   });

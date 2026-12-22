@@ -1,7 +1,7 @@
 import {
   MEMBER_MESSAGE_STATS_CAPABILITY,
   MEMBER_MESSAGE_STATS_ROUTE,
-} from "@openbot/contracts/team-protocol/member-message-stats-v1";
+} from "@brewbot/contracts/team-protocol/member-message-stats-v1";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

@@ -1,5 +1,5 @@
-import { X_AGENT_LISTING_ID, X_EXTENSION_URL } from "@openbot/contracts/browser-extension-x";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { X_AGENT_LISTING_ID, X_EXTENSION_URL } from "@brewbot/contracts/browser-extension-x";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AddedAgent,
   ClientAgentSummary,
@@ -21,7 +21,7 @@ import type {
   McpSignInRelayPage,
   McpSignInState,
   SaveMcpSignInAppInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   assignedSkillCount,
   DEFAULT_MCP_SERVER_ACCESS,
@@ -32,22 +32,22 @@ import {
   isSkillEnabled,
   LIBRARY_SKILL_DELETE_LIMIT,
   mcpConfigErrors,
-} from "@openbot/contracts/ipc";
-import { createMarketplaceShareUrl, type MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
+} from "@brewbot/contracts/ipc";
+import { createMarketplaceShareUrl, type MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
 import {
   mcpAccountFragment,
   mcpAccountUrl,
   sameSignInAddress,
   withOwnMcpAccount,
-} from "@openbot/contracts/mcp-accounts";
-import { type McpConnectFlow, mcpFlowFields, savedKeyFlow } from "@openbot/contracts/mcp-connect-flows";
-import { createPluginShareUrl } from "@openbot/contracts/plugin-links";
-import { TOAST_DURATION, toast } from "@openbot/ui";
-import type { BrowserViewRuntime } from "@openbot/ui/features/browser/BrowserLiveView";
-import { connectorSummary } from "@openbot/ui/features/connectors/ConnectorDetailPanel";
-import { CONNECTOR_LISTINGS } from "@openbot/ui/features/connectors/connector-catalog";
-import { isConnectorId } from "@openbot/ui/features/connectors/connectors";
-import { safeBrowserUrl } from "@openbot/ui/features/conversation/RichMessageText";
+} from "@brewbot/contracts/mcp-accounts";
+import { type McpConnectFlow, mcpFlowFields, savedKeyFlow } from "@brewbot/contracts/mcp-connect-flows";
+import { createPluginShareUrl } from "@brewbot/contracts/plugin-links";
+import { TOAST_DURATION, toast } from "@brewbot/ui";
+import type { BrowserViewRuntime } from "@brewbot/ui/features/browser/BrowserLiveView";
+import { connectorSummary } from "@brewbot/ui/features/connectors/ConnectorDetailPanel";
+import { CONNECTOR_LISTINGS } from "@brewbot/ui/features/connectors/connector-catalog";
+import { isConnectorId } from "@brewbot/ui/features/connectors/connectors";
+import { safeBrowserUrl } from "@brewbot/ui/features/conversation/RichMessageText";
 import type {
   AgentListingState,
   GithubSkillRead,
@@ -63,21 +63,21 @@ import type {
   MarketplaceSkillChange,
   MarketplaceSkillRef,
   SkillRead,
-} from "@openbot/ui/features/marketplace/marketplace-model";
-import { pluginNeedsMac, X_APP_ID } from "@openbot/ui/features/marketplace/marketplace-model";
-import { serverAddress } from "@openbot/ui/features/marketplace/marketplace-view";
-import type { T3CodeFound } from "@openbot/ui/features/marketplace/T3CodeConnect";
-import type { McpConnectSubject } from "@openbot/ui/features/settings/McpConnectShell";
+} from "@brewbot/ui/features/marketplace/marketplace-model";
+import { pluginNeedsMac, X_APP_ID } from "@brewbot/ui/features/marketplace/marketplace-model";
+import { serverAddress } from "@brewbot/ui/features/marketplace/marketplace-view";
+import type { T3CodeFound } from "@brewbot/ui/features/marketplace/T3CodeConnect";
+import type { McpConnectSubject } from "@brewbot/ui/features/settings/McpConnectShell";
 import {
   currentPluginAppConfig,
   isPluginAppConfig,
   type MarketplacePluginApp,
   type MarketplacePluginDetail,
   type MarketplacePluginPrompt,
-} from "@openbot/ui/features/settings/marketplace-plugins";
-import type { PluginUninstallPlan } from "@openbot/ui/features/settings/PluginUninstallDialog";
-import { currentText, useText } from "@openbot/ui/text";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/ui/features/settings/marketplace-plugins";
+import type { PluginUninstallPlan } from "@brewbot/ui/features/settings/PluginUninstallDialog";
+import { currentText, useText } from "@brewbot/ui/text";
+import { errorReference } from "@brewbot/user-errors";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

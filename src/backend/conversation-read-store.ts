@@ -3,10 +3,10 @@ import {
   itemTypeCountsAsUnread,
   READ_EXCLUDED_ITEM_TYPE_PREFIXES,
   READ_EXCLUDED_ITEM_TYPES,
-} from "@openbot/contracts/conversation-read";
-import type { AgentSummary, ConversationReadState, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/conversation-read";
+import type { AgentSummary, ConversationReadState, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   type ConversationMarkerExclusions,
   conversationMarkerSqlFilter,
@@ -16,7 +16,7 @@ import {
 } from "./database/conversation-queries";
 import { supersedeAggregateEvents } from "./database/database-core";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { BrewBotDatabase } from "./openbot-database";
 
 export type { ConversationMarkerExclusions } from "./database/conversation-queries";
 
@@ -38,7 +38,7 @@ interface ThreadUnreadMemo {
 export class ConversationReadStore {
   readonly #unreadMemo = new Map<string, ThreadUnreadMemo>();
 
-  constructor(readonly database: OpenBotDatabase) {}
+  constructor(readonly database: BrewBotDatabase) {}
 
   listStates(
     memberId: string,

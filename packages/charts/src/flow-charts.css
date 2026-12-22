@@ -13,7 +13,7 @@
 .openbot-chart-funnel-cell {
   position: absolute;
   overflow: visible;
-  transition: opacity 150ms var(--openbot-ease-out);
+  transition: opacity 150ms var(--brewbot-ease-out);
 }
 
 .openbot-chart-funnel-segment {
@@ -61,7 +61,7 @@
 }
 
 .openbot-chart-funnel-label-intro {
-  animation: openbot-chart-fade-in 350ms var(--openbot-ease-out) both;
+  animation: openbot-chart-fade-in 350ms var(--brewbot-ease-out) both;
 }
 
 .openbot-chart-funnel-slot {
@@ -74,7 +74,7 @@
 .openbot-chart-funnel-label.is-spread .openbot-chart-funnel-slot.is-value {
   align-items: flex-end;
   height: 16%;
-  padding-bottom: var(--openbot-space-1);
+  padding-bottom: var(--brewbot-space-1);
 }
 
 .openbot-chart-funnel-label.is-spread .openbot-chart-funnel-slot.is-percent {
@@ -84,7 +84,7 @@
 .openbot-chart-funnel-label.is-spread .openbot-chart-funnel-slot.is-name {
   align-items: flex-start;
   height: 16%;
-  padding-top: var(--openbot-space-1);
+  padding-top: var(--brewbot-space-1);
 }
 
 .openbot-chart-funnel-plot.is-vertical .openbot-chart-funnel-label.is-spread {
@@ -96,7 +96,7 @@
   align-items: center;
   width: 16%;
   height: auto;
-  padding: 0 var(--openbot-space-2) 0 0;
+  padding: 0 var(--brewbot-space-2) 0 0;
 }
 
 .openbot-chart-funnel-plot.is-vertical .openbot-chart-funnel-label.is-spread .openbot-chart-funnel-slot.is-name {
@@ -104,12 +104,12 @@
   align-items: center;
   width: 16%;
   height: auto;
-  padding: 0 0 0 var(--openbot-space-2);
+  padding: 0 0 0 var(--brewbot-space-2);
 }
 
 .openbot-chart-funnel-label.is-grouped {
   justify-content: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   padding: 8% 0;
 }
 
@@ -120,20 +120,20 @@
 
 .openbot-chart-funnel-value {
   color: var(--chart-foreground);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .openbot-chart-funnel-percent {
-  padding: var(--openbot-space-1) var(--openbot-space-3);
-  border-radius: var(--openbot-radius-pill);
+  padding: var(--brewbot-space-1) var(--brewbot-space-3);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--chart-foreground);
-  color: var(--chart-surface, var(--openbot-bg-canvas));
-  font-size: var(--openbot-text-xs);
-  font-weight: var(--openbot-weight-bold);
-  line-height: var(--openbot-leading-xs);
+  color: var(--chart-surface, var(--brewbot-bg-canvas));
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-bold);
+  line-height: var(--brewbot-leading-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -142,9 +142,9 @@
   overflow: hidden;
   max-width: 100%;
   color: var(--chart-label);
-  font-size: var(--openbot-text-xs);
-  font-weight: var(--openbot-weight-medium);
-  line-height: var(--openbot-leading-xs);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -156,7 +156,7 @@
 .openbot-chart-sankey-link {
   fill: none;
   stroke-opacity: 0.5;
-  transition: stroke-opacity 180ms var(--openbot-ease-out);
+  transition: stroke-opacity 180ms var(--brewbot-ease-out);
 }
 
 .openbot-chart-sankey-links.is-focused .openbot-chart-sankey-link {
@@ -173,7 +173,7 @@
 }
 
 .openbot-chart-sankey-node {
-  transition: opacity 180ms var(--openbot-ease-out);
+  transition: opacity 180ms var(--brewbot-ease-out);
 }
 
 .openbot-chart-sankey-node.is-faded {
@@ -189,7 +189,7 @@
 .openbot-chart-sankey-name {
   fill: var(--chart-foreground);
   font-size: 13px;
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .openbot-chart-sankey-amount {
@@ -204,7 +204,7 @@
 }
 
 .openbot-chart-sankey-label-intro {
-  animation: openbot-chart-sankey-label 400ms var(--openbot-ease-out) both;
+  animation: openbot-chart-sankey-label 400ms var(--brewbot-ease-out) both;
 }
 
 @keyframes openbot-chart-sankey-draw {
@@ -250,22 +250,22 @@
   flex-wrap: wrap;
   align-items: center;
   align-self: stretch;
-  gap: var(--openbot-space-1);
-  min-height: var(--openbot-space-8);
-  margin-bottom: var(--openbot-space-3);
+  gap: var(--brewbot-space-1);
+  min-height: var(--brewbot-space-8);
+  margin-bottom: var(--brewbot-space-3);
 }
 
 .openbot-chart-sunburst-crumb-separator {
-  width: var(--openbot-space-3);
-  height: var(--openbot-space-3);
+  width: var(--brewbot-space-3);
+  height: var(--brewbot-space-3);
   color: var(--chart-label);
 }
 
 .openbot-chart-sunburst-crumb-current {
-  padding: 0 var(--openbot-space-2);
+  padding: 0 var(--brewbot-space-2);
   color: var(--chart-foreground);
-  font-size: var(--openbot-text-xs);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .openbot-chart-sunburst-plot {
@@ -278,7 +278,7 @@
 }
 
 .openbot-chart-sunburst-segment {
-  transition: opacity 160ms var(--openbot-ease-out);
+  transition: opacity 160ms var(--brewbot-ease-out);
 }
 
 .openbot-chart-sunburst-segment.is-dimmed {
@@ -295,14 +295,14 @@
 }
 
 .openbot-chart-sunburst-arc {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 1;
   stroke-linejoin: round;
   pointer-events: none;
 }
 
 .openbot-chart-sunburst-center {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 1;
 }
 
@@ -312,22 +312,22 @@
 
 .openbot-chart-sunburst-label {
   fill: var(--chart-foreground);
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 2.5;
   stroke-linejoin: round;
   paint-order: stroke;
   font-size: 11px;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .openbot-chart-sunburst-details {
   display: flex;
   justify-content: center;
-  gap: var(--openbot-space-2);
-  min-height: var(--openbot-space-6);
-  margin-top: var(--openbot-space-3);
+  gap: var(--brewbot-space-2);
+  min-height: var(--brewbot-space-6);
+  margin-top: var(--brewbot-space-3);
   color: var(--chart-label);
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   text-align: center;
 }
 
@@ -338,7 +338,7 @@
 
 .openbot-chart-sunburst-details-value {
   color: var(--chart-foreground);
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 

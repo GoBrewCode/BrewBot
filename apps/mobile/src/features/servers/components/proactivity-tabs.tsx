@@ -25,8 +25,8 @@ export function ProactivityTabs({
   onChange: (value: ProactivityTab) => void;
 }) {
   const { t } = useText();
-  const foreground = String(useCSSVariable("--openbot-text-primary"));
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const foreground = String(useCSSVariable("--brewbot-text-primary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <Tabs
       value={value}

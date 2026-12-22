@@ -13,7 +13,7 @@ export const messages = {
   "skill.loadingDetails": "Carregando os detalhes…",
   "skill.emptyEnabled": "Este agente não tem habilidades ativas.",
   "skill.emptyAssigned": "Nenhuma habilidade foi atribuída a este agente ainda.",
-  "skill.folderSkill": "O OpenBot não instalou esta habilidade. Edite-a ou remova-a em {location}.",
+  "skill.folderSkill": "O BrewBot não instalou esta habilidade. Edite-a ou remova-a em {location}.",
   "skill.moreFor": "Mais opções para {name}",
   "skill.update": "Atualizar",
   "skill.updateName": "Atualizar {name}",
@@ -34,7 +34,7 @@ export const messages = {
     "Atualizar esta habilidade substitui os arquivos locais pelo pacote mais recente dela. As suas edições nesta pasta de habilidade serão perdidas.",
   "skill.confirm.removeModifiedBody":
     "Esta habilidade tem alterações locais na área de trabalho do agente. Remover exclui esses arquivos. As mensagens originais do chat continuam.",
-  "skill.confirm.removeBody": "O OpenBot removerá esta habilidade do agente. O histórico do chat continua.",
+  "skill.confirm.removeBody": "O BrewBot removerá esta habilidade do agente. O histórico do chat continua.",
   "skill.confirm.replace": "Trocar habilidade",
   "skill.confirm.remove": "Tirar habilidade",
   "skill.unavailable.readOnly": "As habilidades remotas são somente leitura.",
@@ -74,5 +74,5 @@ export const messages = {
   "skill.marketplace.undone": "A alteração em {name} foi desfeita.",
   "skill.marketplace.confirmAgents": "Agentes: {agents}.",
   "skill.marketplace.limitReason": "Um agente pode ter até {limit} habilidades.",
-  "skill.marketplace.cannotRemove": "O OpenBot não pode remover uma habilidade integrada nem uma que ele não instalou.",
+  "skill.marketplace.cannotRemove": "O BrewBot não pode remover uma habilidade integrada nem uma que ele não instalou.",
 } as const satisfies PartialTranslation<typeof source>;

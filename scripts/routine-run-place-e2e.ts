@@ -2,21 +2,21 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  type BrewBotDesktopApi,
   type CreateRoutineInput,
   canAdministerServer,
-  type OpenBotDesktopApi,
   type UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import type { SaveEventRoutineInput } from "@openbot/contracts/ipc-events";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { ROUTINE_RUN_PLACE_CAPABILITY } from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import type { SaveEventRoutineInput } from "@brewbot/contracts/ipc-events";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { ROUTINE_RUN_PLACE_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-run-place-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -40,7 +40,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("routine-run-place-e2e");
+const logger = createBrewBotLogger("routine-run-place-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,

@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Pilih jalur absolut direktori situs.",
   "error.site.rootSymlink": "Tautan simbolis tidak diizinkan di situs yang dihosting.",
   "error.site.notDirectory": "Sumber situs harus berupa direktori.",
-  "error.site.outsideWorkspace": "Situs harus berada di ruang kerja agen ini atau di OpenBot Shared.",
+  "error.site.outsideWorkspace": "Situs harus berada di ruang kerja agen ini atau di BrewBot Shared.",
   "error.site.packageJsonInvalid": "File package.json situs tidak valid.",
   "error.site.astroServerOutput": "Astro harus menggunakan keluaran statis.",
   "error.site.astroAdapter": "Adaptor server Astro dan integrasi React tidak diizinkan.",

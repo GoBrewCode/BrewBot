@@ -1,4 +1,4 @@
-import type { SyncCollectionSpec, SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
+import type { SyncCollectionSpec, SyncLogSpec } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   isSyncKey,
   isSyncVersion,
@@ -7,7 +7,7 @@ import {
   type SyncKeyVersion,
   type SyncServerMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
 
 export type SyncStatus = "idle" | "syncing" | "synced" | "stale" | "unavailable";
 

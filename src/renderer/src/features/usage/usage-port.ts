@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface UsagePort {
-  agent: Pick<OpenBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
-  servers: Pick<OpenBotDesktopApi["servers"], "onEvent">;
+  agent: Pick<BrewBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
+  servers: Pick<BrewBotDesktopApi["servers"], "onEvent">;
 }
 
 export function usagePort(): UsagePort {

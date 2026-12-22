@@ -2,7 +2,7 @@ import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import { forecastSnapshots, usageSnapshots } from "./chart-fixtures";
 
 function ChartsInAppPlayground(props: { snapshots: ReturnType<typeof usageSnapshots> }) {
@@ -12,7 +12,7 @@ function ChartsInAppPlayground(props: { snapshots: ReturnType<typeof usageSnapsh
     if (previous === null) window.localStorage.removeItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY);
     else window.localStorage.setItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY, previous);
   });
-  return <OpenBotPlayground options={{ snapshots: props.snapshots }} />;
+  return <BrewBotPlayground options={{ snapshots: props.snapshots }} />;
 }
 
 const meta = {

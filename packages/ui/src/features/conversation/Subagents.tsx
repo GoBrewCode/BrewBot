@@ -1,7 +1,7 @@
-import type { ConversationSubagent, ConversationSubagentStatus } from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { Button, TriangleAlert, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { ConversationSubagent, ConversationSubagentStatus } from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
+import { Button, TriangleAlert, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show } from "solid-js";
 import { ActivityShine } from "./ActivityShine";

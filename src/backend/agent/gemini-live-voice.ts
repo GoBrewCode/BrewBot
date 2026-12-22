@@ -7,14 +7,14 @@ import {
   type GeminiLiveEvent,
   type GeminiLiveLine,
   type GeminiLiveSession,
-} from "@openbot/contracts/ipc";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { speechTextFromMarkdown } from "@brewbot/contracts/speech-text";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Result, Schema } from "effect";
 import { readLimitedBody } from "../limited-body";
 import type { LiveVoiceOwner, LiveVoiceRelayed, LiveVoiceReply } from "./live-voice";
-import { openBotVoicePersonality } from "./openbot-personality";
+import { brewBotVoicePersonality } from "./openbot-personality";
 
 const GEMINI_LIVE_MODEL = "gemini-4-live";
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com";
@@ -45,7 +45,7 @@ const RELAY_INSTRUCTIONS =
   "If the result has no such first line, say the complete result word for word and nothing else: " +
   "do not shorten it, and do not change its form.";
 
-const logger = createOpenBotLogger("gemini-live-voice");
+const logger = createBrewBotLogger("gemini-live-voice");
 
 class GeminiLiveVoiceFailed extends Schema.TaggedError<GeminiLiveVoiceFailed>()("GeminiLiveVoiceFailed", {
   cause: Schema.Defect(),
@@ -107,7 +107,7 @@ export function geminiLiveSetup(agentName: string) {
   return {
     model: `models/${GEMINI_LIVE_MODEL}`,
     generationConfig: { responseModalities: ["AUDIO"] },
-    systemInstruction: { parts: [{ text: `${RELAY_INSTRUCTIONS}\n\n${openBotVoicePersonality(agentName)}` }] },
+    systemInstruction: { parts: [{ text: `${RELAY_INSTRUCTIONS}\n\n${brewBotVoicePersonality(agentName)}` }] },
     tools: [
       {
         functionDeclarations: [

@@ -1,9 +1,9 @@
-import { FEEDBACK_QUESTIONS, type FeedbackFollowUp, feedbackTitleWords } from "@openbot/contracts/feedback";
+import { FEEDBACK_QUESTIONS, type FeedbackFollowUp, feedbackTitleWords } from "@brewbot/contracts/feedback";
 import {
   GITHUB_ROUTE_EVENTS,
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
 import { Effect, Option, Result, Schema } from "effect";
 import { importPKCS8, SignJWT } from "jose";
 import type { GitHubResponseCache } from "./github-response-cache";

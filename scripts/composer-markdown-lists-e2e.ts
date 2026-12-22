@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
+import { serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
 import type { Locator } from "playwright-core";
 import { mentionDraft } from "../apps/mobile/src/features/chat/model/chat-mentions";
 import { applyMarkdownListEdit, markdownListReturn } from "../apps/mobile/src/features/chat/model/composer-lists";

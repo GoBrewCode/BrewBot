@@ -3,30 +3,30 @@ import {
   type BillingInterval,
   type BillingPlanId,
   isOpenBillingStatus,
-} from "@openbot/contracts/billing";
-import { type BillingDetails, isWithdrawalConsumer } from "@openbot/contracts/billing-details";
+} from "@brewbot/contracts/billing";
+import { type BillingDetails, isWithdrawalConsumer } from "@brewbot/contracts/billing-details";
 import type {
   HostedServerCatalog,
   HostedServerCatalogPlan,
   HostedServerEntryPoint,
   HostedServerList,
   HostedServerSummary,
-} from "@openbot/contracts/hosted-servers";
-import type { HostedServersDesktopApi, LicenseDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
-import type { LicenseOrder, LicenseState, PricingOrder } from "@openbot/contracts/license";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/hosted-servers";
+import type { HostedServersDesktopApi, LicenseDesktopApi, ServerSummary } from "@brewbot/contracts/ipc";
+import type { LicenseOrder, LicenseState, PricingOrder } from "@brewbot/contracts/license";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   type BillingDetailsCalls,
   type BillingDetailsDraft,
   billingDetailsDraft,
   saveBillingDetails,
-} from "@openbot/ui/features/billing/BillingDetailsFields";
+} from "@brewbot/ui/features/billing/BillingDetailsFields";
 import type {
   CreatedHostedServer,
   CreateHostedServerInput,
   HostedServerSetupStatus,
-} from "@openbot/ui/features/servers/AddServerDialog";
-import type { OrderConsent } from "@openbot/ui/features/servers/HostedPricingPage";
+} from "@brewbot/ui/features/servers/AddServerDialog";
+import type { OrderConsent } from "@brewbot/ui/features/servers/HostedPricingPage";
 import {
   guessHostedCurrency,
   HOSTED_BILLING_CURRENCY,
@@ -35,9 +35,9 @@ import {
   type HostedServerPlan,
   hostedCurrencies,
   hostedServerPlansFromCatalog,
-} from "@openbot/ui/features/servers/HostedServerPricing";
-import { currentText, useText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@brewbot/ui/features/servers/HostedServerPricing";
+import { currentText, useText } from "@brewbot/ui/text";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import { Portal } from "@solidjs/web";
 import { createEffect, createSignal, createStore, Loading, onSettled, type ParentProps, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";

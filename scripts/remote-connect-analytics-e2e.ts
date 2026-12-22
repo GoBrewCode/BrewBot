@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { REMOTE_TICKET_AUDIENCE, type RemoteTicketClaims } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
-import { ANALYTICS_GENERATIONS } from "@openbot/telemetry";
+import { REMOTE_TICKET_AUDIENCE, type RemoteTicketClaims } from "@brewbot/contracts/signal-protocol/ticket";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
 import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
 import { REMOTE_CONNECT_PHASES, RemoteConnectTrace } from "../src/main/remote-connect-trace";
 
@@ -208,7 +208,7 @@ try {
   await mkdir(OUT, { recursive: true });
   await writeFile(join(OUT, "report.json"), `${JSON.stringify({ passed, checks }, null, 2)}\n`);
 }
-const logger = createOpenBotLogger("remote-connect-analytics-e2e");
+const logger = createBrewBotLogger("remote-connect-analytics-e2e");
 for (const item of checks) {
   if (item.passed) logger.info(`ok ${item.name}`);
   else logger.error(`FAIL ${item.name}`);

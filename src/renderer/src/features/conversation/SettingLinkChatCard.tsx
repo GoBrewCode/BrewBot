@@ -1,16 +1,16 @@
-import type { SettingLinkId } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import type { AgentMessage } from "@openbot/ui/data";
+import type { SettingLinkId } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import type { AgentMessage } from "@brewbot/ui/data";
 import {
   AGENT_SETTING_LINK_ROWS,
   AGENT_SETTINGS_PAGE_TITLE,
   type AgentSettingLinkId,
   isAgentSettingLinkId,
-} from "@openbot/ui/features/conversation/agent-setting-links";
-import { SettingLinkCard } from "@openbot/ui/features/conversation/SettingLinkCard";
-import { CreditIcon } from "@openbot/ui/features/credits/CreditIcon";
-import { CreditsExplainerDialog } from "@openbot/ui/features/credits/CreditsExplainerDialog";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/agent-setting-links";
+import { SettingLinkCard } from "@brewbot/ui/features/conversation/SettingLinkCard";
+import { CreditIcon } from "@brewbot/ui/features/credits/CreditIcon";
+import { CreditsExplainerDialog } from "@brewbot/ui/features/credits/CreditsExplainerDialog";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { usePlatform } from "../../platform";
 import { useCreditModels } from "../credits/credits-context";

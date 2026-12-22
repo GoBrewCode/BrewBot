@@ -12,7 +12,7 @@ import {
   WORKFLOW_TELEGRAM_TRIGGER_CHAT,
   WORKFLOW_UNLINKED_CONNECTION,
   type WorkflowNode,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
 import { useUniwind } from "uniwind";

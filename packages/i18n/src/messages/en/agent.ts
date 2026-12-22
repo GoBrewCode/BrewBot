@@ -63,11 +63,11 @@ export const messages = defineMessages("agent", {
   "agent.screenAsk.cover": "Hide details",
   "agent.screenAsk.shortcut": "Click the keys to set a shortcut that works in any app.",
   "agent.screenAsk.taken": "{shortcut} is unavailable. Try another shortcut.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} does not open OpenBot",
+  "agent.screenAsk.takenNotice.title": "{shortcut} does not open BrewBot",
   "agent.screenAsk.takenNotice.description":
     "Another app uses {shortcut}. Choose a different shortcut to ask about the screen.",
   "agent.screenAsk.takenNotice.action": "Choose shortcut",
-  "agent.screenAsk.permission": "Allow Screen Recording for OpenBot in System Settings. Then quit and reopen OpenBot.",
+  "agent.screenAsk.permission": "Allow Screen Recording for BrewBot in System Settings. Then quit and reopen BrewBot.",
   "agent.dock.label": "Agent dock",
   "agent.dock.chatWith": "Chat with {name}",
   "agent.dock.add": "Add to the dock",

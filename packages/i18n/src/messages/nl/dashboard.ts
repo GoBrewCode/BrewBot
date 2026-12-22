@@ -84,7 +84,7 @@ export const messages = {
   "dashboard.doc.password.change": "Wachtwoord wijzigen",
   "dashboard.doc.password.remove": "Wachtwoord verwijderen",
   "dashboard.doc.password.title": "Wachtwoord voor “{title}”",
-  "dashboard.doc.password.text": "De openbare link verandert niet. OpenBot kan het wachtwoord niet opnieuw tonen.",
+  "dashboard.doc.password.text": "De openbare link verandert niet. BrewBot kan het wachtwoord niet opnieuw tonen.",
   "dashboard.doc.password.save": "Opslaan",
   "dashboard.doc.unpublishConfirm.title": "Publicatie van “{title}” stoppen?",
   "dashboard.doc.unpublishConfirm.text":

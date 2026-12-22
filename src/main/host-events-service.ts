@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import type { WorkflowTriggerInput, WorkflowWebhookSecret } from "@openbot/contracts/ipc";
+import type { WorkflowTriggerInput, WorkflowWebhookSecret } from "@brewbot/contracts/ipc";
 import type {
   AgentWebhookSecret,
   EventFilter,
@@ -15,13 +15,13 @@ import type {
   SetWebhookSecretInput,
   WebhookDomainSettings,
   WebhookTestResult,
-} from "@openbot/contracts/ipc-events";
-import { isEventJsonValue } from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc-events";
+import { isEventJsonValue } from "@brewbot/contracts/ipc-events";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   type WebhookDeliveryStatus,
-} from "@openbot/contracts/signal-protocol/messages";
+} from "@brewbot/contracts/signal-protocol/messages";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   URL_TOKEN_WEBHOOK_FORMAT,
@@ -30,10 +30,10 @@ import {
   WEBHOOK_ROUTES_LIMIT,
   type WebhookBodyType,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect, Semaphore } from "effect";
 import { RoutineOperationFailed } from "../backend/agent/routine-scheduler";
 import {
@@ -72,7 +72,7 @@ import {
   webhookUrlToken,
 } from "./webhook-security";
 
-const logger = createOpenBotLogger("host-events");
+const logger = createBrewBotLogger("host-events");
 const DEFAULT_ACTIVITY_LIMIT = 50;
 const DEFAULT_RUN_LIMIT = 10;
 const TEST_EVENT_TYPE = "openbot.test";

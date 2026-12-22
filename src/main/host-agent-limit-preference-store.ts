@@ -3,8 +3,8 @@ import {
   type HostAgentLimit,
   type HostAgentLimitInput,
   isHostAgentLimit,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
 

@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentMessageMarkerModel, AgentProfile, RoutineRunMarkerModel } from "@openbot/ui/data";
+import type { AgentMessage, AgentMessageMarkerModel, AgentProfile, RoutineRunMarkerModel } from "@brewbot/ui/data";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { StoryConversation } from "./conversation-story-support";
 import { requireFixture, STORY_AGENTS } from "./fixtures";

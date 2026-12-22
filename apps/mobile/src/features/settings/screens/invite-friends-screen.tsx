@@ -1,4 +1,4 @@
-import { REFERRAL_SHARE_PERCENT } from "@openbot/contracts/referral";
+import { REFERRAL_SHARE_PERCENT } from "@brewbot/contracts/referral";
 import { Stack } from "expo-router";
 import { Typography } from "heroui-native";
 import { Share, View } from "react-native";
@@ -51,7 +51,7 @@ export function InviteFriendsScreen() {
   const { theme } = useUniwind();
   const mode = theme === "dark" ? "dark" : "light";
   const glow = INVITE_GLOWS[mode];
-  const sheet = String(useCSSVariable("--openbot-bg-sheet"));
+  const sheet = String(useCSSVariable("--brewbot-bg-sheet"));
 
   async function share(): Promise<void> {
     if (!link) return;

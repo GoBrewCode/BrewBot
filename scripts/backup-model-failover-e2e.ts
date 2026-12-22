@@ -13,10 +13,10 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   defaultProviderModel,
   MODEL_SWITCH_ITEM_TYPES,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactPostText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactPostText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -76,7 +76,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { CodexAppServerClient } = await import("../src/backend/app-server-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { importProviderHistory } = await import("../src/backend/provider-history-import");
 const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/provider-drivers");
@@ -803,7 +803,7 @@ for (const [file, contents] of [
 await installFakeAgent(grokExecutable, "grok-settings-hang", { FAKE_LOG: grokLog, FAKE_CONTROL: grokControl });
 failing([]);
 writeFileSync(usageWindowFile, "");
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const clients: ClaudeStandIn[] = [];
 const events: AgentEvent[] = [];
 

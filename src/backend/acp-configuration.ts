@@ -4,10 +4,10 @@ import {
   type AgentSessionSettingsSnapshot,
   type AgentSessionSettingValue,
   isReasoningEffort,
-} from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Exit, Fiber, Result, Schedule, type Scope, Semaphore } from "effect";
 import type { AcpConnection } from "./acp-connection";
 import { type AgentProvider, ProviderModelNotOfferedError, ProviderSettingsConflictError } from "./agent-client";
@@ -20,7 +20,7 @@ import {
 } from "./provider-client-effects";
 import { TimeoutError } from "./with-timeout";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createBrewBotLogger("provider-runtime");
 const MODEL_REASONING_PROBE_BUDGET_MS = 5_000;
 
 const MODEL_REASONING_PROBE_TIMEOUT_MS = 1_000;
@@ -526,7 +526,7 @@ export class AcpConfiguration {
         const stillLoading =
           cause instanceof RequestError && modelNotOffered?.(cause) === true && refusalMs >= loadingRefusalMs;
         if (!stillLoading || answeredAt + refusalMs > deadline) return yield* answer.failure;
-        logger.info("An agent still loads its models. OpenBot asks for the model of the turn again.", {
+        logger.info("An agent still loads its models. BrewBot asks for the model of the turn again.", {
           provider,
           model,
           refusalMs,

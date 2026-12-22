@@ -1,4 +1,4 @@
-import { VOICE_AUDIO_LIMITS } from "@openbot/contracts/ipc";
+import { VOICE_AUDIO_LIMITS } from "@brewbot/contracts/ipc";
 import { NO_SPACE_SCRIPT } from "./utils";
 
 const LIVE_SEGMENT_SAMPLES = 20 * VOICE_AUDIO_LIMITS.sampleRate;

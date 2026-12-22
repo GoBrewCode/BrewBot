@@ -1,14 +1,14 @@
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   ANDROID_LIVE_ACTIVITY_PUSH_CAPABILITY,
   ANDROID_LIVE_ACTIVITY_PUSH_ROUTES,
   type AndroidLiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
+} from "@brewbot/contracts/team-protocol/live-activity-push-android-v1";
 import {
   LIVE_ACTIVITY_PUSH_CAPABILITY,
   LIVE_ACTIVITY_PUSH_ROUTES,
-} from "@openbot/contracts/team-protocol/live-activity-push-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/live-activity-push-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { LiveActivityPushService } from "../live-activity-push";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

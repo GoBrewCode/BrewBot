@@ -3,7 +3,7 @@ import { chmod, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
 import { parentPort } from "node:worker_threads";
 import { initWasm, openWorkbook, type WorkbookHandle } from "@betteroffice/xlsx";
-import { SPREADSHEET_PREVIEW_LIMITS } from "@openbot/contracts/ipc";
+import { SPREADSHEET_PREVIEW_LIMITS } from "@brewbot/contracts/ipc";
 import type {
   SpreadsheetWorkerRefusal,
   SpreadsheetWorkerReply,

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isAbsolute } from "node:path";
-import type { GoogleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
+import type { GoogleAppsStopEvent } from "@brewbot/contracts/google-apps-stop-events";
 import type {
   McpServerConfig,
   McpSignInAppInput,
@@ -12,11 +12,11 @@ import type {
   SetMcpServerEnabledInput,
   SignOutMcpServerInput,
   TestMcpServerInput,
-} from "@openbot/contracts/ipc";
-import { GITHUB_CONNECTOR_MCP_SERVER_ID, mcpConfigErrors, normalizeMcpConfig } from "@openbot/contracts/ipc";
-import { mcpAccountFragment, mcpAccountUrl, withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { matchingSourceKeys, sourceText, sourceTextValues } from "@openbot/i18n/source";
-import { type Logger, redactSecrets, redactTextKeepingUnscanned, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { GITHUB_CONNECTOR_MCP_SERVER_ID, mcpConfigErrors, normalizeMcpConfig } from "@brewbot/contracts/ipc";
+import { mcpAccountFragment, mcpAccountUrl, withoutMcpAccountFragment } from "@brewbot/contracts/mcp-accounts";
+import { matchingSourceKeys, sourceText, sourceTextValues } from "@brewbot/i18n/source";
+import { type Logger, redactSecrets, redactTextKeepingUnscanned, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Schema, Scope } from "effect";
 import type { AgentProvider } from "../agent-client";
 import { causeHelpers } from "../effect-boundary";

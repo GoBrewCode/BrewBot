@@ -1,5 +1,5 @@
-import { agentNotificationLevelMap } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import { agentNotificationLevelMap } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { type Href, Link, router } from "expo-router";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";

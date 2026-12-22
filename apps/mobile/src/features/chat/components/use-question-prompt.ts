@@ -1,4 +1,4 @@
-import type { AgentPromptResolution, RespondToPromptInput } from "@openbot/contracts/ipc";
+import type { AgentPromptResolution, RespondToPromptInput } from "@brewbot/contracts/ipc";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChatMessage } from "@/features/chat/model/chat-messages";
 import { healthRequestOf, waitsForHealthRequest } from "@/features/chat/model/health-request";

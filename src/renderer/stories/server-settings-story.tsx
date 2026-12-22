@@ -1,10 +1,10 @@
-import type { GoogleAppsUsage } from "@openbot/contracts/google-apps-usage";
-import type { HostReleaseStatus, HostUpdateStatus, ServerAppearance } from "@openbot/contracts/ipc";
+import type { GoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
+import type { HostReleaseStatus, HostUpdateStatus, ServerAppearance } from "@brewbot/contracts/ipc";
 import { createSignal, onSettled, snapshot } from "solid-js";
 import { fn } from "storybook/test";
 import { ServerSettingsModal, type ServerSettingsModalProps } from "../src/features/servers/ServerSettingsModal";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 import { SettingsPageStory } from "./settings-page-story";
 
 function storyServer(kind: (typeof STORY_SERVERS)[number]["kind"]) {
@@ -55,7 +55,7 @@ export function ServerSettingsStory(props: {
 }) {
   const previous = window.openbot;
   const hostStatus = props.settings.hostStatus;
-  const mock = createMockOpenBot({
+  const mock = createMockBrewBot({
     ...(hostStatus ? { hostStatus: snapshot(hostStatus) } : {}),
     ...(props.hostUpdate ? { hostUpdate: props.hostUpdate } : {}),
     ...(props.hostRelease ? { hostRelease: props.hostRelease } : {}),

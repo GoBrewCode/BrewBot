@@ -1,7 +1,7 @@
 import { win32 } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createBrewBotLogger("provider-runtime");
 
 let reported = false;
 

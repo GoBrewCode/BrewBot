@@ -4,8 +4,8 @@ import type {
   MobileConnectTicket,
   RemoteNetworkRoute,
   RemoteNetworkRouteState,
-} from "@openbot/contracts/ipc";
-import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
+} from "@brewbot/contracts/ipc";
+import { parseMobileConnectUrl } from "@brewbot/contracts/mobile-connect";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
 import { currentText } from "../../../text";
 

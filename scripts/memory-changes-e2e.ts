@@ -7,8 +7,8 @@ import {
   type ConversationMessage,
   type ConversationPage,
   isConversationMessage,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   legacyTeamCapabilities,
   TEAM_BOOTSTRAP_CAPABILITIES,
@@ -16,15 +16,15 @@ import {
   TEAM_MEMORY_CHANGES_CAPABILITY,
   TEAM_PROTOCOL_V9_ONLY_CAPABILITIES,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { encodeTeamProtocolV8BaseCurrentEvent } from "@openbot/contracts/team-protocol/v8-base-adapter";
+} from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { encodeTeamProtocolV8BaseCurrentEvent } from "@brewbot/contracts/team-protocol/v8-base-adapter";
 import {
   createTeamProtocolV8Event,
   decodeTeamProtocolV8CurrentEvent,
   encodeTeamProtocolV8WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v8-webrtc-adapter";
-import { decodeTeamProtocolV9WebRtcHttpResponse } from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v8-webrtc-adapter";
+import { decodeTeamProtocolV9WebRtcHttpResponse } from "@brewbot/contracts/team-protocol/v9-webrtc-adapter";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/memory-changes-e2e");
 const PAGE_PATH = "/v1/agents/agent-1/conversation-page";

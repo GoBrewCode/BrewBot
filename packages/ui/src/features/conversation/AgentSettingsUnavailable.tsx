@@ -1,6 +1,6 @@
-import { Button, RefreshCw, TriangleAlert } from "@openbot/ui";
-import { SettingsPanel, SettingsPanelHeader } from "@openbot/ui/components/SettingsPanel";
-import { useText } from "@openbot/ui/text";
+import { Button, RefreshCw, TriangleAlert } from "@brewbot/ui";
+import { SettingsPanel, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
+import { useText } from "@brewbot/ui/text";
 
 export interface AgentSettingsUnavailableProps {
   width: number;

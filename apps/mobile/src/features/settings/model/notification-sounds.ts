@@ -1,5 +1,5 @@
-import type { NotificationSound } from "@openbot/contracts/notification-relay";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { NotificationSound } from "@brewbot/contracts/notification-relay";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { isAndroid } from "@/shared/lib/platform";
 
 const SOUND_KEYS = {

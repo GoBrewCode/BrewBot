@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { constants, copyFileSync, existsSync, mkdirSync, rmSync, statfsSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import {
   buildDatabaseAtVersion,
@@ -13,8 +13,8 @@ import {
   quote,
   seedEveryTable,
 } from "../src/backend/migration-harness";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;
@@ -79,7 +79,7 @@ if (childDatabase) {
   const db = openHarnessDatabase(childDatabase);
   const before = schemaObjects(db);
   const started = performance.now();
-  migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
+  migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
   const seconds = (performance.now() - started) / 1000;
   const changes = query(db, "SELECT total_changes() AS n")[0]?.n;
   const result: StartResult = {
@@ -98,7 +98,7 @@ if (childDatabase) {
 const backfillDatabase = flag("backfill-search");
 if (backfillDatabase) {
   const startRssBytes = process.memoryUsage().rss;
-  const db = new OpenBotDatabase(dirname(backfillDatabase));
+  const db = new BrewBotDatabase(dirname(backfillDatabase));
   await Effect.runPromise(db.initialize());
   const started = performance.now();
   let rowsIndexed = 0;

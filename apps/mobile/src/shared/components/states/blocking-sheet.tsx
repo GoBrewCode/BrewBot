@@ -43,8 +43,8 @@ export function BlockingSheet({
   backdrop?: "scrim" | "canvas";
 }) {
   const insets = useSafeAreaInsets();
-  const scrim = String(useCSSVariable("--openbot-bg-overlay") ?? "rgba(0,0,0,0.4)");
-  const muted = String(useCSSVariable("--openbot-text-muted") ?? "#979797");
+  const scrim = String(useCSSVariable("--brewbot-bg-overlay") ?? "rgba(0,0,0,0.4)");
+  const muted = String(useCSSVariable("--brewbot-text-muted") ?? "#979797");
   const { settled, onLayout } = useSettledOverlay();
   return (
     <View style={StyleSheet.absoluteFill} onLayout={onLayout}>

@@ -3,10 +3,10 @@ import {
   type FollowUpChange,
   type FollowUpItem,
   type FollowUpSettings,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { followUpCheckBackAt, followUpLocalDate, followUpOrderAt, followUpRank } from "@openbot/team-client/follow-ups";
-import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { followUpCheckBackAt, followUpLocalDate, followUpOrderAt, followUpRank } from "@brewbot/team-client/follow-ups";
+import { routineOnceInstant } from "@brewbot/team-client/routine-schedule";
 import { Schema } from "effect";
 import type { FollowUpEntry, FollowUpParked, FollowUpSignal, FollowUpState } from "./store";
 

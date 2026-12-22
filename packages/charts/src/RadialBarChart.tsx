@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { scaleRadial } from "d3-scale";
 import { createMemo, For, Match, Show, Switch } from "solid-js";
 import { axisValueFormat, formatValue as defaultFormatValue } from "./chart-format";

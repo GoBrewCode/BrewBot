@@ -1,4 +1,4 @@
-import { licensePeriodAmount } from "@openbot/contracts/license";
+import { licensePeriodAmount } from "@brewbot/contracts/license";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
   type LicenseEmailInput,

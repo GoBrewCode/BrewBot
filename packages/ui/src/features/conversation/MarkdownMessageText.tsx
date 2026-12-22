@@ -1,19 +1,19 @@
-import { fileReferenceName, isFileReference } from "@openbot/brand/file-reference";
-import { attachmentReferenceAt } from "@openbot/contracts/attachment-references";
+import { fileReferenceName, isFileReference } from "@brewbot/brand/file-reference";
+import { attachmentReferenceAt } from "@brewbot/contracts/attachment-references";
 import {
   blockChatMath,
   chatMathBlockInterrupts,
   chatMathBlockStart,
   chatMathStart,
   inlineChatMath,
-} from "@openbot/contracts/chat-math";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { dashboardPageActionId, dashboardPageLinkId } from "@openbot/contracts/ipc";
-import { markdownImageName } from "@openbot/contracts/markdown-preview-text";
-import { replyTables } from "@openbot/contracts/markdown-tables";
-import { isMaskedLinkTarget } from "@openbot/contracts/masked-text";
-import { Button, Check, Checkbox, Image as ImageIcon, LayoutDashboard } from "@openbot/ui";
-import { ReferenceChip } from "@openbot/ui/reference-chip";
+} from "@brewbot/contracts/chat-math";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { dashboardPageActionId, dashboardPageLinkId } from "@brewbot/contracts/ipc";
+import { markdownImageName } from "@brewbot/contracts/markdown-preview-text";
+import { replyTables } from "@brewbot/contracts/markdown-tables";
+import { isMaskedLinkTarget } from "@brewbot/contracts/masked-text";
+import { Button, Check, Checkbox, Image as ImageIcon, LayoutDashboard } from "@brewbot/ui";
+import { ReferenceChip } from "@brewbot/ui/reference-chip";
 import { Dynamic } from "@solidjs/web";
 import { Marked, type MarkedExtension, type Token, type Tokens, type TokensList } from "marked";
 import markedCjkFriendly from "marked-cjk-friendly";

@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentEvent,
   AgentTask,
@@ -6,12 +6,12 @@ import type {
   AgentTasksSnapshot,
   ArchivedAgentTasksCursor,
   ConversationSnapshot,
-} from "@openbot/contracts/ipc";
-import type { AgentThreadRequests } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
-import type { AppTextKey } from "@openbot/i18n";
-import { isAgentTaskListed } from "@openbot/team-client/agent-tasks";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { AgentThreadRequests } from "@brewbot/contracts/team-protocol/agent-thread-requests-v1";
+import type { AppTextKey } from "@brewbot/i18n";
+import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createStore, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

@@ -1,13 +1,13 @@
-import { parseBillingPlanChangePreview, parseBillingSessionUrl, parseBillingState } from "@openbot/contracts/billing";
-import { parseBillingDetails } from "@openbot/contracts/billing-details";
-import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@openbot/contracts/credit-media";
+import { parseBillingPlanChangePreview, parseBillingSessionUrl, parseBillingState } from "@brewbot/contracts/billing";
+import { parseBillingDetails } from "@brewbot/contracts/billing-details";
+import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@brewbot/contracts/credit-media";
 import {
   parseCreditActivity,
   parseCreditCheckoutUrl,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
-import type { LicenseDesktopApi } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/credits";
+import type { LicenseDesktopApi } from "@brewbot/contracts/ipc";
 import {
   PRICING_ORDER_PARAMS,
   type PricingOrder,
@@ -15,15 +15,15 @@ import {
   parseLicenseReminderClaim,
   parseLicenseState,
   parsePricingOrder,
-} from "@openbot/contracts/license";
-import { readPromotionCode } from "@openbot/contracts/promotion-code";
-import { parseReferralState } from "@openbot/contracts/referral";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { BillingDetailsCalls } from "@openbot/ui/features/billing/BillingDetailsFields";
-import type { BillingCalls } from "@openbot/ui/features/billing/billing-store";
-import type { CreditsCalls } from "@openbot/ui/features/credits/credits-store";
-import type { ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/license";
+import { readPromotionCode } from "@brewbot/contracts/promotion-code";
+import { parseReferralState } from "@brewbot/contracts/referral";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import type { BillingDetailsCalls } from "@brewbot/ui/features/billing/BillingDetailsFields";
+import type { BillingCalls } from "@brewbot/ui/features/billing/billing-store";
+import type { CreditsCalls } from "@brewbot/ui/features/credits/credits-store";
+import type { ReferralCalls } from "@brewbot/ui/features/referral/referral-store";
+import { currentText } from "@brewbot/ui/text";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 const DETAILS_SAVE_TIMEOUT_MS = 30_000;

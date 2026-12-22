@@ -11,7 +11,7 @@ import type {
   VaultSecretRequest,
   VaultState,
   VaultTwoStepCodes,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   API_KEY_NAME_PATTERN,
   cardBrand,
@@ -21,10 +21,10 @@ import {
   VAULT_PASSWORD_LIMIT,
   VAULT_TEXT_LIMIT,
   vaultExpiryText,
-} from "@openbot/contracts/ipc";
-import { normalizeTwoStepKey } from "@openbot/contracts/two-step-code";
-import { vaultPrimaryWebsite } from "@openbot/contracts/vault-website";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import { normalizeTwoStepKey } from "@brewbot/contracts/two-step-code";
+import { vaultPrimaryWebsite } from "@brewbot/contracts/vault-website";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertActions,
@@ -70,8 +70,8 @@ import {
   UserRound,
   userInitials,
   X,
-} from "@openbot/ui";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@brewbot/ui";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";

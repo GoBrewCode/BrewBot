@@ -2,8 +2,8 @@ import {
   ACCOUNT_DELETION_DELAY_DAYS,
   type AccountDeletionStatus,
   accountDeletionBlocked,
-} from "@openbot/contracts/account-deletion";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/account-deletion";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   AlertDialog,
   Badge,
@@ -16,7 +16,7 @@ import {
   Text,
   Trash2,
   toast,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { UiHoldButton } from "../conversation/ui-blocks/UiHoldButton";

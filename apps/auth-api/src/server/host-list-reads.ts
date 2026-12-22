@@ -1,4 +1,4 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import { withD1ReplicaReads, withD1ReplicaReadsOn } from "./d1-request-session";
 
 export class HostListReads {

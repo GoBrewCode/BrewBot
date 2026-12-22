@@ -3,10 +3,10 @@ import type {
   AttachmentSummary,
   FileAction,
   OpenAttachmentInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import type { AttachmentDownloadState, AttachmentDownloads } from "@openbot/ui/features/conversation/AttachmentCards";
-import { normalizeMessage } from "@openbot/user-errors/reference";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import type { AttachmentDownloadState, AttachmentDownloads } from "@brewbot/ui/features/conversation/AttachmentCards";
+import { normalizeMessage } from "@brewbot/user-errors/reference";
 import { createStore, onCleanup } from "solid-js";
 
 export interface AttachmentDownloadCalls {

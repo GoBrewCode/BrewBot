@@ -1,4 +1,4 @@
-import { SPEECH_LIMITS } from "@openbot/contracts/ipc";
+import { SPEECH_LIMITS } from "@brewbot/contracts/ipc";
 import { describe, expect, it, vi } from "vitest";
 import { selectionSpeechIpcHandlers } from "./selection-speech-handlers";
 

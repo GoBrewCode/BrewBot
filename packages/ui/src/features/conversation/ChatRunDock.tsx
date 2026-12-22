@@ -1,4 +1,4 @@
-import { type AgentTask, routineCardMessageId } from "@openbot/contracts/ipc";
+import { type AgentTask, routineCardMessageId } from "@brewbot/contracts/ipc";
 import { createEffect, createMemo, createSignal, Show, untrack } from "solid-js";
 import type { AgentMessage, RoutineRunMarkerModel } from "../../data";
 import { useText } from "../../text";

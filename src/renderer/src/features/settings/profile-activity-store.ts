@@ -4,10 +4,10 @@ import {
   type HostAnalytics,
   LOCAL_SERVER_ID,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import type { ProfileActivityPhase } from "@openbot/ui/features/settings/ProfileActivity";
-import type { ProfileActivityState } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import type { ProfileActivityPhase } from "@brewbot/ui/features/settings/ProfileActivity";
+import type { ProfileActivityState } from "@brewbot/ui/features/settings/SettingsProfileTab";
+import { errorReference } from "@brewbot/user-errors";
 import { createEffect, createStore, untrack } from "solid-js";
 import { createBackgroundRefresh } from "../usage/background-refresh";
 import { type UsagePort, usagePort } from "../usage/usage-port";

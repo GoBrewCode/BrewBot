@@ -1,6 +1,6 @@
-import { parseServerRecapRequest, SIGNED_OUT_CHANNEL_MEMBER_ID, type TeamMemberSummary } from "@openbot/contracts/ipc";
-import { SERVER_RECAP_CAPABILITY, SERVER_RECAP_ROUTES } from "@openbot/contracts/team-protocol/server-recap-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { parseServerRecapRequest, SIGNED_OUT_CHANNEL_MEMBER_ID, type TeamMemberSummary } from "@brewbot/contracts/ipc";
+import { SERVER_RECAP_CAPABILITY, SERVER_RECAP_ROUTES } from "@brewbot/contracts/team-protocol/server-recap-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

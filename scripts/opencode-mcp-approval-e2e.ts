@@ -6,10 +6,10 @@ import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import type { AgentClient } from "../src/backend/agent-client";
@@ -19,7 +19,7 @@ import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import { toMcpOperationError } from "../src/backend/mcp-effects";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import { getArray, getRecord, getString, isRecord, type RequestId } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
@@ -267,7 +267,7 @@ async function startThread(client: AgentClient, cwd: string): Promise<string> {
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-mcp-approval-"));
 const clients: AgentClient[] = [];
 const gateways: McpGateway[] = [];
-let database: OpenBotDatabase | null = null;
+let database: BrewBotDatabase | null = null;
 let cliPath: string | null = null;
 try {
   for (const [name, folder] of [
@@ -301,12 +301,12 @@ try {
     },
     { preconnect: realFetch.preconnect },
   );
-  database = new OpenBotDatabase(join(root, "db"));
+  database = new BrewBotDatabase(join(root, "db"));
   await mkdir(join(root, "db"), { recursive: true });
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createBrewBotLogger("mcp-server-store", () => undefined),
   );
   const server: McpServerConfig = store.save({
     id: "",
@@ -331,7 +331,7 @@ try {
       servers: store,
       credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth, appVersion: "9.9.9-e2e" },
       computerUseMcpServer: () => null,
-      logger: createOpenBotLogger("mcp-gateway", () => undefined),
+      logger: createBrewBotLogger("mcp-gateway", () => undefined),
       agents: () => [{ id: AGENT, name: "Calendar agent", provider: "opencode" }],
       providerVersion: () => cli.version,
       openCodeSendsMcpFormsSince: sendsFormsSince,

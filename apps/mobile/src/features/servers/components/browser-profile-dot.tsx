@@ -1,10 +1,10 @@
-import { avatarHueSwatch } from "@openbot/brand/bloub-avatar";
-import type { AvatarHue } from "@openbot/contracts/ipc";
+import { avatarHueSwatch } from "@brewbot/brand/bloub-avatar";
+import type { AvatarHue } from "@brewbot/contracts/ipc";
 import { View } from "react-native";
 import { useCSSVariable } from "uniwind";
 
 export function BrowserProfileDot({ hue, size = 12 }: { hue: AvatarHue | "shared" | null; size?: number }) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <View
       accessibilityElementsHidden

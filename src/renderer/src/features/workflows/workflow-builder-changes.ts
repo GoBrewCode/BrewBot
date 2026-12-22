@@ -3,8 +3,8 @@ import {
   type WorkflowGraph,
   type WorkflowNode,
   type WorkflowNodeKind,
-} from "@openbot/contracts/ipc";
-import { customStepName } from "@openbot/ui/features/workflows/workflow-board";
+} from "@brewbot/contracts/ipc";
+import { customStepName } from "@brewbot/ui/features/workflows/workflow-board";
 
 type BuilderChangeKind = "added" | "changed" | "removed" | "linked";
 

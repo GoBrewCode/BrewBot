@@ -9,15 +9,15 @@ import type {
   AgentDockPresentation,
   ScreenAskTarget,
   SetAgentDockInteractiveInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_DOCK_LIMITS,
   AGENT_DOCK_SIZE_LIMITS,
   IPC_ENDPOINTS,
   sameAgentDockDisplayBounds,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type Logger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, type Logger, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import type { BrowserWindow, Display, Rectangle, Screen } from "electron";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -28,7 +28,7 @@ import { letPointerThrough, type PointerForwardingGate } from "./pointer-forward
 import { sendToRenderer } from "./renderer-ipc";
 import type { WindowsTopmostKeeper } from "./windows-topmost-keeper";
 
-const logger = createOpenBotLogger("agent-dock-window");
+const logger = createBrewBotLogger("agent-dock-window");
 
 const AGENT_DOCK_WINDOW_SIZE = { width: 502, height: 640 } as const;
 

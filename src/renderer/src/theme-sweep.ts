@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 
 const SWEEP_TYPE = "theme-sweep";
 const SWEEP_MS = 1200;
@@ -250,7 +250,7 @@ function sweepClip(radius: number, down: boolean, previous: boolean): Keyframe {
   const edge = Math.max(0, radius - REVEAL_LAG);
   const ellipse = `100% ${edge * 100}% at 50% ${down ? "0%" : "100%"}`;
   if (!previous) return { clipPath: `ellipse(${ellipse})` };
-  return { maskImage: `radial-gradient(${ellipse}, transparent 100%, var(--openbot-mask-solid) 100%)` };
+  return { maskImage: `radial-gradient(${ellipse}, transparent 100%, var(--brewbot-mask-solid) 100%)` };
 }
 
 interface Ripple {

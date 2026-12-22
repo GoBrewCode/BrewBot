@@ -1,5 +1,5 @@
-import type { DynamicIslandStateChangeReason, DynamicIslandViewState } from "@openbot/ui";
-import { BatteryFull, Bot, Wifi } from "@openbot/ui/icons";
+import type { DynamicIslandStateChangeReason, DynamicIslandViewState } from "@brewbot/ui";
+import { BatteryFull, Bot, Wifi } from "@brewbot/ui/icons";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createSignal, untrack } from "solid-js";
 

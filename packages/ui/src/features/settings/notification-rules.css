@@ -1,23 +1,23 @@
 .notification-rules {
   display: grid;
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
 }
 
 .notification-rules-stack {
   display: grid;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
 }
 
 .notification-rules-group {
   display: grid;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .notification-rules-group-label {
-  padding: 0 var(--openbot-space-1);
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  padding: 0 var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .notification-rules-face {
@@ -27,24 +27,24 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
   --server-plush-logo-size: 32px;
 }
 
 .notification-rules-server-face > .server-rail-logo {
   width: 100%;
   height: 100%;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
 }
 
 .notification-rules-channel-face {
-  background: var(--openbot-bg-control);
-  color: var(--openbot-text-secondary);
+  background: var(--brewbot-bg-control);
+  color: var(--brewbot-text-secondary);
 }
 
 .notification-rules-channel-face > svg {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .notification-rules-menu .notification-rules-face {
@@ -55,7 +55,7 @@
 
 .notification-rules-menu .notification-rules-menu-chevron {
   margin-inline-start: auto;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .notification-rules-media {
@@ -69,20 +69,20 @@
 
 .notification-rules-panel-overlay.ui-dialog-overlay {
   place-items: stretch end;
-  padding: var(--openbot-space-2);
+  padding: var(--brewbot-space-2);
 }
 
 .custom-provider-dialog.notification-rules-panel {
   width: min(460px, 100%);
   max-height: none;
   height: 100%;
-  animation: notification-rules-panel-in var(--openbot-duration-overlay) var(--openbot-ease-out);
+  animation: notification-rules-panel-in var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 @keyframes notification-rules-panel-in {
   from {
     opacity: 0;
-    transform: translateX(var(--openbot-space-8));
+    transform: translateX(var(--brewbot-space-8));
   }
 }
 
@@ -101,8 +101,8 @@
 .notification-rules-panel-title {
   margin: 0;
   overflow: hidden;
-  font-size: var(--openbot-text-lg);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -111,14 +111,14 @@
   display: grid;
   flex: 1;
   align-content: start;
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
   overflow-y: auto;
-  padding: var(--openbot-space-4);
+  padding: var(--brewbot-space-4);
 }
 
 .notification-rules-panel-body .settings-modal-card {
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-card);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-card);
   background: transparent;
 }
 
@@ -129,9 +129,9 @@
 .notification-rules-panel-footer {
   display: flex;
   justify-content: space-between;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-3) var(--openbot-space-4);
-  border-top: 1px solid var(--openbot-border);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .notification-rules-levels {
@@ -143,22 +143,22 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-3) var(--openbot-space-4);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
   cursor: pointer;
   user-select: none;
 }
 
 .notification-rules-level + .notification-rules-level {
-  border-top: 1px solid var(--openbot-border);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .notification-rules-level:hover {
-  background: var(--openbot-bg-control-hover);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .notification-rules-level:has(.notification-rules-level-input:focus-visible) {
-  outline: 2px solid var(--openbot-border-focus);
+  outline: 2px solid var(--brewbot-border-focus);
   outline-offset: -2px;
 }
 
@@ -178,8 +178,8 @@
 }
 
 .notification-rules-level-label {
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-medium);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-medium);
   cursor: pointer;
 }
 
@@ -191,15 +191,15 @@
 
 .notification-rules-level-check {
   display: inline-flex;
-  color: var(--openbot-accent-text);
+  color: var(--brewbot-accent-text);
 }
 
 .notification-rules-level-check > svg {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .notification-rules-detail {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
 }

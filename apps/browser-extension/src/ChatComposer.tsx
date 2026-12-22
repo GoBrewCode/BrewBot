@@ -1,10 +1,10 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { ArrowUp } from "@openbot/ui";
-import { ComposerAttachmentRow } from "@openbot/ui/features/conversation/ComposerAttachmentRow";
-import { ComposerErrorBanner } from "@openbot/ui/features/conversation/ComposerErrorBanner";
-import { ComposerStackCard } from "@openbot/ui/features/conversation/ComposerStackCard";
-import { useText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { ArrowUp } from "@brewbot/ui";
+import { ComposerAttachmentRow } from "@brewbot/ui/features/conversation/ComposerAttachmentRow";
+import { ComposerErrorBanner } from "@brewbot/ui/features/conversation/ComposerErrorBanner";
+import { ComposerStackCard } from "@brewbot/ui/features/conversation/ComposerStackCard";
+import { useText } from "@brewbot/ui/text";
+import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { DictationMic, DictationStrip } from "./DictationStrip";
 import { createDictation } from "./dictation";

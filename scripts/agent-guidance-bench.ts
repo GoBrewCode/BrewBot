@@ -2,9 +2,9 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createSdkMcpServer, query } from "@anthropic-ai/claude-agent-sdk";
+import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@brewbot/contracts/ipc";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@openbot/contracts/ipc";
-import { CLAUDE_HOST_TOOLS, claudeOpenBotTools } from "../src/backend/claude-client";
+import { CLAUDE_HOST_TOOLS, claudeBrewBotTools } from "../src/backend/claude-client";
 import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
@@ -373,7 +373,7 @@ async function runOne(scenario: Scenario, index: number, cliPath: string): Promi
   const prompt = [teammates, scenario.prompt(compactionReminder)].filter(Boolean).join("\n\n");
   const openbot = createSdkMcpServer({
     name: "openbot",
-    tools: claudeOpenBotTools(openBotHandler(scenario, record.openbotCalls)),
+    tools: claudeBrewBotTools(openBotHandler(scenario, record.openbotCalls)),
   });
   try {
     const messages = query({

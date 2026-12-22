@@ -11,9 +11,9 @@ import {
   decodeDashboardPagesSnapshot,
   EMPTY_DASHBOARD_PAGES,
   withoutDashboardPageAgents,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { redactSecrets } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactSecrets } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";

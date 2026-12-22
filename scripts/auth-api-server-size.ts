@@ -1,9 +1,9 @@
 import { readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("auth-api-server-size");
+const logger = createBrewBotLogger("auth-api-server-size");
 
 const SERVER_MODULE_BYTES_LIMIT = 57_000_000;
 

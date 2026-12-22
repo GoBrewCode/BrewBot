@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import type { ConversationMessage, ConversationQuestionPrompt } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
+import type { ConversationMessage, ConversationQuestionPrompt } from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
 import {
   type ChatMessage,
   type ProgressUpdates,

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentSummary,
   type Channel,
@@ -11,7 +11,7 @@ import {
   LIBRARY_FOLDER_LIMITS,
   type Routine,
   type RoutineRun,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import { permitsMcpTasks } from "../backend/agent/mcp-task-access";

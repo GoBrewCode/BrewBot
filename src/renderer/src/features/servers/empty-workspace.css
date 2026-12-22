@@ -3,7 +3,7 @@
   grid-column: 1 / -1;
   min-height: 0;
   height: 100%;
-  padding: var(--openbot-space-8) var(--openbot-space-4);
+  padding: var(--brewbot-space-8) var(--brewbot-space-4);
   overflow-y: auto;
   -webkit-app-region: drag;
 }
@@ -31,7 +31,7 @@
   --server-plush-logo-size: 68px;
 
   z-index: 1;
-  margin: 0 calc(-1 * var(--openbot-space-3)) var(--openbot-space-1);
+  margin: 0 calc(-1 * var(--brewbot-space-3)) var(--brewbot-space-1);
 }
 
 .workspace-server-logos > :last-child {
@@ -39,30 +39,30 @@
 }
 
 .workspace-server-title {
-  margin: var(--openbot-space-4) 0 var(--openbot-space-6);
-  font-size: var(--openbot-text-3xl);
-  line-height: var(--openbot-leading-3xl);
+  margin: var(--brewbot-space-4) 0 var(--brewbot-space-6);
+  font-size: var(--brewbot-text-3xl);
+  line-height: var(--brewbot-leading-3xl);
 }
 
 .workspace-server-choices {
   display: grid;
-  padding: var(--openbot-space-1);
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-grouped);
-  background: var(--openbot-bg-grouped);
+  padding: var(--brewbot-space-1);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-grouped);
+  background: var(--brewbot-bg-grouped);
 }
 
 .workspace-server-choice {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   height: auto;
-  padding: var(--openbot-space-4);
+  padding: var(--brewbot-space-4);
   border: 0;
-  border-radius: var(--openbot-radius-lg);
-  color: var(--openbot-text-primary);
-  line-height: var(--openbot-leading-lg);
+  border-radius: var(--brewbot-radius-lg);
+  color: var(--brewbot-text-primary);
+  line-height: var(--brewbot-leading-lg);
   text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -70,18 +70,18 @@
 
 .workspace-server-choice + .workspace-server-choice::before {
   position: absolute;
-  inset: 0 var(--openbot-space-4) auto;
+  inset: 0 var(--brewbot-space-4) auto;
   height: 1px;
-  background: var(--openbot-border-strong);
+  background: var(--brewbot-border-strong);
   content: "";
 }
 
 .workspace-server-choice:is(:hover, :focus-visible) {
-  background: var(--openbot-bg-control-active);
+  background: var(--brewbot-bg-control-active);
 }
 
 .workspace-server-chevron {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .workspace-server-chevron:dir(rtl) {
@@ -92,6 +92,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--openbot-space-1);
-  margin-top: var(--openbot-space-4);
+  gap: var(--brewbot-space-1);
+  margin-top: var(--brewbot-space-4);
 }

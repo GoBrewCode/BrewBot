@@ -1,4 +1,4 @@
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
+import type { MobileTextKey, MobileTranslate } from "@brewbot/i18n/mobile";
 import type { ShjBuiltinLanguage, ShjToken } from "@speed-highlight/core";
 
 export interface CodeToken {

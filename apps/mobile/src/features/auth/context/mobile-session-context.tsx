@@ -1,12 +1,12 @@
-import type { AccountLivePresence } from "@openbot/contracts/account-live";
-import type { RemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
-import { createRemoteAccountRefresh, runTeamEffect } from "@openbot/team-client";
+import type { AccountLivePresence } from "@brewbot/contracts/account-live";
+import type { RemoteSessionTicket } from "@brewbot/contracts/remote-control-plane";
+import { createRemoteAccountRefresh, runTeamEffect } from "@brewbot/team-client";
 import {
   ACCOUNT_LIVE_CHECK_INTERVAL_MS,
   type AccountLiveClient,
   type AccountLiveHostList,
-} from "@openbot/team-client/account-live";
-import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
+} from "@brewbot/team-client/account-live";
+import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@brewbot/team-client/remote-directory";
 import { Effect } from "effect";
 import {
   createContext,

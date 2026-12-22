@@ -24,7 +24,7 @@ export const messages = {
   "error.billing.licensePaymentFailed":
     "Die Zahlung für die zusätzlichen Nutzer ist fehlgeschlagen. Aktualisieren Sie die Zahlungsmethode und versuchen Sie es erneut.",
   "error.billing.licenseUnavailable": "Lizenzen sind derzeit nicht verfügbar.",
-  "error.billing.googleAppsHostRequired": "Nur ein OpenBot-Server kann Google-App-Aufrufe kaufen.",
+  "error.billing.googleAppsHostRequired": "Nur ein BrewBot-Server kann Google-App-Aufrufe kaufen.",
   "error.billing.googleAppsRequestInvalid": "Die Anfrage für Google-App-Aufrufe ist ungültig.",
   "error.billing.googleAppsMonthInvalid": "Du kannst Google-App-Aufrufe nur für diesen oder den letzten Monat kaufen.",
   "error.billing.googleAppsBlockReleased":
@@ -38,7 +38,7 @@ export const messages = {
     "Diese Lizenz kann nicht zu diesem Tarif wechseln. Kündige sie und kaufe den neuen Tarif.",
   "error.billing.noLicense": "Dieses Konto hat keine Lizenz.",
   "error.billing.countryRequired":
-    "Gib vor der Zahlung dein Rechnungsland an. Aktualisiere dazu OpenBot und versuche es erneut.",
+    "Gib vor der Zahlung dein Rechnungsland an. Aktualisiere dazu BrewBot und versuche es erneut.",
   "error.billing.detailsInvalid": "Prüfe das Land und die USt-IdNr. Die USt-IdNr. muss zum gewählten Land gehören.",
   "error.billing.vatIdInvalid":
     "Das EU-Mehrwertsteuersystem kennt diese USt-IdNr. nicht. Prüfe die Nummer oder fahre ohne USt-IdNr. fort.",

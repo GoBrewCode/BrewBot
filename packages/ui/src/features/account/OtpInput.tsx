@@ -1,6 +1,6 @@
-import { ONE_TIME_CODE_ALPHABET, ONE_TIME_CODE_LENGTH } from "@openbot/contracts/validation";
-import { Check, Input } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { ONE_TIME_CODE_ALPHABET, ONE_TIME_CODE_LENGTH } from "@brewbot/contracts/validation";
+import { Check, Input } from "@brewbot/ui";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, createUniqueId, For, flush, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

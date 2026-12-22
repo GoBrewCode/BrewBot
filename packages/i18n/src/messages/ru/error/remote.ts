@@ -20,14 +20,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Для удалённого рабочего стола на хосте нужна macOS {version} или новее. Обновите macOS на хосте и повторите попытку.",
   "error.remote.runtimeMissing":
-    "Среда выполнения Sunshine и Moonlight Web отсутствует или не поддерживается на этом хосте. Установите полный выпуск OpenBot на Mac, хост Windows x64 или хост Linux x64, затем перезапустите OpenBot.",
+    "Среда выполнения Sunshine и Moonlight Web отсутствует или не поддерживается на этом хосте. Установите полный выпуск BrewBot на Mac, хост Windows x64 или хост Linux x64, затем перезапустите BrewBot.",
   "error.remote.testActive": "Идёт проверка удалённого рабочего стола. Повторите попытку, когда она закончится.",
   "error.remote.screenRecordingDenied":
-    "Хост не разрешил OpenBot записывать экран. Выдайте на хосте разрешение на запись экрана и повторите попытку.",
+    "Хост не разрешил BrewBot записывать экран. Выдайте на хосте разрешение на запись экрана и повторите попытку.",
   "error.remote.windowsSessionDisconnected":
     "Сеанс Windows на хосте отключён, поэтому нет экрана для показа. Войдите в Windows на экране хоста и повторите попытку.",
   "error.remote.windowsCaptureDenied":
-    "Windows на хосте не разрешает OpenBot записывать экран. Разблокируйте Windows на экране хоста, закройте все запросы администратора и повторите попытку. Если проблема не исчезнет, перезапустите хост.",
+    "Windows на хосте не разрешает BrewBot записывать экран. Разблокируйте Windows на экране хоста, закройте все запросы администратора и повторите попытку. Если проблема не исчезнет, перезапустите хост.",
   "error.remote.macScreenLocked":
     "Mac заблокирован, поэтому не может показать свой экран. Разблокируйте Mac на его экране и повторите попытку.",
   "error.remote.streamTooSlowLowerQuality":
@@ -49,7 +49,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "На хосте не стартовал Moonlight Web. Просмотрите журналы удалённого рабочего стола на хосте и попробуйте снова.",
   "error.remote.pairingFailed":
-    "Moonlight не удалось выполнить сопряжение с Sunshine на хосте. Повторите попытку. Если проблема останется, перезапустите OpenBot на хосте.",
+    "Moonlight не удалось выполнить сопряжение с Sunshine на хосте. Повторите попытку. Если проблема останется, перезапустите BrewBot на хосте.",
   "error.remote.runtimeStartFailed":
     "Среда выполнения удалённого рабочего стола не запустилась на хосте. Проверьте журналы удалённого рабочего стола на хосте и повторите попытку.",
   "error.remote.hostUnreachable": "Связаться с хостом не удаётся.",
@@ -57,7 +57,7 @@ export const messages = {
   "error.remote.invalidData": "Хост вернул недопустимые данные.",
   "error.remote.unsafeData": "Хост передал данные, которые приложение не может безопасно обработать.",
   "error.remote.requestFailedStatus": "Запрос к удалённому серверу не выполнен ({status}).",
-  "error.remote.appUpdateRequired": "Прежде чем подключаться к хосту, обновите это приложение OpenBot.",
+  "error.remote.appUpdateRequired": "Прежде чем подключаться к хосту, обновите это приложение BrewBot.",
   "error.remote.identityNotVerified": "Не удалось проверить подлинность сервера.",
   "error.remote.webRtcUnavailable": "Транспорт WebRTC сейчас недоступен.",
   "error.remote.invalidCompatibility": "Хост вернул недопустимые сведения о совместимости.",
@@ -76,9 +76,9 @@ export const messages = {
   "error.remote.inviteIdentityChanged": "Идентификатор хоста приглашения изменился, пока приглашение принималось.",
   "error.remote.localServerRemove": "Локальный сервер удалить нельзя.",
   "error.remote.desktopSetupHostUpdate":
-    "Чтобы проверить настройку удалённого рабочего стола, обновите OpenBot на хосте.",
+    "Чтобы проверить настройку удалённого рабочего стола, обновите BrewBot на хосте.",
   "error.remote.desktopTestHostUpdate":
-    "Чтобы протестировать настройку удалённого рабочего стола, обновите OpenBot на хосте.",
+    "Чтобы протестировать настройку удалённого рабочего стола, обновите BrewBot на хосте.",
   "error.remote.viewerProxyUnavailable": "Локальный прокси удалённого просмотра недоступен.",
   "error.remote.viewerTransportInvalid": "Транспорт просмотра удалённого рабочего стола недопустим.",
   "error.remote.viewerProxyNoPort": "Локальный прокси удалённого просмотра не получил порт.",
@@ -97,14 +97,14 @@ export const messages = {
   "error.remote.requestTimeout": "Время ожидания удалённого запроса истекло.",
   "error.remote.requestFailed": "Удалённый запрос не выполнен.",
   "error.remote.hostKeyMissing":
-    "OpenBot не может проверить этот сервер: его ключ безопасности отсутствует или изменился. Попросите владельца сервера проверить сервер.",
+    "BrewBot не может проверить этот сервер: его ключ безопасности отсутствует или изменился. Попросите владельца сервера проверить сервер.",
   "error.remote.connectionNotStarted":
-    "OpenBot не удалось начать подключение к этому серверу. Если проблема повторяется, закройте OpenBot и откройте его снова.",
+    "BrewBot не удалось начать подключение к этому серверу. Если проблема повторяется, закройте BrewBot и откройте его снова.",
   "error.remote.connectionServiceUnreachable":
-    "Этот компьютер не может подключиться к сервису соединений OpenBot. Проверьте его подключение к интернету. OpenBot подключится снова автоматически.",
+    "Этот компьютер не может подключиться к сервису соединений BrewBot. Проверьте его подключение к интернету. BrewBot подключится снова автоматически.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Это устройство не может подключиться к сервису соединений OpenBot. Проверьте его подключение к интернету и VPN. OpenBot подключится снова автоматически.",
-  "error.remote.serverAnswerTimeout": "Сервер не ответил вовремя. OpenBot подключится снова автоматически.",
+    "Это устройство не может подключиться к сервису соединений BrewBot. Проверьте его подключение к интернету и VPN. BrewBot подключится снова автоматически.",
+  "error.remote.serverAnswerTimeout": "Сервер не ответил вовремя. BrewBot подключится снова автоматически.",
   "error.remote.signInConnectionClosed":
     "Соединение с сервером закрылось при входе. Если это повторяется, проверьте дату и время на сервере и на этом устройстве.",
   "error.remote.connectionCancelled": "Удалённое подключение было отменено.",
@@ -160,11 +160,11 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Постоянные приглашения нельзя отправить по эл. почте.",
   "error.remote.selfHostedInviteNoEmail":
     "Приглашение от самостоятельно размещённой службы аккаунтов нельзя отправить по электронной почте. Скопируйте ссылку.",
-  "error.remote.inviteOtherService": "Это приглашение выдано другой службой OpenBot.",
+  "error.remote.inviteOtherService": "Это приглашение выдано другой службой BrewBot.",
   "error.remote.inviteFingerprintMismatch": "Идентификатор хоста в приглашении не соответствует его отпечатку.",
   "error.remote.inviteHostKeyMissing": "В приглашении отсутствует ключ хоста.",
   "error.remote.inviteKeyConflict": "Приглашение конфликтует с доверенным ключом хоста.",
-  "error.remote.serviceRequestFailed": "Запрос к службе OpenBot не выполнен.",
+  "error.remote.serviceRequestFailed": "Запрос к службе BrewBot не выполнен.",
   "error.remote.downloadTimeout": "Время ожидания скачивания вложения истекло. Повторите попытку.",
   "error.remote.attachmentConnectionClosed": "Подключение для вложения закрыто.",
   "error.remote.tooManyDownloads": "Слишком много скачиваний вложений.",
@@ -191,7 +191,7 @@ export const messages = {
   "error.remote.sessionInvalid": "Удалённый сеанс недействителен.",
   "error.remote.ticketInvalid": "Билет подключения недействителен.",
   "error.remote.mobileUpdateRequired":
-    "Прежде чем подключаться, обновите OpenBot Mobile или приложение для компьютера.",
+    "Прежде чем подключаться, обновите BrewBot Mobile или приложение для компьютера.",
   "error.remote.connectionStepFailed": "Этот шаг подключения выполнить не удалось.",
   "error.remote.signalNotConnected": "Нет подключения к Signal.",
   "error.remote.signalFrameUnreadable": "Signal отправил кадр, который этот узел не может прочитать.",
@@ -199,9 +199,9 @@ export const messages = {
   "error.remote.dataChannelFailed": "Канал {kind} дал сбой.",
   "error.remote.hostBusy": "Хост занят другим подключением. Повторите попытку чуть позже.",
   "error.remote.signalPermissionDenied": "У вашего аккаунта нет доступа к этому хосту. Попросите доступ у владельца.",
-  "error.remote.signalRateLimited": "Слишком много попыток подключения. OpenBot повторит попытку через {seconds} с.",
+  "error.remote.signalRateLimited": "Слишком много попыток подключения. BrewBot повторит попытку через {seconds} с.",
   "error.remote.signalProtocolError":
-    "Signal и это приложение используют несовместимые протоколы подключения. Обновите OpenBot и повторите попытку.",
+    "Signal и это приложение используют несовместимые протоколы подключения. Обновите BrewBot и повторите попытку.",
   "error.remote.signalRefused": "Signal отклонил подключение.",
   "error.remote.signalClosed": "Подключение к Signal закрылось до ответа хоста.",
   "error.remote.relayUnavailable":
@@ -209,30 +209,30 @@ export const messages = {
   "error.remote.iceFailed":
     "Не удалось установить прямое подключение к хосту. Его может блокировать брандмауэр, VPN или прокси.",
   "error.remote.hostPrivateNetwork":
-    "Хост предложил только адреса частной сети (Tailscale или та же сеть Wi-Fi), и это устройство не может к ним подключиться. Подключите это устройство к этой сети. Если на хосте выбрана Частная сеть, выберите на хосте Mobile Connect > Как подключаются устройства > Через OpenBot.",
+    "Хост предложил только адреса частной сети (Tailscale или та же сеть Wi-Fi), и это устройство не может к ним подключиться. Подключите это устройство к этой сети. Если на хосте выбрана Частная сеть, выберите на хосте Mobile Connect > Как подключаются устройства > Через BrewBot.",
   "error.remote.iceDisconnected": "Прямое подключение к хосту потеряно.",
   "error.remote.webrtcBlocked":
-    "Это устройство блокирует подключение, которое нужно OpenBot. Если включен режим блокировки, выключите его для OpenBot в Настройки > Конфиденциальность и безопасность > Режим блокировки.",
-  "error.remote.directoryUnreachable": "OpenBot не смог связаться со службой OpenBot. Проверьте подключение.",
-  "error.remote.directoryTimeout": "Служба OpenBot не ответила вовремя. Повторите попытку.",
+    "Это устройство блокирует подключение, которое нужно BrewBot. Если включен режим блокировки, выключите его для BrewBot в Настройки > Конфиденциальность и безопасность > Режим блокировки.",
+  "error.remote.directoryUnreachable": "BrewBot не смог связаться со службой BrewBot. Проверьте подключение.",
+  "error.remote.directoryTimeout": "Служба BrewBot не ответила вовремя. Повторите попытку.",
   "error.remote.inviteAlreadyUsed": "Это приглашение уже использовано. Попросите новое приглашение.",
   "error.remote.inviteNotFound": "Это приглашение не существует или истекло. Попросите новое приглашение.",
   "error.remote.licenseUsersFull":
     "В лицензии владельца сервера нет свободных пользователей. Попросите владельца добавить пользователя в лицензию.",
   "error.remote.memberLimitReached": "На этом хосте достигнут лимит участников. Попросите владельца освободить место.",
-  "error.remote.hostNotRegistered": "Этот хост больше не зарегистрирован в службе OpenBot.",
+  "error.remote.hostNotRegistered": "Этот хост больше не зарегистрирован в службе BrewBot.",
   "error.remote.membershipEnded": "Вы больше не участник этого хоста. Попросите у владельца новое приглашение.",
   "error.remote.membershipChanged":
     "Кто-то другой изменил этого участника в то же время. Загрузите участников заново и повторите попытку.",
   "error.remote.accountSessionInactive": "Ваш вход больше не активен. Войдите снова.",
   "error.remote.hostOtherAccount": "Этот хост принадлежит другому аккаунту.",
-  "error.remote.remoteNotConfigured": "Удалённые подключения не настроены в этой службе OpenBot.",
+  "error.remote.remoteNotConfigured": "Удалённые подключения не настроены в этой службе BrewBot.",
   "error.remote.hostRefused": "Хост отклонил запрос ({status}).",
   "error.remote.formUnavailable": "Эта форма больше недоступна.",
   "error.remote.hostedServerRemoval": "Чтобы удалить размещённый сервер, используйте раздел «Оплата».",
   "error.remote.hostRemoved": "Владелец удалил этот сервер из аккаунта.",
   "error.remote.ownerTransferSelf": "Этот сервер уже принадлежит вам. Введите email нового владельца.",
-  "error.remote.ownerTransferHosted": "Сервер, который размещает OpenBot, не может сменить владельца.",
+  "error.remote.ownerTransferHosted": "Сервер, который размещает BrewBot, не может сменить владельца.",
   "error.remote.ownerTransferInvalid":
     "Эта передача владения больше недоступна. Попросите владельца отправить её снова.",
   "error.remote.channelsUnsupported": "Обновите этот сервер на компьютере, чтобы использовать каналы.",
@@ -241,13 +241,13 @@ export const messages = {
   "error.remote.taskHistoryRefreshFailed": "Задача изменена, но историю чата обновить не удалось.",
   "error.remote.serverNotLoaded": "Не удалось загрузить сервер. Повторите попытку.",
   "error.remote.localServerNotStarted":
-    "Сервер на этом компьютере не запустился. Повторите попытку. Если он не запустится, перезапустите OpenBot на этом компьютере.",
+    "Сервер на этом компьютере не запустился. Повторите попытку. Если он не запустится, перезапустите BrewBot на этом компьютере.",
   "error.remote.restoreConflict":
-    "Некоторые файлы сервера отсутствуют или изменены. OpenBot не может безопасно восстановить сервер.",
+    "Некоторые файлы сервера отсутствуют или изменены. BrewBot не может безопасно восстановить сервер.",
   "error.remote.localServerShared":
     "Это локальное рабочее пространство использует другая учётная запись. Удалить его из этой учётной записи нельзя.",
   "error.remote.localServerCleanupPending":
-    "Не удалось переместить все файлы сервера. OpenBot повторит попытку при следующем запуске.",
+    "Не удалось переместить все файлы сервера. BrewBot повторит попытку при следующем запуске.",
   "error.remote.localServerBusy":
     "Дождитесь завершения работы агентов, рабочих процессов и передачи файлов на этом компьютере. Затем повторите попытку.",
   "error.remote.localServerAccountRemovalFailed":

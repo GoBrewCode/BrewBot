@@ -1,14 +1,14 @@
-import { rankAgentMentions } from "@openbot/contracts/agent-mention-rank";
-import { attachmentReferenceIds, expandAttachmentReferences } from "@openbot/contracts/attachment-references";
+import { rankAgentMentions } from "@brewbot/contracts/agent-mention-rank";
+import { attachmentReferenceIds, expandAttachmentReferences } from "@brewbot/contracts/attachment-references";
 import {
   EVERYONE_MENTION,
   expandChatTagReferences,
   serializeChatTagReference,
-} from "@openbot/contracts/chat-tag-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { DraftAttachment } from "@openbot/contracts/ipc";
-import { AppWindow, ArrowRightToLine, Badge, Blocks, Button, Listbox, Puzzle, Split, UsersRound } from "@openbot/ui";
-import { usesTouchLayout } from "@openbot/ui/utils";
+} from "@brewbot/contracts/chat-tag-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { DraftAttachment } from "@brewbot/contracts/ipc";
+import { AppWindow, ArrowRightToLine, Badge, Blocks, Button, Listbox, Puzzle, Split, UsersRound } from "@brewbot/ui";
+import { usesTouchLayout } from "@brewbot/ui/utils";
 import { Dynamic, type JSX, Portal } from "@solidjs/web";
 import {
   createEffect,

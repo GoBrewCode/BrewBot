@@ -1,4 +1,4 @@
-import type { ServerCreditBalances } from "@openbot/contracts/credits";
+import type { ServerCreditBalances } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS,
   GOOGLE_APPS_DEFAULT_LIMIT,
@@ -13,7 +13,7 @@ import {
   googleAppsPace,
   googleAppsTierChanged,
   isGoogleAppsLimit,
-} from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/google-apps-usage";
 import {
   Alert,
   AlertActions,
@@ -36,7 +36,7 @@ import {
   Spinner,
   Switch,
   TriangleAlert,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";

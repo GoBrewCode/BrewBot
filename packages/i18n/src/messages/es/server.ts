@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/server";
 
 export const messages = {
-  "server.mcp.relayHint": "Las solicitudes y respuestas pasan por OpenBot. OpenBot no las almacena.",
+  "server.mcp.relayHint": "Las solicitudes y respuestas pasan por BrewBot. BrewBot no las almacena.",
   "server.connection.planEnded": "El plan de {name} terminó",
   "server.connection.wakeFailed": "No se pudo iniciar {name}",
   "server.connection.startTimeout": "{name} no se inició a tiempo",
@@ -11,14 +11,14 @@ export const messages = {
   "server.connection.moving": "Moviendo {name} a {plan}",
   "server.connection.startProgress": "{step} · {time}",
   "server.connection.providerLimit":
-    "El proveedor de la nube limita ahora los nuevos inicios. OpenBot lo intentará de nuevo pronto.",
+    "El proveedor de la nube limita ahora los nuevos inicios. BrewBot lo intentará de nuevo pronto.",
   "server.connection.updating": "Actualizando {name}",
   "server.connection.loading": "Cargando {name}",
   "server.connection.connecting": "Conectando con {name}",
   "server.connection.reconnecting": "Reconectando con {name}",
   "server.connection.unreachable": "No se puede conectar con {name}",
   "server.connection.unreachableHint":
-    "Comprueba que su equipo esté encendido y que OpenBot esté abierto. Si es así, prueba otra red.",
+    "Comprueba que su equipo esté encendido y que BrewBot esté abierto. Si es así, prueba otra red.",
   "server.connection.blocked": "{name} necesita tu atención",
   "server.connection.nextRetry": "Próximo intento en {seconds} segundos.",
   "server.connection.wakeHint": "Usa este espacio de trabajo o selecciona Reintentar para iniciar el servidor.",
@@ -27,7 +27,7 @@ export const messages = {
   "server.connection.cachedHint":
     "El contenido cargado y los borradores se conservan. Las acciones del servidor se reanudarán tras la reconexión.",
   "server.connection.computerOffline":
-    "{name} está sin conexión. Comprueba que su equipo esté encendido, que OpenBot esté abierto y que Publicar este servidor esté activado en Ajustes del servidor > Miembros.",
+    "{name} está sin conexión. Comprueba que su equipo esté encendido, que BrewBot esté abierto y que Publicar este servidor esté activado en Ajustes del servidor > Miembros.",
   "server.connection.conversationFailed": "No se pudo cargar la conversación. Inténtalo de nuevo.",
   "server.connection.panelsFailed": "Algunos paneles del espacio de trabajo no se pudieron cargar. Inténtalo de nuevo.",
   "server.connection.retry": "Reintentar",
@@ -36,13 +36,13 @@ export const messages = {
   "server.connection.details": "Detalles",
 
   "server.status.steps": "Pasos de conexión",
-  "server.status.updateCause": "{name} se reinicia para instalar OpenBot {version}.",
-  "server.status.updateCauseNoVersion": "{name} se reinicia para instalar una actualización de OpenBot.",
-  "server.status.wakeCause": "{name} estaba detenido. OpenBot lo inicia de nuevo.",
+  "server.status.updateCause": "{name} se reinicia para instalar BrewBot {version}.",
+  "server.status.updateCauseNoVersion": "{name} se reinicia para instalar una actualización de BrewBot.",
+  "server.status.wakeCause": "{name} estaba detenido. BrewBot lo inicia de nuevo.",
   "server.status.connectCause": "Esta app se conecta a {name}.",
   "server.status.connectionCause": "Esta app perdió la conexión con {name}. Se vuelve a conectar automáticamente.",
   "server.status.stepUpdate": "Instalar la actualización",
-  "server.status.stepUpdateDetail": "OpenBot se detiene, instala la actualización y se inicia de nuevo.",
+  "server.status.stepUpdateDetail": "BrewBot se detiene, instala la actualización y se inicia de nuevo.",
   "server.status.stepWake": "Iniciar el servidor",
   "server.status.stepWakeDetail": "Esto puede tardar unos minutos.",
   "server.status.stepConnect": "Conectar",
@@ -50,8 +50,8 @@ export const messages = {
   "server.status.stepLoad": "Cargar el espacio de trabajo",
   "server.status.stepLoadDetail": "Los agentes y chats se cargan desde el servidor.",
   "server.status.elapsed": "Tiempo transcurrido: {time}",
-  "server.compatibility.updateClientTitle": "Actualiza esta aplicación de OpenBot",
-  "server.compatibility.updateHostTitle": "Actualiza OpenBot en {name}",
+  "server.compatibility.updateClientTitle": "Actualiza esta aplicación de BrewBot",
+  "server.compatibility.updateHostTitle": "Actualiza BrewBot en {name}",
   "server.compatibility.unsafeDataTitle": "El host devolvió datos no seguros",
   "server.compatibility.cannotConnectTitle": "No se puede conectar con {name}",
   "server.compatibility.safeModeTitle": "{name} no se inicia",
@@ -60,7 +60,7 @@ export const messages = {
   "server.compatibility.updateHostDescription":
     "El host solo admite protocolos anteriores a los de esta aplicación. Actualiza el host y vuelve a intentarlo.",
   "server.compatibility.unsafeDataDescription":
-    "OpenBot detuvo esta conexión porque un mensaje de un tipo conocido contenía datos no válidos. Los datos de tu espacio de trabajo actual no se modificaron.",
+    "BrewBot detuvo esta conexión porque un mensaje de un tipo conocido contenía datos no válidos. Los datos de tu espacio de trabajo actual no se modificaron.",
   "server.compatibility.clientVersion": "Versión del cliente",
   "server.compatibility.hostVersion": "Versión del host",
   "server.compatibility.negotiatedProtocol": "Protocolo negociado",
@@ -87,9 +87,9 @@ export const messages = {
   "server.join.account": "Cuenta",
   "server.join.emailBound": "Esta invitación solo funciona para el destinatario del correo electrónico.",
   "server.join.unknownDate": "Desconocida",
-  "server.add.title": "Ejecuta OpenBot 24/7 en un servidor externo",
+  "server.add.title": "Ejecuta BrewBot 24/7 en un servidor externo",
   "server.add.description":
-    "Los servidores de OpenBot mantienen tus agentes y rutinas en marcha, incluso con tu equipo apagado. Nos ocupamos de la infraestructura y el mantenimiento, para que tu servidor esté listo sin ninguna configuración técnica.",
+    "Los servidores de BrewBot mantienen tus agentes y rutinas en marcha, incluso con tu equipo apagado. Nos ocupamos de la infraestructura y el mantenimiento, para que tu servidor esté listo sin ninguna configuración técnica.",
   "server.add.billing.label": "Periodo de facturación",
   "server.add.currency.label": "Moneda",
   "server.add.billing.monthly": "Mensual",
@@ -124,14 +124,14 @@ export const messages = {
   "server.local.create": "Crear servidor",
   "server.local.creating": "Creando servidor…",
   "server.local.createFailed": "No se pudo crear el servidor.",
-  "server.local.createFailedRetry": "Algo salió mal. Inténtalo de nuevo. Si vuelve a fallar, reinicia OpenBot.",
+  "server.local.createFailedRetry": "Algo salió mal. Inténtalo de nuevo. Si vuelve a fallar, reinicia BrewBot.",
   "server.local.limitReached":
     "Puedes tener como máximo {limit} servidores en este equipo. Elimina uno para crear otro.",
   "server.local.deleteConfirmTitle": "¿Eliminar {name}?",
   "server.local.deleteConfirmDescription":
-    "OpenBot detiene el servidor y mueve sus agentes, chats y archivos a la papelera.",
+    "BrewBot detiene el servidor y mueve sus agentes, chats y archivos a la papelera.",
   "server.local.deleteDefaultDescription":
-    "OpenBot se reinicia. Conserva la base de datos, los chats y las carpetas de los agentes durante 30 días y luego los mueve a la papelera del sistema. Los archivos compartidos, las descargas y los demás servidores se conservan.",
+    "BrewBot se reinicia. Conserva la base de datos, los chats y las carpetas de los agentes durante 30 días y luego los mueve a la papelera del sistema. Los archivos compartidos, las descargas y los demás servidores se conservan.",
   "server.local.pairingHost": "Mobile Connect usa {name}.",
   "server.local.pairingUnavailable":
     "Selecciona un servidor de tu propiedad para vincular un teléfono o inicia sesión en el teléfono.",
@@ -139,17 +139,17 @@ export const messages = {
   "server.local.retention": "Puedes restaurar este servidor durante los 30 días posteriores a su eliminación.",
   "server.local.restore": "Restaurar servidor",
   "server.local.restoreDescription":
-    "OpenBot restaurará los archivos locales y se reiniciará. Quizás tengas que volver a invitar a los miembros.",
+    "BrewBot restaurará los archivos locales y se reiniciará. Quizás tengas que volver a invitar a los miembros.",
   "server.local.discard": "Mover a la papelera",
   "server.local.discardDescription":
-    "OpenBot moverá los archivos a la papelera del sistema ahora. Ya no podrás restaurar este servidor en OpenBot.",
+    "BrewBot moverá los archivos a la papelera del sistema ahora. Ya no podrás restaurar este servidor en BrewBot.",
   "server.local.deleting": "Eliminando servidor…",
   "server.local.deletedTitle": "{name} eliminado",
   "server.install.title": "Nuevo servidor en otro ordenador",
   "server.install.description":
-    "Ejecuta este comando en un ordenador Linux o VPS que sea tuyo. Instala OpenBot y añade el servidor a esta cuenta.",
+    "Ejecuta este comando en un ordenador Linux o VPS que sea tuyo. Instala BrewBot y añade el servidor a esta cuenta.",
   "server.install.making": "Creando un comando para esta cuenta…",
-  "server.install.failed": "OpenBot no pudo crear un comando. Comprueba la conexión a internet.",
+  "server.install.failed": "BrewBot no pudo crear un comando. Comprueba la conexión a internet.",
   "server.install.copyForAgent": "Copiar para un agente de IA",
   "server.install.expiresIn": "Funciona una vez. Caduca en {time}.",
   "server.install.newCommand": "Nuevo comando",
@@ -159,10 +159,10 @@ export const messages = {
   "server.install.offline": "{name} está sin conexión.",
   "server.install.expired": "Este comando caducó. Crea uno nuevo.",
   "server.install.agentPrompt":
-    'Instala OpenBot en este servidor Linux e inicia sesión en mi cuenta de OpenBot.\nEjecuta este comando como root. No hace preguntas y tarda unos minutos:\n\n{command}\n\nTermina con la línea "OpenBot is connected to your account." y el código de salida 0.\nEl comando funciona una vez, durante 15 minutos. No lo guardes en ningún sitio.',
+    'Instala BrewBot en este servidor Linux e inicia sesión en mi cuenta de BrewBot.\nEjecuta este comando como root. No hace preguntas y tarda unos minutos:\n\n{command}\n\nTermina con la línea "BrewBot is connected to your account." y el código de salida 0.\nEl comando funciona una vez, durante 15 minutos. No lo guardes en ningún sitio.',
   "server.install.setUpWithAgent": "Configurar con un agente",
   "server.install.sshAgentPrompt":
-    "Conéctate por SSH a mi servidor Linux e instala OpenBot en él como servidor.\n\nDirección SSH (user@host):",
+    "Conéctate por SSH a mi servidor Linux e instala BrewBot en él como servidor.\n\nDirección SSH (user@host):",
   "server.add.limit.title": "Esta cuenta tiene el número máximo de servidores",
   "server.add.limit.description": {
     one: "Una cuenta puede tener {count} servidor de pago. Para añadir un servidor, elimina uno primero.",
@@ -182,17 +182,17 @@ export const messages = {
   "server.hosted.defaultName": "Servidor en la nube",
   "server.hosted.defaultNameNumbered": "Servidor en la nube {number}",
   "server.hosted.step.create": "Crear la máquina",
-  "server.hosted.step.start": "Iniciar OpenBot",
+  "server.hosted.step.start": "Iniciar BrewBot",
   "server.hosted.step.connect": "Conectar con tu cuenta",
   "server.hosted.detail.create.reserve": "Reservando una máquina privada",
-  "server.hosted.detail.create.copy": "Copiando OpenBot a la máquina",
+  "server.hosted.detail.create.copy": "Copiando BrewBot a la máquina",
   "server.hosted.detail.create.key": "Añadiendo una clave de inicio de sesión de un solo uso",
   "server.hosted.detail.start.boot": "Encendiendo la máquina",
   "server.hosted.detail.start.restore": "Restaurando datos",
   "server.hosted.detail.start.moveSave": "Guardando tus datos",
   "server.hosted.detail.start.moveCopy": "Copiando los datos a la nueva máquina",
-  "server.hosted.detail.start.app": "Iniciando OpenBot",
-  "server.hosted.detail.start.wait": "Esperando la respuesta de OpenBot",
+  "server.hosted.detail.start.app": "Iniciando BrewBot",
+  "server.hosted.detail.start.wait": "Esperando la respuesta de BrewBot",
   "server.hosted.detail.connect.signIn": "Iniciando sesión como tú",
   "server.hosted.detail.connect.publish": "Añadiendo el servidor a tu cuenta",
   "server.hosted.detail.connect.check": "Comprobando la conexión",
@@ -261,7 +261,7 @@ export const messages = {
   "server.plan.deletedOn": "Se elimina el {date}",
   "server.plan.dialogTitle": "No dejes ir a tus agentes",
   "server.plan.dialogDescription":
-    "{name} se detuvo porque su plan terminó. El {date}, OpenBot elimina sus agentes con todos sus chats y archivos.",
+    "{name} se detuvo porque su plan terminó. El {date}, BrewBot elimina sus agentes con todos sus chats y archivos.",
   "server.plan.dialogDaysLeft": {
     one: "Queda {count} día",
     other: "Quedan {count} días",
@@ -297,13 +297,13 @@ export const messages = {
   "server.settings.identityLocalOnly":
     "El nombre y el logotipo de este servidor solo se pueden cambiar en el equipo que lo ejecuta.",
   "server.settings.publicationLocalOnly": "Solo el servidor local puede cambiar la publicación.",
-  "server.compatibility.versionMismatchTitle": "Versiones diferentes de OpenBot en {name}",
+  "server.compatibility.versionMismatchTitle": "Versiones diferentes de BrewBot en {name}",
   "server.compatibility.versionMismatchDescription":
     "La conexión usa el protocolo {protocol}. Es posible que algunas funciones nuevas no estén disponibles. Cliente {clientVersion}; host {hostVersion}.",
   "server.compatibility.versionMismatchUpdateHostDescription":
-    "Actualiza OpenBot en {name} para usar todas las funciones. La conexión usa el protocolo {protocol}. Cliente {clientVersion}; host {hostVersion}.",
+    "Actualiza BrewBot en {name} para usar todas las funciones. La conexión usa el protocolo {protocol}. Cliente {clientVersion}; host {hostVersion}.",
   "server.compatibility.versionMismatchUpdateClientDescription":
-    "Actualiza esta aplicación de OpenBot para usar todas las funciones. La conexión usa el protocolo {protocol}. Cliente {clientVersion}; host {hostVersion}.",
+    "Actualiza esta aplicación de BrewBot para usar todas las funciones. La conexión usa el protocolo {protocol}. Cliente {clientVersion}; host {hostVersion}.",
   "server.connection.failedTitle": "La conexión falló",
   "server.connection.failedDescription":
     "No se pudo conectar con este servidor. Comprueba que el host esté en línea e inténtalo de nuevo.",
@@ -321,7 +321,7 @@ export const messages = {
   "server.settings.desktopTitle": "Escritorio remoto",
   "server.settings.desktopDescription": "Configura el escritorio de este servidor o conéctate a él.",
   "server.settings.storageTitle": "Almacenamiento",
-  "server.settings.storageDescription": "Consulta qué guarda OpenBot en el disco de este servidor y libera espacio.",
+  "server.settings.storageDescription": "Consulta qué guarda BrewBot en el disco de este servidor y libera espacio.",
   "server.settings.hostedSitesTitle": "Sitios",
   "server.settings.hostedSitesDescription":
     "Los sitios estáticos que los agentes de este servidor publicaron en openbot.site.",
@@ -360,9 +360,9 @@ export const messages = {
   "server.settings.nameTooLong": "Usa como máximo {limit} caracteres.",
   "server.settings.actionFailedTitle": "Error en la acción del servidor",
   "server.settings.actionFailed": "La acción del servidor falló.",
-  "server.settings.imageReadFailed": "OpenBot no pudo leer esta imagen.",
+  "server.settings.imageReadFailed": "BrewBot no pudo leer esta imagen.",
   "server.settings.copyFailedTitle": "Error al copiar",
-  "server.settings.copyFailed": "OpenBot no pudo copiar este valor.",
+  "server.settings.copyFailed": "BrewBot no pudo copiar este valor.",
   "server.settings.unavailableTitle": "Ajustes del servidor no disponibles",
   "server.settings.reset": "Restablecer",
   "server.settings.unsavedChanges": "Cambios sin guardar",
@@ -415,7 +415,7 @@ export const messages = {
   "server.settings.appearanceColorOption": "Color del servidor: {color}",
   "server.settings.appearanceReset": "Restablecer forma y color",
   "server.settings.access": "Acceso",
-  "server.companySignIn.desktopOnly": "Configura el inicio de sesión único en la app de escritorio de OpenBot.",
+  "server.companySignIn.desktopOnly": "Configura el inicio de sesión único en la app de escritorio de BrewBot.",
   "server.settings.publish": "Publicar este servidor",
   "server.settings.published": "El servidor está publicado",
   "server.settings.setUpDesktopTitle": "Configurar escritorio remoto",
@@ -476,7 +476,7 @@ export const messages = {
   },
   "server.settings.agentLimitDefault": "Predeterminado ({count})",
   "server.settings.agentLimitOldApps":
-    "Cuando este servidor tiene más de {count} agentes, las apps de OpenBot que no están actualizadas no pueden conectarse a él hasta que se actualicen.",
+    "Cuando este servidor tiene más de {count} agentes, las apps de BrewBot que no están actualizadas no pueden conectarse a él hasta que se actualicen.",
   "server.settings.agentLimitLoadFailed": "No se pudo cargar el límite de agentes de este servidor.",
   "server.settings.mediaApprovalCredits": "Preguntar antes de gastar más de",
   "server.settings.mediaApprovalCreditsUnit": "créditos",
@@ -530,11 +530,11 @@ export const messages = {
     "Elimina este servidor del servicio de cuentas para todos los miembros. Úsalo cuando su equipo ya no esté disponible.",
   "server.settings.removeConfirmTitle": "¿Eliminar {name}?",
   "server.settings.removeConfirmDescription":
-    "Esto elimina el servidor de tu cuenta en todos tus dispositivos y para todos los miembros, y termina el acceso remoto. Los archivos y chats de su equipo se conservan. Para volver a usarlo, activa Publicar este servidor en Ajustes del servidor > Miembros en la app OpenBot de ese equipo. Si ese equipo no tiene ventana de OpenBot, ejecuta openbot mobile-connect en él. Los demás miembros necesitan una nueva invitación.",
+    "Esto elimina el servidor de tu cuenta en todos tus dispositivos y para todos los miembros, y termina el acceso remoto. Los archivos y chats de su equipo se conservan. Para volver a usarlo, activa Publicar este servidor en Ajustes del servidor > Miembros en la app BrewBot de ese equipo. Si ese equipo no tiene ventana de BrewBot, ejecuta openbot mobile-connect en él. Los demás miembros necesitan una nueva invitación.",
   "server.settings.removing": "Eliminando…",
   "server.settings.removedTitle": "{name} eliminado",
   "server.settings.removedDescription":
-    "Para volver a usarlo, activa Publicar este servidor en Ajustes del servidor > Miembros en la app OpenBot de su equipo. Si ese equipo no tiene ventana de OpenBot, ejecuta openbot mobile-connect en él.",
+    "Para volver a usarlo, activa Publicar este servidor en Ajustes del servidor > Miembros en la app BrewBot de su equipo. Si ese equipo no tiene ventana de BrewBot, ejecuta openbot mobile-connect en él.",
   "server.settings.leaveTitle": "Abandonar servidor",
   "server.settings.leaveDescription":
     "Elimina este servidor de tu lista de servidores. El servidor y sus otros miembros se conservan.",
@@ -549,7 +549,7 @@ export const messages = {
   "server.settings.restartTitle": "Reiniciar",
   "server.settings.restarting": "Reiniciando…",
   "server.settings.restartedTitle": "{name} se está reiniciando",
-  "server.settings.restartHiddenDescription": "OpenBot se vuelve a conectar automáticamente cuando el servidor vuelve.",
+  "server.settings.restartHiddenDescription": "BrewBot se vuelve a conectar automáticamente cuando el servidor vuelve.",
   "server.settings.restartHide": "Ocultar",
   "server.settings.restartProgressTitle": "Reiniciando {name}",
   "server.settings.restartProgressDescription": "{time} · suele tardar un minuto. Puedes ocultar esta ventana.",
@@ -646,7 +646,7 @@ export const messages = {
     other: "Este servidor tiene el máximo de {count} miembros. Elimina a un miembro para invitar a otra persona.",
   },
   "server.invite.qrLabel": "Código QR de invitación",
-  "server.invite.qrDescription": "Escanea este código en OpenBot Mobile para unirte a este servidor.",
+  "server.invite.qrDescription": "Escanea este código en BrewBot Mobile para unirte a este servidor.",
   "server.invite.accepted": "Invitación aceptada",
   "server.invite.expired": "Invitación caducada",
   "server.invite.sent": "Invitación enviada",
@@ -654,7 +654,7 @@ export const messages = {
   "server.invite.acceptedDescription":
     "El miembro se unió a este servidor. Crea un nuevo enlace para invitar a otra persona.",
   "server.invite.expiredDescription": "Crea un nuevo enlace para invitar a alguien.",
-  "server.invite.linkReadyDescription": "Comparte el enlace o escanea el código QR en OpenBot Mobile.",
+  "server.invite.linkReadyDescription": "Comparte el enlace o escanea el código QR en BrewBot Mobile.",
   "server.invite.pendingTitle": "Invitaciones pendientes",
   "server.invite.pendingCount": "Pendientes: {total}",
   "server.invite.noPending": "No hay invitaciones pendientes.",
@@ -683,7 +683,7 @@ export const messages = {
   "server.desktop.connectionUnavailable": "Conexión no disponible",
   "server.desktop.hostOffline": "El host está sin conexión",
   "server.desktop.hostOfflineDescription": "Vuelve a conectarte al host antes de abrir su escritorio.",
-  "server.desktop.hostUpdateDescription": "Actualiza OpenBot en el host para usar el control remoto.",
+  "server.desktop.hostUpdateDescription": "Actualiza BrewBot en el host para usar el control remoto.",
   "server.desktop.serviceAvailable": "Servicio disponible",
   "server.desktop.serviceNotReady": "Servicio no preparado",
   "server.desktop.serviceNotReadyDescription":
@@ -698,7 +698,7 @@ export const messages = {
   "server.desktop.accessMembers": "Todos los miembros",
   "server.desktop.askLabel": "Preguntar en este equipo",
   "server.desktop.askDescription":
-    "Cada sesión espera a que una persona en este equipo la permita. Si no hay respuesta en 30 segundos, OpenBot la rechaza.",
+    "Cada sesión espera a que una persona en este equipo la permita. Si no hay respuesta en 30 segundos, BrewBot la rechaza.",
   "server.desktop.activeTitle": "Sesiones de escritorio remoto activas: {active}",
   "server.desktop.activeDescription": "Termina cada sesión ahora. Los miembros pueden volver a pedirlo.",
   "server.desktop.stopAll": "Detener todo el control remoto",
@@ -710,9 +710,9 @@ export const messages = {
   "server.settings.providersSwitchNote": "Cambia a {name} para gestionar sus proveedores de IA.",
   "server.settings.providersSwitch": "Cambiar a este servidor",
   "server.settings.updatesTitle": "Actualizaciones",
-  "server.settings.updatesDescription": "Actualiza OpenBot en el equipo que ejecuta este servidor.",
-  "server.update.hostTitle": "OpenBot en {name}",
-  "server.update.version": "OpenBot {version}",
+  "server.settings.updatesDescription": "Actualiza BrewBot en el equipo que ejecuta este servidor.",
+  "server.update.hostTitle": "BrewBot en {name}",
+  "server.update.version": "BrewBot {version}",
   "server.update.status.idle": "Busca actualizaciones para encontrar la versión más reciente.",
   "server.update.status.checking": "Buscando actualizaciones…",
   "server.update.status.available": "{version} está disponible.",
@@ -720,28 +720,28 @@ export const messages = {
   "server.update.status.downloadingUnknown": "Descargando {version}…",
   "server.update.status.ready": "{version} se ha descargado.",
   "server.update.status.installing": "{name} se está reiniciando para instalar la actualización.",
-  "server.update.status.upToDate": "OpenBot está actualizado en {name}.",
+  "server.update.status.upToDate": "BrewBot está actualizado en {name}.",
   "server.update.status.checkFailed": "{name} no pudo buscar actualizaciones. Inténtalo de nuevo.",
   "server.update.status.downloadFailed": "{name} no pudo descargar la actualización. Inténtalo de nuevo.",
   "server.update.status.installFailed":
-    "{name} no pudo instalar la actualización. Asegúrate de que ningún otro usuario de ese equipo esté ejecutando OpenBot y vuelve a intentarlo.",
+    "{name} no pudo instalar la actualización. Asegúrate de que ningún otro usuario de ese equipo esté ejecutando BrewBot y vuelve a intentarlo.",
   "server.update.releaseCheckFailed":
     "{name} no pudo leer la fuente de versiones. Comprueba la conexión de red del host y vuelve a intentarlo.",
   "server.update.releaseUnavailable":
     "Esta versión no puede buscar nuevas versiones. Pide al administrador del host que busque una versión compatible.",
   "server.update.externalTitle": "El host controla la instalación",
   "server.update.path.hostManager":
-    "OpenBot Host Manager instala las actualizaciones cuando todos los usuarios están inactivos. Si una actualización no comienza, pide al administrador del host que compruebe el estado de Host Manager.",
+    "BrewBot Host Manager instala las actualizaciones cuando todos los usuarios están inactivos. Si una actualización no comienza, pide al administrador del host que compruebe el estado de Host Manager.",
   "server.update.path.hosted":
     "El servicio alojado descarga actualizaciones en segundo plano. Una actualización descargada se inicia cuando el servidor vuelve a iniciarse. Espera a que termine el trabajo activo antes de detener y reanudar el servidor. Si continúa con una versión antigua, contacta con el administrador del host.",
   "server.update.path.system":
-    "En el host, ejecuta sudo openbot update para instalar la versión más reciente. Este comando detiene OpenBot. Espera primero a que termine el trabajo activo. Las descargas automáticas se instalan en el siguiente arranque.",
+    "En el host, ejecuta sudo openbot update para instalar la versión más reciente. Este comando detiene BrewBot. Espera primero a que termine el trabajo activo. Las descargas automáticas se instalan en el siguiente arranque.",
   "server.update.path.container":
-    "En el host de Docker, descarga la nueva imagen de OpenBot y vuelve a crear el contenedor con los mismos volúmenes de datos. Espera primero a que termine el trabajo activo. Conserva los volúmenes existentes para preservar tus datos.",
+    "En el host de Docker, descarga la nueva imagen de BrewBot y vuelve a crear el contenedor con los mismos volúmenes de datos. Espera primero a que termine el trabajo activo. Conserva los volúmenes existentes para preservar tus datos.",
   "server.update.path.manual":
-    "Esta instalación no puede reemplazarse a sí misma. Pide al administrador del host que instale la versión compatible de github.com/openbot-hub/openbot/releases. Conserva los datos existentes de OpenBot.",
+    "Esta instalación no puede reemplazarse a sí misma. Pide al administrador del host que instale la versión compatible de github.com/openbot-hub/openbot/releases. Conserva los datos existentes de BrewBot.",
   "server.update.path.unavailable":
-    "Esta es una versión de desarrollo. Usa una versión instalada de OpenBot para buscar actualizaciones.",
+    "Esta es una versión de desarrollo. Usa una versión instalada de BrewBot para buscar actualizaciones.",
   "server.update.check": "Buscar actualizaciones",
   "server.update.start": "Actualizar sin actividad",
   "server.update.restartNow": "Reiniciar ahora",
@@ -751,7 +751,7 @@ export const messages = {
   "server.update.requestedBy": "{member} solicitó esta actualización.",
   "server.update.automatic": "{name} instala las actualizaciones automáticamente.",
   "server.update.autoDownloadTitle": "Descargar actualizaciones automáticamente",
-  "server.update.autoDownloadDescription": "{name} descarga cada nueva versión de OpenBot cuando se publica.",
+  "server.update.autoDownloadDescription": "{name} descarga cada nueva versión de BrewBot cuando se publica.",
   "server.update.autoInstallTitle": "Instalar actualizaciones automáticamente",
   "server.update.autoInstallDescription":
     "{name} se reinicia con una actualización descargada cuando sus agentes están inactivos. Los miembros se desconectan brevemente y vuelven a conectarse automáticamente.",
@@ -762,29 +762,29 @@ export const messages = {
   "server.update.waitingFor": "Esperando {reasons}.",
   "server.update.disabledTitle": "Las actualizaciones remotas están desactivadas",
   "server.update.disabledDescription":
-    "El usuario de {name} desactivó las actualizaciones de los miembros del servidor. Pídele que actualice OpenBot o que abra Ajustes > Actualizaciones en su equipo y active «Permitir actualizaciones de los miembros del servidor».",
+    "El usuario de {name} desactivó las actualizaciones de los miembros del servidor. Pídele que actualice BrewBot o que abra Ajustes > Actualizaciones en su equipo y active «Permitir actualizaciones de los miembros del servidor».",
   "server.update.managedTitle": "Un Host Manager controla las actualizaciones",
-  "server.update.managedDescription": "OpenBot Host Manager actualiza {name}. Contacta con el administrador del host.",
+  "server.update.managedDescription": "BrewBot Host Manager actualiza {name}. Contacta con el administrador del host.",
   "server.update.unsupportedTitle": "{name} no puede actualizarse por sí mismo",
   "server.update.unsupportedDescription":
-    "Esta versión de OpenBot no tiene actualizador. Instala una nueva versión en {name}.",
+    "Esta versión de BrewBot no tiene actualizador. Instala una nueva versión en {name}.",
   "server.update.restarting": "Reiniciando…",
   "server.update.loadFailed": "No se cargó el estado de actualización de {name}.",
   "server.update.hostAction": "Actualizar host",
-  "server.update.dialog.offerTitle": "Actualizar {name} a OpenBot {version}",
+  "server.update.dialog.offerTitle": "Actualizar {name} a BrewBot {version}",
   "server.update.dialog.offerDescription":
-    "{name} usa OpenBot {current}. Primero descarga la actualización y luego se reinicia.",
+    "{name} usa BrewBot {current}. Primero descarga la actualización y luego se reinicia.",
   "server.update.dialog.offerReadyDescription":
-    "{name} usa OpenBot {current}. La actualización está descargada. {name} se reinicia para instalarla.",
+    "{name} usa BrewBot {current}. La actualización está descargada. {name} se reinicia para instalarla.",
   "server.update.dialog.progressTitle": "Actualizando {name}",
   "server.update.dialog.progressDescription": "{time} · Puedes ocultar esta ventana.",
-  "server.update.dialog.doneTitle": "{name} usa OpenBot {version}",
+  "server.update.dialog.doneTitle": "{name} usa BrewBot {version}",
   "server.update.dialog.doneDescription": "La actualización tardó {time}.",
   "server.update.dialog.failedTitle": "{name} no se actualizó",
   "server.update.dialog.restartFailed": "{name} no ha vuelto a estar en línea. Revisa el host e inténtalo de nuevo.",
-  "server.update.dialog.notInstalled": "{name} se reinició con OpenBot {current}. Vuelve a intentar la actualización.",
+  "server.update.dialog.notInstalled": "{name} se reinició con BrewBot {current}. Vuelve a intentar la actualización.",
   "server.update.dialog.steps": "Pasos de la actualización",
-  "server.update.dialog.downloadStep": "Descargar OpenBot {version}",
+  "server.update.dialog.downloadStep": "Descargar BrewBot {version}",
   "server.update.dialog.downloadPending": "Los agentes siguen trabajando durante la descarga.",
   "server.update.dialog.downloadPreparing": "Preparando la descarga…",
   "server.update.dialog.downloadRunning": "{progress} · Los agentes siguen trabajando.",
@@ -793,10 +793,10 @@ export const messages = {
   "server.update.dialog.restartPending": "Los miembros pierden la conexión durante un minuto aproximadamente.",
   "server.update.dialog.restartWaiting": "Esperando a que termine {reasons}.",
   "server.update.dialog.restartSoon": "El reinicio empieza en un momento.",
-  "server.update.dialog.restartRunning": "Iniciando OpenBot {version}…",
+  "server.update.dialog.restartRunning": "Iniciando BrewBot {version}…",
   "server.update.dialog.onlineStep": "De nuevo en línea",
   "server.update.dialog.onlinePending": "Los miembros vuelven a conectarse automáticamente.",
-  "server.update.dialog.onlineDone": "En OpenBot {version} después de {time}.",
+  "server.update.dialog.onlineDone": "En BrewBot {version} después de {time}.",
   "server.update.dialog.waitIdle": "Esperar a que los agentes estén inactivos",
   "server.update.dialog.waitIdleDescription":
     "El reinicio espera a que terminen los turnos de agente y las ejecuciones de rutinas.",
@@ -822,16 +822,16 @@ export const messages = {
   "server.update.reason.fileTransfer": "una transferencia de archivos",
   "server.update.reason.browserControl": "control del navegador por un agente",
   "server.update.reason.updateOperation": "otro paso de actualización",
-  "server.update.reason.initialization": "el inicio de OpenBot",
+  "server.update.reason.initialization": "el inicio de BrewBot",
   "server.update.reason.openQuestion": "una respuesta a la pregunta de un agente",
   "server.update.reason.other": "otro trabajo",
   "server.restartNotice.waitingTitle": "{name} se reinicia para instalar una actualización",
-  "server.restartNotice.waitingVersionTitle": "{name} se reinicia para instalar OpenBot {version}",
+  "server.restartNotice.waitingVersionTitle": "{name} se reinicia para instalar BrewBot {version}",
   "server.restartNotice.waitingDescription":
-    "El reinicio espera a que sus agentes estén inactivos. Te desconectarás brevemente y OpenBot volverá a conectarse automáticamente.",
+    "El reinicio espera a que sus agentes estén inactivos. Te desconectarás brevemente y BrewBot volverá a conectarse automáticamente.",
   "server.restartNotice.restartingTitle": "{name} se está reiniciando para instalar una actualización",
   "server.restartNotice.restartingDescription":
-    "OpenBot vuelve a conectarse automáticamente cuando {name} esté disponible de nuevo.",
+    "BrewBot vuelve a conectarse automáticamente cuando {name} esté disponible de nuevo.",
   "server.restartNotice.backTitle": "{name} vuelve a estar en línea",
   "server.settings.personalityTitle": "Personalidad",
   "server.settings.personalityDescription": "Elige cómo te hablan los agentes de este servidor.",
@@ -878,7 +878,7 @@ export const messages = {
   "server.ownerTransfer.incomingStays":
     "Los inicios de sesión de proveedores, claves guardadas, accesos de Vault, inicios de sesión del navegador y apps conectadas del servidor se quedan allí y puedes usarlos.",
   "server.ownerTransfer.incomingMachine":
-    "Quien todavía pueda iniciar sesión en el ordenador que ejecuta el servidor puede usar tu cuenta de OpenBot. Cambia sus contraseñas y claves SSH.",
+    "Quien todavía pueda iniciar sesión en el ordenador que ejecuta el servidor puede usar tu cuenta de BrewBot. Cambia sus contraseñas y claves SSH.",
   "server.ownerTransfer.later": "Más tarde",
   "server.ownerTransfer.decline": "Rechazar",
   "server.ownerTransfer.accept": "Aceptar",
@@ -892,14 +892,14 @@ export const messages = {
   "server.settings.computerAccessTitle": "Tu equipo",
   "server.settings.computerAccess": "Compartir este equipo con los agentes",
   "server.settings.computerAccessDescription":
-    "Así, los agentes de este servidor pueden ejecutar comandos, leer y escribir archivos, abrir páginas y hacer capturas de pantalla en este equipo cuando se lo pidas. Solo tus propios mensajes pueden usarlo, y solo mientras OpenBot esté abierto aquí.",
+    "Así, los agentes de este servidor pueden ejecutar comandos, leer y escribir archivos, abrir páginas y hacer capturas de pantalla en este equipo cuando se lo pidas. Solo tus propios mensajes pueden usarlo, y solo mientras BrewBot esté abierto aquí.",
   "server.settings.computerAccessComputerUseDescription":
-    "Los agentes de este servidor podrán ejecutar comandos, leer y escribir archivos, abrir páginas, hacer capturas de pantalla y usar tus apps con el ratón y el teclado mediante Computer Use en este ordenador cuando se lo pidas. Solo tus propios mensajes pueden usarlo, y solo mientras OpenBot esté abierto aquí.",
+    "Los agentes de este servidor podrán ejecutar comandos, leer y escribir archivos, abrir páginas, hacer capturas de pantalla y usar tus apps con el ratón y el teclado mediante Computer Use en este ordenador cuando se lo pidas. Solo tus propios mensajes pueden usarlo, y solo mientras BrewBot esté abierto aquí.",
   "server.settings.computerAccessMode": "Aprobación",
   "server.settings.computerAccessAsk": "Preguntar cada vez",
   "server.settings.computerAccessFull": "Acceso total",
   "server.settings.computerAccessAskDescription":
-    "OpenBot te pregunta antes de cada acción. Puedes permitir siempre a un agente hasta que desactives el uso compartido o cierres OpenBot.",
+    "BrewBot te pregunta antes de cada acción. Puedes permitir siempre a un agente hasta que desactives el uso compartido o cierres BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Los agentes realizan acciones sin preguntar. Úsalo solo en un servidor en el que confíes: quienes lo controlan podrán controlar también este equipo.",
   "server.settings.computerAccessLoadFailed": "No se pudo cargar el ajuste para compartir el equipo.",

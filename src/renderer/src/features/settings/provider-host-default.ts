@@ -1,8 +1,8 @@
-import type { AgentModelId, AgentProviderId, HostDefaultProvider, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AgentModelId, AgentProviderId, BrewBotDesktopApi, HostDefaultProvider } from "@brewbot/contracts/ipc";
 import { createEffect, createSignal, untrack } from "solid-js";
 
 type HostDefaultProviderCalls = Pick<
-  OpenBotDesktopApi["providerAdmin"],
+  BrewBotDesktopApi["providerAdmin"],
   "hostDefaultProvider" | "setHostDefaultProvider"
 >;
 

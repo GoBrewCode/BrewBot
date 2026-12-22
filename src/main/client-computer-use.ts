@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { type DynamicRecord, isDynamicRecord, isString, isValueArray } from "@openbot/contracts/runtime-values";
-import { CLIENT_COMPUTER_LIMITS, type ClientComputerResult } from "@openbot/contracts/team-protocol/client-computer-v1";
+import { type DynamicRecord, isDynamicRecord, isString, isValueArray } from "@brewbot/contracts/runtime-values";
+import { CLIENT_COMPUTER_LIMITS, type ClientComputerResult } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Semaphore } from "effect";
 import { ClientComputerFailed } from "../backend/agent/client-computer-tools";
 import { HIDDEN_TOOLS } from "./cua-driver-action-tap";

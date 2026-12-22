@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { NO_GOOGLE_APP_CALLS } from "@openbot/contracts/google-apps-usage";
+import { NO_GOOGLE_APP_CALLS } from "@brewbot/contracts/google-apps-usage";
 import {
   AGENT_PROVIDERS,
   type AgentDefaults,
@@ -26,8 +26,8 @@ import {
   type SkillLearningMode,
   type UpdateHostIdentityInput,
   WORKFLOW_UNLINKED_CONNECTION,
-} from "@openbot/contracts/ipc";
-import { copiedTransferUpload } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/contracts/ipc";
+import { copiedTransferUpload } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { GoogleAppsState } from "../src/main/google-apps-allowance";
@@ -48,7 +48,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { HISTORY_IMPORTED_EVENT } = await import("../src/backend/agent-history-transfer");
 const { InstanceTransferService } = await import("../src/main/instance-transfer-service");
 const { FREE_SPACE_MARGIN_BYTES } = await import("../src/main/instance-transfer-chunks");
@@ -191,7 +191,7 @@ function profile(name: string, disk?: { freeBytes: number; dataBytes?: number })
   const userData = join(root, name, "user-data");
   const profileHome = join(root, name, "home");
   mkdirSync(profileHome, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const store = new AgentStore(userData, profileHome, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const agents = new AgentService({

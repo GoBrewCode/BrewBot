@@ -1,7 +1,7 @@
 "use dom";
 
-import { OfficePreviewTooLargeError } from "@openbot/contracts/office-zip";
-import { parseSpreadsheet, type SpreadsheetData } from "@openbot/contracts/spreadsheet-workbook";
+import { OfficePreviewTooLargeError } from "@brewbot/contracts/office-zip";
+import { parseSpreadsheet, type SpreadsheetData } from "@brewbot/contracts/spreadsheet-workbook";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type ReadFileChunk, readChunkedFile } from "../model/chunked-file";
 

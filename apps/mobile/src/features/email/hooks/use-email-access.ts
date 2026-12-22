@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { clearEmailMailbox } from "@/features/email/model/email-mailbox-store";

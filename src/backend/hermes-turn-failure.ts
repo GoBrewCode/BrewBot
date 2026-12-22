@@ -1,6 +1,6 @@
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { type CauseCode, classifyFailure, httpStatusCause } from "@openbot/telemetry";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { type CauseCode, classifyFailure, httpStatusCause } from "@brewbot/telemetry";
 import { isPlanLimitDiagnostic } from "./agent/provider-diagnostics";
 
 const REASONS = new Map<string, CauseCode>([

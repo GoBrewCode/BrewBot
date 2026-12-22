@@ -10,9 +10,9 @@ import {
   SIGNED_OUT_CHANNEL_MEMBER_ID,
   type SkillConversationEvent,
   type SkillLearningMode,
-} from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
-import { notificationForAgentEvent } from "@openbot/team-client/agent-notifications";
+} from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
+import { notificationForAgentEvent } from "@brewbot/team-client/agent-notifications";
 import { Effect } from "effect";
 import type { LearnedSkillDraft, SkillInstallSource, SkillLearner } from "../src/backend/agent/skill-learning";
 import type { LocalSkillTools } from "../src/backend/agent/skill-tools";
@@ -48,7 +48,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { USER_BROWSING_RETENTION_MS, UserBrowsingLog } = await import("../src/backend/user-browsing-log");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 interface FakeCall {
   tool: "remember" | "search_memories" | "revise_skill";
@@ -358,7 +358,7 @@ let browsingNow = Date.now();
 const userBrowsing = new UserBrowsingLog(browsingFile, () => browsingNow);
 
 function open() {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const service = new AgentService({

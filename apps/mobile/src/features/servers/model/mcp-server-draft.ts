@@ -1,5 +1,5 @@
-import { type McpServerConfig, mcpConfigErrors, normalizeMcpConfig } from "@openbot/contracts/ipc";
-import { isMcpInstallRequest } from "@openbot/contracts/mcp-install-links";
+import { type McpServerConfig, mcpConfigErrors, normalizeMcpConfig } from "@brewbot/contracts/ipc";
+import { isMcpInstallRequest } from "@brewbot/contracts/mcp-install-links";
 
 export type McpServerDraft = Omit<McpServerConfig, "id" | "enabled">;
 

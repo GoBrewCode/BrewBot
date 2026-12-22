@@ -3,7 +3,7 @@ import {
   isCodexLiveVoice,
   type VoiceLiveEvent,
   type VoiceLiveSession,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeLiveVoiceStartRequest,
   decodeLiveVoiceStopRequest,
@@ -13,14 +13,14 @@ import {
   LIVE_VOICE_ROUTES,
   LIVE_VOICE_TRANSCRIPT_LIMIT,
   type LiveVoiceEvent,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
+} from "@brewbot/contracts/team-protocol/live-voice-v1";
 import {
   decodeVoiceAgentPrepareRequest,
   VOICE_AGENT_PREPARE_CAPABILITY,
   VOICE_AGENT_PREPARE_ROUTE,
-} from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
-import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/voice-agent-prepare-v1";
+import { matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents, TeamApiLiveVoice } from "./dependencies";
 import { HttpError } from "./http-error";

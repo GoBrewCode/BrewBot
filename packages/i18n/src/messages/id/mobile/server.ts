@@ -68,7 +68,7 @@ export const messages = {
   "mobile.server.incomingMcp.resourceIdsHint": "Pisahkan ID dengan koma.",
   "mobile.server.incomingMcp.address": "Alamat",
   "mobile.server.incomingMcp.publicKey": "Gunakan alamat HTTPS publik untuk kunci ini",
-  "mobile.server.incomingMcp.relayHint": "Permintaan dan balasan melewati OpenBot. OpenBot tidak menyimpannya.",
+  "mobile.server.incomingMcp.relayHint": "Permintaan dan balasan melewati BrewBot. BrewBot tidak menyimpannya.",
   "mobile.server.incomingMcp.redirect": "URI pengalihan OAuth",
   "mobile.server.incomingMcp.redirectPlaceholder": "https://app.example.com/oauth/callback",
   "mobile.server.incomingMcp.create": "Buat koneksi",
@@ -119,9 +119,9 @@ export const messages = {
   "mobile.server.remoteDesktop.unlockPrompt": "Buka kunci untuk mengendalikan komputer",
   "mobile.server.remoteDesktop.connecting": "Menghubungkan ke komputer…",
   "mobile.server.remoteDesktop.unsupported":
-    "Server ini tidak dapat membagikan layarnya. Perbarui OpenBot di komputer.",
+    "Server ini tidak dapat membagikan layarnya. Perbarui BrewBot di komputer.",
   "mobile.server.remoteDesktop.notReady":
-    "Desktop jarak jauh belum disiapkan di komputer ini. Buka Pengaturan di OpenBot di komputer untuk menyiapkannya.",
+    "Desktop jarak jauh belum disiapkan di komputer ini. Buka Pengaturan di BrewBot di komputer untuk menyiapkannya.",
   "mobile.server.remoteDesktop.offline": "Server tidak terhubung. Coba lagi saat server online.",
   "mobile.server.remoteDesktop.appUpdate": "Perbarui aplikasi untuk mengendalikan komputer.",
   "mobile.server.remoteDesktop.streamNotReady": "Komputer tidak mengirim tampilan layarnya. Coba lagi.",
@@ -231,10 +231,10 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Server tersembunyi",
   "mobile.server.drawer.hideFailed": "Gagal menyembunyikan {name}",
   "mobile.server.drawer.showFailed": "Gagal menampilkan {name}",
-  "mobile.server.drawer.actionFailed": "OpenBot gagal menyelesaikan tindakan ini. Coba lagi.",
+  "mobile.server.drawer.actionFailed": "BrewBot gagal menyelesaikan tindakan ini. Coba lagi.",
   "mobile.server.drawer.moveUp": "Pindah ke atas",
   "mobile.server.drawer.moveDown": "Pindah ke bawah",
-  "mobile.server.drawer.orderHint": "OpenBot membuka server pertama. Urutan disimpan di perangkat ini.",
+  "mobile.server.drawer.orderHint": "BrewBot membuka server pertama. Urutan disimpan di perangkat ini.",
   "mobile.server.drawer.title": "Server",
   "mobile.server.drawer.serverSettings": "Pengaturan server",
   "mobile.server.drawer.serverListHint": "Menampilkan atau menyembunyikan server",
@@ -261,8 +261,8 @@ export const messages = {
   "mobile.server.drawer.close": "Tutup panel server",
   "mobile.server.invite.noExpiry": "{role} · Tidak kedaluwarsa",
   "mobile.server.invite.expires": "{role} · Kedaluwarsa {date}",
-  "mobile.server.invite.loadFailed": "OpenBot gagal memuat undangan ini.",
-  "mobile.server.invite.joinFailed": "OpenBot gagal bergabung ke server ini.",
+  "mobile.server.invite.loadFailed": "BrewBot gagal memuat undangan ini.",
+  "mobile.server.invite.joinFailed": "BrewBot gagal bergabung ke server ini.",
   "mobile.server.invite.checking": "Memeriksa undangan…",
   "mobile.server.invite.unavailable": "Undangan tidak tersedia",
   "mobile.server.invite.verifying": "Memverifikasi identitas server.",
@@ -306,7 +306,7 @@ export const messages = {
   "mobile.server.local.optionHint": "Di komputer yang menjalankan {name}, dengan agen, obrolan, dan file sendiri.",
   "mobile.server.local.title": "Server baru",
   "mobile.server.local.description":
-    "Server berjalan di komputer yang menjalankan {name} dan memiliki agen, obrolan, serta file sendiri. Server tersedia selama OpenBot berjalan di komputer itu.",
+    "Server berjalan di komputer yang menjalankan {name} dan memiliki agen, obrolan, serta file sendiri. Server tersedia selama BrewBot berjalan di komputer itu.",
   "mobile.server.local.nameLabel": "Nama server",
   "mobile.server.local.nameTooShort": "Gunakan minimal {limit} karakter.",
   "mobile.server.local.create": "Buat",
@@ -318,17 +318,17 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} berjalan di komputer yang sama dengan {computer}.",
   "mobile.server.local.waiting": "Menunggu {name} online…",
   "mobile.server.local.notPublished":
-    "{name} berjalan, tetapi ponsel ini belum dapat membukanya. Pastikan OpenBot di komputer yang menjalankan {computer} sudah masuk dan online.",
+    "{name} berjalan, tetapi ponsel ini belum dapat membukanya. Pastikan BrewBot di komputer yang menjalankan {computer} sudah masuk dan online.",
   "mobile.server.local.open": "Buka server",
   "mobile.server.local.ownerOnly": "Hanya pemilik yang dapat membuat server di komputer ini.",
-  "mobile.server.local.unsupported": "Perbarui OpenBot di komputer ini untuk membuat server di sini.",
+  "mobile.server.local.unsupported": "Perbarui BrewBot di komputer ini untuk membuat server di sini.",
   "mobile.server.local.deleteOffline":
-    "Server ini hanya dapat dihapus di komputer yang menjalankannya. Buka OpenBot di komputer itu, lalu coba lagi.",
+    "Server ini hanya dapat dihapus di komputer yang menjalankannya. Buka BrewBot di komputer itu, lalu coba lagi.",
   "mobile.server.hosted.intro.title": "Agen Anda selalu aktif",
   "mobile.server.hosted.intro.description":
-    "Server cloud menjalankan agen dan rutinitas saat komputer Anda mati. OpenBot menyiapkan dan menjaga server tetap berjalan.",
+    "Server cloud menjalankan agen dan rutinitas saat komputer Anda mati. BrewBot menyiapkan dan menjaga server tetap berjalan.",
   "mobile.server.hosted.computerHint":
-    "Untuk mendapatkan server cloud atau mengubah paket, gunakan OpenBot di komputer Anda.",
+    "Untuk mendapatkan server cloud atau mengubah paket, gunakan BrewBot di komputer Anda.",
   "mobile.server.hosted.yourServers": "Server Anda",
   "mobile.server.hosted.soldOut": "Habis",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -346,7 +346,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "Menunggu pembayaran",
   "mobile.server.hosted.paymentDescription": "Penyiapan dimulai setelah pembayaran dikonfirmasi.",
   "mobile.server.hosted.progressTitle": "Menyiapkan {name}",
-  "mobile.server.hosted.progressDescription": "OpenBot menyiapkan mesin pribadi untuk Anda.",
+  "mobile.server.hosted.progressDescription": "BrewBot menyiapkan mesin pribadi untuk Anda.",
   "mobile.server.hosted.closeHint":
     "Anda dapat menutup panel ini. Penyiapan terus berjalan dan server muncul di daftar Anda saat sudah siap.",
   "mobile.server.hosted.readyTitle": "{name} siap",
@@ -355,21 +355,21 @@ export const messages = {
   "mobile.server.hosted.open": "Buka server",
   "mobile.server.hosted.failedTitle": "Server gagal dimulai",
   "mobile.server.hosted.failedDescription":
-    "Coba lagi. Jika masih gagal, hapus server di Pengaturan di OpenBot di komputer Anda.",
+    "Coba lagi. Jika masih gagal, hapus server di Pengaturan di BrewBot di komputer Anda.",
   "mobile.server.hosted.retrying": "Memulai…",
   "mobile.server.hosted.expiredTitle": "Halaman pembayaran kedaluwarsa",
   "mobile.server.hosted.expiredDescription": "Server belum dibayar sehingga telah dihapus.",
   "mobile.server.hosted.step.payment": "Konfirmasi pembayaran",
   "mobile.server.hosted.step.create": "Buat mesin",
-  "mobile.server.hosted.step.start": "Mulai OpenBot",
+  "mobile.server.hosted.step.start": "Mulai BrewBot",
   "mobile.server.hosted.step.connect": "Hubungkan ke akun Anda",
   "mobile.server.hosted.detail.payment": "Menunggu Stripe",
   "mobile.server.hosted.detail.reserve": "Memesan mesin pribadi",
-  "mobile.server.hosted.detail.copy": "Menyalin OpenBot ke mesin",
+  "mobile.server.hosted.detail.copy": "Menyalin BrewBot ke mesin",
   "mobile.server.hosted.detail.key": "Menambahkan kunci masuk sekali pakai",
   "mobile.server.hosted.detail.boot": "Menyalakan mesin",
-  "mobile.server.hosted.detail.app": "Memulai OpenBot",
-  "mobile.server.hosted.detail.wait": "Menunggu respons OpenBot",
+  "mobile.server.hosted.detail.app": "Memulai BrewBot",
+  "mobile.server.hosted.detail.wait": "Menunggu respons BrewBot",
   "mobile.server.hosted.detail.signIn": "Masuk sebagai Anda",
   "mobile.server.hosted.detail.publish": "Menambahkan server ke akun Anda",
   "mobile.server.hosted.detail.check": "Memeriksa koneksi",
@@ -377,7 +377,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "sedang berlangsung",
   "mobile.server.hosted.stepPending": "belum dimulai",
   "mobile.server.hosted.stepFailed": "gagal",
-  "mobile.server.scan.notInvitation": "Kode QR ini bukan undangan OpenBot.",
+  "mobile.server.scan.notInvitation": "Kode QR ini bukan undangan BrewBot.",
   "mobile.server.scan.title": "Pindai undangan",
   "mobile.server.role.owner": "pemilik",
   "mobile.server.role.admin": "admin",
@@ -415,7 +415,7 @@ export const messages = {
   "mobile.server.routines.status.paused": "Dijeda",
   "mobile.server.routines.status.failed": "Gagal",
   "mobile.server.routines.status.completed": "Selesai",
-  "mobile.server.threads.unsupported": "Host ini tidak mendukung utas. Perbarui OpenBot di host.",
+  "mobile.server.threads.unsupported": "Host ini tidak mendukung utas. Perbarui BrewBot di host.",
   "mobile.server.threads.agentLabel": "Mulai utas dengan {name}",
   "mobile.server.threads.section.needsYou": "Perlu perhatian Anda",
   "mobile.server.threads.section.closed": "Diarsipkan",
@@ -483,19 +483,19 @@ export const messages = {
   "mobile.server.settings.restarted": "{name} sedang dimulai ulang",
   "mobile.server.settings.restartFailedTitle": "Gagal memulai ulang {name}",
   "mobile.server.settings.restartUnsupported":
-    "Perbarui OpenBot di server ini agar dapat memulai ulang server dari sini.",
+    "Perbarui BrewBot di server ini agar dapat memulai ulang server dari sini.",
   "mobile.server.settings.leaveTitle": "Keluar dari {name}?",
   "mobile.server.settings.leaveBody": "Anda memerlukan undangan baru untuk bergabung kembali.",
   "mobile.server.settings.leave": "Keluar dari server",
   "mobile.server.settings.removeTitle": "Cabut pendaftaran {name}?",
   "mobile.server.settings.removeBody":
-    "Server akan dihapus dari akun Anda di semua perangkat Anda dan untuk semua anggota. File dan obrolan di komputernya tetap ada. Untuk menggunakannya lagi, aktifkan Publikasikan server ini di Pengaturan server > Anggota pada aplikasi OpenBot di komputer tersebut. Jika komputer tersebut tidak memiliki jendela OpenBot, jalankan openbot mobile-connect di sana. Anggota lain memerlukan undangan baru.",
+    "Server akan dihapus dari akun Anda di semua perangkat Anda dan untuk semua anggota. File dan obrolan di komputernya tetap ada. Untuk menggunakannya lagi, aktifkan Publikasikan server ini di Pengaturan server > Anggota pada aplikasi BrewBot di komputer tersebut. Jika komputer tersebut tidak memiliki jendela BrewBot, jalankan openbot mobile-connect di sana. Anggota lain memerlukan undangan baru.",
   "mobile.server.settings.remove": "Cabut pendaftaran server",
   "mobile.server.settings.hide": "Sembunyikan server",
   "mobile.server.settings.show": "Tampilkan server",
   "mobile.server.settings.deleteTitle": "Hapus {name}?",
   "mobile.server.settings.deleteBody":
-    "OpenBot menghentikan server di komputernya dan memindahkan agen, obrolan, serta filenya ke Tempat Sampah komputer itu. Server dihapus dari daftar server di semua perangkat Anda.",
+    "BrewBot menghentikan server di komputernya dan memindahkan agen, obrolan, serta filenya ke Tempat Sampah komputer itu. Server dihapus dari daftar server di semua perangkat Anda.",
   "mobile.server.settings.delete": "Hapus server",
   "mobile.server.settings.name": "Nama server",
   "mobile.server.settings.nameLength": "Gunakan {min} hingga {max} karakter.",
@@ -508,7 +508,7 @@ export const messages = {
   "mobile.server.settings.logoSaveFailed": "Gagal menyimpan logo",
   "mobile.server.settings.identityNotAllowed": "Hanya pemilik atau admin yang dapat mengubah nama dan logo server.",
   "mobile.server.settings.identityUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah nama dan logonya dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah nama dan logonya dari sini.",
   "mobile.server.settings.identityOffline": "Hubungkan ke server ini untuk mengubah nama dan logonya.",
   "mobile.server.settings.appearance": "Bentuk dan warna",
   "mobile.server.settings.appearanceShape": "Bentuk",
@@ -574,7 +574,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "File server dalam cache",
   "mobile.server.storage.category.runtimes": "Runtime penyedia",
   "mobile.server.storage.category.logs": "Log",
-  "mobile.server.storage.total": "OpenBot di {name}",
+  "mobile.server.storage.total": "BrewBot di {name}",
   "mobile.server.storage.used": "Terpakai",
   "mobile.server.storage.byType": "Penyimpanan menurut jenis",
   "mobile.server.storage.free": "{size} tersedia di disk ini",
@@ -594,10 +594,10 @@ export const messages = {
   "mobile.server.storage.clearCategory": "Bersihkan {category}",
   "mobile.server.storage.clearTitle.caches": "Hapus cache file server?",
   "mobile.server.storage.clearTitle.logs": "Hapus log?",
-  "mobile.server.storage.clearBody.caches": "Salinan file server. OpenBot mengunduhnya lagi saat Anda membukanya.",
+  "mobile.server.storage.clearBody.caches": "Salinan file server. BrewBot mengunduhnya lagi saat Anda membukanya.",
   "mobile.server.storage.clearBody.logs": "Log diagnostik. Log baru langsung dimulai.",
   "mobile.server.storage.clearFailed": "Gagal menghapus data",
-  "mobile.server.storage.clearFailedBody": "OpenBot gagal menghapus data ini di server.",
+  "mobile.server.storage.clearFailedBody": "BrewBot gagal menghapus data ini di server.",
   "mobile.server.storage.noFiles": "Tidak ada file yang disimpan di server ini.",
   "mobile.server.library.type.all": "Semua",
   "mobile.server.library.type.images": "Gambar",
@@ -685,14 +685,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoadFailed": "Gagal memuat zona waktu server.",
   "mobile.server.settings.timezoneSaveFailed": "Gagal menyimpan zona waktu. Coba lagi.",
   "mobile.server.settings.timezoneUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah zona waktunya dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah zona waktunya dari sini.",
   "mobile.server.settings.signalHomeAutomatic": "Otomatis",
   "mobile.server.settings.signalHomeNearest": "Server Signal terdekat",
   "mobile.server.settings.signalHomeInUse": "Digunakan: {name}",
   "mobile.server.settings.signalHomeLoading": "Mengukur latensi server Signal…",
   "mobile.server.settings.signalHomeSaveFailed": "Gagal mengubah server Signal. Coba lagi.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah server Signal dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah server Signal dari sini.",
   "mobile.server.settings.signalHomeDescription":
     "Anggota terhubung ke server ini melalui server Signal ini. Server Signal dengan latensi lebih rendah memberikan koneksi yang lebih cepat.",
   "mobile.server.settings.signalHomeFallback":
@@ -716,7 +716,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoadFailed": "Gagal memuat model pengenalan ucapan server.",
   "mobile.server.settings.voiceModelSaveFailed": "Gagal mengubah model pengenalan ucapan. Coba lagi.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah pengenalan ucapan dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah pengenalan ucapan dari sini.",
   "mobile.server.settings.voiceModelReady": "Siap",
   "mobile.server.settings.voiceModelDownloading": "Mengunduh: {percent}",
   "mobile.server.settings.voiceModelSize": "Unduhan {size}",
@@ -737,7 +737,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Gagal mengganti kunci server. Coba lagi.",
   "mobile.server.settings.keyChangeFailedTitle": "Gagal mengganti kunci server",
   "mobile.server.settings.keyOwnerOnly": "Hanya pemilik yang dapat mengganti kunci server.",
-  "mobile.server.settings.keyUnsupported": "Perbarui OpenBot di server ini agar dapat mengganti kuncinya dari sini.",
+  "mobile.server.settings.keyUnsupported": "Perbarui BrewBot di server ini agar dapat mengganti kuncinya dari sini.",
   "mobile.server.settings.turnLimit": "Utas bersamaan",
   "mobile.server.settings.turnLimitDescription":
     "Jumlah utas agen yang dapat berjalan bersamaan di server ini. Semakin banyak utas, semakin besar penggunaan memori.",
@@ -748,7 +748,7 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Gagal memuat batas utas server ini.",
   "mobile.server.settings.turnLimitsSaveFailed": "Gagal menyimpan batas utas. Coba lagi.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah batas utas dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah batas utas dari sini.",
   "mobile.server.settings.agentTaskLimit": "Utas paralel per agen",
   "mobile.server.settings.agentTaskLimitDescription":
     "Jumlah utas yang dapat dijalankan setiap agen secara bersamaan jika agen tidak memiliki batas sendiri.",
@@ -759,23 +759,23 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "Bawaan ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Jika server ini memiliki lebih dari {count} agen, aplikasi OpenBot versi lama harus diperbarui agar dapat terhubung ke server.",
+    "Jika server ini memiliki lebih dari {count} agen, aplikasi BrewBot versi lama harus diperbarui agar dapat terhubung ke server.",
   "mobile.server.settings.agentLimitLoadFailed": "Gagal memuat batas agen server ini.",
   "mobile.server.settings.agentLimitSaveFailed": "Gagal menyimpan batas agen. Coba lagi.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah batas agen dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah batas agen dari sini.",
   "mobile.server.settings.memoryLimit": "Memori per agen",
   "mobile.server.settings.memoryLimitDescription": "Jumlah memori yang dapat disimpan setiap agen di server ini.",
   "mobile.server.settings.memoryLimitLoadFailed": "Gagal memuat batas memori server ini.",
   "mobile.server.settings.memoryLimitSaveFailed": "Gagal menyimpan batas memori. Coba lagi.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah batas memori dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah batas memori dari sini.",
   "mobile.server.settings.mediaApprovalCredits": "Tanya sebelum menggunakan lebih dari",
   "mobile.server.settings.mediaApprovalCreditsUnit": "kredit",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed": "Gagal memuat batas persetujuan kredit server ini.",
   "mobile.server.settings.mediaApprovalCreditsSaveFailed": "Gagal menyimpan batas persetujuan kredit. Coba lagi.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah batas persetujuan kredit dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah batas persetujuan kredit dari sini.",
   "mobile.server.settings.mediaApprovalAgents": "Agen dapat menggunakan kredit",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed": "Gagal mengubah penggunaan kredit oleh agen. Coba lagi.",
   "mobile.server.settings.mediaApprovalAsk": "Tanyakan jika perlu kredit",
@@ -803,7 +803,7 @@ export const messages = {
   "mobile.server.settings.remoteChatContentLoadFailed": "Gagal memuat pengaturan konten eksternal.",
   "mobile.server.settings.learningSaveFailed": "Gagal menyimpan pengaturan ini. Coba lagi.",
   "mobile.server.settings.learningUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah pengaturan ini dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah pengaturan ini dari sini.",
   "mobile.server.settings.responseStyleDescription":
     "Alami: agen mengirim pembaruan singkat selama bekerja dan obrolan menampilkannya. Klasik: agen menjawab satu kali saat selesai.",
   "mobile.server.settings.responseStyleNatural": "Alami",
@@ -821,19 +821,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Gagal memuat Tentang saya dan aturan.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Gagal menyimpan teks. Coba lagi.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah Tentang saya dan aturan dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah Tentang saya dan aturan dari sini.",
   "mobile.server.settings.personalityLoadFailed": "Gagal memuat kepribadian server.",
   "mobile.server.settings.personalitySaveFailed": "Gagal menyimpan gaya respons. Coba lagi.",
   "mobile.server.settings.personalityUnsupported":
-    "Perbarui OpenBot di server ini agar dapat mengubah gaya respons dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengubah gaya respons dari sini.",
   "mobile.server.route.browserProfiles": "Profil browser",
   "mobile.server.browserProfiles.unavailable":
     "Hanya pemilik atau admin server yang online yang dapat mengelola profil browsernya.",
   "mobile.server.browserProfiles.unsupported":
-    "Perbarui OpenBot di server ini agar dapat mengelola profil browser dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengelola profil browser dari sini.",
   "mobile.server.browserProfiles.loading": "Memuat profil browser…",
-  "mobile.server.browserProfiles.loadFailed": "OpenBot tidak dapat memuat profil browser.",
-  "mobile.server.browserProfiles.saveFailed": "OpenBot gagal mengubah profil browser.",
+  "mobile.server.browserProfiles.loadFailed": "BrewBot tidak dapat memuat profil browser.",
+  "mobile.server.browserProfiles.saveFailed": "BrewBot gagal mengubah profil browser.",
   "mobile.server.browserProfiles.description":
     "Setiap profil menyimpan data masuk, cookie, dan data situsnya sendiri di komputer yang menjalankan server. Agen yang menggunakan profil yang sama berbagi sesi masuknya.",
   "mobile.server.browserProfiles.shared": "Bersama",
@@ -869,13 +869,13 @@ export const messages = {
     "Tindakan ini menghapus data masuk, cookie, dan data situs profil ini. Tab yang terbuka akan ditutup.",
   "mobile.server.browserProfiles.deleteAgents": "Agen berikut beralih ke profil bersama: {agents}.",
   "mobile.server.browserProxies.unsupported":
-    "Perbarui OpenBot di server ini agar dapat mengelola proksinya dari sini.",
+    "Perbarui BrewBot di server ini agar dapat mengelola proksinya dari sini.",
   "mobile.server.browserProxies.loading": "Memuat proksi…",
-  "mobile.server.browserProxies.loadFailed": "OpenBot gagal memuat proksi.",
-  "mobile.server.browserProxies.saveFailed": "OpenBot gagal mengubah proksi.",
+  "mobile.server.browserProxies.loadFailed": "BrewBot gagal memuat proksi.",
+  "mobile.server.browserProxies.saveFailed": "BrewBot gagal mengubah proksi.",
   "mobile.server.browserProxies.title": "Proksi",
   "mobile.server.browserProxies.sectionHint":
-    "Profil dengan proksi membuka halaman melalui proksi tersebut. Anggota dapat membagikan komputer dari aplikasi desktop OpenBot.",
+    "Profil dengan proksi membuka halaman melalui proksi tersebut. Anggota dapat membagikan komputer dari aplikasi desktop BrewBot.",
   "mobile.server.browserProxies.limit": "Satu server dapat memiliki maksimal {limit} proksi.",
   "mobile.server.browserProxies.add": "Tambah proksi",
   "mobile.server.browserProxies.new": "Proksi baru",
@@ -903,7 +903,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "Ini bukan alamat proksi. Gunakan socks5://host:1080, http://user:password@host:3128, atau host:port:user:password.",
   "mobile.server.browserProxies.computerHint":
-    "Profil yang menggunakan komputer ini membuka halaman melalui koneksi internetnya selama anggota membagikannya dari aplikasi desktop OpenBot. Komputer hanya membuka alamat internet publik.",
+    "Profil yang menggunakan komputer ini membuka halaman melalui koneksi internetnya selama anggota membagikannya dari aplikasi desktop BrewBot. Komputer hanya membuka alamat internet publik.",
   "mobile.server.browserProxies.profilesTitle": "Profil",
   "mobile.server.browserProxies.delete": "Hapus proksi",
   "mobile.server.browserProxies.deleteHint": "Jika proksi dihapus, profil yang menggunakannya beralih ke Otomatis.",
@@ -917,17 +917,17 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "Otomatis menggunakan pengaturan proksi komputer yang menjalankan server. Perubahan menutup tab profil yang terbuka.",
   "mobile.server.browserProxies.shareHint":
-    "Untuk menggunakan komputer Anda, bagikan melalui aplikasi desktop OpenBot.",
+    "Untuk menggunakan komputer Anda, bagikan melalui aplikasi desktop BrewBot.",
   "mobile.server.route.vault": "Brankas",
   "mobile.server.settings.vault": "Brankas",
   "mobile.server.vault.unavailable": "Hubungkan ke server ini sebagai pemilik atau admin untuk mengelola Brankas.",
-  "mobile.server.vault.unsupported": "Perbarui OpenBot di server ini agar dapat mengelola Brankas dari sini.",
+  "mobile.server.vault.unsupported": "Perbarui BrewBot di server ini agar dapat mengelola Brankas dari sini.",
   "mobile.server.vault.loading": "Memuat Brankas…",
   "mobile.server.vault.loadFailed": "Gagal membaca Brankas server ini.",
   "mobile.server.vault.statusUnavailable":
     "{host} tidak memiliki penyimpanan rahasia sehingga Brankas tidak dapat menyimpan item.",
   "mobile.server.vault.statusUnreadable":
-    "File Brankas di {host} tidak dapat dibaca. Reset Brankas di OpenBot di {host}.",
+    "File Brankas di {host} tidak dapat dibaca. Reset Brankas di BrewBot di {host}.",
   "mobile.server.vault.description":
     "Agen di {host} menggunakan item ini untuk masuk, membayar, dan mengisi formulir. Kata sandi, nomor kartu, dan kode keamanan tetap di {host}. Ponsel ini tidak dapat menampilkannya.",
   "mobile.server.vault.logins": "Data masuk",
@@ -950,7 +950,7 @@ export const messages = {
   "mobile.server.vault.importFooter":
     "Gunakan hasil ekspor kata sandi dari browser atau pengelola kata sandi. {host} menambahkan data masuknya. Baris dengan alamat yang tidak dapat digunakan, tanpa kata sandi, atau yang sudah tersimpan akan dilewati. Ponsel ini menghapus salinan file setelah membacanya.",
   "mobile.server.vault.importResult": "Ditambahkan: {imported}. Dilewati: {skipped}.",
-  "mobile.server.vault.importTooLarge": "File ini terlalu besar untuk dikirim dari ponsel. Impor di OpenBot di {host}.",
+  "mobile.server.vault.importTooLarge": "File ini terlalu besar untuk dikirim dari ponsel. Impor di BrewBot di {host}.",
   "mobile.server.vault.importReadFailed": "Gagal membaca file.",
   "mobile.server.vault.importFailed": "Gagal mengimpor file. Coba lagi.",
   "mobile.server.vault.importFailedTitle": "Gagal mengimpor kata sandi",
@@ -1054,13 +1054,13 @@ export const messages = {
   "mobile.server.vault.twoStep.copyFor": "Salin kode dua langkah untuk {site}: {code}",
   "mobile.server.vault.twoStep.codeLabel": "Kode dua langkah: {code}",
   "mobile.server.vault.twoStep.codeLoading": "Memuat kode…",
-  "mobile.server.vault.twoStep.codeFailed": "Gagal memuat kode. OpenBot akan mencoba lagi dalam 30 detik.",
+  "mobile.server.vault.twoStep.codeFailed": "Gagal memuat kode. BrewBot akan mencoba lagi dalam 30 detik.",
   "mobile.server.vault.twoStep.theSite": "situs tersebut",
   "mobile.server.vault.twoStep.noSetup":
     "Tidak ada penyiapan yang sedang berlangsung. Buka data masuk dan pilih Siapkan lagi.",
   "mobile.server.vault.twoStep.setupTitle": "Siapkan kode dua langkah",
   "mobile.server.vault.twoStep.setupIntro":
-    "Di {site}, aktifkan verifikasi dua langkah dengan aplikasi autentikator. Saat situs menampilkan kode QR, pindai atau berikan kuncinya kepada OpenBot.",
+    "Di {site}, aktifkan verifikasi dua langkah dengan aplikasi autentikator. Saat situs menampilkan kode QR, pindai atau berikan kuncinya kepada BrewBot.",
   "mobile.server.vault.twoStep.scan": "Pindai kode QR",
   "mobile.server.vault.twoStep.chooseImage": "Pilih tangkapan layar",
   "mobile.server.vault.twoStep.chooseImageHint": "Tangkapan layar kode QR di koleksi foto Anda",
@@ -1082,7 +1082,7 @@ export const messages = {
   "mobile.server.route.connectors": "Konektor",
   "mobile.server.connectors.unavailable":
     "Hubungkan ke server ini sebagai pemilik atau admin untuk mengelola konektornya.",
-  "mobile.server.connectors.unsupported": "Perbarui OpenBot di server ini agar dapat mengelola konektornya dari sini.",
+  "mobile.server.connectors.unsupported": "Perbarui BrewBot di server ini agar dapat mengelola konektornya dari sini.",
   "mobile.server.connectors.loading": "Memuat konektor…",
   "mobile.server.connectors.localOnly": "Hanya aplikasi desktop",
   "mobile.server.connectors.statusConnected": "Terhubung",
@@ -1131,7 +1131,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "Semua agen di {host} dapat menggunakan repositori, isu, dan pull request GitHub Anda, serta gh dan git.",
-  "mobile.server.connectors.github.unavailable": "OpenBot di server ini tidak dapat menghubungkan GitHub.",
+  "mobile.server.connectors.github.unavailable": "BrewBot di server ini tidak dapat menghubungkan GitHub.",
   "mobile.server.connectors.github.connect": "Hubungkan GitHub",
   "mobile.server.connectors.github.codeTitle": "Ketik kode ini di GitHub",
   "mobile.server.connectors.github.codeFooter":
@@ -1144,7 +1144,7 @@ export const messages = {
     "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub OpenBot.",
   "mobile.server.connectors.github.repositoriesTitle": "Repositori",
   "mobile.server.connectors.github.repositoriesLoading": "Membaca repositori dari GitHub",
-  "mobile.server.connectors.github.repositoriesFailed": "OpenBot tidak dapat membaca repositori dari GitHub.",
+  "mobile.server.connectors.github.repositoriesFailed": "BrewBot tidak dapat membaca repositori dari GitHub.",
   "mobile.server.connectors.github.noRepositories": "Aplikasi GitHub OpenBot belum diinstal di repositori mana pun.",
   "mobile.server.connectors.github.moreRepositories": { other: "Dan {count} repositori lainnya" },
   "mobile.server.connectors.github.private": "Pribadi",
@@ -1156,7 +1156,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "Putuskan koneksi GitHub",
   "mobile.server.connectors.github.disconnectTitle": "Putuskan koneksi GitHub?",
   "mobile.server.connectors.github.disconnectBody":
-    "Data masuk @{login} dihapus dari {host} dan semua agen kehilangan akses ke alat GitHub, gh, dan git. Setelah itu GitHub terbuka agar Anda dapat mencabut akses OpenBot.",
+    "Data masuk @{login} dihapus dari {host} dan semua agen kehilangan akses ke alat GitHub, gh, dan git. Setelah itu GitHub terbuka agar Anda dapat mencabut akses BrewBot.",
   "mobile.server.connectors.github.accountsTitle": "Akun",
   "mobile.server.connectors.github.accountsFooter":
     "Agen menggunakan akun yang memiliki akses ke masing-masing repositori. Akun pertama menjadi akun bawaan.",
@@ -1167,14 +1167,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "Hapus @{login}?",
   "mobile.server.connectors.github.expiredAccountTitle": "Sesi masuk @{login} kedaluwarsa",
   "mobile.server.connectors.github.removeAccountBody":
-    "Agen di {host} kehilangan akses ke repositori yang hanya dapat diakses oleh @{login}. Akun GitHub lainnya tetap terhubung. Setelah itu GitHub terbuka agar Anda dapat mencabut akses OpenBot.",
+    "Agen di {host} kehilangan akses ke repositori yang hanya dapat diakses oleh @{login}. Akun GitHub lainnya tetap terhubung. Setelah itu GitHub terbuka agar Anda dapat mencabut akses BrewBot.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "Semua akun GitHub dihapus dari {host} dan semua agen kehilangan akses ke alat GitHub, gh, dan git. Setelah itu GitHub terbuka agar Anda dapat mencabut akses OpenBot.",
+    "Semua akun GitHub dihapus dari {host} dan semua agen kehilangan akses ke alat GitHub, gh, dan git. Setelah itu GitHub terbuka agar Anda dapat mencabut akses BrewBot.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Bagikan brankas khusus 1Password dengan OpenBot di {host} melalui akun layanan agar agen di {host} dapat masuk ke situs di browsernya.",
+    "Bagikan brankas khusus 1Password dengan BrewBot di {host} melalui akun layanan agar agen di {host} dapat masuk ke situs di browsernya.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "Di 1Password.com, buat akun layanan yang hanya dapat membaca brankas yang Anda bagikan dengan OpenBot, lalu tempel tokennya di sini. {host} memeriksa dan menyimpan token. Ponsel ini tidak menyimpannya. Agen tidak pernah melihat kata sandi.",
+    "Di 1Password.com, buat akun layanan yang hanya dapat membaca brankas yang Anda bagikan dengan BrewBot, lalu tempel tokennya di sini. {host} memeriksa dan menyimpan token. Ponsel ini tidak menyimpannya. Agen tidak pernah melihat kata sandi.",
   "mobile.server.connectors.onePassword.token": "Token akun layanan",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "Hubungkan 1Password",
@@ -1191,9 +1191,9 @@ export const messages = {
     "{host} melupakan token. Brankas dan akun layanan tetap ada di 1Password. Hapus keduanya di sana jika tidak diperlukan lagi.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Bagikan satu brankas Proton Pass dengan OpenBot di {host} agar agen di {host} dapat masuk ke situs di browsernya.",
+    "Bagikan satu brankas Proton Pass dengan BrewBot di {host} agar agen di {host} dapat masuk ke situs di browsernya.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "Di Proton Pass, buat kunci akses yang hanya dapat membaca brankas yang Anda bagikan dengan OpenBot, lalu tempel di sini. {host} menyimpan kunci. Ponsel ini tidak menyimpannya.",
+    "Di Proton Pass, buat kunci akses yang hanya dapat membaca brankas yang Anda bagikan dengan BrewBot, lalu tempel di sini. {host} menyimpan kunci. Ponsel ini tidak menyimpannya.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Paket Proton Anda tidak menyertakan alat baris perintah Proton Pass. Alat ini memerlukan paket Proton yang menyertakan Pass Plus. Paket berbayar lain seperti Mail Plus tidak menyertakannya. Ubah paket akun Anda, lalu hubungkan kembali.",
@@ -1238,20 +1238,20 @@ export const messages = {
   "mobile.server.connectors.slack.attention": { other: "{count} ruang kerja perlu perhatian" },
   "mobile.server.connectors.slack.connect": "Hubungkan Slack",
   "mobile.server.connectors.slack.connectFooter":
-    "Slack terbuka di browser. Pilih ruang kerja di sudut kanan atas, lalu pilih Allow. OpenBot memasang satu aplikasi bernama OpenBot yang bergabung ke semua saluran publik.",
+    "Slack terbuka di browser. Pilih ruang kerja di sudut kanan atas, lalu pilih Allow. BrewBot memasang satu aplikasi bernama BrewBot yang bergabung ke semua saluran publik.",
   "mobile.server.connectors.slack.add": "Tambah ruang kerja",
   "mobile.server.connectors.slack.limit": { other: "Anda dapat menghubungkan maksimal {count} ruang kerja." },
   "mobile.server.connectors.slack.workspaceTitle": "Ruang kerja",
   "mobile.server.connectors.slack.workspaceDescription": "Pengguna menyebut @OpenBot atau mengiriminya pesan langsung.",
   "mobile.server.connectors.slack.missingScopes":
-    "OpenBot tidak memiliki izin berikut di Slack: {scopes}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
-  "mobile.server.connectors.slack.retryAt": "Slack meminta OpenBot menunggu. OpenBot mencoba lagi pukul {time}.",
+    "BrewBot tidak memiliki izin berikut di Slack: {scopes}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
+  "mobile.server.connectors.slack.retryAt": "Slack meminta BrewBot menunggu. BrewBot mencoba lagi pukul {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "Slack tidak lagi menerima OpenBot di ruang kerja ini. Instalasi OpenBot mungkin sudah dihapus. Hubungkan kembali ruang kerja.",
+    "Slack tidak lagi menerima BrewBot di ruang kerja ini. Instalasi BrewBot mungkin sudah dihapus. Hubungkan kembali ruang kerja.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "OpenBot tidak dapat membaca token yang disimpan di {host}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
+    "BrewBot tidak dapat membaca token yang disimpan di {host}. Putuskan koneksi ruang kerja, lalu hubungkan kembali.",
   "mobile.server.connectors.slack.helpRelay":
-    "OpenBot di {host} tidak dapat menerima peristiwa Slack. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan OpenBot tetap terbuka.",
+    "BrewBot di {host} tidak dapat menerima peristiwa Slack. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan BrewBot tetap terbuka.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Ruang kerja ini belum ditautkan ke {host}. Ketuk Hubungkan kembali untuk menautkannya.",
   "mobile.server.connectors.slack.orchestratorTitle": "Slack Orchestrator",
@@ -1260,12 +1260,12 @@ export const messages = {
   "mobile.server.connectors.slack.orchestratorNone": "Tambahkan Slack Orchestrator agar Slack mendapat balasan.",
   "mobile.server.connectors.slack.addAgent": "Tambahkan Slack Orchestrator",
   "mobile.server.connectors.slack.note":
-    "OpenBot otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @OpenBot.",
+    "BrewBot otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @OpenBot.",
   "mobile.server.connectors.slack.disconnectTitle": "Putuskan koneksi {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
-    "OpenBot berhenti membalas di {workspace} dan menghapus token Slack dari {host}.",
-  "mobile.server.connectors.slack.disconnectKept": "Percakapan dan Slack Orchestrator tetap ada di OpenBot.",
-  "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator dan percakapannya dihapus dari OpenBot.",
+    "BrewBot berhenti membalas di {workspace} dan menghapus token Slack dari {host}.",
+  "mobile.server.connectors.slack.disconnectKept": "Percakapan dan Slack Orchestrator tetap ada di BrewBot.",
+  "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator dan percakapannya dihapus dari BrewBot.",
   "mobile.server.connectors.slack.agentPromptTitle": "Tambahkan Slack Orchestrator?",
   "mobile.server.connectors.slack.agentPromptBody":
     "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @OpenBot di {workspace}.",
@@ -1276,21 +1276,21 @@ export const messages = {
   "mobile.server.connectors.discord.attention": { other: "{count} server Discord perlu perhatian" },
   "mobile.server.connectors.discord.connect": "Hubungkan Discord",
   "mobile.server.connectors.discord.connectFooter":
-    "Discord terbuka di browser. Pilih server Discord, lalu pilih Authorize. OpenBot menambahkan satu bot bernama OpenBot.",
+    "Discord terbuka di browser. Pilih server Discord, lalu pilih Authorize. BrewBot menambahkan satu bot bernama BrewBot.",
   "mobile.server.connectors.discord.add": "Tambah server Discord",
   "mobile.server.connectors.discord.limit": { other: "Anda dapat menghubungkan maksimal {count} server Discord." },
   "mobile.server.connectors.discord.workspaceTitle": "Server Discord",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Sebut @OpenBot di saluran. Balas pesan OpenBot untuk melanjutkan.",
+    "Sebut @OpenBot di saluran. Balas pesan BrewBot untuk melanjutkan.",
   "mobile.server.connectors.discord.missingScopes":
-    "OpenBot tidak memiliki izin berikut di Discord: {scopes}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
-  "mobile.server.connectors.discord.retryAt": "Discord meminta OpenBot menunggu. OpenBot mencoba lagi pukul {time}.",
+    "BrewBot tidak memiliki izin berikut di Discord: {scopes}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
+  "mobile.server.connectors.discord.retryAt": "Discord meminta BrewBot menunggu. BrewBot mencoba lagi pukul {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "Discord tidak lagi menerima OpenBot di server Discord ini. OpenBot mungkin sudah dihapus. Hubungkan kembali server Discord.",
+    "Discord tidak lagi menerima BrewBot di server Discord ini. BrewBot mungkin sudah dihapus. Hubungkan kembali server Discord.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "OpenBot tidak dapat membaca token yang disimpan di {host}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
+    "BrewBot tidak dapat membaca token yang disimpan di {host}. Putuskan koneksi server Discord, lalu hubungkan kembali.",
   "mobile.server.connectors.discord.helpRelay":
-    "OpenBot di {host} tidak dapat menerima peristiwa Discord. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan OpenBot tetap terbuka.",
+    "BrewBot di {host} tidak dapat menerima peristiwa Discord. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan BrewBot tetap terbuka.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Server Discord ini belum ditautkan ke {host}. Ketuk Hubungkan kembali untuk menautkannya.",
   "mobile.server.connectors.discord.orchestratorTitle": "Discord Orchestrator",
@@ -1298,19 +1298,19 @@ export const messages = {
     "Agen ini menerima semua permintaan dari Discord. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan mengirim balasan di saluran.",
   "mobile.server.connectors.discord.orchestratorNone": "Tambahkan Discord Orchestrator agar Discord mendapat balasan.",
   "mobile.server.connectors.discord.addAgent": "Tambahkan Discord Orchestrator",
-  "mobile.server.connectors.discord.note": "OpenBot melihat saluran yang diizinkan untuk perannya.",
+  "mobile.server.connectors.discord.note": "BrewBot melihat saluran yang diizinkan untuk perannya.",
   "mobile.server.connectors.discord.disconnectTitle": "Putuskan koneksi {workspace}?",
   "mobile.server.connectors.discord.disconnectBody":
-    "OpenBot berhenti membalas di {workspace} dan menghapus koneksi Discord dari {host}.",
-  "mobile.server.connectors.discord.disconnectKept": "Percakapan dan Discord Orchestrator tetap ada di OpenBot.",
-  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator dan percakapannya dihapus dari OpenBot.",
+    "BrewBot berhenti membalas di {workspace} dan menghapus koneksi Discord dari {host}.",
+  "mobile.server.connectors.discord.disconnectKept": "Percakapan dan Discord Orchestrator tetap ada di BrewBot.",
+  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator dan percakapannya dihapus dari BrewBot.",
   "mobile.server.connectors.discord.agentPromptTitle": "Tambahkan Discord Orchestrator?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @OpenBot di {workspace}.",
   "mobile.server.connectors.discord.installFailed": "Discord gagal menyelesaikan otorisasi. Coba lagi.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "Tambahkan bot OpenBot ke grup Telegram atau mulai obrolan langsung dengannya. Telegram Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Tambahkan bot BrewBot ke grup Telegram atau mulai obrolan langsung dengannya. Telegram Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "mobile.server.connectors.telegram.attention": { other: "{count} obrolan perlu perhatian" },
   "mobile.server.connectors.telegram.groupTitle": "Grup",
   "mobile.server.connectors.telegram.directTitle": "Obrolan langsung",
@@ -1320,12 +1320,12 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "Bot dihapus atau grup berubah menjadi supergrup. Tautkan kembali dengan memilih Tautkan obrolan lain.",
   "mobile.server.connectors.telegram.helpRelay":
-    "OpenBot di {host} tidak dapat menerima pesan Telegram. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan OpenBot terbuka.",
+    "BrewBot di {host} tidak dapat menerima pesan Telegram. Di {host}, masuk, beri nama server di Pengaturan server, dan biarkan BrewBot terbuka.",
   "mobile.server.connectors.telegram.helpError":
-    "OpenBot tidak dapat mengakses obrolan ini. Hubungkan kembali atau putuskan koneksi obrolan.",
+    "BrewBot tidak dapat mengakses obrolan ini. Hubungkan kembali atau putuskan koneksi obrolan.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Obrolan ini belum ditautkan ke {host}. Ketuk Hubungkan kembali untuk menautkannya.",
-  "mobile.server.connectors.telegram.retryAt": "Telegram meminta OpenBot menunggu. OpenBot mencoba lagi pukul {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram meminta BrewBot menunggu. BrewBot mencoba lagi pukul {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Tautkan obrolan",
   "mobile.server.connectors.telegram.linkAnother": "Tautkan obrolan lain",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1335,16 +1335,16 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Buka obrolan langsung",
   "mobile.server.connectors.telegram.orchestratorTitle": "Telegram Orchestrator",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Agen ini menerima pesan untuk OpenBot dari semua obrolan Telegram Anda. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan memposting jawaban di obrolan.",
+    "Agen ini menerima pesan untuk BrewBot dari semua obrolan Telegram Anda. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan memposting jawaban di obrolan.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Tambahkan Telegram Orchestrator agar Telegram mendapat balasan.",
   "mobile.server.connectors.telegram.addAgent": "Tambahkan Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Putuskan koneksi {chat}?",
   "mobile.server.connectors.telegram.disconnectBody":
-    "Bot OpenBot keluar dari {chat} dan OpenBot berhenti membalas di sana.",
-  "mobile.server.connectors.telegram.disconnectKept": "Percakapan dan Telegram Orchestrator tetap ada di OpenBot.",
+    "Bot BrewBot keluar dari {chat} dan BrewBot berhenti membalas di sana.",
+  "mobile.server.connectors.telegram.disconnectKept": "Percakapan dan Telegram Orchestrator tetap ada di BrewBot.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "Ini obrolan terakhir, jadi Telegram Orchestrator dan percakapannya dihapus dari OpenBot.",
+    "Ini obrolan terakhir, jadi Telegram Orchestrator dan percakapannya dihapus dari BrewBot.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
   "mobile.server.connectors.whatsapp.description":
     "Tautkan nomor WhatsApp ke server ini. WhatsApp Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
@@ -1352,35 +1352,35 @@ export const messages = {
   "mobile.server.connectors.whatsapp.numbersTitle": "Nomor telepon",
   "mobile.server.connectors.whatsapp.linkNumber": "Tautkan nomor",
   "mobile.server.connectors.whatsapp.ownNumberNote":
-    "Anda dapat menghubungi OpenBot melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya.",
+    "Anda dapat menghubungi BrewBot melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya.",
   "mobile.server.connectors.whatsapp.dedicatedNote":
-    "Anda dapat menghubungi OpenBot melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya. Orang lain mendapat kode untuk diberikan kepada Anda.",
+    "Anda dapat menghubungi BrewBot melalui obrolan “Kirim pesan ke diri sendiri”. Orang yang Anda izinkan juga dapat menghubunginya. Orang lain mendapat kode untuk diberikan kepada Anda.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp menghapus server ini dari perangkat tertaut. Tautkan kembali nomornya.",
   "mobile.server.connectors.whatsapp.helpError":
-    "OpenBot tidak dapat mengakses WhatsApp di nomor ini. Hubungkan kembali atau putuskan koneksi nomor.",
+    "BrewBot tidak dapat mengakses WhatsApp di nomor ini. Hubungkan kembali atau putuskan koneksi nomor.",
   "mobile.server.connectors.whatsapp.helpReconnecting":
-    "OpenBot kehilangan koneksi ke WhatsApp dan menghubungkan kembali secara otomatis. Postingan agen menunggu beberapa menit.",
+    "BrewBot kehilangan koneksi ke WhatsApp dan menghubungkan kembali secara otomatis. Postingan agen menunggu beberapa menit.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "OpenBot tidak dapat membaca kunci tersimpan untuk nomor ini. Tautkan kembali nomornya.",
-  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp meminta OpenBot menunggu. OpenBot mencoba lagi pukul {time}.",
+    "BrewBot tidak dapat membaca kunci tersimpan untuk nomor ini. Tautkan kembali nomornya.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp meminta BrewBot menunggu. BrewBot mencoba lagi pukul {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Tautkan lagi",
   "mobile.server.connectors.whatsapp.ownNumber": "Nomor pribadi",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Hanya Anda melalui obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan yang dapat mengirim pesan. Orang lain tidak mendapat balasan. Jika opsi ini nonaktif, OpenBot membalas orang yang tidak dikenal dengan kode.",
+    "Hanya Anda melalui obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan yang dapat mengirim pesan. Orang lain tidak mendapat balasan. Jika opsi ini nonaktif, BrewBot membalas orang yang tidak dikenal dengan kode.",
   "mobile.server.connectors.whatsapp.workingMessage": "Pesan “Sedang dikerjakan…”",
   "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "OpenBot mengirimnya saat agen bekerja, lalu menggantinya dengan jawaban. Permintaan yang menunggu permintaan sebelumnya juga mendapat pesan tunggu. Pesan ini hanya dikirim ke obrolan “Kirim pesan ke diri sendiri”, tidak ke obrolan lain atau grup. Nonaktifkan untuk mengirim jawaban saja.",
+    "BrewBot mengirimnya saat agen bekerja, lalu menggantinya dengan jawaban. Permintaan yang menunggu permintaan sebelumnya juga mendapat pesan tunggu. Pesan ini hanya dikirim ke obrolan “Kirim pesan ke diri sendiri”, tidak ke obrolan lain atau grup. Nonaktifkan untuk mengirim jawaban saja.",
   "mobile.server.connectors.whatsapp.statusReactions": "Reaksi status",
   "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "OpenBot memberi reaksi 👀 saat pesan masuk dan ✅ saat jawaban siap. Nonaktifkan agar tidak ada reaksi yang dikirim.",
+    "BrewBot memberi reaksi 👀 saat pesan masuk dan ✅ saat jawaban siap. Nonaktifkan agar tidak ada reaksi yang dikirim.",
   "mobile.server.connectors.whatsapp.privateGroupFailures": "Kirim pemberitahuan kegagalan grup secara pribadi",
   "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
-    "OpenBot mengirim pemberitahuan, nama grup, dan waktu ke “Kirim pesan ke diri sendiri”. Grup tidak menerima pemberitahuan atau reaksi ❌.",
+    "BrewBot mengirim pemberitahuan, nama grup, dan waktu ke “Kirim pesan ke diri sendiri”. Grup tidak menerima pemberitahuan atau reaksi ❌.",
   "mobile.server.connectors.whatsapp.failureLanguage": "Bahasa pemberitahuan",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Agen ini menerima pesan untuk OpenBot dari semua nomor yang Anda tautkan. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan membalas di WhatsApp.",
+    "Agen ini menerima pesan untuk BrewBot dari semua nomor yang Anda tautkan. Agen menjawab sendiri permintaan singkat, menyerahkan pekerjaan lain kepada agen yang sesuai, dan membalas di WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "Tambahkan WhatsApp Orchestrator agar WhatsApp mendapat balasan.",
   "mobile.server.connectors.whatsapp.addAgent": "Tambah WhatsApp Orchestrator",
@@ -1390,14 +1390,14 @@ export const messages = {
   "mobile.server.connectors.whatsapp.linkDescription":
     "Pilih nomor, lalu tautkan server ini dari WhatsApp di ponsel Anda.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "Di ponsel, gunakan kode pemasangan untuk menautkan. Jika ingin memindai kode QR, gunakan OpenBot di komputer.",
+    "Di ponsel, gunakan kode pemasangan untuk menautkan. Jika ingin memindai kode QR, gunakan BrewBot di komputer.",
   "mobile.server.connectors.whatsapp.kindLabel": "Nomor",
   "mobile.server.connectors.whatsapp.kindPersonal": "Nomor pribadi saya",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "OpenBot hanya membalas obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan. Orang lain tidak mendapat balasan.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Nomor khusus OpenBot",
+    "BrewBot hanya membalas obrolan “Kirim pesan ke diri sendiri” dan orang yang Anda izinkan. Orang lain tidak mendapat balasan.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Nomor khusus BrewBot",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "Dari nomor ini, OpenBot membalas setiap orang yang tidak dikenal dengan kode untuk diberikan kepada Anda. Anda menyetujuinya di sini.",
+    "Dari nomor ini, BrewBot membalas setiap orang yang tidak dikenal dengan kode untuk diberikan kepada Anda. Anda menyetujuinya di sini.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Nomor telepon",
   "mobile.server.connectors.whatsapp.phoneDescription": "Sertakan kode negara, misalnya +44 7700 900123.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Ketik nomor telepon beserta kode negara.",
@@ -1417,20 +1417,20 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedBusy":
     "Penautan lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "OpenBot tidak dapat menghubungi WhatsApp. Periksa koneksi internet.",
+    "BrewBot tidak dapat menghubungi WhatsApp. Periksa koneksi internet.",
   "mobile.server.connectors.whatsapp.tryAgain": "Coba lagi",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Agen baru ini menjawab pesan untuk OpenBot di {number} dan di tiap nomor yang Anda tautkan nanti.",
-  "mobile.server.connectors.whatsapp.doneTitle": "OpenBot tertaut ke {number}",
+    "Agen baru ini menjawab pesan untuk BrewBot di {number} dan di tiap nomor yang Anda tautkan nanti.",
+  "mobile.server.connectors.whatsapp.doneTitle": "BrewBot tertaut ke {number}",
   "mobile.server.connectors.whatsapp.done": "Selesai",
   "mobile.server.connectors.whatsapp.disconnectTitle": "Putuskan koneksi {number}?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "OpenBot keluar dari WhatsApp di {number}. Jika OpenBot sedang tidak aktif, hapus juga perangkat di WhatsApp > Perangkat tertaut.",
+    "BrewBot keluar dari WhatsApp di {number}. Jika BrewBot sedang tidak aktif, hapus juga perangkat di WhatsApp > Perangkat tertaut.",
   "mobile.server.connectors.whatsapp.disconnectEffect":
     "Pengguna tidak dapat lagi menghubungi agen Anda melalui {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept": "Percakapan dan WhatsApp Orchestrator tetap ada di OpenBot.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "Percakapan dan WhatsApp Orchestrator tetap ada di BrewBot.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "Ini nomor terakhir, jadi WhatsApp Orchestrator dan percakapannya dihapus dari OpenBot.",
+    "Ini nomor terakhir, jadi WhatsApp Orchestrator dan percakapannya dihapus dari BrewBot.",
   "mobile.server.connectors.whatsapp.keep": "Tetap tertaut",
   "mobile.server.connectors.whatsapp.sendersTitle": "Siapa yang dapat mengirim pesan ke {number}",
   "mobile.server.connectors.whatsapp.sendersDescription":
@@ -1443,7 +1443,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.makeReadOnly": "Jadikan hanya baca",
   "mobile.server.connectors.whatsapp.allowWork": "Izinkan memberi tugas",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Hanya baca: agen dapat membaca obrolan ini dan OpenBot tidak pernah menulis di dalamnya.",
+    "Hanya baca: agen dapat membaca obrolan ini dan BrewBot tidak pernah menulis di dalamnya.",
   "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Setiap pesan",
   "mobile.server.connectors.whatsapp.answerEveryMessage": "Balas setiap pesan",
   "mobile.server.connectors.whatsapp.answerMentionsOnly": "Hanya balas sebutan",
@@ -1463,7 +1463,7 @@ export const messages = {
     "Orang di grup ini dapat memberi tugas kepada agen Anda dengan menyebut nomor atau membalas pesannya.",
   "mobile.server.connectors.whatsapp.groupSearch": "Cari grup",
   "mobile.server.connectors.whatsapp.groupsLoading": "Membaca grup…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "OpenBot tidak dapat membaca grup",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "BrewBot tidak dapat membaca grup",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Nomor ini tidak tergabung dalam grup mana pun.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Tidak ada grup dengan nama ini.",
   "mobile.server.connectors.whatsapp.groupAdded": "Ditambahkan",
@@ -1490,10 +1490,10 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Gagal memuat unduhan server ini.",
   "mobile.server.providers.unavailable":
     "Hubungkan ke server ini sebagai pemilik atau admin untuk mengelola penyedianya.",
-  "mobile.server.providers.unsupported": "Perbarui OpenBot di server ini agar dapat mengelola penyedianya dari sini.",
+  "mobile.server.providers.unsupported": "Perbarui BrewBot di server ini agar dapat mengelola penyedianya dari sini.",
   "mobile.server.providers.signInUnsupported":
     "Server ini tidak dapat memproses permintaan masuk ke penyedia ini dari ponsel.",
-  "mobile.server.providers.actionFailed": "OpenBot gagal menyelesaikan tindakan ini. Coba lagi.",
+  "mobile.server.providers.actionFailed": "BrewBot gagal menyelesaikan tindakan ini. Coba lagi.",
   "mobile.server.providers.actionFailedTitle": "Gagal menyelesaikan tindakan",
   "mobile.server.providers.openFailed": "Gagal membuka halaman masuk.",
   "mobile.server.providers.copyFailed": "Gagal menyalin kode.",
@@ -1503,11 +1503,11 @@ export const messages = {
   "mobile.server.providers.connect": "Hubungkan",
   "mobile.server.providers.reconnect": "Hubungkan kembali",
   "mobile.server.providers.connectHint":
-    "Server memulai proses masuk. OpenBot lalu menampilkan langkah yang perlu Anda selesaikan di ponsel ini.",
+    "Server memulai proses masuk. BrewBot lalu menampilkan langkah yang perlu Anda selesaikan di ponsel ini.",
   "mobile.server.providers.relayHint":
-    "OpenBot membuka halaman masuk penyedia di ponsel ini. Jika Anda perlu menyalin sesuatu kembali, OpenBot akan menampilkan langkahnya terlebih dahulu.",
-  "mobile.server.providers.connectOnComputer": "Hubungkan penyedia ini di OpenBot di komputer.",
-  "mobile.server.providers.turnOnOnComputer": "Aktifkan penyedia ini di OpenBot di komputer.",
+    "BrewBot membuka halaman masuk penyedia di ponsel ini. Jika Anda perlu menyalin sesuatu kembali, BrewBot akan menampilkan langkahnya terlebih dahulu.",
+  "mobile.server.providers.connectOnComputer": "Hubungkan penyedia ini di BrewBot di komputer.",
+  "mobile.server.providers.turnOnOnComputer": "Aktifkan penyedia ini di BrewBot di komputer.",
   "mobile.server.providers.signInTo": "Masuk ke {name}",
   "mobile.server.providers.starting": "Memulai proses masuk di server…",
   "mobile.server.providers.openPage": "Buka halaman masuk",
@@ -1518,15 +1518,15 @@ export const messages = {
     "Di ChatGPT di komputer, buka pengaturan keamanan dan aktifkan opsi masuk dengan kode perangkat untuk Codex. Untuk akun kerja, admin ruang kerja Anda yang mengaktifkannya.",
   "mobile.server.providers.codeStepCopy": "Salin kode.",
   "mobile.server.providers.codeStepEnter": "Buka halaman masuk dan masukkan kode.",
-  "mobile.server.providers.codeStepReturn": "Kembali ke OpenBot. Proses masuk selesai secara otomatis.",
+  "mobile.server.providers.codeStepReturn": "Kembali ke BrewBot. Proses masuk selesai secara otomatis.",
   "mobile.server.providers.pasteStepSignIn": "Buka halaman masuk dan masuk ke akun.",
   "mobile.server.providers.pasteStepCopy": "Salin kode yang ditampilkan di halaman.",
-  "mobile.server.providers.pasteStepReturn": "Kembali ke OpenBot dan tempel kode di bawah.",
+  "mobile.server.providers.pasteStepReturn": "Kembali ke BrewBot dan tempel kode di bawah.",
   "mobile.server.providers.relayStepSignIn": "Buka halaman masuk dan masuk ke akun.",
   "mobile.server.providers.relayStepBlank": "Halaman terakhir tidak dimuat. Ini normal.",
   "mobile.server.providers.relayStepCopy": "Ketuk bilah alamat dan salin alamat lengkapnya.",
-  "mobile.server.providers.relayStepReturn": "Kembali ke OpenBot dan tempel alamat di bawah.",
-  "mobile.server.providers.linkHint": "Masuk di halaman tersebut. OpenBot akan melanjutkan secara otomatis.",
+  "mobile.server.providers.relayStepReturn": "Kembali ke BrewBot dan tempel alamat di bawah.",
+  "mobile.server.providers.linkHint": "Masuk di halaman tersebut. BrewBot akan melanjutkan secara otomatis.",
   "mobile.server.providers.relayWaiting": "Menunggu halaman masuk dari server…",
   "mobile.server.providers.code": "Kode dari halaman",
   "mobile.server.providers.codePlaceholder": "Tempel kode di sini",
@@ -1582,7 +1582,7 @@ export const messages = {
   "mobile.server.providers.accountsHint":
     "Setiap agen menggunakan satu akun. Pilih akun di pengaturan agen. Untuk akun baru, masuk di halaman akun tersebut di ponsel ini.",
   "mobile.server.providers.accountsOnComputer":
-    "Setiap agen menggunakan satu akun. Pilih akun di pengaturan agen. Tambahkan akun melalui OpenBot di komputer.",
+    "Setiap agen menggunakan satu akun. Pilih akun di pengaturan agen. Tambahkan akun melalui BrewBot di komputer.",
   "mobile.server.providers.addAccount": "Tambah akun",
   "mobile.server.providers.addAccountWithCode": "Tambahkan akun dengan kode",
   "mobile.server.providers.addAccountWithKey": "Tambahkan akun dengan kunci API",
@@ -1621,7 +1621,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Agen menggunakan akun ini bersama-sama. Untuk akun baru, masuk di halaman akun tersebut di ponsel ini.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Agen menggunakan akun ini bersama-sama. Tambahkan akun melalui OpenBot di komputer.",
+    "Agen menggunakan akun ini bersama-sama. Tambahkan akun melalui BrewBot di komputer.",
   "mobile.server.providers.inUse": "Sedang digunakan",
   "mobile.server.providers.notInPool": "Di luar kumpulan",
   "mobile.server.providers.leaveOutOfPool": "Keluarkan dari kumpulan",
@@ -1667,7 +1667,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "Claude Code merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "OpenBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
+    "BrewBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "mobile.server.providers.compactWindowDefault": "Bawaan Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Batas model",
   "mobile.server.providers.compactWindowTokens": "{size} token",
@@ -1691,9 +1691,9 @@ export const messages = {
   "mobile.server.providers.disconnect": "Putuskan koneksi",
   "mobile.server.providers.disconnectTitle": "Putuskan koneksi {name}?",
   "mobile.server.providers.disconnectBody":
-    "OpenBot mengeluarkan Anda dari {provider} di server. Agen menunggu hingga Anda menghubungkan {provider} kembali.",
+    "BrewBot mengeluarkan Anda dari {provider} di server. Agen menunggu hingga Anda menghubungkan {provider} kembali.",
   "mobile.server.providers.disconnectUsesKeyBody":
-    "OpenBot mengeluarkan Anda dari {provider} di server. Setelah itu, agennya menggunakan kunci API yang tersimpan, dan Anthropic membebankan biaya ke kredit API kunci tersebut.",
+    "BrewBot mengeluarkan Anda dari {provider} di server. Setelah itu, agennya menggunakan kunci API yang tersimpan, dan Anthropic membebankan biaya ke kredit API kunci tersebut.",
   "mobile.server.providers.resetUsage": "Reset penggunaan",
   "mobile.server.providers.resettingUsage": "Mereset…",
   "mobile.server.providers.resetUsageTitle": "Reset penggunaan {name}?",
@@ -1713,7 +1713,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Runtime",
   "mobile.server.providers.updateTo": "Perbarui ke {version}",
   "mobile.server.providers.versionInstalledByUser": "{version} · Anda pasang",
-  "mobile.server.providers.versionDownloaded": "{version} · diunduh oleh OpenBot",
+  "mobile.server.providers.versionDownloaded": "{version} · diunduh oleh BrewBot",
   "mobile.server.providers.keyFree": "Gratis",
   "mobile.server.providers.keyOptional": "Opsional. Kunci menambahkan model berbayar.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1741,7 +1741,7 @@ export const messages = {
   "mobile.server.customAgents.addConfirm": "Tambah",
   "mobile.server.customAgents.adding": "Menambahkan",
   "mobile.server.customAgents.unsupported":
-    "Perbarui OpenBot di server ini agar dapat menambahkan agen khusus dari sini.",
+    "Perbarui BrewBot di server ini agar dapat menambahkan agen khusus dari sini.",
   "mobile.server.customAgents.loading": "Memuat agen khusus…",
   "mobile.server.customAgents.loadFailed": "Gagal memuat agen khusus server ini.",
   "mobile.server.customAgents.gone": "Agen khusus ini sudah tidak ada di server ini.",
@@ -1757,7 +1757,7 @@ export const messages = {
   "mobile.server.customAgents.idHint": "Huruf kecil, angka, atau tanda hubung. Anda tidak dapat mengubahnya nanti.",
   "mobile.server.customAgents.idPattern":
     "Gunakan huruf kecil, angka, atau tanda hubung. Awali dengan huruf atau angka.",
-  "mobile.server.customAgents.idBuiltIn": "OpenBot sudah memiliki penyedia bernama {id}. Pilih ID lain.",
+  "mobile.server.customAgents.idBuiltIn": "BrewBot sudah memiliki penyedia bernama {id}. Pilih ID lain.",
   "mobile.server.customAgents.idTaken": "Agen bernama {id} sudah ada. Pilih ID lain.",
   "mobile.server.customAgents.command": "Perintah",
   "mobile.server.customAgents.commandHint":
@@ -1781,16 +1781,16 @@ export const messages = {
   "mobile.server.customAgents.envValueRequired": "Masukkan nilai untuk setiap variabel baru.",
   "mobile.server.customAgents.usagePrompt": "Perintah penggunaan",
   "mobile.server.customAgents.usagePromptHint":
-    "Opsional. OpenBot mengirimnya maksimal sekali setiap 5 menit dan menampilkan jawaban terakhir, misalnya /usage.",
+    "Opsional. BrewBot mengirimnya maksimal sekali setiap 5 menit dan menampilkan jawaban terakhir, misalnya /usage.",
   "mobile.server.customAgents.usagePromptInvalid": "Gunakan satu baris berisi maksimal 256 karakter.",
-  "mobile.server.customAgents.saveFailed": "OpenBot tidak dapat menyimpan agen ini.",
+  "mobile.server.customAgents.saveFailed": "BrewBot tidak dapat menyimpan agen ini.",
   "mobile.server.customAgents.remove": "Hapus agen",
   "mobile.server.customAgents.removeTitle": "Hapus {name}?",
   "mobile.server.customAgents.removeBody": "Server menghapus agen ini dan variabel yang disimpan untuknya.",
-  "mobile.server.customAgents.removeFailed": "OpenBot gagal menghapus agen ini.",
+  "mobile.server.customAgents.removeFailed": "BrewBot gagal menghapus agen ini.",
   "mobile.server.customAgents.removeFailedTitle": "Gagal menghapus agen",
   "mobile.server.acpRegistry.unsupported":
-    "Perbarui OpenBot di server ini agar dapat memasang agen dari registri ACP dari sini.",
+    "Perbarui BrewBot di server ini agar dapat memasang agen dari registri ACP dari sini.",
   "mobile.server.acpRegistry.rowDescription": "Pasang agen seperti Cursor atau Goose di server ini.",
   "mobile.server.acpRegistry.description":
     "Server mengunduh dan menjalankan setiap agen yang Anda pasang. Hapus runtime tetap mempertahankan pengaturan, kredensial, dan percakapan agen.",
@@ -1817,7 +1817,7 @@ export const messages = {
   "mobile.server.acpRegistry.cancelInstall": "Batalkan pemasangan",
   "mobile.server.acpRegistry.keepInstalling": "Lanjutkan pemasangan",
   "mobile.server.acpRegistry.searchFailed": "Gagal menelusuri registri. Coba lagi.",
-  "mobile.server.acpRegistry.statusFailed": "Gagal memeriksa progres instalasi. OpenBot akan mencoba lagi.",
+  "mobile.server.acpRegistry.statusFailed": "Gagal memeriksa progres instalasi. BrewBot akan mencoba lagi.",
   "mobile.server.acpRegistry.installFailed": "Gagal menginstal agen. Coba lagi.",
   "mobile.server.acpRegistry.updateFailed": "Gagal memperbarui agen. Coba lagi.",
   "mobile.server.acpRegistry.removeFailed": "Gagal menghapus runtime. Coba lagi.",
@@ -1845,11 +1845,11 @@ export const messages = {
   "mobile.server.customProviders.preset.acpDescription": "Cursor, Copilot CLI, Qwen Code, Goose, dan lainnya.",
   "mobile.server.customProviders.desktopOnly": "Hanya desktop",
   "mobile.server.customProviders.agentsHint":
-    "Tambahkan dan kelola agen ACP di OpenBot di komputer yang menjalankan server ini.",
+    "Tambahkan dan kelola agen ACP di BrewBot di komputer yang menjalankan server ini.",
   "mobile.server.customProviders.agentsCustomHint":
     "Server menjalankan setiap agen di komputernya dengan akun penggunanya. Tambahkan hanya agen yang Anda percayai.",
   "mobile.server.customProviders.agentsRegistryHint":
-    "Pasang agen dari registri ACP di sini. Tambahkan agen ACP khusus di OpenBot di komputer yang menjalankan server ini.",
+    "Pasang agen dari registri ACP di sini. Tambahkan agen ACP khusus di BrewBot di komputer yang menjalankan server ini.",
   "mobile.server.customProviders.adding": "Menambahkan",
   "mobile.server.customProviders.loading": "Memuat penyedia khusus…",
   "mobile.server.customProviders.loadFailed": "Gagal memuat penyedia khusus server ini.",
@@ -1863,7 +1863,7 @@ export const messages = {
   "mobile.server.customProviders.idSavedHint": "Anda tidak dapat mengubah ID endpoint yang sudah disimpan.",
   "mobile.server.customProviders.idPattern":
     "Gunakan huruf kecil, angka, tanda hubung, atau garis bawah. Awali dengan huruf atau angka.",
-  "mobile.server.customProviders.idBuiltIn": "OpenBot sudah memiliki penyedia bernama {id}. Pilih ID lain.",
+  "mobile.server.customProviders.idBuiltIn": "BrewBot sudah memiliki penyedia bernama {id}. Pilih ID lain.",
   "mobile.server.customProviders.idTaken": "Server ini sudah memiliki endpoint bernama {id}. Pilih ID lain.",
   "mobile.server.customProviders.baseUrl": "URL dasar",
   "mobile.server.customProviders.baseUrlHint":
@@ -1901,18 +1901,18 @@ export const messages = {
   "mobile.server.customProviders.headerNameInvalid": "Gunakan nama header HTTP yang valid.",
   "mobile.server.customProviders.headerDuplicate": "Penyedia ini sudah menetapkan {name}.",
   "mobile.server.customProviders.headerValueRequired": "Masukkan nilai header.",
-  "mobile.server.customProviders.saveFailed": "OpenBot gagal menambahkan endpoint ini.",
-  "mobile.server.customProviders.updateFailed": "OpenBot tidak dapat menyimpan endpoint ini.",
+  "mobile.server.customProviders.saveFailed": "BrewBot gagal menambahkan endpoint ini.",
+  "mobile.server.customProviders.updateFailed": "BrewBot tidak dapat menyimpan endpoint ini.",
   "mobile.server.customProviders.runsOn": "Berjalan di",
   "mobile.server.customProviders.editHint": "Untuk mengubah endpoint ini, hapus dan tambahkan kembali.",
   "mobile.server.customProviders.remove": "Hapus",
   "mobile.server.customProviders.removeTitle": "Hapus {name}?",
   "mobile.server.customProviders.removeBody": "Agen di server ini tidak lagi dapat menggunakan modelnya.",
-  "mobile.server.customProviders.removeFailed": "OpenBot gagal menghapus endpoint ini.",
+  "mobile.server.customProviders.removeFailed": "BrewBot gagal menghapus endpoint ini.",
   "mobile.server.customProviders.removeFailedTitle": "Gagal menghapus endpoint",
-  "mobile.server.mcp.unsupported": "Perbarui OpenBot di server ini agar dapat mengelola server MCP dari sini.",
+  "mobile.server.mcp.unsupported": "Perbarui BrewBot di server ini agar dapat mengelola server MCP dari sini.",
   "mobile.server.mcp.accessUnsupported":
-    "Perbarui OpenBot di server ini untuk memilih siapa yang mendapat akses ke server MCP.",
+    "Perbarui BrewBot di server ini untuk memilih siapa yang mendapat akses ke server MCP.",
   "mobile.server.mcp.loading": "Memuat server MCP…",
   "mobile.server.mcp.loadFailed": "Gagal memuat daftar server MCP di server ini.",
   "mobile.server.mcp.gone": "Server MCP ini sudah tidak ada di server ini.",
@@ -1922,7 +1922,7 @@ export const messages = {
     "Data ini berasal dari tautan eksternal. Periksa nama dan alamat sebelum menambahkan server.",
   "mobile.server.mcp.name": "Nama",
   "mobile.server.mcp.namePlaceholder": "Nama server MCP",
-  "mobile.server.mcp.nameReserved": "OpenBot sudah menggunakan nama {name}.",
+  "mobile.server.mcp.nameReserved": "BrewBot sudah menggunakan nama {name}.",
   "mobile.server.mcp.transport": "Jenis koneksi",
   "mobile.server.mcp.stdio": "Perintah (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1933,12 +1933,12 @@ export const messages = {
   "mobile.server.mcp.command": "Perintah",
   "mobile.server.mcp.commandHint": "Hanya nama program. Masukkan setiap kata setelahnya di bagian Argumen.",
   "mobile.server.mcp.arguments": "Argumen",
-  "mobile.server.mcp.argumentsHint": "OpenBot meneruskan setiap argumen ke program sebagai satu kata.",
+  "mobile.server.mcp.argumentsHint": "BrewBot meneruskan setiap argumen ke program sebagai satu kata.",
   "mobile.server.mcp.addArgument": "Tambahkan argumen",
   "mobile.server.mcp.argument": "Argumen {position}",
   "mobile.server.mcp.removeArgument": "Hapus argumen {position}",
   "mobile.server.mcp.environment": "Variabel lingkungan",
-  "mobile.server.mcp.environmentHint": "OpenBot meneruskan variabel ini ke server MCP saat server dimulai.",
+  "mobile.server.mcp.environmentHint": "BrewBot meneruskan variabel ini ke server MCP saat server dimulai.",
   "mobile.server.mcp.addVariable": "Tambah variabel",
   "mobile.server.mcp.variableKey": "Nama variabel {position}",
   "mobile.server.mcp.variableValue": "Nilai variabel {position}",
@@ -1953,7 +1953,7 @@ export const messages = {
   "mobile.server.mcp.url": "URL server",
   "mobile.server.mcp.urlInvalid": "Masukkan alamat http atau https.",
   "mobile.server.mcp.headers": "Header",
-  "mobile.server.mcp.headersHint": "OpenBot mengirim header ini bersama setiap permintaan.",
+  "mobile.server.mcp.headersHint": "BrewBot mengirim header ini bersama setiap permintaan.",
   "mobile.server.mcp.addHeader": "Tambah header",
   "mobile.server.mcp.headerName": "Nama header {position}",
   "mobile.server.mcp.headerValue": "Nilai header {position}",
@@ -1972,15 +1972,15 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Terhubung, tetapi server tidak mencantumkan alat apa pun. Periksa alat yang aktif di pengaturan layanan tersebut, lalu uji lagi.",
   "mobile.server.mcp.signInOnComputer":
-    "Server MCP ini meminta Anda masuk. Masuk dari OpenBot di komputer, lalu uji lagi.",
+    "Server MCP ini meminta Anda masuk. Masuk dari BrewBot di komputer, lalu uji lagi.",
   "mobile.server.mcp.signIn": "Masuk",
   "mobile.server.mcp.signInHere": "Server MCP ini meminta Anda masuk. Ketuk Masuk, lalu uji lagi.",
   "mobile.server.mcp.signInNotOffered":
-    "Server ini tidak mengizinkan OpenBot masuk. Anda tidak perlu masuk jika server menerima kunci di alamat atau header. Ketuk Uji koneksi untuk memeriksa apakah alat ditemukan. Jika tidak ada alat, gunakan cara lain untuk terhubung, seperti server MCP lokal.",
+    "Server ini tidak mengizinkan BrewBot masuk. Anda tidak perlu masuk jika server menerima kunci di alamat atau header. Ketuk Uji koneksi untuk memeriksa apakah alat ditemukan. Jika tidak ada alat, gunakan cara lain untuk terhubung, seperti server MCP lokal.",
   "mobile.server.mcp.signedInDescription": "{server} sudah masuk ke server MCP ini.",
   "mobile.server.mcp.signOut": "Keluar",
   "mobile.server.mcp.saveFailed": "Gagal menyimpan perubahan. Coba lagi.",
-  "mobile.server.mcp.actionFailed": "OpenBot gagal menyelesaikan tindakan ini. Coba lagi.",
+  "mobile.server.mcp.actionFailed": "BrewBot gagal menyelesaikan tindakan ini. Coba lagi.",
   "mobile.server.mcp.toggleFailedTitle": "Gagal mengubah {name}",
   "mobile.server.mcp.signOutFailedTitle": "Gagal keluar dari {name}",
   "mobile.server.mcp.removeFailedTitle": "Gagal menyingkirkan {name}",
@@ -2037,8 +2037,8 @@ export const messages = {
   "mobile.server.settings.updates": "Pembaruan",
   "mobile.server.settings.updateAvailable": "Pembaruan tersedia",
   "mobile.server.route.updates": "Pembaruan",
-  "mobile.server.update.hostTitle": "OpenBot di {name}",
-  "mobile.server.update.version": "OpenBot {version}",
+  "mobile.server.update.hostTitle": "BrewBot di {name}",
+  "mobile.server.update.version": "BrewBot {version}",
   "mobile.server.update.status.idle": "Periksa pembaruan untuk menemukan rilis terbaru.",
   "mobile.server.update.status.checking": "Memeriksa pembaruan…",
   "mobile.server.update.status.available": "{version} tersedia.",
@@ -2046,28 +2046,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "Mengunduh {version}…",
   "mobile.server.update.status.ready": "{version} sudah diunduh.",
   "mobile.server.update.status.installing": "{name} sedang dimulai ulang untuk memasang pembaruan.",
-  "mobile.server.update.status.upToDate": "OpenBot di {name} sudah menggunakan versi terbaru.",
+  "mobile.server.update.status.upToDate": "BrewBot di {name} sudah menggunakan versi terbaru.",
   "mobile.server.update.status.checkFailed": "{name} gagal memeriksa pembaruan. Coba lagi.",
   "mobile.server.update.status.downloadFailed": "{name} gagal mengunduh pembaruan. Coba lagi.",
   "mobile.server.update.status.installFailed":
-    "{name} gagal memasang pembaruan. Pastikan tidak ada pengguna lain yang menjalankan OpenBot di komputer tersebut, lalu coba lagi.",
+    "{name} gagal memasang pembaruan. Pastikan tidak ada pengguna lain yang menjalankan BrewBot di komputer tersebut, lalu coba lagi.",
   "mobile.server.update.releaseCheckFailed":
     "{name} gagal membaca umpan rilis. Periksa koneksi jaringan host, lalu coba lagi.",
   "mobile.server.update.releaseUnavailable":
     "Pemeriksaan rilis tidak tersedia untuk build ini. Minta administrator host memeriksa ketersediaan rilis yang kompatibel.",
   "mobile.server.update.externalTitle": "Host mengatur pemasangan",
   "mobile.server.update.path.hostManager":
-    "OpenBot Host Manager memasang pembaruan saat semua pengguna tidak aktif. Jika pembaruan tidak dimulai, minta administrator host memeriksa status Host Manager.",
+    "BrewBot Host Manager memasang pembaruan saat semua pengguna tidak aktif. Jika pembaruan tidak dimulai, minta administrator host memeriksa status Host Manager.",
   "mobile.server.update.path.hosted":
     "Layanan terkelola mengunduh pembaruan di latar belakang. Pembaruan yang sudah diunduh mulai berlaku saat server dimulai kembali. Tunggu hingga pekerjaan yang sedang berjalan selesai sebelum menghentikan dan menjalankan kembali server. Jika versi lama masih digunakan, hubungi administrator host.",
   "mobile.server.update.path.system":
-    "Di host, jalankan sudo openbot update untuk memasang rilis terbaru. Perintah ini menghentikan OpenBot. Tunggu hingga pekerjaan yang sedang berjalan selesai. Unduhan otomatis dipasang saat sistem dinyalakan kembali.",
+    "Di host, jalankan sudo openbot update untuk memasang rilis terbaru. Perintah ini menghentikan BrewBot. Tunggu hingga pekerjaan yang sedang berjalan selesai. Unduhan otomatis dipasang saat sistem dinyalakan kembali.",
   "mobile.server.update.path.container":
-    "Di host Docker, unduh image OpenBot baru dan buat ulang kontainer dengan volume data yang sama. Tunggu hingga pekerjaan yang sedang berjalan selesai. Pertahankan volume yang ada agar data Anda tetap tersimpan.",
+    "Di host Docker, unduh image BrewBot baru dan buat ulang kontainer dengan volume data yang sama. Tunggu hingga pekerjaan yang sedang berjalan selesai. Pertahankan volume yang ada agar data Anda tetap tersimpan.",
   "mobile.server.update.path.manual":
-    "Instalasi ini tidak dapat memperbarui dirinya sendiri. Minta administrator host memasang rilis yang kompatibel dari github.com/openbot-hub/openbot/releases. Pertahankan data OpenBot yang ada.",
+    "Instalasi ini tidak dapat memperbarui dirinya sendiri. Minta administrator host memasang rilis yang kompatibel dari github.com/openbot-hub/openbot/releases. Pertahankan data BrewBot yang ada.",
   "mobile.server.update.path.unavailable":
-    "Ini adalah build pengembangan. Gunakan rilis OpenBot yang terpasang untuk memeriksa pembaruan.",
+    "Ini adalah build pengembangan. Gunakan rilis BrewBot yang terpasang untuk memeriksa pembaruan.",
   "mobile.server.update.check": "Periksa pembaruan",
   "mobile.server.update.start": "Perbarui saat tidak aktif",
   "mobile.server.update.restartNow": "Mulai ulang sekarang",
@@ -2077,7 +2077,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} meminta pembaruan ini.",
   "mobile.server.update.automatic": "{name} memasang pembaruan secara otomatis.",
   "mobile.server.update.autoDownloadTitle": "Unduh pembaruan secara otomatis",
-  "mobile.server.update.autoDownloadDescription": "{name} mengunduh setiap versi baru OpenBot saat dirilis.",
+  "mobile.server.update.autoDownloadDescription": "{name} mengunduh setiap versi baru BrewBot saat dirilis.",
   "mobile.server.update.autoInstallTitle": "Instal pembaruan otomatis",
   "mobile.server.update.autoInstallDescription":
     "{name} dimulai ulang dengan pembaruan yang telah diunduh saat agennya tidak aktif. Koneksi anggota terputus sebentar, lalu tersambung kembali secara otomatis.",
@@ -2087,19 +2087,19 @@ export const messages = {
   "mobile.server.update.waitingFor": "Menunggu {reasons}.",
   "mobile.server.update.disabledTitle": "Pembaruan jarak jauh nonaktif",
   "mobile.server.update.disabledDescription":
-    "Pengguna {name} menonaktifkan pembaruan dari anggota server. Minta pengguna memperbarui OpenBot atau membuka Pengaturan > Pembaruan di komputer itu dan mengaktifkan “Izinkan pembaruan dari anggota server”.",
+    "Pengguna {name} menonaktifkan pembaruan dari anggota server. Minta pengguna memperbarui BrewBot atau membuka Pengaturan > Pembaruan di komputer itu dan mengaktifkan “Izinkan pembaruan dari anggota server”.",
   "mobile.server.update.managedTitle": "Host Manager mengatur pembaruan",
-  "mobile.server.update.managedDescription": "OpenBot Host Manager memperbarui {name}. Hubungi administrator host.",
+  "mobile.server.update.managedDescription": "BrewBot Host Manager memperbarui {name}. Hubungi administrator host.",
   "mobile.server.update.unsupportedTitle": "{name} tidak dapat memperbarui dirinya sendiri",
   "mobile.server.update.unsupportedDescription":
-    "Build OpenBot ini tidak memiliki alat pembaruan. Pasang versi baru di {name}.",
+    "Build BrewBot ini tidak memiliki alat pembaruan. Pasang versi baru di {name}.",
   "mobile.server.update.restarting": "Memulai ulang…",
   "mobile.server.update.loadFailed": "Gagal memuat status pembaruan {name}.",
-  "mobile.server.update.dialog.offerTitle": "Perbarui {name} ke OpenBot {version}",
+  "mobile.server.update.dialog.offerTitle": "Perbarui {name} ke BrewBot {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} menggunakan OpenBot {current}. Server mengunduh pembaruan terlebih dahulu, lalu dimulai ulang.",
+    "{name} menggunakan BrewBot {current}. Server mengunduh pembaruan terlebih dahulu, lalu dimulai ulang.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} menggunakan OpenBot {current}. Pembaruan sudah diunduh. {name} dimulai ulang untuk memasangnya.",
+    "{name} menggunakan BrewBot {current}. Pembaruan sudah diunduh. {name} dimulai ulang untuk memasangnya.",
   "mobile.server.update.dialog.waitIdleDescription":
     "Proses mulai ulang menunggu hingga giliran agen dan pelaksanaan rutinitas selesai.",
   "mobile.server.update.dialog.updateNow": "Perbarui sekarang",
@@ -2115,11 +2115,11 @@ export const messages = {
   "mobile.server.update.reason.fileTransfer": "transfer file",
   "mobile.server.update.reason.browserControl": "kendali browser oleh agen",
   "mobile.server.update.reason.updateOperation": "langkah pembaruan lain",
-  "mobile.server.update.reason.initialization": "proses memulai OpenBot",
+  "mobile.server.update.reason.initialization": "proses memulai BrewBot",
   "mobile.server.update.reason.other": "pekerjaan lain",
   "mobile.server.update.actionFailed": "Tindakan server gagal.",
   "mobile.server.update.actionFailedTitle": "Gagal menyelesaikan tindakan pembaruan",
-  "mobile.server.update.unavailable": "Hubungkan ke server ini untuk melihat pembaruan OpenBot.",
+  "mobile.server.update.unavailable": "Hubungkan ke server ini untuk melihat pembaruan BrewBot.",
   "mobile.server.update.loading": "Memuat pembaruan…",
   "mobile.server.route.sites": "Situs",
   "mobile.server.settings.sites": "Situs",
@@ -2137,7 +2137,7 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Alamat ini akan langsung mengembalikan respons 410 Gone.",
   "mobile.server.sites.deleteFailed": "Gagal menghapus situs.",
   "mobile.server.sites.openFailed": "Gagal membuka situs.",
-  "mobile.server.sites.unsupported": "Perbarui OpenBot di server ini agar dapat melihat situsnya dari sini.",
+  "mobile.server.sites.unsupported": "Perbarui BrewBot di server ini agar dapat melihat situsnya dari sini.",
   "mobile.server.sites.offline": "Hubungkan ke server ini untuk melihat situsnya.",
   "mobile.server.settings.experimentalSection": "Eksperimental",
   "mobile.server.route.experimental": "Eksperimental",
@@ -2148,7 +2148,7 @@ export const messages = {
   "mobile.server.route.role": "Peran",
   "mobile.server.roles.description":
     "Pilih agen yang dapat digunakan anggota. Pemilik dan admin dapat menggunakan semua agen.",
-  "mobile.server.roles.unsupported": "Perbarui OpenBot di server ini untuk mengelola peran.",
+  "mobile.server.roles.unsupported": "Perbarui BrewBot di server ini untuk mengelola peran.",
   "mobile.server.roles.loading": "Memuat peran…",
   "mobile.server.roles.loadFailed": "Gagal memuat peran server ini.",
   "mobile.server.roles.saveFailed": "Gagal menyimpan peran. Coba lagi.",
@@ -2207,7 +2207,7 @@ export const messages = {
   "mobile.server.route.audit": "Log audit",
   "mobile.server.audit.description":
     "Perubahan anggota, peran, dan akses agen di server ini, dimulai dari yang terbaru. Host menyimpan 500 perubahan terbaru.",
-  "mobile.server.audit.unsupported": "Perbarui OpenBot di server ini untuk melihat log auditnya.",
+  "mobile.server.audit.unsupported": "Perbarui BrewBot di server ini untuk melihat log auditnya.",
   "mobile.server.audit.loading": "Memuat perubahan…",
   "mobile.server.audit.loadFailed": "Gagal memuat log audit server ini.",
   "mobile.server.audit.filter": "Jenis perubahan",
@@ -2233,7 +2233,7 @@ export const messages = {
   "mobile.server.audit.agentLevel": "{agent} untuk {role}: {change}",
   "mobile.server.settings.importAgents": "Impor agen",
   "mobile.server.route.import": "Impor agen",
-  "mobile.server.import.unsupported": "Perbarui OpenBot di server ini agar dapat mengimpor agen dari sini.",
+  "mobile.server.import.unsupported": "Perbarui BrewBot di server ini agar dapat mengimpor agen dari sini.",
   "mobile.server.import.unavailable": "Hubungkan ke server ini untuk mengimpor agen.",
   "mobile.server.import.count.agent": { other: "{count} agen" },
   "mobile.server.import.count.channel": { other: "{count} saluran" },
@@ -2243,10 +2243,10 @@ export const messages = {
   "mobile.server.import.count.file": { other: "{count} file" },
   "mobile.server.import.sourceTitle": "Di mana agen Anda sekarang?",
   "mobile.server.import.sourceLede":
-    "OpenBot menyalinnya ke server ini. Anda dapat melihat setiap item sebelum ada perubahan.",
+    "BrewBot menyalinnya ke server ini. Anda dapat melihat setiap item sebelum ada perubahan.",
   "mobile.server.import.hermesNote": "Ekspor file .zip dari Hermes.",
   "mobile.server.import.grokNote": "Di cloud. Agen ekspor di sana membuat file .zip.",
-  "mobile.server.import.transfer": "Server OpenBot lain",
+  "mobile.server.import.transfer": "Server BrewBot lain",
   "mobile.server.import.transferNote": "Gunakan Transfer untuk memindahkan agen dan pengaturan bersamaan.",
   "mobile.server.import.grokLede":
     "Agen ekspor di Grok Bot mengemas nama, instruksi, avatar, keahlian, rutinitas, memori, dan file yang Anda sertakan ke dalam satu file .zip.",
@@ -2310,7 +2310,7 @@ export const messages = {
   "mobile.server.route.transferExport": "Ekspor",
   "mobile.server.route.transferImport": "Impor",
   "mobile.server.route.transferCopy": "Salin ke server lain",
-  "mobile.server.transfer.unsupported": "Perbarui OpenBot di server ini agar dapat mentransfernya dari sini.",
+  "mobile.server.transfer.unsupported": "Perbarui BrewBot di server ini agar dapat mentransfernya dari sini.",
   "mobile.server.transfer.unavailable": "Hubungkan ke server ini sebagai pemilik atau admin untuk mentransfernya.",
   "mobile.server.transfer.title": "Pindahkan server ini ke komputer lain",
   "mobile.server.transfer.lede": "Agen beserta keahlian, rutinitas, memori, dan filenya dimasukkan ke dalam satu file.",
@@ -2352,8 +2352,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Membaca file…",
   "mobile.server.transfer.sending": "Mengirim file… {percent}%",
   "mobile.server.transfer.openFailed": "File gagal dibuka.",
-  "mobile.server.transfer.source": "OpenBot {version} · diekspor {date}",
-  "mobile.server.transfer.sourceNoDate": "OpenBot {version}",
+  "mobile.server.transfer.source": "BrewBot {version} · diekspor {date}",
+  "mobile.server.transfer.sourceNoDate": "BrewBot {version}",
   "mobile.server.transfer.importWarnings": "Sebelum impor dimulai",
   "mobile.server.transfer.importAgents": "Agen dalam file",
   "mobile.server.transfer.nameExists": "Nama sudah digunakan",
@@ -2394,7 +2394,7 @@ export const messages = {
     "Hubungkan ke server lain sebagai pemilik atau admin untuk menyalin agen ke sana.",
   "mobile.server.route.ownerTransfer": "Alihkan kepemilikan",
   "mobile.server.ownerTransfer.unavailable": "Hubungkan ke server ini sebagai pemilik untuk mengalihkan kepemilikan.",
-  "mobile.server.ownerTransfer.hosted": "OpenBot mengelola server ini sehingga pemiliknya tidak dapat diganti.",
+  "mobile.server.ownerTransfer.hosted": "BrewBot mengelola server ini sehingga pemiliknya tidak dapat diganti.",
   "mobile.server.ownerTransfer.lede":
     "Pemilik baru menerima email dan harus masuk dengan alamat email tersebut untuk menerima permintaan. Setelah itu Anda dihapus dari server ini.",
   "mobile.server.ownerTransfer.email": "Email pemilik baru",
@@ -2420,7 +2420,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "Pengalihan tidak dibatalkan.",
   "mobile.server.ownerTransfer.incomingTitle": "Jadi pemilik {server}?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} ingin menjadikan Anda pemilik {server}. Anda mendapat kendali penuh atas server. Agen, obrolan, rutinitas, dan data masuk tersimpan tetap ada di server. {name} kehilangan akses. Siapa pun yang masih dapat masuk ke komputer yang menjalankan server dapat menggunakan akun OpenBot Anda. Ganti kata sandi dan kunci SSH komputer tersebut.",
+    "{name} ingin menjadikan Anda pemilik {server}. Anda mendapat kendali penuh atas server. Agen, obrolan, rutinitas, dan data masuk tersimpan tetap ada di server. {name} kehilangan akses. Siapa pun yang masih dapat masuk ke komputer yang menjalankan server dapat menggunakan akun BrewBot Anda. Ganti kata sandi dan kunci SSH komputer tersebut.",
   "mobile.server.ownerTransfer.accept": "Terima",
   "mobile.server.ownerTransfer.decline": "Tolak",
   "mobile.server.ownerTransfer.accepted": "Anda kini pemilik {server}.",
@@ -2458,7 +2458,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Beberapa pembaruan gagal dimulai",
   "mobile.server.route.googleApps": "Aplikasi Google",
   "mobile.server.googleApps.unsupported":
-    "Server ini tidak dapat menampilkan penggunaan aplikasi Google. Perbarui OpenBot di server.",
+    "Server ini tidak dapat menampilkan penggunaan aplikasi Google. Perbarui BrewBot di server.",
   "mobile.server.googleApps.loadFailed": "Gagal memuat penggunaan aplikasi Google.",
   "mobile.server.googleApps.loading": "Memuat penggunaan aplikasi Google…",
   "mobile.server.googleApps.limitSaveFailed": "Gagal menyimpan batas kredit bulanan. Coba lagi.",

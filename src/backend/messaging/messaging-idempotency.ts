@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 
 export function messagingIdempotencyKey(connectionId: string, dedupKey: string): string {
   const key = `messaging:${connectionId}:${dedupKey}`;

@@ -1,5 +1,5 @@
 import { join, resolve } from "node:path";
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
 
 export const PROJECT_ROOT = resolve(import.meta.dirname, "../..");
 export const RENDERER_HOST = "127.0.0.1";

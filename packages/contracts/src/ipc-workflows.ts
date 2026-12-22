@@ -1365,7 +1365,7 @@ export function isWorkflowMediaCreditBalance(value: unknown): value is WorkflowM
   );
 }
 
-export function isOpenBotCreditBalance(value: unknown): value is WorkflowMediaCreditBalance {
+export function isBrewBotCreditBalance(value: unknown): value is WorkflowMediaCreditBalance {
   return (
     isDynamicRecord(value) && isCreditAmount(value.available) && (value.quota === null || isCreditAmount(value.quota))
   );
@@ -1377,7 +1377,7 @@ export function isWorkflowMediaCredits(value: unknown): value is WorkflowMediaCr
     (value.sunra === null || isWorkflowMediaCreditBalance(value.sunra)) &&
     (value.higgsfield === null || isWorkflowMediaCreditBalance(value.higgsfield)) &&
     isNullableListOf(value.accounts, isWorkflowMediaAccountCredits) &&
-    (value.openbot === undefined || value.openbot === null || isOpenBotCreditBalance(value.openbot))
+    (value.openbot === undefined || value.openbot === null || isBrewBotCreditBalance(value.openbot))
   );
 }
 
@@ -1513,7 +1513,7 @@ export function isWorkflowMediaCatalog(value: unknown): value is WorkflowMediaCa
 const WORKFLOW_CATALOG_SOURCE_NAMES: Readonly<Record<WorkflowCatalogSource, string>> = {
   sunra: "Sunra",
   higgsfield: "Higgsfield",
-  openbot: "OpenBot",
+  openbot: "BrewBot",
 };
 
 export function workflowCatalogMediaModel(entry: WorkflowMediaCatalogModel): WorkflowMediaModel | null {

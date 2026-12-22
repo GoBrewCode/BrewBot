@@ -1,7 +1,7 @@
-import type { AnalyticsModel } from "@openbot/contracts/ipc";
-import { AGENT_PROVIDERS, agentProviderName, analyticsTokens, isAgentProvider } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import type { UsageSeriesRow } from "@openbot/team-client/usage-series";
+import type { AnalyticsModel } from "@brewbot/contracts/ipc";
+import { AGENT_PROVIDERS, agentProviderName, analyticsTokens, isAgentProvider } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import type { UsageSeriesRow } from "@brewbot/team-client/usage-series";
 import { currentText, type TextValue } from "../../text";
 
 type UsageText = Pick<TextValue, "t" | "format">;
@@ -78,17 +78,17 @@ export function usageProviders(models: AnalyticsModel[]) {
 }
 
 const seriesColors: Readonly<Record<string, string>> = {
-  codex: "var(--openbot-chart-series-codex)",
-  claude: "var(--openbot-chart-series-claude)",
-  grok: "var(--openbot-chart-series-grok)",
+  codex: "var(--brewbot-chart-series-codex)",
+  claude: "var(--brewbot-chart-series-claude)",
+  grok: "var(--brewbot-chart-series-grok)",
 };
 const extraSeriesColors = [
-  "var(--openbot-chart-series-extra-1)",
-  "var(--openbot-chart-series-extra-2)",
-  "var(--openbot-chart-series-extra-3)",
-  "var(--openbot-chart-series-extra-4)",
+  "var(--brewbot-chart-series-extra-1)",
+  "var(--brewbot-chart-series-extra-2)",
+  "var(--brewbot-chart-series-extra-3)",
+  "var(--brewbot-chart-series-extra-4)",
 ] as const;
-const otherSeriesColor = "var(--openbot-chart-series-other)";
+const otherSeriesColor = "var(--brewbot-chart-series-other)";
 
 export function usageSeriesColor(provider: string): string {
   return seriesColors[provider] ?? otherSeriesColor;
@@ -139,4 +139,4 @@ export function usageBucketRows(rows: UsageSeriesRow[], series: string[], bucket
   return [...buckets.values()];
 }
 
-export { type UsageSeriesRow, usageSeries, usageTotalSeries } from "@openbot/team-client/usage-series";
+export { type UsageSeriesRow, usageSeries, usageTotalSeries } from "@brewbot/team-client/usage-series";

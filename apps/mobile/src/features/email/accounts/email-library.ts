@@ -4,7 +4,7 @@ import {
   type EmailSignature,
   type EmailTemplate,
   type EmailTemplateLibrary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "heroui-native";
 import { useCallback, useRef, useState } from "react";

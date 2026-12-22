@@ -8,7 +8,7 @@ import {
   MANAGED_RUNTIME_PROVIDERS,
   MANAGED_TOOL_RUNTIMES,
   type ManagedProviderId,
-} from "@openbot/contracts/agent-providers";
+} from "@brewbot/contracts/agent-providers";
 import {
   type CustomProviderModel,
   type CustomProviderResult,
@@ -17,50 +17,50 @@ import {
   type ProviderRuntimeSnapshot,
   type ProviderRuntimeStatus,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 import {
   CUSTOM_PROVIDER_EDIT_CAPABILITY,
   CUSTOM_PROVIDER_EDIT_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-edit-v1";
+} from "@brewbot/contracts/team-protocol/custom-provider-edit-v1";
 import {
   CUSTOM_PROVIDER_HARNESS_CHOICE_CAPABILITY,
   CUSTOM_PROVIDER_HARNESS_CHOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-harness-choice-v1";
+} from "@brewbot/contracts/team-protocol/custom-provider-harness-choice-v1";
 import {
   CUSTOM_PROVIDER_HARNESS_CAPABILITY,
   CUSTOM_PROVIDER_HARNESS_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-harness-v1";
+} from "@brewbot/contracts/team-protocol/custom-provider-harness-v1";
 import {
   CUSTOM_PROVIDER_MODEL_SETTING_KEYS,
   CUSTOM_PROVIDER_MODEL_SETTINGS_CAPABILITY,
   CUSTOM_PROVIDER_MODEL_SETTINGS_ROUTES,
   type CustomProviderModelSettingKey,
-} from "@openbot/contracts/team-protocol/custom-provider-model-settings-v1";
-import { PROVIDERS_ADMIN_CAPABILITY, PROVIDERS_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/providers-v1";
+} from "@brewbot/contracts/team-protocol/custom-provider-model-settings-v1";
+import { PROVIDERS_ADMIN_CAPABILITY, PROVIDERS_ADMIN_ROUTES } from "@brewbot/contracts/team-protocol/providers-v1";
 import {
   PROVIDERS_RUNTIMES_V2_CAPABILITY,
   PROVIDERS_RUNTIMES_V2_ROUTES,
-} from "@openbot/contracts/team-protocol/providers-v2";
+} from "@brewbot/contracts/team-protocol/providers-v2";
 import {
   PROVIDERS_SIGN_IN_V3_CAPABILITY,
   PROVIDERS_SIGN_IN_V3_PROVIDERS,
   PROVIDERS_SIGN_IN_V3_ROUTES,
-} from "@openbot/contracts/team-protocol/providers-v3";
+} from "@brewbot/contracts/team-protocol/providers-v3";
 import {
   PROVIDERS_V4_CAPABILITY,
   PROVIDERS_V4_ROUTES,
   PROVIDERS_V4_RUNTIME_PROVIDERS,
   PROVIDERS_V4_SIGN_IN_PROVIDERS,
-} from "@openbot/contracts/team-protocol/providers-v4";
+} from "@brewbot/contracts/team-protocol/providers-v4";
 import {
   PROVIDERS_V5_CAPABILITY,
   PROVIDERS_V5_ROUTES,
   PROVIDERS_V5_RUNTIME_PROVIDERS,
-} from "@openbot/contracts/team-protocol/providers-v5";
-import { PROVIDERS_V8_CAPABILITY, PROVIDERS_V8_ROUTES } from "@openbot/contracts/team-protocol/providers-v8";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText, registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/providers-v5";
+import { PROVIDERS_V8_CAPABILITY, PROVIDERS_V8_ROUTES } from "@brewbot/contracts/team-protocol/providers-v8";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { normalizePastedCode } from "../../backend/agent/cli-code-login";
 import { AgentLifecycleFailed } from "../../backend/agent-service";

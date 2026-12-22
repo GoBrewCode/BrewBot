@@ -1,7 +1,7 @@
-import { type SelectionSpeechControls, SPEECH_VOICES } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { KeyboardShortcutsSettings } from "@openbot/ui/features/settings/KeyboardShortcutsSettings";
-import { useText } from "@openbot/ui/text";
+import { type SelectionSpeechControls, SPEECH_VOICES } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import { KeyboardShortcutsSettings } from "@brewbot/ui/features/settings/KeyboardShortcutsSettings";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, onSettled } from "solid-js";
 import { resetKeyboardShortcuts, screenShortcut, selectionShortcut } from "../../global-shortcut-preference";

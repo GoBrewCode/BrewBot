@@ -5,7 +5,7 @@ import {
   GOOGLE_APPS_RECEIPT_MAX_LENGTH,
   googleAppsMonth,
   googleAppsTierChanged,
-} from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/google-apps-usage";
 import {
   GOOGLE_APPS_MAXIMUM_MONTHLY_CALLS,
   GOOGLE_MCP_ACCOUNT_PATTERN,
@@ -15,7 +15,7 @@ import {
   type GoogleOAuthBrokerErrorBody,
   type GoogleOAuthBrokerErrorCode,
   type GoogleOAuthTokenRequest,
-} from "@openbot/contracts/signal-protocol/google-oauth";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
 import { z } from "zod";
 import type { GoogleOAuthConfig } from "./config";
 

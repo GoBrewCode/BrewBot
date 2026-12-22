@@ -1,5 +1,5 @@
-import { chatPreviewKind } from "@openbot/contracts/chat-preview";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import { chatPreviewKind } from "@brewbot/contracts/chat-preview";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
 import { cleanAgentMessageText } from "./agent-message-text";
 
 const HTML_READ_LIMIT = 20_000;

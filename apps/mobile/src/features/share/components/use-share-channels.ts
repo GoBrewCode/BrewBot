@@ -1,4 +1,4 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
+import type { ChannelSummary } from "@brewbot/contracts/ipc";
 import { useEffect, useState } from "react";
 import type { ChannelState, MobileChannelStore } from "@/features/channels/model/channel-store";
 import type { ShareChannels } from "../model/share-choice";

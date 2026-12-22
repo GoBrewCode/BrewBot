@@ -1,4 +1,4 @@
-import type { AgentBrowserProfile } from "@openbot/contracts/ipc";
+import type { AgentBrowserProfile } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useMemo, useState } from "react";
@@ -21,7 +21,7 @@ import { Check } from "@/shared/ui/icons";
 
 export function ServerBrowserProfileAgentsScreen() {
   const { t, errorMessage } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const { serverId, profileId } = useLocalSearchParams<{ serverId: string; profileId: string }>();
   const profiles = useServerBrowserProfiles(serverId);
   const allAgents = useMobileWorkspaceSelector((workspace) => workspace.agents);

@@ -5,10 +5,10 @@ import {
   type HealthWorkoutActivity,
   type HealthWriteEntry,
   type UiBlockHealthRequest,
-} from "@openbot/contracts/health";
-import type { ConversationQuestionPrompt } from "@openbot/contracts/ipc";
-import { type ConversationUiBlock, UI_HEALTH_FIELD_ID } from "@openbot/contracts/ui-blocks";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/health";
+import type { ConversationQuestionPrompt } from "@brewbot/contracts/ipc";
+import { type ConversationUiBlock, UI_HEALTH_FIELD_ID } from "@brewbot/contracts/ui-blocks";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useCallback, useEffect, useRef, useState } from "react";

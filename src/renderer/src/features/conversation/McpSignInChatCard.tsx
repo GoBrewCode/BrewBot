@@ -1,8 +1,8 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { McpSignInCard, type McpSignInCardState } from "@openbot/ui/features/conversation/McpSignInCard";
-import { isPluginAppConfig } from "@openbot/ui/features/settings/marketplace-plugins";
-import { useText } from "@openbot/ui/text";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { McpSignInCard, type McpSignInCardState } from "@brewbot/ui/features/conversation/McpSignInCard";
+import { isPluginAppConfig } from "@brewbot/ui/features/settings/marketplace-plugins";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, Show } from "solid-js";
 import { marketplacePlugins } from "../settings/marketplace-plugin-source";
 import { conversationRuntime } from "./conversation-runtime";

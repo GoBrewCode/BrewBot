@@ -1,6 +1,6 @@
-import type { SelectionSpeechRequest, SelectionSpeechResult } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { SelectionSpeechRequest, SelectionSpeechResult } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, onSettled } from "solid-js";
 import { selectionShortcut } from "../../global-shortcut-preference";
 import { usePlatform } from "../../platform";

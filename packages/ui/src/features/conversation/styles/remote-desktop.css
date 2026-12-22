@@ -4,19 +4,19 @@
 
 .remote-desktop-workspace {
   position: fixed;
-  z-index: var(--openbot-layer-toast);
+  z-index: var(--brewbot-layer-toast);
   inset: 0;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
   transition:
-    opacity var(--openbot-duration-fast) cubic-bezier(0.2, 0, 0, 1),
-    visibility 0s linear var(--openbot-duration-fast);
+    opacity var(--brewbot-duration-fast) cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear var(--brewbot-duration-fast);
 }
 
 .remote-desktop-workspace-visible {
@@ -38,10 +38,10 @@
   align-items: center;
   justify-content: flex-start;
   overflow: hidden;
-  border-bottom: 1px solid var(--openbot-border);
+  border-bottom: 1px solid var(--brewbot-border);
   padding-block: 0;
   padding-inline: 0 8px;
-  background: var(--openbot-bg-sidebar);
+  background: var(--brewbot-bg-sidebar);
 }
 
 .remote-desktop-workspace-darwin .remote-desktop-header {
@@ -72,13 +72,13 @@
 }
 
 .remote-desktop-disconnect-button {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .remote-desktop-disconnect-button:hover:not(:disabled, [aria-disabled="true"]),
 .remote-desktop-disconnect-button:focus-visible:not(:disabled, [aria-disabled="true"]) {
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger);
+  background: var(--brewbot-danger-soft);
+  color: var(--brewbot-danger);
 }
 
 .remote-desktop-stage {
@@ -86,7 +86,7 @@
   min-height: 0;
   flex: 1;
   overflow: hidden;
-  background: var(--openbot-accent);
+  background: var(--brewbot-accent);
 }
 
 .remote-desktop-viewer,
@@ -105,11 +105,11 @@
   width: min(168px, 22vw);
   min-width: 112px;
   flex: 0 1 168px;
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
 }
 
 .remote-desktop-display-select-content {
-  z-index: calc(var(--openbot-layer-toast) + 1);
+  z-index: calc(var(--brewbot-layer-toast) + 1);
 }
 
 .remote-desktop-overlay {
@@ -121,15 +121,15 @@
   justify-content: center;
   flex-direction: column;
   gap: 7px;
-  background: var(--openbot-bg-overlay);
+  background: var(--brewbot-bg-overlay);
   padding: 24px;
   text-align: center;
 }
 
 .remote-desktop-overlay strong {
   max-width: 330px;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
   font-weight: 600;
 }
 
@@ -137,12 +137,12 @@
   width: 56px;
   height: 56px;
   margin-bottom: 5px;
-  filter: drop-shadow(0 8px 18px var(--openbot-accent-soft));
+  filter: drop-shadow(0 8px 18px var(--brewbot-accent-soft));
   opacity: 1;
   transform: translateY(0) scale(1);
   transition:
-    opacity var(--openbot-duration-overlay) var(--openbot-ease-out),
-    transform var(--openbot-duration-overlay) var(--openbot-ease-out);
+    opacity var(--brewbot-duration-overlay) var(--brewbot-ease-out),
+    transform var(--brewbot-duration-overlay) var(--brewbot-ease-out);
   will-change: opacity, transform;
 }
 
@@ -155,8 +155,8 @@
 
 .remote-desktop-overlay > span:not(.ui-spinner):not(.remote-desktop-empty-mark) {
   max-width: 330px;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   line-height: 16px;
 }
 
@@ -166,15 +166,15 @@
   height: 38px;
   margin-bottom: 5px;
   place-items: center;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-hover);
-  color: var(--openbot-text-muted);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-hover);
+  color: var(--brewbot-text-muted);
 }
 
 .remote-desktop-empty-mark svg {
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
+  width: var(--brewbot-icon-lg);
+  height: var(--brewbot-icon-lg);
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -183,16 +183,16 @@
 
 .remote-desktop-overlay > button {
   height: 34px;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-border);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-border);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
   font-weight: 600;
 }
 
 .remote-desktop-overlay > button:hover {
-  background: var(--openbot-border-strong);
+  background: var(--brewbot-border-strong);
 }
 
 .remote-desktop-overlay > button {
@@ -207,7 +207,7 @@
   bottom: 4px;
   width: 5px;
   height: 5px;
-  border: 1px solid var(--openbot-bg-sidebar);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-success);
+  border: 1px solid var(--brewbot-bg-sidebar);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-success);
 }

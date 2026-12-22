@@ -4,40 +4,40 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { AGENT_PROVIDERS, type AgentEvent } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { AGENT_USAGE_LIMIT_ROUTES } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
-import { AGENT_WAITS_ROUTES } from "@openbot/contracts/team-protocol/agent-waits-v1";
+} from "@brewbot/contracts/team-protocol";
+import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import { AGENT_USAGE_LIMIT_ROUTES } from "@brewbot/contracts/team-protocol/agent-usage-limit-v1";
+import { AGENT_WAITS_ROUTES } from "@brewbot/contracts/team-protocol/agent-waits-v1";
 import {
   CONDITIONAL_READ_CAPABILITY,
   CONDITIONAL_READ_NOT_MODIFIED,
   conditionalReadEntityTag,
   conditionalReadRevisionFromEntityTag,
   SYNC_ONLY_RELOAD_CAPABILITY,
-} from "@openbot/contracts/team-protocol/conditional-read-v1";
+} from "@brewbot/contracts/team-protocol/conditional-read-v1";
 import {
   type TeamCurrentCapability,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { PROVIDER_MODEL_SOURCE_ROUTES } from "@openbot/contracts/team-protocol/provider-model-source-v1";
-import { HIDDEN_AGENTS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { SYNC_CAPABILITY } from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_PROTOCOL_V7 } from "@openbot/contracts/team-protocol/v7";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { ConditionalReadCache } from "@openbot/team-client/conditional-read";
+} from "@brewbot/contracts/team-protocol/current";
+import { PROVIDER_MODEL_SOURCE_ROUTES } from "@brewbot/contracts/team-protocol/provider-model-source-v1";
+import { HIDDEN_AGENTS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
+import { SYNC_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_PROTOCOL_V7 } from "@brewbot/contracts/team-protocol/v7";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { ConditionalReadCache } from "@brewbot/team-client/conditional-read";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
-import type { OpenBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
+import type { BrewBotDatabase as OpenBotDatabaseType } from "../src/backend/openbot-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/conditional-read-bwr-e2e");
@@ -64,7 +64,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
 plugin({
@@ -224,7 +224,7 @@ let host: Host | null = null;
 const sockets: WebSocket[] = [];
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -54,10 +54,10 @@ export const messages = {
   "browser.pip.reattach": "Pasang kembali browser ke bilah sisi kanan",
   "browser.pip.reattachTitle": "Pasang kembali browser",
   "browser.pip.close": "Tutup pop-up browser",
-  "browser.pip.reattachFailed": "OpenBot tidak dapat memasang kembali browser.",
-  "browser.pip.closeFailed": "OpenBot tidak dapat menutup pop-up browser.",
+  "browser.pip.reattachFailed": "BrewBot tidak dapat memasang kembali browser.",
+  "browser.pip.closeFailed": "BrewBot tidak dapat menutup pop-up browser.",
   "browser.window.open": "Buka browser di jendela baru",
-  "browser.window.openFailed": "OpenBot tidak dapat membuka jendela browser.",
+  "browser.window.openFailed": "BrewBot tidak dapat membuka jendela browser.",
   "browser.popupBlocked.title": "Pop-up diblokir",
   "browser.popupBlocked.dismiss": "Tutup pesan pop-up",
   "browser.liveView.label": "Tampilan langsung halaman di server",
@@ -99,7 +99,7 @@ export const messages = {
   "browser.secret.saveBlockedRole":
     "Hanya pemilik atau admin {server} yang dapat menyimpan ke Brankas server tersebut.",
   "browser.secret.saveBlockedVersion":
-    "Perbarui OpenBot di {server} untuk menyimpan kata sandi ke Brankas server tersebut.",
+    "Perbarui BrewBot di {server} untuk menyimpan kata sandi ke Brankas server tersebut.",
   "browser.secret.signInPage": "Halaman masuk",
   "browser.secret.openSignInPage": "Buka halaman masuk di browser",
   "browser.secret.openInBrowser": "Buka di browser",
@@ -109,17 +109,17 @@ export const messages = {
   "browser.secret.failed": "Permintaan tidak dapat diselesaikan. Periksa koneksi dan coba lagi.",
   "browser.secret.ended": "Permintaan masuk ini sudah berakhir. Minta agen mencoba lagi.",
   "browser.secret.vaultSkip.agentScript":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di situs ini. Untuk menggunakannya, tutup tab lain untuk situs ini, lalu minta agen memuat ulang halaman dan mencoba lagi.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di situs ini. Untuk menggunakannya, tutup tab lain untuk situs ini, lalu minta agen memuat ulang halaman dan mencoba lagi.",
   "browser.secret.vaultSkip.fieldKind":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
   "browser.secret.vaultSkip.loginChoice":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
   "browser.secret.vaultSkip.noPassword":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
   "browser.secret.vaultSkip.noAuthenticatorKey":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
   "browser.secret.vaultSkip.vaultUnreadable":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
+    "BrewBot tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
   "browser.error.openAddress": "Gagal membuka alamat di tab ini.",
   "browser.error.channelNoBrowserMember": "Tidak ada anggota yang dapat membuka tab baru di saluran ini.",
   "browser.error.closeTab": "Gagal menutup tab browser.",
@@ -182,7 +182,7 @@ export const messages = {
   "browser.signIn.local": "Masuk di komputer ini",
   "browser.signIn.title": "Masuk ke {site}",
   "browser.signIn.description":
-    "Beberapa situs menolak proses masuk dari server. Masuk di komputer ini dan OpenBot akan mengirim sesi masuk {site} ke {server}. Semua agen dan anggota di {server} kemudian dapat menggunakannya di browser.",
+    "Beberapa situs menolak proses masuk dari server. Masuk di komputer ini dan BrewBot akan mengirim sesi masuk {site} ke {server}. Semua agen dan anggota di {server} kemudian dapat menggunakannya di browser.",
   "browser.signIn.windowOpen":
     "Masuk di jendela yang terbuka dan selesaikan semua langkah, seperti memasukkan kode verifikasi. Lalu pilih Selesai.",
   "browser.signIn.windowClosed":
@@ -191,8 +191,8 @@ export const messages = {
   "browser.signIn.sending": "Mengirim ke {server}…",
   "browser.signIn.sent": "Sesi masuk {site} dikirim ke {server}",
   "browser.signIn.notFound":
-    "OpenBot tidak menemukan sesi masuk untuk {site}. Masuk di jendela itu, lalu pilih Selesai.",
-  "browser.signIn.failed": "OpenBot tidak dapat mengirim sesi masuk.",
+    "BrewBot tidak menemukan sesi masuk untuk {site}. Masuk di jendela itu, lalu pilih Selesai.",
+  "browser.signIn.failed": "BrewBot tidak dapat mengirim sesi masuk.",
   "browser.httpSignIn.title": "Masuk ke {site}",
   "browser.httpSignIn.description": "Situs ini meminta nama pengguna dan kata sandi khusus untuk situs tersebut.",
   "browser.httpSignIn.refused": "Situs tidak menerima nama pengguna atau kata sandi ini.",
@@ -201,7 +201,7 @@ export const messages = {
   "browser.httpSignIn.submit": "Masuk",
   "browser.profiles.title": "Profil browser",
   "browser.profiles.subtitle":
-    "Tiap profil menyimpan data masuk, cookie, dan data situs sendiri di komputer yang menjalankan OpenBot.",
+    "Tiap profil menyimpan data masuk, cookie, dan data situs sendiri di komputer yang menjalankan BrewBot.",
   "browser.profiles.label": "Profil browser",
   "browser.profiles.newName": "Nama profil",
   "browser.profiles.create": "Tambah",
@@ -220,8 +220,8 @@ export const messages = {
   "browser.profiles.deleteDescription":
     "Tindakan ini menghapus data masuk, cookie, dan data situs profil ini. Tab yang terbuka akan ditutup.",
   "browser.profiles.deleteAgents": "Agen berikut beralih ke profil bersama: {agents}.",
-  "browser.profiles.failed": "OpenBot tidak dapat mengubah profil browser.",
-  "browser.profiles.loadFailed": "OpenBot tidak dapat memuat profil browser.",
+  "browser.profiles.failed": "BrewBot tidak dapat mengubah profil browser.",
+  "browser.profiles.loadFailed": "BrewBot tidak dapat memuat profil browser.",
   "browser.profiles.tabLabel": "Profil: {name}",
   "browser.profiles.tabLabelProxy": "Profil: {name} · Proksi: {proxy}",
   "browser.profiles.agentTabLabel": "Profil agen sendiri",
@@ -236,14 +236,14 @@ export const messages = {
   "browser.proxies.addTitle": "Tambah proksi",
   "browser.proxies.editTitle": "Edit {name}",
   "browser.proxies.dialogDescription":
-    "Gunakan socks5, http, atau https. Nama pengguna dan kata sandi bersifat opsional untuk tiap jenis. Kata sandi tetap terenkripsi di komputer yang menjalankan OpenBot.",
+    "Gunakan socks5, http, atau https. Nama pengguna dan kata sandi bersifat opsional untuk tiap jenis. Kata sandi tetap terenkripsi di komputer yang menjalankan BrewBot.",
   "browser.proxies.address": "Alamat",
   "browser.proxies.addressPlaceholder": "socks5://user:password@host:1080",
   "browser.proxies.deleteUsed": { other: "{count} profil menggunakan proksi ini. Semuanya akan beralih ke Otomatis." },
   "browser.proxies.deleteUnused": "Tidak ada profil yang menggunakan proksi ini.",
   "browser.proxies.failing": "{name} tidak merespons",
   "browser.proxies.signInRefused": "{name} menolak permintaan masuk",
-  "browser.proxies.unsupported": "Server ini tidak dapat menggunakan proksi. Perbarui OpenBot di server tersebut.",
+  "browser.proxies.unsupported": "Server ini tidak dapat menggunakan proksi. Perbarui BrewBot di server tersebut.",
   "browser.proxies.yourComputer": "Komputer Anda",
   "browser.proxies.memberComputer": "Komputer {name}",
   "browser.proxies.unknownComputer": "Komputer anggota",
@@ -254,7 +254,7 @@ export const messages = {
   "browser.proxies.offlineBadge": "{name} sedang offline",
   "browser.proxies.shareTitle": "Bagikan koneksi komputer ini?",
   "browser.proxies.shareDescription":
-    "Profil yang menggunakan komputer Anda membuka situs publik melalui koneksi internet komputer ini. Fitur ini hanya berfungsi selama OpenBot terbuka di sini. Server tidak dapat membuka alamat di jaringan lokal Anda.",
+    "Profil yang menggunakan komputer Anda membuka situs publik melalui koneksi internet komputer ini. Fitur ini hanya berfungsi selama BrewBot terbuka di sini. Server tidak dapat membuka alamat di jaringan lokal Anda.",
   "browser.proxies.share": "Bagikan",
   "browser.proxies.stopSharing": "Berhenti berbagi",
   "browser.proxies.closesTabs": { other: "{count} tab yang terbuka akan ditutup." },

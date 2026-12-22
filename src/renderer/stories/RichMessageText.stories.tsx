@@ -1,8 +1,8 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import type { MessageCitation } from "@openbot/ui/data";
-import { RichMessageText } from "@openbot/ui/features/conversation/RichMessageText";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import type { MessageCitation } from "@brewbot/ui/data";
+import { RichMessageText } from "@brewbot/ui/features/conversation/RichMessageText";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { requireFixture, STORY_AGENTS, STORY_ATTACHMENTS, STORY_INSTALLED_SKILLS } from "./fixtures";

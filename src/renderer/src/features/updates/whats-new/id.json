@@ -30,7 +30,7 @@
           "Aplikasi terhubung seperti Gmail, Google Drive, dan Linear kini berfungsi di jaringan yang lambat.",
           "Formulir login, kartu, atau kontak dari agen tetap terbuka saat Anda menulis pesan baru.",
           "Pesan dalam obrolan tidak lagi melompat saat pesan yang lebih lama dimuat.",
-          "OpenBot jauh lebih sedikit menggunakan CPU dan GPU saat sedang tidak aktif."
+          "BrewBot jauh lebih sedikit menggunakan CPU dan GPU saat sedang tidak aktif."
         ]
       }
     ]
@@ -43,7 +43,7 @@
       {
         "type": "added",
         "items": [
-          "Gunakan OpenBot dalam Bahasa Indonesia. Pilih di Pengaturan > Bahasa.",
+          "Gunakan BrewBot dalam Bahasa Indonesia. Pilih di Pengaturan > Bahasa.",
           "Agen dapat memulai obrolan baru untuk agen lain. Aktifkan “Agen memulai obrolan baru” di pengaturan agen lain tersebut."
         ]
       },
@@ -57,7 +57,7 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot kini bisa dijalankan lagi meskipun riwayat pesannya sangat besar. Pemeriksaan basis data saat dimulai juga jauh lebih cepat pada disk yang lambat.",
+          "BrewBot kini bisa dijalankan lagi meskipun riwayat pesannya sangat besar. Pemeriksaan basis data saat dimulai juga jauh lebih cepat pada disk yang lambat.",
           "Jadwal besar tidak lagi memperlambat server.",
           "Obrolan tidak lagi tertahan di “Sedang dipikirkan…” setelah agen selesai bekerja.",
           "Claude memadatkan obrolan pada ukuran yang Anda atur di “Padatkan obrolan saat mencapai”. Variabel lingkungan tidak lagi menggantikan ukuran tersebut.",
@@ -89,7 +89,7 @@
           "Anda dapat mengobrol saat agen menjalankan rutinitas. Setiap pelaksanaan rutinitas memiliki utasnya sendiri.",
           "Utas tanpa aktivitas selama 14 hari dipindahkan ke Diarsipkan. Anda dapat memulihkannya kapan saja.",
           "Agen dengan Kendali Komputer dapat menggunakan profil Chrome Anda yang sudah masuk. Untuk menghentikannya, nonaktifkan “Gunakan profil browser yang sudah masuk” di Pengaturan > Kendali Komputer.",
-          "OpenBot meningkatkan Kimi CLI 1.x yang dipasangnya ke Kimi Code 2.x. Obrolan Anda tetap ada. Anda mungkin perlu masuk lagi."
+          "BrewBot meningkatkan Kimi CLI 1.x yang dipasangnya ke Kimi Code 2.x. Obrolan Anda tetap ada. Anda mungkin perlu masuk lagi."
         ]
       },
       {
@@ -108,18 +108,18 @@
     "date": "2026-12-17",
     "notices": [
       "Perbarui server yang Anda ikuti ke versi 0.92.0 untuk menggunakan fitur server baru.",
-      "Agar agen dapat mengelola postingan forum di server Discord yang sudah Anda hubungkan, berikan izin Manage Threads kepada peran OpenBot."
+      "Agar agen dapat mengelola postingan forum di server Discord yang sudah Anda hubungkan, berikan izin Manage Threads kepada peran BrewBot."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "OpenBot dapat menindaklanjuti sebelum tenggat yang Anda sebutkan di obrolan utama. Pilih server dan topik di Pengaturan > Mode proaktif.",
+          "BrewBot dapat menindaklanjuti sebelum tenggat yang Anda sebutkan di obrolan utama. Pilih server dan topik di Pengaturan > Mode proaktif.",
           "Hubungkan lebih dari satu akun GitHub di Konektor > GitHub. Agen menggunakan akun yang dapat mengakses setiap repositori.",
           "Email kini memiliki Semua kotak masuk. Daftar ini menampilkan email baru dari semua kotak surat.",
           "Kartu persetujuan alat aplikasi kini memiliki opsi “Izinkan untuk permintaan ini”. Agen tidak akan bertanya lagi hingga selesai membalas.",
           "Pengaturan > Tampilan memiliki pengaturan teks baru, yaitu Ketebalan teks, Jarak huruf, Ukuran teks obrolan, dan Jarak baris obrolan.",
-          "Di macOS, nonaktifkan “Tampilkan OpenBot di Dock” di Pengaturan > Perilaku aplikasi agar OpenBot hanya muncul di bilah menu."
+          "Di macOS, nonaktifkan “Tampilkan BrewBot di Dock” di Pengaturan > Perilaku aplikasi agar BrewBot hanya muncul di bilah menu."
         ]
       },
       {
@@ -152,7 +152,7 @@
       {
         "type": "added",
         "items": [
-          "Hubungkan aplikasi tepercaya dan server OpenBot lain di Pengaturan server > Akses MCP. Anda memilih agen dan tindakan untuk setiap kunci.",
+          "Hubungkan aplikasi tepercaya dan server BrewBot lain di Pengaturan server > Akses MCP. Anda memilih agen dan tindakan untuk setiap kunci.",
           "Pelaksanaan alur kerja dari satu pemicu dapat berjalan bersamaan atau menunggu dalam antrean. Panel Pelaksanaan di kanvas menampilkan pelaksanaan aktif dan peristiwa dalam antrean.",
           "Agen dapat merancang widget Layar Utama untuk aplikasi ponsel dengan teks, ikon, bagan, dan gambar latar.",
           "Anda dapat mengizinkan agen mengirim email tanpa selalu meminta izin. Setiap email menampilkan hitung mundur singkat. Pilih “Jangan kirim” untuk membatalkan.",
@@ -172,7 +172,7 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot dapat dibuka di Windows saat Smart App Control aktif.",
+          "BrewBot dapat dibuka di Windows saat Smart App Control aktif.",
           "Aplikasi tidak lagi macet selama beberapa detik setelah agen berkali-kali menjalankan rutinitas.",
           "Cursor kembali terhubung dengan Cursor CLI 2026.12.14 dan versi yang lebih baru."
         ]
@@ -195,7 +195,7 @@
           "Agen di server yang Anda ikuti dapat menggunakan komputer Anda sendiri. Aktifkan “Bagikan komputer ini dengan agen” di Pengaturan server > Umum.",
           "Agen di server yang Anda ikuti juga dapat menggunakan Kendali Komputer di komputer yang Anda bagikan. Agen meminta persetujuan terlebih dahulu. Pilih Hentikan di bilah menu untuk menghentikannya.",
           "Aktifkan “Periksa secara mandiri” di pengaturan agen. Empat kali sehari, agen mencari hal yang memerlukan perhatian Anda dan hanya mengirim pesan jika menemukannya.",
-          "Dalam percakapan suara, OpenBot dapat mengirim rekaman Anda ke model yang dapat mendengarkan audio. Aktifkan “Kirim suara sebagai audio” untuk penyedia di Pengaturan server > Penyedia."
+          "Dalam percakapan suara, BrewBot dapat mengirim rekaman Anda ke model yang dapat mendengarkan audio. Aktifkan “Kirim suara sebagai audio” untuk penyedia di Pengaturan server > Penyedia."
         ]
       },
       {
@@ -273,7 +273,7 @@
         "type": "fixed",
         "items": [
           "Obrolan panjang tidak lagi melambat setelah Anda menggulir jauh ke atas lalu kembali ke bawah.",
-          "Jika OpenBot dimulai ulang atau tiba-tiba tertutup saat agen mengerjakan pesan Anda, agen kini melanjutkan pekerjaan."
+          "Jika BrewBot dimulai ulang atau tiba-tiba tertutup saat agen mengerjakan pesan Anda, agen kini melanjutkan pekerjaan."
         ]
       }
     ]
@@ -287,7 +287,7 @@
         "type": "added",
         "items": [
           "Tambahkan Gmail, Google Drive, Docs, Sheets, Slides, dan Kalender dari Marketplace. Masuk dengan akun Google Anda tanpa perlu menyiapkan Google Cloud.",
-          "Buka Setahun Bersama OpenBot dari kartu di bilah sisi untuk melihat kilas balik singkat tahun Anda di server dan membagikannya sebagai gambar atau video.",
+          "Buka Setahun Bersama BrewBot dari kartu di bilah sisi untuk melihat kilas balik singkat tahun Anda di server dan membagikannya sebagai gambar atau video.",
           "Utas baru kini mendapat judul singkat dari model agen."
         ]
       },
@@ -315,7 +315,7 @@
       {
         "type": "added",
         "items": [
-          "Hubungkan hingga 5 agen WhatsApp dengan kunci API masing-masing di Marketplace › Aplikasi › WhatsApp, lalu pilih agen OpenBot yang menjawab setiap agen WhatsApp."
+          "Hubungkan hingga 5 agen WhatsApp dengan kunci API masing-masing di Marketplace › Aplikasi › WhatsApp, lalu pilih agen BrewBot yang menjawab setiap agen WhatsApp."
         ]
       },
       {
@@ -346,7 +346,7 @@
       {
         "type": "fixed",
         "items": [
-          "Rutinitas yang seharusnya berjalan saat OpenBot dimulai ulang untuk pembaruan kini berjalan setelah mulai ulang selesai.",
+          "Rutinitas yang seharusnya berjalan saat BrewBot dimulai ulang untuk pembaruan kini berjalan setelah mulai ulang selesai.",
           "Transfer server kini mempertahankan folder bertingkat dan saluran di dalamnya."
         ]
       }
@@ -362,18 +362,18 @@
       {
         "type": "added",
         "items": [
-          "Saat penyedia Claude sibuk, obrolan menampilkan kapan OpenBot akan mencoba lagi. Saat OpenBot berhenti mencoba, kartu memungkinkan Anda mengulangi giliran yang sama atau mencobanya dengan model lain milik agen.",
+          "Saat penyedia Claude sibuk, obrolan menampilkan kapan BrewBot akan mencoba lagi. Saat BrewBot berhenti mencoba, kartu memungkinkan Anda mengulangi giliran yang sama atau mencobanya dengan model lain milik agen.",
           "Menu di baki sistem atau bilah menu menampilkan setiap agen yang menggunakan Kendali Komputer beserta opsi untuk menghentikannya. Hanya Kendali Komputer yang berhenti. Agen, giliran, dan obrolannya tetap ada.",
           "Penampil gambar memiliki desain baru. Geser ke samping di trackpad untuk berganti foto, tarik ke bawah untuk menutup penampil, dan klik dua kali pada foto untuk memperbesarnya.",
           "Laporan penggunaan menampilkan tingkat keberhasilan cache prompt untuk seluruh penggunaan serta untuk setiap model dan agen.",
-          "Di Windows, Pengaturan › Perilaku aplikasi memiliki sakelar “Gunakan kartu grafis”. Nonaktifkan jika muncul bercak hitam di Dynamic Island atau dok agen, lalu mulai ulang OpenBot."
+          "Di Windows, Pengaturan › Perilaku aplikasi memiliki sakelar “Gunakan kartu grafis”. Nonaktifkan jika muncul bercak hitam di Dynamic Island atau dok agen, lalu mulai ulang BrewBot."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Saat agen bertanya, meminta persetujuan, atau memerlukan Anda di browsernya, permintaan kini muncul dalam satu kartu di atas kotak pesan. Tekan 1–9 untuk memilih jawaban dan Enter untuk mengirim.",
-          "Agen kini lebih cepat mengeklik, mengetik, dan membuka halaman di browser OpenBot dan Chrome Anda. Saat membaca ulang halaman yang sama, agen hanya menerima bagian yang berubah sehingga menggunakan lebih sedikit token.",
+          "Agen kini lebih cepat mengeklik, mengetik, dan membuka halaman di browser BrewBot dan Chrome Anda. Saat membaca ulang halaman yang sama, agen hanya menerima bagian yang berubah sehingga menggunakan lebih sedikit token.",
           "Di server yang Anda ikuti, video dalam obrolan mulai diputar sebelum seluruh file selesai diunduh.",
           "Setiap agen yang menggunakan Kendali Komputer secara bersamaan memiliki bingkai jendela dan kursor sendiri."
         ]
@@ -384,7 +384,7 @@
           "Jika giliran agen gagal sebelum agen menulis balasan, obrolan kini menyimpan baris yang menjelaskan penyebabnya.",
           "Server dengan banyak agen tidak lagi berhenti merespons selama beberapa detik saat membuka obrolan, mengirim pembaruan obrolan, atau memilih giliran berikutnya. Pencarian pesan yang lama juga tidak lagi menghentikan aplikasi.",
           "Pesan yang Anda kirim saat agen mengerjakan permintaan agen lain kini menunggu dalam antrean dan mendapat balasan tersendiri.",
-          "Agen OpenCode atau agen lain yang berjalan melalui ACP tidak lagi mengulangi langkah yang sama ratusan kali. OpenBot menghentikan giliran setelah 8 langkah yang identik.",
+          "Agen OpenCode atau agen lain yang berjalan melalui ACP tidak lagi mengulangi langkah yang sama ratusan kali. BrewBot menghentikan giliran setelah 8 langkah yang identik.",
           "Di server yang Anda ikuti, file yang dilampirkan ke pesan tetap terlampir saat server dimulai ulang.",
           "Di Windows, gerakan mouse tidak lagi tersendat saat agen menggunakan aplikasi di komputer Anda.",
           "Balasan Claude yang panjang kini muncul sebagai satu balasan utuh. Sebelumnya, balasan dapat terbelah menjadi dua di tengah kata.",
@@ -425,7 +425,7 @@
           "Obrolan dengan banyak blok kode, tabel, atau rumus kini jauh lebih cepat dibuka. Sebelumnya, jendela dapat macet selama 20 hingga 50 detik.",
           "Aplikasi tidak lagi macet saat Anda mengirim pesan di obrolan grup yang panjang atau saat agen memulai atau menyelesaikan pekerjaan di sana.",
           "Mengetik di editor email kembali lancar pada kotak surat dengan banyak folder.",
-          "Agen Hermes, Grok, Gemini (Antigravity), OpenCode, dan OMP tidak lagi menerima ulang seluruh instruksi OpenBot setelah jeda 10 menit atau lebih sehingga menggunakan lebih sedikit token.",
+          "Agen Hermes, Grok, Gemini (Antigravity), OpenCode, dan OMP tidak lagi menerima ulang seluruh instruksi BrewBot setelah jeda 10 menit atau lebih sehingga menggunakan lebih sedikit token.",
           "Kursor tetap berada di kotak pesan saat agen membuka atau memuat halaman di browser.",
           "Obrolan agen dapat berlanjut meskipun disk penuh saat giliran berakhir. Kosongkan ruang disk dan kirim pesan baru untuk memulai pemrosesan pesan dalam antrean.",
           "Agen kini dapat mengirim file kepada seseorang melalui pesan langsung Slack.",
@@ -449,7 +449,7 @@
           "Beri tiap agen suara sendiri. Pilih suara perempuan atau laki-laki di pengaturan agen, atau gunakan “Beri tiap agen suara sendiri” di Pengaturan server › Agen.",
           "Gunakan empat model pengenalan ucapan baru untuk dikte, yaitu Parakeet Ultra, Qwen3-ASR, SenseVoice Small, dan Zipformer Thai. Pilih bahasa Anda di Pengaturan › Suara. Model yang paling sesuai dengan bahasa itu akan muncul lebih dahulu.",
           "Beri komentar pada elemen di tampilan browser penuh. Klik elemen di halaman, tulis catatan tentangnya, lalu kirim catatan ke agen dari kotak pesan.",
-          "Ekstensi Chrome dapat masuk dengan aplikasi OpenBot. Ketik email Anda di ekstensi, lalu pilih angka yang sama di aplikasi desktop, web, atau ponsel."
+          "Ekstensi Chrome dapat masuk dengan aplikasi BrewBot. Ketik email Anda di ekstensi, lalu pilih angka yang sama di aplikasi desktop, web, atau ponsel."
         ]
       },
       {
@@ -464,8 +464,8 @@
       {
         "type": "fixed",
         "items": [
-          "Di Windows, pembaruan kini menutup proses OpenBot terakhir sebelum mengganti file. Jika versi lama masih tidak dapat diganti, OpenBot membuka kembali versi lama dan menampilkan “Instalasi gagal” dengan tombol Mulai ulang. Sebelumnya, OpenBot tertutup dan tidak terbuka kembali.",
-          "Di Windows, OpenBot kini terbuka dengan kecepatan normal setelah Anda memulai ulang atau mematikan komputer saat aplikasi berjalan. Sebelumnya, saat dibuka lagi, aplikasi memeriksa seluruh database sebelum menampilkan jendela.",
+          "Di Windows, pembaruan kini menutup proses BrewBot terakhir sebelum mengganti file. Jika versi lama masih tidak dapat diganti, BrewBot membuka kembali versi lama dan menampilkan “Instalasi gagal” dengan tombol Mulai ulang. Sebelumnya, BrewBot tertutup dan tidak terbuka kembali.",
+          "Di Windows, BrewBot kini terbuka dengan kecepatan normal setelah Anda memulai ulang atau mematikan komputer saat aplikasi berjalan. Sebelumnya, saat dibuka lagi, aplikasi memeriksa seluruh database sebelum menampilkan jendela.",
           "Agen kini mempertahankan bahasa balasan yang ditetapkan dalam instruksi, termasuk setelah permintaan rekan tim dan setelah obrolan panjang dirangkum. Sebelumnya, laporan kemajuan, pertanyaan, dan beberapa jawaban sering berubah ke bahasa Inggris.",
           "Pembaruan agen Marketplace kini mempertahankan pengaturan rutinitas Anda. Sebelumnya, rutinitas yang diaktifkan bisa terjeda dan kehilangan jadwalnya.",
           "Saat koneksi ke server yang Anda ikuti lambat, membuka banyak obrolan sekaligus tidak lagi menyebabkan koneksi terputus dan tersambung kembali sekitar sekali setiap menit.",
@@ -480,15 +480,15 @@
     "date": "2026-12-02",
     "notices": [
       "Perbarui juga setiap server yang Anda ikuti ke versi ini. Pengaturan batas agen, dompet kripto NEAR, agen yang melanjutkan pekerjaan secara mandiri, serta banyak perbaikan di bawah ini memerlukan server dengan versi ini.",
-      "Masuk kembali satu kali ke situs web yang Anda gunakan di browser bawaan. Mulai sekarang, sesi masuk tetap tersimpan setelah OpenBot dimulai ulang atau menginstal pembaruan."
+      "Masuk kembali satu kali ke situs web yang Anda gunakan di browser bawaan. Mulai sekarang, sesi masuk tetap tersimpan setelah BrewBot dimulai ulang atau menginstal pembaruan."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Gunakan panel Terminal di panel samping agen lokal. Terminal lengkap ini dimulai di folder agen. Shell tetap berjalan saat panel ditutup dan berakhir saat Anda menghapus agen atau keluar dari OpenBot.",
+          "Gunakan panel Terminal di panel samping agen lokal. Terminal lengkap ini dimulai di folder agen. Shell tetap berjalan saat panel ditutup dan berakhir saat Anda menghapus agen atau keluar dari BrewBot.",
           "Seret tab panel samping untuk mengubah urutan, memindahkannya ke grup lain, atau membagi grup. Area bergaris putus-putus menunjukkan posisi tujuan tab. Panel samping dapat memuat maksimal 3 grup.",
-          "Atur jumlah agen yang dapat dimiliki server. Pemilik dan admin dapat memilih 1 hingga 500 di Pengaturan server › Pengaturan bawaan agen › Agen di server ini. Nilai bawaan tetap 100. Jika server memiliki lebih dari 100 agen, aplikasi OpenBot versi lama harus diperbarui agar dapat terhubung.",
+          "Atur jumlah agen yang dapat dimiliki server. Pemilik dan admin dapat memilih 1 hingga 500 di Pengaturan server › Pengaturan bawaan agen › Agen di server ini. Nilai bawaan tetap 100. Jika server memiliki lebih dari 100 agen, aplikasi BrewBot versi lama harus diperbarui agar dapat terhubung.",
           "Gunakan dikte di kotak pesan aplikasi web. Server menulis teks menggunakan model pengenalan ucapannya sendiri yang mendeteksi bahasa Anda. Server harus menggunakan versi 0.78.0 atau yang lebih baru.",
           "Siapkan dompet kripto NEAR di server yang Anda ikuti. Pemilik dan admin dapat melakukannya di Pengaturan server › Brankas › Kripto di aplikasi desktop atau klien web. Permintaan tanda tangan kunci sandi terbuka di browser komputer Anda sendiri. Kartu pembayaran dalam obrolan juga berfungsi untuk server itu.",
           "Ganti paket server terkelola di Tagihan. Pilih “Ganti paket” di menu server. Peningkatan paket langsung berlaku dan Anda hanya membayar sisa hari dalam periode tersebut. Paket yang lebih kecil mulai berlaku saat perpanjangan. Setelah peningkatan, server dipindahkan ke mesin paket baru saat tidak digunakan atau saat Anda memilih “Pindahkan sekarang”."
@@ -499,7 +499,7 @@
         "items": [
           "“Muat konten eksternal di obrolan” kembali aktif secara bawaan. Halaman agen langsung berjalan. Gambar, ikon situs, dan diagram di obrolan dimuat tanpa perlu diklik, seperti sebelum versi 0.81.0. Jika Anda sudah menonaktifkannya, pengaturan ini tetap nonaktif. Pemilik dan admin dapat menonaktifkannya di Pengaturan server › Umum › Privasi.",
           "Agen yang dibisukan tidak menampilkan jumlah pesan belum dibaca. Balasan yang belum dibaca tidak dihitung di folder, tab Belum dibaca, filter Belum dibaca, atau dok agen. Pertanyaan dan permintaan persetujuan tetap muncul. Bunyikan kembali agen untuk melihat jumlahnya.",
-          "Saat Anda beralih ke server yang pernah dibuka, agen dan obrolannya langsung muncul. OpenBot memuat data baru di latar belakang tanpa menampilkan layar pemuatan.",
+          "Saat Anda beralih ke server yang pernah dibuka, agen dan obrolannya langsung muncul. BrewBot memuat data baru di latar belakang tanpa menampilkan layar pemuatan.",
           "Kumpulan akun tidak lagi memindahkan agen antar akun Gemini. Google dapat menangguhkan akun yang diganti secara otomatis oleh alat. Setiap agen Gemini tetap menggunakan akun yang Anda pilih."
         ]
       },
@@ -510,9 +510,9 @@
           "Agen dengan langkah yang belum selesai dalam rencananya terus bekerja selama masih mengerjakannya. Sebelumnya, agen berhenti setelah satu giliran tanpa menandai langkah sebagai selesai. Anda harus mengirim pesan atau mengeklik “Lanjutkan pekerjaan”.",
           "Agen yang utasnya menunggu jawaban atau persetujuan Anda kini muncul di “Perlu perhatian Anda” di bilah sisi. Klik agen untuk membuka utas tersebut. Sebelumnya, hanya pertanyaan di obrolan utama yang muncul di sana dan Anda harus mencari pertanyaan lain di halaman Utas.",
           "Obrolan tidak lagi melompat kembali ke pesan lama saat pesan baru masuk. Sebelumnya, ini terjadi jika Anda membuka pesan lama dari sematan, hasil pencarian, tautan balasan, atau notifikasi dan obrolan tidak dapat menampilkannya. Kini obrolan menuju lokasi itu sekali saja, lalu tetap di posisi baca Anda.",
-          "Di Windows, OpenBot tidak lagi tertutup setelah beberapa kali reset driver GPU. Agen dan rutinitas tetap berjalan. Jika GPU terus bermasalah, OpenBot dimulai ulang sekali saat agen tidak aktif dan menggunakan CPU untuk menggambar hingga aplikasi dimulai lagi.",
-          "Di macOS, OpenBot tidak lagi menarik Anda kembali ke Space miliknya saat Anda menggeser atau beralih ke Space lain. Sebelumnya, Dynamic Island atau dok agen membuat macOS kembali ke jendela OpenBot sesaat kemudian, termasuk dari layar penuh.",
-          "OpenBot tidak lagi macet selama beberapa detik setelah dimulai jika Anda memiliki obrolan panjang. Pembersihan peristiwa obrolan lama di latar belakang kini berjalan dalam langkah singkat dan dimulai 1 menit setelah aplikasi dibuka. Server harus menggunakan versi ini untuk mendapatkan perbaikan."
+          "Di Windows, BrewBot tidak lagi tertutup setelah beberapa kali reset driver GPU. Agen dan rutinitas tetap berjalan. Jika GPU terus bermasalah, BrewBot dimulai ulang sekali saat agen tidak aktif dan menggunakan CPU untuk menggambar hingga aplikasi dimulai lagi.",
+          "Di macOS, BrewBot tidak lagi menarik Anda kembali ke Space miliknya saat Anda menggeser atau beralih ke Space lain. Sebelumnya, Dynamic Island atau dok agen membuat macOS kembali ke jendela BrewBot sesaat kemudian, termasuk dari layar penuh.",
+          "BrewBot tidak lagi macet selama beberapa detik setelah dimulai jika Anda memiliki obrolan panjang. Pembersihan peristiwa obrolan lama di latar belakang kini berjalan dalam langkah singkat dan dimulai 1 menit setelah aplikasi dibuka. Server harus menggunakan versi ini untuk mendapatkan perbaikan."
         ]
       }
     ]
@@ -543,7 +543,7 @@
         "items": [
           "Agen Claude Code dapat melanjutkan pekerjaan saat Claude Code tidak menemukan sesi tersimpan suatu obrolan. Sebelumnya, setiap pesan gagal dengan kesalahan “No conversation found with session ID”.",
           "Di server yang Anda ikuti, obrolan agen tidak lagi berhenti diperbarui setelah beberapa prompt.",
-          "Di Windows, OpenBot lebih jarang macet saat program agen dimulai, dihentikan, atau diperiksa serta pada menit-menit pertama setelah pembaruan.",
+          "Di Windows, BrewBot lebih jarang macet saat program agen dimulai, dihentikan, atau diperiksa serta pada menit-menit pertama setelah pembaruan.",
           "Saat Google mengunci model Gemini dalam paket Anda hingga waktu reset, agen Antigravity menunggu hingga waktu itu atau beralih ke model cadangan.",
           "Server terkelola otomatis dimulai ulang satu kali jika agennya belum berjalan 15 menit setelah server dimulai.",
           "Pencarian obrolan lebih cepat dan balasan muncul lebih cepat."
@@ -568,7 +568,7 @@
         "type": "changed",
         "items": [
           "Satu penyedia kini dapat menyimpan hingga 100 akun. Sebelumnya, batasnya 20.",
-          "Koneksi Anda ke server tetap terbuka saat server Signal OpenBot dimulai ulang atau dihentikan untuk pemeliharaan.",
+          "Koneksi Anda ke server tetap terbuka saat server Signal BrewBot dimulai ulang atau dihentikan untuk pemeliharaan.",
           "Di server yang Anda ikuti, server MCP yang ditambahkan anggota hanya berjalan untuk agen yang dapat dikelola oleh anggota tersebut. Anggota tidak lagi melihat nilai rahasia server MCP yang tidak dapat mereka kelola."
         ]
       },
@@ -605,7 +605,7 @@
           "Di server yang Anda ikuti, aplikasi desktop dan klien web otomatis memperbarui agen, saluran, rutinitas, alur kerja, dan pesan terbaru. Server hanya mengirim data yang berubah.",
           "Di server yang Anda ikuti, reaksi, tanda dibaca, sakelar rutinitas, perintah saluran, dan perubahan pesan dalam antrean langsung terlihat. Obrolan dan saluran lebih cepat dibuka.",
           "Server dengan banyak agen atau riwayat pesan panjang menggunakan jauh lebih sedikit CPU. Dengan 70.000 pesan, pengiriman pesan dan pembukaan percakapan menjadi 5 hingga 30 kali lebih cepat.",
-          "Sebagian besar harga gambar dan video dalam kredit OpenBot turun hingga 80%.",
+          "Sebagian besar harga gambar dan video dalam kredit BrewBot turun hingga 80%.",
           "Menu, pemilih, petunjuk, serta kartu penggunaan dan kredit kini memiliki tampilan kaca buram. Jika efek buram dinonaktifkan, tampilannya tidak transparan."
         ]
       },
@@ -616,7 +616,7 @@
           "Saat pemimpin saluran tidak dapat meneruskan pesan, saluran kini menjelaskan alasannya dan langkah yang perlu diambil.",
           "Gambar di obrolan pada server yang Anda ikuti sudah memiliki ukuran yang benar sebelum dimuat sehingga posisi obrolan tidak berubah.",
           "Di Windows, aplikasi tidak lagi berhenti selama beberapa detik kira-kira setiap 5 menit saat membaca penggunaan paket Claude.",
-          "Saat pemeriksaan keamanan model menolak gambar atau video yang dibuat dengan kredit OpenBot, alur kerja dan agen kini menjelaskan alasannya. Tidak ada kredit yang digunakan."
+          "Saat pemeriksaan keamanan model menolak gambar atau video yang dibuat dengan kredit BrewBot, alur kerja dan agen kini menjelaskan alasannya. Tidak ada kredit yang digunakan."
         ]
       }
     ]
@@ -631,11 +631,11 @@
       {
         "type": "added",
         "items": [
-          "Server Anda menjawab aplikasi OpenBot di Apple Watch secara langsung. Jam tetap berfungsi saat OpenBot di iPhone berjalan di latar belakang atau ditutup. Permintaan dan jawaban dienkripsi dari ujung ke ujung antara jam dan server.",
+          "Server Anda menjawab aplikasi BrewBot di Apple Watch secara langsung. Jam tetap berfungsi saat BrewBot di iPhone berjalan di latar belakang atau ditutup. Permintaan dan jawaban dienkripsi dari ujung ke ujung antara jam dan server.",
           "Lihat penunjuk dan langkah yang dipilih setiap orang lain yang membuka alur kerja yang sama.",
           "Pengaturan › Penyedia › Gabungkan akun memiliki pilihan baru, Sebar. Agen ditempatkan di akun dengan sisa kuota terbanyak agar semua akun digunakan. Gunakan satu per satu tetap menjadi pilihan bawaan.",
           "Setiap pembayaran dompet NEAR menampilkan kartu di obrolan dengan status dan tautan ke transaksi. Saat menyiapkan dompet atau mengubah pengeluarannya, Anda dapat memasukkan batas harian sendiri.",
-          "MAGI-2 membuat klip video 1080p dengan suara menggunakan kredit OpenBot. Agen yang tidak menentukan model video kini menggunakan MAGI-2."
+          "MAGI-2 membuat klip video 1080p dengan suara menggunakan kredit BrewBot. Agen yang tidak menentukan model video kini menggunakan MAGI-2."
         ]
       },
       {
@@ -668,7 +668,7 @@
       {
         "type": "added",
         "items": [
-          "Agen dapat membuat gambar dan video dengan kredit OpenBot serta mengedit gambar Anda. Kartu persetujuan menampilkan model, harga, dan prompt. Anda dapat memilih model lain sebelum menyetujui. Menu Kredit di bilah kiri menampilkan saldo Anda. Pemilik atau admin dapat mengaktifkan atau menonaktifkan “Agen dapat menggunakan kredit”.",
+          "Agen dapat membuat gambar dan video dengan kredit BrewBot serta mengedit gambar Anda. Kartu persetujuan menampilkan model, harga, dan prompt. Anda dapat memilih model lain sebelum menyetujui. Menu Kredit di bilah kiri menampilkan saldo Anda. Pemilik atau admin dapat mengaktifkan atau menonaktifkan “Agen dapat menggunakan kredit”.",
           "Agen dapat membayar situs dengan kripto dari dompet NEAR Intents. Hubungkan dompet di Pengaturan server › Brankas › Kripto dengan kunci sandi, lalu tambahkan dana. Pembayaran menunggu persetujuan Anda di obrolan kecuali jika Anda memilih “Selalu izinkan” untuk situs tersebut. Anggaran harian membatasi pengeluaran agen. Dompet hanya untuk komputer ini dan pembayaran menggunakan dana sungguhan.",
           "Setiap akun mendapat 10 kredit sambutan gratis. Anda juga dapat menukarkan kode kredit di halaman Kredit dengan memilih Tukarkan kode.",
           "Tab browser agen dapat meminta lokasi Anda. Obrolan meminta izin terlebih dahulu dan Anda dapat memilih Blokir, Selalu izinkan, atau Izinkan. Sebelumnya, browser selalu memblokir permintaan.",
@@ -689,8 +689,8 @@
           "Aplikasi lebih jarang macet, terutama di Windows. Aplikasi menyimpan hasil pemeriksaan yang lambat untuk sementara dan menjalankan pekerjaan yang lambat di latar belakang.",
           "Saat agen Claude menyelesaikan rencana dalam mode rencana, obrolan kini menampilkan rencana dengan opsi Setujui dan Hentikan perencanaan. Sebelumnya, permintaan persetujuan tidak muncul dan agen langsung menjalankan rencana.",
           "Pesan dari agen lain atau rutinitas tidak lagi menghentikan pekerjaan agen Claude yang sedang sibuk.",
-          "Peringatan situs web di tab browser agen tidak lagi menutupi jendela OpenBot hingga Anda mengeklik OK. Peringatan menutup sendiri dan agen menerima teksnya.",
-          "Di desktop Linux X11, Anda tetap dapat mengetik di OpenBot setelah agen menggunakan Kendali Komputer di aplikasi lain. Jika Anda sudah tidak dapat mengetik, keluar dari sesi dan masuk lagi satu kali."
+          "Peringatan situs web di tab browser agen tidak lagi menutupi jendela BrewBot hingga Anda mengeklik OK. Peringatan menutup sendiri dan agen menerima teksnya.",
+          "Di desktop Linux X11, Anda tetap dapat mengetik di BrewBot setelah agen menggunakan Kendali Komputer di aplikasi lain. Jika Anda sudah tidak dapat mengetik, keluar dari sesi dan masuk lagi satu kali."
         ]
       }
     ]
@@ -719,7 +719,7 @@
       {
         "type": "fixed",
         "items": [
-          "Di Mac, tombol Hubungkan dan Tambah akun untuk Claude kini membuka halaman masuk Claude dari OpenBot.",
+          "Di Mac, tombol Hubungkan dan Tambah akun untuk Claude kini membuka halaman masuk Claude dari BrewBot.",
           "Saat koneksi ke server yang Anda ikuti berhenti mengirim data, aplikasi kini terhubung kembali secara otomatis.",
           "Saluran panjang di server yang Anda ikuti lebih cepat dibuka dan diperbarui.",
           "Keluaran “Notifikasi” alur kerja atau langkah yang menunggu persetujuan kini mengirim notifikasi ke ponsel.",
@@ -732,19 +732,19 @@
     "version": "0.77.0",
     "date": "2026-11-23",
     "notices": [
-      "Perbarui juga setiap server yang Anda ikuti ke versi ini. Model dengan kredit OpenBot, penjedaan dan ekspor alur kerja, obrolan WhatsApp hanya baca, permintaan lokasi, serta pilihan server Signal memerlukan server dengan versi ini.",
-      "Setelah pembaruan ini, versi OpenBot yang lebih lama tidak dapat membuka data Anda."
+      "Perbarui juga setiap server yang Anda ikuti ke versi ini. Model dengan kredit BrewBot, penjedaan dan ekspor alur kerja, obrolan WhatsApp hanya baca, permintaan lokasi, serta pilihan server Signal memerlukan server dengan versi ini.",
+      "Setelah pembaruan ini, versi BrewBot yang lebih lama tidak dapat membuka data Anda."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Beli kredit OpenBot untuk diri sendiri atau server melalui tombol Kredit di bilah halaman atau di Pengaturan → Tagihan. Lisensi berbayar juga memberikan kredit gratis setiap bulan.",
-          "Langkah gambar dan video dalam alur kerja dapat menggunakan model OpenBot yang dibayar dengan kredit Anda tanpa perlu masuk ke layanan lain. Atur Kelompok pada langkah untuk membuat hingga 4 hasil sekaligus.",
+          "Beli kredit BrewBot untuk diri sendiri atau server melalui tombol Kredit di bilah halaman atau di Pengaturan → Tagihan. Lisensi berbayar juga memberikan kredit gratis setiap bulan.",
+          "Langkah gambar dan video dalam alur kerja dapat menggunakan model BrewBot yang dibayar dengan kredit Anda tanpa perlu masuk ke layanan lain. Atur Kelompok pada langkah untuk membuat hingga 4 hasil sekaligus.",
           "Jeda alur kerja dari menu alur kerja. Anda juga dapat mengekspor alur kerja ke file dan mengimpornya di komputer atau server lain.",
           "Ketik {{ di langkah alur kerja untuk menambahkan kolom dari langkah sebelumnya. Pemicu jadwal, GitHub, Discord, Telegram, dan Slack kini juga menyediakan kolom.",
           "Agen dapat meminta lokasi Anda saat diperlukan, misalnya untuk permintaan “restoran di dekat saya”. Tidak ada yang dikirim hingga Anda menjawab.",
-          "Atur kontak atau grup WhatsApp yang diizinkan menjadi hanya baca. Agen dapat membaca obrolan dan OpenBot tidak pernah menulis di sana."
+          "Atur kontak atau grup WhatsApp yang diizinkan menjadi hanya baca. Agen dapat membaca obrolan dan BrewBot tidak pernah menulis di sana."
         ]
       },
       {
@@ -752,7 +752,7 @@
         "items": [
           "Obrolan Claude atau Pi yang tidak aktif dengan konteks minimal 200 ribu token otomatis dipadatkan sebelum cache prompt 1 jam kedaluwarsa. Biayanya lebih rendah daripada membaca ulang seluruh konteks. Nonaktifkan di Pengaturan server → Penyedia.",
           "Pilih server Signal untuk server Anda di Pengaturan server → Umum. “Otomatis” mempertahankan server terdekat.",
-          "Agen Gemini dengan Akses penuh dapat menggunakan alat OpenBot seperti memori, browser, dan saluran tanpa kartu persetujuan."
+          "Agen Gemini dengan Akses penuh dapat menggunakan alat BrewBot seperti memori, browser, dan saluran tanpa kartu persetujuan."
         ]
       },
       {
@@ -761,7 +761,7 @@
           "Pesan yang Anda kirim saat agen Claude bekerja kini langsung diterima agen, termasuk saat agen menjalankan subagen atau alat yang memerlukan waktu lama.",
           "Agen ChatGPT (Codex) dengan izin Tanya dulu kini meminta izin sebelum menjalankan perintah atau mengubah file.",
           "Server terkelola atau server yang Anda kelola sendiri kini otomatis dimulai ulang setelah 10 menit tidak merespons.",
-          "Di macOS, dok agen tidak lagi memperlambat OpenBot dan seluruh komputer.",
+          "Di macOS, dok agen tidak lagi memperlambat BrewBot dan seluruh komputer.",
           "Pengguliran obrolan panjang kini lancar. Sebelumnya, obrolan dengan lebih dari 100 pesan tersendat saat digulir."
         ]
       }
@@ -771,8 +771,8 @@
     "version": "0.76.0",
     "date": "2026-11-21",
     "notices": [
-      "Perbarui juga setiap server yang Anda ikuti ke versi ini. Tugas yang berjalan bersamaan, akun suara langsung, sakelar memori OpenBot, folder alur kerja, jawaban alur kerja dengan jenis data tertentu, dan penggunaan lebih dari 10 akun dari satu penyedia memerlukan server dengan versi ini.",
-      "Setelah pembaruan ini, versi OpenBot yang lebih lama tidak dapat membuka data Anda."
+      "Perbarui juga setiap server yang Anda ikuti ke versi ini. Tugas yang berjalan bersamaan, akun suara langsung, sakelar memori BrewBot, folder alur kerja, jawaban alur kerja dengan jenis data tertentu, dan penggunaan lebih dari 10 akun dari satu penyedia memerlukan server dengan versi ini.",
+      "Setelah pembaruan ini, versi BrewBot yang lebih lama tidak dapat membuka data Anda."
     ],
     "groups": [
       {
@@ -811,23 +811,23 @@
     "date": "2026-11-20",
     "notices": [
       "Perbarui juga setiap server yang Anda ikuti ke versi ini. Pengaturan langkah alur kerja, Jalankan dari langkah ini, pengalihan kepemilikan, tombol Perbarui semua, dan banyak perbaikan agen memerlukan server dengan versi ini.",
-      "Setelah pembaruan ini, versi OpenBot yang lebih lama tidak dapat membuka data Anda."
+      "Setelah pembaruan ini, versi BrewBot yang lebih lama tidak dapat membuka data Anda."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Bicara dengan agen melalui fitur tekan untuk bicara. Tahan tombol bicara di layar atau papan ketik saat berbicara. OpenBot mengirim ucapan Anda saat tombol dilepas. Ubah tombol di Pengaturan > Suara.",
+          "Bicara dengan agen melalui fitur tekan untuk bicara. Tahan tombol bicara di layar atau papan ketik saat berbicara. BrewBot mengirim ucapan Anda saat tombol dilepas. Ubah tombol di Pengaturan > Suara.",
           "Jalankan kembali alur kerja mulai dari satu langkah. Di menu langkah, pilih Jalankan dari langkah ini. Langkah sebelumnya mempertahankan jawabannya dan tidak dijalankan ulang.",
           "Lihat pengaturan dan masukan yang menghasilkan keluaran suatu langkah alur kerja. Pilih Pengaturan pada langkah, lalu Gunakan pengaturan ini untuk menjalankannya lagi dengan cara yang sama.",
-          "Alihkan server Anda ke akun OpenBot lain. Di Pengaturan server > Anggota, masukkan email pemilik baru. Kepemilikan beralih setelah pemilik baru menerima.",
+          "Alihkan server Anda ke akun BrewBot lain. Di Pengaturan server > Anggota, masukkan email pemilik baru. Kepemilikan beralih setelah pemilik baru menerima.",
           "Perbarui semua penyedia sekaligus. Pengaturan > Penyedia menampilkan Perbarui semua saat pembaruan tersedia untuk satu atau beberapa penyedia."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "Setiap jam, OpenBot memperbarui CLI penyedia yang diunduhnya jika tersedia versi baru. Pembaruan menunggu hingga agen tidak aktif.",
+          "Setiap jam, BrewBot memperbarui CLI penyedia yang diunduhnya jika tersedia versi baru. Pembaruan menunggu hingga agen tidak aktif.",
           "Setiap utas agen dapat menggunakan tab browser yang dibuka oleh obrolan utama atau utas lain milik agen tersebut.",
           "Tab Rutinitas telah dihapus dari bilah sisi. Rutinitas tetap berjalan. Kelola di pengaturan agen, halaman Jadwal, dan Pengaturan server > Rutinitas."
         ]
@@ -835,7 +835,7 @@
       {
         "type": "fixed",
         "items": [
-          "Mulai ulang untuk pembaruan yang sudah diunduh kini menunggu hingga agen tidak aktif dan menyediakan opsi Batalkan mulai ulang. Sebelumnya, OpenBot langsung tertutup dan menghentikan tugas agen.",
+          "Mulai ulang untuk pembaruan yang sudah diunduh kini menunggu hingga agen tidak aktif dan menyediakan opsi Batalkan mulai ulang. Sebelumnya, BrewBot langsung tertutup dan menghentikan tugas agen.",
           "Setelah mulai ulang atau saat batas penggunaan tercapai, agen tidak lagi tetap berstatus “bekerja” dengan pesan yang menunggu. Giliran yang terhenti ditandai sebagai terputus dan pesan yang menunggu mulai diproses.",
           "Server yang sibuk dengan banyak agen dan perangkat terhubung tidak lagi kehabisan memori atau macet saat memilih giliran berikutnya.",
           "Saat Claude sudah masuk, pesan yang Anda kirim setelah jeda tidak lagi tertahan dengan status “Tidak terkirim” dan pesan “Hubungkan Claude untuk melanjutkan.”",
@@ -849,7 +849,7 @@
     "date": "2026-11-19",
     "notices": [
       "Perbarui juga setiap server yang Anda ikuti ke versi ini. Salinan kecil gambar di kanvas Alur kerja, durasi video Khusus, serta agen yang menyelesaikan permintaan tanpa pesan “lanjutkan” memerlukan server dengan versi ini.",
-      "Di Linux, jika OpenBot masih lambat setelah peningkatan versi, hapus file `~/.config/OpenBot/gpu-crash.json` dan mulai ulang OpenBot.",
+      "Di Linux, jika BrewBot masih lambat setelah peningkatan versi, hapus file `~/.config/OpenBot/gpu-crash.json` dan mulai ulang BrewBot.",
       "Jika Anda mengatur Berpikir di Pengaturan penyedia untuk agen Mistral, pilih kembali tingkatnya di menu Upaya dan reset baris Berpikir yang lama."
     ],
     "groups": [
@@ -875,9 +875,9 @@
       {
         "type": "fixed",
         "items": [
-          "Agen Claude atau ChatGPT tidak lagi berstatus “bekerja” selama berjam-jam saat penyedia berhenti merespons. Setelah 15 menit tanpa keluaran (60 menit saat alat berjalan), OpenBot mengakhiri giliran dan melanjutkan pesan dalam antrean.",
+          "Agen Claude atau ChatGPT tidak lagi berstatus “bekerja” selama berjam-jam saat penyedia berhenti merespons. Setelah 15 menit tanpa keluaran (60 menit saat alat berjalan), BrewBot mengakhiri giliran dan melanjutkan pesan dalam antrean.",
           "Saat “Gunakan konfigurasi Claude Code saya” nonaktif, agen Claude tidak lagi memuat instruksi dan aturan global Claude Code Anda. Setiap giliran lebih cepat dan lebih murah. Untuk mempertahankannya, aktifkan “Gunakan konfigurasi Claude Code saya”.",
-          "Agen tetap bekerja saat OpenBot mengunduh pembaruan penyedia. Unduhan yang tidak menerima data selama satu menit akan berhenti dan dilanjutkan dari posisi terakhir saat Anda mencoba lagi.",
+          "Agen tetap bekerja saat BrewBot mengunduh pembaruan penyedia. Unduhan yang tidak menerima data selama satu menit akan berhenti dan dilanjutkan dari posisi terakhir saat Anda mencoba lagi.",
           "Agen dapat kembali mengirim pesan langsung ke agen rekan tim. Sebelumnya, kartu meminta Anda menyetujui setiap penyerahan tugas dan pekerjaan berhenti hingga Anda menyetujui.",
           "Agen dengan model cadangan otomatis beralih ke model cadangan berikutnya dalam lebih banyak situasi, misalnya saat batas laju permintaan tercapai atau saat koneksi Gemini ke Google terputus."
         ]
@@ -888,7 +888,7 @@
     "version": "0.73.0",
     "date": "2026-11-18",
     "notices": [
-      "Setelah menginstal versi ini, Anda tidak dapat kembali ke versi OpenBot yang lebih lama di komputer atau server ini. Versi ini memperkecil database sehingga versi lama tidak dapat membukanya.",
+      "Setelah menginstal versi ini, Anda tidak dapat kembali ke versi BrewBot yang lebih lama di komputer atau server ini. Versi ini memperkecil database sehingga versi lama tidak dapat membukanya.",
       "Perbarui juga setiap server yang Anda ikuti ke versi ini. Ukuran gambar khusus, model dan harga Sunra serta Higgsfield, dan pemuatan banyak agen yang lebih cepat memerlukan server dengan versi ini."
     ],
     "groups": [
@@ -899,14 +899,14 @@
           "Filter bilah sisi dengan tombol filter di ujung kolom pencarian. Tampilkan hanya agen atau saluran, obrolan yang belum dibaca, agen yang sedang bekerja, atau obrolan di folder yang Anda pilih.",
           "Atur ukuran langkah gambar di kanvas alur kerja dalam piksel atau gunakan rasio aspek 4:5 atau 5:4.",
           "Kanvas alur kerja menampilkan semua model gambar dan video Sunra serta Higgsfield. Tombol Jalankan menampilkan harga dalam kredit.",
-          "Nonaktifkan Latar buram dan Wajah agen bergerak di Pengaturan > Tampilan > Gerakan agar OpenBot lebih cepat di komputer lambat."
+          "Nonaktifkan Latar buram dan Wajah agen bergerak di Pengaturan > Tampilan > Gerakan agar BrewBot lebih cepat di komputer lambat."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Beberapa orang dapat mengedit satu alur kerja secara bersamaan. Kanvas menambahkan perubahan orang lain saat mereka menyimpannya.",
-          "OpenBot menggunakan jauh lebih sedikit CPU saat banyak agen bekerja dan Anda dapat mengetik tanpa jeda.",
+          "BrewBot menggunakan jauh lebih sedikit CPU saat banyak agen bekerja dan Anda dapat mengetik tanpa jeda.",
           "Agen menyelesaikan pembayaran saat bank meminta kode 3-D Secure. Jika kode ada dalam email atau SMS yang dapat dibaca agen, agen akan mengetikkannya.",
           "Pengaturan server > Transfer > Salin ke server lain kini juga menyalin alur kerja dan alur rutinitas agen."
         ]
@@ -914,11 +914,11 @@
       {
         "type": "fixed",
         "items": [
-          "Database OpenBot menggunakan jauh lebih sedikit ruang. Setelah pembaruan, OpenBot menghapus salinan lama pesan obrolan secara bertahap.",
+          "Database BrewBot menggunakan jauh lebih sedikit ruang. Setelah pembaruan, BrewBot menghapus salinan lama pesan obrolan secara bertahap.",
           "Di Windows, pembaruan kembali menampilkan progresnya.",
           "Server yang Anda ikuti dengan banyak agen serta saluran besar kini lebih cepat dibuka.",
           "Obrolan Gemini dengan banyak gambar atau riwayat panjang tidak lagi berhenti berfungsi. Gemini juga tidak lagi meminta Anda masuk lagi saat obrolan baru dimulai.",
-          "Aplikasi desktop dapat kembali terhubung ke server dengan OpenBot v0.34.1 atau yang lebih lama."
+          "Aplikasi desktop dapat kembali terhubung ke server dengan BrewBot v0.34.1 atau yang lebih lama."
         ]
       }
     ]
@@ -944,7 +944,7 @@
       {
         "type": "changed",
         "items": [
-          "Pengaturan memiliki tata letak baru. Bagian pengaturan dikelompokkan dan diberi label. Pengaturan server memiliki bagian baru Memori dan Pengaturan bawaan agen. Di macOS, OpenBot menggunakan font sistem.",
+          "Pengaturan memiliki tata letak baru. Bagian pengaturan dikelompokkan dan diberi label. Pengaturan server memiliki bagian baru Memori dan Pengaturan bawaan agen. Di macOS, BrewBot menggunakan font sistem.",
           "Tambahkan dan edit server MCP khusus di Marketplace > Aplikasi. Bagian MCP tidak lagi ada di Pengaturan server.",
           "Di obrolan dengan agen, gelembung pesan Anda kini mengikuti warna avatar agen. Ubah di Pengaturan > Tampilan > Gelembung pesan Anda.",
           "Percakapan suara tidak lagi membuka panel samping. Bilah kecil di bagian atas obrolan menampilkan kontrol suara."
@@ -957,7 +957,7 @@
           "Lebih banyak agen beralih ke model cadangan saat batas penggunaan atau kesalahan penyedia menghentikan giliran, termasuk agen Grok, Hermes, dan Claude.",
           "Agen dapat menggunakan data masuk tersimpan di lebih banyak tempat, seperti formulir masuk dalam bingkai.",
           "Rutinitas tetap aktif setelah pelaksanaan gagal. Jika jadwal tiba saat penyedia tidak dapat dimulai, rutinitas akan berjalan nanti.",
-          "OpenBot menghemat CPU dan baterai. Video di obrolan dan tab browser tersembunyi dijeda saat tidak terlihat."
+          "BrewBot menghemat CPU dan baterai. Video di obrolan dan tab browser tersembunyi dijeda saat tidak terlihat."
         ]
       }
     ]
@@ -995,7 +995,7 @@
           "Agen Claude tetap menggunakan model dalam profilnya saat Claude Code mengganti model bawaan.",
           "Saat Claude menghentikan giliran karena batas pengeluaran bulanan, agen dengan model cadangan melanjutkan pekerjaan dengan model berikutnya.",
           "Agen mendapatkan transkrip lengkap video yang memiliki teks terjemahan atau takarir, seperti video YouTube.",
-          "OpenBot menggunakan lebih sedikit CPU. Aktivitas tab browser yang tidak terlihat diperlambat dan animasi cahaya pada baris aktivitas agen menjadi lebih ringan."
+          "BrewBot menggunakan lebih sedikit CPU. Aktivitas tab browser yang tidak terlihat diperlambat dan animasi cahaya pada baris aktivitas agen menjadi lebih ringan."
         ]
       }
     ]
@@ -1031,8 +1031,8 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot terbuka lebih cepat jika obrolan Anda panjang.",
-          "Di Windows dan Linux, OpenBot meminta konfirmasi sebelum keluar saat agen bekerja. Pilih Tetap Jalankan untuk menyembunyikan jendela dan membiarkan agen menyelesaikan pekerjaan.",
+          "BrewBot terbuka lebih cepat jika obrolan Anda panjang.",
+          "Di Windows dan Linux, BrewBot meminta konfirmasi sebelum keluar saat agen bekerja. Pilih Tetap Jalankan untuk menyembunyikan jendela dan membiarkan agen menyelesaikan pekerjaan.",
           "Perangkat dapat kembali terhubung ke server jika koneksi salah satu perangkat terputus saat penyiapan. Tampilan langsung browser agen di server yang Anda ikuti juga tetap terbuka saat koneksi lambat.",
           "Saat Anda meminta tangkapan layar halaman web, agen kini melampirkan gambarnya ke balasan.",
           "Model gratis OpenCode dapat menjawab lagi saat kunci OpenCode Go tersimpan."
@@ -1044,7 +1044,7 @@
     "version": "0.69.0",
     "date": "2026-11-12",
     "notices": [
-      "Agen tersembunyi kini tetap bekerja. OpenBot menonaktifkan rutinitas agen yang Anda sembunyikan sebelum versi ini. Aktifkan kembali rutinitas yang Anda inginkan."
+      "Agen tersembunyi kini tetap bekerja. BrewBot menonaktifkan rutinitas agen yang Anda sembunyikan sebelum versi ini. Aktifkan kembali rutinitas yang Anda inginkan."
     ],
     "groups": [
       {
@@ -1065,15 +1065,15 @@
           "Pesan yang Anda kirim saat agen bekerja kini mengarahkan giliran yang sedang berjalan. Untuk memasukkannya ke antrean seperti sebelumnya, nonaktifkan Arahkan agen saat bekerja di Pengaturan > Agen.",
           "Agen tersembunyi tetap bekerja. Agen menjalankan rutinitasnya dan muncul di Perlu perhatian Anda saat menunggu jawaban.",
           "Server yang terbuka ditampilkan sebagai logo di bagian bawah bilah halaman. Tombol Baru ada di ujung kolom pencarian bilah sisi.",
-          "OpenBot menggunakan Electron 45.3.0 dengan Chromium 156. Lebih banyak situs dengan pemeriksaan bot dapat dimuat di browser agen."
+          "BrewBot menggunakan Electron 45.3.0 dengan Chromium 156. Lebih banyak situs dengan pemeriksaan bot dapat dimuat di browser agen."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "OpenBot dimulai lebih cepat, terutama di Windows. Komputer yang lambat tetap dapat digunakan setelah aplikasi dimulai.",
-          "OpenBot tetap responsif setelah dimulai ulang meskipun Anda memiliki banyak tugas atau utas.",
-          "Di Linux dan Windows, OpenBot selesai dimatikan saat Anda menutup jendela utama.",
+          "BrewBot dimulai lebih cepat, terutama di Windows. Komputer yang lambat tetap dapat digunakan setelah aplikasi dimulai.",
+          "BrewBot tetap responsif setelah dimulai ulang meskipun Anda memiliki banyak tugas atau utas.",
+          "Di Linux dan Windows, BrewBot selesai dimatikan saat Anda menutup jendela utama.",
           "Rutinitas berjalan tepat waktu setelah jam komputer dikoreksi.",
           "Teks yang disalin dari obrolan tidak lagi memiliki baris kosong di awal atau akhir."
         ]
@@ -1125,7 +1125,7 @@
         "items": [
           "Gemini kembali dapat diinstal dan diperbarui di Windows. Di versi 0.67.0, proses berhenti dengan kesalahan tentang tautan atau file khusus.",
           "Agen yang mengirim pesan ke rekan tim yang sibuk kini mengetahui apakah pesan masuk ke tugas rekan tim yang sedang berjalan. Jika pesan menunggu, agen dapat memberi tahu Anda alasannya.",
-          "Saat menggunakan Kendali Komputer, agen tidak lagi menyatakan kursornya tidak tersedia. OpenBot menggambar kursor di titik tempat agen mengeklik, menggulir, atau menggerakkan penunjuk."
+          "Saat menggunakan Kendali Komputer, agen tidak lagi menyatakan kursornya tidak tersedia. BrewBot menggambar kursor di titik tempat agen mengeklik, menggulir, atau menggerakkan penunjuk."
         ]
       }
     ]
@@ -1153,7 +1153,7 @@
         "items": [
           "Obrolan dengan balasan yang belum dibaca muncul lebih dahulu di grup Belum dibaca. Untuk mengubah urutan, pilih Urutkan obrolan di menu daftar obrolan.",
           "Di server yang Anda ikuti, seperti VPS, aplikasi desktop dan aplikasi browser kini memiliki sebagian besar fitur yang tersedia di komputer ini.",
-          "Agen menambahkan OpenBot sebagai rekan penulis pada commit git mereka. Anda tetap menjadi penulis. Nonaktifkan di Pengaturan Anda → Agen.",
+          "Agen menambahkan BrewBot sebagai rekan penulis pada commit git mereka. Anda tetap menjadi penulis. Nonaktifkan di Pengaturan Anda → Agen.",
           "Agen menyelesaikan tugas browser dengan lebih sedikit langkah dan sekitar 18% lebih sedikit token.",
           "Gemini kini berjalan dengan CLI Antigravity. Sesi masuk Google Anda tetap aktif."
         ]
@@ -1162,8 +1162,8 @@
         "type": "fixed",
         "items": [
           "Agen Claude yang Anda hentikan kini berhenti dalam sekitar 10 detik dan pesan dalam antreannya mulai diproses.",
-          "Di Windows, agen dapat menggunakan browser saat jendela OpenBot diminimalkan atau berada di baki sistem.",
-          "Di macOS, Mulai ulang untuk memperbarui tidak lagi menutup OpenBot saat dijalankan dari citra disknya. Anda akan diminta memindahkan OpenBot ke folder Aplikasi.",
+          "Di Windows, agen dapat menggunakan browser saat jendela BrewBot diminimalkan atau berada di baki sistem.",
+          "Di macOS, Mulai ulang untuk memperbarui tidak lagi menutup BrewBot saat dijalankan dari citra disknya. Anda akan diminta memindahkan BrewBot ke folder Aplikasi.",
           "Dalam percakapan suara, batuk atau suara tombol ditekan tidak lagi menghentikan balasan agen."
         ]
       }
@@ -1182,7 +1182,7 @@
           "Di Windows, Dynamic Island dan dok agen menampilkan agen Anda seperti di Mac. Dok agen juga dapat memuat saluran.",
           "Agen dapat menonton video publik di internet, misalnya dari tautan YouTube atau TikTok.",
           "Pilih beberapa file di Pustaka untuk mengunduh atau menghapusnya sekaligus.",
-          "Agen dapat mengirim laporan masalah atau ide fitur kepada tim OpenBot untuk Anda."
+          "Agen dapat mengirim laporan masalah atau ide fitur kepada tim BrewBot untuk Anda."
         ]
       },
       {
@@ -1200,7 +1200,7 @@
         "items": [
           "Antrean agen tidak lagi memulai pesan yang sama berulang kali saat agen menunggu jawaban atas pertanyaannya sendiri.",
           "Agen ChatGPT tidak lagi memadatkan konteks berulang kali atau tertahan pada “Memadatkan konteks” tanpa henti.",
-          "Agen Cursor dan beberapa penyedia lain tetap memiliki alat OpenBot setelah OpenBot dimulai ulang.",
+          "Agen Cursor dan beberapa penyedia lain tetap memiliki alat BrewBot setelah BrewBot dimulai ulang.",
           "Agen dapat menggunakan server MCP jarak jauh yang sudah Anda masuki, seperti n8n, dengan versi MCP terbaru."
         ]
       }
@@ -1226,7 +1226,7 @@
         "type": "changed",
         "items": [
           "Agen menggunakan lebih sedikit token dalam setiap permintaan di Claude, Codex, Pi, OpenCode, Grok, dan Hermes.",
-          "OpenBot menggunakan lebih sedikit memori untuk tab browser, agen yang tidak aktif, dan jendela aplikasi.",
+          "BrewBot menggunakan lebih sedikit memori untuk tab browser, agen yang tidak aktif, dan jendela aplikasi.",
           "Tab browser agen menunggu pemeriksaan bot yang selesai otomatis dan menyelesaikan tugas singkat dengan lebih sedikit langkah.",
           "Notifikasi memiliki tampilan baru."
         ]
@@ -1257,7 +1257,7 @@
           "Mulai percakapan baru atau padatkan konteks saluran dari pengaturannya.",
           "Anggota server yang Anda ikuti dapat menambahkan server MCP sendiri dan menghubungkan aplikasi seperti Trello.",
           "Pilih siapa yang dapat mengendalikan komputer ini melalui desktop jarak jauh di Pengaturan server → Desktop jarak jauh.",
-          "Gunakan OpenBot dalam bahasa Ibrani dan hubungkan GitLab, Omnisend, dan ElevenLabs di Marketplace."
+          "Gunakan BrewBot dalam bahasa Ibrani dan hubungkan GitLab, Omnisend, dan ElevenLabs di Marketplace."
         ]
       },
       {
@@ -1275,8 +1275,8 @@
           "Sebutan dalam postingan Slack, Discord, Telegram, dan WhatsApp kini mengirim notifikasi kepada orang yang disebut.",
           "Saat kuota penyedia habis, agen melanjutkan pekerjaan dengan model cadangan pertama yang siap.",
           "Obrolan yang berulang kali dipadatkan setelah setiap giliran kini menghentikan pemadatan otomatis setelah 2 kali berturut-turut.",
-          "OpenBot tidak lagi tertutup saat tindakan browser agen menunggu halaman yang sedang berpindah alamat.",
-          "Data masuk Proton Pass berfungsi setelah OpenBot dimulai ulang."
+          "BrewBot tidak lagi tertutup saat tindakan browser agen menunggu halaman yang sedang berpindah alamat.",
+          "Data masuk Proton Pass berfungsi setelah BrewBot dimulai ulang."
         ]
       }
     ]
@@ -1307,7 +1307,7 @@
       {
         "type": "fixed",
         "items": [
-          "Sesi masuk Claude tetap aktif setelah OpenBot dimulai ulang atau diperbarui. Agen Claude juga menggunakan lebih sedikit kuota dalam rentang 5 jam.",
+          "Sesi masuk Claude tetap aktif setelah BrewBot dimulai ulang atau diperbarui. Agen Claude juga menggunakan lebih sedikit kuota dalam rentang 5 jam.",
           "Pesan lama yang Anda muat di obrolan panjang tetap tersedia. Obrolan tidak lagi melompat kembali ke pesan terbaru.",
           "Pemadatan otomatis obrolan ChatGPT (Codex), Muse, Pi, atau Antigravity berhenti setelah 2 kegagalan berturut-turut sehingga tidak menghabiskan batas paket.",
           "Suara GPT berfungsi dengan setiap agen, termasuk agen yang menggunakan model Codex.",
@@ -1325,7 +1325,7 @@
         "type": "added",
         "items": [
           "Berikan proksi tersendiri pada profil browser di Pengaturan server → Profil browser, atau gunakan komputer Anda sendiri sebagai proksinya di server yang Anda ikuti.",
-          "Hubungkan Proton Pass di Marketplace. Browser mengisi data masuk dari brankas yang Anda bagikan dengan OpenBot.",
+          "Hubungkan Proton Pass di Marketplace. Browser mengisi data masuk dari brankas yang Anda bagikan dengan BrewBot.",
           "Ketik @ di obrolan agen untuk menandai salah satu tab browser atau utas sampingnya.",
           "Pengaturan → Suara memiliki dua model dikte lokal tambahan, yaitu Parakeet Unified EN dan Cohere Transcribe.",
           "Utas menampilkan titik biru saat agen menulis di sana dan Anda belum membacanya.",
@@ -1345,9 +1345,9 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot menggunakan lebih sedikit energi saat terbuka tanpa tugas.",
+          "BrewBot menggunakan lebih sedikit energi saat terbuka tanpa tugas.",
           "Obrolan panjang dapat digulir dengan lancar dan lebih cepat dibuka.",
-          "OpenBot tidak lagi tertahan di “Menghubungkan ke OpenBot” atau di layar pemuatan server saat dimulai.",
+          "BrewBot tidak lagi tertahan di “Menghubungkan ke BrewBot” atau di layar pemuatan server saat dimulai.",
           "Rutinitas dapat kembali menggunakan Kendali Komputer saat fitur ini aktif untuk agen."
         ]
       }
@@ -1383,9 +1383,9 @@
         "type": "fixed",
         "items": [
           "Saluran dengan riwayat panjang kembali dapat dibuka dengan cepat.",
-          "Di Linux, OpenBot tidak lagi meminta Anda masuk lagi setiap kali dimulai ulang saat penyimpanan kunci sistem tidak menyimpan kuncinya.",
+          "Di Linux, BrewBot tidak lagi meminta Anda masuk lagi setiap kali dimulai ulang saat penyimpanan kunci sistem tidak menyimpan kuncinya.",
           "Di Windows, pemimpin saluran kembali meneruskan pesan dan Anda dapat membuat server di komputer ini.",
-          "Saat OpenBot versi lama membuka data yang disimpan versi lebih baru, OpenBot menginstal versi terbaru."
+          "Saat BrewBot versi lama membuka data yang disimpan versi lebih baru, BrewBot menginstal versi terbaru."
         ]
       }
     ]
@@ -1399,8 +1399,8 @@
         "type": "added",
         "items": [
           "Bicara dengan agen dari WhatsApp. Tautkan nomor di Marketplace → Aplikasi → WhatsApp. Nomor terpisah lebih aman karena WhatsApp dapat memblokir nomor yang dianggap otomatis.",
-          "Mulai alur kerja saat seseorang menyebut OpenBot di Slack atau grup Telegram, lalu kirim hasilnya kembali ke sana.",
-          "Gunakan OpenBot dalam bahasa Arab. Tata letak dibalik dari kanan ke kiri.",
+          "Mulai alur kerja saat seseorang menyebut BrewBot di Slack atau grup Telegram, lalu kirim hasilnya kembali ke sana.",
+          "Gunakan BrewBot dalam bahasa Arab. Tata letak dibalik dari kanan ke kiri.",
           "Nonaktifkan model di Pengaturan server → Penyedia. Pemilih model menampilkan model terbaru lebih dahulu dan mengelompokkan model lama di bagian yang dapat dibuka.",
           "Pengaturan server memiliki Log audit untuk perubahan anggota, peran, dan akses agen.",
           "Masuk dengan akun perusahaan. Pemilik server dapat menghubungkan Microsoft Entra ID, Okta, Google Workspace, atau penyedia OpenID Connect lain di Anggota → Masuk dengan akun perusahaan. Pengguna dengan email perusahaan kemudian dapat bergabung tanpa undangan.",
@@ -1416,7 +1416,7 @@
           "Pesan obrolan memanfaatkan lebih banyak ruang di jendela lebar.",
           "Setiap file yang Anda buka dari obrolan memiliki tab sendiri di panel samping.",
           "Teks yang ditempel dengan panjang lebih dari 4.000 karakter menjadi lampiran pasted-text.txt sehingga seluruh teks tetap tersimpan dalam pesan.",
-          "OpenBot gratis untuk penggunaan pribadi. Informasi ini muncul saat aplikasi pertama kali dijalankan."
+          "BrewBot gratis untuk penggunaan pribadi. Informasi ini muncul saat aplikasi pertama kali dijalankan."
         ]
       },
       {
@@ -1438,10 +1438,10 @@
       {
         "type": "added",
         "items": [
-          "Kimi kini tersedia sebagai penyedia. OpenBot mengunduh CLI Kimi Code dan Anda masuk dengan akun Kimi Code.",
+          "Kimi kini tersedia sebagai penyedia. BrewBot mengunduh CLI Kimi Code dan Anda masuk dengan akun Kimi Code.",
           "Gunakan Hermes Agent dari Nous Research sebagai penyedia dengan memori, keahlian, dan data masuk Anda sendiri.",
-          "Di Mac, OpenBot memiliki ikon di bilah menu. Setelah jendela ditutup, ikon Dock disembunyikan dan tugas tetap berjalan.",
-          "Mulai alur kerja saat seseorang menyebut OpenBot di Discord, lalu kirim hasilnya sebagai balasan, postingan, atau reaksi.",
+          "Di Mac, BrewBot memiliki ikon di bilah menu. Setelah jendela ditutup, ikon Dock disembunyikan dan tugas tetap berjalan.",
+          "Mulai alur kerja saat seseorang menyebut BrewBot di Discord, lalu kirim hasilnya sebagai balasan, postingan, atau reaksi.",
           "Folder di bilah sisi dapat memuat folder lain hingga tiga tingkat. Seret obrolan atau folder ke dalam folder.",
           "Pilih tingkat penalaran Tidak ada, Minimal, dan Ultra jika tersedia pada model.",
           "Agen dan saluran yang disematkan tetap sama di setiap perangkat yang terhubung ke server.",
@@ -1462,10 +1462,10 @@
       {
         "type": "fixed",
         "items": [
-          "Sebutan dan pesan langsung Slack kembali sampai ke OpenBot saat komputer dengan ruang kerja Slack dimatikan.",
+          "Sebutan dan pesan langsung Slack kembali sampai ke BrewBot saat komputer dengan ruang kerja Slack dimatikan.",
           "Ponsel dan perangkat lain dapat langsung terhubung ke server setelah komputer bangun dari mode tidur.",
           "Unggahan di satu obrolan tidak lagi memblokir Kirim di obrolan lain.",
-          "Teks yang Anda salin dari OpenBot dapat ditempel di aplikasi lain tanpa membawa warna aplikasi."
+          "Teks yang Anda salin dari BrewBot dapat ditempel di aplikasi lain tanpa membawa warna aplikasi."
         ]
       }
     ]
@@ -1479,8 +1479,8 @@
         "type": "added",
         "items": [
           "Mulai alur kerja dari GitHub. Pemicu GitHub berjalan saat ada isu, komentar, pull request, atau ulasan baru, pemeriksaan yang gagal, atau sebutan @openbotgit.",
-          "Buat perubahan di GitHub dari alur kerja. Beri komentar, tambahkan label, tetapkan penanggung jawab, tinjau, tutup, atau buat isu melalui GitHub App OpenBot.",
-          "Marketplace memiliki 17 agen OpenBot baru seperti QA Tester, PR Shepherd, dan Chief of Staff serta 15 keahlian baru untuk mereka.",
+          "Buat perubahan di GitHub dari alur kerja. Beri komentar, tambahkan label, tetapkan penanggung jawab, tinjau, tutup, atau buat isu melalui GitHub App BrewBot.",
+          "Marketplace memiliki 17 agen BrewBot baru seperti QA Tester, PR Shepherd, dan Chief of Staff serta 15 keahlian baru untuk mereka.",
           "Halaman Penggunaan menampilkan batas bulanan OpenCode Go sebagai batang ketiga."
         ]
       },
@@ -1555,7 +1555,7 @@
       {
         "type": "changed",
         "items": [
-          "Penyedia menggunakan CLI yang Anda instal jika versinya sama dengan salinan OpenBot atau lebih baru.",
+          "Penyedia menggunakan CLI yang Anda instal jika versinya sama dengan salinan BrewBot atau lebih baru.",
           "Pilihan analitik Anda mengikuti akun Anda di perangkat lain. Jika Anda menonaktifkan analitik sebelum versi ini, analitik tetap nonaktif di komputer ini hingga Anda mengubahnya di sini.",
           "Seret gagang kolom Instruksi untuk menambah tingginya."
         ]
@@ -1564,8 +1564,8 @@
         "type": "fixed",
         "items": [
           "Pemeriksaan Cloudflare berhasil di browser bawaan.",
-          "Setiap CLI penyedia menggunakan sekitar separuh ruang disk sebelumnya karena OpenBot hanya menyimpan satu versi.",
-          "Saat Anda mengirim pesan ke agen yang mencapai batas penggunaan, OpenBot langsung mencoba menghubungi penyedia lagi.",
+          "Setiap CLI penyedia menggunakan sekitar separuh ruang disk sebelumnya karena BrewBot hanya menyimpan satu versi.",
+          "Saat Anda mengirim pesan ke agen yang mencapai batas penggunaan, BrewBot langsung mencoba menghubungi penyedia lagi.",
           "Di bilah sisi, obrolan yang Anda seret masuk ke bagian di bawah penunjuk."
         ]
       }
@@ -1575,7 +1575,7 @@
     "version": "0.55.0",
     "date": "2026-10-30",
     "notices": [
-      "Untuk grup Telegram yang Anda hubungkan sebelum versi ini, keluarkan OpenBot dari grup lalu hubungkan kembali grup, atau jadikan OpenBot admin grup."
+      "Untuk grup Telegram yang Anda hubungkan sebelum versi ini, keluarkan BrewBot dari grup lalu hubungkan kembali grup, atau jadikan BrewBot admin grup."
     ],
     "groups": [
       {
@@ -1635,8 +1635,8 @@
         "type": "fixed",
         "items": [
           "Pemasangan desktop jarak jauh di macOS 27 kembali berfungsi.",
-          "OpenBot tetap berfungsi saat halaman di browser meminta alamat yang tidak dapat dibaca.",
-          "Gemini tetap berjalan saat salah satu server MCP gagal dimulai. OpenBot memberi tahu Anda server mana yang dilewati.",
+          "BrewBot tetap berfungsi saat halaman di browser meminta alamat yang tidak dapat dibaca.",
+          "Gemini tetap berjalan saat salah satu server MCP gagal dimulai. BrewBot memberi tahu Anda server mana yang dilewati.",
           "Akun Gemini baru tetap ditambahkan meskipun pembacaan penggunaan pertama gagal.",
           "Posisi obrolan tetap stabil saat Anda beralih antaragen yang memiliki pesan dalam antrean.",
           "Utas samping menampilkan langkah agen seperti di obrolan agen itu sendiri.",
@@ -1649,7 +1649,7 @@
     "version": "0.53.2",
     "date": "2026-10-28",
     "notices": [
-      "Di Windows, jika OpenBot diinstal di folder tempat agen Anda disimpan, OpenBot kini berjalan dari folder baru. Jika sematan di bilah tugas tidak lagi membuka OpenBot, sematkan lagi dari menu Start."
+      "Di Windows, jika BrewBot diinstal di folder tempat agen Anda disimpan, BrewBot kini berjalan dari folder baru. Jika sematan di bilah tugas tidak lagi membuka BrewBot, sematkan lagi dari menu Start."
     ],
     "groups": [
       {
@@ -1667,7 +1667,7 @@
       {
         "type": "fixed",
         "items": [
-          "Di Windows, pembaruan kembali berfungsi saat OpenBot diinstal di folder tempat agen Anda disimpan. Agen, folder Bersama, dan Unduhan tetap di tempatnya.",
+          "Di Windows, pembaruan kembali berfungsi saat BrewBot diinstal di folder tempat agen Anda disimpan. Agen, folder Bersama, dan Unduhan tetap di tempatnya.",
           "Penginstal Windows tidak lagi mengizinkan Anda memilih folder tempat agen atau data pengguna Anda disimpan."
         ]
       }
@@ -1696,7 +1696,7 @@
           "Pemilih model juga menampilkan model Gemini saat Gemini lambat dimulai.",
           "Obrolan agen di bilah sisi menampilkan balasan belum dibaca saat aplikasi dimulai sebelum akun Anda masuk.",
           "Obrolan grup tidak lagi menampilkan pemimpin yang dijeda sebagai sedang bekerja.",
-          "Di macOS, bingkai Kendali Komputer tidak lagi muncul di atas jendela OpenBot.",
+          "Di macOS, bingkai Kendali Komputer tidak lagi muncul di atas jendela BrewBot.",
           "Pesan dengan tabel Markdown memiliki lebar yang sama dengan tabel agen."
         ]
       }
@@ -1720,14 +1720,14 @@
         "type": "changed",
         "items": [
           "Pengaturan → Koneksi ponsel menampilkan ponsel Anda sebagai kartu. “Tambah ponsel” hanya menampilkan satu kode QR yang Anda perlukan.",
-          "Saat agen menyebutkan jalur file keluaran, OpenBot melampirkan file tersebut ke jawaban.",
+          "Saat agen menyebutkan jalur file keluaran, BrewBot melampirkan file tersebut ke jawaban.",
           "Daftar Zona waktu dan daftar “Tambah model cadangan” memiliki kolom pencarian."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "OpenBot dapat dimulai setelah peningkatan versi meskipun database memiliki tautan antarbaris yang rusak dari versi sebelumnya.",
+          "BrewBot dapat dimulai setelah peningkatan versi meskipun database memiliki tautan antarbaris yang rusak dari versi sebelumnya.",
           "Saat agen bertanya di utas samping, utas menampilkan kartu pertanyaan dan menunggu jawaban Anda.",
           "Di Windows, Desktop jarak jauh dapat dimulai lagi.",
           "Di macOS, alat aplikasi Apple dan Pesan dapat meminta akses Otomatisasi.",
@@ -1748,7 +1748,7 @@
         "items": [
           "Simpan kunci API di Brankas. Tambahkan kunci dengan nama variabelnya, seperti OPENAI_API_KEY, di Brankas → Item baru → Kunci API. Semua agen dapat menggunakannya dan kunci tidak masuk ke obrolan.",
           "Hapus CLI yang diunduh untuk penyedia nonaktif. Buka penyedia di Pengaturan → Penyedia dan pilih Hapus unduhan.",
-          "Saat Anda menginstal aplikasi Apple dari Marketplace, OpenBot dapat meminta akses macOS ke Kalender, Kontak, Mail, Catatan, Pengingat, Pesan, dan Safari."
+          "Saat Anda menginstal aplikasi Apple dari Marketplace, BrewBot dapat meminta akses macOS ke Kalender, Kontak, Mail, Catatan, Pengingat, Pesan, dan Safari."
         ]
       },
       {
@@ -1757,10 +1757,10 @@
           "Kartu kata sandi aman dapat menyimpan kata sandi di Brankas komputer ini atau server yang Anda ikuti.",
           "Saat agen meminta kata sandi, kode, atau kendali browser di utas, kartu permintaan kini ditampilkan di utas itu.",
           "Teks yang Anda ketik tetapi belum dikirim di utas samping kini tetap tersimpan di utas tersebut.",
-          "OpenBot kini dapat keluar saat operasi file tidak kunjung selesai sehingga aplikasi dapat dibuka kembali tanpa perlu ditutup paksa.",
+          "BrewBot kini dapat keluar saat operasi file tidak kunjung selesai sehingga aplikasi dapat dibuka kembali tanpa perlu ditutup paksa.",
           "Pemadatan konteks yang lama dengan Codex atau Pi kini berjalan hingga selesai.",
           "Koneksi Railway kembali berfungsi.",
-          "OpenBot mencoba memublikasikan kembali server komputer ini jika percobaan pertama saat aplikasi dimulai gagal."
+          "BrewBot mencoba memublikasikan kembali server komputer ini jika percobaan pertama saat aplikasi dimulai gagal."
         ]
       }
     ]
@@ -1794,10 +1794,10 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot kembali dapat dimulai saat pembaruan CLI penyedia tersedia.",
-          "Obrolan dengan pesan dalam antrean tidak lagi memperlambat OpenBot.",
+          "BrewBot kembali dapat dimulai saat pembaruan CLI penyedia tersedia.",
+          "Obrolan dengan pesan dalam antrean tidak lagi memperlambat BrewBot.",
           "Agen Pi, DeepSeek, Inception, OpenRouter, dan Cursor dengan izin Hanya ruang kerja di macOS kembali berfungsi.",
-          "Agen Pi tetap memiliki alat OpenBot setelah OpenBot dimulai ulang.",
+          "Agen Pi tetap memiliki alat BrewBot setelah BrewBot dimulai ulang.",
           "Agen Muse di Windows dapat memulai giliran lagi.",
           "Agen dengan Akses penuh tidak lagi meminta izin sebelum setiap tindakan Kendali Komputer.",
           "Slack, Discord, dan Telegram dapat terhubung di komputer ini tanpa perlu memublikasikan server secara manual terlebih dahulu."
@@ -1814,7 +1814,7 @@
         "type": "fixed",
         "items": [
           "DeepSeek, Inception, dan OpenRouter kini mengunduh CLI Pi saat Anda menyimpan kunci API mereka.",
-          "Di Linux, menutup AppImage OpenBot tidak lagi menampilkan laporan kerusakan.",
+          "Di Linux, menutup AppImage BrewBot tidak lagi menampilkan laporan kerusakan.",
           "Di server Docker dengan LXCFS, Gemini dapat dimulai lagi.",
           "Di server, program yang dimulai agen Claude kini mengikuti batas CPU server.",
           "Agen di server bersama tidak lagi meminta Anda membuka obrolan di perangkat lain."
@@ -1847,13 +1847,13 @@
         "type": "changed",
         "items": [
           "Agen Claude kembali menggunakan durasi cache prompt bawaan Claude Code. Untuk mempertahankan cache selama 1 jam, pilih “1 jam” di halaman Claude di Pengaturan server → Penyedia.",
-          "Saat diperbarui, OpenBot juga memperbarui CLI penyedia yang diinstalnya. Pemberitahuan hanya muncul jika pembaruan gagal."
+          "Saat diperbarui, BrewBot juga memperbarui CLI penyedia yang diinstalnya. Pemberitahuan hanya muncul jika pembaruan gagal."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "OpenBot memulai ulang server aplikasi Codex saat server berhenti merespons. Sebelumnya, semua giliran agen dan pelaksanaan rutinitas gagal.",
+          "BrewBot memulai ulang server aplikasi Codex saat server berhenti merespons. Sebelumnya, semua giliran agen dan pelaksanaan rutinitas gagal.",
           "Di Windows, Claude dapat dimulai saat CLI Claude Code berasal dari npm.",
           "AppImage Linux dapat dimulai di Arch Linux, Omarchy, dan sistem lain tanpa libfuse2.",
           "Di macOS 26 dengan gaya ikon Gelap, mata pada ikon aplikasi kembali terlihat.",
@@ -1906,7 +1906,7 @@
           "Agen yang diatur untuk beralih ke model cadangan kini beralih saat penyedianya kelebihan beban atau tidak berfungsi.",
           "Penggunaan Gemini mengikuti batas model yang digunakan agen dan menghitung semua token.",
           "Saluran panjang tetap berfungsi saat ringkasan riwayatnya terlalu panjang.",
-          "Agen OpenCode dengan lebih dari satu obrolan tetap memiliki alat OpenBot.",
+          "Agen OpenCode dengan lebih dari satu obrolan tetap memiliki alat BrewBot.",
           "Saat dua notifikasi atau lebih terbuka, Anda dapat mengakses masing-masing notifikasi."
         ]
       }
@@ -1947,7 +1947,7 @@
           "Saat pesan baru masuk di obrolan panjang, pesan lama yang Anda buka dengan menggulir ke atas tetap terlihat.",
           "Rutinitas per jam dapat dijalankan dalam rentang waktu yang melewati tengah malam.",
           "Panggilan alat Codex yang gagal tidak lagi menampilkan pemberitahuan kesalahan ChatGPT di setiap obrolan.",
-          "Setelah pembaruan terinstal, OpenBot menghapus file pembaruan yang diunduh.",
+          "Setelah pembaruan terinstal, BrewBot menghapus file pembaruan yang diunduh.",
           "Pratinjau panjang di kartu konfirmasi memiliki tombol “Tampilkan semua”.",
           "Di saluran, opsi Buka pada kartu langkah browser membuka halaman di obrolan agen yang meminta."
         ]
@@ -1980,7 +1980,7 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot tidak lagi tertutup di macOS saat agen membuka halaman yang mengalihkan alamat saat dimuat.",
+          "BrewBot tidak lagi tertutup di macOS saat agen membuka halaman yang mengalihkan alamat saat dimuat.",
           "Giliran OpenCode yang berhenti mengirim data berakhir dengan kesalahan setelah 5 menit.",
           "Server MCP dengan spasi dalam namanya berfungsi dengan Gemini dan agen ACP lainnya."
         ]
@@ -2029,7 +2029,7 @@
         "items": [
           "Pertanyaan agen yang memungkinkan Anda memilih lebih dari satu opsi menampilkan kotak centang dan tombol Kirim jawaban.",
           "Obrolan agen tetap menampilkan pesan terbaru selama giliran berjalan.",
-          "Penggunaan Claude menghitung setiap giliran satu kali setelah OpenBot melanjutkan sesi."
+          "Penggunaan Claude menghitung setiap giliran satu kali setelah BrewBot melanjutkan sesi."
         ]
       }
     ]
@@ -2058,7 +2058,7 @@
       {
         "type": "fixed",
         "items": [
-          "Agen mempertahankan sesi penyedia saat OpenBot berhenti karena sinyal, misalnya dari systemd atau Docker.",
+          "Agen mempertahankan sesi penyedia saat BrewBot berhenti karena sinyal, misalnya dari systemd atau Docker.",
           "Di Discord, agen menerima gambar dan file dari pesan sebelumnya.",
           "Halaman Tugas mempertahankan agen yang terakhir Anda pilih."
         ]
@@ -2083,14 +2083,14 @@
         "type": "changed",
         "items": [
           "Anda dapat mengganti model agen saat agen bekerja. Model baru digunakan mulai giliran berikutnya.",
-          "OpenBot kini menginstal OpenCode 2 sebagai CLI OpenCode bawaannya. Utas Anda mempertahankan sesinya.",
+          "BrewBot kini menginstal OpenCode 2 sebagai CLI OpenCode bawaannya. Utas Anda mempertahankan sesinya.",
           "Publikasikan server ini kini ada di Pengaturan server → Anggota."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Di desktop Linux seperti Hyprland, Sway, i3, dan LXQt, OpenBot menyimpan data masuk dan kunci API Anda saat Secret Service berjalan.",
+          "Di desktop Linux seperti Hyprland, Sway, i3, dan LXQt, BrewBot menyimpan data masuk dan kunci API Anda saat Secret Service berjalan.",
           "Kutipan dalam balasan menampilkan Markdown pesan asli.",
           "Sesi jarak jauh tetap terhubung saat Signal dimulai ulang."
         ]
@@ -2105,11 +2105,11 @@
       {
         "type": "added",
         "items": [
-          "OpenBot dapat membacakan balasan. Aktifkan Bacakan balasan di Pengaturan → Suara → Balasan lisan, lalu pilih salah satu dari sepuluh suara.",
+          "BrewBot dapat membacakan balasan. Aktifkan Bacakan balasan di Pengaturan → Suara → Balasan lisan, lalu pilih salah satu dari sepuluh suara.",
           "Setiap pesan agen memiliki tombol Bacakan.",
           "Bicara dengan agen di bagian Suara pada panel samping. Setelah Anda berbicara, agen membacakan balasannya. Fitur ini juga berfungsi dengan agen di server jarak jauh.",
           "Pesan yang Anda ucapkan di panel Suara memiliki pemutar suara. Rekaman tetap berada di komputer ini.",
-          "Bergabunglah dengan komunitas OpenBot dari kartu di bagian bawah bilah sisi."
+          "Bergabunglah dengan komunitas BrewBot dari kartu di bagian bawah bilah sisi."
         ]
       },
       {
@@ -2121,9 +2121,9 @@
       {
         "type": "fixed",
         "items": [
-          "Di Windows dan Linux, “Biarkan OpenBot berjalan di latar belakang” berfungsi dengan ikon di baki sistem.",
-          "“Jalankan OpenBot saat masuk” membuka OpenBot saat Anda masuk ke komputer.",
-          "OpenBot mempertahankan sesi masuk akun jika gagal membacanya saat aplikasi dimulai satu kali.",
+          "Di Windows dan Linux, “Biarkan BrewBot berjalan di latar belakang” berfungsi dengan ikon di baki sistem.",
+          "“Jalankan BrewBot saat masuk” membuka BrewBot saat Anda masuk ke komputer.",
+          "BrewBot mempertahankan sesi masuk akun jika gagal membacanya saat aplikasi dimulai satu kali.",
           "Pertanyaan dari agen ChatGPT tetap terbuka hingga Anda menjawabnya.",
           "Agen OpenCode melanjutkan pekerjaan dalam sesi baru saat OpenCode tidak dapat membaca sesi lama."
         ]
@@ -2143,17 +2143,17 @@
           "Agen dapat menampilkan rencana sebelum tugas panjang. Aktifkan “Tampilkan rencana sebelum tugas panjang” di pengaturan agen.",
           "Indikator konteks di kotak pesan memiliki tombol Obrolan baru.",
           "Ajukan pertanyaan sampingan di klien web dan server yang Anda ikuti.",
-          "Satu server OpenBot dapat menghubungkan lebih dari satu ruang kerja Slack atau server Discord. Anda dapat memilih peran Discord yang dapat menggunakan OpenBot."
+          "Satu server BrewBot dapat menghubungkan lebih dari satu ruang kerja Slack atau server Discord. Anda dapat memilih peran Discord yang dapat menggunakan BrewBot."
         ]
       },
       {
         "type": "fixed",
         "items": [
           "Obrolan dengan pesan belum dibaca terbuka di pemisah “BARU”.",
-          "Saat diminta membuat rutinitas, agen Claude membuatnya di OpenBot, bukan di cloud claude.ai.",
+          "Saat diminta membuat rutinitas, agen Claude membuatnya di BrewBot, bukan di cloud claude.ai.",
           "Pemilih model Cline menampilkan model gratis Cline dan agen Cline berjalan dengan model yang Anda pilih.",
-          "Agen OpenCode menggunakan kunci yang Anda tempelkan di OpenBot. Jika kunci kedaluwarsa, tombol Perbarui kunci muncul.",
-          "Di Windows, OpenBot menemukan OpenCode yang Anda instal sendiri. Jika unduhan penyedia gagal, penyebabnya ditampilkan.",
+          "Agen OpenCode menggunakan kunci yang Anda tempelkan di BrewBot. Jika kunci kedaluwarsa, tombol Perbarui kunci muncul.",
+          "Di Windows, BrewBot menemukan OpenCode yang Anda instal sendiri. Jika unduhan penyedia gagal, penyebabnya ditampilkan.",
           "Opsi Perpanjang di Pengaturan → Tagihan kembali berfungsi untuk paket server yang dibatalkan."
         ]
       }
@@ -2176,7 +2176,7 @@
         "items": [
           "Bilah obrolan panjang tetap bergerak lancar saat Anda menggulir.",
           "Opsi Pertanyaan sampingan di menu + kotak pesan membuka panel pertanyaan sampingan.",
-          "Templat agen yang memuat keahlian bawaan OpenBot dapat diinstal lagi."
+          "Templat agen yang memuat keahlian bawaan BrewBot dapat diinstal lagi."
         ]
       }
     ]
@@ -2217,8 +2217,8 @@
           "Akun penyedia yang sedang dalam proses masuk memiliki opsi Batalkan proses masuk di menunya.",
           "Perubahan peran anggota tidak lagi memutuskan koneksi server dan semua anggota yang terhubung.",
           "Pesan yang dijalankan ulang setelah giliran ditolak kini diproses hingga selesai. Agen Claude juga menerima pesan baru.",
-          "Agen Claude dapat menjalankan alat dari PATH shell Anda, seperti Homebrew, saat Anda membuka OpenBot dari Finder atau Dock.",
-          "OpenBot dapat dimulai jika listrik padam dan menyebabkan file pengaturan kosong. Tautan file lokal yang berukuran lebih dari 100 MB membuka panel file."
+          "Agen Claude dapat menjalankan alat dari PATH shell Anda, seperti Homebrew, saat Anda membuka BrewBot dari Finder atau Dock.",
+          "BrewBot dapat dimulai jika listrik padam dan menyebabkan file pengaturan kosong. Tautan file lokal yang berukuran lebih dari 100 MB membuka panel file."
         ]
       }
     ]
@@ -2242,8 +2242,8 @@
         "type": "changed",
         "items": [
           "Tampilan browser penuh menampilkan semua tab di baris atas. Kotak pesan mengambang di atas halaman agar Anda dapat berbicara dengan agen pemilik tab.",
-          "Agen tidak lagi menerima token OAuth server MCP. OpenBot menambahkan token ke setiap panggilan.",
-          "Saat Anda memilih Simpan untuk server MCP HTTP baru, OpenBot mengujinya terlebih dahulu dan memulai proses masuk jika diminta server.",
+          "Agen tidak lagi menerima token OAuth server MCP. BrewBot menambahkan token ke setiap panggilan.",
+          "Saat Anda memilih Simpan untuk server MCP HTTP baru, BrewBot mengujinya terlebih dahulu dan memulai proses masuk jika diminta server.",
           "Agen dengan riwayat pesan panjang lebih cepat memulai pekerjaan dalam antrean."
         ]
       },
@@ -2278,8 +2278,8 @@
         "type": "changed",
         "items": [
           "Tentukan tindakan yang boleh dilakukan agen dengan satu pengaturan Izin di pengaturan agen. Pilih Hanya ruang kerja, Tanya dulu, atau Akses penuh. Pengaturan ini menggantikan mode Turbo dan persetujuan otomatis. Agen tetap memiliki izin sebelumnya.",
-          "OpenBot lebih cepat dibuka. Penayangan balasan, pengguliran, dan pencarian di obrolan panjang lebih ringan.",
-          "OpenBot hanya menyimpan versi CLI penyedia yang digunakan dan satu versi sebelumnya. Opsi Bersihkan di halaman Penyimpanan langsung menghapus versi lama."
+          "BrewBot lebih cepat dibuka. Penayangan balasan, pengguliran, dan pencarian di obrolan panjang lebih ringan.",
+          "BrewBot hanya menyimpan versi CLI penyedia yang digunakan dan satu versi sebelumnya. Opsi Bersihkan di halaman Penyimpanan langsung menghapus versi lama."
         ]
       },
       {
@@ -2342,9 +2342,9 @@
       {
         "type": "fixed",
         "items": [
-          "Jika database besar, OpenBot dimulai lebih cepat setelah ditutup dengan benar.",
-          "Ukuran database tidak lagi bertambah setiap kali Anda membaca percakapan. Saat pertama kali dimulai setelah pembaruan ini, OpenBot mungkin memerlukan waktu lebih lama untuk memperkecil file.",
-          "Obrolan besar lebih cepat dibuka dan tidak lagi membuat OpenBot macet.",
+          "Jika database besar, BrewBot dimulai lebih cepat setelah ditutup dengan benar.",
+          "Ukuran database tidak lagi bertambah setiap kali Anda membaca percakapan. Saat pertama kali dimulai setelah pembaruan ini, BrewBot mungkin memerlukan waktu lebih lama untuk memperkecil file.",
+          "Obrolan besar lebih cepat dibuka dan tidak lagi membuat BrewBot macet.",
           "Agen dengan pesan sangat panjang dapat dibuka dari perangkat jarak jauh tanpa perlu terhubung ulang.",
           "Server terkelola tetap menyala saat Anda membacanya di jendela aktif. Aplikasi menunggu selama server dimulai.",
           "Muse menampilkan “Terhubung” setelah Anda masuk.",
@@ -2383,7 +2383,7 @@
         "items": [
           "Agen di Slack, Discord, dan Telegram tidak lagi berhenti menjawab setelah kesalahan penyedia atau mulai ulang.",
           "Rutinitas yang dijeda, dihapus, atau diubah tidak lagi memulai pelaksanaan lama.",
-          "Agen khusus yang memerlukan Node dapat dimulai saat Anda membuka OpenBot dari Finder atau Dock.",
+          "Agen khusus yang memerlukan Node dapat dimulai saat Anda membuka BrewBot dari Finder atau Dock.",
           "Gemini tidak lagi memenuhi disk di Windows.",
           "Jika pembaruan CLI penyedia gagal, sesi masuk Anda tetap tersimpan dan alasan singkat ditampilkan.",
           "Obrolan besar tidak lagi menghentikan aplikasi selama satu detik saat riwayat lama dihapus."
@@ -2474,7 +2474,7 @@
         "type": "fixed",
         "items": [
           "Pesan masuk, kuota, dan kesalahan Gemini lebih jelas. Obrolan Gemini yang kehilangan sesinya memulai sesi baru.",
-          "Tombol Buka OpenBot di halaman undangan kini membuka OpenBot di Windows.",
+          "Tombol Buka BrewBot di halaman undangan kini membuka BrewBot di Windows.",
           "Agen muncul di bagiannya masing-masing di bilah sisi saat server dimulai atau terhubung kembali.",
           "Membuka atau menulis di obrolan tidak lagi menampilkan “Read state failed” untuk pesan dalam antrean."
         ]
@@ -2485,7 +2485,7 @@
     "version": "0.38.1",
     "date": "2026-10-13",
     "notices": [
-      "Tempatkan agen yang bekerja sama dalam satu bagian bilah sisi. Saluran tidak lagi didukung. OpenBot mengarsipkan dan menyembunyikannya. Untuk sementara, riwayat saluran tetap ada di komputer Anda. Rilis berikutnya akan menghapus saluran beserta datanya."
+      "Tempatkan agen yang bekerja sama dalam satu bagian bilah sisi. Saluran tidak lagi didukung. BrewBot mengarsipkan dan menyembunyikannya. Untuk sementara, riwayat saluran tetap ada di komputer Anda. Rilis berikutnya akan menghapus saluran beserta datanya."
     ],
     "groups": [
       {
@@ -2510,7 +2510,7 @@
         "type": "fixed",
         "items": [
           "Subagen latar belakang Claude tetap berjalan setelah giliran agen berakhir. Jawaban agen setelah subagen selesai muncul di obrolan.",
-          "OpenBot menggunakan Electron 44.7.0 yang dapat mencegah kasus langka ketika aplikasi tiba-tiba tertutup saat tidak aktif di macOS.",
+          "BrewBot menggunakan Electron 44.7.0 yang dapat mencegah kasus langka ketika aplikasi tiba-tiba tertutup saat tidak aktif di macOS.",
           "Sesi akun menampilkan nama server terkelola, bukan “Desktop”."
         ]
       }
@@ -2553,7 +2553,7 @@
         "type": "added",
         "items": [
           "Pengaturan > Suara menampilkan model dikte. Anda dapat mengunduh Whisper large-v3 turbo dan menetapkan bahasa dikte tetap, misalnya bahasa Hungaria.",
-          "Rutinitas terjadwal dapat melewati jadwal yang terlewat saat OpenBot ditutup atau berjalan satu kali saat OpenBot dibuka.",
+          "Rutinitas terjadwal dapat melewati jadwal yang terlewat saat BrewBot ditutup atau berjalan satu kali saat BrewBot dibuka.",
           "Jika proses masuk di browser tidak selesai, Anda dapat masuk dengan kode. Grok, Cursor, Cline, dan Muse juga menerima kode.",
           "Jalankan openbot mobile-connect di server yang Anda kelola sendiri atau server Docker untuk menghubungkan aplikasi ponsel."
         ]
@@ -2583,8 +2583,8 @@
       {
         "type": "added",
         "items": [
-          "OpenBot kini tersedia dalam bahasa Polandia. Pilih Polski di Pengaturan > Umum > Bahasa.",
-          "Saat analitik aktif, OpenBot mengirim satu ringkasan harian penggunaan memori dan CPU. OpenBot tidak mengirim nama proses, baris perintah, atau jalur."
+          "BrewBot kini tersedia dalam bahasa Polandia. Pilih Polski di Pengaturan > Umum > Bahasa.",
+          "Saat analitik aktif, BrewBot mengirim satu ringkasan harian penggunaan memori dan CPU. BrewBot tidak mengirim nama proses, baris perintah, atau jalur."
         ]
       },
       {
@@ -2673,7 +2673,7 @@
       {
         "type": "changed",
         "items": [
-          "Bilah sisi kini menampilkan “OpenBot untuk ponsel”. Buka “Cara menginstal” untuk melihat langkah penyiapan iPhone dan Android."
+          "Bilah sisi kini menampilkan “BrewBot untuk ponsel”. Buka “Cara menginstal” untuk melihat langkah penyiapan iPhone dan Android."
         ]
       },
       {
@@ -2695,7 +2695,7 @@
           "Lihat rutinitas Anda di kanvas. Buka agen di Rutinitas untuk melihat pelaksanaan berikutnya, pelaksanaan sebelumnya, dan hasilnya.",
           "Hubungkan agen dalam rutinitas. Setiap agen dapat meneruskan jawabannya ke agen berikutnya dalam alur.",
           "Minta agen mengedit kanvas rutinitas. Gunakan panel obrolan untuk menambahkan atau mengubah rutinitas dan koneksinya.",
-          "Gunakan OpenBot dalam bahasa Rusia, Spanyol, atau Jerman. Pilih bahasa antarmuka di Pengaturan."
+          "Gunakan BrewBot dalam bahasa Rusia, Spanyol, atau Jerman. Pilih bahasa antarmuka di Pengaturan."
         ]
       },
       {

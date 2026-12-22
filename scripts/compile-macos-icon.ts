@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 import { copyFile, cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("compile-macos-icon");
+const logger = createBrewBotLogger("compile-macos-icon");
 const sourcePath = resolve("build/icon-production.icon");
 const catalogPath = resolve("build/macos/Assets.car");
 const icnsPath = resolve("build/icon-production.icns");

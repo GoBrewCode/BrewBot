@@ -7,15 +7,15 @@ import {
   type VoiceSettingsState,
   type VoiceTranscriptionInput,
   type VoiceTranscriptionResult,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeVoiceTranscription,
   VOICE_TRANSCRIPTION_ROUTES,
-} from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { bytesToBase64 } from "@openbot/team-client/base64";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/team-protocol/voice-transcription-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 
 const HOST_DICTATES: VoiceServerSettings = {
   address: "",

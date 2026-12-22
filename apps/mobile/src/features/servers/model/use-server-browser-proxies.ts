@@ -5,7 +5,7 @@ import {
   type BrowserProxySummary,
   browserProxyName,
   type SaveBrowserProxyInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { useServerUnavailableCause } from "@/features/servers/model/server-unavailable-cause";

@@ -1,6 +1,6 @@
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
-import { type BloubAvatarProfile, createStaticAvatarSvg } from "@openbot/ui/bloub-avatar";
-import openBotMark from "../../assets/felt-card/openbot-mark.svg?url";
+import type { AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
+import { type BloubAvatarProfile, createStaticAvatarSvg } from "@brewbot/ui/bloub-avatar";
+import brewBotMark from "../../assets/felt-card/openbot-mark.svg?url";
 import { loadSvg } from "../../avatar-canvas";
 import { CARD_PLACEMENTS, type CardArt, cardShadowColor, loadCardImage } from "./card-art";
 
@@ -24,7 +24,7 @@ export async function loadFlatCardArt(profile: BloubAvatarProfile, avatar: FlatC
   const [world, body, mark] = await Promise.all([
     loadCardImage(worldUrl),
     loadSvg(createStaticAvatarSvg(avatar.seed, avatar.hue, avatar.color), FLAT_BODY_SIZE),
-    loadCardImage(openBotMark),
+    loadCardImage(brewBotMark),
   ]);
   return {
     world,

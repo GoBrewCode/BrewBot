@@ -5,8 +5,8 @@ import {
   type SetAgentDefaultChoiceInput,
   type UpdateAgentDefaultsInput,
   withoutWorkflowBuilder,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";

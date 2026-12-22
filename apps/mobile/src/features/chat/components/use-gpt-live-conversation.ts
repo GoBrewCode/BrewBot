@@ -1,11 +1,11 @@
-import type { CodexLiveVoice } from "@openbot/contracts/ipc";
+import type { CodexLiveVoice } from "@brewbot/contracts/ipc";
 import {
   isLiveVoiceName,
   type LiveVoiceEvent,
   type LiveVoiceSessionResponse,
   type LiveVoiceStartRequest,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
-import { matchingSourceKeys } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/live-voice-v1";
+import { matchingSourceKeys } from "@brewbot/i18n/source";
 import { useEffect, useRef, useState } from "react";
 import { type SharedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import type { MediaStream, MediaStreamTrack, RTCPeerConnection } from "react-native-webrtc";

@@ -1,4 +1,4 @@
-import { EMAIL_FOLDER_NAME_WILDCARDS, EMAIL_LIMITS, emailFolderNameAllowed } from "@openbot/contracts/ipc";
+import { EMAIL_FOLDER_NAME_WILDCARDS, EMAIL_LIMITS, emailFolderNameAllowed } from "@brewbot/contracts/ipc";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useRef, useState } from "react";

@@ -24,7 +24,7 @@ export const messages = {
   "marketplace.description.apps": "เชื่อมต่อเครื่องมือและบริการที่เอเจนต์ของคุณใช้ทำงาน",
   "marketplace.description.agents": "เอเจนต์สำเร็จรูปที่มีคำสั่งและสกิลของตัวเอง",
   "marketplace.description.skills": "คำสั่งที่สอนเอเจนต์ให้ทำงานหรือใช้เครื่องมือ",
-  "marketplace.plugins.missing": "ปลั๊กอินนี้ไม่อยู่ในแคตตาล็อกของ OpenBot",
+  "marketplace.plugins.missing": "ปลั๊กอินนี้ไม่อยู่ในแคตตาล็อกของ BrewBot",
   "marketplace.agents.loadingDetail": "กำลังโหลดรายละเอียดเอเจนต์…",
   "marketplace.agents.skills": "สกิล",
   "marketplace.agents.routines": "งานประจำ",
@@ -34,14 +34,14 @@ export const messages = {
   "marketplace.agents.yours": "เอเจนต์ของคุณ",
   "marketplace.agents.all": "เอเจนต์ทั้งหมด",
   "marketplace.agents.missing": "เอเจนต์นี้ไม่อยู่ในมาร์เก็ตเพลส",
-  "marketplace.agents.trust.reviewed": "สร้างโดยผู้ใช้ OpenBot คนอื่น OpenBot ได้ตรวจสอบก่อนเผยแพร่",
+  "marketplace.agents.trust.reviewed": "สร้างโดยผู้ใช้ BrewBot คนอื่น BrewBot ได้ตรวจสอบก่อนเผยแพร่",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "สร้างโดยผู้ใช้ OpenBot คนอื่น OpenBot ได้ตรวจสอบก่อนเผยแพร่ เมื่อเพิ่มแล้ว เอเจนต์นี้จะดำเนินการแทนคุณได้",
-  "marketplace.agents.trust.pending": "ผู้สร้างแชร์ไว้ก่อนที่ OpenBot จะตรวจสอบ",
-  "marketplace.agents.trust.pendingBeforeAdd": "ผู้สร้างแชร์ไว้ก่อนที่ OpenBot จะตรวจสอบ เมื่อเพิ่มแล้ว เอเจนต์นี้จะดำเนินการแทนคุณได้",
+    "สร้างโดยผู้ใช้ BrewBot คนอื่น BrewBot ได้ตรวจสอบก่อนเผยแพร่ เมื่อเพิ่มแล้ว เอเจนต์นี้จะดำเนินการแทนคุณได้",
+  "marketplace.agents.trust.pending": "ผู้สร้างแชร์ไว้ก่อนที่ BrewBot จะตรวจสอบ",
+  "marketplace.agents.trust.pendingBeforeAdd": "ผู้สร้างแชร์ไว้ก่อนที่ BrewBot จะตรวจสอบ เมื่อเพิ่มแล้ว เอเจนต์นี้จะดำเนินการแทนคุณได้",
   "marketplace.agents.source.pending": "ยังไม่ได้ตรวจสอบ",
   "marketplace.skill.loading": "กำลังโหลดสกิล",
-  "marketplace.try.readFailed": "OpenBot อ่านสกิลของเอเจนต์นี้ไม่สำเร็จ ลองอีกครั้ง",
+  "marketplace.try.readFailed": "BrewBot อ่านสกิลของเอเจนต์นี้ไม่สำเร็จ ลองอีกครั้ง",
   "marketplace.try.enable": "เปิดใช้สกิลนี้ในการตั้งค่าเอเจนต์เพื่อทดลองใช้",
   "marketplace.try.repair": "ซ่อมแซมสกิลนี้ในการตั้งค่าเอเจนต์เพื่อทดลองใช้",
   "marketplace.try.update": "อัปเดตสกิลนี้เพื่อทดลองใช้เวอร์ชันนี้",
@@ -111,8 +111,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "ตอบกลับโพสต์บน X พร้อม @openbot_ แล้วเอเจนต์จะทำงานให้",
   "marketplace.xApp.description":
-    "X จะเพิ่มเอเจนต์หนึ่งตัวที่ชื่อ X เช่นกันลงในเซิร์ฟเวอร์นี้ บน X ให้ตอบกลับโพสต์ใดก็ได้และกล่าวถึง @openbot_ พร้อมสิ่งที่คุณต้องการ เช่น สรุป แปล ร่างคำตอบ บันทึกโน้ต หรือตั้งการแจ้งเตือน ส่วนขยาย OpenBot สำหรับ Chrome จะอ่านโพสต์และส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ คำตอบจะรออยู่ในแชท X ใน OpenBot เอเจนต์ X ไม่เคยโพสต์ กดถูกใจ ติดตาม หรือส่งข้อความบน X",
-  "marketplace.xApp.developer": "OpenBot",
+    "X จะเพิ่มเอเจนต์หนึ่งตัวที่ชื่อ X เช่นกันลงในเซิร์ฟเวอร์นี้ บน X ให้ตอบกลับโพสต์ใดก็ได้และกล่าวถึง @openbot_ พร้อมสิ่งที่คุณต้องการ เช่น สรุป แปล ร่างคำตอบ บันทึกโน้ต หรือตั้งการแจ้งเตือน ส่วนขยาย BrewBot สำหรับ Chrome จะอ่านโพสต์และส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ คำตอบจะรออยู่ในแชท X ใน BrewBot เอเจนต์ X ไม่เคยโพสต์ กดถูกใจ ติดตาม หรือส่งข้อความบน X",
+  "marketplace.xApp.developer": "BrewBot",
   "marketplace.xApp.notSetUp": "ยังไม่ได้ตั้งค่า",
   "marketplace.xApp.setUp": "ตั้งค่า",
   "marketplace.xApp.howTitle": "วิธีการทำงาน",
@@ -120,27 +120,27 @@ export const messages = {
   "marketplace.xApp.howReply": "ตอบกลับโพสต์ใดก็ได้และกล่าวถึง @openbot_ พร้อมสิ่งที่คุณต้องการ เช่น “@openbot_ summarize this”",
   "marketplace.xApp.howSendTitle": "ส่วนขยายจะส่งให้",
   "marketplace.xApp.howSend":
-    "OpenBot for Chrome จะอ่านโพสต์และโพสต์ที่อยู่ด้านบน แล้วส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ",
+    "BrewBot for Chrome จะอ่านโพสต์และโพสต์ที่อยู่ด้านบน แล้วส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ",
   "marketplace.xApp.howWorkTitle": "X ทำงานให้",
-  "marketplace.xApp.howWork": "คำตอบจะรออยู่ในแชท X ใน OpenBot ไม่มีสิ่งใดจาก OpenBot แสดงบน X",
+  "marketplace.xApp.howWork": "คำตอบจะรออยู่ในแชท X ใน BrewBot ไม่มีสิ่งใดจาก BrewBot แสดงบน X",
   "marketplace.xApp.agentTitle": "เอเจนต์",
   "marketplace.xApp.agentDescription": "X จะตอบแต่ละโพสต์ที่คุณส่งจาก X ในแชทของตัวเอง",
   "marketplace.xApp.extensionTitle": "ใน Chrome",
-  "marketplace.xApp.extensionDescription": "X ทำงานผ่านส่วนขยาย OpenBot สำหรับ Chrome เท่านั้น",
-  "marketplace.xApp.extensionName": "OpenBot สำหรับ Chrome",
+  "marketplace.xApp.extensionDescription": "X ทำงานผ่านส่วนขยาย BrewBot สำหรับ Chrome เท่านั้น",
+  "marketplace.xApp.extensionName": "BrewBot สำหรับ Chrome",
   "marketplace.xApp.extensionNote":
     "เปิดแผงด้านข้างของส่วนขยายและลงชื่อเข้าใช้เซิร์ฟเวอร์นี้ ส่วนขยายจะอ่านโพสต์เฉพาะเมื่อคุณตอบกลับพร้อม @openbot_",
   "marketplace.xApp.getExtension": "รับส่วนขยาย",
   "marketplace.xApp.stepExtension": "ส่วนขยาย",
   "marketplace.xApp.stepAgent": "เอเจนต์",
   "marketplace.xApp.next": "ถัดไป",
-  "marketplace.xApp.extensionStepTitle": "เพิ่ม OpenBot ลงใน Chrome",
+  "marketplace.xApp.extensionStepTitle": "เพิ่ม BrewBot ลงใน Chrome",
   "marketplace.xApp.extensionStepDescription": "ส่วนขยายจะอ่านโพสต์บน X เมื่อคุณตอบกลับพร้อม @openbot_ และส่งไปยังเซิร์ฟเวอร์นี้",
-  "marketplace.xApp.extensionStepStore": "เปิดหน้า OpenBot ใน Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "เปิดหน้า BrewBot ใน Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "คลิก “Add to Chrome”",
-  "marketplace.xApp.extensionStepSignIn": "เปิดแผงด้านข้างของ OpenBot และลงชื่อเข้าใช้เซิร์ฟเวอร์นี้",
+  "marketplace.xApp.extensionStepSignIn": "เปิดแผงด้านข้างของ BrewBot และลงชื่อเข้าใช้เซิร์ฟเวอร์นี้",
   "marketplace.xApp.agentStepTitle": "เพิ่มเอเจนต์ X",
-  "marketplace.xApp.agentStepDescription": "X จะได้รับโพสต์ที่คุณส่งจาก X และ OpenBot จะเพิ่มเอเจนต์นี้ลงในเซิร์ฟเวอร์นี้",
+  "marketplace.xApp.agentStepDescription": "X จะได้รับโพสต์ที่คุณส่งจาก X และ BrewBot จะเพิ่มเอเจนต์นี้ลงในเซิร์ฟเวอร์นี้",
   "marketplace.xApp.agentDoesReceive": "ได้รับแต่ละโพสต์ที่คุณตอบบน X พร้อม @openbot_",
   "marketplace.xApp.agentDoesWork": "สรุป แปล ร่างคำตอบ บันทึกโน้ต และตั้งการแจ้งเตือน",
   "marketplace.xApp.agentDoesNoPost": "ไม่โพสต์บน X: คำตอบจะรออยู่ในแชทของเอเจนต์",
@@ -175,24 +175,24 @@ export const messages = {
   "marketplace.app.setup.account": "ลงชื่อเข้าใช้ด้วยบัญชี {name} ของคุณในเบราว์เซอร์",
   "marketplace.app.setup.key": "ต้องใช้คีย์ API จากบัญชี {name} ของคุณ",
   "marketplace.app.setup.keySaved": "บันทึก {field} บน {host} แล้ว",
-  "marketplace.app.account.removeDescription": "OpenBot จะลบการลงชื่อเข้าใช้ของบัญชีนี้บน {host}",
+  "marketplace.app.account.removeDescription": "BrewBot จะลบการลงชื่อเข้าใช้ของบัญชีนี้บน {host}",
   "marketplace.app.setup.desktop": "ทำงานในแอปเดสก์ท็อป {name} ที่ {address}",
   "marketplace.app.setup.desktopConnected": "เชื่อมต่อกับ {address} แล้ว",
   "marketplace.app.setup.open": "ไม่ต้องลงชื่อเข้าใช้หรือใช้คีย์",
   "marketplace.app.blocked.update":
-    "{host} ใช้ OpenBot เวอร์ชันเก่าที่เชื่อมต่อแอปไม่ได้ อัปเดต OpenBot บน {host} หรือขอให้เจ้าของอัปเดต",
+    "{host} ใช้ BrewBot เวอร์ชันเก่าที่เชื่อมต่อแอปไม่ได้ อัปเดต BrewBot บน {host} หรือขอให้เจ้าของอัปเดต",
   "marketplace.app.blocked.member":
-    "เฉพาะเจ้าของหรือผู้ดูแลของ {host} เท่านั้นที่เชื่อมต่อแอปที่นั่นได้ ขอให้หนึ่งในนั้นเชื่อมต่อ {name} หรืออัปเดต OpenBot บน {host} เพื่อให้สมาชิกเชื่อมต่อแอปได้",
-  "marketplace.app.blocked.mac": "{name} ใช้ได้เฉพาะบน Mac ที่เรียกใช้ OpenBot เท่านั้น",
+    "เฉพาะเจ้าของหรือผู้ดูแลของ {host} เท่านั้นที่เชื่อมต่อแอปที่นั่นได้ ขอให้หนึ่งในนั้นเชื่อมต่อ {name} หรืออัปเดต BrewBot บน {host} เพื่อให้สมาชิกเชื่อมต่อแอปได้",
+  "marketplace.app.blocked.mac": "{name} ใช้ได้เฉพาะบน Mac ที่เรียกใช้ BrewBot เท่านั้น",
   "marketplace.app.connectAgain": "เชื่อมต่ออีกครั้ง",
   "marketplace.app.automation.askOnInstall": "ขอสิทธิ์เข้าถึงจาก macOS เมื่อติดตั้ง",
   "marketplace.app.automation.title": "การเข้าถึงแอปของ Apple",
   "marketplace.app.automation.description": "macOS จะแสดงคำขอหนึ่งครั้งสำหรับแต่ละแอป แอปที่ปิดอยู่จะเปิดขึ้นชั่วครู่แล้วปิดไป",
   "marketplace.app.automation.request": "ขอสิทธิ์เข้าถึง",
-  "marketplace.app.automation.allowed": "ตอนนี้ OpenBot ควบคุมแอปทั้งหมดของ Apple ได้แล้ว",
+  "marketplace.app.automation.allowed": "ตอนนี้ BrewBot ควบคุมแอปทั้งหมดของ Apple ได้แล้ว",
   "marketplace.app.automation.refused":
-    "macOS ไม่ให้สิทธิ์เข้าถึง {apps} อนุญาต OpenBot ใน System Settings › Privacy & Security › Automation",
-  "marketplace.app.automation.failed": "OpenBot สอบถาม macOS เกี่ยวกับ {apps} ไม่สำเร็จ ลองอีกครั้ง",
+    "macOS ไม่ให้สิทธิ์เข้าถึง {apps} อนุญาต BrewBot ใน System Settings › Privacy & Security › Automation",
+  "marketplace.app.automation.failed": "BrewBot สอบถาม macOS เกี่ยวกับ {apps} ไม่สำเร็จ ลองอีกครั้ง",
   "marketplace.app.automation.app.calendar": "ปฏิทิน",
   "marketplace.app.automation.app.contacts": "รายชื่อ",
   "marketplace.app.automation.app.mail": "เมล",
@@ -213,7 +213,7 @@ export const messages = {
     "health factor ของ 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c เป็นเท่าไร และห่างจากการถูกชำระบัญชีแค่ไหน",
   "marketplace.plugin.t3Code.tagline": "เริ่มและติดตามเธรด T3 Code",
   "marketplace.plugin.t3Code.description":
-    "เอเจนต์เริ่มเธรด T3 Code ในโปรเจกต์ของคุณ รอจนเสร็จ และอ่านผลลัพธ์ได้ T3 Code เป็นผู้กำหนดสิ่งที่ OpenBot ทำได้: Read only, Supervised หรือ Full access",
+    "เอเจนต์เริ่มเธรด T3 Code ในโปรเจกต์ของคุณ รอจนเสร็จ และอ่านผลลัพธ์ได้ T3 Code เป็นผู้กำหนดสิ่งที่ BrewBot ทำได้: Read only, Supervised หรือ Full access",
   "marketplace.plugin.t3Code.app": "เธรด โปรเจกต์ และโมเดลของสภาพแวดล้อม T3 Code",
   "marketplace.plugin.t3Code.prompt.launch": "เริ่มเธรด T3 Code ในโปรเจกต์ของฉันเพื่อแก้เทสต์ที่ล้มเหลว",
   "marketplace.plugin.t3Code.prompt.wait": "รอให้เธรด T3 Code ของฉันเสร็จ แล้วบอกว่าเธรดไหนต้องการการตอบกลับ",
@@ -223,7 +223,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "ลงชื่อเข้าใช้",
   "marketplace.t3Code.step.agents": "เอเจนต์",
   "marketplace.t3Code.where.title": "T3 Code ทำงานอยู่ที่ไหน",
-  "marketplace.t3Code.where.description": "OpenBot จะเชื่อมต่อกับเซิร์ฟเวอร์ MCP ของ T3 Code นั้น",
+  "marketplace.t3Code.where.description": "BrewBot จะเชื่อมต่อกับเซิร์ฟเวอร์ MCP ของ T3 Code นั้น",
   "marketplace.t3Code.where.choice": "ตำแหน่งที่ T3 Code ทำงาน",
   "marketplace.t3Code.where.here": "คอมพิวเตอร์นี้",
   "marketplace.t3Code.where.server": "เซิร์ฟเวอร์ {name}",
@@ -274,7 +274,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "บันทึกโน้ตใน Cobrain ว่าวันนี้เราทำอะไรไปและเหลืออะไรบ้าง",
   "marketplace.plugin.honcho.tagline": "ความจำของคุณในเครื่องมือ AI ทุกตัว",
   "marketplace.plugin.honcho.description":
-    "Honcho โดย Plastic Labs ให้เอเจนต์มีความจำระยะยาวเกี่ยวกับตัวคุณ ซึ่งเครื่องมือ AI อื่นที่คุณเชื่อมต่อใช้ร่วมกันได้ เอเจนต์จะบันทึกสิ่งที่ได้เรียนรู้ และ Honcho จะวิเคราะห์ข้อมูลนั้นเพื่อสร้างแบบจำลองของความชอบ เป้าหมาย และวิธีทำงานของคุณ เอเจนต์จะถาม Honcho ก่อนเริ่มงาน เอเจนต์ OpenBot มีความจำของตัวเองด้วย ส่วน Honcho คือความจำที่ติดตามคุณไปยังเครื่องมืออื่น ข้อความที่เอเจนต์บันทึกจะไปยังบัญชี Honcho ของคุณ",
+    "Honcho โดย Plastic Labs ให้เอเจนต์มีความจำระยะยาวเกี่ยวกับตัวคุณ ซึ่งเครื่องมือ AI อื่นที่คุณเชื่อมต่อใช้ร่วมกันได้ เอเจนต์จะบันทึกสิ่งที่ได้เรียนรู้ และ Honcho จะวิเคราะห์ข้อมูลนั้นเพื่อสร้างแบบจำลองของความชอบ เป้าหมาย และวิธีทำงานของคุณ เอเจนต์จะถาม Honcho ก่อนเริ่มงาน เอเจนต์ BrewBot มีความจำของตัวเองด้วย ส่วน Honcho คือความจำที่ติดตามคุณไปยังเครื่องมืออื่น ข้อความที่เอเจนต์บันทึกจะไปยังบัญชี Honcho ของคุณ",
   "marketplace.plugin.honcho.app": "บันทึกและค้นหาความจำระยะยาวในเวิร์กสเปซ Honcho ของคุณผ่านเซิร์ฟเวอร์ MCP เดียว",
   "marketplace.plugin.honcho.prompt.recall": "ถาม Honcho ว่ารู้อะไรเกี่ยวกับวิธีทำงานที่ฉันชอบบ้างก่อนเริ่ม",
   "marketplace.plugin.honcho.prompt.save": "บันทึกการตัดสินใจจากเธรดนี้ไปยัง Honcho",
@@ -282,7 +282,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "สร้างคีย์ที่ app.honcho.dev",
   "marketplace.plugin.hindsight.tagline": "ความจำที่เรียนรู้เมื่อเวลาผ่านไป",
   "marketplace.plugin.hindsight.description":
-    "Hindsight โดย Vectorize ให้เอเจนต์มีความจำระยะยาวใน Hindsight Cloud เอเจนต์จะเก็บข้อเท็จจริงและเหตุการณ์ เรียกคืนตามความหมาย เวลา และสิ่งที่เกี่ยวข้อง และทบทวนเพื่อสร้างแบบจำลองทางความคิด ความจำจะเก็บไว้ใน bank และเอเจนต์สร้าง bank สำหรับแต่ละโปรเจกต์หรือแต่ละคนได้ เอเจนต์ OpenBot มีความจำของตัวเองด้วย ส่วน Hindsight คือความจำที่เครื่องมือ AI อื่นที่คุณเชื่อมต่อใช้ร่วมกันได้ สิ่งที่เอเจนต์เก็บจะไปยังบัญชี Hindsight Cloud ของคุณ",
+    "Hindsight โดย Vectorize ให้เอเจนต์มีความจำระยะยาวใน Hindsight Cloud เอเจนต์จะเก็บข้อเท็จจริงและเหตุการณ์ เรียกคืนตามความหมาย เวลา และสิ่งที่เกี่ยวข้อง และทบทวนเพื่อสร้างแบบจำลองทางความคิด ความจำจะเก็บไว้ใน bank และเอเจนต์สร้าง bank สำหรับแต่ละโปรเจกต์หรือแต่ละคนได้ เอเจนต์ BrewBot มีความจำของตัวเองด้วย ส่วน Hindsight คือความจำที่เครื่องมือ AI อื่นที่คุณเชื่อมต่อใช้ร่วมกันได้ สิ่งที่เอเจนต์เก็บจะไปยังบัญชี Hindsight Cloud ของคุณ",
   "marketplace.plugin.hindsight.app": "เก็บ เรียกคืน และทบทวนความจำใน bank ของ Hindsight Cloud ผ่านเซิร์ฟเวอร์ MCP เดียว",
   "marketplace.plugin.hindsight.prompt.recall": "เรียกคืนจาก Hindsight ว่าเรารู้อะไรเกี่ยวกับโปรเจกต์นี้บ้างก่อนเริ่ม",
   "marketplace.plugin.hindsight.prompt.retain": "เก็บการตัดสินใจและคำถามที่ยังค้างจากเธรดนี้ไว้ใน Hindsight",
@@ -298,7 +298,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "ส่งออกไอคอนการตลาดที่ 2x สำหรับแพ็กเกจแอป",
   "marketplace.plugin.paper.tagline": "ใช้ Paper Desktop",
   "marketplace.plugin.paper.description":
-    "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบที่เปิดอยู่ใน Paper Desktop: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ติดตั้ง Paper Desktop เปิดหนึ่งครั้ง และเปิดไฟล์ก่อนเริ่ม OpenBot จะเริ่ม Paper CLI ที่ Paper Desktop ติดตั้งไว้ Paper ไม่ต้องใช้คีย์ เครื่องมือเขียนจะเปลี่ยนไฟล์ที่เปิดอยู่ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
+    "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบที่เปิดอยู่ใน Paper Desktop: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ติดตั้ง Paper Desktop เปิดหนึ่งครั้ง และเปิดไฟล์ก่อนเริ่ม BrewBot จะเริ่ม Paper CLI ที่ Paper Desktop ติดตั้งไว้ Paper ไม่ต้องใช้คีย์ เครื่องมือเขียนจะเปลี่ยนไฟล์ที่เปิดอยู่ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
   "marketplace.plugin.paper.app":
     "อ่านและเขียนไฟล์ Paper Desktop ที่เปิดอยู่ ผ่านเซิร์ฟเวอร์ MCP ในเครื่องที่ Paper CLI ส่งต่อ ต้องเปิดไฟล์ไว้ใน Paper Desktop",
   "marketplace.plugin.paper.prompt.implement": "สร้างเฟรม Paper ที่เลือกในโค้ดเบสนี้ ตามแนวทางการเขียนโค้ดของเรา",
@@ -306,7 +306,7 @@ export const messages = {
   "marketplace.plugin.paper.prompt.tokens": "แสดงรายการโทเค็นการออกแบบในไฟล์ Paper ที่เปิดอยู่และเปรียบเทียบกับธีมของเรา",
   "marketplace.plugin.paperCloud.tagline": "ไม่ต้องใช้ Paper Desktop",
   "marketplace.plugin.paperCloud.description":
-    "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบ Paper ของคุณ: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ลงชื่อเข้าใช้ด้วยบัญชี Paper ของคุณ OpenBot เชื่อมต่อกับเซิร์ฟเวอร์ MCP ระยะไกลของ Paper คุณจึงไม่ต้องใช้ Paper Desktop แม้เอเจนต์ของคุณจะทำงานบนเซิร์ฟเวอร์ Paper ระบุว่าเซิร์ฟเวอร์นี้เป็นการเข้าถึงก่อนเปิดตัว เครื่องมือเขียนจะเปลี่ยนไฟล์ของคุณ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
+    "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบ Paper ของคุณ: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ลงชื่อเข้าใช้ด้วยบัญชี Paper ของคุณ BrewBot เชื่อมต่อกับเซิร์ฟเวอร์ MCP ระยะไกลของ Paper คุณจึงไม่ต้องใช้ Paper Desktop แม้เอเจนต์ของคุณจะทำงานบนเซิร์ฟเวอร์ Paper ระบุว่าเซิร์ฟเวอร์นี้เป็นการเข้าถึงก่อนเปิดตัว เครื่องมือเขียนจะเปลี่ยนไฟล์ของคุณ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
   "marketplace.plugin.paperCloud.app":
     "อ่านและเขียนไฟล์ Paper ของคุณ ผ่านเซิร์ฟเวอร์ MCP ระยะไกลของ Paper ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Paper ของตัวเอง",
   "marketplace.plugin.paperCloud.prompt.tokens": "แสดงรายการโทเค็นการออกแบบในไฟล์ Paper ของฉันและเปรียบเทียบกับธีมของเรา",
@@ -336,7 +336,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "สรุปบทสนทนาสิบรายการล่าสุดของเอเจนต์เสียงฝ่ายสนับสนุนของฉัน",
   "marketplace.plugin.appleApps.tagline": "เมล ปฏิทิน และอื่น ๆ บน Mac ของคุณ",
   "marketplace.plugin.appleApps.description":
-    "แอปของ Apple ช่วยให้เอเจนต์ใช้เมล ปฏิทิน รายชื่อ เตือนความจำ โน้ต ข้อความ และ Safari บน Mac เครื่องนี้ ใช้ได้บน macOS เท่านั้น OpenBot จะเริ่ม mcp-icloud ซึ่งเป็นเซิร์ฟเวอร์จากชุมชนที่ไม่ได้สร้างโดย Apple หรือ OpenBot เซิร์ฟเวอร์จะควบคุมแอปผ่าน AppleScript บนคอมพิวเตอร์เครื่องนี้ และไม่ต้องใช้บัญชีหรือคีย์ เมื่อคุณติดตั้ง OpenBot จะขอสิทธิ์เข้าถึงแอปทั้งหมดนี้จาก macOS ได้ในครั้งเดียว โดยมีคำขอหนึ่งครั้งสำหรับแต่ละแอป หากคุณไม่ทำ macOS จะถามในครั้งแรกที่เอเจนต์ใช้แอป หากต้องการเปลี่ยนภายหลัง ให้เปิด System Settings › Privacy & Security › Automation เอเจนต์ส่งอีเมลและ iMessage และเปลี่ยนหรือลบกิจกรรม รายชื่อ และเตือนความจำได้ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ สิ่งที่เครื่องมืออ่าน เช่น ข้อความในอีเมล จะส่งไปยังผู้ให้บริการโมเดลของเอเจนต์",
+    "แอปของ Apple ช่วยให้เอเจนต์ใช้เมล ปฏิทิน รายชื่อ เตือนความจำ โน้ต ข้อความ และ Safari บน Mac เครื่องนี้ ใช้ได้บน macOS เท่านั้น BrewBot จะเริ่ม mcp-icloud ซึ่งเป็นเซิร์ฟเวอร์จากชุมชนที่ไม่ได้สร้างโดย Apple หรือ BrewBot เซิร์ฟเวอร์จะควบคุมแอปผ่าน AppleScript บนคอมพิวเตอร์เครื่องนี้ และไม่ต้องใช้บัญชีหรือคีย์ เมื่อคุณติดตั้ง BrewBot จะขอสิทธิ์เข้าถึงแอปทั้งหมดนี้จาก macOS ได้ในครั้งเดียว โดยมีคำขอหนึ่งครั้งสำหรับแต่ละแอป หากคุณไม่ทำ macOS จะถามในครั้งแรกที่เอเจนต์ใช้แอป หากต้องการเปลี่ยนภายหลัง ให้เปิด System Settings › Privacy & Security › Automation เอเจนต์ส่งอีเมลและ iMessage และเปลี่ยนหรือลบกิจกรรม รายชื่อ และเตือนความจำได้ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ สิ่งที่เครื่องมืออ่าน เช่น ข้อความในอีเมล จะส่งไปยังผู้ให้บริการโมเดลของเอเจนต์",
   "marketplace.plugin.appleApps.app":
     "เมล ปฏิทิน รายชื่อ เตือนความจำ โน้ต ข้อความ และ Safari ผ่านเซิร์ฟเวอร์ mcp-icloud ในเครื่อง ต้องใช้ macOS และสิทธิ์ Automation",
   "marketplace.plugin.appleApps.prompt.unread": "สรุปอีเมลที่ยังไม่ได้อ่านของวันนี้ใน Apple Mail",
@@ -557,7 +557,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "เพิ่มรายการที่ต้องทำเหล่านี้เป็นการ์ดในบอร์ด Trello ของฉัน",
   "marketplace.plugin.gmail.tagline": "ค้นหาอีเมล ฉบับร่าง และป้ายกำกับ",
   "marketplace.plugin.gmail.description":
-    "Gmail ให้เอเจนต์ค้นหาและอ่านเธรดและข้อความอีเมล เขียนฉบับร่าง เพิ่มและนำป้ายกำกับออก สร้างป้ายกำกับ ย้ายอีเมลไปถังขยะและกลับมา และทำเครื่องหมายอีเมลเป็นสแปม เอเจนต์ส่งอีเมลได้เมื่อได้รับอนุมัติเท่านั้น โดยเขียนฉบับร่าง จากนั้น OpenBot แสดงผู้รับ หัวเรื่อง และเนื้อหา และอีเมลจะส่งเมื่อเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลกด “ส่งอีเมล” เท่านั้น เอเจนต์ลบอีเมลถาวรไม่ได้ นี่คือเซิร์ฟเวอร์ MCP ของ Gmail อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud อีเมลจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านอีเมลที่ไม่น่าเชื่อถือ",
+    "Gmail ให้เอเจนต์ค้นหาและอ่านเธรดและข้อความอีเมล เขียนฉบับร่าง เพิ่มและนำป้ายกำกับออก สร้างป้ายกำกับ ย้ายอีเมลไปถังขยะและกลับมา และทำเครื่องหมายอีเมลเป็นสแปม เอเจนต์ส่งอีเมลได้เมื่อได้รับอนุมัติเท่านั้น โดยเขียนฉบับร่าง จากนั้น BrewBot แสดงผู้รับ หัวเรื่อง และเนื้อหา และอีเมลจะส่งเมื่อเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลกด “ส่งอีเมล” เท่านั้น เอเจนต์ลบอีเมลถาวรไม่ได้ นี่คือเซิร์ฟเวอร์ MCP ของ Gmail อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud อีเมลจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านอีเมลที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.gmail.app":
     "ค้นหาอีเมล ฉบับร่าง ป้ายกำกับ และถังขยะ ผ่านเซิร์ฟเวอร์ MCP ของ Gmail จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.gmail.prompt.unread": "สรุปอีเมลที่ยังไม่ได้อ่านของวันนี้",
@@ -565,7 +565,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "เขียนฉบับร่างตอบอีเมลล่าสุดจากผู้จัดการของฉัน",
   "marketplace.plugin.googleDrive.tagline": "ค้นหา อ่าน และเพิ่มไฟล์",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive ให้เอเจนต์ค้นหาไฟล์ แสดงไฟล์ล่าสุด อ่านเนื้อหาและรายละเอียดของไฟล์ ดูว่าใครเข้าถึงไฟล์ได้ และสร้างและคัดลอกไฟล์ เอเจนต์อ่านได้ทุกไฟล์ที่ผู้ใช้เปิดได้ และสร้างไฟล์และคัดลอกไฟล์ที่อ่านได้ เซิร์ฟเวอร์ Drive ของ Google ไม่มีเครื่องมือที่เปลี่ยน ย้าย หรือลบไฟล์ นี่คือเซิร์ฟเวอร์ MCP ของ Drive อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud ไฟล์จากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านไฟล์ที่ไม่น่าเชื่อถือ",
+    "Google Drive ให้เอเจนต์ค้นหาไฟล์ แสดงไฟล์ล่าสุด อ่านเนื้อหาและรายละเอียดของไฟล์ ดูว่าใครเข้าถึงไฟล์ได้ และสร้างและคัดลอกไฟล์ เอเจนต์อ่านได้ทุกไฟล์ที่ผู้ใช้เปิดได้ และสร้างไฟล์และคัดลอกไฟล์ที่อ่านได้ เซิร์ฟเวอร์ Drive ของ Google ไม่มีเครื่องมือที่เปลี่ยน ย้าย หรือลบไฟล์ นี่คือเซิร์ฟเวอร์ MCP ของ Drive อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud ไฟล์จากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านไฟล์ที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.googleDrive.app":
     "ค้นหา อ่าน และสร้างไฟล์ ผ่านเซิร์ฟเวอร์ MCP ของ Drive จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.googleDrive.prompt.find": "หาแผนการตลาดใน Google Drive ของฉันแล้วสรุปให้",
@@ -573,7 +573,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "ทำสำเนาไฟล์งบประมาณใน Google Drive ของฉันสำหรับปีหน้า",
   "marketplace.plugin.googleDocs.tagline": "อ่านและแก้ไขเอกสาร",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs ให้เอเจนต์อ่านเอกสารและเปลี่ยนเนื้อหา เอเจนต์อ่านได้ทุกเอกสารที่ผู้ใช้เปิดได้ และแก้ไขเอกสารที่ผู้ใช้แก้ไขได้ นี่คือเซิร์ฟเวอร์ MCP ของ Docs อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud เอกสารจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านเอกสารที่ไม่น่าเชื่อถือ",
+    "Google Docs ให้เอเจนต์อ่านเอกสารและเปลี่ยนเนื้อหา เอเจนต์อ่านได้ทุกเอกสารที่ผู้ใช้เปิดได้ และแก้ไขเอกสารที่ผู้ใช้แก้ไขได้ นี่คือเซิร์ฟเวอร์ MCP ของ Docs อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud เอกสารจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านเอกสารที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.googleDocs.app":
     "อ่านและแก้ไขเอกสาร ผ่านเซิร์ฟเวอร์ MCP ของ Docs จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.googleDocs.prompt.summarize": "สรุปคำถามที่ยังค้างอยู่ในเอกสารแผนเปิดตัวของฉัน",
@@ -581,7 +581,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "หาประโยคที่ไม่ชัดเจนในเอกสารข้อเสนอโครงการของฉัน",
   "marketplace.plugin.googleSheets.tagline": "อ่านและอัปเดตสเปรดชีต",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets ให้เอเจนต์อ่านสเปรดชีตและค่าในเซลล์ เขียนค่าและสูตร เพิ่มแถวและคอลัมน์ และเปลี่ยนสเปรดชีต เอเจนต์อ่านได้ทุกสเปรดชีตที่ผู้ใช้เปิดได้ และเปลี่ยนสเปรดชีตที่ผู้ใช้แก้ไขได้ นี่คือเซิร์ฟเวอร์ MCP ของ Sheets อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud สเปรดชีตจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านสเปรดชีตที่ไม่น่าเชื่อถือ",
+    "Google Sheets ให้เอเจนต์อ่านสเปรดชีตและค่าในเซลล์ เขียนค่าและสูตร เพิ่มแถวและคอลัมน์ และเปลี่ยนสเปรดชีต เอเจนต์อ่านได้ทุกสเปรดชีตที่ผู้ใช้เปิดได้ และเปลี่ยนสเปรดชีตที่ผู้ใช้แก้ไขได้ นี่คือเซิร์ฟเวอร์ MCP ของ Sheets อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud สเปรดชีตจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านสเปรดชีตที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.googleSheets.app":
     "ค่า สูตร และการอัปเดตสเปรดชีต ผ่านเซิร์ฟเวอร์ MCP ของ Sheets จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.googleSheets.prompt.summarize": "สรุปยอดรวมในสเปรดชีตงบประมาณของฉัน",
@@ -589,7 +589,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "เพิ่มคอลัมน์ที่มียอดรวมของแต่ละแถวในสเปรดชีตยอดขายของฉัน",
   "marketplace.plugin.googleSlides.tagline": "อ่านและแก้ไขงานนำเสนอ",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides ให้เอเจนต์อ่านงานนำเสนอ สไลด์ และภาพย่อของสไลด์ และเปลี่ยนเนื้อหาของงานนำเสนอ ได้แก่ เพิ่ม เปลี่ยน และลบสไลด์ ข้อความ รูปร่าง และรูปภาพ เอเจนต์อ่านได้ทุกงานนำเสนอที่ผู้ใช้เปิดได้ และแก้ไขงานนำเสนอที่ผู้ใช้แก้ไขได้ เซิร์ฟเวอร์ Slides ของ Google ไม่มีเครื่องมือที่สร้างหรือลบงานนำเสนอ นี่คือเซิร์ฟเวอร์ MCP ของ Slides อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud งานนำเสนอจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านงานนำเสนอที่ไม่น่าเชื่อถือ",
+    "Google Slides ให้เอเจนต์อ่านงานนำเสนอ สไลด์ และภาพย่อของสไลด์ และเปลี่ยนเนื้อหาของงานนำเสนอ ได้แก่ เพิ่ม เปลี่ยน และลบสไลด์ ข้อความ รูปร่าง และรูปภาพ เอเจนต์อ่านได้ทุกงานนำเสนอที่ผู้ใช้เปิดได้ และแก้ไขงานนำเสนอที่ผู้ใช้แก้ไขได้ เซิร์ฟเวอร์ Slides ของ Google ไม่มีเครื่องมือที่สร้างหรือลบงานนำเสนอ นี่คือเซิร์ฟเวอร์ MCP ของ Slides อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud งานนำเสนอจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านงานนำเสนอที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.googleSlides.app":
     "อ่านและแก้ไขงานนำเสนอ ผ่านเซิร์ฟเวอร์ MCP ของ Slides จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.googleSlides.prompt.summary": "สรุปงานนำเสนอทบทวนรายไตรมาสของฉันทีละสไลด์",
@@ -597,7 +597,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "หาและแก้คำสะกดผิดในงานนำเสนอเปิดตัวผลิตภัณฑ์ของฉัน",
   "marketplace.plugin.googleCalendar.tagline": "กิจกรรม ปฏิทิน และเวลาว่าง",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar ให้เอเจนต์แสดงปฏิทิน อ่านและค้นหากิจกรรม หาเวลาที่ผู้คนว่าง สร้าง เปลี่ยน และลบกิจกรรม และตอบคำเชิญ นี่คือเซิร์ฟเวอร์ MCP ของ Calendar อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google OpenBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud กิจกรรมจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านกิจกรรมที่ไม่น่าเชื่อถือ",
+    "Google Calendar ให้เอเจนต์แสดงปฏิทิน อ่านและค้นหากิจกรรม หาเวลาที่ผู้คนว่าง สร้าง เปลี่ยน และลบกิจกรรม และตอบคำเชิญ นี่คือเซิร์ฟเวอร์ MCP ของ Calendar อย่างเป็นทางการของ Google ซึ่งอยู่ในช่วง Developer Preview ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Google ของตนผ่านเบราว์เซอร์และอนุมัติสิทธิ์ในหน้าขอความยินยอมของ Google BrewBot มีแอปลงชื่อเข้าใช้ Google ของตัวเอง ผู้ใช้จึงไม่ต้องตั้งค่า Google Cloud กิจกรรมจากคนอื่นอาจมีคำสั่งถึงเอเจนต์ ดังนั้นตรวจสอบสิ่งที่เอเจนต์ทำหลังจากอ่านกิจกรรมที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.googleCalendar.app":
     "ปฏิทิน กิจกรรม และเวลาว่าง ผ่านเซิร์ฟเวอร์ MCP ของ Calendar จาก Google พร้อมการลงชื่อเข้าใช้ในเบราว์เซอร์",
   "marketplace.plugin.googleCalendar.prompt.today": "วันนี้มีอะไรใน Google Calendar ของฉันบ้าง",
@@ -651,8 +651,8 @@ export const messages = {
   "marketplace.skills.source.all": "ทั้งหมด",
   "marketplace.skills.source.verified": "ยืนยันแล้ว",
   "marketplace.skills.source.public": "สาธารณะ",
-  "marketplace.skills.source.verifiedLong": "ยืนยันโดย OpenBot",
-  "marketplace.skills.source.publicLong": "ตรวจสอบโดย OpenBot",
+  "marketplace.skills.source.verifiedLong": "ยืนยันโดย BrewBot",
+  "marketplace.skills.source.publicLong": "ตรวจสอบโดย BrewBot",
   "marketplace.skills.sortLabel": "เรียงลำดับ",
   "marketplace.skills.sortName": "เรียงตาม: {name}",
   "marketplace.skills.sort.installs": "ใช้มากที่สุด",
@@ -675,7 +675,7 @@ export const messages = {
   "marketplace.skills.origin.github": "จาก GitHub · {repository}",
   "marketplace.skills.github.search": "ค้นหา หรือวางลิงก์ GitHub",
   "marketplace.skills.github.reading": "กำลังหาสกิลในรีโพสิทอรี",
-  "marketplace.skills.github.trust": "OpenBot ไม่ได้ตรวจสอบสกิลจาก GitHub อ่านสกิลก่อนเพิ่ม",
+  "marketplace.skills.github.trust": "BrewBot ไม่ได้ตรวจสอบสกิลจาก GitHub อ่านสกิลก่อนเพิ่ม",
   "marketplace.skills.github.source": "GitHub · {repository} ที่ {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "เปิด {repository} บน GitHub",
@@ -754,7 +754,7 @@ export const messages = {
   "marketplace.thisAgent": "เอเจนต์นี้",
   "marketplace.plugin.outlookMail.tagline": "ค้นหาอีเมล ฉบับร่าง และโฟลเดอร์",
   "marketplace.plugin.outlookMail.description":
-    "Outlook Mail ช่วยให้เอเจนต์ค้นหาและอ่านอีเมลและบทสนทนา เขียนและแก้ไขฉบับร่าง จัดระเบียบโฟลเดอร์ และทำเครื่องหมายว่าอ่านแล้วหรือติดธง เอเจนต์จะส่งอีเมลเมื่อได้รับอนุมัติเท่านั้น โดยจะสร้างฉบับร่างแล้ว OpenBot จะแสดงผู้รับ หัวเรื่อง และเนื้อหา อีเมลจะถูกส่งเมื่อเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลกดส่งเท่านั้น เอเจนต์ไม่สามารถลบอีเมลปกติแบบถาวรได้ ใช้งานได้กับบัญชี Outlook.com ส่วนตัวและบัญชีงานหรือโรงเรียนของ Microsoft 365 ผ่าน Microsoft Graph โดยตรงจากเซิร์ฟเวอร์นี้ อีเมลจากผู้อื่นอาจมีคำสั่งแฝงสำหรับเอเจนต์ จึงควรตรวจสอบการทำงานของเอเจนต์หลังอ่านอีเมลที่ไม่น่าเชื่อถือ",
+    "Outlook Mail ช่วยให้เอเจนต์ค้นหาและอ่านอีเมลและบทสนทนา เขียนและแก้ไขฉบับร่าง จัดระเบียบโฟลเดอร์ และทำเครื่องหมายว่าอ่านแล้วหรือติดธง เอเจนต์จะส่งอีเมลเมื่อได้รับอนุมัติเท่านั้น โดยจะสร้างฉบับร่างแล้ว BrewBot จะแสดงผู้รับ หัวเรื่อง และเนื้อหา อีเมลจะถูกส่งเมื่อเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลกดส่งเท่านั้น เอเจนต์ไม่สามารถลบอีเมลปกติแบบถาวรได้ ใช้งานได้กับบัญชี Outlook.com ส่วนตัวและบัญชีงานหรือโรงเรียนของ Microsoft 365 ผ่าน Microsoft Graph โดยตรงจากเซิร์ฟเวอร์นี้ อีเมลจากผู้อื่นอาจมีคำสั่งแฝงสำหรับเอเจนต์ จึงควรตรวจสอบการทำงานของเอเจนต์หลังอ่านอีเมลที่ไม่น่าเชื่อถือ",
   "marketplace.plugin.outlookMail.app":
     "ค้นหา อ่าน สร้างฉบับร่าง และจัดโฟลเดอร์อีเมลสำหรับบัญชี Outlook.com ส่วนตัวและ Microsoft 365",
   "marketplace.plugin.outlookMail.prompt.unread": "สรุปอีเมล Outlook ที่ยังไม่ได้อ่านของวันนี้ให้หน่อย",

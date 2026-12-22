@@ -3,9 +3,9 @@ import {
   analyticsCacheHitRate,
   analyticsTokens,
   type HostAnalytics,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, SlidingTabs } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, SlidingTabs } from "@brewbot/ui";
 import { createMemo, createStore, For, onSettled, Show } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { useText } from "../../text";

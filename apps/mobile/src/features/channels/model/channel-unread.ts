@@ -3,7 +3,7 @@ import {
   type ChannelMessage,
   MARKETPLACE_SUGGESTION_ITEM_TYPE_PREFIX,
   SETTING_LINK_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 const NOT_COUNTED_ITEM_TYPES: ReadonlySet<string> = new Set([
   "plan",

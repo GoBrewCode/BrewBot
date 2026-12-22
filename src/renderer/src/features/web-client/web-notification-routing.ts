@@ -6,7 +6,7 @@ import {
   type ClientAgentSummary,
   type NotificationRules,
   type ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentNotificationChannel,
   agentEventAgentId,
@@ -15,15 +15,15 @@ import {
   notificationRequestKey,
   settledRequestKeys,
   teammateTurnCompleted,
-} from "@openbot/team-client/agent-notifications";
-import { channelReplyNotifications } from "@openbot/team-client/channel-notifications";
+} from "@brewbot/team-client/agent-notifications";
+import { channelReplyNotifications } from "@brewbot/team-client/channel-notifications";
 import {
   notificationAllowed,
   notificationRulesAllow,
   notificationRulesAllowMutableKind,
   notificationTargetForAgentEvent,
-} from "@openbot/team-client/notification-rules";
-import type { TextValue } from "@openbot/ui/text";
+} from "@brewbot/team-client/notification-rules";
+import type { TextValue } from "@brewbot/ui/text";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { startActionSounds } from "../../action-sounds";
 import { playCompletionSoundForAgentEvent, unlockCompletionSound } from "../../completion-sound";

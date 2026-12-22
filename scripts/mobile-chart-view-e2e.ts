@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { CHART_THEME_COLORS } from "@openbot/contracts/chat-visual";
+import { CHART_THEME_COLORS } from "@brewbot/contracts/chat-visual";
 import { chromium, type Page } from "playwright-core";
 import { CHART_VIEW_DOCUMENT } from "../apps/mobile/src/shared/components/chart-view-document.generated";
 import { MOCK_DASHBOARD_ALL_CHARTS } from "../src/renderer/src/preview/mock-dashboard";

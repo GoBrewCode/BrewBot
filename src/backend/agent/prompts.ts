@@ -13,22 +13,22 @@ import {
   isHealthRangeType,
   isHealthTotalType,
   type UiBlockHealthRequest,
-} from "@openbot/contracts/health";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/health";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentApprovalPermissions,
   AgentPromptQuestion,
   AgentPromptResolution,
   RespondToBrowserTakeoverInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   COMPUTER_USE_MCP_SERVER_NAME,
   isReservedMcpServerName,
   MCP_ELICITATION_DECISION_QUESTION_ID,
   vaultExpiryText,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { decodeSharedLocationAnswer } from "@openbot/contracts/team-protocol/ui-block-location-v1";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { decodeSharedLocationAnswer } from "@brewbot/contracts/team-protocol/ui-block-location-v1";
 import {
   normalizeUiBlockSpec,
   UI_API_KEY_SCOPE_FIELD_ID,
@@ -43,8 +43,8 @@ import {
   type UiFormField,
   type UiVaultRequestField,
   uiBlockFallbackQuestions,
-} from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ui-blocks";
+import { sourceText } from "@brewbot/i18n/source";
 import type { SavedApiKey } from "../agent-api-keys";
 import type { BrowserToolArguments } from "../browser-tools";
 import { isWebProtocol, websiteUrl } from "../password-vault";
@@ -364,7 +364,7 @@ export function codexToolViewShown(item: unknown): boolean {
 }
 
 export function toolViewNote(server: string | null, tool: string | null): string {
-  return `${TOOL_VIEW_NOTE_TAG}OpenBot did not show the view of the tool ${server ?? "MCP"}.${tool ?? "tool"}: the user sees nothing of it. Do not write that it is displayed or shown, and correct an answer that already said so. Put the result itself in your answer, and draw a diagram or chart as a fenced mermaid block, or as a fenced html block when mermaid cannot show it.</openbot_tool_view_note>`;
+  return `${TOOL_VIEW_NOTE_TAG}BrewBot did not show the view of the tool ${server ?? "MCP"}.${tool ?? "tool"}: the user sees nothing of it. Do not write that it is displayed or shown, and correct an answer that already said so. Put the result itself in your answer, and draw a diagram or chart as a fenced mermaid block, or as a fenced html block when mermaid cannot show it.</openbot_tool_view_note>`;
 }
 
 export function codexAppNeedsAutoReview(item: unknown): boolean {
@@ -541,16 +541,16 @@ export function dynamicPromptResult(
 }
 
 const DETACHED_PROMPT_NOTE =
-  "The user has not answered yet. The question stays open in the chat until the user answers it, writes a new message, or OpenBot restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open. End your turn unless other work does not need the answer.";
+  "The user has not answered yet. The question stays open in the chat until the user answers it, writes a new message, or BrewBot restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, BrewBot tells you. Do not ask it again while it is open. End your turn unless other work does not need the answer.";
 
 export const OWNER_DECISION_PROMPT_NOTE =
-  "A member who cannot choose this card's owner-only action wrote a new message, so the card left this turn. It stays open in the chat until the server owner or an admin answers it or writes a new message, or OpenBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open, and do not ask the member to choose its owner-only action. Follow the new message now.";
+  "A member who cannot choose this card's owner-only action wrote a new message, so the card left this turn. It stays open in the chat until the server owner or an admin answers it or writes a new message, or BrewBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, BrewBot tells you. Do not ask it again while it is open, and do not ask the member to choose its owner-only action. Follow the new message now.";
 
 export const VAULT_FORM_OPEN_NOTE =
-  "The user has not saved the form yet. It stays open in the chat, also after a new message from the user, until the user saves or skips it, you show a new card or question in this chat, or OpenBot restarts. A save arrives as a later message from the user, which quotes the form title. Do not call request_vault_item for it again while it is open. Follow the user's new message if there is one. Otherwise end your turn unless other work does not need the form.";
+  "The user has not saved the form yet. It stays open in the chat, also after a new message from the user, until the user saves or skips it, you show a new card or question in this chat, or BrewBot restarts. A save arrives as a later message from the user, which quotes the form title. Do not call request_vault_item for it again while it is open. Follow the user's new message if there is one. Otherwise end your turn unless other work does not need the form.";
 
 export const SPOKEN_TURN_PROMPT_NOTE =
-  "The user spoke in a voice call, so the card left this turn. It stays open in the chat until the user answers it, writes a new message, you show a new card or question in this chat, or OpenBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open. Follow the spoken message now.";
+  "The user spoke in a voice call, so the card left this turn. It stays open in the chat until the user answers it, writes a new message, you show a new card or question in this chat, or BrewBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, BrewBot tells you. Do not ask it again while it is open. Follow the spoken message now.";
 
 const CLOSED_QUESTION_TITLE_LIMIT = 200;
 
@@ -960,7 +960,7 @@ function healthResultValue(request: UiBlockHealthRequest, text: string): HealthT
     return {
       status: "saved",
       entries: request.entries.map((entry, index) => ({ type: entry.type, status: written.results[index] })),
-      next: "denied: the user did not allow OpenBot to save this type in Apple Health. Tell the user which entries were not saved.",
+      next: "denied: the user did not allow BrewBot to save this type in Apple Health. Tell the user which entries were not saved.",
     };
   }
   const read = decodeHealthReadAnswer(text);
@@ -991,7 +991,7 @@ type VaultRequestArguments = BrowserToolArguments<"request_vault_item">;
 export const VAULT_WEBSITE_INVALID =
   "website must be an HTTP or HTTPS website, such as example.com or http://192.168.1.1.";
 
-const VAULT_REQUEST_WEBSITE_REFUSED = `${VAULT_WEBSITE_INVALID} The Vault keeps only website logins. Tell the user that OpenBot cannot keep this login in the Vault.`;
+const VAULT_REQUEST_WEBSITE_REFUSED = `${VAULT_WEBSITE_INVALID} The Vault keeps only website logins. Tell the user that BrewBot cannot keep this login in the Vault.`;
 
 const VAULT_REQUEST_WEBSITE_CREDENTIALS =
   "website must not hold a user name or password. Give the website without them, and the user name as username.";
@@ -1063,7 +1063,7 @@ export function vaultRequestFormSpec(args: VaultRequestArguments): UiBlockSpec |
   });
   return (
     normalizeUiBlockSpec({ type: "form", title: args.title, fields, submit: sourceText("status.agent.vaultSave") }) ??
-    "OpenBot could not show this form. Use a shorter title or shorter values and retry."
+    "BrewBot could not show this form. Use a shorter title or shorter values and retry."
   );
 }
 
@@ -1082,24 +1082,24 @@ export function vaultPromptResult(
 }
 
 const TAKEOVER_SIGN_IN_MISSING_NEXT =
-  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the OpenBot desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
+  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the BrewBot desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
 
 const TAKEOVER_SIGN_IN_UNCHECKED_NEXT =
-  "OpenBot cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
+  "BrewBot cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
 
 const TAKEOVER_USER_CANCELLED_NEXT =
   "The user selected Cancel. Do not call submit_secret or request_takeover again for this step, and do not try to get the same result another way. Say in your reply that the user cancelled it, and wait for the user before you try again.";
 
 const TAKEOVER_PAGE_RELOADED =
-  "The page did not answer because a script on it kept running, so OpenBot reloaded it before the user took over. Values that were on the page before the reload are gone.";
+  "The page did not answer because a script on it kept running, so BrewBot reloaded it before the user took over. Values that were on the page before the reload are gone.";
 
 const TAKEOVER_PAGE_CLEARED =
-  "OpenBot could not load the page again after the takeover, so it opened a blank page in this tab. Values that were on the page are gone.";
+  "BrewBot could not load the page again after the takeover, so it opened a blank page in this tab. Values that were on the page are gone.";
 
 const TAKEOVER_PAGE_CLEARED_NEXT =
   "Tell the user in one short sentence that the page closed and that this step must be done again. Then open the site again in this tab and repeat the step.";
 
-const TAKEOVER_PAGE_LOADING = "OpenBot is still loading the page again after the takeover.";
+const TAKEOVER_PAGE_LOADING = "BrewBot is still loading the page again after the takeover.";
 
 const TAKEOVER_PAGE_LOADING_NEXT =
   "Wait a few seconds, then take a fresh snapshot. While the page loads, a snapshot can say that the page is protected; then wait and try again. Do not call request_takeover again for this step.";
@@ -1114,7 +1114,7 @@ export interface ClearedSecretCode {
 
 function clearedCodeNext({ saved }: ClearedSecretCode): string {
   const retry = saved
-    ? "call submit_secret once more with the same loginId so that OpenBot fills a new code"
+    ? "call submit_secret once more with the same loginId so that BrewBot fills a new code"
     : "call submit_secret once more so that the user enters a new code";
   return `Take a fresh snapshot. If the page shows that the code was wrong or expired, ${retry}; this does not repeat the same submission. Otherwise continue the task. Never ask the user to type the code in the chat.`;
 }
@@ -1124,11 +1124,11 @@ function clearedCodeNote({ submission, password, saved }: ClearedSecretCode): st
   const sent = submission === "click" ? " and clicked the button" : submission === "enter" ? " and pressed Enter" : "";
   const passwordNote =
     password === "kept"
-      ? " The password that OpenBot entered stays in its field."
+      ? " The password that BrewBot entered stays in its field."
       : password === "removed"
-        ? " OpenBot also removed the password from its field."
+        ? " BrewBot also removed the password from its field."
         : "";
-  return `OpenBot ${entered}${sent}, but no new page loaded within 5 seconds, so OpenBot removed the code from its field. An empty code field does not mean that nothing was entered. OpenBot cannot tell whether the site accepted the code.${passwordNote}`;
+  return `BrewBot ${entered}${sent}, but no new page loaded within 5 seconds, so BrewBot removed the code from its field. An empty code field does not mean that nothing was entered. BrewBot cannot tell whether the site accepted the code.${passwordNote}`;
 }
 
 function browserTakeoverNotes(
@@ -1150,7 +1150,7 @@ function browserTakeoverNotes(
     ...(secureInputFailed === undefined
       ? {}
       : {
-          secureInput: `OpenBot could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
+          secureInput: `BrewBot could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
         }),
   };
 }
@@ -1268,7 +1268,7 @@ export function browserUserControlResult(): DynamicToolResult {
 }
 
 export function browserTakeoverError(
-  message = "OpenBot could not create a browser takeover request.",
+  message = "BrewBot could not create a browser takeover request.",
 ): DynamicToolResult {
   return {
     success: false,

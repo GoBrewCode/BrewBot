@@ -6,9 +6,9 @@ import {
   type WhatsAppOverview,
   type WhatsAppPairingRequest,
   type WhatsAppSender,
-} from "@openbot/contracts/ipc";
-import { APP_LANGUAGE_OPTIONS } from "@openbot/i18n/languages";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import { APP_LANGUAGE_OPTIONS } from "@brewbot/i18n/languages";
+import { errorReference } from "@brewbot/user-errors";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
@@ -173,7 +173,7 @@ export function WhatsAppConnectorPage({
   const text = useText();
   const { t, errorMessage } = text;
   const { theme } = useUniwind();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const {
     disconnectWhatsAppNumber,
     reconnectWhatsAppNumber,

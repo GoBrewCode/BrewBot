@@ -5,7 +5,7 @@ import {
   type SkillSuggestionTarget,
   skillConversationEvent,
   skillSuggestionTarget,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { chatTranscript, promptJson } from "./side-question";
 
 const WORK_STEP_LIMIT = 80;

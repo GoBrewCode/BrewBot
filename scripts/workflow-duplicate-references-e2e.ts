@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -14,7 +14,7 @@ const PICTURE_SIDE = 64;
 const REFERENCES = 2;
 const SOURCE = "image-original";
 const WAIT_MS = 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const clients = (argument("clients") ?? "local").split(",").filter(Boolean);
 const allowMutations = process.argv.includes("--allow-mutations");

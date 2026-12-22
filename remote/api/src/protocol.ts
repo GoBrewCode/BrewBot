@@ -1,21 +1,21 @@
-import { INGRESS_RESUME_TOKEN_LENGTH_LIMIT } from "@openbot/contracts/signal-protocol/ingress-resume";
-import { MCP_RELAY_CHUNK_BYTES_LIMIT, MCP_RELAY_HOST_STATUSES } from "@openbot/contracts/signal-protocol/mcp-relay";
+import { INGRESS_RESUME_TOKEN_LENGTH_LIMIT } from "@brewbot/contracts/signal-protocol/ingress-resume";
+import { MCP_RELAY_CHUNK_BYTES_LIMIT, MCP_RELAY_HOST_STATUSES } from "@brewbot/contracts/signal-protocol/mcp-relay";
 import {
   type SignalClientMessage,
   type SignalServerMessage,
   SLACK_DELIVERY_RESPONSE_BYTES_LIMIT,
-} from "@openbot/contracts/signal-protocol/messages";
+} from "@brewbot/contracts/signal-protocol/messages";
 import {
   TELEGRAM_BOT_ID_PATTERN,
   TELEGRAM_TEXT_LIMIT,
   type TelegramCallMethod,
   type TelegramCallParams,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   isWatchRelaySealed,
   WATCH_RELAY_REPLY_SEALED_LIMIT,
   type WatchRelayHostStatus,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import { z } from "zod";
 
 export type {
@@ -26,7 +26,7 @@ export type {
   SlackDeliveryKind,
   SlackDeliveryStatus,
   WebhookDeliveryStatus,
-} from "@openbot/contracts/signal-protocol/messages";
+} from "@brewbot/contracts/signal-protocol/messages";
 export {
   SIGNAL_CLIENT_RECONNECT_GRACE_MS,
   SIGNAL_DEFAULT_RECONNECT_GRACE_MS,
@@ -36,12 +36,12 @@ export {
   SLACK_DELIVERY_BODY_BYTES_LIMIT,
   SLACK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
   WEBHOOK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
-} from "@openbot/contracts/signal-protocol/messages";
-export type { RemoteTicketClaims } from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/messages";
+export type { RemoteTicketClaims } from "@brewbot/contracts/signal-protocol/ticket";
 export {
   REMOTE_TICKET_AUDIENCE,
   REMOTE_TICKET_PROTOCOL_VERSION,
-} from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/ticket";
 
 const identifierSchema = z
   .string()

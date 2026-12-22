@@ -9,67 +9,67 @@ import {
   type RoutineCalendarOwner,
   type RoutineRunPlace,
   type UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
 import {
   decodeRoutineCalendarPage,
   ROUTINE_CALENDAR_PAGE_ROUTE,
   ROUTINE_CALENDAR_PAGES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
 import {
   decodeRoutineCalendarResponse,
   ROUTINE_CALENDAR_CAPABILITY,
   ROUTINE_CALENDAR_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-calendar-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-v1";
 import {
   decodeRoutineCalendarWorkflowsResponse,
   ROUTINE_CALENDAR_WORKFLOWS_CAPABILITY,
   ROUTINE_CALENDAR_WORKFLOWS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-calendar-workflows-v1";
-import { ROUTINE_CARDS_CAPABILITY, ROUTINE_CARDS_ROUTES } from "@openbot/contracts/team-protocol/routine-cards-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-workflows-v1";
+import { ROUTINE_CARDS_CAPABILITY, ROUTINE_CARDS_ROUTES } from "@brewbot/contracts/team-protocol/routine-cards-v1";
 import {
   decodeRemovedRoutineCheckScript,
   decodeRoutineCheckScripts,
   ROUTINE_CHECK_SCRIPTS_CAPABILITY,
   ROUTINE_CHECK_SCRIPTS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-check-scripts-v1";
+} from "@brewbot/contracts/team-protocol/routine-check-scripts-v1";
 import {
   decodeRoutineEndTime,
   decodeRoutineEndTimes,
   ROUTINE_END_TIMES_CAPABILITY,
   ROUTINE_END_TIMES_ROUTES,
   type RoutineEndTimeEntry,
-} from "@openbot/contracts/team-protocol/routine-end-times-v1";
+} from "@brewbot/contracts/team-protocol/routine-end-times-v1";
 import {
   decodeRoutinePauseReasons,
   ROUTINE_PAUSE_REASONS_CAPABILITY,
   ROUTINE_PAUSE_REASONS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-pause-reasons-v1";
+} from "@brewbot/contracts/team-protocol/routine-pause-reasons-v1";
 import {
   decodeRoutineRunCommandResponse,
   ROUTINE_RUN_COMMAND_CAPABILITY,
   ROUTINE_RUN_COMMAND_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-command-v1";
+} from "@brewbot/contracts/team-protocol/routine-run-command-v1";
 import {
   decodeRoutineRunPlace,
   decodeRoutineRunPlaces,
   ROUTINE_RUN_PLACE_CAPABILITY,
   ROUTINE_RUN_PLACE_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-place-v1";
+} from "@brewbot/contracts/team-protocol/routine-run-place-v1";
 import {
   decodeOnceAgentRoutines,
   decodeOnceChannelRoutines,
   ROUTINES_ONCE_CAPABILITY,
   ROUTINES_ONCE_ROUTES,
-} from "@openbot/contracts/team-protocol/routines-once-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/routines-once-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   buildRoutineCalendar,
   type RoutineCalendarSource,
   readCalendarRecords,
-} from "@openbot/team-client/routine-calendar";
+} from "@brewbot/team-client/routine-calendar";
 import {
   createOnceAgentRoutine,
   isOnceSchedule,
@@ -77,7 +77,7 @@ import {
   type RoutinesOncePost,
   requireReleasedScheduleOn,
   updateAgentRoutineOnce,
-} from "@openbot/team-client/routines-once";
+} from "@brewbot/team-client/routines-once";
 import {
   isOnceRoutine,
   routineEndTimeInput,
@@ -86,7 +86,7 @@ import {
   withRoutineEndTimes,
   withRoutinePauseReasons,
   withRoutineRunPlaces,
-} from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
@@ -115,7 +115,7 @@ import {
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";
 
-const runPlaceLogger = createOpenBotLogger("routine-run-place");
+const runPlaceLogger = createBrewBotLogger("routine-run-place");
 
 interface RoutineIpcDependencies {
   service: AgentService;

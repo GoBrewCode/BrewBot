@@ -1,5 +1,5 @@
-import { BILLING_CURRENCIES, type BillingCurrency } from "@openbot/contracts/billing";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+import { BILLING_CURRENCIES, type BillingCurrency } from "@brewbot/contracts/billing";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { getLocales } from "expo-localization";
 
 export function localCurrency(allowed: readonly BillingCurrency[], fallback: BillingCurrency): BillingCurrency {

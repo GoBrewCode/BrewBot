@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} bukan JSON yang valid.",
-  "error.import.notAgentExport": "{manifest} bukan hasil ekspor agen OpenBot.",
+  "error.import.notAgentExport": "{manifest} bukan hasil ekspor agen BrewBot.",
   "error.import.newerExportSkill":
-    "Ekspor ini dibuat dengan keahlian ekspor yang lebih baru. Perbarui OpenBot dan coba lagi.",
+    "Ekspor ini dibuat dengan keahlian ekspor yang lebih baru. Perbarui BrewBot dan coba lagi.",
   "error.import.noAgents": "Tidak ada agen dalam ekspor.",
   "error.import.tooManyAgents": "Ekspor berisi lebih dari {limit} agen.",
   "error.import.tooManyChannels": "Ekspor berisi lebih dari {limit} saluran.",
@@ -51,7 +51,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Ekspor memerlukan ruang disk kosong sebesar {size} GB di server, sedangkan yang tersedia {free} GB. Kosongkan ruang di server, lalu pilih ekspor lagi.",
   "error.import.remoteZipTooLargeOldHost":
-    "Server ini menerima ekspor hingga 100 MB. Perbarui OpenBot di server untuk mengimpor ekspor yang lebih besar.",
+    "Server ini menerima ekspor hingga 100 MB. Perbarui BrewBot di server untuk mengimpor ekspor yang lebih besar.",
   "error.import.skillKept":
     "{name}: server sudah memiliki keahlian “{skill}” sehingga agen menggunakan keahlian itu. Minta admin memperbaruinya.",
   "error.import.skillRenamed":
@@ -66,11 +66,11 @@ export const messages = {
   "error.import.hermesSkillCodeAdded":
     "Ada kode yang belum ada saat profil dibaca. Baca ulang profil untuk mengizinkannya.",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot gagal mencatat agen yang berasal dari profil ini sehingga impor berikutnya akan menambahkannya sebagai agen baru.",
+    "{name}: BrewBot gagal mencatat agen yang berasal dari profil ini sehingga impor berikutnya akan menambahkannya sebagai agen baru.",
   "error.import.transferRemoteTooLarge":
     "Ukuran file transfer untuk server yang Anda ikuti harus kurang dari 100 MB. Nonaktifkan file ruang kerja atau kurangi jumlah agen yang diekspor.",
-  "error.import.transferNotFile": "File ini bukan file transfer OpenBot.",
-  "error.import.transferNewer": "File ini dibuat oleh versi OpenBot yang lebih baru. Perbarui OpenBot dan coba lagi.",
+  "error.import.transferNotFile": "File ini bukan file transfer BrewBot.",
+  "error.import.transferNewer": "File ini dibuat oleh versi BrewBot yang lebih baru. Perbarui BrewBot dan coba lagi.",
   "error.import.transferEmpty": "File tidak berisi agen maupun pengaturan.",
   "error.import.transferTooLarge":
     "Ukuran file transfer harus kurang dari 2 GB dan isinya kurang dari 50.000 file. Nonaktifkan file ruang kerja atau kurangi jumlah agen yang diekspor.",
@@ -105,7 +105,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Program lain sedang menggunakan “{item}”, sehingga ekspor tidak dapat membacanya. Tutup program tersebut, lalu coba lagi.",
   "error.import.transferFileNoAccess":
-    "OpenBot tidak memiliki izin untuk membaca “{item}”. Ubah izinnya, lalu coba lagi.",
+    "BrewBot tidak memiliki izin untuk membaca “{item}”. Ubah izinnya, lalu coba lagi.",
   "error.import.transferFilePathLong":
     "Jalur “{item}” terlalu panjang, sehingga ekspor tidak dapat membacanya. Pindahkan atau ganti namanya agar jalurnya lebih pendek, lalu coba lagi.",
   "error.import.transferFileUnreadable":
@@ -132,9 +132,9 @@ export const messages = {
   "error.import.transferWorkflowConnection":
     "{name}: pilih ulang koneksi Slack, Discord, atau Telegram untuk alur kerja setelah Anda menghubungkannya di sini.",
   "error.import.transferWorkflowNewer":
-    "{name}: beberapa langkah memerlukan versi OpenBot yang lebih baru. Langkah tersebut disimpan sebagai catatan terkunci.",
+    "{name}: beberapa langkah memerlukan versi BrewBot yang lebih baru. Langkah tersebut disimpan sebagai catatan terkunci.",
   "error.import.transferWorkflowNewerSettings":
-    "{name}: beberapa pengaturan memerlukan versi OpenBot yang lebih baru. Buka alur kerja dan periksa langkahnya.",
+    "{name}: beberapa pengaturan memerlukan versi BrewBot yang lebih baru. Buka alur kerja dan periksa langkahnya.",
   "error.import.transferWorkflowPaused": "Alur kerja yang diimpor dijeda. Periksa setiap alur kerja, lalu lanjutkan.",
   "error.import.transferHistorySkipped": "{name}: riwayat obrolan dalam file tidak valid sehingga tidak diimpor.",
   "error.import.transferChatsSkipped": { other: "{name}: {count} obrolan tidak diimpor." },

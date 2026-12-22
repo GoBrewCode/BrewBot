@@ -1,7 +1,7 @@
-import type { NearOwnerAction } from "@openbot/contracts/ipc";
-import type { McpInstallRefusal } from "@openbot/contracts/mcp-install-links";
-import type { WebMessagingInstallPlatform } from "@openbot/contracts/web-messaging-install";
-import type { AppTranslate } from "@openbot/i18n";
+import type { NearOwnerAction } from "@brewbot/contracts/ipc";
+import type { McpInstallRefusal } from "@brewbot/contracts/mcp-install-links";
+import type { WebMessagingInstallPlatform } from "@brewbot/contracts/web-messaging-install";
+import type { AppTranslate } from "@brewbot/i18n";
 import { DOWNLOAD_PLATFORMS, type DownloadPlatform } from "../../lib/download-platforms";
 import type { NearSignFailure } from "../../lib/near-sign-actions";
 import type { FailureKind } from "./MessagingConnectPage";

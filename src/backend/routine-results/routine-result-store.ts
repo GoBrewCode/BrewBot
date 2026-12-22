@@ -5,12 +5,12 @@ import {
   type RoutineResultDelivery,
   type RoutineResultDeliveryReason,
   type RoutineResultDestination,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 import { databaseRow, databaseRows } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 
 export interface RoutineResultOutgoing {
   runId: string;
@@ -35,9 +35,9 @@ const ROUTINE_RESULT_EXPIRY_MS = 24 * 60 * 60 * 1000;
 const DELIVERY_LIST_LIMIT = 50;
 
 export class RoutineResultStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: BrewBotDatabase) {
     this.#database = database;
   }
 

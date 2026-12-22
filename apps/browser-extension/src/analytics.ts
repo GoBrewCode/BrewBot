@@ -1,6 +1,6 @@
-import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import { analyticsOnByDefault, currentAnalyticsInstallId, newAnalyticsInstallId } from "@openbot/telemetry";
+import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
+import { analyticsOnByDefault, currentAnalyticsInstallId, newAnalyticsInstallId } from "@brewbot/telemetry";
 import { ASK_CHOICES, ASK_KINDS, type AskChoice, type AskKind } from "./client-browser-messages";
 import { type ExtensionSession, readSession, saveSession } from "./extension-storage";
 

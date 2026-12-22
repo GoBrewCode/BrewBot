@@ -1,10 +1,10 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { agentProviderName } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { agentProviderName } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Result, Schema } from "effect";
 import { codexCommandSteerNote, isTurnContextBlock } from "./agent/developer-instructions";
 import { LOG_TIMESTAMP_PREFIX } from "./agent/provider-diagnostics";
@@ -92,7 +92,7 @@ const CODEX_PERSISTENT_TURN_STALL_MS = 25 * 60 * 60_000;
 const CODEX_STALL_CHECK_MS = 60_000;
 const OUTPUT_ITEM_TYPES: ReadonlySet<unknown> = new Set(["agentMessage", "reasoning", "userMessage", "plan"]);
 
-const logger = createOpenBotLogger("codex-app-server");
+const logger = createBrewBotLogger("codex-app-server");
 
 interface SteerInFlight {
   readonly threadId: string;
@@ -1274,8 +1274,8 @@ export class CodexAppServerClient extends EventEmitter<ClientEvents> {
     const blocks = this.#turnContext.take(params.threadId, params);
     const input = this.#heardInput(isString(params.model) ? params.model : undefined, params.input);
     const {
-      openBotApiReference: _reference,
-      openBotStopNote: _stopNote,
+      brewBotApiReference: _reference,
+      brewBotStopNote: _stopNote,
       userLanguageSample: _languageSample,
       ...wire
     } = params;
@@ -1456,7 +1456,7 @@ export class CodexAppServerClient extends EventEmitter<ClientEvents> {
       if ("id" in message) {
         const requestTurn = notificationTurnKey(message.params);
         if (requestTurn !== null && this.#abandonedTurns.has(requestTurn)) {
-          this.#write({ id: message.id, error: { code: -32_000, message: "OpenBot stopped this turn." } });
+          this.#write({ id: message.id, error: { code: -32_000, message: "BrewBot stopped this turn." } });
           return;
         }
         const id = randomUUID();

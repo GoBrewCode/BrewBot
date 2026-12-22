@@ -1,4 +1,4 @@
-import type { WorkflowGraph, WorkflowNode, WorkflowStep } from "@openbot/contracts/ipc";
+import type { WorkflowGraph, WorkflowNode, WorkflowStep } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { Fragment, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -54,11 +54,11 @@ export function FlowStepCard({
 }) {
   const { t } = useText();
   const [control, grouped, danger, warning, accent] = useCSSVariable([
-    "--openbot-bg-control",
-    "--openbot-bg-grouped",
-    "--openbot-danger-text",
-    "--openbot-warning",
-    "--openbot-accent",
+    "--brewbot-bg-control",
+    "--brewbot-bg-grouped",
+    "--brewbot-danger-text",
+    "--brewbot-warning",
+    "--brewbot-accent",
   ]);
   const status = run?.step?.status;
   const ring = problem
@@ -160,7 +160,7 @@ export function FlowStepCard({
 
 function FlowJump({ label, loop }: { label: string; loop: boolean }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <View className="flex-row items-center justify-center gap-1.5 px-2 py-1" style={{ maxWidth: FLOW_CARD_WIDTH }}>
       <CornerDownLeft color={muted} size={14} />

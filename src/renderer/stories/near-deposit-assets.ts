@@ -1,4 +1,4 @@
-import type { NearDepositAsset } from "@openbot/contracts/ipc";
+import type { NearDepositAsset } from "@brewbot/contracts/ipc";
 
 export const STORY_DEPOSIT_ASSETS: NearDepositAsset[] = [
   { assetId: "nep141:wrap.near", symbol: "wNEAR", blockchain: "near" },

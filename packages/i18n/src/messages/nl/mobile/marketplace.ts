@@ -66,11 +66,11 @@ export const messages = {
   "mobile.marketplace.facts.accessMac": "Alleen Mac",
   "mobile.marketplace.permission.admin": "Alleen eigenaren en beheerders kunnen installeren uit de marktplaats.",
   "mobile.marketplace.error.agentUnsupported":
-    "Werk OpenBot bij op de server om agents uit de marktplaats toe te voegen.",
+    "Werk BrewBot bij op de server om agents uit de marktplaats toe te voegen.",
   "mobile.marketplace.error.agentUpdateUnsupported":
-    "Werk OpenBot bij op de server om agents uit de marktplaats bij te werken.",
+    "Werk BrewBot bij op de server om agents uit de marktplaats bij te werken.",
   "mobile.marketplace.error.signInUnsupported":
-    "Werk OpenBot bij op de server om vanaf je telefoon in te loggen bij apps.",
+    "Werk BrewBot bij op de server om vanaf je telefoon in te loggen bij apps.",
   "mobile.marketplace.agent.add": "Voeg agent toe",
   "mobile.marketplace.agent.adding": "Agent toevoegen",
   "mobile.marketplace.agent.update": "Werk agent bij",
@@ -109,7 +109,7 @@ export const messages = {
   "mobile.marketplace.app.stepReturn": "Kom hier terug. {name} wordt verbonden op je server.",
   "mobile.marketplace.app.stepBlank": "De laatste pagina laadt niet. Dat is juist.",
   "mobile.marketplace.app.stepCopy": "Tik op de adresbalk en kopieer het volledige adres.",
-  "mobile.marketplace.app.stepPaste": "Ga terug naar OpenBot en plak het adres hieronder.",
+  "mobile.marketplace.app.stepPaste": "Ga terug naar BrewBot en plak het adres hieronder.",
   "mobile.marketplace.app.openSignIn": "Open inlogpagina",
   "mobile.marketplace.app.keySecure": "De sleutel gaat alleen naar je server, via een versleutelde verbinding.",
   "mobile.marketplace.app.connecting": "Verbinden",
@@ -121,11 +121,11 @@ export const messages = {
   "mobile.marketplace.app.connectFailed": "De app is niet verbonden.",
   "mobile.marketplace.app.linkInvalid": "Gebruik een https-link op {hostname}.",
   "mobile.marketplace.app.docs": "Vraag een sleutel aan",
-  "mobile.marketplace.app.local": "Deze app draait op de computer met OpenBot. Stel de app in op die computer.",
+  "mobile.marketplace.app.local": "Deze app draait op de computer met BrewBot. Stel de app in op die computer.",
   "mobile.marketplace.app.needsMac":
-    "Deze app werkt alleen op een Mac waarop OpenBot draait, en deze server is geen Mac.",
+    "Deze app werkt alleen op een Mac waarop BrewBot draait, en deze server is geen Mac.",
   "mobile.marketplace.app.relayUnsupported":
-    "Voor deze app moet je inloggen in een browser. Werk OpenBot bij op de server, of verbind de app op de computer.",
+    "Voor deze app moet je inloggen in een browser. Werk BrewBot bij op de server, of verbind de app op de computer.",
   "mobile.marketplace.app.waiting": "Wachten op de inlogpagina…",
   "mobile.marketplace.app.openAgain": "Open de inlogpagina opnieuw",
   "mobile.marketplace.app.pasteLabel": "Adres na het inloggen",

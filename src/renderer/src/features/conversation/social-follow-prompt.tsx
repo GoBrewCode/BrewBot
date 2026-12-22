@@ -1,8 +1,8 @@
-import type { SentMessageStats } from "@openbot/contracts/ipc";
-import { dialogOpen, toast } from "@openbot/ui";
-import { type SocialFollowStep, SocialFollowToast } from "@openbot/ui/features/social-follow/SocialFollowToast";
-import type { SocialNetwork, SocialNetworkId } from "@openbot/ui/features/social-follow/social-networks";
-import { currentText } from "@openbot/ui/text";
+import type { SentMessageStats } from "@brewbot/contracts/ipc";
+import { dialogOpen, toast } from "@brewbot/ui";
+import { type SocialFollowStep, SocialFollowToast } from "@brewbot/ui/features/social-follow/SocialFollowToast";
+import type { SocialNetwork, SocialNetworkId } from "@brewbot/ui/features/social-follow/social-networks";
+import { currentText } from "@brewbot/ui/text";
 import { Option, Schema } from "effect";
 import { createSignal } from "solid-js";
 import { appPort } from "../../app-port";

@@ -79,12 +79,12 @@ export const messages = {
   "composer.voice.transcribing": "Sesli istem metne dökülüyor",
   "composer.voice.start": "İstemi sesle oluştur",
   "composer.voice.blocked":
-    "Mikrofon erişimi engellenmiş. Sistem ayarlarından OpenBot'un mikrofonu kullanmasına izin verin.",
+    "Mikrofon erişimi engellenmiş. Sistem ayarlarından BrewBot'un mikrofonu kullanmasına izin verin.",
   "composer.voice.noMicrophone": "Mikrofon bulunamadı.",
-  "composer.voice.startFailed": "Ses kaydı OpenBot tarafından başlatılamadı.",
+  "composer.voice.startFailed": "Ses kaydı BrewBot tarafından başlatılamadı.",
   "composer.voice.microphoneUnavailable":
-    "OpenBot mikrofonu açamadı. Mikrofonu kullanan diğer uygulamaları kapatın, bağlı olduğundan ve sistem ayarlarında izin verildiğinden emin olun, sonra tekrar deneyin.",
-  "composer.voice.transcribeFailed": "OpenBot bu kaydı metne dökemedi.",
+    "BrewBot mikrofonu açamadı. Mikrofonu kullanan diğer uygulamaları kapatın, bağlı olduğundan ve sistem ayarlarında izin verildiğinden emin olun, sonra tekrar deneyin.",
+  "composer.voice.transcribeFailed": "BrewBot bu kaydı metne dökemedi.",
   "composer.reply.toYou": "Mesajınız yanıtlanıyor",
   "composer.reply.toAgent": "Ajanı yanıtlıyorsunuz",
   "composer.reply.attachment": "Ek",

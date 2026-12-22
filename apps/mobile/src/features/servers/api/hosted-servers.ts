@@ -5,7 +5,7 @@ import {
   parseHostedServerCatalog,
   parseHostedServerList,
   parseHostedServerSummary,
-} from "@openbot/contracts/hosted-servers";
+} from "@brewbot/contracts/hosted-servers";
 import { type MobileSession, requestMobileAccount } from "@/features/auth/api/mobile-auth";
 import { mockHostedServerList } from "@/features/settings/api/server-plan-mock";
 import { devMockServerPlan } from "@/shared/lib/dev-feature-overrides";

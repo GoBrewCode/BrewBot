@@ -4,7 +4,7 @@ import type {
   RoutineCalendarInput,
   RoutineCalendarWorkflow,
   TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export type ScheduleChange = "calendar" | "workflows";
 

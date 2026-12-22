@@ -1,10 +1,10 @@
-import { AppLogo } from "@openbot/brand";
+import { AppLogo } from "@brewbot/brand";
 import {
   createOpenBotMcpInstallUrl,
   createWebAppMcpInstallPath,
   type McpInstallRequest,
   type McpInstallServer,
-} from "@openbot/contracts/mcp-install-links";
+} from "@brewbot/contracts/mcp-install-links";
 import { createSignal, For, Match, onCleanup, Switch } from "solid-js";
 import { Button } from "../ui/button";
 import { createOpenAppFallback, OpenAppFallbackDialog } from "./OpenAppFallback";

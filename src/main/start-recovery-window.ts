@@ -1,6 +1,6 @@
-import type { AppTextKey, AppTranslate, TranslatedLocale } from "@openbot/i18n";
-import { localeDirection } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { AppTextKey, AppTranslate, TranslatedLocale } from "@brewbot/i18n";
+import { localeDirection } from "@brewbot/i18n";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, BrowserWindow, dialog, nativeTheme, shell } from "electron";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { DOWNLOAD_URL, RELEASES_URL } from "./download-url";
@@ -9,7 +9,7 @@ import { exportStartDiagnostics } from "./maintenance-service";
 import type { StartAttemptsSummary } from "./start-attempts";
 import { recoveryPlushSvg } from "./start-recovery-plush";
 
-const logger = createOpenBotLogger("start-recovery");
+const logger = createBrewBotLogger("start-recovery");
 const ACTION_ORIGIN = "https://openbot.invalid";
 const ACTIONS = [
   "retry",

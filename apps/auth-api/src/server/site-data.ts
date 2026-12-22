@@ -1,7 +1,7 @@
-import { isAgentTemplateId } from "@openbot/contracts/agent-template-links";
-import type { MarketplaceAgentDetail } from "@openbot/contracts/ipc";
-import { isMarketplaceAgentId, isMarketplaceSkillSlug } from "@openbot/contracts/marketplace-links";
-import { isReferralCode } from "@openbot/contracts/referral";
+import { isAgentTemplateId } from "@brewbot/contracts/agent-template-links";
+import type { MarketplaceAgentDetail } from "@brewbot/contracts/ipc";
+import { isMarketplaceAgentId, isMarketplaceSkillSlug } from "@brewbot/contracts/marketplace-links";
+import { isReferralCode } from "@brewbot/contracts/referral";
 import type { MarketplaceAgentListing, MarketplaceAgentView, MarketplaceSkillView } from "../lib/marketplace";
 import { LIST_PRICE_PLANS, type PricingOffer } from "../lib/pricing-page";
 import { BillingError } from "./billing-errors";

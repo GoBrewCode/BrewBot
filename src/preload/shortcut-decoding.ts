@@ -12,8 +12,8 @@ import {
   type SelectionSpeechChange,
   type SelectionSpeechControls,
   type SelectionSpeechRequest,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 
 export function decodeGlobalShortcutStatus(value: unknown): GlobalShortcutStatus {
   if (isOneOf(GLOBAL_SHORTCUT_STATUS, value)) return value;

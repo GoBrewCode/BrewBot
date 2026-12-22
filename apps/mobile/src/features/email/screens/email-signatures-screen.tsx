@@ -1,4 +1,4 @@
-import { EMAIL_TEMPLATE_LIMITS, type EmailSignature } from "@openbot/contracts/ipc";
+import { EMAIL_TEMPLATE_LIMITS, type EmailSignature } from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { EmailAccountsNote, FormError } from "@/features/email/accounts/email-accounts-parts";

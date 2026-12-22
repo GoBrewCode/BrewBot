@@ -30,7 +30,7 @@ export function AccessLevelMenu<T extends string>({
   extra?: { label: string; onPress: () => void } | undefined;
   onChange: (value: T) => void;
 }) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const text = options.find((option) => option.value === value)?.label ?? "";
   const levels: MenuAction[] = options.map((option) => ({
     id: option.value,

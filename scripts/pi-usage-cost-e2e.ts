@@ -8,7 +8,7 @@ import { collectProviderUsage } from "../src/backend/agent/usage-collection";
 import type { AgentClient } from "../src/backend/agent-client";
 import { resolvePiCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { type AppServerNotification, getString, isRecord } from "../src/backend/protocol";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
@@ -131,7 +131,7 @@ try {
   const workspace = join(root, "workspace");
   await mkdir(workspace, { recursive: true });
 
-  const database = new OpenBotDatabase(join(root, "profile"));
+  const database = new BrewBotDatabase(join(root, "profile"));
   await runCauseEffect(database.initialize());
   const reader = new DatabaseSync(database.path);
   const cli = await runCauseEffect(resolvePiCli({ bundledExecutable: process.env.PI_CLI }));

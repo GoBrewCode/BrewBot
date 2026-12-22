@@ -1,6 +1,6 @@
-import { canPreviewAttachment, type StoredFileRow } from "@openbot/contracts/ipc";
-import type { AgentPickerAgent } from "@openbot/ui/features/agents/AgentPicker";
-import { ConversationFilesPanel } from "@openbot/ui/features/files/ConversationFilesPanel";
+import { canPreviewAttachment, type StoredFileRow } from "@brewbot/contracts/ipc";
+import type { AgentPickerAgent } from "@brewbot/ui/features/agents/AgentPicker";
+import { ConversationFilesPanel } from "@brewbot/ui/features/files/ConversationFilesPanel";
 import type { JSX } from "@solidjs/web";
 import { type FilesPort, filesPort } from "./files-port";
 import { createStorageUsage } from "./storage-usage";

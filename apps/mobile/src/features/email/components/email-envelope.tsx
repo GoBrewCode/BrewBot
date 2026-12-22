@@ -13,7 +13,7 @@ export const ENVELOPE_RADIUS = 18;
 const FLAP_HEIGHT = ENVELOPE_HEIGHT * 0.56;
 
 export function useEnvelopeColors() {
-  const [paper, flap] = useCSSVariable(["--openbot-bg-grouped", "--openbot-border-grouped"]);
+  const [paper, flap] = useCSSVariable(["--brewbot-bg-grouped", "--brewbot-border-grouped"]);
   return { paper: String(paper), flap: String(flap) };
 }
 

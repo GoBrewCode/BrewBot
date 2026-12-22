@@ -1,16 +1,16 @@
 import { EventEmitter } from "node:events";
 import { readFile, realpath } from "node:fs/promises";
 import { toNamespacedPath } from "node:path";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import {
   type Connection,
   type SendUserTurnOptions,
   type SpawnedMspConnection,
   spawnMspConnection,
 } from "@muse-code/sdk";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
 import { Effect, Exit, Fiber, Option, Result, Schema, Scope } from "effect";
 import { ACP_SESSION_PROCESS_START_TIMEOUT_MS } from "./acp-client";
 import { shownFailureDetail } from "./acp-flavor";
@@ -132,7 +132,7 @@ interface MuseThread {
   museRuns: boolean;
 }
 
-const logger = createOpenBotLogger("muse-client");
+const logger = createBrewBotLogger("muse-client");
 const MUSE_FAILURE_REASON_LIMIT = 500;
 const MUSE_WAITING_EVENTS = new Set(["view/gap", "approval/requested", "approval/updated", "userInput/requested"]);
 const MUSE_LIVE_SUBAGENT_STATUSES = new Set(["accepted", "running"]);
@@ -535,7 +535,7 @@ export class MuseAgentClient extends EventEmitter<ClientEvents> implements Agent
   }
   #notificationFailed(method: string, params: unknown, error: unknown): void {
     if (this.#stopping || !this.#running) return;
-    logger.warn("OpenBot could not handle a Muse event.", { method, reason: this.#failureReason(error) });
+    logger.warn("BrewBot could not handle a Muse event.", { method, reason: this.#failureReason(error) });
     if (MUSE_WAITING_EVENTS.has(method)) this.#fail(error);
     else if (method === "turn/completed") this.#endFailedTurn(params, false);
     else if (method.startsWith("item/")) this.#endFailedTurn(params, true);

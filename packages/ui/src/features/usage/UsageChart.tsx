@@ -1,4 +1,4 @@
-import type { HostAnalytics } from "@openbot/contracts/ipc";
+import type { HostAnalytics } from "@brewbot/contracts/ipc";
 import {
   Bar,
   BarChart,
@@ -10,7 +10,7 @@ import {
   type TooltipContentProps,
   XAxis,
   YAxis,
-} from "@openbot/ui/chart";
+} from "@brewbot/ui/chart";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { UsageProviderMark } from "./UsageProviderMark";
@@ -93,7 +93,7 @@ function UsageChartView(props: UsageChartProps) {
       series: daily.series,
       rows: usageBucketRows(daily.rows, daily.series, bucket),
       named,
-      fill: (provider: string) => (named ? seriesColor(provider) : "var(--openbot-accent)"),
+      fill: (provider: string) => (named ? seriesColor(provider) : "var(--brewbot-accent)"),
       formatValue: (value: number) =>
         metric === "cost" ? usageCost(value, text) : t("usage.tokensAmount", { tokens: usageNumber(value, text) }),
       formatAxis: (value: unknown) =>
@@ -138,14 +138,14 @@ function UsageChartView(props: UsageChartProps) {
           tabIndex={0}
           aria-label={props.label}
         >
-          <CartesianGrid vertical={false} stroke="var(--openbot-border)" />
+          <CartesianGrid vertical={false} stroke="var(--brewbot-border)" />
           <XAxis
             dataKey="date"
             tickLine={false}
             axisLine={false}
             minTickGap={24}
             tickMargin={10}
-            stroke="var(--openbot-text-muted)"
+            stroke="var(--brewbot-text-muted)"
             tickFormatter={chart().formatTick}
           />
           <YAxis
@@ -153,7 +153,7 @@ function UsageChartView(props: UsageChartProps) {
             axisLine={false}
             width="auto"
             tickCount={5}
-            stroke="var(--openbot-text-muted)"
+            stroke="var(--brewbot-text-muted)"
             tickFormatter={chart().formatAxis}
           />
           <ChartTooltip

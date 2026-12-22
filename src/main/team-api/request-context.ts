@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import type { AgentAccessLevel, TeamMemberSummary } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import type { AgentAccessLevel, TeamMemberSummary } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export type RouteOutcome = "handled" | "unmatched";
 

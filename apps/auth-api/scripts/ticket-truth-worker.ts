@@ -1,4 +1,4 @@
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
 import { Effect } from "effect";
 import { decodeJwt } from "jose";
 import { D1AuthRepository } from "../src/server/d1-auth-repository";

@@ -15,7 +15,7 @@ import {
   WHISPER_TURBO_MODEL_FILES,
   ZIPFORMER_THAI_MODEL_DIRECTORY,
   ZIPFORMER_THAI_MODEL_FILES,
-} from "@openbot/contracts/speech-models";
+} from "@brewbot/contracts/speech-models";
 import * as Device from "expo-device";
 import { createModelDownload, type ModelDownload } from "./model-download";
 import { speechNative } from "./speech-native";

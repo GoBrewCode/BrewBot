@@ -1,13 +1,13 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { imageSizeFromBytes } from "@openbot/contracts/image-size";
+import { imageSizeFromBytes } from "@brewbot/contracts/image-size";
 import {
   ATTACHMENT_PREVIEW_EDGE,
   ATTACHMENT_PREVIEW_SOURCE_BYTES,
   ATTACHMENT_PREVIEW_SOURCE_PIXELS,
-} from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/attachment-preview-v1";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect } from "effect";
 import { type NativeImage, nativeImage } from "electron";
 import { rgbaToThumbHash } from "thumbhash";
@@ -114,7 +114,7 @@ function hash(value: string): string {
 
 export class AttachmentPreviews {
   readonly #root: string;
-  readonly #logger = createOpenBotLogger("attachment-previews");
+  readonly #logger = createBrewBotLogger("attachment-previews");
   readonly #known = new Map<string, PreviewFile | "source">();
   readonly #pending = new Map<string, Deferred.Deferred<PreviewFile | "source">>();
   #written = 0;

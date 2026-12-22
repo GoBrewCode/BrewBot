@@ -5,7 +5,7 @@ import {
   type EmailSecurity,
   type EmailServer,
   isEmailAddress,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Button,
   ChevronDown,
@@ -17,8 +17,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, createStore, createUniqueId, Show } from "solid-js";
 import { EMAIL_ERROR_KEYS, EMAIL_PROVIDER_NAMES, type EmailModel } from "./email-model";
 

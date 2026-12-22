@@ -5,14 +5,14 @@ import {
   letterFromText,
   renderEmailDesign,
   renderSignatureCardEmail,
-} from "@openbot/brand/email-designs";
+} from "@brewbot/brand/email-designs";
 import type {
   EmailMessageRef,
   EmailSendInput,
   EmailSignatureCard,
   EmailTemplatePicture,
   EmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { createTransport } from "nodemailer";
 import MailComposer from "nodemailer/lib/mail-composer";

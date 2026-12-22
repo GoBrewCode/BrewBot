@@ -14,7 +14,7 @@ export const messages = {
   "skill.loadingDetails": "Caricamento dei dettagli in corso…",
   "skill.emptyEnabled": "Questo agente non ha skill abilitate.",
   "skill.emptyAssigned": "A questo agente non è ancora stata assegnata nessuna skill.",
-  "skill.folderSkill": "Questa skill non è stata installata da OpenBot. Puoi modificarla o rimuoverla in {location}.",
+  "skill.folderSkill": "Questa skill non è stata installata da BrewBot. Puoi modificarla o rimuoverla in {location}.",
   "skill.moreFor": "Altro su {name}",
   "skill.update": "Aggiorna",
   "skill.updateName": "Aggiorna la skill {name}",
@@ -35,7 +35,7 @@ export const messages = {
     "Aggiornare questa skill sostituisce i file locali con l’ultimo pacchetto della skill. Le tue modifiche in questa cartella della skill andranno perse.",
   "skill.confirm.removeModifiedBody":
     "Questa skill ha modifiche locali nel workspace dell’agente. Rimuovi elimina quei file. I messaggi originali della chat restano.",
-  "skill.confirm.removeBody": "OpenBot rimuoverà questa skill dall’agente. La cronologia della chat resta.",
+  "skill.confirm.removeBody": "BrewBot rimuoverà questa skill dall’agente. La cronologia della chat resta.",
   "skill.confirm.replace": "Sostituisci la skill",
   "skill.confirm.remove": "Rimuovi la skill",
   "skill.unavailable.readOnly": "Le skill remote sono in sola lettura.",
@@ -75,5 +75,5 @@ export const messages = {
   "skill.marketplace.undone": "La modifica a {name} è annullata.",
   "skill.marketplace.confirmAgents": "Agenti: {agents}.",
   "skill.marketplace.limitReason": "Un agente può avere fino a {limit} skill.",
-  "skill.marketplace.cannotRemove": "OpenBot non può rimuovere una skill integrata né una skill che non ha installato.",
+  "skill.marketplace.cannotRemove": "BrewBot non può rimuovere una skill integrata né una skill che non ha installato.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Argumen pencarian alat tidak valid. Gunakan skema yang ditetapkan dan nama lengkap asli alat.",
   "error.agent.mcpTaskToolsOff":
-    "Alat tidak dijalankan. Alat OpenBot nonaktif dalam tugas yang dikirim oleh server lain atau aplikasi. Hanya delegasi yang berjalan, jika akses pengirim mengizinkannya. Jangan mencoba alat OpenBot lain dalam tugas ini. Berikan jawaban Anda sebagai teks. Jika alat dari server yang mengirim tugas menerima file, Anda dapat mengirim file dengan alat itu.",
+    "Alat tidak dijalankan. Alat BrewBot nonaktif dalam tugas yang dikirim oleh server lain atau aplikasi. Hanya delegasi yang berjalan, jika akses pengirim mengizinkannya. Jangan mencoba alat BrewBot lain dalam tugas ini. Berikan jawaban Anda sebagai teks. Jika alat dari server yang mengirim tugas menerima file, Anda dapat mengirim file dengan alat itu.",
   "error.agent.toolCallArgumentsNotObject":
     "Alat tidak dijalankan. Dalam tool_call, nilai arguments harus berupa objek JSON, bukan teks. Kirim ulang panggilan dengan objek sebagai nilai arguments.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "Alat tidak dijalankan. {name} memerlukan objek atau daftar di {paths}, tetapi semua item daftar ini diterima sebagai null. Kirim ulang panggilan dengan setiap item tersebut dalam bentuk string yang berisi JSON-nya.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe tidak menemukan alat OpenBot bernama {names}. Alat ini hanya menjelaskan alat OpenBot dan browser yang tercantum di openbot.tool_search, bukan alat MCP.",
+    "tool_describe tidak menemukan alat BrewBot bernama {names}. Alat ini hanya menjelaskan alat BrewBot dan browser yang tercantum di openbot.tool_search, bukan alat MCP.",
   "error.agent.toolDescribeDiscoveryNames":
     "Panggil {names} secara langsung. tool_describe tidak menjelaskan alat pencarian alat.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -51,12 +51,12 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "File instruksi terlalu besar untuk dibuka di sini. Persingkat isinya di editor teks.",
   "error.agent.instructionsOutside":
-    "File instruksi mengarah ke lokasi di luar ruang kerja agen sehingga OpenBot tidak membukanya.",
+    "File instruksi mengarah ke lokasi di luar ruang kerja agen sehingga BrewBot tidak membukanya.",
   "error.agent.instructionsReadFailed": "Gagal membaca file instruksi.",
   "error.agent.instructionsSaveFailed": "Gagal menyimpan file instruksi.",
   "error.agent.profileGenerationBusy": "Pembuatan profil sedang sibuk. Coba lagi sebentar lagi.",
   "error.agent.instructionsHiddenSecrets":
-    "Instruksi berisi rahasia yang tidak dapat dilihat skrip. Ubah instruksi di pengaturan agen di OpenBot.",
+    "Instruksi berisi rahasia yang tidak dapat dilihat skrip. Ubah instruksi di pengaturan agen di BrewBot.",
   "error.agent.instructionsChanged":
     "Agen mengubah file instruksi. Perubahan terakhir Anda tidak tersimpan. Ulangi perubahan itu.",
   "error.agent.initialMessageRequired": "Masukkan pesan awal.",
@@ -116,21 +116,21 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "Agen berubah saat diduplikasi. Coba lagi.",
   "error.agent.duplicatedAgentGone": "Salinan agen sudah tidak ada.",
   "error.agent.stateCorrupt":
-    "Data status agen rusak atau berasal dari versi OpenBot yang lebih baru. OpenBot tidak akan menimpanya.",
+    "Data status agen rusak atau berasal dari versi BrewBot yang lebih baru. BrewBot tidak akan menimpanya.",
   "error.agent.oldRoleField":
-    "Profil agen yang tersimpan menggunakan kolom role lama. Perbarui data sebelum memulai OpenBot.",
-  "error.agent.duplicateIds": "Data status agen berisi ID agen duplikat. OpenBot tidak akan menimpanya.",
-  "error.agent.copyNameFailed": "OpenBot gagal membuat nama unik untuk salinan agen.",
+    "Profil agen yang tersimpan menggunakan kolom role lama. Perbarui data sebelum memulai BrewBot.",
+  "error.agent.duplicateIds": "Data status agen berisi ID agen duplikat. BrewBot tidak akan menimpanya.",
+  "error.agent.copyNameFailed": "BrewBot gagal membuat nama unik untuk salinan agen.",
   "error.agent.endpointRemoved": "Endpoint yang digunakan agen ini telah dihapus. Pilih model lain untuk agen ini.",
   "error.agent.turnStalled":
-    "{provider} berhenti merespons sehingga OpenBot mengakhiri giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} berhenti merespons sehingga BrewBot mengakhiri giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.stepStalled":
-    "Langkah “{detail}” tidak menunjukkan kemajuan dalam waktu lama sehingga OpenBot mengakhiri giliran ini. Kirim ulang pesan.",
+    "Langkah “{detail}” tidak menunjukkan kemajuan dalam waktu lama sehingga BrewBot mengakhiri giliran ini. Kirim ulang pesan.",
   "error.agent.promptCancelled": "{provider} membatalkan pesan ini sebelum mulai memprosesnya. Kirim ulang pesan.",
   "error.agent.toolLoopStopped":
-    "{provider} berkali-kali mengulangi langkah yang gagal sehingga OpenBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} berkali-kali mengulangi langkah yang gagal sehingga BrewBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.repeatedStepStopped":
-    "{provider} mengulangi langkah yang sama berkali-kali sehingga OpenBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} mengulangi langkah yang sama berkali-kali sehingga BrewBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.answerCutOff":
     "Agen berhenti sebelum menyelesaikan jawabannya sehingga jawaban tidak lengkap. Kirim ulang pesan.",
   "error.agent.compactionConnectionLost":
@@ -138,11 +138,11 @@ export const messages = {
   "error.agent.compactionConnectionLostAddress":
     "Koneksi terputus saat agen memadatkan konteksnya sehingga tugas berhenti. Periksa koneksi internet. Pastikan juga nilai {variable} di bagian Variabel dalam pengaturan {provider} adalah alamat API layanan model Anda, yang biasanya berakhiran /v1. Lalu kirim pesan.",
   "error.agent.compactionLoopStopped":
-    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. OpenBot menghentikan giliran ini. Pilih model dengan jendela konteks yang lebih besar. Jika Anda atau agen mengubah waktu pemadatan {provider}, batalkan perubahan itu.",
+    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. BrewBot menghentikan giliran ini. Pilih model dengan jendela konteks yang lebih besar. Jika Anda atau agen mengubah waktu pemadatan {provider}, batalkan perubahan itu.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. OpenBot menghentikan giliran ini. Pesan Anda berikutnya akan memulai sesi {provider} baru di obrolan ini. Agen mungkin melupakan beberapa detail pekerjaan sebelumnya, jadi ulangi informasi penting.",
+    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. BrewBot menghentikan giliran ini. Pesan Anda berikutnya akan memulai sesi {provider} baru di obrolan ini. Agen mungkin melupakan beberapa detail pekerjaan sebelumnya, jadi ulangi informasi penting.",
   "error.agent.compactionRepeatStopped":
-    "{provider} harus berulang kali mempersingkat obrolan ini dalam satu giliran karena file atau hasil alat terlalu besar untuk jendela konteks model. OpenBot menghentikan giliran ini. Minta agen membaca bagian file yang lebih kecil atau pilih model dengan jendela konteks yang lebih besar.",
+    "{provider} harus berulang kali mempersingkat obrolan ini dalam satu giliran karena file atau hasil alat terlalu besar untuk jendela konteks model. BrewBot menghentikan giliran ini. Minta agen membaca bagian file yang lebih kecil atau pilih model dengan jendela konteks yang lebih besar.",
   "error.agent.selectedGone": "Agen yang dipilih sudah tidak ada.",
   "error.agent.profileEndpointsChanged": "Endpoint khusus berubah selama proses pembuatan. Coba lagi.",
   "error.agent.profileInvalid": "Penyedia mengembalikan profil yang tidak valid. Coba ubah prompt Anda.",
@@ -158,21 +158,21 @@ export const messages = {
   "error.agent.stopBeforeDelete": "Hentikan agen dan batalkan pesan dalam antreannya sebelum menghapus agen.",
   "error.agent.deleteIncomplete": "Sebagian data agen gagal dihapus. Coba hapus agen lagi.",
   "error.agent.deleteFolderInUse":
-    "Agen lain masih menggunakan folder agen ini untuk tugasnya. Hapus lagi agen ini setelah tugas itu selesai atau setelah Anda memulai ulang OpenBot.",
+    "Agen lain masih menggunakan folder agen ini untuk tugasnya. Hapus lagi agen ini setelah tugas itu selesai atau setelah Anda memulai ulang BrewBot.",
   "error.agent.deleteFolderLocked":
     "Program lain masih menggunakan folder agen ini, misalnya program yang dimulai oleh agen. Tutup program itu atau mulai ulang komputer yang menjalankan agen ini, lalu hapus agen lagi.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot tidak memiliki izin untuk menghapus beberapa file di folder agen ini. Minta administrator komputer yang menjalankan agen ini untuk menghapus file tersebut, lalu hapus agen lagi.",
+    "BrewBot tidak memiliki izin untuk menghapus beberapa file di folder agen ini. Minta administrator komputer yang menjalankan agen ini untuk menghapus file tersebut, lalu hapus agen lagi.",
   "error.agent.deleteWhenFolderFree":
-    "Agen lain masih menggunakan folder agen ini untuk tugasnya. OpenBot akan menghapus agen ini setelah tugas itu selesai.",
+    "Agen lain masih menggunakan folder agen ini untuk tugasnya. BrewBot akan menghapus agen ini setelah tugas itu selesai.",
   "error.agent.duplicationBusy": "Agen ini sedang diduplikasi.",
   "error.agent.waitBeforeDuplicate": "Tunggu hingga agen selesai dan antreannya kosong sebelum menduplikasinya.",
   "error.agent.saveOtherAgent": "Data tersimpan ini milik agen lain.",
   "error.agent.savedGone": "Agen yang disimpan sudah tidak ada.",
   "error.agent.storedProfileUnreadable":
-    "Nilai “{field}” pada salah satu profil agen yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai OpenBot.",
+    "Nilai “{field}” pada salah satu profil agen yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai BrewBot.",
   "error.agent.storedProfileUnreadableId":
-    "Nilai “{field}” pada profil agen {id} yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai OpenBot.",
+    "Nilai “{field}” pada profil agen {id} yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai BrewBot.",
   "error.agent.queueEditRejected": "Perubahan antrean ditolak: {reason}",
   "error.agent.computerUseLocalOnly": "Kendali Komputer hanya dapat diubah di komputer yang menjalankan agen.",
   "error.agent.automationLocalOnly": "Skrip lokal hanya dapat diizinkan di komputer yang menjalankan agen.",
@@ -207,7 +207,7 @@ export const messages = {
   "error.agent.lowMemoryServer":
     "Memori server ini hampir habis. Pesan Anda masuk antrean dan mulai diproses saat memori tersedia.",
   "error.agent.workspaceOnlyToolMissing":
-    "Izin Hanya ruang kerja memerlukan {tool}, tetapi OpenBot tidak menemukannya. Instal alat tersebut atau pilih Akses penuh di pengaturan agen.",
+    "Izin Hanya ruang kerja memerlukan {tool}, tetapi BrewBot tidak menemukannya. Instal alat tersebut atau pilih Akses penuh di pengaturan agen.",
   "error.agent.codexSandboxUnavailable":
     "Izin Hanya ruang kerja memerlukan sandbox Codex. Codex tidak dapat memulainya di komputer ini sehingga perintah agen gagal. Pilih Tanya dulu atau Akses penuh di pengaturan agen.",
   "error.agent.codexSandboxLinkRefused":
@@ -227,7 +227,7 @@ export const messages = {
     "Tangkapan layar tidak dapat diambil dalam percakapan Slack, Discord, atau Telegram karena orang lain menerima file percakapan tersebut.",
   "error.agent.screenCaptureDeclined": "Pengguna tidak mengizinkan tangkapan layar ini. Tidak ada gambar yang diambil.",
   "error.agent.creditMediaDeclined": "Pengguna tidak mengizinkan pembuatan ini. Tidak ada kredit yang digunakan.",
-  "error.agent.creditMediaNotSaved": "File berhasil dibuat, tetapi OpenBot gagal menyimpannya di obrolan.",
+  "error.agent.creditMediaNotSaved": "File berhasil dibuat, tetapi BrewBot gagal menyimpannya di obrolan.",
   "error.agent.mcpServerDeclined": "Pengguna tidak mengizinkan perubahan server MCP ini. Tidak ada yang berubah.",
   "error.agent.mcpToolDeclined": "Pengguna tidak mengizinkan panggilan alat MCP ini. Alat tidak dijalankan.",
   "error.agent.mcpServerNotSaved": "Server MCP tidak merespons sehingga tidak disimpan. {error}",
@@ -236,9 +236,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "Server MCP {name} menjalankan perintah lokal sehingga tidak menerima header. Minta pengguna memasukkan kuncinya di Marketplace > Aplikasi > {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "Hanya pengguna OpenBot ini yang sedang mengobrol dengan Anda yang dapat memberikan kunci server MCP {name}. Minta pengguna memasukkannya di Marketplace > Aplikasi > {name}.",
+    "Hanya pengguna BrewBot ini yang sedang mengobrol dengan Anda yang dapat memberikan kunci server MCP {name}. Minta pengguna memasukkannya di Marketplace > Aplikasi > {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} merupakan bagian dari OpenBot sehingga alat MCP tidak dapat menguji, mengaktifkan, menonaktifkan, atau menghapusnya. Pengguna mengaturnya di komputer yang menjalankan OpenBot. Koneksi GitHub ada di Marketplace > Aplikasi > GitHub, dan Kendali Komputer di Pengaturan > Kendali Komputer.",
+    "{name} merupakan bagian dari BrewBot sehingga alat MCP tidak dapat menguji, mengaktifkan, menonaktifkan, atau menghapusnya. Pengguna mengaturnya di komputer yang menjalankan BrewBot. Koneksi GitHub ada di Marketplace > Aplikasi > GitHub, dan Kendali Komputer di Pengaturan > Kendali Komputer.",
   "error.agent.mcpServerUnknown":
     "Tidak ada server MCP bernama {name}. Panggil list_mcp_servers untuk melihat daftar nama.",
   "error.agent.screenCaptureWindowMissing":
@@ -248,14 +248,14 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Area tersebut tidak berada dalam satu layar. Gunakan titik desktop di dalam batas satu layar dari list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot tidak memiliki izin Perekaman Layar. Minta pengguna membuka Pengaturan Sistem > Privasi & Keamanan > Perekaman Layar & Audio Sistem, mengaktifkan OpenBot, lalu menutup dan membuka kembali OpenBot.",
+    "BrewBot tidak memiliki izin Perekaman Layar. Minta pengguna membuka Pengaturan Sistem > Privasi & Keamanan > Perekaman Layar & Audio Sistem, mengaktifkan BrewBot, lalu menutup dan membuka kembali BrewBot.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot belum memiliki izin Perekaman Layar sehingga tidak dapat menampilkan daftar jendela. Untuk mengambil tangkapan layar, panggil capture_screen dengan target screen. Pengguna menyetujui pengambilan gambar terlebih dahulu, lalu macOS dapat meminta izin tersebut.",
+    "BrewBot belum memiliki izin Perekaman Layar sehingga tidak dapat menampilkan daftar jendela. Untuk mengambil tangkapan layar, panggil capture_screen dengan target screen. Pengguna menyetujui pengambilan gambar terlebih dahulu, lalu macOS dapat meminta izin tersebut.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows memberikan gambar kosong. Minta pengguna membuka kunci komputer dan menutup konten yang dilindungi. Kebijakan organisasi juga dapat mencegah pengambilan tangkapan layar.",
   "error.agent.screenCaptureFailed": "Gagal mengambil tangkapan layar. Coba lagi.",
   "error.agent.screenCaptureDenied":
-    "Desktop Anda tidak mengizinkan OpenBot mengambil tangkapan layar. Izinkan OpenBot mengambil tangkapan layar di pengaturan privasi desktop, lalu coba lagi.",
+    "Desktop Anda tidak mengizinkan BrewBot mengambil tangkapan layar. Izinkan BrewBot mengambil tangkapan layar di pengaturan privasi desktop, lalu coba lagi.",
   "error.agent.terminalNoAgent": "Folder agen ini tidak ada di komputer ini.",
   "error.agent.terminalFailed": "Terminal gagal dimulai.",
   "error.agent.retryUnavailable": "Giliran ini belum dapat dicoba lagi.",

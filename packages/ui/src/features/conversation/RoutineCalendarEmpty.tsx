@@ -1,6 +1,6 @@
-import type { AppTextKey } from "@openbot/i18n";
-import { type CalendarDay, calendarDayDate, calendarMonthStart } from "@openbot/team-client/routine-calendar-dates";
-import { Button, buttonVariants, Check, DropdownMenu } from "@openbot/ui";
+import type { AppTextKey } from "@brewbot/i18n";
+import { type CalendarDay, calendarDayDate, calendarMonthStart } from "@brewbot/team-client/routine-calendar-dates";
+import { Button, buttonVariants, Check, DropdownMenu } from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, For, Match, onSettled, Show, Switch } from "solid-js";
 import { useAmbientMotion } from "../../ambient-motion";
 import { useText } from "../../text";

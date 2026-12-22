@@ -1,8 +1,8 @@
 import {
   PROMPT_SUGGESTION_CAPABILITY,
   PROMPT_SUGGESTION_ROUTES,
-} from "@openbot/contracts/team-protocol/prompt-suggestion-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/prompt-suggestion-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

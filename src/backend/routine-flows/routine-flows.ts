@@ -13,17 +13,17 @@ import type {
   SaveRoutineFlowPositionInput,
   StopRoutineFlowRunInput,
   UpdateRoutineFlowLinkInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { nextValidRoutineOccurrence, routineOnceInstant } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { nextValidRoutineOccurrence, routineOnceInstant } from "@brewbot/team-client/routine-schedule";
 import { Context, Duration, Effect, Exit, Layer, ManagedRuntime, Schema, Scope, Semaphore } from "effect";
 import { quietRoutineRun } from "../agent/routine-quiet-runs";
 import { coalescedPasses } from "../coalesced-passes";
 import { routineFlowDepths } from "./routine-flow-graph";
 import { RoutineFlowError, type RoutineFlowRun, type RoutineFlowStore } from "./routine-flow-store";
 
-const logger = createOpenBotLogger("routine-flows");
+const logger = createBrewBotLogger("routine-flows");
 
 const SWEEP_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const FULL_SWEEP_INTERVAL_MS = 30 * 60 * 1000;

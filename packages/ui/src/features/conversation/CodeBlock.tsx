@@ -1,5 +1,5 @@
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { Button, Check, Copy, LabelTooltip, LabelTooltipTrigger, WrapText } from "@openbot/ui";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
+import { Button, Check, Copy, LabelTooltip, LabelTooltipTrigger, WrapText } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { type ShjBuiltinLanguage, type ShjToken, tokenize } from "@speed-highlight/core";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";

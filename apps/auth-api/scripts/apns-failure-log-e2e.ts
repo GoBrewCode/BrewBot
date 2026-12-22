@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { type ApnsRelayResult, ApnsRelaySender } from "../src/server/live-activity-relay";
 

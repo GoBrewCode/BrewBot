@@ -51,7 +51,7 @@ export const messages = {
   "memory.clearAll": "Apagar todas as memórias",
   "memory.clearTitle": "Apagar todas as memórias?",
   "memory.clearDescription":
-    "O OpenBot vai remover permanentemente todas as {total} memórias salvas de {name}. As mensagens originais continuam no histórico da conversa.",
+    "O BrewBot vai remover permanentemente todas as {total} memórias salvas de {name}. As mensagens originais continuam no histórico da conversa.",
   "memory.loadFailed": "Falha ao carregar as memórias.",
   "memory.saveFailed": "Falha ao salvar a memória.",
   "memory.updateFailed": "Falha ao atualizar a memória.",

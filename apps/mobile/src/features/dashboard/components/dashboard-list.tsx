@@ -1,4 +1,4 @@
-import type { DashboardCard } from "@openbot/contracts/ipc";
+import type { DashboardCard } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import {

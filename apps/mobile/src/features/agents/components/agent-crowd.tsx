@@ -1,5 +1,5 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { AvatarHue } from "@openbot/contracts/ipc";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { AvatarHue } from "@brewbot/contracts/ipc";
 import { useIsFocused } from "expo-router";
 import { useThemeColor } from "heroui-native/hooks";
 import { type ReactNode, useState } from "react";

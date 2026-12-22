@@ -1,5 +1,5 @@
-import { CHAT_COLOR_PRESETS } from "@openbot/brand/chat-colors";
-import { EMAIL_TEMPLATE_DEFAULT_COLOR, isAvatarColor } from "@openbot/contracts/ipc";
+import { CHAT_COLOR_PRESETS } from "@brewbot/brand/chat-colors";
+import { EMAIL_TEMPLATE_DEFAULT_COLOR, isAvatarColor } from "@brewbot/contracts/ipc";
 import { Pressable, View } from "react-native";
 import { useUniwind } from "uniwind";
 import { readableOn } from "@/features/onboarding/model/onboarding-colors";

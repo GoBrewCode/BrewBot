@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 import type { ConnectionOptions } from "node:tls";
-import type { EmailServer } from "@openbot/contracts/ipc";
+import type { EmailServer } from "@brewbot/contracts/ipc";
 import { type Cause, Effect } from "effect";
 import { ImapFlow, type ImapFlowOptions, type MailboxObject } from "imapflow";
 import type { StoredEmailAccount } from "./email-account-store";

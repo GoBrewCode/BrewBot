@@ -1,7 +1,7 @@
-import { agentWelcomeMessage } from "@openbot/contracts/agent-welcome";
-import type { CreateAgentInput } from "@openbot/contracts/ipc";
-import { appLanguageOption } from "@openbot/i18n/languages";
-import type { TranslatedLocale } from "@openbot/i18n/mobile";
+import { agentWelcomeMessage } from "@brewbot/contracts/agent-welcome";
+import type { CreateAgentInput } from "@brewbot/contracts/ipc";
+import { appLanguageOption } from "@brewbot/i18n/languages";
+import type { TranslatedLocale } from "@brewbot/i18n/mobile";
 
 export type NewAgentInput = Omit<CreateAgentInput, "initialMessage"> & { firstTask?: string };
 

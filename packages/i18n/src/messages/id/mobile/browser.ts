@@ -45,7 +45,7 @@ export const messages = {
   "mobile.browser.status.offline": "Server tidak terhubung.",
   "mobile.browser.status.noTab": "{name} tidak memiliki tab browser yang terbuka.",
   "mobile.browser.status.unsupported":
-    "Server ini tidak dapat menampilkan browsernya di ponsel. Perbarui OpenBot di server ini.",
+    "Server ini tidak dapat menampilkan browsernya di ponsel. Perbarui BrewBot di server ini.",
   "mobile.browser.status.off": "Browser tidak tersedia di versi aplikasi ini.",
   "mobile.browser.notice.copied": "Disalin ke ponsel Anda.",
   "mobile.browser.notice.nothingSelected": "Tidak ada yang dipilih di halaman.",
@@ -103,5 +103,5 @@ export const messages = {
   "mobile.browser.httpSignIn.username": "Nama pengguna",
   "mobile.browser.httpSignIn.password": "Kata sandi",
   "mobile.browser.httpSignIn.submit": "Masuk",
-  "mobile.browser.httpSignIn.failed": "OpenBot tidak dapat mengirim sesi masuk.",
+  "mobile.browser.httpSignIn.failed": "BrewBot tidak dapat mengirim sesi masuk.",
 } as const satisfies PartialTranslation<typeof source>;

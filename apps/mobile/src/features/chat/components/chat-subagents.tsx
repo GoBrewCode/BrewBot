@@ -1,4 +1,4 @@
-import type { ConversationSubagent, ConversationSubagentStatus } from "@openbot/contracts/ipc";
+import type { ConversationSubagent, ConversationSubagentStatus } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -44,16 +44,16 @@ export interface SubagentColors {
 
 export function useSubagentColors(): SubagentColors {
   const [primary, muted, dim, border, surface, control, success, danger, accent, pressed] = useCSSVariable([
-    "--openbot-text-primary",
-    "--openbot-text-muted",
-    "--openbot-text-dim",
-    "--openbot-border-strong",
-    "--openbot-bg-surface",
-    "--openbot-bg-control",
-    "--openbot-success-text",
-    "--openbot-danger-text",
-    "--openbot-accent-text",
-    "--openbot-bg-control-active",
+    "--brewbot-text-primary",
+    "--brewbot-text-muted",
+    "--brewbot-text-dim",
+    "--brewbot-border-strong",
+    "--brewbot-bg-surface",
+    "--brewbot-bg-control",
+    "--brewbot-success-text",
+    "--brewbot-danger-text",
+    "--brewbot-accent-text",
+    "--brewbot-bg-control-active",
   ]);
   return {
     primary: String(primary),

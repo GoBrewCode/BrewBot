@@ -1,9 +1,9 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentSummary } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { DynamicToolCallParams } from "../protocol";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 import { unknownAgentMessage } from "./unknown-agent";
 
 export const startNewChatToolSchema = z.object({
@@ -29,17 +29,17 @@ export const handleStartNewChatTool = Effect.fn("StartNewChatTool.handle")(funct
   const targetId = agentId ?? options.senderAgentId;
   const target = options.reachableAgents.find((agent) => agent.id === targetId);
   if (targetId !== options.senderAgentId) {
-    if (!target) return openBotToolFailure(unknownAgentMessage(targetId, options.reachableAgents));
+    if (!target) return brewBotToolFailure(unknownAgentMessage(targetId, options.reachableAgents));
     return yield* startTeammateNewChat(target, options);
   }
   if (!target || !options.allowed(target))
-    return openBotToolFailure(
+    return brewBotToolFailure(
       "The user has not allowed you to start a new chat. Ask the user to allow it in your settings, or to start a new chat there.",
     );
   if (!options.inOwnChat)
-    return openBotToolFailure("You can start a new chat only from your own chat, not from a task or a channel.");
+    return brewBotToolFailure("You can start a new chat only from your own chat, not from a task or a channel.");
   options.requestOwn();
-  return openBotToolResult({
+  return brewBotToolResult({
     status: "requested",
     note: "The new chat starts when this turn ends, your background subagents and commands finish, and your queue is empty. A queued message that runs first ends the request. When only routine runs wait and no background work runs, the new chat starts before them; otherwise a routine run also ends the request. Finish your answer now.",
   });
@@ -48,21 +48,21 @@ export const handleStartNewChatTool = Effect.fn("StartNewChatTool.handle")(funct
 const startTeammateNewChat = Effect.fn("StartNewChatTool.teammate")(function* (
   target: AgentSummary,
   options: StartNewChatToolOptions,
-): Effect.fn.Return<OpenBotToolResponse> {
+): Effect.fn.Return<BrewBotToolResponse> {
   const name = JSON.stringify(target.name);
   if (!options.allowed(target))
-    return openBotToolFailure(
+    return brewBotToolFailure(
       `${name} does not allow other agents to start a new chat for it. Ask the user to turn on "Agent starts new chats" in its settings, or to start a new chat there.`,
     );
   const outcome = yield* options.startFor(target.id);
-  if (outcome === "failed") return openBotToolFailure(`OpenBot could not start a new chat for ${name}. Tell the user.`);
+  if (outcome === "failed") return brewBotToolFailure(`BrewBot could not start a new chat for ${name}. Tell the user.`);
   if (outcome === "started")
-    return openBotToolResult({
+    return brewBotToolResult({
       status: "started",
       agentId: target.id,
       note: `${name} has a new chat now. It keeps its profile, files, memory and routines, but not the earlier messages: make the next message self-contained.`,
     });
-  return openBotToolResult({
+  return brewBotToolResult({
     status: "waiting",
     agentId: target.id,
     note: `${name} is busy. Its new chat starts when its turn and background work end, before your queued messages to it. A queued message from another sender that runs first ends the request; then call this tool again when it is free.`,

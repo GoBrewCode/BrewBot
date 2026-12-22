@@ -7,9 +7,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "O driver do Uso do computador não respondeu. {reason}",
   "status.computerUse.driverStopped": "O driver do Uso do computador parou.",
   "status.computerUse.unsupported": "O Uso do computador está disponível no macOS, Windows e Linux.",
-  "status.computerUse.driverMissing": "Esta versão do OpenBot não inclui o driver do Uso do computador.",
+  "status.computerUse.driverMissing": "Esta versão do BrewBot não inclui o driver do Uso do computador.",
   "status.computerUse.inputRefused":
-    "Nesta área de trabalho, o OpenBot não pode digitar nem clicar em outros apps. Para tarefas em sites, peça ao agente para usar o navegador do OpenBot.",
+    "Nesta área de trabalho, o BrewBot não pode digitar nem clicar em outros apps. Para tarefas em sites, peça ao agente para usar o navegador do BrewBot.",
   "status.computerUse.progressActing": "Usando um app neste computador…",
   "status.computerUse.progressDeciding": "Decidindo a próxima etapa no app…",
 } as const satisfies PartialTranslation<typeof source>;

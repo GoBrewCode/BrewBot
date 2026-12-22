@@ -1,4 +1,4 @@
-import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
+import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
 import { createEffect, createMemo, createSignal, createStore, untrack } from "solid-js";
 import { usePlatform } from "../../platform";
 import { createSimpleContext } from "../../simple-context";

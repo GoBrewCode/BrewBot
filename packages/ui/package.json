@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/ui",
+  "name": "@brewbot/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -269,7 +269,7 @@
     "./features/custom-providers/ProviderDetectionSettings": "./src/features/custom-providers/ProviderDetectionSettings.tsx",
     "./features/custom-providers/custom-acp-agent-form": "./src/features/custom-providers/custom-acp-agent-form.ts",
     "./features/custom-providers/custom-provider-presets": "./src/features/custom-providers/custom-provider-presets.ts",
-    "./features/dynamic-island/OpenBotDynamicIsland": "./src/features/dynamic-island/OpenBotDynamicIsland.tsx",
+    "./features/dynamic-island/BrewBotDynamicIsland": "./src/features/dynamic-island/BrewBotDynamicIsland.tsx",
     "./features/dynamic-island/openbot-dynamic-island-motion": "./src/features/dynamic-island/openbot-dynamic-island-motion.ts",
     "./features/remote-desktop/RemoteCompatibilityScreen": "./src/features/remote-desktop/RemoteCompatibilityScreen.tsx",
     "./features/servers/AddServerDialog": "./src/features/servers/AddServerDialog.tsx",
@@ -644,15 +644,15 @@
   },
   "dependencies": {
     "@betteroffice/xlsx": "0.6.1",
-    "@openbot/contracts": "workspace:*",
+    "@brewbot/contracts": "workspace:*",
     "@kobalte/core": "catalog:",
     "class-variance-authority": "catalog:",
     "solid-sonner": "catalog:",
     "solid-recharts": "catalog:",
     "qrcode": "catalog:",
-    "@openbot/brand": "workspace:*",
-    "@openbot/team-client": "workspace:*",
-    "@openbot/user-errors": "workspace:*",
+    "@brewbot/brand": "workspace:*",
+    "@brewbot/team-client": "workspace:*",
+    "@brewbot/user-errors": "workspace:*",
     "@norbert_bodziony/bloub": "catalog:",
     "@speed-highlight/core": "catalog:",
     "katex": "catalog:",
@@ -663,8 +663,8 @@
     "@tanstack/solid-hotkeys": "catalog:",
     "@tanstack/virtual-core": "catalog:",
     "zod": "catalog:",
-    "@openbot/i18n": "workspace:*",
-    "@openbot/telemetry": "workspace:*"
+    "@brewbot/i18n": "workspace:*",
+    "@brewbot/telemetry": "workspace:*"
   },
   "peerDependencies": {
     "solid-js": "2.0.3",

@@ -1,6 +1,6 @@
-import { serverPlushHex } from "@openbot/brand/bloub-avatar";
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { WatchFaces } from "@openbot/contracts/watch-protocol";
+import { serverPlushHex } from "@brewbot/brand/bloub-avatar";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { WatchFaces } from "@brewbot/contracts/watch-protocol";
 import { ClipOp, FilterMode, ImageFormat, MipmapMode, type SkImage, Skia } from "@shopify/react-native-skia";
 import { Directory, File, Paths } from "expo-file-system";
 import { Platform } from "react-native";

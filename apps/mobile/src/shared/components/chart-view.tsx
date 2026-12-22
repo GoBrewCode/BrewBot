@@ -1,4 +1,4 @@
-import type { ChatChartType } from "@openbot/contracts/chat-chart";
+import type { ChatChartType } from "@brewbot/contracts/chat-chart";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { WebView } from "react-native-webview";

@@ -1,5 +1,5 @@
-import { type BillingPlanId, type BillingState, billingListPrices } from "@openbot/contracts/billing";
-import type { HostedServerList, HostedServerSummary } from "@openbot/contracts/hosted-servers";
+import { type BillingPlanId, type BillingState, billingListPrices } from "@brewbot/contracts/billing";
+import type { HostedServerList, HostedServerSummary } from "@brewbot/contracts/hosted-servers";
 
 const MOCK_SUBSCRIPTION_ID = "sub_devmockplan";
 const MOCK_SERVER_ID = "dev-mock-cloud-server";

@@ -1,4 +1,4 @@
-import type { ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   useMobileWorkspaceActions,

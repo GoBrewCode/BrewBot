@@ -29,11 +29,11 @@ export interface CreditSwitchColors {
 
 export function useCreditSwitchColors(): CreditSwitchColors {
   const [star, light, ink, control, muted] = useCSSVariable([
-    "--openbot-credit-star-fill",
-    "--openbot-surface-light",
-    "--openbot-credit-tile-ink",
-    "--openbot-bg-control-active",
-    "--openbot-text-muted",
+    "--brewbot-credit-star-fill",
+    "--brewbot-surface-light",
+    "--brewbot-credit-tile-ink",
+    "--brewbot-bg-control-active",
+    "--brewbot-text-muted",
   ]);
   const starColor = String(star);
   return {

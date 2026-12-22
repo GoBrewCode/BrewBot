@@ -1,5 +1,5 @@
-import { Popover } from "@openbot/ui";
-import { type MotionPlace, panelShownInGroup, useMenuMotion } from "@openbot/ui/menu-motion";
+import { Popover } from "@brewbot/ui";
+import { type MotionPlace, panelShownInGroup, useMenuMotion } from "@brewbot/ui/menu-motion";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, onCleanup } from "solid-js";
 import "./rail-hover-card.css";

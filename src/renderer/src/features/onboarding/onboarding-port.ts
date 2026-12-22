@@ -1,12 +1,12 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface OnboardingPort {
-  getSetupState: OpenBotDesktopApi["getSetupState"];
-  saveSetup: OpenBotDesktopApi["saveSetup"];
-  onSetupState: OpenBotDesktopApi["onSetupState"];
-  servers: Pick<OpenBotDesktopApi["servers"], "previewInvite">;
-  openUrl: OpenBotDesktopApi["openUrl"];
-  getAnalyticsDefault: OpenBotDesktopApi["getAnalyticsDefault"];
+  getSetupState: BrewBotDesktopApi["getSetupState"];
+  saveSetup: BrewBotDesktopApi["saveSetup"];
+  onSetupState: BrewBotDesktopApi["onSetupState"];
+  servers: Pick<BrewBotDesktopApi["servers"], "previewInvite">;
+  openUrl: BrewBotDesktopApi["openUrl"];
+  getAnalyticsDefault: BrewBotDesktopApi["getAnalyticsDefault"];
 }
 
 export function onboardingPort(): OnboardingPort {

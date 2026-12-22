@@ -1,8 +1,8 @@
-import { fileQuoteId } from "@openbot/contracts/chat-tag-references";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
-import { type AttachmentSummary, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { ChatVisual } from "@openbot/ui/features/conversation/ChatVisual";
+import { fileQuoteId } from "@brewbot/contracts/chat-tag-references";
+import { chatVisualReply } from "@brewbot/contracts/chat-visual";
+import { type AttachmentSummary, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { ChatVisual } from "@brewbot/ui/features/conversation/ChatVisual";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { deviceQuoteShortcut } from "../../send-shortcut-preference";
 import { useRemoteChatContent } from "../servers/remote-chat-content";

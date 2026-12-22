@@ -10,7 +10,7 @@ import {
   type HostProviderAccounts,
   sameAgentModelChoice,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { router, useNavigation } from "expo-router";
 import { Typography } from "heroui-native";
@@ -270,7 +270,7 @@ export function AgentBackupModelsPage(props: BackupModelsProps) {
   const { agent, available } = props;
   const { t } = useText();
   const { theme } = useUniwind();
-  const [muted, danger] = useCSSVariable(["--openbot-text-grouped-secondary", "--openbot-danger-text"]);
+  const [muted, danger] = useCSSVariable(["--brewbot-text-grouped-secondary", "--brewbot-danger-text"]);
   const { status, editor } = useBackupModelEditor(props);
   if (!editor) return <EditorStatus status={status} server={props.server} available={available} />;
   const { automatic, order, ownModel, entries, addable, enabled, models, error, errorCause, save } = editor;

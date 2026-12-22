@@ -6,8 +6,8 @@ import {
   DEFAULT_CUSTOM_PROVIDER_HARNESS,
   type SaveCustomProviderInput,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import type { CustomProviderModelSettingKey } from "@openbot/contracts/team-protocol/custom-provider-model-settings-v1";
+} from "@brewbot/contracts/ipc";
+import type { CustomProviderModelSettingKey } from "@brewbot/contracts/team-protocol/custom-provider-model-settings-v1";
 import { Effect, Semaphore } from "effect";
 import { AgentLifecycleFailed, type AgentService } from "../backend/agent-service";
 import type { CustomProviderStore } from "./custom-provider-store";

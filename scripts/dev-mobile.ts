@@ -3,9 +3,9 @@ import { connect } from "node:net";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { parseMobileConnectUrl } from "@brewbot/contracts/mobile-connect";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords, selectDevInstance } from "./dev-automation/instance-registry";
 import { isSameWorktree } from "./dev-automation/stack-registry";
@@ -24,8 +24,8 @@ const POLL_INTERVAL_MS = 1_000;
 const MOBILE_BUILD = "bun mobile:ios";
 
 const writeLine = (line: string) => process.stderr.write(`${line}\n`);
-const logger = createOpenBotLogger("dev-mobile", writeLine, "info");
-const cdpLogger = createOpenBotLogger("dev-mobile", writeLine, "warn");
+const logger = createBrewBotLogger("dev-mobile", writeLine, "info");
+const cdpLogger = createBrewBotLogger("dev-mobile", writeLine, "warn");
 const runCommand = promisify(execFile);
 
 export interface DevMobileOptions {

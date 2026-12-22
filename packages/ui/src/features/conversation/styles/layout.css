@@ -5,10 +5,10 @@
   grid-row: 1;
   min-width: 0;
   flex-direction: column;
-  background: var(--openbot-bg-canvas);
+  background: var(--brewbot-bg-canvas);
   transition:
-    padding-inline-end var(--panel-resize-duration, var(--openbot-duration-overlay)) cubic-bezier(0.22, 1, 0.36, 1),
-    --side-panel-reveal var(--panel-resize-duration, var(--openbot-duration-overlay)) cubic-bezier(0.22, 1, 0.36, 1);
+    padding-inline-end var(--panel-resize-duration, var(--brewbot-duration-overlay)) cubic-bezier(0.22, 1, 0.36, 1),
+    --side-panel-reveal var(--panel-resize-duration, var(--brewbot-duration-overlay)) cubic-bezier(0.22, 1, 0.36, 1);
   --conversation-column-width: clamp(1440px, 65vw, 1920px);
 }
 
@@ -18,12 +18,12 @@
 }
 
 .conversation-panel > .composer-wrap {
-  padding-inline: max(var(--openbot-space-1-5), calc((100% - var(--conversation-column-width) - 12px) / 2));
+  padding-inline: max(var(--brewbot-space-1-5), calc((100% - var(--conversation-column-width) - 12px) / 2));
 }
 
 .conversation-panel[data-settings-panel]:where(:not(.browser-panel-active)) > .composer-wrap {
   padding-inline: max(
-    var(--openbot-space-1-5),
+    var(--brewbot-space-1-5),
     calc((100% - var(--settings-panel-width, 360px) - var(--conversation-column-width) - 12px) / 2)
   );
 }
@@ -48,7 +48,7 @@
 
 .conversation-panel > .composer-wrap .mention-picker {
   --mention-picker-side-inset: max(
-    calc(var(--openbot-space-1-5) + 12px),
+    calc(var(--brewbot-space-1-5) + 12px),
     calc((100% - var(--conversation-column-width) + 12px) / 2)
   );
 }
@@ -61,8 +61,8 @@
   grid-column: 3;
   grid-row: 1;
   flex-direction: column;
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
 }
 
 .app-frame-with-server-rail .direct-conversation {
@@ -75,7 +75,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--openbot-hover);
+  border-bottom: 1px solid var(--brewbot-hover);
   padding: 0 14px;
 }
 
@@ -91,14 +91,14 @@
 
   width: 30px;
   height: 30px;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
 }
 
 .direct-conversation-person h1 {
   overflow: hidden;
   margin: 0;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
   font-weight: 560;
   line-height: 17px;
   text-overflow: ellipsis;
@@ -109,32 +109,32 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   line-height: 11px;
 }
 
 .direct-conversation-person div > span i {
   width: 5px;
   height: 5px;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-control-hover);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .direct-conversation-person div > span.online {
-  color: var(--openbot-success);
+  color: var(--brewbot-success);
 }
 
 .direct-conversation-person div > span.online i {
-  background: var(--openbot-success);
+  background: var(--brewbot-success);
 }
 
 .direct-private-label {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--openbot-text-readable);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-readable);
+  font-size: var(--brewbot-text-sm);
 }
 
 .direct-private-label svg {
@@ -159,21 +159,21 @@
   min-height: 100%;
   place-content: center;
   justify-items: center;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   text-align: center;
 }
 
 .direct-conversation-empty h2 {
   margin: 14px 0 4px;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-xl);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-xl);
   font-weight: 560;
 }
 
 .direct-conversation-empty p {
   max-width: 290px;
   margin: 0;
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   line-height: 17px;
 }
 
@@ -190,14 +190,14 @@
 }
 
 .direct-message .ui-bubble-content {
-  font-size: var(--openbot-text-md);
+  font-size: var(--brewbot-text-md);
   line-height: 19px;
   white-space: pre-wrap;
 }
 
 .direct-message time {
-  color: var(--openbot-text-readable);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-readable);
+  font-size: var(--brewbot-text-sm);
 }
 
 .direct-message .ui-message-footer {
@@ -215,14 +215,14 @@
   align-items: center;
   gap: 7px;
   padding: 0 10px 4px;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
 }
 
 .direct-message-error {
   margin: 0 8px 6px;
-  color: var(--openbot-danger);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-danger);
+  font-size: var(--brewbot-text-sm);
 }
 
 .direct-composer {
@@ -230,16 +230,16 @@
   min-height: 46px;
   align-items: flex-end;
   gap: 8px;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-control);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-control);
   padding-block: 6px;
   padding-inline: 13px 7px;
-  box-shadow: 0 8px 25px var(--openbot-shadow-popover-ambient);
+  box-shadow: 0 8px 25px var(--brewbot-shadow-popover-ambient);
 }
 
 .direct-composer:focus-within {
-  border-color: var(--openbot-border-strong);
+  border-color: var(--brewbot-border-strong);
 }
 
 .direct-composer textarea {
@@ -252,14 +252,14 @@
   outline: 0;
   background: transparent;
   padding: 6px 0;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font: inherit;
-  font-size: var(--openbot-text-md);
+  font-size: var(--brewbot-text-md);
   line-height: 20px;
 }
 
 .direct-composer textarea::placeholder {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .direct-composer > button {
@@ -269,16 +269,16 @@
   flex: 0 0 auto;
   place-items: center;
   border: 0;
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-success);
-  color: var(--openbot-success);
-  font-size: var(--openbot-text-xl);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-success);
+  color: var(--brewbot-success);
+  font-size: var(--brewbot-text-xl);
   font-weight: 650;
 }
 
 .direct-composer > button:disabled {
-  background: var(--openbot-border);
-  color: var(--openbot-text-dim);
+  background: var(--brewbot-border);
+  color: var(--brewbot-text-dim);
 }
 
 .app-frame-with-server-rail .conversation-panel {

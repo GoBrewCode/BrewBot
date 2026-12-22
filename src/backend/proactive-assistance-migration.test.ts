@@ -12,7 +12,7 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 86;
 const SOURCES = new Set([VERSION - 1]);
@@ -32,7 +32,7 @@ function open(version?: number): DatabaseSync {
   if (version !== undefined) {
     buildDatabaseAtVersion(db, version);
     seedEveryTable(db);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION - 1 });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION - 1 });
   }
   return db;
 }
@@ -49,7 +49,7 @@ describe("proactive assistance migration", () => {
     const expected = readTableRows(db);
     expected.set("proactive_assistance", { columns: ["member_id", "state_json"], rows: [] });
     expected.set("proactive_assistance_accounts", { columns: ["provider_key", "state_json"], rows: [] });
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(expected);
     expectHealthy(db);
   });
@@ -59,7 +59,7 @@ describe("proactive assistance migration", () => {
     const before = readTableRows(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${VERSION}
       BEGIN SELECT RAISE(ABORT, 'fixture failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
     expect(latestAppliedVersion(db)).toBe(VERSION - 1);
     expect(
       query(
@@ -70,7 +70,7 @@ describe("proactive assistance migration", () => {
     expect(readTableRows(db)).toEqual(before);
     expect(query(db, "PRAGMA foreign_keys")).toEqual([{ foreign_keys: 1 }]);
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(query(db, "SELECT * FROM proactive_assistance")).toEqual([]);
     expectHealthy(db);
   });
@@ -79,16 +79,16 @@ describe("proactive assistance migration", () => {
     const db = open(VERSION - 1);
     const before = readTableRows(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(readTableRows(db)).toEqual(before);
   });
 
   it("keeps separate member records on a new install and when it runs again", () => {
     const db = open();
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     const insert = db.prepare("INSERT INTO proactive_assistance VALUES (?, ?)");
     insert.run("member-a", '{"title":"報告"}');
     insert.run("member-b", "{}");
@@ -97,7 +97,7 @@ describe("proactive assistance migration", () => {
     db.prepare("INSERT INTO proactive_assistance_accounts VALUES (?, ?)").run("provider", '{"limit":50}');
     const before = readTableRows(db);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(VERSION);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expectHealthy(db);
   });

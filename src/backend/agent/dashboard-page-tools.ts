@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   activeDashboardPublication,
   DASHBOARD_PAGE_ICONS,
@@ -12,9 +12,9 @@ import {
   isDashboardPagePassword,
   type Routine,
   withoutDashboardPageAgents,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, redactText, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactSecrets, redactText, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import {
@@ -23,9 +23,9 @@ import {
   dashboardPageForSharing,
 } from "../dashboard-pages-store";
 import { StoredStateFailure } from "../stored-state-effects";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
-const logger = createOpenBotLogger("dashboard-page-tools");
+const logger = createBrewBotLogger("dashboard-page-tools");
 
 interface DashboardPagePublishError {
   readonly cause: unknown;
@@ -90,19 +90,19 @@ export const DASHBOARD_PAGE_TOOL_DESCRIPTION = [
   "Markdown: finding first, ## cards, tables, lists, chat chart blocks. In a fenced stats block give up to 8 lines: value | label | optional note | optional good or bad.",
   'End items with [Skip](action:skip-42) [Approve](action:approve-42 "primary"). Choices and comments arrive on Send. Read, act and update the page.',
   "For custom layouts use self-contained sandboxed HTML. Follow html_preview theme rules and preview first.",
-  "Only publish your page on a direct OpenBot owner or admin request, never from routines or delegated tasks. Ask before sharing private data. Anyone with the link can open the snapshot unless protected. Republish to update. password: 8-128 characters to set, omit to preserve, null to remove. unpublish revokes the link.",
+  "Only publish your page on a direct BrewBot owner or admin request, never from routines or delegated tasks. Ask before sharing private data. Anyone with the link can open the snapshot unless protected. Republish to update. password: 8-128 characters to set, omit to preserve, null to remove. unpublish revokes the link.",
 ].join(" ");
 
 type DashboardPageToolArguments = z.infer<typeof dashboardPageToolSchema>;
 
-const SAVE_FAILED = "OpenBot could not save the Dashboard page.";
+const SAVE_FAILED = "BrewBot could not save the Dashboard page.";
 const NO_PAGE = "No Dashboard page has this pageId. List the pages first.";
 const NOT_YOURS = "Only the agent that made this page can change, publish or remove it.";
-const PUBLISH_FAILED = "OpenBot could not publish the Dashboard page. Try again later.";
+const PUBLISH_FAILED = "BrewBot could not publish the Dashboard page. Try again later.";
 const PUBLISH_UNAVAILABLE =
-  "Publishing needs this OpenBot to be signed in to an OpenBot account. Tell the user to sign in first.";
+  "Publishing needs this BrewBot to be signed in to a BrewBot account. Tell the user to sign in first.";
 const PUBLISH_NOT_PERMITTED =
-  "Only a direct request from a server owner or admin in OpenBot can publish a Dashboard page. Ask them to publish it in the page options.";
+  "Only a direct request from a server owner or admin in BrewBot can publish a Dashboard page. Ask them to publish it in the page options.";
 const BAD_PASSWORD = `password needs ${DASHBOARD_PAGE_LIMITS.passwordMin} to ${DASHBOARD_PAGE_LIMITS.passwordMax} characters, or null to remove it.`;
 
 function nextRefreshAt(page: DashboardPage, routines: readonly DashboardPageRoutine[]): string | undefined {
@@ -300,26 +300,26 @@ function showPage(
   snapshot: DashboardPagesSnapshot,
   pageId: string | undefined,
   onSaved: (saved: DashboardPageSaved) => boolean,
-): OpenBotToolResponse {
-  if (pageId === undefined) return openBotToolFailure("show needs pageId.");
+): BrewBotToolResponse {
+  if (pageId === undefined) return brewBotToolFailure("show needs pageId.");
   const page = findPage(snapshot, pageId);
-  if (!page) return openBotToolFailure(NO_PAGE);
+  if (!page) return brewBotToolFailure(NO_PAGE);
   const shown = dashboardPageForSharing(page, false);
   if (!onSaved({ pageId: page.id, title: shown.title, action: "shown" }))
-    return openBotToolFailure("This chat cannot show a Dashboard page card. Give the page title instead.");
-  return openBotToolResult({ pageId: page.id, chatLink: chatLink(shown), shown: true, next: PAGE_CARD_NEXT });
+    return brewBotToolFailure("This chat cannot show a Dashboard page card. Give the page title instead.");
+  return brewBotToolResult({ pageId: page.id, chatLink: chatLink(shown), shown: true, next: PAGE_CARD_NEXT });
 }
 
 function publishFailure(
   failure: DashboardPagePublishError,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<BrewBotToolResponse> {
   const cause = failure.cause;
-  if (cause instanceof DashboardPageChangeRefused) return Effect.succeed(openBotToolFailure(cause.message));
+  if (cause instanceof DashboardPageChangeRefused) return Effect.succeed(brewBotToolFailure(cause.message));
   return Effect.sync(() => {
     logger.warn("Could not publish or unpublish a Dashboard page.", toLogValue(cause));
     const reason = cause instanceof Error ? cause.message.trim() : "";
-    return openBotToolFailure(reason ? redact(reason) : PUBLISH_FAILED);
+    return brewBotToolFailure(reason ? redact(reason) : PUBLISH_FAILED);
   });
 }
 
@@ -330,21 +330,21 @@ function publishPage(
   args: DashboardPageToolArguments,
   mayPublish: () => boolean,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<BrewBotToolResponse> {
   const own = ownPage(snapshot, agentId, args);
-  if ("error" in own) return Effect.succeed(openBotToolFailure(own.error));
+  if ("error" in own) return Effect.succeed(brewBotToolFailure(own.error));
   if (typeof args.password === "string" && !isDashboardPagePassword(args.password))
-    return Effect.succeed(openBotToolFailure(BAD_PASSWORD));
-  if (!mayPublish()) return Effect.succeed(openBotToolFailure(PUBLISH_NOT_PERMITTED));
-  if (!pages.canPublish()) return Effect.succeed(openBotToolFailure(PUBLISH_UNAVAILABLE));
+    return Effect.succeed(brewBotToolFailure(BAD_PASSWORD));
+  if (!mayPublish()) return Effect.succeed(brewBotToolFailure(PUBLISH_NOT_PERMITTED));
+  if (!pages.canPublish()) return Effect.succeed(brewBotToolFailure(PUBLISH_UNAVAILABLE));
   const pageId = own.page.id;
   return pages
     .publish(pageId, args.password, own.page.updatedAt, activeDashboardPublication(own.page)?.publishedAt ?? null)
     .pipe(
       Effect.map(() => {
         const published = findPage(pages.getSnapshot(), pageId)?.published;
-        if (!published) return openBotToolFailure(PUBLISH_FAILED);
-        return openBotToolResult({
+        if (!published) return brewBotToolFailure(PUBLISH_FAILED);
+        return brewBotToolResult({
           pageId,
           published: true,
           publicUrl: published.publicUrl,
@@ -361,12 +361,12 @@ function unpublishPage(
   agentId: string,
   args: DashboardPageToolArguments,
   redact: (text: string) => string,
-): Effect.Effect<OpenBotToolResponse> {
+): Effect.Effect<BrewBotToolResponse> {
   const own = ownPage(snapshot, agentId, args);
-  if ("error" in own) return Effect.succeed(openBotToolFailure(own.error));
-  if (!own.page.published) return Effect.succeed(openBotToolFailure("This page is not published."));
+  if ("error" in own) return Effect.succeed(brewBotToolFailure(own.error));
+  if (!own.page.published) return Effect.succeed(brewBotToolFailure("This page is not published."));
   return pages.unpublish(own.page.id).pipe(
-    Effect.map(() => openBotToolResult({ pageId: own.page.id, published: false })),
+    Effect.map(() => brewBotToolResult({ pageId: own.page.id, published: false })),
     Effect.catch((failure) => publishFailure(failure, redact)),
   );
 }
@@ -376,19 +376,19 @@ function readPage(
   agentId: string,
   pageId: string | undefined,
   routines: readonly DashboardPageRoutine[],
-): OpenBotToolResponse {
-  if (pageId === undefined) return openBotToolFailure("read needs pageId.");
+): BrewBotToolResponse {
+  if (pageId === undefined) return brewBotToolFailure("read needs pageId.");
   const stored = findPage(snapshot, pageId);
   const page = stored && dashboardPageForSharing(stored);
   return page
-    ? openBotToolResult({
+    ? brewBotToolResult({
         page: {
           ...listedPage(page, agentId, routines),
           ...(page.html === undefined ? { markdown: page.markdown ?? "" } : { html: page.html }),
         },
         next: CHAT_LINK_NEXT,
       })
-    : openBotToolFailure(NO_PAGE);
+    : brewBotToolFailure(NO_PAGE);
 }
 
 export function runDashboardPageTool(
@@ -403,11 +403,11 @@ export function runDashboardPageTool(
     visible = () => true,
     redact = redactText,
   }: DashboardPageToolAccess = {},
-): Effect.Effect<OpenBotToolResponse, StoredStateFailure> {
+): Effect.Effect<BrewBotToolResponse, StoredStateFailure> {
   const snapshot = withoutDashboardPageAgents(pages.getSnapshot(), visible);
   if (args.action === "list")
     return Effect.succeed(
-      openBotToolResult({
+      brewBotToolResult({
         pages: snapshot.pages.map((page) => listedPage(dashboardPageForSharing(page, false), agentId, routines)),
         pageLimit: DASHBOARD_PAGE_LIMITS.pages,
         ...(snapshot.pages.length === 0 ? {} : { next: CHAT_LINK_NEXT }),
@@ -418,10 +418,10 @@ export function runDashboardPageTool(
   if (args.action === "publish") return publishPage(pages, snapshot, agentId, args, mayPublish, redact);
   if (args.action === "unpublish") return unpublishPage(pages, snapshot, agentId, args, redact);
   const planned = plannedChange(args, agentId, snapshot, routines, newPageId);
-  if ("error" in planned) return Effect.succeed(openBotToolFailure(planned.error));
+  if ("error" in planned) return Effect.succeed(brewBotToolFailure(planned.error));
   return pages.mutate(planned.change).pipe(
     Effect.map((next) => {
-      if (planned.change.type === "remove") return openBotToolResult({ pageId: planned.pageId, removed: true });
+      if (planned.change.type === "remove") return brewBotToolResult({ pageId: planned.pageId, removed: true });
       const stored = findPage(next, planned.pageId);
       const page = stored && dashboardPageForSharing(stored, false);
       const refresh = page ? nextRefreshAt(page, routines) : undefined;
@@ -434,7 +434,7 @@ export function runDashboardPageTool(
       const hint = [carded ? PAGE_CARD_NEXT : "", outdated ? PUBLIC_COPY_OLDER : "", iconMissing ? ICON_MISSING : ""]
         .filter(Boolean)
         .join(" ");
-      return openBotToolResult({
+      return brewBotToolResult({
         pageId: planned.pageId,
         ...(page ? { chatLink: chatLink(page) } : {}),
         ...(planned.created ? { created: true } : { updated: true }),
@@ -446,7 +446,7 @@ export function runDashboardPageTool(
     }),
     Effect.catch((failure) =>
       failure.cause instanceof DashboardPageChangeRefused
-        ? Effect.succeed(openBotToolFailure(failure.cause.message))
+        ? Effect.succeed(brewBotToolFailure(failure.cause.message))
         : Effect.fail(new StoredStateFailure({ cause: new Error(SAVE_FAILED) })),
     ),
   );

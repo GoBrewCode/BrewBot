@@ -20,9 +20,9 @@ import {
   parseMediaApprovalCreditsSetting,
   type ServerNotificationLevel,
   type SkillLearningPreference,
-} from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { type GoogleAppsState, parseGoogleAppsState } from "./google-apps-allowance";
 import {

@@ -21,7 +21,7 @@ It compares the folder with the release tag and stops on each of these:
   are the only exceptions; `runtime-values.ts` and the helpers in a migration file are frozen);
 - a new migration with a version at or below the newest released version, a gap or a repeated
   version, or a file name and `version`/`name` fields that do not agree;
-- an import other than `node:*`, `@openbot/logging`, `./runtime-values`, an earlier migration, or
+- an import other than `node:*`, `@brewbot/logging`, `./runtime-values`, an earlier migration, or
   `import type` from `./migration`.
 
 A green result prints `Migrations are frozen: <tag>, <n> released files unchanged.`. Make sure

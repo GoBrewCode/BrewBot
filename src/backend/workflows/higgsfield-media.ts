@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import {
   WORKFLOW_MEDIA_MODE_OPTION,
   type WorkflowMediaCreditBalance,
   type WorkflowMediaInput,
   type WorkflowMediaKind,
   type WorkflowMediaSpecs,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { Duration, Effect } from "effect";
 import { type HiggsfieldCatalogEntry, type HiggsfieldPlan, higgsfieldCatalogEntry } from "./higgsfield-catalog";
 import {

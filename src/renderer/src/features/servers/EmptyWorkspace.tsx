@@ -1,5 +1,5 @@
-import { Button, ChevronRight, Cloud, Heading, History, Link2, Monitor, ServerPlushLogo, Settings } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Button, ChevronRight, Cloud, Heading, History, Link2, Monitor, ServerPlushLogo, Settings } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 

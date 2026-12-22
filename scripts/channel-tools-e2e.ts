@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
 import type {
   AgentAdminSettings,
   AgentApproval,
@@ -8,7 +8,7 @@ import type {
   ChannelMessage,
   ChannelPage,
   ChannelTask,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { ChannelClient, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 interface SeenPrompt {

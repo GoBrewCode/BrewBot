@@ -84,7 +84,7 @@ export const messages = {
   "dashboard.doc.password.change": "Ganti kata sandi",
   "dashboard.doc.password.remove": "Hapus kata sandi",
   "dashboard.doc.password.title": "Kata sandi untuk “{title}”",
-  "dashboard.doc.password.text": "Tautan publik tidak berubah. OpenBot tidak dapat menampilkan kata sandi lagi.",
+  "dashboard.doc.password.text": "Tautan publik tidak berubah. BrewBot tidak dapat menampilkan kata sandi lagi.",
   "dashboard.doc.password.save": "Simpan",
   "dashboard.doc.unpublishConfirm.title": "Hentikan penerbitan “{title}”?",
   "dashboard.doc.unpublishConfirm.text":

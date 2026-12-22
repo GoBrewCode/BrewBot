@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { turnStoppedNotice } from "../src/backend/agent/turn-lifecycle";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/stopped-notice-order-e2e");
 const STOPPED = "turn-stopped";
@@ -118,7 +118,7 @@ async function runCase(item: Case, result: CaseReport): Promise<void> {
   assert.notDeepEqual(result.withoutTurnId, item.expected, "the case shows the reported order without a turn");
 
   const root = await mkdtemp(join(tmpdir(), "openbot-stopped-notice-order-"));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const events: AgentEvent[] = [];
   const conversation = new ConversationRuntime(

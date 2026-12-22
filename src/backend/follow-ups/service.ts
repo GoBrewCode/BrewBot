@@ -1,12 +1,12 @@
 import { randomInt, randomUUID } from "node:crypto";
-import { defaultFollowUpPreferences, type FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { defaultFollowUpPreferences, type FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   type AgentSummary,
   type ConversationMessage,
   isWorkflowBuilderAgentId,
   type Routine,
   SIGNED_OUT_CHANNEL_MEMBER_ID,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   FOLLOW_UP_LIMITS,
   type FollowUpChange,
@@ -18,12 +18,12 @@ import {
   type FollowUpSnapshot,
   type FollowUpsEvent,
   isFollowUpChange,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { ASSISTANCE_CAPABILITY, type AssistanceChange } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { followUpInstant, followUpLocalDate } from "@openbot/team-client/follow-ups";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { ASSISTANCE_CAPABILITY, type AssistanceChange } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { followUpInstant, followUpLocalDate } from "@brewbot/team-client/follow-ups";
 import { Effect, Option, Result, Schema } from "effect";
 import type { ReminderReference } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import type { ForkRoutineRun, RoutineDueSource } from "../routine-timer";
 import { Assistance, acceptsSuggestion } from "./assistance";
 import { discoverAssistance } from "./assistance-discovery";
@@ -103,7 +103,7 @@ import {
 } from "./store";
 
 export interface FollowUpsOptions {
-  database: Pick<OpenBotDatabase, "connection" | "readLatestConversation" | "readConversationMessages">;
+  database: Pick<BrewBotDatabase, "connection" | "readLatestConversation" | "readConversationMessages">;
   agent(id: string): AgentSummary | undefined;
   agents(): readonly AgentSummary[];
   timezone?: (() => string | null) | undefined;
@@ -141,7 +141,7 @@ type Listener = (
   alertCapability?: string,
 ) => void;
 const PROACTIVITY_NOTE =
-  "OpenBot Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
+  "BrewBot Proactivity is on. Acknowledge a shared or changed plan in one short line. Handle explicit reminder requests separately.";
 const NO_PROMISE = `${PROACTIVITY_NOTE} Don't promise a check-in or say you saved a reminder.`;
 const POST_HISTORY = 20;
 const POST_ITEMS = 4;

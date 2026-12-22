@@ -1,6 +1,6 @@
-import { attachmentReferenceIds, serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { ChannelIcon, ChannelMember, DraftAttachment } from "@openbot/contracts/ipc";
+import { attachmentReferenceIds, serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { ChannelIcon, ChannelMember, DraftAttachment } from "@brewbot/contracts/ipc";
 import {
   AppWindow,
   ContextMenu,
@@ -13,7 +13,7 @@ import {
   Scan,
   Search,
   Settings,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import {
   createEffect,
   createMemo,

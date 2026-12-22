@@ -1,11 +1,11 @@
-import { defaultFollowUpPreferences, type FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { defaultFollowUpPreferences, type FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import type {
   FollowUpChange,
   FollowUpInclusion,
   FollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { AssistanceChange } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import type { FollowUpGroup } from "@openbot/team-client/follow-ups";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { AssistanceChange } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import type { FollowUpGroup } from "@brewbot/team-client/follow-ups";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useMobileSession, useQueryScope } from "@/features/auth/context/mobile-session-context";

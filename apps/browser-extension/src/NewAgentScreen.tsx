@@ -1,12 +1,12 @@
-import type { AgentStatus, ClientAgentModelOption } from "@openbot/contracts/ipc";
-import { resolveCreationModel } from "@openbot/ui/features/agents/agent-creation-model";
+import type { AgentStatus, ClientAgentModelOption } from "@brewbot/contracts/ipc";
+import { resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation-model";
 import {
   createFirstAgentDraft,
   FIRST_AGENT_SUGGESTIONS,
   type FirstAgentDraft,
   FirstAgentSetup,
-} from "@openbot/ui/features/agents/FirstAgentSetup";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/agents/FirstAgentSetup";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createStore, onSettled } from "solid-js";
 import type { Workspace } from "./workspace";
 

@@ -8,12 +8,12 @@ import {
   parseRemoveNotificationExceptionInput,
   parseSetNotificationDefaultsInput,
   parseSetNotificationExceptionInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   notificationException,
   putNotificationException,
   removeNotificationException,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import { clone } from "./mock-support";
 
 const SAVED_AT = Date.UTC(2026, 10, 28, 9, 30);

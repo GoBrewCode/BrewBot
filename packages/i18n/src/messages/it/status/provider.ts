@@ -22,13 +22,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "Il fornitore del modello limita il numero di richieste. {provider} riprova: tentativo {attempt}.",
   "status.provider.endpointRetryNotFound":
-    'OpenBot non trova {host}, l\'indirizzo di "{provider}". Riprova: tentativo {attempt}.',
+    'BrewBot non trova {host}, l\'indirizzo di "{provider}". Riprova: tentativo {attempt}.',
   "status.provider.endpointRetryRefused":
-    '"{provider}" su {host} non accetta la connessione. OpenBot riprova: tentativo {attempt}.',
+    '"{provider}" su {host} non accetta la connessione. BrewBot riprova: tentativo {attempt}.',
   "status.provider.endpointRetryCertificate":
-    'Il certificato di sicurezza di "{provider}" su {host} non è attendibile. OpenBot riprova: tentativo {attempt}.',
+    'Il certificato di sicurezza di "{provider}" su {host} non è attendibile. BrewBot riprova: tentativo {attempt}.',
   "status.provider.endpointRetryUnreachable":
-    'OpenBot non riesce a connettersi a "{provider}" su {host}. Riprova: tentativo {attempt}.',
+    'BrewBot non riesce a connettersi a "{provider}" su {host}. Riprova: tentativo {attempt}.',
   "status.provider.modelRetryRecovered": "Il fornitore del modello risponde di nuovo.",
   "status.provider.modelAttemptRetried": "Il modello si è fermato prima di finire. {provider} ha riprovato.",
   "status.provider.retryRecovered": "{provider} riceve di nuovo risposte dal suo server.",
@@ -45,7 +45,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude ha risposto alla velocità standard. Claude Code non ha potuto usare la modalità veloce per questo turno.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code è impostato per usare una chiave API di Anthropic. Anthropic addebita ogni richiesta sul credito API della chiave, non sul tuo piano Claude. Per usare il tuo piano, rimuovi la chiave dalle impostazioni di Claude Code o dalle variabili d'ambiente, poi riavvia OpenBot.",
+    "Claude Code è impostato per usare una chiave API di Anthropic. Anthropic addebita ogni richiesta sul credito API della chiave, non sul tuo piano Claude. Per usare il tuo piano, rimuovi la chiave dalle impostazioni di Claude Code o dalle variabili d'ambiente, poi riavvia BrewBot.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot rimuove questo account quando finiscono i turni in corso. I suoi agenti usano poi altri account.",
+    "BrewBot rimuove questo account quando finiscono i turni in corso. I suoi agenti usano poi altri account.",
 } as const satisfies PartialTranslation<typeof source>;

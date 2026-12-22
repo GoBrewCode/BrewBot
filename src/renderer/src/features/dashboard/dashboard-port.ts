@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface DashboardPort {
   storage: Pick<
-    OpenBotDesktopApi["storage"],
+    BrewBotDesktopApi["storage"],
     | "getDashboard"
     | "changeDashboard"
     | "refreshDashboardCard"

@@ -6,7 +6,7 @@ import {
   type CreditTransferRequest,
   creditsFromTenths,
   creditTenths,
-} from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credits";
 import { currentText } from "@/shared/lib/text";
 
 const MINUTE_MS = 60_000;

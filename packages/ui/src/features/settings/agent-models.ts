@@ -1,4 +1,4 @@
-import { isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   type AgentPendingRuntime,
   type AgentProviderId,
@@ -11,7 +11,7 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type UpdateAgentInput,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { findModelOption } from "../../components/provider-accounts";
 
 export type AgentModelsAgent = Pick<

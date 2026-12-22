@@ -1,5 +1,5 @@
-import type { BugReportArea } from "@openbot/contracts/feedback";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
+import type { BugReportArea } from "@brewbot/contracts/feedback";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
 
 export function deliveryObservations(messages: readonly ConversationMessage[], now: number, area?: BugReportArea) {
   const counts = new Map<string, number>();

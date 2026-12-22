@@ -16,12 +16,12 @@ export const messages = {
   "error.voice.modelUnavailable": "Model suara tidak tersedia.",
   "error.voice.transcriptionTimedOut": "Waktu transkripsi suara habis.",
   "error.voice.prepareRequired":
-    "Transkripsi suara lokal tidak tersedia. Jalankan `bun run voice:prepare` dan mulai ulang OpenBot.",
+    "Transkripsi suara lokal tidak tersedia. Jalankan `bun run voice:prepare` dan mulai ulang BrewBot.",
   "error.voice.runtimeLoadFailed":
-    "Transkripsi suara lokal gagal dimulai. Perbarui OpenBot atau pilih model dikte cloud atau server suara di Pengaturan → Suara.",
-  "error.voice.transcriptionFailed": "OpenBot tidak dapat mentranskripsikan rekaman ini.",
+    "Transkripsi suara lokal gagal dimulai. Perbarui BrewBot atau pilih model dikte cloud atau server suara di Pengaturan → Suara.",
+  "error.voice.transcriptionFailed": "BrewBot tidak dapat mentranskripsikan rekaman ini.",
   "error.voice.notUnderstood":
-    "OpenBot gagal memahami rekaman ini. Ucapkan lagi atau periksa bahasa dan model pengenalan ucapan di Pengaturan → Suara.",
+    "BrewBot gagal memahami rekaman ini. Ucapkan lagi atau periksa bahasa dan model pengenalan ucapan di Pengaturan → Suara.",
   "error.voice.videoModelMissing": "Belum ada model pengenalan ucapan untuk rekaman di Pengaturan → Suara.",
   "error.voice.videoModelMissingServer":
     "Belum ada model pengenalan ucapan di server ini. Pemilik atau admin dapat menyiapkan model di bagian Pengenalan ucapan dalam pengaturan server.",
@@ -36,11 +36,11 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "Ucapan lokal tidak tersedia di platform ini.",
   "error.voice.speech.modelRequired": "Unduh model ucapan di Pengaturan → Suara.",
   "error.voice.speech.timedOut": "Waktu pembacaan balasan habis.",
-  "error.voice.speech.failed": "OpenBot gagal membacakan balasan.",
+  "error.voice.speech.failed": "BrewBot gagal membacakan balasan.",
   "error.voice.speech.providerFailed": "{provider} tidak mengirim audio. Coba lagi.",
   "error.voice.speech.providerRefused": "{provider} menolak membuat audio: {reason}",
   "error.voice.speech.providerUnreachable": "Gagal terhubung ke {provider}. Periksa koneksi.",
-  "error.voice.recordingNotKept": "OpenBot gagal menyimpan rekaman suara.",
+  "error.voice.recordingNotKept": "BrewBot gagal menyimpan rekaman suara.",
   "error.voice.live.timedOut": "Suara langsung Codex tidak dimulai tepat waktu. Coba lagi.",
   "error.voice.live.failed": "Suara langsung berhenti: {reason}",
   "error.voice.live.disconnected": "Koneksi suara langsung terputus.",
@@ -48,7 +48,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "Suara langsung gagal dimulai. Coba lagi nanti atau nonaktifkan suara langsung di Pengaturan untuk mengobrol dengan suara. Alasan: {reason}",
   "error.voice.live.hostFailed":
-    "Server gagal memulai suara langsung. Jika server menjalankan OpenBot versi lama, minta pemiliknya memperbarui OpenBot di komputer itu, lalu coba lagi. Anda juga dapat menonaktifkan suara langsung di Pengaturan untuk mengobrol dengan suara.",
+    "Server gagal memulai suara langsung. Jika server menjalankan BrewBot versi lama, minta pemiliknya memperbarui BrewBot di komputer itu, lalu coba lagi. Anda juga dapat menonaktifkan suara langsung di Pengaturan untuk mengobrol dengan suara.",
   "error.voice.live.signIn": "Masuk ke Codex dengan akun ChatGPT Anda untuk menggunakan suara langsung.",
   "error.voice.live.chooseAccount":
     "Akun ChatGPT ini tidak dapat menggunakan suara langsung. Di Pengaturan → Suara, pilih akun dengan paket yang mencakup suara.",
@@ -63,14 +63,14 @@ export const messages = {
     "Google tidak menerima kunci API Gemini server ini. Pemilik atau admin dapat mengubahnya di Pengaturan server → Pengaturan bawaan agen.",
   "error.voice.geminiLive.unavailable": "Kunci API Gemini ini tidak dapat menggunakan Gemini 4 Live.",
   "error.voice.geminiLive.failed": "Suara langsung Gemini gagal dimulai: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google mengirim respons yang tidak dapat dibaca OpenBot. Coba lagi.",
+  "error.voice.geminiLive.badAnswer": "Google mengirim respons yang tidak dapat dibaca BrewBot. Coba lagi.",
   "error.voice.geminiLive.connectionLost":
     "Koneksi suara langsung Gemini terputus. Aktifkan mikrofon untuk memulainya kembali.",
   "error.voice.server.routeOff": "Server suara belum disiapkan untuk ini. Periksa Pengaturan → Suara.",
   "error.voice.server.keyRefused": "{host} menolak kunci API.",
   "error.voice.server.invalidAnswer": "{host} tidak mengirim jawaban yang kompatibel dengan OpenAI.",
   "error.voice.server.invalidAudio":
-    "{host} mengirim audio yang tidak dapat diputar OpenBot. Gunakan server yang mengirim WAV.",
+    "{host} mengirim audio yang tidak dapat diputar BrewBot. Gunakan server yang mengirim WAV.",
   "error.voice.server.tooLarge": "Jawaban dari {host} terlalu besar.",
   "error.voice.server.modelUnsupported":
     "{host} tidak dapat mentranskripsikan audio dengan {model}. Di Pengaturan → Suara, pilih model dikte lain untuk server suara.",

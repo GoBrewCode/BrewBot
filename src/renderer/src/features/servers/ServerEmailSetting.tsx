@@ -1,4 +1,4 @@
-import type { EmailAccount } from "@openbot/contracts/ipc";
+import type { EmailAccount } from "@brewbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -11,9 +11,9 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@openbot/ui";
-import { EMAIL_ERROR_KEYS, senderName } from "@openbot/ui/features/email/email-model";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { EMAIL_ERROR_KEYS, senderName } from "@brewbot/ui/features/email/email-model";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show } from "solid-js";
 import { createEmailEnabled } from "../email/email-enabled";
 import type { EmailHost } from "../email/email-port";

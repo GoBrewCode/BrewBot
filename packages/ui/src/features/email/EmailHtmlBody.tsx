@@ -6,10 +6,10 @@ import {
   emailContentIdKey,
   emailHtmlDocument,
   emailMailtoLink,
-} from "@openbot/brand/email-html";
-import type { EmailMessage, EmailMessageRef } from "@openbot/contracts/ipc";
-import { Button, Image } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/brand/email-html";
+import type { EmailMessage, EmailMessageRef } from "@brewbot/contracts/ipc";
+import { Button, Image } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
 
 export interface EmailHtmlHost {

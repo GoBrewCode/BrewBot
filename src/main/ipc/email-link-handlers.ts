@@ -1,5 +1,5 @@
-import { type EmailLink, emailLinkFromParts } from "@openbot/contracts/email-links";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type EmailLink, emailLinkFromParts } from "@brewbot/contracts/email-links";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 
 interface EmailLinkIpcDependencies {

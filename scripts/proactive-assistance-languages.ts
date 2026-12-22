@@ -1,4 +1,4 @@
-import type { TranslatedLocale } from "@openbot/i18n";
+import type { TranslatedLocale } from "@brewbot/i18n";
 
 interface Schedule {
   arrival: string;

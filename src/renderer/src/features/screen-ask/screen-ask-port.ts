@@ -1,11 +1,11 @@
-import { type OpenBotDesktopApi, SCREEN_ASK_FILE } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { type BrewBotDesktopApi, SCREEN_ASK_FILE } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 export interface ScreenAskPort {
-  screenAsk: OpenBotDesktopApi["screenAsk"];
-  agent: Pick<OpenBotDesktopApi["agent"], "importAttachmentData" | "discardDraftAttachment" | "sendMessage">;
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  openUrl: OpenBotDesktopApi["openUrl"];
+  screenAsk: BrewBotDesktopApi["screenAsk"];
+  agent: Pick<BrewBotDesktopApi["agent"], "importAttachmentData" | "discardDraftAttachment" | "sendMessage">;
+  openChatWindow: BrewBotDesktopApi["openChatWindow"];
+  openUrl: BrewBotDesktopApi["openUrl"];
 }
 
 export function screenAskPort(): ScreenAskPort {

@@ -1,13 +1,13 @@
-import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
-import { x25519 } from "@noble/curves/ed25519.js";
-import { hkdf } from "@noble/hashes/hkdf.js";
-import { sha256 } from "@noble/hashes/sha2.js";
 import {
   SIGNAL_TEAM_RELAY_FRAME_LIMIT,
   SIGNAL_TEAM_RELAY_PATH,
   SIGNAL_TEAM_RELAY_READY,
-} from "@openbot/contracts/signal-protocol/messages";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { sourceText } from "@brewbot/i18n/source";
+import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
+import { x25519 } from "@noble/curves/ed25519.js";
+import { hkdf } from "@noble/hashes/hkdf.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToBase64Url } from "./base64";
 import { type ClientTimer, clientRuntime } from "./client-runtime";
 import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "./webrtc-framing";

@@ -1,5 +1,5 @@
-import { AppLogo } from "@openbot/brand";
-import { ChevronDown, Rss } from "@openbot/ui/icons";
+import { AppLogo } from "@brewbot/brand";
+import { ChevronDown, Rss } from "@brewbot/ui/icons";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import {
   formatClock,

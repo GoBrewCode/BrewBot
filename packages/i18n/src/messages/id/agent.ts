@@ -70,12 +70,12 @@ export const messages = {
   "agent.screenAsk.cover": "Sembunyikan detail",
   "agent.screenAsk.shortcut": "Klik tombol untuk menetapkan pintasan yang berfungsi di semua aplikasi.",
   "agent.screenAsk.taken": "{shortcut} tidak tersedia. Coba pintasan lain.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} tidak membuka OpenBot",
+  "agent.screenAsk.takenNotice.title": "{shortcut} tidak membuka BrewBot",
   "agent.screenAsk.takenNotice.description":
     "Aplikasi lain menggunakan {shortcut}. Pilih pintasan lain untuk bertanya tentang layar.",
   "agent.screenAsk.takenNotice.action": "Pilih pintasan",
   "agent.screenAsk.permission":
-    "Izinkan Perekaman Layar untuk OpenBot di Pengaturan Sistem. Lalu tutup dan buka kembali OpenBot.",
+    "Izinkan Perekaman Layar untuk BrewBot di Pengaturan Sistem. Lalu tutup dan buka kembali BrewBot.",
   "agent.dock.label": "Dok agen",
   "agent.dock.chatWith": "Mengobrol dengan {name}",
   "agent.dock.add": "Tambahkan ke dok",

@@ -1,6 +1,6 @@
-import { type CustomServerPlan, optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import type { ServerNotificationLevel, TeamRole } from "@openbot/contracts/ipc";
-import { LOCAL_SERVER_ID, SERVER_NOTIFICATION_LEVELS } from "@openbot/contracts/ipc";
+import { type CustomServerPlan, optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
+import type { ServerNotificationLevel, TeamRole } from "@brewbot/contracts/ipc";
+import { LOCAL_SERVER_ID, SERVER_NOTIFICATION_LEVELS } from "@brewbot/contracts/ipc";
 import {
   type DynamicRecord,
   isBoolean,
@@ -8,17 +8,17 @@ import {
   isNumber,
   isOneOf,
   isString,
-} from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_COMPUTER_ACCESS,
   CLIENT_COMPUTER_LIMITS,
   type ClientComputerAccess,
   clientComputerName,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   optionalServerAppearanceField,
   type ServerAppearance,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/team-protocol/host-appearance-v1";
 
 export interface StoredRemoteServer {
   id: string;

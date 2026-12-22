@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ConversationMessage, ConversationPage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, ConversationMessage, ConversationPage } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { replyCatchUpStep } from "../apps/mobile/src/features/chat/model/reply-catch-up";
 import { createStreamRevealPool } from "../apps/mobile/src/features/chat/model/stream-reveal-pool";
 import { decodeConversationPage } from "../apps/mobile/src/features/workspace/model/conversation";
@@ -504,7 +504,7 @@ async function run() {
   };
   const reportPath = join(OUT, "report.json");
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
-  const logger = createOpenBotLogger("mobile-stream-reconcile-e2e");
+  const logger = createBrewBotLogger("mobile-stream-reconcile-e2e");
   for (const item of checks) {
     if (item.passed) logger.info(`ok ${item.name}`);
     else logger.error(`FAIL ${item.name}`);

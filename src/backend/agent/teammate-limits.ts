@@ -3,7 +3,7 @@ import {
   agentComputerUseEnabled,
   type UpdateAgentInput,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { ApprovalAutomationPolicy } from "./approval-automation";
 

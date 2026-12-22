@@ -1,4 +1,4 @@
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PixelRatio, Platform } from "react-native";
 import { useAppLock } from "@/features/app-lock/model/app-lock";

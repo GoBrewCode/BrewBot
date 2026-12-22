@@ -1,4 +1,4 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
 import { type Directory, File } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import { nameHash, PLUSH_STYLE, renderPlushPicture } from "@/features/agents/model/plush/plush-picture";

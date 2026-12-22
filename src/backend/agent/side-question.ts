@@ -1,5 +1,5 @@
-import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@openbot/contracts/chat-visual";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@brewbot/contracts/chat-visual";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_WELCOME_ITEM_TYPE,
   type AgentSummary,
@@ -10,9 +10,9 @@ import {
   type ConversationMessage,
   type HostSharedInstructions,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { instructionsFileSection, sharedInstructionsSection, tagSafe } from "./developer-instructions";
-import { openBotSideQuestionPersonality } from "./openbot-personality";
+import { brewBotSideQuestionPersonality } from "./openbot-personality";
 import type { PromptInstructionsFile } from "./workspace-instructions";
 
 export const SIDE_QUESTION_CHAT_MESSAGES = 60;
@@ -84,7 +84,7 @@ export function sideQuestionPrompt(
 ): string {
   const earlier = earlierTurns(input);
   return [
-    openBotSideQuestionPersonality(agent.name, agent.title),
+    brewBotSideQuestionPersonality(agent.name, agent.title),
     "<agent_profile>",
     promptJson({
       name: agent.name,

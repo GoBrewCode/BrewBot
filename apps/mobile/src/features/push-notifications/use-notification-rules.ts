@@ -3,11 +3,11 @@ import type {
   NotificationDefaults,
   NotificationException,
   NotificationScope,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   putNotificationException,
   removeNotificationException as withoutNotificationException,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { loadNotificationRules, writeNotificationRules } from "@/features/settings/model/notification-rules";

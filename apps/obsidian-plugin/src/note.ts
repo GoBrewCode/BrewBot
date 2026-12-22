@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { redactSecrets } from "@openbot/logging";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { redactSecrets } from "@brewbot/logging";
 import { type App, MarkdownView, Notice } from "obsidian";
 import { t } from "./text";
 

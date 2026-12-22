@@ -15,8 +15,8 @@ import {
   type EmailSyncStatus,
   type EmailThreadSummary,
   emailDomainOf,
-} from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { createEmailService } from "../src/main/email/email-service";
 import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";

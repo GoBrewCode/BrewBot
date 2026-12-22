@@ -8,10 +8,10 @@ import {
   chatChartSource,
   isChatChartLanguage,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { mobileTranslateFor } from "@openbot/i18n/mobile";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/chat-chart";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { mobileTranslateFor } from "@brewbot/i18n/mobile";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Schema } from "effect";
 import type { Tokens } from "marked";
 import type { Locator, Page } from "playwright-core";
@@ -170,9 +170,9 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];
@@ -419,7 +419,7 @@ async function run(): Promise<void> {
     instanceNamed: true,
     target: instance.instanceId,
   });
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("chat-chart-e2e"), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBotLogger("chat-chart-e2e"), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

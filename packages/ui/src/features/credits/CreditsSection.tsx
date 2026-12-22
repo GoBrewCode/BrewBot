@@ -5,7 +5,7 @@ import {
   hasSingleCreditBalance,
   personalCreditServer,
   primaryCreditServer,
-} from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credits";
 import {
   Button,
   Item,
@@ -18,7 +18,7 @@ import {
   ServerPlushLogo,
   SettingsSection,
   Text,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";

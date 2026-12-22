@@ -15,10 +15,10 @@ import {
   isSidebarLayoutSnapshot,
   type SidebarLayoutSnapshot,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
+} from "@brewbot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 import { formatUpdatedAt } from "@/shared/lib/format-updated-at";
 import { currentText } from "@/shared/lib/text";

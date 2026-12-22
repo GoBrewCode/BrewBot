@@ -1,4 +1,4 @@
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
 import type {
   ExtensionSignInAnswer,
   ExtensionSignInDenial,
@@ -6,7 +6,7 @@ import type {
   ExtensionSignInRequests,
   ExtensionSignInSnooze,
   ExtensionSignInStart,
-} from "@openbot/contracts/extension-sign-in";
+} from "@brewbot/contracts/extension-sign-in";
 import { Cause, Effect, Exit, Option } from "effect";
 import { signInListCache, signInNotice, silentSignInNotice } from "../src/server/account-live";
 import { withD1RequestSession } from "../src/server/d1-request-session";

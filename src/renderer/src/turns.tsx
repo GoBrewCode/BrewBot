@@ -11,10 +11,10 @@ import type {
   QueueSnapshot,
   RoutineFields,
   TurnRetryWait,
-} from "@openbot/contracts/ipc";
-import type { AgentActiveQueues } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
-import { approvalIsCut, withWholeApproval } from "@openbot/team-client/runtime-attention";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { AgentActiveQueues } from "@brewbot/contracts/team-protocol/agent-active-queues-v1";
+import { approvalIsCut, withWholeApproval } from "@brewbot/team-client/runtime-attention";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, untrack } from "solid-js";
 import { desktopAnalytics } from "./analytics";
 import { useAnsweredPrompts } from "./answered-prompts";

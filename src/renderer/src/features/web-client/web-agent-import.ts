@@ -3,20 +3,20 @@ import {
   decodeRemoteAgentImportResult,
   GROK_BOT_EXPORT_URL,
   resolveRemoteAgentImportResult,
-} from "@openbot/contracts/ipc";
-import { AGENT_IMPORT_UPLOAD_BYTES } from "@openbot/contracts/team-protocol/agent-import-v1";
+} from "@brewbot/contracts/ipc";
+import { AGENT_IMPORT_UPLOAD_BYTES } from "@brewbot/contracts/team-protocol/agent-import-v1";
 import {
   decodeHermesImportReadResponse,
   HERMES_IMPORT_ROUTES,
-} from "@openbot/contracts/team-protocol/hermes-import-v1";
+} from "@brewbot/contracts/team-protocol/hermes-import-v1";
 import {
   applyAgentImport,
   discardAgentImport,
   stageAgentImport,
   stageAgentImportInParts,
   type TeamApiRequest,
-} from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import type { AgentImportCalls } from "../servers/ServerImportPanel";
 import { openWebLink } from "./web-attachments";

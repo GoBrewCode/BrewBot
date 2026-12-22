@@ -1,8 +1,8 @@
-import { agentHearsAudio } from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isString } from "@openbot/contracts/runtime-values";
-import { SPOKEN_MESSAGE_CAPABILITY, SPOKEN_MESSAGE_ROUTES } from "@openbot/contracts/team-protocol/spoken-message-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { agentHearsAudio } from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { SPOKEN_MESSAGE_CAPABILITY, SPOKEN_MESSAGE_ROUTES } from "@brewbot/contracts/team-protocol/spoken-message-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { TeamApiAdmin, TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

@@ -3,8 +3,8 @@ import {
   decodeXReplyPayload,
   type XPageRules,
   type XReplyPayload,
-} from "@openbot/contracts/browser-extension-x";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/browser-extension-x";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export const X_MESSAGE = "openbot-x";
 export const X_OFFSCREEN_MESSAGE = "openbot-x-offscreen";

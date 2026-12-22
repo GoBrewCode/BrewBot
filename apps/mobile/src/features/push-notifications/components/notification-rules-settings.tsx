@@ -6,8 +6,8 @@ import {
   type NotificationException,
   type NotificationRules,
   type NotificationScope,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import {
   defaultNotificationDefaults,
   effectiveNotificationKinds,
@@ -15,7 +15,7 @@ import {
   notificationException,
   sameNotificationDefaults,
   showsOnlyMyAgents,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

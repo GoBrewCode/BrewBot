@@ -28,7 +28,7 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsUsageLimit": "Pominięto: poprzednie uruchomienie czeka na koniec limitu użycia",
   "status.agent.routineSkippedRunWaitsSignIn": "Pominięto: poprzednie uruchomienie czeka na zalogowanie u dostawcy",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Pominięto: poprzednie uruchomienie czeka na wolne zasoby komputera, na którym działa OpenBot",
+    "Pominięto: poprzednie uruchomienie czeka na wolne zasoby komputera, na którym działa BrewBot",
   "status.agent.routineSkippedRunWaitsProvider": "Pominięto: poprzednie uruchomienie czeka na uruchomienie dostawcy",
   "status.agent.routineSkippedUsageLimit": "Pominięto: osiągnięto limit użycia",
   "status.agent.modelSwitchedForError": "Błąd dostawcy. Przełączono na {model}.",
@@ -59,7 +59,7 @@ export const messages = {
   "status.agent.creditsHoldBalance": "Zużyje to {credits} kredytów, a saldo wynosi {balance} kredytów.",
   "status.agent.creditsHoldAgentsOff": "Agenci na tym serwerze nie mogą używać kredytów.",
   "status.agent.screenCapturePermissionNext":
-    "Potem macOS może poprosić cię o zezwolenie OpenBot na nagrywanie ekranu.",
+    "Potem macOS może poprosić cię o zezwolenie BrewBot na nagrywanie ekranu.",
   "status.agent.screenCaptureDisplay": "Przechwyć wyświetlacz {name} i wyślij obraz do modelu agenta.",
   "status.agent.screenCaptureWindow": "Przechwyć okno {name} i wyślij obraz do modelu agenta.",
   "status.agent.screenCaptureRegion":
@@ -74,30 +74,30 @@ export const messages = {
   "status.agent.feedbackRecentErrors": "Ostatnie błędy w czacie:",
   "status.agent.feedbackSameAs": "Dodaje do zgłoszenia #{issue}",
   "status.agent.feedbackError":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. Jaki błąd się pojawił? Odpowiedz tutaj, aby dodać szczegóły.",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. Jaki błąd się pojawił? Odpowiedz tutaj, aby dodać szczegóły.",
   "status.agent.feedbackFrequency":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. Jak często to się zdarza? Odpowiedz tutaj, aby dodać szczegóły.",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. Jak często to się zdarza? Odpowiedz tutaj, aby dodać szczegóły.",
   "status.agent.feedbackRecovery":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. Co się stało przy próbie kontynuacji? Odpowiedz tutaj, aby dodać szczegóły.",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. Co się stało przy próbie kontynuacji? Odpowiedz tutaj, aby dodać szczegóły.",
   "status.agent.feedbackRegression":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. W której wersji działało to ostatnio? Odpowiedz tutaj, aby dodać szczegóły.",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. W której wersji działało to ostatnio? Odpowiedz tutaj, aby dodać szczegóły.",
   "status.agent.feedbackSteps":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. Co się stało tuż przed wystąpieniem problemu? Odpowiedz tutaj, aby dodać szczegóły.",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. Co się stało tuż przed wystąpieniem problemu? Odpowiedz tutaj, aby dodać szczegóły.",
   "status.agent.feedbackSurface":
-    "Zespół OpenBot pyta o zgłoszenie #{issue}. Czy problem wystąpił w aplikacji komputerowej, w przeglądarce czy na telefonie? Odpowiedz tutaj, aby dodać szczegóły.",
-  "status.agent.feedbackSent": "Wysłano do zespołu OpenBot: {title}",
+    "Zespół BrewBot pyta o zgłoszenie #{issue}. Czy problem wystąpił w aplikacji komputerowej, w przeglądarce czy na telefonie? Odpowiedz tutaj, aby dodać szczegóły.",
+  "status.agent.feedbackSent": "Wysłano do zespołu BrewBot: {title}",
   "status.agent.feedbackWithdrawn": "Usunięto z GitHuba: {title}",
   "status.agent.feedbackWithdrawCommand": "Usuń zgłoszenie #{issue} z GitHuba",
   "status.agent.feedbackWithdrawReason":
     "Nikt już nie zobaczy tego zgłoszenia na GitHubie. Tego nie można cofnąć. Aby je poprawić, agent może wysłać poprawione zgłoszenie.",
   "status.agent.feedbackWithdrawing": "Usuwanie zgłoszenia z GitHuba…",
   "status.agent.serverInstallCommand":
-    "Utwórz jednorazowe polecenie, które instaluje OpenBot na innym komputerze jako serwer {name} i loguje go do Twojego konta. Agent uruchamia je tam.",
+    "Utwórz jednorazowe polecenie, które instaluje BrewBot na innym komputerze jako serwer {name} i loguje go do Twojego konta. Agent uruchamia je tam.",
   "status.agent.serverInstallCard": "Polecenie instalacji dla serwera {name}",
   "status.agent.browserProfileNamed":
     "Przenieś {agents} do profilu przeglądarki {profile}. Otrzymają jego logowania i pliki cookie. Ich otwarte karty zostaną zamknięte.",
-  "status.agent.commitCoAuthorOff": "Przestań dodawać OpenBot jako współautora commitów wszystkich agentów.",
-  "status.agent.commitCoAuthorOn": "Znowu dodawaj OpenBot jako współautora commitów wszystkich agentów.",
+  "status.agent.commitCoAuthorOff": "Przestań dodawać BrewBot jako współautora commitów wszystkich agentów.",
+  "status.agent.commitCoAuthorOn": "Znowu dodawaj BrewBot jako współautora commitów wszystkich agentów.",
   "status.agent.browserProfileNew":
     "Utwórz nowy profil przeglądarki {profile} i przenieś do niego {agents}. Nie ma w nim logowań. Ich otwarte karty zostaną zamknięte.",
   "status.agent.browserProfileShared":
@@ -107,12 +107,12 @@ export const messages = {
   "status.agent.addFolders": "Pozwól agentowi {agent} zmieniać pliki w {folders}.",
   "status.agent.newAgentFolders": "Utwórz agenta {agent} i pozwól mu zmieniać pliki w {folders}.",
   "status.agent.feedbackPreparing": "Przygotowywanie zgłoszenia…",
-  "status.agent.feedbackSending": "Wysyłanie opinii do zespołu OpenBot…",
+  "status.agent.feedbackSending": "Wysyłanie opinii do zespołu BrewBot…",
   "status.agent.workflowDelete":
     "Usuń przepływ pracy {title} razem z jego uruchomieniami i wersjami. Jego otwarte kroki zostaną zatrzymane.",
   "status.agent.deleteAgents": "Usuń {agents} razem z ich czatami i plikami. Tej operacji nie można cofnąć.",
-  "status.agent.nearSignatureReceived": "OpenBot otrzymał podpis. Możesz zamknąć tę kartę.",
-  "status.agent.nearSignatureUnknown": "OpenBot nie czeka na ten podpis. Rozpocznij go ponownie w OpenBot.",
+  "status.agent.nearSignatureReceived": "BrewBot otrzymał podpis. Możesz zamknąć tę kartę.",
+  "status.agent.nearSignatureUnknown": "BrewBot nie czeka na ten podpis. Rozpocznij go ponownie w BrewBot.",
   "status.agent.nearPayment":
     "Zapłać {amount} {symbol} odbiorcy {recipient} z portfela kryptowalut, dla {domain}: {reason}",
   "status.agent.nearPaymentSending": "Płacę {amount} dla {domain}: {reason}",
@@ -120,14 +120,14 @@ export const messages = {
   "status.agent.nearPaymentNotPaid": "Nie zapłacono: {amount} dla {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Niepotwierdzone: {amount} dla {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Wszyscy agenci mogą płacić do {amount} USD dziennie. Możesz to później zmienić w OpenBot.",
+    "Wszyscy agenci mogą płacić do {amount} USD dziennie. Możesz to później zmienić w BrewBot.",
   "status.agent.nearSummaryGrant":
-    "Pozwól tej aplikacji OpenBot płacić z portfela przez {days} dni, zgodnie z twoimi regułami.",
+    "Pozwól tej aplikacji BrewBot płacić z portfela przez {days} dni, zgodnie z twoimi regułami.",
   "status.agent.nearSummaryBudget": "Zmień budżet dzienny portfela na {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Pozwól OpenBot płacić bez twojego podpisu, gdy pozwala na to reguła płatności. O inne płatności nadal zapytamy cię na czacie.",
+    "Pozwól BrewBot płacić bez twojego podpisu, gdy pozwala na to reguła płatności. O inne płatności nadal zapytamy cię na czacie.",
   "status.agent.nearSummaryManualPay":
-    "Nie ma już żadnej reguły płatności. OpenBot znów poprosi o twój podpis przy każdej płatności.",
+    "Nie ma już żadnej reguły płatności. BrewBot znów poprosi o twój podpis przy każdej płatności.",
   "status.agent.nearSummaryPayment": "Zatwierdź płatność {amount} dla odbiorcy {recipient}.",
   "status.agent.nearSummaryFreeze": "Agenci nie mogą płacić z tego portfela, dopóki nie wznowisz płatności.",
   "status.agent.nearSummaryUnfreeze": "Agenci znów mogą płacić z tego portfela, zgodnie z twoimi regułami.",
@@ -204,8 +204,8 @@ export const messages = {
   "status.agent.planStopped": "Agent zatrzymał się z otwartymi krokami w planie. Wyślij wiadomość, aby kontynuować.",
   "status.agent.turnStopped": "Agent się zatrzymał.",
   "status.agent.restartStopped":
-    "OpenBot uruchomił się ponownie, zanim agent skończył. Wyślij wiadomość, aby kontynuować.",
-  "status.agent.restartContinues": "OpenBot uruchomił się ponownie, zanim agent skończył. Agent kontynuuje.",
+    "BrewBot uruchomił się ponownie, zanim agent skończył. Wyślij wiadomość, aby kontynuować.",
+  "status.agent.restartContinues": "BrewBot uruchomił się ponownie, zanim agent skończył. Agent kontynuuje.",
   "status.agent.continuationLimitReached":
     "Agent zatrzymał się przed ukończeniem prośby. Nie może ponownie kontynuować sam. Wyślij wiadomość, aby kontynuować.",
   "status.agent.compactionContinues": "Połączenie przerwało się, gdy agent kompaktował kontekst. Agent kontynuuje.",

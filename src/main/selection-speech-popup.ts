@@ -5,7 +5,7 @@ import {
   SELECTION_POPUP_WIDTH,
   type SelectionPopupAction,
   type SelectionPopupState,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { BrowserWindow, Point, Rectangle, Screen } from "electron";
 import { sendToRenderer } from "./renderer-ipc";
 import type { SelectionAnchor } from "./selected-text";

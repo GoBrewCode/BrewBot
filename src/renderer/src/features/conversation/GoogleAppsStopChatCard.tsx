@@ -4,12 +4,12 @@ import {
   GOOGLE_APPS_FREE_CALLS,
   googleAppsLimitReached,
   googleAppsMonth,
-} from "@openbot/contracts/google-apps-usage";
-import { GOOGLE_APPS_USAGE_CAPABILITY } from "@openbot/contracts/team-protocol/google-apps-usage-v1";
-import type { ChatActionMarkerModel } from "@openbot/ui/data";
-import { ChatActionMarker } from "@openbot/ui/features/conversation/ChatActionMarker";
-import { GoogleAppsStopCard } from "@openbot/ui/features/conversation/GoogleAppsStopCard";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/google-apps-usage";
+import { GOOGLE_APPS_USAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/google-apps-usage-v1";
+import type { ChatActionMarkerModel } from "@brewbot/ui/data";
+import { ChatActionMarker } from "@brewbot/ui/features/conversation/ChatActionMarker";
+import { GoogleAppsStopCard } from "@brewbot/ui/features/conversation/GoogleAppsStopCard";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { googleAppsUsage, loadGoogleAppsUsage } from "../servers/google-apps-usage-store";
 import { serverCanAdminister } from "../servers/server-capabilities";

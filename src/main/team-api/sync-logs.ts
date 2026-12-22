@@ -7,21 +7,21 @@ import {
   type ConversationPage,
   type ConversationPageAnchor,
   canAdministerServer,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { TEAM_HISTORY_EXTENT_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { SYNC_SNAPSHOT_KEY } from "@openbot/contracts/team-protocol/sync-collections";
-import { SYNC_LOG_META_CAPABILITY } from "@openbot/contracts/team-protocol/sync-log-meta-v1";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { TEAM_HISTORY_EXTENT_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { SYNC_SNAPSHOT_KEY } from "@brewbot/contracts/team-protocol/sync-collections";
+import { SYNC_LOG_META_CAPABILITY } from "@brewbot/contracts/team-protocol/sync-log-meta-v1";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
   type ConversationPageMeta,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { SYNC_LIMITS, type SyncLogReference, type SyncLogRow } from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/sync-logs";
+import { SYNC_LIMITS, type SyncLogReference, type SyncLogRow } from "@brewbot/contracts/team-protocol/sync-v1";
 import type { ChannelService } from "../../backend/channel-service";
 import { conversationMarkerSqlFilter } from "../../backend/database/conversation-queries";
 import {
@@ -34,7 +34,7 @@ import {
 } from "../../backend/database/database-rows";
 import { cachedStatement } from "../../backend/database/statement-cache";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { OpenBotDatabase } from "../../backend/openbot-database";
+import type { BrewBotDatabase } from "../../backend/openbot-database";
 import type { TeamApiAgents } from "./dependencies";
 import { markerExclusionsForCapabilities, messageTextCut } from "./request-helpers";
 import { channelReadPage, channelVisible, peerChannel, shownChannelMessage } from "./route-channels";
@@ -49,7 +49,7 @@ export interface TeamSyncLogSources {
     "listAgents" | "queuedDeliveryPositions" | "readConversationPageFor" | "readConversationMetadataFor"
   >;
   channels(): TeamSyncChannels | undefined;
-  database(): Pick<OpenBotDatabase, "connection"> | undefined;
+  database(): Pick<BrewBotDatabase, "connection"> | undefined;
   response(viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncLogBody): unknown;
 }
 

@@ -1,7 +1,7 @@
-import { isSpeechSpeed, isSpeechVoice, type SelectionSpeechControls } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+import { isSpeechSpeed, isSpeechVoice, type SelectionSpeechControls } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { createSignal } from "solid-js";
 
 const CONTROLS_KEY = "openbot:selection-speech-controls";

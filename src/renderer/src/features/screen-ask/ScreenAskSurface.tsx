@@ -1,16 +1,16 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   LOCAL_SERVER_ID,
   type ScreenAskRect,
   type ScreenAskReplies,
   type ScreenAskSnapshot,
   screenAskPanel,
-} from "@openbot/contracts/ipc";
-import { IconButton, Maximize2, Pencil, Scan, X } from "@openbot/ui";
-import { type AgentDockChatVoice, AgentDockComposer } from "@openbot/ui/features/agent-dock/AgentDockChat";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { AgentSearchSelect } from "@openbot/ui/features/agents/AgentSearchSelect";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { IconButton, Maximize2, Pencil, Scan, X } from "@brewbot/ui";
+import { type AgentDockChatVoice, AgentDockComposer } from "@brewbot/ui/features/agent-dock/AgentDockChat";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { AgentSearchSelect } from "@brewbot/ui/features/agents/AgentSearchSelect";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, flush, onCleanup, onSettled, Show } from "solid-js";
 import { deviceSendShortcut } from "../../send-shortcut-preference";
 import { createAgentDockVoice } from "../agent-dock/agent-dock-voice";

@@ -1,35 +1,35 @@
 import {
   LANDING_PREVIEW_READY_MESSAGE,
   LANDING_PREVIEW_START_MESSAGE,
-} from "@openbot/contracts/landing-preview-messages";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@brewbot/contracts/landing-preview-messages";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { onCleanup, onSettled } from "solid-js";
 import { App } from "../App";
 import { syncColorScheme } from "../color-scheme";
 import { syncLogoColor } from "../logo-color";
 import { createLandingPreviewOptions } from "./landing-fixtures";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "./mock-openbot";
+import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "./mock-openbot";
 
 const LANDING_PREVIEW_READY_RETRY_MS = 250;
 
-export interface OpenBotPlaygroundDependencies {
-  createMock: (options?: MockOpenBotOptions) => MockOpenBotControls;
+export interface BrewBotPlaygroundDependencies {
+  createMock: (options?: MockBrewBotOptions) => MockBrewBotControls;
   loadLandingController?: () => Promise<typeof import("./landing-demo")>;
   renderApp: () => JSX.Element;
 }
 
-export interface OpenBotPlaygroundProps {
-  dependencies?: OpenBotPlaygroundDependencies;
-  options?: MockOpenBotOptions | undefined;
+export interface BrewBotPlaygroundProps {
+  dependencies?: BrewBotPlaygroundDependencies;
+  options?: MockBrewBotOptions | undefined;
   variant?: "default" | "landing";
   theme?: "dark" | "light";
 }
 
-export function OpenBotPlayground(props: OpenBotPlaygroundProps) {
+export function BrewBotPlayground(props: BrewBotPlaygroundProps) {
   const landingPreview = props.variant === "landing";
   const dependencies = props.dependencies ?? {
-    createMock: createMockOpenBot,
+    createMock: createMockBrewBot,
     renderApp: () => <App landingPreview={landingPreview} />,
   };
   const previousApi = window.openbot;

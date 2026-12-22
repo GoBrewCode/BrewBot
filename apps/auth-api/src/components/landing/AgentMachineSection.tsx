@@ -1,4 +1,4 @@
-import { Pause, Play, Volume2, VolumeX } from "@openbot/ui/icons";
+import { Pause, Play, Volume2, VolumeX } from "@brewbot/ui/icons";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { slotted } from "../../lib/text-slots";
 import {

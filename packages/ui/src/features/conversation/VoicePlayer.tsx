@@ -1,5 +1,5 @@
-import { Button, Pause, Play, SeekSlider } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Button, Pause, Play, SeekSlider } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show } from "solid-js";
 
 const BAR_COUNT = 40;

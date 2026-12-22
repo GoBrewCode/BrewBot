@@ -1,6 +1,6 @@
-import { Button } from "@openbot/ui/button";
-import { ChevronRight } from "@openbot/ui/icons";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@brewbot/ui/button";
+import { ChevronRight } from "@brewbot/ui/icons";
+import { useText } from "@brewbot/ui/text";
 import { type HierarchyRectangularNode, hierarchy, partition } from "d3-hierarchy";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
@@ -510,7 +510,7 @@ function buildLayout(data: SunburstNode): Layout {
     name: data.name,
     depth: 0,
     parentId: null,
-    color: "var(--chart-surface, var(--openbot-bg-canvas))",
+    color: "var(--chart-surface, var(--brewbot-bg-canvas))",
     value: root.value ?? 0,
     a0: TOP,
     a1: TOP + TWO_PI,

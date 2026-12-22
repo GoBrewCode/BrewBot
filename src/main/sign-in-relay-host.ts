@@ -6,16 +6,16 @@ import {
   relayableSignInLink,
   type SignInRelayStatus,
   type TestMcpServerInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   MCP_SIGN_IN_RETURN_ORIGIN,
   type McpSignInReturnClient,
   mcpSignInReturnUrl,
-} from "@openbot/contracts/mcp-sign-in-return";
-import type { ProviderAccountRelayProvider } from "@openbot/contracts/team-protocol/provider-account-relays";
-import type { ProviderSignInRelayProvider } from "@openbot/contracts/team-protocol/provider-sign-in-relays";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/mcp-sign-in-return";
+import type { ProviderAccountRelayProvider } from "@brewbot/contracts/team-protocol/provider-account-relays";
+import type { ProviderSignInRelayProvider } from "@brewbot/contracts/team-protocol/provider-sign-in-relays";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Duration, Effect, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 import type { McpHostSignIns } from "./mcp-host-sign-ins";

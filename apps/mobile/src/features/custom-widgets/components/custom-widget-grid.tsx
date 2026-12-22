@@ -1,4 +1,4 @@
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import { Typography } from "heroui-native";
 import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";

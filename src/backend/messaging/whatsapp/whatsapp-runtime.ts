@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
-import type { TranslatedLocale } from "@openbot/i18n/source";
-import { WhatsAppAuthStore } from "@openbot/whatsapp/auth-store";
-import type { SocketConfig, WAVersion } from "@openbot/whatsapp/baileys";
+import type { TranslatedLocale } from "@brewbot/i18n/source";
+import { WhatsAppAuthStore } from "@brewbot/whatsapp/auth-store";
+import type { SocketConfig, WAVersion } from "@brewbot/whatsapp/baileys";
 import type { WhatsAppHistory } from "./whatsapp-archive";
 import { WhatsAppChatState } from "./whatsapp-chats";
 import { isReadOnlyChat, type WhatsAppSenderRules } from "./whatsapp-senders";

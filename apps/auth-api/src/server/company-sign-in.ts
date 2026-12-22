@@ -1,6 +1,6 @@
-import { MOBILE_COMPANY_SIGN_IN_RETURN } from "@openbot/contracts/company-sign-in";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { isValidHostname, normalizeEmailAddress } from "@openbot/contracts/validation";
+import { MOBILE_COMPANY_SIGN_IN_RETURN } from "@brewbot/contracts/company-sign-in";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { isValidHostname, normalizeEmailAddress } from "@brewbot/contracts/validation";
 import { Effect, Schema } from "effect";
 import { createRemoteJWKSet, customFetch, jwtVerify } from "jose";
 import { decodeBase64Url, deriveSecret, encodeBase64Url, hmacSha256, randomToken, sha256 } from "./crypto";

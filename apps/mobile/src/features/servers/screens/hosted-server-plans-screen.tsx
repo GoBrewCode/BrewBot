@@ -1,5 +1,5 @@
-import type { HostedServerCatalogPlan, HostedServerList, HostedServerSummary } from "@openbot/contracts/hosted-servers";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { HostedServerCatalogPlan, HostedServerList, HostedServerSummary } from "@brewbot/contracts/hosted-servers";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
@@ -303,7 +303,7 @@ const STATE_TEXT = {
 const OWNED_PICTURE_SIZE = 36;
 
 function OwnedServerPicture({ serverId }: { serverId: string }) {
-  const blue = String(useCSSVariable("--openbot-credit-basic"));
+  const blue = String(useCSSVariable("--brewbot-credit-basic"));
   const plush = useServerPlush(serverId, { shape: "nuage", color: hexColor(blue) }, OWNED_PICTURE_SIZE, 1).uri;
   return (
     <View style={{ width: OWNED_PICTURE_SIZE, height: OWNED_PICTURE_SIZE }}>
@@ -336,9 +336,9 @@ function OwnedServerRow({ server, listed }: { server: HostedServerSummary; liste
   const inSetup = hostedServerInSetup(server, listed);
   const tone = state === "running" ? "active" : state === "failed" || state === "planEnded" ? "danger" : "muted";
   const dotColors = useCSSVariable([
-    "--openbot-credit-basic",
-    "--openbot-danger-text",
-    "--openbot-text-grouped-secondary",
+    "--brewbot-credit-basic",
+    "--brewbot-danger-text",
+    "--brewbot-text-grouped-secondary",
   ]);
   const dot = String(dotColors[tone === "active" ? 0 : tone === "danger" ? 1 : 2]);
   const label = (

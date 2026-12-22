@@ -2,8 +2,8 @@ import {
   DEFAULT_REMOTE_NETWORK_ROUTE,
   isRemoteNetworkRoute,
   type RemoteNetworkRoutePreference,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { PreferenceStore } from "./preference-file";
 
 export type RemoteNetworkRoutePreferenceStore = PreferenceStore<RemoteNetworkRoutePreference>;

@@ -3,11 +3,11 @@ import {
   agentProviderDescriptor,
   isKnownAgentProvider,
   MANAGED_SKILL_FOLDERS,
-} from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { FilePreview, InstalledSkill, MarketplaceSkillDetail } from "@openbot/contracts/ipc";
-import { assignedSkillCount, isFolderSkill, isSkillEnabled, userAssignedSkills } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { FilePreview, InstalledSkill, MarketplaceSkillDetail } from "@brewbot/contracts/ipc";
+import { assignedSkillCount, isFolderSkill, isSkillEnabled, userAssignedSkills } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
 import {
   Button,
   ChevronRight,
@@ -21,11 +21,11 @@ import {
   Switch,
   Trash2,
   X,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { SkillGlyph } from "@openbot/ui/features/conversation/SkillGlyph";
-import { SkillLibraryToolbar } from "@openbot/ui/features/conversation/SkillLibraryToolbar";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { SkillGlyph } from "@brewbot/ui/features/conversation/SkillGlyph";
+import { SkillLibraryToolbar } from "@brewbot/ui/features/conversation/SkillLibraryToolbar";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { SkillPreview } from "../../components/SkillPreview";

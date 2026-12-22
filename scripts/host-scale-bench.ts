@@ -3,38 +3,38 @@ import { createHash, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent, type ConversationMessage } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { AGENT_PROVIDERS, type AgentEvent, type ConversationMessage } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   TEAM_CURRENT_CAPABILITIES,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { providerAccountsEvent } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
+} from "@brewbot/contracts/team-protocol/current";
+import { providerAccountsEvent } from "@brewbot/contracts/team-protocol/provider-accounts-events-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   CONVERSATION_READS_SYNC_COLLECTION,
   HIDDEN_AGENTS_SYNC_COLLECTION,
   QUEUE_SYNC_COLLECTION,
   ROUTINES_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import { AGENT_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
-import { syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/sync-collections";
+import { AGENT_MESSAGES_SYNC_LOG } from "@brewbot/contracts/team-protocol/sync-logs";
+import { syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   loadProviderAccountParts,
   type ProviderAccountPartsEntry,
   type ProviderAccountPartsStore,
   providerAccountPartLoaders,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import { build } from "esbuild";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -298,13 +298,13 @@ const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-th
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { createConversationSearch } = await import("../src/backend/conversation-search");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");
 
 type Service = InstanceType<typeof AgentService>;
-type Database = InstanceType<typeof OpenBotDatabase>;
+type Database = InstanceType<typeof BrewBotDatabase>;
 
 class FakeHub {
   readonly open = new Map<string, OpenTurn>();
@@ -559,7 +559,7 @@ const teamBrowser: TeamApiBrowser = {
 };
 
 function openStores() {
-  const database = new OpenBotDatabase(paths.userData);
+  const database = new BrewBotDatabase(paths.userData);
   const store = new AgentStore(paths.userData, paths.home, database, undefined, undefined, () => 500);
   const mailbox = new MailboxStore(paths.userData, store.sharedRoot, store.database);
   const accounts = new ProviderAccountStore(join(paths.userData, ACCOUNTS_FILE), paths.accountsRoot);
@@ -1201,7 +1201,7 @@ async function measure(meta: SeedMeta): Promise<void> {
     mailbox: stores.mailbox,
     browser: teamBrowser,
     providerAccounts,
-    logger: createOpenBotLogger("host-scale-bench", (line) => hostLines.push(line), "warn"),
+    logger: createBrewBotLogger("host-scale-bench", (line) => hostLines.push(line), "warn"),
   });
   providerAccounts.watchChanges(service, () => server.providerAccountsListening());
   const signalPartCounts: Record<string, number> = {};
@@ -1327,7 +1327,7 @@ async function measure(meta: SeedMeta): Promise<void> {
       timed(() => indexedSearch(meta.searchWords[index % meta.searchWords.length] ?? "kalo")),
     ),
   );
-  const side = new OpenBotDatabase(paths.side);
+  const side = new BrewBotDatabase(paths.side);
   await Effect.runPromise(side.initialize());
   side.connection.exec(
     `DELETE FROM thread_message_search_map;
@@ -1455,7 +1455,7 @@ async function measure(meta: SeedMeta): Promise<void> {
     createdAt: new Date().toISOString(),
     bun: Bun.version,
     method:
-      "Real OpenBotDatabase, AgentStore, MailboxStore, ProviderAccountStore, AgentService, TeamStore and TeamApiServer in one Bun process. Only the codex provider client is fake (in process). Viewers are real WebSocket and HTTP clients in the same process. CPU is process CPU, viewers and the fake provider included. Log level is error.",
+      "Real BrewBotDatabase, AgentStore, MailboxStore, ProviderAccountStore, AgentService, TeamStore and TeamApiServer in one Bun process. Only the codex provider client is fake (in process). Viewers are real WebSocket and HTTP clients in the same process. CPU is process CPU, viewers and the fake provider included. Log level is error.",
     seed: {
       seed: meta.seed,
       seedCommit: meta.seedCommit,

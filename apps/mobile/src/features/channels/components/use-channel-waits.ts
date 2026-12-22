@@ -1,5 +1,5 @@
-import type { ChannelTaskWait } from "@openbot/contracts/ipc";
-import { channelLimitWaits } from "@openbot/team-client/channel-limit-waits";
+import type { ChannelTaskWait } from "@brewbot/contracts/ipc";
+import { channelLimitWaits } from "@brewbot/team-client/channel-limit-waits";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

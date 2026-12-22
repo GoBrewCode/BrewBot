@@ -1,4 +1,4 @@
-import type { SkillSuggestionEvent } from "@openbot/contracts/ipc";
+import type { SkillSuggestionEvent } from "@brewbot/contracts/ipc";
 import { Button, Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { createContext, useContext, useEffect, useRef } from "react";

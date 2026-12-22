@@ -1,13 +1,13 @@
-import { canAdministerServer, type RoutineSchedule, type WorkflowTriggerType } from "@openbot/contracts/ipc";
-import { webhookUrlWithToken } from "@openbot/contracts/signal-protocol/webhook-route";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import { canAdministerServer, type RoutineSchedule, type WorkflowTriggerType } from "@brewbot/contracts/ipc";
+import { webhookUrlWithToken } from "@brewbot/contracts/signal-protocol/webhook-route";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import {
   type RoutineScheduleDraft,
   routineDraftProblemCode,
   routineScheduleFromDraft,
   routineScheduleToDraft,
   switchDraftKind,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@brewbot/team-client/routine-schedule-draft";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useState } from "react";
@@ -104,7 +104,7 @@ const TRIGGER_DEFAULTS: Partial<Record<WorkflowTriggerType, Record<string, strin
 export function WorkflowTriggerScreen() {
   const { t } = useText();
   const { nodeId } = useLocalSearchParams<{ nodeId: string }>();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const draft = useWorkflowDraft((state) => state.draft);
   const { setFields, setSchedule, setTriggerProblem } = useWorkflowDraft.getState();
   const node = draft?.graph.nodes.find((item) => item.id === nodeId);

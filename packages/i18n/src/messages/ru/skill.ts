@@ -13,7 +13,7 @@ export const messages = {
   "skill.loadingDetails": "Загрузка подробностей…",
   "skill.emptyEnabled": "Включённых навыков у этого агента нет.",
   "skill.emptyAssigned": "Этому агенту ещё не назначены навыки.",
-  "skill.folderSkill": "Этот навык установлен не через OpenBot. Изменить или удалить его можно здесь: {location}.",
+  "skill.folderSkill": "Этот навык установлен не через BrewBot. Изменить или удалить его можно здесь: {location}.",
   "skill.moreFor": "Дополнительно для {name}",
   "skill.update": "Обновить",
   "skill.updateName": "Обновить «{name}»",
@@ -34,7 +34,7 @@ export const messages = {
     "При обновлении локальные файлы навыка будут заменены последней версией пакета. Ваши правки в папке навыка пропадут.",
   "skill.confirm.removeModifiedBody":
     "В рабочем пространстве агента есть локальные изменения этого навыка. При удалении эти файлы будут стёрты. Сообщения в чатах сохранятся.",
-  "skill.confirm.removeBody": "OpenBot удалит этот навык у агента. История чатов сохранится.",
+  "skill.confirm.removeBody": "BrewBot удалит этот навык у агента. История чатов сохранится.",
   "skill.confirm.replace": "Перезаписать навык",
   "skill.confirm.remove": "Убрать навык",
   "skill.unavailable.readOnly": "Удалённые навыки можно только просматривать.",
@@ -79,5 +79,5 @@ export const messages = {
   "skill.marketplace.undone": "Изменение навыка «{name}» отменено.",
   "skill.marketplace.confirmAgents": "Агенты: {agents}.",
   "skill.marketplace.limitReason": "У агента может быть не больше {limit} навыков.",
-  "skill.marketplace.cannotRemove": "OpenBot не может удалить встроенный навык или навык, который он не устанавливал.",
+  "skill.marketplace.cannotRemove": "BrewBot не может удалить встроенный навык или навык, который он не устанавливал.",
 } as const satisfies PartialTranslation<typeof source>;

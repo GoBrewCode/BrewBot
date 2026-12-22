@@ -81,7 +81,7 @@ export const messages = defineMessages("dashboard", {
   "dashboard.doc.password.change": "Change the password",
   "dashboard.doc.password.remove": "Remove the password",
   "dashboard.doc.password.title": "Password for “{title}”",
-  "dashboard.doc.password.text": "The public link does not change. OpenBot cannot show the password again.",
+  "dashboard.doc.password.text": "The public link does not change. BrewBot cannot show the password again.",
   "dashboard.doc.password.save": "Save",
   "dashboard.doc.unpublishConfirm.title": "Stop publishing “{title}”?",
   "dashboard.doc.unpublishConfirm.text":

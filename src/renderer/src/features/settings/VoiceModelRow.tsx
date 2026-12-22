@@ -1,4 +1,4 @@
-import { type SpeechModelStatus, VOICE_KEY_PROVIDER_NAMES, type VoiceModelStatus } from "@openbot/contracts/ipc";
+import { type SpeechModelStatus, VOICE_KEY_PROVIDER_NAMES, type VoiceModelStatus } from "@brewbot/contracts/ipc";
 import {
   Button,
   Download,
@@ -18,8 +18,8 @@ import {
   SelectValue,
   TOAST_DURATION,
   toast,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createRoot, createStore, getOwner, onCleanup, runWithOwner, Show, untrack } from "solid-js";
 import type { ModelPlace } from "./voice-model-catalog";

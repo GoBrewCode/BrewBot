@@ -1,4 +1,4 @@
-import { mobileMcpSignInReturnUrl } from "@openbot/contracts/mcp-sign-in-return";
+import { mobileMcpSignInReturnUrl } from "@brewbot/contracts/mcp-sign-in-return";
 import { createFileRoute } from "@tanstack/solid-router";
 
 function appReturnResponse({ request }: { request: Request }): Response {

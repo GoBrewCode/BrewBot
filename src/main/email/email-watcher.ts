@@ -1,5 +1,5 @@
-import type { EmailDomainRule, EmailErrorCode, EmailRule } from "@openbot/contracts/ipc";
-import { emailDomainCovers } from "@openbot/contracts/ipc";
+import type { EmailDomainRule, EmailErrorCode, EmailRule } from "@brewbot/contracts/ipc";
+import { emailDomainCovers } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Result, Scope } from "effect";
 import type { FetchMessageObject, ImapFlow } from "imapflow";
 import { refsByFolder } from "./email-apply";

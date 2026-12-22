@@ -9,10 +9,10 @@ interface ToneSource {
 }
 
 const TONES: Record<WaveTone, ToneSource> = {
-  accent: { base: "--openbot-accent", partner: "--openbot-accent-text", fallback: "ocean" },
-  success: { base: "--openbot-success", partner: "--openbot-accent", fallback: "green" },
-  danger: { base: "--openbot-danger", partner: "--openbot-warning", fallback: "sunset" },
-  muted: { base: "--openbot-text-muted", partner: "--openbot-text-primary", fallback: "mono" },
+  accent: { base: "--brewbot-accent", partner: "--brewbot-accent-text", fallback: "ocean" },
+  success: { base: "--brewbot-success", partner: "--brewbot-accent", fallback: "green" },
+  danger: { base: "--brewbot-danger", partner: "--brewbot-warning", fallback: "sunset" },
+  muted: { base: "--brewbot-text-muted", partner: "--brewbot-text-primary", fallback: "mono" },
 };
 
 const WHITE: RGB = [255, 255, 255];

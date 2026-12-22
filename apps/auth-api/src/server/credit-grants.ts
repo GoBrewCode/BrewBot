@@ -1,6 +1,6 @@
-import { CREDIT_WELCOME, type CreditExpiring, creditsFromTenths, creditTenths } from "@openbot/contracts/credits";
-import { LICENSE_TIERS, licenseMonthlyCredits } from "@openbot/contracts/license";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+import { CREDIT_WELCOME, type CreditExpiring, creditsFromTenths, creditTenths } from "@brewbot/contracts/credits";
+import { LICENSE_TIERS, licenseMonthlyCredits } from "@brewbot/contracts/license";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { type AccountAnalytics, NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { billingWalletChanged } from "./billing-copy-notice";

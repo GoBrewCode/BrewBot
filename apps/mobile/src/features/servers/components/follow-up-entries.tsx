@@ -1,4 +1,4 @@
-import type { FollowUpChange } from "@openbot/contracts/team-protocol/follow-ups-v1";
+import type { FollowUpChange } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type FollowUpGroup,
   type FollowUpListRow,
@@ -13,7 +13,7 @@ import {
   snoozeLabel,
   snoozeUntil,
   topicLabel,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { type ReactNode, useState } from "react";
@@ -108,7 +108,7 @@ type EntryProps = {
 
 function FollowUpEntry({ expanded, onToggle, ...props }: EntryProps & { expanded: boolean; onToggle: () => void }) {
   const { t, format, sourceText } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const { item, snapshot, serverName } = props.row;
   const { timezone } = snapshot.settings;
   const open = item.state === "open";

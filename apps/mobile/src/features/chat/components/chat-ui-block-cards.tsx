@@ -1,4 +1,4 @@
-import type { AgentPromptResolution, ConversationQuestionPrompt } from "@openbot/contracts/ipc";
+import type { AgentPromptResolution, ConversationQuestionPrompt } from "@brewbot/contracts/ipc";
 import {
   type ConversationUiBlock,
   UI_BLOCK_LIMITS,
@@ -16,8 +16,8 @@ import {
   uiBlockAnswersFromResponse,
   uiConfirmAnswersWithPreview,
   uiConfirmPreviewEditable,
-} from "@openbot/contracts/ui-blocks";
-import { localizeGmailSendCard } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ui-blocks";
+import { localizeGmailSendCard } from "@brewbot/i18n/source";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -88,7 +88,7 @@ export function QuestionText({
   header?: string;
   remoteContent?: boolean;
 }) {
-  const secondaryColor = useCSSVariable("--openbot-text-secondary");
+  const secondaryColor = useCSSVariable("--brewbot-text-secondary");
   if (question.trim().includes("\n"))
     return <ConfirmPreview markdown={question} title={header} remoteContent={remoteContent} looseTables />;
   return (
@@ -106,7 +106,7 @@ export function QuestionText({
 }
 
 export function QuestionDetail({ detail, remoteContent = false }: { detail: string; remoteContent?: boolean }) {
-  const secondaryColor = useCSSVariable("--openbot-text-secondary");
+  const secondaryColor = useCSSVariable("--brewbot-text-secondary");
   return <ChatMarkdown body={detail} color={String(secondaryColor)} compact finished remoteContent={remoteContent} />;
 }
 

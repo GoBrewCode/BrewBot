@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { vaultPrimaryWebsite } from "@openbot/contracts/vault-website";
+import { vaultPrimaryWebsite } from "@brewbot/contracts/vault-website";
 import { Effect } from "effect";
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";

@@ -4,17 +4,17 @@ import {
   type BillingServerPlan,
   billingListPrices,
   storageTierGb,
-} from "@openbot/contracts/billing";
-import { parseConfiguredServer } from "@openbot/contracts/configured-server";
+} from "@brewbot/contracts/billing";
+import { parseConfiguredServer } from "@brewbot/contracts/configured-server";
 import {
   HOSTED_PLAN_SIZE,
   type HostedServerCatalog,
   type HostedServerState,
   type HostedServerSummary,
-} from "@openbot/contracts/hosted-servers";
-import type { HostedServersDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { measureRegionalLatency } from "@openbot/ui/features/billing/custom-server";
+} from "@brewbot/contracts/hosted-servers";
+import type { HostedServersDesktopApi } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { measureRegionalLatency } from "@brewbot/ui/features/billing/custom-server";
 
 const CREATED_AT = "2026-09-20T09:30:00.000Z";
 const MOCK_STEP_MS = 4_000;

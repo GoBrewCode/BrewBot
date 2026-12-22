@@ -1,4 +1,4 @@
-import { referenceFrom } from "@openbot/user-errors";
+import { referenceFrom } from "@brewbot/user-errors";
 import type { ExpoSpeechRecognitionErrorCode } from "expo-speech-recognition";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";

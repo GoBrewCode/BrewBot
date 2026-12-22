@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { isAppLanguage } from "@openbot/contracts/app-language";
+import { isAppLanguage } from "@brewbot/contracts/app-language";
 import type {
   MessagingStatusTexts,
   StartWhatsAppLinkInput,
@@ -8,11 +8,11 @@ import type {
   WhatsAppGroupList,
   WhatsAppLinkState,
   WhatsAppSender,
-} from "@openbot/contracts/ipc";
-import { MESSAGING_LIMITS } from "@openbot/contracts/ipc";
-import { sourceText, sourceTranslateFor, type TranslatedLocale } from "@openbot/i18n/source";
-import { newStoreKey } from "@openbot/whatsapp/auth-store";
-import { isJidGroup } from "@openbot/whatsapp/baileys";
+} from "@brewbot/contracts/ipc";
+import { MESSAGING_LIMITS } from "@brewbot/contracts/ipc";
+import { sourceText, sourceTranslateFor, type TranslatedLocale } from "@brewbot/i18n/source";
+import { newStoreKey } from "@brewbot/whatsapp/auth-store";
+import { isJidGroup } from "@brewbot/whatsapp/baileys";
 import { Effect, Schema, Semaphore } from "effect";
 import type { MessagingHistoryStore } from "../messaging-history-store";
 import type { MessagingCredentials, MessagingOperationFailed } from "../messaging-service";

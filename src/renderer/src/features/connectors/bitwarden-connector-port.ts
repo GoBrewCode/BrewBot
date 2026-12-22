@@ -1,7 +1,7 @@
-import type { BitwardenConnectorStatus, BitwardenHostConnectInput, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { BitwardenConnectorStatus, BitwardenHostConnectInput, BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
-type DesktopBitwarden = OpenBotDesktopApi["bitwardenConnector"];
+type DesktopBitwarden = BrewBotDesktopApi["bitwardenConnector"];
 
 export type BitwardenConnectorPort = Pick<DesktopBitwarden, "status" | "connect" | "disconnect" | "onChanged"> & {
   connectHost: (input: BitwardenHostConnectInput) => Promise<BitwardenConnectorStatus>;

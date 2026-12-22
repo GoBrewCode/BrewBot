@@ -1,4 +1,4 @@
-import type { UiBlockState, UiBlockStatus } from "@openbot/contracts/ui-blocks";
+import type { UiBlockState, UiBlockStatus } from "@brewbot/contracts/ui-blocks";
 import {
   Badge,
   Bubble,
@@ -10,7 +10,7 @@ import {
   LoaderCircle,
   Spinner,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { children, createUniqueId, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../../text";

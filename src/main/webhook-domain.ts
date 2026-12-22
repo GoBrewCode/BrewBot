@@ -1,8 +1,8 @@
-import type { WebhookDomainSettings } from "@openbot/contracts/ipc-events";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { WEBHOOK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/webhook-route";
-import { WEBHOOK_DOMAIN_MAX_LENGTH } from "@openbot/contracts/team-protocol/webhook-domain-v1";
-import { sourceText } from "@openbot/i18n/source";
+import type { WebhookDomainSettings } from "@brewbot/contracts/ipc-events";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { WEBHOOK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/webhook-route";
+import { WEBHOOK_DOMAIN_MAX_LENGTH } from "@brewbot/contracts/team-protocol/webhook-domain-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Duration, Effect } from "effect";
 import { HostEventsFailure } from "./host-events-api";
 import type { HostWebhookDomain } from "./host-events-service";

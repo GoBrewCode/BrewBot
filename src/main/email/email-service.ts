@@ -46,9 +46,9 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { canSendFromEmailAddress, EMAIL_LIMITS, EMAIL_PICTURE_ERROR, ownsEmailAddress } from "@openbot/contracts/ipc";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { canSendFromEmailAddress, EMAIL_LIMITS, EMAIL_PICTURE_ERROR, ownsEmailAddress } from "@brewbot/contracts/ipc";
+import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Result, Scope, Semaphore } from "effect";
 import type { EmailAccountEntry, StoredEmailAccount } from "./email-account-store";
 import { EmailAccountStore } from "./email-account-store";

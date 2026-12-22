@@ -128,7 +128,7 @@ try {
     assert.equal(next.status, "completed");
     const prompts = (await readJsonl<LogEntry>(logFile)).filter((row) => row.event === "prompt");
     const received = prompts.at(-2)?.text;
-    assert.ok(received?.includes(request.openBotApiReference) && received.includes(request.text));
+    assert.ok(received?.includes(request.brewBotApiReference) && received.includes(request.text));
     assert.equal(prompts.at(-1)?.text, "continue");
     report.referenceProviders.push(provider);
   }

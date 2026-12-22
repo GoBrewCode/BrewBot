@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import {
   OUTLOOK_CALENDAR_MCP_URL,
   OUTLOOK_CALENDAR_SLUG,
@@ -10,8 +8,10 @@ import {
   OUTLOOK_MAIL_SCOPES,
   OUTLOOK_MAIL_SLUG,
   OUTLOOK_MCP_PLUGINS,
-} from "@openbot/contracts/outlook-mcp";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/outlook-mcp";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
+import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { z } from "zod";
 import { McpOAuth, type McpOAuthRecord, type McpOAuthStorage } from "../src/backend/mcp-oauth-provider";

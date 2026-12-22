@@ -1,8 +1,8 @@
-import type { MessagingStatusTexts } from "@openbot/contracts/ipc";
-import { createFormat } from "@openbot/i18n/format";
-import { localizeSourceText, sourceText, sourceTranslateFor } from "@openbot/i18n/source";
-import { redactSecrets } from "@openbot/logging";
-import { isJidGroup } from "@openbot/whatsapp/baileys";
+import type { MessagingStatusTexts } from "@brewbot/contracts/ipc";
+import { createFormat } from "@brewbot/i18n/format";
+import { localizeSourceText, sourceText, sourceTranslateFor } from "@brewbot/i18n/source";
+import { redactSecrets } from "@brewbot/logging";
+import { isJidGroup } from "@brewbot/whatsapp/baileys";
 import type { PendingFinal } from "../messaging-status-posts";
 import type { MessagingConnectionRecord } from "../messaging-store";
 import { chatFailureReason, type MessageTarget } from "../messaging-types";

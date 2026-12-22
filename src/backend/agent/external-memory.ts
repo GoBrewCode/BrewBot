@@ -5,17 +5,17 @@ import {
   agentMemoryAppAccountId,
   agentMemoryAppRequiresSignIn,
   hindsightSingleBankUrl,
-} from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactSecrets } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactSecrets } from "@brewbot/logging";
 import { Effect, Result } from "effect";
 import type { McpToolArguments } from "../mcp-probe";
 import { type DynamicToolCallParams, isRecord } from "../protocol";
 import type { AgentMcpServers } from "./mcp-tools";
 import { searchMemoriesArguments } from "./memory-tool-inputs";
 import { profileToolErrorMessage } from "./profile-tools";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
 const EXTERNAL_MEMORY_TEXT_LIMIT = 4_000;
 const EXTERNAL_MEMORY_RESULT_LIMIT = 16_000;
@@ -85,21 +85,21 @@ function answerText(answer: unknown): string {
   return (texts.length > 0 ? texts.join("\n") : JSON.stringify(answer ?? null)).slice(0, EXTERNAL_MEMORY_RESULT_LIMIT);
 }
 
-function requestCall(request: ExternalMemoryRequest, serverUrl: string): ExternalMemoryCall | OpenBotToolResponse {
+function requestCall(request: ExternalMemoryRequest, serverUrl: string): ExternalMemoryCall | BrewBotToolResponse {
   const { params, agentId, source, redact } = request;
   const singleBank = source.app === "hindsight" && hindsightSingleBankUrl(serverUrl);
   const scope = source.bankId ?? agentMemoryAppAccountId(agentId);
   const tools = EXTERNAL_MEMORY_TOOLS[source.app];
   if (params.tool === "search_memories") {
     const parsed = searchMemoriesArguments.safeParse(params.arguments);
-    if (!parsed.success) return openBotToolFailure(sourceText("error.backend.memorySearchQuery"));
+    if (!parsed.success) return brewBotToolFailure(sourceText("error.backend.memorySearchQuery"));
     return tools.search(sentText(parsed.data.query, redact), parsed.data.limit ?? 5, scope, singleBank);
   }
   const args = params.arguments;
   if (!isRecord(args) || !isString(args.text) || !args.text.trim())
-    return openBotToolFailure(sourceText("error.backend.memoryTextRequired"));
+    return brewBotToolFailure(sourceText("error.backend.memoryTextRequired"));
   if (args.memoryId !== undefined)
-    return openBotToolFailure(
+    return brewBotToolFailure(
       `Your memory is in ${AGENT_MEMORY_APP_NAMES[source.app]}, so a memoryId does not work here. Save the corrected fact without memoryId.`,
     );
   return tools.remember(sentText(args.text.trim().slice(0, EXTERNAL_MEMORY_TEXT_LIMIT), redact), scope, singleBank);
@@ -111,14 +111,14 @@ export const handleExternalMemoryTool = Effect.fn("ExternalMemory.handleTool")(f
   const { params, source, servers, redact, signal } = request;
   const name = AGENT_MEMORY_APP_NAMES[source.app];
   if (!EXTERNAL_MEMORY_SUPPORTED_TOOLS.has(params.tool))
-    return openBotToolFailure(
+    return brewBotToolFailure(
       `Your memory is in ${name}. Only openbot.remember and openbot.search_memories work with it; manage single ${name} memories in ${name}.`,
     );
   const config = servers?.list().find((candidate) => candidate.id === source.mcpServerId);
   const requiresSignIn = !config || agentMemoryAppRequiresSignIn(source.app, config);
   const signedIn = servers?.signIns().some((state) => state.mcpServerId === source.mcpServerId && state.signedIn);
   if (!servers || !config?.enabled || (requiresSignIn && !signedIn))
-    return openBotToolFailure(
+    return brewBotToolFailure(
       sourceText(requiresSignIn ? "error.backend.memorySourceSignedOut" : "error.backend.memorySourceUnavailable", {
         name,
       }),
@@ -129,13 +129,13 @@ export const handleExternalMemoryTool = Effect.fn("ExternalMemory.handleTool")(f
     Effect.raceFirst(requestAborted(signal)),
   );
   if (Result.isFailure(outcome))
-    return openBotToolFailure(redact(redactSecrets(servers.redact(profileToolErrorMessage(outcome.failure.cause)))));
+    return brewBotToolFailure(redact(redactSecrets(servers.redact(profileToolErrorMessage(outcome.failure.cause)))));
   const answer = outcome.success;
-  if ("error" in answer) return openBotToolFailure(redact(redactSecrets(answer.error)));
+  if ("error" in answer) return brewBotToolFailure(redact(redactSecrets(answer.error)));
   const text = redact(redactSecrets(answerText(answer.result)));
   const failed = isRecord(answer.result) && answer.result.isError === true;
-  if (failed) return openBotToolFailure(text);
+  if (failed) return brewBotToolFailure(text);
   return params.tool === "remember"
-    ? openBotToolResult({ status: "saved", savedIn: name, result: text })
-    : openBotToolResult({ source: name, results: text });
+    ? brewBotToolResult({ status: "saved", savedIn: name, result: text })
+    : brewBotToolResult({ source: name, results: text });
 });

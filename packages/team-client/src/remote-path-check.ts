@@ -1,4 +1,4 @@
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 
 interface PathCounters {
   bytesSent: number;

@@ -1,5 +1,5 @@
-import type { ChatChartSpec } from "@openbot/contracts/chat-chart";
-import { type DashboardCard, dashboardCardChart } from "@openbot/contracts/ipc";
+import type { ChatChartSpec } from "@brewbot/contracts/chat-chart";
+import { type DashboardCard, dashboardCardChart } from "@brewbot/contracts/ipc";
 import { useIsFocused } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -52,7 +52,7 @@ function ChartUnavailable({ height }: { height: number }) {
 function CardRefresh({ card, title, actions }: { card: DashboardCard; title: string; actions: DashboardCardActions }) {
   const { t } = useText();
   const [muted] = useThemeColor(["muted"]);
-  const danger = String(useCSSVariable("--openbot-danger-text"));
+  const danger = String(useCSSVariable("--brewbot-danger-text"));
   const [state, setState] = useState<"idle" | "running" | "done">("idle");
   useEffect(() => {
     if (state !== "done") return;

@@ -1,5 +1,5 @@
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
-import { WAKE_RECONNECT_STATES } from "@openbot/team-client/hosted-server-wake";
+import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
+import { WAKE_RECONNECT_STATES } from "@brewbot/team-client/hosted-server-wake";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";

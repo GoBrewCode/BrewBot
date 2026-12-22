@@ -1,4 +1,4 @@
-import type { VaultSaveInput, VaultSecretRequest, VaultState } from "@openbot/contracts/ipc";
+import type { VaultSaveInput, VaultSecretRequest, VaultState } from "@brewbot/contracts/ipc";
 import { createStore, reconcile } from "solid-js";
 import type { VaultCalls } from "../vault-port";
 

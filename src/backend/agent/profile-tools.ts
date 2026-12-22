@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_ACCESS_MODES,
   AGENT_BACKUP_MODEL_LIMIT,
@@ -14,7 +14,7 @@ import {
   isProviderAccountId,
   type UpdateAgentInput,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { z } from "zod";
 import { agentFoldersArgument } from "./agent-folders-tool";
 
@@ -74,7 +74,7 @@ export const createAgentToolSchema = z
       .optional(),
     folders: agentFoldersArgument
       .describe(
-        "Absolute paths of folders on the computer that runs OpenBot that the new agent can change. The owner approves them on a card.",
+        "Absolute paths of folders on the computer that runs BrewBot that the new agent can change. The owner approves them on a card.",
       )
       .optional(),
   })

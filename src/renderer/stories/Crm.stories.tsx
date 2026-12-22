@@ -1,4 +1,4 @@
-import type { AgentProfile } from "@openbot/ui/data";
+import type { AgentProfile } from "@brewbot/ui/data";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { CrmScreen } from "../src/features/crm/CrmScreen";
@@ -7,7 +7,7 @@ import { PlatformProvider } from "../src/platform";
 import type { MockCrmSeed } from "../src/preview/mock-crm";
 import { crmDemoSeed } from "./crm-fixtures";
 import { requireFixture, STORY_AGENTS } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 const CRM_AGENTS: AgentProfile[] = ["chief", "research", "sales"].map((id) =>
   requireFixture(
@@ -19,7 +19,7 @@ const CRM_AGENTS: AgentProfile[] = ["chief", "research", "sales"].map((id) =>
 function CrmStory(props: { seed: MockCrmSeed; connectors?: boolean }) {
   const [connectors, setConnectors] = createSignal(props.connectors === true);
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ crm: props.seed });
+  const mock = createMockBrewBot({ crm: props.seed });
   window.openbot = mock.api;
   onCleanup(() => {
     mock.dispose();

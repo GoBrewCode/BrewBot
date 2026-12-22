@@ -1,4 +1,4 @@
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useEffect } from "react";
 import { Pressable, View } from "react-native";
@@ -65,12 +65,12 @@ interface PlanColors {
 
 function usePlanColors(): PlanColors {
   const [primary, muted, dim, border, track, canvas] = useCSSVariable([
-    "--openbot-text-primary",
-    "--openbot-text-muted",
-    "--openbot-text-dim",
-    "--openbot-border",
-    "--openbot-border-strong",
-    "--openbot-bg-native-canvas",
+    "--brewbot-text-primary",
+    "--brewbot-text-muted",
+    "--brewbot-text-dim",
+    "--brewbot-border",
+    "--brewbot-border-strong",
+    "--brewbot-bg-native-canvas",
   ]);
   return {
     primary: String(primary),

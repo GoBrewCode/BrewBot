@@ -1,8 +1,8 @@
 import { constants } from "node:fs";
 import { lstat, open, opendir } from "node:fs/promises";
 import { join } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
-import { httpStatusCause } from "@openbot/telemetry";
+import { sourceText } from "@brewbot/i18n/source";
+import { httpStatusCause } from "@brewbot/telemetry";
 import { Effect, Option, Schema } from "effect";
 import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./process-confinement";
 

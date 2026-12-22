@@ -44,8 +44,8 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import type { EmailPdfPreview } from "@openbot/ui/features/email/email-model";
+} from "@brewbot/contracts/ipc";
+import type { EmailPdfPreview } from "@brewbot/ui/features/email/email-model";
 import { appPort } from "../../app-port";
 import { releaseFilePreviewPage } from "../conversation/conversation-port";
 

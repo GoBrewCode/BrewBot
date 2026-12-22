@@ -1,4 +1,4 @@
-import { isMobileMcpSignInReturn } from "@openbot/contracts/mcp-sign-in-return";
+import { isMobileMcpSignInReturn } from "@brewbot/contracts/mcp-sign-in-return";
 import { isCompanySignInReturn } from "@/features/auth/model/company-sign-in-return";
 import { acceptDevelopmentConnectLink } from "@/features/auth/model/development-connect-link";
 import { redirectIncomingLink } from "@/features/links/model/incoming-links";

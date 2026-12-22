@@ -1,19 +1,19 @@
-import { type CustomServerPlan, optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import { decodeFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { type HostKeyHandover, optionalHostKeyHandovers } from "@openbot/contracts/host-key-handover";
-import { inviteUseCount, isPermanentInvite } from "@openbot/contracts/invite-links";
+import { type CustomServerPlan, optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
+import { decodeFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { type HostKeyHandover, optionalHostKeyHandovers } from "@brewbot/contracts/host-key-handover";
+import { inviteUseCount, isPermanentInvite } from "@brewbot/contracts/invite-links";
 import {
   type AvatarColor,
   type CentralAuthUser,
   isAvatarColor,
   type MobileConnectedDevice,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
+import { type DynamicRecord, isBoolean, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   optionalServerAppearanceField,
   type ServerAppearance,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/team-protocol/host-appearance-v1";
 
 export interface RegisteredRemoteHost {
   hostId: string;

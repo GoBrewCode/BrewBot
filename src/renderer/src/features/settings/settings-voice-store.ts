@@ -21,9 +21,9 @@ import {
   type VoiceTurnPause,
   type WhisperLanguage,
   type XaiSpeechVoice,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { readAloud, stopSpeech } from "../speech/speech-playback";

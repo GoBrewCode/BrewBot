@@ -1,6 +1,6 @@
-import type { ServerCreditBalances } from "@openbot/contracts/credits";
-import { GoogleAppsUsageSection } from "@openbot/ui/features/servers/GoogleAppsUsageSection";
-import { useText } from "@openbot/ui/text";
+import type { ServerCreditBalances } from "@brewbot/contracts/credits";
+import { GoogleAppsUsageSection } from "@brewbot/ui/features/servers/GoogleAppsUsageSection";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, untrack } from "solid-js";
 import {
   googleAppsUsage,

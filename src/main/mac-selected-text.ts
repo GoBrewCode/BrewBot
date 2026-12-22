@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { SELECTION_SPEECH_LIMIT } from "@openbot/contracts/ipc";
+import { SELECTION_SPEECH_LIMIT } from "@brewbot/contracts/ipc";
 import type { Rectangle } from "electron";
 import type * as Koffi from "koffi";
 import type { SelectionAnchor } from "./selected-text";

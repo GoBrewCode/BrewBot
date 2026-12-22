@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { AgentTask } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "tasks-page-e2e";

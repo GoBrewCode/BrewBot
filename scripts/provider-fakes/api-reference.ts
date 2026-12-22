@@ -21,5 +21,5 @@ export async function referenceRequest(client: AgentClient) {
   assert.ok(result.text.includes("workspace_mode"), client.provider);
   assert.equal(await lookup(`${referenceTask} Work offline.`), null);
   assert.deepEqual(requests, ["https://core.telegram.org/bots/api"]);
-  return { text: referenceTask, openBotApiReference: referenceBlock(result) };
+  return { text: referenceTask, brewBotApiReference: referenceBlock(result) };
 }

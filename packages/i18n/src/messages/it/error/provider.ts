@@ -3,29 +3,29 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot non è riuscito a registrare i server MCP nella configurazione di Codex. Controlla che il tuo config.toml di Codex sia valido e scrivibile, poi riavvia OpenBot.",
+    "BrewBot non è riuscito a registrare i server MCP nella configurazione di Codex. Controlla che il tuo config.toml di Codex sia valido e scrivibile, poi riavvia BrewBot.",
   "error.provider.computerUseConfig":
-    "OpenBot non è riuscito a registrare Computer Use nella configurazione di Codex. Controlla che il tuo config.toml di Codex sia valido e scrivibile, poi riavvia OpenBot. Puoi disattivare Computer Use nelle impostazioni dell'agente per continuare senza.",
-  "error.provider.codexUnresponsive": "Codex ha smesso di rispondere, quindi OpenBot ha terminato il suo processo.",
-  "error.provider.acpUnresponsive": "{provider} non ha risposto in tempo, quindi OpenBot ha terminato il suo processo.",
+    "BrewBot non è riuscito a registrare Computer Use nella configurazione di Codex. Controlla che il tuo config.toml di Codex sia valido e scrivibile, poi riavvia BrewBot. Puoi disattivare Computer Use nelle impostazioni dell'agente per continuare senza.",
+  "error.provider.codexUnresponsive": "Codex ha smesso di rispondere, quindi BrewBot ha terminato il suo processo.",
+  "error.provider.acpUnresponsive": "{provider} non ha risposto in tempo, quindi BrewBot ha terminato il suo processo.",
   "error.provider.acpSignInLost":
-    "{provider} ha perso l’accesso, quindi OpenBot ha terminato il suo processo. Invia di nuovo il messaggio.",
+    "{provider} ha perso l’accesso, quindi BrewBot ha terminato il suo processo. Invia di nuovo il messaggio.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} ha rifiutato un messaggio, quindi OpenBot ha terminato il suo processo. Invia di nuovo il messaggio.",
+    "{provider} ha rifiutato un messaggio, quindi BrewBot ha terminato il suo processo. Invia di nuovo il messaggio.",
   "error.provider.acpServerLost": "{provider} ha perso la connessione. Invia di nuovo il messaggio.",
   "error.provider.acpServerLostEnded":
-    "{provider} ha perso la connessione, quindi OpenBot ha terminato il suo processo.",
+    "{provider} ha perso la connessione, quindi BrewBot ha terminato il suo processo.",
   "error.provider.acpSettingsTimedOut": "{provider} non ha risposto in tempo. Riprova tra un momento.",
   "error.provider.acpPlanUsedUp":
     "{provider} segnala che il tuo piano è esaurito. Scegli un altro modello o passa a un piano {provider} superiore.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} non ha caricato gli strumenti di OpenBot, quindi questo agente non può usarli né contattare i suoi compagni. Una policy del team {provider} può bloccare i server MCP locali. Chiedi all’amministratore del team di consentirli, poi riprova.",
+    "{provider} non ha caricato gli strumenti di BrewBot, quindi questo agente non può usarli né contattare i suoi compagni. Una policy del team {provider} può bloccare i server MCP locali. Chiedi all’amministratore del team di consentirli, poi riprova.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} ha eseguito questo messaggio senza gli strumenti di OpenBot, quindi l’agente non ha potuto contattare i compagni, usare il browser né allegare file. Riprova.",
+    "{provider} ha eseguito questo messaggio senza gli strumenti di BrewBot, quindi l’agente non ha potuto contattare i compagni, usare il browser né allegare file. Riprova.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} non è riuscito ad avviare il server MCP {name}, quindi la risposta si è fermata. Questo server è nelle tue impostazioni di {provider}, non in OpenBot. Rimuovilo o riparalo lì, poi avvia una nuova chat.",
+    "{provider} non è riuscito ad avviare il server MCP {name}, quindi la risposta si è fermata. Questo server è nelle tue impostazioni di {provider}, non in BrewBot. Rimuovilo o riparalo lì, poi avvia una nuova chat.",
   "error.provider.endpointsReadOnly":
-    "Gli endpoint salvati sono stati scritti da una versione più recente di OpenBot, oppure il file non può essere letto. Aggiorna OpenBot per modificarli.",
+    "Gli endpoint salvati sono stati scritti da una versione più recente di BrewBot, oppure il file non può essere letto. Aggiorna BrewBot per modificarli.",
   "error.provider.endpointNoSecureStorage":
     "Questo computer non ha un archivio sicuro, quindi non si può salvare una chiave API o un'intestazione. Rimuovile, oppure usa un endpoint che non richiede credenziali.",
   "error.provider.endpointDuplicate":
@@ -43,7 +43,7 @@ export const messages = {
   "error.provider.discoveryTooLarge": "L’elenco dei modelli di {host} è troppo grande.",
   "error.provider.discoveryInvalid": "{host} non ha restituito un elenco di modelli in formato OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "Le impostazioni di rilevamento sono state scritte da una versione più recente di OpenBot, oppure il file non può essere letto. Aggiorna OpenBot per modificarle.",
+    "Le impostazioni di rilevamento sono state scritte da una versione più recente di BrewBot, oppure il file non può essere letto. Aggiorna BrewBot per modificarle.",
   "error.provider.detectionEntryInvalid":
     "Gli indirizzi devono essere URL http:// o https:// senza password, mentre le cartelle devono avere un percorso assoluto.",
   "error.provider.detectionEntriesTooMany": "Hai indicato troppi indirizzi o cartelle.",
@@ -51,7 +51,7 @@ export const messages = {
   "error.provider.credentialFileTooLarge": "Il file con le credenziali del provider ha dimensioni eccessive.",
   "error.provider.environmentNameInvalid":
     "{name} non è un nome di variabile valido. Usa lettere, cifre e _, senza iniziare con una cifra.",
-  "error.provider.environmentNameReserved": "OpenBot imposta {name} per questo provider. Rimuovi questa variabile.",
+  "error.provider.environmentNameReserved": "BrewBot imposta {name} per questo provider. Rimuovi questa variabile.",
   "error.provider.environmentNameDuplicate": "{name} compare più di una volta nell’elenco.",
   "error.provider.environmentValueTooLong": "Il valore di {name} è troppo lungo.",
   "error.provider.environmentTooMany": "Un provider può avere al massimo {limit} variabili.",
@@ -81,29 +81,29 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "Il checksum della licenza di Bun non corrisponde.",
   "error.provider.bunxDamaged": "L'esecutore del gestore di pacchetti Bun manca o è danneggiato.",
   "error.provider.releaseSourcesUnreachable":
-    "OpenBot non riesce a raggiungere le fonti delle release dei provider. Controlla la connessione e riprova.",
+    "BrewBot non riesce a raggiungere le fonti delle release dei provider. Controlla la connessione e riprova.",
   "error.provider.runtimesUnsupported": "Su questa piattaforma i runtime dei provider non sono disponibili.",
-  "error.provider.closing": "OpenBot è in chiusura.",
+  "error.provider.closing": "BrewBot è in chiusura.",
   "error.provider.removeWhileOn": "Disattiva il provider prima di rimuoverne il download.",
   "error.provider.removeWhileDownloading": "Attendi la fine del download, poi rimuovilo.",
   "error.provider.removeIncomplete": "Un programma usa alcuni file di questa CLI. Chiudilo e riprova.",
   "error.provider.removeDownloadsFailed": "Impossibile rimuovere i download della CLI di {providers}.",
-  "error.provider.cliOverride": "Rimuovi il percorso CLI impostato manualmente prima di aggiornare in OpenBot.",
+  "error.provider.cliOverride": "Rimuovi il percorso CLI impostato manualmente prima di aggiornare in BrewBot.",
   "error.provider.runtimeUpdateIncomplete": "L’aggiornamento del runtime non è stato completato.",
   "error.provider.downloadHttp": "Il download del runtime è fallito con HTTP {status}.",
   "error.provider.downloadNoData": "Il download del runtime è arrivato vuoto.",
   "error.provider.downloadStalled":
     "Il download si è interrotto perché non sono arrivati dati per un minuto. Controlla la connessione a internet, poi riprova.",
   "error.provider.downloadUnreachable":
-    "OpenBot non è riuscito a scaricare un file del runtime. Controlla la connessione a internet, poi riprova.",
+    "BrewBot non è riuscito a scaricare un file del runtime. Controlla la connessione a internet, poi riprova.",
   "error.provider.downloadSize": "Le dimensioni del download del runtime non sono quelle previste.",
   "error.provider.downloadIntegrity": "Il controllo di integrità del download del runtime è fallito.",
   "error.provider.runtimeReplacing": "Impossibile installare il runtime perché un’altra istanza lo sta sostituendo.",
   "error.provider.runtimeFilesInUse":
     "Installazione del runtime non riuscita: un altro programma sta usando i suoi file. Chiudilo e riprova.",
   "error.provider.runtimeInstallFailed":
-    "Il download è completo, ma OpenBot non è riuscito a installare i file. Un antivirus o un altro programma può bloccarli. Riprova.",
-  "error.provider.runtimeSetupFailed": "OpenBot non è riuscito a completare la configurazione. Riprova.",
+    "Il download è completo, ma BrewBot non è riuscito a installare i file. Un antivirus o un altro programma può bloccarli. Riprova.",
+  "error.provider.runtimeSetupFailed": "BrewBot non è riuscito a completare la configurazione. Riprova.",
   "error.provider.metadataHttp": "Il download dei metadati del runtime è fallito con HTTP {status}.",
   "error.provider.metadataIntegrity": "Il controllo di integrità dei metadati del runtime è fallito.",
   "error.provider.diskSpace": "Non c’è abbastanza spazio libero su disco per questo provider.",
@@ -158,34 +158,34 @@ export const messages = {
   "error.provider.acpModelsNotLoaded":
     "{provider} non è riuscito a caricare i suoi modelli. Invia di nuovo il messaggio.",
   "error.provider.acpNoModels":
-    "La CLI ACP non ha dichiarato nessun modello ACP. OpenBot non sceglierà un modello di ripiego a caso.",
+    "La CLI ACP non ha dichiarato nessun modello ACP. BrewBot non sceglierà un modello di ripiego a caso.",
   "error.provider.endpointRemoveBusy":
     "Aspetta che il turno attivo e la coda finiscano prima di rimuovere questo endpoint.",
   "error.provider.codexOutdated":
-    "Codex CLI {version} è troppo vecchia. OpenBot richiede la versione 0.156.0 o successiva.",
+    "Codex CLI {version} è troppo vecchia. BrewBot richiede la versione 0.156.0 o successiva.",
   "error.provider.codexNotStarted": "Codex CLI è stata trovata ma non è stato possibile avviarla.",
   "error.provider.codexNotStartedHint":
     "Codex CLI è stata trovata ma non è stato possibile avviarla. Esegui `codex --version` in un nuovo terminale.",
   "error.provider.codexManagedNotStarted":
-    "ChatGPT è stato scaricato ma non è stato possibile avviarlo. Scaricalo di nuovo in OpenBot.",
-  "error.provider.codexMissing": "ChatGPT non è stato scaricato. Scaricalo in OpenBot per continuare.",
+    "ChatGPT è stato scaricato ma non è stato possibile avviarlo. Scaricalo di nuovo in BrewBot.",
+  "error.provider.codexMissing": "ChatGPT non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.claudeOutdated":
-    "Claude Code {version} è troppo vecchio. OpenBot richiede la versione 2.1.232 o successiva.",
+    "Claude Code {version} è troppo vecchio. BrewBot richiede la versione 2.1.232 o successiva.",
   "error.provider.claudeNotStarted": "Claude CLI è stata trovata ma non è stato possibile avviarla.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI è stata trovata ma non è stato possibile avviarla. Esegui `claude --version` in un nuovo terminale.",
   "error.provider.claudeManagedNotStarted":
-    "Claude è stato scaricato ma non è stato possibile avviarlo. Scaricalo di nuovo in OpenBot.",
-  "error.provider.claudeMissing": "Claude non è stato scaricato. Scaricalo in OpenBot per continuare.",
+    "Claude è stato scaricato ma non è stato possibile avviarlo. Scaricalo di nuovo in BrewBot.",
+  "error.provider.claudeMissing": "Claude non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.grokOutdated":
-    "Grok CLI {version} è troppo vecchia. OpenBot richiede la versione 1.0.5 o successiva.",
+    "Grok CLI {version} è troppo vecchia. BrewBot richiede la versione 1.0.5 o successiva.",
   "error.provider.grokNotStarted": "Grok CLI è stata trovata ma non è stato possibile avviarla.",
   "error.provider.grokNotStartedHint":
     "Grok CLI è stata trovata ma non è stato possibile avviarla. Esegui `grok --version` in un nuovo terminale.",
-  "error.provider.grokMissing": "Grok non è stato scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.grokMissing": "Grok non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.opencodeNotStarted":
     "OpenCode non è riuscito ad avviarsi. Esegui `opencode --version` in un terminale.",
-  "error.provider.opencodeMissing": "OpenCode non è stato scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.opencodeMissing": "OpenCode non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.codexVersionUnreadable": "Impossibile leggere la versione di Codex CLI.",
   "error.provider.claudeVersionUnreadable": "Impossibile leggere la versione di Claude CLI.",
   "error.provider.grokVersionUnreadable": "Impossibile leggere la versione di Grok CLI.",
@@ -194,19 +194,19 @@ export const messages = {
   "error.provider.connectBeforeProfile": "Per generare un profilo, prima connetti il provider scelto.",
   "error.provider.cliNotReady": "La CLI di {provider} non è pronta o non ha effettuato l’accesso.",
   "error.provider.cliTimedOut":
-    "{provider} non ha risposto entro il tempo previsto. Forse il computer è sotto carico. OpenBot ritenterà.",
+    "{provider} non ha risposto entro il tempo previsto. Forse il computer è sotto carico. BrewBot ritenterà.",
   "error.provider.cliTimedOutRefresh":
     "{provider} non ha risposto entro il tempo previsto. Forse il computer è sotto carico. Per ritentare, aggiorna i provider.",
   "error.provider.stoppedBeforeStart":
     "{provider} si è fermato prima che questo messaggio iniziasse. Invia di nuovo il messaggio.",
   "error.provider.sessionStartTimedOut":
-    "{provider} non ha aperto una nuova chat in tempo, quindi questo messaggio non è iniziato. Sul computer che esegue OpenBot, apri Provider, seleziona {provider} e fai clic su Riavvia. Poi riprova.",
+    "{provider} non ha aperto una nuova chat in tempo, quindi questo messaggio non è iniziato. Sul computer che esegue BrewBot, apri Provider, seleziona {provider} e fai clic su Riavvia. Poi riprova.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} non ha aperto questa chat in tempo, quindi questo messaggio non è iniziato. Sul computer che esegue OpenBot, apri Provider, seleziona {provider} e fai clic su Riavvia. Poi riprova.",
+    "{provider} non ha aperto questa chat in tempo, quindi questo messaggio non è iniziato. Sul computer che esegue BrewBot, apri Provider, seleziona {provider} e fai clic su Riavvia. Poi riprova.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} non ha aperto questa chat in tempo, quindi questo messaggio non è iniziato. Invia di nuovo il messaggio.",
   "error.provider.serviceUnreachable":
-    "{provider} non riesce a connettersi al suo servizio. Controlla la connessione a internet. OpenBot riproverà.",
+    "{provider} non riesce a connettersi al suo servizio. Controlla la connessione a internet. BrewBot riproverà.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} non riesce a connettersi al suo servizio. Controlla la connessione a internet, poi aggiorna i provider.",
   "error.provider.serviceUnreachableTryAgain":
@@ -216,9 +216,9 @@ export const messages = {
   "error.provider.acpModelsTimedOut":
     "{provider} non ha elencato i suoi modelli entro {seconds} s. Il computer potrebbe essere occupato.",
   "error.provider.startStopped":
-    "{provider} non si è avviato più volte di seguito, quindi OpenBot ha smesso di provare. Aggiorna i provider per riprovare.",
+    "{provider} non si è avviato più volte di seguito, quindi BrewBot ha smesso di provare. Aggiorna i provider per riprovare.",
   "error.provider.startPaused":
-    "{provider} non si è avviato più volte di seguito. OpenBot riproverà con il prossimo messaggio o la prossima routine. Per riprovare ora, aggiorna i provider.",
+    "{provider} non si è avviato più volte di seguito. BrewBot riproverà con il prossimo messaggio o la prossima routine. Per riprovare ora, aggiorna i provider.",
   "error.provider.tempDiskSpace":
     "{provider} ha bisogno di almeno 1 GB di spazio libero su disco per avviarsi. Libera spazio, poi aggiorna i provider.",
   "error.provider.noCodeSignIn": "Con {provider} non si può accedere con un codice.",
@@ -231,7 +231,7 @@ export const messages = {
   "error.provider.codeLoginUnsupported":
     "Questo server non può accedere con un codice incollato. Accedi sul computer del server, nel suo browser.",
   "error.provider.claudeLoginNotSaved":
-    "Claude non è riuscito a salvare l’accesso sul Mac. Riavvia il Mac su cui è in esecuzione OpenBot, poi connetti di nuovo Claude.",
+    "Claude non è riuscito a salvare l’accesso sul Mac. Riavvia il Mac su cui è in esecuzione BrewBot, poi connetti di nuovo Claude.",
   "error.provider.cliBusyRetry": "La CLI di {provider} sta lavorando a un turno. Aspetta che finisca, poi riprova.",
   "error.provider.cliSigningIn":
     "La CLI di {provider} sta effettuando l’accesso. Completa o annulla l’accesso, poi aggiorna.",
@@ -270,19 +270,19 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     'L\'endpoint "{provider}" ha rifiutato l\'impegno di ragionamento di questo modello. In Impostazioni server → Provider, modifica "{provider}". In Impegno, lascia solo i livelli che questo modello accetta, oppure seleziona Nessun ragionamento. Poi riprova.',
   "error.provider.customEndpointNotFound":
-    "OpenBot non trova {host}, l'indirizzo dell'endpoint \"{provider}\". Controlla il suo URL di base in Impostazioni server → Provider. Se l'indirizzo è corretto, controlla la connessione di rete del computer su cui gira OpenBot. Poi riprova.\n{detail}",
+    "BrewBot non trova {host}, l'indirizzo dell'endpoint \"{provider}\". Controlla il suo URL di base in Impostazioni server → Provider. Se l'indirizzo è corretto, controlla la connessione di rete del computer su cui gira BrewBot. Poi riprova.\n{detail}",
   "error.provider.customEndpointRefused":
     "L'endpoint \"{provider}\" su {host} non ha accettato la connessione, o l'ha chiusa. Verifica che il suo server sia attivo e che nessun firewall o proxy lo blocchi. Poi riprova.\n{detail}",
   "error.provider.customEndpointCertificate":
-    'Il computer su cui gira OpenBot non considera attendibile il certificato di sicurezza dell\'endpoint "{provider}" su {host}. In Impostazioni server → Provider, usa un indirizzo con un certificato attendibile, oppure aggiungi il certificato a quel computer. Poi riprova.\n{detail}',
+    'Il computer su cui gira BrewBot non considera attendibile il certificato di sicurezza dell\'endpoint "{provider}" su {host}. In Impostazioni server → Provider, usa un indirizzo con un certificato attendibile, oppure aggiungi il certificato a quel computer. Poi riprova.\n{detail}',
   "error.provider.customEndpointUnreachable":
-    'OpenBot non è riuscito a connettersi all\'endpoint "{provider}" su {host}. Controlla il suo URL di base in Impostazioni server → Provider e la connessione di rete del computer su cui gira OpenBot. Poi riprova.\n{detail}',
+    'BrewBot non è riuscito a connettersi all\'endpoint "{provider}" su {host}. Controlla il suo URL di base in Impostazioni server → Provider e la connessione di rete del computer su cui gira BrewBot. Poi riprova.\n{detail}',
   "error.provider.opencodeKeyExpired":
     "La tua chiave API di OpenCode è scaduta. Crea una nuova chiave in OpenCode Console, incollala nelle impostazioni di OpenCode, poi riprova.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go ha rifiutato la tua chiave API salvata. La chiave potrebbe essere scaduta. Crea una nuova chiave in OpenCode Console, incollala nelle impostazioni di OpenCode, poi riprova.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode non ha usato la chiave che hai salvato in OpenBot. Ha usato un’altra chiave OpenCode Go che OpenCode conserva da sé, e OpenCode Go ha rifiutato quella chiave. Per rimuovere quella chiave, esegui `opencode auth logout opencode-go` in un terminale sul computer che esegue l’agente e scegli la chiave. Poi riprova.",
+    "OpenCode non ha usato la chiave che hai salvato in BrewBot. Ha usato un’altra chiave OpenCode Go che OpenCode conserva da sé, e OpenCode Go ha rifiutato quella chiave. Per rimuovere quella chiave, esegui `opencode auth logout opencode-go` in un terminale sul computer che esegue l’agente e scegli la chiave. Poi riprova.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go ha rifiutato la richiesta. Una nuova chiave API non risolve il problema. Il tuo piano OpenCode Go potrebbe non essere attivo, oppure OpenCode Go potrebbe bloccare la tua rete: alcuni servizi bloccano VPN, proxy o alcuni paesi. Verifica che il piano sia attivo in OpenCode Console o disattiva la VPN, poi riprova. Puoi anche scegliere un altro modello.",
   "error.provider.opencodeServiceFailure":
@@ -291,7 +291,7 @@ export const messages = {
     "OpenCode non ha potuto salvare questo turno nella propria memoria, quindi il turno si è fermato. Invia di nuovo il messaggio. Se succede spesso, fai lavorare meno agenti OpenCode contemporaneamente e verifica che il disco abbia spazio libero.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode si è fermato perché un agente ha aperto un file troppo grande per lui. Questo ha fermato il lavoro di tutti gli agenti OpenCode nello stesso momento. Invia di nuovo il messaggio. Chiedi ai tuoi agenti di non aprire file più grandi di circa 7 MB.",
-  "error.provider.opencodeStillStarting": "OpenCode non ha finito di caricarsi in tempo. OpenBot riproverà.",
+  "error.provider.opencodeStillStarting": "OpenCode non ha finito di caricarsi in tempo. BrewBot riproverà.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode non riesce a raggiungere il proprio servizio locale sul computer su cui è in esecuzione. Un firewall, un'app di sicurezza o un'app proxy o VPN può bloccarlo. Consenti OpenCode in quell'app, poi riprova.",
   "error.provider.opencodeRateLimited":
@@ -301,11 +301,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "Il provider del modello di OpenCode ha segnalato una richiesta di caricamento non valida. Scegli un altro modello e continua. Controlla le routine salvate prima di crearle di nuovo.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "Questo modello non può leggere un file o un'immagine in questa chat. OpenBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Invia di nuovo il messaggio senza il file, oppure scegli un modello che legge i file. Se hai aggiunto questo modello a un provider personalizzato, deseleziona «Immagini» in «Accetta» nelle sue impostazioni.",
+    "Questo modello non può leggere un file o un'immagine in questa chat. BrewBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Invia di nuovo il messaggio senza il file, oppure scegli un modello che legge i file. Se hai aggiunto questo modello a un provider personalizzato, deseleziona «Immagini» in «Accetta» nelle sue impostazioni.",
   "error.provider.opencodeOutOfMemory":
-    "Il server del modello ha esaurito la memoria per questa chat. Avvia una nuova chat, oppure carica il modello con un contesto più corto e inserisci la stessa finestra nelle impostazioni del suo provider in OpenBot.",
+    "Il server del modello ha esaurito la memoria per questa chat. Avvia una nuova chat, oppure carica il modello con un contesto più corto e inserisci la stessa finestra nelle impostazioni del suo provider in BrewBot.",
   "error.provider.opencodeContextTooSmall":
-    "Questa chat non entra nella finestra di contesto del modello. In Ollama o LM Studio, carica il modello con un contesto più lungo e inserisci la stessa finestra nelle impostazioni del suo provider in OpenBot. Oppure scegli un modello più grande.",
+    "Questa chat non entra nella finestra di contesto del modello. In Ollama o LM Studio, carica il modello con un contesto più lungo e inserisci la stessa finestra nelle impostazioni del suo provider in BrewBot. Oppure scegli un modello più grande.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "Il piano del provider del modello accetta solo {limit} token al minuto. Questo messaggio richiede {requested} token, perché contiene anche le istruzioni e gli strumenti dell'agente. Aspettare o scrivere un messaggio più breve non risolve. Scegli un altro modello oppure un piano più grande nell'account del provider.",
   "error.provider.opencodeFreeLimit":
@@ -329,7 +329,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "Il provider del modello ha bloccato questo messaggio per le sue regole di sicurezza. Invia di nuovo la richiesta con parole diverse. Se blocca anche i tuoi prossimi messaggi, avvia una nuova chat o scegli un altro modello.",
   "error.provider.opencodeNetwork":
-    "OpenCode non ha potuto collegarsi al provider del modello. Verifica la rete del computer su cui gira OpenBot e riprova.\n{detail}",
+    "OpenCode non ha potuto collegarsi al provider del modello. Verifica la rete del computer su cui gira BrewBot e riprova.\n{detail}",
   "error.provider.codexStateBusy":
     "ChatGPT sta ancora preparando la cronologia locale dopo un avvio precedente. Attendi qualche minuto, poi riprova.",
   "error.provider.codexWorkspaceMissing":
@@ -337,7 +337,7 @@ export const messages = {
   "error.provider.codexThreadInUse":
     "Un'altra app Codex ha aperto questa chat, ad esempio l'app desktop di Codex, Codex CLI o un'estensione IDE. Solo un'app alla volta può scrivere in una chat di Codex. Chiudi la chat in quell'app, poi invia di nuovo il messaggio.",
   "error.provider.realtimeLimitZero":
-    "Linux ha fermato il provider perché OpenBot ha un limite di CPU in tempo reale pari a 0. Il limite viene dal tuo sistema. Installa e avvia rtkit (`rtkit-daemon`), esegui `systemctl --user restart xdg-desktop-portal`, poi riavvia OpenBot. Riavviare solo xdg-desktop-portal non basta finché manca rtkit.",
+    "Linux ha fermato il provider perché BrewBot ha un limite di CPU in tempo reale pari a 0. Il limite viene dal tuo sistema. Installa e avvia rtkit (`rtkit-daemon`), esegui `systemctl --user restart xdg-desktop-portal`, poi riavvia BrewBot. Riavviare solo xdg-desktop-portal non basta finché manca rtkit.",
   "error.provider.cpuUnsupported":
     "Il processore di questo computer non può eseguire questo provider. Usa un altro provider.",
   "error.provider.largeMemoryPages":
@@ -374,7 +374,7 @@ export const messages = {
     "{provider} si è fermato mentre questo server aveva poca memoria. Fai lavorare meno agenti contemporaneamente, poi invia di nuovo il messaggio.",
   "error.provider.lowMemoryStoppedHosted":
     "{provider} si è fermato mentre questo server aveva poca memoria. Fai lavorare meno agenti contemporaneamente, poi invia di nuovo il messaggio. Un piano più grande dà più memoria al server.",
-  "error.provider.chatgptPageFailed": "OpenBot non è riuscito ad aprire la pagina di connessione a ChatGPT.",
+  "error.provider.chatgptPageFailed": "BrewBot non è riuscito ad aprire la pagina di connessione a ChatGPT.",
   "error.provider.noneReady": "Non c’è nessun provider di agenti pronto.",
   "error.provider.claudeTurnActive": "Aspetta il turno attivo di Claude prima di aggiornare il suo contesto.",
   "error.provider.codexLoginRequired": "Codex richiede l’accesso con un abbonamento ChatGPT. Esegui `codex login`.",
@@ -384,11 +384,11 @@ export const messages = {
   "error.provider.stoppedBeforeAgentProcess": "{provider} si è fermato prima dell'avvio del processo dell'agente.",
   "error.provider.archiveUnreadable":
     "Impossibile leggere l'archivio del runtime, oppure usa un formato non supportato.",
-  "error.provider.antigravityMissing": "Gemini non è stato scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.antigravityMissing": "Gemini non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.antigravityNotStarted":
     "Il server di Gemini è stato trovato, ma non si riesce a leggere la sua versione.",
   "error.provider.antigravityOverrideInvalid":
-    "Il server di Gemini in OPENBOT_ANTIGRAVITY_PATH non esiste o non è eseguibile. Correggi il percorso o rimuovi la variabile, poi riavvia OpenBot.",
+    "Il server di Gemini in OPENBOT_ANTIGRAVITY_PATH non esiste o non è eseguibile. Correggi il percorso o rimuovi la variabile, poi riavvia BrewBot.",
   "error.provider.antigravityVersionUnreadable": "Impossibile leggere la versione del server Gemini.",
   "error.provider.antigravitySignIn": "Per usare Gemini, accedi con Google.",
   "error.provider.antigravityModelAtCapacity":
@@ -411,11 +411,11 @@ export const messages = {
     "Gemini ha rifiutato questa richiesta. Scegli un altro modello, poi invia di nuovo il messaggio. Se non funziona ancora, inizia una nuova chat.\n{detail}",
   "error.provider.antigravityNetwork": "Gemini ha perso la connessione. Invia di nuovo il messaggio. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini ha rifiutato questa richiesta senza indicarne la causa. OpenBot ha avviato una nuova sessione Gemini con la cronologia della chat. Riprova. Se l’errore continua, scegli un altro modello.",
+    "Gemini ha rifiutato questa richiesta senza indicarne la causa. BrewBot ha avviato una nuova sessione Gemini con la cronologia della chat. Riprova. Se l’errore continua, scegli un altro modello.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini non è riuscito a leggere la cronologia salvata di questa chat. OpenBot ha avviato una nuova sessione Gemini con la cronologia della chat. Invia di nuovo il messaggio.",
+    "Gemini non è riuscito a leggere la cronologia salvata di questa chat. BrewBot ha avviato una nuova sessione Gemini con la cronologia della chat. Invia di nuovo il messaggio.",
   "error.provider.acpTurnStuck":
-    "{provider} non ha terminato il turno precedente, quindi non ha accettato questo messaggio. OpenBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Invia di nuovo il messaggio.",
+    "{provider} non ha terminato il turno precedente, quindi non ha accettato questo messaggio. BrewBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Invia di nuovo il messaggio.",
   "error.provider.antigravityLicenseRefused":
     "Google indica che il tuo account non ha una licenza per usare questo modello. Scegli un altro modello, poi invia di nuovo il messaggio.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -435,7 +435,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "L'archivio di Cursor ha un file inatteso.",
   "error.provider.cursorChecksum": "Il checksum del runtime di Cursor non corrisponde.",
   "error.provider.cursorReleaseShape": "La struttura della release di Cursor non è quella prevista.",
-  "error.provider.cursorMissing": "Cursor non è stato scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.cursorMissing": "Cursor non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.cursorNotStarted": "L'agente di Cursor è stato trovato, ma non si riesce a leggere la sua versione.",
   "error.provider.cursorVersionUnreadable": "Impossibile leggere la versione dell’agente Cursor.",
   "error.provider.cursorSignIn": "Per usare Cursor, accedi con Cursor oppure imposta CURSOR_API_KEY.",
@@ -451,18 +451,18 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Il pacchetto di Cline è diverso da quello indicato nel catalogo dei runtime.",
   "error.provider.clineChecksum": "Il checksum del runtime di Cline non corrisponde.",
   "error.provider.clineLicenseChecksum": "Il checksum della licenza di Cline non corrisponde.",
-  "error.provider.clineMissing": "Cline non è stato scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.clineMissing": "Cline non è stato scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.clineOutdated":
-    "Cline CLI {version} è troppo vecchia. OpenBot richiede la versione 3.0.68 o successiva.",
+    "Cline CLI {version} è troppo vecchia. BrewBot richiede la versione 3.0.68 o successiva.",
   "error.provider.clineNotStarted": "Cline non è riuscito ad avviarsi. Esegui `cline --version` in un terminale.",
   "error.provider.clineVersionUnreadable": "Impossibile leggere la versione di Cline CLI.",
   "error.provider.clineSignIn": "Per usare Cline, accedi con Cline oppure imposta CLINE_API_KEY.",
   "error.provider.kimiArchivePath": "L'archivio di Kimi ha un percorso inatteso.",
   "error.provider.kimiChecksum": "Checksum del runtime di Kimi non corrispondente.",
   "error.provider.kimiLicenseChecksum": "Checksum della licenza di Kimi non corrispondente.",
-  "error.provider.kimiMissing": "Kimi non è scaricato. Scaricalo in OpenBot per continuare.",
+  "error.provider.kimiMissing": "Kimi non è scaricato. Scaricalo in BrewBot per continuare.",
   "error.provider.kimiOutdated":
-    "La CLI di Kimi {version} è troppo vecchia. OpenBot richiede la versione 1.52.0 o successiva.",
+    "La CLI di Kimi {version} è troppo vecchia. BrewBot richiede la versione 1.52.0 o successiva.",
   "error.provider.kimiNotStarted": "Impossibile avviare Kimi. Esegui `kimi --version` in un terminale.",
   "error.provider.kimiVersionUnreadable": "Impossibile leggere la versione della CLI di Kimi.",
   "error.provider.kimiSignIn": "Accedi con Kimi Code per usare Kimi.",
@@ -486,7 +486,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes non è riuscito a completare questo turno perché il provider del modello ha restituito un errore. Segui il messaggio del provider qui sotto, oppure scegli un altro modello per questo agente, poi invia di nuovo il messaggio.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes ha rifiutato questo messaggio prima di iniziare. Invialo di nuovo. Se Hermes rifiuta ogni messaggio, riavvia OpenBot sul computer che esegue questo agente.",
+    "Hermes ha rifiutato questo messaggio prima di iniziare. Invialo di nuovo. Se Hermes rifiuta ogni messaggio, riavvia BrewBot sul computer che esegue questo agente.",
   "error.provider.hermesConnectionLost":
     "Hermes ha perso la connessione durante questo messaggio, quindi non sa se il lavoro è finito. Controlla cosa ha fatto l'agente prima di inviare di nuovo il messaggio.",
   "error.provider.hermesModelSwitchFailed":
@@ -497,31 +497,31 @@ export const messages = {
     "Il modello si è fermato prima di completare la risposta. Invia di nuovo il messaggio o seleziona un altro modello per questo agente.",
   "error.provider.usageLimitReached": "L'account ha raggiunto il suo limite di utilizzo.",
   "error.provider.claudeContextFull":
-    "Questa chat è diventata troppo lunga per Claude. OpenBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova.",
+    "Questa chat è diventata troppo lunga per Claude. BrewBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova.",
   "error.provider.codexContextFull":
-    "Questa chat è diventata troppo lunga per {provider}. OpenBot ha avviato una nuova sessione {provider} con la cronologia recente della chat. Invia di nuovo il messaggio. Se questo avviso ricompare, apri le impostazioni dell'agente e avvia una nuova chat.",
+    "Questa chat è diventata troppo lunga per {provider}. BrewBot ha avviato una nuova sessione {provider} con la cronologia recente della chat. Invia di nuovo il messaggio. Se questo avviso ricompare, apri le impostazioni dell'agente e avvia una nuova chat.",
   "error.provider.codexContextRestarted":
-    "Questa chat è diventata troppo lunga per {provider}. OpenBot ha avviato una nuova sessione {provider} con la cronologia recente della chat e ha inviato di nuovo il tuo messaggio.",
+    "Questa chat è diventata troppo lunga per {provider}. BrewBot ha avviato una nuova sessione {provider} con la cronologia recente della chat e ha inviato di nuovo il tuo messaggio.",
   "error.provider.claudeApiKeyNoCredit":
     "La chiave API di Anthropic non ha credito API. Un piano Claude non paga le richieste fatte con una chiave API. Aggiungi credito nella Anthropic Console, oppure accedi a Claude nelle Impostazioni e seleziona l'account Claude nel menu dei modelli dell'agente.",
   "error.provider.claudeAccountNoCredit":
     "Il saldo crediti del tuo account Claude è troppo basso. Alcune richieste, come la modalità veloce, usano crediti di utilizzo anche se il tuo piano Claude non è esaurito. Aggiungi crediti nel tuo account Claude, oppure scegli un altro modello nel menu dei modelli dell'agente.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code usa una chiave API di Anthropic non valida al posto del tuo piano Claude. Rimuovi la chiave dalle impostazioni di Claude Code o dalle variabili d'ambiente, poi riavvia OpenBot.",
+    "Claude Code usa una chiave API di Anthropic non valida al posto del tuo piano Claude. Rimuovi la chiave dalle impostazioni di Claude Code o dalle variabili d'ambiente, poi riavvia BrewBot.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code invia le richieste a {host}, non ad Anthropic: le impostazioni di Claude Code o le variabili d'ambiente definiscono questo indirizzo API. {host} ha rifiutato la richiesta per il saldo dell'account, non per il tuo piano Claude. Aggiungi fondi al tuo account {host}, oppure scegli un altro modello nel menu dei modelli dell'agente.\n{detail}",
   "error.provider.claudeServiceBlocked":
     "Il servizio di Claude ha bloccato questa richiesta. Di solito è un breve problema di Claude, non del tuo account. Invia di nuovo il messaggio tra qualche minuto.",
   "error.provider.foreignReasoning":
-    "{provider} non ha accettato il ragionamento precedente di questa chat, perché lo aveva ricevuto un altro account o un’altra chiave API. OpenBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
+    "{provider} non ha accettato il ragionamento precedente di questa chat, perché lo aveva ricevuto un altro account o un’altra chiave API. BrewBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
   "error.provider.blankHistoryText":
-    "Il modello non ha accettato questa chat, perché la sua cronologia salvata contiene un messaggio vuoto. OpenBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
+    "Il modello non ha accettato questa chat, perché la sua cronologia salvata contiene un messaggio vuoto. BrewBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
   "error.provider.duplicateToolResult":
-    "Il modello non ha accettato questa chat, perché la sua cronologia salvata contiene due risultati per una sola chiamata a uno strumento. OpenBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
+    "Il modello non ha accettato questa chat, perché la sua cronologia salvata contiene due risultati per una sola chiamata a uno strumento. BrewBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
   "error.provider.codexHistoryItemMissing":
-    "Codex non ha potuto continuare questa chat, perché manca un elemento nella sua cronologia salvata. OpenBot ha avviato una nuova sessione di Codex con la cronologia della chat. Riprova.",
+    "Codex non ha potuto continuare questa chat, perché manca un elemento nella sua cronologia salvata. BrewBot ha avviato una nuova sessione di Codex con la cronologia della chat. Riprova.",
   "error.provider.codexRequestRefused":
-    "{provider} ha rifiutato la richiesta di questa chat senza indicarne la causa. Può succedere in una chat lunga con molte immagini. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
+    "{provider} ha rifiutato la richiesta di questa chat senza indicarne la causa. Può succedere in una chat lunga con molte immagini. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
   "error.provider.codexSafetyBlocked":
     "{provider} ha bloccato questo messaggio per le sue regole di sicurezza: {reason} L'agente non vede più questo messaggio, quindi non blocca i tuoi prossimi messaggi. Invia di nuovo la richiesta con parole diverse.",
   "error.provider.codexSafetyBlockedKept":
@@ -537,42 +537,42 @@ export const messages = {
   "error.provider.claudeSafetyBlockedKept":
     "{provider} ha bloccato questo messaggio per le sue regole di sicurezza. Se {provider} blocca anche i tuoi prossimi messaggi, avvia una nuova chat.",
   "error.provider.codexAudioRefused":
-    "Questo modello non può ascoltare l'audio, quindi non ha accettato il suono di questa chat. OpenBot ha avviato una nuova sessione Codex con la cronologia della chat. Per continuare, invia di nuovo la richiesta e chiedi all'agente di lavorare senza il suono. Per controllare il suono, scegli nel menu dei modelli dell'agente un modello che può ascoltare l'audio.",
+    "Questo modello non può ascoltare l'audio, quindi non ha accettato il suono di questa chat. BrewBot ha avviato una nuova sessione Codex con la cronologia della chat. Per continuare, invia di nuovo la richiesta e chiedi all'agente di lavorare senza il suono. Per controllare il suono, scegli nel menu dei modelli dell'agente un modello che può ascoltare l'audio.",
   "error.provider.codexAudioUnreadable":
-    "Il modello non è riuscito a leggere il suono in questa chat. OpenBot ha avviato una nuova sessione Codex con la cronologia della chat. Riprova. Se hai inviato un file audio, inviane un altro.",
+    "Il modello non è riuscito a leggere il suono in questa chat. BrewBot ha avviato una nuova sessione Codex con la cronologia della chat. Riprova. Se hai inviato un file audio, inviane un altro.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex non è riuscito a caricare le impostazioni del tuo account ChatGPT, quindi l’agente si è fermato. Riprova. Se si ferma di nuovo, seleziona Riconnetti per ChatGPT in Impostazioni server → Provider.",
   "error.provider.imageTooSmall":
-    "Il modello non ha accettato un'immagine in questa chat perché l'immagine è troppo piccola. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
+    "Il modello non ha accettato un'immagine in questa chat perché l'immagine è troppo piccola. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
   "error.provider.imageTooLarge":
-    "Il modello non ha accettato un'immagine in questa chat perché l'immagine è troppo grande. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
+    "Il modello non ha accettato un'immagine in questa chat perché l'immagine è troppo grande. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
   "error.provider.imageCountLimit":
-    "Il modello non ha accettato questa chat perché contiene troppe immagini. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
+    "Il modello non ha accettato questa chat perché contiene troppe immagini. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
   "error.provider.imageCountLimitRepeated":
     "Il modello di nuovo non ha accettato questa chat: contiene troppe immagini. Un'attività apre più immagini di quante questo modello ne accetti, e una nuova sessione non aiuta. Scegli Nuova chat e chiedi all'agente di aprire meno immagini per passaggio, oppure un modello che accetta più immagini.",
   "error.provider.imageUnreadable":
-    "Il modello non è riuscito a leggere un'immagine in questa chat. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova. Se hai inviato un'immagine, inviane un'altra.",
+    "Il modello non è riuscito a leggere un'immagine in questa chat. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova. Se hai inviato un'immagine, inviane un'altra.",
   "error.provider.requestTooLarge":
-    "Questa chat è diventata troppo grande da inviare al modello. Spesso la causa sono le immagini nella chat. OpenBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
+    "Questa chat è diventata troppo grande da inviare al modello. Spesso la causa sono le immagini nella chat. BrewBot ha avviato una nuova sessione {provider} con la cronologia della chat. Riprova.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode ha rifiutato la richiesta senza indicarne la causa. Può succedere in una chat lunga o dopo un cambio di modello. OpenBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Riprova. Se l’errore continua, scegli un altro modello o un impegno minore.",
+    "OpenCode ha rifiutato la richiesta senza indicarne la causa. Può succedere in una chat lunga o dopo un cambio di modello. BrewBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Riprova. Se l’errore continua, scegli un altro modello o un impegno minore.",
   "error.provider.opencodeInputRefused":
-    "Il modello ha rifiutato il contenuto di questa chat senza indicarne la causa. Può dipendere da un file nella chat, come un PDF o un’immagine. OpenBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Invia di nuovo il messaggio senza il file, oppure scegli un altro modello.",
+    "Il modello ha rifiutato il contenuto di questa chat senza indicarne la causa. Può dipendere da un file nella chat, come un PDF o un’immagine. BrewBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Invia di nuovo il messaggio senza il file, oppure scegli un altro modello.",
   "error.provider.opencodeCompactionFailed":
-    "Il modello non è riuscito a riassumere questa chat lunga per liberare spazio nella finestra di contesto. OpenBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Riprova. Se l’errore continua, scegli un modello più potente.",
+    "Il modello non è riuscito a riassumere questa chat lunga per liberare spazio nella finestra di contesto. BrewBot ha avviato una nuova sessione OpenCode con la cronologia della chat. Riprova. Se l’errore continua, scegli un modello più potente.",
   "error.provider.museMcpStartupFault":
-    "Muse non è riuscito ad avviare un server MCP e ha bloccato MCP in questa sessione. OpenBot ha avviato una nuova sessione Muse con la cronologia della chat. Riprova. Se l’errore continua, disattiva Controllo del computer o il server MCP non riuscito per questo agente.",
+    "Muse non è riuscito ad avviare un server MCP e ha bloccato MCP in questa sessione. BrewBot ha avviato una nuova sessione Muse con la cronologia della chat. Riprova. Se l’errore continua, disattiva Controllo del computer o il server MCP non riuscito per questo agente.",
   "error.provider.claudeSessionMissing":
-    "Claude Code non ha trovato la sessione salvata di questa chat. OpenBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova.",
+    "Claude Code non ha trovato la sessione salvata di questa chat. BrewBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova.",
   "error.provider.claudeMcpHistoryRefused":
-    "Il modello non è riuscito a leggere una chiamata a uno strumento precedente in questa chat. OpenBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova. Se l'errore continua, seleziona un altro modello.",
+    "Il modello non è riuscito a leggere una chiamata a uno strumento precedente in questa chat. BrewBot ha avviato una nuova sessione di Claude Code con la cronologia della chat. Riprova. Se l'errore continua, seleziona un altro modello.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode non ha trovato la sessione salvata di questa chat. OpenBot ha avviato una nuova sessione di OpenCode con la cronologia della chat. Riprova.",
+    "OpenCode non ha trovato la sessione salvata di questa chat. BrewBot ha avviato una nuova sessione di OpenCode con la cronologia della chat. Riprova.",
   "error.provider.sessionTurnLimit":
-    "Il servizio del modello consente solo un numero fisso di turni per sessione, e questa chat lo ha raggiunto. OpenBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
+    "Il servizio del modello consente solo un numero fisso di turni per sessione, e questa chat lo ha raggiunto. BrewBot ha avviato una nuova sessione di {provider} con la cronologia della chat. Riprova.",
   "error.provider.grokSignIn": "Per usare Grok, esegui `grok login` oppure imposta XAI_API_KEY.",
   "error.provider.acpSignInNoStart":
-    "Il provider non si è avviato, quindi l’accesso non è potuto iniziare. Riprova o riavvia OpenBot.",
+    "Il provider non si è avviato, quindi l’accesso non è potuto iniziare. Riprova o riavvia BrewBot.",
   "error.provider.acpSignInTimedOut": "Tempo scaduto per l'accesso.",
   "error.provider.acpSignInStopped": "L'accesso si è fermato prima di essere completato.",
   "error.provider.geminiNoBrowserUseCode":
@@ -588,7 +588,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "L’accesso non è stato completato.",
   "error.provider.acpSignInFailedReason": "L'accesso non è stato completato: {reason}",
   "error.provider.acpSignInNetwork":
-    "L'accesso non è riuscito a raggiungere il server del provider. Controlla la connessione di rete e le impostazioni DNS del computer che esegue OpenBot, poi riprova.",
+    "L'accesso non è riuscito a raggiungere il server del provider. Controlla la connessione di rete e le impostazioni DNS del computer che esegue BrewBot, poi riprova.",
   "error.provider.acpSignOutFailed": "La disconnessione non è stata completata.",
   "error.provider.acpSignOutFailedReason": "La disconnessione non è stata completata: {reason}",
   "error.provider.acpSignInMethodMissing":
@@ -603,7 +603,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini non riesce ad aprire il file delle impostazioni di questo account, quindi non può accedere. Rimuovi questo account e aggiungilo di nuovo.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini non riesce ad aprire il suo file delle impostazioni su questo computer, quindi non può accedere. Chiudi le altre app che usano Gemini, poi chiudi e riapri OpenBot.",
+    "Gemini non riesce ad aprire il suo file delle impostazioni su questo computer, quindi non può accedere. Chiudi le altre app che usano Gemini, poi chiudi e riapri BrewBot.",
   "error.provider.geminiVerificationRequired":
     "Google deve verificare il tuo account prima che Gemini possa rispondere. Verifica il tuo account Google in un browser, poi invia di nuovo il messaggio.",
   "error.provider.geminiSignInVerifyAccount":
@@ -611,7 +611,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google non permette a questo account Google di usare Gemini. La prima scheda di Antigravity nel browser mostra il motivo. Risolvi il problema in quella pagina o usa un altro account Google. Poi riprova.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google ha accettato l'accesso, ma dopo Gemini non è riuscito a raggiungere Google. Controlla la connessione di rete del computer che esegue OpenBot e il suo proxy, se ne usa uno. Poi riprova.",
+    "Google ha accettato l'accesso, ma dopo Gemini non è riuscito a raggiungere Google. Controlla la connessione di rete del computer che esegue BrewBot e il suo proxy, se ne usa uno. Poi riprova.",
   "error.provider.geminiSignInSetupFailed":
     "Google ha accettato l'accesso, ma non è riuscito a configurare Gemini per questo account. Riprova più tardi.",
   "error.provider.keyProviderRefused":
@@ -625,7 +625,7 @@ export const messages = {
   "error.provider.modelServiceRefusedReason":
     "Il servizio del modello ha rifiutato la richiesta: {reason}. Scegli un altro modello o controlla il tuo accesso a questo modello presso il servizio.",
   "error.provider.messageTooLarge":
-    "OpenBot ha interrotto {provider} perché ha inviato un messaggio che supera {limit} MB.",
+    "BrewBot ha interrotto {provider} perché ha inviato un messaggio che supera {limit} MB.",
   "error.provider.customAgentIdInvalid":
     "L’ID di un agente può contenere solo lettere minuscole, cifre o `-` e non può coincidere con l’ID di un provider integrato.",
   "error.provider.customAgentEnvInvalid":
@@ -639,12 +639,12 @@ export const messages = {
   "error.provider.customAgentWindowsScript":
     "Negli argomenti, un comando .cmd o .bat accetta solo i caratteri - _ . , : = @ + / \\ oltre a lettere e numeri.",
   "error.provider.customAgentNotFound":
-    "{command} non è stato trovato da OpenBot. Indica il percorso completo del comando.",
+    "{command} non è stato trovato da BrewBot. Indica il percorso completo del comando.",
   "error.provider.customAgentProgramMissing":
-    "OpenBot non trova il programma di {agent}. In Impostazioni server → Provider, installalo di nuovo dal Registro ACP, oppure cambia il suo comando in Agenti personalizzati.",
+    "BrewBot non trova il programma di {agent}. In Impostazioni server → Provider, installalo di nuovo dal Registro ACP, oppure cambia il suo comando in Agenti personalizzati.",
   "error.provider.customAgentCheckTimedOut": "L’agente non ha risposto entro 20 secondi.",
   "error.provider.customAgentCheckStopped": "L’agente si è fermato prima di rispondere.",
-  "error.provider.customAgentProtocolVersion": "L’agente usa la versione {version} di ACP. OpenBot usa la versione 1.",
+  "error.provider.customAgentProtocolVersion": "L’agente usa la versione {version} di ACP. BrewBot usa la versione 1.",
   "error.provider.customAgentCheckFailed": "L’agente non ha risposto come un agente ACP.",
   "error.provider.customAgentRemoveBusy":
     "Aspetta che il turno attivo e la coda finiscano prima di rimuovere questo agente personalizzato.",
@@ -652,7 +652,7 @@ export const messages = {
   "error.provider.customAgentMissing": "Questo agente personalizzato ora non è salvato. Scegli un altro modello.",
   "error.provider.customAgentSignIn": "Accedi con il comando dell’agente stesso, poi riprova.",
   "error.provider.customAgentsReadOnly":
-    "Gli agenti personalizzati salvati sono stati scritti da una versione più recente di OpenBot, oppure il file non può essere letto. Aggiorna OpenBot per modificarli.",
+    "Gli agenti personalizzati salvati sono stati scritti da una versione più recente di BrewBot, oppure il file non può essere letto. Aggiorna BrewBot per modificarli.",
   "error.provider.customAgentNoSecureStorage":
     "Questo computer non ha un archivio sicuro, quindi i valori d'ambiente non si possono salvare. Rimuovili e riprova.",
   "error.provider.customAgentNotSaved": "Questo agente personalizzato non è salvato. Aggiorna l’elenco e riprova.",
@@ -660,19 +660,19 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} non ha elencato i suoi modelli. {reason}",
   "error.provider.customAgentTooMany": "Il numero massimo di agenti personalizzati che puoi salvare è {count}.",
   "error.provider.customAgentEnvValueMissing": "Indica un valore per {name}.",
-  "error.provider.off": "In OpenBot {provider} è spento. Accendilo prima dalle impostazioni dei provider.",
+  "error.provider.off": "In BrewBot {provider} è spento. Accendilo prima dalle impostazioni dei provider.",
   "error.provider.inUse":
     "{provider} è usato da un agente. Prima di spegnere questo provider, cambia il modello di quell’agente.",
   "error.provider.useBusy": "Aspetta che il controllo del provider o l'accesso finisca, poi riprova.",
   "error.provider.useSettingsReadOnly":
-    "Impossibile leggere le impostazioni salvate dei provider. Aggiorna OpenBot prima di modificarle.",
-  "error.provider.useChangeFailed": "OpenBot non è riuscito a modificare l’impostazione del provider.",
+    "Impossibile leggere le impostazioni salvate dei provider. Aggiorna BrewBot prima di modificarle.",
+  "error.provider.useChangeFailed": "BrewBot non è riuscito a modificare l’impostazione del provider.",
   "error.provider.accountsUnsupported": "{provider} può avere un solo account.",
   "error.provider.accountPoolUnsupported":
     "{provider} non può distribuire gli agenti tra più account. Scegli l’account di ogni agente.",
   "error.provider.accountNeedsConnection": "Connetti {provider} prima di aggiungere un altro account.",
   "error.provider.usageResetUnsupported": "{provider} non può azzerare i limiti di utilizzo.",
-  "error.provider.signOutUnsupported": "OpenBot non può disconnettere l'accesso a {provider}.",
+  "error.provider.signOutUnsupported": "BrewBot non può disconnettere l'accesso a {provider}.",
   "error.provider.usageResetNotConnected": "Accedi di nuovo a questo account {provider} prima di azzerarne l'utilizzo.",
   "error.provider.accountLimit": "{provider} può avere al massimo {limit} account.",
   "error.provider.accountNotFound": "Questo account {provider} non è su questo computer. Aggiorna e riprova.",
@@ -683,16 +683,16 @@ export const messages = {
   "error.provider.accountUsesKey":
     "Questo account {provider} usa la chiave API salvata e non ha un accesso. Cambia la chiave in Impostazioni server → Provider.",
   "error.provider.accountNeedsKey":
-    "Un nuovo account {provider} ha bisogno di una chiave API. Aggiorna OpenBot su questo dispositivo, poi aggiungi di nuovo l'account.",
+    "Un nuovo account {provider} ha bisogno di una chiave API. Aggiorna BrewBot su questo dispositivo, poi aggiungi di nuovo l'account.",
   "error.provider.accountKeyRefused":
     "{provider} non ha accettato questa chiave API. Controlla la chiave, poi riprova.",
   "error.provider.accountKeyUnreachable":
-    "OpenBot non è riuscito a raggiungere {provider} per controllare la chiave API. Controlla la connessione a internet, poi riprova.",
+    "BrewBot non è riuscito a raggiungere {provider} per controllare la chiave API. Controlla la connessione a internet, poi riprova.",
   "error.provider.accountKeySignedOut":
     "{provider} non accetta più la chiave API di questo account. Dai all'account una nuova chiave.",
   "error.provider.accountInUse": "Un agente che usa questo account è al lavoro. Riprova quando l'agente si ferma.",
   "error.provider.accountsReadOnly":
-    "Gli account salvati dei provider non sono leggibili. Aggiorna OpenBot prima di modificarli.",
+    "Gli account salvati dei provider non sono leggibili. Aggiorna BrewBot prima di modificarli.",
   "error.provider.accountSignedOut": "Hai effettuato l'uscita da questo account {provider}. Accedi di nuovo.",
   "error.provider.sessionSettingUnavailable": "Questa impostazione non esiste nella sessione corrente del provider.",
   "error.provider.sessionSettingInvalid": "Questo valore non è disponibile per l’impostazione.",
@@ -703,14 +703,14 @@ export const messages = {
     "Pi {version} è troppo vecchio. Installa Pi 1.1.0 o successivo per il supporto nativo di RPC e MCP.",
   "error.provider.nativeMissing": "La CLI di {provider} non è installata. Scaricala nelle Impostazioni.",
   "error.provider.nativeNotStarted":
-    "OpenBot ha trovato il {provider} che hai installato, ma non si è avviato. Aggiorna o reinstalla {provider}, poi riprova.",
+    "BrewBot ha trovato il {provider} che hai installato, ma non si è avviato. Aggiorna o reinstalla {provider}, poi riprova.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} non si è avviato sul computer che esegue questo server. Riavvia OpenBot su quel computer. Se ancora non si avvia, scegli Aiuto > Segnala un problema.",
+    "{provider} non si è avviato sul computer che esegue questo server. Riavvia BrewBot su quel computer. Se ancora non si avvia, scegli Aiuto > Segnala un problema.",
   "error.provider.nativeVersionUnreadable": "Non è stato possibile leggere la versione della CLI di {provider}.",
   "error.provider.piSessionBusy": "Aspetta che il turno attuale di Pi finisca.",
   "error.provider.acpSessionBusy": "{provider} sta ancora finendo un turno interrotto. Riprova tra un attimo.",
   "error.provider.acpSettingsConflict":
-    "{provider} ha modificato questa chat mentre OpenBot applicava le sue impostazioni. Riprova.",
+    "{provider} ha modificato questa chat mentre BrewBot applicava le sue impostazioni. Riprova.",
   "error.provider.acpSessionStale":
     "{provider} non è riuscito a caricare la versione più recente di questa chat. Invia di nuovo il messaggio.",
   "error.provider.acpModelNotOffered":
@@ -744,7 +744,7 @@ export const messages = {
     "Connessione a Muse non riuscita. Riprendi la conversazione per recuperare la cronologia salvata.",
   "error.provider.museChatStopped": "Muse si è fermato durante questa risposta. Invia di nuovo il messaggio.",
   "error.provider.museUnknownSession": "Sessione Muse non riconosciuta.",
-  "error.provider.museInvalidToolResult": "Risultato del tool OpenBot non valido.",
+  "error.provider.museInvalidToolResult": "Risultato del tool BrewBot non valido.",
   "error.provider.museMcpRequired": "Muse è tenuto a supportare i server MCP delle sessioni.",
   "error.provider.museSessionMismatch": "Muse ha restituito un’altra sessione.",
   "error.provider.museCompactRejected": "Muse ha rifiutato la compattazione.",

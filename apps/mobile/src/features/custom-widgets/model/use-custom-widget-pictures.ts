@@ -1,4 +1,4 @@
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import { useQueries } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import { useCallback, useMemo } from "react";

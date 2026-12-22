@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, MANAGED_SKILL_FOLDERS } from "@openbot/contracts/agent-providers";
-import { parseChatChart } from "@openbot/contracts/chat-chart";
+import { AGENT_PROVIDERS, MANAGED_SKILL_FOLDERS } from "@brewbot/contracts/agent-providers";
+import { parseChatChart } from "@brewbot/contracts/chat-chart";
 import {
   type AgentSummary,
   DEFAULT_AGENT_DEFAULTS,
@@ -12,18 +12,18 @@ import {
   decodeDashboardSnapshot,
   parseDashboardStats,
   withRefreshedDashboardCard,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   DASHBOARD_CAPABILITY,
   DASHBOARD_NUMBER_FORMS_CAPABILITY,
   DASHBOARD_REFRESH_CAPABILITY,
   DASHBOARD_ROUTES,
   DASHBOARD_SPARKLINE_CAPABILITY,
-} from "@openbot/contracts/team-protocol/dashboard-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { TEAM_CAPABILITIES_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol/v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { translateFor } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/dashboard-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
+import { TEAM_CAPABILITIES_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol/v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { translateFor } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { marked, type Tokens } from "marked";
 import { z } from "zod";

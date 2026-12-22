@@ -1,4 +1,4 @@
-import type { EmailTemplatePicture } from "@openbot/contracts/ipc";
+import type { EmailTemplatePicture } from "@brewbot/contracts/ipc";
 import { Image } from "expo-image";
 import { Spinner, Typography } from "heroui-native";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";

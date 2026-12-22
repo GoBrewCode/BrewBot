@@ -1,10 +1,10 @@
-import { type ChatTagKind, chatTagReferences } from "@openbot/contracts/chat-tag-references";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { isMaskedLinkTarget } from "@openbot/contracts/masked-text";
-import type { AppTextKey } from "@openbot/i18n";
-import { AppWindow, ArrowUp, Blocks, Button, Puzzle, Split, TextQuote } from "@openbot/ui";
-import { ReferenceChip } from "@openbot/ui/reference-chip";
-import { usesTouchLayout } from "@openbot/ui/utils";
+import { type ChatTagKind, chatTagReferences } from "@brewbot/contracts/chat-tag-references";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { isMaskedLinkTarget } from "@brewbot/contracts/masked-text";
+import type { AppTextKey } from "@brewbot/i18n";
+import { AppWindow, ArrowUp, Blocks, Button, Puzzle, Split, TextQuote } from "@brewbot/ui";
+import { ReferenceChip } from "@brewbot/ui/reference-chip";
+import { usesTouchLayout } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import type { ComposerAgent, ComposerSkill, MessageCitation } from "../../data";

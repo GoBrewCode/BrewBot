@@ -1,18 +1,18 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AgentEvent, AvatarColor, DynamicIslandAgentIdentity, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import type { AgentEvent, AvatarColor, DynamicIslandAgentIdentity, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   ANDROID_LIVE_ACTIVITY_PUSH_ROUTES,
   type AndroidLiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
+} from "@brewbot/contracts/team-protocol/live-activity-push-android-v1";
 import {
   LIVE_ACTIVITY_PUSH_ROUTES,
   type LiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
-import { redactText } from "@openbot/logging";
-import { DynamicIslandCoordinator } from "@openbot/team-client/dynamic-island-coordinator";
+} from "@brewbot/contracts/team-protocol/live-activity-push-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import type { MobileTextKey, MobileTranslate } from "@brewbot/i18n/mobile";
+import { redactText } from "@brewbot/logging";
+import { DynamicIslandCoordinator } from "@brewbot/team-client/dynamic-island-coordinator";
 import {
   type AgentLiveActivityProps,
   fitLiveActivityProps,
@@ -25,8 +25,8 @@ import {
   liveActivityFileName,
   liveActivityIslandText,
   liveActivityView,
-} from "@openbot/team-client/live-activity-props";
-import { encodeLiveActivityBytes } from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/team-client/live-activity-props";
+import { encodeLiveActivityBytes } from "@brewbot/team-client/live-activity-seal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { mobileAnalytics } from "@/features/analytics/mobile-analytics";

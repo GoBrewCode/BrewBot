@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "Ricerca in OpenBot",
+  "conversation.globalSearch.title": "Ricerca in BrewBot",
   "conversation.globalSearch.filter": "Filtra risultati",
   "conversation.globalSearch.tab.all": "Tutto",
   "conversation.globalSearch.tab.messages": "Messaggi",
@@ -123,7 +123,7 @@ export const messages = {
   "conversation.threads.error.start": "Impossibile avviare il thread.",
   "conversation.threads.error.branch": "Impossibile ramificare la chat.",
   "conversation.threads.error.send": "Impossibile inviare il messaggio al thread.",
-  "conversation.threads.error.files": "Questo server non accetta file nei thread. Aggiorna OpenBot su di esso.",
+  "conversation.threads.error.files": "Questo server non accetta file nei thread. Aggiorna BrewBot su di esso.",
   "conversation.threads.error.stop": "Impossibile interrompere il thread.",
   "conversation.threads.error.archive": "Impossibile archiviare il thread.",
   "conversation.threads.error.restore": "Impossibile ripristinare il thread.",

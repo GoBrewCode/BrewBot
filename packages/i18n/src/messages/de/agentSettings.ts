@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} liegt im gemeinsamen Ordner, daher kann {agent} ihn bereits ändern",
   "agentSettings.folders.inFolder": "{folder} liegt im bereits hinzugefügten Ordner {parent}",
   "agentSettings.folders.protected":
-    "Du kannst {folder} nicht hinzufügen: Der Ordner enthält OpenBot-Daten oder Dateien anderer Agenten",
+    "Du kannst {folder} nicht hinzufügen: Der Ordner enthält BrewBot-Daten oder Dateien anderer Agenten",
   "agentSettings.folders.wholeDrive": "{folder} ist ein ganzes Laufwerk. Füge einen Ordner darin hinzu",
   "agentSettings.folders.missing": "{folder} ist kein Ordner auf diesem Computer",
   "agentSettings.folders.limit": {
@@ -173,7 +173,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "Der Agent läuft von seinem Arbeitsbereich und dem gemeinsamen Ordner aus mit vollem Computerzugriff.",
   "agentSettings.runtime.askNote":
-    "Er fragt dich, bevor er ein OpenBot-Tool nutzt oder eine Website veröffentlicht, und wenn sein Anbieter eine Freigabe anfordert.",
+    "Er fragt dich, bevor er ein BrewBot-Tool nutzt oder eine Website veröffentlicht, und wenn sein Anbieter eine Freigabe anfordert.",
   "agentSettings.runtime.fullNote": "Er handelt ohne Rückfrage, außer bei Fragen, die er dir stellt.",
   "agentSettings.access.workspace": "Nur Arbeitsbereich",
   "agentSettings.access.ask": "Erst fragen",
@@ -207,12 +207,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Löschen",
   "agentSettings.deleteHistory.confirmTitle": "Chatverlauf mit {name} löschen?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Alle Nachrichten und Dateien dieses Chats werden aus OpenBot gelöscht, und der Agent vergisst sie. Das lässt sich nicht rückgängig machen. Nebenthreads, Anweisungen, Modell, Tools, Erinnerungen, Arbeitsbereich und Browser ändern sich nicht.",
+    "Alle Nachrichten und Dateien dieses Chats werden aus BrewBot gelöscht, und der Agent vergisst sie. Das lässt sich nicht rückgängig machen. Nebenthreads, Anweisungen, Modell, Tools, Erinnerungen, Arbeitsbereich und Browser ändern sich nicht.",
   "agentSettings.deleteHistory.confirm": "Verlauf löschen",
   "agentSettings.deleteHistory.failed": "Der Verlauf konnte nicht gelöscht werden.",
   "agentSettings.deleteAgent.title": "Agenten löschen",
   "agentSettings.deleteAgent.description":
-    "Der Agent, sein Chat, seine Erinnerungen, Routinen und sein Arbeitsbereich werden aus OpenBot entfernt.",
+    "Der Agent, sein Chat, seine Erinnerungen, Routinen und sein Arbeitsbereich werden aus BrewBot entfernt.",
   "agentSettings.deleteAgent.button": "Löschen",
   "agentSettings.fullAccess.title": "Diesem Agenten vollen Zugriff geben?",
   "agentSettings.fullAccess.askTitle": "Diesen Agenten außerhalb seines Arbeitsbereichs arbeiten lassen?",
@@ -255,7 +255,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Eine Dateibearbeitung außerhalb fragt dich zuerst. Ein Befehl kann nicht außerhalb schreiben.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computersteuerung und der OpenBot-Browser sind nicht beschränkt. Du kannst Computersteuerung unten deaktivieren.",
+    "Computersteuerung und der BrewBot-Browser sind nicht beschränkt. Du kannst Computersteuerung unten deaktivieren.",
   "agentSettings.computerUse.title": "Computersteuerung",
   "agentSettings.computerUse.description": "Diesem Agenten erlauben, Apps auf diesem Computer zu steuern",
   "agentSettings.automation.title": "Lokale Skripte",
@@ -271,11 +271,11 @@ export const messages = {
     "Der Agent sendet E-Mails von Ihren Konten ohne Bestätigungskarte. Jede gesendete E-Mail sehen Sie im Chat.",
   "agentSettings.emailSendWithoutAsking.failed":
     "Die E-Mail-Einstellung konnte nicht geändert werden. Versuchen Sie es erneut.",
-  "agentSettings.builtinMemory.title": "OpenBot-Erinnerungen",
+  "agentSettings.builtinMemory.title": "BrewBot-Erinnerungen",
   "agentSettings.builtinMemory.description":
     "Der Agent speichert und liest eigene Erinnerungen. Schalte dies aus, um nur eine Gedächtnis-App wie Mem0 zu nutzen. Gespeicherte Erinnerungen bleiben.",
   "agentSettings.memorySource.title": "Gedächtnis",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "Aus",
   "agentSettings.memorySource.account": "{name}-Konto",
   "agentSettings.memorySource.server": "{name}-Server",
@@ -289,10 +289,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Lokaler Server",
   "agentSettings.memorySource.signInTitle": "Bei {name} für {agent} anmelden",
   "agentSettings.memorySource.signInDescription":
-    "{agent} speichert und findet seine Erinnerungen in deinem {name}-Konto. Jeder Agent nutzt seine eigene Anmeldung. Von OpenBot gespeicherte Erinnerungen bleiben.",
+    "{agent} speichert und findet seine Erinnerungen in deinem {name}-Konto. Jeder Agent nutzt seine eigene Anmeldung. Von BrewBot gespeicherte Erinnerungen bleiben.",
   "agentSettings.memorySource.localTitle": "{name} für {agent} verbinden",
   "agentSettings.memorySource.localDescription":
-    "{agent} speichert und findet seine Erinnerungen auf deinem {name}-Server. Von OpenBot gespeicherte Erinnerungen bleiben.",
+    "{agent} speichert und findet seine Erinnerungen auf deinem {name}-Server. Von BrewBot gespeicherte Erinnerungen bleiben.",
   "agentSettings.memorySource.serverAddress": "Serveradresse",
   "agentSettings.memorySource.apiKey": "API-Schlüssel (optional)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Leer lassen, falls nicht nötig",

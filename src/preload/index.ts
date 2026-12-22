@@ -2,12 +2,13 @@ import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
   decodeExtensionSignInRequests,
-} from "@openbot/contracts/extension-sign-in";
-import { decodeGoogleAppsUsage } from "@openbot/contracts/google-apps-usage";
-import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/extension-sign-in";
+import { decodeGoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
+import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentIpcRequest,
   type AttachmentImportEvent,
+  type BrewBotDesktopApi,
   decodeAddedAgent,
   decodeAgentAccessSnapshot,
   decodeAgentAdminSettings,
@@ -131,12 +132,11 @@ import {
   IPC_ENDPOINTS,
   type IpcEndpointGroup,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type RequestEndpoint,
   type ServerScope,
   type ServerSummary,
   type Untyped,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeAgentWebhookSecret,
   decodeEventActivity,
@@ -147,11 +147,11 @@ import {
   decodeWebhookDomainSettings,
   decodeWebhookSecret,
   decodeWebhookTestResult,
-} from "@openbot/contracts/ipc-events";
-import { decodeMcpManagementState } from "@openbot/contracts/openbot-mcp";
-import { decodeAcceptedOwnerTransfer, decodeOwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { decodeChannelCompactAvailability } from "@openbot/contracts/team-protocol/channel-compact-availability-v1";
-import { composerFilePreview } from "@openbot/ui/features/conversation/composer-file-preview";
+} from "@brewbot/contracts/ipc-events";
+import { decodeMcpManagementState } from "@brewbot/contracts/openbot-mcp";
+import { decodeAcceptedOwnerTransfer, decodeOwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { decodeChannelCompactAvailability } from "@brewbot/contracts/team-protocol/channel-compact-availability-v1";
+import { composerFilePreview } from "@brewbot/ui/features/conversation/composer-file-preview";
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import {
   decodeAccountUsageFromMain,
@@ -921,7 +921,7 @@ function selectJoinedServer(server: ServerSummary): ServerSummary {
   return server;
 }
 
-const openbotApi: OpenBotDesktopApi = {
+const openbotApi: BrewBotDesktopApi = {
   ...bridgeGroup(IPC_ENDPOINTS.app, {
     getAppInfo: decodeAppInfo,
     getSetupState: decodeAppSetupState,

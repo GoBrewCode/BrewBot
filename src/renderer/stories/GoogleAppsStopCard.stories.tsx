@@ -1,5 +1,5 @@
-import { GOOGLE_APPS_FREE_CALLS } from "@openbot/contracts/google-apps-usage";
-import { GoogleAppsStopCard } from "@openbot/ui/features/conversation/GoogleAppsStopCard";
+import { GOOGLE_APPS_FREE_CALLS } from "@brewbot/contracts/google-apps-usage";
+import { GoogleAppsStopCard } from "@brewbot/ui/features/conversation/GoogleAppsStopCard";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { STORY_AGENTS } from "./fixtures";

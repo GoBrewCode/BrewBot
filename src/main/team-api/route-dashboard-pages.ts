@@ -3,12 +3,12 @@ import {
   type DashboardPage,
   parseDashboardPageAction,
   parseDashboardPageRead,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   DASHBOARD_PAGES_CAPABILITY,
   DASHBOARD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/dashboard-pages-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/dashboard-pages-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { DashboardPageChangeRefused } from "../../backend/dashboard-pages-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { DashboardPagePublishUnavailable } from "../dashboard-pages-service";

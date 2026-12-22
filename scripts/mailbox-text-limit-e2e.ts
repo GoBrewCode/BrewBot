@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "mailbox-text-limit-e2e";
 const ROOT = process.env.OPENBOT_E2E_ROOT ?? resolve(import.meta.dirname, "..");
@@ -67,14 +67,14 @@ function seedState(): MailboxProjectionState {
   };
 }
 
-function storedText(database: OpenBotDatabase): { chars: number; messages: number } {
+function storedText(database: BrewBotDatabase): { chars: number; messages: number } {
   const row = database.connection
     .prepare("SELECT SUM(LENGTH(message_json)) AS chars, COUNT(*) AS messages FROM projection_mailbox_messages")
     .get();
   return { chars: Number(row?.chars), messages: Number(row?.messages) };
 }
 
-function normalizedWrites(database: OpenBotDatabase): number {
+function normalizedWrites(database: BrewBotDatabase): number {
   return Number(
     database.connection
       .prepare(
@@ -84,7 +84,7 @@ function normalizedWrites(database: OpenBotDatabase): number {
   );
 }
 
-function lastDelivery(database: OpenBotDatabase): string {
+function lastDelivery(database: BrewBotDatabase): string {
   const row = database.connection
     .prepare("SELECT delivery_json FROM projection_deliveries WHERE delivery_id = ?")
     .get(`delivery-${MESSAGES - 1}`);
@@ -110,7 +110,7 @@ async function run(): Promise<void> {
     seconds[name] = Math.round((performance.now() - started) / 100) / 10;
     return value;
   };
-  let database = new OpenBotDatabase(join(root, "state"));
+  let database = new BrewBotDatabase(join(root, "state"));
   const openStore = async () => {
     const mailbox = new MailboxStore(join(root, "state"), join(root, "shared"), database);
     await runCauseEffect(mailbox.initialize());
@@ -118,7 +118,7 @@ async function run(): Promise<void> {
   };
   const reopen = async () => {
     database.close();
-    database = new OpenBotDatabase(join(root, "state"));
+    database = new BrewBotDatabase(join(root, "state"));
     await runCauseEffect(database.initialize());
   };
   try {

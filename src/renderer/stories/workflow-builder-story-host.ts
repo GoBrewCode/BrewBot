@@ -5,7 +5,7 @@ import {
   WORKFLOW_BUILDER_AGENT_ID,
   type WorkflowFields,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { TaskEvent } from "../src/features/tasks/tasks-port";
 import type { WorkflowHost } from "../src/features/workflows/workflows-port";
 import type { StoryWorkflow } from "./workflow-story-data";

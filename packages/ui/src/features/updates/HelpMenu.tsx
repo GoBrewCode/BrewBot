@@ -1,5 +1,5 @@
-import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import { BookOpen, Bug, DropdownMenu, Gift, Megaphone, MotionTooltip } from "@openbot/ui";
+import type { CreditMediaModel } from "@brewbot/contracts/credit-media";
+import { BookOpen, Bug, DropdownMenu, Gift, Megaphone, MotionTooltip } from "@brewbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { CreditIcon } from "../credits/CreditIcon";

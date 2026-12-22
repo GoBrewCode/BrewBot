@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { decodeT3CodeRuntime, type T3CodeRuntime } from "@openbot/contracts/team-protocol/t3-code-v1";
+import { decodeT3CodeRuntime, type T3CodeRuntime } from "@brewbot/contracts/team-protocol/t3-code-v1";
 import { Effect, Option, Schema } from "effect";
 
 const RUNTIME_FILE_LENGTH = 16_384;

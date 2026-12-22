@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { ATTACHMENT_LIMITS } from "@openbot/contracts/input-limits";
+import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   decodeWorkflowFile,
   encodeWorkflowFile,
@@ -23,11 +23,11 @@ import {
   workflowFileNeeds,
   workflowFromFile,
   workflowGraphFormat,
-} from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -126,7 +126,7 @@ const withNode = (file: WorkflowFile, id: string, fields: WorkflowNode["fields"]
 const fieldsOf = (graph: WorkflowGraph, id: string) => graph.nodes.find((candidate) => candidate.id === id)?.fields;
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-file-codec-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let service: WorkflowsHandle | null = null;
 
 try {

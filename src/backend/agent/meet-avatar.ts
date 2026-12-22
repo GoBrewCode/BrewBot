@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { avatarStyleForSeed, bloubAvatarProfile } from "@brewbot/brand/bloub-avatar";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { BotEngine, dotPulse, EXPRESSION_BY_ID, SHAPE_BY_ID } from "@norbert_bodziony/bloub";
 import { PLUSH_SHAPES, PlushBot, type PlushShapeId, tintRamp } from "@norbert_bodziony/bloub/plush";
-import { avatarStyleForSeed, bloubAvatarProfile } from "@openbot/brand/bloub-avatar";
-import type { AgentSummary } from "@openbot/contracts/ipc";
 import { renderToString } from "@solidjs/web";
 import { Effect } from "effect";
 import type { WebContents } from "electron";

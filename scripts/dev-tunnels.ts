@@ -1,9 +1,9 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
 import { developmentChildEnvironment } from "./development-environment";
 
-const logger = createOpenBotLogger("dev-tunnel");
+const logger = createBrewBotLogger("dev-tunnel");
 
 const TUNNEL_URL = /https:\/\/[a-z0-9-]+\.trycloudflare\.com/u;
 const TUNNEL_TIMEOUT_MS = 45_000;

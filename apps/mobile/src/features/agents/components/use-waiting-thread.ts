@@ -1,5 +1,5 @@
-import type { AgentTaskReadState, AgentTasksSnapshot } from "@openbot/contracts/ipc";
-import { isAgentTaskListed } from "@openbot/team-client/agent-tasks";
+import type { AgentTaskReadState, AgentTasksSnapshot } from "@brewbot/contracts/ipc";
+import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
 import { useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useCallback, useMemo } from "react";

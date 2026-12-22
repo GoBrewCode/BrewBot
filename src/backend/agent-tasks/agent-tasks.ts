@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { chatBackdropPage, chatVisualReply } from "@openbot/contracts/chat-visual";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
+import { expandAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import { chatBackdropPage, chatVisualReply } from "@brewbot/contracts/chat-visual";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_TASK_QUEUED_PREVIEW,
   type AgentEvent,
@@ -22,10 +22,10 @@ import {
   type ConversationMessage,
   type ConversationSnapshot,
   fitAgentTaskTitle,
-} from "@openbot/contracts/ipc";
-import { agentThreadRequestsOf } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { agentThreadRequestsOf } from "@brewbot/contracts/team-protocol/agent-thread-requests-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
 import type { ConversationRuntime } from "../agent/conversation-runtime";
@@ -39,7 +39,7 @@ import {
   visualReplyMessageId,
 } from "../agent/delivery-content";
 import type { TaskLanes } from "../agent/drain-scheduler";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "../agent/routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "../agent/routine-tools";
 import {
   type AgentThreadOrigin,
   type AgentThreadRecord,
@@ -51,7 +51,7 @@ import { type MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX, type TaskWork } fr
 import type { DynamicToolCallParams } from "../protocol";
 import { storedSync } from "../stored-state-effects";
 
-const logger = createOpenBotLogger("agent-tasks");
+const logger = createBrewBotLogger("agent-tasks");
 
 const PROGRESS_PUBLISH_MS = 150;
 
@@ -836,23 +836,23 @@ export class AgentTasks implements TaskLanes {
     this: AgentTasks,
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
-  ): Effect.fn.Return<OpenBotToolResponse | null> {
+  ): Effect.fn.Return<BrewBotToolResponse | null> {
     if (!TASK_TOOLS.has(params.tool)) return null;
     if (params.tool === MESSAGE_TASK_TOOL) {
       const parsed = messageTaskToolSchema.safeParse(params.arguments);
-      if (!parsed.success) return openBotToolFailure(sourceText("error.backend.taskControlInvalid"));
-      if (caller.inExecutionThread) return openBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
+      if (!parsed.success) return brewBotToolFailure(sourceText("error.backend.taskControlInvalid"));
+      if (caller.inExecutionThread) return brewBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
       return yield* this.#starts.withPermit(this.#message(params, caller, parsed.data));
     }
     if (params.tool === CLOSE_TASK_TOOL) {
       const parsed = closeTaskToolSchema.safeParse(params.arguments);
-      if (!parsed.success) return openBotToolFailure(sourceText("error.backend.taskControlInvalid"));
-      if (caller.inExecutionThread) return openBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
+      if (!parsed.success) return brewBotToolFailure(sourceText("error.backend.taskControlInvalid"));
+      if (caller.inExecutionThread) return brewBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
       return yield* this.#close(caller, parsed.data.taskId);
     }
     const parsed = startTaskToolSchema.safeParse(params.arguments);
-    if (!parsed.success) return openBotToolFailure(sourceText("error.backend.taskToolInvalid"));
-    if (caller.inExecutionThread) return openBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
+    if (!parsed.success) return brewBotToolFailure(sourceText("error.backend.taskToolInvalid"));
+    if (caller.inExecutionThread) return brewBotToolFailure(sourceText("error.backend.taskOwnChatOnly"));
     return yield* this.#starts.withPermit(this.#start(params, caller, parsed.data));
   });
 
@@ -866,21 +866,21 @@ export class AgentTasks implements TaskLanes {
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
     input: z.infer<typeof messageTaskToolSchema>,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<BrewBotToolResponse> {
     const task = this.#startedBy(caller.agentId, input.taskId);
-    if (!task) return openBotToolFailure(sourceText("error.backend.taskNotFound"));
+    if (!task) return brewBotToolFailure(sourceText("error.backend.taskNotFound"));
     const idempotencyKey = `message-task:${createHash("sha256")
       .update(JSON.stringify([caller.agentId, params.turnId, params.callId]))
       .digest("hex")}`;
     if (this.#mailbox.deliveryForKey(idempotencyKey)) return messagedTaskResult(task, false);
     const running = task.closedAt === null && !this.#finished(task);
     if (!running && this.#unfinishedTasks(caller.agentId) >= AGENT_STARTED_UNFINISHED_TASKS)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         sourceText("error.backend.taskUnfinishedLimit", { count: AGENT_STARTED_UNFINISHED_TASKS }),
       );
     if (task.closedAt !== null) {
       if (this.#atThreadLimit(caller.agentId, null))
-        return openBotToolFailure(
+        return brewBotToolFailure(
           sourceText("error.backend.threadOpenLimitReached", { count: INPUT_LIMITS.agentTasks }),
         );
       this.reopen(task);
@@ -904,7 +904,7 @@ export class AgentTasks implements TaskLanes {
           }),
         ),
       );
-    if (queued === false) return openBotToolFailure(sourceText("error.backend.taskMessageFailed"));
+    if (queued === false) return brewBotToolFailure(sourceText("error.backend.taskMessageFailed"));
     this.#briefedIn(task.taskId, { turnId: params.turnId, laneTaskId: caller.laneTaskId });
     this.changed(caller.agentId);
     if (queued) this.#hooks.messagedTask(caller.agentId, task.threadId, queued);
@@ -916,9 +916,9 @@ export class AgentTasks implements TaskLanes {
     this: AgentTasks,
     caller: AgentTaskCaller,
     taskId: string,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<BrewBotToolResponse> {
     const task = this.#startedBy(caller.agentId, taskId);
-    if (!task) return openBotToolFailure(sourceText("error.backend.taskNotFound"));
+    if (!task) return brewBotToolFailure(sourceText("error.backend.taskNotFound"));
     if (task.closedAt === null) {
       const closed = yield* this.#hooks.closeTask(caller.agentId, task.taskId).pipe(
         Effect.as(true),
@@ -929,9 +929,9 @@ export class AgentTasks implements TaskLanes {
           }),
         ),
       );
-      if (!closed) return openBotToolFailure(sourceText("error.backend.taskStillRunning"));
+      if (!closed) return brewBotToolFailure(sourceText("error.backend.taskStillRunning"));
     }
-    return openBotToolResult({ taskId: task.taskId, title: task.title, state: "closed" });
+    return brewBotToolResult({ taskId: task.taskId, title: task.title, state: "closed" });
   });
 
   readonly #start = Effect.fn("AgentTasks.start")(function* (
@@ -939,7 +939,7 @@ export class AgentTasks implements TaskLanes {
     params: DynamicToolCallParams,
     caller: AgentTaskCaller,
     input: z.infer<typeof startTaskToolSchema>,
-  ): Effect.fn.Return<OpenBotToolResponse> {
+  ): Effect.fn.Return<BrewBotToolResponse> {
     const idempotencyKey = `start-task:${createHash("sha256")
       .update(JSON.stringify([caller.agentId, params.turnId, params.callId]))
       .digest("hex")}`;
@@ -951,12 +951,12 @@ export class AgentTasks implements TaskLanes {
       .openTaskIds(caller.agentId, "ordinary")
       .flatMap((taskId) => this.#store.task(taskId) ?? []);
     if (this.#unfinishedTasks(caller.agentId) >= AGENT_STARTED_UNFINISHED_TASKS)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         sourceText("error.backend.taskUnfinishedLimit", { count: AGENT_STARTED_UNFINISHED_TASKS }),
       );
     const archived = this.#archivedToKeepAFreePlace(open);
     if (open.length - archived.length >= INPUT_LIMITS.agentTasks)
-      return openBotToolFailure(sourceText("error.backend.threadOpenLimitReached", { count: INPUT_LIMITS.agentTasks }));
+      return brewBotToolFailure(sourceText("error.backend.threadOpenLimitReached", { count: INPUT_LIMITS.agentTasks }));
     for (const task of archived) this.#closeQuietly(task);
     const task = this.create(caller.agentId, input.title, "agent");
     if (archived.length > 0) yield* this.#hooks.archived(caller.agentId, archived);
@@ -984,7 +984,7 @@ export class AgentTasks implements TaskLanes {
     if (!queued) {
       this.discard(task);
       if (archived.length > 0) this.changed(caller.agentId);
-      return openBotToolFailure(sourceText("error.backend.taskStartFailed"));
+      return brewBotToolFailure(sourceText("error.backend.taskStartFailed"));
     }
     this.#briefedIn(task.taskId, { turnId: params.turnId, laneTaskId: caller.laneTaskId });
     this.changed(caller.agentId);
@@ -1015,7 +1015,7 @@ export class AgentTasks implements TaskLanes {
       .slice(0, placesToFree);
   }
 
-  #startedResult(task: AgentThreadRecord): OpenBotToolResponse {
+  #startedResult(task: AgentThreadRecord): BrewBotToolResponse {
     const waiting = [
       ...new Set(
         this.#mailbox
@@ -1631,29 +1631,29 @@ function startedTaskResult(
   waiting: readonly string[],
   hold: AgentTaskHold | null,
   limit: number,
-): OpenBotToolResponse {
+): BrewBotToolResponse {
   const start =
     hold === null
       ? "The task runs in its own conversation beside this chat, and the user can follow it in its tab."
-      : `The task is queued and does not run yet: it ${TASK_HOLD_REASON[hold]}.${hold === "task-limit" ? ` This agent can run ${limit} at the same time.` : ""} OpenBot starts it by itself, in its own conversation beside this chat, so do not start it again. Tell the user that it waits and why.`;
-  const note = `${start} When its turn ends, OpenBot shows its final answer to the user in your main chat. When you start more than one task in a turn, their answers come back to you as task reports instead. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.`;
-  return openBotToolResult({
+      : `The task is queued and does not run yet: it ${TASK_HOLD_REASON[hold]}.${hold === "task-limit" ? ` This agent can run ${limit} at the same time.` : ""} BrewBot starts it by itself, in its own conversation beside this chat, so do not start it again. Tell the user that it waits and why.`;
+  const note = `${start} When its turn ends, BrewBot shows its final answer to the user in your main chat. When you start more than one task in a turn, their answers come back to you as task reports instead. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.`;
+  return brewBotToolResult({
     taskId: task.taskId,
     title: task.title,
     ...(hold === null ? {} : { state: "queued" }),
     note:
       waiting.length === 0
         ? note
-        : `${note} ${waiting.join(", ")} still wait for the result of their request: OpenBot sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
+        : `${note} ${waiting.join(", ")} still wait for the result of their request: BrewBot sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
   });
 }
 
-function messagedTaskResult(task: AgentThreadRecord, running: boolean): OpenBotToolResponse {
-  return openBotToolResult({
+function messagedTaskResult(task: AgentThreadRecord, running: boolean): BrewBotToolResponse {
+  return brewBotToolResult({
     taskId: task.taskId,
     title: task.title,
     state: running ? "queued after the current turn of the task" : "sent",
-    note: "The task answers in its own conversation, and OpenBot shows that answer to the user in your main chat. Continue with other work or end your turn.",
+    note: "The task answers in its own conversation, and BrewBot shows that answer to the user in your main chat. Continue with other work or end your turn.",
   });
 }
 

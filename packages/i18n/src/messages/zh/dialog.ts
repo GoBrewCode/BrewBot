@@ -21,9 +21,9 @@ export const messages = {
   "dialog.saveExportSkill": "保存导出技能",
   "dialog.saveTransfer": "存储迁移文件",
   "dialog.chooseTransfer": "请选择迁移文件",
-  "dialog.filter.transfer": "OpenBot 迁移文件",
+  "dialog.filter.transfer": "BrewBot 迁移文件",
   "dialog.saveWorkflow": "保存工作流文件",
-  "dialog.filter.workflow": "OpenBot 工作流文件",
+  "dialog.filter.workflow": "BrewBot 工作流文件",
   "dialog.chooseExternalLinkApp": "选择浏览器",
   "dialog.filter.applications": "应用程序",
 } as const satisfies PartialTranslation<typeof source>;

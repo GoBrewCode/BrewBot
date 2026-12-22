@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { parseEmailLink } from "@openbot/contracts/email-links";
+import { parseEmailLink } from "@brewbot/contracts/email-links";
 import type {
   ConversationSnapshot,
   EmailAccount,
@@ -21,10 +21,10 @@ import type {
   EmailTag,
   EmailTemplateLibrary,
   EmailThreadSummary,
-} from "@openbot/contracts/ipc";
-import { type UiBlockSpec, uiBlockActionIsPrivileged, uiBlockAnswersFromResponse } from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n/source";
-import { redactPostText, registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { type UiBlockSpec, uiBlockActionIsPrivileged, uiBlockAnswersFromResponse } from "@brewbot/contracts/ui-blocks";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactPostText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";

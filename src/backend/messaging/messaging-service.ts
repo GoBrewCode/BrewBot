@@ -1,8 +1,8 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { DISCORD_ORCHESTRATOR_AVATAR } from "@openbot/contracts/discord-app";
-import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { DISCORD_ORCHESTRATOR_AVATAR } from "@brewbot/contracts/discord-app";
+import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AddMessagingOrchestratorInput,
   AddTelegramOrchestratorInput,
@@ -34,21 +34,21 @@ import type {
   WhatsAppLinkState,
   WhatsAppOverview,
   WhatsAppSender,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   MESSAGING_CONNECTION_STATES,
   MESSAGING_LIMITS,
   MESSAGING_STATUS_LIMIT,
   WHATSAPP_AGENT_LIMIT,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import type { DiscordEmbed } from "@openbot/contracts/signal-protocol/discord-api";
-import { TELEGRAM_LINK_CODE_TTL_SECONDS } from "@openbot/contracts/signal-protocol/telegram-route";
-import { SLACK_ORCHESTRATOR_AVATAR } from "@openbot/contracts/slack-app";
-import { TELEGRAM_ORCHESTRATOR_AVATAR } from "@openbot/contracts/telegram-app";
-import { WHATSAPP_ORCHESTRATOR_AVATAR } from "@openbot/contracts/whatsapp-app";
-import { localizeSourceText, sourceText, sourceTranslateFor, type TranslatedLocale } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactPostText, redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import type { DiscordEmbed } from "@brewbot/contracts/signal-protocol/discord-api";
+import { TELEGRAM_LINK_CODE_TTL_SECONDS } from "@brewbot/contracts/signal-protocol/telegram-route";
+import { SLACK_ORCHESTRATOR_AVATAR } from "@brewbot/contracts/slack-app";
+import { TELEGRAM_ORCHESTRATOR_AVATAR } from "@brewbot/contracts/telegram-app";
+import { WHATSAPP_ORCHESTRATOR_AVATAR } from "@brewbot/contracts/whatsapp-app";
+import { localizeSourceText, sourceText, sourceTranslateFor, type TranslatedLocale } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactPostText, redactText } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Result, Schedule, Schema, Scope, Semaphore } from "effect";
 import type { AgentLifecycleFailed } from "../agent-service";
 import { causeHelpers } from "../effect-boundary";
@@ -129,7 +129,7 @@ import {
   whatsAppAgentWorkspaceId,
 } from "./whatsapp-agent/whatsapp-agent-driver";
 
-const logger = createOpenBotLogger("messaging");
+const logger = createBrewBotLogger("messaging");
 
 export interface MessagingCredentials {
   keys(): string[];
@@ -1314,7 +1314,7 @@ export class MessagingService {
           { platformChannelId: chatId, replyThreadId: null },
           {
             text: this.#translate("status.messaging.telegramLinked", {
-              bot: botUsername ? `@${botUsername}` : "OpenBot",
+              bot: botUsername ? `@${botUsername}` : "BrewBot",
             }),
           },
         )
@@ -1846,9 +1846,9 @@ export class MessagingService {
   }
 
   #pingAuthor(record: MessagingConnectionRecord, agentId: string): string {
-    if (agentId === (this.#orchestrator(record) ?? agentId)) return "OpenBot, a post of yours";
+    if (agentId === (this.#orchestrator(record) ?? agentId)) return "BrewBot, a post of yours";
     const name = this.#agents.listAgents().find((agent) => agent.id === agentId)?.name;
-    return name ? `OpenBot, a post by your teammate ${name}` : "OpenBot";
+    return name ? `BrewBot, a post by your teammate ${name}` : "BrewBot";
   }
 
   #delegatedStatus(linkId: string, platformMessageId: string | null, onlyThisMessage: boolean): string | null {
@@ -2923,7 +2923,7 @@ function redactEmbed(embed: DiscordEmbed): DiscordEmbed {
 }
 
 const WHATSAPP_ALLOWED_PLACES =
-  "This list has only the WhatsApp chats that the user allowed, not all chats of this number. For a chat that is not in it, tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this number. A place with readOnly is read only: read its history, but OpenBot cannot post in it.";
+  "This list has only the WhatsApp chats that the user allowed, not all chats of this number. For a chat that is not in it, tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this number. A place with readOnly is read only: read its history, but BrewBot cannot post in it.";
 
 const PLACES_NOTES: Partial<Record<MessagingPlatform, string>> = {
   whatsapp: WHATSAPP_ALLOWED_PLACES,
@@ -2946,19 +2946,19 @@ function unconfirmedPostFilesNote(files: MessagingAnswerFile[], skipped: string[
 const WHATSAPP_LOCAL_REFUSALS = new Map([
   [
     "place_unknown",
-    "OpenBot sent nothing: this place is not a WhatsApp chat id or phone number. Get the place ids with openbot.messaging_list_places. To answer the conversation that you answer now, give the answer in your normal reply. Do not tell the user to allow a chat because of this error.",
+    "BrewBot sent nothing: this place is not a WhatsApp chat id or phone number. Get the place ids with openbot.messaging_list_places. To answer the conversation that you answer now, give the answer in your normal reply. Do not tell the user to allow a chat because of this error.",
   ],
   [
     "place_not_allowed",
-    "OpenBot sent nothing: the user did not allow this WhatsApp chat. Tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this chat. Then the post can go to it.",
+    "BrewBot sent nothing: the user did not allow this WhatsApp chat. Tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this chat. Then the post can go to it.",
   ],
   [
     "place_read_only",
-    "OpenBot sent nothing: the user made this WhatsApp chat read only. OpenBot reads it but never posts in it. Do not post it again: give the result in the conversation that you answer.",
+    "BrewBot sent nothing: the user made this WhatsApp chat read only. BrewBot reads it but never posts in it. Do not post it again: give the result in the conversation that you answer.",
   ],
   [
     "no_account",
-    `OpenBot sent nothing: WhatsApp has no account for the number of this contact. Tell the user to open Marketplace, then Apps, then WhatsApp, and to check the number of this contact. ${sourceText("error.messaging.whatsappNumberNotFound")} When the number is not correct, the user must remove the contact and add it again.`,
+    `BrewBot sent nothing: WhatsApp has no account for the number of this contact. Tell the user to open Marketplace, then Apps, then WhatsApp, and to check the number of this contact. ${sourceText("error.messaging.whatsappNumberNotFound")} When the number is not correct, the user must remove the contact and add it again.`,
   ],
   ["not_connected", WHATSAPP_NOT_CONNECTED],
   ["not_linked", WHATSAPP_NOT_CONNECTED],
@@ -2969,13 +2969,13 @@ const WHATSAPP_LOCAL_REFUSALS = new Map([
 ]);
 
 const DISCORD_NOT_LINKED =
-  "This Discord server is not linked to this OpenBot server now. Another OpenBot server of the user may answer there. Tell the user to open Marketplace, then Apps, then Discord, and to select Reconnect for this Discord server if this server must answer there.";
+  "This Discord server is not linked to this BrewBot server now. Another BrewBot server of the user may answer there. Tell the user to open Marketplace, then Apps, then Discord, and to select Reconnect for this Discord server if this server must answer there.";
 
 const POST_CHANGE_DISCORD_ONLY =
   "Only a Discord forum post or thread can be renamed, locked, closed, pinned or deleted. Use the connection of a Discord server.";
 
 const POST_CHANGE_UNCHECKED =
-  "OpenBot could not check the Discord permissions of the person who asked, so the post did not change. Try again in a minute.";
+  "BrewBot could not check the Discord permissions of the person who asked, so the post did not change. Try again in a minute.";
 
 const POST_CHANGE_NOT_MODERATOR =
   "The person who asked does not have Manage Threads in this place, so the post did not change. Tell the person that only a moderator can ask for this change.";
@@ -2985,7 +2985,7 @@ const POST_CHANGE_NO_POST = "Discord has no post or thread with that id in this 
 const POST_CHANGE_REFUSALS = new Map([
   [
     "forbidden",
-    "Discord refused the change. The OpenBot bot needs the Manage Threads permission in this place: a Discord admin gives it to the OpenBot role in Server Settings, then Roles. Or the place is not in this Discord server.",
+    "Discord refused the change. The BrewBot bot needs the Manage Threads permission in this place: a Discord admin gives it to the BrewBot role in Server Settings, then Roles. Or the place is not in this Discord server.",
   ],
   [
     "invalid_request",
@@ -3022,11 +3022,11 @@ function postChangeRefusal(failure: MessagingAdapterError): string {
 const TELEGRAM_RELAY_REFUSALS = new Map([
   [
     "telegram_503 relay_unavailable",
-    "OpenBot on this computer is not connected to the OpenBot service now. Telegram calls go through that service, so Telegram did not refuse this call, and the connection and place ids are not the cause. OpenBot connects again by itself. When a Telegram call fails again in a few minutes, tell the user that OpenBot on this computer cannot connect to its service, and that the computer must be online and signed in to OpenBot.",
+    "BrewBot on this computer is not connected to the BrewBot service now. Telegram calls go through that service, so Telegram did not refuse this call, and the connection and place ids are not the cause. BrewBot connects again by itself. When a Telegram call fails again in a few minutes, tell the user that BrewBot on this computer cannot connect to its service, and that the computer must be online and signed in to BrewBot.",
   ],
   [
     "telegram_504 timeout",
-    "The OpenBot service did not answer this Telegram call in time. Telegram did not refuse it, and the connection and place ids are not the cause.",
+    "The BrewBot service did not answer this Telegram call in time. Telegram did not refuse it, and the connection and place ids are not the cause.",
   ],
 ]);
 

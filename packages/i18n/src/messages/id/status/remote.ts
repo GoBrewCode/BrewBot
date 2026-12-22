@@ -17,7 +17,7 @@ export const messages = {
   "status.remote.stageCompatibility": "Memeriksa kompatibilitas desktop: {reason}",
   "status.remote.stageAgents": "Memuat agen: {reason}",
   "status.remote.stageReads": "Memuat status baca: {reason}",
-  "status.remote.suspendedDetail": "Perbarui OpenBot Mobile atau aplikasi desktop sebelum terhubung.\n{detail}",
+  "status.remote.suspendedDetail": "Perbarui BrewBot Mobile atau aplikasi desktop sebelum terhubung.\n{detail}",
   "status.remote.cooldownDetail":
     "Koneksi gagal setelah {limit} percobaan. Mencoba lagi dalam {minutes}:{seconds}.\n{detail}",
   "status.remote.cooldown": "Koneksi gagal setelah {limit} percobaan. Mencoba lagi dalam {minutes}:{seconds}.",

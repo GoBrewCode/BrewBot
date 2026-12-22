@@ -1,4 +1,4 @@
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
+import { chatVisualReply } from "@brewbot/contracts/chat-visual";
 import {
   CONVERSATION_TRACE_STEP_LIMIT,
   type ConversationMessage,
@@ -6,16 +6,16 @@ import {
   type ConversationTurnTrace,
   isNoAnswerNotice,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { redactSecrets } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactSecrets } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentStore } from "../agent-store";
 import type { AgentThreadRecord, ThreadListPosition } from "../agent-threads/agent-thread-store";
 import { HistoryReferenceUnavailable } from "../database/agent-history-queries";
 import type { ProviderSession } from "../database/provider-sessions";
-import { openBotToolResult } from "./routine-tools";
+import { brewBotToolResult } from "./routine-tools";
 import { type ToolOperationFailed, toolStep } from "./tool-operation";
 
 export const MAIN_CHAT_TASK_ID = "main";
@@ -386,7 +386,7 @@ export class HistoryTools {
     let more = listed.more;
     const answer = () => {
       const last = page.at(-1)?.record;
-      return openBotToolResult({
+      return brewBotToolResult({
         now: new Date(now).toISOString(),
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
         threads: [...(main ? [main] : []), ...page.map((item) => item.entry).filter(shown)].sort((left, right) =>
@@ -411,7 +411,7 @@ export class HistoryTools {
   }).bind(this);
 
   readonly call = (agentId: string, threadId: string, tool: string, args: unknown) =>
-    this.#page(agentId, threadId, tool, args).pipe(Effect.map(openBotToolResult));
+    this.#page(agentId, threadId, tool, args).pipe(Effect.map(brewBotToolResult));
 
   readonly searchAll = Effect.fn("HistoryTools.searchAll")(function* (
     this: HistoryTools,
@@ -478,7 +478,7 @@ export class HistoryTools {
         ? message
         : { taskId: item.conversation.taskId, ...message };
     result.messages = entries.map(entry);
-    while (JSON.stringify(openBotToolResult(result)).length > SEARCH_ALL_CHARACTERS && result.messages.length > 1) {
+    while (JSON.stringify(brewBotToolResult(result)).length > SEARCH_ALL_CHARACTERS && result.messages.length > 1) {
       result.messages.pop();
       entries.pop();
       result.more = true;
@@ -493,7 +493,7 @@ export class HistoryTools {
       if (cursor !== null) result.nextCursor = cursor;
     } else if (currentCursor !== null) result.nextCursor = currentCursor;
     if (result.messages.length === 0 && !result.more) result.next = `${NO_MATCH_HINT} ${result.next}`;
-    return openBotToolResult(result);
+    return brewBotToolResult(result);
   }).bind(this);
 
   #conversations(agentId: string, after: string | null, limit: number): SearchConversation[] {
@@ -662,7 +662,7 @@ export class HistoryTools {
       }
       result.messages.push(entry);
       result.nextCursor = nextCursor(message.id);
-      if (JSON.stringify(openBotToolResult(result)).length > maximum) {
+      if (JSON.stringify(brewBotToolResult(result)).length > maximum) {
         if (result.messages.length > 1) {
           result.messages.pop();
           result.nextCursor = nextCursor(result.messages.at(-1)?.messageId ?? message.id);
@@ -678,7 +678,7 @@ export class HistoryTools {
           const mid = Math.ceil((low + high) / 2);
           entry.text = original.slice(0, mid);
           entry.nextOffset = offset + mid;
-          if (JSON.stringify(openBotToolResult(result)).length <= maximum) low = mid;
+          if (JSON.stringify(brewBotToolResult(result)).length <= maximum) low = mid;
           else high = mid - 1;
         }
         entry.text = original.slice(0, low);
@@ -706,7 +706,7 @@ export class HistoryTools {
       )
         throw new Error(sourceText("error.agent.historyUnavailable"));
     }
-    if (JSON.stringify(openBotToolResult(result)).length > maximum)
+    if (JSON.stringify(brewBotToolResult(result)).length > maximum)
       throw new Error(sourceText("error.agent.historyUnavailable"));
     return result;
   }).bind(this);

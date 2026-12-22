@@ -5,8 +5,8 @@ import {
   type MessagingStatusSettings,
   type MessagingStatusTexts,
   messagingStatusChanges,
-} from "@openbot/contracts/ipc";
-import { type AppLanguage, MESSAGING_STATUS_LABELS, messagingNoticeDefaults } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import { type AppLanguage, MESSAGING_STATUS_LABELS, messagingNoticeDefaults } from "@brewbot/i18n/mobile";
 import { Input, Typography } from "heroui-native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";

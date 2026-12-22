@@ -5,24 +5,24 @@ import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import type { AgentProviderId, AgentSummary, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import type { AgentProviderId, AgentSummary, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import {
   hostedSiteConversationEventItemType,
   hostedSiteConversationEventText,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
   routineConversationEventItemType,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { afterEach, assert, describe, expect, it } from "vitest";
 import { AgentRoutineStore } from "./agent-routine-store";
 import { ChannelRoutineStore } from "./channel-routine-store";
 import { ChannelStore } from "./channel-store";
 import { ConversationReadStore } from "./conversation-read-store";
 import { runCauseEffect } from "./effect-boundary";
-import { OpenBotDatabase } from "./openbot-database";
+import { BrewBotDatabase } from "./openbot-database";
 import { LATEST_SCHEMA_VERSION } from "./openbot-database-schema";
 
 const roots: string[] = [];
@@ -31,7 +31,7 @@ afterEach(async () => {
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
 });
 
-describe("OpenBotDatabase", () => {
+describe("BrewBotDatabase", () => {
   it("rolls back a failed channel migration and preserves agent history on retry", async () => {
     const database = await createDatabase();
     const agent = testAgent();
@@ -59,7 +59,7 @@ describe("OpenBotDatabase", () => {
     removeSchemaAfterVersion14(legacy);
     legacy.exec("CREATE TABLE channel_tasks_channel (conflict TEXT)");
     legacy.close();
-    const failed = new OpenBotDatabase(root);
+    const failed = new BrewBotDatabase(root);
     await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 18 failed");
     const check = new DatabaseSync(path);
     expect(check.prepare("SELECT name FROM sqlite_master WHERE name = 'projection_channels'").get()).toBeUndefined();
@@ -67,7 +67,7 @@ describe("OpenBotDatabase", () => {
     expect(check.prepare("SELECT version FROM schema_migrations WHERE version = 18").get()).toBeUndefined();
     check.exec("DROP TABLE channel_tasks_channel");
     check.close();
-    const retried = new OpenBotDatabase(root);
+    const retried = new BrewBotDatabase(root);
     await runCauseEffect(retried.initialize());
     expect(retried.listAgents()).toEqual([agent]);
     expect(retried.readConversation(agent.id, agent.threadId).messages).toEqual(original.messages);
@@ -467,7 +467,7 @@ describe("OpenBotDatabase", () => {
   it("reads a completed conversation after a database restart without a provider", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-restart-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -509,7 +509,7 @@ describe("OpenBotDatabase", () => {
     ]);
     database.close();
 
-    const restored = new OpenBotDatabase(root);
+    const restored = new BrewBotDatabase(root);
     await runCauseEffect(restored.initialize());
     expect(restored.readConversation(agent.id, agent.threadId)).toMatchObject({
       revision: saved.revision,
@@ -1379,7 +1379,7 @@ describe("OpenBotDatabase", () => {
   it("migrates version 3 history, preserves the current chat, and reclaims disk space", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-v3-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     database.replaceAgents("agents-import", [agent], "agents.imported");
@@ -1428,7 +1428,7 @@ describe("OpenBotDatabase", () => {
     legacy.close();
     const sizeBefore = (await stat(database.path)).size;
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     const sizeAfter = (await stat(database.path)).size;
     expect(sizeAfter).toBeLessThan(sizeBefore / 2);
@@ -1449,7 +1449,7 @@ describe("OpenBotDatabase", () => {
     });
     migrated.close();
 
-    const reopened = new OpenBotDatabase(root);
+    const reopened = new BrewBotDatabase(root);
     await runCauseEffect(reopened.initialize());
     expect(snapshotEventCount(reopened, agent.threadId)).toBe(1);
     reopened.close();
@@ -1458,7 +1458,7 @@ describe("OpenBotDatabase", () => {
   it("adds channel projections to a database that already ran the analytics versions", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-v16-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -1471,7 +1471,7 @@ describe("OpenBotDatabase", () => {
     analyticsRelease.exec("DELETE FROM schema_migrations WHERE version >= 17");
     analyticsRelease.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -1578,7 +1578,7 @@ describe("OpenBotDatabase", () => {
   it.each([false, true])("adds provider history tables without losing data (failed attempt=%s)", async (failFirst) => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-provider-history-v29-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -1601,7 +1601,7 @@ describe("OpenBotDatabase", () => {
     legacy.close();
 
     if (failFirst) {
-      await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+      await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
         "migration to version 29 failed",
       );
       const rolledBack = new DatabaseSync(database.path);
@@ -1614,7 +1614,7 @@ describe("OpenBotDatabase", () => {
       rolledBack.close();
     }
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -1638,7 +1638,7 @@ describe("OpenBotDatabase", () => {
   it("repairs the provider constraint in a pre-merge channel schema without losing channel data", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-channel-v18-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -1701,7 +1701,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -1732,7 +1732,7 @@ describe("OpenBotDatabase", () => {
   it("adds the MCP server projection to a version 19 database and keeps its rows", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-v19-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     database.replaceAgents("agents-import", [agent], "agents.imported");
@@ -1746,7 +1746,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(migrated.listAgents().map((summary) => summary.id)).toEqual([agent.id]);
     migrated.connection
@@ -1760,7 +1760,7 @@ describe("OpenBotDatabase", () => {
       .run();
     migrated.close();
 
-    const reopened = new OpenBotDatabase(root);
+    const reopened = new BrewBotDatabase(root);
     await runCauseEffect(reopened.initialize());
     expect(reopened.connection.prepare("SELECT name FROM projection_mcp_servers").all()).toEqual([
       { name: "Filesystem" },
@@ -1776,7 +1776,7 @@ describe("OpenBotDatabase", () => {
     async (failFirst) => {
       const root = await mkdtemp(join(tmpdir(), "openbot-db-v24-messaging-"));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -1815,7 +1815,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+        await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
           "migration to version 25 failed",
         );
         const rolledBack = new DatabaseSync(database.path);
@@ -1827,7 +1827,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(migrated.listAgents()).toEqual([agent]);
@@ -1859,7 +1859,7 @@ describe("OpenBotDatabase", () => {
       expect(() => link("link-2", "missing-thread")).toThrow(/FOREIGN KEY constraint failed/u);
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.connection.prepare("SELECT link_id FROM projection_messaging_threads").all()).toEqual([
         { link_id: "link-1" },
@@ -1871,7 +1871,7 @@ describe("OpenBotDatabase", () => {
   it("moves a saved server off the Computer Use name and keeps what the user configured", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-v20-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -1890,7 +1890,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -1902,7 +1902,7 @@ describe("OpenBotDatabase", () => {
     ]);
     migrated.close();
 
-    const reopened = new OpenBotDatabase(root);
+    const reopened = new BrewBotDatabase(root);
     await runCauseEffect(reopened.initialize());
     expect(reopened.connection.prepare("SELECT name FROM projection_mcp_servers ORDER BY position").all()).toEqual([
       { name: "computer_use_saved_2" },
@@ -1914,7 +1914,7 @@ describe("OpenBotDatabase", () => {
   it("adds post-v4 agent memory and routine projections", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-v4-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -1931,7 +1931,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     const tables = migrated.connection
       .prepare(
@@ -2037,7 +2037,7 @@ describe("OpenBotDatabase", () => {
   it("migrates legacy reactions to user-owned rows and permits another actor", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-reactions-v7-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2046,7 +2046,7 @@ describe("OpenBotDatabase", () => {
     downgradeReactionsToV7(legacy);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -2070,7 +2070,7 @@ describe("OpenBotDatabase", () => {
   it("rolls back a failed baseline migration and succeeds on retry", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-rollback-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2080,7 +2080,7 @@ describe("OpenBotDatabase", () => {
     legacy.exec("CREATE TABLE projection_reactions_v8 (blocker TEXT)");
     legacy.close();
 
-    const failed = new OpenBotDatabase(root);
+    const failed = new BrewBotDatabase(root);
     await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 8 failed");
 
     const rolledBack = new DatabaseSync(database.path);
@@ -2091,7 +2091,7 @@ describe("OpenBotDatabase", () => {
     rolledBack.exec("DROP TABLE projection_reactions_v8");
     rolledBack.close();
 
-    const retried = new OpenBotDatabase(root);
+    const retried = new BrewBotDatabase(root);
     await runCauseEffect(retried.initialize());
     expect(retried.connection.prepare("SELECT version FROM schema_migrations ORDER BY version").all()).toEqual([
       { version: 7 },
@@ -2182,7 +2182,7 @@ describe("OpenBotDatabase", () => {
   it("deactivates existing provider sessions when reaction guidance changes", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-runtime-v9-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2201,7 +2201,7 @@ describe("OpenBotDatabase", () => {
     legacy.prepare("DELETE FROM schema_migrations WHERE version >= 10").run();
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(migrated.activeProviderSession(agent.threadId, "codex")).toBeNull();
     expect(migrated.listProviderSessions(agent.threadId)).toEqual([
@@ -2213,7 +2213,7 @@ describe("OpenBotDatabase", () => {
   it("deactivates existing provider sessions when response attachment tools are added", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-runtime-v11-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2232,7 +2232,7 @@ describe("OpenBotDatabase", () => {
     legacy.prepare("DELETE FROM schema_migrations WHERE version >= 11").run();
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(migrated.activeProviderSession(agent.threadId, "codex")).toBeNull();
     expect(migrated.listProviderSessions(agent.threadId)).toEqual([
@@ -2247,7 +2247,7 @@ describe("OpenBotDatabase", () => {
   it("rolls back a failed response attachment session refresh and succeeds on retry", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-runtime-v11-rollback-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2273,7 +2273,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const failed = new OpenBotDatabase(root);
+    const failed = new BrewBotDatabase(root);
     await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 11 failed");
     const rolledBack = new DatabaseSync(database.path);
     expect(rolledBack.prepare("SELECT 1 FROM schema_migrations WHERE version = 11").get()).toBeUndefined();
@@ -2285,7 +2285,7 @@ describe("OpenBotDatabase", () => {
     rolledBack.exec("DROP TRIGGER reject_session_refresh");
     rolledBack.close();
 
-    const retried = new OpenBotDatabase(root);
+    const retried = new BrewBotDatabase(root);
     await runCauseEffect(retried.initialize());
     expect(retried.activeProviderSession(agent.threadId, "codex")).toBeNull();
     expect(retried.connection.prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = 11").get()).toEqual({
@@ -2297,7 +2297,7 @@ describe("OpenBotDatabase", () => {
   it("keeps an agent's reaction attributed to that agent across the actor column rename", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-reactions-v12-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2313,7 +2313,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(
       migrated.connection
@@ -2329,7 +2329,7 @@ describe("OpenBotDatabase", () => {
   it("rolls back a failed reaction actor rename and succeeds on retry", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-reactions-rollback-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2354,7 +2354,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const failed = new OpenBotDatabase(root);
+    const failed = new BrewBotDatabase(root);
     await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 12 failed");
 
     const rolledBack = new DatabaseSync(database.path);
@@ -2365,7 +2365,7 @@ describe("OpenBotDatabase", () => {
     rolledBack.exec("DROP TABLE blocker");
     rolledBack.close();
 
-    const retried = new OpenBotDatabase(root);
+    const retried = new BrewBotDatabase(root);
     await runCauseEffect(retried.initialize());
     expect(retried.connection.prepare("SELECT actor_kind, actor_agent_id FROM projection_reactions").all()).toEqual([
       { actor_kind: "agent", actor_agent_id: "helper" },
@@ -2376,7 +2376,7 @@ describe("OpenBotDatabase", () => {
   it("rewrites agent ids without losing a thread, its messages, or its hosted-site history", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-ids-v13-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2390,7 +2390,7 @@ describe("OpenBotDatabase", () => {
     seedLegacyAgent(legacy, legacyId, legacyWorkspace);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
 
     expect(migrated.connection.prepare("SELECT agent_id, thread_id FROM projection_agents").get()).toEqual({
@@ -2465,7 +2465,7 @@ describe("OpenBotDatabase", () => {
   it("reads a message that a released build stored with a blank reply id", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-blank-reply-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const threadId = "openbot-thread-agent-chief";
     database.connection
@@ -2517,7 +2517,7 @@ describe("OpenBotDatabase", () => {
   it("reads a workflow handoff that a released build stored with a long title", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-long-routine-name-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const threadId = "openbot-thread-agent-chief";
     database.connection
@@ -2566,7 +2566,7 @@ describe("OpenBotDatabase", () => {
   it("rolls back a failed agent id rewrite and succeeds on retry", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-ids-rollback-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2579,7 +2579,7 @@ describe("OpenBotDatabase", () => {
     legacy.prepare("INSERT INTO blocker (value) VALUES (?)").run(legacyId);
     legacy.close();
 
-    const failed = new OpenBotDatabase(root);
+    const failed = new BrewBotDatabase(root);
     await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 13 failed");
 
     const rolledBack = new DatabaseSync(database.path);
@@ -2591,7 +2591,7 @@ describe("OpenBotDatabase", () => {
     rolledBack.exec("DROP TABLE blocker");
     rolledBack.close();
 
-    const retried = new OpenBotDatabase(root);
+    const retried = new BrewBotDatabase(root);
     await runCauseEffect(retried.initialize());
     expect(retried.connection.prepare("SELECT agent_id FROM projection_agents").all()).toEqual([
       { agent_id: `agent-${legacyId.slice("bot-".length)}` },
@@ -2603,7 +2603,7 @@ describe("OpenBotDatabase", () => {
   it("leaves an agent id the application did not mint alone", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-ids-custom-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2619,7 +2619,7 @@ describe("OpenBotDatabase", () => {
     seedLegacyAgent(legacy, "agent-1f0a2b3c-4d5e-4f60-8a91-b2c3d4e5f607-copy", "/Users/dev/OpenBot/Agents/twin");
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
 
     expect(migrated.connection.prepare("SELECT agent_id FROM projection_agents ORDER BY agent_id").all()).toEqual([
@@ -2637,7 +2637,7 @@ describe("OpenBotDatabase", () => {
   it("rejects a database created by a newer application", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-newer-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2647,14 +2647,14 @@ describe("OpenBotDatabase", () => {
       .run("2026-08-20T10:00:00.000Z");
     newer.close();
 
-    const downgradedApp = new OpenBotDatabase(root);
+    const downgradedApp = new BrewBotDatabase(root);
     await expect(runCauseEffect(downgradedApp.initialize())).rejects.toThrow("newer than this application supports");
   });
 
   it("rejects modern migration history with a missing baseline", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -2662,14 +2662,14 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 8").run();
     incomplete.close();
 
-    const reopened = new OpenBotDatabase(root);
+    const reopened = new BrewBotDatabase(root);
     await expect(runCauseEffect(reopened.initialize())).rejects.toThrow("migration history is missing version 8");
   });
 
   it("widens the provider-session constraint for Grok without losing Codex or Claude sessions", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-provider-v6-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     const agent = testAgent();
     if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2721,7 +2721,7 @@ describe("OpenBotDatabase", () => {
     `);
     legacy.close();
 
-    const migrated = new OpenBotDatabase(root);
+    const migrated = new BrewBotDatabase(root);
     await runCauseEffect(migrated.initialize());
     expect(migrated.listProviderSessions(threadId).map((session) => session.provider)).toEqual(["codex", "claude"]);
     const table = migrated.connection
@@ -2745,7 +2745,7 @@ describe("OpenBotDatabase", () => {
     async (failFirst) => {
       const root = await mkdtemp(join(tmpdir(), "openbot-db-provider-v16-"));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2812,7 +2812,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        const failed = new OpenBotDatabase(root);
+        const failed = new BrewBotDatabase(root);
         await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 17 failed");
         const rolledBack = new DatabaseSync(database.path);
         expect(rolledBack.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -2830,7 +2830,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       expect(migrated.connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
         originalSessions,
@@ -2867,7 +2867,7 @@ describe("OpenBotDatabase", () => {
     async (failFirst) => {
       const root = await mkdtemp(join(tmpdir(), "openbot-db-provider-v21-"));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -2937,7 +2937,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        const failed = new OpenBotDatabase(root);
+        const failed = new BrewBotDatabase(root);
         await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 22 failed");
         const rolledBack = new DatabaseSync(database.path);
         expect(rolledBack.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -2958,7 +2958,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       expect(migrated.connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
         originalSessions,
@@ -2989,7 +2989,7 @@ describe("OpenBotDatabase", () => {
       expectUnknownProviderRejected(migrated, threadId);
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.listProviderSessions(threadId).map((session) => session.provider)).toEqual([
         "codex",
@@ -3012,7 +3012,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, providers, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-provider-v${source}-acp-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -3076,7 +3076,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        const failed = new OpenBotDatabase(root);
+        const failed = new BrewBotDatabase(root);
         await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 23 failed");
         const rolledBack = new DatabaseSync(database.path);
         expect(rolledBack.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3097,7 +3097,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3135,7 +3135,7 @@ describe("OpenBotDatabase", () => {
       expect(() => insert("session-duplicate", "acp", "goose:acp-session")).toThrow(/UNIQUE constraint failed/u);
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.listProviderSessions(threadId).map((session) => session.provider)).toEqual([...providers, "acp"]);
       reopened.close();
@@ -3145,7 +3145,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v23 database whose history has lost migration 22", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-22-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3153,7 +3153,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 22").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 22",
     );
   });
@@ -3169,7 +3169,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, providers, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-provider-v${source}-cursor-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -3233,7 +3233,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        const failed = new OpenBotDatabase(root);
+        const failed = new BrewBotDatabase(root);
         await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 24 failed");
         const rolledBack = new DatabaseSync(database.path);
         expect(rolledBack.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3254,7 +3254,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3292,7 +3292,7 @@ describe("OpenBotDatabase", () => {
       expect(() => insert("session-duplicate", "cursor", "cursor-session")).toThrow(/UNIQUE constraint failed/u);
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.listProviderSessions(threadId).map((session) => session.provider)).toEqual([
         ...providers,
@@ -3305,7 +3305,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v24 database whose history has lost migration 23", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-23-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3313,7 +3313,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 23").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 23",
     );
   });
@@ -3339,7 +3339,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, providers, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-provider-v${source}-cline-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -3403,7 +3403,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        const failed = new OpenBotDatabase(root);
+        const failed = new BrewBotDatabase(root);
         await expect(runCauseEffect(failed.initialize())).rejects.toThrow("migration to version 26 failed");
         const rolledBack = new DatabaseSync(database.path);
         expect(rolledBack.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3424,7 +3424,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3464,7 +3464,7 @@ describe("OpenBotDatabase", () => {
       );
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.listProviderSessions(threadId).map((session) => session.provider)).toEqual([
         ...providers,
@@ -3477,7 +3477,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v26 database whose history has lost migration 25", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-25-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3485,7 +3485,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 25").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 25",
     );
   });
@@ -3493,7 +3493,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v27 database whose history has lost migration 26", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-26-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3501,7 +3501,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 26").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 26",
     );
   });
@@ -3515,7 +3515,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-routine-policy-v${source}-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       database.replaceAgents("agents-import", [agent], "agents.imported");
@@ -3577,7 +3577,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+        await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
           "migration to version 27 failed",
         );
         const rolledBack = new DatabaseSync(database.path);
@@ -3588,7 +3588,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       const waiting = (rows: readonly object[]) => rows.map((row) => ({ ...row, limit_policy: "wait" }));
@@ -3612,7 +3612,7 @@ describe("OpenBotDatabase", () => {
       );
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(new AgentRoutineStore(reopened).get(agent.id, agentRoutine.id)?.limitPolicy).toBe("skip");
       reopened.close();
@@ -3622,7 +3622,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v28 database whose history has lost migration 27", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-27-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3630,7 +3630,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 27").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 27",
     );
   });
@@ -3660,7 +3660,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, providers, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-provider-v${source}-open-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -3725,7 +3725,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+        await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
           "migration to version 28 failed",
         );
         const rolledBack = new DatabaseSync(database.path);
@@ -3748,7 +3748,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(connection.prepare("SELECT * FROM projection_provider_sessions ORDER BY id").all()).toEqual(
@@ -3791,7 +3791,7 @@ describe("OpenBotDatabase", () => {
       });
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.activeProviderSession(threadId, "cline")).toEqual(cline);
       expect(reopened.listProviderSessions(threadId)).toHaveLength(providers.length + 1);
@@ -3869,7 +3869,7 @@ describe("OpenBotDatabase", () => {
   it("refuses a v31 database whose history has lost migration 30", async () => {
     const root = await mkdtemp(join(tmpdir(), "openbot-db-gap-30-"));
     roots.push(root);
-    const database = new OpenBotDatabase(root);
+    const database = new BrewBotDatabase(root);
     await runCauseEffect(database.initialize());
     database.close();
 
@@ -3877,7 +3877,7 @@ describe("OpenBotDatabase", () => {
     incomplete.prepare("DELETE FROM schema_migrations WHERE version = 30").run();
     incomplete.close();
 
-    await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+    await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
       "migration history is missing version 30",
     );
   });
@@ -3892,7 +3892,7 @@ describe("OpenBotDatabase", () => {
     async ({ source, failFirst }) => {
       const root = await mkdtemp(join(tmpdir(), `openbot-db-routine-flows-v${source}-`));
       roots.push(root);
-      const database = new OpenBotDatabase(root);
+      const database = new BrewBotDatabase(root);
       await runCauseEffect(database.initialize());
       const agent = testAgent();
       if (!agent.threadId) throw new Error("The test agent has no thread.");
@@ -3962,7 +3962,7 @@ describe("OpenBotDatabase", () => {
       legacy.close();
 
       if (failFirst) {
-        await expect(runCauseEffect(new OpenBotDatabase(root).initialize())).rejects.toThrow(
+        await expect(runCauseEffect(new BrewBotDatabase(root).initialize())).rejects.toThrow(
           "migration to version 31 failed",
         );
         const rolledBack = new DatabaseSync(database.path);
@@ -3974,7 +3974,7 @@ describe("OpenBotDatabase", () => {
         rolledBack.close();
       }
 
-      const migrated = new OpenBotDatabase(root);
+      const migrated = new BrewBotDatabase(root);
       await runCauseEffect(migrated.initialize());
       const connection = migrated.connection;
       expect(migrated.listAgents()).toEqual([agent]);
@@ -4007,7 +4007,7 @@ describe("OpenBotDatabase", () => {
       expect(() => step("step-2", "missing-run")).toThrow(/FOREIGN KEY constraint failed/u);
       migrated.close();
 
-      const reopened = new OpenBotDatabase(root);
+      const reopened = new BrewBotDatabase(root);
       await runCauseEffect(reopened.initialize());
       expect(reopened.connection.prepare("SELECT link_id FROM routine_flow_links").all()).toEqual([
         { link_id: "link-1" },
@@ -4026,7 +4026,7 @@ describe("OpenBotDatabase", () => {
     await writeFile(`${path}-wal`, "");
 
     for (const _start of [1, 2]) {
-      await expect(runCauseEffect(new OpenBotDatabase(userDataPath).initialize())).rejects.toThrow(
+      await expect(runCauseEffect(new BrewBotDatabase(userDataPath).initialize())).rejects.toThrow(
         sourceText("error.backend.databaseIntegrity"),
       );
     }
@@ -4037,7 +4037,7 @@ describe("OpenBotDatabase", () => {
     const userDataPath = database.userDataPath;
     damageProbeTable(database);
 
-    const reopened = new OpenBotDatabase(userDataPath);
+    const reopened = new BrewBotDatabase(userDataPath);
     await runCauseEffect(reopened.initialize());
     expect(reopened.connection.prepare("PRAGMA quick_check").all()).not.toEqual([{ quick_check: "ok" }]);
     reopened.close();
@@ -4050,14 +4050,14 @@ describe("OpenBotDatabase", () => {
     damageProbeTable(database);
 
     for (const _start of [1, 2]) {
-      await expect(runCauseEffect(new OpenBotDatabase(userDataPath).initialize())).rejects.toThrow(
+      await expect(runCauseEffect(new BrewBotDatabase(userDataPath).initialize())).rejects.toThrow(
         sourceText("error.backend.databaseIntegrity"),
       );
     }
   });
 });
 
-function damageProbeTable(database: OpenBotDatabase): void {
+function damageProbeTable(database: BrewBotDatabase): void {
   database.connection.exec("CREATE TABLE damage_probe (value TEXT); INSERT INTO damage_probe VALUES (NULL)");
   const path = database.path;
   database.close();
@@ -4193,10 +4193,10 @@ function downgradeReactionsToV7(database: DatabaseSync): void {
   `);
 }
 
-async function createDatabase(): Promise<OpenBotDatabase> {
+async function createDatabase(): Promise<BrewBotDatabase> {
   const root = await mkdtemp(join(tmpdir(), "openbot-db-"));
   roots.push(root);
-  const database = new OpenBotDatabase(root);
+  const database = new BrewBotDatabase(root);
   await runCauseEffect(database.initialize());
   return database;
 }
@@ -4221,7 +4221,7 @@ function testAgent(): AgentSummary {
   };
 }
 
-function expectUnknownProviderRejected(database: OpenBotDatabase, threadId: string): void {
+function expectUnknownProviderRejected(database: BrewBotDatabase, threadId: string): void {
   const provider: AgentProviderId = JSON.parse('"gemini"');
   const events = eventCount(database);
   const sessions = database.listProviderSessions(threadId);
@@ -4238,13 +4238,13 @@ function expectUnknownProviderRejected(database: OpenBotDatabase, threadId: stri
   expect(database.listProviderSessions(threadId)).toEqual(sessions);
 }
 
-function eventCount(database: OpenBotDatabase): number {
+function eventCount(database: BrewBotDatabase): number {
   const row = database.connection.prepare("SELECT COUNT(*) AS count FROM orchestration_events").get();
   if (!isDynamicRecord(row) || !isNumber(row.count)) throw new Error("Invalid event count row.");
   return row.count;
 }
 
-function snapshotEventCount(database: OpenBotDatabase, threadId: string | null): number {
+function snapshotEventCount(database: BrewBotDatabase, threadId: string | null): number {
   if (!threadId) throw new Error("The test agent has no thread.");
   const row = database.connection
     .prepare(
@@ -4257,7 +4257,7 @@ function snapshotEventCount(database: OpenBotDatabase, threadId: string | null):
   return row.count;
 }
 
-function streamedMessageEventCount(database: OpenBotDatabase, threadId: string | null): number {
+function streamedMessageEventCount(database: BrewBotDatabase, threadId: string | null): number {
   if (!threadId) throw new Error("The test agent has no thread.");
   const row = database.connection
     .prepare(
@@ -4270,7 +4270,7 @@ function streamedMessageEventCount(database: OpenBotDatabase, threadId: string |
   return row.count;
 }
 
-function messageSequences(database: OpenBotDatabase, threadId: string): Record<string, number> {
+function messageSequences(database: BrewBotDatabase, threadId: string): Record<string, number> {
   const sequences: Record<string, number> = {};
   for (const row of database.connection
     .prepare("SELECT message_id, last_event_sequence FROM projection_thread_messages WHERE thread_id = ?")

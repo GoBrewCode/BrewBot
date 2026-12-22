@@ -37,7 +37,7 @@ export function emailLinkFromParts(serverId: string, accountId: string, messageI
 function assertedBare(link: EmailLink): string {
   const bare = bareMessageId(link.messageId);
   if (!isLinkId(link.serverId) || !isLinkId(link.accountId) || bare === null)
-    throw new Error("The OpenBot email link is invalid.");
+    throw new Error("The BrewBot email link is invalid.");
   return bare;
 }
 
@@ -54,7 +54,7 @@ export function createWebAppEmailUrl(link: EmailLink, origin: string = OPENBOT_A
   return `${origin}${WEB_APP_PATH}?${params.toString()}`;
 }
 
-export function createOpenBotEmailUrl(link: EmailLink): string {
+export function createBrewBotEmailUrl(link: EmailLink): string {
   const params = new URLSearchParams({ [APP_MESSAGE_PARAM]: assertedBare(link) });
   return `openbot://${OPENBOT_EMAIL_LINK_HOST}/${link.serverId}/${link.accountId}?${params.toString()}`;
 }
@@ -92,7 +92,7 @@ export function parseWebAppEmailUrl(value: string): EmailLink | null {
   return emailLinkFromWebAppSearch(url.search);
 }
 
-export function parseOpenBotEmailUrl(value: string): EmailLink | null {
+export function parseBrewBotEmailUrl(value: string): EmailLink | null {
   let url: URL;
   try {
     url = new URL(value);
@@ -106,5 +106,5 @@ export function parseOpenBotEmailUrl(value: string): EmailLink | null {
 }
 
 export function parseEmailLink(value: string): EmailLink | null {
-  return parseOpenBotEmailUrl(value) ?? parseWebAppEmailUrl(value);
+  return parseBrewBotEmailUrl(value) ?? parseWebAppEmailUrl(value);
 }

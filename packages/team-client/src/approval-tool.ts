@@ -1,5 +1,5 @@
-import type { AgentApproval } from "@openbot/contracts/ipc";
-import { sourceTextValues } from "@openbot/i18n/source";
+import type { AgentApproval } from "@brewbot/contracts/ipc";
+import { sourceTextValues } from "@brewbot/i18n/source";
 
 export function approvalToolKey(approval: Pick<AgentApproval, "kind" | "reason">): string | null {
   const reason = approval.reason;

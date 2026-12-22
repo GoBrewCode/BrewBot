@@ -42,9 +42,9 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { EMAIL_ERROR_CODES } from "@openbot/contracts/ipc";
-import type { FollowUpMailbox } from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/ipc";
+import { EMAIL_ERROR_CODES } from "@brewbot/contracts/ipc";
+import type { FollowUpMailbox } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { type Effect, Schema } from "effect";
 import type { MailCheck } from "../../backend/follow-ups/sources";
 import type { FollowUpMail } from "../../backend/follow-ups/store";

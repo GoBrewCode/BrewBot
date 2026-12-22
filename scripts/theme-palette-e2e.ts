@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AppThemePaletteColor } from "@openbot/contracts/app-appearance";
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { en } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AppThemePaletteColor } from "@brewbot/contracts/app-appearance";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import { en } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
@@ -12,7 +12,7 @@ import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 declare global {
   interface Window {
-    openbot: OpenBotDesktopApi;
+    openbot: BrewBotDesktopApi;
   }
 }
 
@@ -64,7 +64,7 @@ assertMutationAllowed({
   instanceNamed: true,
   target: instance.instanceId,
 });
-const logger = createOpenBotLogger("theme-palette-e2e");
+const logger = createBrewBotLogger("theme-palette-e2e");
 const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
@@ -126,9 +126,9 @@ function shownColors(page: Page) {
     const style = getComputedStyle(root);
     return {
       attribute: root.dataset.openbotColorScheme ?? null,
-      canvas: style.getPropertyValue("--openbot-bg-canvas").trim(),
-      accent: style.getPropertyValue("--openbot-accent").trim(),
-      inlineCanvas: root.style.getPropertyValue("--openbot-bg-canvas"),
+      canvas: style.getPropertyValue("--brewbot-bg-canvas").trim(),
+      accent: style.getPropertyValue("--brewbot-accent").trim(),
+      inlineCanvas: root.style.getPropertyValue("--brewbot-bg-canvas"),
       bodyBackground: getComputedStyle(document.body).backgroundColor,
     };
   });
@@ -137,7 +137,7 @@ function shownColors(page: Page) {
 async function waitForCanvas(page: Page, canvas: string) {
   await page.waitForFunction(
     (expected) =>
-      getComputedStyle(document.documentElement).getPropertyValue("--openbot-bg-canvas").trim() === expected,
+      getComputedStyle(document.documentElement).getPropertyValue("--brewbot-bg-canvas").trim() === expected,
     canvas,
   );
   return shownColors(page);
@@ -178,7 +178,7 @@ try {
 
   publishPalette("dark", { ...TOKYO_NIGHT, accent: "red; background: url(https://example.com)" });
   await waitForListed(page, false);
-  await page.waitForFunction(() => document.documentElement.style.getPropertyValue("--openbot-bg-canvas") === "", {
+  await page.waitForFunction(() => document.documentElement.style.getPropertyValue("--brewbot-bg-canvas") === "", {
     timeout: 10_000,
   });
   shown = await shownColors(page);

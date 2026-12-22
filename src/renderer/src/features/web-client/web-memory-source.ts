@@ -1,19 +1,19 @@
-import { type AgentEvent, agentMemoryAppConfig, type TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
+import { type AgentEvent, agentMemoryAppConfig, type TeamRealtimeEvent } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   readAgentMemorySource,
   saveMcpServer,
   type TeamAdminRequestError,
   testMcpServer,
   updateAgentMemorySource,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import type {
   AgentMemorySourceApi,
   AgentMemorySourceRelay,
   SelfHostedMemorySourceConnection,
-} from "@openbot/ui/features/conversation/AgentMemorySource";
+} from "@brewbot/ui/features/conversation/AgentMemorySource";
 import { Effect } from "effect";
 import { memorySourceChanges } from "../conversation/memory-source-port";
 import { webMcpRelay } from "./web-mcp-relay";

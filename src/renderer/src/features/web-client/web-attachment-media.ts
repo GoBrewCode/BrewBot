@@ -1,13 +1,13 @@
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
+import { attachmentMimeTypeForName, playableMediaKind } from "@brewbot/contracts/attachment-files";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
 import {
   ATTACHMENT_PREVIEW_SOURCE_BYTES,
   ATTACHMENT_PREVIEW_SOURCE_PIXELS,
   ATTACHMENT_PREVIEW_SOURCE_TYPES,
-} from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { base64ToBytes, bytesToBase64 } from "@openbot/team-client/base64";
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
+} from "@brewbot/contracts/team-protocol/attachment-preview-v1";
+import { base64ToBytes, bytesToBase64 } from "@brewbot/team-client/base64";
+import { MOBILE_ATTACHMENT_BYTES } from "@brewbot/team-client/remote-peer";
+import type { AttachmentMediaSource } from "@brewbot/ui/features/conversation/AttachmentCards";
 import { createEffect, createRoot, createStore } from "solid-js";
 import { createDownloadLimit } from "./web-download-limit";
 import type { WebFile, WebWorkspaceRuntime } from "./web-runtime";

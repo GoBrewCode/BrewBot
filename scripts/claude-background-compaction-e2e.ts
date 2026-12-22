@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentContextState, defaultProviderModel } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import { AGENT_PROVIDERS, type AgentContextState, defaultProviderModel } from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Fiber } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -43,7 +43,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { claudeHistoryReader } = await import("../src/backend/claude-history");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const standIn = (logPath: string, releasePath: string) => `#!${process.execPath}
 const fs = require("node:fs");
@@ -423,7 +423,7 @@ async function runCase(mode: CaseMode): Promise<CaseReport> {
     failures: [],
   };
   const failures = result.failures;
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const start = () => {
     const store = new AgentStore(userData, home, database);
     const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);

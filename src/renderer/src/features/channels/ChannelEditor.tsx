@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   CHANNEL_PARALLEL_LIMIT,
   CHANNEL_PARALLEL_LIMIT_MAX,
@@ -7,7 +7,7 @@ import {
   type ChannelDraft,
   type ChannelIcon,
   type ChannelRetryRule,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Button,
   buttonVariants,
@@ -26,18 +26,18 @@ import {
   SelectValue,
   SwitchField,
   Tooltip,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { ResizableTextarea } from "@openbot/ui/components/ResizableTextarea";
-import { SettingsField, SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { InstructionsLimit, instructionsTooLong } from "@openbot/ui/features/agents/InstructionsLimit";
-import { ChannelContextActions } from "@openbot/ui/features/channels/ChannelContextActions";
-import { type ChannelFolders, ChannelFoldersRow } from "@openbot/ui/features/channels/ChannelFolders";
-import { ChannelMemberRow } from "@openbot/ui/features/channels/ChannelMemberRow";
-import { ChannelPictureEditor } from "@openbot/ui/features/channels/ChannelPictureEditor";
-import { ContentExitMotion } from "@openbot/ui/menu-motion";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { ResizableTextarea } from "@brewbot/ui/components/ResizableTextarea";
+import { SettingsField, SettingsLinkGroup, SettingsLinkRow } from "@brewbot/ui/components/SettingsPanel";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { InstructionsLimit, instructionsTooLong } from "@brewbot/ui/features/agents/InstructionsLimit";
+import { ChannelContextActions } from "@brewbot/ui/features/channels/ChannelContextActions";
+import { type ChannelFolders, ChannelFoldersRow } from "@brewbot/ui/features/channels/ChannelFolders";
+import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
+import { ChannelPictureEditor } from "@brewbot/ui/features/channels/ChannelPictureEditor";
+import { ContentExitMotion } from "@brewbot/ui/menu-motion";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";

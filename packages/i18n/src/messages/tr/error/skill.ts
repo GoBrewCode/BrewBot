@@ -48,7 +48,7 @@ export const messages = {
   "error.skill.tooManySkills": "Bir ajana en çok {limit} beceri eklenebilir.",
   "error.skill.ownSkillExists":
     "Bu ajanın zaten {slug} adlı kendi becerisi var. Ajandan o beceriyi yeniden adlandırmasını veya silmesini isteyin, ardından bu beceriyi yeniden ekleyin.",
-  "error.skill.managedSlug": "OpenBot her ajana kendi {slug} becerisini verir. Bu beceriye başka bir ad verin.",
+  "error.skill.managedSlug": "BrewBot her ajana kendi {slug} becerisini verir. Bu beceriye başka bir ad verin.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md 64 KB'tan daha büyük. Yayımlamadan önce kısaltın.",
   "error.skill.localNoRevisions": "Yerel becerinin yayımlanmış revizyonu yok.",
   "error.skill.localNotFound": "Bu yerel beceri yok. Kimliğini yerel beceriler listesinden kontrol edin.",
@@ -68,12 +68,12 @@ export const messages = {
   "error.skill.pathSymlink": "Beceri yolları sembolik bağlantılar içeremez.",
   "error.skill.folderNotRead": "{provider} {folder} klasörünü okumaz. Bu klasörü {target} içine kopyalayın.",
   "error.skill.githubLinkInvalid": "Bir GitHub deposunun veya klasörünün bağlantısını yapıştırın.",
-  "error.skill.githubNotFound": "OpenBot {repository} deposunu açamıyor. Depo özel ya da mevcut değil.",
+  "error.skill.githubNotFound": "BrewBot {repository} deposunu açamıyor. Depo özel ya da mevcut değil.",
   "error.skill.githubNoSkills": "{folder} içinde SKILL.md yok.",
-  "error.skill.githubUnavailable": "OpenBot şu anda GitHub'ı okuyamıyor. Daha sonra yeniden deneyin.",
+  "error.skill.githubUnavailable": "BrewBot şu anda GitHub'ı okuyamıyor. Daha sonra yeniden deneyin.",
   "error.skill.githubRateLimited":
-    "GitHub, OpenBot'un hesap olmadan ne sıklıkla okuyabileceğini sınırlıyor. Bir saat sonra yeniden deneyin.",
-  "error.skill.githubTooLarge": "OpenBot, {repository} deposunun tüm dosyalarını okuyamıyor. Depo çok büyük.",
+    "GitHub, BrewBot'un hesap olmadan ne sıklıkla okuyabileceğini sınırlıyor. Bir saat sonra yeniden deneyin.",
+  "error.skill.githubTooLarge": "BrewBot, {repository} deposunun tüm dosyalarını okuyamıyor. Depo çok büyük.",
   "error.skill.githubHostTooOld": "GitHub'dan beceri eklemek için bu sunucuyu güncelleyin.",
   "error.skill.publishGithub":
     "{name} GitHub'dan geliyor. Yalnızca kendi oluşturduğunuz becerileri yayımlayabilirsiniz.",

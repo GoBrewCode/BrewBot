@@ -1,4 +1,4 @@
-import * as shapes from "@openbot/brand/icons";
+import * as shapes from "@brewbot/brand/icons";
 import { drawIcon, interfaceIcon } from "./interface-icon";
 
 export const ArchiveRestore = /*#__PURE__*/ interfaceIcon("archive-arrow-up", () => drawIcon(shapes.ArchiveRestore));

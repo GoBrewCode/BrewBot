@@ -1,6 +1,6 @@
 import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import { readLimitedBody } from "../limited-body";

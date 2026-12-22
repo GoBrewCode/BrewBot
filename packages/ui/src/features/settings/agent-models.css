@@ -24,7 +24,7 @@
 }
 
 .provider-model-popover.agent-models-picker {
-  z-index: calc(var(--openbot-layer-dialog-host) + 3);
+  z-index: calc(var(--brewbot-layer-dialog-host) + 3);
 }
 
 .agent-models-menu {
@@ -35,11 +35,11 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: var(--openbot-space-2);
-  margin-top: var(--openbot-space-3);
+  gap: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-3);
 }
 
 .agent-models-dialog-note {
   display: block;
-  margin-top: var(--openbot-space-1);
+  margin-top: var(--brewbot-space-1);
 }

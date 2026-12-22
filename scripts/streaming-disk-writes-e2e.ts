@@ -4,7 +4,7 @@ import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { DeltaBuffer } from "../src/backend/agent/delta-buffer";
 import { ReplyMask } from "../src/backend/agent/reply-mask";
@@ -12,7 +12,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { modelTextMask } from "../src/backend/mcp-redaction";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "streaming-disk-writes-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
@@ -30,7 +30,7 @@ type Delta = Extract<AgentEvent, { type: "conversation-delta" }>;
 
 interface Stack {
   root: string;
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   conversation: ConversationRuntime;
   deltas: DeltaBuffer;
   events: AgentEvent[];
@@ -73,7 +73,7 @@ function olderMessage(index: number): ConversationMessage {
 
 async function openStack(root: string, onEvent?: (event: AgentEvent) => void): Promise<Stack> {
   const state = join(root, "state");
-  const database = new OpenBotDatabase(state);
+  const database = new BrewBotDatabase(state);
   const store = new AgentStore(state, join(root, "home"), database);
   const events: AgentEvent[] = [];
   const record = (event: AgentEvent) => {

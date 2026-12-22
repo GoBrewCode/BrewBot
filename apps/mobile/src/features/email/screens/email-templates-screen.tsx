@@ -3,7 +3,7 @@ import {
   EMAIL_TEMPLATE_DESIGNS,
   EMAIL_TEMPLATE_LIMITS,
   type EmailTemplate,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { EMAIL_DESIGN_KEYS } from "@/features/email/accounts/email-account-text";

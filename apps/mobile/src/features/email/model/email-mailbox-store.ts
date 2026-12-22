@@ -12,7 +12,7 @@ import {
   type EmailSyncStatus,
   type EmailTag,
   type EmailThreadSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { EMAIL_ERROR_KEYS } from "@/features/email/accounts/email-account-text";
 import type { MobileEmailHost } from "@/features/email/api/email-host";

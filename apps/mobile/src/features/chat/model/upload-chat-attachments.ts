@@ -1,5 +1,5 @@
-import { sourceText } from "@openbot/i18n/source";
-import type { RemoteFileUpload } from "@openbot/team-client/remote-peer";
+import { sourceText } from "@brewbot/i18n/source";
+import type { RemoteFileUpload } from "@brewbot/team-client/remote-peer";
 import type { ChatMessage } from "./chat-messages";
 
 const UNEXPLAINED_HOST_REFUSALS = new Set([

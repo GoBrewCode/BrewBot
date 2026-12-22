@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "Sitenin dizini için mutlak bir yol seçin.",
   "error.site.rootSymlink": "Barındırılan sitelerde sembolik bağlantı kullanılamaz.",
   "error.site.notDirectory": "Site kaynağı bir dizin olmalı.",
-  "error.site.outsideWorkspace": "Site, bu ajanın çalışma alanı veya OpenBot Shared içinde olmalı.",
+  "error.site.outsideWorkspace": "Site, bu ajanın çalışma alanı veya BrewBot Shared içinde olmalı.",
   "error.site.packageJsonInvalid": "Sitenin package.json dosyası geçerli değil.",
   "error.site.astroServerOutput": "Astro statik çıktı kullanmalı.",
   "error.site.astroAdapter": "Astro sunucu bağdaştırıcıları ve React entegrasyonu kullanılamaz.",

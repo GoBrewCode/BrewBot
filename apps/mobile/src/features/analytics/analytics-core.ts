@@ -1,6 +1,6 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import { classifyFailure, type Operation, type ReportQueue, safeProperties } from "@openbot/telemetry";
+import type { CentralAuthUser } from "@brewbot/contracts/ipc";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
+import { classifyFailure, type Operation, type ReportQueue, safeProperties } from "@brewbot/telemetry";
 import { Effect } from "effect";
 import { type MobileEventName, type MobileEventProperties, type SafeProperties, sanitizeMobileEvent } from "./events";
 

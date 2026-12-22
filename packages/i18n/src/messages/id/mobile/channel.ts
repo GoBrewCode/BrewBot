@@ -149,7 +149,7 @@ export const messages = {
   "mobile.channel.deleteHistory.footer": "Pesan dihapus dan anggota melupakannya. Konfigurasi saluran tetap sama.",
   "mobile.channel.deleteHistory.confirmTitle": "Hapus riwayat {name}?",
   "mobile.channel.deleteHistory.confirmBody":
-    "Semua pesan dan file saluran ini dihapus dari OpenBot dan anggota melupakannya. Tindakan ini tidak dapat diurungkan. Anggota, instruksi, memori, rutinitas, dan tugas tidak berubah.",
+    "Semua pesan dan file saluran ini dihapus dari BrewBot dan anggota melupakannya. Tindakan ini tidak dapat diurungkan. Anggota, instruksi, memori, rutinitas, dan tugas tidak berubah.",
   "mobile.channel.deleteHistory.confirm": "Hapus riwayat",
   "mobile.channel.deleteHistory.failed": "Gagal menghapus riwayat",
   "mobile.channel.deleteHistory.failedBody": "Host gagal menghapus riwayat.",

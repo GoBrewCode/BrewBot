@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@openbot/ui/data";
+import type { AgentMessage } from "@brewbot/ui/data";
 import { createEffect, createMemo, flush, onCleanup } from "solid-js";
 import type { ChatSearchMatch } from "../chat-search";
 import { clearChatSearchHighlights, findChatSearchMatches, renderChatSearchHighlights } from "../chat-search";

@@ -1,4 +1,4 @@
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
+import type { AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { type ReactNode, useState } from "react";

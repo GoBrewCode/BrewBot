@@ -1,5 +1,5 @@
-import { decodeRecord, requiredBoolean } from "@openbot/contracts/ipc-decoding";
-import { NEAR_WALLET_ROUTES } from "@openbot/contracts/team-protocol/near-wallet-v1";
+import { decodeRecord, requiredBoolean } from "@brewbot/contracts/ipc-decoding";
+import { NEAR_WALLET_ROUTES } from "@brewbot/contracts/team-protocol/near-wallet-v1";
 import { Effect } from "effect";
 import type { RelayedInstallsRemote } from "./relayed-messaging-installs";
 import type { RemoteWorkflowError } from "./remote-service-effects";

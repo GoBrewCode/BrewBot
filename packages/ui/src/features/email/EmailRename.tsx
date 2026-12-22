@@ -1,7 +1,7 @@
-import type { EmailAccount } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
-import { ConfirmDialog, Input, Pencil } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { EmailAccount } from "@brewbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
+import { ConfirmDialog, Input, Pencil } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, untrack } from "solid-js";
 import type { EmailModel } from "./email-model";
 

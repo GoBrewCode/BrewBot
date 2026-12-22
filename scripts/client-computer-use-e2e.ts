@@ -7,7 +7,7 @@ import {
   type ClientComputerEvent,
   decodeClientComputerAnswer,
   decodeClientComputerPresence,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Fiber } from "effect";
 import { runUserComputerTool, userComputerTurnNote } from "../src/backend/agent/client-computer-tools";
 import {

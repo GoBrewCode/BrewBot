@@ -4,15 +4,15 @@ import type { Server as HttpServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createSdkMcpServer } from "@anthropic-ai/claude-agent-sdk";
+import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@brewbot/contracts/ipc";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@openbot/contracts/ipc";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { OPENBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
-import { claudeBrowserTools, claudeOpenBotTools } from "../src/backend/claude-client";
+import { claudeBrewBotTools, claudeBrowserTools } from "../src/backend/claude-client";
 import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
@@ -213,7 +213,7 @@ async function claudeTools() {
   const empty = async () => ({ content: [] });
   const listed = [];
   for (const [name, tools] of [
-    ["openbot", claudeOpenBotTools(empty)],
+    ["openbot", claudeBrewBotTools(empty)],
     [OPENBOT_BROWSER_NAMESPACE, claudeBrowserTools(empty)],
   ] as const) {
     const server = createSdkMcpServer({ name, version: "0.1.0", tools: [...tools] });

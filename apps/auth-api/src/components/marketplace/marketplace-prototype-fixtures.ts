@@ -4,7 +4,7 @@ import type {
   MarketplaceAgentSkill,
   MarketplaceAgentSummary,
   MarketplaceSkillSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 function skillIcon(symbol: string, background: string): string {
   return `data:image/svg+xml,${encodeURIComponent(

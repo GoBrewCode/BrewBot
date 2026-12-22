@@ -1,5 +1,5 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { currentText } from "@openbot/ui/text";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { currentText } from "@brewbot/ui/text";
 
 export class WebHostOtherTabError extends Error {
   constructor() {

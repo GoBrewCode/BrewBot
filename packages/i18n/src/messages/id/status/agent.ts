@@ -41,7 +41,7 @@ export const messages = {
     "Dilewati karena pelaksanaan terakhir menunggu batas penggunaan berakhir",
   "status.agent.routineSkippedRunWaitsSignIn": "Dilewati karena pelaksanaan terakhir menunggu Anda masuk ke penyedia",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Dilewati karena pelaksanaan terakhir menunggu kapasitas kosong di komputer yang menjalankan OpenBot",
+    "Dilewati karena pelaksanaan terakhir menunggu kapasitas kosong di komputer yang menjalankan BrewBot",
   "status.agent.routineSkippedRunWaitsProvider": "Dilewati karena pelaksanaan terakhir menunggu penyedia dimulai",
   "status.agent.routineSkippedUsageLimit": "Dilewati karena batas penggunaan tercapai",
   "status.agent.modelSwitchedForError": "Kesalahan penyedia. Beralih ke {model}.",
@@ -75,7 +75,7 @@ export const messages = {
   "status.agent.creditsHoldBalance": "Tindakan ini menggunakan {credits} kredit. Saldo saat ini {balance} kredit.",
   "status.agent.creditsHoldAgentsOff": "Agen di server ini tidak dapat menggunakan kredit.",
   "status.agent.screenCapturePermissionNext":
-    "Setelah itu, macOS dapat meminta Anda mengizinkan Perekaman Layar untuk OpenBot.",
+    "Setelah itu, macOS dapat meminta Anda mengizinkan Perekaman Layar untuk BrewBot.",
   "status.agent.screenCaptureDisplay": "Ambil tangkapan layar {name} dan kirim gambarnya ke model agen.",
   "status.agent.screenCaptureWindow": "Ambil tangkapan jendela {name} dan kirim gambarnya ke model agen.",
   "status.agent.screenCaptureRegion":
@@ -92,30 +92,30 @@ export const messages = {
   "status.agent.feedbackRecentErrors": "Kesalahan terbaru di obrolan:",
   "status.agent.feedbackSameAs": "Menambahkan ke isu #{issue}",
   "status.agent.feedbackError":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Kesalahan apa yang Anda lihat? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Kesalahan apa yang Anda lihat? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackFrequency":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Seberapa sering ini terjadi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Seberapa sering ini terjadi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackRecovery":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Apa yang terjadi saat Anda mencoba melanjutkan? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Apa yang terjadi saat Anda mencoba melanjutkan? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackRegression":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Di versi berapa fitur ini terakhir berfungsi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Di versi berapa fitur ini terakhir berfungsi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackSteps":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Apa yang Anda lakukan tepat sebelum masalah terjadi? Balas di sini untuk menambahkan detail.",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Apa yang Anda lakukan tepat sebelum masalah terjadi? Balas di sini untuk menambahkan detail.",
   "status.agent.feedbackSurface":
-    "Tim dukungan OpenBot menanyakan isu #{issue}. Apakah ini terjadi di aplikasi desktop, di web, atau di ponsel Anda? Balas di sini untuk menambahkan detail.",
-  "status.agent.feedbackSent": "Dikirim ke tim OpenBot: {title}",
+    "Tim dukungan BrewBot menanyakan isu #{issue}. Apakah ini terjadi di aplikasi desktop, di web, atau di ponsel Anda? Balas di sini untuk menambahkan detail.",
+  "status.agent.feedbackSent": "Dikirim ke tim BrewBot: {title}",
   "status.agent.feedbackWithdrawn": "Dihapus dari GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Hapus laporan #{issue} dari GitHub",
   "status.agent.feedbackWithdrawReason":
     "Semua orang akan kehilangan akses ke laporan ini di GitHub. Tindakan ini tidak dapat dibatalkan. Jika ada kesalahan, agen dapat mengirim laporan yang sudah diperbaiki.",
   "status.agent.feedbackWithdrawing": "Menghapus laporan Anda dari GitHub…",
   "status.agent.serverInstallCommand":
-    "Buat perintah sekali pakai untuk menginstal OpenBot di komputer lain sebagai server {name} dan menghubungkannya ke akun Anda. Agen menjalankannya di sana.",
+    "Buat perintah sekali pakai untuk menginstal BrewBot di komputer lain sebagai server {name} dan menghubungkannya ke akun Anda. Agen menjalankannya di sana.",
   "status.agent.serverInstallCard": "Perintah instalasi untuk server {name}",
   "status.agent.browserProfileNamed":
     "Pindahkan {agents} ke profil browser {profile}. Mereka akan mendapatkan data masuk dan cookie profil itu. Tab mereka yang terbuka akan ditutup.",
-  "status.agent.commitCoAuthorOff": "Berhenti menambahkan OpenBot sebagai rekan penulis pada commit semua agen.",
-  "status.agent.commitCoAuthorOn": "Tambahkan kembali OpenBot sebagai rekan penulis pada commit semua agen.",
+  "status.agent.commitCoAuthorOff": "Berhenti menambahkan BrewBot sebagai rekan penulis pada commit semua agen.",
+  "status.agent.commitCoAuthorOn": "Tambahkan kembali BrewBot sebagai rekan penulis pada commit semua agen.",
   "status.agent.browserProfileNew":
     "Buat profil browser baru {profile} dan pindahkan {agents} ke sana. Profil ini belum memiliki data masuk. Tab mereka yang terbuka akan ditutup.",
   "status.agent.browserProfileShared":
@@ -125,29 +125,29 @@ export const messages = {
   "status.agent.addFolders": "Izinkan {agent} mengubah file di {folders}.",
   "status.agent.newAgentFolders": "Buat agen {agent} dan izinkan agen mengubah file di {folders}.",
   "status.agent.feedbackPreparing": "Menyiapkan masukan Anda…",
-  "status.agent.feedbackSending": "Mengirim masukan Anda ke tim OpenBot…",
+  "status.agent.feedbackSending": "Mengirim masukan Anda ke tim BrewBot…",
   "status.agent.workflowDelete":
     "Hapus alur kerja {title} beserta riwayat pelaksanaan dan versinya. Langkah yang masih berjalan akan berhenti.",
   "status.agent.deleteAgents": "Hapus {agents} beserta obrolan dan filenya. Tindakan ini tidak dapat dibatalkan.",
   "status.agent.vaultCardFillFrames": "Kolom kartu berada dalam bingkai dari {origins}.",
   "status.agent.linkCardFill":
     "Isi data kartu Link sekali pakai {card} di {site}. Anda menyetujui pembayaran ini di Link untuk {merchant}.",
-  "status.agent.nearSignatureReceived": "OpenBot telah menerima tanda tangan. Anda dapat menutup tab ini.",
-  "status.agent.nearSignatureUnknown": "OpenBot tidak sedang menunggu tanda tangan ini. Mulai lagi di OpenBot.",
+  "status.agent.nearSignatureReceived": "BrewBot telah menerima tanda tangan. Anda dapat menutup tab ini.",
+  "status.agent.nearSignatureUnknown": "BrewBot tidak sedang menunggu tanda tangan ini. Mulai lagi di BrewBot.",
   "status.agent.nearPayment": "Bayar {amount} {symbol} kepada {recipient} dari dompet kripto untuk {domain}: {reason}",
   "status.agent.nearPaymentSending": "Membayar {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentPaid": "Sudah dibayar {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Belum dibayar: {amount} untuk {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Belum dikonfirmasi: {amount} untuk {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Total pembayaran semua agen dapat mencapai {amount} USD per hari. Anda dapat mengubahnya nanti di OpenBot.",
+    "Total pembayaran semua agen dapat mencapai {amount} USD per hari. Anda dapat mengubahnya nanti di BrewBot.",
   "status.agent.nearSummaryGrant":
-    "Izinkan aplikasi OpenBot ini membayar dari dompet selama {days} hari sesuai aturan Anda.",
+    "Izinkan aplikasi BrewBot ini membayar dari dompet selama {days} hari sesuai aturan Anda.",
   "status.agent.nearSummaryBudget": "Ubah anggaran harian dompet menjadi {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Izinkan OpenBot membayar tanpa tanda tangan Anda jika aturan pembayaran mengizinkannya. Pembayaran lain tetap memerlukan persetujuan Anda di obrolan.",
+    "Izinkan BrewBot membayar tanpa tanda tangan Anda jika aturan pembayaran mengizinkannya. Pembayaran lain tetap memerlukan persetujuan Anda di obrolan.",
   "status.agent.nearSummaryManualPay":
-    "Tidak ada aturan pembayaran yang tersisa. OpenBot kembali meminta tanda tangan Anda untuk setiap pembayaran.",
+    "Tidak ada aturan pembayaran yang tersisa. BrewBot kembali meminta tanda tangan Anda untuk setiap pembayaran.",
   "status.agent.nearSummaryPayment": "Setujui pembayaran {amount} kepada {recipient}.",
   "status.agent.nearSummaryFreeze": "Agen tidak dapat membayar dari dompet ini hingga Anda melanjutkan pembayaran.",
   "status.agent.nearSummaryUnfreeze": "Agen dapat kembali membayar dari dompet ini sesuai aturan Anda.",
@@ -183,10 +183,10 @@ export const messages = {
   "status.agent.meetMakingSheet": "Saya sedang membuat spreadsheet…",
   "status.agent.meetWritingDocument": "Saya sedang menulis dokumen…",
   "status.agent.meetSearchClarify": "Sebutkan kata kunci pencarian publik dalam permintaan Anda.",
-  "status.agent.meetSearchFailed": "Saya gagal mencari di web. Periksa penyedia pencarian di OpenBot.",
+  "status.agent.meetSearchFailed": "Saya gagal mencari di web. Periksa penyedia pencarian di BrewBot.",
   "status.agent.meetSources": "Riset publik untuk “{query}”\n{text}",
   "status.agent.meetFile": "File Google Meet {id} ({mode}) — {name}",
-  "status.agent.meetFileSaved": "Saya menyimpan {name} di utas rapat OpenBot.",
+  "status.agent.meetFileSaved": "Saya menyimpan {name} di utas rapat BrewBot.",
   "status.agent.meetFileLimit": "Saya telah mencapai batas 12 file untuk panggilan ini.",
   "status.agent.meetFileKept": "File Google Meet {id} tetap pribadi.",
   "status.agent.meetFilePublished": "File Google Meet {id} dipublikasikan.",
@@ -210,13 +210,13 @@ export const messages = {
   "status.agent.meetModelUnavailable":
     "Model ucapan ini tidak tersedia. Periksa model dan kunci penyedia di pengaturan Suara.",
   "status.agent.meetJoined":
-    "Terhubung ke Google Meet. Ucapkan “OpenBot” atau nama agen sebelum bertanya agar mendapat balasan di obrolan Meet. Gunakan /meet leave untuk berhenti.",
+    "Terhubung ke Google Meet. Ucapkan “BrewBot” atau nama agen sebelum bertanya agar mendapat balasan di obrolan Meet. Gunakan /meet leave untuk berhenti.",
   "status.agent.meetLeaving": "Keluar dari Google Meet…",
   "status.agent.meetEnded": "Transkrip Google Meet telah berakhir.",
   "status.agent.meetDeclined":
     "Google Meet menolak akses tamu. Minta penyelenggara mengizinkan tamu sebelum mencoba lagi.",
   "status.agent.meetFailed": "Google Meet berhenti. Periksa tautan, akses tamu, dan model ucapan lokal.",
-  "status.agent.meetInterrupted": "OpenBot dimulai ulang selama panggilan ini. Hubungkan kembali untuk bergabung lagi.",
+  "status.agent.meetInterrupted": "BrewBot dimulai ulang selama panggilan ini. Hubungkan kembali untuk bergabung lagi.",
   "status.agent.meetMissing": "Panggilan ini tidak tersedia. Kirim ulang tautan Google Meet.",
   "status.agent.meetUsage":
     "Kirim tautan Google Meet saja atau setelah /meet. Gunakan /meet leave untuk berhenti atau /meet reconnect untuk bergabung lagi.",
@@ -278,9 +278,9 @@ export const messages = {
   "status.agent.memoryChangesWithConflicts":
     "Memori: {saved} disimpan, {updated} diperbarui, {forgotten} dilupakan, {notChanged} tidak diubah karena utas lain lebih dahulu mengubahnya.",
   "status.agent.mcpServerAdd":
-    "Tambahkan server MCP {name}: {target}. Semua agen di server ini mendapatkan alatnya. OpenBot akan terhubung ke server MCP untuk mengujinya.",
+    "Tambahkan server MCP {name}: {target}. Semua agen di server ini mendapatkan alatnya. BrewBot akan terhubung ke server MCP untuk mengujinya.",
   "status.agent.mcpServerChange":
-    "Ubah server MCP {name} menjadi {target}. Semua agen di server ini mendapatkan alatnya. OpenBot akan terhubung ke server MCP untuk mengujinya.",
+    "Ubah server MCP {name} menjadi {target}. Semua agen di server ini mendapatkan alatnya. BrewBot akan terhubung ke server MCP untuk mengujinya.",
   "status.agent.mcpServerHeaders": "Header berikut juga berubah: {names}.",
   "status.agent.mcpServerEnable": "Aktifkan server MCP {name} untuk semua agen di server ini.",
   "status.agent.mcpServerDisable": "Nonaktifkan server MCP {name} untuk semua agen di server ini.",
@@ -331,8 +331,8 @@ export const messages = {
   "status.agent.planStopped":
     "Agen berhenti saat masih ada langkah yang belum selesai dalam rencananya. Kirim pesan untuk melanjutkan.",
   "status.agent.turnStopped": "Agen berhenti.",
-  "status.agent.restartStopped": "OpenBot dimulai ulang sebelum agen selesai. Kirim pesan untuk melanjutkan.",
-  "status.agent.restartContinues": "OpenBot dimulai ulang sebelum agen selesai. Agen melanjutkan pekerjaan.",
+  "status.agent.restartStopped": "BrewBot dimulai ulang sebelum agen selesai. Kirim pesan untuk melanjutkan.",
+  "status.agent.restartContinues": "BrewBot dimulai ulang sebelum agen selesai. Agen melanjutkan pekerjaan.",
   "status.agent.continuationLimitReached":
     "Agen berhenti sebelum permintaan selesai. Agen tidak dapat melanjutkan sendiri lagi. Kirim pesan untuk melanjutkan.",
   "status.agent.compactionContinues": "Koneksi terputus saat agen memadatkan konteksnya. Agen melanjutkan pekerjaan.",

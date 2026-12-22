@@ -1,4 +1,4 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 
 export const HOST_REGISTRATION_LIFETIME_MS = 12 * 60 * 60 * 1000;
 const FIRST_RETRY_MS = 15_000;

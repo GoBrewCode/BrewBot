@@ -8,9 +8,9 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "Драйвер управления компьютером не дал ответа. {reason}",
   "status.computerUse.driverStopped": "Драйвер управления компьютером остановился.",
   "status.computerUse.unsupported": "Управление компьютером работает в macOS, Windows и Linux.",
-  "status.computerUse.driverMissing": "Драйвера управления компьютером в этой сборке OpenBot нет.",
+  "status.computerUse.driverMissing": "Драйвера управления компьютером в этой сборке BrewBot нет.",
   "status.computerUse.inputRefused":
-    "На этом рабочем столе OpenBot не может печатать и нажимать в других приложениях. Для задач на сайтах попросите агента использовать браузер OpenBot.",
+    "На этом рабочем столе BrewBot не может печатать и нажимать в других приложениях. Для задач на сайтах попросите агента использовать браузер BrewBot.",
   "status.computerUse.progressActing": "Работаю в приложении на этом компьютере…",
   "status.computerUse.progressDeciding": "Решаю, что делать дальше в приложении…",
 } as const satisfies PartialTranslation<typeof source>;

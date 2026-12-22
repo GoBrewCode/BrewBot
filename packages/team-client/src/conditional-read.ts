@@ -2,8 +2,8 @@ import {
   CONDITIONAL_READ_NOT_MODIFIED,
   isConditionalReadRevision,
   isConditionalReadRoute,
-} from "@openbot/contracts/team-protocol/conditional-read-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+} from "@brewbot/contracts/team-protocol/conditional-read-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
 
 const CONDITIONAL_READ_CACHE_ENTRIES = 128;
 

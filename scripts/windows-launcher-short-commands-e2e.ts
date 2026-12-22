@@ -2,9 +2,9 @@ import { spawn } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("windows-launcher-short-commands-e2e");
+const logger = createBrewBotLogger("windows-launcher-short-commands-e2e");
 const OUTPUT = resolve(".openbot-build/windows-launcher-short-commands-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const STAND_INS = join(OUTPUT, "stand-ins");

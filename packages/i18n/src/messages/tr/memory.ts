@@ -51,7 +51,7 @@ export const messages = {
   "memory.clearAll": "Tüm anıları temizle",
   "memory.clearTitle": "Tüm anılar temizlensin mi?",
   "memory.clearDescription":
-    "OpenBot, {name} için kayıtlı {total} belleğin tümünü kalıcı olarak kaldırır. Özgün mesajlar konuşma geçmişinde kalır.",
+    "BrewBot, {name} için kayıtlı {total} belleğin tümünü kalıcı olarak kaldırır. Özgün mesajlar konuşma geçmişinde kalır.",
   "memory.loadFailed": "Anılar yüklenemedi.",
   "memory.saveFailed": "Anı kaydedilemedi.",
   "memory.updateFailed": "Anı güncellenemedi.",

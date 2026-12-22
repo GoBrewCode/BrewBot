@@ -1,4 +1,4 @@
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
 import { Typography } from "heroui-native";
 import { useCSSVariable } from "uniwind";
 import { BloubAvatar } from "@/features/agents/components/bloub-avatar";
@@ -55,7 +55,7 @@ export function ShareChoiceRow({
   disabled?: boolean;
   onSelect: (target: ShareTarget) => void;
 }) {
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const checked = sameShareTarget(selected, choice.target);
   return (
     <SettingsRow

@@ -3,7 +3,7 @@ import {
   NO_BLUR_ATTRIBUTE,
   STILL_FACES_ATTRIBUTE,
   STILL_ICONS_ATTRIBUTE,
-} from "@openbot/ui/document-rendering";
+} from "@brewbot/ui/document-rendering";
 import { createSignal } from "solid-js";
 
 const MOTION_EFFECTS = ["backgroundBlur", "movingFaces", "iconAnimations"] as const;

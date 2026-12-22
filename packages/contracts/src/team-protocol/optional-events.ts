@@ -44,7 +44,7 @@ import { type MessagePinsEvent, messagePinsEvent } from "./message-pins-v1";
 import { type ModelSwitchErrorEvent, modelSwitchErrorEvent } from "./model-switch-error-v1";
 import { type NearWalletEvent, nearWalletEvent } from "./near-wallet-v1";
 import { type NotificationRulesEvent, notificationRulesEvent } from "./notification-rules-v1";
-import { type OpenBotCreditsEvent, openBotCreditsEvent } from "./openbot-credits-events-v1";
+import { type BrewBotCreditsEvent, brewBotCreditsEvent } from "./openbot-credits-events-v1";
 import { withAgentTaskEventPromptMultiSelect } from "./prompt-multi-select-v1";
 import { type PromptSuggestionEvent, promptSuggestionEvent } from "./prompt-suggestion-v1";
 import { type ProviderAccountsEvent, providerAccountsEvent } from "./provider-accounts-events-v1";
@@ -105,7 +105,7 @@ export type OptionalTeamEvent =
   | ModelSwitchErrorEvent
   | UsageLimitReachedEvent
   | PromptSuggestionEvent
-  | OpenBotCreditsEvent
+  | BrewBotCreditsEvent
   | ProviderAccountsEvent
   | SidebarPinsEvent
   | SidebarFoldersEvent
@@ -168,7 +168,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     modelSwitchErrorEvent(value) ??
     usageLimitReachedEvent(value) ??
     promptSuggestionEvent(value) ??
-    openBotCreditsEvent(value) ??
+    brewBotCreditsEvent(value) ??
     providerAccountsEvent(value) ??
     sidebarPinsEvent(value) ??
     sidebarFoldersEvent(value) ??

@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, isEmailAddress } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, isEmailAddress } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { type FolderList, folderWithRole } from "./email-folders";
 import type { ImapSession } from "./email-imap";

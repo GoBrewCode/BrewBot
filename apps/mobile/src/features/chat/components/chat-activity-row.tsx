@@ -1,4 +1,4 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
 import { useState } from "react";
 import { type ColorValue, Pressable, View } from "react-native";
 import Animated, { cubicBezier, Easing, ReduceMotion, withTiming } from "react-native-reanimated";

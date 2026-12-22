@@ -1,5 +1,5 @@
-import type { BillingCurrency, BillingPlanId } from "@openbot/contracts/billing";
-import type { HostedServerCatalogPlan } from "@openbot/contracts/hosted-servers";
+import type { BillingCurrency, BillingPlanId } from "@brewbot/contracts/billing";
+import type { HostedServerCatalogPlan } from "@brewbot/contracts/hosted-servers";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { MobileSessionExpiredError } from "@/features/auth/api/mobile-auth";
 import { useMobileSession, useQueryScope } from "@/features/auth/context/mobile-session-context";

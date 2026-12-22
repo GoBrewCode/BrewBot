@@ -1,13 +1,13 @@
-import type { RoutineCalendarOwner, RoutineCalendarRoutine, RoutineCalendarRun } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import type { RoutineCalendarOwner, RoutineCalendarRoutine, RoutineCalendarRun } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import {
   CALENDAR_PAGE_KINDS,
   type CalendarPageKind,
   DAY_PAGE_SIZE,
   type RoutineCalendarPage,
   WEEK_PREVIEW_SIZE,
-} from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   type CalendarRange,
   type CalendarRow,
@@ -16,7 +16,7 @@ import {
   dayFinder,
   type RoutineCalendarSource,
   visitRoutineCalendar,
-} from "@openbot/team-client/routine-calendar";
+} from "@brewbot/team-client/routine-calendar";
 import { Effect } from "effect";
 import { HttpError } from "./http-error";
 import { WEBRTC_FRAME_BODY_BUDGET } from "./request-helpers";

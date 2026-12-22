@@ -2,17 +2,17 @@ import {
   ACCOUNT_DELETION_DELAY_DAYS,
   type AccountDeletionStatus,
   accountDeletionBlocked,
-} from "@openbot/contracts/account-deletion";
+} from "@brewbot/contracts/account-deletion";
 import type {
   AccountSession,
+  BrewBotDesktopApi,
   CentralAuthState,
   CentralAuthUser,
   CompanySignInSettings,
   MobileConnectLink,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import type { OwnerTransfer } from "@brewbot/contracts/owner-transfer";
+import { sourceText } from "@brewbot/i18n/source";
 import { clone, type Listener, type MockRuntime } from "./mock-support";
 
 export interface MockAuthOptions {
@@ -95,7 +95,7 @@ export function createMockAuth(options: MockAuthOptions, { emit }: MockRuntime) 
     emit(authListeners, state);
   }
 
-  const auth: OpenBotDesktopApi["auth"] = {
+  const auth: BrewBotDesktopApi["auth"] = {
     getState: async () => clone(authState),
     retry: async () => clone(authState),
     requestEmailCode: async (email) => {

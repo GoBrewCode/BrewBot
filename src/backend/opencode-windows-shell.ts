@@ -1,8 +1,8 @@
 import { lstatSync, statSync } from "node:fs";
 import { win32 } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createBrewBotLogger("provider-runtime");
 
 const DEFAULT_PATH_EXTENSIONS = ".COM;.EXE;.BAT;.CMD";
 

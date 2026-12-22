@@ -1,7 +1,7 @@
-import type { OpenBotDesktopApi, VoiceLiveEvent } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import type { VoicePhase } from "@openbot/ui/features/conversation/VoicePill";
-import { currentText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi, VoiceLiveEvent } from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
+import type { VoicePhase } from "@brewbot/ui/features/conversation/VoicePill";
+import { currentText } from "@brewbot/ui/text";
 import { createStore, onCleanup } from "solid-js";
 import { SPEECH_LEVEL_COUNT } from "../../speech/speech-playback";
 import { voiceCaptureError } from "../voice-status";
@@ -12,7 +12,7 @@ const LEVEL_FLOOR_DB = -60;
 const LEVEL_RANGE_DB = 50;
 const EVENTS_CHANNEL = "oai-events";
 
-export type CodexLivePort = Pick<OpenBotDesktopApi["voice"], "startLive" | "stopLive" | "onLiveEvent">;
+export type CodexLivePort = Pick<BrewBotDesktopApi["voice"], "startLive" | "stopLive" | "onLiveEvent">;
 
 function codexLivePort(): CodexLivePort {
   return window.openbot.voice;

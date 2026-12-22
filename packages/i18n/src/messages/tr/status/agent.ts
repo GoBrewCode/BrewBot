@@ -27,7 +27,7 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsUsageLimit": "Atlandı: son çalıştırma, kullanım sınırının bitmesini bekliyor",
   "status.agent.routineSkippedRunWaitsSignIn": "Atlandı: son çalıştırma, sağlayıcıda oturum açılmasını bekliyor",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Atlandı: son çalıştırma, OpenBot'u çalıştıran bilgisayarda boş kapasite bekliyor",
+    "Atlandı: son çalıştırma, BrewBot'u çalıştıran bilgisayarda boş kapasite bekliyor",
   "status.agent.routineSkippedRunWaitsProvider": "Atlandı: son çalıştırma, sağlayıcının başlamasını bekliyor",
   "status.agent.routineSkippedUsageLimit": "Atlandı: kullanım sınırına ulaşıldı",
   "status.agent.modelSwitchedForError": "Sağlayıcı hatası. {model} modeline geçildi.",
@@ -56,7 +56,7 @@ export const messages = {
     "Sonuç {channel} kanalında görünür ve bu sunucuda kanalı okuyan her üye onu görebilir.",
   "status.agent.creditsHoldBalance": "Bu işlem {credits} kredi kullanır, bakiye {balance} kredidir.",
   "status.agent.creditsHoldAgentsOff": "Bu sunucudaki ajanlar kredi kullanamaz.",
-  "status.agent.screenCapturePermissionNext": "Ardından macOS, OpenBot için Ekran Kaydı'na izin vermenizi isteyebilir.",
+  "status.agent.screenCapturePermissionNext": "Ardından macOS, BrewBot için Ekran Kaydı'na izin vermenizi isteyebilir.",
   "status.agent.screenCaptureDisplay": "{name} ekranını yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.screenCaptureWindow": "{name} penceresini yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.screenCaptureRegion":
@@ -70,19 +70,19 @@ export const messages = {
   "status.agent.sendIdea": "Bu, herkese açık bir GitHub issue'su olur. Adın gösterilmez.",
   "status.agent.feedbackRecentErrors": "Sohbetteki son hatalar:",
   "status.agent.feedbackSameAs": "#{issue} numaralı issue'ya eklenir",
-  "status.agent.feedbackSent": "OpenBot ekibine gönderildi: {title}",
+  "status.agent.feedbackSent": "BrewBot ekibine gönderildi: {title}",
   "status.agent.feedbackWithdrawn": "GitHub'dan kaldırıldı: {title}",
   "status.agent.feedbackWithdrawCommand": "#{issue} numaralı raporu GitHub'dan kaldır",
   "status.agent.feedbackWithdrawReason":
     "Bu raporu artık kimse GitHub'da göremez. Bu işlem geri alınamaz. Düzeltmek için ajan düzeltilmiş bir rapor gönderebilir.",
   "status.agent.feedbackWithdrawing": "Raporunuz GitHub'dan kaldırılıyor…",
   "status.agent.serverInstallCommand":
-    "OpenBot'u başka bir bilgisayara {name} sunucusu olarak kuran ve hesabınızda oturum açan tek kullanımlık bir komut oluştur. Ajan onu orada çalıştırır.",
+    "BrewBot'u başka bir bilgisayara {name} sunucusu olarak kuran ve hesabınızda oturum açan tek kullanımlık bir komut oluştur. Ajan onu orada çalıştırır.",
   "status.agent.serverInstallCard": "{name} sunucusu için kurulum komutu",
   "status.agent.browserProfileNamed":
     "{agents} ajanlarını {profile} tarayıcı profiline taşı. Onun oturum açma bilgilerini ve çerezlerini alırlar. Açık sekmeleri kapanır.",
-  "status.agent.commitCoAuthorOff": "Tüm ajanların commit'lerine OpenBot'u ortak yazar olarak eklemeyi durdur.",
-  "status.agent.commitCoAuthorOn": "Tüm ajanların commit'lerine OpenBot'u yeniden ortak yazar olarak ekle.",
+  "status.agent.commitCoAuthorOff": "Tüm ajanların commit'lerine BrewBot'u ortak yazar olarak eklemeyi durdur.",
+  "status.agent.commitCoAuthorOn": "Tüm ajanların commit'lerine BrewBot'u yeniden ortak yazar olarak ekle.",
   "status.agent.browserProfileNew":
     "Yeni {profile} tarayıcı profilini oluştur ve {agents} ajanlarını oraya taşı. Hiç oturum açma bilgisi yoktur. Açık sekmeleri kapanır.",
   "status.agent.browserProfileShared":
@@ -91,25 +91,25 @@ export const messages = {
     "{agents} ajanlarının her birine kendi tarayıcı profilini ver. Açık sekmeleri kapanır.",
   "status.agent.addFolders": "{agent} için {folders} içindeki dosyaları değiştirme izni ver.",
   "status.agent.newAgentFolders": "{agent} ajanını oluştur ve {folders} içindeki dosyaları değiştirmesine izin ver.",
-  "status.agent.feedbackSending": "Geri bildiriminiz OpenBot ekibine gönderiliyor…",
+  "status.agent.feedbackSending": "Geri bildiriminiz BrewBot ekibine gönderiliyor…",
   "status.agent.workflowDelete":
     "{title} iş akışını çalıştırmaları ve sürümleriyle birlikte silin. Açık adımları durur.",
   "status.agent.deleteAgents": "{agents} ajanlarını sohbetleri ve dosyalarıyla birlikte silin. Bu işlem geri alınamaz.",
-  "status.agent.nearSignatureReceived": "OpenBot imzayı aldı. Bu sekmeyi kapatabilirsiniz.",
-  "status.agent.nearSignatureUnknown": "OpenBot bu imzayı beklemiyor. OpenBot'ta yeniden başlatın.",
+  "status.agent.nearSignatureReceived": "BrewBot imzayı aldı. Bu sekmeyi kapatabilirsiniz.",
+  "status.agent.nearSignatureUnknown": "BrewBot bu imzayı beklemiyor. BrewBot'ta yeniden başlatın.",
   "status.agent.nearPayment": "{domain} için kripto cüzdandan {recipient} alıcısına {amount} {symbol} öde: {reason}",
   "status.agent.nearPaymentSending": "{domain} için {amount} ödeniyor: {reason}",
   "status.agent.nearPaymentPaid": "{domain} için {amount} ödendi: {reason}",
   "status.agent.nearPaymentNotPaid": "Ödenmedi: {domain} için {amount}: {reason}",
   "status.agent.nearPaymentUncertain": "Onaylanmadı: {domain} için {amount}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Tüm ajanlar günde en fazla {amount} USD ödeyebilir. Bunu daha sonra OpenBot'ta değiştirebilirsiniz.",
+    "Tüm ajanlar günde en fazla {amount} USD ödeyebilir. Bunu daha sonra BrewBot'ta değiştirebilirsiniz.",
   "status.agent.nearSummaryGrant":
-    "Bu OpenBot uygulamasının {days} gün boyunca, kurallarınız dahilinde cüzdandan ödeme yapmasına izin ver.",
+    "Bu BrewBot uygulamasının {days} gün boyunca, kurallarınız dahilinde cüzdandan ödeme yapmasına izin ver.",
   "status.agent.nearSummaryBudget": "Cüzdanın günlük bütçesini {amount} USD olarak değiştir.",
   "status.agent.nearSummaryAutoPay":
-    "Bir ödeme kuralı izin verdiğinde OpenBot'un imzanız olmadan ödeme yapmasına izin ver. Diğer ödemeler için yine sohbette size sorulur.",
-  "status.agent.nearSummaryManualPay": "Hiç ödeme kuralı kalmadı. OpenBot her ödeme için yeniden imzanızı ister.",
+    "Bir ödeme kuralı izin verdiğinde BrewBot'un imzanız olmadan ödeme yapmasına izin ver. Diğer ödemeler için yine sohbette size sorulur.",
+  "status.agent.nearSummaryManualPay": "Hiç ödeme kuralı kalmadı. BrewBot her ödeme için yeniden imzanızı ister.",
   "status.agent.nearSummaryPayment": "{recipient} alıcısına {amount} ödemesini onayla.",
   "status.agent.nearSummaryFreeze": "Siz ödemeleri sürdürene kadar ajanlar bu cüzdandan ödeme yapamaz.",
   "status.agent.nearSummaryUnfreeze": "Ajanlar kurallarınız dahilinde bu cüzdandan yeniden ödeme yapabilir.",
@@ -185,8 +185,8 @@ export const messages = {
   "status.agent.planStopped": "Ajan, planında açık adımlar varken durdu. Devam etmesi için bir mesaj gönderin.",
   "status.agent.turnStopped": "Ajan durdu.",
   "status.agent.restartStopped":
-    "OpenBot, ajan işini bitirmeden yeniden başladı. Devam etmesi için bir mesaj gönderin.",
-  "status.agent.restartContinues": "OpenBot, ajan işini bitirmeden yeniden başladı. Ajan devam ediyor.",
+    "BrewBot, ajan işini bitirmeden yeniden başladı. Devam etmesi için bir mesaj gönderin.",
+  "status.agent.restartContinues": "BrewBot, ajan işini bitirmeden yeniden başladı. Ajan devam ediyor.",
   "status.agent.continuationLimitReached":
     "Ajan, istek bitmeden durdu. Kendi başına tekrar devam edemez. Devam etmesi için bir mesaj gönderin.",
   "status.agent.compactionContinues": "Ajan bağlamını sıkıştırırken bağlantı kesildi. Ajan devam ediyor.",

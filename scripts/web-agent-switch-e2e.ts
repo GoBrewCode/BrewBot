@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e } from "./channel-e2e-support";
 import {

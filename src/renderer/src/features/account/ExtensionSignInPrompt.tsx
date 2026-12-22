@@ -6,8 +6,8 @@ import {
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
   isExtensionSignInSnoozedForever,
-} from "@openbot/contracts/extension-sign-in";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/extension-sign-in";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertContent,
@@ -24,8 +24,8 @@ import {
   DropdownMenu,
   ShieldCheck,
   TriangleAlert,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, Match, Show, Switch } from "solid-js";
 
 export interface ExtensionSignInPromptCalls {

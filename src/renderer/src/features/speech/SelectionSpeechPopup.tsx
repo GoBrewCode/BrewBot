@@ -3,13 +3,13 @@ import {
   SELECTION_POPUP_GROWTH,
   type SelectionPopupAction,
   type SelectionPopupState,
-} from "@openbot/contracts/ipc";
-import { Button, Settings, Volume2, X } from "@openbot/ui";
-import { StopIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { VoiceWaveform } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { createMotion, LIQUID_CLOSE, LIQUID_OPEN, stagedCurve } from "@openbot/ui/liquid";
-import { useText } from "@openbot/ui/text";
-import { clamp } from "@openbot/ui/utils";
+} from "@brewbot/contracts/ipc";
+import { Button, Settings, Volume2, X } from "@brewbot/ui";
+import { StopIcon } from "@brewbot/ui/features/conversation/ConversationIcons";
+import { VoiceWaveform } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { createMotion, LIQUID_CLOSE, LIQUID_OPEN, stagedCurve } from "@brewbot/ui/liquid";
+import { useText } from "@brewbot/ui/text";
+import { clamp } from "@brewbot/ui/utils";
 import { createSignal, onSettled } from "solid-js";
 import { speechPort } from "./speech-port";
 

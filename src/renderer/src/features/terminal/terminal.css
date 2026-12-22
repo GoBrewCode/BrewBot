@@ -6,21 +6,21 @@
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  color: var(--openbot-text-muted);
-  font-family: var(--openbot-font-mono);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-family: var(--brewbot-font-mono);
+  font-size: var(--brewbot-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .agent-terminal-alert {
-  margin: var(--openbot-space-2) var(--openbot-space-3) 0;
+  margin: var(--brewbot-space-2) var(--brewbot-space-3) 0;
 }
 
 .agent-terminal-host {
   min-height: 0;
   flex: 1;
-  padding: var(--openbot-space-2) var(--openbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
 }
 
 .agent-terminal-host .xterm {
@@ -32,9 +32,9 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-2) var(--openbot-space-3);
-  border-top: 1px solid var(--openbot-border);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
 }

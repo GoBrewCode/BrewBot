@@ -8,8 +8,8 @@ import {
   type WorkflowRun,
   type WorkflowRunDetail,
   type WorkflowRunSource,
-} from "@openbot/contracts/ipc";
-import type { AppFormat, AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppFormat, AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   ArrowLeft,
   Button,
@@ -32,7 +32,7 @@ import {
   Stop,
   UserCheck,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";

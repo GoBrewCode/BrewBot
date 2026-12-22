@@ -1,5 +1,5 @@
-import type { ConnectorMessagingPlatform, MessagingConnection } from "@openbot/contracts/ipc";
-import type { AppMobileMessages, MobileTextKey } from "@openbot/i18n/mobile";
+import type { ConnectorMessagingPlatform, MessagingConnection } from "@brewbot/contracts/ipc";
+import type { AppMobileMessages, MobileTextKey } from "@brewbot/i18n/mobile";
 
 export const MOBILE_CONNECTOR_IDS = [
   "slack",

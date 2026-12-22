@@ -1,6 +1,6 @@
-import { ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import type { AgentMessage } from "@openbot/ui/data";
+import { ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import type { AgentMessage } from "@brewbot/ui/data";
 
 export interface TimelineRow {
   id: string;

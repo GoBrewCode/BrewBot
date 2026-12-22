@@ -1,4 +1,4 @@
-import { type ConversationMemoryChange, countConversationMemoryChanges } from "@openbot/contracts/ipc";
+import { type ConversationMemoryChange, countConversationMemoryChanges } from "@brewbot/contracts/ipc";
 import type { ChatMessage } from "@/features/chat/model/chat-messages";
 import type { MobileText } from "@/shared/lib/text";
 import { useText } from "@/shared/lib/text";

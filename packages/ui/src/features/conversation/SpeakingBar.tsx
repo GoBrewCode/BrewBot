@@ -1,9 +1,9 @@
-import { Button } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { StopIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { VoiceWaveform } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@brewbot/ui";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { StopIcon } from "@brewbot/ui/features/conversation/ConversationIcons";
+import { VoiceWaveform } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { useText } from "@brewbot/ui/text";
 
 export interface SpeakingBarProps {
   agent: AgentProfile;

@@ -165,7 +165,7 @@ export const messages = {
   "sidebar.delete.pending": "刪除中…",
   "sidebar.delete.title": "要刪除 {name} 嗎？",
   "sidebar.delete.agentDescription":
-    "這會從應用中移除該助手及其 OpenBot 對話，並刪除其佇列、記憶、自動化任務和工作區。所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
+    "這會從應用中移除該助手及其 BrewBot 對話，並刪除其佇列、記憶、自動化任務和工作區。所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
   "sidebar.delete.channelDescription":
     "這會停止該頻道。它的歷史記錄會保留在「已刪除的頻道」中，僅供預覽，你可以從那裡恢復它。成員助手會保留。",
   "sidebar.delete.sectionDescription": "該資料夾內的對話和資料夾會上移一級，不會刪除任何助手或頻道。",
@@ -208,6 +208,6 @@ export const messages = {
   "sidebar.community.title": "搬把椅子，坐下聊聊。",
   "sidebar.community.body": "AI 的未來裡有你的一席之地。歡迎在 Discord 和 X 上加入社群。",
   "sidebar.community.joinDiscord": "來 Discord 社群",
-  "sidebar.community.followX": "在 X 上關注 OpenBot 官方帳號",
+  "sidebar.community.followX": "在 X 上關注 BrewBot 官方帳號",
   "sidebar.community.dismiss": "不再顯示社群邀請",
 } as const satisfies PartialTranslation<typeof source>;

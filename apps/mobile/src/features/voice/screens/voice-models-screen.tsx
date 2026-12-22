@@ -1,4 +1,4 @@
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -64,9 +64,9 @@ const READY = create<ModelState>(() => ({ phase: "ready", progress: 1, failure: 
 function useColors() {
   return {
     ink: String(useThemeColor("foreground")),
-    muted: String(useCSSVariable("--openbot-text-grouped-secondary")),
-    accent: String(useCSSVariable("--openbot-accent")),
-    danger: String(useCSSVariable("--openbot-danger-text")),
+    muted: String(useCSSVariable("--brewbot-text-grouped-secondary")),
+    accent: String(useCSSVariable("--brewbot-accent")),
+    danger: String(useCSSVariable("--brewbot-danger-text")),
   };
 }
 

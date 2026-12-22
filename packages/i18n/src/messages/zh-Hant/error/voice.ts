@@ -5,7 +5,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "無法下載語音模型。請重試。",
   "error.voice.downloadUnreachable":
-    "OpenBot 無法連線 huggingface.co 下載語音模型。請檢查網路連線和代理設定，然後重試。",
+    "BrewBot 無法連線 huggingface.co 下載語音模型。請檢查網路連線和代理設定，然後重試。",
   "error.voice.downloadDiskSpace": "磁碟可用空間不足，無法儲存語音模型。請釋放空間後重試。",
   "error.voice.downloadDamaged": "下載的語音模型已損壞，請重試。",
   "error.voice.downloadUnavailable": "huggingface.co 暫時無法傳送語音模型，請稍後重試。",
@@ -15,11 +15,11 @@ export const messages = {
   "error.voice.runtimeUnavailable": "此平台不支援本機語音轉寫。",
   "error.voice.modelUnavailable": "暫時無法使用語音模型。",
   "error.voice.transcriptionTimedOut": "語音轉寫等待超時。",
-  "error.voice.prepareRequired": "暫時無法進行本機語音轉寫。請先執行 `bun run voice:prepare`，然後重新啟動 OpenBot。",
+  "error.voice.prepareRequired": "暫時無法進行本機語音轉寫。請先執行 `bun run voice:prepare`，然後重新啟動 BrewBot。",
   "error.voice.runtimeLoadFailed":
-    "本機語音轉寫無法啟動。請更新 OpenBot，或在「設定 → 語音」中選擇雲端聽寫模型或語音伺服器。",
-  "error.voice.transcriptionFailed": "OpenBot 沒能轉寫這段錄音。",
-  "error.voice.notUnderstood": "OpenBot 沒能聽懂這段錄音。請再說一次，或在「設定 → 語音」中檢查語言和語音識別模型。",
+    "本機語音轉寫無法啟動。請更新 BrewBot，或在「設定 → 語音」中選擇雲端聽寫模型或語音伺服器。",
+  "error.voice.transcriptionFailed": "BrewBot 沒能轉寫這段錄音。",
+  "error.voice.notUnderstood": "BrewBot 沒能聽懂這段錄音。請再說一次，或在「設定 → 語音」中檢查語言和語音識別模型。",
   "error.voice.videoModelMissing": "尚未在「設定 → 語音」中設定用於錄音的語音識別模型。",
   "error.voice.videoModelMissingServer":
     "此伺服器上尚未設定語音識別模型。所有者或管理員可以在伺服器設定的「語音識別」中設定模型。",
@@ -34,16 +34,16 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "此平台不支援本機語音朗讀。",
   "error.voice.speech.modelRequired": "請在「設定 → 語音」中下載語音朗讀模型。",
   "error.voice.speech.timedOut": "朗讀回覆時超時。",
-  "error.voice.speech.failed": "OpenBot 無法朗讀這條回覆。",
+  "error.voice.speech.failed": "BrewBot 無法朗讀這條回覆。",
   "error.voice.speech.providerRefused": "{provider} 拒絕生成音訊：{reason}",
-  "error.voice.recordingNotKept": "OpenBot 無法保留這段語音錄音。",
+  "error.voice.recordingNotKept": "BrewBot 無法保留這段語音錄音。",
   "error.voice.live.timedOut": "Codex 即時語音未能及時啟動。請重試。",
   "error.voice.live.failed": "即時語音已停止：{reason}",
   "error.voice.live.disconnected": "即時語音已斷開。",
   "error.voice.live.connectionLost": "即時語音連線已中斷。取消麥克風靜音以重新開始。",
   "error.voice.live.startFailed": "無法啟動即時語音。請稍後重試，或在 設定 中關閉即時語音以用語音對話。原因：{reason}",
   "error.voice.live.hostFailed":
-    "伺服器無法啟動即時語音。如果伺服器使用的是舊版 OpenBot，請讓所有者更新那台電腦上的 OpenBot，然後重試。或者在 設定 中關閉即時語音以用語音對話。",
+    "伺服器無法啟動即時語音。如果伺服器使用的是舊版 BrewBot，請讓所有者更新那台電腦上的 BrewBot，然後重試。或者在 設定 中關閉即時語音以用語音對話。",
   "error.voice.live.signIn": "請用 ChatGPT 帳號登入 Codex 以使用即時語音。",
   "error.voice.live.chooseAccount": "此 ChatGPT 帳號無法使用即時語音。請在「設定 → 語音」中選擇方案包含語音的帳號。",
   "error.voice.live.unavailable": "OpenAI 無法啟動即時語音。問題出在 OpenAI 一方。請稍後重試。",
@@ -56,7 +56,7 @@ export const messages = {
     "Google 未接受該伺服器的 Gemini API 金鑰。伺服器所有者或管理員可以在 伺服器設定 → 助手預設值 中更改。",
   "error.voice.geminiLive.unavailable": "該 Gemini API 金鑰無法使用 Gemini 4 Live。",
   "error.voice.geminiLive.failed": "無法啟動 Gemini 即時語音：{reason}",
-  "error.voice.geminiLive.badAnswer": "Google 傳送了 OpenBot 無法讀取的回覆。請重試。",
+  "error.voice.geminiLive.badAnswer": "Google 傳送了 BrewBot 無法讀取的回覆。請重試。",
   "error.voice.geminiLive.connectionLost": "Gemini 即時語音連線已中斷。取消麥克風靜音以重新開始。",
   "error.voice.server.modelUnsupported":
     "{host} 無法使用 {model} 轉寫。請在 設定 → 語音 中為語音伺服器選擇其他聽寫模型。",

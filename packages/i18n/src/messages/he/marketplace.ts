@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "סוכנים מוכנים עם הנחיות ומיומנויות משלהם.",
   "marketplace.description.skills": "הנחיות שמלמדות סוכן משימה או כלי.",
 
-  "marketplace.plugins.missing": "התוסף הזה אינו בקטלוג של OpenBot.",
+  "marketplace.plugins.missing": "התוסף הזה אינו בקטלוג של BrewBot.",
 
   "marketplace.agents.loadingDetail": "טוען פרטי סוכן…",
   "marketplace.agents.skills": "מיומנויות",
@@ -37,16 +37,16 @@ export const messages = {
   "marketplace.agents.yours": "הסוכנים שלך",
   "marketplace.agents.all": "כל הסוכנים",
   "marketplace.agents.missing": "הסוכן הזה אינו בחנות.",
-  "marketplace.agents.trust.reviewed": "נוצר על ידי משתמש OpenBot אחר. OpenBot בדק אותו לפני שפורסם.",
+  "marketplace.agents.trust.reviewed": "נוצר על ידי משתמש BrewBot אחר. BrewBot בדק אותו לפני שפורסם.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "נוצר על ידי משתמש OpenBot אחר. OpenBot בדק אותו לפני שפורסם. אחרי ההוספה הוא יכול לפעול בשמך.",
+    "נוצר על ידי משתמש BrewBot אחר. BrewBot בדק אותו לפני שפורסם. אחרי ההוספה הוא יכול לפעול בשמך.",
   "marketplace.agents.trust.pending": "שותף על ידי יוצרו לפני ש-OpenBot בדק אותו.",
   "marketplace.agents.trust.pendingBeforeAdd":
     "שותף על ידי יוצרו לפני ש-OpenBot בדק אותו. אחרי ההוספה הוא יכול לפעול בשמך.",
   "marketplace.agents.source.pending": "עדיין לא נבדק",
 
   "marketplace.skill.loading": "טוען מיומנות",
-  "marketplace.try.readFailed": "OpenBot לא הצליח לקרוא את המיומנויות של הסוכן הזה. יש לנסות שוב.",
+  "marketplace.try.readFailed": "BrewBot לא הצליח לקרוא את המיומנויות של הסוכן הזה. יש לנסות שוב.",
   "marketplace.try.enable": "יש להפעיל את המיומנות הזו בהגדרות הסוכן כדי לנסות אותה.",
   "marketplace.try.repair": "יש לתקן את המיומנות הזו בהגדרות הסוכן כדי לנסות אותה.",
   "marketplace.try.update": "יש לעדכן את המיומנות הזו כדי לנסות את הגרסה הזו.",
@@ -132,8 +132,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "מגיבים לפוסט ב-X עם @openbot_, וסוכן עושה את העבודה",
   "marketplace.xApp.description":
-    "X מוסיף לשרת הזה סוכן אחד, שגם הוא נקרא X. ב-X אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה: לסכם, לתרגם, לנסח טיוטת תגובה, לשמור הערה או להגדיר תזכורת. התוסף של OpenBot ל-Chrome קורא את הפוסט ושולח אותו לסוכן X, ו-X מפרסם את התגובה שלך כרגיל. התשובה ממתינה בצ'אט של X ב-OpenBot. סוכן X אף פעם לא מפרסם, לא עושה לייק, לא עוקב ולא שולח הודעות ב-X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X מוסיף לשרת הזה סוכן אחד, שגם הוא נקרא X. ב-X אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה: לסכם, לתרגם, לנסח טיוטת תגובה, לשמור הערה או להגדיר תזכורת. התוסף של BrewBot ל-Chrome קורא את הפוסט ושולח אותו לסוכן X, ו-X מפרסם את התגובה שלך כרגיל. התשובה ממתינה בצ'אט של X ב-OpenBot. סוכן X אף פעם לא מפרסם, לא עושה לייק, לא עוקב ולא שולח הודעות ב-X.",
+  "marketplace.xApp.developer": "BrewBot",
   "marketplace.xApp.notSetUp": "לא הוגדר",
   "marketplace.xApp.setUp": "הגדרה",
   "marketplace.xApp.howTitle": "איך זה עובד",
@@ -141,27 +141,27 @@ export const messages = {
   "marketplace.xApp.howReply": "אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה, למשל „@openbot_ סכם את זה”.",
   "marketplace.xApp.howSendTitle": "התוסף שולח אותו.",
   "marketplace.xApp.howSend":
-    "OpenBot ל-Chrome קורא את הפוסט ואת הפוסטים שמעליו ושולח אותם לסוכן X. X מפרסם את התגובה שלך כרגיל.",
+    "BrewBot ל-Chrome קורא את הפוסט ואת הפוסטים שמעליו ושולח אותם לסוכן X. X מפרסם את התגובה שלך כרגיל.",
   "marketplace.xApp.howWorkTitle": "X עושה את העבודה.",
   "marketplace.xApp.howWork": "התשובה ממתינה בצ'אט של X ב-OpenBot. שום דבר מ-OpenBot לא מופיע ב-X.",
   "marketplace.xApp.agentTitle": "סוכן",
   "marketplace.xApp.agentDescription": "X עונה בצ'אט משלו על כל פוסט שנשלח מ-X.",
   "marketplace.xApp.extensionTitle": "ב-Chrome",
-  "marketplace.xApp.extensionDescription": "X עובד רק דרך התוסף של OpenBot ל-Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot ל-Chrome",
+  "marketplace.xApp.extensionDescription": "X עובד רק דרך התוסף של BrewBot ל-Chrome.",
+  "marketplace.xApp.extensionName": "BrewBot ל-Chrome",
   "marketplace.xApp.extensionNote":
     "יש לפתוח את פאנל הצד של התוסף ולהתחבר לשרת הזה. התוסף קורא פוסט רק כשמגיבים עם @openbot_.",
   "marketplace.xApp.getExtension": "התקנת התוסף",
   "marketplace.xApp.stepExtension": "תוסף",
   "marketplace.xApp.stepAgent": "סוכן",
   "marketplace.xApp.next": "הבא",
-  "marketplace.xApp.extensionStepTitle": "הוספת OpenBot ל-Chrome",
+  "marketplace.xApp.extensionStepTitle": "הוספת BrewBot ל-Chrome",
   "marketplace.xApp.extensionStepDescription": "התוסף קורא פוסט ב-X כשמגיבים עם @openbot_ ושולח אותו לשרת הזה.",
-  "marketplace.xApp.extensionStepStore": "פתיחת הדף של OpenBot ב-Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "פתיחת הדף של BrewBot ב-Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "לחיצה על „הוספה ל-Chrome”",
-  "marketplace.xApp.extensionStepSignIn": "פתיחת פאנל הצד של OpenBot והתחברות לשרת הזה",
+  "marketplace.xApp.extensionStepSignIn": "פתיחת פאנל הצד של BrewBot והתחברות לשרת הזה",
   "marketplace.xApp.agentStepTitle": "הוספת סוכן X",
-  "marketplace.xApp.agentStepDescription": "X מקבל את הפוסטים שנשלחים מ-X. OpenBot מוסיף אותו לשרת הזה.",
+  "marketplace.xApp.agentStepDescription": "X מקבל את הפוסטים שנשלחים מ-X. BrewBot מוסיף אותו לשרת הזה.",
   "marketplace.xApp.agentDoesReceive": "מקבל כל פוסט שמגיבים עליו ב-X עם @openbot_",
   "marketplace.xApp.agentDoesWork": "מסכם, מתרגם, מנסח טיוטות תגובה, שומר הערות ומגדיר תזכורות",
   "marketplace.xApp.agentDoesNoPost": "אף פעם לא מפרסם ב-X: התשובה ממתינה בצ'אט שלו",
@@ -196,24 +196,24 @@ export const messages = {
   "marketplace.app.setup.account": "יש להתחבר לחשבון {name} שלך בדפדפן.",
   "marketplace.app.setup.key": "נדרש מפתח API מחשבון {name} שלך.",
   "marketplace.app.setup.keySaved": "{field} נשמר ב-{host}.",
-  "marketplace.app.account.removeDescription": "OpenBot מוחק את ההתחברות של החשבון הזה ב-{host}.",
+  "marketplace.app.account.removeDescription": "BrewBot מוחק את ההתחברות של החשבון הזה ב-{host}.",
   "marketplace.app.setup.desktop": "פועל באפליקציית שולחן העבודה של {name} בכתובת {address}.",
   "marketplace.app.setup.desktopConnected": "מחובר אל {address}.",
   "marketplace.app.setup.open": "אין צורך בהתחברות או במפתח.",
   "marketplace.app.blocked.update":
-    "ב-{host} פועלת גרסה ישנה של OpenBot שלא יכולה לחבר אפליקציות. עדכנו את OpenBot ב-{host}, או בקשו מהבעלים לעדכן אותה.",
+    "ב-{host} פועלת גרסה ישנה של BrewBot שלא יכולה לחבר אפליקציות. עדכנו את BrewBot ב-{host}, או בקשו מהבעלים לעדכן אותה.",
   "marketplace.app.blocked.member":
-    "רק בעלים או מנהל של {host} יכולים לחבר שם אפליקציות. בקשו מאחד מהם לחבר את {name}, או לעדכן את OpenBot ב-{host} כדי שחברים יוכלו לחבר אפליקציות.",
-  "marketplace.app.blocked.mac": "{name} פועל רק ב-Mac שמריץ את OpenBot.",
+    "רק בעלים או מנהל של {host} יכולים לחבר שם אפליקציות. בקשו מאחד מהם לחבר את {name}, או לעדכן את BrewBot ב-{host} כדי שחברים יוכלו לחבר אפליקציות.",
+  "marketplace.app.blocked.mac": "{name} פועל רק ב-Mac שמריץ את BrewBot.",
   "marketplace.app.connectAgain": "חיבור מחדש",
   "marketplace.app.automation.askOnInstall": "בקשת גישה מ-macOS בהתקנה",
   "marketplace.app.automation.title": "גישה לאפליקציות של Apple",
   "marketplace.app.automation.description": "macOS מציג בקשה אחת לכל אפליקציה. אפליקציה סגורה נפתחת לרגע ואז נסגרת.",
   "marketplace.app.automation.request": "בקשת גישה",
-  "marketplace.app.automation.allowed": "OpenBot יכול עכשיו לשלוט בכל האפליקציות של Apple.",
+  "marketplace.app.automation.allowed": "BrewBot יכול עכשיו לשלוט בכל האפליקציות של Apple.",
   "marketplace.app.automation.refused":
-    "macOS לא אישר גישה אל {apps}. יש לאפשר את OpenBot ב-System Settings › Privacy & Security › Automation.",
-  "marketplace.app.automation.failed": "OpenBot לא הצליח לשאול את macOS לגבי {apps}. יש לנסות שוב.",
+    "macOS לא אישר גישה אל {apps}. יש לאפשר את BrewBot ב-System Settings › Privacy & Security › Automation.",
+  "marketplace.app.automation.failed": "BrewBot לא הצליח לשאול את macOS לגבי {apps}. יש לנסות שוב.",
   "marketplace.app.automation.app.calendar": "יומן",
   "marketplace.app.automation.app.contacts": "אנשי קשר",
   "marketplace.app.automation.app.mail": "דואר",
@@ -235,7 +235,7 @@ export const messages = {
     "מהו ה-health factor של 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c, ועד כמה הוא רחוק מפירוק?",
   "marketplace.plugin.t3Code.tagline": "הפעלה ומעקב של שרשורי T3 Code",
   "marketplace.plugin.t3Code.description":
-    "סוכנים מתחילים שרשורי T3 Code בפרויקטים שלך, ממתינים להם וקוראים את התוצאות. T3 Code קובע מה OpenBot רשאי לעשות: Read only, Supervised או Full access.",
+    "סוכנים מתחילים שרשורי T3 Code בפרויקטים שלך, ממתינים להם וקוראים את התוצאות. T3 Code קובע מה BrewBot רשאי לעשות: Read only, Supervised או Full access.",
   "marketplace.plugin.t3Code.app": "שרשורים, פרויקטים ומודלים של סביבת T3 Code.",
   "marketplace.plugin.t3Code.prompt.launch": "התחל בפרויקט שלי שרשור T3 Code שמתקן את הבדיקה שנכשלת.",
   "marketplace.plugin.t3Code.prompt.wait": "המתן עד ששרשורי ה-T3 Code שלי יסתיימו ואמור לי אילו מהם צריכים תשובה.",
@@ -245,7 +245,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "התחברות",
   "marketplace.t3Code.step.agents": "סוכנים",
   "marketplace.t3Code.where.title": "איפה T3 Code פועל?",
-  "marketplace.t3Code.where.description": "OpenBot מתחבר לשרת ה-MCP של T3 Code הזה.",
+  "marketplace.t3Code.where.description": "BrewBot מתחבר לשרת ה-MCP של T3 Code הזה.",
   "marketplace.t3Code.where.choice": "איפה T3 Code פועל",
   "marketplace.t3Code.where.here": "המחשב הזה",
   "marketplace.t3Code.where.server": "השרת {name}",
@@ -298,7 +298,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "שמור ב-Cobrain הערה עם מה שעשינו היום ומה נשאר.",
   "marketplace.plugin.honcho.tagline": "הזיכרון שלך בכל כלי ה-AI",
   "marketplace.plugin.honcho.description":
-    "Honcho של Plastic Labs נותן לסוכנים זיכרון לטווח ארוך עליך, שכלי AI אחרים שחיברת יכולים לשתף. הסוכנים שומרים את מה שהם לומדים, ו-Honcho מסיק ממנו מודל של ההעדפות, המטרות ודרכי העבודה שלך. הסוכנים שואלים אותו שאלות לפני שהם מתחילים. לסוכני OpenBot יש גם זיכרון משלהם; Honcho הוא הזיכרון שעובר איתך לכלים אחרים. הודעות שהסוכנים שומרים נשלחות לחשבון Honcho שלך.",
+    "Honcho של Plastic Labs נותן לסוכנים זיכרון לטווח ארוך עליך, שכלי AI אחרים שחיברת יכולים לשתף. הסוכנים שומרים את מה שהם לומדים, ו-Honcho מסיק ממנו מודל של ההעדפות, המטרות ודרכי העבודה שלך. הסוכנים שואלים אותו שאלות לפני שהם מתחילים. לסוכני BrewBot יש גם זיכרון משלהם; Honcho הוא הזיכרון שעובר איתך לכלים אחרים. הודעות שהסוכנים שומרים נשלחות לחשבון Honcho שלך.",
   "marketplace.plugin.honcho.app": "שמירה ושאילתות של זיכרון לטווח ארוך בסביבות העבודה שלך ב-Honcho דרך שרת MCP אחד.",
   "marketplace.plugin.honcho.prompt.recall": "לפני שנתחיל, שאל את Honcho מה הוא יודע על הדרך שבה אני אוהב לעבוד.",
   "marketplace.plugin.honcho.prompt.save": "שמור ב-Honcho את ההחלטות מהשרשור הזה.",
@@ -306,7 +306,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "צור מפתח ב-app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "זיכרון שלומד עם הזמן",
   "marketplace.plugin.hindsight.description":
-    "Hindsight של Vectorize נותן לסוכנים זיכרון לטווח ארוך ב-Hindsight Cloud. הסוכנים שומרים עובדות ואירועים, מאחזרים אותם לפי משמעות, זמן וישות, ומהרהרים בהם כדי ליצור מודלים מנטליים. הזיכרונות נשמרים בבנקים, והסוכנים יכולים ליצור בנק לכל פרויקט או אדם. לסוכני OpenBot יש גם זיכרון משלהם; Hindsight הוא הזיכרון שכלי AI אחרים שחיברת יכולים לשתף. מה שהסוכנים שומרים נשלח לחשבון Hindsight Cloud שלך.",
+    "Hindsight של Vectorize נותן לסוכנים זיכרון לטווח ארוך ב-Hindsight Cloud. הסוכנים שומרים עובדות ואירועים, מאחזרים אותם לפי משמעות, זמן וישות, ומהרהרים בהם כדי ליצור מודלים מנטליים. הזיכרונות נשמרים בבנקים, והסוכנים יכולים ליצור בנק לכל פרויקט או אדם. לסוכני BrewBot יש גם זיכרון משלהם; Hindsight הוא הזיכרון שכלי AI אחרים שחיברת יכולים לשתף. מה שהסוכנים שומרים נשלח לחשבון Hindsight Cloud שלך.",
   "marketplace.plugin.hindsight.app": "שמירה, אחזור והרהור בזיכרונות בבנקים שלך ב-Hindsight Cloud דרך שרת MCP אחד.",
   "marketplace.plugin.hindsight.prompt.recall": "לפני שנתחיל, אחזר מ-Hindsight מה אנחנו יודעים על הפרויקט הזה.",
   "marketplace.plugin.hindsight.prompt.retain": "שמור ב-Hindsight את ההחלטות והשאלות הפתוחות מהשרשור הזה.",
@@ -323,7 +323,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "חלץ את סמלי השיווק ברזולוציה 2x עבור חבילת האפליקציה.",
   "marketplace.plugin.paper.tagline": "משתמש ב-Paper Desktop",
   "marketplace.plugin.paper.description":
-    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובץ העיצוב הפתוח ב-Paper Desktop: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתקין את Paper Desktop, לפתוח אותו פעם אחת ולפתוח קובץ לפני ההתחלה. OpenBot מפעיל את ה-CLI של Paper ש-Paper Desktop מתקין. Paper לא צריך מפתח. כלי כתיבה משנים את הקובץ הפתוח, לכן יש לבדוק כל כתיבה לפני האישור.",
+    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובץ העיצוב הפתוח ב-Paper Desktop: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתקין את Paper Desktop, לפתוח אותו פעם אחת ולפתוח קובץ לפני ההתחלה. BrewBot מפעיל את ה-CLI של Paper ש-Paper Desktop מתקין. Paper לא צריך מפתח. כלי כתיבה משנים את הקובץ הפתוח, לכן יש לבדוק כל כתיבה לפני האישור.",
   "marketplace.plugin.paper.app":
     "קורא וכותב את הקובץ הפתוח ב-Paper Desktop, דרך שרת ה-MCP המקומי ש-Paper CLI מעביר. דורש Paper Desktop עם קובץ פתוח.",
   "marketplace.plugin.paper.prompt.implement": "ממש את מסגרת Paper שנבחרה בבסיס הקוד הזה, לפי מוסכמות הקוד שלנו.",
@@ -331,7 +331,7 @@ export const messages = {
   "marketplace.plugin.paper.prompt.tokens": "פרט את אסימוני העיצוב בקובץ Paper הפתוח והשווה אותם לערכת הנושא שלנו.",
   "marketplace.plugin.paperCloud.tagline": "בלי Paper Desktop",
   "marketplace.plugin.paperCloud.description":
-    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובצי העיצוב שלך ב-Paper: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתחבר עם חשבון Paper. OpenBot מתחבר לשרת ה-MCP המרוחק של Paper, כך שאין צורך ב-Paper Desktop, גם כשהסוכנים פועלים על שרת. Paper מגדיר את השרת הזה כגישה מוקדמת. כלי כתיבה משנים את הקובץ שלך, לכן יש לבדוק כל כתיבה לפני האישור.",
+    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובצי העיצוב שלך ב-Paper: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתחבר עם חשבון Paper. BrewBot מתחבר לשרת ה-MCP המרוחק של Paper, כך שאין צורך ב-Paper Desktop, גם כשהסוכנים פועלים על שרת. Paper מגדיר את השרת הזה כגישה מוקדמת. כלי כתיבה משנים את הקובץ שלך, לכן יש לבדוק כל כתיבה לפני האישור.",
   "marketplace.plugin.paperCloud.app":
     "קורא וכותב את קובצי ה-Paper שלך, דרך שרת ה-MCP המרוחק של Paper. כל משתמש מתחבר עם חשבון Paper משלו.",
   "marketplace.plugin.paperCloud.prompt.tokens":
@@ -362,7 +362,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "סכם את עשר השיחות האחרונות של סוכן הקול של התמיכה שלי.",
   "marketplace.plugin.appleApps.tagline": "דואר, יומן ועוד ב-Mac שלך",
   "marketplace.plugin.appleApps.description":
-    "Apple apps מאפשר לסוכנים להשתמש ב-Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari ב-Mac הזה. הוא עובד רק ב-macOS. OpenBot מפעיל את mcp-icloud, שרת קהילתי שלא נוצר על ידי Apple או OpenBot. השרת שולט באפליקציות דרך AppleScript, במחשב הזה, ולא צריך חשבון ולא מפתח. בהתקנה OpenBot יכול לבקש מ-macOS גישה לכל האפליקציות האלה בבת אחת, עם בקשה אחת לכל אפליקציה. אם לא, macOS שואל בפעם הראשונה שסוכן משתמש באפליקציה. כדי לשנות זאת מאוחר יותר, יש לפתוח System Settings › Privacy & Security › Automation. סוכנים יכולים לשלוח אימייל והודעות iMessage ולשנות או למחוק אירועים, אנשי קשר ותזכורות, לכן יש לבדוק כל כתיבה לפני האישור. מה שהכלים קוראים, כמו טקסט של אימייל, נשלח לספק המודל של הסוכן.",
+    "Apple apps מאפשר לסוכנים להשתמש ב-Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari ב-Mac הזה. הוא עובד רק ב-macOS. BrewBot מפעיל את mcp-icloud, שרת קהילתי שלא נוצר על ידי Apple או BrewBot. השרת שולט באפליקציות דרך AppleScript, במחשב הזה, ולא צריך חשבון ולא מפתח. בהתקנה BrewBot יכול לבקש מ-macOS גישה לכל האפליקציות האלה בבת אחת, עם בקשה אחת לכל אפליקציה. אם לא, macOS שואל בפעם הראשונה שסוכן משתמש באפליקציה. כדי לשנות זאת מאוחר יותר, יש לפתוח System Settings › Privacy & Security › Automation. סוכנים יכולים לשלוח אימייל והודעות iMessage ולשנות או למחוק אירועים, אנשי קשר ותזכורות, לכן יש לבדוק כל כתיבה לפני האישור. מה שהכלים קוראים, כמו טקסט של אימייל, נשלח לספק המודל של הסוכן.",
   "marketplace.plugin.appleApps.app":
     "Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari, דרך שרת mcp-icloud המקומי. דורש macOS וגישת Automation.",
   "marketplace.plugin.appleApps.prompt.unread": "סכם את האימיילים שלא נקראו ב-Apple Mail מהיום.",
@@ -574,7 +574,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "הוסף את פריטי הפעולה האלה ככרטיסים ללוח Trello שלי.",
   "marketplace.plugin.gmail.tagline": "חיפוש אימייל, טיוטות ותוויות",
   "marketplace.plugin.gmail.description":
-    "Gmail מאפשר לסוכנים לחפש ולקרוא שרשורי אימייל והודעות, לכתוב טיוטות, להוסיף ולהסיר תוויות, ליצור תוויות, להעביר אימייל לאשפה ולהחזיר ממנה, ולסמן אימייל כספאם. סוכן שולח אימייל רק באישור: הוא כותב טיוטה, OpenBot מציג את הנמענים, הנושא והגוף, והאימייל נשלח רק כשבעל השרת או מנהל לוחצים על שליחה. סוכנים לא יכולים למחוק אימייל לצמיתות. זהו שרת ה-MCP הרשמי של Gmail מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אימייל מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אימייל לא מהימן.",
+    "Gmail מאפשר לסוכנים לחפש ולקרוא שרשורי אימייל והודעות, לכתוב טיוטות, להוסיף ולהסיר תוויות, ליצור תוויות, להעביר אימייל לאשפה ולהחזיר ממנה, ולסמן אימייל כספאם. סוכן שולח אימייל רק באישור: הוא כותב טיוטה, BrewBot מציג את הנמענים, הנושא והגוף, והאימייל נשלח רק כשבעל השרת או מנהל לוחצים על שליחה. סוכנים לא יכולים למחוק אימייל לצמיתות. זהו שרת ה-MCP הרשמי של Gmail מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אימייל מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אימייל לא מהימן.",
   "marketplace.plugin.gmail.app":
     "חיפוש אימייל, טיוטות, תוויות ואשפה, דרך שרת ה-MCP של Gmail מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.gmail.prompt.unread": "סכם את האימיילים שלא קראתי מהיום.",
@@ -667,8 +667,8 @@ export const messages = {
   "marketplace.skills.source.all": "הכול",
   "marketplace.skills.source.verified": "מאומת",
   "marketplace.skills.source.public": "ציבורי",
-  "marketplace.skills.source.verifiedLong": "מאומת על ידי OpenBot",
-  "marketplace.skills.source.publicLong": "נבדק על ידי OpenBot",
+  "marketplace.skills.source.verifiedLong": "מאומת על ידי BrewBot",
+  "marketplace.skills.source.publicLong": "נבדק על ידי BrewBot",
   "marketplace.skills.sortLabel": "מיון",
   "marketplace.skills.sortName": "מיון: {name}",
   "marketplace.skills.sort.installs": "הנפוצים ביותר",
@@ -691,7 +691,7 @@ export const messages = {
   "marketplace.skills.origin.github": "מ-GitHub · {repository}",
   "marketplace.skills.github.search": "חיפוש, או הדבקת קישור GitHub",
   "marketplace.skills.github.reading": "מחפש מיומנויות במאגר",
-  "marketplace.skills.github.trust": "OpenBot לא בדק מיומנויות מ-GitHub. יש לקרוא מיומנות לפני שמוסיפים אותה.",
+  "marketplace.skills.github.trust": "BrewBot לא בדק מיומנויות מ-GitHub. יש לקרוא מיומנות לפני שמוסיפים אותה.",
   "marketplace.skills.github.source": "GitHub · {repository} ב-{commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "פתיחת {repository} ב-GitHub",
@@ -796,7 +796,7 @@ export const messages = {
   "marketplace.thisAgent": "הסוכן הזה",
   "marketplace.plugin.outlookMail.tagline": "חיפוש דוא״ל, טיוטות ותיקיות",
   "marketplace.plugin.outlookMail.description":
-    "Outlook Mail מאפשר לסוכנים לחפש ולקרוא הודעות ושיחות דוא״ל, לכתוב ולערוך טיוטות, לארגן תיקיות ולסמן הודעות כנקראו או בדגל. סוכן שולח דוא״ל רק באישור: הוא כותב טיוטה, OpenBot מציג את הנמענים, הנושא והתוכן, וההודעה נשלחת רק כשבעל השרת או מנהל לוחץ על שלח. סוכנים אינם יכולים למחוק דוא״ל רגיל לצמיתות. עובד עם חשבונות Outlook.com אישיים וחשבונות עבודה או לימודים של Microsoft 365 דרך Microsoft Graph ישירות מהשרת הזה. הודעה מאדם אחר עלולה להכיל הנחיות לסוכן, לכן בדוק מה הסוכן עושה לאחר קריאת דוא״ל לא מהימן.",
+    "Outlook Mail מאפשר לסוכנים לחפש ולקרוא הודעות ושיחות דוא״ל, לכתוב ולערוך טיוטות, לארגן תיקיות ולסמן הודעות כנקראו או בדגל. סוכן שולח דוא״ל רק באישור: הוא כותב טיוטה, BrewBot מציג את הנמענים, הנושא והתוכן, וההודעה נשלחת רק כשבעל השרת או מנהל לוחץ על שלח. סוכנים אינם יכולים למחוק דוא״ל רגיל לצמיתות. עובד עם חשבונות Outlook.com אישיים וחשבונות עבודה או לימודים של Microsoft 365 דרך Microsoft Graph ישירות מהשרת הזה. הודעה מאדם אחר עלולה להכיל הנחיות לסוכן, לכן בדוק מה הסוכן עושה לאחר קריאת דוא״ל לא מהימן.",
   "marketplace.plugin.outlookMail.app":
     "חיפוש דוא״ל, קריאה, טיוטות וארגון תיקיות לחשבונות Outlook.com אישיים ו-Microsoft 365.",
   "marketplace.plugin.outlookMail.prompt.unread": "סכם את הודעות ה-Outlook שלא נקראו מהיום.",

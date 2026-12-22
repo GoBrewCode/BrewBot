@@ -3,7 +3,7 @@ import {
   githubConnectorAccountsState,
   type HostGitHubConnectorStatus,
   MAX_GITHUB_CONNECTOR_ACCOUNTS,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { UseQueryResult } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { router } from "expo-router";

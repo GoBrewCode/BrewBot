@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_PROVIDERS,
   type AgentTask,
@@ -18,29 +18,29 @@ import {
   type MeetModelRequest,
   type MeetModelSettings,
   type QueuedMessageReceipt,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_ARCHIVED_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-archived-threads-v1";
-import { AGENT_MEET_MODEL_CAPABILITY, MEET_MODEL_ROUTE } from "@openbot/contracts/team-protocol/agent-meet-model-v1";
-import { AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_ARCHIVED_THREADS_ROUTES } from "@brewbot/contracts/team-protocol/agent-archived-threads-v1";
+import { AGENT_MEET_MODEL_CAPABILITY, MEET_MODEL_ROUTE } from "@brewbot/contracts/team-protocol/agent-meet-model-v1";
+import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import {
   AGENT_MEET_CAPABILITY,
   AGENT_MEET_RECOVERY_CAPABILITY,
   readTeamHostCompatibility,
   TEAM_CURRENT_CAPABILITIES,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { SPOKEN_MESSAGE_ROUTES } from "@openbot/contracts/team-protocol/spoken-message-v1";
-import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol/v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { sourceText, sourceTextValues } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { SPOKEN_MESSAGE_ROUTES } from "@brewbot/contracts/team-protocol/spoken-message-v1";
+import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol/v1";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { sourceText, sourceTextValues } from "@brewbot/i18n/source";
 import {
   appendMeetMessage,
   type MeetAction,
   type MeetTranscript,
   meetLine,
-} from "@openbot/team-client/meet-transcript";
+} from "@brewbot/team-client/meet-transcript";
 import { Effect } from "effect";
 import type { WebContents } from "electron";
 import { strFromU8, unzipSync } from "fflate";
@@ -56,7 +56,7 @@ import type { BrowserHost } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import type { MeetAvatar } from "../src/backend/meet-avatar-stream";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { createMeetModels } from "../src/main/host-voice-model";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
@@ -200,7 +200,7 @@ async function checkRemoteArchive(
 export async function checkInterruptedCall(root: string, browser: BrowserHost) {
   const folder = join(root, "restart");
   const home = join(folder, "home");
-  const db = new OpenBotDatabase(folder);
+  const db = new BrewBotDatabase(folder);
   const initial = new AgentStore(folder, home, db);
   await runCauseEffect(initial.initialize());
   const profile = { name: "Notes", description: "Test transcript", avatarSeed: "notes", avatarHue: 245 as const };
@@ -299,7 +299,7 @@ export async function checkInterruptedCall(root: string, browser: BrowserHost) {
     eventType: "conversation.updated",
   });
   db.close();
-  const database = new OpenBotDatabase(folder);
+  const database = new BrewBotDatabase(folder);
   const store = new AgentStore(folder, home, database);
   const mailbox = new MailboxStore(folder, store.sharedRoot, database);
   const service = new AgentService({
@@ -443,7 +443,7 @@ export async function checkInterruptedCall(root: string, browser: BrowserHost) {
   }
 }
 
-class MeetingLookupDatabase extends OpenBotDatabase {
+class MeetingLookupDatabase extends BrewBotDatabase {
   readonly lookedUp: string[] = [];
 
   override meetingMessages(agentId: string, mainThreadId: string, threadId: string, marker: string) {
@@ -606,7 +606,7 @@ async function checkDeferredArchive(root: string, browser: BrowserHost, followUp
   const { agentId, taskId, deliveryId } = followUp;
   const folder = join(root, "agent-data");
   for (const firstRestart of [true, false]) {
-    const database = new OpenBotDatabase(folder);
+    const database = new BrewBotDatabase(folder);
     const store = new AgentStore(folder, join(root, "home"), database);
     const mailbox = new MailboxStore(folder, store.sharedRoot, database);
     const service = new AgentService({
@@ -655,7 +655,7 @@ export async function testTranscript(
   let followUp: PendingFollowUp | undefined;
   const replies = process.argv.includes("--meet-chat") || process.argv.includes("--corrections");
   const folder = join(root, "agent-data");
-  const database = new OpenBotDatabase(folder);
+  const database = new BrewBotDatabase(folder);
   const store = new AgentStore(folder, join(root, "home"), database);
   const mailbox = new MailboxStore(folder, store.sharedRoot, database);
   const unavailableModels = new Set<MeetModelId>();

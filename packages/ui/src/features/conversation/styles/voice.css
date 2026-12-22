@@ -2,15 +2,15 @@
   display: flex;
   width: min(560px, 100%);
   align-items: center;
-  gap: var(--openbot-space-3);
-  margin: 0 auto var(--openbot-space-2);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: var(--openbot-shadow-raised);
-  padding-block: var(--openbot-space-1);
-  padding-inline: var(--openbot-space-2) var(--openbot-space-1);
-  animation: speaking-bar-in var(--openbot-duration-normal) var(--openbot-ease-out) both;
+  gap: var(--brewbot-space-3);
+  margin: 0 auto var(--brewbot-space-2);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-surface-raised);
+  box-shadow: var(--brewbot-shadow-raised);
+  padding-block: var(--brewbot-space-1);
+  padding-inline: var(--brewbot-space-2) var(--brewbot-space-1);
+  animation: speaking-bar-in var(--brewbot-duration-normal) var(--brewbot-ease-out) both;
 }
 
 @keyframes speaking-bar-in {
@@ -31,7 +31,7 @@
 .speaking-bar-waveform {
   max-width: 120px;
   flex: 0 0 auto;
-  color: var(--openbot-accent);
+  color: var(--brewbot-accent);
 }
 
 .speaking-bar-caption {
@@ -39,69 +39,69 @@
   flex: 1;
   margin: 0;
   overflow: hidden;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .covered-voice-recording {
   position: fixed;
-  z-index: calc(var(--openbot-layer-dropdown) - 1);
-  bottom: var(--openbot-space-4);
+  z-index: calc(var(--brewbot-layer-dropdown) - 1);
+  bottom: var(--brewbot-space-4);
   inset-inline: 0;
   display: flex;
-  width: min(360px, calc(100vw - 2 * var(--openbot-space-4)));
+  width: min(360px, calc(100vw - 2 * var(--brewbot-space-4)));
   align-items: center;
   margin-inline: auto;
-  gap: var(--openbot-space-2);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: var(--openbot-shadow-raised);
-  padding-block: var(--openbot-space-1);
-  padding-inline: var(--openbot-space-3) var(--openbot-space-1);
-  animation: speaking-bar-in var(--openbot-duration-normal) var(--openbot-ease-out) both;
+  gap: var(--brewbot-space-2);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-surface-raised);
+  box-shadow: var(--brewbot-shadow-raised);
+  padding-block: var(--brewbot-space-1);
+  padding-inline: var(--brewbot-space-3) var(--brewbot-space-1);
+  animation: speaking-bar-in var(--brewbot-duration-normal) var(--brewbot-ease-out) both;
 }
 
 .covered-voice-recording-icon {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  color: var(--openbot-accent);
+  color: var(--brewbot-accent);
 }
 
 .covered-voice-recording-label {
   flex: 0 0 auto;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
   white-space: nowrap;
 }
 
 .covered-voice-recording-waveform {
-  color: var(--openbot-accent);
+  color: var(--brewbot-accent);
 }
 
 .covered-voice-recording[data-tone="warning"] :is(.covered-voice-recording-icon, .covered-voice-recording-waveform) {
-  color: var(--openbot-warning-text);
+  color: var(--brewbot-warning-text);
 }
 
 .covered-voice-recording[data-tone="warning"] .voice-recording-remaining {
-  color: var(--openbot-warning-text);
+  color: var(--brewbot-warning-text);
 }
 
 .covered-voice-recording-time {
   flex: 0 0 auto;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
-  line-height: var(--openbot-leading-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .voice-pill-dock {
-  --voice-pill-fill: var(--window-solid-frame, var(--openbot-bg-frame));
+  --voice-pill-fill: var(--window-solid-frame, var(--brewbot-bg-frame));
   --agent-avatar-outline: var(--voice-pill-fill);
 
   position: absolute;
@@ -111,8 +111,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--openbot-space-1);
-  padding-inline: var(--openbot-space-4);
+  gap: var(--brewbot-space-1);
+  padding-inline: var(--brewbot-space-4);
   pointer-events: none;
 }
 
@@ -120,11 +120,11 @@
   position: absolute;
   z-index: -1;
 
-  inset-block: 1px calc(-1 * var(--openbot-space-6) - var(--voice-pill-drop, 0px));
+  inset-block: 1px calc(-1 * var(--brewbot-space-6) - var(--voice-pill-drop, 0px));
   inset-inline: 0;
 
-  border-start-start-radius: var(--openbot-radius-card);
-  border-start-end-radius: var(--openbot-radius-card);
+  border-start-start-radius: var(--brewbot-radius-card);
+  border-start-end-radius: var(--brewbot-radius-card);
 }
 
 .voice-pill-blur::before,
@@ -139,35 +139,35 @@
   content: "";
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--openbot-bg-canvas) 70%, transparent),
-    color-mix(in srgb, var(--openbot-bg-canvas) 35%, transparent) 50%,
+    color-mix(in srgb, var(--brewbot-bg-canvas) 70%, transparent),
+    color-mix(in srgb, var(--brewbot-bg-canvas) 35%, transparent) 50%,
     transparent
   );
 }
 
 .voice-pill-blur > div:nth-child(1) {
   backdrop-filter: blur(1px);
-  mask-image: linear-gradient(to bottom, var(--openbot-text-primary) 40%, transparent);
+  mask-image: linear-gradient(to bottom, var(--brewbot-text-primary) 40%, transparent);
 }
 
 .voice-pill-blur > div:nth-child(2) {
   backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, var(--openbot-text-primary) 30%, transparent 90%);
+  mask-image: linear-gradient(to bottom, var(--brewbot-text-primary) 30%, transparent 90%);
 }
 
 .voice-pill-blur > div:nth-child(3) {
   backdrop-filter: blur(4px);
-  mask-image: linear-gradient(to bottom, var(--openbot-text-primary) 20%, transparent 75%);
+  mask-image: linear-gradient(to bottom, var(--brewbot-text-primary) 20%, transparent 75%);
 }
 
 .voice-pill-blur > div:nth-child(4) {
   backdrop-filter: blur(8px);
-  mask-image: linear-gradient(to bottom, var(--openbot-text-primary) 10%, transparent 60%);
+  mask-image: linear-gradient(to bottom, var(--brewbot-text-primary) 10%, transparent 60%);
 }
 
 .voice-pill-blur > div:nth-child(5) {
   backdrop-filter: blur(16px);
-  mask-image: linear-gradient(to bottom, var(--openbot-text-primary), transparent 45%);
+  mask-image: linear-gradient(to bottom, var(--brewbot-text-primary), transparent 45%);
 }
 
 .conversation-panel.browser-panel-active > .voice-pill-dock {
@@ -214,10 +214,10 @@
   width: max-content;
   max-width: 100%;
   align-items: center;
-  margin-top: var(--openbot-space-3);
-  gap: var(--openbot-space-2);
-  padding-block: var(--openbot-space-1);
-  padding-inline: var(--openbot-space-2) var(--openbot-space-1);
+  margin-top: var(--brewbot-space-3);
+  gap: var(--brewbot-space-2);
+  padding-block: var(--brewbot-space-1);
+  padding-inline: var(--brewbot-space-2) var(--brewbot-space-1);
   opacity: 0;
   pointer-events: auto;
   transform-origin: top center;
@@ -230,7 +230,7 @@
   width: 28px;
   height: 28px;
   flex: 0 0 auto;
-  transition: opacity var(--openbot-duration-normal) ease;
+  transition: opacity var(--brewbot-duration-normal) ease;
 }
 
 .voice-pill[data-muted] .voice-pill-avatar {
@@ -240,27 +240,27 @@
 .voice-pill-waveform {
   width: 69px;
   flex: 0 0 auto;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .voice-pill[data-phase="speaking"] .voice-pill-waveform {
-  color: var(--openbot-accent);
+  color: var(--brewbot-accent);
 }
 
 .voice-pill-button {
   flex: 0 0 auto;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   box-shadow: none;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   transition-property: background-color, color, opacity, scale;
-  transition-duration: var(--openbot-duration-fast);
-  transition-timing-function: var(--openbot-ease-out);
+  transition-duration: var(--brewbot-duration-fast);
+  transition-timing-function: var(--brewbot-ease-out);
 }
 
 .voice-pill .voice-pill-button:is(:hover, :focus-visible):not(:disabled) {
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
   box-shadow: none;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .voice-pill .voice-pill-button:active:not(:disabled) {
@@ -268,29 +268,29 @@
 }
 
 .voice-pill-button svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
 }
 
 .voice-pill .voice-pill-button[aria-pressed="true"] {
-  color: var(--openbot-danger-text);
+  color: var(--brewbot-danger-text);
 }
 
 .voice-pill .voice-pill-button[aria-pressed="true"]:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--openbot-danger) 16%, transparent);
-  color: var(--openbot-danger-text);
+  background: color-mix(in srgb, var(--brewbot-danger) 16%, transparent);
+  color: var(--brewbot-danger-text);
 }
 
 .ui-tooltip.voice-pill-tooltip {
-  border-radius: var(--openbot-radius-md);
-  box-shadow: 0 0 0 1px var(--openbot-border-strong);
-  font-weight: var(--openbot-weight-medium);
+  border-radius: var(--brewbot-radius-md);
+  box-shadow: 0 0 0 1px var(--brewbot-border-strong);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .voice-pill-speed {
   width: auto;
-  padding-inline: var(--openbot-space-1-5);
-  font-size: var(--openbot-text-sm);
+  padding-inline: var(--brewbot-space-1-5);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -318,17 +318,17 @@
   align-self: stretch;
   justify-self: stretch;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  border-radius: var(--brewbot-radius-pill);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
 }
 
 .voice-pill-download-fill {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--openbot-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--brewbot-accent) 28%, transparent);
   transform: scaleX(var(--voice-pill-download, 0));
   transform-origin: left center;
-  transition: transform var(--openbot-duration-normal) var(--openbot-ease-out);
+  transition: transform var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .voice-pill-download-fill:dir(rtl) {
@@ -338,9 +338,9 @@
 .voice-pill-download-label {
   position: relative;
   overflow: hidden;
-  padding-inline: var(--openbot-space-3);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  padding-inline: var(--brewbot-space-3);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -364,14 +364,14 @@
 }
 
 .voice-pill-talk-hint {
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .voice-pill .voice-pill-talk {
-  --talk-transition: var(--openbot-duration-fast) var(--openbot-ease-out);
+  --talk-transition: var(--brewbot-duration-fast) var(--brewbot-ease-out);
   min-width: 0;
   justify-self: stretch;
   justify-content: center;
@@ -381,9 +381,9 @@
   -webkit-touch-callout: none;
   user-select: none;
   touch-action: none;
-  border-radius: var(--openbot-radius-pill);
-  color: var(--openbot-text-secondary);
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  border-radius: var(--brewbot-radius-pill);
+  color: var(--brewbot-text-secondary);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
   box-shadow: none;
   transition:
     background-color var(--talk-transition),
@@ -391,14 +391,14 @@
     box-shadow var(--talk-transition);
 
   &:is(:hover, :focus-visible):not(:disabled) {
-    background: color-mix(in srgb, var(--openbot-text-primary) 10%, transparent);
-    color: var(--openbot-text-primary);
+    background: color-mix(in srgb, var(--brewbot-text-primary) 10%, transparent);
+    color: var(--brewbot-text-primary);
   }
 
   &[aria-pressed="true"]:not(:disabled) {
-    background: var(--openbot-accent);
-    color: var(--openbot-text-on-accent);
-    box-shadow: 0 0 0 4px var(--openbot-accent-soft);
+    background: var(--brewbot-accent);
+    color: var(--brewbot-text-on-accent);
+    box-shadow: 0 0 0 4px var(--brewbot-accent-soft);
   }
 }
 
@@ -407,7 +407,7 @@
   min-width: 196px;
   flex: 0 0 auto;
   place-items: center;
-  padding-inline: var(--openbot-space-3);
+  padding-inline: var(--brewbot-space-3);
   opacity: clamp(0, (var(--voice-pill-push, 0) - 0.4) * 2, 1);
   filter: blur(calc((1 - var(--voice-pill-push-share)) * 4px));
   scale: calc(0.92 + var(--voice-pill-push-share) * 0.08);
@@ -422,7 +422,7 @@
   min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .voice-pill-talk-face:has(> .voice-pill-waveform) > .voice-pill-talk-row {
@@ -431,38 +431,38 @@
 
 .voice-pill-talk svg,
 .voice-pill-mode svg {
-  inline-size: var(--voice-icon, var(--openbot-icon-md));
-  block-size: var(--voice-icon, var(--openbot-icon-md));
+  inline-size: var(--voice-icon, var(--brewbot-icon-md));
+  block-size: var(--voice-icon, var(--brewbot-icon-md));
 }
 
 .voice-pill-mode svg {
-  --voice-icon: var(--openbot-icon-sm);
+  --voice-icon: var(--brewbot-icon-sm);
 }
 
 .voice-pill-talk-key {
-  --talk-key-icon-size: var(--openbot-icon-sm);
+  --talk-key-icon-size: var(--brewbot-icon-sm);
   display: inline-flex;
   flex: 0 0 auto;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .voice-pill-talk-key .ui-kbd {
-  min-width: var(--openbot-control-xs);
-  height: var(--openbot-control-xs);
-  font-size: var(--openbot-text-md);
+  min-width: var(--brewbot-control-xs);
+  height: var(--brewbot-control-xs);
+  font-size: var(--brewbot-text-md);
 }
 
 .talk-key-symbol svg {
-  width: var(--talk-key-icon-size, var(--openbot-icon-xs));
-  height: var(--talk-key-icon-size, var(--openbot-icon-xs));
+  width: var(--talk-key-icon-size, var(--brewbot-icon-xs));
+  height: var(--talk-key-icon-size, var(--brewbot-icon-xs));
 }
 
 .voice-pill-mute {
   display: flex;
-  width: calc(var(--openbot-control-md) * (1 - var(--voice-pill-push-share)));
+  width: calc(var(--brewbot-control-md) * (1 - var(--voice-pill-push-share)));
   flex: 0 0 auto;
   justify-content: center;
-  margin-inline-start: calc(var(--openbot-space-2) * -1 * var(--voice-pill-push-share));
+  margin-inline-start: calc(var(--brewbot-space-2) * -1 * var(--voice-pill-push-share));
   overflow: hidden;
   opacity: clamp(0, 1 - var(--voice-pill-push, 0) * 2, 1);
   scale: calc(1 - var(--voice-pill-push-share) * 0.4);
@@ -475,13 +475,13 @@
 
   &.ui-sliding-tabs,
   & :is(.ui-sliding-tabs-pill, .voice-pill-mode) {
-    border-radius: var(--openbot-radius-pill);
+    border-radius: var(--brewbot-radius-pill);
   }
 
   & .voice-pill-mode {
     padding: 0;
     display: inline-grid;
-    inline-size: var(--openbot-control-sm);
+    inline-size: var(--brewbot-control-sm);
     place-items: center;
   }
 }
@@ -489,16 +489,16 @@
 .voice-pill-error {
   max-width: min(480px, 100%);
   margin: 0;
-  color: var(--openbot-danger);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  color: var(--brewbot-danger);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
   text-align: center;
   pointer-events: auto;
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .voice-pill-error-action {
-  margin-inline-start: var(--openbot-space-1-5);
+  margin-inline-start: var(--brewbot-space-1-5);
   color: inherit;
   font-size: inherit;
   text-decoration: underline;
@@ -526,14 +526,14 @@
 .voice-player {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  margin-top: var(--openbot-space-2);
-  color: var(--openbot-text-secondary);
+  gap: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-2);
+  color: var(--brewbot-text-secondary);
 }
 
 .voice-player-toggle {
   flex: none;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .voice-player-toggle svg {
@@ -556,33 +556,33 @@
 .voice-player-bar {
   width: 2px;
   height: calc(3px + var(--voice-peak, 0) * 17px);
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: currentColor;
   opacity: 0.45;
 }
 
 .voice-player-bar[data-played] {
-  background: var(--openbot-accent);
+  background: var(--brewbot-accent);
   opacity: 1;
 }
 
 .voice-player-time {
   min-width: 3ch;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
 .voice-player-speed {
   flex: none;
-  width: calc(var(--openbot-space-6) * 2);
+  width: calc(var(--brewbot-space-6) * 2);
   padding-inline: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {
   .voice-pill-dock {
-    padding-inline: var(--openbot-space-2);
+    padding-inline: var(--brewbot-space-2);
   }
 }

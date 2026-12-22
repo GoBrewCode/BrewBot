@@ -1,5 +1,5 @@
-import { attachmentReferences } from "@openbot/contracts/attachment-references";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
+import { attachmentReferences } from "@brewbot/contracts/attachment-references";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
 
 export type MessageFileReference =
   | {

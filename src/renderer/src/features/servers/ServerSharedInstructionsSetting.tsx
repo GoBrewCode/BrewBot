@@ -1,15 +1,15 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { HostSharedInstructions, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { Item, SwitchField, Text } from "@openbot/ui";
-import { ResizableTextarea } from "@openbot/ui/components/ResizableTextarea";
-import { SettingsField } from "@openbot/ui/components/SettingsPanel";
-import { InstructionsLimit, instructionsTooLong } from "@openbot/ui/features/agents/InstructionsLimit";
-import { useText } from "@openbot/ui/text";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { BrewBotDesktopApi, HostSharedInstructions } from "@brewbot/contracts/ipc";
+import { Item, SwitchField, Text } from "@brewbot/ui";
+import { ResizableTextarea } from "@brewbot/ui/components/ResizableTextarea";
+import { SettingsField } from "@brewbot/ui/components/SettingsPanel";
+import { InstructionsLimit, instructionsTooLong } from "@brewbot/ui/features/agents/InstructionsLimit";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
 export type HostSharedInstructionsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getSharedInstructions" | "setSharedInstructions"
 >;
 

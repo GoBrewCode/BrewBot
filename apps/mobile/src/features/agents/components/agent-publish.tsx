@@ -1,4 +1,4 @@
-import type { AgentTemplatePreview } from "@openbot/contracts/ipc";
+import type { AgentTemplatePreview } from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { Typography } from "heroui-native";

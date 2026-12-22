@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Result } from "effect";
 import {
   HELD_TARGET_WAITS_MS,

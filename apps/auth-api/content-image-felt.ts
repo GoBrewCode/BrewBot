@@ -1,4 +1,4 @@
-import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
+import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import { appLogoEyes, drawMark, FONT_FAMILY, LOGO_BACKGROUND, roundedRect } from "./content-image-marks";
 import type { ContentImageJob, ContentImageMark } from "./content-images";
 

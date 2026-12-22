@@ -6,8 +6,8 @@ import {
   type HostTurnLimit,
   type HostTurnLimits,
   type HostTurnLimitsInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
+} from "@brewbot/contracts/ipc";
+import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@brewbot/contracts/team-protocol/large-agent-lists-v1";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

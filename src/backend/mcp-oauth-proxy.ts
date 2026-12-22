@@ -7,11 +7,11 @@ import {
   type IncomingMessage,
   type ServerResponse,
 } from "node:http";
-import type { GoogleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
-import { isOutlookMcpUrl } from "@openbot/contracts/outlook-mcp";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue, toLogValue } from "@openbot/logging";
+import type { GoogleAppsStopEvent } from "@brewbot/contracts/google-apps-stop-events";
+import { isOutlookMcpUrl } from "@brewbot/contracts/outlook-mcp";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { runCauseEffect } from "./effect-boundary";
 import type { McpToolMeter } from "./google-mcp-usage";
@@ -43,7 +43,7 @@ import { McpOperationError, mcpCall, mcpSync } from "./mcp-effects";
 import type { McpScopeRefusal } from "./mcp-oauth-provider";
 import { handleMicrosoftGraphMcpRequest } from "./microsoft-graph-mcp";
 
-const logger = createOpenBotLogger("mcp-oauth-proxy");
+const logger = createBrewBotLogger("mcp-oauth-proxy");
 
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 const POST_HEADER_TIMEOUT_MS = 5 * 60_000;
@@ -675,7 +675,7 @@ function clientInfo(client: McpOAuthProxyClient, agentKey: string | null): Clien
     : null;
   return {
     name: "openbot",
-    title: name ? `${name} (OpenBot)` : "OpenBot",
+    title: name ? `${name} (BrewBot)` : "BrewBot",
     version: client.version,
     websiteUrl: "https://openbot.run",
   };

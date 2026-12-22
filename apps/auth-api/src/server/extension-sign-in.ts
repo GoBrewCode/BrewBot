@@ -1,4 +1,4 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import {
   EXTENSION_SIGN_IN_POLL_INTERVAL_MS,
   EXTENSION_SIGN_IN_SNOOZE_MS,
@@ -13,8 +13,8 @@ import {
   type ExtensionSignInSnooze,
   type ExtensionSignInStart,
   isExtensionSignInRequestId,
-} from "@openbot/contracts/extension-sign-in";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
+} from "@brewbot/contracts/extension-sign-in";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
 import { Effect, Schema } from "effect";
 import { type SignInListCache, type SignInListMissReads, type SignInNotice, silentSignInNotice } from "./account-live";
 import { randomToken, sha256 } from "./crypto";

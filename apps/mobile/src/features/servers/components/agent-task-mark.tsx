@@ -1,13 +1,13 @@
-import type { AgentTask } from "@openbot/contracts/ipc";
+import type { AgentTask } from "@brewbot/contracts/ipc";
 import { View } from "react-native";
 import { useCSSVariable } from "uniwind";
 import { Check, Circle, X } from "@/shared/ui/icons";
 
 export function AgentTaskMark({ task }: { task: AgentTask }) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
-  const accent = String(useCSSVariable("--openbot-accent-text"));
-  const success = String(useCSSVariable("--openbot-success-text"));
-  const danger = String(useCSSVariable("--openbot-danger-text"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
+  const accent = String(useCSSVariable("--brewbot-accent-text"));
+  const success = String(useCSSVariable("--brewbot-success-text"));
+  const danger = String(useCSSVariable("--brewbot-danger-text"));
   return (
     <View
       className="size-4 items-center justify-center"

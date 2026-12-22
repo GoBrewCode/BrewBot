@@ -1,4 +1,4 @@
-import { isPrivateHostCandidate } from "@openbot/team-client/ice-diagnostics";
+import { isPrivateHostCandidate } from "@brewbot/team-client/ice-diagnostics";
 
 export function privateNetworkSdp(sdp: string): string {
   return sdp

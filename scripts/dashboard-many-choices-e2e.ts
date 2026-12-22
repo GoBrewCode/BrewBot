@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { translateFor } from "@openbot/i18n";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { translateFor } from "@brewbot/i18n";
 import { chromium, type Page } from "playwright-core";
 import { argument, writeReport } from "./channel-e2e-support";
 

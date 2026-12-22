@@ -1,4 +1,4 @@
-import { base64ToBytes } from "@openbot/team-client/base64";
+import { base64ToBytes } from "@brewbot/team-client/base64";
 import { PDF_CMAP_PARTS } from "./pdf-cmaps.generated";
 
 interface PdfBinaryDataRequest {

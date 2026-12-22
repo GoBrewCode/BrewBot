@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { isAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { isAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import type { Effect } from "effect";
 import { type Unstable_DevWorker, unstable_dev } from "wrangler";
 import type { RemoteControlPlane, RemoteResumeClaims } from "../src/server/remote-control-plane";

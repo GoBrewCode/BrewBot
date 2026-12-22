@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "Os e-mails continuam no servidor de e-mail.",
   "email.scope.removeTitle": "Remover {address}?",
   "email.scope.removeBody":
-    "O OpenBot deixa de ler esta caixa de correio. Os agentes e membros deste servidor perdem o acesso. Os e-mails continuam no servidor de e-mail.",
+    "O BrewBot deixa de ler esta caixa de correio. Os agentes e membros deste servidor perdem o acesso. Os e-mails continuam no servidor de e-mail.",
   "email.scope.removeConfirm": "Remover caixa de correio",
   "email.aliases.menu": "Aliases",
   "email.aliases.title": "Aliases de {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "Carregando os e-mails de {address}",
   "email.toast.syncProgress": "{loaded} de {total}",
   "email.toast.limitedTitle": "O servidor de e-mail limita {address}",
-  "email.toast.limitedRetry": "O OpenBot tenta de novo às {time}",
+  "email.toast.limitedRetry": "O BrewBot tenta de novo às {time}",
 
   "email.compose.new": "Novo e-mail",
   "email.compose.from": "De",
@@ -294,7 +294,7 @@ export const messages = {
   "email.connect.appPassword": "Senha de app",
   "email.connect.found": "Configurações de {provider} encontradas.",
   "email.connect.foundServer": "Configurações do servidor encontradas.",
-  "email.connect.notFound": "O OpenBot não encontrou as configurações do servidor. Digite-as abaixo.",
+  "email.connect.notFound": "O BrewBot não encontrou as configurações do servidor. Digite-as abaixo.",
   "email.connect.appPasswordNeeded": "Esta conta precisa de uma senha de app.",
   "email.connect.appPasswordLink": "Criar uma senha de app",
   "email.connect.servers": "Configurações do servidor",
@@ -317,7 +317,7 @@ export const messages = {
   "email.link.copyFailed": "Não foi possível copiar o link.",
   "email.link.unavailable": "Este e-mail não tem ID de mensagem, então não pode ter link.",
   "email.link.notFound":
-    "O OpenBot não encontra este e-mail. Ele foi excluído ou está em uma caixa que você não pode ver.",
+    "O BrewBot não encontra este e-mail. Ele foi excluído ou está em uma caixa que você não pode ver.",
   "email.link.openFailed": "Não foi possível abrir o e-mail.",
-  "email.link.noServer": "Você não é membro do servidor OpenBot deste e-mail.",
+  "email.link.noServer": "Você não é membro do servidor BrewBot deste e-mail.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,4 +1,4 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
 import {
   disks,
   type ExtraStorage,
@@ -9,13 +9,13 @@ import {
   monthlyPrice,
   parseConfiguredServer,
   serverConfiguration,
-} from "@openbot/contracts/configured-server";
-import type { PricingOrder } from "@openbot/contracts/license";
-import { Badge } from "@openbot/ui/badge";
-import { Button, IconButton } from "@openbot/ui/button";
-import { Dialog, RadioGroup } from "@openbot/ui/complex";
-import { Clock3, Cpu, HardDrive, MemoryStick, RefreshCw, SlidersHorizontal, X } from "@openbot/ui/icons";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@openbot/ui/select";
+} from "@brewbot/contracts/configured-server";
+import type { PricingOrder } from "@brewbot/contracts/license";
+import { Badge } from "@brewbot/ui/badge";
+import { Button, IconButton } from "@brewbot/ui/button";
+import { Dialog, RadioGroup } from "@brewbot/ui/complex";
+import { Clock3, Cpu, HardDrive, MemoryStick, RefreshCw, SlidersHorizontal, X } from "@brewbot/ui/icons";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@brewbot/ui/select";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createEffect, createMemo, createSignal, createStore, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";

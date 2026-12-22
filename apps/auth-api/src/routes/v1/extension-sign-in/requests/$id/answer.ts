@@ -1,4 +1,4 @@
-import { isNumber } from "@openbot/contracts/runtime-values";
+import { isNumber } from "@brewbot/contracts/runtime-values";
 import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../../server/effect-runtime";

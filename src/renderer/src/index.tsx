@@ -1,4 +1,4 @@
-import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
+import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
 import "katex/contrib/copy-tex";
 import "./selection-copy";

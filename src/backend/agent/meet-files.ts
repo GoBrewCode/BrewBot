@@ -1,4 +1,4 @@
-import { XLSX_MIME_TYPE } from "@openbot/contracts/attachment-files";
+import { XLSX_MIME_TYPE } from "@brewbot/contracts/attachment-files";
 import { Schema } from "effect";
 import { strToU8, zipSync } from "fflate";
 

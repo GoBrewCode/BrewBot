@@ -1,4 +1,4 @@
-import * as shapes from "@openbot/brand/icons";
+import * as shapes from "@brewbot/brand/icons";
 import { drawIcon, interfaceIcon } from "./interface-icon";
 
 export const Bot = /*#__PURE__*/ interfaceIcon("bot", () => <g data-icon-motion="greet">{drawIcon(shapes.Bot)}</g>);

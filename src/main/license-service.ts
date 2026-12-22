@@ -7,8 +7,8 @@ import {
   parseLicenseCheckoutUrl,
   parseLicenseReminderClaim,
   parseLicenseState,
-} from "@openbot/contracts/license";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/license";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, type Layer } from "effect";
 import {
   type AccountRequestClient,

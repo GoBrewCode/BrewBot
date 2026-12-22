@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open, realpath } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { parse } from "acorn";
 import { simple } from "acorn-walk";
 import { Effect, Option, Result, Schema } from "effect";

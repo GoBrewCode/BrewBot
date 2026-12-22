@@ -11,7 +11,7 @@ export const messages = {
     "Nenhuma tabela ainda. Um agente cria uma sozinho quando uma tarefa precisa de registros entre os turnos, e todos os agentes podem usá-la.",
   "sharedTable.loadFailed": "Falha ao carregar as tabelas.",
   "sharedTable.deleteFailed": "Não foi possível excluir isto.",
-  "sharedTable.madeOutside": "Criada fora do OpenBot · qualquer agente pode apagá-la",
+  "sharedTable.madeOutside": "Criada fora do BrewBot · qualquer agente pode apagá-la",
   "sharedTable.keptBy": "Guardada por {name}",
   "sharedTable.keptByDeleted": "Guardada por um agente que já não existe",
   "sharedTable.deleteName": "Apagar {name}",

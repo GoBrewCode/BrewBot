@@ -1,4 +1,4 @@
-import { base64ToBytes } from "@openbot/team-client/base64";
+import { base64ToBytes } from "@brewbot/team-client/base64";
 
 export const FILE_CHUNK_BYTES = 512 * 1024;
 

@@ -1,5 +1,5 @@
-import { Archive, ArchiveRestore, ContextMenu, PanelRight, PencilLine, Trash2 } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Archive, ArchiveRestore, ContextMenu, PanelRight, PencilLine, Trash2 } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 import { TabCloseMenu } from "./TabCloseMenu";
 import { type ThreadHeaderProps, threadBusy } from "./thread-types";

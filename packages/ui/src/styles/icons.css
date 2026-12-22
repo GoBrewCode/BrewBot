@@ -1,5 +1,5 @@
 :where(svg.openbot-icon, svg.ui-glyph-20, svg.ui-glyph-16) {
-  stroke-width: var(--openbot-icon-stroke);
+  stroke-width: var(--brewbot-icon-stroke);
 }
 
 :where(
@@ -20,13 +20,13 @@
     transform-box: var(--icon-box, fill-box);
     transform-origin: var(--icon-pivot);
     transition:
-      transform var(--openbot-duration-overlay) var(--openbot-ease-out),
-      opacity var(--openbot-duration-normal) ease;
+      transform var(--brewbot-duration-overlay) var(--brewbot-ease-out),
+      opacity var(--brewbot-duration-normal) ease;
 
     &:where([data-icon-motion="hover-box"], [data-icon-motion="hover-ring"]) {
       transition-property: x, y, width, height, r, stroke-width;
-      transition-duration: var(--openbot-duration-overlay);
-      transition-timing-function: var(--openbot-ease-out);
+      transition-duration: var(--brewbot-duration-overlay);
+      transition-timing-function: var(--brewbot-ease-out);
     }
   }
 
@@ -64,7 +64,7 @@
       )
     ),
   :where(:root:not([data-openbot-still-icons]) svg[data-jiggling]) {
-    --icon-beat: calc(var(--openbot-duration-fast) / 2);
+    --icon-beat: calc(var(--brewbot-duration-fast) / 2);
     --icon-spring: linear(
       0,
       0.036,
@@ -108,8 +108,8 @@
       0.998,
       1
     );
-    --icon-delay: calc(var(--openbot-duration-fast) / 3);
-    --icon-duration: calc(var(--openbot-duration-overlay) * 2.25);
+    --icon-delay: calc(var(--brewbot-duration-fast) / 3);
+    --icon-duration: calc(var(--brewbot-duration-overlay) * 2.25);
     --icon-emphasis: 1.07;
     --icon-lift: 0px;
     overflow: visible;
@@ -120,7 +120,7 @@
     }
 
     &:where(.window-rail-button > *) {
-      --icon-duration: calc(var(--openbot-duration-overlay) * 2.75);
+      --icon-duration: calc(var(--brewbot-duration-overlay) * 2.75);
       --icon-emphasis: 1.11;
     }
 
@@ -151,7 +151,7 @@
 
     & [data-icon-motion="hover-ring"] {
       r: 7.45px;
-      stroke-width: calc(var(--openbot-icon-stroke) * 1.6);
+      stroke-width: calc(var(--brewbot-icon-stroke) * 1.6);
     }
 
     & [data-icon-motion]:where(:not([data-icon-motion^="hover-"])) {
@@ -765,22 +765,22 @@
 
   [data-icon-motion="swatch"] {
     --icon-animation: icon-swatch ease-in-out;
-    --icon-ink: var(--openbot-file-blue);
+    --icon-ink: var(--brewbot-file-blue);
   }
 
   [data-icon-motion="swatch"]:nth-of-type(2) {
     --icon-offset: var(--icon-beat);
-    --icon-ink: var(--openbot-file-green);
+    --icon-ink: var(--brewbot-file-green);
   }
 
   [data-icon-motion="swatch"]:nth-of-type(3) {
     --icon-offset: calc(var(--icon-beat) * 2);
-    --icon-ink: var(--openbot-file-yellow);
+    --icon-ink: var(--brewbot-file-yellow);
   }
 
   [data-icon-motion="swatch"]:nth-of-type(4) {
     --icon-offset: calc(var(--icon-beat) * 3);
-    --icon-ink: var(--openbot-file-pink);
+    --icon-ink: var(--brewbot-file-pink);
   }
 
   [data-icon-motion="bulb"] {
@@ -1037,7 +1037,7 @@
   32%,
   65% {
     transform: translateY(-1.75px) scale(0.63);
-    fill: var(--openbot-file-yellow-soft);
+    fill: var(--brewbot-file-yellow-soft);
   }
   89% {
     transform: scale(1.06);
@@ -1062,7 +1062,7 @@
   32%,
   65% {
     transform: translateY(3.65px) scale(1.55, 0.78);
-    fill: var(--openbot-file-yellow);
+    fill: var(--brewbot-file-yellow);
   }
   88% {
     transform: translateY(-0.65px);
@@ -1092,7 +1092,7 @@
   56% {
     transform: scale(1.09);
     opacity: 1;
-    stroke: var(--openbot-file-yellow);
+    stroke: var(--brewbot-file-yellow);
   }
 }
 

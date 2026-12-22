@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, type EmailAccount, emailDomainOf } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, type EmailAccount, emailDomainOf } from "@brewbot/contracts/ipc";
 import { Button, Input, Typography } from "heroui-native";
 import { type PropsWithChildren, type ReactNode, type RefObject, useState } from "react";
 import { type TextInputInstance, View } from "react-native";
@@ -104,7 +104,7 @@ function FromMenu({
 }: Pick<ComposeFieldsProps, "accounts" | "account" | "from" | "other" | "editable" | "onFrom" | "onOther">) {
   const { t } = useText();
   const { theme } = useUniwind();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const sections: MenuAction[] = accounts.map((entry, accountIndex) => ({
     id: `account-${accountIndex}`,
     title: entry.name.trim() || entry.address,

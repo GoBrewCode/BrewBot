@@ -1,5 +1,5 @@
-import { isAppLanguage } from "@openbot/contracts/app-language";
-import { localeSubtags, type TranslatedLocale } from "@openbot/i18n/locale";
+import { isAppLanguage } from "@brewbot/contracts/app-language";
+import { localeSubtags, type TranslatedLocale } from "@brewbot/i18n/locale";
 import { chosenSiteLocale, SITE_LOCALE_COOKIE } from "./site-paths";
 
 interface LanguageRange {

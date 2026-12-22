@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, type Details, powerMonitor } from "electron";
 import { isMissingFileError } from "../backend/file-errors";
 import { countCrashDumps } from "./run-marker";
@@ -14,7 +14,7 @@ const GPU_EXIT_ON_CONTEXT_LOST = 34 << 8;
 const GPU_RESTART_LOOP_LIMIT = 10;
 const GPU_RESTART_LOOP_WINDOW_MS = 60_000;
 
-const logger = createOpenBotLogger("linux-gpu");
+const logger = createBrewBotLogger("linux-gpu");
 
 interface GpuFailureRecord {
   chromium: string;
@@ -186,7 +186,7 @@ function quitOnGpuRestartLoop(): void {
     }
     quitting = true;
     logger.error(
-      `The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so OpenBot quits.`,
+      `The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so BrewBot quits.`,
     );
     app.quit();
   });

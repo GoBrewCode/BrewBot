@@ -1,4 +1,4 @@
-import type { CustomWidgetEventAction } from "@openbot/contracts/custom-widgets";
+import type { CustomWidgetEventAction } from "@brewbot/contracts/custom-widgets";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

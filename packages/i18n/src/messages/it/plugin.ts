@@ -19,7 +19,7 @@ export const messages = {
   "plugin.uninstallDialog.appsLabel": "App da eliminare, {number}",
   "plugin.uninstallDialog.appsTitle": "App eliminate da questo host",
   "plugin.uninstallDialog.appsNote":
-    "I loro strumenti non saranno più disponibili e ogni accesso che OpenBot aveva salvato per loro viene dimenticato.",
+    "I loro strumenti non saranno più disponibili e ogni accesso che BrewBot aveva salvato per loro viene dimenticato.",
   "plugin.uninstallDialog.skillsLabel": "Skill da eliminare, {number}",
   "plugin.uninstallDialog.skillsTitle": "Skill eliminate da {agentName}",
 } as const satisfies PartialTranslation<typeof source>;

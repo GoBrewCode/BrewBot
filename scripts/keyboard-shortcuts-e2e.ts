@@ -5,8 +5,8 @@ import {
   CHAT_VISUAL_KEY_DOWN,
   chatVisualDocument,
   parseChatVisualMessage,
-} from "@openbot/contracts/chat-visual";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/chat-visual";
+import { redactText } from "@brewbot/logging";
 import { chromium, type Page } from "playwright-core";
 import { connectChannelE2e, writeReport } from "./channel-e2e-support";
 import { signInDevHost } from "./remote-perf-support";

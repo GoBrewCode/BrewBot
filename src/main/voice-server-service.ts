@@ -15,8 +15,8 @@ import {
   type VoiceServerRoutes,
   type VoiceServerSettings,
   type VoiceTranscriptionResult,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   decodeVoiceServerWav,
   OPENAI_VOICES,
@@ -27,16 +27,16 @@ import {
   voiceServerModelLists,
   voiceServerVoiceNames,
   voiceTranscriptionPrompt,
-} from "@openbot/contracts/voice-server";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactSecrets, registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/voice-server";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactSecrets, registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { readLimitedBody } from "../backend/limited-body";
 import { PreferenceStore } from "./preference-file";
 import type { VoiceApiKeyStore } from "./voice-api-key-store";
 import { VoiceOperationError } from "./voice-model-service";
 
-const logger = createOpenBotLogger("voice-server-service");
+const logger = createBrewBotLogger("voice-server-service");
 
 const PROBE_TIMEOUT_MS = 8_000;
 const TRANSCRIPTION_TIMEOUT_MS = 120_000;

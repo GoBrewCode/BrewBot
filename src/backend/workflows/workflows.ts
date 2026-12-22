@@ -1,6 +1,6 @@
-import { isAgentProvider } from "@openbot/contracts/agent-providers";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { isAgentProvider } from "@brewbot/contracts/agent-providers";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentEvent,
   type AgentReasoningEffort,
@@ -67,10 +67,10 @@ import {
   workflowMediaKind,
   workflowMediaModel,
   workflowMediaSpecs,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   Cause,
   Context,
@@ -220,7 +220,7 @@ import {
   walksAlike,
 } from "./workflow-walk";
 
-const logger = createOpenBotLogger("workflows");
+const logger = createBrewBotLogger("workflows");
 
 const GITHUB_CHAIN_RUNS = 3;
 const GITHUB_CHAIN_WINDOW_MS = 10 * 60_000;
@@ -2103,7 +2103,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
                       .map((node) => ({ node, graph })),
               );
           } catch (cause) {
-            logger.warn("OpenBot could not read the email triggers.", { cause: String(cause) });
+            logger.warn("BrewBot could not read the email triggers.", { cause: String(cause) });
             return [];
           }
         };

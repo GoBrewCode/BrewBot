@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentStore } from "../agent-store";
@@ -9,7 +9,7 @@ import type { MailboxStore } from "../mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
 import { permitsMcpTasks, readMcpTaskGrant } from "./mcp-task-access";
 import type { AgentMcpServers } from "./mcp-tools";
-import { openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
 const task = z.strictObject({
   recipientAgentIds: z.tuple([z.string()]),
@@ -23,7 +23,7 @@ const roster = z.object({
   }),
 });
 
-const failed = () => openBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
+const failed = () => brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
 
 export const delegateMcpTask = Effect.fn("OpenBotMcp.delegate")(function* (
   store: AgentStore,
@@ -62,7 +62,7 @@ export const delegateMcpTask = Effect.fn("OpenBotMcp.delegate")(function* (
     const listed = roster.safeParse(response.result);
     const match = listed.success && listed.data.structuredContent.agents.find((item) => item.id === target);
     return match
-      ? openBotToolResult({
+      ? brewBotToolResult({
           agents: [{ id: target, name: redactText(match.name), description: redactText(match.description ?? "") }],
         })
       : failed();
@@ -98,5 +98,5 @@ export const delegateMcpTask = Effect.fn("OpenBotMcp.delegate")(function* (
   const result = reply.safeParse(answer.result);
   if (!result.success || !(yield* readMcpTaskGrant(store.mcpRoot, senderId))) return failed();
   const { state, answer: text } = result.data.structuredContent;
-  return openBotToolResult({ state: redactText(state), answer: text === null ? null : redactText(text) });
+  return brewBotToolResult({ state: redactText(state), answer: text === null ? null : redactText(text) });
 });

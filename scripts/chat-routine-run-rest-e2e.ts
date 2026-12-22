@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { type ConversationMessage, routineRunConversationEventItemType } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type ConversationMessage, routineRunConversationEventItemType } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Schema } from "effect";
 import type { Page } from "playwright-core";
 import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
@@ -88,9 +88,9 @@ async function seed(): Promise<void> {
   assert.ok(existsSync(profile), `No host profile at ${profile}. Start the dev stack one time, then stop it.`);
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the dev stack first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const wanted = argument("agent");
@@ -269,7 +269,7 @@ async function run(): Promise<void> {
     instanceNamed: named !== undefined,
     target: instance.instanceId,
   });
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger(NAME), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBotLogger(NAME), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

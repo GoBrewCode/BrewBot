@@ -1,5 +1,5 @@
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, CircleCheck, Play, Send, Skeleton } from "@openbot/ui";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, CircleCheck, Play, Send, Skeleton } from "@brewbot/ui";
 import { Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { AnswerProblems } from "./workflow-answer-parts";

@@ -4,13 +4,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { Routine, RoutineSchedule } from "@openbot/contracts/ipc";
+import type { Routine, RoutineSchedule } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { parseSaveEventRoutine } from "../src/main/host-events-inputs";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";
@@ -23,7 +23,7 @@ const TO = "Europe/Istanbul";
 const at = (day: string, time: string) => new Date(`2031-03-${day}T${time}:00.000Z`);
 
 const root = await mkdtemp(join(tmpdir(), "openbot-routine-timezone-"));
-const database = new OpenBotDatabase(join(root, "state"));
+const database = new BrewBotDatabase(join(root, "state"));
 const store = new AgentStore(join(root, "state"), join(root, "home"), database);
 const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
 const conversation = new ConversationRuntime(

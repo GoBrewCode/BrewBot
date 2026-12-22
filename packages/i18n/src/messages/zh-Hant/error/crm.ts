@@ -3,7 +3,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "該伺服器不支援 CRM，請更新執行它的電腦上的 OpenBot。",
+  "error.crm.serverTooOld": "該伺服器不支援 CRM，請更新執行它的電腦上的 BrewBot。",
   "error.crm.tooLargeToSend": "該 CRM 頁面過大，無法傳送到此用戶端。",
   "error.crm.customerMissing": "該客戶已不存在。",
   "error.crm.planMissing": "該方案已不存在。",
@@ -36,9 +36,9 @@ export const messages = {
   "error.crm.sourceInvalidKey": "Stripe 不接受該金鑰。請重新複製受限金鑰。",
   "error.crm.sourcePermission": "該金鑰無法讀取客戶、發票、訂閱、事件和產品。請為它授予對這些內容的讀取權限。",
   "error.crm.sourceRateLimited": "Stripe 收到的請求過多。請一分鐘後重試。",
-  "error.crm.sourceNetwork": "OpenBot 無法連線到 Stripe。請檢查網路連線。",
-  "error.crm.sourceFailed": "Stripe 返回了 OpenBot 無法讀取的響應。請稍後重試。",
-  "error.crm.sourceKeySaveFailed": "OpenBot 無法在這台電腦上儲存 Stripe 金鑰。",
+  "error.crm.sourceNetwork": "BrewBot 無法連線到 Stripe。請檢查網路連線。",
+  "error.crm.sourceFailed": "Stripe 返回了 BrewBot 無法讀取的響應。請稍後重試。",
+  "error.crm.sourceKeySaveFailed": "BrewBot 無法在這台電腦上儲存 Stripe 金鑰。",
   "error.crm.off": "CRM 已關閉。所有者或管理員可以在「伺服器設定 > 實驗性」中開啟它。",
-  "error.crm.settingsSaveFailed": "OpenBot 無法在此伺服器上儲存 CRM 設定。",
+  "error.crm.settingsSaveFailed": "BrewBot 無法在此伺服器上儲存 CRM 設定。",
 } as const satisfies PartialTranslation<typeof source>;

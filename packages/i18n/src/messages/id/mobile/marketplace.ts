@@ -65,10 +65,10 @@ export const messages = {
   "mobile.marketplace.facts.accessNone": "Tanpa masuk",
   "mobile.marketplace.facts.accessMac": "Hanya Mac",
   "mobile.marketplace.permission.admin": "Hanya pemilik dan admin yang dapat memasang dari Marketplace.",
-  "mobile.marketplace.error.agentUnsupported": "Perbarui OpenBot di server untuk menambahkan agen dari Marketplace.",
+  "mobile.marketplace.error.agentUnsupported": "Perbarui BrewBot di server untuk menambahkan agen dari Marketplace.",
   "mobile.marketplace.error.agentUpdateUnsupported":
-    "Perbarui OpenBot di server untuk memperbarui agen dari Marketplace.",
-  "mobile.marketplace.error.signInUnsupported": "Perbarui OpenBot di server untuk masuk ke aplikasi dari ponsel.",
+    "Perbarui BrewBot di server untuk memperbarui agen dari Marketplace.",
+  "mobile.marketplace.error.signInUnsupported": "Perbarui BrewBot di server untuk masuk ke aplikasi dari ponsel.",
   "mobile.marketplace.agent.add": "Tambah agen",
   "mobile.marketplace.agent.adding": "Menambahkan agen",
   "mobile.marketplace.agent.update": "Perbarui agen",
@@ -105,7 +105,7 @@ export const messages = {
   "mobile.marketplace.app.stepReturn": "Kembali ke sini. {name} akan terhubung di server Anda.",
   "mobile.marketplace.app.stepBlank": "Halaman terakhir tidak dimuat. Ini normal.",
   "mobile.marketplace.app.stepCopy": "Ketuk bilah alamat dan salin alamat lengkapnya.",
-  "mobile.marketplace.app.stepPaste": "Kembali ke OpenBot dan tempel alamat di bawah.",
+  "mobile.marketplace.app.stepPaste": "Kembali ke BrewBot dan tempel alamat di bawah.",
   "mobile.marketplace.app.openSignIn": "Buka halaman masuk",
   "mobile.marketplace.app.keySecure": "Kunci hanya dikirim ke server Anda melalui koneksi terenkripsi.",
   "mobile.marketplace.app.connecting": "Menghubungkan",
@@ -118,11 +118,11 @@ export const messages = {
   "mobile.marketplace.app.linkInvalid": "Gunakan tautan https di {hostname}.",
   "mobile.marketplace.app.docs": "Dapatkan kunci",
   "mobile.marketplace.app.local":
-    "Aplikasi ini berjalan di komputer yang menjalankan OpenBot. Siapkan di komputer tersebut.",
+    "Aplikasi ini berjalan di komputer yang menjalankan BrewBot. Siapkan di komputer tersebut.",
   "mobile.marketplace.app.needsMac":
-    "Aplikasi ini hanya berfungsi di Mac yang menjalankan OpenBot. Server ini bukan Mac.",
+    "Aplikasi ini hanya berfungsi di Mac yang menjalankan BrewBot. Server ini bukan Mac.",
   "mobile.marketplace.app.relayUnsupported":
-    "Anda perlu masuk ke aplikasi ini melalui browser. Perbarui OpenBot di server atau hubungkan aplikasi di komputer.",
+    "Anda perlu masuk ke aplikasi ini melalui browser. Perbarui BrewBot di server atau hubungkan aplikasi di komputer.",
   "mobile.marketplace.app.waiting": "Menunggu halaman masuk…",
   "mobile.marketplace.app.openAgain": "Buka kembali halaman masuk",
   "mobile.marketplace.app.pasteLabel": "Alamat setelah masuk",

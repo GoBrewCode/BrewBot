@@ -5,7 +5,7 @@ import { createServer } from "node:net";
 import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { cliSpawnTarget } from "../src/backend/cli";
 import {
   developmentInstanceIdForWorktree,
@@ -43,7 +43,7 @@ import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 import { resolvePackageBin } from "./package-bin";
 import { prepareDevelopmentEnvironment } from "./prepare-dev-environment";
 
-const logger = createOpenBotLogger("dev-services");
+const logger = createBrewBotLogger("dev-services");
 /** A busy machine can need more than 80 seconds for the first start. A service that exits stops the wait at once. */
 const SERVICE_START_LIMIT_MS = 180_000;
 

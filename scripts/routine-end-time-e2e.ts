@@ -12,8 +12,8 @@ import type {
   RoutineRun,
   RoutineSchedule,
   UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { RoutineScheduler } from "../src/backend/agent/routine-scheduler";
@@ -24,7 +24,7 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { parseLocalCreateRoutine, parseLocalUpdateRoutine } from "../src/main/ipc/agent-inputs";
 import { routineTestThreads } from "./routine-test-threads";
@@ -36,7 +36,7 @@ const DAY = "2031-03-03";
 const at = (time: string) => new Date(`${DAY}T${time}:00.000Z`);
 
 interface Fixture {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   mailbox: MailboxStore;
   scheduler: RoutineScheduler;
   agentId: string;
@@ -54,7 +54,7 @@ const forkedRuns: Promise<void>[] = [];
 let onRoutineThread: (() => void) | null = null;
 
 async function openFixture(root: string): Promise<Fixture> {
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   const mailbox = new MailboxStore(join(root, "state"), store.sharedRoot, database);
   let conversation: ConversationRuntime | undefined;

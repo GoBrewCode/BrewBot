@@ -1,4 +1,4 @@
-import type { RemoteWorkspacePreferences } from "@openbot/team-client";
+import type { RemoteWorkspacePreferences } from "@brewbot/team-client";
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 import type { MobileChannelStore } from "@/features/channels/model/channel-store";

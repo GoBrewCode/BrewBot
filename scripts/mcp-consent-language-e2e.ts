@@ -7,9 +7,9 @@ import {
   type AgentPromptQuestion,
   type ConversationSnapshot,
   MCP_ELICITATION_DECISION_QUESTION_ID,
-} from "@openbot/contracts/ipc";
-import { TRANSLATED_LOCALES } from "@openbot/i18n";
-import { localizeSourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n";
+import { localizeSourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { AgentApiKeys } from "../src/backend/agent-api-keys";

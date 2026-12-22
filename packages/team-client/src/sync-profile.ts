@@ -1,4 +1,4 @@
-import { errorReference } from "@openbot/user-errors/reference";
+import { errorReference } from "@brewbot/user-errors/reference";
 import { Cause, type Exit } from "effect";
 import { clientRuntime } from "./client-runtime";
 

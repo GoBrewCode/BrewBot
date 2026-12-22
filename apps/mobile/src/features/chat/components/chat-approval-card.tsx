@@ -1,5 +1,5 @@
-import { approvalToolKey } from "@openbot/team-client/approval-tool";
-import { feedbackApproval } from "@openbot/team-client/feedback-approval";
+import { approvalToolKey } from "@brewbot/team-client/approval-tool";
+import { feedbackApproval } from "@brewbot/team-client/feedback-approval";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -55,7 +55,7 @@ export function ChatApprovalCard({
   const { t, errorMessage, sourceText } = useText();
   const card = useChatCardSurface();
   const [foreground, muted] = useThemeColor(["foreground", "muted"]);
-  const [warningText] = useCSSVariable(["--openbot-warning-text"]);
+  const [warningText] = useCSSVariable(["--brewbot-warning-text"]);
   const [pending, setPending] = useState<PendingAnswer | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [wholeFailed, setWholeFailed] = useState(false);

@@ -1,6 +1,6 @@
-import { CHAT_BACKGROUND_PRESETS, CHAT_COLOR_PRESETS, type ChatColorPresetId } from "@openbot/brand/chat-colors";
-import { APP_INTERFACE_SIZES, type AppInterfaceSize, type AvatarColor, isAvatarColor } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import { CHAT_BACKGROUND_PRESETS, CHAT_COLOR_PRESETS, type ChatColorPresetId } from "@brewbot/brand/chat-colors";
+import { APP_INTERFACE_SIZES, type AppInterfaceSize, type AvatarColor, isAvatarColor } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useRef, useState } from "react";

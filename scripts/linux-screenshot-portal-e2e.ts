@@ -5,8 +5,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Message, type MessageBus, MessageType, sessionBus, Variant } from "@particle/dbus-next";
 import { Effect, Schema } from "effect";
 import type { ScreenCaptureRectangle } from "../src/backend/agent/screen-capture";
@@ -246,5 +246,5 @@ if (process.platform !== "linux" || (dbusMissing && !process.env.CI)) {
 
 await mkdir(OUT, { recursive: true });
 await writeFile(join(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-createOpenBotLogger("linux-screenshot-portal-e2e").info("The screenshot portal E2E finished.", report);
+createBrewBotLogger("linux-screenshot-portal-e2e").info("The screenshot portal E2E finished.", report);
 process.exit(report.passed || report.skipped ? 0 : 1);

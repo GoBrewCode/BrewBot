@@ -1,10 +1,10 @@
-import { AppLogo } from "@openbot/brand";
-import { Button, ErrorReference } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { AppLogo } from "@brewbot/brand";
+import { Button, ErrorReference } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { usePlatform } from "../../platform";
 import { useSetup } from "./onboarding-context";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "BrewBot";
 
 export function SetupReadError() {
   const { t } = useText();

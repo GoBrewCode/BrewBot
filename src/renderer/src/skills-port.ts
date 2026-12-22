@@ -1,17 +1,17 @@
 import {
+  type BrewBotDesktopApi,
   type GithubSkillSource,
   type InstalledSkill,
   type InstallSkillInput,
   type LibrarySkill,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface SkillsPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     | "addMarketplaceAgent"
     | "cancelMcpSignIn"
     | "completeMcpSignInRelay"
@@ -42,12 +42,12 @@ export interface SkillsPort {
     | "testMcpServer"
     | "uninstallAgentSkill"
   >;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  marketplaceAgents: Pick<OpenBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
-  macAutomation: Pick<OpenBotDesktopApi["macAutomation"], "request">;
-  t3Code: Pick<OpenBotDesktopApi["t3Code"], "find">;
+  hostAdmin: Pick<BrewBotDesktopApi["hostAdmin"], "getAgentAccess">;
+  marketplaceAgents: Pick<BrewBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
+  macAutomation: Pick<BrewBotDesktopApi["macAutomation"], "request">;
+  t3Code: Pick<BrewBotDesktopApi["t3Code"], "find">;
   skills: Pick<
-    OpenBotDesktopApi["skills"],
+    BrewBotDesktopApi["skills"],
     | "get"
     | "getBySlug"
     | "install"

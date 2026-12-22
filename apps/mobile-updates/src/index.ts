@@ -75,7 +75,7 @@ class UpdateStorage extends Context.Service<
   {
     get(key: string): Effect.Effect<UpdateObject | null, UpdateStorageError>;
   }
->()("@openbot/mobile-updates/UpdateStorage") {
+>()("@brewbot/mobile-updates/UpdateStorage") {
   static layer(bucket: UpdateBucket) {
     return Layer.succeed(
       UpdateStorage,

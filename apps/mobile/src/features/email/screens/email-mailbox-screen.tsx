@@ -1,4 +1,4 @@
-import type { EmailOverview } from "@openbot/contracts/ipc";
+import type { EmailOverview } from "@brewbot/contracts/ipc";
 import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Spinner } from "heroui-native";

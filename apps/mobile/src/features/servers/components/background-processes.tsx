@@ -1,4 +1,4 @@
-import type { BackgroundProcess } from "@openbot/contracts/ipc";
+import type { BackgroundProcess } from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Typography } from "heroui-native";
 import { useState } from "react";
@@ -57,7 +57,7 @@ export function BackgroundProcessesSection({ serverId, online }: { serverId: str
   const queryClient = useQueryClient();
   const { stopBackgroundProcess } = useMobileWorkspaceActions();
   const agents = useMobileWorkspaceSelector((workspace) => workspace.agents);
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const { queryKey, query, shown } = useBackgroundProcesses(serverId, online);
   const [stopping, setStopping] = useState<readonly string[]>([]);
 

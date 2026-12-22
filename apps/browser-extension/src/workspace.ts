@@ -1,5 +1,5 @@
-import { isKnownAgentProvider } from "@openbot/contracts/agent-providers";
-import type { AgentRuntimeSnapshot, AttachmentSummary } from "@openbot/contracts/ipc";
+import { isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
+import type { AgentRuntimeSnapshot, AttachmentSummary } from "@brewbot/contracts/ipc";
 import {
   type AgentStatus,
   type AgentTask,
@@ -25,38 +25,38 @@ import {
   sidebarFolderParents,
   sidebarFolderTreeOrder,
   type TeamRole,
-} from "@openbot/contracts/ipc";
-import { guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   AGENT_COLORS_CAPABILITY,
   AGENT_COLORS_ROUTES,
   decodeAgentColorsSnapshot,
-} from "@openbot/contracts/team-protocol/agent-colors-v1";
-import { AGENT_CREATE_OPERATION_CAPABILITY } from "@openbot/contracts/team-protocol/agent-create-operation-v1";
-import { AGENT_TASKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import { AGENT_THREAD_READS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/team-protocol/agent-colors-v1";
+import { AGENT_CREATE_OPERATION_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-create-operation-v1";
+import { AGENT_TASKS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-thread-files-v1";
+import { AGENT_THREAD_READS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
+import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
 import {
   SIDEBAR_FOLDERS_CAPABILITY,
   SIDEBAR_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { SIDEBAR_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import type { SyncClientMessage, SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { VOICE_TRANSCRIPTION_CAPABILITY } from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { bytesToBase64 } from "@openbot/team-client/base64";
-import { createClientSync } from "@openbot/team-client/client-sync";
+} from "@brewbot/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
+import type { SyncClientMessage, SyncServerMessage } from "@brewbot/contracts/team-protocol/sync-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { VOICE_TRANSCRIPTION_CAPABILITY } from "@brewbot/contracts/team-protocol/voice-transcription-v1";
+import { runTeamEffect } from "@brewbot/team-client";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
+import { createClientSync } from "@brewbot/team-client/client-sync";
 import {
   MOBILE_ATTACHMENT_BYTES,
   type RemoteTeamConnectionUpdate,
   type RemoteTeamEvent,
-} from "@openbot/team-client/remote-peer";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import { readSidebarPins, setAgentColor } from "@openbot/team-client/team-admin-requests";
+} from "@brewbot/team-client/remote-peer";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
+import { readSidebarPins, setAgentColor } from "@brewbot/team-client/team-admin-requests";
 import {
   discardAttachmentDraft,
   listAgentTasks,
@@ -68,10 +68,10 @@ import {
   TeamRequestError,
   teamChannelsApi,
   uploadAttachmentDraft,
-} from "@openbot/team-client/team-api-requests";
-import { createAgentInitialMessage } from "@openbot/ui/features/agents/agent-initial-message";
-import type { FirstAgentDraft } from "@openbot/ui/features/agents/FirstAgentSetup";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/team-api-requests";
+import { createAgentInitialMessage } from "@brewbot/ui/features/agents/agent-initial-message";
+import type { FirstAgentDraft } from "@brewbot/ui/features/agents/FirstAgentSetup";
+import { currentText } from "@brewbot/ui/text";
 import { createStore, flush } from "solid-js";
 import { type AgentPicture, createAgentPictures } from "./agent-pictures";
 import { createAgentSettingsApi } from "./agent-settings";

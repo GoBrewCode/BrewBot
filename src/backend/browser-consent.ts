@@ -1,11 +1,11 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { WebContents } from "electron";
 
 export const CONSENT_WORLD = 1_019;
 
 const WATCH_MS = 15_000;
 
-const logger = createOpenBotLogger("browser-consent");
+const logger = createBrewBotLogger("browser-consent");
 
 const REJECT_SELECTORS = [
   "#onetrust-reject-all-handler",

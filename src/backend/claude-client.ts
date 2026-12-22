@@ -29,20 +29,20 @@ import {
   type SpawnOptions,
   tool,
 } from "@anthropic-ai/claude-agent-sdk";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentContextCategoryUsage,
   agentProviderName,
   defaultProviderModel,
   isTurnRetryWait,
   type TurnRetryWait,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, redactText } from "@brewbot/logging";
+import { classifyFailure } from "@brewbot/telemetry";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { Deferred, Effect, Exit, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import { z } from "zod";
 import { advertisedZodShape } from "./agent/advertised-json-schema";
@@ -393,7 +393,7 @@ function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessE
   };
 }
 const CLAUDE_MCP_USER_AGENT = "claude-code-mcp-client";
-const CLAUDE_SESSION_TITLE = "OpenBot";
+const CLAUDE_SESSION_TITLE = "BrewBot";
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -652,7 +652,7 @@ const STALLED_HOST_CALL_RESULT: CallToolResult = {
   content: [
     {
       type: "text",
-      text: `OpenBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
+      text: `BrewBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
     },
   ],
   isError: true,
@@ -738,7 +738,7 @@ function lostBackgroundTaskLine(task: ClaudeBackgroundTask): string {
 function lostBackgroundWorkNote(tasks: readonly ClaudeBackgroundTask[]): string {
   return [
     `<${LOST_BACKGROUND_WORK_TAG}>`,
-    "OpenBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
+    "BrewBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
     ...tasks.map(lostBackgroundTaskLine),
     "Tell the user in one short line what stopped. Then resume or restart only the work that the user's request still needs, and wait for its result. A step possibly finished before the stop: check its result before you do it again. This note does not approve a risky action.",
     USER_LANGUAGE_LINE,
@@ -863,7 +863,7 @@ type QueryFactory = (params: Parameters<typeof query>[0]) => ClaudeQuery;
 type SessionHistoryReader = (sessionId: string, options?: { dir?: string }) => Promise<SessionMessage[]>;
 type ClaudeEffortCapability = { supported: ClaudeEffort[]; defaultEffort: ClaudeEffort } | null;
 
-const queryLogger = createOpenBotLogger("claude-query");
+const queryLogger = createBrewBotLogger("claude-query");
 const lastAuthStatuses = new Map<string, DynamicRecord>();
 
 function claudeSettingSources(
@@ -882,7 +882,7 @@ const readClaudeSettingsFile = Effect.fn("readClaudeSettingsFile")(function* (pa
   try {
     parsed = JSON.parse(text.value);
   } catch {
-    queryLogger.warn("OpenBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
+    queryLogger.warn("BrewBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
     return {};
   }
   const record: DynamicRecord = isDynamicRecord(parsed) ? parsed : {};
@@ -1462,7 +1462,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       if (turn.hostCallsStoppedAt === null) {
         if (silentFor < limit) continue;
         if (turn.hostToolCalls.size > 0) {
-          queryLogger.warn("Stopped OpenBot tool calls that sent nothing past the stall limit.", {
+          queryLogger.warn("Stopped BrewBot tool calls that sent nothing past the stall limit.", {
             threadId: runtime.id,
             silentForMinutes: Math.floor(silentFor / 60_000),
             openHostRequests: turn.hostRequests,
@@ -2094,7 +2094,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     }).pipe(
       Effect.catch((error) =>
         Effect.sync(() =>
-          queryLogger.warn("OpenBot could not save the drop of a refused Claude message.", {
+          queryLogger.warn("BrewBot could not save the drop of a refused Claude message.", {
             error: redactText(String(error)),
           }),
         ),
@@ -2225,7 +2225,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     const homeSetup = userSetup ? yield* this.#homeSetupEffect() : null;
     const plugins = [skillPlugin, homeSkillPlugin, ...(homeSetup?.plugins ?? [])].filter((plugin) => plugin !== null);
     const launchPath = yield* cliLaunchPath(this.#cli.executable, this.#cli.source);
-    const openBotServers = handoff ? this.#createOpenBotServers(threadId, config.channelTools) : {};
+    const brewBotServers = handoff ? this.#createBrewBotServers(threadId, config.channelTools) : {};
     const nodeOptions = this.#agentEnvironment?.().NODE_OPTIONS;
     const compactWindow = this.#compactWindow();
     const pinnedEnvironment: Record<string, string> = {
@@ -2240,7 +2240,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ...this.#environment(this.#onApiKey),
     };
     const {
-      settings: openBotSettings,
+      settings: brewBotSettings,
       firstPartyApi,
       customApiHost,
     } = config.profileGeneration
@@ -2262,9 +2262,9 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
           config.excludedInstructionFiles,
         );
     const flagSettings: Settings = {
-      ...openBotSettings,
+      ...brewBotSettings,
       ...pinnedSettings,
-      ...(openBotSettings.env || pinnedSettings.env ? { env: { ...openBotSettings.env, ...pinnedSettings.env } } : {}),
+      ...(brewBotSettings.env || pinnedSettings.env ? { env: { ...brewBotSettings.env, ...pinnedSettings.env } } : {}),
     };
     const sandbox = config.workspaceOnly
       ? yield* claudeWorkspaceSandbox(config.additionalDirectories, config.excludedFolders, config.writeAreas)
@@ -2278,8 +2278,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
               threadId,
               {
                 ...signInSettings,
-                ...openBotSettings,
-                env: { ...signInSettings.env, ...openBotSettings.env, ...pinnedSettings.env },
+                ...brewBotSettings,
+                env: { ...signInSettings.env, ...brewBotSettings.env, ...pinnedSettings.env },
                 ...(sandbox ? { sandbox } : {}),
               },
               homeHooks,
@@ -2331,7 +2331,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       return yield* providerFailure(new Error("Claude Agent SDK is not running."));
     }
     if (handoff) this.#reportMcpDrops?.(this.provider, handoff.dropped);
-    const mcpServers = claudeServers ? { ...(mcpConfigFile ? {} : claudeServers), ...openBotServers } : {};
+    const mcpServers = claudeServers ? { ...(mcpConfigFile ? {} : claudeServers), ...brewBotServers } : {};
     const extraArgs: Record<string, string | null> = {
       ...(claudeTakesPromptSnapshotFlag(this.#cli.version) ? { "system-prompt-snapshot": "off" } : {}),
       ...(mcpConfigFile ? { "mcp-config": mcpConfigFile } : {}),
@@ -4501,7 +4501,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     return { thread: { id: threadId, turns } };
   });
 
-  #createOpenBotServers(threadId: string, channelTools: boolean) {
+  #createBrewBotServers(threadId: string, channelTools: boolean) {
     const call = (namespace: string, name: string, args: unknown) => {
       const direct = channelTools && name === "tool_call" ? claudeBridgedToolName(`mcp__openbot__${name}`, args) : "";
       return CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(direct)
@@ -4512,7 +4512,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       openbot: createSdkMcpServer({
         name: "openbot",
         version: "0.1.0",
-        tools: claudeOpenBotTools((name, args) => call("openbot", name, args), channelTools),
+        tools: claudeBrewBotTools((name, args) => call("openbot", name, args), channelTools),
       }),
       [OPENBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
         name: OPENBOT_BROWSER_NAMESPACE,
@@ -4852,7 +4852,7 @@ const CLAUDE_ALWAYS_LOADED_OPENBOT_TOOLS: ReadonlySet<string> = new Set([
   "message_task",
 ]);
 
-export function claudeOpenBotTools(
+export function claudeBrewBotTools(
   call: (name: string, args: unknown) => Promise<CallToolResult>,
   channelTools = false,
 ) {
@@ -4954,11 +4954,11 @@ function claudeTurnError(
   error: unknown,
   apiKey: boolean,
   claudeAccount: boolean,
-  openBotKey: boolean,
+  brewBotKey: boolean,
   signInRefused: boolean,
 ): string {
   const text = String(error);
-  if (!openBotKey && CLAUDE_EXTERNAL_KEY_REFUSED.test(text))
+  if (!brewBotKey && CLAUDE_EXTERNAL_KEY_REFUSED.test(text))
     return sourceText("error.provider.claudeExternalApiKeyRefused");
   if (apiKey && CLAUDE_API_CREDIT_EMPTY.test(text)) return sourceText("error.provider.claudeApiKeyNoCredit");
   if (claudeAccount && CLAUDE_API_CREDIT_EMPTY.test(text)) return sourceText("error.provider.claudeAccountNoCredit");

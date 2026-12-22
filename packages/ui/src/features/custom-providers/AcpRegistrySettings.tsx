@@ -3,8 +3,8 @@ import type {
   AcpRegistryInstallInput,
   AcpRegistryOperation,
   CustomAgentResult,
-} from "@openbot/contracts/ipc";
-import { suggestedRegistryAgentId } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
+import { suggestedRegistryAgentId } from "@brewbot/contracts/ipc";
 import {
   Button,
   Field,
@@ -18,7 +18,7 @@ import {
   SettingsSection,
   Spinner,
   Text,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createStore, For, Show } from "solid-js";
 import { useText } from "../../text";
 

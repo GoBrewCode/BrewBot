@@ -8,15 +8,15 @@ import {
   type NotificationRules,
   notificationScopeKey,
   type RemoveNotificationExceptionInput,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   applyLegacyNotificationLevel,
   legacyLevelsFromNotificationRules,
   notificationRulesFromLegacy,
   putNotificationException,
   removeNotificationException,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import type { AgentNotificationLevelStore, LegacyNotificationLevelChange } from "./agent-notification-level-store";

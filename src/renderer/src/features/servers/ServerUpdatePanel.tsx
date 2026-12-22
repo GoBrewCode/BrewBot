@@ -1,11 +1,11 @@
 import type {
+  BrewBotDesktopApi,
   HostReleaseStatus,
   HostUpdateEarlyAccess,
   HostUpdateSettingsChange,
   HostUpdateStatus,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   Alert,
   AlertActions,
@@ -27,20 +27,20 @@ import {
   SettingsSection,
   SwitchField,
   TriangleAlert,
-} from "@openbot/ui";
-import { restartReasonKey } from "@openbot/ui/features/updates/restart-reasons";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { restartReasonKey } from "@brewbot/ui/features/updates/restart-reasons";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { openServerUpdate, serverUpdateStatus } from "./server-update-flow";
 
 export type HostUpdateCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getUpdateStatus" | "checkForUpdate" | "startUpdate" | "cancelUpdate" | "setUpdateSettings"
 > &
   Partial<
     Pick<
-      OpenBotDesktopApi["hostAdmin"],
+      BrewBotDesktopApi["hostAdmin"],
       "getReleaseStatus" | "checkRelease" | "getUpdateEarlyAccess" | "setUpdateEarlyAccess"
     >
   >;

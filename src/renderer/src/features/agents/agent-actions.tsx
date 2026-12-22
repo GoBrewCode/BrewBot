@@ -1,17 +1,17 @@
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
+import type { ClientAgentSummary } from "@brewbot/contracts/ipc";
+import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { classifyFailure } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import type { AgentProfile } from "@brewbot/ui/data";
 import {
   AGENT_DELETE_UNDO_MS,
   AgentDeleteUndoToast,
   startUndoCountdown,
   type UndoCountdown,
-} from "@openbot/ui/features/agents/AgentDeleteUndoToast";
-import type { FirstAgentDraft } from "@openbot/ui/features/agents/FirstAgentSetup";
-import { duplicateSection as duplicateSectionWith } from "@openbot/ui/features/sidebar/duplicate-section";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/agents/AgentDeleteUndoToast";
+import type { FirstAgentDraft } from "@brewbot/ui/features/agents/FirstAgentSetup";
+import { duplicateSection as duplicateSectionWith } from "@brewbot/ui/features/sidebar/duplicate-section";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

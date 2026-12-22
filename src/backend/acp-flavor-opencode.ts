@@ -1,9 +1,9 @@
 import { RequestError, type SessionUpdate } from "@agentclientprotocol/sdk";
-import { isFreeOpencodeModel } from "@openbot/contracts/ipc";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import type { CauseCode } from "@openbot/telemetry";
-import { userErrorMessage } from "@openbot/user-errors";
+import { isFreeOpencodeModel } from "@brewbot/contracts/ipc";
+import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
+import type { CauseCode } from "@brewbot/telemetry";
+import { userErrorMessage } from "@brewbot/user-errors";
 import {
   type AcpConnectionFailure,
   type AcpContextUse,
@@ -26,7 +26,7 @@ import {
 } from "./agent/provider-diagnostics";
 import { isRecord } from "./protocol";
 
-const logger = createOpenBotLogger("acp-client");
+const logger = createBrewBotLogger("acp-client");
 
 function isOpenCodeTimeoutRetry(update: SessionUpdate): boolean {
   if (update.sessionUpdate !== "session_info_update" || !isRecord(update._meta)) return false;

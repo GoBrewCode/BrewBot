@@ -4,29 +4,29 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V9,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   COMPUTER_ACTIVITY_CAPABILITY,
   COMPUTER_ACTIVITY_CODECS,
   COMPUTER_ACTIVITY_ROUTES,
-} from "@openbot/contracts/team-protocol/computer-activity-v1";
-import { CONNECTORS_ROUTES } from "@openbot/contracts/team-protocol/connectors-v1";
-import { CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
-import { MCP_SIGN_IN_ROUTES } from "@openbot/contracts/team-protocol/mcp-sign-in-v1";
-import { PENDING_PROMPTS_ROUTES } from "@openbot/contracts/team-protocol/pending-prompts-v1";
-import { PROVIDER_ACCOUNTS_ROUTES } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { createOpenBotLogger } from "@openbot/logging";
-import { encodeLiveActivityBytes, LIVE_ACTIVITY_SECRET_BYTES } from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/contracts/team-protocol/computer-activity-v1";
+import { CONNECTORS_ROUTES } from "@brewbot/contracts/team-protocol/connectors-v1";
+import { CRM_ROUTES } from "@brewbot/contracts/team-protocol/crm-v1";
+import { MCP_SIGN_IN_ROUTES } from "@brewbot/contracts/team-protocol/mcp-sign-in-v1";
+import { PENDING_PROMPTS_ROUTES } from "@brewbot/contracts/team-protocol/pending-prompts-v1";
+import { PROVIDER_ACCOUNTS_ROUTES } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
+import { WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { encodeLiveActivityBytes, LIVE_ACTIVITY_SECRET_BYTES } from "@brewbot/team-client/live-activity-seal";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -34,7 +34,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { NotificationRelayRequest } from "../src/main/push-notifications";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -47,7 +47,7 @@ const OWNER = { username: "owner-user", password: "owner-password-123" };
 const OWNER_PHONE = "owner-phone-session";
 const WITNESS = "witness-member";
 const WITNESS_PHONE = "witness-phone-session";
-const logger = createOpenBotLogger("computer-activity-e2e");
+const logger = createBrewBotLogger("computer-activity-e2e");
 const AUTOMATIC_READS = [
   CRM_ROUTES.settings,
   PROVIDER_ACCOUNTS_ROUTES.list,
@@ -192,7 +192,7 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -80,7 +80,7 @@ export const messages = {
   "dashboard.doc.password.change": "เปลี่ยนรหัสผ่าน",
   "dashboard.doc.password.remove": "ลบรหัสผ่าน",
   "dashboard.doc.password.title": "รหัสผ่านสำหรับ “{title}”",
-  "dashboard.doc.password.text": "ลิงก์สาธารณะไม่เปลี่ยน OpenBot แสดงรหัสผ่านอีกครั้งไม่ได้",
+  "dashboard.doc.password.text": "ลิงก์สาธารณะไม่เปลี่ยน BrewBot แสดงรหัสผ่านอีกครั้งไม่ได้",
   "dashboard.doc.password.save": "บันทึก",
   "dashboard.doc.unpublishConfirm.title": "หยุดเผยแพร่ “{title}” หรือไม่",
   "dashboard.doc.unpublishConfirm.text": "ลิงก์สาธารณะจะใช้ไม่ได้สำหรับทุกคนที่มีลิงก์ หากเผยแพร่หน้าอีกครั้ง หน้าจะได้ลิงก์ใหม่",

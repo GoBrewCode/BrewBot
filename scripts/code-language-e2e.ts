@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@brewbot/i18n";
 import type { Locator } from "playwright-core";
 import { storybookCheck } from "./storybook-check";
 

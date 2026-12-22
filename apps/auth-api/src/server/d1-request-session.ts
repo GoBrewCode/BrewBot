@@ -4,7 +4,7 @@ import {
   ACCOUNT_HOST_BOOKMARK_HEADER,
   isAccountBookmark,
   newerAccountBookmark,
-} from "@openbot/contracts/account-bookmark";
+} from "@brewbot/contracts/account-bookmark";
 
 const READ_METHODS = new Set(["GET", "HEAD"]);
 const REFUSALS_TO_RECHECK = new Set([403, 404]);

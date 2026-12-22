@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { readdir, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { signatureCardText } from "@openbot/brand/email-designs";
+import { signatureCardText } from "@brewbot/brand/email-designs";
 import {
   EMAIL_LIMITS,
   EMAIL_PICTURE_TYPES,
@@ -23,8 +23,8 @@ import {
   isEmailSignatureCardEntry,
   isEmailSignatureDefault,
   isEmailTemplate,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { writeFileAtomically } from "../../backend/atomic-json-file";
 import { isMissingFileError } from "../../backend/file-errors";

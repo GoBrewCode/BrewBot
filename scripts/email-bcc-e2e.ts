@@ -5,7 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createServer, type Server, type TLSSocket } from "node:tls";
-import { isEmailDraftInput, isEmailSendInput } from "@openbot/contracts/ipc";
+import { isEmailDraftInput, isEmailSendInput } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import PostalMime from "postal-mime";
 import type { StoredEmailAccount } from "../src/main/email/email-account-store";

@@ -4,10 +4,10 @@ import { lstat, mkdir, mkdtemp, readFile, readlink, rename, rm, writeFile } from
 import { homedir } from "node:os";
 import { dirname, join, parse, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { DEVELOPMENT_CLAUDE_DEFAULT, DEVELOPMENT_FREE_DEFAULT } from "@openbot/contracts/development-defaults";
+import { serializeAttachmentReference } from "@brewbot/contracts/attachment-references";
+import { serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { DEVELOPMENT_CLAUDE_DEFAULT, DEVELOPMENT_FREE_DEFAULT } from "@brewbot/contracts/development-defaults";
 import type {
   AgentModelId,
   AgentProviderId,
@@ -18,14 +18,14 @@ import type {
   ChannelTask,
   ConversationMessage,
   Routine,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   channelRoutingConversationEventItemType,
   routineCardMessageId,
   routineReportMessageId,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { strToU8, zipSync } from "fflate";
 import { z } from "zod";
 import { agentNamesById, displayMessageReferences } from "../src/backend/agent/delivery-content";
@@ -39,7 +39,7 @@ import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { isMissingFileError } from "../src/backend/file-errors";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { TeamChatStore } from "../src/backend/team-chat-store";
 import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
 import { ProviderRuntimeManager, providerRuntimeRoot } from "../src/main/provider-runtime-manager";
@@ -51,7 +51,7 @@ import { NO_SCALE, parseSeedScale, type SeedScale, seedScale } from "./seed-dev-
 
 export const DEVELOPMENT_SEED_MANIFEST_FILE = "openbot-dev-seed-v1.json";
 
-const logger = createOpenBotLogger("seed-dev-state");
+const logger = createBrewBotLogger("seed-dev-state");
 
 const TEAM_FILE = "openbot-team-server-v2.json";
 const LEGACY_TEAM_FILE = "openbot-team-server-v1.json";
@@ -344,7 +344,7 @@ async function buildSeedProfile(
   agentModel: SeededAgentModel,
   scale: SeedScale,
 ): Promise<void> {
-  const agentStore = new AgentStore(profilePath, homeDirectory, new OpenBotDatabase(profilePath));
+  const agentStore = new AgentStore(profilePath, homeDirectory, new BrewBotDatabase(profilePath));
   await runCauseEffect(agentStore.initialize());
   const mailbox = new MailboxStore(profilePath, agentStore.sharedRoot, agentStore.database);
   await runCauseEffect(mailbox.initialize());

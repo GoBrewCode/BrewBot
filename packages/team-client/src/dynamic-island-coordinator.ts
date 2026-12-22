@@ -1,4 +1,4 @@
-import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@openbot/contracts/chat-visual";
+import { CHAT_VISUAL_ITEM_TYPE_PREFIX } from "@brewbot/contracts/chat-visual";
 import type {
   AgentEvent,
   AgentRuntimePlanStep,
@@ -7,7 +7,7 @@ import type {
   DynamicIslandPresentation,
   QueueSnapshot,
   ScopedAgentEvent,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { cleanAgentMessageText } from "./agent-message-text";
 import {
   countDynamicIslandAttention,

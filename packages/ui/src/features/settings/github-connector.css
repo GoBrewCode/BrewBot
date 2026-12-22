@@ -5,11 +5,11 @@
   height: 32px;
   place-items: center;
   overflow: hidden;
-  border-radius: var(--openbot-radius-pill);
-  background: linear-gradient(135deg, var(--openbot-accent-strong), var(--openbot-onboarding-desktop-indigo));
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-semibold);
+  border-radius: var(--brewbot-radius-pill);
+  background: linear-gradient(135deg, var(--brewbot-accent-strong), var(--brewbot-onboarding-desktop-indigo));
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .github-connector-avatar > img {
@@ -26,22 +26,22 @@
 
 .github-connector-search > svg {
   position: absolute;
-  inset-inline-start: var(--openbot-space-3);
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
-  color: var(--openbot-text-muted);
+  inset-inline-start: var(--brewbot-space-3);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
+  color: var(--brewbot-text-muted);
   pointer-events: none;
 }
 
 .github-connector-search input {
   width: 100%;
-  padding-inline-start: calc(var(--openbot-space-3) * 2 + var(--openbot-icon-sm));
+  padding-inline-start: calc(var(--brewbot-space-3) * 2 + var(--brewbot-icon-sm));
 }
 
 .github-connector-repository-list {
   display: grid;
   max-height: 260px;
-  margin: 0 calc(var(--openbot-space-2) * -1);
+  margin: 0 calc(var(--brewbot-space-2) * -1);
   padding: 0;
   overflow-y: auto;
   list-style: none;
@@ -49,17 +49,17 @@
 
 .github-connector-repository {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   align-items: center;
   justify-content: space-between;
   min-height: 36px;
-  padding: 0 var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
-  transition: background-color var(--openbot-duration-fast) var(--openbot-ease-out);
+  padding: 0 var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
+  transition: background-color var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .github-connector-repository:hover {
-  background: var(--openbot-hover);
+  background: var(--brewbot-hover);
 }
 
 .github-connector-repository-name {
@@ -67,12 +67,12 @@
 }
 
 .github-connector-repository-owner {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .github-connector-private {
   flex: none;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .github-connector-center {
@@ -83,7 +83,7 @@
 
 .github-connector-code {
   display: flex;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   justify-content: center;
 }
 
@@ -92,35 +92,35 @@
   width: 36px;
   height: 48px;
   place-items: center;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-bg-surface);
-  font-family: var(--openbot-font-mono);
-  font-size: var(--openbot-text-xl);
-  font-weight: var(--openbot-weight-semibold);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-surface);
+  font-family: var(--brewbot-font-mono);
+  font-size: var(--brewbot-text-xl);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .github-connector-code-char[data-separator="true"] {
   width: 12px;
-  border-color: var(--openbot-transparent);
-  background: var(--openbot-transparent);
-  color: var(--openbot-text-muted);
+  border-color: var(--brewbot-transparent);
+  background: var(--brewbot-transparent);
+  color: var(--brewbot-text-muted);
 }
 
 .github-connector-waiting {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   align-items: center;
   justify-content: center;
 }
 
 .github-connector-done {
   display: flex;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   align-items: center;
-  padding: var(--openbot-space-3) var(--openbot-space-4);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-success-wash);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-success-wash);
 }
 
 .github-connector-done > div {

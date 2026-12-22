@@ -3,9 +3,9 @@ import type {
   DashboardPageList,
   DashboardPageView,
   StorageDesktopApi,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 
 const MINUTE_MS = 60_000;
 const ANSWER_MS = 1_500;

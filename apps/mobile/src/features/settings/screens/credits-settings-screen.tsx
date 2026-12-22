@@ -5,7 +5,7 @@ import {
   creditStopPrice,
   creditsMovable,
   primaryCreditServer,
-} from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credits";
 import { router, useFocusEffect } from "expo-router";
 import { Typography } from "heroui-native";
 import { useCallback } from "react";
@@ -110,7 +110,7 @@ interface HighlightProps {
 
 function BalanceHero({ state, highlight, onHighlightDone }: { state: CreditsState } & HighlightProps) {
   const { t, format } = useText();
-  const [warningSoft, warning] = useCSSVariable(["--openbot-warning-soft", "--openbot-warning-text"]);
+  const [warningSoft, warning] = useCSSVariable(["--brewbot-warning-soft", "--brewbot-warning-text"]);
   const server = primaryCreditServer(state);
   const balance = server?.balance ?? state.balance;
   const expiring = server ? server.expiring : state.expiring;

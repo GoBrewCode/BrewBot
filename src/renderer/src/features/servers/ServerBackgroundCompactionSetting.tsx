@@ -1,11 +1,11 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 import { createHostSetting } from "../settings/host-setting-state";
 
 export type HostBackgroundCompactionCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getBackgroundCompaction" | "setBackgroundCompaction"
 >;
 

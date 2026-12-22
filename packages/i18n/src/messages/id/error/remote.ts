@@ -19,14 +19,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Desktop jarak jauh memerlukan macOS {version} atau yang lebih baru di host. Perbarui macOS di host, lalu coba lagi.",
   "error.remote.runtimeMissing":
-    "Runtime Sunshine dan Moonlight Web tidak ada atau tidak didukung di host ini. Instal rilis lengkap OpenBot di Mac, host Windows x64, atau host Linux x64, lalu mulai ulang OpenBot.",
+    "Runtime Sunshine dan Moonlight Web tidak ada atau tidak didukung di host ini. Instal rilis lengkap BrewBot di Mac, host Windows x64, atau host Linux x64, lalu mulai ulang BrewBot.",
   "error.remote.testActive": "Uji desktop jarak jauh sedang berjalan. Coba lagi setelah selesai.",
   "error.remote.screenRecordingDenied":
-    "Host belum mengizinkan OpenBot merekam layar. Berikan izin perekaman layar di host, lalu coba lagi.",
+    "Host belum mengizinkan BrewBot merekam layar. Berikan izin perekaman layar di host, lalu coba lagi.",
   "error.remote.windowsSessionDisconnected":
     "Sesi Windows di host terputus sehingga tidak ada layar yang dapat dibagikan. Masuk ke Windows langsung di layar host, lalu coba lagi.",
   "error.remote.windowsCaptureDenied":
-    "Windows di host tidak mengizinkan OpenBot merekam layar. Buka kunci Windows langsung di layar host dan tutup semua permintaan izin administrator, lalu coba lagi. Jika masalah berlanjut, mulai ulang host.",
+    "Windows di host tidak mengizinkan BrewBot merekam layar. Buka kunci Windows langsung di layar host dan tutup semua permintaan izin administrator, lalu coba lagi. Jika masalah berlanjut, mulai ulang host.",
   "error.remote.macScreenLocked":
     "Mac terkunci sehingga tidak dapat membagikan layarnya. Buka kunci Mac langsung di layarnya, lalu coba lagi.",
   "error.remote.streamTooSlowLowerQuality":
@@ -47,7 +47,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "Moonlight Web gagal dimulai di host. Periksa log desktop jarak jauh di host, lalu coba lagi.",
   "error.remote.pairingFailed":
-    "Moonlight gagal dipasangkan dengan Sunshine di host. Coba lagi. Jika masalah berlanjut, mulai ulang OpenBot di host.",
+    "Moonlight gagal dipasangkan dengan Sunshine di host. Coba lagi. Jika masalah berlanjut, mulai ulang BrewBot di host.",
   "error.remote.runtimeStartFailed":
     "Runtime desktop jarak jauh gagal dimulai di host. Periksa log desktop jarak jauh di host, lalu coba lagi.",
   "error.remote.hostUnreachable": "Host tidak dapat dijangkau.",
@@ -55,7 +55,7 @@ export const messages = {
   "error.remote.invalidData": "Host mengembalikan data yang tidak valid.",
   "error.remote.unsafeData": "Host mengembalikan data yang tidak dapat digunakan aplikasi ini dengan aman.",
   "error.remote.requestFailedStatus": "Permintaan ke server jarak jauh gagal ({status}).",
-  "error.remote.appUpdateRequired": "Perbarui aplikasi OpenBot ini sebelum terhubung ke host.",
+  "error.remote.appUpdateRequired": "Perbarui aplikasi BrewBot ini sebelum terhubung ke host.",
   "error.remote.identityNotVerified": "Gagal memverifikasi identitas server.",
   "error.remote.webRtcUnavailable": "Transport WebRTC tidak tersedia.",
   "error.remote.invalidCompatibility": "Host mengembalikan informasi kompatibilitas yang tidak valid.",
@@ -73,8 +73,8 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "Layanan akun menerima host yang berbeda.",
   "error.remote.inviteIdentityChanged": "Identitas host undangan berubah saat undangan diterima.",
   "error.remote.localServerRemove": "Server lokal tidak dapat dihapus.",
-  "error.remote.desktopSetupHostUpdate": "Perbarui OpenBot di host untuk memeriksa penyiapan desktop jarak jauh.",
-  "error.remote.desktopTestHostUpdate": "Perbarui OpenBot di host untuk menguji penyiapan desktop jarak jauh.",
+  "error.remote.desktopSetupHostUpdate": "Perbarui BrewBot di host untuk memeriksa penyiapan desktop jarak jauh.",
+  "error.remote.desktopTestHostUpdate": "Perbarui BrewBot di host untuk menguji penyiapan desktop jarak jauh.",
   "error.remote.viewerProxyUnavailable": "Proksi lokal untuk penampil jarak jauh tidak tersedia.",
   "error.remote.viewerTransportInvalid": "Transport penampil jarak jauh tidak valid.",
   "error.remote.viewerProxyNoPort": "Proksi lokal untuk penampil jarak jauh tidak mendapatkan port.",
@@ -92,15 +92,15 @@ export const messages = {
   "error.remote.requestTimeout": "Waktu permintaan jarak jauh habis.",
   "error.remote.requestFailed": "Permintaan jarak jauh gagal.",
   "error.remote.hostKeyMissing":
-    "OpenBot tidak dapat memverifikasi server ini karena kunci keamanannya hilang atau berubah. Minta pemilik server memeriksa server.",
+    "BrewBot tidak dapat memverifikasi server ini karena kunci keamanannya hilang atau berubah. Minta pemilik server memeriksa server.",
   "error.remote.connectionNotStarted":
-    "OpenBot gagal memulai koneksi ke server ini. Jika masalah berlanjut, tutup OpenBot dan buka kembali.",
+    "BrewBot gagal memulai koneksi ke server ini. Jika masalah berlanjut, tutup BrewBot dan buka kembali.",
   "error.remote.connectionServiceUnreachable":
-    "Komputer ini tidak dapat menghubungi layanan koneksi OpenBot. Periksa koneksi internetnya. OpenBot akan terhubung kembali secara otomatis.",
+    "Komputer ini tidak dapat menghubungi layanan koneksi BrewBot. Periksa koneksi internetnya. BrewBot akan terhubung kembali secara otomatis.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Perangkat ini tidak dapat menghubungi layanan koneksi OpenBot. Periksa koneksi internet dan VPN-nya. OpenBot akan terhubung kembali secara otomatis.",
+    "Perangkat ini tidak dapat menghubungi layanan koneksi BrewBot. Periksa koneksi internet dan VPN-nya. BrewBot akan terhubung kembali secara otomatis.",
   "error.remote.serverAnswerTimeout":
-    "Server tidak merespons tepat waktu. OpenBot akan terhubung kembali secara otomatis.",
+    "Server tidak merespons tepat waktu. BrewBot akan terhubung kembali secara otomatis.",
   "error.remote.signInConnectionClosed":
     "Koneksi ke server ditutup saat proses masuk. Jika masalah berlanjut, pastikan tanggal dan waktu di server dan perangkat ini sudah benar.",
   "error.remote.connectionCancelled": "Koneksi jarak jauh dibatalkan.",
@@ -155,11 +155,11 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Undangan permanen tidak dapat dikirim melalui email.",
   "error.remote.selfHostedInviteNoEmail":
     "Undangan dari layanan akun yang dihosting sendiri tidak dapat dikirim melalui email. Salin tautannya.",
-  "error.remote.inviteOtherService": "Undangan ini milik layanan OpenBot lain.",
+  "error.remote.inviteOtherService": "Undangan ini milik layanan BrewBot lain.",
   "error.remote.inviteFingerprintMismatch": "Identitas host undangan tidak cocok dengan sidik jarinya.",
   "error.remote.inviteHostKeyMissing": "Kunci host undangan tidak ada.",
   "error.remote.inviteKeyConflict": "Undangan tidak cocok dengan kunci host tepercaya.",
-  "error.remote.serviceRequestFailed": "Permintaan ke layanan OpenBot gagal.",
+  "error.remote.serviceRequestFailed": "Permintaan ke layanan BrewBot gagal.",
   "error.remote.downloadTimeout": "Waktu unduhan lampiran habis. Coba lagi.",
   "error.remote.attachmentConnectionClosed": "Koneksi lampiran ditutup.",
   "error.remote.tooManyDownloads": "Terlalu banyak unduhan lampiran.",
@@ -185,7 +185,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "Signal mengembalikan pesan yang tidak valid.",
   "error.remote.sessionInvalid": "Sesi jarak jauh tidak valid.",
   "error.remote.ticketInvalid": "Tiket koneksi tidak valid.",
-  "error.remote.mobileUpdateRequired": "Perbarui OpenBot Mobile atau aplikasi desktop sebelum terhubung.",
+  "error.remote.mobileUpdateRequired": "Perbarui BrewBot Mobile atau aplikasi desktop sebelum terhubung.",
   "error.remote.connectionStepFailed": "Gagal menyelesaikan langkah koneksi ini.",
   "error.remote.signalNotConnected": "Signal tidak terhubung.",
   "error.remote.signalFrameUnreadable": "Signal mengirim bingkai data yang tidak dapat dibaca peer ini.",
@@ -194,52 +194,52 @@ export const messages = {
   "error.remote.hostBusy": "Host sedang menangani koneksi lain. Coba lagi sebentar lagi.",
   "error.remote.signalPermissionDenied": "Akun Anda tidak memiliki akses ke host ini. Minta akses kepada pemilik.",
   "error.remote.signalRateLimited":
-    "Terlalu banyak percobaan koneksi. OpenBot akan mencoba lagi dalam {seconds} detik.",
+    "Terlalu banyak percobaan koneksi. BrewBot akan mencoba lagi dalam {seconds} detik.",
   "error.remote.signalProtocolError":
-    "Signal dan aplikasi ini menggunakan protokol koneksi yang berbeda. Perbarui OpenBot, lalu coba lagi.",
+    "Signal dan aplikasi ini menggunakan protokol koneksi yang berbeda. Perbarui BrewBot, lalu coba lagi.",
   "error.remote.signalRefused": "Signal menolak koneksi.",
   "error.remote.signalClosed": "Koneksi ke Signal ditutup sebelum host merespons.",
   "error.remote.relayUnavailable": "Signal tidak mengirim server relai untuk koneksi ini. Coba lagi nanti.",
   "error.remote.iceFailed": "Gagal membuat koneksi langsung ke host. Firewall, VPN, atau proksi mungkin memblokirnya.",
   "error.remote.hostPrivateNetwork":
-    "Host hanya menawarkan alamat jaringan pribadi (Tailscale atau Wi-Fi yang sama) dan perangkat ini tidak dapat menjangkaunya. Hubungkan perangkat ini ke jaringan tersebut. Jika host menggunakan Jaringan pribadi, di host buka Koneksi ponsel > Cara perangkat terhubung dan pilih Melalui OpenBot.",
+    "Host hanya menawarkan alamat jaringan pribadi (Tailscale atau Wi-Fi yang sama) dan perangkat ini tidak dapat menjangkaunya. Hubungkan perangkat ini ke jaringan tersebut. Jika host menggunakan Jaringan pribadi, di host buka Koneksi ponsel > Cara perangkat terhubung dan pilih Melalui BrewBot.",
   "error.remote.iceDisconnected": "Koneksi langsung ke host terputus.",
   "error.remote.webrtcBlocked":
-    "Perangkat ini memblokir koneksi yang diperlukan OpenBot. Jika Mode Kuncitara aktif, nonaktifkan untuk OpenBot di Pengaturan > Privasi & Keamanan > Mode Kuncitara.",
-  "error.remote.directoryUnreachable": "OpenBot gagal menghubungi layanan OpenBot. Periksa koneksi Anda.",
-  "error.remote.directoryTimeout": "Layanan OpenBot tidak merespons tepat waktu. Coba lagi.",
+    "Perangkat ini memblokir koneksi yang diperlukan BrewBot. Jika Mode Kuncitara aktif, nonaktifkan untuk BrewBot di Pengaturan > Privasi & Keamanan > Mode Kuncitara.",
+  "error.remote.directoryUnreachable": "BrewBot gagal menghubungi layanan BrewBot. Periksa koneksi Anda.",
+  "error.remote.directoryTimeout": "Layanan BrewBot tidak merespons tepat waktu. Coba lagi.",
   "error.remote.inviteAlreadyUsed": "Undangan ini sudah digunakan. Minta undangan baru.",
   "error.remote.inviteNotFound": "Undangan ini tidak ada atau sudah kedaluwarsa. Minta undangan baru.",
   "error.remote.licenseUsersFull":
     "Semua tempat pengguna di lisensi pemilik server sudah terisi. Minta pemilik menambahkan pengguna ke lisensi.",
   "error.remote.memberLimitReached": "Host ini telah mencapai batas anggota. Minta pemilik menyediakan tempat.",
-  "error.remote.hostNotRegistered": "Host ini sudah tidak terdaftar di layanan OpenBot.",
+  "error.remote.hostNotRegistered": "Host ini sudah tidak terdaftar di layanan BrewBot.",
   "error.remote.membershipEnded": "Anda bukan lagi anggota host ini. Minta undangan baru kepada pemilik.",
   "error.remote.membershipChanged":
     "Orang lain mengubah anggota ini pada saat yang sama. Muat ulang daftar anggota dan coba lagi.",
   "error.remote.accountSessionInactive": "Sesi masuk Anda sudah tidak aktif. Masuk lagi.",
   "error.remote.hostOtherAccount": "Host ini milik akun lain.",
-  "error.remote.remoteNotConfigured": "Koneksi jarak jauh belum disiapkan di layanan OpenBot ini.",
+  "error.remote.remoteNotConfigured": "Koneksi jarak jauh belum disiapkan di layanan BrewBot ini.",
   "error.remote.hostRefused": "Host menolak permintaan ({status}).",
   "error.remote.formUnavailable": "Formulir ini sudah tidak tersedia.",
   "error.remote.hostedServerRemoval": "Gunakan Tagihan untuk menghapus server terkelola.",
   "error.remote.hostRemoved": "Pemilik menghapus server ini dari akun.",
   "error.remote.ownerTransferSelf": "Anda sudah memiliki server ini. Masukkan email pemilik baru.",
-  "error.remote.ownerTransferHosted": "Pemilik server yang dikelola OpenBot tidak dapat diganti.",
+  "error.remote.ownerTransferHosted": "Pemilik server yang dikelola BrewBot tidak dapat diganti.",
   "error.remote.ownerTransferInvalid": "Pengalihan kepemilikan ini sudah tidak tersedia. Minta pemilik mengirim ulang.",
   "error.remote.channelsUnsupported": "Perbarui server desktop ini untuk menggunakan saluran.",
   "error.remote.channelDeleteUnsupported": "Perbarui server desktop ini untuk menghapus saluran.",
   "error.remote.historyRefreshFailed": "Pesan terkirim, tetapi riwayat obrolan gagal disegarkan.",
   "error.remote.taskHistoryRefreshFailed": "Tugas diubah, tetapi riwayat obrolan gagal disegarkan.",
-  "error.remote.serverNotLoaded": "OpenBot gagal memuat server. Coba lagi.",
+  "error.remote.serverNotLoaded": "BrewBot gagal memuat server. Coba lagi.",
   "error.remote.localServerNotStarted":
-    "Server di komputer ini gagal dimulai. Coba lagi. Jika tetap gagal, mulai ulang OpenBot di komputer ini.",
+    "Server di komputer ini gagal dimulai. Coba lagi. Jika tetap gagal, mulai ulang BrewBot di komputer ini.",
   "error.remote.restoreConflict":
-    "Beberapa file server hilang atau berubah. OpenBot tidak dapat memulihkan server dengan aman.",
+    "Beberapa file server hilang atau berubah. BrewBot tidak dapat memulihkan server dengan aman.",
   "error.remote.localServerShared":
-    "Akun lain menggunakan ruang kerja lokal ini. OpenBot tidak dapat menghapusnya dari akun ini.",
+    "Akun lain menggunakan ruang kerja lokal ini. BrewBot tidak dapat menghapusnya dari akun ini.",
   "error.remote.localServerCleanupPending":
-    "OpenBot gagal memindahkan semua file server. OpenBot akan mencoba lagi saat berikutnya dimulai.",
+    "BrewBot gagal memindahkan semua file server. BrewBot akan mencoba lagi saat berikutnya dimulai.",
   "error.remote.localServerBusy":
     "Tunggu hingga agen, alur kerja, dan transfer file di komputer ini selesai. Lalu coba lagi.",
   "error.remote.localServerNotFound": "Server ini tidak ada di komputer ini.",
@@ -248,5 +248,5 @@ export const messages = {
   "error.remote.localServerLimit":
     "Anda dapat memiliki maksimal {limit} server di komputer ini. Hapus satu server untuk membuat server lain.",
   "error.remote.localServersReadOnly":
-    "Versi OpenBot ini tidak dapat membaca daftar server di komputer ini. Perbarui OpenBot.",
+    "Versi BrewBot ini tidak dapat membaca daftar server di komputer ini. Perbarui BrewBot.",
 } as const satisfies PartialTranslation<typeof source>;

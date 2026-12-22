@@ -1,4 +1,4 @@
-import type { ConversationSearchPage } from "@openbot/contracts/ipc";
+import type { ConversationSearchPage } from "@brewbot/contracts/ipc";
 import type { MessageSearchPlan } from "./conversation-message-search";
 
 export const SEARCH_CANCELLED_MESSAGE = "The conversation search was cancelled.";

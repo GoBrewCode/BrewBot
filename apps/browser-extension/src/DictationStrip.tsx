@@ -1,4 +1,4 @@
-import { Mic, Stop } from "@openbot/ui";
+import { Mic, Stop } from "@brewbot/ui";
 import { createSignal, For, onSettled } from "solid-js";
 
 const WAVE_BAR = 3;

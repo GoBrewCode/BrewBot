@@ -1,5 +1,5 @@
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { runTeamEffect } from "@openbot/team-client";
+import type { AgentEvent, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   askGeminiLiveVoice,
   startGeminiLiveVoice,
@@ -7,7 +7,7 @@ import {
   stopGeminiLiveVoice,
   stopLiveVoice,
   type TeamApiRequest,
-} from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import { createSignal } from "solid-js";
 import type { CodexLivePort } from "../conversation/stores/codex-live-conversation-store";

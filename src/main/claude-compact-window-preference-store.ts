@@ -2,8 +2,8 @@ import {
   type ClaudeCompactWindowSetting,
   DEFAULT_CLAUDE_COMPACT_WINDOW,
   isClaudeCompactWindowTokens,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import { PreferenceStore } from "./preference-file";
 

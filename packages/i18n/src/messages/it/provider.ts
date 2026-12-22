@@ -41,7 +41,7 @@ export const messages = {
   "provider.status.checking": "Verifica",
   "provider.status.off": "Spento",
   "provider.gemini.hostSignIn":
-    "Per connettere Gemini, apri OpenBot sull’host e seleziona Connetti in Impostazioni server > Provider. L’accesso con Google richiede un browser su quell’host. L’accesso da remoto non è supportato.",
+    "Per connettere Gemini, apri BrewBot sull’host e seleziona Connetti in Impostazioni server > Provider. L’accesso con Google richiede un browser su quell’host. L’accesso da remoto non è supportato.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Collega",
   "provider.action.reconnect": "Ricollega",
@@ -76,13 +76,13 @@ export const messages = {
   "provider.aria.cancelSignIn": "Annulla l'accesso a {name}",
   "provider.aria.apiKey": "Chiave API di {name}",
   "provider.connecting.browserHint": "Completa l'accesso se si apre una pagina del browser.",
-  "provider.connecting.cancelFailed": "OpenBot non è riuscito ad annullare l'accesso a {name}. Riprova.",
+  "provider.connecting.cancelFailed": "BrewBot non è riuscito ad annullare l'accesso a {name}. Riprova.",
   "provider.aria.install": "Installa {name}",
   "provider.aria.signIn": "Entra in {name}",
   "provider.aria.codeFallback": "Entra in {name} con un codice",
   "provider.aria.addressFallback": "Incolla l’indirizzo di accesso per {name}",
   "provider.aria.moreActions": "Altre azioni su {name}",
-  "provider.aria.use": "Utilizza {name} in OpenBot",
+  "provider.aria.use": "Utilizza {name} in BrewBot",
 
   "provider.use.inUseOne": "{agent} usa {name}. Cambia il modello di questo agente, poi disattiva {name}.",
   "provider.use.inUse": {
@@ -90,7 +90,7 @@ export const messages = {
     other: "{count} agenti utilizzano {name}. Cambia il modello di questi agenti e poi spegni {name}.",
   },
   "provider.codeLogin.title": "Entra in {name} con un codice",
-  "provider.codeLogin.description": "Completa l’accesso sul telefono o in un altro browser. OpenBot attende qui.",
+  "provider.codeLogin.description": "Completa l’accesso sul telefono o in un altro browser. BrewBot attende qui.",
   "provider.codeLogin.starting": "Richiesta di un codice a {name}…",
   "provider.codeLogin.qrLabel": "Codice QR della pagina di accesso di {name}",
   "provider.codeLogin.open": "Apri la pagina",
@@ -114,15 +114,15 @@ export const messages = {
   "provider.codeLogin.pageDescription": "Questa pagina è aperta nel browser su {host}. Accedi qui.",
   "provider.codeLogin.relayStarting": "Avvio dell’accesso a {name} su {host}…",
   "provider.codeLogin.pageOpening": "Apertura della pagina di accesso a {name} su {host}…",
-  "provider.codeLogin.linkStep": "Accedi a {name}. OpenBot prosegue da solo.",
+  "provider.codeLogin.linkStep": "Accedi a {name}. BrewBot prosegue da solo.",
   "provider.codeLogin.thisComputerDescription":
-    "Apri questo link in un browser su questo computer. OpenBot attende qui.",
+    "Apri questo link in un browser su questo computer. BrewBot attende qui.",
   "provider.codeLogin.copyLink": "Copia link",
   "provider.codeLogin.chatgptDeviceSetting":
     "In ChatGPT su un computer, apri le impostazioni di sicurezza e attiva l’accesso con codice dispositivo per Codex. Per un account di lavoro, lo attiva l’amministratore del workspace.",
-  "provider.useApp.title": "Connetti {name} nell'app OpenBot",
+  "provider.useApp.title": "Connetti {name} nell'app BrewBot",
   "provider.useApp.description":
-    "L'accesso a {name} torna al computer che lo ha avviato, e una scheda del browser non può riceverlo. Connetti {name} nell'app OpenBot. L'app completa l'accesso da sola.",
+    "L'accesso a {name} torna al computer che lo ha avviato, e una scheda del browser non può riceverlo. Connetti {name} nell'app BrewBot. L'app completa l'accesso da sola.",
   "provider.useApp.download": "Scarica l’app",
   "provider.region.title": "Dov'è il tuo account {name}?",
   "provider.region.description": "Scegli il sito in cui hai creato il tuo account {name}.",
@@ -137,7 +137,7 @@ export const messages = {
   "provider.picker.downloading": "Download al {percent}",
   "provider.picker.unavailable": "{name} non è utilizzabile.",
 
-  "provider.picker.updateToUse": "Aggiorna OpenBot per usare {name}",
+  "provider.picker.updateToUse": "Aggiorna BrewBot per usare {name}",
   "provider.picker.models": "Modelli {name}",
   "provider.picker.addProvider": "Aggiungi un provider",
   "provider.picker.download": "Scaricamento di {name}",
@@ -236,21 +236,21 @@ export const messages = {
     "Ogni account OpenCode dopo il primo usa una chiave OpenCode Go. Crea una chiave nella console di OpenCode e incollala qui. La chiave viene salvata sull’host.",
   "provider.inceptionKey.title": "Chiave API di Inception",
   "provider.inceptionKey.description":
-    "Salva una chiave API di Inception su questo computer per usare i modelli Mercury. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di Inception su questo computer per usare i modelli Mercury. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.inceptionKey.descriptionHost":
-    "Salva una chiave API di Inception sull'host per usare i modelli Mercury. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di Inception sull'host per usare i modelli Mercury. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.inceptionKey.label": "Chiave API di Inception",
   "provider.deepseekKey.title": "Chiave API di DeepSeek",
   "provider.deepseekKey.description":
-    "Salva una chiave API di DeepSeek su questo computer per usare i modelli DeepSeek. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di DeepSeek su questo computer per usare i modelli DeepSeek. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.deepseekKey.descriptionHost":
-    "Salva una chiave API di DeepSeek sull'host per usare i modelli DeepSeek. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di DeepSeek sull'host per usare i modelli DeepSeek. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.deepseekKey.label": "Chiave API di DeepSeek",
   "provider.openrouterKey.title": "Chiave API di OpenRouter",
   "provider.openrouterKey.description":
-    "Salva una chiave API di OpenRouter su questo computer per usare i modelli di OpenRouter. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di OpenRouter su questo computer per usare i modelli di OpenRouter. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.openrouterKey.descriptionHost":
-    "Salva una chiave API di OpenRouter sull'host per usare i modelli di OpenRouter. OpenBot li esegue nella CLI di Pi che scarica.",
+    "Salva una chiave API di OpenRouter sull'host per usare i modelli di OpenRouter. BrewBot li esegue nella CLI di Pi che scarica.",
   "provider.openrouterKey.label": "Chiave API OpenRouter",
   "provider.openCodeKey.title": "Entra in OpenCode Go",
   "provider.openCodeKey.description":
@@ -320,8 +320,8 @@ export const messages = {
   "provider.settings.disconnectBackup":
     "{agents} useranno un modello di riserva, se ce n’è uno pronto. Altrimenti non potranno funzionare finché non accedi di nuovo.",
   "provider.settings.disconnectLocal":
-    "OpenBot disconnette {provider} su questo computer. Anche la CLI {provider} nel terminale viene disconnessa.",
-  "provider.settings.disconnectHost": "OpenBot disconnette {provider} sul server.",
+    "BrewBot disconnette {provider} su questo computer. Anche la CLI {provider} nel terminale viene disconnessa.",
+  "provider.settings.disconnectHost": "BrewBot disconnette {provider} sul server.",
   "provider.settings.geminiKeyReplacesAccount":
     "Una chiave API Gemini salvata viene usata al posto di un accesso con Google. Per usare un piano Google e i suoi modelli, rimuovi la chiave.",
   "provider.settings.claudeKeyAlternative":
@@ -330,13 +330,13 @@ export const messages = {
   "provider.settings.museKeyInUse":
     "Muse usa questa chiave, non il tuo accesso. Per usare il tuo accesso, rimuovi la chiave.",
   "provider.settings.versionInstalledByUser": "{version} · installata da te",
-  "provider.settings.versionDownloaded": "{version} · scaricata da OpenBot",
+  "provider.settings.versionDownloaded": "{version} · scaricata da BrewBot",
   "provider.settings.otherVersionInstalledByUser": "Non in uso: {version} · installata da te",
-  "provider.settings.otherVersionDownloaded": "Non in uso: {version} · scaricata da OpenBot",
+  "provider.settings.otherVersionDownloaded": "Non in uso: {version} · scaricata da BrewBot",
   "provider.settings.installedVersionIncomplete":
-    "Alcuni modelli richiedono un componente che manca in questa versione. Scarica la versione di OpenBot per usarli.",
+    "Alcuni modelli richiedono un componente che manca in questa versione. Scarica la versione di BrewBot per usarli.",
   "provider.settings.useInstalledVersion": "Usa quella installata",
-  "provider.settings.useDownloadedVersion": "Usa quella di OpenBot",
+  "provider.settings.useDownloadedVersion": "Usa quella di BrewBot",
   "provider.settings.cache": "Cache",
   "provider.settings.promptCache": "Cache dei prompt",
   "provider.settings.promptCacheDescription":
@@ -372,7 +372,7 @@ export const messages = {
   "provider.settings.compactWindowDescription":
     "Claude Code riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
   "provider.settings.compactWindowOpenBotDescription":
-    "OpenBot riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
+    "BrewBot riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
   "provider.settings.compactWindowDefault": "Predefinito di Claude Code",
   "provider.settings.compactWindowModelLimit": "Limite del modello",
   "provider.settings.compactWindowTokens": "{size} token",
@@ -414,11 +414,11 @@ export const messages = {
   "provider.settings.modelsLoadFailed": "Impossibile caricare i modelli di questo server.",
   "provider.settings.deleteTitle": "Elimina {name}",
   "provider.settings.deleteOn":
-    "Disattiva {name} ed elimina la CLI scaricata da OpenBot. Account, accessi e agenti restano.",
+    "Disattiva {name} ed elimina la CLI scaricata da BrewBot. Account, accessi e agenti restano.",
   "provider.settings.deleteOff":
-    "Elimina la CLI che OpenBot ha scaricato per {name} ({size}). Account, accessi e agenti restano.",
+    "Elimina la CLI che BrewBot ha scaricato per {name} ({size}). Account, accessi e agenti restano.",
   "provider.settings.removeDownloadFailed": "Impossibile rimuovere il download.",
   "provider.settings.disconnectLocalOnly":
-    "OpenBot disconnette {provider} su questo computer. La CLI di {provider} nel tuo terminale mantiene il proprio accesso.",
+    "BrewBot disconnette {provider} su questo computer. La CLI di {provider} nel tuo terminale mantiene il proprio accesso.",
   "provider.settings.updateAll": "Aggiorna tutti",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,10 +1,10 @@
-import type { AttachmentSummary, ConversationNearPayment, NearPaymentState } from "@openbot/contracts/ipc";
-import { Button } from "@openbot/ui";
-import { ImageGeneration } from "@openbot/ui/features/conversation/ImageGeneration";
-import { McpSignInCard, type McpSignInCardState } from "@openbot/ui/features/conversation/McpSignInCard";
-import { ResultWave } from "@openbot/ui/features/conversation/ResultWave";
-import { type MediaStep, mediaTransition } from "@openbot/ui/features/conversation/result-waves";
-import { NearPaymentRecordCard } from "@openbot/ui/features/vault/NearPaymentRecordCard";
+import type { AttachmentSummary, ConversationNearPayment, NearPaymentState } from "@brewbot/contracts/ipc";
+import { Button } from "@brewbot/ui";
+import { ImageGeneration } from "@brewbot/ui/features/conversation/ImageGeneration";
+import { McpSignInCard, type McpSignInCardState } from "@brewbot/ui/features/conversation/McpSignInCard";
+import { ResultWave } from "@brewbot/ui/features/conversation/ResultWave";
+import { type MediaStep, mediaTransition } from "@brewbot/ui/features/conversation/result-waves";
+import { NearPaymentRecordCard } from "@brewbot/ui/features/vault/NearPaymentRecordCard";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";
 import { fn } from "storybook/test";
@@ -38,7 +38,7 @@ interface StepChoice<S extends string> {
 
 function StepButtons<S extends string>(props: { choices: StepChoice<S>[]; onChoose: (step: S) => void }) {
   return (
-    <div style={{ display: "flex", gap: "var(--openbot-space-2)" }}>
+    <div style={{ display: "flex", gap: "var(--brewbot-space-2)" }}>
       <For each={props.choices}>
         {(choice) => (
           <Button type="button" size="sm" variant="secondary" onClick={() => props.onChoose(choice.step)}>
@@ -55,9 +55,9 @@ function Frame(props: { children: JSX.Element }) {
     <main
       style={{
         display: "grid",
-        gap: "var(--openbot-space-4)",
+        gap: "var(--brewbot-space-4)",
         width: "min(560px, 100vw)",
-        padding: "var(--openbot-space-4)",
+        padding: "var(--brewbot-space-4)",
       }}
     >
       {props.children}

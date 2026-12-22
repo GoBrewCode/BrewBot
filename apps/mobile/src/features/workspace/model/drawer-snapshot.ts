@@ -2,9 +2,9 @@ import {
   decodeHostSignalHomeSettings,
   type HostSignalHomeSettings,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { decodeRemoteWorkflowSummary } from "@openbot/team-client/workflow-decoding";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { decodeRemoteWorkflowSummary } from "@brewbot/team-client/workflow-decoding";
 import { create } from "zustand";
 
 export interface DrawerSnapshot {

@@ -1,8 +1,8 @@
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { AccountUpdateIsland } from "@openbot/ui/features/account/AccountUpdateIsland";
-import { needsManualDownload } from "@openbot/ui/features/updates/update-status";
-import { useText } from "@openbot/ui/text";
+import { classifyFailure } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import { AccountUpdateIsland } from "@brewbot/ui/features/account/AccountUpdateIsland";
+import { needsManualDownload } from "@brewbot/ui/features/updates/update-status";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { beam, prepareBeam } from "../../theme-sweep";

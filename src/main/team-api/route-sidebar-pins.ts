@@ -1,10 +1,10 @@
-import { parseSetSidebarPinsInput, type SidebarPin, type SidebarPinsSnapshot } from "@openbot/contracts/ipc";
+import { parseSetSidebarPinsInput, type SidebarPin, type SidebarPinsSnapshot } from "@brewbot/contracts/ipc";
 import {
   SIDEBAR_FOLDER_PINS_CAPABILITY,
   SIDEBAR_PINS_CAPABILITY,
   SIDEBAR_PINS_ROUTES,
-} from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiSidebarPins } from "./dependencies";
 import { HttpError } from "./http-error";

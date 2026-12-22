@@ -1,4 +1,4 @@
-import { githubConnectorAccountsState } from "@openbot/contracts/ipc";
+import { githubConnectorAccountsState } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

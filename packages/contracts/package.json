@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/contracts",
+  "name": "@brewbot/contracts",
   "version": "0.0.0",
   "private": true,
   "type": "module",

@@ -3,7 +3,7 @@ import { once } from "node:events";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Worker } from "node:worker_threads";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { AgentMemoryStore } from "../src/backend/agent-memory-store";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
@@ -13,8 +13,8 @@ import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { openHarnessDatabase, seedEveryTable } from "../src/backend/migration-harness";
 import { BASELINE_V8_SCHEMA_SQL } from "../src/backend/migrations/0008-baseline";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 import { automation } from "./sqlite-automation";
 import { communications } from "./sqlite-communications";
 import { conversations, message } from "./sqlite-conversations";
@@ -40,7 +40,7 @@ function measure(name: string, operation: (index: number) => void) {
   actions.set(name, distribution(values));
 }
 
-async function scale(_root: string, database: OpenBotDatabase, store: AgentStore) {
+async function scale(_root: string, database: BrewBotDatabase, store: AgentStore) {
   const agent = await runCauseEffect(
     store.createAgent({ name: "Scale", description: "Scale", avatarSeed: "scale", avatarHue: null }),
   );
@@ -175,7 +175,7 @@ async function scale(_root: string, database: OpenBotDatabase, store: AgentStore
   );
 }
 
-async function readers(database: OpenBotDatabase) {
+async function readers(database: BrewBotDatabase) {
   const databasePath = database.path;
   const plan = database.prepareMessageSearch("report");
   assert(plan);
@@ -227,13 +227,13 @@ async function maintenance() {
       );
       event.run(`mail-${id}`, `mail-${id}`, "mailbox", "mailbox", "mailbox.updated", date, "{}");
     }
-    migrateOpenBotDatabase(previous, { throughVersion: 8 });
+    migrateBrewBotDatabase(previous, { throughVersion: 8 });
     seedEveryTable(previous);
     const id = "bot-11111111-2222-4333-8444-555555555555";
     previous
       .prepare("INSERT INTO projection_agents VALUES (?,NULL,'model',?,0,?,1)")
       .run(id, date, JSON.stringify({ id, workspacePath: `/test/OpenBot/Bots/${id}` }));
-    migrateOpenBotDatabase(previous, { throughVersion: 20 });
+    migrateBrewBotDatabase(previous, { throughVersion: 20 });
     previous
       .prepare(`INSERT INTO projection_mcp_servers VALUES
     ('saved','computer_use','stdio',1,'fixture','[]','[]','[]','','','[]',0,?,?)`)
@@ -241,7 +241,7 @@ async function maintenance() {
   } finally {
     previous.close();
   }
-  const upgraded = new OpenBotDatabase(root);
+  const upgraded = new BrewBotDatabase(root);
   await runCauseEffect(upgraded.initialize());
   try {
     assert.equal(
@@ -258,7 +258,7 @@ async function maintenance() {
     upgraded.close();
   }
   profile?.phase("reserve");
-  const empty = new OpenBotDatabase(join(run, "empty"));
+  const empty = new BrewBotDatabase(join(run, "empty"));
   await runCauseEffect(empty.initialize());
   try {
     assert.equal(empty.commandResult("missing"), undefined);
@@ -272,10 +272,10 @@ let sqliteVersion: unknown;
 const sizes: Record<string, number> = {};
 async function exercise(
   name: string,
-  work: (root: string, database: OpenBotDatabase, store: AgentStore) => Promise<void>,
+  work: (root: string, database: BrewBotDatabase, store: AgentStore) => Promise<void>,
 ) {
   const root = join(run, name);
-  const database = new OpenBotDatabase(root);
+  const database = new BrewBotDatabase(root);
   const store = new AgentStore(root, join(root, "home"), database);
   profile?.phase("initialize");
   try {

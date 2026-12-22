@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { readJsonl, waitForProvider } from "./provider-fakes/host";
@@ -24,7 +24,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 interface LogEntry {
   event: string;
@@ -84,7 +84,7 @@ async function race(order: Order): Promise<RaceResult> {
   await chmod(executable, 0o755);
   process.env.OPENBOT_OPENCODE_PATH = executable;
 
-  const database = new OpenBotDatabase(join(folder, "user-data"));
+  const database = new BrewBotDatabase(join(folder, "user-data"));
   const store = new AgentStore(join(folder, "user-data"), home, database);
   const mailbox = new MailboxStore(join(folder, "user-data"), store.sharedRoot, store.database);
   const agents = new AgentService({

@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   ROUTINE_LIMIT_POLICIES,
   ROUTINE_MISSED_POLICIES,
@@ -6,8 +6,8 @@ import {
   type RoutineMissedPolicy,
   type RoutineRunPlace,
   type RoutineSchedule,
-} from "@openbot/contracts/ipc";
-import { type CalendarDay, calendarDayDate } from "@openbot/team-client/routine-calendar-dates";
+} from "@brewbot/contracts/ipc";
+import { type CalendarDay, calendarDayDate } from "@brewbot/team-client/routine-calendar-dates";
 import {
   Button,
   IconButton,
@@ -23,7 +23,7 @@ import {
   Textarea,
   toast,
   X,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createStore, createUniqueId, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { AgentSearchSelect, type AgentSearchSelectAgent, agentOf } from "../agents/AgentSearchSelect";

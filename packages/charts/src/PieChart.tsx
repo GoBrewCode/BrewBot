@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { pie } from "d3-shape";
 import { createMemo, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";

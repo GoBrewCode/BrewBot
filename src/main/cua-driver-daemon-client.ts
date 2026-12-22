@@ -1,5 +1,5 @@
 import { connect, type Socket } from "node:net";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { CuaDriverFailure } from "./cua-driver-effects";
 import { type ElementFrame, type ElementSnapshot, elementFrameIn, elementReadArgs } from "./cua-driver-element-cursor";

@@ -1,10 +1,10 @@
-import { agentAccessRank, isWorkflowBuilderAgentId } from "@openbot/contracts/ipc";
+import { agentAccessRank, isWorkflowBuilderAgentId } from "@brewbot/contracts/ipc";
 import {
   ATTENTION_QUEUE_CAPABILITY,
   ATTENTION_QUEUE_ROUTES,
   type AttentionQueueItem,
-} from "@openbot/contracts/team-protocol/attention-queue-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/attention-queue-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

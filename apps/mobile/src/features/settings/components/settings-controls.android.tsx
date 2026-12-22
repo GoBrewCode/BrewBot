@@ -16,7 +16,7 @@ export function SettingsPicker<T extends string | number>({
   fullWidth = false,
   onChange,
 }: SettingsPickerProps<T>) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const selected = options.find((option) => option.value === value);
   const [rowWidth, setRowWidth] = useState(0);
   const menu = (

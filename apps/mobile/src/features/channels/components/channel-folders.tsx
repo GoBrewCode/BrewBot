@@ -5,7 +5,7 @@ import {
   type ChannelFolderChange,
   type ChannelFolderList,
   isWholeDrivePath,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";

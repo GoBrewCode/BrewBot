@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { GOOGLE_MCP_SCOPES } from "@brewbot/contracts/google-mcp";
+import { GOOGLE_TOKEN_ENDPOINT } from "@brewbot/contracts/signal-protocol/google-oauth";
 import { auth } from "@modelcontextprotocol/sdk/client/auth.js";
-import { GOOGLE_MCP_SCOPES } from "@openbot/contracts/google-mcp";
-import { GOOGLE_TOKEN_ENDPOINT } from "@openbot/contracts/signal-protocol/google-oauth";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";

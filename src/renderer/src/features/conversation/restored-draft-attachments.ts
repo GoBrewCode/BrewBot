@@ -1,6 +1,6 @@
-import { rewriteAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { type DraftAttachment, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
+import { rewriteAttachmentReferences } from "@brewbot/contracts/attachment-references";
+import { type DraftAttachment, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { currentText } from "@brewbot/ui/text";
 import { untrack } from "solid-js";
 import { composerDraftKey } from "./conversation-keys";
 import type { ComposerDraft, ConversationTarget } from "./conversation-types";

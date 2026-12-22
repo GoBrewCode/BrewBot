@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { artifactPublicUrl, DASHBOARD_ARTIFACT_DESCRIPTION } from "@openbot/contracts/artifact-links";
+import { artifactPublicUrl, DASHBOARD_ARTIFACT_DESCRIPTION } from "@brewbot/contracts/artifact-links";
 import {
   activeDashboardPublication,
   type DashboardPage,
@@ -10,8 +10,8 @@ import {
   type HostedSiteSummary,
   type PublishHostedSiteInput,
   type ReplaceHostedSiteInput,
-} from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { DashboardPageChangeRefused, type DashboardPagesStore } from "../backend/dashboard-pages-store";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -26,7 +26,7 @@ import type { HostedSiteFailure } from "./hosted-site-service";
 
 export const DASHBOARD_PAGE_PUBLISH_FOLDER = "dashboard-artifacts";
 
-const logger = createOpenBotLogger("dashboard-page-publisher");
+const logger = createBrewBotLogger("dashboard-page-publisher");
 
 export interface DashboardPageSites {
   publish(

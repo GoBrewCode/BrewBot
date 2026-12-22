@@ -5,7 +5,7 @@ import {
   isNewerMobileVersion,
   MOBILE_CHANGELOG_PATH,
   parseMobileReleaseNotes,
-} from "@openbot/contracts/mobile-features";
+} from "@brewbot/contracts/mobile-features";
 import { createTestHarness, unstable_splitSqlQuery } from "wrangler";
 import { parseChangelog } from "../src/lib/changelog";
 import { CONTENT_COLLECTIONS } from "../src/lib/content";

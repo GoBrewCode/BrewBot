@@ -1,8 +1,8 @@
-import type { BrowserElementPickerLabels } from "@openbot/contracts/ipc";
-import BrowserFullView from "@openbot/ui/features/browser/BrowserFullView";
-import BrowserLocalSignInDialog from "@openbot/ui/features/browser/BrowserLocalSignInDialog";
-import type { BrowserPageMenu } from "@openbot/ui/features/browser/browser-page-cover";
-import { useText } from "@openbot/ui/text";
+import type { BrowserElementPickerLabels } from "@brewbot/contracts/ipc";
+import BrowserFullView from "@brewbot/ui/features/browser/BrowserFullView";
+import BrowserLocalSignInDialog from "@brewbot/ui/features/browser/BrowserLocalSignInDialog";
+import type { BrowserPageMenu } from "@brewbot/ui/features/browser/browser-page-cover";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, onCleanup, Show } from "solid-js";
 import { browserSessionHistory, canReopenBrowserTab } from "../browser/browser-tab-session";
 import { serverSupportsCapability } from "../servers/server-capabilities";

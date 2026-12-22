@@ -1,5 +1,5 @@
-import { Button, CircleX } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Button, CircleX } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { For } from "solid-js";
 
 export type AppSignInResult = "denied" | "blocked" | "expired";

@@ -1,5 +1,5 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import type { MarketplacePluginDetail } from "@brewbot/ui/features/settings/marketplace-plugins";
 
 export const T3_CODE_SLUG = "t3-code";
 const T3_CODE_APP_ID = "app-t3-code-mcp";
@@ -22,7 +22,7 @@ export function t3CodePlugin(url: string | undefined): MarketplacePluginDetail {
     name: T3_CODE_NAME,
     tagline: "Start and follow T3 Code threads",
     description:
-      "Let agents start T3 Code threads in your projects, wait for them and read their results. T3 Code decides what OpenBot may do: Read only, Supervised or Full access.",
+      "Let agents start T3 Code threads in your projects, wait for them and read their results. T3 Code decides what BrewBot may do: Read only, Supervised or Full access.",
     category: "coding",
     creatorName: "pingdotgg",
     creatorAvatarUrl: null,

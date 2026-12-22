@@ -1,36 +1,36 @@
-import { INSTALL_SERVER_SCRIPT_URL } from "@openbot/contracts/hosted-servers";
+import { INSTALL_SERVER_SCRIPT_URL } from "@brewbot/contracts/hosted-servers";
 import {
   type CentralAuthUser,
   LOCAL_SERVER_ID,
   LOCAL_SERVER_LIMIT,
   type RoutineFields,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
+} from "@brewbot/contracts/ipc";
+import { BROWSER_PROFILES_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-profiles-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
   CLIENT_COMPUTER_USE_CAPABILITY,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
-import { NEAR_WALLET_CAPABILITY } from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { OWNER_TRANSFER_CAPABILITY } from "@openbot/contracts/team-protocol/owner-transfer-v1";
-import { PROVIDER_DETECTION_CAPABILITY } from "@openbot/contracts/team-protocol/provider-detection-v1";
-import { VAULT_IMPORT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-import-v1";
-import { VAULT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v1";
-import { VAULT_V2_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v2";
-import { VAULT_V3_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v3";
-import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
-import { classifyFailure } from "@openbot/telemetry";
-import { isAgentAccount } from "@openbot/ui/components/provider-accounts";
-import { serverCreditPayment } from "@openbot/ui/features/credits/credits-store";
-import type { AcpRegistrySettingsApi } from "@openbot/ui/features/custom-providers/AcpRegistrySettings";
-import type { CustomAgentSettingsApi } from "@openbot/ui/features/custom-providers/CustomAgentSettings";
-import type { FollowUpSettingsAction } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
-import { providerDiagnosticsText } from "@openbot/ui/features/provider-diagnostics/provider-diagnostics";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { RestartServerDialog } from "@openbot/ui/features/servers/RestartServerDialog";
-import type { HostedSiteDeleteResult } from "@openbot/ui/features/settings/stores/hosted-sites-store";
-import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { NEAR_WALLET_CAPABILITY } from "@brewbot/contracts/team-protocol/near-wallet-v1";
+import { OWNER_TRANSFER_CAPABILITY } from "@brewbot/contracts/team-protocol/owner-transfer-v1";
+import { PROVIDER_DETECTION_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-detection-v1";
+import { VAULT_IMPORT_CAPABILITY } from "@brewbot/contracts/team-protocol/vault-import-v1";
+import { VAULT_CAPABILITY } from "@brewbot/contracts/team-protocol/vault-v1";
+import { VAULT_V2_CAPABILITY } from "@brewbot/contracts/team-protocol/vault-v2";
+import { VAULT_V3_CAPABILITY } from "@brewbot/contracts/team-protocol/vault-v3";
+import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@brewbot/team-client/remote-directory";
+import { classifyFailure } from "@brewbot/telemetry";
+import { isAgentAccount } from "@brewbot/ui/components/provider-accounts";
+import { serverCreditPayment } from "@brewbot/ui/features/credits/credits-store";
+import type { AcpRegistrySettingsApi } from "@brewbot/ui/features/custom-providers/AcpRegistrySettings";
+import type { CustomAgentSettingsApi } from "@brewbot/ui/features/custom-providers/CustomAgentSettings";
+import type { FollowUpSettingsAction } from "@brewbot/ui/features/follow-ups/FollowUpsPanel";
+import { providerDiagnosticsText } from "@brewbot/ui/features/provider-diagnostics/provider-diagnostics";
+import { LeaveServerDialog } from "@brewbot/ui/features/servers/LeaveServerDialog";
+import { RestartServerDialog } from "@brewbot/ui/features/servers/RestartServerDialog";
+import type { HostedSiteDeleteResult } from "@brewbot/ui/features/settings/stores/hosted-sites-store";
+import { sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Loading, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "./action-toast";
 import { desktopAnalytics } from "./analytics";

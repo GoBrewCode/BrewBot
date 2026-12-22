@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "La posta resta sul server di posta.",
   "email.scope.removeTitle": "Rimuovere {address}?",
   "email.scope.removeBody":
-    "OpenBot smette di leggere questa casella. Agenti e membri di questo server perdono l’accesso. La posta resta sul server di posta.",
+    "BrewBot smette di leggere questa casella. Agenti e membri di questo server perdono l’accesso. La posta resta sul server di posta.",
   "email.scope.removeConfirm": "Rimuovi casella",
   "email.aliases.menu": "Alias",
   "email.aliases.title": "Alias di {address}",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "Caricamento della posta di {address}",
   "email.toast.syncProgress": "{loaded} di {total}",
   "email.toast.limitedTitle": "Il server di posta limita {address}",
-  "email.toast.limitedRetry": "OpenBot riprova alle {time}",
+  "email.toast.limitedRetry": "BrewBot riprova alle {time}",
 
   "email.compose.new": "Nuova email",
   "email.compose.from": "Da",
@@ -294,7 +294,7 @@ export const messages = {
   "email.connect.appPassword": "Password per le app",
   "email.connect.found": "Impostazioni per {provider} trovate.",
   "email.connect.foundServer": "Impostazioni del server trovate.",
-  "email.connect.notFound": "OpenBot non ha trovato le impostazioni del server. Inseriscile qui sotto.",
+  "email.connect.notFound": "BrewBot non ha trovato le impostazioni del server. Inseriscile qui sotto.",
   "email.connect.appPasswordNeeded": "Questo account richiede una password per le app.",
   "email.connect.appPasswordLink": "Crea una password per le app",
   "email.connect.servers": "Impostazioni del server",
@@ -317,7 +317,7 @@ export const messages = {
   "email.link.copyFailed": "Impossibile copiare il link.",
   "email.link.unavailable": "Questa email non ha un ID messaggio, quindi non può avere un link.",
   "email.link.notFound":
-    "OpenBot non trova questa email. È stata eliminata o si trova in una casella che non puoi vedere.",
+    "BrewBot non trova questa email. È stata eliminata o si trova in una casella che non puoi vedere.",
   "email.link.openFailed": "Impossibile aprire l’email.",
-  "email.link.noServer": "Non sei membro del server OpenBot di questa email.",
+  "email.link.noServer": "Non sei membro del server BrewBot di questa email.",
 } as const satisfies PartialTranslation<typeof source>;

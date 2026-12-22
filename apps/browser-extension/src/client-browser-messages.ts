@@ -1,10 +1,10 @@
-import { isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_BROWSER_LIMITS,
   type ClientBrowserCommand,
   type ClientBrowserCommandEvent,
   clientBrowserCommandEvent,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@brewbot/contracts/team-protocol/client-browser-v1";
 
 export const BROWSER_RUN_MESSAGE = "openbot-browser-run";
 export const BROWSER_PRESENCE_MESSAGE = "openbot-browser-presence";

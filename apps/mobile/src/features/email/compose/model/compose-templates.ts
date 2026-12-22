@@ -6,8 +6,8 @@ import {
   type EmailTemplateLibrary,
   type EmailTemplatePicture,
   type EmailTemplateStyle,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 
 export interface ComposeTemplate {
   key: string;

@@ -1,9 +1,9 @@
-import type { McpConnectFlow } from "@openbot/contracts/mcp-connect-flows";
-import { type AppTextKey, type AppTranslate, translateFor } from "@openbot/i18n";
+import type { McpConnectFlow } from "@brewbot/contracts/mcp-connect-flows";
+import { type AppTextKey, type AppTranslate, translateFor } from "@brewbot/i18n";
 import type {
   MarketplacePluginDetail,
   MarketplacePluginServer,
-} from "@openbot/ui/features/settings/marketplace-plugins";
+} from "@brewbot/ui/features/settings/marketplace-plugins";
 
 type ListingText = {
   slug: string;

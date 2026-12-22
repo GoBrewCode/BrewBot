@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { TRANSLATED_LOCALES } from "@openbot/i18n";
-import { appTranslation } from "@openbot/i18n/app-catalogs";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n";
+import { appTranslation } from "@brewbot/i18n/app-catalogs";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
 import manifest from "./manifest.json" with { type: "json" };
@@ -54,7 +54,7 @@ await build({
 ${licenses.join("\n\n")}
 */`,
   },
-  alias: { "@openbot/i18n/source": "@openbot/i18n/source-english" },
+  alias: { "@brewbot/i18n/source": "@brewbot/i18n/source-english" },
   define: {
     OPENBOT_CATALOGS: JSON.stringify(catalogs),
     OPENBOT_REACTION_PATTERN: JSON.stringify(reactionPattern),

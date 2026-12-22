@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { mcpConfigIsValid, type SaveMcpServerInput } from "@openbot/contracts/ipc";
-import { resolveLocale, translateFor } from "@openbot/i18n";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { mcpConfigIsValid, type SaveMcpServerInput } from "@brewbot/contracts/ipc";
+import { resolveLocale, translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { McpTaskGrant } from "../backend/agent/mcp-task-access";
@@ -49,8 +49,8 @@ function consent(response: ServerResponse, grant: McpTaskGrant, redirect: string
     "referrer-policy": "strict-origin",
     "x-content-type-options": "nosniff",
   });
-  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>OpenBot MCP</title>
-<h1>OpenBot MCP · ${t("prompt.approval.title.permissions")}</h1>
+  response.end(`<!doctype html><html lang="${locale}" dir="auto"><title>BrewBot MCP</title>
+<h1>BrewBot MCP · ${t("prompt.approval.title.permissions")}</h1>
 <p>${t("server.companySignIn.clientId")} · <bdi>${display(grant.name)}</bdi></p>
 <p>${t("server.companySignIn.redirectUrl")} · <bdi>${display(redirect)}</bdi></p>
 <p>${t("prompt.approval.permissions")} · <bdi>${display(grant.actions.join(", "))}</bdi></p>
@@ -71,7 +71,7 @@ export class OpenBotMcpRemote {
   static configure(origin: string, issue: Issue) {
     const url = URL.parse(origin);
     if (url?.protocol !== "https:" || url.origin !== origin || origin.length + INVITE.length > INPUT_LIMITS.mcpUrl) {
-      createOpenBotLogger("openbot-mcp").warn("The OpenBot MCP HTTPS origin is invalid. Remote access stays off.");
+      createBrewBotLogger("openbot-mcp").warn("The BrewBot MCP HTTPS origin is invalid. Remote access stays off.");
       return undefined;
     }
     return new OpenBotMcpRemote(origin, issue);
@@ -98,7 +98,7 @@ export class OpenBotMcpRemote {
       /[\s\\]/u.test(redirectUri) ||
       ["code", "state", "iss", "error"].some((key) => url.searchParams.has(key))
     )
-      throw new Error("Invalid OpenBot MCP redirect.");
+      throw new Error("Invalid BrewBot MCP redirect.");
     return this.#prepare(grant, { kind: "approval", redirect: redirectUri });
   }
 

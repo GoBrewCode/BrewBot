@@ -1,11 +1,11 @@
 .openbot-chart-story {
   box-sizing: border-box;
   min-height: 100vh;
-  padding: var(--openbot-space-8);
-  --chart-surface: var(--openbot-bg-canvas);
+  padding: var(--brewbot-space-8);
+  --chart-surface: var(--brewbot-bg-canvas);
 
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
 }
 
 .openbot-chart-story-single {
@@ -16,20 +16,20 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: var(--openbot-space-8);
+  gap: var(--brewbot-space-8);
 }
 
 .openbot-chart-story-card {
-  --chart-surface: var(--openbot-bg-grouped);
+  --chart-surface: var(--brewbot-bg-grouped);
 
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
   min-width: 0;
-  padding: var(--openbot-space-6);
-  border: 1px solid var(--openbot-border-grouped);
-  border-radius: var(--openbot-radius-grouped);
-  background: var(--openbot-bg-grouped);
+  padding: var(--brewbot-space-6);
+  border: 1px solid var(--brewbot-border-grouped);
+  border-radius: var(--brewbot-radius-grouped);
+  background: var(--brewbot-bg-grouped);
 }
 
 .openbot-chart-story-card.is-wide {
@@ -38,17 +38,17 @@
 
 .openbot-chart-story-title {
   margin: 0;
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
-  font-weight: var(--openbot-weight-medium);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .openbot-chart-story-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-8);
+  gap: var(--brewbot-space-8);
 }
 
 .openbot-chart-story-spark {
-  padding-top: calc(var(--openbot-space-8) * 2);
+  padding-top: calc(var(--brewbot-space-8) * 2);
 }

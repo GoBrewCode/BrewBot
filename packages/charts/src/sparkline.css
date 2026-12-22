@@ -18,7 +18,7 @@
 
 .openbot-chart-sparkline-marks {
   opacity: var(--chart-sparkline-inactive, 1);
-  transition: opacity var(--chart-dim-duration) var(--openbot-ease-in-out);
+  transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
 .openbot-chart-sparkline-line {
@@ -31,11 +31,11 @@
 .openbot-chart-sparkline-focus {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--chart-dim-duration) var(--openbot-ease-in-out);
+  transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
 .openbot-chart-sparkline-focus {
-  transition-duration: var(--openbot-duration-overlay);
+  transition-duration: var(--brewbot-duration-overlay);
 }
 
 .openbot-chart-sparkline-highlight.is-visible,
@@ -53,23 +53,23 @@
 }
 
 .openbot-chart-sparkline-dot {
-  stroke: var(--chart-surface, var(--openbot-bg-canvas));
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 1.5;
   pointer-events: none;
 }
 
 .openbot-chart-sparkline-draw {
   stroke-dasharray: 1;
-  animation: openbot-chart-sparkline-draw var(--chart-sparkline-enter) var(--openbot-ease-in-out) both;
+  animation: openbot-chart-sparkline-draw var(--chart-sparkline-enter) var(--brewbot-ease-in-out) both;
 }
 
 .openbot-chart-sparkline-wipe {
-  animation: openbot-chart-reveal var(--chart-sparkline-enter) var(--openbot-ease-in-out) both;
+  animation: openbot-chart-reveal var(--chart-sparkline-enter) var(--brewbot-ease-in-out) both;
 }
 
 .openbot-chart-sparkline-grow {
   transform-box: view-box;
-  animation: openbot-chart-sparkline-grow var(--chart-sparkline-enter) var(--openbot-ease-in-out) both;
+  animation: openbot-chart-sparkline-grow var(--chart-sparkline-enter) var(--brewbot-ease-in-out) both;
 }
 
 .openbot-chart-sparkline .openbot-chart-tooltip {
@@ -102,7 +102,7 @@
   .openbot-chart-sparkline
     :is(.openbot-chart-sparkline-draw, .openbot-chart-sparkline-wipe, .openbot-chart-sparkline-grow) {
     stroke-dasharray: none;
-    animation: openbot-chart-fade-in var(--openbot-duration-overlay) var(--openbot-ease-out) both;
+    animation: openbot-chart-fade-in var(--brewbot-duration-overlay) var(--brewbot-ease-out) both;
   }
 
   .openbot-chart-sparkline

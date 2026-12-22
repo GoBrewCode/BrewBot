@@ -1,10 +1,10 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   ROUTINE_CHECK_SCRIPT_NAME_LIMIT,
   ROUTINE_LIMIT_POLICIES,
   ROUTINE_MISSED_POLICIES,
   ROUTINE_RUN_PLACES,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { z } from "zod";
 import { WEBHOOK_EVENT_TYPE_MAX_LENGTH, WEBHOOK_FILTERS_LIMIT } from "./webhook-trigger";
 
@@ -83,7 +83,7 @@ export const routineLimitPolicyZodSchema = z
   );
 
 const ROUTINE_MISSED_POLICY_MEANING =
-  "What the routine does with occurrences that came due while OpenBot or its server was off: skip records and drops them, run-once runs the newest one when OpenBot starts and records the others.";
+  "What the routine does with occurrences that came due while BrewBot or its server was off: skip records and drops them, run-once runs the newest one when BrewBot starts and records the others.";
 
 export const routineMissedPolicyZodSchema = z
   .enum(ROUTINE_MISSED_POLICIES)

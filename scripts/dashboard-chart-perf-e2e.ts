@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { access, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { DashboardCardDraft } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { DashboardCardDraft } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import type { Page } from "playwright-core";
 import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboard-pages-store";
@@ -316,7 +316,7 @@ async function run() {
     (entry) => entry.service === service && resolve(entry.projectRoot) === root && entry.instanceId === instanceId,
   );
   assert.ok(instance, "Start the test profile in this worktree.");
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("dashboard-chart-perf"), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBotLogger("dashboard-chart-perf"), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

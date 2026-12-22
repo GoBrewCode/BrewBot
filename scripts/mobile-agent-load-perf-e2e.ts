@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import WebSocket from "ws";
 import { ControlChannel } from "./mobile-probe-control";
 
@@ -17,7 +17,7 @@ const CALL_TIMEOUT_MS = 300_000;
 const POLL_MS = 500;
 const IDLE_WINDOW_MS = 5_000;
 
-const logger = createOpenBotLogger("mobile-agent-load-perf-e2e");
+const logger = createBrewBotLogger("mobile-agent-load-perf-e2e");
 const run = promisify(execFile);
 
 interface StormCase {

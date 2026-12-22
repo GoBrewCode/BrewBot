@@ -2,14 +2,14 @@ import {
   FOLLOW_UP_TOPICS,
   type FollowUpPreferences,
   type FollowUpTopic,
-} from "@openbot/contracts/follow-up-preferences";
+} from "@brewbot/contracts/follow-up-preferences";
 import {
   FOLLOW_UP_LIMITS,
   type FollowUpChange,
   type FollowUpInclusion,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { AssistanceChange } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { AssistanceChange } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   type FollowUpListRow,
   type FollowUpMove,
@@ -30,7 +30,7 @@ import {
   unavailableReason,
   viewLabel,
   withFollowUpTopic,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import {
   Bell,
   Button,
@@ -50,8 +50,8 @@ import {
   Spinner,
   SwitchField,
   Tabs,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import proactivity from "../../assets/plush/proactivity.webp";

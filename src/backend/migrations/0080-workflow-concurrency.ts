@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 import { isDynamicRecord, isString } from "./runtime-values";
 
 export const V80_WORKFLOW_CONCURRENCY_MODE_COLUMN_SQL =
@@ -44,7 +44,7 @@ function addWorkflowConcurrency(db: DatabaseSync): void {
   db.exec(V80_WORKFLOW_TRIGGER_QUEUE_SQL);
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 80,
   name: "workflow-concurrency",
   up: addWorkflowConcurrency,

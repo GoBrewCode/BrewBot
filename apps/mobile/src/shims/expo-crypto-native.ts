@@ -1,7 +1,7 @@
+import { bytesToBase64 } from "@brewbot/team-client/base64";
 import { md5, sha1 } from "@noble/hashes/legacy.js";
 import { sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
-import { bytesToBase64 } from "@openbot/team-client/base64";
 import { requireOptionalNativeModule, UnavailabilityError, uuid } from "expo";
 
 type Hash = (data: Uint8Array) => Uint8Array;

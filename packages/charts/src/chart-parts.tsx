@@ -1,5 +1,5 @@
-import { Button } from "@openbot/ui/button";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@brewbot/ui/button";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createContext, createMemo, For, Match, type ParentProps, Show, Switch, useContext } from "solid-js";
 import { formatValue as defaultFormatValue, numericCell, titleFormat } from "./chart-format";

@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "OpenBot-Logo animieren",
+  "mobile.auth.logo.animate": "BrewBot-Logo animieren",
   "mobile.auth.logo.animateHint": "Lässt das Logo zwinkern",
   "mobile.auth.scanQrCode": "QR-Code scannen",
   "mobile.auth.closeScanner": "Scanner schließen",
@@ -16,19 +16,19 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Der Einmalcode wird überprüft.",
   "mobile.auth.scanner.checkingServer": "Die Identität des Servers wird geprüft.",
   "mobile.auth.scanner.keepCentered": "Halte den QR-Code mittig im Rahmen.",
-  "mobile.auth.scanner.connectFallback": "OpenBot konnte dieses Telefon nicht verbinden.",
+  "mobile.auth.scanner.connectFallback": "BrewBot konnte dieses Telefon nicht verbinden.",
   "mobile.auth.scanner.cameraFailed": "Die Kamera konnte nicht gestartet werden. Versuche es erneut.",
   "mobile.auth.camera.pairingReason":
-    "OpenBot verwendet die Kamera nur, um den einmaligen QR-Code aus der Desktop-App zu scannen.",
-  "mobile.auth.camera.invitationReason": "OpenBot verwendet die Kamera nur, um den QR-Code der Einladung zu scannen.",
+    "BrewBot verwendet die Kamera nur, um den einmaligen QR-Code aus der Desktop-App zu scannen.",
+  "mobile.auth.camera.invitationReason": "BrewBot verwendet die Kamera nur, um den QR-Code der Einladung zu scannen.",
   "mobile.auth.signIn.title": "Deine Agenten, überall.",
-  "mobile.auth.signIn.subtitle": "Verbinde dich mit OpenBot auf deinem Computer.",
+  "mobile.auth.signIn.subtitle": "Verbinde dich mit BrewBot auf deinem Computer.",
   "mobile.auth.signIn.helpTitle": "Wo ist der QR-Code?",
-  "mobile.auth.signIn.helpStep1": "1. Öffne OpenBot auf deinem Computer.",
+  "mobile.auth.signIn.helpStep1": "1. Öffne BrewBot auf deinem Computer.",
   "mobile.auth.signIn.helpStep2": "2. Gehe zu Einstellungen → Mobilverbindung.",
   "mobile.auth.signIn.helpStep3": "3. Wähle „Telefon hinzufügen“ → „Ja, anmelden“ und scanne den Code dann hier.",
   "mobile.auth.signIn.helpEmail":
-    "Nutzt du OpenBot im Browser oder auf einem Server, tippe auf „Mit E-Mail fortfahren“. Nutze die E-Mail deines OpenBot-Kontos.",
+    "Nutzt du BrewBot im Browser oder auf einem Server, tippe auf „Mit E-Mail fortfahren“. Nutze die E-Mail deines BrewBot-Kontos.",
   "mobile.auth.signIn.emailButton": "Mit E-Mail fortfahren",
   "mobile.auth.done.title": "Verbunden",
   "mobile.auth.done.body": "Du bist angemeldet.",
@@ -75,28 +75,28 @@ export const messages = {
     "E-Mails an diese Adresse kommen nicht an. Prüfe die Adresse oder verwende eine andere E-Mail-Adresse.",
   "mobile.auth.email.error.wait": "Warte, bevor du einen weiteren Code anforderst.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot konnte nicht bestätigen, dass der Code gesendet wurde. Prüfe die Zustellung, bevor du einen weiteren Code sendest.",
-  "mobile.auth.email.error.sendFailed": "OpenBot konnte den Code nicht senden. Versuche es erneut.",
+    "BrewBot konnte nicht bestätigen, dass der Code gesendet wurde. Prüfe die Zustellung, bevor du einen weiteren Code sendest.",
+  "mobile.auth.email.error.sendFailed": "BrewBot konnte den Code nicht senden. Versuche es erneut.",
   "mobile.auth.email.error.codeIncorrect": "Dieser Code ist falsch. Versuche es erneut.",
   "mobile.auth.email.error.codeExpired": "Dieser Code ist abgelaufen. Sende einen neuen Code.",
   "mobile.auth.email.error.tooManyAttempts": "Zu viele falsche Codes. Sende einen neuen Code.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot konnte den Code nicht bestätigen. Versuche es erneut.",
+  "mobile.auth.email.error.verifyFailed": "BrewBot konnte den Code nicht bestätigen. Versuche es erneut.",
   "mobile.auth.error.sessionEnded": "Deine Sitzung ist beendet. Melde dich erneut an.",
   "mobile.auth.error.connectionInProgress":
     "Eine andere Verbindung wird gerade hergestellt. Warte, bis sie abgeschlossen ist.",
-  "mobile.auth.error.invalidCode": "Dies ist kein gültiger Code für die OpenBot-Mobilverbindung.",
+  "mobile.auth.error.invalidCode": "Dies ist kein gültiger Code für die BrewBot-Mobilverbindung.",
   "mobile.auth.error.codeOutdated":
     "Erstelle in einer aktualisierten Desktop-App einen neuen Code für die Mobilverbindung.",
   "mobile.auth.error.alreadySignedIn":
     "Du bist bereits angemeldet. Melde dich ab, bevor du ein anderes Konto verbindest.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot konnte deinen Desktop nicht erreichen. Halte beide Geräte im selben WLAN und erlaube den Zugriff auf das lokale Netzwerk.",
+    "BrewBot konnte deinen Desktop nicht erreichen. Halte beide Geräte im selben WLAN und erlaube den Zugriff auf das lokale Netzwerk.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot konnte den Kontodienst nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
+    "BrewBot konnte den Kontodienst nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
   "mobile.auth.error.codeExpired": "Dieser Code für die Mobilverbindung ist ungültig oder abgelaufen.",
   "mobile.auth.error.revokePreviousFailed":
     "Die vorherige mobile Sitzung konnte nicht widerrufen werden. Prüfe deine Verbindung und scanne erneut.",
-  "mobile.auth.error.verifyFailed": "OpenBot konnte diese mobile Sitzung nicht überprüfen.",
+  "mobile.auth.error.verifyFailed": "BrewBot konnte diese mobile Sitzung nicht überprüfen.",
   "mobile.auth.error.sessionsLoadFailed": "Die Kontositzungen konnten nicht geladen werden. Versuche es erneut.",
   "mobile.auth.error.useSignOut": "Verwende „Abmelden“, um dieses Gerät zu trennen.",
   "mobile.auth.error.desktopSession": "Desktop-Sitzungen können nicht vom Mobilgerät aus getrennt werden.",
@@ -127,9 +127,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Bis ich sie wieder einschalte",
   "mobile.auth.extensionSignIn.snoozedTitle": "Anmeldeanfragen pausiert",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben bis {time} ausgeblendet.",
+    "BrewBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben bis {time} ausgeblendet.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben ausgeblendet, bis du sie unter Einstellungen > Profil wieder einschaltest.",
+    "BrewBot hat diese Anfrage abgelehnt. Neue Anmeldeanfragen der Erweiterung bleiben ausgeblendet, bis du sie unter Einstellungen > Profil wieder einschaltest.",
   "mobile.auth.extensionSignIn.undo": "Rückgängig",
   "mobile.auth.extensionSignIn.approvedTitle": "Erweiterung angemeldet",
   "mobile.auth.extensionSignIn.approvedBody": "Die Erweiterung nutzt jetzt {email}.",
@@ -138,7 +138,7 @@ export const messages = {
     "Die Zahl stimmte nicht. Niemand wurde angemeldet. Wenn du das nicht angefragt hast, kannst du es ignorieren.",
   "mobile.auth.extensionSignIn.failedTitle": "Antwort fehlgeschlagen",
   "mobile.auth.extensionSignIn.failedBody":
-    "OpenBot konnte den Kontodienst nicht erreichen. Die Erweiterung wartet noch.",
+    "BrewBot konnte den Kontodienst nicht erreichen. Die Erweiterung wartet noch.",
   "mobile.auth.extensionSignIn.expiredTitle": "Anfrage abgelaufen",
   "mobile.auth.extensionSignIn.expiredBody": "Die Erweiterung wartet nicht mehr. Starte in der Erweiterung neu.",
 } as const satisfies PartialTranslation<typeof source>;

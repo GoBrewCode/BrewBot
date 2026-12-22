@@ -5,7 +5,7 @@ import {
   DashboardRefusal,
   type DashboardSnapshot,
   withRefreshedDashboardCard,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useCallback } from "react";

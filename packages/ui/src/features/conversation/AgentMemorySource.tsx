@@ -12,7 +12,7 @@ import {
   isAgentMemoryBankId,
   isValidMemoryAppUrl,
   type UpdateAgentMemorySourceInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Brain,
   Button,
@@ -29,8 +29,8 @@ import {
   SlidingTabs,
   Text,
   UserRound,
-} from "@openbot/ui";
-import { SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
+} from "@brewbot/ui";
+import { SettingsLinkRow } from "@brewbot/ui/components/SettingsPanel";
 import { createEffect, createSignal, createStore, createUniqueId, Show } from "solid-js";
 import { useText } from "../../text";
 import {

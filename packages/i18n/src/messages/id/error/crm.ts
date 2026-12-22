@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "Server ini tidak mendukung CRM. Perbarui OpenBot di komputer yang menjalankannya.",
+  "error.crm.serverTooOld": "Server ini tidak mendukung CRM. Perbarui BrewBot di komputer yang menjalankannya.",
   "error.crm.tooLargeToSend": "Halaman CRM ini terlalu besar untuk dikirim ke klien ini.",
   "error.crm.customerMissing": "Pelanggan ini sudah tidak ada.",
   "error.crm.planMissing": "Paket ini sudah tidak ada.",
@@ -39,9 +39,9 @@ export const messages = {
   "error.crm.sourcePermission":
     "Kunci ini tidak dapat membaca pelanggan, faktur, langganan, peristiwa, dan produk. Berikan akses baca untuk semuanya.",
   "error.crm.sourceRateLimited": "Stripe menerima terlalu banyak permintaan. Coba lagi dalam satu menit.",
-  "error.crm.sourceNetwork": "OpenBot tidak dapat terhubung ke Stripe. Periksa koneksi internet.",
-  "error.crm.sourceFailed": "Stripe mengirim respons yang tidak dapat dibaca OpenBot. Coba lagi nanti.",
-  "error.crm.sourceKeySaveFailed": "OpenBot tidak dapat menyimpan kunci Stripe di komputer ini.",
+  "error.crm.sourceNetwork": "BrewBot tidak dapat terhubung ke Stripe. Periksa koneksi internet.",
+  "error.crm.sourceFailed": "Stripe mengirim respons yang tidak dapat dibaca BrewBot. Coba lagi nanti.",
+  "error.crm.sourceKeySaveFailed": "BrewBot tidak dapat menyimpan kunci Stripe di komputer ini.",
   "error.crm.off": "CRM nonaktif. Pemilik atau admin dapat mengaktifkannya di Pengaturan server > Eksperimental.",
-  "error.crm.settingsSaveFailed": "OpenBot tidak dapat menyimpan pengaturan CRM di server ini.",
+  "error.crm.settingsSaveFailed": "BrewBot tidak dapat menyimpan pengaturan CRM di server ini.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -4,15 +4,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { ChannelOperationError } from "../src/backend/channel-effects";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-routing-fallback-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -70,7 +70,7 @@ async function runCase(failure: RoutingFailure): Promise<void> {
   const result: CaseReport = { routingCalls: 0 };
   report.cases[failure] = result;
   const directory = await mkdtemp(join(tmpdir(), "openbot-channel-routing-fallback-"));
-  const database = new OpenBotDatabase(directory);
+  const database = new BrewBotDatabase(directory);
   let channels: ChannelService | null = null;
   try {
     await Effect.runPromise(database.initialize());

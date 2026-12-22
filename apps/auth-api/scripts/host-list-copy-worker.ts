@@ -1,5 +1,5 @@
 import { withEnv } from "cloudflare:workers";
-import { type HostKeyHandover, hostKeyHandoverStatement } from "@openbot/contracts/host-key-handover";
+import { type HostKeyHandover, hostKeyHandoverStatement } from "@brewbot/contracts/host-key-handover";
 import { Effect, Exit } from "effect";
 import { AccountLive } from "../src/server/account-live-object";
 import { HostListCopy } from "../src/server/host-list-copy";

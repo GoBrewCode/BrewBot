@@ -8,11 +8,11 @@ import {
   type BillingPlanId,
   type BillingSubscriptionStatus,
   isBillingAmount,
-} from "@openbot/contracts/billing";
-import { CREDIT_METADATA } from "@openbot/contracts/credits";
-import { HOSTED_SERVER_ENTRY_POINTS, type HostedServerEntryPoint } from "@openbot/contracts/hosted-servers";
-import { LICENSE_METADATA, LICENSE_METADATA_KIND, LICENSE_PRODUCT_ID } from "@openbot/contracts/license";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/billing";
+import { CREDIT_METADATA } from "@brewbot/contracts/credits";
+import { HOSTED_SERVER_ENTRY_POINTS, type HostedServerEntryPoint } from "@brewbot/contracts/hosted-servers";
+import { LICENSE_METADATA, LICENSE_METADATA_KIND, LICENSE_PRODUCT_ID } from "@brewbot/contracts/license";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import {
   type BillingProduct,

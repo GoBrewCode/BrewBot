@@ -8,11 +8,11 @@ import {
   latestTurnAnswer,
   type SpeechLanguage,
   type SpeechVoice,
-} from "@openbot/contracts/ipc";
-import { speechLanguageOf, writtenInNorwegian } from "@openbot/contracts/speech-language";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { speechLanguageOf, writtenInNorwegian } from "@brewbot/contracts/speech-language";
+import { speechTextFromMarkdown } from "@brewbot/contracts/speech-text";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { desktopAnalytics } from "../../analytics";
 import { followSpeechModel, localSpeechReady, speechModelFindsLanguage } from "./speech-model";
 import {

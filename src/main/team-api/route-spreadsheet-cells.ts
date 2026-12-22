@@ -1,9 +1,9 @@
-import { canAdministerServer, type SpreadsheetCellInput } from "@openbot/contracts/ipc";
+import { canAdministerServer, type SpreadsheetCellInput } from "@brewbot/contracts/ipc";
 import {
   SPREADSHEET_CELLS_CAPABILITY,
   SPREADSHEET_CELLS_ROUTES,
-} from "@openbot/contracts/team-protocol/spreadsheet-cells-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/spreadsheet-cells-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseEditSpreadsheetCell, parseSpreadsheetCell } from "../ipc/agent-inputs";

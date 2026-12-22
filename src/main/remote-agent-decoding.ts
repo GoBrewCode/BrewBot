@@ -21,7 +21,7 @@ import type {
   QueueSnapshot,
   SidebarLayoutSnapshot,
   UsageCredits,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentSessionSettings,
   type ChannelFolderChange,
@@ -73,20 +73,20 @@ import {
   isRoutineRun,
   isSidebarLayoutSnapshot,
   isSidebarPinsSnapshot,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { isAgentThreadBranchLinks } from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
-import { isAgentThreadQueues } from "@openbot/contracts/team-protocol/agent-thread-queue-v1";
-import { isAgentThreadRequests } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
-import { isAgentUsageLimits } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { isAgentThreadBranchLinks } from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
+import { isAgentThreadQueues } from "@brewbot/contracts/team-protocol/agent-thread-queue-v1";
+import { isAgentThreadRequests } from "@brewbot/contracts/team-protocol/agent-thread-requests-v1";
+import { isAgentUsageLimits } from "@brewbot/contracts/team-protocol/agent-usage-limit-v1";
 import {
   isFollowUpServerStatus,
   isFollowUpSnapshot,
   isFollowUpStatus,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { isAssistanceSnapshot } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { decodeProviderUseResponse } from "@openbot/contracts/team-protocol/provider-use-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { isAssistanceSnapshot } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { decodeProviderUseResponse } from "@brewbot/contracts/team-protocol/provider-use-v1";
 
 export const decodeAgentHostSettingsFromHost = guardedDecoder(isAgentHostSettings, "agent host settings response");
 export const decodeRemoteAgentColors = guardedDecoder(isAgentColors, "agent colors response");

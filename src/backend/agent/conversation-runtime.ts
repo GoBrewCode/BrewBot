@@ -1,4 +1,4 @@
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import {
   type AgentEvent,
   type AgentSummary,
@@ -7,15 +7,15 @@ import {
   type ConversationSnapshot,
   type QueueDelivery,
   type QueueDeliveryStatus,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { isTurnEndEvent, withoutQueuePositions } from "../database/conversation-writer";
 import { withTransaction } from "../database/sqlite-transaction";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import { perfCount, perfTimed } from "../perf-probe-hooks";
 import { conversationContentSignature, conversationMessageHash } from "./delivery-content";
 
@@ -32,12 +32,12 @@ const UNSTORED_SENDS_WARNING_COUNT = 10;
 const UNSTORED_SENDS_WARNING_INTERVAL_MS = 60_000;
 const REPLACED_MESSAGE_EMIT_INTERVAL_MS = 250;
 
-const logger = createOpenBotLogger("conversation-runtime");
+const logger = createBrewBotLogger("conversation-runtime");
 
-const openTransactions = new WeakMap<OpenBotDatabase, TransactionScope>();
+const openTransactions = new WeakMap<BrewBotDatabase, TransactionScope>();
 
 export function withDatabaseTransaction<T>(
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   work: () => T,
   onRollback?: () => void,
   onCommit?: () => void,

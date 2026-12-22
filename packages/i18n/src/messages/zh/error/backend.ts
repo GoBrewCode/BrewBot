@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "该主机不支持事件。",
-  "error.backend.databaseIntegrity": "OpenBot 数据库未通过完整性检查。",
+  "error.backend.databaseIntegrity": "BrewBot 数据库未通过完整性检查。",
   "error.backend.creditsHoldAdminOnly": "只有此服务器的所有者或管理员可以允许助手使用积分。",
   "error.backend.creditsHoldShort": "积分还不够。",
   "error.backend.creditsHoldAgentsOff": "此服务器上的助手无法使用积分。请让服务器的所有者或管理员开启。",
@@ -18,8 +18,8 @@ export const messages = {
   "error.backend.browserViewLimit": "该主机上打开的浏览器视图太多。",
   "error.backend.browserViewEnded": "此页面的实时画面已结束。",
   "error.backend.browserViewFailed": "此页面的实时画面出错。",
-  "error.backend.windowTemporarilyUnavailable": "OpenBot 窗口暂时无法使用。",
-  "error.backend.windowUnavailable": "OpenBot 窗口无法使用。",
+  "error.backend.windowTemporarilyUnavailable": "BrewBot 窗口暂时无法使用。",
+  "error.backend.windowUnavailable": "BrewBot 窗口无法使用。",
   "error.backend.sunshineApiHttp": "Sunshine API 请求失败（HTTP {status}）。",
   "error.backend.sunshinePortsUnavailable": "远程桌面没能预留到空闲的 Sunshine 端口组。",
   "error.backend.moonlightPortsUnavailable": "远程桌面没能预留到空闲的 Moonlight WebRTC 端口范围。",
@@ -34,7 +34,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight 拒绝了 Sunshine 的配对。",
   "error.backend.moonlightNoPin": "Moonlight 没有返回配对 PIN。",
   "error.backend.moonlightPairingIncomplete": "Moonlight 配对没有完成。",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web 不是 OpenBot 内置的构建。",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web 不是 BrewBot 内置的构建。",
   "error.backend.moonlightEmptyResponse": "Moonlight 的响应内容为空。",
   "error.backend.remoteDesktopTimeout": "远程桌面请求等待超时。",
   "error.backend.moonlightApiHttp": "Moonlight API 请求失败（HTTP {status}）。",
@@ -51,10 +51,10 @@ export const messages = {
   "error.backend.browserTeachUnsupported": "此远程主机不支持录制任务。",
   "error.backend.browserUserControlUnsupported": "此远程主机不支持接管浏览器标签页。",
   "error.backend.browserSignInUnsupported": "该远程主机无法接收来自这台电脑的登录信息。",
-  "error.backend.browserSignInOpenFailed": "OpenBot 没能打开登录窗口。",
-  "error.backend.browserSignInLoadFailed": "OpenBot 无法在登录窗口中加载页面。请检查网络连接，然后再次打开登录窗口。",
-  "error.backend.browserSignInReadFailed": "OpenBot 没能从窗口中读取登录状态。",
-  "error.backend.browserSignInSitePrompt": "此网站要求输入它自己的用户名和密码。OpenBot 无法从这台电脑发送这种登录。",
+  "error.backend.browserSignInOpenFailed": "BrewBot 没能打开登录窗口。",
+  "error.backend.browserSignInLoadFailed": "BrewBot 无法在登录窗口中加载页面。请检查网络连接，然后再次打开登录窗口。",
+  "error.backend.browserSignInReadFailed": "BrewBot 没能从窗口中读取登录状态。",
+  "error.backend.browserSignInSitePrompt": "此网站要求输入它自己的用户名和密码。BrewBot 无法从这台电脑发送这种登录。",
   "error.backend.browserStopUnsupported": "此远程主机无法停止页面加载。",
   "error.backend.browserLocationFailed": "无法为页面设置位置。",
   "error.backend.browserPermissionsUnsupported": "此远程主机无法回应位置请求。",
@@ -68,22 +68,22 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine 没有就绪。{reason}",
   "error.backend.channelLeadModelUnavailable": "频道负责人的模型不可用。",
   "error.backend.contextCompactionIneffective":
-    "压缩无法缩小这个聊天：压缩两次后，它仍占用模型上下文窗口的 {percent}%，所以 OpenBot 停止自动压缩。窗口的大部分被工具和指令占用。请关闭这个智能体不需要的 MCP 服务器或电脑操作，或选择窗口更大的模型。然后开始新的聊天。",
+    "压缩无法缩小这个聊天：压缩两次后，它仍占用模型上下文窗口的 {percent}%，所以 BrewBot 停止自动压缩。窗口的大部分被工具和指令占用。请关闭这个智能体不需要的 MCP 服务器或电脑操作，或选择窗口更大的模型。然后开始新的聊天。",
   "error.backend.contextCompactionStopped":
-    "此对话的压缩连续失败了两次，因此 OpenBot 停止自动压缩它。每次尝试都会把整个对话发送给模型，并消耗你的套餐额度。选择“立即压缩”重试，或开始新对话。",
+    "此对话的压缩连续失败了两次，因此 BrewBot 停止自动压缩它。每次尝试都会把整个对话发送给模型，并消耗你的套餐额度。选择“立即压缩”重试，或开始新对话。",
   "error.backend.contextCompactionRetrying":
-    "提供方未能压缩此对话，正在重试。此对话中的新消息会等待压缩结束。如果压缩不能很快结束，OpenBot 会停止它并发送你的消息。",
+    "提供方未能压缩此对话，正在重试。此对话中的新消息会等待压缩结束。如果压缩不能很快结束，BrewBot 会停止它并发送你的消息。",
   "error.backend.contextCompactionFailed": "压缩此对话失败。对话没有变化。等待中的消息现在会发送给智能体。",
   "error.backend.contextCompactionTimedOut":
-    "压缩此对话超时，因此 OpenBot 已停止它。对话没有变化。等待中的消息现在会发送给智能体。",
+    "压缩此对话超时，因此 BrewBot 已停止它。对话没有变化。等待中的消息现在会发送给智能体。",
   "error.backend.providerModelAtCapacity":
     "该模型已满载。提供方会在几分钟后重试。要立即继续，请停止本轮并选择其他模型。",
   "error.backend.providerRetrying":
     "提供方已 {attempts} 次未能完成这个请求，正在重试。如果智能体没有继续，请停止本轮。",
   "error.backend.providerRetryingLargeContext":
-    "提供方已 {attempts} 次未能完成这个请求，正在重试。这个聊天占用模型上下文窗口的 {percent}%。如果智能体没有继续，请停止本轮：OpenBot 会在下一条消息前压缩聊天。",
+    "提供方已 {attempts} 次未能完成这个请求，正在重试。这个聊天占用模型上下文窗口的 {percent}%。如果智能体没有继续，请停止本轮：BrewBot 会在下一条消息前压缩聊天。",
   "error.backend.sharedDataUnavailable": "暂时无法使用共享数据。",
-  "error.backend.shuttingDown": "OpenBot 即将关闭。",
+  "error.backend.shuttingDown": "BrewBot 即将关闭。",
   "error.backend.channelUnconfirmedStart": "该频道有一项尚未确认启动的分配。请先确认其结果，再删除频道。",
   "error.backend.channelNotFound": "找不到该频道。",
   "error.backend.channelMemberUnavailable": "频道里有成员无法使用。",
@@ -149,7 +149,7 @@ export const messages = {
   "error.backend.routineRunFailedNoReason": "运行因错误而停止，但没有收到原因。打开这次运行，查看智能体做了什么。",
   "error.backend.turnNotStarted": "服务商没有开始这一轮。",
   "error.backend.turnStartUnconfirmed":
-    "{provider} 未及时确认已开始处理这条消息。为避免重复执行，OpenBot 不会再次发送。OpenBot 最多等待 5 分钟让智能体开始。",
+    "{provider} 未及时确认已开始处理这条消息。为避免重复执行，BrewBot 不会再次发送。BrewBot 最多等待 5 分钟让智能体开始。",
   "error.backend.turnStartAbandoned": "智能体在 5 分钟内未开始处理这条消息。请重新发送这条消息。",
   "error.backend.routineResultConnectionOff": "该消息连接已关闭或被移除。请选择其他位置。",
   "error.backend.routineResultNoDelivery": "这次运行没有可重新发送的回答。",
@@ -188,7 +188,7 @@ export const messages = {
   "error.backend.queueOrderStale": "队列顺序已过期。请刷新队列后重试。",
   "error.backend.fileGone": "该文件不存在或已被删除。",
   "error.backend.managedAttachmentChanged": "托管附件缺失或已更改：{name}",
-  "error.backend.mailboxStateCorrupt": "信箱状态已损坏，或来自更新版本的 OpenBot；拒绝覆盖它。",
+  "error.backend.mailboxStateCorrupt": "信箱状态已损坏，或来自更新版本的 BrewBot；拒绝覆盖它。",
   "error.backend.recipientDeleting": "该收件人正在删除。请在删除完成后重试。",
   "error.backend.recipientHidden": "该助手已隐藏。请先恢复它，再发送消息。",
   "error.backend.agentIdUnknown": "没有 ID 为 {id} 的助手。请用 openbot.list_agents 获取 ID，然后重试。",
@@ -203,7 +203,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "视频生成已中断。",
   "error.backend.grokVideoNoQuota": "你的 Grok 账号无法生成视频。请改用积分生成视频。",
   "error.backend.attachmentNotRegularFile": "仅支持附加常规文件：{name}",
-  "error.backend.attachmentCopyFailed": "OpenBot 没能复制 {name}。",
+  "error.backend.attachmentCopyFailed": "BrewBot 没能复制 {name}。",
   "error.backend.routineNameRequired": "需要自动化任务的名称。",
   "error.backend.routineNameTooLong": "自动化任务的名称太长。",
   "error.backend.routineInstructionRequired": "需要自动化任务的指令。",
@@ -224,14 +224,14 @@ export const messages = {
   "error.backend.routineDeletionBusy": "此智能体正在删除另一个自动化任务。",
   "error.backend.routineWaitForAgent": "请等助手的操作完成后，再运行自动化任务。",
   "error.backend.routineRunStarting": "这次自动化任务的运行仍在启动。请在其轮次开始后重试。",
-  "error.backend.routineRunNoSession": "OpenBot 无法中断当前运行的自动化任务，因为它的服务商会话不可用。",
+  "error.backend.routineRunNoSession": "BrewBot 无法中断当前运行的自动化任务，因为它的服务商会话不可用。",
   "error.backend.interruptSelf": "智能体不能打断自己。",
   "error.backend.interruptOtherWork":
     "该助手正在处理一项不是由你的消息启动的任务。只有用户或该任务的发送者可以停止它。",
   "error.backend.interruptSharedWork":
     "该助手的这一轮在处理你的消息，同时也在处理来自用户或其他助手的消息。只有用户可以在该助手的聊天中用“停止助手”停止它。",
   "error.backend.interruptStarting": "该助手仍在启动一轮。请在该轮开始后重试。",
-  "error.backend.interruptNoSession": "OpenBot 无法中断该助手，因为它的服务商会话不可用。",
+  "error.backend.interruptNoSession": "BrewBot 无法中断该助手，因为它的服务商会话不可用。",
   "error.backend.memoryTextRequired": "需要记忆文本。",
   "error.backend.memoryTextTooLong": "记忆文本太长。",
   "error.backend.mcpServerGone": "这个 MCP 服务器已不存在。",
@@ -249,7 +249,7 @@ export const messages = {
   "error.backend.agentWaitOwnChatOnly": "请在自己的对话或侧边线程中开启等待。频道或消息对话无法等待。",
   "error.backend.agentWaitNoteRequired": "请写一条简短的备注，说明该等待的用途。",
   "error.backend.agentWaitUnknownFields":
-    "{fields} 不是 openbot.await_event 的字段。只填写 note，需要时再填写 routineId。OpenBot 会创建 waitId，并在结果中返回。",
+    "{fields} 不是 openbot.await_event 的字段。只填写 note，需要时再填写 routineId。BrewBot 会创建 waitId，并在结果中返回。",
   "error.backend.agentWaitRoutineGone": "该助手没有这个 ID 的自动化任务。",
   "error.backend.agentWaitNoRoutine":
     "只有你的某个自动化任务的运行才能唤醒等待，而你没有自动化任务。请先用 openbot.create_routine 创建一个，再开启等待。",
@@ -261,9 +261,9 @@ export const messages = {
   "error.backend.messagePinNotFound": "此消息不在聊天中。",
   "error.backend.messagePinLimit": "此聊天已有 50 条置顶消息。请先取消置顶一条，再置顶其他消息。",
   "error.backend.routineFlowHandoffFailed": "该自动化任务无法把工作交给这个助手。",
-  "error.backend.mcpServerLimit": "OpenBot 最多可保存 {limit} 个 MCP 服务器。",
+  "error.backend.mcpServerLimit": "BrewBot 最多可保存 {limit} 个 MCP 服务器。",
   "error.backend.mcpServerNameTaken": "已有名为 {name} 的 MCP 服务器。",
-  "error.backend.mcpServerInvalid": "OpenBot 无法保存此 MCP 服务器配置。",
+  "error.backend.mcpServerInvalid": "BrewBot 无法保存此 MCP 服务器配置。",
   "error.backend.mcpHeaderNameInvalid":
     "标头名称不能包含空格或 : ( ) / 等符号。请使用 Authorization 这样的名称，并将密钥或令牌填入“值”。",
   "error.backend.mcpServerNoAnswer": "该服务器在 {seconds} 秒内没有响应。",
@@ -274,16 +274,16 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "服务器拒绝了你登录所用的账号。请确认该账号可以使用此服务。要使用其他账号，请先退出登录，再重新登录。",
   "error.backend.mcpSignInClientRefused":
-    "完成登录时，登录服务器未接受 OpenBot。请重新登录，OpenBot 会重新向服务器注册。",
-  "error.backend.googleSignInNeedsAccount": "请先登录你的 OpenBot 账户。OpenBot 需要它来完成 Google 登录。",
-  "error.backend.googleSignInUnavailable": "OpenBot 无法完成 Google 登录。请稍后重试。",
-  "error.backend.googleMcpDailyLimit": "{service} 已达到此 Google 账号今天的 OpenBot 限额。明天即可再次使用。",
+    "完成登录时，登录服务器未接受 BrewBot。请重新登录，BrewBot 会重新向服务器注册。",
+  "error.backend.googleSignInNeedsAccount": "请先登录你的 BrewBot 账户。BrewBot 需要它来完成 Google 登录。",
+  "error.backend.googleSignInUnavailable": "BrewBot 无法完成 Google 登录。请稍后重试。",
+  "error.backend.googleMcpDailyLimit": "{service} 已达到此 Google 账号今天的 BrewBot 限额。明天即可再次使用。",
   "error.backend.googleMcpLimited": "Google 暂时限制了 {service} 的使用。请稍后重试。",
   "error.backend.googleAppsLimitReached":
     "{service} 已停止：此服务器已用完本月 Google 应用的积分上限。所有者或管理员可以在“服务器设置 > Google 应用”中更改上限。",
   "error.backend.googleAppsNoCredits":
     "{service} 已停止：此服务器的积分不足，无法继续调用 Google 应用。所有者或管理员可以在“服务器设置 > Google 应用”中购买积分。",
-  "error.backend.googleAppsCreditsUnavailable": "OpenBot 现在无法获取 {service} 调用所需的积分。请稍后重试。",
+  "error.backend.googleAppsCreditsUnavailable": "BrewBot 现在无法获取 {service} 调用所需的积分。请稍后重试。",
   "error.backend.googleAppsMonthlyLimit": "此服务器本月已没有付费的 Google 应用调用。请添加积分，然后重试。",
   "error.backend.mcpSignInAppRefused":
     "登录服务器未接受该服务器的登录应用。请检查登录应用的客户端 ID 和客户端密钥，然后重新登录。",
@@ -291,45 +291,45 @@ export const messages = {
     "登录服务器需要客户端密钥。请在该服务器的登录应用中输入客户端密钥，然后重新登录。",
   "error.backend.mcpCommandNotFound": "找不到命令：{command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot 找不到 Paper。请在运行 OpenBot 的计算机上安装 Paper Desktop。启动 Paper Desktop，打开一个文件，然后重新连接。也可以连接 Paper Cloud 应用，它无需 Paper Desktop 即可使用。",
+    "BrewBot 找不到 Paper。请在运行 BrewBot 的计算机上安装 Paper Desktop。启动 Paper Desktop，打开一个文件，然后重新连接。也可以连接 Paper Cloud 应用，它无需 Paper Desktop 即可使用。",
   "error.backend.mcpProviderLimit":
     "此智能体只能使用有限数量的 MCP 服务器。要使用此服务器，请关闭智能体不需要的 MCP 服务器。",
   "error.backend.mcpRegistrationRefused":
-    "该登录服务器暂不接受 OpenBot 作为应用。这不是你的账户的问题。请用其他方式连接，例如本地 MCP 服务器。",
+    "该登录服务器暂不接受 BrewBot 作为应用。这不是你的账户的问题。请用其他方式连接，例如本地 MCP 服务器。",
   "error.backend.mcpRegistrationUnavailable":
-    "登录服务器无法将 OpenBot 注册为应用，这与你的账号无关。要连接，请在 市场、应用 中保存此服务器，然后为它添加登录应用。",
+    "登录服务器无法将 BrewBot 注册为应用，这与你的账号无关。要连接，请在 市场、应用 中保存此服务器，然后为它添加登录应用。",
   "error.backend.mcpSignInAppNeeded":
-    "登录服务器无法将 OpenBot 注册为应用，这与你的账号无关。要连接，请在 市场、应用 中打开此服务器，点击 测试连接，然后添加登录应用。",
+    "登录服务器无法将 BrewBot 注册为应用，这与你的账号无关。要连接，请在 市场、应用 中打开此服务器，点击 测试连接，然后添加登录应用。",
   "error.backend.mcpSignInAbandonedGeneric": "登录已被放弃。",
   "error.backend.mcpSignInForgotten": "MCP 登录在进行期间被遗忘。",
   "error.backend.mcpSignInAbandoned": "MCP 登录已被放弃。",
   "error.backend.mcpSignInNoBrowser": "此 MCP 登录无法打开浏览器。",
   "error.backend.mcpSignInNotWebPage": "登录地址指向的不是网页。",
   "error.backend.mcpSignInRequired": "该服务器要求你登录。选择“登录”，在浏览器中继续。",
-  "error.backend.mcpSignInOnHost": "此服务器要求登录。请在主机电脑上的 OpenBot 中登录。",
+  "error.backend.mcpSignInOnHost": "此服务器要求登录。请在主机电脑上的 BrewBot 中登录。",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot 暂时无法续期此服务器的登录，因为它的登录服务没有响应。你仍处于登录状态。请过几分钟再试。",
-  "error.backend.mcpSignInNeedsHttps": "该服务器要求登录，而 OpenBot 只通过 https 登录。请把 URL 改为 {url}。",
+    "BrewBot 暂时无法续期此服务器的登录，因为它的登录服务没有响应。你仍处于登录状态。请过几分钟再试。",
+  "error.backend.mcpSignInNeedsHttps": "该服务器要求登录，而 BrewBot 只通过 https 登录。请把 URL 改为 {url}。",
   "error.backend.mcpSignInOtherAddress": "此服务器只能在 {url} 登录。请将 URL 改为此地址，然后重新登录。",
   "error.backend.mcpSignInCancelled": "已取消登录。",
   "error.backend.mcpSignInTimedOut": "没有在浏览器中完成登录。",
   "error.backend.mcpSignInRefused": "登录页面拒绝了访问。请重新登录。",
   "error.backend.mcpSignInResponseTimedOut": "登录响应未能及时到达。",
-  "error.backend.mcpSignInMetadataUnreadable": "OpenBot 无法读取此服务器的登录信息。请检查服务器地址后重试。",
+  "error.backend.mcpSignInMetadataUnreadable": "BrewBot 无法读取此服务器的登录信息。请检查服务器地址后重试。",
   "error.backend.mcpSignInAnswerUnreadable":
-    "登录服务器发送了 OpenBot 无法读取的响应。如果该服务为你提供了 API 密钥或令牌，请将其添加到该服务器的设置中，然后重新测试连接。",
+    "登录服务器发送了 BrewBot 无法读取的响应。如果该服务为你提供了 API 密钥或令牌，请将其添加到该服务器的设置中，然后重新测试连接。",
   "error.backend.mcpServerExited": "该服务器在响应之前就停止了。请在终端中运行该命令，查看它的错误。",
   "error.backend.mcpServerExitedWithOutput": "服务器在响应之前就停止了。它输出了：{detail}",
   "error.backend.mcpServerDownloadFailed": "服务器没有启动，因为下载失败。请检查网络连接，然后重试。",
   "error.backend.mcpServerFailedToStart": "服务器没有启动：{reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot 无法启动 MCP 服务器 {name}，因为运行 OpenBot 的电脑上没有安装它的程序。请在那台电脑上安装提供 {name} 的应用，或在 市场、应用 中关闭 {name}。",
+    "BrewBot 无法启动 MCP 服务器 {name}，因为运行 BrewBot 的电脑上没有安装它的程序。请在那台电脑上安装提供 {name} 的应用，或在 市场、应用 中关闭 {name}。",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} 不接受工具名称 {tool}，因此无法使用 MCP 服务器 {name}。其他提供商仍可使用 {name}。",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} 无法使用 MCP 服务器 {name}，因为它的工具 {tool} 的输入格式不受 {provider} 支持。{provider} 智能体会在没有 {name} 的情况下工作。使用其他提供方的智能体仍可使用它。",
   "error.backend.mcpServerToolCheckPending":
-    "由于 {name} 没有及时发送工具列表，{provider} 智能体不会在此聊天中使用 MCP 服务器 {name}。OpenBot 检查完它的工具后，之后的聊天可以使用 {name}。",
+    "由于 {name} 没有及时发送工具列表，{provider} 智能体不会在此聊天中使用 MCP 服务器 {name}。BrewBot 检查完它的工具后，之后的聊天可以使用 {name}。",
   "error.backend.mcpServerStartAbandoned": "服务器启动前 {provider} 已停止等待，因此其智能体无法获得此服务器的工具。",
   "error.backend.mcpServerStoppedDuringCall": "MCP 服务器在响应此次调用前停止了。",
   "error.backend.mcpToolSchemaRefused":
@@ -341,7 +341,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} 无法启动 MCP 服务器 {name}。请在 市场、应用 中打开 {name} 并选择“测试连接”查看原因。",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} 无法启动 MCP 服务器 {name}，{provider} 无法使用它的工具。{provider} 会自行启动服务器，因此 OpenBot 中的连接测试可能会成功。请开始新的聊天后再试一次。",
+    "{provider} 无法启动 MCP 服务器 {name}，{provider} 无法使用它的工具。{provider} 会自行启动服务器，因此 BrewBot 中的连接测试可能会成功。请开始新的聊天后再试一次。",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} 无法启动 MCP 服务器 {name}，因为服务器没有及时响应。请开始新的聊天后再试一次。",
   "error.backend.mcpServerUnavailableInProvider":
@@ -351,16 +351,16 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} 无法获取 GitHub 工具，因为 GitHub 没有响应。请在 市场、应用 中打开 GitHub，如果它提示，请重新连接。然后开始新的聊天再试一次。",
   "error.backend.computerUseNotStarted":
-    "{provider} 无法启动 Computer Use，所以智能体现在无法使用其他应用。请开始新的聊天再试一次。如果再次失败，请重启 OpenBot，并在 设置、Computer Use 中检查设置。",
-  "error.backend.mcpOAuthProxyUnavailable": "OpenBot 无法为该服务器启动本地登录连接。请重启 OpenBot 后重试。",
-  "error.backend.mcpOAuthSignInNeeded": "该 MCP 服务器的登录已结束。用户必须在 OpenBot 中重新登录。",
+    "{provider} 无法启动 Computer Use，所以智能体现在无法使用其他应用。请开始新的聊天再试一次。如果再次失败，请重启 BrewBot，并在 设置、Computer Use 中检查设置。",
+  "error.backend.mcpOAuthProxyUnavailable": "BrewBot 无法为该服务器启动本地登录连接。请重启 BrewBot 后重试。",
+  "error.backend.mcpOAuthSignInNeeded": "该 MCP 服务器的登录已结束。用户必须在 BrewBot 中重新登录。",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot 暂时无法续期此 MCP 服务器的登录。登录信息已保留，下一次请求会重试。如果此错误持续出现，用户可以在 OpenBot 中退出该服务器的登录，然后重新登录。",
+    "BrewBot 暂时无法续期此 MCP 服务器的登录。登录信息已保留，下一次请求会重试。如果此错误持续出现，用户可以在 BrewBot 中退出该服务器的登录，然后重新登录。",
   "error.backend.mcpOAuthScopeUnavailable":
-    "该 MCP 服务器处理这个请求需要的访问权限超出了 OpenBot Google 登录能提供的范围。登录会为其他工具保留，重新登录也无法获得该权限。用户可以在该应用本身中完成这个操作，例如在其网页上，或在 OpenBot 中为该服务器保存自己的登录应用。",
-  "error.backend.mcpServerUnreachable": "OpenBot 无法连接该服务器。请检查 URL 和你的网络。",
+    "该 MCP 服务器处理这个请求需要的访问权限超出了 BrewBot Google 登录能提供的范围。登录会为其他工具保留，重新登录也无法获得该权限。用户可以在该应用本身中完成这个操作，例如在其网页上，或在 BrewBot 中为该服务器保存自己的登录应用。",
+  "error.backend.mcpServerUnreachable": "BrewBot 无法连接该服务器。请检查 URL 和你的网络。",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot 不信任该服务器的安全证书。请确认运行 OpenBot 的电脑信任此证书。如果你是在 OpenBot 启动后才信任它的，请在那台电脑上退出 OpenBot，然后重新打开。",
+    "BrewBot 不信任该服务器的安全证书。请确认运行 BrewBot 的电脑信任此证书。如果你是在 BrewBot 启动后才信任它的，请在那台电脑上退出 BrewBot，然后重新打开。",
   "error.backend.mcpLocalServerOff":
     "这台电脑上 {address} 没有服务器响应。请启动该服务器，或在运行它的应用中将其开启，然后重试。",
   "error.backend.mcpServerBlocked": "这台电脑阻止了与该服务器的连接。请检查你的防火墙或安全软件，然后重试。",
@@ -368,7 +368,7 @@ export const messages = {
     "该地址上有响应，但不是通过 Streamable HTTP 的 MCP 服务器。请检查 URL，并更新运行该服务器的应用。",
   "error.backend.mcpServerKeyNotAccepted": "服务器没有接受该 API 密钥。请检查密钥，然后重试。",
   "error.backend.mcpRemoteBridge":
-    "{reason} 此命令运行的是 mcp-remote 桥接。请改为选择 Streamable HTTP 并使用 URL {url}，OpenBot 会帮你登录。",
+    "{reason} 此命令运行的是 mcp-remote 桥接。请改为选择 Streamable HTTP 并使用 URL {url}，BrewBot 会帮你登录。",
   "error.backend.oauthNotHttps": "OAuth 端点 {origin} 不是 https，因此没有发送凭据。",
   "error.backend.oauthTooManyRedirects": "OAuth 端点重定向的次数太多。",
   "error.backend.oauthRedirectOrigin": "OAuth 端点重定向到了 {origin}，因此没有转发凭据。",
@@ -400,10 +400,10 @@ export const messages = {
   "error.backend.dashboardRefresh": "自动更新需要一个命令，以及 10 秒到 1 天之间的间隔。",
   "error.backend.dashboardPageLimit": "仪表板最多只能有 {limit} 个页面。",
   "error.backend.dashboardPageGone": "页面不存在或已被移除。",
-  "error.backend.dashboardPagePublishUnavailable": "请登录 OpenBot 以发布页面。",
+  "error.backend.dashboardPagePublishUnavailable": "请登录 BrewBot 以发布页面。",
   "error.backend.dashboardPageContent": "页面标题或正文为空或过长，或者其来源或例行任务无效。",
   "error.backend.dashboardPageMasked":
-    "OpenBot 显示页面时会隐藏密钥，{field} 文本中第 {line} 行第 {column} 个字符处的一部分会被隐藏。那里可能有已保存的密码、PIN 或密钥是某个单词或颜色的一部分，或者某个字段的名称是 key 这样的机密名称。请修改该部分，然后重新写入页面。",
+    "BrewBot 显示页面时会隐藏密钥，{field} 文本中第 {line} 行第 {column} 个字符处的一部分会被隐藏。那里可能有已保存的密码、PIN 或密钥是某个单词或颜色的一部分，或者某个字段的名称是 key 这样的机密名称。请修改该部分，然后重新写入页面。",
   "error.backend.workflowFolderLimit": "一台服务器最多可有 {limit} 个工作流文件夹。",
   "error.backend.workflowFolderPlacementLimit": "文件夹中的工作流过多。",
   "error.backend.sectionNameDuplicate": "分区名称不能重复。",
@@ -416,7 +416,7 @@ export const messages = {
   "error.backend.pathIsFolder": "此链接指向文件夹，而不是文件。请让助手提供文件夹中某个文件的链接。",
   "error.backend.spreadsheetTooLarge": "此工作簿太大，无法在此处编辑。请在其他应用中打开。",
   "error.backend.spreadsheetSheetMissing": "此工作表已不在工作簿中。请重新打开文件。",
-  "error.backend.spreadsheetEditFailed": "OpenBot 无法更改此工作簿。",
+  "error.backend.spreadsheetEditFailed": "BrewBot 无法更改此工作簿。",
   "error.backend.sharedPathNotFile": "这个共享路径指向的不是文件。",
   "error.backend.workspaceFileOutside": "工作区文件必须位于助手的工作区内。",
   "error.backend.workspacePathNotFile": "这个工作区路径指向的不是文件。",
@@ -440,14 +440,14 @@ export const messages = {
   "error.backend.approvalInactive": "该批准已不再有效。",
   "error.backend.approvalOwnerOnly": "只有服务器所有者可以批准此操作。",
   "error.backend.feedbackNeedsPhone":
-    "只有 OpenBot 手机应用可以发送这份报告，因为它会附上手机的版本和支持日志。请在手机上打开此对话。如果在手机上也看到这条消息，请更新手机应用。",
+    "只有 BrewBot 手机应用可以发送这份报告，因为它会附上手机的版本和支持日志。请在手机上打开此对话。如果在手机上也看到这条消息，请更新手机应用。",
   "error.backend.takeoverInactive": "此次浏览器接管已失效。",
   "error.backend.authSubmitting": "认证信息正在提交中。",
-  "error.backend.apiKeyListFailed": "OpenBot 无法读取已保存的 API 密钥。",
-  "error.backend.apiKeySaveFailed": "OpenBot 无法保存 API 密钥。请重试。",
+  "error.backend.apiKeyListFailed": "BrewBot 无法读取已保存的 API 密钥。",
+  "error.backend.apiKeySaveFailed": "BrewBot 无法保存 API 密钥。请重试。",
   "error.backend.apiKeySaving": "API 密钥已在保存过程中。",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot 无法读取 API 密钥。请输入不超过 8,000 个字符的密钥，并选择谁可以使用它。",
+    "BrewBot 无法读取 API 密钥。请输入不超过 8,000 个字符的密钥，并选择谁可以使用它。",
   "error.backend.vaultItemSaving": "该保险库项目正在保存中。",
   "error.backend.authRequestInactive": "该安全认证请求已不再有效。",
   "error.backend.secureAuthUnavailable": "安全认证不可用。",
@@ -468,16 +468,16 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "代理 {name} 没有响应，因此页面没有打开。",
   "error.backend.browserProxySignInRefused": "代理 {name} 拒绝了登录，因此页面没有打开。",
   "error.backend.browserSystemProxyFailed":
-    "运行 OpenBot 的计算机设置中的代理没有响应或拒绝了连接，因此页面没有打开。请检查该计算机的代理设置。",
+    "运行 BrewBot 的计算机设置中的代理没有响应或拒绝了连接，因此页面没有打开。请检查该计算机的代理设置。",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "网站或运行 OpenBot 的计算机设置中的代理没有应答就关闭了连接，因此页面没有打开。如果所有网站都打不开，请检查该计算机的代理设置。",
+    "网站或运行 BrewBot 的计算机设置中的代理没有应答就关闭了连接，因此页面没有打开。如果所有网站都打不开，请检查该计算机的代理设置。",
   "error.backend.browserProfileProxyOrSiteClosed":
     "网站或此浏览器配置文件的代理没有应答就关闭了连接，因此页面没有打开。如果所有网站都打不开，请检查该配置文件的代理。",
   "error.backend.browserProxyComputerUnreachable": "此配置文件使用的计算机没有响应，因此页面没有打开。",
   "error.backend.browserProxyMemberComputerOffline":
-    "{name} 的计算机已离线，因此页面没有打开。请在那台计算机上打开 OpenBot。所有者或管理员也可以把此浏览器配置文件的代理改为“自动”。",
+    "{name} 的计算机已离线，因此页面没有打开。请在那台计算机上打开 BrewBot。所有者或管理员也可以把此浏览器配置文件的代理改为“自动”。",
   "error.backend.browserProxyComputerOffline":
-    "此配置文件使用的计算机已离线，因此页面没有打开。请在那台计算机上打开 OpenBot。所有者或管理员也可以把此浏览器配置文件的代理改为“自动”。",
+    "此配置文件使用的计算机已离线，因此页面没有打开。请在那台计算机上打开 BrewBot。所有者或管理员也可以把此浏览器配置文件的代理改为“自动”。",
   "error.backend.browserProxyComputerSiteNotFound":
     "此配置文件使用的计算机找不到此网站，因此页面没有打开。请检查地址。如果没有任何网站能打开，请检查那台计算机的互联网连接。",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -507,13 +507,13 @@ export const messages = {
   "error.backend.mcpServerHttpUrl": "该服务器返回了 {status}。请检查 URL。链接可能有误、已过期或已被删除。",
   "error.backend.mcpServerTemporaryFailure": "{host} 当前出现问题。请几分钟后再试。",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} 阻止了来自运行 OpenBot 的计算机所在网络的连接。重新登录没有用。请稍后再试，或换用其他网络。",
+    "{host} 阻止了来自运行 BrewBot 的计算机所在网络的连接。重新登录没有用。请稍后再试，或换用其他网络。",
   "error.backend.mcpServerBearerKey":
     "此服务器使用 API 密钥，而不是登录。在“请求头”中，将键设为 Authorization，将值设为 Bearer、一个空格和你的 API 密钥。",
   "error.backend.mcpSignInAppUrl": "登录应用需要有效的服务器 URL。",
   "error.backend.mcpSignInAppClientId": "输入登录应用的客户端 ID。",
   "error.backend.mcpSignInAppIssuerChanged":
-    "该 MCP 服务器的登录服务器已变化，因此 OpenBot 没有把登录应用发给它。如果这个变化是正确的，请移除该登录应用后重新添加。",
+    "该 MCP 服务器的登录服务器已变化，因此 BrewBot 没有把登录应用发给它。如果这个变化是正确的，请移除该登录应用后重新添加。",
   "error.backend.mcpSignInAppNoServer": "添加登录应用之前，请先把此 MCP 服务器保存为 URL 服务器。",
   "error.backend.mcpSignInAppUnavailable": "这台电脑无法保存登录应用。",
   "error.backend.taskMoveRefused": "只有你单独发给此智能体的消息才能作为任务运行。",
@@ -538,16 +538,16 @@ export const messages = {
   "error.backend.taskUnfinishedLimit": "该助手已有 {count} 个未完成的任务。请等其中一个结束后再启动新任务。",
   "error.backend.taskOpenLimitReached": "该助手已有 {count} 个未关闭的任务。请先关闭一个任务，再开始或打开另一个。",
   "error.backend.taskRemoteUnsupported": "任务仅适用于这台电脑上的助手。",
-  "error.backend.taskMessageFailed": "OpenBot 无法将消息发送给该任务，请稍后重试。",
-  "error.backend.taskStartFailed": "OpenBot 无法开始该任务。请改为在这一轮中完成这项工作。",
-  "error.backend.uiBlockActionRunning": "OpenBot 仍在执行此操作。请等待完成。",
-  "error.backend.gmailDraftChanged": "OpenBot 显示草稿后草稿已更改，因此未发送。请让智能体再次显示。",
+  "error.backend.taskMessageFailed": "BrewBot 无法将消息发送给该任务，请稍后重试。",
+  "error.backend.taskStartFailed": "BrewBot 无法开始该任务。请改为在这一轮中完成这项工作。",
+  "error.backend.uiBlockActionRunning": "BrewBot 仍在执行此操作。请等待完成。",
+  "error.backend.gmailDraftChanged": "BrewBot 显示草稿后草稿已更改，因此未发送。请让智能体再次显示。",
   "error.backend.gmailSendFailed": "Gmail 未发送草稿：{reason}",
   "error.backend.outlookSendFailed": "Outlook 未发送草稿：{reason}",
   "error.backend.memorySourceSignedOut": "此助手尚未登录 {name}。请让用户在你的设置中重新登录。",
   "error.backend.memorySourceUnavailable": "此助手无法使用 {name}。请让用户在你的设置中重新连接。",
   "error.backend.webhookDomainInvalid": "请输入域名，例如 hooks.example.com。",
-  "error.backend.webhookDomainUnreachable": "OpenBot 无法访问 https://{domain}。请检查 DNS 记录和 TLS 证书，然后重试。",
+  "error.backend.webhookDomainUnreachable": "BrewBot 无法访问 https://{domain}。请检查 DNS 记录和 TLS 证书，然后重试。",
   "error.backend.webhookDomainNotForwarded":
     "{domain} 没有将 Webhook 请求原样发送到 hooks.openbot.run。请检查代理，然后重试。",
   "error.backend.dashboardPageChanged": "仪表盘页面已更改。请检查后重试。",

@@ -1,5 +1,5 @@
-import type { AgentTask } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { memo, useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -77,12 +77,12 @@ function ThreadListRowContent({ task, unread, wait, placement, agent, onPress, m
   const { t, format, errorMessage } = useText();
   const { theme } = useUniwind();
   const [primaryColor, secondaryColor, mutedColor, accentColor, dangerColor, warningColor] = useCSSVariable([
-    "--openbot-text-primary",
-    "--openbot-text-secondary",
-    "--openbot-text-muted",
-    "--openbot-accent-text",
-    "--openbot-danger-text",
-    "--openbot-warning-text",
+    "--brewbot-text-primary",
+    "--brewbot-text-secondary",
+    "--brewbot-text-muted",
+    "--brewbot-accent-text",
+    "--brewbot-danger-text",
+    "--brewbot-warning-text",
   ]);
   const grouped = placement === "grouped";
   const titleColor = grouped || unread > 0 ? String(primaryColor) : String(secondaryColor);

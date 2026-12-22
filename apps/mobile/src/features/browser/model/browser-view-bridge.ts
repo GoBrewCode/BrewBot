@@ -1,12 +1,12 @@
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   type BrowserViewFrame,
   type BrowserViewHostMessage,
   type BrowserViewInput,
   decodeBrowserViewInputValue,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { createRemoteBrowserView, type RemoteBrowserView } from "@openbot/team-client/browser-view";
+} from "@brewbot/contracts/team-protocol/browser-view-v1";
+import { runTeamEffect } from "@brewbot/team-client";
+import { createRemoteBrowserView, type RemoteBrowserView } from "@brewbot/team-client/browser-view";
 import { failureText } from "@/shared/lib/failure-text";
 
 export const BROWSER_VIEW_PAGE_SIZE = { width: 1_280, height: 800 };

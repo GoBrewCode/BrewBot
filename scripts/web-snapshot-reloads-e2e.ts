@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { TEAM_PROTOCOL_V2_CHANNELS } from "@openbot/contracts/team-protocol/v2";
-import { createOpenBotLogger } from "@openbot/logging";
-import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
+import { TEAM_PROTOCOL_V2_CHANNELS } from "@brewbot/contracts/team-protocol/v2";
+import { createBrewBotLogger } from "@brewbot/logging";
+import type { RemoteRequestRecord } from "@brewbot/team-client/sync-profile";
 import { chromium, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import { instrumentRemotePeer, MARK_PREFIX, pageNow, settleNetwork, signInDevHost } from "./remote-perf-support";
 
 const NAME = "web-snapshot-reloads";
 const ROOT = resolve(import.meta.dirname, "..");
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const label = argument("label") ?? "baseline";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");

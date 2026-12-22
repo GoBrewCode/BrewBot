@@ -1,4 +1,4 @@
-import type { AppInfo } from "@openbot/contracts/ipc";
+import type { AppInfo } from "@brewbot/contracts/ipc";
 import { getHotkeyManager } from "@tanstack/solid-hotkeys";
 import { createSignal, flush, onSettled } from "solid-js";
 import { appPort } from "./app-port";
@@ -32,7 +32,7 @@ const Platform = createSimpleContext({
           })
           .catch(() =>
             setAppInfo({
-              name: "OpenBot",
+              name: "BrewBot",
               version: "unavailable",
               platform: "darwin",
               variant: "production",

@@ -20,7 +20,7 @@
   width: fit-content;
   min-height: 40px;
   margin: 0 auto;
-  color: var(--openbot-credit-star-fill);
+  color: var(--brewbot-credit-star-fill);
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
@@ -41,8 +41,8 @@
   gap: clamp(20px, 3vw, 40px);
   margin: 16px 0 8px;
   padding: clamp(18px, 2.5vw, 28px);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-surface);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-surface);
 }
 
 .credits-guide h2 {
@@ -55,12 +55,12 @@
 }
 
 .credits-guide h2 .openbot-icon {
-  color: var(--openbot-credit-star-fill);
+  color: var(--brewbot-credit-star-fill);
 }
 
 .credits-guide p {
   margin: 8px 0 0;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 14px;
   line-height: 1.55;
   text-wrap: pretty;
@@ -75,7 +75,7 @@
   flex-wrap: wrap;
   gap: 12px 24px;
   padding: clamp(16px, 2vw, 24px) 0 12px;
-  background: var(--openbot-bg-canvas);
+  background: var(--brewbot-bg-canvas);
 }
 
 .credits-toolbar .credits-search {
@@ -94,7 +94,7 @@
 }
 
 .credits-search input::placeholder {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .credits-toolbar .credits-filters {
@@ -108,7 +108,7 @@
 }
 
 .credits-filter-count {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,29 +141,29 @@
 
 .credits-section-title h2 {
   margin: 0;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .credits-section-count {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .credits-section-unit {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 13px;
 }
 
 .credits-table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-surface);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-surface);
 }
 
 .credits-table {
@@ -182,15 +182,15 @@
 .credits-table thead th {
   padding-top: 10px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--openbot-border);
-  color: var(--openbot-text-muted);
+  border-bottom: 1px solid var(--brewbot-border);
+  color: var(--brewbot-text-muted);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .credits-table tbody tr + tr > * {
-  border-top: 1px solid var(--openbot-border);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .credits-table-model {
@@ -207,7 +207,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -217,13 +217,13 @@
 .credits-cell-silent {
   display: block;
   margin-top: 2px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   font-size: 12px;
   text-wrap: pretty;
 }
 
 .credits-cell-none {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .credits-model {
@@ -239,14 +239,14 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-bg-control);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-control);
 }
 
 .credits-logo > .maker-logo {
   width: 22px;
   height: 22px;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 17px;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .credits-model-name {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 15px;
   font-weight: 600;
 }
@@ -268,34 +268,34 @@
   align-items: center;
   gap: 4px 8px;
   flex-wrap: wrap;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 13px;
 }
 
 .credits-model-variant {
   padding: 1px 7px;
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-pill);
-  color: var(--openbot-text-secondary);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-pill);
+  color: var(--brewbot-text-secondary);
   font-size: 11px;
   font-weight: 500;
 }
 
 .credits-model-welcome {
   display: inline-flex;
-  color: var(--openbot-credit-star-fill);
+  color: var(--brewbot-credit-star-fill);
 }
 
 .credits-empty {
   margin: clamp(32px, 5vw, 56px) 0 0;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 15px;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .credits-empty a {
-  color: var(--openbot-credit-star-fill);
+  color: var(--brewbot-credit-star-fill);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -322,7 +322,7 @@
   }
 
   .credits-table tbody tr + tr {
-    border-top: 1px solid var(--openbot-border);
+    border-top: 1px solid var(--brewbot-border);
   }
 
   .credits-table tbody tr + tr > * {
@@ -347,7 +347,7 @@
   .credits-cell-resolution {
     display: block;
     margin-bottom: 3px;
-    color: var(--openbot-text-muted);
+    color: var(--brewbot-text-muted);
     font-size: 12px;
   }
 }

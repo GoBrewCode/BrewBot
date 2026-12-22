@@ -2,10 +2,10 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 
 const NAME = "memory-guard-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 const HOSTING = import.meta.dirname;
 const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", NAME);
 const REMOTE = `/tmp/openbot-${NAME}`;

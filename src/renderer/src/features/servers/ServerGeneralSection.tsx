@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AvatarImageInput, ServerAppearance } from "@openbot/contracts/ipc";
-import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@openbot/contracts/team-protocol/remote-chat-content-v1";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AvatarImageInput, ServerAppearance } from "@brewbot/contracts/ipc";
+import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@brewbot/contracts/team-protocol/remote-chat-content-v1";
 import {
   Button,
   buttonVariants,
@@ -17,13 +17,13 @@ import {
   Popover,
   SettingsSection,
   Text,
-} from "@openbot/ui";
-import { avatarImageDataUrl, normalizeAvatarFile } from "@openbot/ui/avatar-image";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { ServerAppearancePicker } from "@openbot/ui/features/servers/ServerAppearancePicker";
-import { ServerLogo } from "@openbot/ui/features/servers/ServerLogo";
-import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { avatarImageDataUrl, normalizeAvatarFile } from "@brewbot/ui/avatar-image";
+import { LeaveServerDialog } from "@brewbot/ui/features/servers/LeaveServerDialog";
+import { ServerAppearancePicker } from "@brewbot/ui/features/servers/ServerAppearancePicker";
+import { ServerLogo } from "@brewbot/ui/features/servers/ServerLogo";
+import { ServerPlushLogo } from "@brewbot/ui/server-plush-logo";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";

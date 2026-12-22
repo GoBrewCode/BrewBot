@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "BrewBot",
   "mobile.liveActivity.badge.working": "В работе",
   "mobile.liveActivity.badge.message": "Сообщение",
   "mobile.liveActivity.badge.question": "Вопросы",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "Разрешить",
   "mobile.liveActivity.button.openDetails": "Открыть подробности",
   "mobile.liveActivity.stale.label": "Неактуально",
-  "mobile.liveActivity.stale.detail": "Откройте OpenBot, чтобы увидеть текущее состояние.",
+  "mobile.liveActivity.stale.detail": "Откройте BrewBot, чтобы увидеть текущее состояние.",
   "mobile.liveActivity.confirm.title": "Разрешить эту команду?",
   "mobile.liveActivity.confirm.cancel": "Отмена",
   "mobile.liveActivity.confirm.approve": "Разрешить",
@@ -52,7 +52,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "Откройте этот запрос на компьютере.",
   "mobile.liveActivity.island.taskWorking": "Выполняю ваш запрос",
   "mobile.liveActivity.island.questionHeader": "Вопрос от вашего агента",
-  "mobile.liveActivity.island.questionText": "Откройте OpenBot, чтобы ответить на этот вопрос.",
+  "mobile.liveActivity.island.questionText": "Откройте BrewBot, чтобы ответить на этот вопрос.",
   "mobile.liveActivity.island.optionFallback": "Пункт {number}",
   "mobile.liveActivity.island.takeoverTitle": "Нужен ваш шаг в браузере",
   "mobile.liveActivity.island.takeoverDetail": "Завершите вход, проверку или согласие в браузере.",

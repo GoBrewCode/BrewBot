@@ -12,8 +12,8 @@ import {
   type VoiceModelInfo,
   WHISPER_LANGUAGES,
   type WhisperLanguage,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 
 export type LanguageGrade = "A" | "A−" | "B+" | "B" | "B−" | "C";
 export type GradeValue = LanguageGrade | null;

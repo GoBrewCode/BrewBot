@@ -6,7 +6,7 @@ import {
   type EmailTag,
   emailDraftsFolder,
   emailFolderNameAllowed,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { createEffect, createMemo, createStore, onCleanup, untrack } from "solid-js";
 import { useText } from "../../text";
 import { toast } from "../../toast";

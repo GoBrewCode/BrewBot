@@ -1,4 +1,4 @@
-import type { AgentTemplateDetail } from "@openbot/contracts/ipc";
+import type { AgentTemplateDetail } from "@brewbot/contracts/ipc";
 import { agentTemplatePath } from "./agent-template-path";
 import { pageSocialImageMeta } from "./site-metadata";
 import { MARKETPLACE_AGENT_SOCIAL_IMAGE } from "./social-cards";
@@ -29,7 +29,7 @@ function agentTemplateImageMeta(
 }
 
 export async function agentTemplateHead(template: AgentTemplateDetail, siteUrl: string) {
-  const { AGENT_TEMPLATE_CARD } = await import("@openbot/contracts/ipc");
+  const { AGENT_TEMPLATE_CARD } = await import("@brewbot/contracts/ipc");
   const url = new URL(agentTemplatePath(template.id), siteUrl).toString();
   const title = `${template.name} — OpenBot agent`;
   const description = template.title || FALLBACK_DESCRIPTION;

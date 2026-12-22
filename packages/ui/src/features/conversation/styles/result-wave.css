@@ -5,7 +5,7 @@
 }
 
 .result-wave-stack:has(.approval-card) {
-  margin: var(--openbot-space-3) 0 var(--openbot-space-6);
+  margin: var(--brewbot-space-3) 0 var(--brewbot-space-6);
 }
 
 :is(.agent-dock-card, .browser-dock-island-card) .result-wave-stack {
@@ -44,8 +44,8 @@
   align-self: start;
   justify-self: start;
   overflow: hidden;
-  border-radius: var(--openbot-radius-bubble);
-  background: var(--openbot-bg-surface);
+  border-radius: var(--brewbot-radius-bubble);
+  background: var(--brewbot-bg-surface);
   isolation: isolate;
 }
 
@@ -64,8 +64,8 @@
 }
 
 .result-wave[data-media][data-moving] > .result-wave-card {
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-control);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-control);
 }
 
 .result-wave[data-media][data-moving] > .result-wave-card:has(.image-generation-window-fitted) {
@@ -89,15 +89,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .result-wave-stack:has(.approval-card) {
-    animation: approval-card-in var(--openbot-duration-slow) var(--openbot-ease-out) both;
+    animation: approval-card-in var(--brewbot-duration-slow) var(--brewbot-ease-out) both;
   }
 
   .result-wave-caption {
-    transition: opacity var(--openbot-duration-normal) var(--openbot-ease-out);
+    transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
   }
 
   .result-wave-caption[data-next] {
-    animation: result-wave-caption-in var(--openbot-duration-overlay) var(--openbot-ease-out);
+    animation: result-wave-caption-in var(--brewbot-duration-overlay) var(--brewbot-ease-out);
   }
 }
 

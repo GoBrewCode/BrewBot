@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V83_CHANNEL_MESSAGE_TURNS_SQL = `
   CREATE INDEX IF NOT EXISTS channel_messages_turn
@@ -6,7 +6,7 @@ export const V83_CHANNEL_MESSAGE_TURNS_SQL = `
     WHERE json_extract(message_json, '$.message.turnId') IS NOT NULL;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 83,
   name: "channel-message-turns",
   up: (db) => db.exec(V83_CHANNEL_MESSAGE_TURNS_SQL),

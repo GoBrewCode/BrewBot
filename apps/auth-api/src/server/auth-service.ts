@@ -1,8 +1,8 @@
-import type { FirstTouch } from "@openbot/contracts/first-touch";
-import { isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { type AvatarColor, isAvatarColor } from "@openbot/contracts/ipc";
-import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
+import type { FirstTouch } from "@brewbot/contracts/first-touch";
+import { isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { type AvatarColor, isAvatarColor } from "@brewbot/contracts/ipc";
+import type { MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
+import { type DynamicRecord, isBoolean, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   isUuidV4,
   normalizeEmailAddress,
@@ -10,9 +10,9 @@ import {
   ONE_TIME_CODE_ALPHABET,
   ONE_TIME_CODE_LENGTH,
   validateProfileName,
-} from "@openbot/contracts/validation";
-import { sourceText } from "@openbot/i18n/source";
-import { analyticsOnByDefault } from "@openbot/telemetry/analytics-region";
+} from "@brewbot/contracts/validation";
+import { sourceText } from "@brewbot/i18n/source";
+import { analyticsOnByDefault } from "@brewbot/telemetry/analytics-region";
 import { Context, Effect, Layer, Result, Schema } from "effect";
 import {
   type AccessTokenCheck,
@@ -124,7 +124,7 @@ class AuthDependencies extends Context.Service<
     accessTokenLifetimeMs: number;
     sourceIpAllowances: Pick<SourceIpAllowances, "signIn" | "ticket">;
   }
->()("@openbot/auth-api/AuthDependencies") {}
+>()("@brewbot/auth-api/AuthDependencies") {}
 
 export interface AnalyticsAnswer {
   enabled: boolean;

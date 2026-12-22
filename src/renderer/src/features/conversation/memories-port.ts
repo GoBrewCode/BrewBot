@@ -1,11 +1,11 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentMemorySelectionState,
   ArchivedAgentMemory,
+  BrewBotDesktopApi,
   MemoryEntry,
-  OpenBotDesktopApi,
   SetAgentMemoryInclusionInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface MemoriesPort {
   ownerId: string;
@@ -30,7 +30,7 @@ export interface MemoriesPort {
 }
 
 export type AgentMemoriesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "listMemories"
   | "getMemorySelection"
   | "setMemoryInclusion"
@@ -86,7 +86,7 @@ export function agentMemoriesPort(
 }
 
 export type ChannelMemoriesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "listChannelMemories"
   | "createChannelMemory"
   | "updateChannelMemory"

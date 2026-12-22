@@ -1,5 +1,5 @@
-import type { AppInfo, CentralAuthUser } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
+import type { AppInfo, CentralAuthUser } from "@brewbot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import {
   ANALYTICS_GENERATIONS,
   analyticsOnByDefault,
@@ -10,8 +10,8 @@ import {
   openPanelTransport,
   ReportQueue,
   safeProperties,
-} from "@openbot/telemetry";
-import { indexedReportStorage } from "@openbot/telemetry/browser";
+} from "@brewbot/telemetry";
+import { indexedReportStorage } from "@brewbot/telemetry/browser";
 import { Effect } from "effect";
 import { version } from "../../../package.json";
 
@@ -36,12 +36,12 @@ export function configureDesktopReports(
   user: Pick<CentralAuthUser, "id" | "email"> | null,
 ): void {
   const capture = info.analyticsCaptureUrl;
-  if (capture === undefined && (!import.meta.env.PROD || info.variant !== "production")) return;
+  if (capture === undefined) return;
   queue ??= new ReportQueue(
     indexedReportStorage("openbot-desktop-error-reports-v1"),
     openPanelTransport({
       clientId: "6c989975-87ef-4f0c-857e-ab449a65b5c2",
-      ...(capture === undefined ? {} : { endpoint: `${capture}/track` }),
+      endpoint: `${capture}/track`,
     }),
     {
       surface: "desktop",

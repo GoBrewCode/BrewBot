@@ -2,7 +2,7 @@ import {
   decodeT3CodeFindResponse,
   T3_CODE_CAPABILITY,
   T3_CODE_ROUTES,
-} from "@openbot/contracts/team-protocol/t3-code-v1";
+} from "@brewbot/contracts/team-protocol/t3-code-v1";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { RemoteServerManager } from "../remote-server-manager";

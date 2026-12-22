@@ -1,4 +1,4 @@
-import type { EmailMessage, EmailPerson } from "@openbot/contracts/ipc";
+import type { EmailMessage, EmailPerson } from "@brewbot/contracts/ipc";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useState } from "react";

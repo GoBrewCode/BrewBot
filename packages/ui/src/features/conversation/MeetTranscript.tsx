@@ -1,5 +1,5 @@
-import { sourceTextValues } from "@openbot/i18n";
-import { type MeetAction, meetLine } from "@openbot/team-client/meet-transcript";
+import { sourceTextValues } from "@brewbot/i18n";
+import { type MeetAction, meetLine } from "@brewbot/team-client/meet-transcript";
 import {
   ArrowDown,
   AudioLines,
@@ -11,9 +11,9 @@ import {
   RefreshCw,
   Spinner,
   Split,
-} from "@openbot/ui";
-import type { AgentMessage, MeetTranscriptModel } from "@openbot/ui/data";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import type { AgentMessage, MeetTranscriptModel } from "@brewbot/ui/data";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 

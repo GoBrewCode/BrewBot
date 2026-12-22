@@ -1,4 +1,4 @@
-import { AGENT_ACCESS_LEVELS, type AgentAccessLevel, agentAccessRank } from "@openbot/contracts/ipc";
+import { AGENT_ACCESS_LEVELS, type AgentAccessLevel, agentAccessRank } from "@brewbot/contracts/ipc";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -39,7 +39,7 @@ function FolderHeader({
   onToggle: () => void;
 }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <Pressable
       accessibilityRole="button"

@@ -1,5 +1,5 @@
-import type { AttachmentSummary, ImageGenerationAspectRatio } from "@openbot/contracts/ipc";
-import { Button, CircleAlert, RotateCcw } from "@openbot/ui";
+import type { AttachmentSummary, ImageGenerationAspectRatio } from "@brewbot/contracts/ipc";
+import { Button, CircleAlert, RotateCcw } from "@brewbot/ui";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { type AttachmentMediaSource, REMOTE_PREVIEW_URL } from "./AttachmentCards";

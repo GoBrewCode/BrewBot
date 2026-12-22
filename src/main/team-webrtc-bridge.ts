@@ -1,16 +1,16 @@
 import { EventEmitter } from "node:events";
 import { join } from "node:path";
-import type { RemoteDesktopIceServer } from "@openbot/contracts/ipc";
-import { type IceServer, SIGNAL_HOME_WATCH_CAPABILITY } from "@openbot/contracts/signal-protocol/messages";
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { RemoteDesktopIceServer } from "@brewbot/contracts/ipc";
+import { type IceServer, SIGNAL_HOME_WATCH_CAPABILITY } from "@brewbot/contracts/signal-protocol/messages";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   type IceCandidateTally,
   iceCandidateTallyText,
   iceServerErrorDetail,
   knownIceCandidateRoute,
-} from "@openbot/team-client/ice-diagnostics";
+} from "@brewbot/team-client/ice-diagnostics";
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect";
 import { BrowserWindow, MessageChannelMain, type MessagePortMain, webContents } from "electron";
 import { z } from "zod";
@@ -155,7 +155,7 @@ const EGRESS_SEND_COMMAND_TIMEOUT_MS = 75_000;
 const LIVENESS_INTERVAL_MS = 30_000;
 const LIVENESS_MISSES = 2;
 
-const logger = createOpenBotLogger("team-webrtc-bridge");
+const logger = createBrewBotLogger("team-webrtc-bridge");
 
 export class TeamWebRtcBridge extends EventEmitter<TeamWebRtcBridgeEvents> {
   readonly #options: TeamWebRtcBridgeOptions;

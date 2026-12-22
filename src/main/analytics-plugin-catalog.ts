@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { isReservedMcpServerName, type McpServerConfig } from "@openbot/contracts/ipc";
-import { isMcpAppAccount } from "@openbot/contracts/mcp-accounts";
-import type { CatalogPlugin } from "@openbot/contracts/plugin-catalog";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isReservedMcpServerName, type McpServerConfig } from "@brewbot/contracts/ipc";
+import { isMcpAppAccount } from "@brewbot/contracts/mcp-accounts";
+import type { CatalogPlugin } from "@brewbot/contracts/plugin-catalog";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { analyticsIO, analyticsSync } from "./analytics-effects";
 

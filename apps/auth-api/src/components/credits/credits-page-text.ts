@@ -1,11 +1,11 @@
-import { CREDIT_WELCOME } from "@openbot/contracts/credits";
+import { CREDIT_WELCOME } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS_CALLS_PER_CREDIT,
   GOOGLE_APPS_FREE_CALLS,
   GOOGLE_APPS_SEARCH_CALLS,
-} from "@openbot/contracts/google-apps-usage";
-import { LICENSE_INCLUDED_USERS, LICENSE_MONTHLY_CREDITS, licenseMonthlyCredits } from "@openbot/contracts/license";
-import type { AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/google-apps-usage";
+import { LICENSE_INCLUDED_USERS, LICENSE_MONTHLY_CREDITS, licenseMonthlyCredits } from "@brewbot/contracts/license";
+import type { AppTranslate } from "@brewbot/i18n";
 
 export const CREDITS_QUERY_SLOT = "{query}";
 export const CREDITS_AMOUNT_SLOT = "{credits}";

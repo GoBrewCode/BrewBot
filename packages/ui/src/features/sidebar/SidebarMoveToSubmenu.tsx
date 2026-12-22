@@ -1,4 +1,4 @@
-import { Check, ChevronRight, ContextMenu, Folder, FolderInput } from "@openbot/ui";
+import { Check, ChevronRight, ContextMenu, Folder, FolderInput } from "@brewbot/ui";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarSectionAction } from "./SidebarSectionEditor";

@@ -16,11 +16,11 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "模型服务器的内存不足以处理此聊天。{provider} 正在重试：第 {attempt} 次。新的聊天需要的内存更少。",
   "status.provider.modelRetryRateLimited": "模型提供商限制了请求次数。{provider} 正在重试：第 {attempt} 次。",
-  "status.provider.endpointRetryNotFound": "OpenBot 找不到“{provider}”的地址 {host}。正在重试：第 {attempt} 次。",
-  "status.provider.endpointRetryRefused": "{host} 上的“{provider}”不接受连接。OpenBot 正在重试：第 {attempt} 次。",
+  "status.provider.endpointRetryNotFound": "BrewBot 找不到“{provider}”的地址 {host}。正在重试：第 {attempt} 次。",
+  "status.provider.endpointRetryRefused": "{host} 上的“{provider}”不接受连接。BrewBot 正在重试：第 {attempt} 次。",
   "status.provider.endpointRetryCertificate":
-    "{host} 上的“{provider}”的安全证书不受信任。OpenBot 正在重试：第 {attempt} 次。",
-  "status.provider.endpointRetryUnreachable": "OpenBot 无法连接到 {host} 上的“{provider}”。正在重试：第 {attempt} 次。",
+    "{host} 上的“{provider}”的安全证书不受信任。BrewBot 正在重试：第 {attempt} 次。",
+  "status.provider.endpointRetryUnreachable": "BrewBot 无法连接到 {host} 上的“{provider}”。正在重试：第 {attempt} 次。",
   "status.provider.modelRetryRecovered": "模型提供商已恢复响应。",
   "status.provider.modelAttemptRetried": "模型在完成前停止了。{provider} 已重新尝试。",
   "status.provider.retryRecovered": "{provider} 已重新从其服务器收到响应。",
@@ -33,6 +33,6 @@ export const messages = {
   "status.provider.claudeFastModeTurnedOff": "Claude 以标准速度回答。快速模式已在 Claude Code 设置中或由你的组织关闭。",
   "status.provider.claudeFastModeUnavailable": "Claude 以标准速度回答。Claude Code 无法在本轮使用快速模式。",
   "status.provider.claudeOwnApiKey":
-    "Claude Code 已设置为使用 Anthropic API 密钥。Anthropic 会从该密钥的 API 额度中扣除每次请求的费用，而不是从你的 Claude 套餐中扣除。要使用你的套餐，请从 Claude Code 设置或环境变量中移除该密钥，然后重启 OpenBot。",
-  "status.provider.accountRemovesAfterTurn": "当前轮次结束后，OpenBot 会移除这个账号。之后它的助手使用其他账号。",
+    "Claude Code 已设置为使用 Anthropic API 密钥。Anthropic 会从该密钥的 API 额度中扣除每次请求的费用，而不是从你的 Claude 套餐中扣除。要使用你的套餐，请从 Claude Code 设置或环境变量中移除该密钥，然后重启 BrewBot。",
+  "status.provider.accountRemovesAfterTurn": "当前轮次结束后，BrewBot 会移除这个账号。之后它的助手使用其他账号。",
 } as const satisfies PartialTranslation<typeof source>;

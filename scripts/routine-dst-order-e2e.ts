@@ -1,11 +1,11 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { RoutineSchedule } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import type { RoutineSchedule } from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const interval: RoutineSchedule = {
   kind: "interval",
@@ -68,7 +68,7 @@ const matrix = [
 
 const sandbox = await mkdtemp(join(tmpdir(), "openbot-routine-dst-order-"));
 async function withStore<T>(read: (store: AgentRoutineStore) => T) {
-  const database = new OpenBotDatabase(sandbox);
+  const database = new BrewBotDatabase(sandbox);
   try {
     await runCauseEffect(database.initialize());
     return read(new AgentRoutineStore(database));

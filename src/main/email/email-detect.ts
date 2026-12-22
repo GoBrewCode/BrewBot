@@ -1,6 +1,6 @@
 import { resolveMx, resolveSrv } from "node:dns/promises";
-import type { EmailDetectInput, EmailDetectResult, EmailSecurity, EmailServer } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS, isEmailServer } from "@openbot/contracts/ipc";
+import type { EmailDetectInput, EmailDetectResult, EmailSecurity, EmailServer } from "@brewbot/contracts/ipc";
+import { EMAIL_LIMITS, isEmailServer } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { type DetectedServers, fetchAutoconfig } from "./email-autoconfig";
 import {

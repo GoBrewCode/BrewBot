@@ -3,7 +3,7 @@ import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { CRM_TABLES_AFTER_MIGRATION } from "./crm/crm-schema";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "./migrations/0065-thread-event-compaction";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -21,7 +21,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
@@ -84,7 +84,7 @@ describe("messaging memory migration", () => {
       if (version < 35) migrateUpTo(db, 35);
       if (version < 25) seedConnection(db);
       const before = contents(db);
-      migrateOpenBotDatabase(db);
+      migrateBrewBotDatabase(db);
       expect(contents(db)).toEqual({
         ...withNoMemorySite(before),
         projection_messaging_memories: [],
@@ -141,13 +141,13 @@ describe("messaging memory migration", () => {
     const before = contents(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=36
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 36 failed");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 36 failed");
     expect(contents(db)).toEqual(before);
     expect(memoryTables(db)).toEqual([]);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=36").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(contents(db)).toEqual({
       ...withNoMemorySite(before),
       projection_messaging_memories: [],
@@ -196,17 +196,17 @@ describe("messaging memory migration", () => {
     const db = databaseAtWithSeed(35);
     const before = contents(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("newer than this application supports");
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(contents(db)).toEqual(before);
     expect(memoryTables(db)).toEqual([]);
   });
 
   it("refuses a memory of no connection, and keeps a connection that has memories", () => {
     const db = databaseAtWithSeed(35);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     const insert = db.prepare(`INSERT INTO projection_messaging_memories
       (memory_id, connection_id, text, normalized_text, origin, source_turn_id, created_at, updated_at,
        last_event_sequence)

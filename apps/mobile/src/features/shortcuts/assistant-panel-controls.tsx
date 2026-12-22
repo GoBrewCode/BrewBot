@@ -1,4 +1,4 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
 import { Button, Spinner } from "heroui-native";
 import type { ReactNode } from "react";
 import { View, type ViewStyle } from "react-native";
@@ -13,8 +13,8 @@ import { ArrowUp, Mic, MicOff, Phone, Square } from "@/shared/ui/icons";
 
 export function usePanelColors(agent: MobileAgent | undefined) {
   const dark = useUniwind().theme === "dark";
-  const black = String(useCSSVariable("--openbot-text-on-light"));
-  const white = String(useCSSVariable("--openbot-text-on-accent"));
+  const black = String(useCSSVariable("--brewbot-text-on-light"));
+  const white = String(useCSSVariable("--brewbot-text-on-accent"));
   const color = agent ? avatarHeadColor(agent.avatarSeed, agent.avatarHue, agent.avatarColor) : null;
   const tint = (base: string, share: number) => (color && mixColor(base, color, share)) ?? base;
   const base = dark ? black : white;

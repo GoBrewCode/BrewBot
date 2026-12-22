@@ -1,4 +1,4 @@
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+import type { IngressRoute } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import { Effect } from "effect";
 import { type LocalAnswerCache, localAnswerCache } from "./truth-local-cache";
 

@@ -1,4 +1,4 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 function changeTriggers(
   scope: "thread" | "channel",
@@ -64,7 +64,7 @@ export const V71_SYNC_CHANGE_SEQUENCE_SQL = `
   END;
 `;
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 71,
   name: "sync-change-sequence",
   up: (db) => db.exec(V71_SYNC_CHANGE_SEQUENCE_SQL),

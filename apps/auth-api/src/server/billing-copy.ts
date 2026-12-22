@@ -1,4 +1,4 @@
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { type Duration, Effect, Option, Schema } from "effect";
 import type { AccountLive } from "./account-live-object";
 import { setBillingWalletNotice } from "./billing-copy-notice";

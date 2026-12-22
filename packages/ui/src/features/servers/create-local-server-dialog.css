@@ -1,17 +1,17 @@
 .create-local-server-dialog {
   width: min(400px, 100%);
-  max-height: calc(100dvh - var(--openbot-space-6) * 2);
+  max-height: calc(100dvh - var(--brewbot-space-6) * 2);
   overflow-y: auto;
   outline: 0;
-  border-radius: var(--openbot-radius-xl);
-  background: var(--openbot-bg-control);
-  padding: var(--openbot-space-6);
-  color: var(--openbot-text-primary);
+  border-radius: var(--brewbot-radius-xl);
+  background: var(--brewbot-bg-control);
+  padding: var(--brewbot-space-6);
+  color: var(--brewbot-text-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .create-local-server-dialog {
-    animation: create-local-server-dialog-in var(--openbot-duration-slow) var(--openbot-ease-out) both;
+    animation: create-local-server-dialog-in var(--brewbot-duration-slow) var(--brewbot-ease-out) both;
   }
 }
 
@@ -19,36 +19,36 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .create-local-server-title {
   margin: 0;
-  font-size: var(--openbot-text-xl);
-  line-height: var(--openbot-leading-xl);
-  font-weight: var(--openbot-weight-semibold);
-  letter-spacing: var(--openbot-tracking-tight);
+  font-size: var(--brewbot-text-xl);
+  line-height: var(--brewbot-leading-xl);
+  font-weight: var(--brewbot-weight-semibold);
+  letter-spacing: var(--brewbot-tracking-tight);
 }
 
 .create-local-server-description {
   margin: 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
 }
 
 .create-local-server-form {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-4);
-  margin: var(--openbot-space-4) 0 0;
+  gap: var(--brewbot-space-4);
+  margin: var(--brewbot-space-4) 0 0;
 }
 
 .create-local-server-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 @keyframes create-local-server-dialog-in {

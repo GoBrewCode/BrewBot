@@ -9,14 +9,14 @@ import {
   type TeamInviteSummary,
   type TeamPresenceMember,
   type UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
-import { BACKGROUND_COMPACTION_CAPABILITY } from "@openbot/contracts/team-protocol/background-compaction-v1";
-import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
-import { EMAIL_CAPABILITY } from "@openbot/contracts/team-protocol/email-v1";
-import { GOOGLE_APPS_USAGE_CAPABILITY } from "@openbot/contracts/team-protocol/google-apps-usage-v1";
-import { OPENBOT_MCP_CAPABILITY } from "@openbot/contracts/team-protocol/openbot-mcp-v1";
-import type { AppTextKey } from "@openbot/i18n";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/ipc";
+import { BACKGROUND_COMPACTION_CAPABILITY } from "@brewbot/contracts/team-protocol/background-compaction-v1";
+import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
+import { EMAIL_CAPABILITY } from "@brewbot/contracts/team-protocol/email-v1";
+import { GOOGLE_APPS_USAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/google-apps-usage-v1";
+import { OPENBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import type { AppTextKey } from "@brewbot/i18n";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   Alert,
   AlertActions,
@@ -49,22 +49,22 @@ import {
   Tabs,
   Text,
   UsersRound,
-} from "@openbot/ui";
-import type { LicenseCalls } from "@openbot/ui/features/billing/license-store";
-import type { ProviderSettingsDetail } from "@openbot/ui/features/settings/ProviderSettingsPage";
+} from "@brewbot/ui";
+import type { LicenseCalls } from "@brewbot/ui/features/billing/license-store";
+import type { ProviderSettingsDetail } from "@brewbot/ui/features/settings/ProviderSettingsPage";
 import {
   SaveBarDock,
   type SettingsCrumb,
   SettingsDialogShell,
   SettingsNavGroupLabel,
   type SettingsPagePlacement,
-} from "@openbot/ui/features/settings/SettingsDialogShell";
-import { SettingsHostedSitesTab } from "@openbot/ui/features/settings/SettingsHostedSitesTab";
+} from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { SettingsHostedSitesTab } from "@brewbot/ui/features/settings/SettingsHostedSitesTab";
 import {
   createSettingsHostedSitesStore,
   type HostedSiteDeleteResult,
-} from "@openbot/ui/features/settings/stores/hosted-sites-store";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/stores/hosted-sites-store";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";

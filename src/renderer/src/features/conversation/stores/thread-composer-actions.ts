@@ -2,17 +2,17 @@ import {
   attachmentReferenceIds,
   removeAttachmentReferences,
   serializeAttachmentReference,
-} from "@openbot/contracts/attachment-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AttachmentImportFile, DraftAttachment } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/attachment-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AttachmentImportFile, DraftAttachment } from "@brewbot/contracts/ipc";
 import {
   type ComposerPasteResult,
   type ComposerSelection,
   insertAtSelection,
   insertPastedText,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import { DRAFT_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/ComposerEditor";
+import { DRAFT_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
+import { currentText } from "@brewbot/ui/text";
 import { actionToast } from "../../../action-toast";
 import { EMPTY_DRAFT } from "../composer-draft";
 import { threadDraftKey } from "../conversation-keys";

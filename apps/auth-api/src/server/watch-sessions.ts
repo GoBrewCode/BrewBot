@@ -4,7 +4,7 @@ import {
   type WatchTicketRequest,
   watchClockAccepts,
   watchTicketProofMessage,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import { Effect, Result, Schema } from "effect";
 import { decodeBase64Url, randomToken, sha256 } from "./crypto";
 import { RemoteControlPlaneError, type RemoteFailure } from "./remote-control-plane";

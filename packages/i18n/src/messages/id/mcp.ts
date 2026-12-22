@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Gunakan kunci API sebagai gantinya",
   "mcp.connect.useSignIn": "Masuk sebagai gantinya",
   "mcp.connect.keyDescription":
-    "Tempel kredensial dari akun {name} Anda. OpenBot menggunakannya untuk terhubung dan menyimpannya di {host}.",
+    "Tempel kredensial dari akun {name} Anda. BrewBot menggunakannya untuk terhubung dan menyimpannya di {host}.",
   "mcp.connect.thisComputer": "komputer ini",
   "mcp.connect.noCredentialDescription":
-    "{name} tidak meminta kredensial. OpenBot akan terhubung satu kali untuk melihat alat yang tersedia.",
+    "{name} tidak meminta kredensial. BrewBot akan terhubung satu kali untuk melihat alat yang tersedia.",
   "mcp.connect.connect": "Hubungkan",
   "mcp.connect.required": "Wajib diisi.",
   "mcp.connect.keptOn": "Disimpan di {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Alamat",
   "mcp.local.docs": "Panduan penyiapan",
   "mcp.signIn.description":
-    "Masuk ke akun {name} Anda. OpenBot mendapatkan akses ke alat yang tersedia untuk akun tersebut tanpa menerima kata sandi Anda.",
+    "Masuk ke akun {name} Anda. BrewBot mendapatkan akses ke alat yang tersedia untuk akun tersebut tanpa menerima kata sandi Anda.",
   "mcp.signIn.waiting": "Menunggu browser…",
   "mcp.signIn.continue": "Lanjutkan ke {name}",
   "mcp.signIn.pageDescription": "Halaman ini terbuka di browser di {host}. Masuk di sini.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "Edit server MCP",
   "mcp.panel.enable": "Aktifkan {name}",
   "mcp.panel.detailsTitle": "Detail",
-  "mcp.panel.detailsDescription": "Beri nama server ini dan pilih cara OpenBot mengaksesnya.",
+  "mcp.panel.detailsDescription": "Beri nama server ini dan pilih cara BrewBot mengaksesnya.",
   "mcp.panel.transport": "Jenis koneksi",
   "mcp.panel.name": "Nama",
   "mcp.panel.namePlaceholder": "Nama server MCP",
@@ -110,14 +110,14 @@ export const messages = {
   "mcp.panel.signInTo": "Masuk ke {name}",
   "mcp.panel.noSignInNeeded": "Anda tidak perlu masuk untuk menggunakan {name}. Layanan sudah siap digunakan.",
   "mcp.panel.signInWaiting": {
-    other: "Selesaikan proses masuk di browser Anda. OpenBot berhenti menunggu setelah {count} menit.",
+    other: "Selesaikan proses masuk di browser Anda. BrewBot berhenti menunggu setelah {count} menit.",
   },
   "mcp.panel.signInWaitingOn": {
-    other: "Membuka halaman masuk di {host}. OpenBot berhenti menunggu setelah {count} menit.",
+    other: "Membuka halaman masuk di {host}. BrewBot berhenti menunggu setelah {count} menit.",
   },
   "mcp.panel.appTitle": "Aplikasi untuk masuk",
   "mcp.panel.appDescription":
-    "Gunakan aplikasi OAuth yang Anda daftarkan ke penyedia server. OpenBot menggunakannya jika server tidak dapat mendaftarkan OpenBot secara otomatis. Kosongkan agar OpenBot dapat mendaftar sendiri.",
+    "Gunakan aplikasi OAuth yang Anda daftarkan ke penyedia server. BrewBot menggunakannya jika server tidak dapat mendaftarkan BrewBot secara otomatis. Kosongkan agar BrewBot dapat mendaftar sendiri.",
   "mcp.panel.appSaveFirst":
     "Simpan server ini terlebih dahulu. Setelah itu Anda dapat menambahkan aplikasi untuk masuk.",
   "mcp.panel.appUrlChanged":
@@ -143,38 +143,38 @@ export const messages = {
   "mcp.panel.appSaved": "Aplikasi disimpan. Masuk untuk menggunakannya.",
   "mcp.panel.appRemoved": "Aplikasi dihapus.",
   "mcp.signIn.relayDescription":
-    "Masuk di {page} melalui browser Anda. Setelah selesai, OpenBot mengirim data masuk ke {host}.",
+    "Masuk di {page} melalui browser Anda. Setelah selesai, BrewBot mengirim data masuk ke {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Masuk di {page} melalui browser Anda. Setelah selesai, tempel alamat yang ditampilkan browser di sini. OpenBot lalu mengirim data masuk ke {host}.",
+    "Masuk di {page} melalui browser Anda. Setelah selesai, tempel alamat yang ditampilkan browser di sini. BrewBot lalu mengirim data masuk ke {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Masuk di {page} melalui browser Anda dan selesaikan prosesnya di sana. {host} otomatis mendeteksi saat Anda masuk.",
   "mcp.signIn.relayOpen": "Buka halaman masuk",
   "mcp.signIn.relayCopy": "Salin tautan",
   "mcp.signIn.relayPasteHint":
-    "Jika browser tidak kembali ke OpenBot, salin alamat yang ditampilkan dan tempel di sini.",
+    "Jika browser tidak kembali ke BrewBot, salin alamat yang ditampilkan dan tempel di sini.",
   "mcp.signIn.relayPasteRequired":
-    "OpenBot tidak dapat mengambil data masuk dari browser secara otomatis. Setelah selesai, salin alamat yang ditampilkan browser dan tempel di sini.",
+    "BrewBot tidak dapat mengambil data masuk dari browser secara otomatis. Setelah selesai, salin alamat yang ditampilkan browser dan tempel di sini.",
   "mcp.signIn.relayAddress": "Alamat browser",
   "mcp.signIn.relaySend": "Kirim",
   "mcp.panel.callbackUrlRelayed":
-    "Halaman masuk terbuka di browser Anda dan OpenBot di komputer Anda mengirim data masuk ke {host}. Tambahkan URL persis seperti ini ke daftar URL pengalihan yang diizinkan aplikasi.",
+    "Halaman masuk terbuka di browser Anda dan BrewBot di komputer Anda mengirim data masuk ke {host}. Tambahkan URL persis seperti ini ke daftar URL pengalihan yang diizinkan aplikasi.",
   "mcp.installLink.title": "Tambahkan server MCP dari tautan",
-  "mcp.installLink.refusedTitle": "OpenBot tidak dapat menggunakan tautan MCP ini",
+  "mcp.installLink.refusedTitle": "BrewBot tidak dapat menggunakan tautan MCP ini",
   "mcp.installLink.description":
-    "Aplikasi lain mengirim tautan ini. OpenBot mengisi formulir secara otomatis. OpenBot baru menyimpan data setelah Anda memeriksa isinya dan memilih Simpan.",
+    "Aplikasi lain mengirim tautan ini. BrewBot mengisi formulir secara otomatis. BrewBot baru menyimpan data setelah Anda memeriksa isinya dan memilih Simpan.",
   "mcp.installLink.noServer":
-    "Anda tidak memiliki izin untuk menambahkan server MCP ke server OpenBot Anda. Minta akses kepada admin server.",
+    "Anda tidak memiliki izin untuk menambahkan server MCP ke server BrewBot Anda. Minta akses kepada admin server.",
   "mcp.installLink.server": "Server tujuan",
   "mcp.installLink.noticeTitle": "Data ini berasal dari tautan",
   "mcp.installLink.notice":
     "Aplikasi lain mengirim nama dan alamat ini. Periksa keduanya sebelum menyimpan. Hanya tambahkan server yang Anda percayai.",
   "mcp.installLink.refused.config": "Tautan ini rusak atau tidak lengkap.",
-  "mcp.installLink.refused.name": "Nama dalam tautan tidak ada, terlalu panjang, atau sudah digunakan oleh OpenBot.",
+  "mcp.installLink.refused.name": "Nama dalam tautan tidak ada, terlalu panjang, atau sudah digunakan oleh BrewBot.",
   "mcp.installLink.refused.stdio":
-    "Tautan ini meminta OpenBot menjalankan perintah. Melalui tautan, OpenBot hanya dapat menambahkan server MCP yang menggunakan HTTP.",
+    "Tautan ini meminta BrewBot menjalankan perintah. Melalui tautan, BrewBot hanya dapat menambahkan server MCP yang menggunakan HTTP.",
   "mcp.installLink.refused.transport":
-    "Server ini menggunakan SSE. OpenBot hanya dapat terhubung ke server MCP yang menggunakan Streamable HTTP.",
+    "Server ini menggunakan SSE. BrewBot hanya dapat terhubung ke server MCP yang menggunakan Streamable HTTP.",
   "mcp.installLink.refused.credentials":
-    "Tautan ini berisi header atau variabel lingkungan. OpenBot tidak menerima kunci dari tautan. Server harus meminta pengguna untuk masuk.",
+    "Tautan ini berisi header atau variabel lingkungan. BrewBot tidak menerima kunci dari tautan. Server harus meminta pengguna untuk masuk.",
   "mcp.installLink.refused.url": "Alamat server dalam tautan bukan alamat http atau https yang valid.",
 } as const satisfies PartialTranslation<typeof source>;

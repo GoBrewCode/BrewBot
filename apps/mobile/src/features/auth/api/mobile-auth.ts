@@ -1,22 +1,22 @@
-import { type AvatarMimeType, isValidAvatarImage } from "@openbot/contracts/avatar-images";
-import { companySignInErrorKey, MOBILE_COMPANY_SIGN_IN_RETURN } from "@openbot/contracts/company-sign-in";
-import { decodeFollowUpPreferences, type FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { AVATAR_IMAGE_LIMITS } from "@openbot/contracts/input-limits";
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
-import { type AvatarColor, type CentralAuthUser, isAvatarColor } from "@openbot/contracts/ipc";
+import { type AvatarMimeType, isValidAvatarImage } from "@brewbot/contracts/avatar-images";
+import { companySignInErrorKey, MOBILE_COMPANY_SIGN_IN_RETURN } from "@brewbot/contracts/company-sign-in";
+import { decodeFollowUpPreferences, type FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { AVATAR_IMAGE_LIMITS } from "@brewbot/contracts/input-limits";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
+import { type AvatarColor, type CentralAuthUser, isAvatarColor } from "@brewbot/contracts/ipc";
 import {
   isMobileConnectDevelopmentHost,
   isMobileConnectHostBinding,
   type MobileConnectHostBinding,
   parseMobileConnectUrl,
   validateMobileConnectHostBinding,
-} from "@openbot/contracts/mobile-connect";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { normalizeEmailAddress, normalizeOneTimeCode, validateProfileName } from "@openbot/contracts/validation";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { sourceText as englishSourceText } from "@openbot/i18n/source-english";
-import { accountBookmarkHeaders, rememberAccountBookmark } from "@openbot/team-client/account-bookmark";
-import { bytesToBase64Url } from "@openbot/team-client/base64";
+} from "@brewbot/contracts/mobile-connect";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { normalizeEmailAddress, normalizeOneTimeCode, validateProfileName } from "@brewbot/contracts/validation";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { sourceText as englishSourceText } from "@brewbot/i18n/source-english";
+import { accountBookmarkHeaders, rememberAccountBookmark } from "@brewbot/team-client/account-bookmark";
+import { bytesToBase64Url } from "@brewbot/team-client/base64";
 import * as Crypto from "expo-crypto";
 import * as Device from "expo-device";
 import * as SecureStore from "expo-secure-store";

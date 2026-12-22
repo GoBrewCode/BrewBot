@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { parseWhatsAppAgentToken } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { parseWhatsAppAgentToken } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { gc } from "bun";
 import { Effect, Result, Schema } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -21,7 +21,7 @@ import {
   whatsAppAgentDriver,
   whatsAppAgentWorkspaceId,
 } from "../src/backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { parseConnectWhatsAppAgentInput } from "../src/main/ipc/messaging-inputs";
 
@@ -339,7 +339,7 @@ interface Booted {
 }
 
 async function boot<T>(use: (services: Booted) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

@@ -1,15 +1,15 @@
-import type { OpenBotDesktopApi, ServerAuditEntry } from "@openbot/contracts/ipc";
-import { SERVER_AUDIT_CAPABILITY } from "@openbot/contracts/team-protocol/server-audit-v1";
-import { Alert, AlertContent, AlertDescription } from "@openbot/ui";
-import { ServerAuditLogPanel } from "@openbot/ui/features/servers/ServerAuditLog";
-import type { RoleAgent } from "@openbot/ui/features/servers/ServerRoles";
-import { useText } from "@openbot/ui/text";
+import type { BrewBotDesktopApi, ServerAuditEntry } from "@brewbot/contracts/ipc";
+import { SERVER_AUDIT_CAPABILITY } from "@brewbot/contracts/team-protocol/server-audit-v1";
+import { Alert, AlertContent, AlertDescription } from "@brewbot/ui";
+import { ServerAuditLogPanel } from "@brewbot/ui/features/servers/ServerAuditLog";
+import type { RoleAgent } from "@brewbot/ui/features/servers/ServerRoles";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
-export type HostServerAuditCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAuditLog">;
+export type HostServerAuditCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getAuditLog">;
 
 export interface ServerAuditOptions {
   calls?: HostServerAuditCalls;

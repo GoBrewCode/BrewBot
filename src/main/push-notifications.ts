@@ -8,24 +8,24 @@ import {
   type NotificationRules,
   type ServerNotificationLevel,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@brewbot/contracts/ipc";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
 import {
   type AndroidNotificationRelayPush,
   NOTIFICATION_SEALED_LIMIT,
   type NotificationRelayPush,
   type NotificationSound,
-} from "@openbot/contracts/notification-relay";
-import { TEAM_CHANNEL_ATTENTION_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { FOLLOW_UPS_CAPABILITY } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { NOTIFICATION_RULES_CAPABILITY } from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS } from "@openbot/contracts/team-protocol/push-notification-voice-call-v1";
-import { PUSH_NOTIFICATION_WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-workflows-v1";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { createFormat, resolveLocale, translateFor } from "@openbot/i18n";
-import { mobileTranslateFor } from "@openbot/i18n/mobile";
-import { redactText, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/notification-relay";
+import { TEAM_CHANNEL_ATTENTION_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import { FOLLOW_UPS_CAPABILITY } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { NOTIFICATION_RULES_CAPABILITY } from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@brewbot/contracts/team-protocol/push-notification-threads-v1";
+import { PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS } from "@brewbot/contracts/team-protocol/push-notification-voice-call-v1";
+import { PUSH_NOTIFICATION_WORKFLOWS_CAPABILITY } from "@brewbot/contracts/team-protocol/push-notification-workflows-v1";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { createFormat, resolveLocale, translateFor } from "@brewbot/i18n";
+import { mobileTranslateFor } from "@brewbot/i18n/mobile";
+import { redactText, toLogValue } from "@brewbot/logging";
 import {
   type AgentNotificationChannel,
   agentEventCanNotify,
@@ -37,24 +37,24 @@ import {
   plainPreview,
   type SignInWaitNotice,
   teammateTurnCompleted,
-} from "@openbot/team-client/agent-notifications";
+} from "@brewbot/team-client/agent-notifications";
 import {
   decodeLiveActivityBytes,
   LIVE_ACTIVITY_NONCE_BYTES,
   LIVE_ACTIVITY_SECRET_BYTES,
-} from "@openbot/team-client/live-activity-seal";
+} from "@brewbot/team-client/live-activity-seal";
 import {
   notificationKindForAgentEvent,
   notificationRulesAllow,
   notificationRulesAllowMutableKind,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import {
   type PushNotificationContent,
   type PushNotificationKeys,
   type PushNotificationKind,
   pushNotificationKeys,
   sealPushNotification,
-} from "@openbot/team-client/push-notification-seal";
+} from "@brewbot/team-client/push-notification-seal";
 import { Effect, Exit, Fiber, Result, Schema, Scope } from "effect";
 import type { McpSignInWait, ProviderSignInWait, ProviderSignInWaits } from "../backend/agent/provider-sign-in-waits";
 import { isNoUpdateAnswer } from "../backend/agent/routine-quiet-runs";

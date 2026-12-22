@@ -1,4 +1,4 @@
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Stack, useLocalSearchParams } from "expo-router";
 import type { ComponentType } from "react";
 import { BackgroundProcessesSection } from "@/features/servers/components/background-processes";

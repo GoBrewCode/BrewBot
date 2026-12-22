@@ -1,4 +1,4 @@
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppTextKey } from "@brewbot/i18n";
 import { createStore } from "solid-js";
 import { shortcutLabel } from "./keyboard-shortcut-preference";
 

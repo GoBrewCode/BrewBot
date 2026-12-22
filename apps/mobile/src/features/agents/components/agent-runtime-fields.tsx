@@ -8,10 +8,10 @@ import {
   type ProviderAccountStatus,
   providerDisplayName,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { planLimitWindowKind, spentUsageWindow } from "@openbot/team-client/plan-limits";
+} from "@brewbot/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { planLimitWindowKind, spentUsageWindow } from "@brewbot/team-client/plan-limits";
 import { useQuery } from "@tanstack/react-query";
 import { type Href, router } from "expo-router";
 import { Typography } from "heroui-native";

@@ -15,17 +15,17 @@ import {
   parseNearRuleInput,
   parseNearWalletCreateInput,
   parseNearWalletStatus,
-} from "@openbot/contracts/ipc";
-import type { TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/ipc";
+import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
 import {
   decodeNearWalletSigningPage,
   isNearWalletSigningPage,
   NEAR_WALLET_CAPABILITY,
   NEAR_WALLET_ROUTES,
   type NearWalletSigningReturn,
-} from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/near-wallet-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { NearWalletService } from "../near-wallet-service";
@@ -37,7 +37,7 @@ import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 
 const OWNER_ACTION_TIMEOUT_MS = 75_000;
-const logger = createOpenBotLogger("near-wallet");
+const logger = createBrewBotLogger("near-wallet");
 
 type NearWalletBody =
   | NearWalletCreateInput

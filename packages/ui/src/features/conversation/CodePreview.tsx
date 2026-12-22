@@ -1,12 +1,12 @@
-import { chatChartFenceType, chatChartHeading, parseChatChart } from "@openbot/contracts/chat-chart";
+import { chatChartFenceType, chatChartHeading, parseChatChart } from "@brewbot/contracts/chat-chart";
 import {
   CHAT_HTML_PREVIEW_TEXT_PROPERTIES,
   chatHtmlPreviewDocument,
   mermaidMayLoadRemoteContent,
-} from "@openbot/contracts/chat-preview";
-import { CHAT_VISUAL_MAX_HEIGHT } from "@openbot/contracts/chat-visual";
-import { Button, Dialog, Maximize2, SlidingTabs } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@brewbot/contracts/chat-preview";
+import { CHAT_VISUAL_MAX_HEIGHT } from "@brewbot/contracts/chat-visual";
+import { Button, Dialog, Maximize2, SlidingTabs } from "@brewbot/ui";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Errored, Match, onSettled, Show, Switch } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";

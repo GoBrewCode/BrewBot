@@ -1,6 +1,6 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { currentText } from "@openbot/ui/text";
+import type { CentralAuthUser } from "@brewbot/contracts/ipc";
+import type { RemoteTeamHost } from "@brewbot/team-client/remote-directory";
+import { currentText } from "@brewbot/ui/text";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { ConnectingScreen } from "../ConnectingScreen";
 import { NoServersScreen } from "../NoServersScreen";

@@ -1,7 +1,7 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import type { ContextEntry, HistoryFilter, InboundFile } from "./messaging-types";
 
 const CONTEXT_MESSAGES = 200;
@@ -16,9 +16,9 @@ export interface AuthoredEntry extends ContextEntry {
 }
 
 export class MessagingHistoryStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: BrewBotDatabase) {
     this.#database = database;
   }
 

@@ -1,11 +1,11 @@
 import {
+  type BrewBotDesktopApi,
   HOST_AGENT_TASK_LIMIT_MAX,
   HOST_TURN_LIMIT_MAX,
   type HostTurnLimit,
   type HostTurnLimits,
   type HostTurnLimitsInput,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -17,12 +17,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { ServerSettingPendingControl } from "./ServerSettingPendingControl";
 
-export type HostTurnLimitsCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getTurnLimits" | "setTurnLimits">;
+export type HostTurnLimitsCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getTurnLimits" | "setTurnLimits">;
 
 export interface ServerTurnLimitsOptions {
   calls?: HostTurnLimitsCalls;

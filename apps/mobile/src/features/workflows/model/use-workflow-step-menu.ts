@@ -1,4 +1,4 @@
-import type { WorkflowNode } from "@openbot/contracts/ipc";
+import type { WorkflowNode } from "@brewbot/contracts/ipc";
 import { router } from "expo-router";
 import { useWorkflowDraft, type WorkflowDraft } from "@/features/workflows/model/workflow-draft";
 import { type GraphPlace, placeParams } from "@/features/workflows/model/workflow-graph-edit";

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("pool-operator-environment");
+const logger = createBrewBotLogger("pool-operator-environment");
 const HOST_PATTERN = /^root@[A-Za-z0-9.-]{1,253}$/u;
 const PRINTABLE_PATTERN = /^[\x20-\x7e]+$/u;
 const INSTALL = `set -euo pipefail

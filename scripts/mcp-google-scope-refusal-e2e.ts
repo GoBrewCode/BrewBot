@@ -3,20 +3,20 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { GOOGLE_MCP_SCOPES } from "@brewbot/contracts/google-mcp";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { GOOGLE_MCP_SCOPES } from "@openbot/contracts/google-mcp";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { googleSignIn } from "../src/main/google-token-broker";
 
@@ -261,7 +261,7 @@ const oauth = new McpOAuth({
 });
 
 const folder = await mkdtemp(join(tmpdir(), "openbot-mcp-google-scope-"));
-const database = new OpenBotDatabase(folder);
+const database = new BrewBotDatabase(folder);
 const steps: Step[] = [];
 const failures: string[] = [];
 const clients: Client[] = [];
@@ -279,13 +279,13 @@ try {
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(
     database,
-    createOpenBotLogger("mcp-server-store", () => undefined),
+    createBrewBotLogger("mcp-server-store", () => undefined),
   );
   const created = new McpGateway({
     servers: store,
     credentials: { ...NO_PROVIDER_CREDENTIALS, mcpOAuth: oauth },
     computerUseMcpServer: () => null,
-    logger: createOpenBotLogger("mcp-gateway", () => undefined),
+    logger: createBrewBotLogger("mcp-gateway", () => undefined),
     agents: () => [],
     hooks: { emitError: () => undefined, refreshAllAgentRuntimes: () => Effect.void },
   });

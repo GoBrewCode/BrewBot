@@ -1,10 +1,10 @@
-import { AGENT_HIDDEN_ROUTES } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { AGENT_NOTIFICATION_LEVELS_ROUTES } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
-import { SIDEBAR_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
+import { AGENT_HIDDEN_ROUTES } from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import { AGENT_NOTIFICATION_LEVELS_ROUTES } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { CRM_ROUTES } from "@brewbot/contracts/team-protocol/crm-v1";
+import { SIDEBAR_FOLDERS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_PINS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
+import { WORKFLOWS_ROUTES } from "@brewbot/contracts/team-protocol/workflows-v1";
 
 export const SYNC_WRITE_SCOPES = ["workflows", "messages", "channels", "workspace"] as const;
 

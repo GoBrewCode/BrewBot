@@ -12,10 +12,10 @@ import {
   LOCAL_SERVER_ID,
   type MacPermissionId,
   type QuitGuard,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate, LayoutDirection } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate, LayoutDirection } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import {
   app,
@@ -85,7 +85,7 @@ import { followWindowGlass, glassWindowOptions } from "./window-appearance";
 import { followWindowButtonSide, WINDOW_BUTTON_INSET } from "./window-buttons";
 
 const MAIN_WINDOW_DARK_BACKGROUND = "#0b0d0e";
-const logger = createOpenBotLogger("main-window");
+const logger = createBrewBotLogger("main-window");
 
 const FIRST_LOAD_ATTEMPTS = 3;
 const SANDBOXED_RENDERER_BLOCKED_EXIT_CODE = -2147483645;

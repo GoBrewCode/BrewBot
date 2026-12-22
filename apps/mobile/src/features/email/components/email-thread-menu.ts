@@ -1,5 +1,5 @@
-import type { EmailOverview } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { EmailOverview } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import type { EmailMailbox } from "@/features/email/model/email-mailbox-store";
 import {
   type EmailListItem,

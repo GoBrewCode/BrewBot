@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type ClientAgentSummary,
   type ConversationMessage,
@@ -6,10 +6,10 @@ import {
   isNoAnswerNotice,
   isTurnFailureNotice,
   signInFailureProvider,
-} from "@openbot/contracts/ipc";
-import { redactSecrets } from "@openbot/logging";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import type { RemoteTeamEvent } from "@openbot/team-client/remote-peer";
+} from "@brewbot/contracts/ipc";
+import { redactSecrets } from "@brewbot/logging";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import type { RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 import { type App, Notice, Platform, setIcon } from "obsidian";
 import type { Connection } from "./connection";
 import { CHAT_ICON, iconButton } from "./controls";

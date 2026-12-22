@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import { type AutomationSession, assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -16,7 +16,7 @@ assert.ok(Number.isFinite(seconds) && seconds > 0, "--seconds takes a number of 
 const label = argument("label") ?? "current";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
 const OUT = resolve(ROOT, ".openbot-build", NAME, label);
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 const BOTTOM_TOLERANCE_PX = 2;
 
 interface Frame {

@@ -6,15 +6,15 @@ import {
   type MessagingStatusSettings,
   type MessagingStatusTexts,
   messagingStatusChanges,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AppLanguage,
   loadLocale,
   localeLoaded,
   MESSAGING_STATUS_LABELS,
   messagingNoticeDefaults,
-} from "@openbot/i18n";
-import { Button, Field, Input, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Text } from "@openbot/ui";
+} from "@brewbot/i18n";
+import { Button, Field, Input, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Text } from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 

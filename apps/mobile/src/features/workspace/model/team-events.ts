@@ -1,6 +1,6 @@
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { type PlanLimits, withUsageEvent } from "@openbot/team-client/plan-limits";
-import { reconcilePendingRequests } from "@openbot/team-client/runtime-attention";
+import type { AgentEvent, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
+import { type PlanLimits, withUsageEvent } from "@brewbot/team-client/plan-limits";
+import { reconcilePendingRequests } from "@brewbot/team-client/runtime-attention";
 import { type QueryClient, type QueryFilters, replaceEqualDeep } from "@tanstack/react-query";
 import { decodeMobileBrowserTabs, mobileHttpSignIns } from "@/features/browser/model/browser-tabs";
 import { forgetRoutineReads } from "@/features/workspace/model/routine-read-cache";

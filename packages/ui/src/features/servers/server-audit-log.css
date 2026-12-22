@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .server-audit-controls > :not(.server-settings-search) {
@@ -24,33 +24,33 @@
 }
 
 .server-audit-row .server-audit-title {
-  color: var(--openbot-text-secondary);
-  font-weight: var(--openbot-weight-regular);
+  color: var(--brewbot-text-secondary);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .server-audit-key {
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-medium);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .server-audit-key[data-level="none"] {
-  color: var(--openbot-danger);
+  color: var(--brewbot-danger);
 }
 
 .server-audit-key[data-level="chat"] {
-  color: var(--openbot-success);
+  color: var(--brewbot-success);
 }
 
 .server-audit-key[data-level="manage"] {
-  color: var(--openbot-warning);
+  color: var(--brewbot-warning);
 }
 
 .server-audit-arrow svg {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-inline: var(--openbot-space-1);
-  color: var(--openbot-text-muted);
+  margin-inline: var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
   vertical-align: -2px;
 }
 
@@ -64,7 +64,7 @@
   height: 32px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
 }
 
 .server-audit-mark svg {
@@ -73,16 +73,16 @@
 }
 
 .server-audit-mark[data-tone="success"] {
-  background: var(--openbot-success-soft);
-  color: var(--openbot-success);
+  background: var(--brewbot-success-soft);
+  color: var(--brewbot-success);
 }
 
 .server-audit-mark[data-tone="danger"] {
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger);
+  background: var(--brewbot-danger-soft);
+  color: var(--brewbot-danger);
 }
 
 .server-audit-mark[data-tone="accent"] {
-  background: var(--openbot-accent-soft);
-  color: var(--openbot-accent-text);
+  background: var(--brewbot-accent-soft);
+  color: var(--brewbot-accent-text);
 }

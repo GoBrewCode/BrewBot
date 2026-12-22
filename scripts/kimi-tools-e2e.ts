@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { COMPUTER_USE_MCP_SERVER_ID, type McpServerConfig } from "@openbot/contracts/ipc";
+import { COMPUTER_USE_MCP_SERVER_ID, type McpServerConfig } from "@brewbot/contracts/ipc";
 import { AcpAgentClient } from "../src/backend/acp-client";
 import {
   type AcpFlavor,

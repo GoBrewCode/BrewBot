@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { COMPUTER_USE_MCP_SERVER_NAME } from "@openbot/contracts/ipc";
+import { COMPUTER_USE_MCP_SERVER_NAME } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { LocalMcpSession } from "./local-mcp-bridge";
 import type { ClaudeMcpServer } from "./mcp-provider-shapes";
@@ -54,7 +54,7 @@ const EXTENSION = String.raw`export default function (pi) {
     prepared = undefined;
   };
   pi.registerCommand(${JSON.stringify(PI_PREPARED_COMPACTION_COMMAND)}, {
-    description: "Keep a compaction that OpenBot prepared on a copy of this session",
+    description: "Keep a compaction that BrewBot prepared on a copy of this session",
     handler: async (args) => {
       const encoded = args.trim();
       prepared = encoded ? JSON.parse(Buffer.from(encoded, "base64").toString("utf8")) : undefined;
@@ -96,7 +96,7 @@ const PI_SEARCH_ONLY_OPENBOT_TOOLS = ["request_api_key", "suggest_marketplace_ap
 
 function piToolSearchNote(): string {
   const openbot = `mcp__${piMcpServerName("local", OPENBOT_DYNAMIC_TOOLS.name)}`;
-  return `This search loads only the tools of the servers in <mcp_servers>. It never finds OpenBot or browser tools: find them with ${openbot}__tool_search, and run them with ${openbot}__tool_call.`;
+  return `This search loads only the tools of the servers in <mcp_servers>. It never finds BrewBot or browser tools: find them with ${openbot}__tool_search, and run them with ${openbot}__tool_call.`;
 }
 
 function piSkillReadNote(): string {

@@ -4,9 +4,9 @@ import type {
   DashboardPageList,
   DashboardPageSummary,
   DashboardPageView,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { writeClipboardText } from "../../clipboard";

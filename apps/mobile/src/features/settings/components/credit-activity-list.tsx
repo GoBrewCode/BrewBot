@@ -1,5 +1,5 @@
-import type { CreditActivityEntry, CreditsState } from "@openbot/contracts/credits";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { CreditActivityEntry, CreditsState } from "@brewbot/contracts/credits";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Chip, Typography } from "heroui-native";
 import { View } from "react-native";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";

@@ -23,7 +23,7 @@ export const messages = {
   "mobile.workspace.error.leaveOwnServer": "ออกได้เฉพาะเซิร์ฟเวอร์ระยะไกลที่เข้าร่วมเท่านั้น",
   "mobile.workspace.error.removeOwnedServerOnly": "เฉพาะเจ้าของเท่านั้นที่ลบเซิร์ฟเวอร์นี้ได้",
   "mobile.workspace.error.agentNotOnHost": "เอเจนต์ไม่ได้อยู่บนโฮสต์นี้",
-  "mobile.workspace.error.filesUnsupported": "โฮสต์นี้ไม่รองรับการจัดการไฟล์ อัปเดต OpenBot บนโฮสต์",
+  "mobile.workspace.error.filesUnsupported": "โฮสต์นี้ไม่รองรับการจัดการไฟล์ อัปเดต BrewBot บนโฮสต์",
   "mobile.workspace.error.agentUnavailableOnHost": "เอเจนต์ใช้งานไม่ได้บนโฮสต์นี้",
   "mobile.workspace.error.agentUnavailable": "เอเจนต์ใช้งานไม่ได้",
   "mobile.workspace.error.formUnavailable": "แบบฟอร์มนี้ไม่มีให้ใช้งานแล้ว",

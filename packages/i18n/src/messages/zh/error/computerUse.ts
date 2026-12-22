@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "此版本的 OpenBot 没有可拖动的应用。",
+  "error.computerUse.noAppToDrag": "此版本的 BrewBot 没有可拖动的应用。",
   "error.computerUse.helpWindowChanged": "在开始拖动之前，权限帮助窗口已发生变化。",
-  "error.computerUse.noAppToShow": "此版本的 OpenBot 没有可显示的应用。",
+  "error.computerUse.noAppToShow": "此版本的 BrewBot 没有可显示的应用。",
   "error.computerUse.noDriver": "这台电脑没有 Computer Use 驱动程序。",
   "error.computerUse.socketPathTooLong": "Computer Use 套接字路径有 {length} 个字符，而该系统最多允许 {limit} 个。",
   "error.computerUse.socketDirectoryNotDirectory": "Computer Use 套接字路径 {path} 不是一个目录。",

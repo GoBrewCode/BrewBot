@@ -6,11 +6,11 @@ import { Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
-import { createRemoteBrowserView } from "@openbot/team-client/browser-view";
-import { errorReference, referenceFrom } from "@openbot/user-errors/reference";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { sourceText } from "@brewbot/i18n/source";
+import { runTeamEffect } from "@brewbot/team-client";
+import { createRemoteBrowserView } from "@brewbot/team-client/browser-view";
+import { errorReference, referenceFrom } from "@brewbot/user-errors/reference";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { strFromU8, unzipSync } from "fflate";
@@ -19,7 +19,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
@@ -177,7 +177,7 @@ try {
   const apiDir = join(root, "team-api");
   const userData = join(apiDir, "user-data");
   const home = join(apiDir, "home");
-  const database = new OpenBotDatabase(join(userData, "openbot.db"));
+  const database = new BrewBotDatabase(join(userData, "openbot.db"));
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -319,7 +319,7 @@ try {
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 
   const dbDir = join(root, "db");
-  const stabilityDb = new OpenBotDatabase(dbDir);
+  const stabilityDb = new BrewBotDatabase(dbDir);
   await Effect.runPromise(stabilityDb.initialize());
   stabilityDb.replaceAgents(
     "agents-1",

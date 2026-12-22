@@ -1,5 +1,5 @@
-import { BILLING_PLANS, type BillingCurrency, type BillingInterval } from "@openbot/contracts/billing";
-import type { HostedServerCatalogPlan } from "@openbot/contracts/hosted-servers";
+import { BILLING_PLANS, type BillingCurrency, type BillingInterval } from "@brewbot/contracts/billing";
+import type { HostedServerCatalogPlan } from "@brewbot/contracts/hosted-servers";
 import { Skeleton, Typography } from "heroui-native";
 import { useMemo, useState } from "react";
 import { View } from "react-native";

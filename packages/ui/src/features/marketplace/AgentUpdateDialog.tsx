@@ -1,6 +1,6 @@
-import { ConfirmDialog, RadioGroup, TriangleAlert } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { useText } from "@openbot/ui/text";
+import { ConfirmDialog, RadioGroup, TriangleAlert } from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { useText } from "@brewbot/ui/text";
 import { createStore, For, onCleanup, Show } from "solid-js";
 
 export interface AgentUpdateChangedSkill {

@@ -1,5 +1,5 @@
-import type { AppInfo } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppInfo } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Bell,
   CircleArrowDown,
@@ -17,8 +17,8 @@ import {
   Smartphone,
   Sparkles,
   UserRound,
-} from "@openbot/ui";
-import { SHORTCUT_COMMANDS, SHORTCUT_TITLES } from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui";
+import { SHORTCUT_COMMANDS, SHORTCUT_TITLES } from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { screenShortcut, selectionShortcut } from "../../global-shortcut-preference";
 
 export type SettingsTab =

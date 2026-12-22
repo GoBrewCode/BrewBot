@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { stat } from "node:fs/promises";
 import { extname } from "node:path";
-import type { MessagingConnectionState } from "@openbot/contracts/ipc";
-import { sourceTranslateFor, type TranslatedLocale } from "@openbot/i18n/source";
+import type { MessagingConnectionState } from "@brewbot/contracts/ipc";
+import { sourceTranslateFor, type TranslatedLocale } from "@brewbot/i18n/source";
 import { Effect, Fiber, Result } from "effect";
 import type { MessagingAnswerFile } from "../messaging-threads";
 import {
@@ -49,7 +49,7 @@ const DECLINE_TEXT = /^(2|deny|no)$/iu;
 const OWNER_UNKNOWN_NOTE =
   "The WhatsApp agent chat is listed after the user sends it a first message in WhatsApp. Tell the user to write to the agent in WhatsApp once.";
 const HISTORY_NOTE =
-  "WhatsApp gives OpenBot no history of the agent chat. OpenBot has only the messages of this chat that it saw since it started.";
+  "WhatsApp gives BrewBot no history of the agent chat. BrewBot has only the messages of this chat that it saw since it started.";
 
 const IMAGE_TYPES: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png" };
 const VIDEO_TYPES: Record<string, string> = { ".mp4": "video/mp4", ".3gp": "video/3gpp" };
@@ -387,7 +387,7 @@ class WhatsAppAgentAdapter implements MessagingAdapter {
   }
 
   #rememberOwn(id: string, text: string): void {
-    this.#state.remember({ id, authorName: "OpenBot", text, sentAt: new Date().toISOString() });
+    this.#state.remember({ id, authorName: "BrewBot", text, sentAt: new Date().toISOString() });
   }
 
   #statusText(body: MessageBody): string {

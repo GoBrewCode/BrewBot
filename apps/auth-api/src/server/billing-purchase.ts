@@ -1,6 +1,6 @@
-import type { BillingCurrency, BillingInterval, BillingPlanId } from "@openbot/contracts/billing";
-import type { parseConfiguredServer } from "@openbot/contracts/configured-server";
-import type { LicenseTier } from "@openbot/contracts/license";
+import type { BillingCurrency, BillingInterval, BillingPlanId } from "@brewbot/contracts/billing";
+import type { parseConfiguredServer } from "@brewbot/contracts/configured-server";
+import type { LicenseTier } from "@brewbot/contracts/license";
 import { Effect } from "effect";
 import type { BillingAction, PlanEndReason } from "./account-analytics";
 import { billingCall } from "./billing-errors";

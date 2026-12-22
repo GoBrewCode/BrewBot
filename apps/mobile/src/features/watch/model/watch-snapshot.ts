@@ -1,11 +1,11 @@
-import { avatarHeadColor, serverPlushHex } from "@openbot/brand/bloub-avatar";
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
-import type { ChannelSummary, ConversationMessage, SidebarLayoutSnapshot, SidebarPin } from "@openbot/contracts/ipc";
+import { avatarHeadColor, serverPlushHex } from "@brewbot/brand/bloub-avatar";
+import { coordinatorText } from "@brewbot/contracts/coordinator-text";
+import type { ChannelSummary, ConversationMessage, SidebarLayoutSnapshot, SidebarPin } from "@brewbot/contracts/ipc";
 import {
   markdownPlainText,
   markdownPreviewSource,
   markdownPreviewText,
-} from "@openbot/contracts/markdown-preview-text";
+} from "@brewbot/contracts/markdown-preview-text";
 import {
   WATCH_APPROVAL_LIMIT,
   WATCH_CHANNEL_MEMBERS,
@@ -22,9 +22,9 @@ import {
   watchChannelsWithinLimit,
   watchText,
   watchTimestamp,
-} from "@openbot/contracts/watch-protocol";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { feedbackApproval } from "@openbot/team-client/feedback-approval";
+} from "@brewbot/contracts/watch-protocol";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import { feedbackApproval } from "@brewbot/team-client/feedback-approval";
 import { Platform } from "react-native";
 import { approvalCommandText, approvalTitle, shortPath } from "@/features/chat/model/approval-text";
 import type { MobileAgentActivity } from "@/features/workspace/model/agent-activity";

@@ -41,15 +41,15 @@ export const messages = {
     "Hapus rahasia atau alamat email dari rutinitas “{name}” sebelum memublikasikan.",
   "error.marketplace.secretInSkill": "Hapus rahasia atau alamat email dari keahlian “{name}” sebelum memublikasikan.",
   "error.marketplace.savedSecretInName":
-    "Salah satu kata dalam nama merupakan atau mengandung kata sandi atau rahasia lain yang disimpan OpenBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
+    "Salah satu kata dalam nama merupakan atau mengandung kata sandi atau rahasia lain yang disimpan BrewBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
   "error.marketplace.savedSecretInTitle":
-    "Salah satu kata dalam jabatan merupakan atau mengandung kata sandi atau rahasia lain yang disimpan OpenBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
+    "Salah satu kata dalam jabatan merupakan atau mengandung kata sandi atau rahasia lain yang disimpan BrewBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
   "error.marketplace.savedSecretInInstructions":
-    "Salah satu kata dalam instruksi merupakan atau mengandung kata sandi atau rahasia lain yang disimpan OpenBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
+    "Salah satu kata dalam instruksi merupakan atau mengandung kata sandi atau rahasia lain yang disimpan BrewBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
   "error.marketplace.savedSecretInRoutine":
-    "Salah satu kata dalam rutinitas “{name}” merupakan atau mengandung kata sandi atau rahasia lain yang disimpan OpenBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
+    "Salah satu kata dalam rutinitas “{name}” merupakan atau mengandung kata sandi atau rahasia lain yang disimpan BrewBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
   "error.marketplace.savedSecretInSkill":
-    "Salah satu kata dalam keahlian “{name}” merupakan atau mengandung kata sandi atau rahasia lain yang disimpan OpenBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
+    "Salah satu kata dalam keahlian “{name}” merupakan atau mengandung kata sandi atau rahasia lain yang disimpan BrewBot. Ubah kata atau rahasia itu, lalu publikasikan lagi.",
   "error.marketplace.catalogLoadFailed": "Gagal memuat Marketplace. Coba lagi.",
   "error.marketplace.templateUnreadable":
     "Gagal membaca agen yang dibagikan ini. Pemiliknya mungkin sudah menghapusnya.",

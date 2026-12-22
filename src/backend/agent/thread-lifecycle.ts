@@ -7,9 +7,9 @@ import {
   type AgentInstructionFileName,
   type AgentSummary,
   agentAutomationAllowed,
+  agentBrewBotMemoryActive,
   agentComputerUseEnabled,
   agentMemoryChoice,
-  agentOpenBotMemoryActive,
   agentProviderDescriptor,
   agentQuickAcknowledgementEnabled,
   COMPUTER_USE_MCP_SERVER_ID,
@@ -20,10 +20,10 @@ import {
   type McpServerConfig,
   type ResponseStyle,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Result, Schema, Semaphore } from "effect";
 import { type AgentClient, type AgentProvider, ProviderStoppedError } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -111,7 +111,7 @@ import {
   workspaceExcludedFolders,
 } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("thread-lifecycle");
+const logger = createBrewBotLogger("thread-lifecycle");
 
 const CODEX_MCP_ADAPTER_VERSION = 10;
 
@@ -133,7 +133,7 @@ const SESSION_START_LIMIT = 256;
 export type SessionStart = "loaded" | "reopened" | "resumed" | "routine-session" | ProviderSessionStartReason;
 
 type CodexToolApprovals = Array<[string, DynamicRecord]>;
-const SESSION_NAME_PREFIX = "OpenBot · ";
+const SESSION_NAME_PREFIX = "BrewBot · ";
 
 interface InstructionsFileInPrompt {
   fileName: PromptInstructionsFile["fileName"];
@@ -192,7 +192,7 @@ function codexKeepsHostedWebSearch(client: AgentClient): Effect.Effect<boolean> 
   return readCodexKeepsHostedWebSearch(client, providerCheckTimeoutMs(CODEX_ROUTE_READ_TIMEOUT_MS)).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not give its model route. OpenBot keeps the Codex web search.", {
+        logger.warn("Codex did not give its model route. BrewBot keeps the Codex web search.", {
           message: failure instanceof Error ? failure.message : String(failure),
         });
         return true;
@@ -1247,7 +1247,7 @@ export class ThreadLifecycle {
           ...(instructionsFile.found?.text ? [["instructions", instructionsFile.found.text]] : []),
           ...(catalogCommands.length > 0 ? [["catalog-commands", ...catalogCommands]] : []),
           "codex-computer-use-off",
-          ...(agentOpenBotMemoryActive(agent) ? [] : [`memory-${agentMemoryChoice(agent)}`]),
+          ...(agentBrewBotMemoryActive(agent) ? [] : [`memory-${agentMemoryChoice(agent)}`]),
         ]),
       )
       .digest("hex");
@@ -1468,7 +1468,7 @@ export class ThreadLifecycle {
     folders?: readonly string[],
     mcpTask = false,
   ): DynamicRecord {
-    const memoryEnabled = agentOpenBotMemoryActive(agent);
+    const memoryEnabled = agentBrewBotMemoryActive(agent);
     const memories = memoryEnabled ? this.#memories.essentialFor(agent.id) : [];
     const mcpToolsByToolCall = mcpToolCallFallback(client, agent.model);
     const options = {
@@ -1506,7 +1506,7 @@ export class ThreadLifecycle {
           ? codexDeferredMcpServers(mcpServers).map((config) => config.name)
           : client.provider === "opencode"
             ? openCodeMcpServers(mcpServers).map((config) => config.name)
-            : // Antigravity 1.5 leaves the tools over its schema budget out (#7427). OpenBot runs the
+            : // Antigravity 1.5 leaves the tools over its schema budget out (#7427). BrewBot runs the
               mcpToolsByToolCall
               ? mcpServers
                   .filter((config) => mcpFallbackRunsServer(config, agent))

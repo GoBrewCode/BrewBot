@@ -5,10 +5,10 @@ import type {
   RoutineCalendarOwner,
   RoutineCalendarRoutine,
   ServerSummary,
-} from "@openbot/contracts/ipc";
-import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { routineOnceInstant } from "@brewbot/team-client/routine-schedule";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopEventRoutinesApi, type EventRoutinesApi } from "../conversation/routine-webhooks-api";

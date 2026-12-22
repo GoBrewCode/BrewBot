@@ -1,4 +1,4 @@
-import { type DraftAttachment, EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import { type DraftAttachment, EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { useText } from "../../text";
 import { toast } from "../../toast";

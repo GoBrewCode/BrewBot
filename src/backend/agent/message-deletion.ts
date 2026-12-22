@@ -4,7 +4,7 @@ import {
   type DeleteConversationMessageInput,
   isAgentAnswer,
   withDashboardPageLinkTitles,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";

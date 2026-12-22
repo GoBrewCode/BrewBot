@@ -1,5 +1,5 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import { type CreditMediaModel, creditEstimatesLive } from "@openbot/contracts/credit-media";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
+import { type CreditMediaModel, creditEstimatesLive } from "@brewbot/contracts/credit-media";
 import {
   CREDIT_CLIP_SECONDS,
   CREDIT_PACK_INDEXES,
@@ -18,8 +18,8 @@ import {
   creditStops,
   creditTenths,
   creditTier,
-} from "@openbot/contracts/credits";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/credits";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Alert,
   AlertActions,
@@ -34,7 +34,7 @@ import {
   SliderField,
   Text,
   TriangleAlert,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

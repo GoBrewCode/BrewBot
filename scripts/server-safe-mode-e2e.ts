@@ -25,7 +25,7 @@ import {
   TEAM_PROTOCOL_VERSION_HEADER,
   type TeamProtocolV2Json,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   expandTeamCapabilitiesV10,
   readTeamHostCompatibility,
@@ -35,23 +35,23 @@ import {
   teamCapabilityHeaders,
   teamCapabilityLists,
   teamWebRtcClientProtocol,
-} from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/team-protocol/current";
 import {
   decodeServerSafeModeReason,
   SERVER_SAFE_MODE_CAPABILITY,
   SERVER_SAFE_MODE_ROUTES,
   type ServerSafeModeReason,
-} from "@openbot/contracts/team-protocol/server-safe-mode-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { encodeTeamProtocolV9WebRtcHttpRequest } from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
-import { decodeTeamProtocolSupportV10, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { decodeTeamProtocolV10WebRtcHttpResponse } from "@openbot/contracts/team-protocol/v10-webrtc-adapter";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/server-safe-mode-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { encodeTeamProtocolV9WebRtcHttpRequest } from "@brewbot/contracts/team-protocol/v9-webrtc-adapter";
+import { decodeTeamProtocolSupportV10, TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { decodeTeamProtocolV10WebRtcHttpResponse } from "@brewbot/contracts/team-protocol/v10-webrtc-adapter";
+import { sourceText } from "@brewbot/i18n/source";
 import { gc, plugin } from "bun";
 import { Effect, Exit } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/server-safe-mode-e2e");
@@ -411,7 +411,7 @@ const peers: InstanceType<typeof TeamWebRtcHostPeer>[] = [];
 
 try {
   mkdirSync(userData, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new BrewBotDatabase(userData);
   await runCauseEffect(database.initialize());
   const databaseFile = relative(userData, database.path);
   database.close();

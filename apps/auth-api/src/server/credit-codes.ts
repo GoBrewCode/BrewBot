@@ -5,8 +5,8 @@ import {
   creditsFromTenths,
   isCreditCode,
   normalizeCreditCode,
-} from "@openbot/contracts/credits";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/credits";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 import { type CreditHosts, creditServerMember } from "./credit-hosts";

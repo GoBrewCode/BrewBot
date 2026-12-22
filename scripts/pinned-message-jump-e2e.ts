@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import { argument, connectChannelE2e, writeReport } from "./channel-e2e-support";
 import { seedMessageId as messageId, readSeed, SEED_FILE, type Seed } from "./pinned-message-e2e-seed";
 
@@ -39,10 +39,10 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
   const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-thread-store");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];

@@ -5,7 +5,7 @@ import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { readSetupState, startupDatabaseState, writeSetupState } from "../src/main/setup-store";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/profile-restart-e2e");
@@ -20,7 +20,7 @@ async function boot<T>(
   expected: "present" | "empty" | "missing",
   run: (store: AgentStore, mailbox: MailboxStore, routines: AgentRoutineStore) => Promise<T>,
 ) {
-  const database = new OpenBotDatabase(path);
+  const database = new BrewBotDatabase(path);
   const store = new AgentStore(path, join(root, "home"), database);
   const mailbox = new MailboxStore(path, store.sharedRoot, database);
   try {

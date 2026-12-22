@@ -1,7 +1,7 @@
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@brewbot/i18n/source";
 import { describe, expect, it } from "vitest";
 import { chatFailureReason } from "./messaging-types";
-import { isOtherOpenBotPost } from "./whatsapp/whatsapp-loop-guard";
+import { isOtherBrewBotPost } from "./whatsapp/whatsapp-loop-guard";
 
 const stalled = sourceText("status.messaging.stalled");
 const turnStalled = (provider: string) => sourceText("error.agent.turnStalled", { provider });
@@ -34,13 +34,13 @@ describe("chatFailureReason for a stalled turn", () => {
   });
 });
 
-describe("isOtherOpenBotPost for a stall post", () => {
-  it("finds the stall posts of another OpenBot on the same number", () => {
-    expect(isOtherOpenBotPost(turnStalled("My Lab"))).toBe(true);
-    expect(isOtherOpenBotPost(stalled)).toBe(true);
+describe("isOtherBrewBotPost for a stall post", () => {
+  it("finds the stall posts of another BrewBot on the same number", () => {
+    expect(isOtherBrewBotPost(turnStalled("My Lab"))).toBe(true);
+    expect(isOtherBrewBotPost(stalled)).toBe(true);
   });
 
   it("keeps a person's own message about a stall as a request", () => {
-    expect(isOtherOpenBotPost("My Lab stopped responding again, can you check?")).toBe(false);
+    expect(isOtherBrewBotPost("My Lab stopped responding again, can you check?")).toBe(false);
   });
 });

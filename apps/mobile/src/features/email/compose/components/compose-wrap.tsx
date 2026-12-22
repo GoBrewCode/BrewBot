@@ -49,7 +49,7 @@ export function ComposeWrap({
   handedOver: boolean;
   onWrapped: (rect: WindowRect | null) => void;
 }) {
-  const sheet = String(useCSSVariable("--openbot-bg-sheet"));
+  const sheet = String(useCSSVariable("--brewbot-bg-sheet"));
   const colors = useEnvelopeColors();
   const envelope = useRef<ViewInstance>(null);
   const cover = useSharedValue(0);

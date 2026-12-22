@@ -1,4 +1,4 @@
-import { Puzzle } from "@openbot/ui";
+import { Puzzle } from "@brewbot/ui";
 import { createSignal, Show } from "solid-js";
 
 export function SkillGlyph(props: { iconUrl: string | null }) {

@@ -5,17 +5,17 @@ import {
   VOICE_STREAM_LIMITS,
   type VoiceModelId,
   type VoiceModelStatus,
-} from "@openbot/contracts/ipc";
-import { VOICE_LIMIT_WARNING_SECONDS } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { VOICE_LIMIT_WARNING_SECONDS } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { currentText } from "@brewbot/ui/text";
 import {
   appendVoiceTranscript,
   encodePcm16,
   recordingToSamples,
   samplesToWav,
   startVoiceMeter as startLevelMeter,
-} from "@openbot/ui/voice-recording";
-import { joinTranscriptText, liveSegmentEnd } from "@openbot/ui/voice-segments";
+} from "@brewbot/ui/voice-recording";
+import { joinTranscriptText, liveSegmentEnd } from "@brewbot/ui/voice-segments";
 import { onCleanup } from "solid-js";
 import { desktopAnalytics } from "../../../analytics";
 import { unlockCompletionSound } from "../../../completion-sound";
@@ -46,7 +46,7 @@ function transcriptTooShortForRecording(text: string, recordingSeconds: number):
   return letters * 60 < recordingSeconds * MINIMUM_TRANSCRIPT_LETTERS_PER_MINUTE;
 }
 
-export { VOICE_LEVEL_COUNT } from "@openbot/ui/voice-recording";
+export { VOICE_LEVEL_COUNT } from "@brewbot/ui/voice-recording";
 
 interface LiveSegments {
   samples: number;

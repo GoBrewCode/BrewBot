@@ -1,5 +1,5 @@
-import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
-import { creditsFromTenths } from "@openbot/contracts/credits";
+import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@brewbot/contracts/credit-media";
+import { creditsFromTenths } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS_MODEL_ID,
   type GoogleAppsCredits,
@@ -8,8 +8,8 @@ import {
   googleAppsMonth,
   isGoogleAppsMonth,
   parseGoogleAppsCreditsRequest,
-} from "@openbot/contracts/google-apps-usage";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/google-apps-usage";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 import { CreditSpending } from "./credit-spending";

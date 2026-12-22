@@ -11,8 +11,8 @@ import {
   type ConversationMessage,
   type ConversationPage,
   LEGACY_AGENT_REASONING_EFFORTS,
-} from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   createTeamProtocolV2Request,
   decodeTeamProtocolSupportV9,
@@ -26,7 +26,7 @@ import {
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol";
+} from "@brewbot/contracts/team-protocol";
 import {
   CONVERSATION_DELTA_ITEM_TYPE_CAPABILITY,
   expandTeamCapabilitiesV10,
@@ -36,29 +36,29 @@ import {
   teamCapabilityHeaders,
   teamCapabilityLists,
   teamWebRtcClientProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import { optionalTeamEvent } from "@openbot/contracts/team-protocol/optional-events";
+} from "@brewbot/contracts/team-protocol/current";
+import { optionalTeamEvent } from "@brewbot/contracts/team-protocol/optional-events";
 import {
   TEAM_REASONING_EFFORTS,
   TEAM_REASONING_EFFORTS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/reasoning-efforts-v1";
-import { STOPPED_NOTICE_TURN_CAPABILITY } from "@openbot/contracts/team-protocol/stopped-notice-turn-v1";
-import { TEAM_UI_BLOCK_HEALTH_CAPABILITY } from "@openbot/contracts/team-protocol/ui-block-health-v1";
-import { TEAM_UI_BLOCK_LOCATION_CAPABILITY } from "@openbot/contracts/team-protocol/ui-block-location-v1";
-import { TEAM_UI_BLOCK_VAULT_CAPABILITY } from "@openbot/contracts/team-protocol/ui-block-vault-v1";
+} from "@brewbot/contracts/team-protocol/reasoning-efforts-v1";
+import { STOPPED_NOTICE_TURN_CAPABILITY } from "@brewbot/contracts/team-protocol/stopped-notice-turn-v1";
+import { TEAM_UI_BLOCK_HEALTH_CAPABILITY } from "@brewbot/contracts/team-protocol/ui-block-health-v1";
+import { TEAM_UI_BLOCK_LOCATION_CAPABILITY } from "@brewbot/contracts/team-protocol/ui-block-location-v1";
+import { TEAM_UI_BLOCK_VAULT_CAPABILITY } from "@brewbot/contracts/team-protocol/ui-block-vault-v1";
 import {
   decodeTeamProtocolV8BaseCurrentEvent,
   encodeTeamProtocolV8BaseCurrentEvent,
-} from "@openbot/contracts/team-protocol/v8-base-adapter";
-import { TEAM_LONG_CAPABILITY_LISTS_CAPABILITY, TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
+} from "@brewbot/contracts/team-protocol/v8-base-adapter";
+import { TEAM_LONG_CAPABILITY_LISTS_CAPABILITY, TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
 import {
   decodeTeamProtocolSupportV10,
   TEAM_ABSENT_CAPABILITIES_HEADER,
   TEAM_CAPABILITY_BASELINE_CAPABILITY,
   TEAM_PROTOCOL_V10,
-} from "@openbot/contracts/team-protocol/v10";
-import { decodeTeamProtocolV10WebRtcHttpResponse } from "@openbot/contracts/team-protocol/v10-webrtc-adapter";
-import { VOICE_AGENT_PREPARE_CAPABILITY } from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
+} from "@brewbot/contracts/team-protocol/v10";
+import { decodeTeamProtocolV10WebRtcHttpResponse } from "@brewbot/contracts/team-protocol/v10-webrtc-adapter";
+import { VOICE_AGENT_PREPARE_CAPABILITY } from "@brewbot/contracts/team-protocol/voice-agent-prepare-v1";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { type AgentBrowserHost, turnStoppedNotice } from "../src/backend/agent/turn-lifecycle";
@@ -66,7 +66,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 import { readWebHostCompatibility } from "../src/renderer/src/features/web-client/web-host-compatibility";
@@ -308,7 +308,7 @@ function startProtocol9Host(): Promise<{ server: Server; port: number; protocols
 const root = await mkdtemp(join(tmpdir(), "openbot-team-protocol-v10-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const agentStore = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

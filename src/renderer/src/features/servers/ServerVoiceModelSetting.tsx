@@ -5,9 +5,9 @@ import {
   isLocalVoiceModelId,
   type LocalVoiceModelId,
   VOICE_MODELS,
-} from "@openbot/contracts/ipc";
-import { ItemDescription, ItemGroup, SettingsSection } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { ItemDescription, ItemGroup, SettingsSection } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Show, untrack } from "solid-js";
 import type { MeetModelCall } from "../settings/MeetModelSetting";
 import {

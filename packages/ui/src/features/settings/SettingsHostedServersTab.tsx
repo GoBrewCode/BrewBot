@@ -1,10 +1,10 @@
-import { type BillingPlanId, serverStorageGb } from "@openbot/contracts/billing";
+import { type BillingPlanId, serverStorageGb } from "@brewbot/contracts/billing";
 import {
   HOSTED_SERVER_SIZES,
   type HostedServerState,
   type HostedServerSummary,
-} from "@openbot/contracts/hosted-servers";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/hosted-servers";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Badge,
   Button,
@@ -22,7 +22,7 @@ import {
   SettingsSection,
   Text,
   Trash2,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { configuredServerDescription } from "../billing/custom-server";

@@ -18,7 +18,7 @@ import { BellRing, Bot, ChevronUp, SlidersHorizontal } from "@/shared/ui/icons";
 export function CreditUseSwitches() {
   const { t } = useText();
   const [expanded, setExpanded] = useState(false);
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const server = useMobileWorkspaceSelector((workspace) => workspace.activeServer);
   const administers = useMobileWorkspaceSelector((workspace) =>
     workspace.canManageMediaApprovalCredits(workspace.activeServer.id),

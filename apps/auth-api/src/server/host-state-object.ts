@@ -1,14 +1,14 @@
 import { DurableObject } from "cloudflare:workers";
-import { isAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { isAccountBookmark } from "@brewbot/contracts/account-bookmark";
 import {
   ACCOUNT_LIVE_PING,
   ACCOUNT_LIVE_PONG,
   decodeHostLiveActivityRequest,
   encodeHostLiveActivityResult,
   HOST_LIVE_CREDENTIAL_CLOSE_CODE,
-} from "@openbot/contracts/account-live";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/account-live";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
 import { Effect, Option, Schema, Semaphore } from "effect";
 import { runApiEffect } from "./effect-runtime";
 import { HOST_AUTH_PUSH_TABLE, HostAuthPush, hostAuthPushOn } from "./host-auth-push";

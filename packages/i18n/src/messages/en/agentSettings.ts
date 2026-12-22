@@ -40,7 +40,7 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.folders.inWorkspace": "{folder} is in the workspace, so {agent} can already change it",
   "agentSettings.folders.inShared": "{folder} is in the shared folder, so {agent} can already change it",
   "agentSettings.folders.inFolder": "{folder} is in {parent}, which is already added",
-  "agentSettings.folders.protected": "You cannot add {folder}: it holds OpenBot data or the files of other agents",
+  "agentSettings.folders.protected": "You cannot add {folder}: it holds BrewBot data or the files of other agents",
   "agentSettings.folders.wholeDrive": "{folder} is a whole drive. Add a folder in it",
   "agentSettings.folders.missing": "{folder} is not a folder on this computer",
   "agentSettings.folders.limit": {
@@ -172,7 +172,7 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.runtime.fullAccessNote":
     "The agent runs with full computer access from its workspace and the shared folder.",
   "agentSettings.runtime.askNote":
-    "It asks you before it uses an OpenBot tool or publishes a site, and when its provider asks for approval.",
+    "It asks you before it uses a BrewBot tool or publishes a site, and when its provider asks for approval.",
   "agentSettings.runtime.fullNote": "It acts without asking, except for questions it puts to you.",
 
   "agentSettings.access.workspace": "Workspace only",
@@ -208,11 +208,11 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.deleteHistory.button": "Delete",
   "agentSettings.deleteHistory.confirmTitle": "Delete the chat history with {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "All messages and files of this chat go from OpenBot, and the agent forgets them. You cannot undo this. Side threads, instructions, model, tools, memories, workspace, and browser do not change.",
+    "All messages and files of this chat go from BrewBot, and the agent forgets them. You cannot undo this. Side threads, instructions, model, tools, memories, workspace, and browser do not change.",
   "agentSettings.deleteHistory.confirm": "Delete history",
   "agentSettings.deleteHistory.failed": "Could not delete the history.",
   "agentSettings.deleteAgent.title": "Delete agent",
-  "agentSettings.deleteAgent.description": "The agent, its chat, memories, routines, and workspace go from OpenBot.",
+  "agentSettings.deleteAgent.description": "The agent, its chat, memories, routines, and workspace go from BrewBot.",
   "agentSettings.deleteAgent.button": "Delete",
 
   "agentSettings.fullAccess.title": "Give this agent full access?",
@@ -245,7 +245,7 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "A file edit outside asks you first. A command cannot write outside.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Computer Use and the OpenBot browser are not limited; you can turn Computer Use off below.",
+    "Computer Use and the BrewBot browser are not limited; you can turn Computer Use off below.",
   "agentSettings.computerUse.title": "Computer Use",
   "agentSettings.computerUse.description": "Let this agent control apps on this computer",
   "agentSettings.automation.title": "Local scripts",
@@ -260,11 +260,11 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.emailSendWithoutAsking.description":
     "The agent sends email from your accounts without a confirmation card. You see each sent email in the chat.",
   "agentSettings.emailSendWithoutAsking.failed": "Could not change the email setting. Try again.",
-  "agentSettings.builtinMemory.title": "OpenBot memory",
+  "agentSettings.builtinMemory.title": "BrewBot memory",
   "agentSettings.builtinMemory.description":
     "The agent saves and reads its own memories. Turn off to use only a memory app, such as Mem0. Saved memories stay.",
   "agentSettings.memorySource.title": "Memory",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "Off",
   "agentSettings.memorySource.account": "{name} account",
   "agentSettings.memorySource.server": "{name} server",
@@ -278,10 +278,10 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.memorySource.localServer": "Local server",
   "agentSettings.memorySource.signInTitle": "Sign in to {name} for {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} saves and finds its memories in your {name} account. Each agent uses its own sign-in. Memories that OpenBot saved stay.",
+    "{agent} saves and finds its memories in your {name} account. Each agent uses its own sign-in. Memories that BrewBot saved stay.",
   "agentSettings.memorySource.localTitle": "Connect {name} for {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} saves and finds its memories on your {name} server. Memories that OpenBot saved stay.",
+    "{agent} saves and finds its memories on your {name} server. Memories that BrewBot saved stay.",
   "agentSettings.memorySource.serverAddress": "Server address",
   "agentSettings.memorySource.apiKey": "API key (optional)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Leave blank if not needed",

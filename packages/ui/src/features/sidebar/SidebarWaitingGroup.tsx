@@ -1,4 +1,4 @@
-import { CheckCheck, ContextMenu, EyeOff } from "@openbot/ui";
+import { CheckCheck, ContextMenu, EyeOff } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";

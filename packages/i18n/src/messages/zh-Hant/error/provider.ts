@@ -4,25 +4,25 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot 無法在 Codex 配置中註冊 MCP 伺服器。請檢查你的 Codex config.toml 是否有效且可寫，然後重新啟動 OpenBot。",
+    "BrewBot 無法在 Codex 配置中註冊 MCP 伺服器。請檢查你的 Codex config.toml 是否有效且可寫，然後重新啟動 BrewBot。",
   "error.provider.computerUseConfig":
-    "OpenBot 無法在 Codex 配置中註冊 Computer Use。請檢查你的 Codex config.toml 是否有效且可寫，然後重新啟動 OpenBot。你也可以在助手設定中關閉 Computer Use，不使用它而繼續。",
-  "error.provider.codexUnresponsive": "Codex 停止響應，OpenBot 已結束其程序。",
-  "error.provider.acpUnresponsive": "{provider} 未及時響應，OpenBot 已結束其程序。",
-  "error.provider.acpSignInLost": "{provider} 的登入已失效，OpenBot 已結束其程序。請重新發送訊息。",
-  "error.provider.acpRefusedUntilRestart": "{provider} 拒絕了一條訊息，OpenBot 已結束其程序。請重新發送訊息。",
+    "BrewBot 無法在 Codex 配置中註冊 Computer Use。請檢查你的 Codex config.toml 是否有效且可寫，然後重新啟動 BrewBot。你也可以在助手設定中關閉 Computer Use，不使用它而繼續。",
+  "error.provider.codexUnresponsive": "Codex 停止響應，BrewBot 已結束其程序。",
+  "error.provider.acpUnresponsive": "{provider} 未及時響應，BrewBot 已結束其程序。",
+  "error.provider.acpSignInLost": "{provider} 的登入已失效，BrewBot 已結束其程序。請重新發送訊息。",
+  "error.provider.acpRefusedUntilRestart": "{provider} 拒絕了一條訊息，BrewBot 已結束其程序。請重新發送訊息。",
   "error.provider.acpServerLost": "{provider} 的連線已斷開。請重新發送訊息。",
-  "error.provider.acpServerLostEnded": "{provider} 的連線已斷開，OpenBot 已結束其程序。",
+  "error.provider.acpServerLostEnded": "{provider} 的連線已斷開，BrewBot 已結束其程序。",
   "error.provider.acpSettingsTimedOut": "{provider} 未及時響應。請稍後重試。",
   "error.provider.acpPlanUsedUp": "{provider} 提示你的方案額度已用完。請選擇其他模型，或升級你的 {provider} 方案。",
   "error.provider.acpMcpNotLoaded":
-    "{provider} 沒有載入 OpenBot 的工具，因此此智慧體無法使用這些工具，也無法聯絡隊友。{provider} 的團隊策略可能會阻止本機 MCP 伺服器。請讓團隊管理員允許它們，然後重試。",
+    "{provider} 沒有載入 BrewBot 的工具，因此此智慧體無法使用這些工具，也無法聯絡隊友。{provider} 的團隊策略可能會阻止本機 MCP 伺服器。請讓團隊管理員允許它們，然後重試。",
   "error.provider.acpToolsNotLoaded":
-    "{provider} 在沒有 OpenBot 工具的情況下處理了這條訊息，因此智慧體無法聯絡隊友、使用瀏覽器或附加檔案。請重試。",
+    "{provider} 在沒有 BrewBot 工具的情況下處理了這條訊息，因此智慧體無法聯絡隊友、使用瀏覽器或附加檔案。請重試。",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} 無法啟動 MCP 伺服器 {name}，因此回覆已停止。此伺服器位於你自己的 {provider} 設定中，而不在 OpenBot 中。請在那裡移除或修復該伺服器，然後開始新的聊天。",
+    "{provider} 無法啟動 MCP 伺服器 {name}，因此回覆已停止。此伺服器位於你自己的 {provider} 設定中，而不在 BrewBot 中。請在那裡移除或修復該伺服器，然後開始新的聊天。",
   "error.provider.endpointsReadOnly":
-    "已儲存的端點由更新版本的 OpenBot 寫入，或者檔案無法讀取。請更新 OpenBot 以更改它們。",
+    "已儲存的端點由更新版本的 BrewBot 寫入，或者檔案無法讀取。請更新 BrewBot 以更改它們。",
   "error.provider.endpointNoSecureStorage":
     "這台電腦沒有安全儲存，因此無法儲存 API 金鑰或請求標頭。請移除它們，或使用不需要憑據的端點。",
   "error.provider.endpointDuplicate": "已儲存具有此供應商 ID 的端點。請先移除它，或使用其他 ID。",
@@ -32,20 +32,20 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "這台電腦無法讀取已儲存的 API 金鑰和請求標頭。請重新輸入 API 金鑰和請求標頭，以免全部丟失。",
   "error.provider.discoveryTimeout": "{host} 未能及時響應。",
-  "error.provider.discoveryUnreachable": "OpenBot 連線不上 {host}。",
+  "error.provider.discoveryUnreachable": "BrewBot 連線不上 {host}。",
   "error.provider.discoveryRedirect": "{host} 傳送了重定向。請輸入該伺服器的最終地址。",
   "error.provider.discoveryRefused": "{host} 拒絕了該請求。請檢查 API 金鑰和請求標頭。",
   "error.provider.discoveryHttp": "{host} 的響應為 HTTP {status}。",
   "error.provider.discoveryTooLarge": "{host} 返回的模型清單太大。",
   "error.provider.discoveryInvalid": "{host} 沒有返回相容 OpenAI 的模型清單。",
   "error.provider.detectionSettingsReadOnly":
-    "檢測設定由更新版本的 OpenBot 寫入，或者檔案無法讀取。請更新 OpenBot 以更改它們。",
+    "檢測設定由更新版本的 BrewBot 寫入，或者檔案無法讀取。請更新 BrewBot 以更改它們。",
   "error.provider.detectionEntryInvalid": "地址必須是不含密碼的 http:// 或 https:// URL，資料夾必須是絕對路徑。",
   "error.provider.detectionEntriesTooMany": "地址或資料夾太多。",
   "error.provider.credentialFileUnreadable": "無法讀取供應商憑據檔案。",
   "error.provider.credentialFileTooLarge": "供應商憑據檔案太大。",
   "error.provider.environmentNameInvalid": "{name} 不是有效的變數名。請使用字母、數字和 _，且不要以數字開頭。",
-  "error.provider.environmentNameReserved": "OpenBot 會為此提供方設定 {name}。請移除此變數。",
+  "error.provider.environmentNameReserved": "BrewBot 會為此提供方設定 {name}。請移除此變數。",
   "error.provider.environmentNameDuplicate": "{name} 在清單中出現了多次。",
   "error.provider.environmentValueTooLong": "{name} 的值太長。",
   "error.provider.environmentTooMany": "一個提供方最多可以有 {limit} 個變數。",
@@ -71,33 +71,33 @@ export const messages = {
   "error.provider.bunChecksum": "Bun 執行環境的校驗和不匹配。",
   "error.provider.bunLicenseChecksum": "Bun 許可證的校驗和不匹配。",
   "error.provider.bunxDamaged": "Bun 包管理器執行程式缺失或已損壞。",
-  "error.provider.releaseSourcesUnreachable": "OpenBot 無法連線供應商的發布來源。請檢查網路連線後重試。",
+  "error.provider.releaseSourcesUnreachable": "BrewBot 無法連線供應商的發布來源。請檢查網路連線後重試。",
   "error.provider.runtimesUnsupported": "此平台不支援供應商執行環境。",
-  "error.provider.closing": "OpenBot 即將關閉。",
+  "error.provider.closing": "BrewBot 即將關閉。",
   "error.provider.removeWhileOn": "請先關閉供應商，再移除其下載。",
   "error.provider.removeWhileDownloading": "請等待下載完成，然後再移除。",
   "error.provider.removeIncomplete": "有程式正在使用此 CLI 的檔案。請關閉該程式，然後重試。",
   "error.provider.removeDownloadsFailed": "無法移除 {providers} 的 CLI 下載。",
-  "error.provider.cliOverride": "請先移除顯式指定的 CLI 路徑，再在 OpenBot 中更新。",
+  "error.provider.cliOverride": "請先移除顯式指定的 CLI 路徑，再在 BrewBot 中更新。",
   "error.provider.runtimeUpdateIncomplete": "執行環境更新沒有完成。",
   "error.provider.downloadHttp": "執行環境下載失敗，HTTP {status}。",
   "error.provider.downloadNoData": "執行環境下載沒有返回資料。",
   "error.provider.downloadStalled": "由於一分鐘內沒有收到資料，下載已停止。請檢查網路連線，然後重試。",
-  "error.provider.downloadUnreachable": "OpenBot 無法下載執行環境檔案。請檢查網路連線，然後重試。",
+  "error.provider.downloadUnreachable": "BrewBot 無法下載執行環境檔案。請檢查網路連線，然後重試。",
   "error.provider.downloadSize": "執行環境下載的大小不符合預期。",
   "error.provider.downloadIntegrity": "執行環境下載未通過完整性檢查。",
   "error.provider.runtimeReplacing": "無法安裝執行環境，因為另一個實例正在替換它。",
   "error.provider.runtimeFilesInUse": "無法安裝執行環境，因為另一個程式正開啟著它的檔案。請關閉該程式後重試。",
   "error.provider.runtimeInstallFailed":
-    "下載已完成，但 OpenBot 無法安裝這些檔案。防毒軟體或其他程式可能阻止了它們。請重試。",
-  "error.provider.runtimeSetupFailed": "OpenBot 無法完成設定。請重試。",
+    "下載已完成，但 BrewBot 無法安裝這些檔案。防毒軟體或其他程式可能阻止了它們。請重試。",
+  "error.provider.runtimeSetupFailed": "BrewBot 無法完成設定。請重試。",
   "error.provider.metadataHttp": "執行環境後設資料下載失敗，HTTP {status}。",
   "error.provider.metadataIntegrity": "執行環境後設資料未通過完整性檢查。",
   "error.provider.diskSpace": "磁碟可用空間不足，無法安裝此供應商。",
   "error.provider.unexpectedVersion": "供應商執行環境返回了意外的版本。",
   "error.provider.metadataNoData": "執行環境後設資料下載沒有返回資料。",
   "error.provider.metadataTooLarge": "執行環境後設資料太大。",
-  "error.provider.requestFailed": "OpenBot 下載 {url} 失敗。{reason}",
+  "error.provider.requestFailed": "BrewBot 下載 {url} 失敗。{reason}",
   "error.provider.installRecordMismatch": "執行環境的安裝記錄不匹配。",
   "error.provider.runtimeChecksum": "供應商執行環境的校驗和不匹配。",
   "error.provider.codexReleaseShape": "Codex 發布版本的結構不符合預期。",
@@ -137,24 +137,24 @@ export const messages = {
   "error.provider.noModel": "所選供應商沒有可用的模型。",
   "error.provider.noModelNamed": "{provider} 沒有可用的模型。",
   "error.provider.acpModelsNotLoaded": "{provider} 無法載入其模型。請重新發送訊息。",
-  "error.provider.acpNoModels": "ACP CLI 沒有宣告任何 ACP 模型。OpenBot 不會猜測備用模型。",
+  "error.provider.acpNoModels": "ACP CLI 沒有宣告任何 ACP 模型。BrewBot 不會猜測備用模型。",
   "error.provider.endpointRemoveBusy": "請等目前輪次和佇列完成後，再移除此端點。",
-  "error.provider.codexOutdated": "Codex CLI {version} 太舊。OpenBot 需要 0.156.0 或更新的版本。",
+  "error.provider.codexOutdated": "Codex CLI {version} 太舊。BrewBot 需要 0.156.0 或更新的版本。",
   "error.provider.codexNotStarted": "已找到 Codex CLI，但無法啟動。",
   "error.provider.codexNotStartedHint": "找到了 Codex CLI，但無法啟動。請在新的終端中執行 `codex --version`。",
-  "error.provider.codexManagedNotStarted": "ChatGPT 下載好了，但啟動不了。請在 OpenBot 裡重新下載。",
-  "error.provider.codexMissing": "尚未下載 ChatGPT。請在 OpenBot 中下載後繼續。",
-  "error.provider.claudeOutdated": "Claude Code {version} 太舊。OpenBot 需要 2.1.232 或更新的版本。",
+  "error.provider.codexManagedNotStarted": "ChatGPT 下載好了，但啟動不了。請在 BrewBot 裡重新下載。",
+  "error.provider.codexMissing": "尚未下載 ChatGPT。請在 BrewBot 中下載後繼續。",
+  "error.provider.claudeOutdated": "Claude Code {version} 太舊。BrewBot 需要 2.1.232 或更新的版本。",
   "error.provider.claudeNotStarted": "已找到 Claude CLI，但無法啟動。",
   "error.provider.claudeNotStartedHint": "找到了 Claude CLI，但無法啟動。請在新的終端中執行 `claude --version`。",
-  "error.provider.claudeManagedNotStarted": "Claude 下載好了，但啟動不了。請在 OpenBot 裡重新下載。",
-  "error.provider.claudeMissing": "尚未下載 Claude。請在 OpenBot 中下載後繼續。",
-  "error.provider.grokOutdated": "Grok CLI {version} 太舊。OpenBot 需要 1.0.5 或更新的版本。",
+  "error.provider.claudeManagedNotStarted": "Claude 下載好了，但啟動不了。請在 BrewBot 裡重新下載。",
+  "error.provider.claudeMissing": "尚未下載 Claude。請在 BrewBot 中下載後繼續。",
+  "error.provider.grokOutdated": "Grok CLI {version} 太舊。BrewBot 需要 1.0.5 或更新的版本。",
   "error.provider.grokNotStarted": "已找到 Grok CLI，但無法啟動。",
   "error.provider.grokNotStartedHint": "找到了 Grok CLI，但無法啟動。請在新的終端中執行 `grok --version`。",
-  "error.provider.grokMissing": "尚未下載 Grok。請在 OpenBot 中下載後繼續。",
+  "error.provider.grokMissing": "尚未下載 Grok。請在 BrewBot 中下載後繼續。",
   "error.provider.opencodeNotStarted": "OpenCode 啟動失敗。請在終端裡執行 `opencode --version` 檢視原因。",
-  "error.provider.opencodeMissing": "尚未下載 OpenCode。請在 OpenBot 中下載後繼續。",
+  "error.provider.opencodeMissing": "尚未下載 OpenCode。請在 BrewBot 中下載後繼續。",
   "error.provider.codexVersionUnreadable": "無法讀取 Codex CLI 的版本。",
   "error.provider.claudeVersionUnreadable": "無法讀取 Claude CLI 的版本。",
   "error.provider.grokVersionUnreadable": "無法讀取 Grok CLI 的版本。",
@@ -162,22 +162,22 @@ export const messages = {
   "error.provider.bunVersionUnreadable": "無法讀取 Bun 執行環境的版本。",
   "error.provider.connectBeforeProfile": "生成資料之前，請先連線所選的供應商。",
   "error.provider.cliNotReady": "{provider} CLI 尚未就緒或尚未登入。",
-  "error.provider.cliTimedOut": "{provider} 未能及時響應。電腦可能正忙。OpenBot 會再試一次。",
+  "error.provider.cliTimedOut": "{provider} 未能及時響應。電腦可能正忙。BrewBot 會再試一次。",
   "error.provider.cliTimedOutRefresh": "{provider} 未能及時響應。電腦可能正忙。請重新整理供應商後重試。",
   "error.provider.stoppedBeforeStart": "{provider} 在此訊息開始前停止了。請重新發送此訊息。",
   "error.provider.sessionStartTimedOut":
-    "{provider} 未能及時開啟新對話，因此此訊息沒有開始。請在執行 OpenBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
+    "{provider} 未能及時開啟新對話，因此此訊息沒有開始。請在執行 BrewBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
   "error.provider.sessionResumeTimedOut":
-    "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請在執行 OpenBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
+    "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請在執行 BrewBot 的電腦上開啟供應商，選擇 {provider}，點選重新啟動，然後重試。",
   "error.provider.acpSessionOpenTimedOut": "{provider} 未能及時開啟此對話，因此此訊息沒有開始。請重新發送此訊息。",
-  "error.provider.serviceUnreachable": "{provider} 無法連線到其服務。請檢查網路連線。OpenBot 將重試。",
+  "error.provider.serviceUnreachable": "{provider} 無法連線到其服務。請檢查網路連線。BrewBot 將重試。",
   "error.provider.serviceUnreachableRefresh": "{provider} 無法連線到其服務。請檢查網路連線，然後重新整理供應商。",
   "error.provider.serviceUnreachableTryAgain": "{provider} 無法連線到其服務。請檢查網路連線，然後重試。",
   "error.provider.acpStartTimedOut": "{provider} 未能在 {seconds} 秒內完成啟動。電腦可能正忙。",
   "error.provider.acpModelsTimedOut": "{provider} 未能在 {seconds} 秒內列出它的模型。電腦可能正忙。",
-  "error.provider.startStopped": "{provider} 連續多次沒有啟動，因此 OpenBot 不再嘗試。請重新整理供應商後重試。",
+  "error.provider.startStopped": "{provider} 連續多次沒有啟動，因此 BrewBot 不再嘗試。請重新整理供應商後重試。",
   "error.provider.startPaused":
-    "{provider} 連續多次啟動失敗。OpenBot 會在下一條訊息或自動化任務時再試。要立即重試，請重新整理供應商。",
+    "{provider} 連續多次啟動失敗。BrewBot 會在下一條訊息或自動化任務時再試。要立即重試，請重新整理供應商。",
   "error.provider.tempDiskSpace": "{provider} 需要至少 1 GB 的可用磁碟空間才能啟動。請釋放空間，然後重新整理供應商。",
   "error.provider.noCodeSignIn": "{provider} 無法透過驗證碼登入。",
   "error.provider.codeLoginNoLink": "該供應商沒有顯示登入連結。請重試。",
@@ -188,16 +188,16 @@ export const messages = {
   "error.provider.codeLoginNotFinished": "登入未完成。請重新開始登入。",
   "error.provider.codeLoginUnsupported": "該伺服器無法透過貼上的驗證碼登入。請在伺服器電腦上用它的瀏覽器登入。",
   "error.provider.claudeLoginNotSaved":
-    "Claude 無法在 Mac 上儲存登入資訊。請重新啟動執行 OpenBot 的 Mac，然後重新連線 Claude。",
+    "Claude 無法在 Mac 上儲存登入資訊。請重新啟動執行 BrewBot 的 Mac，然後重新連線 Claude。",
   "error.provider.cliBusyRetry": "{provider} CLI 正在處理一輪。請等它完成，然後重試。",
   "error.provider.cliSigningIn": "{provider} CLI 正在登入。請完成或取消登入，然後更新。",
   "error.provider.cliBusyUpdate": "{provider} CLI 正在處理一輪。請等它完成，然後更新。",
-  "error.provider.cliSelectFailed": "OpenBot 無法選用已安裝的託管 CLI。",
+  "error.provider.cliSelectFailed": "BrewBot 無法選用已安裝的託管 CLI。",
   "error.provider.noAuthenticatedAccount": "{provider} 沒有返回已認證的帳戶。",
   "error.provider.codexModelProvider":
     "此電腦上的 Codex 使用其他模型提供方，該提供方不使用 ChatGPT 登入或 OpenAI API 金鑰。ChatGPT 智慧體現在可以使用該提供方。要使用你的 ChatGPT 帳號，請將 Codex 的模型提供方改回 OpenAI。",
   "error.provider.signInExpired": "你的 {provider} 登入已過期。請重新登入後繼續。",
-  "error.provider.cliActivateFailed": "OpenBot 無法啟用託管 CLI。",
+  "error.provider.cliActivateFailed": "BrewBot 無法啟用託管 CLI。",
   "error.provider.noMainlandChinaSignIn": "{provider} 沒有中國大陸的登入方式。",
   "error.provider.cliNewVersionNotStarted": "新版本未能啟動。",
   "error.provider.cliBusyReconnect": "{provider} CLI 正在處理一輪。請等它完成，然後重新連線。",
@@ -225,19 +225,19 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     "端點「{provider}」拒絕了此模型的推理強度。請在「伺服器設定 → 供應商」中編輯「{provider}」。在「推理強度」中只保留此模型接受的強度，或選擇「不推理」。然後重試。",
   "error.provider.customEndpointNotFound":
-    "OpenBot 找不到端點「{provider}」的地址 {host}。請在「伺服器設定 → 供應商」中檢查它的基礎 URL。如果地址正確，請檢查執行 OpenBot 的電腦的網路連線。然後重試。\n{detail}",
+    "BrewBot 找不到端點「{provider}」的地址 {host}。請在「伺服器設定 → 供應商」中檢查它的基礎 URL。如果地址正確，請檢查執行 BrewBot 的電腦的網路連線。然後重試。\n{detail}",
   "error.provider.customEndpointRefused":
     "{host} 上的端點「{provider}」沒有接受連線，或關閉了連線。請確認它的伺服器正在執行，且沒有防火牆或代理阻止它。然後重試。\n{detail}",
   "error.provider.customEndpointCertificate":
-    "執行 OpenBot 的電腦不信任 {host} 上的端點「{provider}」的安全證書。請在「伺服器設定 → 供應商」中使用帶有受信任證書的地址，或將該證書新增到這台電腦。然後重試。\n{detail}",
+    "執行 BrewBot 的電腦不信任 {host} 上的端點「{provider}」的安全證書。請在「伺服器設定 → 供應商」中使用帶有受信任證書的地址，或將該證書新增到這台電腦。然後重試。\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "OpenBot 無法連線到 {host} 上的端點「{provider}」。請在「伺服器設定 → 供應商」中檢查它的基礎 URL，並檢查執行 OpenBot 的電腦的網路連線。然後重試。\n{detail}",
+    "BrewBot 無法連線到 {host} 上的端點「{provider}」。請在「伺服器設定 → 供應商」中檢查它的基礎 URL，並檢查執行 BrewBot 的電腦的網路連線。然後重試。\n{detail}",
   "error.provider.opencodeKeyExpired":
     "你的 OpenCode API 金鑰過期了。請到 OpenCode Console 新建一個金鑰，貼上到 OpenCode 設定裡，再試一次。",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go 拒絕了你儲存的 API 金鑰。金鑰可能已過期。請在 OpenCode Console 中建立新金鑰，貼上到 OpenCode 設定中，然後重試。",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode 沒有使用你在 OpenBot 中儲存的金鑰，而是使用了 OpenCode 自己儲存的另一個 OpenCode Go 金鑰，OpenCode Go 拒絕了該金鑰。要刪除該金鑰，請在執行該代理的電腦上的終端中執行 `opencode auth logout opencode-go`，然後選擇該金鑰。之後再試一次。",
+    "OpenCode 沒有使用你在 BrewBot 中儲存的金鑰，而是使用了 OpenCode 自己儲存的另一個 OpenCode Go 金鑰，OpenCode Go 拒絕了該金鑰。要刪除該金鑰，請在執行該代理的電腦上的終端中執行 `opencode auth logout opencode-go`，然後選擇該金鑰。之後再試一次。",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go 拒絕了該請求。新的 API 金鑰無法解決此問題。你的 OpenCode Go 方案可能未啟用，或者 OpenCode Go 可能遮蔽了你的網路：某些服務會遮蔽 VPN、代理或某些國家/地區。請在 OpenCode Console 中確認方案已啟用，或關閉 VPN，然後重試。你也可以選擇其他模型。",
   "error.provider.opencodeServiceFailure":
@@ -246,7 +246,7 @@ export const messages = {
     "OpenCode 無法將本輪對話儲存到自己的儲存中，因此本輪已停止。請重新發送訊息。如果經常發生，請減少同時工作的 OpenCode 智慧體數量，並確認磁碟有可用空間。",
   "error.provider.opencodeEventTooLarge":
     "由於某個智慧體開啟了對 OpenCode 來說過大的檔案，OpenCode 已停止。這使所有 OpenCode 智慧體的工作同時停止。請重新發送訊息，並告訴智慧體不要開啟大於約 7 MB 的檔案。",
-  "error.provider.opencodeStillStarting": "OpenCode 未能及時完成載入。OpenBot 會再試一次。",
+  "error.provider.opencodeStillStarting": "OpenCode 未能及時完成載入。BrewBot 會再試一次。",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode 無法連線到執行它的電腦上它自己的本機服務。防火牆、安全軟體或代理、VPN 應用可能會攔截它。在該應用中允許 OpenCode，然後重試。",
   "error.provider.opencodeRateLimited":
@@ -256,11 +256,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "OpenCode 的模型供應商報告了無效的上傳請求。請選擇其他模型後繼續。再次建立之前，請先檢查已儲存的自動化任務。\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "此模型無法讀取該對話中的檔案或圖片。OpenBot 已帶著對話歷史開啟了新的 OpenCode 會話。請不帶檔案重新發送訊息，或選擇能讀取檔案的模型。如果你把此模型新增到了自定義供應商，請在其設定的「接受」中取消勾選「圖片」。",
+    "此模型無法讀取該對話中的檔案或圖片。BrewBot 已帶著對話歷史開啟了新的 OpenCode 會話。請不帶檔案重新發送訊息，或選擇能讀取檔案的模型。如果你把此模型新增到了自定義供應商，請在其設定的「接受」中取消勾選「圖片」。",
   "error.provider.opencodeOutOfMemory":
-    "模型伺服器的記憶體不足以處理此聊天。請開始新的聊天，或以更小的上下文長度載入模型，並在 OpenBot 中該模型提供方的設定裡填寫相同的視窗。",
+    "模型伺服器的記憶體不足以處理此聊天。請開始新的聊天，或以更小的上下文長度載入模型，並在 BrewBot 中該模型提供方的設定裡填寫相同的視窗。",
   "error.provider.opencodeContextTooSmall":
-    "此聊天超出了模型的上下文視窗。請在 Ollama 或 LM Studio 中以更大的上下文長度載入模型，並在 OpenBot 中該模型提供方的設定裡填寫相同的視窗。或者選擇更大的模型。",
+    "此聊天超出了模型的上下文視窗。請在 Ollama 或 LM Studio 中以更大的上下文長度載入模型，並在 BrewBot 中該模型提供方的設定裡填寫相同的視窗。或者選擇更大的模型。",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "模型供應商的方案每分鐘只接受 {limit} 個 token。此訊息需要 {requested} 個 token，因為它還包含智慧體的指令和工具。等待或縮短訊息都無法解決。請改用其他模型，或在供應商帳號中選擇更大的方案。",
   "error.provider.opencodeFreeLimit":
@@ -281,14 +281,14 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "模型供應商因其安全規則攔截了此訊息。請換一種說法重新發送你的請求。如果後續訊息也被攔截，請開始新的聊天或選擇其他模型。",
   "error.provider.opencodeNetwork":
-    "OpenCode 無法連線模型供應商。請檢查執行 OpenBot 的電腦的網路連線，然後重試。\n{detail}",
+    "OpenCode 無法連線模型供應商。請檢查執行 BrewBot 的電腦的網路連線，然後重試。\n{detail}",
   "error.provider.codexStateBusy": "ChatGPT 仍在為上一次啟動準備本機歷史記錄。請等幾分鐘，然後重試。",
   "error.provider.codexWorkspaceMissing":
     "{provider} 不接受你選擇的工作區。請重新登入，並選擇你的個人帳戶或其他工作區。",
   "error.provider.codexThreadInUse":
     "另一個 Codex 應用（例如 Codex 桌面應用、Codex CLI 或 IDE 擴充功能）開啟了此聊天。同一時間只有一個應用可以寫入 Codex 聊天。請在該應用中關閉此聊天，然後重新發送訊息。",
   "error.provider.realtimeLimitZero":
-    "由於 OpenBot 的即時 CPU 限制為 0，Linux 停止了該提供方。此限制來自你的系統。請安裝並啟動 rtkit（`rtkit-daemon`），執行 `systemctl --user restart xdg-desktop-portal`，然後重新啟動 OpenBot。缺少 rtkit 時，僅重新啟動 xdg-desktop-portal 沒有作用。",
+    "由於 BrewBot 的即時 CPU 限制為 0，Linux 停止了該提供方。此限制來自你的系統。請安裝並啟動 rtkit（`rtkit-daemon`），執行 `systemctl --user restart xdg-desktop-portal`，然後重新啟動 BrewBot。缺少 rtkit 時，僅重新啟動 xdg-desktop-portal 沒有作用。",
   "error.provider.cpuUnsupported": "這台電腦的處理器無法執行此供應商。請使用其他供應商。",
   "error.provider.largeMemoryPages":
     "此供應商無法在這個 Linux 核心上執行，因為該核心使用大於 4 KiB 的記憶體頁（例如 Raspberry Pi 5 或 Asahi Linux）。請使用 4 KiB 頁的核心，或使用其他供應商。",
@@ -318,19 +318,19 @@ export const messages = {
     "{provider} 在該伺服器記憶體不足時停止了。請減少同時工作的智慧體數量，然後重新發送訊息。",
   "error.provider.lowMemoryStoppedHosted":
     "{provider} 在該伺服器記憶體不足時停止了。請減少同時工作的智慧體數量，然後重新發送訊息。更大的方案可為伺服器提供更多記憶體。",
-  "error.provider.chatgptPageFailed": "OpenBot 沒能開啟 ChatGPT 的連線頁面。",
+  "error.provider.chatgptPageFailed": "BrewBot 沒能開啟 ChatGPT 的連線頁面。",
   "error.provider.noneReady": "沒有就緒的助手供應商。",
   "error.provider.claudeTurnActive": "請等目前的 Claude 輪次結束後，再重新整理它的上下文。",
   "error.provider.codexLoginRequired": "Codex 需要使用 ChatGPT 訂閱登入。請執行 `codex login`。",
-  "error.provider.cliUpdateFailed": "OpenBot 沒能更新 {provider} CLI。{reason}",
+  "error.provider.cliUpdateFailed": "BrewBot 沒能更新 {provider} CLI。{reason}",
   "error.provider.tryAgain": "再試一次。",
   "error.provider.noAgentProcess": "{provider} 沒有為該助手執行的程序。",
   "error.provider.stoppedBeforeAgentProcess": "{provider} 在該助手的程序啟動之前就停止了。",
   "error.provider.archiveUnreadable": "無法讀取執行環境壓縮檔，或其格式不受支援。",
-  "error.provider.antigravityMissing": "尚未下載 Gemini。請在 OpenBot 中下載後繼續。",
+  "error.provider.antigravityMissing": "尚未下載 Gemini。請在 BrewBot 中下載後繼續。",
   "error.provider.antigravityNotStarted": "找到了 Gemini 伺服器，但無法讀取它的版本。",
   "error.provider.antigravityOverrideInvalid":
-    "OPENBOT_ANTIGRAVITY_PATH 中的 Gemini 伺服器不存在或不可執行。請更正路徑或刪除該變數，然後重新啟動 OpenBot。",
+    "OPENBOT_ANTIGRAVITY_PATH 中的 Gemini 伺服器不存在或不可執行。請更正路徑或刪除該變數，然後重新啟動 BrewBot。",
   "error.provider.antigravityVersionUnreadable": "無法讀取 Gemini 伺服器的版本。",
   "error.provider.antigravitySignIn": "請用 Google 登入以使用 Gemini。",
   "error.provider.antigravityModelAtCapacity":
@@ -351,11 +351,11 @@ export const messages = {
     "Gemini 拒絕了此請求。請改用其他模型，然後重新發送訊息。如果仍然失敗，請開始新對話。\n{detail}",
   "error.provider.antigravityNetwork": "Gemini 的連線已斷開。請重新發送訊息。({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini 拒絕了此請求，但沒有給出原因。OpenBot 已帶著聊天記錄開啟新的 Gemini 會話，請重試。如果仍然報錯，請換一個模型。",
+    "Gemini 拒絕了此請求，但沒有給出原因。BrewBot 已帶著聊天記錄開啟新的 Gemini 會話，請重試。如果仍然報錯，請換一個模型。",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini 無法讀取此聊天的已儲存記錄。OpenBot 已帶著聊天記錄開啟新的 Gemini 會話。請重新發送你的訊息。",
+    "Gemini 無法讀取此聊天的已儲存記錄。BrewBot 已帶著聊天記錄開啟新的 Gemini 會話。請重新發送你的訊息。",
   "error.provider.acpTurnStuck":
-    "{provider} 沒有結束上一輪，因此沒有接受這條訊息。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話。請重新發送你的訊息。",
+    "{provider} 沒有結束上一輪，因此沒有接受這條訊息。BrewBot 已帶著聊天記錄開啟新的 {provider} 會話。請重新發送你的訊息。",
   "error.provider.antigravityLicenseRefused":
     "Google 表示你的帳戶沒有使用該模型的許可。請改用其他模型，然後重新發送訊息。\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -371,7 +371,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Cursor 壓縮檔中有意外的檔案。",
   "error.provider.cursorChecksum": "Cursor 執行環境的校驗和不匹配。",
   "error.provider.cursorReleaseShape": "Cursor 發布版本的結構不符合預期。",
-  "error.provider.cursorMissing": "尚未下載 Cursor。請在 OpenBot 中下載後繼續。",
+  "error.provider.cursorMissing": "尚未下載 Cursor。請在 BrewBot 中下載後繼續。",
   "error.provider.cursorNotStarted": "找到了 Cursor 助手，但無法讀取它的版本。",
   "error.provider.cursorVersionUnreadable": "無法讀取 Cursor 助手的版本。",
   "error.provider.cursorSignIn": "請登入 Cursor，或設定 CURSOR_API_KEY 以使用 Cursor。",
@@ -387,16 +387,16 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Cline 軟體包與執行環境目錄不匹配。",
   "error.provider.clineChecksum": "Cline 執行環境的校驗和不匹配。",
   "error.provider.clineLicenseChecksum": "Cline 許可證的校驗和不匹配。",
-  "error.provider.clineMissing": "尚未下載 Cline。請在 OpenBot 中下載後繼續。",
-  "error.provider.clineOutdated": "Cline CLI {version} 太舊。OpenBot 需要 3.0.68 或更新的版本。",
+  "error.provider.clineMissing": "尚未下載 Cline。請在 BrewBot 中下載後繼續。",
+  "error.provider.clineOutdated": "Cline CLI {version} 太舊。BrewBot 需要 3.0.68 或更新的版本。",
   "error.provider.clineNotStarted": "Cline 啟動失敗。請在終端裡執行 `cline --version` 檢視原因。",
   "error.provider.clineVersionUnreadable": "無法讀取 Cline CLI 的版本。",
   "error.provider.clineSignIn": "請登入 Cline，或設定 CLINE_API_KEY 以使用 Cline。",
   "error.provider.kimiArchivePath": "Kimi 壓縮檔中包含異常的路徑。",
   "error.provider.kimiChecksum": "Kimi 執行環境校驗和不匹配。",
   "error.provider.kimiLicenseChecksum": "Kimi 許可證校驗和不匹配。",
-  "error.provider.kimiMissing": "Kimi 尚未下載。請在 OpenBot 中下載後繼續。",
-  "error.provider.kimiOutdated": "Kimi CLI {version} 版本過低。OpenBot 需要 1.52.0 或更高版本。",
+  "error.provider.kimiMissing": "Kimi 尚未下載。請在 BrewBot 中下載後繼續。",
+  "error.provider.kimiOutdated": "Kimi CLI {version} 版本過低。BrewBot 需要 1.52.0 或更高版本。",
   "error.provider.kimiNotStarted": "Kimi 無法啟動。請在終端中執行 `kimi --version`。",
   "error.provider.kimiVersionUnreadable": "無法讀取 Kimi CLI 版本。",
   "error.provider.kimiSignIn": "請使用 Kimi Code 登入以使用 Kimi。",
@@ -416,7 +416,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "模型供應商返回了錯誤，因此 Hermes 未能完成本輪。請按下方供應商的訊息操作，或為此智慧體改用其他模型，然後重新發送訊息。\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes 在開始前拒絕了這條訊息。請重新發送。如果 Hermes 拒絕每條訊息，請在執行此智慧體的電腦上重新啟動 OpenBot。",
+    "Hermes 在開始前拒絕了這條訊息。請重新發送。如果 Hermes 拒絕每條訊息，請在執行此智慧體的電腦上重新啟動 BrewBot。",
   "error.provider.hermesConnectionLost":
     "Hermes 在處理這條訊息時連線斷開，因此不知道工作是否已完成。重新發送訊息前，請先檢查智慧體做了什麼。",
   "error.provider.hermesModelSwitchFailed":
@@ -426,31 +426,31 @@ export const messages = {
   "error.provider.copilotAnswerIncomplete": "模型在完成回答前停止了。請重新發送訊息，或為此 Agent 選擇其他模型。",
   "error.provider.usageLimitReached": "該帳戶已達到使用上限。",
   "error.provider.claudeContextFull":
-    "此聊天對 Claude 來說已經太長。OpenBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
+    "此聊天對 Claude 來說已經太長。BrewBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
   "error.provider.codexContextFull":
-    "此聊天對 {provider} 來說已經太長。OpenBot 已使用最近的聊天記錄啟動新的 {provider} 會話。請重新發送你的訊息。如果此提示再次出現，請開啟智慧體設定並開始新聊天。",
+    "此聊天對 {provider} 來說已經太長。BrewBot 已使用最近的聊天記錄啟動新的 {provider} 會話。請重新發送你的訊息。如果此提示再次出現，請開啟智慧體設定並開始新聊天。",
   "error.provider.codexContextRestarted":
-    "此聊天對 {provider} 來說已經太長。OpenBot 已使用最近的聊天記錄啟動新的 {provider} 會話，並重新發送了你的訊息。",
+    "此聊天對 {provider} 來說已經太長。BrewBot 已使用最近的聊天記錄啟動新的 {provider} 會話，並重新發送了你的訊息。",
   "error.provider.claudeApiKeyNoCredit":
     "該 Anthropic API 金鑰沒有 API 額度。Claude 方案不支付使用 API 金鑰的請求。請在 Anthropic Console 中儲值，或在設定中登入 Claude，並在智慧體的模型選單中選擇 Claude 帳號。",
   "error.provider.claudeAccountNoCredit":
     "你的 Claude 帳戶額度餘額不足。部分請求（例如快速模式）即使在 Claude 方案仍有用量時也會使用用量額度。請在你的 Claude 帳戶中新增用量額度，或在智慧體的模型選單中選擇其他模型。",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code 正在使用一個無效的 Anthropic API 金鑰，而不是你的 Claude 方案。請從 Claude Code 設定或環境變數中移除該金鑰，然後重新啟動 OpenBot。",
+    "Claude Code 正在使用一個無效的 Anthropic API 金鑰，而不是你的 Claude 方案。請從 Claude Code 設定或環境變數中移除該金鑰，然後重新啟動 BrewBot。",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code 將請求傳送到 {host}，而不是 Anthropic：Claude Code 設定或環境變數中指定了這個 API 地址。{host} 因帳戶餘額拒絕了請求，不是你的 Claude 方案的問題。請為你的 {host} 帳戶儲值，或在智慧體的模型選單中選擇其他模型。\n{detail}",
   "error.provider.claudeServiceBlocked":
     "Claude 服務攔截了這個請求。這通常是 Claude 方面的短暫問題，不是你的帳號問題。請過幾分鐘再發送一次訊息。",
   "error.provider.foreignReasoning":
-    "{provider} 不接受該對話中之前的推理內容，因為它是由另一個帳戶或 API 金鑰收到的。OpenBot 已帶著對話歷史開啟了新的 {provider} 會話。請重試。",
+    "{provider} 不接受該對話中之前的推理內容，因為它是由另一個帳戶或 API 金鑰收到的。BrewBot 已帶著對話歷史開啟了新的 {provider} 會話。請重試。",
   "error.provider.blankHistoryText":
-    "已儲存的歷史記錄中有一條空訊息，因此模型未接受此聊天。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "已儲存的歷史記錄中有一條空訊息，因此模型未接受此聊天。BrewBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.duplicateToolResult":
-    "已儲存的歷史記錄中，同一次工具呼叫有兩個結果，因此模型未接受此聊天。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "已儲存的歷史記錄中，同一次工具呼叫有兩個結果，因此模型未接受此聊天。BrewBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.codexHistoryItemMissing":
-    "Codex 儲存的歷史記錄中缺少一項內容，因此無法繼續此聊天。OpenBot 已帶著聊天記錄開啟新的 Codex 會話，請重試。",
+    "Codex 儲存的歷史記錄中缺少一項內容，因此無法繼續此聊天。BrewBot 已帶著聊天記錄開啟新的 Codex 會話，請重試。",
   "error.provider.codexRequestRefused":
-    "{provider} 拒絕了此聊天的請求，但沒有給出原因。在包含大量圖片的長聊天中可能出現這種情況。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "{provider} 拒絕了此聊天的請求，但沒有給出原因。在包含大量圖片的長聊天中可能出現這種情況。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.codexSafetyBlocked":
     "{provider} 因其安全規則攔截了此訊息：{reason} 智慧體現在看不到此訊息，因此它不會阻止你後續的訊息。請換一種說法重新發送你的請求。",
   "error.provider.codexSafetyBlockedKept":
@@ -466,41 +466,41 @@ export const messages = {
   "error.provider.claudeSafetyBlockedKept":
     "{provider} 因其安全規則攔截了此訊息。如果 {provider} 也攔截你後續的訊息，請開始新對話。",
   "error.provider.codexAudioRefused":
-    "此模型無法收聽音訊，因此未接受此聊天中的聲音。OpenBot 已使用聊天記錄開始新的 Codex 會話。要繼續，請重新發送你的請求，並讓智慧體在不使用聲音的情況下工作。要檢查聲音，請在智慧體的模型選單中選擇一個可以收聽音訊的模型。",
+    "此模型無法收聽音訊，因此未接受此聊天中的聲音。BrewBot 已使用聊天記錄開始新的 Codex 會話。要繼續，請重新發送你的請求，並讓智慧體在不使用聲音的情況下工作。要檢查聲音，請在智慧體的模型選單中選擇一個可以收聽音訊的模型。",
   "error.provider.codexAudioUnreadable":
-    "模型無法讀取此聊天中的聲音。OpenBot 已使用聊天記錄開始新的 Codex 會話。請重試。如果你傳送了音訊檔案，請換一個檔案。",
+    "模型無法讀取此聊天中的聲音。BrewBot 已使用聊天記錄開始新的 Codex 會話。請重試。如果你傳送了音訊檔案，請換一個檔案。",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex 無法載入你的 ChatGPT 帳戶設定，因此助手已停止。請重試。如果它再次停止，請在「伺服器設定 → 供應商」中為 ChatGPT 選擇「重新連線」。",
   "error.provider.imageTooSmall":
-    "圖片太小，模型未接受此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "圖片太小，模型未接受此聊天中的一張圖片。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageTooLarge":
-    "圖片太大，模型未接受此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "圖片太大，模型未接受此聊天中的一張圖片。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageCountLimit":
-    "此聊天中的圖片太多，模型未接受此聊天。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "此聊天中的圖片太多，模型未接受此聊天。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.imageCountLimitRepeated":
     "此聊天中的圖片太多，模型再次未接受此聊天。一個任務開啟的圖片超過此模型接受的數量，因此新會話也無法解決。請選擇「新對話」，並讓智慧體在每一步開啟更少的圖片，或者選擇一個可以接受更多圖片的模型。",
   "error.provider.imageUnreadable":
-    "模型無法讀取此聊天中的一張圖片。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。如果你傳送了圖片，請換一張圖片。",
+    "模型無法讀取此聊天中的一張圖片。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。如果你傳送了圖片，請換一張圖片。",
   "error.provider.requestTooLarge":
-    "此聊天太大，無法傳送給模型。這通常是聊天中的圖片導致的。OpenBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
+    "此聊天太大，無法傳送給模型。這通常是聊天中的圖片導致的。BrewBot 已使用聊天記錄開始新的 {provider} 會話。請重試。",
   "error.provider.opencodeSessionRejected":
-    "OpenCode 拒絕了該請求，但沒有說明原因。長對話中或更換模型後可能出現這種情況。OpenBot 已帶著對話歷史開啟了新的 OpenCode 會話。請重試。如果錯誤仍然出現，請選擇其他模型或降低強度。",
+    "OpenCode 拒絕了該請求，但沒有說明原因。長對話中或更換模型後可能出現這種情況。BrewBot 已帶著對話歷史開啟了新的 OpenCode 會話。請重試。如果錯誤仍然出現，請選擇其他模型或降低強度。",
   "error.provider.opencodeInputRefused":
-    "模型拒絕了這個聊天的內容，但沒有給出原因。聊天中的檔案（例如 PDF 或圖片）可能導致這種情況。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話。請去掉該檔案後重新發送訊息，或換一個模型。",
+    "模型拒絕了這個聊天的內容，但沒有給出原因。聊天中的檔案（例如 PDF 或圖片）可能導致這種情況。BrewBot 已帶著聊天記錄開啟新的 OpenCode 會話。請去掉該檔案後重新發送訊息，或換一個模型。",
   "error.provider.opencodeCompactionFailed":
-    "模型無法總結這段長對話，因此無法在上下文視窗中騰出空間。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請選擇更強的模型。",
+    "模型無法總結這段長對話，因此無法在上下文視窗中騰出空間。BrewBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。如果仍然報錯，請選擇更強的模型。",
   "error.provider.museMcpStartupFault":
-    "Muse 無法啟動某個 MCP 伺服器，並在此會話中遮蔽了 MCP。OpenBot 已帶著對話歷史開啟了新的 Muse 會話。請重試。如果錯誤仍然出現，請為該助手關閉 Computer Use 或出錯的 MCP 伺服器。",
+    "Muse 無法啟動某個 MCP 伺服器，並在此會話中遮蔽了 MCP。BrewBot 已帶著對話歷史開啟了新的 Muse 會話。請重試。如果錯誤仍然出現，請為該助手關閉 Computer Use 或出錯的 MCP 伺服器。",
   "error.provider.claudeSessionMissing":
-    "Claude Code 找不到此聊天已儲存的會話。OpenBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
+    "Claude Code 找不到此聊天已儲存的會話。BrewBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。",
   "error.provider.claudeMcpHistoryRefused":
-    "模型無法讀取此聊天中較早的一次工具呼叫。OpenBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。如果錯誤仍然出現，請選擇其他模型。",
+    "模型無法讀取此聊天中較早的一次工具呼叫。BrewBot 已帶著聊天記錄開啟新的 Claude Code 會話，請重試。如果錯誤仍然出現，請選擇其他模型。",
   "error.provider.opencodeSessionMissing":
-    "OpenCode 找不到此聊天已儲存的會話。OpenBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。",
+    "OpenCode 找不到此聊天已儲存的會話。BrewBot 已帶著聊天記錄開啟新的 OpenCode 會話，請重試。",
   "error.provider.sessionTurnLimit":
-    "模型服務在一個會話中只允許固定的輪數，此聊天已達到上限。OpenBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
+    "模型服務在一個會話中只允許固定的輪數，此聊天已達到上限。BrewBot 已帶著聊天記錄開啟新的 {provider} 會話，請重試。",
   "error.provider.grokSignIn": "請執行 `grok login` 或設定 XAI_API_KEY 以使用 Grok。",
-  "error.provider.acpSignInNoStart": "供應商沒有啟動，所以無法開始登入。請重試，或重新啟動 OpenBot。",
+  "error.provider.acpSignInNoStart": "供應商沒有啟動，所以無法開始登入。請重試，或重新啟動 BrewBot。",
   "error.provider.acpSignInTimedOut": "登入等待超時。",
   "error.provider.acpSignInStopped": "登入在完成前已中止。",
   "error.provider.geminiNoBrowserUseCode":
@@ -515,7 +515,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "登入沒有完成。",
   "error.provider.acpSignInFailedReason": "登入沒有完成：{reason}",
   "error.provider.acpSignInNetwork":
-    "登入時無法連線到提供方的伺服器。請檢查執行 OpenBot 的電腦的網路連線和 DNS 設定，然後重試。",
+    "登入時無法連線到提供方的伺服器。請檢查執行 BrewBot 的電腦的網路連線和 DNS 設定，然後重試。",
   "error.provider.acpSignOutFailed": "登出未完成。",
   "error.provider.acpSignOutFailedReason": "登出未完成：{reason}",
   "error.provider.acpSignInMethodMissing": "該供應商在這台電腦上不提供此登入方式。請更新供應商，然後重試。",
@@ -528,7 +528,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini 無法開啟此帳號的設定檔案，因此無法登入。請移除此帳號，然後重新新增。",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini 無法開啟此電腦上的設定檔案，因此無法登入。請退出其他使用 Gemini 的應用，然後退出並重新開啟 OpenBot。",
+    "Gemini 無法開啟此電腦上的設定檔案，因此無法登入。請退出其他使用 Gemini 的應用，然後退出並重新開啟 BrewBot。",
   "error.provider.geminiVerificationRequired":
     "Gemini 回答前，Google 需要驗證你的帳號。在瀏覽器中驗證你的 Google 帳號，然後重新發送訊息。",
   "error.provider.geminiSignInVerifyAccount":
@@ -536,7 +536,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google 不允許該 Google 帳號使用 Gemini。瀏覽器中的第一個 Antigravity 分頁會顯示原因。在該頁面上解決問題，或使用其他 Google 帳號。然後重試。",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google 已接受登入，但之後 Gemini 無法連線到 Google。請檢查執行 OpenBot 的電腦的網路連線；如果使用代理，也請檢查代理。然後重試。",
+    "Google 已接受登入，但之後 Gemini 無法連線到 Google。請檢查執行 BrewBot 的電腦的網路連線；如果使用代理，也請檢查代理。然後重試。",
   "error.provider.geminiSignInSetupFailed": "Google 已接受登入，但無法為該帳號設定 Gemini。請稍後重試。",
   "error.provider.keyProviderRefused": "{provider} 拒絕了已儲存的 API 金鑰。請在設定中更換或移除該金鑰，然後重試。",
   "error.provider.keyProviderNoBalance": "已儲存 API 金鑰的 {provider} 帳戶沒有餘額。請為帳戶儲值，然後重試。",
@@ -545,7 +545,7 @@ export const messages = {
   "error.provider.modelServiceRefused": "模型服務拒絕了該請求。請選擇其他模型，或在該服務中檢查你對此模型的存取權限。",
   "error.provider.modelServiceRefusedReason":
     "模型服務拒絕了該請求：{reason}。請選擇其他模型，或在該服務中檢查你對此模型的存取權限。",
-  "error.provider.messageTooLarge": "OpenBot 停止了 {provider}，因為它傳送了超過 {limit} MB 的訊息。",
+  "error.provider.messageTooLarge": "BrewBot 停止了 {provider}，因為它傳送了超過 {limit} MB 的訊息。",
   "error.provider.customAgentIdInvalid": "助手 ID 必須由小寫字母、數字或 `-` 組成，且不能是內建供應商的 ID。",
   "error.provider.customAgentEnvInvalid":
     "變數名必須由字母、數字或 `_` 組成，且不能以數字開頭。每個名稱只能使用一次，最多 16 個名稱。",
@@ -553,35 +553,35 @@ export const messages = {
   "error.provider.customAgentCommandInvalid": "命令必須是完整路徑、以 ~/ 開頭的路徑，或不含空格的命令名稱。",
   "error.provider.customAgentArgsInvalid": "引數不能包含換行。最多使用 32 個引數。",
   "error.provider.customAgentWindowsScript": ".cmd 或 .bat 命令的引數只能包含字母、數字和 - _ . , : = @ + / \\。",
-  "error.provider.customAgentNotFound": "OpenBot 找不到 {command}。請輸入該命令的完整路徑。",
+  "error.provider.customAgentNotFound": "BrewBot 找不到 {command}。請輸入該命令的完整路徑。",
   "error.provider.customAgentProgramMissing":
-    "OpenBot 找不到 {agent} 的程式。請在「伺服器設定 → 供應商」中從 ACP 登錄檔重新安裝，或在「自定義助手」中更改它的命令。",
+    "BrewBot 找不到 {agent} 的程式。請在「伺服器設定 → 供應商」中從 ACP 登錄檔重新安裝，或在「自定義助手」中更改它的命令。",
   "error.provider.customAgentCheckTimedOut": "該助手在 20 秒內沒有響應。",
   "error.provider.customAgentCheckStopped": "該助手在響應之前就停止了。",
-  "error.provider.customAgentProtocolVersion": "該助手使用 ACP 版本 {version}。OpenBot 使用版本 1。",
+  "error.provider.customAgentProtocolVersion": "該助手使用 ACP 版本 {version}。BrewBot 使用版本 1。",
   "error.provider.customAgentCheckFailed": "該助手沒有以 ACP 助手的方式響應。",
   "error.provider.customAgentRemoveBusy": "請等目前輪次和佇列完成後，再移除此自定義助手。",
   "error.provider.customAgentNone": "沒有已儲存的自定義助手。",
   "error.provider.customAgentMissing": "該自定義助手目前未儲存。請選擇其他模型。",
   "error.provider.customAgentSignIn": "請使用該助手自己的命令登入，然後重試。",
   "error.provider.customAgentsReadOnly":
-    "已儲存的自定義助手由更新版本的 OpenBot 寫入，或者檔案無法讀取。請更新 OpenBot 以更改它們。",
+    "已儲存的自定義助手由更新版本的 BrewBot 寫入，或者檔案無法讀取。請更新 BrewBot 以更改它們。",
   "error.provider.customAgentNoSecureStorage": "這台電腦沒有安全儲存，因此無法儲存環境變數的值。請移除它們後重試。",
   "error.provider.customAgentNotSaved": "該自定義助手尚未儲存。請重新整理清單後重試。",
   "error.provider.customAgentWorkspaceOnly": "{reason}。「僅工作區」阻止了此操作。請嘗試「完全訪問」。",
   "error.provider.customAgentModelsNotListed": "{agent} 未列出其模型。{reason}",
   "error.provider.customAgentTooMany": "最多可以儲存 {count} 個自定義助手。",
   "error.provider.customAgentEnvValueMissing": "輸入 {name} 的值。",
-  "error.provider.off": "OpenBot 中已關閉 {provider}。請先在供應商設定中開啟。",
+  "error.provider.off": "BrewBot 中已關閉 {provider}。請先在供應商設定中開啟。",
   "error.provider.inUse": "有助手正在使用 {provider}。請先更改它的模型，再關閉此供應商。",
   "error.provider.useBusy": "請等供應商檢查或登入完成後重試。",
-  "error.provider.useSettingsReadOnly": "無法讀取已儲存的供應商設定。請先更新 OpenBot，再更改它們。",
-  "error.provider.useChangeFailed": "OpenBot 無法更改供應商設定。",
+  "error.provider.useSettingsReadOnly": "無法讀取已儲存的供應商設定。請先更新 BrewBot，再更改它們。",
+  "error.provider.useChangeFailed": "BrewBot 無法更改供應商設定。",
   "error.provider.accountsUnsupported": "{provider} 只能儲存一個帳戶。",
   "error.provider.accountPoolUnsupported": "{provider} 不能在多個帳號之間分配智慧體。請為每個智慧體選擇帳號。",
   "error.provider.accountNeedsConnection": "新增其他帳戶之前，請先連線 {provider}。",
   "error.provider.usageResetUnsupported": "{provider} 無法重置使用上限。",
-  "error.provider.signOutUnsupported": "OpenBot 無法斷開 {provider} 的登入。",
+  "error.provider.signOutUnsupported": "BrewBot 無法斷開 {provider} 的登入。",
   "error.provider.usageResetNotConnected": "重置用量之前，請先重新登入此 {provider} 帳戶。",
   "error.provider.accountLimit": "{provider} 最多可以儲存 {limit} 個帳戶。",
   "error.provider.accountNotFound": "這台電腦上沒有此 {provider} 帳戶。請重新整理後重試。",
@@ -592,12 +592,12 @@ export const messages = {
   "error.provider.accountUsesKey":
     "此 {provider} 帳號使用已儲存的 API 金鑰，沒有登入。請在伺服器設定 → 供應商中更改金鑰。",
   "error.provider.accountNeedsKey":
-    "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 OpenBot，然後重新新增該帳號。",
+    "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 BrewBot，然後重新新增該帳號。",
   "error.provider.accountKeyRefused": "{provider} 未接受該 API 金鑰。請檢查金鑰後重試。",
-  "error.provider.accountKeyUnreachable": "OpenBot 無法連線 {provider} 來檢查 API 金鑰。請檢查網路連線後重試。",
+  "error.provider.accountKeyUnreachable": "BrewBot 無法連線 {provider} 來檢查 API 金鑰。請檢查網路連線後重試。",
   "error.provider.accountKeySignedOut": "{provider} 不再接受該帳號的 API 金鑰。請為該帳號提供新金鑰。",
   "error.provider.accountInUse": "使用此帳戶的助手正在工作。請在該助手停止後重試。",
-  "error.provider.accountsReadOnly": "無法讀取已儲存的供應商帳戶。請先更新 OpenBot，再更改它們。",
+  "error.provider.accountsReadOnly": "無法讀取已儲存的供應商帳戶。請先更新 BrewBot，再更改它們。",
   "error.provider.accountSignedOut": "此 {provider} 帳戶已登出。請重新登入。",
   "error.provider.sessionSettingUnavailable": "目前供應商會話中無法使用此設定。",
   "error.provider.sessionSettingInvalid": "此設定不能使用這個值。",
@@ -606,13 +606,13 @@ export const messages = {
   "error.provider.piOutdated": "Pi {version} 太舊。請安裝 Pi 1.1.0 或更新的版本，以支援原生 RPC 和 MCP。",
   "error.provider.nativeMissing": "尚未安裝 {provider} CLI。請在「設定」中下載。",
   "error.provider.nativeNotStarted":
-    "OpenBot 找到了你安裝的 {provider}，但它沒有啟動。請更新或重新安裝 {provider}，然後重試。",
+    "BrewBot 找到了你安裝的 {provider}，但它沒有啟動。請更新或重新安裝 {provider}，然後重試。",
   "error.provider.nativeManagedNotStarted":
-    "{provider} 未能在執行該伺服器的那台電腦上啟動。請在那台電腦上重新啟動 OpenBot。如果仍然無法啟動，請選擇 幫助 > 回饋問題。",
+    "{provider} 未能在執行該伺服器的那台電腦上啟動。請在那台電腦上重新啟動 BrewBot。如果仍然無法啟動，請選擇 幫助 > 回饋問題。",
   "error.provider.nativeVersionUnreadable": "無法讀取 {provider} CLI 的版本。",
   "error.provider.piSessionBusy": "請等目前的 Pi 輪次結束。",
   "error.provider.acpSessionBusy": "{provider} 仍在結束已停止的對話。請稍後再試。",
-  "error.provider.acpSettingsConflict": "OpenBot 應用設定時，{provider} 更改了此對話。請重試。",
+  "error.provider.acpSettingsConflict": "BrewBot 應用設定時，{provider} 更改了此對話。請重試。",
   "error.provider.acpSessionStale": "{provider} 無法載入此對話的最新版本。請重新發送你的訊息。",
   "error.provider.acpModelNotOffered": "{provider} 目前不提供 {model}。請為此智慧體選擇其他模型，然後重試。",
   "error.provider.piStopped": "Pi 沒有執行。請連線 Pi 後重試。",
@@ -640,7 +640,7 @@ export const messages = {
   "error.provider.museConnectionFailed": "Muse 連線失敗。請恢復該對話，以找回它已儲存的歷史。",
   "error.provider.museChatStopped": "Muse 在這次回覆中停止了。請重新發送你的訊息。",
   "error.provider.museUnknownSession": "找不到這個 Muse 會話。",
-  "error.provider.museInvalidToolResult": "OpenBot 工具結果無效。",
+  "error.provider.museInvalidToolResult": "BrewBot 工具結果無效。",
   "error.provider.museMcpRequired": "Muse 需要支援會話級別的 MCP 伺服器。",
   "error.provider.museSessionMismatch": "Muse 返回的會話與請求不一致。",
   "error.provider.museCompactRejected": "Muse 不接受壓縮。",

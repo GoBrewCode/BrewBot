@@ -1,6 +1,6 @@
-import { type MobilePlatformLogoVariant, PlatformLogo } from "@openbot/brand";
-import type { AvatarHue } from "@openbot/contracts/ipc";
-import { Button, IconButton, X } from "@openbot/ui";
+import { type MobilePlatformLogoVariant, PlatformLogo } from "@brewbot/brand";
+import type { AvatarHue } from "@brewbot/contracts/ipc";
+import { Button, IconButton, X } from "@brewbot/ui";
 import { For } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

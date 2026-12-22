@@ -1,6 +1,6 @@
-import type { WorkflowOutputTarget, WorkflowTriggerType } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Bell, CalendarClock, FileText, Hash, MessageSquare, MousePointerClick, Webhook } from "@openbot/ui";
+import type { WorkflowOutputTarget, WorkflowTriggerType } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Bell, CalendarClock, FileText, Hash, MessageSquare, MousePointerClick, Webhook } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import type { WfnFields } from "./workflow-board";
 import { DISCORD_OUTPUT_DEFAULTS, DISCORD_TRIGGER_DEFAULTS, DiscordIcon } from "./workflow-discord-parts";

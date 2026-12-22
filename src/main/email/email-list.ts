@@ -1,5 +1,5 @@
-import type { EmailListFlag, EmailPerson } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import type { EmailListFlag, EmailPerson } from "@brewbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { FetchMessageObject, FetchQueryObject, MailboxObject, MessageAddressObject, SearchObject } from "imapflow";
 import { type BoundedCache, type MessageCacheScope, mailboxKey, messageKey } from "./email-cache";

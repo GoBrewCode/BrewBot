@@ -1,18 +1,18 @@
 "use dom";
 
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import { decodeSyncClientMessage, type SyncClientMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { bytesToBase64 } from "@openbot/team-client/base64";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_WEB_CLIENT_PROTOCOL } from "@brewbot/contracts/team-protocol/current";
+import { decodeSyncClientMessage, type SyncClientMessage } from "@brewbot/contracts/team-protocol/sync-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
 import {
   createRemoteTeamPeer,
   decodeRemoteTeamCommand,
   type RemoteTeamCommandResult,
   type RemoteTeamEvent,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
-import { createTeamRequestId } from "@openbot/team-client/request-id";
+} from "@brewbot/team-client/remote-peer";
+import { createTeamRequestId } from "@brewbot/team-client/request-id";
 import { type DOMImperativeFactory, useDOMImperativeHandle } from "expo/dom";
 import { type Ref, useEffect, useRef } from "react";
 import { type BrowserViewBridgeEvent, createBrowserViewBridge } from "@/features/browser/model/browser-view-bridge";

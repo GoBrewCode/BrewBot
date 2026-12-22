@@ -1,4 +1,4 @@
-import { OFFER_KINDS, type OfferKind } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+import { OFFER_KINDS, type OfferKind } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { type AssistanceState, fingerprint, type SavedOffer } from "./assistance-store";
 import { DAY, HOUR, iso, lastChance, localTime, MINUTE, withinAlertHours } from "./policy";
 import type { FollowUpState } from "./store";

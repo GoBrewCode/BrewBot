@@ -10,8 +10,8 @@ import {
   type ChannelTask,
   type ChannelTaskState,
   marketplaceSuggestionItemType,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { deliveryPromptInput } from "../src/backend/agent/delivery-content";
 import { ChannelImages } from "../src/backend/channel-images";
@@ -19,7 +19,7 @@ import { ChannelRequestReturns } from "../src/backend/channel-request-returns";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-request-self-return-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -69,7 +69,7 @@ const writer = agent("agent-writer", "Writer");
 const agents = [lead, writer];
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-channel-self-return-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let channels: ChannelService | null = null;
 
 async function until<T>(read: () => T | undefined, what: string): Promise<T> {

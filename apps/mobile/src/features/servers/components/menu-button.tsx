@@ -18,7 +18,7 @@ export function MenuButton({
   onAction: (id: string) => void;
 }) {
   const { theme } = useUniwind();
-  const foreground = String(useCSSVariable("--openbot-text-primary"));
+  const foreground = String(useCSSVariable("--brewbot-text-primary"));
   return (
     <MenuView
       colorScheme={theme === "dark" ? "dark" : "light"}

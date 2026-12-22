@@ -1,9 +1,9 @@
 import { spawn } from "node:child_process";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { BILLING_CURRENCIES, BILLING_INTERVALS, BILLING_PLAN_IDS } from "@openbot/contracts/billing";
-import { LICENSE_TIERS, licensePeriodAmount } from "@openbot/contracts/license";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { BILLING_CURRENCIES, BILLING_INTERVALS, BILLING_PLAN_IDS } from "@brewbot/contracts/billing";
+import { LICENSE_TIERS, licensePeriodAmount } from "@brewbot/contracts/license";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import { isAnalyticsLicenseUsers } from "../src/server/account-analytics";
 import {
   BILLING_HISTORY_EVENT,

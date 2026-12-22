@@ -9,7 +9,7 @@ import type {
   NotificationRules,
   NotificationScope,
   ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   ALL_NOTIFICATION_DEVICES,
   DEFAULT_NOTIFICATION_AWAY_SECONDS,
@@ -18,7 +18,7 @@ import {
   NOTIFICATION_KINDS,
   NOTIFICATION_SERVER_SCOPE_ID,
   notificationScopeKey,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface NotificationTarget {
   kind: NotificationKind;

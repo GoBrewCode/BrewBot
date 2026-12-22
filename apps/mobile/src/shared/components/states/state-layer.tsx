@@ -77,7 +77,7 @@ function StateSheetPanel({ sheet }: { sheet: StateSheet }) {
   const { t } = useText();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
-  const scrim = String(useCSSVariable("--openbot-bg-overlay") ?? "rgba(0,0,0,0.4)");
+  const scrim = String(useCSSVariable("--brewbot-bg-overlay") ?? "rgba(0,0,0,0.4)");
   const hasPlain = sheet.actions.some((action) => action.tone === "plain");
   const dismissible = sheetDismissible(sheet);
   const extraClose = dismissible && !hasPlain && sheet.actions.some((action) => action.onPress !== undefined);
@@ -165,7 +165,7 @@ function StateSheetPanel({ sheet }: { sheet: StateSheet }) {
 }
 
 function PermissionHeader({ permission, title }: { permission: StatePermission; title: string }) {
-  const muted = String(useCSSVariable("--openbot-text-muted") ?? "#979797");
+  const muted = String(useCSSVariable("--brewbot-text-muted") ?? "#979797");
   const Icon = PERMISSION_ICON[permission];
   return (
     <View className="flex-row items-center gap-3">
@@ -181,7 +181,7 @@ function PermissionHeader({ permission, title }: { permission: StatePermission; 
 
 function ReferenceRow({ reference }: { reference: string }) {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-muted") ?? "#979797");
+  const muted = String(useCSSVariable("--brewbot-text-muted") ?? "#979797");
   return (
     <Pressable
       accessibilityRole="button"

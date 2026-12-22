@@ -1,6 +1,6 @@
 import "./extension.css";
-import { formatLocale, loadLocale, localeDirection, resolveLocale } from "@openbot/i18n";
-import { TextProvider } from "@openbot/ui/text";
+import { formatLocale, loadLocale, localeDirection, resolveLocale } from "@brewbot/i18n";
+import { TextProvider } from "@brewbot/ui/text";
 import { render } from "@solidjs/web";
 import { App } from "./App";
 import { syncIconAnimations } from "./icon-animations";

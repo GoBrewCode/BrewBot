@@ -1,5 +1,5 @@
-import { SKILL_LIBRARY_CAPABILITY, SKILL_LIBRARY_ROUTES } from "@openbot/contracts/team-protocol/skill-library-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { SKILL_LIBRARY_CAPABILITY, SKILL_LIBRARY_ROUTES } from "@brewbot/contracts/team-protocol/skill-library-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseDeleteLibrarySkills } from "../ipc/app-inputs";
 import type { TeamApiAdmin } from "./dependencies";

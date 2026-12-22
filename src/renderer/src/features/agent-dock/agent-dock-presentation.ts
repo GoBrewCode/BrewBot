@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { type AgentDockAgent, type AgentDockMessage, isAttachmentSummary } from "@openbot/contracts/ipc";
-import type { AgentMessage, ComposerAgent } from "@openbot/ui/data";
-import { isDockVisualReply } from "@openbot/ui/features/agent-dock/AgentDockChat";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { type AgentDockAgent, type AgentDockMessage, isAttachmentSummary } from "@brewbot/contracts/ipc";
+import type { AgentMessage, ComposerAgent } from "@brewbot/ui/data";
+import { isDockVisualReply } from "@brewbot/ui/features/agent-dock/AgentDockChat";
 import { useAuth } from "../account/account-context";
 import { useServers } from "../servers/servers-context";
 import { isReaderAuthor } from "../team/reader-identity";

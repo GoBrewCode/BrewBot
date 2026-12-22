@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentSummary,
   AVATAR_HUES,
@@ -7,15 +7,15 @@ import {
   type Channel,
   type ChannelDraft,
   isAvatarHue,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { ChannelService } from "../channel-service";
 import type { DynamicToolCallParams } from "../protocol";
 import { type AvatarImageDecoder, loadAvatarFile } from "./avatar-file";
 import { profileToolErrorMessage } from "./profile-tools";
-import { openBotToolResult } from "./routine-tools";
+import { brewBotToolResult } from "./routine-tools";
 import { toolCallIdempotencyKey } from "./tool-call-idempotency";
 import { ToolOperationFailed, toToolOperationFailed } from "./tool-operation";
 import { unknownAgentMessage } from "./unknown-agent";
@@ -249,7 +249,7 @@ export const handleChannelAgentTool = Effect.fn("ChannelAgentTool.handle")(funct
             }),
         ),
       );
-    return openBotToolResult({ status: "created", channel: channelResult(channel, agents) });
+    return brewBotToolResult({ status: "created", channel: channelResult(channel, agents) });
   }
 
   const args = updateChannelToolSchema.parse(params.arguments, { reportInput: true });
@@ -275,7 +275,7 @@ export const handleChannelAgentTool = Effect.fn("ChannelAgentTool.handle")(funct
   else if (image === null || (args.icon !== undefined && args.icon !== null)) channel = yield* removeImage(channel);
   if (archived === true && !channel.archived)
     channel = yield* channels.command({ type: "archive", operationId: `${operationId}:archive`, channelId }, actor);
-  return openBotToolResult({ status: "updated", channel: channelResult(channel, agents) });
+  return brewBotToolResult({ status: "updated", channel: channelResult(channel, agents) });
 });
 
 export const CHANNEL_AGENT_TOOL_NEEDS_LOCAL_PERSON =

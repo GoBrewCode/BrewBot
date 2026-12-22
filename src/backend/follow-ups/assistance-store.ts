@@ -1,16 +1,16 @@
 import { createHash, randomInt, randomUUID } from "node:crypto";
-import { FOLLOW_UP_TOPICS } from "@openbot/contracts/team-protocol/follow-ups-v1";
+import { FOLLOW_UP_TOPICS } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   ASSISTANCE_ISSUES,
   type AssistanceSettings,
   defaultAssistanceSettings,
   isAssistanceSettings,
   OFFER_KINDS,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { Schema } from "effect";
 import { databaseRow, databaseRows, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import { DAY, iso, MINUTE } from "./policy";
 import { Mail } from "./store";
 
@@ -161,7 +161,7 @@ function hold(totals: Totals, id: string, micros: number, investigation: boolean
 }
 
 export class AssistanceStore {
-  constructor(private readonly database: Pick<OpenBotDatabase, "connection">) {}
+  constructor(private readonly database: Pick<BrewBotDatabase, "connection">) {}
 
   transaction<T>(work: () => T): T {
     return withTransaction(this.database.connection, work);

@@ -1,7 +1,7 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("mobile.auth", {
-  "mobile.auth.logo.animate": "Animate OpenBot logo",
+  "mobile.auth.logo.animate": "Animate BrewBot logo",
   "mobile.auth.logo.animateHint": "Makes the logo wink",
   "mobile.auth.scanQrCode": "Scan QR code",
   "mobile.auth.closeScanner": "Close scanner",
@@ -15,19 +15,19 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.scanner.verifying": "Verifying the one-time code.",
   "mobile.auth.scanner.checkingServer": "Checking the server identity.",
   "mobile.auth.scanner.keepCentered": "Keep the QR code centered inside the frame.",
-  "mobile.auth.scanner.connectFallback": "OpenBot could not connect this phone.",
+  "mobile.auth.scanner.connectFallback": "BrewBot could not connect this phone.",
   "mobile.auth.scanner.cameraFailed": "Could not start the camera. Try again.",
   "mobile.auth.camera.pairingReason":
-    "OpenBot uses the camera only to scan the one-time QR code shown in the desktop app.",
-  "mobile.auth.camera.invitationReason": "OpenBot uses the camera only to scan the invitation QR code.",
+    "BrewBot uses the camera only to scan the one-time QR code shown in the desktop app.",
+  "mobile.auth.camera.invitationReason": "BrewBot uses the camera only to scan the invitation QR code.",
   "mobile.auth.signIn.title": "Your agents, anywhere.",
-  "mobile.auth.signIn.subtitle": "Connect to OpenBot on your computer.",
+  "mobile.auth.signIn.subtitle": "Connect to BrewBot on your computer.",
   "mobile.auth.signIn.helpTitle": "Where is the QR code?",
-  "mobile.auth.signIn.helpStep1": "1. Open OpenBot on your computer.",
+  "mobile.auth.signIn.helpStep1": "1. Open BrewBot on your computer.",
   "mobile.auth.signIn.helpStep2": "2. Go to Settings → Mobile Connect.",
   "mobile.auth.signIn.helpStep3": "3. Choose Add phone → Yes, sign in, then scan the code here.",
   "mobile.auth.signIn.helpEmail":
-    "If you use OpenBot in a browser or on a server, tap Continue with email. Use the email of your OpenBot account.",
+    "If you use BrewBot in a browser or on a server, tap Continue with email. Use the email of your BrewBot account.",
   "mobile.auth.signIn.emailButton": "Continue with email",
   "mobile.auth.done.title": "Connected",
   "mobile.auth.done.body": "You are signed in.",
@@ -69,25 +69,25 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.email.error.inviteCode": "Enter an invite link or an 8-character invite code.",
   "mobile.auth.email.error.wait": "Wait before you request another code.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot could not confirm that the code was sent. Check delivery before you send another code.",
-  "mobile.auth.email.error.sendFailed": "OpenBot could not send the code. Try again.",
+    "BrewBot could not confirm that the code was sent. Check delivery before you send another code.",
+  "mobile.auth.email.error.sendFailed": "BrewBot could not send the code. Try again.",
   "mobile.auth.email.error.codeIncorrect": "That code is incorrect. Try again.",
   "mobile.auth.email.error.codeExpired": "This code has expired. Send a new code.",
   "mobile.auth.email.error.tooManyAttempts": "Too many incorrect codes. Send a new code.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot could not verify the code. Try again.",
+  "mobile.auth.email.error.verifyFailed": "BrewBot could not verify the code. Try again.",
   "mobile.auth.error.sessionEnded": "Your session has ended. Sign in again.",
   "mobile.auth.error.connectionInProgress": "Another connection is in progress. Wait for it to finish.",
-  "mobile.auth.error.invalidCode": "This is not a valid OpenBot Mobile Connect code.",
+  "mobile.auth.error.invalidCode": "This is not a valid BrewBot Mobile Connect code.",
   "mobile.auth.error.codeOutdated": "Generate a new Mobile Connect code in an updated desktop app.",
   "mobile.auth.error.alreadySignedIn": "You are already signed in. Sign out before connecting another account.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot could not reach your desktop. Keep both devices on the same Wi-Fi network and allow Local Network access.",
+    "BrewBot could not reach your desktop. Keep both devices on the same Wi-Fi network and allow Local Network access.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot could not reach the account service. Check your connection and try again.",
+    "BrewBot could not reach the account service. Check your connection and try again.",
   "mobile.auth.error.codeExpired": "This Mobile Connect code is invalid or has expired.",
   "mobile.auth.error.revokePreviousFailed":
     "Could not revoke the previous mobile session. Check your connection and scan again.",
-  "mobile.auth.error.verifyFailed": "OpenBot could not verify this mobile session.",
+  "mobile.auth.error.verifyFailed": "BrewBot could not verify this mobile session.",
   "mobile.auth.error.sessionsLoadFailed": "Could not load account sessions. Try again.",
   "mobile.auth.error.useSignOut": "Use Sign out to disconnect this device.",
   "mobile.auth.error.desktopSession": "Desktop sessions cannot be disconnected from mobile.",
@@ -115,9 +115,9 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.extensionSignIn.snoozeOff": "Until I turn it back on",
   "mobile.auth.extensionSignIn.snoozedTitle": "Sign-in requests snoozed",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot denied this request. New extension sign-in requests stay hidden until {time}.",
+    "BrewBot denied this request. New extension sign-in requests stay hidden until {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
+    "BrewBot denied this request. New extension sign-in requests stay hidden until you turn them back on in Settings > Profile.",
   "mobile.auth.extensionSignIn.undo": "Undo",
   "mobile.auth.extensionSignIn.approvedTitle": "Extension signed in",
   "mobile.auth.extensionSignIn.approvedBody": "The extension uses {email} now.",
@@ -125,7 +125,7 @@ export const messages = defineMessages("mobile.auth", {
   "mobile.auth.extensionSignIn.blockedBody":
     "The number did not match, so nobody signed in. If you did not ask for this, you can ignore it.",
   "mobile.auth.extensionSignIn.failedTitle": "Could not answer",
-  "mobile.auth.extensionSignIn.failedBody": "OpenBot could not reach the account service. The extension still waits.",
+  "mobile.auth.extensionSignIn.failedBody": "BrewBot could not reach the account service. The extension still waits.",
   "mobile.auth.extensionSignIn.expiredTitle": "Request expired",
   "mobile.auth.extensionSignIn.expiredBody": "The extension stopped waiting. Start again in the extension.",
 });

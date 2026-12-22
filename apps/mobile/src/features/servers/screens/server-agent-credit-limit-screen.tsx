@@ -1,4 +1,4 @@
-import { isMediaApprovalCredits } from "@openbot/contracts/ipc";
+import { isMediaApprovalCredits } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { HostAmountForm, wholeNumberOf } from "@/features/servers/components/host-amount-form";
 import { useMediaApprovalCredits } from "@/features/servers/components/server-learning-rows";

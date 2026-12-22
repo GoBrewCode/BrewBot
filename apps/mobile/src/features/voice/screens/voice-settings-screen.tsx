@@ -1,5 +1,5 @@
-import { type CodexLiveVoice, SPEECH_SPEEDS, type SpeechVoice, WHISPER_LANGUAGES } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import { type CodexLiveVoice, SPEECH_SPEEDS, type SpeechVoice, WHISPER_LANGUAGES } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { isRunningInExpoGo } from "expo";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
@@ -70,7 +70,7 @@ export function ChoiceRow({
   label: string;
   onPress: () => void;
 }) {
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   return (
     <SettingsRow
       checked={checked}

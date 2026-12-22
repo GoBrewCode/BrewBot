@@ -1,12 +1,12 @@
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
 import {
   type StoredFileRow,
   WORKFLOW_ASSET_TYPES,
   WORKFLOW_PICTURE_TYPES,
   type WorkflowNode,
-} from "@openbot/contracts/ipc";
-import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES } from "@openbot/contracts/team-protocol/v2";
-import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@openbot/team-client/remote-peer";
+} from "@brewbot/contracts/ipc";
+import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES } from "@brewbot/contracts/team-protocol/v2";
+import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@brewbot/team-client/remote-peer";
 import { useQueryClient } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
@@ -120,7 +120,7 @@ function usePictureUpload(serverId: string, onKept: (fileId: string, name: strin
 
 export function AssetFields({ node, draft }: { node: WorkflowNode; draft: WorkflowDraft }) {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const setFields = useWorkflowDraft((state) => state.setFields);
   const supported = useWorkflowAssetsSupported(draft.serverId);
   const { available, query } = useServerStorage(draft.serverId);

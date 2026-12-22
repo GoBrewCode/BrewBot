@@ -1,9 +1,9 @@
-import { parseAgentTemplateUrl } from "@openbot/contracts/agent-template-links";
-import { type EmailLink, parseOpenBotEmailUrl } from "@openbot/contracts/email-links";
-import { type InviteLinkOptions, parseInviteUrl } from "@openbot/contracts/invite-links";
-import { type MarketplaceListingLink, parseMarketplaceUrl } from "@openbot/contracts/marketplace-links";
-import { type McpInstallRequest, parseMcpInstallUrl } from "@openbot/contracts/mcp-install-links";
-import { parsePluginUrl } from "@openbot/contracts/plugin-links";
+import { parseAgentTemplateUrl } from "@brewbot/contracts/agent-template-links";
+import { type EmailLink, parseBrewBotEmailUrl } from "@brewbot/contracts/email-links";
+import { type InviteLinkOptions, parseInviteUrl } from "@brewbot/contracts/invite-links";
+import { type MarketplaceListingLink, parseMarketplaceUrl } from "@brewbot/contracts/marketplace-links";
+import { type McpInstallRequest, parseMcpInstallUrl } from "@brewbot/contracts/mcp-install-links";
+import { parsePluginUrl } from "@brewbot/contracts/plugin-links";
 
 export type DeepLink =
   | { kind: "invite"; url: string }
@@ -45,7 +45,7 @@ export function parseDeepLink(value: string, options: InviteLinkOptions = {}): D
   const mcpInstall = parseMcpInstallUrl(value);
   if (mcpInstall) return { kind: "mcp-install", request: mcpInstall };
 
-  const email = parseOpenBotEmailUrl(value);
+  const email = parseBrewBotEmailUrl(value);
   if (email) return { kind: "email", link: email };
 
   return parseMcpAuthUrl(value) ?? parseSlackUrl(value);

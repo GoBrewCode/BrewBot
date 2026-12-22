@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "В этой сборке OpenBot нет приложения, которое можно перетащить.",
+  "error.computerUse.noAppToDrag": "В этой сборке BrewBot нет приложения, которое можно перетащить.",
   "error.computerUse.helpWindowChanged": "Окно справки по разрешениям изменилось до начала перетаскивания.",
-  "error.computerUse.noAppToShow": "В этой сборке OpenBot нет приложения, которое можно показать.",
+  "error.computerUse.noAppToShow": "В этой сборке BrewBot нет приложения, которое можно показать.",
   "error.computerUse.noDriver": "Драйвера управления компьютером на этом компьютере нет.",
   "error.computerUse.socketPathTooLong":
     "Путь к сокету управления компьютером содержит {length} символов, а эта система допускает {limit}.",

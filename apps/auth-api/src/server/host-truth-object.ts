@@ -1,5 +1,5 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
 
 export type HostTruthHost = {
   owner_user_id: string;

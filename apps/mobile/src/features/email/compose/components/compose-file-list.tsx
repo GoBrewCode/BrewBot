@@ -1,4 +1,4 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
 import { Button, Spinner, Typography } from "heroui-native";
 import { View } from "react-native";
 import { useCSSVariable } from "uniwind";
@@ -20,7 +20,7 @@ export function ComposeFileList({
   onRemove: (file: AttachmentSummary) => void;
 }) {
   const { t, format } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   if (attached.length === 0 && uploads.length === 0) return null;
   return (
     <SettingsSection title={t("mobile.emailCompose.attachments")}>

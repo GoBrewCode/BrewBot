@@ -3,19 +3,19 @@ import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentProviderState, AgentRuntimeSnapshot, AgentSummary } from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { FOLLOW_UPS_CAPABILITY, type FollowUpsEvent } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { optionalRouteCodec } from "@openbot/contracts/team-protocol/optional-routes";
-import { ASSISTANCE_CAPABILITY } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-threads-v1";
+import type { AgentEvent, AgentProviderState, AgentRuntimeSnapshot, AgentSummary } from "@brewbot/contracts/ipc";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { FOLLOW_UPS_CAPABILITY, type FollowUpsEvent } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { optionalRouteCodec } from "@brewbot/contracts/team-protocol/optional-routes";
+import { ASSISTANCE_CAPABILITY } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@brewbot/contracts/team-protocol/push-notification-threads-v1";
 import {
   PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS,
   PUSH_NOTIFICATION_VOICE_CALL_ROUTES,
-} from "@openbot/contracts/team-protocol/push-notification-voice-call-v1";
-import { createOpenBotLogger } from "@openbot/logging";
-import { encodeLiveActivityBytes, LIVE_ACTIVITY_SECRET_BYTES } from "@openbot/team-client/live-activity-seal";
-import { openPushNotification, pushNotificationKeys } from "@openbot/team-client/push-notification-seal";
+} from "@brewbot/contracts/team-protocol/push-notification-voice-call-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { encodeLiveActivityBytes, LIVE_ACTIVITY_SECRET_BYTES } from "@brewbot/team-client/live-activity-seal";
+import { openPushNotification, pushNotificationKeys } from "@brewbot/team-client/push-notification-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { ProviderSignInWaits } from "../src/backend/agent/provider-sign-in-waits";
@@ -34,7 +34,7 @@ const ANDROID = "android-session";
 const IPHONE = "iphone-session";
 const AGENT_A = "agent-a";
 const AGENT_B = "agent-b";
-const logger = createOpenBotLogger("push-notification-away-e2e");
+const logger = createBrewBotLogger("push-notification-away-e2e");
 const readOptions = {
   excludeRoutineEvents: true,
   excludeRoutineRunEvents: true,

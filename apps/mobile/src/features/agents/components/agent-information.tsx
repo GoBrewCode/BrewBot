@@ -1,6 +1,6 @@
-import { analyticsRange, canAdministerServer } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { withRoutineEndTimes } from "@openbot/team-client/team-api-requests";
+import { analyticsRange, canAdministerServer } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { withRoutineEndTimes } from "@brewbot/team-client/team-api-requests";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";

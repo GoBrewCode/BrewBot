@@ -1,5 +1,5 @@
-import { Archive, Button, ChevronDown, ContextMenu, MessageCirclePlus, Popover, Trash2 } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
+import { Archive, Button, ChevronDown, ContextMenu, MessageCirclePlus, Popover, Trash2 } from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { useText } from "../../text";

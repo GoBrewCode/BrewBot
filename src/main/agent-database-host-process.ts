@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { utilityProcess } from "electron";
 import {
@@ -9,7 +9,7 @@ import {
 } from "../backend/agent-data/agent-database-protocol";
 import { checkDatabaseIntegrityInWorker, isDamagedDatabaseCode } from "../backend/database/database-check-worker";
 
-const logger = createOpenBotLogger("database-check");
+const logger = createBrewBotLogger("database-check");
 
 const OUTPUT_TAIL_CHARS = 1_900;
 

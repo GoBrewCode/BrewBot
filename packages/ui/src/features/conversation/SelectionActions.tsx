@@ -1,10 +1,10 @@
-import { fileQuoteId, fileQuoteTarget } from "@openbot/contracts/chat-tag-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { fileQuoteId, fileQuoteTarget } from "@brewbot/contracts/chat-tag-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   SELECTION_ACTION_INSTRUCTIONS,
   serializeFileSelectionInstruction,
   serializeSelectionInstruction,
-} from "@openbot/contracts/selection-instruction";
+} from "@brewbot/contracts/selection-instruction";
 import {
   ArrowUp,
   Button,
@@ -18,8 +18,8 @@ import {
   Sparkles,
   TextQuote,
   X,
-} from "@openbot/ui";
-import { clamp } from "@openbot/ui/utils";
+} from "@brewbot/ui";
+import { clamp } from "@brewbot/ui/utils";
 import { Portal } from "@solidjs/web";
 import type { Element as SolidElement } from "solid-js";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";

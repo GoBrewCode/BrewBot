@@ -5,8 +5,8 @@ import {
   type EmailInlinePicture,
   emailInlinePictureType,
   isEmailPdf,
-} from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@brewbot/contracts/ipc";
+import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@brewbot/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_BCC_CAPABILITY,
   EMAIL_CAPABILITY,
@@ -20,9 +20,9 @@ import {
   EMAIL_SUGGEST_CAPABILITY,
   EMAIL_TEMPLATE_ROUTES,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
-import type { AppTranslate } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/email-v1";
+import type { AppTranslate } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   decodeRemoteEmailAccountResult,
   decodeRemoteEmailApplyResult,
@@ -44,7 +44,7 @@ import {
   decodeRemoteEmailTemplateLibrary,
   decodeRemoteEmailTemplateResult,
   decodeRemoteEmailThread,
-} from "@openbot/team-client/email-decoding";
+} from "@brewbot/team-client/email-decoding";
 import { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";

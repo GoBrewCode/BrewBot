@@ -29,11 +29,11 @@ A task or an instruction of "-" is read from standard input.
 "agent create" makes a teammate of <agent>: it gets the agent's model, account and access limits.
 A schedule is JSON, for example '{"kind":"daily","time":"09:00"}' or '{"kind":"custom","expression":"0 9 * * 1-5"}'.
 
-Exit codes: 0 done, 1 the turn failed or OpenBot refused, 2 wrong command line,
-3 the agent waits for a person, 4 timed out (the work continues), 5 OpenBot cannot be reached
+Exit codes: 0 done, 1 the turn failed or BrewBot refused, 2 wrong command line,
+3 the agent waits for a person, 4 timed out (the work continues), 5 BrewBot cannot be reached
 or the agent was not found.
 
-When OpenBot restarts during a wait, the CLI reads the new URL and token and continues.`;
+When BrewBot restarts during a wait, the CLI reads the new URL and token and continues.`;
 
 const EXIT = { done: 0, failed: 1, usage: 2, needsPerson: 3, timedOut: 4, unreachable: 5 };
 const CREATE_TIMEOUT_MS = 120_000;
@@ -64,14 +64,14 @@ function settingsDirectory() {
 }
 
 async function connection() {
-  const folder = process.env.OPENBOT_AUTOMATION_DIR || join(settingsDirectory(), "OpenBot", "automation");
+  const folder = process.env.OPENBOT_AUTOMATION_DIR || join(settingsDirectory(), "BrewBot", "automation");
   try {
     const url = await readFile(join(folder, "url"), "utf8");
     const token = await readFile(join(folder, "token"), "utf8");
     return { token: token.trim(), url: url.trim() };
   } catch {
     throw new CliError(
-      `OpenBot is not running, or no agent has Local scripts on (no files in ${folder}).`,
+      `BrewBot is not running, or no agent has Local scripts on (no files in ${folder}).`,
       EXIT.unreachable,
     );
   }
@@ -99,7 +99,7 @@ async function request(target, method, path, body, timeout = 30000) {
       ? typeof data?.error === "string"
         ? data.error
         : `HTTP ${reply.status}`
-      : `OpenBot does not answer at ${target.url}.`;
+      : `BrewBot does not answer at ${target.url}.`;
     if (reply && reply.status !== 401) {
       throw new CliError(message, reply.status === 403 ? EXIT.unreachable : EXIT.failed);
     }
@@ -230,7 +230,7 @@ async function submit(args, flags, limit) {
   const queued = receipt.deliveries.find(
     (/** @type {{recipientAgentId:string}} */ delivery) => delivery.recipientAgentId === agent.id,
   );
-  if (!queued) throw new CliError("OpenBot did not queue the message.", EXIT.failed);
+  if (!queued) throw new CliError("BrewBot did not queue the message.", EXIT.failed);
   const result = { messageId: receipt.messageId, agent, deliveryId: queued.id };
   if (flags.has("--wait")) {
     const { data, code } = await deliveryState(target, agent, queued.id, limit);
@@ -485,7 +485,7 @@ function describeDelivery(agent, delivery) {
   const { status, state, answer, error } = delivery;
   if (state === "timed-out") return `Timed out while ${name} works (${status}). Delivery ${delivery.id} continues.`;
   if (state === "needs-person")
-    return `${name} waits for a person: answer in OpenBot, then run "openbot-cli status ${id} ${delivery.id}".`;
+    return `${name} waits for a person: answer in BrewBot, then run "openbot-cli status ${id} ${delivery.id}".`;
   if (status === "completed") return answer ?? `${name} finished with no answer.`;
   if (!finished(status)) return `${name}: ${status}.`;
   const summary = error ? `${status}: ${error}` : status;

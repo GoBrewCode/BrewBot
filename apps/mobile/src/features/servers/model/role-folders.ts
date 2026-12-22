@@ -4,7 +4,7 @@ import {
   sidebarFolderParents,
   sidebarFolderPath,
   sidebarFolderTreeOrder,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface RoleFolderGroup<Agent> {
   id: string;

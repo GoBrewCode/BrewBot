@@ -1,5 +1,5 @@
-import { isGlobalShortcutKey, isReservedDesktopShortcut } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { isGlobalShortcutKey, isReservedDesktopShortcut } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import { type HotkeyChord, matchesKeyboardEvent, normalizeHotkey, PUNCTUATION_CODE_MAP } from "@tanstack/hotkeys";
 import {
   isTalkKeyCode,

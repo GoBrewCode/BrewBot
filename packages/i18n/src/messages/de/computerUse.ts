@@ -3,18 +3,18 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Bildschirmaufnahme",
-  "computerUse.permission.screenRecording.description": "Erlaubt OpenBot, App-Fenster zu sehen.",
+  "computerUse.permission.screenRecording.description": "Erlaubt BrewBot, App-Fenster zu sehen.",
   "computerUse.permission.screenRecording.stillMissing":
-    "Ist der Schalter schon an, entferne OpenBot mit − aus „Bildschirm- und Systemaudioaufnahme“ und füge es erneut hinzu. Starte OpenBot dann neu.",
+    "Ist der Schalter schon an, entferne BrewBot mit − aus „Bildschirm- und Systemaudioaufnahme“ und füge es erneut hinzu. Starte BrewBot dann neu.",
   "computerUse.permission.screenRecording.pane": "Bildschirm- und Systemaudioaufnahme",
   "computerUse.permission.accessibility.title": "Bedienungshilfen",
-  "computerUse.permission.accessibility.description": "Erlaubt OpenBot, zu klicken und zu tippen.",
+  "computerUse.permission.accessibility.description": "Erlaubt BrewBot, zu klicken und zu tippen.",
   "computerUse.permission.accessibility.stillMissing":
-    "Ist der Schalter schon an, entferne OpenBot mit − aus „Bedienungshilfen“ und füge es erneut hinzu.",
+    "Ist der Schalter schon an, entferne BrewBot mit − aus „Bedienungshilfen“ und füge es erneut hinzu.",
   "computerUse.permission.accessibility.pane": "Bedienungshilfen",
-  "computerUse.error.check": "OpenBot konnte die Computersteuerung nicht prüfen.",
-  "computerUse.error.openSettings": "OpenBot konnte die Systemeinstellungen nicht öffnen.",
-  "computerUse.error.startDriver": "OpenBot konnte den Treiber für die Computersteuerung nicht starten.",
+  "computerUse.error.check": "BrewBot konnte die Computersteuerung nicht prüfen.",
+  "computerUse.error.openSettings": "BrewBot konnte die Systemeinstellungen nicht öffnen.",
+  "computerUse.error.startDriver": "BrewBot konnte den Treiber für die Computersteuerung nicht starten.",
   "computerUse.checkAgain": "Erneut prüfen",
   "computerUse.checking": "Computersteuerung wird geprüft",
   "computerUse.unavailable.title": "Computersteuerung ist noch nicht verfügbar",
@@ -25,15 +25,15 @@ export const messages = {
     "Alle Agenten mit Computerzugriff auf diesem Gerät können über Remote-Debugging auf deine Konten in Chrome und anderen unterstützten Browsern zugreifen. Eine Änderung startet den Computerzugriff neu.",
   "computerUse.ready.title": "Die Computersteuerung ist bereit",
   "computerUse.ready.description":
-    "OpenBot kann Apps auf diesem Computer sehen und bedienen. Dieses System fordert keine zusätzliche Berechtigung an.",
+    "BrewBot kann Apps auf diesem Computer sehen und bedienen. Dieses System fordert keine zusätzliche Berechtigung an.",
   "computerUse.limited.title": "Die Computersteuerung ist auf diesem Desktop eingeschränkt",
   "computerUse.openSettingsFailed.title": "Systemeinstellungen konnten nicht geöffnet werden",
   "computerUse.restartRequired.title": "Neustart erforderlich",
   "computerUse.restartRequired.description":
-    "macOS blockiert weiterhin Klicks und Eingaben. Wenn das nach einem Neustart wieder passiert, entferne OpenBot aus „Bedienungshilfen“ und füge es erneut hinzu.",
-  "computerUse.restartRequired.action": "OpenBot neu starten",
+    "macOS blockiert weiterhin Klicks und Eingaben. Wenn das nach einem Neustart wieder passiert, entferne BrewBot aus „Bedienungshilfen“ und füge es erneut hinzu.",
+  "computerUse.restartRequired.action": "BrewBot neu starten",
   "computerUse.compact.title": "Computersteuerung aktivieren",
-  "computerUse.compact.description": "Erlaube OpenBot, Apps auf diesem Computer zu sehen und zu bedienen.",
+  "computerUse.compact.description": "Erlaube BrewBot, Apps auf diesem Computer zu sehen und zu bedienen.",
   "computerUse.granted": "Erteilt",
   "computerUse.opening": "Wird geöffnet…",
   "computerUse.manage": "Verwalten",
@@ -51,5 +51,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Im Finder anzeigen",
   "computerUse.help.revealFailed": "Die Anwendung konnte nicht im Finder angezeigt werden.",
   "computerUse.help.dragFailed": "Die Anwendung konnte nicht gezogen werden.",
-  "computerUse.highlight.working": "OpenBot arbeitet in {title}",
+  "computerUse.highlight.working": "BrewBot arbeitet in {title}",
 } as const satisfies PartialTranslation<typeof source>;

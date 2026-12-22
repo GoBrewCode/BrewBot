@@ -1,4 +1,4 @@
-import { APP_LANGUAGE_OPTIONS } from "@openbot/i18n/languages";
+import { APP_LANGUAGE_OPTIONS } from "@brewbot/i18n/languages";
 import { DAY } from "./policy";
 
 function normalizedDateText(quote: string) {

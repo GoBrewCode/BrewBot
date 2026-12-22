@@ -2,7 +2,7 @@
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { ORDER_KEY_COLUMNS, ORDER_KEY_DESC, ORDERED_THREAD_MESSAGES } from "./database/conversation-queries";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -15,7 +15,7 @@ function databaseAt(version: number): DatabaseSync {
   db.exec(`CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
     CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
   return db;
 }
@@ -170,7 +170,7 @@ describe("thread message order migration", () => {
         ORDER BY ${ORDER_KEY_DESC} LIMIT 3`;
       const releasedPage = db.prepare(`${RELEASED_ORDER} ${pageBefore}`).all(THREAD, ...cursorKeys);
 
-      migrateOpenBotDatabase(db);
+      migrateBrewBotDatabase(db);
 
       expect(releasedRows(db)).toEqual(before);
       expect([THREAD, OTHER_THREAD].map((thread) => orderKeys(db, ORDERED_THREAD_MESSAGES, thread))).toEqual(released);
@@ -189,14 +189,14 @@ describe("thread message order migration", () => {
     const released = orderKeys(db, RELEASED_ORDER, THREAD);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version = 40
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("migration to version 40 failed");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 40 failed");
     expect(columnNames(db)).toEqual(columns);
     expect(orderIndexes(db)).toEqual([]);
     expect(releasedRows(db)).toEqual(before);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version = 40").all()).toEqual([]);
     expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(releasedRows(db)).toEqual(before);
     expect(orderKeys(db, ORDERED_THREAD_MESSAGES, THREAD)).toEqual(released);
     expectHealthy(db);
@@ -212,7 +212,7 @@ describe("thread message order migration", () => {
       ALTER TABLE projection_thread_messages ADD COLUMN turn_rank INTEGER;
       UPDATE projection_thread_messages SET group_start = created_at, group_first = 0, group_id = 'stale', turn_rank = 9
         WHERE message_id IN ('ask', 'request');`);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     expect(orderKeys(db, ORDERED_THREAD_MESSAGES, THREAD)).toEqual(released);
     expectHealthy(db);
   });
@@ -223,10 +223,10 @@ describe("thread message order migration", () => {
     const before = releasedRows(db);
     const columns = columnNames(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow("newer than this application supports");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("newer than this application supports");
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 38");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 38");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 38");
     expect(releasedRows(db)).toEqual(before);
     expect(columnNames(db)).toEqual(columns);
   });

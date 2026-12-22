@@ -1,5 +1,5 @@
-import { parseIngressHomeRequest, parseIngressTicketRoutes } from "@openbot/contracts/remote-control-plane";
-import { isString } from "@openbot/contracts/runtime-values";
+import { parseIngressHomeRequest, parseIngressTicketRoutes } from "@brewbot/contracts/remote-control-plane";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../../server/effect-runtime";

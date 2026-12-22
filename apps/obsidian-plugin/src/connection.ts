@@ -4,18 +4,18 @@ import {
   isClientAgentSummary,
   isConversationWithReadState,
   isQueuedMessageReceipt,
-} from "@openbot/contracts/ipc";
-import { guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/ipc";
+import { guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { readTeamHostCompatibility, TEAM_WEB_CLIENT_PROTOCOL } from "@brewbot/contracts/team-protocol/current";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   RemoteDirectoryError,
   type RemoteTeamDirectoryClient,
   type RemoteTeamHost,
-} from "@openbot/team-client/remote-directory";
-import { createRemoteTeamPeer, type RemoteTeamEvent } from "@openbot/team-client/remote-peer";
+} from "@brewbot/team-client/remote-directory";
+import { createRemoteTeamPeer, type RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 import { t } from "./text";
 
 const decodeAgents = guardedListDecoder(isClientAgentSummary, "agents");

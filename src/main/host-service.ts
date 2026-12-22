@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { dirname, join } from "node:path";
-import type { HostKeyHandover } from "@openbot/contracts/host-key-handover";
-import { createInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
+import type { HostKeyHandover } from "@brewbot/contracts/host-key-handover";
+import { createInviteUrl, selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
 import type {
   AgentEvent,
   AgentTaskReadState,
@@ -42,7 +42,7 @@ import type {
   TeamSessionSummary,
   UpdateHostIdentityInput,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentAccessLevel,
   agentAccessRank,
@@ -54,13 +54,13 @@ import {
   type ServerAuditName,
   SIGNED_OUT_CHANNEL_MEMBER_ID,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
-import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { HostRestartState } from "@openbot/contracts/team-protocol/host-update-v1";
-import type { WorkflowSpotEvent, WorkflowSpotInput } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import type { HostRestartState } from "@brewbot/contracts/team-protocol/host-update-v1";
+import type { WorkflowSpotEvent, WorkflowSpotInput } from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import {
   Cause,
   Context,
@@ -127,7 +127,7 @@ import { windowsSessionDisconnected } from "./windows-session-state";
 
 export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "openbot-dev-client";
 
-const logger = createOpenBotLogger("host-service");
+const logger = createBrewBotLogger("host-service");
 const REMOTE_CONTROL_QUESTION_MS = 30_000;
 
 interface HostEvents {
@@ -1092,7 +1092,7 @@ export class HostService extends EventEmitter<HostEvents> {
   readonly register = Effect.fn("HostService.register")(function* (this: HostService) {
     if (this.#options.defaultServerDeleted || this.#boundAccountId !== this.#signedInAccountId()) return;
     if (!this.#options.store.configured) {
-      yield* this.configure({ serverName: "OpenBot" }, true);
+      yield* this.configure({ serverName: "BrewBot" }, true);
       return;
     }
     const register = this.#options.registerRemoteHost;
@@ -1262,7 +1262,7 @@ export class HostService extends EventEmitter<HostEvents> {
     function* (this: HostService): Effect.fn.Return<HostStatus, RemoteWorkflowError, HostApiRuntime> {
       if (!this.#options.store.configured)
         return yield* new RemoteWorkflowError({
-          cause: new Error("Name this OpenBot before starting local development."),
+          cause: new Error("Name this BrewBot before starting local development."),
         });
       if (this.#status.phase === "online") return this.getStatus();
       const apiPort = yield* HostApiRuntime.use((api) => api.start());

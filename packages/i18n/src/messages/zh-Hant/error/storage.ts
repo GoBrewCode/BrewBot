@@ -5,5 +5,5 @@ import type { messages as source } from "../../en/error/storage";
 export const messages = {
   "error.storage.unsupported": "該伺服器不支援儲存。",
   "error.storage.agentMissing": "該智慧體不存在。",
-  "error.storage.unreadableFile": "OpenBot 無法讀取 {path}。該檔案已損壞。",
+  "error.storage.unreadableFile": "BrewBot 無法讀取 {path}。該檔案已損壞。",
 } as const satisfies PartialTranslation<typeof source>;

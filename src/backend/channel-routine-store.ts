@@ -5,8 +5,8 @@ import type {
   ChannelRoutineRunStatus,
   CreateChannelRoutineInput,
   UpdateChannelRoutineInput,
-} from "@openbot/contracts/ipc";
-import type { OpenBotDatabase } from "./openbot-database";
+} from "@brewbot/contracts/ipc";
+import type { BrewBotDatabase } from "./openbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -27,7 +27,7 @@ export interface DueChannelRoutine {
 }
 
 export class ChannelRoutineStore extends RoutineStore {
-  constructor(database: OpenBotDatabase) {
+  constructor(database: BrewBotDatabase) {
     super(database, ROUTINE_TABLES.channel);
   }
 

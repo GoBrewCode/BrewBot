@@ -5,7 +5,7 @@ import { indexPendingMessageSearchBatch } from "./database/message-search-indexe
 import { HARNESS_APPLIED_AT, healthProblems, releasedDatabaseCases } from "./migration-harness";
 import { migration as stabilitySearchMigration } from "./migrations/0073-stability-indexes-and-search";
 import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -42,7 +42,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+  expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
     `migration to version ${version + 1} failed`,
   );
   db.exec("DROP TRIGGER stop_at_version");
@@ -52,7 +52,7 @@ function migrateToStabilitySearch(db: DatabaseSync): void {
   if (LATEST_SCHEMA_VERSION > stabilitySearchMigration.version) {
     migrateUpTo(db, stabilitySearchMigration.version);
   } else {
-    migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
   }
 }
 
@@ -268,12 +268,12 @@ describe("stability indexes and search migration", () => {
   it("matches a fresh database and maintains contentless FTS5 rows across insert, update, replace, vacuum, delete, and streaming", () => {
     const upgraded = databaseAt(PREVIOUS);
     seedThreadMessages(upgraded);
-    migrateOpenBotDatabase(upgraded, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(upgraded, { appliedAt: HARNESS_APPLIED_AT });
 
     const created = new DatabaseSync(":memory:");
     databases.push(created);
     created.exec("PRAGMA foreign_keys = ON");
-    migrateOpenBotDatabase(created, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(created, { appliedAt: HARNESS_APPLIED_AT });
     seedThreadMessages(created);
 
     for (const db of [upgraded, created]) {
@@ -291,7 +291,7 @@ describe("stability indexes and search migration", () => {
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${stabilitySearchMigration.version}
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
 
-    expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+    expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
       `migration to version ${stabilitySearchMigration.version} failed`,
     );
     expect(contents(db)).toEqual(before);
@@ -314,7 +314,7 @@ describe("stability indexes and search migration", () => {
     const before = contents(db);
     db.exec("CREATE TABLE projection_turns_thread (conflict TEXT)");
 
-    expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+    expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
       `migration to version ${stabilitySearchMigration.version} failed`,
     );
     expect(
@@ -335,11 +335,11 @@ describe("stability indexes and search migration", () => {
     const before = contents(db);
 
     db.prepare("INSERT INTO schema_migrations VALUES(?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
 
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(contents(db)).toEqual(before);
     expect(searchObjects(db)).toEqual([]);
   });
@@ -354,7 +354,7 @@ describe("stability indexes and search migration", () => {
 
     const db = databaseAt(PREVIOUS);
     seedThreadMessages(db);
-    migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
     const after = contents(db);
 
     vi.resetModules();
@@ -364,7 +364,7 @@ describe("stability indexes and search migration", () => {
     });
     const older = await import("./openbot-database-schema");
     expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateOpenBotDatabase(db)).toThrow(older.NewerDatabaseError);
+    expect(() => older.migrateBrewBotDatabase(db)).toThrow(older.NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 });

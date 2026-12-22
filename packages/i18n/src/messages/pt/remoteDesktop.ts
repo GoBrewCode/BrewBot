@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Controle remoto",
   "remoteDesktop.displayLabel": "Monitor remoto",
   "remoteDesktop.selectDisplay": "Escolher tela",
-  "remoteDesktop.backToOpenBot": "Voltar para o OpenBot",
+  "remoteDesktop.backToOpenBot": "Voltar para o BrewBot",
   "remoteDesktop.disconnect": "Encerrar conexão",
   "remoteDesktop.viewerTitle": "Desktop remoto do Sunshine",
   "remoteDesktop.viewerLoadFailed": "Não foi possível carregar o visualizador do Moonlight.",
@@ -20,7 +20,7 @@ export const messages = {
   "remoteDesktop.openFailed": "Falha ao abrir a área de trabalho",
   "remoteDesktop.notSharingTitle": "{name} não compartilha a tela",
   "remoteDesktop.notSharingDescription":
-    "O servidor impede que o OpenBot grave a tela. Nesse servidor, abra Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela, ative o OpenBot e tente de novo aqui.",
+    "O servidor impede que o BrewBot grave a tela. Nesse servidor, abra Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela, ative o BrewBot e tente de novo aqui.",
   "remoteDesktop.setup.check.screenRecording": "Gravação de tela",
   "remoteDesktop.setup.check.accessibility": "Acessibilidade",
   "remoteDesktop.setup.check.service": "Serviço do Sunshine",
@@ -41,7 +41,7 @@ export const messages = {
   "remoteDesktop.setup.startFailed": "Falha ao iniciar o teste da área de trabalho remota.",
   "remoteDesktop.setup.connectionLost": "Perdeu-se a conexão do teste.",
   "remoteDesktop.setup.hostUpdateRequired":
-    "Para verificar as permissões e testar a área de trabalho remota, atualize o OpenBot no servidor.",
+    "Para verificar as permissões e testar a área de trabalho remota, atualize o BrewBot no servidor.",
   "remoteDesktop.setup.permissions": "Permissões",
   "remoteDesktop.setup.checked": "Conferido",
   "remoteDesktop.setup.checkAgain": "Verificar de novo",
@@ -76,12 +76,12 @@ export const messages = {
   "remoteDesktop.setup.finishTest": "Encerrar teste",
   "remoteDesktop.host.questionTitle": "{name} quer controlar este computador",
   "remoteDesktop.host.questionDetail":
-    "{name} verá sua tela e poderá usar seu mouse e teclado. Se você não responder em 30 segundos, o OpenBot recusará a solicitação.",
+    "{name} verá sua tela e poderá usar seu mouse e teclado. Se você não responder em 30 segundos, o BrewBot recusará a solicitação.",
   "remoteDesktop.host.allow": "Permitir",
   "remoteDesktop.host.deny": "Negar",
   "remoteDesktop.host.startedTitle": "Controle remoto iniciado",
   "remoteDesktop.host.startedBody": "{name} está controlando este computador agora.",
-  "remoteDesktop.host.trayTooltip": "OpenBot: controle remoto ativo",
+  "remoteDesktop.host.trayTooltip": "BrewBot: controle remoto ativo",
   "remoteDesktop.host.trayControlledBy": "{name} está controlando este computador",
   "remoteDesktop.host.stopAll": "Parar todo o controle remoto",
 } as const satisfies PartialTranslation<typeof source>;

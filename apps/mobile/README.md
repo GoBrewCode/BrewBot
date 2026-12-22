@@ -413,7 +413,7 @@ start, and iOS suspends the app soon after the intent returns.
 - The App Intents, their cards and the `AppShortcutsProvider` are Swift files in `plugins/shortcuts`.
   `plugins/with-shortcuts.js` adds them to the app target, because Xcode reads the shortcuts of an
   app from that target. iOS reads the names and the phrases of the shortcuts at build time, so they
-  are English and not from the `@openbot/i18n` catalog. The text of the cards is from the catalog.
+  are English and not from the `@brewbot/i18n` catalog. The text of the cards is from the catalog.
 - The app writes `shortcuts.json` to the App Group
   (`src/features/shortcuts/model/shortcut-directory.ts`): the agents, the agent of Settings >
   Shortcuts, the app lock and the card text. Sign-out deletes it. The servers with their public
@@ -505,7 +505,7 @@ conversation settings and GPT live voice.
   languages), and the speed. Tapping a row shows the size and where the model runs, with Use,
   Download, Stop, Remove (not for the model in use) or Set up (a cloud model with no key, or a
   voice server that is not set up).
-- The models on the phone come from `@openbot/contracts/speech-models` with pinned revisions and
+- The models on the phone come from `@brewbot/contracts/speech-models` with pinned revisions and
   SHA-256: Parakeet v3, Parakeet Ultra (the sherpa-onnx int8 conversion
   `tpmaerk/parakeet-ultra-sherpa-onnx-int8` of `moondream/parakeet-ultra`, loaded like Parakeet v3),
   Parakeet Unified, Qwen3-ASR, Whisper large-v3 turbo, Zipformer Thai (the int8 icefall GigaSpeech2
@@ -535,7 +535,7 @@ conversation settings and GPT live voice.
   (`settings/voice-server`). Groq Whisper large-v3 turbo records the turn and sends it as one WAV
   file to `api.groq.com`, as the voice server path does (`src/features/voice/model/groq.ts`).
 - Whisper large-v3 turbo uses the files of the desktop (`WHISPER_TURBO_MODEL_FILES` in
-  `@openbot/contracts/speech-models`) through sherpa-onnx (`loadWhisperRecognizer` in `modules/speech`).
+  `@brewbot/contracts/speech-models`) through sherpa-onnx (`loadWhisperRecognizer` in `modules/speech`).
   The language is automatic, and each decode allows 15 tokens per second, as on the desktop, so noise
   does not make it repeat words. It needs 6 GB of memory or more.
 - The grades and speeds in `voice-models.ts` are OpenBot's estimates from the published language
@@ -1492,7 +1492,7 @@ Only fixed cause, source, operation, and provider/model fields are sent. No aler
 
 Mobile schema generation 3 adds sign-in, hosted server plans, first-run, notification settings,
 Live Activity, voice, agent template and opt-out events, `entry_point` on pairing, and `scope` on
-`usage_viewed`. The generation comes from `ANALYTICS_GENERATIONS.mobile` in `@openbot/telemetry`.
+`usage_viewed`. The generation comes from `ANALYTICS_GENERATIONS.mobile` in `@brewbot/telemetry`.
 The file queue holds at most 1,000 reports, 1 MiB, and seven days, and sends only after a local
 write succeeds. Foreground and host reconnection trigger retries. Opt-out and account changes
 clear this queue. See [the analytics contract](../../ANALYTICS.md#reliable-error-reports).

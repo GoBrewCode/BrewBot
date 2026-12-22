@@ -2,14 +2,14 @@ import { writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { type AgentProviderId, type QueueDelivery, ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@openbot/contracts/ipc";
-import { redactPostText } from "@openbot/logging";
+import { type AgentProviderId, type QueueDelivery, ROUTINE_QUIET_ANSWER_ITEM_TYPE } from "@brewbot/contracts/ipc";
+import { redactPostText } from "@brewbot/logging";
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DeliveryContext } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { isRecord } from "../src/backend/protocol";
 import type { ProviderHistoryFragment, ReadProviderHistory } from "../src/backend/provider-history";
 import {
@@ -128,7 +128,7 @@ interface Report {
 async function runProviderHistoryReimportCheck(outputPath: string): Promise<Report> {
   const databaseRoot = await mkdtemp(join(tmpdir(), "openbot-provider-history-reimport-"));
   const homeRoot = await mkdtemp(join(tmpdir(), "openbot-provider-history-reimport-home-"));
-  const database = new OpenBotDatabase(databaseRoot);
+  const database = new BrewBotDatabase(databaseRoot);
   const agentStore = new AgentStore(databaseRoot, homeRoot, database);
   const agentId = "provider-history-reimport-agent";
   try {
@@ -699,7 +699,7 @@ function splitTurn(
   ];
 }
 
-function count(database: OpenBotDatabase, sql: string, ...parameters: string[]): number {
+function count(database: BrewBotDatabase, sql: string, ...parameters: string[]): number {
   const row = database.connection.prepare(sql).get(...parameters);
   if (!isRecord(row) || typeof row.count !== "number") throw new Error("The reimport check read an invalid count.");
   return row.count;

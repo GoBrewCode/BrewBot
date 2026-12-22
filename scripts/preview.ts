@@ -1,10 +1,10 @@
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 import { packageCommand, resolvePackageBin } from "./package-bin";
 
-const logger = createOpenBotLogger("preview");
+const logger = createBrewBotLogger("preview");
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const executable = resolvePackageBin(projectRoot, "electron-vite");

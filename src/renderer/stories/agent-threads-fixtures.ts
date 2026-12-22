@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentTask,
   type ConversationMessage,
@@ -6,9 +6,9 @@ import {
   type QueueDelivery,
   routineCardMessageId,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import type { MockOpenBotOptions } from "../src/preview/mock-openbot";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import type { MockBrewBotOptions } from "../src/preview/mock-openbot";
 
 export const AGENT_ID = "chief";
 export const TABS_KEY = "openbot:thread-tabs:v1";
@@ -107,7 +107,7 @@ function snapshot(task: AgentTask, messages: ConversationMessage[]): Conversatio
   return { agentId: AGENT_ID, threadId: task.threadId, activeTurnId: task.activeTurnId, revision: 1, messages };
 }
 
-export const THREAD_OPTIONS: MockOpenBotOptions = {
+export const THREAD_OPTIONS: MockBrewBotOptions = {
   tasks: { [AGENT_ID]: THREADS },
   runtimeSnapshot: {
     threadContextStates: [
@@ -204,7 +204,7 @@ function queued(id: string, position: number, text: string): QueueDelivery {
   };
 }
 
-export const THREAD_QUEUE_OPTIONS: MockOpenBotOptions = {
+export const THREAD_QUEUE_OPTIONS: MockBrewBotOptions = {
   ...THREAD_OPTIONS,
   tasks: {
     [AGENT_ID]: THREADS.map((task) =>
@@ -240,7 +240,7 @@ export const THREAD_QUEUE_OPTIONS: MockOpenBotOptions = {
 
 const COMPETITORS_DONE = thread("competitors", "Competitor scan", "2026-08-19T10:07:00.000Z");
 
-export const UNREAD_OPTIONS: MockOpenBotOptions = {
+export const UNREAD_OPTIONS: MockBrewBotOptions = {
   ...THREAD_OPTIONS,
   tasks: { [AGENT_ID]: THREADS.map((task) => (task.id === COMPETITORS_DONE.id ? COMPETITORS_DONE : task)) },
   taskConversations: {
@@ -270,12 +270,12 @@ const NAMING = thread(
   { state: "running", outcome: null, activeTurnId: "naming-turn", naming: true },
 );
 
-export const NAMING_OPTIONS: MockOpenBotOptions = {
+export const NAMING_OPTIONS: MockBrewBotOptions = {
   ...THREAD_OPTIONS,
   tasks: { [AGENT_ID]: [NAMING, ...THREADS] },
 };
 
-export function routineThreadOptions(mode: "archive" | "many" | "history" = "archive"): MockOpenBotOptions {
+export function routineThreadOptions(mode: "archive" | "many" | "history" = "archive"): MockBrewBotOptions {
   const many = mode !== "archive";
   const start = many ? new Date(Date.now() - 130_000).toISOString() : "2026-08-19T10:01:00.000Z";
   const end = many ? new Date(Date.now() - 70_000).toISOString() : "2026-08-19T10:02:00.000Z";
@@ -414,7 +414,7 @@ const meetingMessages: ConversationMessage[] = [
   message("ready", "assistant", "The launch note is ready.", meetingTime),
 ];
 
-function meetingOptions(task: AgentTask): MockOpenBotOptions {
+function meetingOptions(task: AgentTask): MockBrewBotOptions {
   return {
     tasks: { [AGENT_ID]: [task] },
     snapshots: {
@@ -448,7 +448,7 @@ export const LIVE_MEETING_OPTIONS = meetingOptions({
 });
 export const ARCHIVED_MEETING_OPTIONS = meetingOptions(archivedMeeting);
 
-export const OLDER_MEETING_OPTIONS: MockOpenBotOptions = {
+export const OLDER_MEETING_OPTIONS: MockBrewBotOptions = {
   ...ARCHIVED_MEETING_OPTIONS,
   taskConversations: {
     [meetingThreadId]: snapshot(archivedMeeting, [

@@ -1,4 +1,4 @@
-import { followUpInstant, followUpLocalDate } from "@openbot/team-client/follow-ups";
+import { followUpInstant, followUpLocalDate } from "@brewbot/team-client/follow-ups";
 import { otherLanguage, scheduleLanguage } from "./assistance-language";
 import type { Fact } from "./assistance-store";
 import {

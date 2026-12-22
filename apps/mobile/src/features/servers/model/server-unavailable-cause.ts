@@ -1,4 +1,4 @@
-import { canAdministerServer } from "@openbot/contracts/ipc";
+import { canAdministerServer } from "@brewbot/contracts/ipc";
 import { useMobileWorkspaceSelector } from "@/features/workspace/context/mobile-workspace-context";
 import { showsOnline } from "@/features/workspace/model/server-status";
 import type { MobileServer, MobileWorkspaceState, ServerChecks } from "@/features/workspace/model/workspace-types";

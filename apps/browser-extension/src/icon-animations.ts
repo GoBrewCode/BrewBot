@@ -1,4 +1,4 @@
-import { STILL_ICONS_ATTRIBUTE } from "@openbot/ui/document-rendering";
+import { STILL_ICONS_ATTRIBUTE } from "@brewbot/ui/document-rendering";
 import { createSignal } from "solid-js";
 
 const KEY = "openbot.icon-animations.v1";

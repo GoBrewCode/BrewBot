@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
 import { createIntro, createSpring, type SpringPhysics } from "./chart-motion";
@@ -91,7 +91,7 @@ const PERCENT = 100;
 const FILL_SPRING: SpringPhysics = { stiffness: 49, damping: 14 };
 const TONE_COLORS: Readonly<Record<GaugeTone, string>> = {
   success: "var(--chart-positive)",
-  warning: "var(--openbot-warning)",
+  warning: "var(--brewbot-warning)",
   danger: "var(--chart-negative)",
 };
 

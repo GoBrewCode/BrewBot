@@ -1,5 +1,5 @@
-import type { EmailAccount, EmailFolder, EmailOverview, EmailTag } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { EmailAccount, EmailFolder, EmailOverview, EmailTag } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { Alert } from "react-native";
 import type { EmailMailbox } from "@/features/email/model/email-mailbox-store";
 import {

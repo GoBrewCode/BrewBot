@@ -1,9 +1,9 @@
-import type { AgentTaskInput, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AgentTaskInput, BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import { noteAgentRequest } from "../../agent-requests";
 
 export interface AgentTasksPort
   extends Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     | "closeTask"
     | "deleteTask"
     | "listTasks"
@@ -15,7 +15,7 @@ export interface AgentTasksPort
     | "stopRoutineRun"
     | "stopTask"
   > {
-  listTaskReads?: OpenBotDesktopApi["agent"]["listTaskReads"];
+  listTaskReads?: BrewBotDesktopApi["agent"]["listTaskReads"];
   sendToTask(
     input: AgentTaskInput & {
       text: string;
@@ -24,13 +24,13 @@ export interface AgentTasksPort
       clientMessageId: string;
     },
   ): Promise<unknown>;
-  runQueuedMessageAsTask?: OpenBotDesktopApi["agent"]["runQueuedMessageAsTask"];
-  listArchivedTasks?: OpenBotDesktopApi["agent"]["listArchivedTasks"];
-  readTaskPage?: OpenBotDesktopApi["agent"]["readTaskPage"];
-  readTaskAround?: OpenBotDesktopApi["agent"]["readTaskAround"];
-  branchTask?: OpenBotDesktopApi["agent"]["branchTask"];
+  runQueuedMessageAsTask?: BrewBotDesktopApi["agent"]["runQueuedMessageAsTask"];
+  listArchivedTasks?: BrewBotDesktopApi["agent"]["listArchivedTasks"];
+  readTaskPage?: BrewBotDesktopApi["agent"]["readTaskPage"];
+  readTaskAround?: BrewBotDesktopApi["agent"]["readTaskAround"];
+  branchTask?: BrewBotDesktopApi["agent"]["branchTask"];
   deleteTaskMessage?: ((input: { agentId: string; taskId: string; messageId: string }) => Promise<void>) | undefined;
-  queue?: Pick<OpenBotDesktopApi["agent"], "cancelQueuedMessage" | "steerQueuedMessage" | "reorderQueue"> | undefined;
+  queue?: Pick<BrewBotDesktopApi["agent"], "cancelQueuedMessage" | "steerQueuedMessage" | "reorderQueue"> | undefined;
 }
 
 export function agentTasksPort(server: string): AgentTasksPort {

@@ -4,7 +4,7 @@ import {
   type ConversationPage,
   keepsEarlierMessages,
   openExchangesOutside,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 import { replaceEqualDeep } from "@tanstack/react-query";
 import type { PushNotificationPreview } from "../../push-notifications/push-notification-inbox-model";

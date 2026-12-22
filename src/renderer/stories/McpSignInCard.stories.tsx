@@ -1,4 +1,4 @@
-import { McpSignInCard } from "@openbot/ui/features/conversation/McpSignInCard";
+import { McpSignInCard } from "@brewbot/ui/features/conversation/McpSignInCard";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
@@ -6,7 +6,7 @@ const meta = {
   title: "Conversation/MCP sign-in",
   component: McpSignInCard,
   render: (args) => (
-    <main style={{ width: "min(560px, 100vw)", padding: "var(--openbot-space-4)" }}>
+    <main style={{ width: "min(560px, 100vw)", padding: "var(--brewbot-space-4)" }}>
       <McpSignInCard {...args} />
     </main>
   ),

@@ -1,6 +1,6 @@
-import type { AgentModelOption } from "@openbot/contracts/ipc";
-import { defaultFollowUpSettings } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { defaultAssistanceSettings } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+import type { AgentModelOption } from "@brewbot/contracts/ipc";
+import { defaultFollowUpSettings } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { defaultAssistanceSettings } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { describe, expect, it } from "vitest";
 import {
   decodeAgentStatusFromMain,

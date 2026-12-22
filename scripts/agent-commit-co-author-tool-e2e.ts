@@ -3,21 +3,21 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { OPENBOT_COMMIT_TRAILER } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { OPENBOT_COMMIT_TRAILER } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { ToolApprovalDecision } from "../src/backend/agent/attention-registry";
 import { handleSetCommitCoAuthorTool } from "../src/backend/agent/commit-co-author-tool";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { PROFILE_TOOL_NAMES, profileToolErrorMessage } from "../src/backend/agent/profile-tools";
-import { openBotToolFailure } from "../src/backend/agent/routine-tools";
+import { brewBotToolFailure } from "../src/backend/agent/routine-tools";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { OPENBOT_TOOL_DEFINITIONS } from "../src/backend/openbot-tools";
 import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
 import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
@@ -75,7 +75,7 @@ const agentBrowser: AgentBrowserHost = {
 
 const defaultsPath = join(userData, "openbot-agent-defaults-v1.json");
 const agentDefaults = createAgentDefaultsPreferenceStore(defaultsPath);
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database, () => agentDefaults.get());
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 let agents: AgentService | null = null;
@@ -118,7 +118,7 @@ try {
               return answer;
             }),
         },
-      ).pipe(Effect.catch((failure) => Effect.succeed(openBotToolFailure(profileToolErrorMessage(failure.cause))))),
+      ).pipe(Effect.catch((failure) => Effect.succeed(brewBotToolFailure(profileToolErrorMessage(failure.cause))))),
     );
     const item = response.contentItems[0];
     assert.ok(item && item.type === "inputText", "The answer is text.");

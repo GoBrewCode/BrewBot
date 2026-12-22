@@ -1,7 +1,7 @@
-import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { isUpdateActivePhase, isUpdateBusyPhase } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source-english";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
+import { isUpdateActivePhase, isUpdateBusyPhase } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { sourceText } from "@brewbot/i18n/source-english";
 import { currentText, type TextValue } from "../../text";
 
 export interface UpdateStatusPresentation {

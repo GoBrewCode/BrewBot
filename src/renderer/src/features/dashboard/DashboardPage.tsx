@@ -1,10 +1,10 @@
-import { agentAccessRank, type DashboardCard, type ServerSummary } from "@openbot/contracts/ipc";
-import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
-import { DASHBOARD_REFRESH_CAPABILITY } from "@openbot/contracts/team-protocol/dashboard-v1";
-import { classifyFailure } from "@openbot/telemetry";
-import { type DashboardModelPicker, DashboardView } from "@openbot/ui/features/dashboard/DashboardView";
-import { activeDashboardPageId, DASHBOARD_CARDS_VIEW } from "@openbot/ui/features/dashboard/dashboard-pages";
-import { currentText } from "@openbot/ui/text";
+import { agentAccessRank, type DashboardCard, type ServerSummary } from "@brewbot/contracts/ipc";
+import { AGENT_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-access-v1";
+import { DASHBOARD_REFRESH_CAPABILITY } from "@brewbot/contracts/team-protocol/dashboard-v1";
+import { classifyFailure } from "@brewbot/telemetry";
+import { type DashboardModelPicker, DashboardView } from "@brewbot/ui/features/dashboard/DashboardView";
+import { activeDashboardPageId, DASHBOARD_CARDS_VIEW } from "@brewbot/ui/features/dashboard/dashboard-pages";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { appPort } from "../../app-port";

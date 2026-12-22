@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { BrowserWindow } from "electron";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("windows-topmost-keeper");
+const logger = createBrewBotLogger("windows-topmost-keeper");
 const requireModule = createRequire(import.meta.url);
 
 const TOPMOST_CHECK_MS = 2000;

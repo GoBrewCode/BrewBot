@@ -1,14 +1,14 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { CustomProviderHeader, CustomProviderInputKind, DetectedModel } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { CustomProviderHeader, CustomProviderInputKind, DetectedModel } from "@brewbot/contracts/ipc";
 import {
   CUSTOM_PROVIDER_INPUT_KINDS,
   CUSTOM_PROVIDER_REASONING_EFFORTS,
   isCustomProviderContextWindow,
   isCustomProviderMaxOutput,
   PROVIDER_DETECTION_LIMITS,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Layer, Schema } from "effect";
 import { readLimitedBody } from "../backend/limited-body";
 

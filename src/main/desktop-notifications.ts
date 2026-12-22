@@ -1,15 +1,15 @@
-import type { AgentEvent, NotificationRules, ServerNotificationLevel, ServerSummary } from "@openbot/contracts/ipc";
+import type { AgentEvent, NotificationRules, ServerNotificationLevel, ServerSummary } from "@brewbot/contracts/ipc";
 import {
   agentEventAgentId,
   agentEventCanNotify,
   agentEventNeedsUser,
   agentNotificationLevel,
-} from "@openbot/team-client/agent-notifications";
+} from "@brewbot/team-client/agent-notifications";
 import {
   notificationKindForAgentEvent,
   notificationRulesAllow,
   notificationRulesAllowMutableKind,
-} from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/notification-rules";
 import { Effect } from "effect";
 import type { Notification } from "electron";
 import type { NotificationPreferenceStore } from "./notification-preference-store";

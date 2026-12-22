@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { SIGNAL_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/messages";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { SIGNAL_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/messages";
 import { Effect } from "effect";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SignalIngress } from "../src/main/signal-ingress";

@@ -64,12 +64,12 @@ export const messages = {
   "agent.screenAsk.cover": "詳細を隠す",
   "agent.screenAsk.shortcut": "キーをクリックして、どのアプリでも使えるショートカットを設定します。",
   "agent.screenAsk.taken": "{shortcut} は使えません。別のショートカットを試してください。",
-  "agent.screenAsk.takenNotice.title": "{shortcut} で OpenBot が開きません",
+  "agent.screenAsk.takenNotice.title": "{shortcut} で BrewBot が開きません",
   "agent.screenAsk.takenNotice.description":
     "別のアプリが {shortcut} を使っています。画面について質問する別のショートカットを選んでください。",
   "agent.screenAsk.takenNotice.action": "ショートカットを選ぶ",
   "agent.screenAsk.permission":
-    "システム設定で OpenBot に画面収録を許可してください。その後、OpenBot を終了して再度開いてください。",
+    "システム設定で BrewBot に画面収録を許可してください。その後、BrewBot を終了して再度開いてください。",
   "agent.dock.label": "エージェントドック",
   "agent.dock.chatWith": "{name} とチャット",
   "agent.dock.add": "ドックに追加",

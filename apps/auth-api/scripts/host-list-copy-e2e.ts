@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual, promisify } from "node:util";
-import type { HostKeyHandover } from "@openbot/contracts/host-key-handover";
+import type { HostKeyHandover } from "@brewbot/contracts/host-key-handover";
 import { type Unstable_DevWorker, unstable_dev } from "wrangler";
 import type { AuthUser } from "../src/server/types";
 import type { ProbeRequest, ProbeResult } from "./host-list-copy-worker";

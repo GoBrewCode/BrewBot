@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@brewbot/i18n";
 import { chromium, type Locator } from "playwright-core";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/proactive-assistance");

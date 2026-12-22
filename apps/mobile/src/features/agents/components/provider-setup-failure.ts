@@ -1,4 +1,4 @@
-import { matchingSourceKeys } from "@openbot/i18n/source";
+import { matchingSourceKeys } from "@brewbot/i18n/source";
 import { router } from "expo-router";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { currentText } from "@/shared/lib/text";

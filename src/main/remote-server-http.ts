@@ -1,30 +1,30 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { addAttachmentDimensions } from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
-import { TEAM_CLIENT_KIND_HEADER } from "@openbot/contracts/team-protocol/client-kind-v1";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { addAttachmentDimensions } from "@brewbot/contracts/team-protocol/attachment-dimensions-v1";
+import { TEAM_CLIENT_KIND_HEADER } from "@brewbot/contracts/team-protocol/client-kind-v1";
 import {
   CONDITIONAL_READ_NOT_MODIFIED,
   conditionalReadEntityTag,
   conditionalReadRevisionFromEntityTag,
-} from "@openbot/contracts/team-protocol/conditional-read-v1";
-import { type TeamCurrentCapability, teamCapabilityHeaders } from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
+} from "@brewbot/contracts/team-protocol/conditional-read-v1";
+import { type TeamCurrentCapability, teamCapabilityHeaders } from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
 import {
   addPromptQuestionDetails,
   TEAM_PROMPT_DETAIL_CAPABILITY,
-} from "@openbot/contracts/team-protocol/prompt-detail-v1";
-import { type TeamSideRouteOptions, teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { addSkillSuggestionNames, SKILL_LEARNING_CAPABILITY } from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol/v1";
-import { decodeTeamProtocolV1CurrentHttpResponse } from "@openbot/contracts/team-protocol/v1-adapter";
-import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { addVoiceRecordings } from "@openbot/contracts/team-protocol/voice-message-audio-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/prompt-detail-v1";
+import { type TeamSideRouteOptions, teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
+import { addSkillSuggestionNames, SKILL_LEARNING_CAPABILITY } from "@brewbot/contracts/team-protocol/skill-learning-v1";
+import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol/v1";
+import { decodeTeamProtocolV1CurrentHttpResponse } from "@brewbot/contracts/team-protocol/v1-adapter";
+import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { addVoiceRecordings } from "@brewbot/contracts/team-protocol/voice-message-audio-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   type ConditionalReadCache,
   conditionalReadBody,
   startConditionalRead,
-} from "@openbot/team-client/conditional-read";
-import { startRemoteRequest } from "@openbot/team-client/sync-profile";
+} from "@brewbot/team-client/conditional-read";
+import { startRemoteRequest } from "@brewbot/team-client/sync-profile";
 import { Effect, Result, Schema } from "effect";
 import type { ResponseDecoder } from "./remote-host-decoding";
 import { RemoteProtocolError, RemoteRequestError } from "./remote-server-errors";

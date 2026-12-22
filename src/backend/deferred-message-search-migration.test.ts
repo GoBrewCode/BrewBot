@@ -14,7 +14,7 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 84;
 const PENDING = "thread_message_search_pending";
@@ -35,7 +35,7 @@ function open(version: number): DatabaseSync {
   databases.push(db);
   buildDatabaseAtVersion(db, version);
   seedEveryTable(db);
-  migrateOpenBotDatabase(db, { throughVersion: VERSION - 1 });
+  migrateBrewBotDatabase(db, { throughVersion: VERSION - 1 });
   db.prepare(`INSERT INTO projection_threads
     (thread_id, agent_id, title, active_turn_id, created_at, updated_at, last_event_sequence)
     VALUES (?, 'search-agent', 'Search', NULL, '2026-01-01', '2026-01-01', 1)`).run(THREAD);
@@ -45,7 +45,7 @@ function open(version: number): DatabaseSync {
 
 function upgraded(): DatabaseSync {
   const db = open(VERSION - 1);
-  migrateOpenBotDatabase(db, { throughVersion: VERSION });
+  migrateBrewBotDatabase(db, { throughVersion: VERSION });
   return db;
 }
 
@@ -124,7 +124,7 @@ describe("deferred message search migration", () => {
     const db = open(version);
     const before = readTableRows(db);
     const triggersBefore = triggers(db);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(withoutPending(readTableRows(db))).toEqual(before);
     expect(pending(db)).toEqual([]);
     expect(triggers(db)).not.toEqual(triggersBefore);
@@ -210,13 +210,13 @@ describe("deferred message search migration", () => {
     const triggersBefore = triggers(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${VERSION}
       BEGIN SELECT RAISE(ABORT, 'fixture failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
     expect(latestAppliedVersion(db)).toBe(VERSION - 1);
     expect(query(db, "SELECT name FROM sqlite_master WHERE name = ?", PENDING)).toEqual([]);
     expect(triggers(db)).toEqual(triggersBefore);
     expect(readTableRows(db)).toEqual(before);
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(withoutPending(readTableRows(db))).toEqual(before);
     addMessage(db, "message-after-retry", "completed", "a retry dingo");
     expect(pending(db)).toEqual(["message-after-retry"]);
@@ -227,10 +227,10 @@ describe("deferred message search migration", () => {
     const db = open(VERSION - 1);
     const before = readTableRows(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(readTableRows(db)).toEqual(before);
     expect(query(db, "SELECT name FROM sqlite_master WHERE name = ?", PENDING)).toEqual([]);
   });
@@ -240,7 +240,7 @@ describe("deferred message search migration", () => {
     addMessage(db, "message-queued", "completed", "a queued bilby");
     const before = readTableRows(db);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(VERSION);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expect(pending(db)).toEqual(["message-queued"]);
     expectHealthy(db);

@@ -1,10 +1,10 @@
-import type { RoutineCalendarOwner } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
+import type { RoutineCalendarOwner } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
 import {
   buildRoutineCalendar,
   buildWorkflowCalendar,
   type RoutineCalendarSource,
-} from "@openbot/team-client/routine-calendar";
+} from "@brewbot/team-client/routine-calendar";
 import { Effect } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import type { WorkflowsHandle } from "../backend/workflows/workflows";

@@ -6,9 +6,9 @@ import {
   type UiFormField,
   type UiFormOptionsField,
   type UiFormBlock as UiFormSpec,
-} from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n";
-import { Button, Field, Input, KeyRound, Lock, NativeSelect, Textarea } from "@openbot/ui";
+} from "@brewbot/contracts/ui-blocks";
+import { sourceText } from "@brewbot/i18n";
+import { Button, Field, Input, KeyRound, Lock, NativeSelect, Textarea } from "@brewbot/ui";
 import { createEffect, createSignal, createStore, createUniqueId, For, Show, untrack } from "solid-js";
 import { useText } from "../../../text";
 import { cx } from "../../../utils";

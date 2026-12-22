@@ -1,31 +1,31 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
+import { isAvatarMimeType } from "@brewbot/contracts/avatar-images";
 import {
   parseBillingPlanChangeRequest,
   parseBillingPlanMoveRequest,
   parseBillingPortalRequest,
   parseBillingStorageRequest,
-} from "@openbot/contracts/billing";
-import { parseBillingDetailsRequest } from "@openbot/contracts/billing-details";
-import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@openbot/contracts/company-sign-in";
+} from "@brewbot/contracts/billing";
+import { parseBillingDetailsRequest } from "@brewbot/contracts/billing-details";
+import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@brewbot/contracts/company-sign-in";
 import {
   CREDITS_UNAVAILABLE_STATE,
   EMPTY_CREDIT_ACTIVITY,
   parseCreditCheckoutRequest,
   parseCreditRedeemRequest,
   parseCreditTransferRequest,
-} from "@openbot/contracts/credits";
-import { parseHostedServerLifecycleInput } from "@openbot/contracts/hosted-servers";
+} from "@brewbot/contracts/credits";
+import { parseHostedServerLifecycleInput } from "@brewbot/contracts/hosted-servers";
 import {
   LICENSE_UNAVAILABLE_STATE,
   parseLicenseCheckoutRequest,
   parseLicensePlanRequest,
   parseLicenseRenewalRequest,
   parseLicenseUsersRequest,
-} from "@openbot/contracts/license";
-import { parsePromotionCode } from "@openbot/contracts/promotion-code";
-import { isReferralCode } from "@openbot/contracts/referral";
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/license";
+import { parsePromotionCode } from "@brewbot/contracts/promotion-code";
+import { isReferralCode } from "@brewbot/contracts/referral";
+import { type DynamicRecord, isBoolean, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect } from "effect";
 import { type AccountAttribution, requestFirstTouch } from "./account-attribution";
 import type { AccountDeletion } from "./account-deletion";

@@ -5,7 +5,7 @@ import {
   isDownloadableProvider,
   isManagedRuntimeProvider,
   type ManagedProviderId,
-} from "@openbot/contracts/agent-providers";
+} from "@brewbot/contracts/agent-providers";
 import {
   type AgentProviderId,
   type ConnectProviderAccountInput,
@@ -20,11 +20,11 @@ import {
   type SetLiveVoiceAccountInput,
   type SetProviderAccountPoolInput,
   type SetProviderApiKeyInput,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { decodeLiveVoiceAccount } from "@openbot/contracts/team-protocol/live-voice-account-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { decodeLiveVoiceAccount } from "@brewbot/contracts/team-protocol/live-voice-account-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { isGoogleLocalSignInPage } from "../../backend/acp-sign-in";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
@@ -214,13 +214,13 @@ export function parseProviderApiKeyInput(value: unknown): SetProviderApiKeyInput
 
 function parseManagedProviderId(value: unknown): ManagedProviderId {
   const provider = parseProviderId(value);
-  if (!isManagedRuntimeProvider(provider)) throw new Error("OpenBot does not manage this provider's CLI.");
+  if (!isManagedRuntimeProvider(provider)) throw new Error("BrewBot does not manage this provider's CLI.");
   return provider;
 }
 
 export function parseDownloadableProviderId(value: unknown): DownloadableProviderId {
   const provider = parseProviderId(value);
-  if (!isDownloadableProvider(provider)) throw new Error("OpenBot does not manage this provider's CLI.");
+  if (!isDownloadableProvider(provider)) throw new Error("BrewBot does not manage this provider's CLI.");
   return provider;
 }
 

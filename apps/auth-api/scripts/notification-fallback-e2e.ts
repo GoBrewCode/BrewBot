@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { NOTIFICATION_SEALED_LIMIT, NOTIFICATION_SOUND_FILES } from "@openbot/contracts/notification-relay";
-import { TRANSLATED_LOCALES } from "@openbot/i18n";
-import { mobileTranslateFor } from "@openbot/i18n/mobile";
+import { NOTIFICATION_SEALED_LIMIT, NOTIFICATION_SOUND_FILES } from "@brewbot/contracts/notification-relay";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n";
+import { mobileTranslateFor } from "@brewbot/i18n/mobile";
 import { Effect } from "effect";
 import { ApnsRelaySender, readNotificationRelayPush } from "../src/server/live-activity-relay";
 

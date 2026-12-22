@@ -1,7 +1,7 @@
-import { ProviderLogo } from "@openbot/brand";
-import { agentProviderName, poolsProviderAccounts } from "@openbot/contracts/ipc";
-import { planLimitWindowKind, usagePaceRemainingPercent } from "@openbot/team-client/plan-limits";
-import { Button, ChartArea, Layers, RefreshCw, toast } from "@openbot/ui";
+import { ProviderLogo } from "@brewbot/brand";
+import { agentProviderName, poolsProviderAccounts } from "@brewbot/contracts/ipc";
+import { planLimitWindowKind, usagePaceRemainingPercent } from "@brewbot/team-client/plan-limits";
+import { Button, ChartArea, Layers, RefreshCw, toast } from "@brewbot/ui";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import { AccountUsageBar, AccountUsagePaceToggle, AccountUsageWindowList } from "../account/AccountUsageDetails";

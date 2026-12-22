@@ -8,11 +8,11 @@ export const messages = {
   "status.messaging.requestRefused":
     "Uma mensagem de {name} não chegou ao agente porque havia muitas solicitações na fila. Envie de novo quando o agente estiver livre.",
   "status.messaging.failed":
-    "O OpenBot não conseguiu concluir esta solicitação. O anfitrião do OpenBot tem os detalhes.",
+    "O BrewBot não conseguiu concluir esta solicitação. O anfitrião do BrewBot tem os detalhes.",
   "status.messaging.stalled":
-    "O agente não mostrou progresso por muito tempo, então o OpenBot encerrou esta solicitação. Envie a mensagem de novo.",
-  "status.messaging.noAnswer": "O OpenBot terminou sem uma resposta escrita.",
-  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Slack Orchestrator no OpenBot.",
+    "O agente não mostrou progresso por muito tempo, então o BrewBot encerrou esta solicitação. Envie a mensagem de novo.",
+  "status.messaging.noAnswer": "O BrewBot terminou sem uma resposta escrita.",
+  "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Slack Orchestrator no BrewBot.",
   "status.messaging.delegated": "Um colega de equipe está cuidando disso. A resposta chega aqui.",
   "status.messaging.delegatedBehindOtherWork":
     "Um colega vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
@@ -21,7 +21,7 @@ export const messages = {
     "O colega {agent} vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
   "status.messaging.stopped": "Parou.",
   "status.messaging.stop": "Parar",
-  "status.messaging.approvalTitle": "O OpenBot precisa de aprovação para continuar.",
+  "status.messaging.approvalTitle": "O BrewBot precisa de aprovação para continuar.",
   "status.messaging.approvalTitleTeammate": "O colega {agent} pede aprovação para continuar.",
   "status.messaging.approvalCommand": "Rodar um comando",
   "status.messaging.approvalFileChange": "Modificar arquivos",
@@ -30,41 +30,41 @@ export const messages = {
   "status.messaging.deny": "Recusar",
   "status.messaging.approvedBy": "{user} aprovou.",
   "status.messaging.deniedBy": "{user} recusou.",
-  "status.messaging.answeredOnHost": "Respondido no anfitrião do OpenBot.",
+  "status.messaging.answeredOnHost": "Respondido no anfitrião do BrewBot.",
   "status.messaging.requestInactive": "Esta solicitação já não está ativa.",
-  "status.messaging.onlyRequester": "Só {user} pode fazer isso. O anfitrião do OpenBot também pode responder.",
-  "status.messaging.hostOnly": "Só o anfitrião do OpenBot pode responder a esta solicitação.",
+  "status.messaging.onlyRequester": "Só {user} pode fazer isso. O anfitrião do BrewBot também pode responder.",
+  "status.messaging.hostOnly": "Só o anfitrião do BrewBot pode responder a esta solicitação.",
   "status.messaging.filesSkipped": "Alguns arquivos ficaram de fora: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Responde pelo Slack e consulta a equipe",
   "status.messaging.discordNoAgent":
-    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Discord no OpenBot.",
+    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Discord no BrewBot.",
   "status.messaging.discordOrchestratorName": "Orquestrador do Discord",
   "status.messaging.discordOrchestratorTitle": "Responde no Discord e consulta a equipe",
   "status.messaging.integrationsSection": "Integrações",
-  "status.messaging.signInReceived": "O OpenBot recebeu a instalação do Slack. Pode fechar esta aba.",
-  "status.messaging.signInUnknown": "O OpenBot não iniciou esta instalação do Slack. Inicie-a de novo no OpenBot.",
+  "status.messaging.signInReceived": "O BrewBot recebeu a instalação do Slack. Pode fechar esta aba.",
+  "status.messaging.signInUnknown": "O BrewBot não iniciou esta instalação do Slack. Inicie-a de novo no BrewBot.",
   "status.messaging.telegramNoAgent":
-    "Nenhum agente pode responder aqui ainda. No OpenBot, abra Loja > Apps > Telegram e clique em Adicionar agente.",
+    "Nenhum agente pode responder aqui ainda. No BrewBot, abra Loja > Apps > Telegram e clique em Adicionar agente.",
   "status.messaging.telegramLinked":
-    "O OpenBot está conectado a este chat. Mencione {bot} ou responda a uma mensagem do OpenBot para falar com os agentes.",
+    "O BrewBot está conectado a este chat. Mencione {bot} ou responda a uma mensagem do BrewBot para falar com os agentes.",
   "status.messaging.telegramNotLinked":
-    "O OpenBot não está conectado a este chat. Para conectá-lo, abra o app OpenBot, vá em Loja → Apps → Telegram e selecione “Adicionar a um grupo” ou “Abrir um chat direto”.",
+    "O BrewBot não está conectado a este chat. Para conectá-lo, abra o app BrewBot, vá em Loja → Apps → Telegram e selecione “Adicionar a um grupo” ou “Abrir um chat direto”.",
   "status.messaging.telegramLinkTaken":
-    "Outra conta do OpenBot está conectada a este chat. Para conectá-lo ao seu OpenBot, primeiro desconecte-o na outra conta: Loja → Apps → Telegram → “Desconectar”.",
+    "Outra conta do BrewBot está conectada a este chat. Para conectá-lo ao seu BrewBot, primeiro desconecte-o na outra conta: Loja → Apps → Telegram → “Desconectar”.",
   "status.messaging.telegramLinkLimit":
-    "Este servidor do OpenBot tem o número máximo de chats do Telegram. Para conectar este chat, desconecte outro chat no OpenBot: Loja → Apps → Telegram.",
+    "Este servidor do BrewBot tem o número máximo de chats do Telegram. Para conectar este chat, desconecte outro chat no BrewBot: Loja → Apps → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Este link expirou ou já foi usado. No OpenBot, vá em Loja → Apps → Telegram e selecione de novo “Abrir um chat direto” ou “Adicionar a um grupo”.",
+    "Este link expirou ou já foi usado. No BrewBot, vá em Loja → Apps → Telegram e selecione de novo “Abrir um chat direto” ou “Adicionar a um grupo”.",
   "status.messaging.telegramLinkFailed":
-    "O OpenBot não conseguiu conectar este chat. Aguarde alguns minutos. Depois, no OpenBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo” ou “Abrir um chat direto”.",
+    "O BrewBot não conseguiu conectar este chat. Aguarde alguns minutos. Depois, no BrewBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo” ou “Abrir um chat direto”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "O OpenBot não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do OpenBot tem o número máximo de chats ou outra conta do OpenBot está conectada a este grupo. No OpenBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
+    "O BrewBot não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do BrewBot tem o número máximo de chats ou outra conta do BrewBot está conectada a este grupo. No BrewBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
   "status.messaging.telegramOrchestratorName": "Orquestrador do Telegram",
   "status.messaging.telegramOrchestratorTitle": "Responde no Telegram e consulta a equipe",
   "status.messaging.whatsappGroupFailed": "Não consegui concluir sua solicitação.",
   "status.messaging.whatsappNoAgent":
-    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no OpenBot.",
+    "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no BrewBot.",
   "status.messaging.whatsappApprovalMenu": "Responda 1 para aprovar ou 2 para recusar.",
   "status.messaging.whatsappStopMenu": "Responda “stop” para parar.",
   "status.messaging.whatsappPairingCode":
@@ -72,13 +72,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Agora você pode enviar solicitações para este número.",
   "status.messaging.whatsappOwnChat": "Mensagem para você mesmo",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *O OpenBot está conectado*\n\nEscreva aqui para pedir aos seus agentes. O WhatsApp Orchestrator responde ou passa o trabalho para o agente certo.\n\nEnvie *stop* para parar um pedido.",
+    "👋 *O BrewBot está conectado*\n\nEscreva aqui para pedir aos seus agentes. O WhatsApp Orchestrator responde ou passa o trabalho para o agente certo.\n\nEnvie *stop* para parar um pedido.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *O OpenBot está conectado*\n\nAs pessoas que você permitir no OpenBot já podem escrever para este número. Uma pessoa nova recebe um código: aprove-o no OpenBot, em Pedidos.\n\nEnvie *stop* para parar um pedido.",
+    "👋 *O BrewBot está conectado*\n\nAs pessoas que você permitir no BrewBot já podem escrever para este número. Uma pessoa nova recebe um código: aprove-o no BrewBot, em Pedidos.\n\nEnvie *stop* para parar um pedido.",
   "status.messaging.whatsappOtherOpenBot":
-    "Outro OpenBot está conectado a este número do WhatsApp, então você pode receber duas respostas. Para corrigir, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o OpenBot que você não usa.",
+    "Outro BrewBot está conectado a este número do WhatsApp, então você pode receber duas respostas. Para corrigir, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o BrewBot que você não usa.",
   "status.messaging.whatsappPaused":
-    "O OpenBot parou de responder aqui por 10 minutos: chegaram mensagens demais em pouco tempo. Se outro OpenBot estiver conectado a este número, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o OpenBot que você não usa.",
+    "O BrewBot parou de responder aqui por 10 minutos: chegaram mensagens demais em pouco tempo. Se outro BrewBot estiver conectado a este número, abra Dispositivos conectados no WhatsApp do seu celular e desconecte o BrewBot que você não usa.",
   "status.messaging.whatsappNotDelivered": "O WhatsApp não aceitou esta resposta, então a pessoa não a recebeu.",
   "status.messaging.whatsappPartlyDelivered":
     "O WhatsApp não aceitou toda esta resposta, então a pessoa recebeu só uma parte.",

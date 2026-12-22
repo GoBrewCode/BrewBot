@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { registerSecretValue } from "@openbot/logging";
+import { registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { handleDataTool, QUERY_PAGE_BYTES } from "../src/backend/agent/data-tools";
@@ -19,7 +19,7 @@ import {
 } from "../src/backend/agent-data/agent-database-supervisor";
 import { AgentTables } from "../src/backend/agent-data/agent-tables";
 import { AgentStore } from "../src/backend/agent-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-database-host-start-e2e");
 const HOST = resolve(import.meta.dirname, "../src/backend/agent-data/agent-database-host.ts");
@@ -126,7 +126,7 @@ async function checkTwoProfiles(home: string) {
   const openProfile = async (name: string) => {
     const userData = join(home, name);
     await mkdir(userData, { recursive: true });
-    const store = new AgentStore(userData, home, new OpenBotDatabase(userData));
+    const store = new AgentStore(userData, home, new BrewBotDatabase(userData));
     await Effect.runPromise(store.initialize());
     const tables = new AgentTables({
       sharedRoot: store.sharedRoot,

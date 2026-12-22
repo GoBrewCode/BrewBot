@@ -1,5 +1,5 @@
-import type { BrowserChallenge } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import type { BrowserChallenge } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Option } from "effect";
 import type { WebContents } from "electron";
 import {
@@ -263,7 +263,7 @@ export function describeChallenge(
       vendor: clearedVendor,
       status: "cleared",
       waitedMs,
-      next: "The security check passed while OpenBot waited. Continue with this snapshot.",
+      next: "The security check passed while BrewBot waited. Continue with this snapshot.",
     };
   return undefined;
 }

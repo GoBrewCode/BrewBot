@@ -1,4 +1,4 @@
-import type { EmailDraftRef, EmailMessageRef } from "@openbot/contracts/ipc";
+import type { EmailDraftRef, EmailMessageRef } from "@brewbot/contracts/ipc";
 import type { MobileEmailHost } from "@/features/email/api/email-host";
 import { plainRef } from "./compose-reply";
 

@@ -1,4 +1,4 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
+import type { BillingCurrency } from "@brewbot/contracts/billing";
 import { useMemo } from "react";
 import { HeaderChoiceMenu } from "@/features/settings/components/header-choice-menu";
 import { useText } from "@/shared/lib/text";

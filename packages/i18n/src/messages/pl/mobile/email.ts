@@ -7,7 +7,7 @@ export const messages = {
   "mobile.email.mailboxes.done": "Zakończ edycję",
   "mobile.email.title": "E-mail",
   "mobile.email.title.switch": "{place}. Wybierz skrzynkę",
-  "mobile.email.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby używać e-maila na telefonie.",
+  "mobile.email.unsupported": "Zaktualizuj BrewBot na tym serwerze, aby używać e-maila na telefonie.",
   "mobile.email.offline": "Połącz się z tym serwerem, aby zobaczyć jego e-maile.",
   "mobile.email.folder.title": "Folder",
   "mobile.email.folderIcon.title": "Ikona",
@@ -182,5 +182,5 @@ export const messages = {
   "mobile.email.toast.syncTitle": "Wczytywanie poczty dla {address}",
   "mobile.email.toast.syncProgress": "{loaded} z {total}",
   "mobile.email.toast.limitedTitle": "Serwer poczty ogranicza {address}",
-  "mobile.email.toast.limitedRetry": "OpenBot spróbuje ponownie o {time}",
+  "mobile.email.toast.limitedRetry": "BrewBot spróbuje ponownie o {time}",
 } as const satisfies PartialTranslation<typeof source>;

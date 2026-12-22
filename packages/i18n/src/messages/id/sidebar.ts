@@ -148,7 +148,7 @@ export const messages = {
   "sidebar.delete.pending": "Menghapus…",
   "sidebar.delete.title": "Hapus {name}?",
   "sidebar.delete.agentDescription":
-    "Tindakan ini menghapus agen dan percakapan OpenBot-nya dari aplikasi. Antrean, memori, rutinitas, dan ruang kerjanya dihapus. Riwayat yang disimpan secara terpisah oleh penyedia CLI yang terhubung tidak dihapus.",
+    "Tindakan ini menghapus agen dan percakapan BrewBot-nya dari aplikasi. Antrean, memori, rutinitas, dan ruang kerjanya dihapus. Riwayat yang disimpan secara terpisah oleh penyedia CLI yang terhubung tidak dihapus.",
   "sidebar.delete.channelDescription":
     "Tindakan ini menghentikan saluran. Riwayatnya tetap tersedia di Saluran yang dihapus hanya untuk pratinjau. Anda dapat memulihkannya dari sana. Agen anggota tetap ada.",
   "sidebar.delete.sectionDescription":
@@ -193,6 +193,6 @@ export const messages = {
   "sidebar.community.title": "Mari bergabung.",
   "sidebar.community.body": "Anda punya tempat di masa depan AI. Bergabunglah dengan komunitas di Discord dan X.",
   "sidebar.community.joinDiscord": "Gabung di Discord",
-  "sidebar.community.followX": "Ikuti OpenBot di X",
+  "sidebar.community.followX": "Ikuti BrewBot di X",
   "sidebar.community.dismiss": "Tutup undangan komunitas",
 } as const satisfies PartialTranslation<typeof source>;

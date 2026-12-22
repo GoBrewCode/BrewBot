@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import {
   type AgentEvent,
   type AgentSummary,
@@ -10,13 +10,13 @@ import {
   type QueueDeliveryStatus,
   type QueueHold,
   type QueueSnapshot,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect, type Scope } from "effect";
 import { isMailboxMessageCopy } from "../conversation-snapshots";
 import { withoutQueuePositions } from "../database/conversation-writer";
 import { turnStartedAt } from "../delivery-turn-start";
 import type { MailboxStore } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { conversationContentSignature } from "./delivery-content";
 import type { RoutineScheduler } from "./routine-scheduler";
@@ -41,7 +41,7 @@ export interface MailboxSyncHooks {
 }
 
 export interface MailboxSyncOptions {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   mailbox: MailboxStore;
   conversation: ConversationRuntime;
   routines: RoutineScheduler;
@@ -50,7 +50,7 @@ export interface MailboxSyncOptions {
 }
 
 export class MailboxSync {
-  readonly #database: OpenBotDatabase;
+  readonly #database: BrewBotDatabase;
   readonly #mailbox: MailboxStore;
   readonly #conversation: ConversationRuntime;
   readonly #routines: RoutineScheduler;

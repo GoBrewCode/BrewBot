@@ -1,5 +1,5 @@
-import type { AgentTemplatePreview } from "@openbot/contracts/ipc";
-import { avatarDefaultSeed } from "@openbot/ui/bloub-avatar";
+import type { AgentTemplatePreview } from "@brewbot/contracts/ipc";
+import { avatarDefaultSeed } from "@brewbot/ui/bloub-avatar";
 import { createSignal, onSettled, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { renderAgentTemplateCard } from "../src/features/agent-templates/agent-template-card";
@@ -23,10 +23,10 @@ function CardPreview(props: { preview: () => Promise<AgentTemplatePreview> }) {
     };
   });
   return (
-    <div style={{ padding: "24px", background: "var(--openbot-bg-notch)", "min-height": "100vh" }}>
+    <div style={{ padding: "24px", background: "var(--brewbot-bg-notch)", "min-height": "100vh" }}>
       <Show
         when={url()}
-        fallback={<p style={{ color: "var(--openbot-text-primary)" }}>{error() ?? "Drawing the card…"}</p>}
+        fallback={<p style={{ color: "var(--brewbot-text-primary)" }}>{error() ?? "Drawing the card…"}</p>}
       >
         {(src) => <img src={src()} alt="Agent share card" width={1200} height={630} style={{ display: "block" }} />}
       </Show>

@@ -9,7 +9,7 @@ import {
   WidgetDesignError,
   type WidgetDesignFamily,
   type WidgetPictureInfo,
-} from "@openbot/contracts/custom-widget-design";
+} from "@brewbot/contracts/custom-widget-design";
 import {
   CUSTOM_WIDGET_ACCENTS,
   CUSTOM_WIDGET_HEALTH_DAYS,
@@ -23,9 +23,9 @@ import {
   decodeCustomWidgetBody,
   decodeCustomWidgetHealthSource,
   decodeCustomWidgetName,
-} from "@openbot/contracts/custom-widgets";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/custom-widgets";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
 import {
@@ -51,7 +51,7 @@ import {
   widgetPictureKeys,
 } from "./custom-widget-checks";
 import { CUSTOM_WIDGET_PREVIEW_WIDTH, customWidgetPreviewHtml } from "./custom-widget-preview";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
 export const CUSTOM_WIDGET_TOOL = "home_screen_widget";
 
@@ -60,7 +60,7 @@ export type AgentCustomWidgets = Pick<
   "snapshot" | "find" | "create" | "update" | "remove" | "removeAgent" | "readPicture" | "refreshNow"
 >;
 
-export const CUSTOM_WIDGET_TOOL_DESCRIPTION = `Make and update the user's Home Screen widgets of the OpenBot phone app (iOS and Android). Use it for every widget request; never build a page or file for one. For a custom look, give design: a background (color, gradient, or a picture you made with tone and dim) and one part tree for each of small, medium, large and extraLarge, with values for the data. The phone draws it natively inside the system margins. OpenBot checks each design for legible contrast, missing values and pictures, and size fit, and refuses it with the path of each problem. Always call preview and look at the images before create or a design update. pictures maps a picture key to a PNG, JPEG or WebP file up to 1 MB. values sets the values of a saved design; refresh updates them. Simple layouts without design: number, progress, list, text. list gives the widgets of the people who asked. create works only in your own chat. For the user's place, use openbot.request_location. After create, tell the user to add the OpenBot "Custom widget" from the Home Screen widget gallery and choose this widget (iPhone: touch and hold it, then Edit Widget), or to see it at Settings > Widgets.`;
+export const CUSTOM_WIDGET_TOOL_DESCRIPTION = `Make and update the user's Home Screen widgets of the BrewBot phone app (iOS and Android). Use it for every widget request; never build a page or file for one. For a custom look, give design: a background (color, gradient, or a picture you made with tone and dim) and one part tree for each of small, medium, large and extraLarge, with values for the data. The phone draws it natively inside the system margins. BrewBot checks each design for legible contrast, missing values and pictures, and size fit, and refuses it with the path of each problem. Always call preview and look at the images before create or a design update. pictures maps a picture key to a PNG, JPEG or WebP file up to 1 MB. values sets the values of a saved design; refresh updates them. Simple layouts without design: number, progress, list, text. list gives the widgets of the people who asked. create works only in your own chat. For the user's place, use openbot.request_location. After create, tell the user to add the BrewBot "Custom widget" from the Home Screen widget gallery and choose this widget (iPhone: touch and hold it, then Edit Widget), or to see it at Settings > Widgets.`;
 
 const WIDGET_EXAMPLE = [
   'P={"type":"hstack","spacing":6,"children":[{"type":"icon","name":{"value":"icon"},"size":20,"color":"#FFFFFF"},{"type":"text","text":"{city}","style":"footnote","weight":"semibold","color":"#FFFFFF"}]}',
@@ -76,10 +76,10 @@ const inside = (family: WidgetDesignFamily) =>
 
 export const CUSTOM_WIDGET_GUIDANCE = [
   "List first and update a match instead of making a second widget. Write short labels in the user's language. Show no secrets or private data that the user did not ask for: the Home Screen shows it.",
-  `Follow the Apple and Android widget guidelines: one clear focus, read at a glance, real data, legible text, no decoration that hides the data. OpenBot adds the ${WIDGET_CONTENT_MARGIN} pt margins and ${WIDGET_CORNER_RADIUS} pt corners: add no outer padding, and keep inner radii at 16 or less. Space inside the margins, in pt: ${WIDGET_DESIGN_FAMILIES.map(inside).join(", ")}. Design all four sizes. extraLarge is tall (a full iPhone Home Screen page): use its height for more data, such as more rows or a second chart.`,
+  `Follow the Apple and Android widget guidelines: one clear focus, read at a glance, real data, legible text, no decoration that hides the data. BrewBot adds the ${WIDGET_CONTENT_MARGIN} pt margins and ${WIDGET_CORNER_RADIUS} pt corners: add no outer padding, and keep inner radii at 16 or less. Space inside the margins, in pt: ${WIDGET_DESIGN_FAMILIES.map(inside).join(", ")}. Design all four sizes. extraLarge is tall (a full iPhone Home Screen page): use its height for more data, such as more rows or a second chart.`,
   "Parts: vstack, hstack, zstack (children, spacing, align, padding, background, radius, fill), text (text with {key} slots, style, weight, design, color, lines, align), date (date, display time, date, relative or timer), icon, picture, shape, chart (bar, line or area; points, labels), progress (bar or ring, label), spacer. Spacing is 8 when not given; vstack aligns at the start, hstack at the center; the root fills the space. Text styles go from caption2 (11 pt) to largeTitle (34 pt).",
   "A polished background is a gradient of 2 or 3 near colors, or a picture: ask generate_image for a scenic picture with no text, about 1000 px; give its tone (dark or light) and dim (0 to 0.7).",
-  "OpenBot checks contrast in light and dark mode: text below title3 needs 4.5:1, larger text, icons, charts and progress 3:1. Chart and progress labels use their part color. A picture counts as #595959 (tone dark) or #C8C8C8 (tone light), darkened by dim. primary, secondary and tertiary change with the mode: on a fixed color, a gradient or a picture use hex or {light, dark} colors. Put no text over a picture part.",
+  "BrewBot checks contrast in light and dark mode: text below title3 needs 4.5:1, larger text, icons, charts and progress 3:1. Chart and progress labels use their part color. A picture counts as #595959 (tone dark) or #C8C8C8 (tone light), darkened by dim. primary, secondary and tertiary change with the mode: on a fixed color, a gradient or a picture use hex or {light, dark} colors. Put no text over a picture part.",
   'Put changing data in values: {key} in text, {"value": key} for a date, an icon name, chart points and labels, and a progress value.',
   'refresh keeps values current with no model: {command, everyMinutes}, last output line {"values": {...}}, test with action refresh; or {health} for Apple Health. Icon action refresh refreshes.',
   "Call preview, look at both images, fix each problem, then create with the same design and pictures. Without a custom look, the layouts number, progress, list and text also work.",
@@ -173,7 +173,7 @@ const LAYOUT_CONTENT: Record<FixedLayout, readonly ContentField[]> = {
 };
 
 const NEXT_AFTER_CREATE =
-  'Tell the user to add the OpenBot "Custom widget" from the Home Screen widget gallery and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the OpenBot app when a newer version is in the store.';
+  'Tell the user to add the BrewBot "Custom widget" from the Home Screen widget gallery and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the BrewBot app when a newer version is in the store.';
 
 const NEXT_WITHOUT_REFRESH =
   "If its data changes, offer to keep it current with refresh: a command, or Apple Health on iPhone. Offer a routine only when an update needs your judgment.";
@@ -191,10 +191,10 @@ interface DesignInput {
 type ToolEffect = Effect.Effect<DynamicToolResult, StoredStateFailure>;
 
 function failed(message: string): ToolEffect {
-  return Effect.succeed(openBotToolFailure(message));
+  return Effect.succeed(brewBotToolFailure(message));
 }
 
-function designFailure(error: string, problems: readonly WidgetDesignProblem[]): OpenBotToolResponse {
+function designFailure(error: string, problems: readonly WidgetDesignProblem[]): BrewBotToolResponse {
   return {
     success: false,
     contentItems: [{ type: "inputText", text: JSON.stringify({ error, problems }) }],
@@ -325,8 +325,8 @@ function refreshIconProblem(design: CustomWidgetDesign | null, refreshes: boolea
 
 function refused(failure: StoredStateFailure) {
   return failure.cause instanceof CustomWidgetChangeRefused
-    ? Effect.succeed(openBotToolFailure(failure.cause.message))
-    : Effect.fail(new StoredStateFailure({ cause: new Error("OpenBot could not save the widget.") }));
+    ? Effect.succeed(brewBotToolFailure(failure.cause.message))
+    : Effect.fail(new StoredStateFailure({ cause: new Error("BrewBot could not save the widget.") }));
 }
 
 function pictureType(bytes: Uint8Array): CustomWidgetPictureType | null {
@@ -369,7 +369,7 @@ function pictureInfo(file: CustomWidgetPictureFile): WidgetPictureInfo {
   return { key: file.key, type: file.type, bytes: file.bytes.byteLength, hash: customWidgetPictureHash(file.bytes) };
 }
 
-function decodedDesign(raw: unknown): CustomWidgetDesign | OpenBotToolResponse {
+function decodedDesign(raw: unknown): CustomWidgetDesign | BrewBotToolResponse {
   try {
     if (!isDynamicRecord(raw)) return decodeCustomWidgetDesign(raw);
     const { pictures: _pictures, ...rest } = raw;
@@ -383,7 +383,7 @@ function decodedDesign(raw: unknown): CustomWidgetDesign | OpenBotToolResponse {
   }
 }
 
-function isFailure(value: CustomWidgetDesign | OpenBotToolResponse): value is OpenBotToolResponse {
+function isFailure(value: CustomWidgetDesign | BrewBotToolResponse): value is BrewBotToolResponse {
   return "contentItems" in value;
 }
 
@@ -397,15 +397,15 @@ function designInput(
   current: StoredCustomWidget | undefined,
   args: CustomWidgetToolArguments,
   context: CustomWidgetToolContext,
-): Effect.Effect<DesignInput | OpenBotToolResponse, StoredStateFailure> {
+): Effect.Effect<DesignInput | BrewBotToolResponse, StoredStateFailure> {
   return Effect.gen(function* () {
     const decoded = decodedDesign(raw);
     if (isFailure(decoded)) return decoded;
     const entries = Object.entries(args.pictures ?? {});
     if (entries.length > WIDGET_DESIGN_LIMITS.pictures)
-      return openBotToolFailure(`pictures can have at most ${WIDGET_DESIGN_LIMITS.pictures} pictures.`);
+      return brewBotToolFailure(`pictures can have at most ${WIDGET_DESIGN_LIMITS.pictures} pictures.`);
     const read = yield* Effect.result(Effect.forEach(entries, ([key, path]) => readPictureFile(key, path, context)));
-    if (Result.isFailure(read)) return openBotToolFailure(read.failure.reason);
+    if (Result.isFailure(read)) return brewBotToolFailure(read.failure.reason);
     const files = read.success;
     const used = widgetPictureKeys(decoded);
     const unused = files.filter((file) => !used.has(file.key)).map((file) => file.key);
@@ -430,16 +430,16 @@ function designInput(
   });
 }
 
-function checkedDesign(input: DesignInput): DesignInput | OpenBotToolResponse {
+function checkedDesign(input: DesignInput): DesignInput | BrewBotToolResponse {
   const problems = checkCustomWidgetDesign(input.design);
   if (problems.length === 0) return input;
   return designFailure(
-    "OpenBot refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
+    "BrewBot refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
     problems,
   );
 }
 
-function isDesignInput(value: DesignInput | OpenBotToolResponse): value is DesignInput {
+function isDesignInput(value: DesignInput | BrewBotToolResponse): value is DesignInput {
   return "design" in value;
 }
 
@@ -452,11 +452,11 @@ function previewWidget(
   return Effect.gen(function* () {
     const capture = context.capture;
     if (!capture)
-      return openBotToolFailure("This OpenBot cannot draw a preview. Check the design by its problems only.");
+      return brewBotToolFailure("This BrewBot cannot draw a preview. Check the design by its problems only.");
     const saved = savedDesign(current);
     const raw = args.design ?? saved ?? undefined;
     if (raw === undefined)
-      return openBotToolFailure("preview needs design, or the widgetId of a widget with a design.");
+      return brewBotToolFailure("preview needs design, or the widgetId of a widget with a design.");
     const input = yield* designInput(widgets, raw, current, args, context);
     if (!isDesignInput(input)) return input;
     const problems = checkCustomWidgetDesign(input.design);
@@ -470,7 +470,7 @@ function previewWidget(
         ),
       ),
     );
-    if (Result.isFailure(images)) return openBotToolFailure(images.failure.reason);
+    if (Result.isFailure(images)) return brewBotToolFailure(images.failure.reason);
     return {
       success: true,
       contentItems: [
@@ -497,13 +497,13 @@ function saveDesign(
   current: StoredCustomWidget | undefined,
   args: CustomWidgetToolArguments,
   context: CustomWidgetToolContext,
-): Effect.Effect<DesignInput | OpenBotToolResponse, StoredStateFailure> {
-  if (raw === undefined) return Effect.succeed(openBotToolFailure(`A design widget takes ${LAYOUT_FIELDS.design}.`));
+): Effect.Effect<DesignInput | BrewBotToolResponse, StoredStateFailure> {
+  if (raw === undefined) return Effect.succeed(brewBotToolFailure(`A design widget takes ${LAYOUT_FIELDS.design}.`));
   if (args.layout !== undefined && args.layout !== "design")
-    return Effect.succeed(openBotToolFailure("design works only with layout design. Leave layout out."));
+    return Effect.succeed(brewBotToolFailure("design works only with layout design. Leave layout out."));
   if (contentGiven(args))
     return Effect.succeed(
-      openBotToolFailure(
+      brewBotToolFailure(
         `A design widget does not take ${CONTENT_FIELDS.filter((field) => args[field] !== undefined).join(", ")}. Put the data in design.values.`,
       ),
     );
@@ -531,12 +531,12 @@ function createWidget(
   context: CustomWidgetToolContext,
 ): ToolEffect {
   return Effect.gen(function* () {
-    if (context.createRefusal !== null) return openBotToolFailure(context.createRefusal);
-    if (args.widgetId !== undefined) return openBotToolFailure("create takes no widgetId.");
+    if (context.createRefusal !== null) return brewBotToolFailure(context.createRefusal);
+    if (args.widgetId !== undefined) return brewBotToolFailure("create takes no widgetId.");
     if (args.name === undefined)
-      return openBotToolFailure("create needs name and a design or a layout with its fields.");
+      return brewBotToolFailure("create needs name and a design or a layout with its fields.");
     const name = widgetName(args.name);
-    if (!name) return openBotToolFailure(NAME_REFUSED);
+    if (!name) return brewBotToolFailure(NAME_REFUSED);
     let body: CustomWidgetBody;
     let pictures: CustomWidgetPictureFile[] = [];
     if (designGiven(args)) {
@@ -546,16 +546,16 @@ function createWidget(
       pictures = input.files;
     } else {
       if (args.layout === undefined || args.layout === "design")
-        return openBotToolFailure("create needs name and a design or a layout with its fields.");
+        return brewBotToolFailure("create needs name and a design or a layout with its fields.");
       const fixed = bodyFrom(args.layout, args);
-      if (typeof fixed === "string") return openBotToolFailure(fixed);
+      if (typeof fixed === "string") return brewBotToolFailure(fixed);
       body = fixed;
     }
     const design = body.layout === "design" ? body.design : null;
     const refresh = refreshInput(args, design, undefined);
-    if (typeof refresh === "string") return openBotToolFailure(refresh);
+    if (typeof refresh === "string") return brewBotToolFailure(refresh);
     const iconProblem = refreshIconProblem(design, Boolean(refresh));
-    if (iconProblem) return openBotToolFailure(iconProblem);
+    if (iconProblem) return brewBotToolFailure(iconProblem);
     return yield* widgets
       .create({
         agentId: context.agentId,
@@ -570,7 +570,7 @@ function createWidget(
       .pipe(
         Effect.tap((widget) => Effect.sync(() => context.onSaved("created", widget))),
         Effect.map((widget) =>
-          openBotToolResult({
+          brewBotToolResult({
             status: "created",
             widget: listedWidget(widget, refresh?.source === "command" ? refresh.command : undefined),
             next: [nextAfterRefresh(refresh) ?? NEXT_WITHOUT_REFRESH, NEXT_AFTER_CREATE].join(" "),
@@ -597,9 +597,9 @@ function updateWidget(
       args.accent === undefined &&
       args.refresh === undefined
     )
-      return openBotToolFailure("update needs name, accent, a design, refresh, or all fields of the layout.");
+      return brewBotToolFailure("update needs name, accent, a design, refresh, or all fields of the layout.");
     const name = widgetName(args.name);
-    if (name === null) return openBotToolFailure(NAME_REFUSED);
+    if (name === null) return brewBotToolFailure(NAME_REFUSED);
     let body: CustomWidgetBody | undefined;
     let pictures: CustomWidgetPictureFile[] = [];
     if (withDesign) {
@@ -611,22 +611,22 @@ function updateWidget(
       pictures = input.files;
     } else if (withContent) {
       const layout = args.layout ?? current.body.layout;
-      if (layout === "design") return openBotToolFailure(`A design widget takes ${LAYOUT_FIELDS.design}.`);
+      if (layout === "design") return brewBotToolFailure(`A design widget takes ${LAYOUT_FIELDS.design}.`);
       const fixed = bodyFrom(layout, args);
-      if (typeof fixed === "string") return openBotToolFailure(fixed);
+      if (typeof fixed === "string") return brewBotToolFailure(fixed);
       body = fixed;
     }
     const nextBody = body ?? current.body;
     const design = nextBody.layout === "design" ? nextBody.design : null;
     const refresh = refreshInput(args, design, current);
-    if (typeof refresh === "string") return openBotToolFailure(refresh);
+    if (typeof refresh === "string") return brewBotToolFailure(refresh);
     if (refresh === undefined && !design && current.refresh)
-      return openBotToolFailure("A widget without a design cannot keep refresh. Give refresh null too.");
+      return brewBotToolFailure("A widget without a design cannot keep refresh. Give refresh null too.");
     const iconProblem = refreshIconProblem(
       design,
       refresh === undefined ? current.refresh !== undefined : refresh !== null,
     );
-    if (iconProblem) return openBotToolFailure(iconProblem);
+    if (iconProblem) return brewBotToolFailure(iconProblem);
     return yield* widgets
       .update(current.id, {
         ...(name === undefined ? {} : { name }),
@@ -638,7 +638,7 @@ function updateWidget(
       .pipe(
         Effect.tap((widget) => Effect.sync(() => context.onSaved("updated", widget))),
         Effect.map((widget) =>
-          openBotToolResult({
+          brewBotToolResult({
             status: "updated",
             widget: listedWidget(widget, widgets.find(widget.id)?.refreshCommand),
             ...(nextAfterRefresh(refresh) ? { next: nextAfterRefresh(refresh) } : {}),
@@ -661,7 +661,7 @@ function updateValues(
   if (change.status === "invalid") return Effect.succeed(designFailure(change.summary, change.problems));
   return widgets.update(current.id, { body: { layout: "design", design: change.design } }).pipe(
     Effect.map((widget) =>
-      openBotToolResult({ status: "updated", widgetId: widget.id, values: change.values, updatedAt: widget.updatedAt }),
+      brewBotToolResult({ status: "updated", widgetId: widget.id, values: change.values, updatedAt: widget.updatedAt }),
     ),
     Effect.catch(refused),
   );
@@ -674,22 +674,22 @@ function refreshWidget(widgets: AgentCustomWidgets, current: StoredCustomWidget)
   return widgets.refreshNow(current.id).pipe(Effect.map(refreshResponse));
 }
 
-function refreshResponse(result: CustomWidgetRefreshResult): OpenBotToolResponse {
+function refreshResponse(result: CustomWidgetRefreshResult): BrewBotToolResponse {
   if (result.status === "refreshed")
-    return openBotToolResult({
+    return brewBotToolResult({
       status: "refreshed",
       widgetId: result.widget.id,
       values: result.widget.body.layout === "design" ? result.widget.body.design.values : undefined,
       refreshedAt: result.widget.updatedAt,
     });
   if (result.status === "failed")
-    return openBotToolFailure(
+    return brewBotToolFailure(
       `The refresh command failed (${result.failure}). Fix it and call refresh again.\n${result.detail}`,
     );
-  if (result.status === "gone") return openBotToolFailure(NOT_FOUND);
+  if (result.status === "gone") return brewBotToolFailure(NOT_FOUND);
   if (result.status === "stopped")
-    return openBotToolFailure("The refresh stopped because the widget changed. Call refresh again.");
-  return openBotToolFailure("This OpenBot cannot run widget refresh commands.");
+    return brewBotToolFailure("The refresh stopped because the widget changed. Call refresh again.");
+  return brewBotToolFailure("This BrewBot cannot run widget refresh commands.");
 }
 
 export function runCustomWidgetTool(
@@ -707,7 +707,7 @@ export function runCustomWidgetTool(
   switch (args.action) {
     case "list":
       return Effect.succeed(
-        openBotToolResult({
+        brewBotToolResult({
           widgets: widgets
             .snapshot(usable)
             .widgets.map((widget) => listedWidget(widget, widgets.find(widget.id)?.refreshCommand)),
@@ -733,7 +733,7 @@ export function runCustomWidgetTool(
       if (args.action === "refresh") return refreshWidget(widgets, current);
       return widgets
         .remove(current.id)
-        .pipe(Effect.as(openBotToolResult({ status: "removed", widgetId: current.id })), Effect.catch(refused));
+        .pipe(Effect.as(brewBotToolResult({ status: "removed", widgetId: current.id })), Effect.catch(refused));
     }
   }
 }

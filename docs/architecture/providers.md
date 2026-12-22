@@ -1275,7 +1275,7 @@ For a custom provider with a saved key or secret header, OpenBot also shows the 
 that row (`error.provider.customEndpointRefusalReason`, #9172), for example a rate limit or a blocked
 region. The message goes through the client's redaction, onto one line, and is cut so that the whole
 text stays under the 300 characters of the chat in every language. No message, a web page, raw JSON,
-or a message that `@openbot/user-errors` replaces with its own text keeps
+or a message that `@brewbot/user-errors` replaces with its own text keeps
 `error.provider.customEndpointAccessRefused`.
 
 OpenCode 2.4.5 fails a turn with `errorName: "output-limit"` after three replies end with
@@ -1459,7 +1459,7 @@ page, registers it as a secret, and opens it in the desktop browser or in the ho
 failed browser launch gives an actionable error; the OAuth link and browser error details are not
 logged. On Windows the CLI runs `C:\Windows\System32\rundll32.exe url.dll,FileProtocolHandler` by its
 absolute path, so a folder on `PATH` cannot catch the link. There OpenBot makes no opener folder
-(`googleSignInByOpenBot`): the page opens from the CLI itself. A remote host cannot relay it, as
+(`googleSignInByBrewBot`): the page opens from the CLI itself. A remote host cannot relay it, as
 with 1.4.5 (#4521), so OpenBot refuses a sign-in from another device before the process starts, and
 a Reconnect does not sign the account out. A relayed sign-in from the desktop app that runs a server
 on this computer is not from another device: its Team API session is a password session of the

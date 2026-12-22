@@ -2,8 +2,8 @@ import {
   type AgentPromptQuestion,
   type AgentPromptResolution,
   MCP_ELICITATION_DECISION_QUESTION_ID,
-} from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 
 export function secretQuestionsLast(questions: AgentPromptQuestion[]): AgentPromptQuestion[] {
   const open = questions.filter((question) => !question.isSecret);

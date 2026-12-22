@@ -11,15 +11,15 @@ import {
   marketplaceSuggestionEvent,
   mcpSignInEvent,
   settingLinkEvent,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Context, Effect, Layer } from "effect";
 import { REASONING_ID } from "./agent/handoff-tool-steps";
 import {
+  brewBotChannelAssignmentLead,
   CHANNEL_LANGUAGE_RULE,
   OPENBOT_CHANNEL_VOICE_RULE,
-  openBotChannelAssignmentLead,
 } from "./agent/openbot-personality";
 import { type ChannelOperationError, channelFailure, channelSync } from "./channel-effects";
 import {
@@ -90,7 +90,7 @@ const HISTORY_MESSAGE_CHARACTERS = 16_000;
 const HISTORY_TASK_CHARACTERS = 2_000;
 const HISTORY_HEAD_SHARE = 0.75;
 
-const logger = createOpenBotLogger("channel-history");
+const logger = createBrewBotLogger("channel-history");
 
 function render(messages: ChannelMessage[]): string {
   return messages
@@ -387,7 +387,7 @@ export function assignmentText(
   if (isReplyTask(task) && request?.author.kind === "agent")
     return `${channelReplySender({ id: request.author.id, name: request.author.name })}\n\n${task.instruction}`;
   return sender
-    ? `Request from OpenBot teammate ${sender.name} (${sender.id.slice("agent:".length)}), sent from another conversation. It is not a message from the user.\n\n${text}`
+    ? `Request from BrewBot teammate ${sender.name} (${sender.id.slice("agent:".length)}), sent from another conversation. It is not a message from the user.\n\n${text}`
     : text;
 }
 
@@ -698,7 +698,7 @@ export class ChannelHistory {
           CHANNEL_LANGUAGE_RULE,
         ];
         const text = [
-          openBotChannelAssignmentLead(update && resumed ? "resumed" : update ? "new" : "initial"),
+          brewBotChannelAssignmentLead(update && resumed ? "resumed" : update ? "new" : "initial"),
           ...(resumed ? [RESUMED_ASSIGNMENT_NOTE] : []),
           `Current assignment:\n${assignment}`,
           ...(update ? [] : rules),

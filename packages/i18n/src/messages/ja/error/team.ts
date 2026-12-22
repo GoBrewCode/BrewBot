@@ -2,13 +2,13 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "このホストは OpenBot のオーナーアカウントにリンクされていません。",
-  "error.team.ownerEmailRequired": "このホストを作成した OpenBot のメールアドレスでサインインしてください。",
+  "error.team.ownerNotLinked": "このホストは BrewBot のオーナーアカウントにリンクされていません。",
+  "error.team.ownerEmailRequired": "このホストを作成した BrewBot のメールアドレスでサインインしてください。",
   "error.team.hostNotConfigured": "チームのホストが設定されていません。",
   "error.team.alreadyConfigured": "チームのサーバーはすでに設定されています。",
   "error.team.identityCreateFailed": "チームの ID を作成できませんでした。",
   "error.team.accountChangedDuringCreate": "このサーバーの作成中に、サインイン中のアカウントが変わりました。",
-  "error.team.notConfigured": "この OpenBot はまだ設定されていません。",
+  "error.team.notConfigured": "この BrewBot はまだ設定されていません。",
   "error.team.keyRotationMissing": "保留中のサーバーキー変更はありません。",
   "error.team.serverNotActive": "このサーバーは、サインイン中のアカウントの有効なサーバーではなくなりました。",
   "error.team.logoInvalid": "512 KB 以下の有効な PNG、JPEG、または WebP 画像を選択してください。",
@@ -21,9 +21,9 @@ export const messages = {
   "error.team.inviteEmailMismatch": "この招待は別のメールアドレス宛てです。",
   "error.team.memberDisabled": "このチームメンバーは無効になっています。",
   "error.team.memberLimit": "1 つのホストのメンバーは最大 {limit} 人です。",
-  "error.team.accountNotMember": "この OpenBot アカウントはチームのメンバーではありません。",
+  "error.team.accountNotMember": "この BrewBot アカウントはチームのメンバーではありません。",
   "error.team.usernameTaken": "このユーザー名はすでに使用されています。",
-  "error.team.inviteRequiresAccount": "この招待には確認済みの OpenBot アカウントが必要です。",
+  "error.team.inviteRequiresAccount": "この招待には確認済みの BrewBot アカウントが必要です。",
   "error.team.loginIncorrect": "ユーザー名またはパスワードが正しくありません。",
   "error.team.currentPasswordIncorrect": "現在のパスワードが正しくありません。",
   "error.team.memberNotFound": "チームメンバーが見つかりません。",
@@ -44,24 +44,24 @@ export const messages = {
   "error.team.usernameInvalid": "ユーザー名は 3〜32 文字の英字、数字、ドット、ハイフン、アンダースコアにしてください。",
   "error.team.passwordLength": "パスワードは 12〜256 文字にしてください。",
   "error.team.bindFailed": "チーム API をバインドできませんでした。",
-  "error.team.signInRequired": "OpenBot へのサインインが必要です。",
+  "error.team.signInRequired": "BrewBot へのサインインが必要です。",
   "error.team.authenticationRequired": "認証が必要です。",
   "error.team.agentNotFound": "エージェントが見つかりません。",
   "error.team.routeNotFound": "ルートが見つかりません。",
   "error.team.requestFailed": "リクエストに失敗しました。",
   "error.team.tooManySignInAttempts": "サインインの試行回数が多すぎます。しばらくしてから再試行してください。",
   "error.team.newAddressSignInLimit":
-    "このメールアドレスにはまだ OpenBot アカウントがないため、サインインコードは数回しか送られません。しばらくしてからもう一度お試しください。",
-  "error.team.clientUpdateRequired": "このホストに接続する前に、この OpenBot クライアントを更新してください。",
-  "error.team.hostUpdateRequired": "接続する前に、ホストの OpenBot を更新してください。",
-  "error.team.serverSafeMode": "このサーバーでは OpenBot が起動しないため、セーフモードになっています。",
+    "このメールアドレスにはまだ BrewBot アカウントがないため、サインインコードは数回しか送られません。しばらくしてからもう一度お試しください。",
+  "error.team.clientUpdateRequired": "このホストに接続する前に、この BrewBot クライアントを更新してください。",
+  "error.team.hostUpdateRequired": "接続する前に、ホストの BrewBot を更新してください。",
+  "error.team.serverSafeMode": "このサーバーでは BrewBot が起動しないため、セーフモードになっています。",
   "error.team.serverSafeModeNewerDatabase":
-    "このサーバーの OpenBot {version} はデータを開けません。より新しいバージョンの OpenBot がデータを保存したためです。サーバーに新しい OpenBot リリースを入れると解決します。",
+    "このサーバーの BrewBot {version} はデータを開けません。より新しいバージョンの BrewBot がデータを保存したためです。サーバーに新しい BrewBot リリースを入れると解決します。",
   "error.team.serverSafeModeStartFailed":
-    "このサーバーの OpenBot {version} は、起動に何度も失敗したため停止しました。サーバーに新しい OpenBot リリースを入れると解決します。",
+    "このサーバーの BrewBot {version} は、起動に何度も失敗したため停止しました。サーバーに新しい BrewBot リリースを入れると解決します。",
   "error.team.sidebarLayoutUnavailable": "サイドバーのレイアウトを利用できません。",
   "error.team.providersUnsupported": "この接続ではプロバイダーの設定を利用できません。",
-  "error.team.providerNotManaged": "OpenBot はこのプロバイダーの CLI を管理していません。",
+  "error.team.providerNotManaged": "BrewBot はこのプロバイダーの CLI を管理していません。",
   "error.team.channelsUnsupported": "この接続ではチャンネルのチャットを利用できません。",
   "error.team.channelContextUnsupported": "この接続はチャンネルでの新しい会話と圧縮に対応していません。",
   "error.team.channelPictureUnsupported": "この接続ではチャンネル画像を使用できません。",
@@ -105,11 +105,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "この接続ではダッシュボードのページを使用できません。",
   "error.team.workflowFoldersUnsupported": "この接続はワークフローのフォルダーに対応していません。",
   "error.team.agentNotificationLevelsUnsupported":
-    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで OpenBot を更新してください。",
+    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで BrewBot を更新してください。",
   "error.team.notificationRulesUnsupported":
-    "このサーバーは通知ルールを保存できません。サーバーを実行しているコンピューターで OpenBot を更新してください。",
+    "このサーバーは通知ルールを保存できません。サーバーを実行しているコンピューターで BrewBot を更新してください。",
   "error.team.sidebarPinsUnsupported":
-    "このサーバーは、ピン留めしたチャットをすべてのデバイスで共有できません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは、ピン留めしたチャットをすべてのデバイスで共有できません。サーバーを実行しているコンピューターの BrewBot を更新してください。",
   "error.team.agentInstructionsUnsupported": "この接続ではエージェントの指示を編集できません。",
   "error.team.agentPublishUnsupported": "この接続ではエージェントを公開できません。",
   "error.team.agentUpdateUnsupported": "この接続ではエージェントを更新できません。",
@@ -122,14 +122,14 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "この接続ではサイドスレッドを検索できません。",
   "error.team.sideQuestionUnsupported": "この接続ではサイド質問を使えません。",
   "error.team.liveVoiceUnsupported":
-    "このサーバーは Codex ライブ音声に対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは Codex ライブ音声に対応していません。サーバーを実行しているコンピューターの BrewBot を更新してください。",
   "error.team.geminiLiveVoiceUnsupported":
-    "このサーバーは Gemini ライブ音声に対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは Gemini ライブ音声に対応していません。サーバーを実行しているコンピューターの BrewBot を更新してください。",
   "error.team.clientComputerUnsupported":
-    "このサーバーは共有コンピューターに対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは共有コンピューターに対応していません。サーバーを実行しているコンピューターの BrewBot を更新してください。",
   "error.team.clientComputerCommandUnknown": "エージェントは、このコンピューターでのこの操作をもう待っていません。",
   "error.team.routineFlowsUnsupported":
-    "このサーバーはルーティンフローに対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーはルーティンフローに対応していません。サーバーを実行しているコンピューターの BrewBot を更新してください。",
   "error.team.routineCanvasTooLarge":
     "このルーティンキャンバスは大きすぎるため、このデバイスに送信できません。サーバーを実行しているコンピューターでルーティンの指示を短くしてください。",
   "error.team.conversationPageTooLarge":
@@ -182,15 +182,15 @@ export const messages = {
   "error.team.browserSessionNotFound": "ブラウザービューのセッションが見つかりません。",
   "error.team.mcpUnsupported": "この接続では MCP サーバーを利用できません。",
   "error.team.mcpServerListNeedsUpdate":
-    "このサーバーで {limit} 個を超える MCP サーバーを使うには、このデバイスの OpenBot を更新してください。",
+    "このサーバーで {limit} 個を超える MCP サーバーを使うには、このデバイスの BrewBot を更新してください。",
   "error.team.providerAccountListNeedsUpdate":
-    "このサーバーで 1 つのプロバイダーのアカウントを {limit} 個より多く使うには、このデバイスの OpenBot を更新してください。",
+    "このサーバーで 1 つのプロバイダーのアカウントを {limit} 個より多く使うには、このデバイスの BrewBot を更新してください。",
   "error.team.storageUnsupported": "この接続ではストレージを利用できません。",
   "error.team.machineResourcesUnsupported": "この接続ではマシンの使用状況を利用できません。",
   "error.team.machineAlertMemberInvalid":
     "マシンのアラートを受け取れるのは、このサーバーのオーナーまたは管理者のみです。",
   "error.team.hostedSitesUnsupported": "この接続ではサイトを利用できません。",
-  "error.team.hostedSitesUnregistered": "このサーバーは OpenBot に登録されていないため、サイトがありません。",
+  "error.team.hostedSitesUnregistered": "このサーバーは BrewBot に登録されていないため、サイトがありません。",
   "error.team.hostedSiteNotFound": "サイトが見つかりません。",
   "error.team.markUnreadUnsupported": "このクライアントは会話を未読にする操作に対応していません。",
   "error.team.inviteServiceUnavailable": "招待サービスを利用できません。",
@@ -215,12 +215,12 @@ export const messages = {
   "error.team.ownerRequired": "この操作ができるのはこのサーバーのオーナーだけです。",
   "error.team.requestTooLarge": "リクエストの本文が大きすぎます。",
   "error.team.signInRelayUnsupported":
-    "このサーバーはサインインを中継できません。ホストの OpenBot を更新してください。",
+    "このサーバーはサインインを中継できません。ホストの BrewBot を更新してください。",
   "error.team.connectorsUnsupported":
-    "このサーバーの接続はここから管理できません。ホストの OpenBot を更新してください。",
+    "このサーバーの接続はここから管理できません。ホストの BrewBot を更新してください。",
   "error.team.discordAccessUnsupported":
-    "このサーバーでは Discord のロールを設定できません。サーバーの OpenBot を更新してください。",
-  "error.team.connectorPageRefused": "サーバーが OpenBot で開かないページを送信しました。",
+    "このサーバーでは Discord のロールを設定できません。サーバーの BrewBot を更新してください。",
+  "error.team.connectorPageRefused": "サーバーが BrewBot で開かないページを送信しました。",
   "error.team.signInRelayUnknown": "このサインインは終了したか、存在しません。",
   "error.team.signInRelayUsed": "このサインインはすでに送信されています。",
   "error.team.signInRelayMismatch": "このアドレスはこのサインインのものではありません。",
@@ -239,11 +239,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "この接続ではプロバイダーのオン・オフを切り替えられません。",
   "error.team.providerUseInvalid": "このプロバイダーにはオン・オフの切り替えがありません。",
   "error.team.mediaApprovalChoiceUnsupported":
-    "このサーバーはメディア承認でのモデル選択に対応していません。サーバーの OpenBot を更新してください。",
+    "このサーバーはメディア承認でのモデル選択に対応していません。サーバーの BrewBot を更新してください。",
   "error.team.mediaApprovalChoiceInvalid": "メディア承認の選択が無効です。",
   "error.team.remoteChatContentUnsupported":
-    "この接続はリモートコンテンツの設定に対応していません。サーバーの OpenBot を更新してください。",
+    "この接続はリモートコンテンツの設定に対応していません。サーバーの BrewBot を更新してください。",
   "error.team.remoteChatContentRequired": "リモートコンテンツの設定はオンかオフである必要があります。",
-  "error.team.turnRetryUnsupported": "このサーバーはターンを再試行できません。サーバーの OpenBot を更新してください。",
+  "error.team.turnRetryUnsupported": "このサーバーはターンを再試行できません。サーバーの BrewBot を更新してください。",
   "error.team.retryModelInvalid": "再試行のモデルが無効です。",
 } as const satisfies PartialTranslation<typeof source>;

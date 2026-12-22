@@ -1,4 +1,4 @@
-import { bytesToBase64 } from "@openbot/team-client/base64";
+import { bytesToBase64 } from "@brewbot/team-client/base64";
 import { type File, FileMode } from "expo-file-system";
 import { isAndroid } from "@/shared/lib/platform";
 

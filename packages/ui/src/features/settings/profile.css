@@ -1,35 +1,35 @@
 .profile-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-6);
+  gap: var(--brewbot-space-6);
 }
 
 .profile-hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
 }
 
 .profile-hero-avatar {
   display: grid;
   place-items: center;
   flex: none;
-  width: calc(var(--openbot-space-8) * 1.75);
+  width: calc(var(--brewbot-space-8) * 1.75);
   aspect-ratio: 1;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   overflow: hidden;
-  background: var(--openbot-accent-soft);
-  color: var(--openbot-accent-hover);
-  font-size: var(--openbot-text-lg);
-  font-weight: var(--openbot-weight-semibold);
+  background: var(--brewbot-accent-soft);
+  color: var(--brewbot-accent-hover);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .profile-hero-avatar > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  outline: 1px solid var(--openbot-image-outline);
+  outline: 1px solid var(--brewbot-image-outline);
   outline-offset: -1px;
   border-radius: inherit;
 }
@@ -44,9 +44,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--openbot-text-xl);
-  font-weight: var(--openbot-weight-semibold);
-  color: var(--openbot-text-primary);
+  font-size: var(--brewbot-text-xl);
+  font-weight: var(--brewbot-weight-semibold);
+  color: var(--brewbot-text-primary);
 }
 
 .profile-hero-text p {
@@ -54,32 +54,32 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-secondary);
 }
 
 .profile-hero-actions {
   display: flex;
   flex: none;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   margin-inline-start: auto;
 }
 
 .profile-card {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   margin: 0;
-  padding: var(--openbot-space-4);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-surface);
+  padding: var(--brewbot-space-4);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-surface);
 }
 
 .profile-card.profile-facts,
 .profile-card.profile-ranking,
 .profile-card.profile-bars {
   row-gap: 0;
-  padding: var(--openbot-space-1) var(--openbot-space-4);
+  padding: var(--brewbot-space-1) var(--brewbot-space-4);
 }
 
 .profile-activity-placeholder {
@@ -89,7 +89,7 @@
 .profile-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
   align-items: start;
 }
 
@@ -109,10 +109,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-3);
-  min-height: calc(var(--openbot-space-8) + var(--openbot-space-3));
-  border-top: 1px solid var(--openbot-border);
-  font-size: var(--openbot-text-sm);
+  gap: var(--brewbot-space-3);
+  min-height: calc(var(--brewbot-space-8) + var(--brewbot-space-3));
+  border-top: 1px solid var(--brewbot-border);
+  font-size: var(--brewbot-text-sm);
 }
 
 .profile-facts > div:first-child,
@@ -122,20 +122,20 @@
 
 .profile-facts dt {
   flex: none;
-  color: var(--openbot-text-secondary);
-  transition: color var(--openbot-duration-normal) var(--openbot-ease-out);
+  color: var(--brewbot-text-secondary);
+  transition: color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .profile-facts dd {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   min-width: 0;
   margin: 0;
   overflow: hidden;
   white-space: nowrap;
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-medium);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .profile-ranking {
@@ -144,13 +144,13 @@
 
 .profile-ranking li {
   justify-content: flex-start;
-  color: var(--openbot-text-primary);
-  transition: opacity var(--openbot-duration-normal) var(--openbot-ease-out);
+  color: var(--brewbot-text-primary);
+  transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .profile-ranking-avatar {
-  width: var(--openbot-space-6);
-  height: var(--openbot-space-6);
+  width: var(--brewbot-space-6);
+  height: var(--brewbot-space-6);
   flex: none;
 }
 
@@ -165,13 +165,13 @@
 .profile-ranking strong,
 .profile-bar-value {
   font-variant-numeric: tabular-nums;
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .profile-bars {
   display: grid;
   grid-template-columns: fit-content(45%) 1fr auto;
-  column-gap: var(--openbot-space-4);
+  column-gap: var(--brewbot-space-4);
   margin: 0;
   list-style: none;
 }
@@ -181,16 +181,16 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  min-height: calc(var(--openbot-space-8) + var(--openbot-space-1));
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-primary);
-  transition: opacity var(--openbot-duration-normal) var(--openbot-ease-out);
+  min-height: calc(var(--brewbot-space-8) + var(--brewbot-space-1));
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-primary);
+  transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .profile-bar-label {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   min-width: 0;
   white-space: nowrap;
 }
@@ -201,9 +201,9 @@
 }
 
 .profile-bar-track {
-  height: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-pill);
-  background: color-mix(in srgb, var(--openbot-text-primary) 7%, var(--openbot-transparent));
+  height: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 7%, var(--brewbot-transparent));
   overflow: hidden;
 }
 
@@ -215,18 +215,18 @@
 
 .profile-bar-value {
   text-align: end;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .profile-heatmap {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   min-width: 0;
   overflow-x: auto;
   direction: rtl;
-  margin: calc(var(--openbot-space-1) * -1);
-  padding: var(--openbot-space-1);
+  margin: calc(var(--brewbot-space-1) * -1);
+  padding: var(--brewbot-space-1);
 }
 
 .profile-heatmap > * {
@@ -237,14 +237,14 @@
 .profile-heatmap-grid {
   direction: ltr;
   display: grid;
-  min-width: calc(var(--profile-columns) * 6px + (var(--profile-columns) - 1) * var(--openbot-space-0-5));
+  min-width: calc(var(--profile-columns) * 6px + (var(--profile-columns) - 1) * var(--brewbot-space-0-5));
   grid-template-columns: repeat(var(--profile-columns), minmax(0, 1fr));
-  column-gap: var(--openbot-space-0-5);
+  column-gap: var(--brewbot-space-0-5);
 }
 
 .profile-heatmap-months {
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-muted);
 }
 
 .profile-heatmap-months span {
@@ -254,76 +254,76 @@
 .profile-heatmap-grid {
   grid-template-rows: repeat(7, auto);
   grid-auto-flow: column;
-  row-gap: var(--openbot-space-0-5);
+  row-gap: var(--brewbot-space-0-5);
 }
 
 .profile-heat-cell {
   display: block;
   aspect-ratio: 1;
-  border-radius: var(--openbot-radius-xs);
-  background: color-mix(in srgb, var(--openbot-text-primary) 7%, var(--openbot-transparent));
+  border-radius: var(--brewbot-radius-xs);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 7%, var(--brewbot-transparent));
 }
 
 .profile-heat-cell[data-empty] {
-  background: var(--openbot-transparent);
+  background: var(--brewbot-transparent);
 }
 
 .profile-heat-cell[data-level="1"] {
-  background: color-mix(in srgb, var(--openbot-accent) 32%, var(--openbot-transparent));
+  background: color-mix(in srgb, var(--brewbot-accent) 32%, var(--brewbot-transparent));
 }
 
 .profile-heat-cell[data-level="2"] {
-  background: color-mix(in srgb, var(--openbot-accent) 55%, var(--openbot-transparent));
+  background: color-mix(in srgb, var(--brewbot-accent) 55%, var(--brewbot-transparent));
 }
 
 .profile-heat-cell[data-level="3"] {
-  background: color-mix(in srgb, var(--openbot-accent) 78%, var(--openbot-transparent));
+  background: color-mix(in srgb, var(--brewbot-accent) 78%, var(--brewbot-transparent));
 }
 
 .profile-heat-cell[data-level="4"] {
-  background: var(--openbot-accent);
+  background: var(--brewbot-accent);
 }
 
 .profile-heatmap-grid .profile-heat-cell[data-active] {
-  outline: 1px solid var(--openbot-text-primary);
+  outline: 1px solid var(--brewbot-text-primary);
   outline-offset: 1px;
 }
 
 .profile-heat-tooltip {
   position: fixed;
-  z-index: var(--openbot-layer-toast);
-  transform: translate(-50%, calc(-100% - var(--openbot-space-2)));
+  z-index: var(--brewbot-layer-toast);
+  transform: translate(-50%, calc(-100% - var(--brewbot-space-2)));
   pointer-events: none;
   white-space: nowrap;
-  box-shadow: var(--openbot-shadow-raised);
+  box-shadow: var(--brewbot-shadow-raised);
 }
 
 .profile-heatmap-legend {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--openbot-space-1);
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-muted);
+  gap: var(--brewbot-space-1);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-muted);
 }
 
 .profile-heatmap-legend .profile-heat-cell {
-  width: var(--openbot-space-3);
+  width: var(--brewbot-space-3);
 }
 
 .profile-dialog {
   width: min(880px, 100%);
-  max-height: calc(100dvh - 2 * var(--openbot-space-6));
+  max-height: calc(100dvh - 2 * var(--brewbot-space-6));
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
   overflow: auto;
-  padding: var(--openbot-space-6);
+  padding: var(--brewbot-space-6);
   outline: 0;
-  border-radius: var(--openbot-radius-xl);
-  border: 1px solid var(--openbot-dialog-ring);
-  background: var(--openbot-bg-sidebar);
-  color: var(--openbot-text-primary);
+  border-radius: var(--brewbot-radius-xl);
+  border: 1px solid var(--brewbot-dialog-ring);
+  background: var(--brewbot-bg-sidebar);
+  color: var(--brewbot-text-primary);
 }
 
 .profile-dialog-header,
@@ -331,7 +331,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .profile-dialog-footer {
@@ -340,24 +340,24 @@
 
 .profile-dialog-title {
   margin: 0;
-  font-size: var(--openbot-text-lg);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .profile-share-image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--openbot-radius-card);
-  box-shadow: var(--openbot-shadow-card);
+  border-radius: var(--brewbot-radius-card);
+  box-shadow: var(--brewbot-shadow-card);
 }
 
 .profile-share-placeholder {
   display: grid;
   place-items: center;
   aspect-ratio: 1200 / 690;
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-surface);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface);
 }
 
 .profile-edit {
@@ -367,24 +367,24 @@
 .profile-edit-form {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
 }
 
 .profile-edit-photo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .profile-edit-photo .profile-edit-photo-trigger {
-  width: calc(var(--openbot-space-8) * 2.5);
-  height: calc(var(--openbot-space-8) * 2.5);
+  width: calc(var(--brewbot-space-8) * 2.5);
+  height: calc(var(--brewbot-space-8) * 2.5);
   overflow: visible;
 }
 
 .profile-edit-photo .profile-edit-avatar {
-  font-size: var(--openbot-text-xl);
+  font-size: var(--brewbot-text-xl);
 }
 
 .profile-edit-photo-badge {
@@ -393,63 +393,63 @@
   inset-inline-end: 0;
   display: grid;
   place-items: center;
-  width: var(--openbot-space-6);
-  height: var(--openbot-space-6);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-surface);
-  color: var(--openbot-text-secondary);
+  width: var(--brewbot-space-6);
+  height: var(--brewbot-space-6);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-surface);
+  color: var(--brewbot-text-secondary);
 }
 
 .profile-edit-photo-badge > svg {
-  width: var(--openbot-space-3);
-  height: var(--openbot-space-3);
+  width: var(--brewbot-space-3);
+  height: var(--brewbot-space-3);
 }
 
 .profile-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   margin: 0;
 }
 
 .profile-tile {
-  --profile-step: calc(var(--openbot-duration-fast) / 3);
+  --profile-step: calc(var(--brewbot-duration-fast) / 3);
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-1);
-  padding: var(--openbot-space-3);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-surface);
-  transition: background-color var(--openbot-duration-normal) var(--openbot-ease-out);
+  gap: var(--brewbot-space-1);
+  padding: var(--brewbot-space-3);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-surface);
+  transition: background-color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
 .profile-tile dt {
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-secondary);
 }
 
 .profile-tile dd {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-0-5);
+  gap: var(--brewbot-space-0-5);
   margin: 0;
 }
 
 .profile-tile strong {
-  font-size: var(--openbot-text-2xl);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-2xl);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .profile-tile dd > span {
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-muted);
 }
 
 .profile-tile:hover {
-  background: linear-gradient(var(--openbot-hover), var(--openbot-hover)), var(--openbot-bg-surface);
+  background: linear-gradient(var(--brewbot-hover), var(--brewbot-hover)), var(--brewbot-bg-surface);
 }
 
 .profile-tile-value {
@@ -468,7 +468,7 @@
 }
 
 .profile-facts > div:hover dt {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .profile-ranking:hover li:not(:hover),
@@ -477,28 +477,28 @@
 }
 
 .profile-bars li:hover .profile-bar-value {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .profile-panel {
-    --profile-step: calc(var(--openbot-duration-fast) / 3);
+    --profile-step: calc(var(--brewbot-duration-fast) / 3);
   }
 
   .profile-tile {
     transition:
-      background-color var(--openbot-duration-normal) var(--openbot-ease-out),
-      transform var(--openbot-duration-normal) var(--openbot-ease-out);
+      background-color var(--brewbot-duration-normal) var(--brewbot-ease-out),
+      transform var(--brewbot-duration-normal) var(--brewbot-ease-out);
   }
 
   .profile-tile:hover {
-    transform: translateY(calc(var(--openbot-space-0-5) * -1));
+    transform: translateY(calc(var(--brewbot-space-0-5) * -1));
   }
 
   .profile-heatmap-grid .profile-heat-cell {
-    animation: profile-cell-in var(--openbot-duration-overlay) var(--openbot-ease-out) backwards;
-    animation-delay: calc(var(--profile-col, 0) * var(--openbot-duration-fast) / 15);
-    transition: transform var(--openbot-duration-fast) var(--openbot-ease-out);
+    animation: profile-cell-in var(--brewbot-duration-overlay) var(--brewbot-ease-out) backwards;
+    animation-delay: calc(var(--profile-col, 0) * var(--brewbot-duration-fast) / 15);
+    transition: transform var(--brewbot-duration-fast) var(--brewbot-ease-out);
   }
 
   .profile-heatmap-grid .profile-heat-cell[data-active] {
@@ -508,19 +508,19 @@
   }
 
   .profile-heat-tooltip {
-    animation: profile-tip-in var(--openbot-duration-normal) var(--openbot-ease-out) backwards;
+    animation: profile-tip-in var(--brewbot-duration-normal) var(--brewbot-ease-out) backwards;
     transition:
-      left var(--openbot-duration-fast) var(--openbot-ease-out),
-      top var(--openbot-duration-fast) var(--openbot-ease-out);
+      left var(--brewbot-duration-fast) var(--brewbot-ease-out),
+      top var(--brewbot-duration-fast) var(--brewbot-ease-out);
   }
 
   .profile-ranking li {
-    animation: profile-slide-in var(--openbot-duration-toast-enter) var(--openbot-ease-out) backwards;
-    animation-delay: calc(var(--openbot-duration-slow) + var(--profile-i, 0) * var(--profile-step));
+    animation: profile-slide-in var(--brewbot-duration-toast-enter) var(--brewbot-ease-out) backwards;
+    animation-delay: calc(var(--brewbot-duration-slow) + var(--profile-i, 0) * var(--profile-step));
   }
 
   .profile-ranking-avatar {
-    transition: transform var(--openbot-duration-normal) var(--openbot-ease-out);
+    transition: transform var(--brewbot-duration-normal) var(--brewbot-ease-out);
   }
 
   .profile-ranking li:hover .profile-ranking-avatar {
@@ -529,8 +529,8 @@
 
   .profile-bar-fill {
     transform-origin: left center;
-    animation: profile-grow calc(var(--openbot-duration-overlay) * 2.5) var(--openbot-ease-out) backwards;
-    animation-delay: calc(var(--openbot-duration-overlay) + var(--profile-i, 0) * var(--profile-step) * 2);
+    animation: profile-grow calc(var(--brewbot-duration-overlay) * 2.5) var(--brewbot-ease-out) backwards;
+    animation-delay: calc(var(--brewbot-duration-overlay) + var(--profile-i, 0) * var(--profile-step) * 2);
   }
 
   .profile-bar-fill:dir(rtl) {
@@ -548,14 +548,14 @@
 @keyframes profile-tip-in {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-100% - var(--openbot-space-1)));
+    transform: translate(-50%, calc(-100% - var(--brewbot-space-1)));
   }
 }
 
 @keyframes profile-slide-in {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--openbot-space-2) * -1));
+    transform: translateX(calc(var(--brewbot-space-2) * -1));
   }
 }
 
@@ -567,49 +567,49 @@
 
 .account-deletion-summary {
   display: grid;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
 }
 
 .account-deletion-timeline {
   display: grid;
-  gap: var(--openbot-space-3);
-  padding-inline: var(--openbot-space-4);
+  gap: var(--brewbot-space-3);
+  padding-inline: var(--brewbot-space-4);
   list-style: none;
 }
 
 .account-deletion-step {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   align-items: start;
 }
 
 .account-deletion-step-dot {
-  width: var(--openbot-space-2);
-  height: var(--openbot-space-2);
-  margin-top: var(--openbot-space-1);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-text-muted);
+  width: var(--brewbot-space-2);
+  height: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-text-muted);
 }
 
 .account-deletion-step-dot[data-state="end"] {
-  background: var(--openbot-danger);
+  background: var(--brewbot-danger);
 }
 
 .account-deletion-lists {
   display: grid;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
 }
 
 .account-deletion-lists > div {
   display: grid;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .account-deletion-hold {
   display: grid;
   justify-items: end;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .account-deletion-hold-hint:empty {
@@ -617,13 +617,13 @@
 }
 
 .ui-button.account-deletion-button {
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger);
+  background: var(--brewbot-danger-soft);
+  color: var(--brewbot-danger);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ui-button.account-deletion-button:hover:not(:disabled):not([data-disabled]) {
-    background: var(--openbot-danger-soft-hover);
-    color: var(--openbot-danger);
+    background: var(--brewbot-danger-soft-hover);
+    color: var(--brewbot-danger);
   }
 }

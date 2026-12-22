@@ -1,11 +1,11 @@
-import { withWhatsAppSettings } from "@openbot/contracts/ipc";
-import { MESSAGING_STATUS_CAPABILITY } from "@openbot/contracts/team-protocol/messaging-status-v1";
-import { WHATSAPP_EVERY_MESSAGE_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-every-message-v1";
-import { WHATSAPP_FAILURE_NOTICES_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-failure-notices-v1";
-import { WHATSAPP_READ_ONLY_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-read-only-v1";
-import { WHATSAPP_STATUS_REACTIONS_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-status-reactions-v1";
-import { WHATSAPP_WORKING_MESSAGE_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-working-message-v1";
-import { runTeamEffect } from "@openbot/team-client";
+import { withWhatsAppSettings } from "@brewbot/contracts/ipc";
+import { MESSAGING_STATUS_CAPABILITY } from "@brewbot/contracts/team-protocol/messaging-status-v1";
+import { WHATSAPP_EVERY_MESSAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-every-message-v1";
+import { WHATSAPP_FAILURE_NOTICES_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-failure-notices-v1";
+import { WHATSAPP_READ_ONLY_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-read-only-v1";
+import { WHATSAPP_STATUS_REACTIONS_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-status-reactions-v1";
+import { WHATSAPP_WORKING_MESSAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-working-message-v1";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   messagingStatusMessages,
   type TeamAdminRequestError,
@@ -35,8 +35,8 @@ import {
   whatsappConnectorStartLink,
   whatsappConnectorStatusReactions,
   whatsappConnectorWorkingMessages,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { HostWhatsAppAgentApi, HostWhatsAppApi } from "../connectors/whatsapp-connector";
 

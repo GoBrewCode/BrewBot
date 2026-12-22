@@ -17,7 +17,7 @@ import {
   type VaultStatus,
   type VaultTwoStepCode,
   vaultItemAllows,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   normalizeTwoStepKey,
   parseTwoStepKey,
@@ -25,10 +25,10 @@ import {
   twoStepCode,
   twoStepKeySecret,
   twoStepRemainingMs,
-} from "@openbot/contracts/two-step-code";
-import { vaultPrimaryWebsite, vaultWebsiteAddresses as websiteAddresses } from "@openbot/contracts/vault-website";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, replaceSecretValueGroup } from "@openbot/logging";
+} from "@brewbot/contracts/two-step-code";
+import { vaultPrimaryWebsite, vaultWebsiteAddresses as websiteAddresses } from "@brewbot/contracts/vault-website";
+import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import {
   isWebProtocol,
@@ -334,7 +334,7 @@ function replaceOrAdd<T extends { id: string }>(items: readonly T[], item: T): T
 
 export const VAULT_CSV_LIMIT = 4 * 1024 * 1024;
 
-const logger = createOpenBotLogger("vault");
+const logger = createBrewBotLogger("vault");
 
 export interface VaultServiceOptions {
   store: VaultStore;

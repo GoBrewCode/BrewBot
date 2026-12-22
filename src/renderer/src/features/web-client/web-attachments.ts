@@ -1,9 +1,9 @@
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
-import { type AttachmentSummary, type FilePreview, filePreviewKindForFile } from "@openbot/contracts/ipc";
-import { base64ToBytes } from "@openbot/team-client/base64";
-import type { RemoteDownloadWatch } from "@openbot/team-client/remote-peer";
-import { currentText } from "@openbot/ui/text";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
+import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@brewbot/contracts/chat-visual";
+import { type AttachmentSummary, type FilePreview, filePreviewKindForFile } from "@brewbot/contracts/ipc";
+import { base64ToBytes } from "@brewbot/team-client/base64";
+import type { RemoteDownloadWatch } from "@brewbot/team-client/remote-peer";
+import { currentText } from "@brewbot/ui/text";
 import type { WebAttachmentMedia } from "./web-attachment-media";
 import { createDownloadLimit, type DownloadLimit } from "./web-download-limit";
 import { createWebFileSaver } from "./web-file-download";

@@ -1,12 +1,12 @@
-import type { CreditServerWallet } from "@openbot/contracts/credits";
-import type { ServerSummary } from "@openbot/contracts/ipc";
+import type { CreditServerWallet } from "@brewbot/contracts/credits";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
 import { untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { useI18n } from "../src/i18n-context";
+import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import { createMockCredits } from "../src/preview/mock-credits";
-import { createMockOpenBot } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { createMockBrewBot } from "../src/preview/mock-openbot";
 import { STORY_HOST_STATUS, STORY_SERVERS } from "./fixtures";
 
 const local = { serverId: "local-host", name: "Local computer", role: "owner", balance: 0 } as const;
@@ -28,10 +28,10 @@ const empty = servers.map((wallet) => ({ ...wallet, balance: 0 }));
 function CreditWorkspace(props: { wallets: CreditServerWallet[]; personal: number; welcome?: number }) {
   const { language } = useI18n();
   return (
-    <OpenBotPlayground
+    <BrewBotPlayground
       dependencies={{
         createMock: () => {
-          const mock = createMockOpenBot({
+          const mock = createMockBrewBot({
             languagePreference: { language: untrack(language) },
             hostStatus: { ...STORY_HOST_STATUS, serverId: local.serverId, serverName: local.name },
             servers: (props.wallets.length ? props.wallets : [local]).map((wallet): ServerSummary => {

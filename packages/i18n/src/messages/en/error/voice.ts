@@ -15,12 +15,12 @@ export const messages = defineMessages("error.voice", {
   "error.voice.modelUnavailable": "The voice model is unavailable.",
   "error.voice.transcriptionTimedOut": "Voice transcription timed out.",
   "error.voice.prepareRequired":
-    "Local voice transcription is unavailable. Run `bun run voice:prepare` and restart OpenBot.",
+    "Local voice transcription is unavailable. Run `bun run voice:prepare` and restart BrewBot.",
   "error.voice.runtimeLoadFailed":
-    "Local voice transcription could not start. Update OpenBot, or choose a cloud dictation model or a voice server in Settings → Voice.",
-  "error.voice.transcriptionFailed": "OpenBot could not transcribe this recording.",
+    "Local voice transcription could not start. Update BrewBot, or choose a cloud dictation model or a voice server in Settings → Voice.",
+  "error.voice.transcriptionFailed": "BrewBot could not transcribe this recording.",
   "error.voice.notUnderstood":
-    "OpenBot could not understand this recording. Speak again, or check the language and the speech recognition model in Settings → Voice.",
+    "BrewBot could not understand this recording. Speak again, or check the language and the speech recognition model in Settings → Voice.",
   "error.voice.videoModelMissing": "No speech recognition model for recordings is set up in Settings → Voice.",
   "error.voice.videoModelMissingServer":
     "No speech recognition model is set up on this server. An owner or an admin can set up a model in the server settings, in Speech recognition.",
@@ -35,11 +35,11 @@ export const messages = defineMessages("error.voice", {
   "error.voice.speech.runtimeUnavailable": "Local speech is not available on this platform.",
   "error.voice.speech.modelRequired": "Download the speech model in Settings → Voice.",
   "error.voice.speech.timedOut": "Reading the reply aloud timed out.",
-  "error.voice.speech.failed": "OpenBot could not read the reply aloud.",
+  "error.voice.speech.failed": "BrewBot could not read the reply aloud.",
   "error.voice.speech.providerFailed": "{provider} did not send the audio. Try again.",
   "error.voice.speech.providerRefused": "{provider} refused to make the audio: {reason}",
   "error.voice.speech.providerUnreachable": "Could not connect to {provider}. Check the connection.",
-  "error.voice.recordingNotKept": "OpenBot could not keep the voice recording.",
+  "error.voice.recordingNotKept": "BrewBot could not keep the voice recording.",
   "error.voice.live.timedOut": "Codex live voice did not start in time. Try again.",
   "error.voice.live.failed": "Live voice stopped: {reason}",
   "error.voice.live.disconnected": "Live voice disconnected.",
@@ -47,7 +47,7 @@ export const messages = defineMessages("error.voice", {
   "error.voice.live.startFailed":
     "Live voice could not start. Try again later, or turn off live voice in Settings to talk by voice. Reason: {reason}",
   "error.voice.live.hostFailed":
-    "The server could not start live voice. If it runs an older OpenBot version, ask its owner to update OpenBot on that computer, then try again. Or turn off live voice in Settings to talk by voice.",
+    "The server could not start live voice. If it runs an older BrewBot version, ask its owner to update BrewBot on that computer, then try again. Or turn off live voice in Settings to talk by voice.",
   "error.voice.live.signIn": "Sign in to Codex with your ChatGPT account to use live voice.",
   "error.voice.live.chooseAccount":
     "This ChatGPT account cannot use live voice. In Settings → Voice, choose an account whose plan includes voice.",
@@ -63,13 +63,13 @@ export const messages = defineMessages("error.voice", {
     "Google did not accept the Gemini API key of this server. An owner or admin changes it in Server settings → Agent defaults.",
   "error.voice.geminiLive.unavailable": "This Gemini API key cannot use Gemini 4 Live.",
   "error.voice.geminiLive.failed": "Gemini live voice could not start: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google sent an answer that OpenBot cannot read. Try again.",
+  "error.voice.geminiLive.badAnswer": "Google sent an answer that BrewBot cannot read. Try again.",
   "error.voice.geminiLive.connectionLost":
     "Gemini live voice lost its connection. Unmute the microphone to start it again.",
   "error.voice.server.routeOff": "The voice server is not set up for this. Check Settings → Voice.",
   "error.voice.server.keyRefused": "{host} refused the API key.",
   "error.voice.server.invalidAnswer": "{host} did not send an OpenAI-compatible answer.",
-  "error.voice.server.invalidAudio": "{host} sent audio that OpenBot cannot play. Use a server that sends WAV.",
+  "error.voice.server.invalidAudio": "{host} sent audio that BrewBot cannot play. Use a server that sends WAV.",
   "error.voice.server.tooLarge": "The answer from {host} is too large.",
   "error.voice.server.modelUnsupported":
     "{host} cannot transcribe with {model}. In Settings → Voice, choose a different dictation model for the voice server.",

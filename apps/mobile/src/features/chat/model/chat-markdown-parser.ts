@@ -4,9 +4,9 @@ import {
   chatMathBlockStart,
   chatMathStart,
   inlineChatMath,
-} from "@openbot/contracts/chat-math";
-import { chatTagReferenceAt } from "@openbot/contracts/chat-tag-references";
-import { replyTables } from "@openbot/contracts/markdown-tables";
+} from "@brewbot/contracts/chat-math";
+import { chatTagReferenceAt } from "@brewbot/contracts/chat-tag-references";
+import { replyTables } from "@brewbot/contracts/markdown-tables";
 import { replaceEqualDeep } from "@tanstack/react-query";
 import { Marked, type MarkedExtension, type Token, type TokensList } from "marked";
 import markedCjkFriendly from "marked-cjk-friendly";

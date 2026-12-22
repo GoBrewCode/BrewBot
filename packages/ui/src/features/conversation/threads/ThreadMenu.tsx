@@ -6,10 +6,10 @@ import {
   ContextMenu,
   DropdownMenu,
   MessageCirclePlus,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { sidebarMessageTime } from "@openbot/ui/features/sidebar/sidebar-filtering";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { sidebarMessageTime } from "@brewbot/ui/features/sidebar/sidebar-filtering";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { ThreadStatusMark, ThreadStatusText, ThreadTabIcon, threadAttention } from "./ThreadStatusMark";
 import { ThreadTabMenuItems } from "./ThreadTabMenuItems";

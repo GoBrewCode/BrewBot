@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import type { ManagedProviderId } from "@openbot/contracts/agent-providers";
-import type { ProviderRuntimeSnapshot } from "@openbot/contracts/ipc";
+import type { ManagedProviderId } from "@brewbot/contracts/agent-providers";
+import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 

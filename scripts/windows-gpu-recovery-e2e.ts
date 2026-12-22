@@ -10,7 +10,7 @@ import { type LinuxProcess, linuxProcessTree, readLinuxProcess } from "./linux-p
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "windows-gpu-recovery-e2e");
-const SOFTWARE_SESSION_ARGUMENT = "--openbot-software-rendering-session";
+const SOFTWARE_SESSION_ARGUMENT = "--brewbot-software-rendering-session";
 
 if (process.platform !== "linux") {
   process.stdout.write("SKIP: the script finds GPU processes through /proc\n");

@@ -3,10 +3,10 @@ import {
   type ChatChartSpec,
   chatChartReferenceText,
   chatChartRowNote,
-} from "@openbot/contracts/chat-chart";
-import { ChartArea, ChevronLeft, ChevronRight, IconButton, Table2 } from "@openbot/ui";
-import { type ChatChartFit, useChatChartView } from "@openbot/ui/features/conversation/chat-chart-view";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/chat-chart";
+import { ChartArea, ChevronLeft, ChevronRight, IconButton, Table2 } from "@brewbot/ui";
+import { type ChatChartFit, useChatChartView } from "@brewbot/ui/features/conversation/chat-chart-view";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { observeOnScreen } from "../../on-screen";

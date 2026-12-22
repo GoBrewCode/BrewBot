@@ -1,7 +1,7 @@
-import type { HostPersonality, OpenBotDesktopApi, ResponseStyle, ServerSummary } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, HostPersonality, ResponseStyle, ServerSummary } from "@brewbot/contracts/ipc";
 import { createEffect, createSignal } from "solid-js";
 
-export type HostPersonalityCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getPersonality" | "setPersonality">;
+export type HostPersonalityCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getPersonality" | "setPersonality">;
 
 const [styles, setStyles] = createSignal<ReadonlyMap<string, ResponseStyle>>(new Map());
 const reading = new Set<string>();

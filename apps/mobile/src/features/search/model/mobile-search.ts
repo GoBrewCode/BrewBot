@@ -1,4 +1,4 @@
-import { agentMentionRank } from "@openbot/contracts/agent-mention-rank";
+import { agentMentionRank } from "@brewbot/contracts/agent-mention-rank";
 import type {
   ChannelSummary,
   ConversationFileSearchResult,
@@ -6,9 +6,9 @@ import type {
   ConversationSearchResult,
   RoutineCalendarOwner,
   RoutineCalendarRoutine,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { isNextStepContinuationNotice } from "@openbot/team-client/conversation-visibility";
+} from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
+import { isNextStepContinuationNotice } from "@brewbot/team-client/conversation-visibility";
 import type { MobileAgent } from "@/features/workspace/context/mobile-workspace-context";
 
 export const MOBILE_SEARCH_FILTERS = [

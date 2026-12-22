@@ -1,7 +1,7 @@
-import { type ComputerUsePermissionApp, LOCAL_SERVER_ID, type MacPermissionId } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, Check, GripVertical, IconButton, Monitor, MousePointer2, Settings, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { type ComputerUsePermissionApp, LOCAL_SERVER_ID, type MacPermissionId } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, Check, GripVertical, IconButton, Monitor, MousePointer2, Settings, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { shortcutLabel } from "../../keyboard-shortcut-preference";
 import { computerUsePort } from "./computer-use-port";
@@ -20,7 +20,7 @@ const PERMISSION_HELP: Record<MacPermissionId, { title: AppTextKey; pane: AppTex
 };
 
 const SUNSHINE_APP_NAME = "Sunshine";
-const OPENBOT_APP_NAME = "OpenBot";
+const OPENBOT_APP_NAME = "BrewBot";
 
 const POLL_INTERVAL_MS = 1_000;
 

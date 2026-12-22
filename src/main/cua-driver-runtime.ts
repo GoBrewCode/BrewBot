@@ -4,8 +4,6 @@ import { lstat, mkdir, readFile, rm, stat, symlink, writeFile } from "node:fs/pr
 import { connect } from "node:net";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join } from "node:path";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import {
   COMPUTER_USE_MCP_SERVER_ID,
   COMPUTER_USE_MCP_SERVER_NAME,
@@ -13,9 +11,11 @@ import {
   type ComputerUseState,
   type MacPermissionId,
   type McpServerConfig,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { Deferred, Effect, Exit, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { agentDisplayEnvironment } from "./agent-display";
@@ -499,13 +499,13 @@ export class CuaDriverRuntime {
     const spawnFailure = Deferred.makeUnsafe<never, CuaDriverFailure>();
     child.once("error", (error: Error) => {
       if (this.#child === child) this.#child = null;
-      this.#options.onDiagnostic?.(`OpenBot: the Computer Use driver could not start. ${error.message}\n`);
+      this.#options.onDiagnostic?.(`BrewBot: the Computer Use driver could not start. ${error.message}\n`);
       Deferred.doneUnsafe(spawnFailure, Exit.fail(new CuaDriverFailure({ cause: error })));
     });
     child.once("exit", (code) => {
       if (this.#child !== child) return;
       this.#child = null;
-      this.#options.onDiagnostic?.(`OpenBot: the Computer Use driver stopped with code ${code ?? "unknown"}.\n`);
+      this.#options.onDiagnostic?.(`BrewBot: the Computer Use driver stopped with code ${code ?? "unknown"}.\n`);
       this.#announceMcpServer();
       this.#publish({
         status: "error",
@@ -543,7 +543,7 @@ export class CuaDriverRuntime {
     );
     if (Result.isFailure(listening))
       this.#options.onDiagnostic?.(
-        `OpenBot: the Computer Use tap could not listen. ${describe(listening.failure.cause)}\n`,
+        `BrewBot: the Computer Use tap could not listen. ${describe(listening.failure.cause)}\n`,
       );
     return Result.isSuccess(listening);
   });
@@ -553,13 +553,13 @@ export class CuaDriverRuntime {
     socketPath: string,
   ): Effect.fn.Return<void, CuaDriverFailure> {
     if (!(yield* acceptsEffect(socketPath, `${JSON.stringify({ method: "shutdown" })}\n`))) return;
-    this.#options.onDiagnostic?.("OpenBot: stopping a Computer Use driver that a previous run left running.\n");
+    this.#options.onDiagnostic?.("BrewBot: stopping a Computer Use driver that a previous run left running.\n");
     const deadline = Date.now() + ORPHAN_STOP_TIMEOUT_MS;
     while (Date.now() < deadline) {
       yield* Effect.sleep(READY_POLL_MS / 4);
       if (!(yield* acceptsEffect(socketPath))) return;
     }
-    this.#options.onDiagnostic?.("OpenBot: the Computer Use driver left by a previous run did not stop.\n");
+    this.#options.onDiagnostic?.("BrewBot: the Computer Use driver left by a previous run did not stop.\n");
   });
 
   #removeSocket = Effect.fn("CuaDriver.removeSocket")(function* (
@@ -590,7 +590,7 @@ export class CuaDriverRuntime {
     );
     if (Result.isFailure(linked)) {
       this.#options.onDiagnostic?.(
-        `OpenBot: the Computer Use driver link could not be written. ${describe(linked.failure.cause)}\n`,
+        `BrewBot: the Computer Use driver link could not be written. ${describe(linked.failure.cause)}\n`,
       );
       return executable;
     }
@@ -600,7 +600,7 @@ export class CuaDriverRuntime {
   #requireRestart(): void {
     if (this.#restartRequired) return;
     this.#restartRequired = true;
-    this.#options.onDiagnostic?.("OpenBot: macOS refused Accessibility to Computer Use (AXError -25211).\n");
+    this.#options.onDiagnostic?.("BrewBot: macOS refused Accessibility to Computer Use (AXError -25211).\n");
     if (this.#state.status === "ready") this.#publish(restartRequiredState(this.#state.permissions));
   }
 
@@ -661,7 +661,7 @@ export class CuaDriverRuntime {
     const child = this.#child;
     if (!child || this.#inputRestartTimer || this.#options.quitting?.()) return;
     const grantSince = kind === "lost" ? this.#spawnedAt : 0;
-    this.#options.onDiagnostic?.("OpenBot: Wayland input of the Computer Use driver stopped.\n");
+    this.#options.onDiagnostic?.("BrewBot: Wayland input of the Computer Use driver stopped.\n");
     this.#inputRestartTimer = setTimeout(() => {
       this.#inputRestartTimer = null;
       Effect.runFork(this.#restartAfterInputLoss(child, kind, grantSince));
@@ -677,19 +677,19 @@ export class CuaDriverRuntime {
           const grantWrittenAt = yield* portalInputGrantWrittenAt();
           if (grantWrittenAt === null || grantWrittenAt < grantSince) {
             this.#options.onDiagnostic?.(
-              "OpenBot: the Computer Use driver has no current Remote Desktop grant, so it keeps running.\n",
+              "BrewBot: the Computer Use driver has no current Remote Desktop grant, so it keeps running.\n",
             );
             return;
           }
           if (kind === "dead" && this.#deadRestartWaits(grantWrittenAt)) {
             this.#options.onDiagnostic?.(
-              "OpenBot: the Computer Use driver restarted recently with no new Remote Desktop grant, so it waits.\n",
+              "BrewBot: the Computer Use driver restarted recently with no new Remote Desktop grant, so it waits.\n",
             );
             return;
           }
           this.#lastInputRestartAt = this.#now();
           this.#options.onDiagnostic?.(
-            "OpenBot: restarting the Computer Use driver to open a new Remote Desktop session.\n",
+            "BrewBot: restarting the Computer Use driver to open a new Remote Desktop session.\n",
           );
           yield* this.stop();
           const state = yield* this.#check();

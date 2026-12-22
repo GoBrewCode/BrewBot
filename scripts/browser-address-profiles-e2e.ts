@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { BrowserTab, BrowserTabLabel } from "@openbot/contracts/ipc";
+import type { BrowserTab, BrowserTabLabel } from "@brewbot/contracts/ipc";
 import solidPlugin from "@solidjs/vite-plugin";
 import { chromium } from "playwright-core";
 import { build } from "vite";

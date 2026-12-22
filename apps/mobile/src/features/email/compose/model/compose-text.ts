@@ -1,4 +1,4 @@
-import { type EmailTemplateLibrary, isEmailAddress } from "@openbot/contracts/ipc";
+import { type EmailTemplateLibrary, isEmailAddress } from "@brewbot/contracts/ipc";
 
 export function addressList(text: string): string[] {
   return text

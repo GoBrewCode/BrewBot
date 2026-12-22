@@ -1,5 +1,5 @@
-import { isReferralCode } from "@openbot/contracts/referral";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isReferralCode } from "@brewbot/contracts/referral";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { createServerFn } from "@tanstack/solid-start";
 import { readPricingOffer } from "./pricing-offer";
 import type { PricingOffer } from "./pricing-page";

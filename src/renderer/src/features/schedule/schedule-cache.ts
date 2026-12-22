@@ -3,7 +3,7 @@ import {
   type RoutineCalendar,
   type RoutineCalendarInput,
   type RoutineCalendarWorkflow,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   addCalendarDays,
   addCalendarMonths,
@@ -11,7 +11,7 @@ import {
   calendarDayOf,
   calendarMonthStart,
   calendarWeekStart,
-} from "@openbot/team-client/routine-calendar-dates";
+} from "@brewbot/team-client/routine-calendar-dates";
 
 const DAY = 86_400_000;
 export const SMALLEST_LOADED_SPAN = 28 * DAY;

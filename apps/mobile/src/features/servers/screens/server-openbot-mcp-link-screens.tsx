@@ -151,10 +151,10 @@ export function ServerOpenBotMcpLinkConfirmScreen() {
 
 function LinkSideRow({ server, result }: { server: MobileServer; result: LinkSideResult | null }) {
   const { t } = useText();
-  const success = String(useCSSVariable("--openbot-success"));
-  const warning = String(useCSSVariable("--openbot-warning"));
-  const danger = String(useCSSVariable("--openbot-danger"));
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const success = String(useCSSVariable("--brewbot-success"));
+  const warning = String(useCSSVariable("--brewbot-warning"));
+  const danger = String(useCSSVariable("--brewbot-danger"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const status =
     result === null
       ? t("mobile.server.incomingMcp.linking")

@@ -1,10 +1,10 @@
-import { agentFolderParent, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { AgentFolderCalls } from "@openbot/ui/features/conversation/AgentFolders";
+import { agentFolderParent, type BrewBotDesktopApi } from "@brewbot/contracts/ipc";
+import type { AgentFolderCalls } from "@brewbot/ui/features/conversation/AgentFolders";
 import type {
   AgentInstructionsCalls,
   AgentInstructionsFileCalls,
-} from "@openbot/ui/features/conversation/AgentInstructionsView";
-import type { HostFolderPickMode } from "@openbot/ui/features/conversation/HostFolderPicker";
+} from "@brewbot/ui/features/conversation/AgentInstructionsView";
+import type { HostFolderPickMode } from "@brewbot/ui/features/conversation/HostFolderPicker";
 
 export function agentFolderCalls(): AgentFolderCalls {
   return {
@@ -27,7 +27,7 @@ export type HostFolderPickFn = (
 ) => Promise<string | null>;
 
 export type AgentFoldersApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "listAgentFolders"
   | "addAgentFolder"
   | "removeAgentFolder"
@@ -36,7 +36,7 @@ export type AgentFoldersApi = Pick<
   | "browseAgentFolders"
 >;
 
-export type AgentInstructionsApi = Pick<OpenBotDesktopApi["agent"], "readAgentInstructions" | "saveAgentInstructions">;
+export type AgentInstructionsApi = Pick<BrewBotDesktopApi["agent"], "readAgentInstructions" | "saveAgentInstructions">;
 
 export function remoteAgentFolderCalls(
   serverId: string,

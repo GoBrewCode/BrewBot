@@ -1,4 +1,4 @@
-import { remoteHostFingerprint } from "@openbot/team-client";
+import { remoteHostFingerprint } from "@brewbot/team-client";
 
 const scopes = new Map<string, string>();
 

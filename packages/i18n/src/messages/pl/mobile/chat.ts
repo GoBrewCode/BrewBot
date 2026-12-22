@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Dostęp do mikrofonu jest wyłączony",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Aby dyktować wiadomość, zezwól OpenBot na używanie mikrofonu i rozpoznawania mowy w Ustawieniach.",
+    "Aby dyktować wiadomość, zezwól BrewBot na używanie mikrofonu i rozpoznawania mowy w Ustawieniach.",
   "mobile.chat.dictation.stopped": "Dyktowanie zatrzymane",
   "mobile.chat.dictation.tryAgain": "Spróbuj ponownie.",
   "mobile.chat.dictation.unavailable": "Dyktowanie jest niedostępne",
@@ -288,9 +288,9 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: wybierz obrazy, dźwięk MP3, wideo MOV lub MP4, archiwa ZIP, PDF, dokumenty Office, EML, tekst, Markdown, dane lub pliki źródłowe.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: komputer hosta nie przyjmuje plików {type}. Zaktualizuj tam OpenBot, aby je załączać.",
+    "{name}: komputer hosta nie przyjmuje plików {type}. Zaktualizuj tam BrewBot, aby je załączać.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: komputer hosta nie przyjmuje tych plików. Zaktualizuj tam OpenBot, aby je załączać.",
+    "{name}: komputer hosta nie przyjmuje tych plików. Zaktualizuj tam BrewBot, aby je załączać.",
   "mobile.chat.attachment.nameTooLong": "Wybierz plik o krótszej nazwie.",
   "mobile.chat.attachment.damaged": "Załącznik jest uszkodzony. Wybierz go ponownie.",
   "mobile.chat.attachment.tooLarge": "{name} ma ponad {limit}.",
@@ -348,14 +348,14 @@ export const messages = {
   "mobile.chat.liveVoice.voiceServerFailed":
     "Serwer głosowy nie mógł odczytać odpowiedzi. Sprawdź go w Ustawienia > Głos.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Ten serwer nie obsługuje GPT Live Voice. Zaktualizuj OpenBot na komputerze, na którym działa.",
+    "Ten serwer nie obsługuje GPT Live Voice. Zaktualizuj BrewBot na komputerze, na którym działa.",
   "mobile.chat.liveVoice.gptFailed":
     "Nie udało się uruchomić GPT Live Voice. Wyłącz wyciszenie, aby spróbować ponownie.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice zatrzymał się. Wyłącz wyciszenie, aby uruchomić go ponownie.",
   "mobile.chat.liveVoice.gptFailedTitle": "Nie udało się uruchomić GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice zatrzymał się",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Zezwól OpenBot na użycie mikrofonu w Ustawieniach. Potem wyłącz wyciszenie, aby spróbować ponownie.",
+    "Zezwól BrewBot na użycie mikrofonu w Ustawieniach. Potem wyłącz wyciszenie, aby spróbować ponownie.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "Głos na żywo GPT nie działa na tym serwerze",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT nie jest pobrany na komputerze, na którym działa ten serwer, więc głos na żywo GPT nie może się uruchomić. Ten czat używa głosu tego telefonu.",
@@ -418,7 +418,7 @@ export const messages = {
     "Jego pytania i odpowiedzi są tylko na tym telefonie. Nie można ich przywrócić.",
   "mobile.chat.sideQuestion.notFound": "Tego agenta nie ma już na serwerze.",
   "mobile.chat.sideQuestion.unsupported":
-    "Ten host nie może odpowiadać na pytania poboczne. Zaktualizuj OpenBot na hoście.",
+    "Ten host nie może odpowiadać na pytania poboczne. Zaktualizuj BrewBot na hoście.",
   "mobile.chat.pins.title": "Przypięte wiadomości",
   "mobile.chat.pins.emptyTitle": "Brak przypiętych wiadomości",
   "mobile.chat.pins.emptyBody": "Przytrzymaj wiadomość i stuknij Przypnij, aby zachować ją tutaj.",
@@ -427,7 +427,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Odepnij",
   "mobile.chat.pins.failed": "Przypięcie się nie zmieniło.",
   "mobile.chat.pins.loadFailed": "Nie udało się wczytać przypiętych wiadomości.",
-  "mobile.chat.pins.unsupported": "Ten host nie może przypinać wiadomości. Zaktualizuj OpenBot na hoście.",
+  "mobile.chat.pins.unsupported": "Ten host nie może przypinać wiadomości. Zaktualizuj BrewBot na hoście.",
   "mobile.chat.pins.mainChat": "Czat główny",
   "mobile.chat.pins.thread": "Wątek boczny",
   "mobile.chat.pins.pinnedBy": "Przypięte przez: {name}",
@@ -563,28 +563,28 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "To żądanie logowania zostało zakończone. Poproś agenta o ponowną próbę.",
   "mobile.chat.browserSecret.oneTimeCode": "Kod jednorazowy",
   "mobile.chat.browserSecret.takeoverTitle": "Przejęcie przeglądarki",
-  "mobile.chat.browserSecret.takeoverBody": "Wykonaj ten krok w przeglądarce na komputerze z OpenBot.",
+  "mobile.chat.browserSecret.takeoverBody": "Wykonaj ten krok w przeglądarce na komputerze z BrewBot.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Zaloguj się na swoim komputerze",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Ta witryna nie akceptuje logowania z serwera. Otwórz ten czat w aplikacji OpenBot na komputer i zaloguj się tam.",
+    "Ta witryna nie akceptuje logowania z serwera. Otwórz ten czat w aplikacji BrewBot na komputer i zaloguj się tam.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot nie mógł dokończyć wpisywania hasła ani kodu. Pola mogą być znowu puste. Wpisz ponownie wszystkie wartości, przejdź każdą weryfikację na stronie i zaloguj się. Potem odśwież stronę, zanim wybierzesz „Gotowe”.",
+    "BrewBot nie mógł dokończyć wpisywania hasła ani kodu. Pola mogą być znowu puste. Wpisz ponownie wszystkie wartości, przejdź każdą weryfikację na stronie i zaloguj się. Potem odśwież stronę, zanim wybierzesz „Gotowe”.",
   "mobile.chat.browserSecret.takeoverFailed": "Nie udało się zrealizować żądania.",
   "mobile.chat.browserSecret.done": "Gotowe",
   "mobile.chat.browserSecret.submitOnce": "Wyślij jednorazowo do {origin}. Ta wartość nie trafi do czatu.",
   "mobile.chat.browserSecret.submitFailed": "Nie udało się zrealizować żądania. Sprawdź połączenie i spróbuj ponownie.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "OpenBot nie użył Twoich zapisanych danych logowania, ponieważ agent uruchomił skrypt na tej stronie. Aby ich użyć, poproś agenta o ponowne załadowanie strony i ponowną próbę.",
+    "BrewBot nie użył Twoich zapisanych danych logowania, ponieważ agent uruchomił skrypt na tej stronie. Aby ich użyć, poproś agenta o ponowne załadowanie strony i ponowną próbę.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "OpenBot nie użył Twoich zapisanych danych logowania, ponieważ agent wybrał niewłaściwe pole na stronie.",
+    "BrewBot nie użył Twoich zapisanych danych logowania, ponieważ agent wybrał niewłaściwe pole na stronie.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "OpenBot nie użył zapisanych danych logowania, ponieważ agent nie wybrał żadnych z danych logowania zapisanych dla tej witryny. Powiedz agentowi, którego konta ma użyć.",
+    "BrewBot nie użył zapisanych danych logowania, ponieważ agent nie wybrał żadnych z danych logowania zapisanych dla tej witryny. Powiedz agentowi, którego konta ma użyć.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "OpenBot nie użył Twoich zapisanych danych logowania, ponieważ nie zawierają hasła do tej witryny.",
+    "BrewBot nie użył Twoich zapisanych danych logowania, ponieważ nie zawierają hasła do tej witryny.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "OpenBot nie użył Twoich zapisanych danych logowania, ponieważ nie zawierają klucza aplikacji uwierzytelniającej.",
+    "BrewBot nie użył Twoich zapisanych danych logowania, ponieważ nie zawierają klucza aplikacji uwierzytelniającej.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "OpenBot nie użył zapisanych danych logowania, ponieważ nie mógł odczytać Twojego menedżera haseł.",
+    "BrewBot nie użył zapisanych danych logowania, ponieważ nie mógł odczytać Twojego menedżera haseł.",
   "mobile.chat.browserSecret.submit": "Wyślij",
   "mobile.chat.browserSecret.takeOver": "Przejmij",
   "mobile.chat.starter.title": "Od czego zaczniemy?",
@@ -687,14 +687,14 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "„Zezwól” daje agentowi {name} te uprawnienia na serwerze {server}. „Odmów” zachowuje obecne uprawnienia.",
   "mobile.chat.approval.partial":
-    "{server} wysyła na telefon tylko początek tego żądania. Aby na nie zezwolić, zaktualizuj OpenBot na serwerze {server} albo otwórz ten czat w aplikacji OpenBot na komputerze. Odmówić możesz tutaj.",
+    "{server} wysyła na telefon tylko początek tego żądania. Aby na nie zezwolić, zaktualizuj BrewBot na serwerze {server} albo otwórz ten czat w aplikacji BrewBot na komputerze. Odmówić możesz tutaj.",
   "mobile.chat.approval.loading": "Wczytywanie całego żądania…",
   "mobile.chat.approval.loadFailed": "Nie udało się wczytać całego żądania. Odmówić możesz tutaj.",
   "mobile.chat.approval.retry": "Spróbuj ponownie",
   "mobile.chat.approval.report.bugHeadline": "Znalazłeś błąd? Naprawmy go.",
   "mobile.chat.approval.report.ideaHeadline": "Masz pomysł? Zróbmy to.",
   "mobile.chat.approval.report.dontSend": "Nie teraz",
-  "mobile.chat.approval.report.send": "Wyślij do zespołu OpenBot",
+  "mobile.chat.approval.report.send": "Wyślij do zespołu BrewBot",
   "mobile.chat.approval.report.phoneAdds": "Ten telefon dodaje do zgłoszenia:",
   "mobile.chat.approval.allow": "Zezwól",
   "mobile.chat.approval.allowForRequest": "Zezwól w tej prośbie",
@@ -868,14 +868,14 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Zapisz",
   "mobile.chat.threads.name": "Nazwa wątku",
   "mobile.chat.threads.renameUnavailable":
-    "Nie możesz teraz zmienić nazwy tego wątku. Połącz się z serwerem lub zaktualizuj OpenBot na hoście.",
+    "Nie możesz teraz zmienić nazwy tego wątku. Połącz się z serwerem lub zaktualizuj BrewBot na hoście.",
   "mobile.chat.threads.delete.action": "Usuń",
   "mobile.chat.threads.delete.title": "Usunąć ten wątek?",
   "mobile.chat.threads.delete.body":
-    "OpenBot usuwa wątek, jego wiadomości i pliki na zawsze. Główny czat się nie zmienia.",
-  "mobile.chat.threads.filesUnsupported": "Ten host nie przyjmuje plików w wątku. Zaktualizuj OpenBot na hoście.",
+    "BrewBot usuwa wątek, jego wiadomości i pliki na zawsze. Główny czat się nie zmienia.",
+  "mobile.chat.threads.filesUnsupported": "Ten host nie przyjmuje plików w wątku. Zaktualizuj BrewBot na hoście.",
   "mobile.chat.threads.unsupported":
-    "Ten host nie może zmieniać nazw ani usuwać wątków. Zaktualizuj OpenBot na hoście.",
+    "Ten host nie może zmieniać nazw ani usuwać wątków. Zaktualizuj BrewBot na hoście.",
   "mobile.chat.threads.error.rename": "Nie udało się zmienić nazwy wątku.",
   "mobile.chat.threads.error.delete": "Nie udało się usunąć wątku.",
   "mobile.chat.channelWork.working": "Pracuje w kanale {channel}",
@@ -893,7 +893,7 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Lokalizacja udostępniona",
   "mobile.chat.locationRequest.declined": "Nie udostępniono",
   "mobile.chat.locationRequest.unavailable": "Telefon nie znalazł Twojej lokalizacji. Spróbuj ponownie.",
-  "mobile.chat.locationRequest.denied": "Aby udostępnić lokalizację, pozwól OpenBot jej używać w Ustawieniach.",
+  "mobile.chat.locationRequest.denied": "Aby udostępnić lokalizację, pozwól BrewBot jej używać w Ustawieniach.",
   "mobile.chat.healthRequest.appName": "Zdrowie",
   "mobile.chat.healthRequest.share": "Udostępnij raz",
   "mobile.chat.healthRequest.save": "Zapisz raz",
@@ -910,7 +910,7 @@ export const messages = {
   "mobile.chat.healthRequest.notLoaded": "Prośba aplikacji Zdrowie się nie wczytała. Spróbuj ponownie.",
   "mobile.chat.healthRequest.saving": "Zapisywanie w aplikacji Zdrowie…",
   "mobile.chat.healthRequest.readPrivate": "Telefon sumuje te dane i wysyła wynik do tego agenta jeden raz.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot zapisuje te wpisy w aplikacji Zdrowie na tym telefonie.",
+  "mobile.chat.healthRequest.writePrivate": "BrewBot zapisuje te wpisy w aplikacji Zdrowie na tym telefonie.",
   "mobile.chat.healthRequest.shared": "Dane zdrowotne udostępnione",
   "mobile.chat.healthRequest.saved": "Zapisano w aplikacji Zdrowie",
   "mobile.chat.healthRequest.declined": "Nie udostępniono",
@@ -919,7 +919,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Aplikacja Zdrowie nie odpowiedziała. Spróbuj ponownie.",
   "mobile.chat.healthRequest.deniedTitle": "Dostęp do aplikacji Zdrowie jest wyłączony",
   "mobile.chat.healthRequest.denied":
-    "Niektóre wpisy nie zostały zapisane. Aby je zapisać, zezwól OpenBot w ustawieniach aplikacji Zdrowie.",
+    "Niektóre wpisy nie zostały zapisane. Aby je zapisać, zezwól BrewBot w ustawieniach aplikacji Zdrowie.",
   "mobile.chat.healthRequest.openSettings": "Otwórz Ustawienia",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",

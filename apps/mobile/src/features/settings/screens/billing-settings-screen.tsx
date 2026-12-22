@@ -1,4 +1,4 @@
-import type { BillingServerPlan, BillingSubscriptionStatus } from "@openbot/contracts/billing";
+import type { BillingServerPlan, BillingSubscriptionStatus } from "@brewbot/contracts/billing";
 import { router, useFocusEffect } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

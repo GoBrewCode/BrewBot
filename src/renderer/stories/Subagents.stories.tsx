@@ -1,5 +1,5 @@
-import type { ConversationSubagent, ConversationSubagentStep } from "@openbot/contracts/ipc";
-import { SubagentGroup, SubagentPanel } from "@openbot/ui/features/conversation/Subagents";
+import type { ConversationSubagent, ConversationSubagentStep } from "@brewbot/contracts/ipc";
+import { SubagentGroup, SubagentPanel } from "@brewbot/ui/features/conversation/Subagents";
 import { createSignal, onSettled, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
@@ -115,7 +115,7 @@ const meta = {
   render: (args) => {
     const [selected, setSelected] = createSignal<string | null>(untrack(() => args.selectedId ?? null));
     return (
-      <main style={{ width: "min(760px, 100vw)", padding: "var(--openbot-space-4)" }}>
+      <main style={{ width: "min(760px, 100vw)", padding: "var(--brewbot-space-4)" }}>
         <SubagentGroup
           {...args}
           selectedId={selected()}
@@ -186,7 +186,7 @@ export const Live: Story = {
     };
     const [selected, setSelected] = createSignal<string | null>(null);
     return (
-      <main style={{ width: "min(760px, 100vw)", padding: "var(--openbot-space-4)" }}>
+      <main style={{ width: "min(760px, 100vw)", padding: "var(--brewbot-space-4)" }}>
         <SubagentGroup
           subagents={subagents()}
           selectedId={selected()}

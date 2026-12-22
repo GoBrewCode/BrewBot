@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For } from "solid-js";
 import { nearestIndex } from "./chart-scales";
 import type { RowWindow } from "./chart-types";

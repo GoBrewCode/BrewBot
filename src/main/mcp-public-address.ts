@@ -1,16 +1,16 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, unlink } from "node:fs/promises";
 import { join } from "node:path";
-import { WEBHOOK_ROUTE_ID_PATTERN } from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { WEBHOOK_ROUTE_ID_PATTERN } from "@brewbot/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { z } from "zod";
 import { writeFileAtomically } from "../backend/atomic-json-file";
 import { type McpOperationError, mcpCall, mcpFailure, toMcpOperationError } from "../backend/mcp-effects";
 import { WebhookRouteConflict } from "./host-events-api";
 
-const logger = createOpenBotLogger("openbot-mcp");
+const logger = createBrewBotLogger("openbot-mcp");
 const READY_TIMEOUT_MS = 15_000;
 const READY_CHECK_MS = 100;
 const addressSchema = z.strictObject({ routeId: z.string().regex(WEBHOOK_ROUTE_ID_PATTERN), url: z.url() });

@@ -12,12 +12,12 @@ import {
   type ProviderRuntimeStatus,
   type ServerSummary,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import { Toaster, toast } from "@openbot/ui";
-import type { ProviderAccountActions } from "@openbot/ui/components/provider-accounts";
-import type { ProviderDetection } from "@openbot/ui/features/custom-providers/detected-providers";
-import type { ProviderDetectionSettingsValue } from "@openbot/ui/features/custom-providers/ProviderDetectionSettings";
-import type { ProviderKeyApi } from "@openbot/ui/features/settings/OpenCodeKeyDialog";
+} from "@brewbot/contracts/ipc";
+import { Toaster, toast } from "@brewbot/ui";
+import type { ProviderAccountActions } from "@brewbot/ui/components/provider-accounts";
+import type { ProviderDetection } from "@brewbot/ui/features/custom-providers/detected-providers";
+import type { ProviderDetectionSettingsValue } from "@brewbot/ui/features/custom-providers/ProviderDetectionSettings";
+import type { ProviderKeyApi } from "@brewbot/ui/features/settings/OpenCodeKeyDialog";
 import { createSignal, onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -28,7 +28,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
 import { createStoryDetection, STORY_DETECTED_PROVIDERS } from "./detected-providers-fixture";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 import { createFakeConnection } from "./provider-connection-fixture";
 import { SettingsPageStory } from "./settings-page-story";
 
@@ -312,7 +312,7 @@ function ServerProvidersStory(props: {
           ],
         };
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({
+  const mock = createMockBrewBot({
     ...(props.providerUpdate
       ? {
           providerRuntimeSnapshot: {

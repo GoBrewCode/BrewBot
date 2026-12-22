@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 
 export const BROWSER_ELEMENT_REF = /^(\d+):[^:\s]+:\d+$/u;
 export const CHROME_TAB_ELEMENT_REF = /^e\d+$/u;

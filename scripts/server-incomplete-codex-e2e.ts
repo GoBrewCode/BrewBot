@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFi
 import { chmod, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import type { AgentStatus, ProviderRuntimeSnapshot } from "@openbot/contracts/ipc";
+import type { AgentStatus, ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import lockValue from "../native-runtime.lock.json";
 import { chooseInstalledFirst, resolveCodexCli } from "../src/backend/cli";

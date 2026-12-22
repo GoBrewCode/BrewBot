@@ -1,4 +1,4 @@
-import type { TeamPresenceMember } from "@openbot/contracts/ipc";
+import type { TeamPresenceMember } from "@brewbot/contracts/ipc";
 import { createBoundedDragPreview } from "../../components/createBoundedDragPreview";
 import { createDragScrollStep } from "../../components/createDragScroll";
 import type { createScrollFades } from "../../components/createScrollFades";

@@ -1,4 +1,4 @@
-import { isStorageGb } from "@openbot/contracts/billing";
+import { isStorageGb } from "@brewbot/contracts/billing";
 import {
   type AvatarColor,
   type ChannelPage,
@@ -9,13 +9,13 @@ import {
   isAvatarColor,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
   type SidebarLayoutSnapshot,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { optionalServerAppearanceField } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { AGENT_MESSAGES_SYNC_LOG, CHANNEL_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
-import { SYNC_LIMITS, syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import type { RemoteTeamHost } from "@openbot/team-client";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { optionalServerAppearanceField } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
+import { AGENT_MESSAGES_SYNC_LOG, CHANNEL_MESSAGES_SYNC_LOG } from "@brewbot/contracts/team-protocol/sync-logs";
+import { SYNC_LIMITS, syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import type { RemoteTeamHost } from "@brewbot/team-client";
 import * as Crypto from "expo-crypto";
 import { File } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";

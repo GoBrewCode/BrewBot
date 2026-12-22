@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { win32 } from "node:path";
 import { createInterface } from "node:readline";
 import { promisify } from "node:util";
-import { SELECTION_SPEECH_LIMIT } from "@openbot/contracts/ipc";
+import { SELECTION_SPEECH_LIMIT } from "@brewbot/contracts/ipc";
 import type { Screen } from "electron";
 import type * as Koffi from "koffi";
 import type { SelectionAnchor } from "./selected-text";

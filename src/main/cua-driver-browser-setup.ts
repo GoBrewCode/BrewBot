@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 
 const SETUP_REFUSAL_CODE = "browser_wrong_target_refused";
 const TAB_STRIP_REFUSAL = /\bnew tab\b|\btab strip\b|\bnative tab topology\b/iu;

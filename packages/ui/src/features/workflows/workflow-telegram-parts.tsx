@@ -8,9 +8,9 @@ import {
   type WorkflowTelegramAction,
   type WorkflowTelegramEmoji,
   type WorkflowTelegramEvent,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { AtSign, CirclePlus, Megaphone, MessageSquare, MessageSquareReply, Zap } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { AtSign, CirclePlus, Megaphone, MessageSquare, MessageSquareReply, Zap } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";

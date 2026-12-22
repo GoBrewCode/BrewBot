@@ -54,7 +54,7 @@ export const messages = {
     "Папка {folder} находится в рабочем пространстве, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inShared": "Папка {folder} находится в общей папке, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inFolder": "Папка {folder} находится в уже добавленной папке {parent}",
-  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные OpenBot или файлы других агентов",
+  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные BrewBot или файлы других агентов",
   "agentSettings.folders.wholeDrive": "{folder} — это весь диск. Добавьте папку внутри него",
   "agentSettings.folders.missing": "На этом компьютере нет папки {folder}",
   "agentSettings.folders.limit": {
@@ -197,7 +197,7 @@ export const messages = {
     "У агента полный доступ к компьютеру; он работает из своего рабочего пространства и общей папки.",
 
   "agentSettings.runtime.askNote":
-    "Агент спрашивает вас, прежде чем использовать инструмент OpenBot или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
+    "Агент спрашивает вас, прежде чем использовать инструмент BrewBot или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
   "agentSettings.runtime.fullNote": "Он действует без подтверждений, кроме вопросов, которые задаёт вам.",
 
   "agentSettings.access.workspace": "Рабочее пространство",
@@ -233,12 +233,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Удалить",
   "agentSettings.deleteHistory.confirmTitle": "Удалить историю чата с {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Все сообщения и файлы этого чата будут удалены из OpenBot, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
+    "Все сообщения и файлы этого чата будут удалены из BrewBot, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
   "agentSettings.deleteHistory.confirm": "Удалить историю",
   "agentSettings.deleteHistory.failed": "Не удалось удалить историю.",
   "agentSettings.deleteAgent.title": "Удалить агента",
   "agentSettings.deleteAgent.description":
-    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из OpenBot.",
+    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из BrewBot.",
   "agentSettings.deleteAgent.button": "Удалить",
   "agentSettings.fullAccess.title": "Выдать этому агенту полный доступ?",
 
@@ -292,7 +292,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Изменение файла за пределами рабочего пространства сначала требует вашего подтверждения. Команда не может записывать за его пределами.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Управление компьютером и браузер OpenBot не ограничены. Управление компьютером можно отключить ниже.",
+    "Управление компьютером и браузер BrewBot не ограничены. Управление компьютером можно отключить ниже.",
   "agentSettings.computerUse.title": "Управление компьютером",
   "agentSettings.computerUse.description": "Агент сможет управлять приложениями на этом компьютере",
   "agentSettings.automation.title": "Локальные скрипты",
@@ -307,11 +307,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "Агент отправляет письма с ваших аккаунтов без карточки подтверждения. Каждое отправленное письмо видно в чате.",
   "agentSettings.emailSendWithoutAsking.failed": "Не удалось изменить настройку почты. Попробуйте ещё раз.",
-  "agentSettings.builtinMemory.title": "Память OpenBot",
+  "agentSettings.builtinMemory.title": "Память BrewBot",
   "agentSettings.builtinMemory.description":
     "Агент сохраняет и читает свою память. Выключите, чтобы использовать только приложение памяти, например Mem0. Сохранённая память остаётся.",
   "agentSettings.memorySource.title": "Память",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "Выключена",
   "agentSettings.memorySource.account": "Аккаунт {name}",
   "agentSettings.memorySource.server": "Сервер {name}",
@@ -325,10 +325,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "Локальный сервер",
   "agentSettings.memorySource.signInTitle": "Вход в {name} для {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил OpenBot, остаётся.",
+    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил BrewBot, остаётся.",
   "agentSettings.memorySource.localTitle": "Подключить {name} для {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} сохраняет и находит свою память на вашем сервере {name}. Память, которую сохранил OpenBot, остаётся.",
+    "{agent} сохраняет и находит свою память на вашем сервере {name}. Память, которую сохранил BrewBot, остаётся.",
   "agentSettings.memorySource.serverAddress": "Адрес сервера",
   "agentSettings.memorySource.apiKey": "Ключ API (необязательно)",
   "agentSettings.memorySource.apiKeyPlaceholder": "Оставьте пустым, если не нужен",

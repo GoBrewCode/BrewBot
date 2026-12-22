@@ -5,7 +5,7 @@ import {
   type CustomProviderSummary,
   DEFAULT_CUSTOM_PROVIDER_HARNESS,
   type HostProviderAccounts,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { create } from "zustand";
 import { isPlanlessAccount } from "@/features/servers/model/provider-admin";
 

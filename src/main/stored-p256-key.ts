@@ -3,8 +3,8 @@ import {
   createStoredHostGrantKeyPair,
   importHostGrantPrivateKey,
   isRawP256PublicKey,
-} from "@openbot/contracts/host-grant";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/host-grant";
+import { registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { writeFileAtomically } from "../backend/atomic-json-file";

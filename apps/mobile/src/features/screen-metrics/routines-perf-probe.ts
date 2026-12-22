@@ -1,4 +1,4 @@
-import { calendarDayOf } from "@openbot/team-client/routine-calendar-dates";
+import { calendarDayOf } from "@brewbot/team-client/routine-calendar-dates";
 import { router } from "expo-router";
 import { prefetchFirstScheduleWeek } from "@/features/servers/model/schedule-weeks";
 import type { QueryScope } from "@/features/workspace/model/query-keys";

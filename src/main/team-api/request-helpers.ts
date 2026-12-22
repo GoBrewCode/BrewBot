@@ -1,6 +1,6 @@
 import type { IncomingMessage } from "node:http";
-import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@openbot/contracts/custom-widgets";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@brewbot/contracts/custom-widgets";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_WELCOME_ITEM_TYPE,
   type AgentAccessLevel,
@@ -33,9 +33,9 @@ import {
   SETTING_LINK_ITEM_TYPE_PREFIX,
   type TeamMemberSummary,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { teamProtocolCapabilityLimit } from "@openbot/contracts/team-protocol/capability-limits";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { teamProtocolCapabilityLimit } from "@brewbot/contracts/team-protocol/capability-limits";
 import {
   CHANNEL_BROWSER_CAPABILITY,
   CHANNEL_ISOLATION_CAPABILITY,
@@ -44,29 +44,29 @@ import {
   isTeamCurrentCapability,
   supportsTeamSemanticTags,
   TEAM_AGENT_CREATE_MODEL_CAPABILITY,
-} from "@openbot/contracts/team-protocol/current";
-import { CUSTOM_WIDGETS_CAPABILITY } from "@openbot/contracts/team-protocol/custom-widgets-v1";
-import { DASHBOARD_PAGES_CAPABILITY } from "@openbot/contracts/team-protocol/dashboard-pages-v1";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { PROVIDER_MANY_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-many-accounts-v1";
-import { PROVIDER_MANY_ACCOUNTS_V2_CAPABILITY } from "@openbot/contracts/team-protocol/provider-many-accounts-v2";
-import { ROUTINE_QUIET_ANSWERS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-quiet-answers-v1";
-import { SETTING_LINK_MARKERS_CAPABILITY } from "@openbot/contracts/team-protocol/setting-link-markers-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
+} from "@brewbot/contracts/team-protocol/current";
+import { CUSTOM_WIDGETS_CAPABILITY } from "@brewbot/contracts/team-protocol/custom-widgets-v1";
+import { DASHBOARD_PAGES_CAPABILITY } from "@brewbot/contracts/team-protocol/dashboard-pages-v1";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { PROVIDER_MANY_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-many-accounts-v1";
+import { PROVIDER_MANY_ACCOUNTS_V2_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-many-accounts-v2";
+import { ROUTINE_QUIET_ANSWERS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-quiet-answers-v1";
+import { SETTING_LINK_MARKERS_CAPABILITY } from "@brewbot/contracts/team-protocol/setting-link-markers-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
 import {
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol/v1";
-import { TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES } from "@openbot/contracts/team-protocol/v2";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
+} from "@brewbot/contracts/team-protocol/v1";
+import { TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES } from "@brewbot/contracts/team-protocol/v2";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
 import {
   readTeamCapabilitiesV10,
   TEAM_ABSENT_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V10,
   type TeamCapabilitiesV10,
-} from "@openbot/contracts/team-protocol/v10";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/v10";
+import { sourceText } from "@brewbot/i18n/source";
 import { readBodyWithin } from "../http-body";
 import { HttpError } from "./http-error";
 import type { TeamApiRequestContext } from "./request-context";

@@ -1,7 +1,7 @@
-import { AVATAR_MIME_TYPES, hasImageSignature } from "@openbot/contracts/avatar-images";
-import { AVATAR_IMAGE_LIMITS } from "@openbot/contracts/input-limits";
-import type { AvatarImageInput } from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+import { AVATAR_MIME_TYPES, hasImageSignature } from "@brewbot/contracts/avatar-images";
+import { AVATAR_IMAGE_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AvatarImageInput } from "@brewbot/contracts/ipc";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { currentText } from "./text";
 
 const AVATAR_SOURCE_TYPES = [...AVATAR_MIME_TYPES, "image/gif"] as const;

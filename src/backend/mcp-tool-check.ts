@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { COMPUTER_USE_MCP_SERVER_ID, GITHUB_CONNECTOR_MCP_SERVER_ID } from "@openbot/contracts/ipc";
+import { COMPUTER_USE_MCP_SERVER_ID, GITHUB_CONNECTOR_MCP_SERVER_ID } from "@brewbot/contracts/ipc";
 import { Deferred, Effect, Exit, Option, type Scope } from "effect";
 import { findUnsupportedMcpTool, type McpToolRule, type UnsupportedMcpTool } from "./mcp-probe";
 import {

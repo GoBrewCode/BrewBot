@@ -6,7 +6,7 @@ import {
   type EmailTemplate,
   emailDomainOf,
   isEmailAddress,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AtSign,
   Button,
@@ -28,8 +28,8 @@ import {
   Textarea,
   Trash2,
   WandSparkles,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

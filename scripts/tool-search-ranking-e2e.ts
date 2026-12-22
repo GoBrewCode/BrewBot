@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
 import { discoverTools } from "../src/backend/agent/tool-catalog";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 

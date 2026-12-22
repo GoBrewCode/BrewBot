@@ -5,16 +5,16 @@ import type {
   WhatsAppLinkState,
   WhatsAppOverview,
   WhatsAppPairingRequest,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { toast } from "@openbot/ui";
-import type { WhatsAppAgentSetupProps } from "@openbot/ui/features/settings/WhatsAppAgentPanel";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { toast } from "@brewbot/ui";
+import type { WhatsAppAgentSetupProps } from "@brewbot/ui/features/settings/WhatsAppAgentPanel";
 import {
   WHATSAPP_LINK_IDLE,
   whatsAppRequestName,
   whatsappReconnecting,
-} from "@openbot/ui/features/settings/WhatsAppIntegrationPanel";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/WhatsAppIntegrationPanel";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import {
   type ConnectorAnalyticsAction,

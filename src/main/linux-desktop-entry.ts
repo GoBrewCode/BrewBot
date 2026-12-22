@@ -4,12 +4,12 @@ import { access, mkdir, readdir, readFile, realpath, stat, writeFile } from "nod
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { nativeImage } from "electron";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("linux-desktop-entry");
+const logger = createBrewBotLogger("linux-desktop-entry");
 
 export const LINUX_DESKTOP_APP_ID = "openbot";
 const DESKTOP_FILE_NAME = `${LINUX_DESKTOP_APP_ID}.desktop`;
@@ -27,7 +27,7 @@ function linuxDesktopEntry(executablePath: string, icon: string, ownsWindow: boo
   return `${[
     "[Desktop Entry]",
     "Type=Application",
-    "Name=OpenBot",
+    "Name=BrewBot",
     "Comment=A local-first multi-agent desktop workspace.",
     `Exec=${execTarget(executablePath)} %U`,
     `Icon=${icon}`,
@@ -148,7 +148,7 @@ const registerSchemeHandler = Effect.fn("LinuxDesktopEntry.registerSchemeHandler
   const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, SCHEME_MIME_TYPE]));
   if (result._tag === "Success") return;
   logger.warn(
-    "Unable to register the openbot:// scheme. Invitation links will not open OpenBot.",
+    "Unable to register the openbot:// scheme. Invitation links will not open BrewBot.",
     toLogValue(result.failure.cause),
   );
 });
@@ -165,7 +165,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
   const directory = join(dataDirectory, "applications");
   const path = join(directory, DESKTOP_FILE_NAME);
   if (!appImagePath && (yield* anotherInstallOwnsEntry(path, executablePath))) {
-    logger.info(`Kept the desktop entry at ${path}, because it starts another installed OpenBot.`);
+    logger.info(`Kept the desktop entry at ${path}, because it starts another installed BrewBot.`);
     return null;
   }
   const icon = yield* installThemeIcon(dataDirectory, options.iconPath);

@@ -1,13 +1,13 @@
-import { CHROME_EXTENSION_URL } from "@openbot/contracts/browser-extension";
+import { CHROME_EXTENSION_URL } from "@brewbot/contracts/browser-extension";
 import type {
   AddedAgent,
   InstallMarketplaceAgentInput,
   McpAccessSnapshot,
   McpSignInRelayPage,
   SetMcpAccessInput,
-} from "@openbot/contracts/ipc";
-import type { PluginCatalog } from "@openbot/contracts/plugin-catalog";
-import type { T3CodeFound } from "@openbot/ui/features/marketplace/T3CodeConnect";
+} from "@brewbot/contracts/ipc";
+import type { PluginCatalog } from "@brewbot/contracts/plugin-catalog";
+import type { T3CodeFound } from "@brewbot/ui/features/marketplace/T3CodeConnect";
 import { appPort } from "../../app-port";
 import { type AgentSkillCalls, agentSkillCalls, type SkillsPort, skillsPort } from "../../skills-port";
 

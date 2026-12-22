@@ -5,7 +5,7 @@ import {
   type XPageRules,
   type XPost,
   type XReplyPayload,
-} from "@openbot/contracts/browser-extension-x";
+} from "@brewbot/contracts/browser-extension-x";
 import { decodeXRules, decodeXStatus, X_MESSAGE, type XRequest, type XStatus } from "./x-messages";
 
 const STATE = "data-openbot-x-reply";

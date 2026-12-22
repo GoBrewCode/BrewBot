@@ -1,5 +1,5 @@
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
-import { Badge, buttonVariants, ContextMenu } from "@openbot/ui";
+import { coordinatorText } from "@brewbot/contracts/coordinator-text";
+import { Badge, buttonVariants, ContextMenu } from "@brewbot/ui";
 import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { ChannelAvatar } from "../channels/ChannelAvatar";

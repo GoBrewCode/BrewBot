@@ -1,18 +1,18 @@
 import { randomUUID } from "node:crypto";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
   type RemoteAuthEvent,
-} from "@openbot/contracts/signal-protocol/auth-events";
+} from "@brewbot/contracts/signal-protocol/auth-events";
 import {
   DISCORD_UPLOAD_BYTES_LIMIT,
   type DiscordApiErrorBody,
   type DiscordApiErrorCode,
   type DiscordApiRequest,
-} from "@openbot/contracts/signal-protocol/discord-api";
-import { DISCORD_API_PATH } from "@openbot/contracts/signal-protocol/discord-route";
+} from "@brewbot/contracts/signal-protocol/discord-api";
+import { DISCORD_API_PATH } from "@brewbot/contracts/signal-protocol/discord-route";
 import {
   GITHUB_DELIVERY_BODY_BYTES_LIMIT,
   GITHUB_DELIVERY_HEADER,
@@ -22,26 +22,26 @@ import {
   GITHUB_EVENTS_PATH,
   GITHUB_SIGNATURE_HEADER,
   GITHUB_SIGNATURE_PATTERN,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
 import {
   GOOGLE_MCP_DAILY_UNITS_HEADER,
   GOOGLE_MCP_UNITS_TODAY_HEADER,
   GOOGLE_OAUTH_TOKEN_PATH,
-} from "@openbot/contracts/signal-protocol/google-oauth";
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
+import type { IngressRoute } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import {
   MCP_RELAY_HOST_TIMEOUT_MS,
   MCP_RELAY_PATH,
   MCP_RELAY_REQUEST_BYTES_LIMIT,
   MCP_RELAY_RESPONSE_BYTES_LIMIT,
   MCP_RELAY_TOKEN_PATTERN,
-} from "@openbot/contracts/signal-protocol/mcp-relay";
+} from "@brewbot/contracts/signal-protocol/mcp-relay";
 import {
   SIGNAL_MESSAGE_BYTES_LIMIT,
   SIGNAL_TEAM_RELAY_PATH,
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/slack-route";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { SLACK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_BOT_ID_PATTERN,
   TELEGRAM_CHAT_ID_PATTERN,
@@ -52,14 +52,14 @@ import {
   TELEGRAM_UPDATES_PATH,
   TELEGRAM_UPLOADS_PATH,
   type TelegramUploadAnswer,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   decodeWatchRelayHttpRequest,
   WATCH_RELAY_BODY_BYTES_LIMIT,
   WATCH_RELAY_PATH,
   WATCH_RELAY_VERSION,
   type WatchRelayHttpReply,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   STANDARD_WEBHOOK_HEADER_SETS,
   STANDARD_WEBHOOK_SIGNATURE_PATTERN,
@@ -76,7 +76,7 @@ import {
   WEBHOOK_TIMESTAMP_PATTERN,
   WEBHOOK_URL_TOKEN_PATTERN,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect, type ManagedRuntime, Result } from "effect";
 import { Elysia } from "elysia";
 import { z } from "zod";

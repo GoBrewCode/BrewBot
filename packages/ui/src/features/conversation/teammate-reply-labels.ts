@@ -1,4 +1,4 @@
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import type { AgentMessage } from "../../data";
 
 const LABEL_KEYS: ReadonlyMap<string, AppTextKey> = new Map([

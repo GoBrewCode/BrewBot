@@ -3,12 +3,12 @@ import { spawnSync } from "node:child_process";
 import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
-import { isPluginAppConfig, type MarketplacePluginApp } from "@openbot/ui/features/settings/marketplace-plugins";
+import { sourceText } from "@brewbot/i18n/source";
+import { isPluginAppConfig, type MarketplacePluginApp } from "@brewbot/ui/features/settings/marketplace-plugins";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { testMcpServer } from "../src/backend/mcp-probe";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   createPluginAppConfig,
   MARKETPLACE_PLUGINS,
@@ -63,7 +63,7 @@ async function run(home: string) {
   const found = await runCauseEffect(testMcpServer(local));
   assert.deepEqual(found, { toolCount: 1, error: null });
 
-  const database = new OpenBotDatabase(join(home, "data"));
+  const database = new BrewBotDatabase(join(home, "data"));
   await runCauseEffect(database.initialize());
   const store = new McpServerStore(database);
   const savedLocal = store.save(local);

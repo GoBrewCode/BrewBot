@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { win32 } from "node:path";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Schema } from "effect";
 import type { ProcessLaunch, RunningProcess } from "./process-launch";
 import { launchedProcessOutput } from "./process-launch-output";
@@ -11,7 +11,7 @@ class ProcessTreeFailed extends Schema.TaggedError<ProcessTreeFailed>()("Process
   cause: Schema.Defect(),
 }) {}
 
-const logger = createOpenBotLogger("windows-process-tree");
+const logger = createBrewBotLogger("windows-process-tree");
 
 const TASKKILL_PROCESS_NOT_FOUND_EXIT_CODE = 128;
 

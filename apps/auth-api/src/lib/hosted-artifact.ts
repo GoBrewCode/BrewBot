@@ -1,4 +1,4 @@
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { createIsomorphicFn, createServerFn } from "@tanstack/solid-start";
 import { setResponseStatus } from "@tanstack/solid-start/server";
 import type { HostedSitePage } from "../server/hosted-site-records";

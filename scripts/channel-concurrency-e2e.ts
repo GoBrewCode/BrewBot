@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
-import type { AgentTask, ChannelPage, ChannelTask } from "@openbot/contracts/ipc";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
+import type { AgentTask, ChannelPage, ChannelTask } from "@brewbot/contracts/ipc";
 import {
   ChannelClient,
   connectChannelE2e,

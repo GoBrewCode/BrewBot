@@ -1,56 +1,56 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
-import type { AccountLiveTopic } from "@openbot/contracts/account-live";
-import { isAvatarColor } from "@openbot/contracts/avatar-color";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
+import type { AccountLiveTopic } from "@brewbot/contracts/account-live";
+import { isAvatarColor } from "@brewbot/contracts/avatar-color";
 import {
   BILLING_PLAN_IDS,
   GOOGLE_MCP_PLANS_RAISE_LIMIT,
   googleMcpDailyUnits,
   storageTierGb,
   storageTierOf,
-} from "@openbot/contracts/billing";
-import { parseConfiguredServer } from "@openbot/contracts/configured-server";
-import { CUSTOM_SERVER_PAID_STATUSES } from "@openbot/contracts/custom-server-plans";
+} from "@brewbot/contracts/billing";
+import { parseConfiguredServer } from "@brewbot/contracts/configured-server";
+import { CUSTOM_SERVER_PAID_STATUSES } from "@brewbot/contracts/custom-server-plans";
 import {
   HOST_KEY_HANDOVER_LIMIT,
   type HostKeyHandover,
   hostKeyHandoverStatement,
-} from "@openbot/contracts/host-key-handover";
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
-import { isSignalHomeId } from "@openbot/contracts/ipc-host-signal-home";
-import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
+} from "@brewbot/contracts/host-key-handover";
+import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
+import { isSignalHomeId } from "@brewbot/contracts/ipc-host-signal-home";
+import type { MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
 import {
   INGRESS_TICKET_ROUTES,
   type IngressHomeRequest,
   type IngressTicketRoute,
-} from "@openbot/contracts/remote-control-plane";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import type { RemoteAuthEvent } from "@openbot/contracts/signal-protocol/auth-events";
+} from "@brewbot/contracts/remote-control-plane";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import type { RemoteAuthEvent } from "@brewbot/contracts/signal-protocol/auth-events";
 import {
   DISCORD_ROUTE_AUDIENCE,
   DISCORD_ROUTE_GUILDS_LIMIT,
   DISCORD_ROUTE_TTL_SECONDS,
   type DiscordRouteGuild,
-} from "@openbot/contracts/signal-protocol/discord-route";
+} from "@brewbot/contracts/signal-protocol/discord-route";
 import {
   GITHUB_ROUTE_AUDIENCE,
   GITHUB_ROUTE_TTL_SECONDS,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
 import {
   GOOGLE_APPS_RECEIPT_AUDIENCE,
   GOOGLE_APPS_RECEIPT_TTL_SECONDS,
   GOOGLE_MCP_FREE_DAILY_UNITS,
   type GoogleAppsReceiptClaims,
-} from "@openbot/contracts/signal-protocol/google-oauth";
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@brewbot/contracts/signal-protocol/google-oauth";
+import type { IngressRoute } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import {
   SLACK_ROUTE_AUDIENCE,
   SLACK_ROUTE_TEAMS_LIMIT,
   SLACK_ROUTE_TTL_SECONDS,
   type SlackRouteClaims,
   type SlackRouteTeam,
-} from "@openbot/contracts/signal-protocol/slack-route";
+} from "@brewbot/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_BOT_ID_PATTERN,
   TELEGRAM_CHAT_ID_PATTERN,
@@ -61,32 +61,32 @@ import {
   TELEGRAM_ROUTE_TTL_SECONDS,
   type TelegramRouteChat,
   type TelegramRouteClaims,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   REMOTE_TICKET_AUDIENCE,
   REMOTE_TICKET_PROTOCOL_VERSION,
   type RemoteMemberRole,
   type RemoteTicketClaims,
-} from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/ticket";
 import {
   WATCH_TICKET_AUDIENCE,
   WATCH_TICKET_TTL_SECONDS,
   type WatchTicketClaims,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   WEBHOOK_ROUTE_AUDIENCE,
   WEBHOOK_ROUTE_ID_PATTERN,
   WEBHOOK_ROUTE_TTL_SECONDS,
   WEBHOOK_ROUTES_LIMIT,
   type WebhookRoute,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
 import {
   isServerAppearanceColor,
   isServerAppearanceShape,
   type ServerAppearance,
   serverAppearanceOrNull,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source-account";
+} from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@brewbot/i18n/source-account";
 import { Context, Deferred, Effect, Fiber, Layer, Option, Result, Schema } from "effect";
 import { importJWK, type JWK, type JWTPayload, SignJWT } from "jose";
 import {

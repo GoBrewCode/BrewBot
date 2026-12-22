@@ -159,12 +159,12 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Sospesa",
   "mobile.agent.info.noRoutines": "Non ci sono ancora routine.",
   "mobile.agent.info.addRoutine": "Aggiungi una routine",
-  "mobile.agent.info.skillsUnsupported": "Questo host non supporta le skill. Aggiorna OpenBot sull’host.",
+  "mobile.agent.info.skillsUnsupported": "Questo host non supporta le skill. Aggiorna BrewBot sull’host.",
   "mobile.agent.info.noSkills": "Non ci sono ancora skill.",
   "mobile.agent.info.skillsManaged": "Le skill di questo agente sono gestite sull'host.",
   "mobile.agent.info.skillsAddOnComputer":
-    "Usa + per creare una skill con questo agente. Aggiungi le skill del marketplace in OpenBot su un computer o nell'app web.",
-  "mobile.agent.info.filesUnsupported": "Questo host non supporta la gestione dei file. Aggiorna OpenBot sull’host.",
+    "Usa + per creare una skill con questo agente. Aggiungi le skill del marketplace in BrewBot su un computer o nell'app web.",
+  "mobile.agent.info.filesUnsupported": "Questo host non supporta la gestione dei file. Aggiorna BrewBot sull’host.",
   "mobile.agent.info.memoryGone": "Questa memoria non esiste più.",
   "mobile.agent.info.routineGone": "Questa routine non esiste più.",
   "mobile.agent.skill.workspaceFolder": "Cartella nel workspace",
@@ -176,7 +176,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Rimuovi",
   "mobile.agent.skill.uninstallNamed": "Rimuovi {name}",
   "mobile.agent.skill.uninstallTitle": "Vuoi rimuovere {name}?",
-  "mobile.agent.skill.uninstallBody": "OpenBot rimuoverà questa skill dall’agente. La cronologia delle chat resta.",
+  "mobile.agent.skill.uninstallBody": "BrewBot rimuoverà questa skill dall’agente. La cronologia delle chat resta.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Questa skill ha modifiche locali nel workspace dell'agente. Disinstallarla elimina quei file. La cronologia delle chat resta.",
   "mobile.agent.skill.uninstalling": "Disinstallazione in corso…",
@@ -189,11 +189,11 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "Impossibile aggiornare {name}.",
   "mobile.agent.skill.replaceTitle": "Sostituire le modifiche locali di {name}?",
   "mobile.agent.skill.replaceBody":
-    "Questa skill ha modifiche locali nel workspace dell'agente. OpenBot le sostituirà con la v{version}. Le tue modifiche andranno perse. La cronologia delle chat resta.",
+    "Questa skill ha modifiche locali nel workspace dell'agente. BrewBot le sostituirà con la v{version}. Le tue modifiche andranno perse. La cronologia delle chat resta.",
   "mobile.agent.skill.replace": "Sostituisci",
   "mobile.agent.skill.enableFailed": "Attivazione di {name} non riuscita.",
   "mobile.agent.skill.disableFailed": "Disattivazione di {name} non riuscita.",
-  "mobile.agent.skill.manageUnsupported": "Questo host non può modificare le skill. Aggiorna OpenBot sull’host.",
+  "mobile.agent.skill.manageUnsupported": "Questo host non può modificare le skill. Aggiorna BrewBot sull’host.",
   "mobile.agent.discard.title": "Vuoi scartare le modifiche?",
   "mobile.agent.discard.body": "Le tue modifiche non sono state salvate.",
   "mobile.agent.discard.keepEditing": "Torna alle modifiche",
@@ -234,7 +234,7 @@ export const messages = {
     "Metti il testo tra virgolette quando sembra un numero, true, false o null.",
   "mobile.agent.record.addEventFilter": "Aggiungi un filtro",
   "mobile.agent.record.removeEventFilter": "Togli il filtro",
-  "mobile.agent.record.eventsUnsupported": "Questo host non supporta le routine a eventi. Aggiorna OpenBot sull’host.",
+  "mobile.agent.record.eventsUnsupported": "Questo host non supporta le routine a eventi. Aggiorna BrewBot sull’host.",
   "mobile.agent.webhook.url": "Endpoint",
   "mobile.agent.webhook.urlNew": "Salva la routine per ottenere il suo endpoint e il secret di firma.",
   "mobile.agent.webhook.urlPending": "L’host non ha ancora creato l’endpoint. Riapri questa routine più tardi.",
@@ -246,7 +246,7 @@ export const messages = {
   "mobile.agent.webhook.secretUrl": "URL con segreto",
   "mobile.agent.webhook.copySecretUrl": "Copia l’URL con segreto",
   "mobile.agent.webhook.secretUrlHint":
-    "Dai questo URL a un mittente che non può creare la firma di OpenBot, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
+    "Dai questo URL a un mittente che non può creare la firma di BrewBot, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
   "mobile.agent.webhook.copyFailed": "Copia non riuscita. Prova di nuovo.",
   "mobile.agent.webhook.rotate": "Rigenera il secret di firma",
   "mobile.agent.webhook.events": "Eventi",
@@ -327,12 +327,12 @@ export const messages = {
   "mobile.agent.record.missedPolicy.runOnce": "Esegui una volta al ritorno del server",
   "mobile.agent.record.checkScript": "Script di controllo",
   "mobile.agent.record.checkScript.help":
-    "Prima di ogni esecuzione pianificata, OpenBot esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
+    "Prima di ogni esecuzione pianificata, BrewBot esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
   "mobile.agent.record.checkScript.remove": "Rimuovi script",
   "mobile.agent.record.checkScript.removeFailed": "Lo script di controllo non è stato rimosso. Riprova.",
   "mobile.agent.record.endTime": "Ora di fine",
   "mobile.agent.record.endTime.help":
-    "A quest'ora OpenBot ferma la routine e pubblica un aggiornamento nella chat. L'agente può terminarla prima quando il compito è finito.",
+    "A quest'ora BrewBot ferma la routine e pubblica un aggiornamento nella chat. L'agente può terminarla prima quando il compito è finito.",
   "mobile.agent.record.endTime.set": "Imposta ora di fine",
   "mobile.agent.record.endTime.remove": "Rimuovi ora di fine",
   "mobile.agent.record.endTime.passed": "L’ora di fine deve essere nel futuro.",
@@ -350,7 +350,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "La routine è salvata, ma il suo luogo di messaggistica no. Apri la routine per scegliere di nuovo il luogo.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Questo host non può inviare le risposte delle routine a un luogo di messaggistica. Aggiorna OpenBot sull'host.",
+    "Questo host non può inviare le risposte delle routine a un luogo di messaggistica. Aggiorna BrewBot sull'host.",
   "mobile.agent.record.enabled": "Abilitata",
   "mobile.agent.record.routine": "Routine",
   "mobile.agent.record.testStarting": "Sto avviando…",
@@ -366,7 +366,7 @@ export const messages = {
   "mobile.agent.permissions.title": "Autorizzazioni",
   "mobile.agent.advanced.title": "Opzioni avanzate",
   "mobile.agent.runtime.unavailable": "Non disponibile",
-  "mobile.agent.runtime.updateToUse": "Aggiorna OpenBot per usare {name}",
+  "mobile.agent.runtime.updateToUse": "Aggiorna BrewBot per usare {name}",
   "mobile.agent.runtime.hostDefault": "Predefinito dell'host",
   "mobile.agent.runtime.provider": "Provider",
   "mobile.agent.runtime.customProvider": "Su misura",
@@ -409,7 +409,7 @@ export const messages = {
   "mobile.agent.access.autoApproveLocked": "Su questo host è attiva la modalità Turbo: ogni agente approva da solo.",
   "mobile.agent.access.workspaceNote": "L'agente lavora nel suo workspace e nella cartella condivisa sull'host.",
   "mobile.agent.access.askNote":
-    "L'agente ti chiede prima di usare un tool di OpenBot o pubblicare un sito, e quando il suo provider chiede un'approvazione.",
+    "L'agente ti chiede prima di usare un tool di BrewBot o pubblicare un sito, e quando il suo provider chiede un'approvazione.",
   "mobile.agent.access.fullNote": "L'agente agisce senza chiedere, tranne per le domande che ti pone.",
   "mobile.agent.access.fullTitle": "Dare accesso completo a questo agente?",
   "mobile.agent.access.askTitle": "Far lavorare questo agente fuori dal suo workspace?",
@@ -476,7 +476,7 @@ export const messages = {
     "Ogni profilo ha i propri accessi e cookie. Una modifica chiude le schede aperte dell'agente.",
   "mobile.agent.browserProfile.movedNote":
     "Gli accessi ai siti restano nel profilo precedente. L'agente deve accedere di nuovo a questi siti.",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot non è riuscito a modificare il profilo del browser dell'agente.",
+  "mobile.agent.browserProfile.saveFailed": "BrewBot non è riuscito a modificare il profilo del browser dell'agente.",
   "mobile.agent.emailSend.label": "Invia email senza chiedere",
   "mobile.agent.emailSend.footer":
     "L'agente invia email dai tuoi account senza una scheda di conferma. Vedi ogni email inviata nella chat.",
@@ -484,7 +484,7 @@ export const messages = {
   "mobile.agent.planCard.footer":
     "Prima di un'attività lunga, l'agente mostra il suo piano. Inizia dopo 10 s o quando premi Avvia.",
   "mobile.agent.memorySource.title": "Memoria",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "BrewBot",
   "mobile.agent.memorySource.off": "Disattivata",
   "mobile.agent.memorySource.account": "Account {name}",
   "mobile.agent.memorySource.server": "Server {name}",
@@ -498,10 +498,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Usa Cloud",
   "mobile.agent.memorySource.signInTitle": "Accedi a {name} per {agent}",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da OpenBot restano.",
+    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da BrewBot restano.",
   "mobile.agent.memorySource.connectTitle": "Connetti {name} per {agent}",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} salva e trova le sue memorie in {name}. Scegli Cloud o il tuo server locale. Le memorie salvate da OpenBot restano.",
+    "{agent} salva e trova le sue memorie in {name}. Scegli Cloud o il tuo server locale. Le memorie salvate da BrewBot restano.",
   "mobile.agent.memorySource.serverAddress": "Indirizzo del server",
   "mobile.agent.memorySource.apiKey": "Chiave API (facoltativa)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Lascia vuoto se non serve",
@@ -511,7 +511,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Predefinita per questo agente",
   "mobile.agent.memorySource.urlInvalid": "Inserisci un indirizzo server http:// o https://.",
   "mobile.agent.memorySource.bankInvalid": "Inserisci un nome più corto per la banca memoria.",
-  "mobile.agent.builtinMemory.label": "Memoria di OpenBot",
+  "mobile.agent.builtinMemory.label": "Memoria di BrewBot",
   "mobile.agent.builtinMemory.footer":
     "L'agente salva e legge le proprie memorie. Disattiva per usare solo un'app di memoria, come Mem0. Le memorie salvate restano.",
   "mobile.agent.workspace.title": "Cartella workspace",
@@ -529,13 +529,13 @@ export const messages = {
     "Tutti quelli che hanno una conversazione vocale con {name} sentono questa voce. Con Predefinita, ognuno sente la GPT Live Voice scelta nelle proprie impostazioni. Solo chi può gestire {name} può cambiarla.",
   "mobile.agent.voice.loadFailed": "Impossibile caricare la voce.",
   "mobile.agent.voice.saveFailed": "Impossibile cambiare la voce. Riprova.",
-  "mobile.agent.voice.unsupported": "Questo host non supporta le voci degli agenti. Aggiorna OpenBot sull’host.",
+  "mobile.agent.voice.unsupported": "Questo host non supporta le voci degli agenti. Aggiorna BrewBot sull’host.",
   "mobile.agent.notificationLevel.title": "Avvisami per",
   "mobile.agent.notificationLevel.server": "Impostazione del server",
   "mobile.agent.notificationLevel.serverValue": "Impostazione del server ({level})",
   "mobile.agent.notificationLevel.footer": "«Avvisami per» vale solo per te, su tutti i tuoi dispositivi.",
   "mobile.agent.notificationLevel.unsupported":
-    "Questo server non può salvare il tuo livello di notifiche per un agente. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non può salvare il tuo livello di notifiche per un agente. Aggiorna BrewBot sul computer che lo esegue.",
   "mobile.agent.newChat.title": "Nuova chat",
   "mobile.agent.newChat.starting": "Avvio di una nuova chat…",
   "mobile.agent.newChat.footer":
@@ -557,7 +557,7 @@ export const messages = {
     "Ancora nessuna tabella. Un agente ne crea una da solo quando un'attività richiede record tra un turno e l'altro, e ogni agente può usarla.",
   "mobile.agent.tables.note":
     "Tutti gli agenti su questo host condividono queste tabelle. Una tabella eliminata sparisce per ogni agente.",
-  "mobile.agent.tables.madeOutside": "Creata fuori da OpenBot · ogni agente può eliminarla",
+  "mobile.agent.tables.madeOutside": "Creata fuori da BrewBot · ogni agente può eliminarla",
   "mobile.agent.tables.keptBy": "Tenuta da {name}",
   "mobile.agent.tables.keptByDeleted": "Tenuta da un agente che non esiste più",
   "mobile.agent.tables.notCounted": "Non conteggiata",
@@ -749,7 +749,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Controlla che l’app desktop sia in esecuzione e riprova.",
   "mobile.agent.home.noServers": "Nessun server a disposizione",
   "mobile.agent.home.noServersBody":
-    "Apri OpenBot sul tuo computer con questo account e attiva Pubblica questo server in Impostazioni server → Membri. Oppure unisciti a un server remoto.",
+    "Apri BrewBot sul tuo computer con questo account e attiva Pubblica questo server in Impostazioni server → Membri. Oppure unisciti a un server remoto.",
   "mobile.agent.home.chooseServer": "Seleziona un server",
   "mobile.agent.home.openServers": "Mostra i server",
   "mobile.agent.home.noChatOpen": "Nessuna chat aperta",
@@ -758,7 +758,7 @@ export const messages = {
   "mobile.agent.home.waiting": "In attesa di connessione",
   "mobile.agent.home.waitingBody": "L’elenco degli agenti si caricherà quando questo server sarà connesso.",
   "mobile.agent.home.waitingOwnerBody":
-    "Verifica che il computer di {name} sia acceso e che OpenBot sia aperto. Se questo server funziona nell'app desktop di OpenBot, verifica anche che Pubblica questo server sia attivo in Impostazioni server → Membri.",
+    "Verifica che il computer di {name} sia acceso e che BrewBot sia aperto. Se questo server funziona nell'app desktop di BrewBot, verifica anche che Pubblica questo server sia attivo in Impostazioni server → Membri.",
   "mobile.agent.home.noAgents": "Su questo server non ci sono agenti",
   "mobile.agent.home.noAgentsBody": "Aggiungi un agente per cominciare a lavorare dal tuo telefono.",
   "mobile.agent.home.chatOptions": "Opzioni per la chat",
@@ -804,7 +804,7 @@ export const messages = {
   "mobile.agent.folders.inWorkspace": "{folder} è nel workspace, quindi {agent} può già modificarla",
   "mobile.agent.folders.inShared": "{folder} è nella cartella condivisa, quindi {agent} può già modificarla",
   "mobile.agent.folders.inFolder": "{folder} è in {parent}, che è già aggiunta",
-  "mobile.agent.folders.protected": "Non puoi aggiungere {folder}: contiene dati di OpenBot o i file di altri agenti",
+  "mobile.agent.folders.protected": "Non puoi aggiungere {folder}: contiene dati di BrewBot o i file di altri agenti",
   "mobile.agent.folders.wholeDrive": "{folder} è un’intera unità. Aggiungi una cartella al suo interno",
   "mobile.agent.folders.missing": "{folder} non è una cartella del computer host",
   "mobile.agent.folders.limit": {
@@ -865,7 +865,7 @@ export const messages = {
     "I messaggi di questa chat vengono eliminati e l'agente li dimentica. La sua configurazione resta.",
   "mobile.agent.deleteHistory.confirmTitle": "Eliminare la cronologia della chat con {name}?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Tutti i messaggi e i file di questa chat vengono eliminati da OpenBot e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano.",
+    "Tutti i messaggi e i file di questa chat vengono eliminati da BrewBot e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano.",
   "mobile.agent.deleteHistory.confirm": "Elimina cronologia",
   "mobile.agent.deleteHistory.failed": "Impossibile eliminare la cronologia",
   "mobile.agent.deleteHistory.failedBody": "L'host non ha potuto eliminare la cronologia.",

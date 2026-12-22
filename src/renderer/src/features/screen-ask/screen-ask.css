@@ -38,8 +38,8 @@
   position: absolute;
   top: -6px;
   left: -6px;
-  width: var(--openbot-control-md);
-  height: var(--openbot-control-md);
+  width: var(--brewbot-control-md);
+  height: var(--brewbot-control-md);
   background: var(--screen-cursor-image, url("../../assets/cursors/arrow.svg")) center / contain no-repeat;
   transform-origin: 6px 6px;
   scale: var(--screen-arrow-x, 1) var(--screen-arrow-y, 1);
@@ -52,12 +52,12 @@
   width: max-content;
   max-width: min(40vw, 12em);
   overflow: hidden;
-  padding: var(--openbot-space-0-5) var(--openbot-space-1-5);
-  border-radius: var(--openbot-radius-sm);
-  color: var(--openbot-paper-text);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-icon-md);
-  font-weight: var(--openbot-weight-semibold);
+  padding: var(--brewbot-space-0-5) var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-sm);
+  color: var(--brewbot-paper-text);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-icon-md);
+  font-weight: var(--brewbot-weight-semibold);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -84,24 +84,24 @@
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: var(--openbot-radius-md);
-  outline: 2px solid var(--openbot-accent);
-  background: var(--openbot-accent-soft);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--openbot-text-on-accent) 60%, transparent);
+  border-radius: var(--brewbot-radius-md);
+  outline: 2px solid var(--brewbot-accent);
+  background: var(--brewbot-accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brewbot-text-on-accent) 60%, transparent);
   pointer-events: none;
   transition:
-    transform var(--openbot-duration-fast) var(--openbot-ease-out),
-    width var(--openbot-duration-fast) var(--openbot-ease-out),
-    height var(--openbot-duration-fast) var(--openbot-ease-out),
-    background-color var(--openbot-duration-fast) ease;
+    transform var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    width var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    height var(--brewbot-duration-fast) var(--brewbot-ease-out),
+    background-color var(--brewbot-duration-fast) ease;
 }
 
 .screen-selection-frame[data-locked] {
-  border-radius: var(--openbot-radius-xs);
+  border-radius: var(--brewbot-radius-xs);
   background: transparent;
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--openbot-text-on-accent) 65%, transparent),
-    0 0 0 100vmax color-mix(in srgb, var(--openbot-drawer-scrim) 28%, transparent);
+    0 0 0 3px color-mix(in srgb, var(--brewbot-text-on-accent) 65%, transparent),
+    0 0 0 100vmax color-mix(in srgb, var(--brewbot-drawer-scrim) 28%, transparent);
   transition: none;
 }
 
@@ -109,9 +109,9 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 2px solid var(--openbot-accent);
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-text-on-accent);
+  border: 2px solid var(--brewbot-accent);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-text-on-accent);
 }
 
 .screen-selection-corner:nth-child(1),
@@ -136,17 +136,17 @@
 .screen-selection-hint {
   position: absolute;
   width: max-content;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-bg-chrome-glass);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-chrome-glass);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
   pointer-events: none;
 }
 
 .screen-selection-size {
   translate: -50% 0;
-  padding: var(--openbot-space-1) var(--openbot-space-2);
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
@@ -154,15 +154,15 @@
 .screen-selection-hint {
   display: flex;
   left: 50%;
-  max-width: calc(100vw - var(--openbot-space-8));
+  max-width: calc(100vw - var(--brewbot-space-8));
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   translate: -50% 0;
-  padding: var(--openbot-space-1-5);
-  padding-inline-start: var(--openbot-space-4);
+  padding: var(--brewbot-space-1-5);
+  padding-inline-start: var(--brewbot-space-4);
   backdrop-filter: blur(16px);
-  animation: screen-ask-enter var(--openbot-duration-slow) var(--openbot-ease-out);
-  transition: opacity var(--openbot-duration-fast) ease;
+  animation: screen-ask-enter var(--brewbot-duration-slow) var(--brewbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) ease;
 }
 
 .screen-selection-hint[data-near]:not(:hover) {
@@ -170,14 +170,14 @@
 }
 
 .screen-selection-hint > svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
-  color: var(--openbot-accent);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
+  color: var(--brewbot-accent);
 }
 
 .screen-selection-hint .ui-button {
   pointer-events: auto;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .screen-shortcut-welcome {
@@ -185,67 +185,67 @@
   top: 50%;
   left: 50%;
   translate: -50% -50%;
-  width: min(456px, calc(100vw - var(--openbot-space-8)));
-  max-height: calc(100vh - var(--openbot-space-8));
+  width: min(456px, calc(100vw - var(--brewbot-space-8)));
+  max-height: calc(100vh - var(--brewbot-space-8));
   display: grid;
   justify-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   overflow: hidden auto;
-  padding: var(--openbot-space-8) var(--openbot-space-6) var(--openbot-space-6);
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-xl);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--openbot-drawer-scrim) 36%, transparent);
+  padding: var(--brewbot-space-8) var(--brewbot-space-6) var(--brewbot-space-6);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-xl);
+  background: var(--brewbot-bg-surface-raised);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--brewbot-drawer-scrim) 36%, transparent);
   text-align: center;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-md);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-md);
   text-wrap: balance;
-  animation: screen-ask-enter var(--openbot-duration-slow) var(--openbot-ease-out);
+  animation: screen-ask-enter var(--brewbot-duration-slow) var(--brewbot-ease-out);
 }
 
 .screen-shortcut-welcome h1 {
   margin: 0;
-  padding-inline: var(--openbot-space-8);
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-semibold);
-  font-size: var(--openbot-text-3xl);
-  line-height: var(--openbot-leading-3xl);
+  padding-inline: var(--brewbot-space-8);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
+  font-size: var(--brewbot-text-3xl);
+  line-height: var(--brewbot-leading-3xl);
 }
 
 .screen-shortcut-welcome p {
   margin: 0;
   max-width: 42ch;
-  font-size: var(--openbot-text-lg);
-  line-height: var(--openbot-leading-lg);
+  font-size: var(--brewbot-text-lg);
+  line-height: var(--brewbot-leading-lg);
 }
 
 .screen-shortcut-welcome .screen-shortcut-start {
-  margin-top: var(--openbot-space-3);
+  margin-top: var(--brewbot-space-3);
   min-width: 60%;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .screen-shortcut-welcome .ui-icon-button {
   position: absolute;
-  inset-block-start: var(--openbot-space-2);
-  inset-inline-end: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-pill);
+  inset-block-start: var(--brewbot-space-2);
+  inset-inline-end: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .screen-shortcut-welcome .keyboard-shortcut-recorder {
   position: relative;
-  margin-block: var(--openbot-space-4) var(--openbot-space-3);
+  margin-block: var(--brewbot-space-4) var(--brewbot-space-3);
 }
 
 .screen-shortcut-welcome .keyboard-shortcut-recorder::before {
   content: "";
   position: absolute;
-  right: calc(100% + var(--openbot-space-2));
+  right: calc(100% + var(--brewbot-space-2));
   width: 200px;
   height: 74px;
   top: calc(50% - 19px);
-  background: url("@openbot/ui/assets/onboarding/robot-hand-free.webp") right center / auto 100% no-repeat;
+  background: url("@brewbot/ui/assets/onboarding/robot-hand-free.webp") right center / auto 100% no-repeat;
   pointer-events: none;
 }
 
@@ -253,33 +253,33 @@
   height: auto;
   min-height: 48px;
   justify-content: center;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-2) var(--openbot-space-3);
-  border-radius: var(--openbot-radius-md);
-  border: 1px solid color-mix(in srgb, var(--openbot-onboarding-free) 36%, var(--openbot-glass-border));
-  background: color-mix(in srgb, var(--openbot-onboarding-free) 9%, var(--openbot-bg-surface-raised));
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-radius: var(--brewbot-radius-md);
+  border: 1px solid color-mix(in srgb, var(--brewbot-onboarding-free) 36%, var(--brewbot-glass-border));
+  background: color-mix(in srgb, var(--brewbot-onboarding-free) 9%, var(--brewbot-bg-surface-raised));
 }
 
 .screen-shortcut-welcome .keyboard-shortcut-button > svg {
-  color: var(--openbot-onboarding-free);
+  color: var(--brewbot-onboarding-free);
 }
 
 .screen-shortcut-welcome .keyboard-shortcut-button:is(:hover, [aria-pressed="true"]) {
-  border-color: var(--openbot-onboarding-free);
-  background: color-mix(in srgb, var(--openbot-onboarding-free) 16%, var(--openbot-bg-surface-raised));
+  border-color: var(--brewbot-onboarding-free);
+  background: color-mix(in srgb, var(--brewbot-onboarding-free) 16%, var(--brewbot-bg-surface-raised));
 }
 
 .screen-shortcut-welcome .ui-kbd {
   min-width: 30px;
   height: 30px;
-  padding-inline: var(--openbot-space-2);
-  background: var(--openbot-bg-surface);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
+  padding-inline: var(--brewbot-space-2);
+  background: var(--brewbot-bg-surface);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
 }
 
 .screen-shortcut-welcome .keyboard-shortcut-refusal {
-  color: var(--openbot-danger-text);
+  color: var(--brewbot-danger-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -302,16 +302,16 @@
   position: absolute;
   display: flex;
   min-height: 0;
-  max-height: calc(100vh - var(--openbot-space-6));
+  max-height: calc(100vh - var(--brewbot-space-6));
   flex-direction: column;
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-bubble);
-  background: var(--openbot-bg-surface-raised);
-  color: var(--openbot-text-primary);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-bubble);
+  background: var(--brewbot-bg-surface-raised);
+  color: var(--brewbot-text-primary);
   box-shadow:
-    var(--openbot-shadow-raised),
-    0 4px 12px var(--openbot-shadow-popover-ambient);
-  animation: screen-ask-enter var(--openbot-duration-slow) var(--openbot-ease-out);
+    var(--brewbot-shadow-raised),
+    0 4px 12px var(--brewbot-shadow-popover-ambient);
+  animation: screen-ask-enter var(--brewbot-duration-slow) var(--brewbot-ease-out);
 }
 
 .screen-ask-panel[data-editing] {
@@ -328,8 +328,8 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: var(--openbot-space-1);
-  padding: var(--openbot-space-2) var(--openbot-space-3) 0;
+  gap: var(--brewbot-space-1);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3) 0;
 }
 
 .screen-ask-panel .agent-dock-composer-wrap.composer-wrap {
@@ -337,18 +337,18 @@
 }
 
 .screen-ask-panel .agent-dock-composer.composer[data-compact] {
-  margin: var(--openbot-space-2);
+  margin: var(--brewbot-space-2);
 }
 
 .screen-ask-panel:not([data-chat]):focus-within {
-  border-color: var(--openbot-text-dim);
+  border-color: var(--brewbot-text-dim);
 }
 
 .screen-ask-panel:not([data-chat]) .screen-ask-compose {
   display: flex;
   align-items: flex-end;
-  gap: var(--openbot-space-1);
-  padding: var(--openbot-space-1-5) var(--openbot-space-2);
+  gap: var(--brewbot-space-1);
+  padding: var(--brewbot-space-1-5) var(--brewbot-space-2);
 }
 
 .screen-ask-panel:not([data-chat]) .agent-dock-composer-wrap.composer-wrap {
@@ -360,7 +360,7 @@
   margin: 0;
   border-color: transparent;
   background: transparent;
-  padding-inline: var(--openbot-space-1);
+  padding-inline: var(--brewbot-space-1);
 }
 
 .screen-ask-agent {
@@ -374,11 +374,11 @@
 
 .screen-ask-agent .tasks-page-agent {
   max-width: 100%;
-  border-radius: var(--openbot-radius-pill);
-  padding-inline: var(--openbot-space-1) var(--openbot-space-2);
-  background: var(--openbot-hover);
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-semibold);
+  border-radius: var(--brewbot-radius-pill);
+  padding-inline: var(--brewbot-space-1) var(--brewbot-space-2);
+  background: var(--brewbot-hover);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .screen-ask-agent:has(.tasks-page-agent-copy) {
@@ -387,7 +387,7 @@
 
 .screen-ask-agent .tasks-page-agent:has(.tasks-page-agent-copy) {
   height: 38px;
-  padding-inline-start: var(--openbot-space-2);
+  padding-inline-start: var(--brewbot-space-2);
 }
 
 .screen-ask-agent .tasks-page-avatar.agent-avatar {
@@ -396,7 +396,7 @@
 }
 
 .screen-ask-compose > .ui-button {
-  margin-block-end: var(--openbot-space-1-5);
+  margin-block-end: var(--brewbot-space-1-5);
 }
 
 .screen-ask-compose > .ui-button,
@@ -406,8 +406,8 @@
   width: 28px;
   height: 28px;
   flex: none;
-  border-radius: var(--openbot-radius-pill);
-  color: var(--openbot-text-muted);
+  border-radius: var(--brewbot-radius-pill);
+  color: var(--brewbot-text-muted);
   -webkit-app-region: no-drag;
 }
 
@@ -415,15 +415,15 @@
 .screen-ask-compose :where(.composer-primary-actions) > .ui-button:where(:not(.voice-button)):hover,
 .screen-ask-header > .ui-button:hover,
 .screen-selection-hint > .ui-button:hover {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .screen-ask-compose > .ui-button svg,
 .screen-ask-compose :where(.composer-primary-actions) > .ui-button:where(:not(.voice-button)) svg,
 .screen-ask-header > .ui-button svg,
 .screen-selection-hint > .ui-button svg {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .screen-ask-panel .composer-primary-actions {
@@ -437,17 +437,17 @@
 }
 
 .screen-ask-panel[data-chat] {
-  inset: var(--openbot-space-2);
+  inset: var(--brewbot-space-2);
   max-height: none;
   overflow: hidden;
-  background: var(--openbot-bg-canvas);
-  box-shadow: 0 2px 8px var(--openbot-shadow-menu);
-  animation: screen-ask-chat-enter var(--openbot-duration-overlay) var(--openbot-ease-out);
+  background: var(--brewbot-bg-canvas);
+  box-shadow: 0 2px 8px var(--brewbot-shadow-menu);
+  animation: screen-ask-chat-enter var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 .screen-ask-panel[data-chat] .screen-ask-header {
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-3) var(--openbot-space-3) var(--openbot-space-2) var(--openbot-space-4);
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-3) var(--brewbot-space-3) var(--brewbot-space-2) var(--brewbot-space-4);
   -webkit-app-region: drag;
   user-select: none;
 }
@@ -455,7 +455,7 @@
 .screen-ask-log {
   min-height: 0;
   flex: 1;
-  padding: var(--openbot-space-2) var(--openbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
   overflow-x: hidden;
   overflow-y: auto;
   overflow-anchor: none;
@@ -470,8 +470,8 @@
 .screen-editor-scrim {
   position: fixed;
   inset: 0;
-  background: color-mix(in srgb, var(--openbot-drawer-scrim) 62%, transparent);
-  animation: screen-editor-fade var(--openbot-duration-fast) var(--openbot-ease-out);
+  background: color-mix(in srgb, var(--brewbot-drawer-scrim) 62%, transparent);
+  animation: screen-editor-fade var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .screen-editor {
@@ -479,27 +479,27 @@
   min-height: 0;
   flex-direction: column;
   align-items: center;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-2) var(--openbot-space-3) var(--openbot-space-1);
-  animation: screen-editor-fade var(--openbot-duration-fast) var(--openbot-ease-out);
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3) var(--brewbot-space-1);
+  animation: screen-editor-fade var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .screen-editor-tools {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .screen-editor-tools .ui-button {
   width: 32px;
   height: 32px;
-  border-radius: var(--openbot-radius-md);
-  color: var(--openbot-text-secondary);
+  border-radius: var(--brewbot-radius-md);
+  color: var(--brewbot-text-secondary);
 }
 
 .screen-editor-tools .ui-button[aria-pressed="true"] {
-  background: var(--openbot-accent);
-  color: var(--openbot-text-on-accent);
+  background: var(--brewbot-accent);
+  color: var(--brewbot-text-on-accent);
 }
 
 .screen-editor-tools [data-tool="arrow"] svg {
@@ -508,7 +508,7 @@
 
 .screen-editor-tools .ui-separator[data-orientation="vertical"] {
   height: 16px;
-  margin: 0 var(--openbot-space-1);
+  margin: 0 var(--brewbot-space-1);
   border: 0;
 }
 
@@ -516,14 +516,14 @@
   display: block;
   width: min(100%, var(--crop-width), calc(min(60vh, max(80px, 100vh - 300px)) * var(--crop-ratio)));
   height: auto;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
 }
 
 .screen-editor-image:focus-visible {
-  outline: 2px solid var(--openbot-accent);
+  outline: 2px solid var(--brewbot-accent);
   outline-offset: 2px;
 }
 

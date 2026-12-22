@@ -1,4 +1,4 @@
-import { CREDIT_PACK_INDEXES } from "@openbot/contracts/credits";
+import { CREDIT_PACK_INDEXES } from "@brewbot/contracts/credits";
 
 export function creditColorStep(index: number): number {
   const last = CREDIT_PACK_INDEXES.length - 1;

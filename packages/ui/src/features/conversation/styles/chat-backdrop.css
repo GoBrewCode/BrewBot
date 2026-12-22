@@ -12,7 +12,7 @@
 }
 
 .chat-backdrop-custom {
-  background-color: var(--openbot-bg-canvas);
+  background-color: var(--brewbot-bg-canvas);
 }
 
 .chat-backdrop-media {
@@ -27,10 +27,10 @@
 .chat-backdrop-custom::after {
   position: absolute;
   inset: 0;
-  background-color: color-mix(in srgb, var(--openbot-bg-canvas) 35%, transparent);
+  background-color: color-mix(in srgb, var(--brewbot-bg-canvas) 35%, transparent);
   content: "";
 }
 
 .chat-backdrop-page::after {
-  background-color: color-mix(in srgb, var(--openbot-bg-canvas) 70%, transparent);
+  background-color: color-mix(in srgb, var(--brewbot-bg-canvas) 70%, transparent);
 }

@@ -4,13 +4,13 @@ import {
   type ServerSummary,
   STORAGE_CAPABILITY,
   type StorageUsage,
-} from "@openbot/contracts/ipc";
-import { BACKGROUND_PROCESSES_CAPABILITY } from "@openbot/contracts/team-protocol/background-processes-v1";
-import { STORAGE_CHANNEL_CAPABILITY } from "@openbot/contracts/team-protocol/storage-channel-v1";
-import { classifyFailure } from "@openbot/telemetry";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { StoredFileAction, StoredFileRow } from "@openbot/ui/features/files/files-view";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { BACKGROUND_PROCESSES_CAPABILITY } from "@brewbot/contracts/team-protocol/background-processes-v1";
+import { STORAGE_CHANNEL_CAPABILITY } from "@brewbot/contracts/team-protocol/storage-channel-v1";
+import { classifyFailure } from "@brewbot/telemetry";
+import type { AgentProfile } from "@brewbot/ui/data";
+import type { StoredFileAction, StoredFileRow } from "@brewbot/ui/features/files/files-view";
+import { currentText } from "@brewbot/ui/text";
 import { type Accessor, createEffect, createSignal, createStore, reconcile, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { toAgentProfile } from "../../app-message-projection";

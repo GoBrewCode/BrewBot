@@ -3,18 +3,18 @@ import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import {
   MCP_LINK_RESPONSE_LIMIT,
   type McpManagementInput,
   type McpManagementState,
-} from "@openbot/contracts/openbot-mcp";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { MCP_RELAY_HOST_STATUSES, MCP_RELAY_RESPONSE_BYTES_LIMIT } from "@openbot/contracts/signal-protocol/mcp-relay";
-import { createOpenBotLogger, registerSecretValue, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/openbot-mcp";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { MCP_RELAY_HOST_STATUSES, MCP_RELAY_RESPONSE_BYTES_LIMIT } from "@brewbot/contracts/signal-protocol/mcp-relay";
+import { createBrewBotLogger, registerSecretValue, toLogValue } from "@brewbot/logging";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Cause, Effect, Exit, Scope } from "effect";
 import { mcpTaskSenderId, readMcpTaskGrant } from "../backend/agent/mcp-task-access";
 import { mcpCall, mcpSync } from "../backend/mcp-effects";
@@ -24,7 +24,7 @@ import { digest, McpAccess } from "./openbot-mcp-access";
 import { type McpLinkResponse, type OpenBotMcpOptions, OpenBotMcpTools } from "./openbot-mcp-tools";
 import type { McpIngressAnswer, McpIngressDelivery } from "./signal-ingress";
 
-const logger = createOpenBotLogger("openbot-mcp");
+const logger = createBrewBotLogger("openbot-mcp");
 const LINK_PATH = /^\/link\/([A-Za-z0-9-]{1,64})\/mcp$/;
 const LINK_BODY_LIMIT = 512 * 1024;
 
@@ -180,7 +180,7 @@ export class OpenBotMcpServer {
     if (portText === null || this.#stopped) return;
     const port = Number(portText.trim());
     if (!Number.isInteger(port) || port < 1024 || port > 65535) {
-      logger.warn("The OpenBot MCP port is invalid.");
+      logger.warn("The BrewBot MCP port is invalid.");
       return;
     }
     const server = createServer((request, response) => {
@@ -205,11 +205,11 @@ export class OpenBotMcpServer {
     );
     if (bound === null) {
       this.#server = null;
-      logger.warn("The OpenBot MCP port is unavailable.");
+      logger.warn("The BrewBot MCP port is unavailable.");
       return;
     }
     this.#port = bound;
-    logger.info(`OpenBot MCP listens on loopback port ${bound}.`);
+    logger.info(`BrewBot MCP listens on loopback port ${bound}.`);
   }).bind(this);
 
   readonly stop = Effect.fn("OpenBotMcpServer.stop")(function* (this: OpenBotMcpServer) {

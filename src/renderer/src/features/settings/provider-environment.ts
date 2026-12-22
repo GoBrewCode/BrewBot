@@ -1,17 +1,17 @@
 import {
   type AgentProviderId,
   agentProviderName,
+  type BrewBotDesktopApi,
   isProviderEnvironmentProvider,
-  type OpenBotDesktopApi,
   type ProviderEnvironment,
   type ProviderEnvironmentVariableInput,
-} from "@openbot/contracts/ipc";
-import type { ProviderEnvironmentControl } from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { ProviderEnvironmentControl } from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostProviderEnvironmentCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getProviderEnvironment" | "setProviderEnvironment"
 >;
 

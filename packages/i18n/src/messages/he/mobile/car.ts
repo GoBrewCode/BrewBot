@@ -38,7 +38,7 @@ export const messages = {
   "mobile.car.voice.sending": "שולח",
   "mobile.car.voice.unavailable": "שיחות קוליות לא מוגדרות ב-OpenBot.",
   "mobile.car.voice.needsVoiceMatch":
-    "כדי לדבר ברכב, יש לפתוח את OpenBot בטלפון ולהפעיל את {setting} בהגדרות ← {section} ← {page}.",
+    "כדי לדבר ברכב, יש לפתוח את BrewBot בטלפון ולהפעיל את {setting} בהגדרות ← {section} ← {page}.",
   "mobile.car.voice.needsVoiceMatchShort": "יש להפעיל את {setting} ב-OpenBot בטלפון",
   "mobile.car.voice.needsReplyVoice": "יש לבחור קול תשובות ב-OpenBot בטלפון: הגדרות ← {section} ← {setting}.",
   "mobile.car.voice.needsReplyVoiceShort": "יש לבחור קול תשובות ב-OpenBot בטלפון",
@@ -70,7 +70,7 @@ export const messages = {
   "mobile.car.speech.denied": "נדחה.",
   "mobile.car.speech.answered": "התשובה נשלחה אל {name}.",
   "mobile.car.speech.closed": "הבקשה הזו סגורה. מכשיר אחר ענה עליה, או שהתור הסתיים.",
-  "mobile.car.speech.failed": "OpenBot לא הצליח לשלוח.",
+  "mobile.car.speech.failed": "BrewBot לא הצליח לשלוח.",
   "mobile.car.speech.offline": "השרת לא מחובר.",
   "mobile.car.speech.message": "{author}: {text}",
   "mobile.car.speech.messages": "{name}. {messages}",

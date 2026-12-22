@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import type { ChannelMessage, ChannelTask, ConversationMessage } from "@openbot/contracts/ipc";
-import { TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+import type { ChannelMessage, ChannelTask, ConversationMessage } from "@brewbot/contracts/ipc";
+import { TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
 import { Effect } from "effect";
 import type { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
@@ -17,12 +17,12 @@ import type { MemoryStore } from "../src/backend/memory-store";
 import { MessagingHistoryStore } from "../src/backend/messaging/messaging-history-store";
 import { MessagingMemoryStore } from "../src/backend/messaging/messaging-memory-store";
 import { MessagingStore } from "../src/backend/messaging/messaging-store";
-import type { OpenBotDatabase } from "../src/backend/openbot-database";
+import type { BrewBotDatabase } from "../src/backend/openbot-database";
 import { TeamChatStore } from "../src/backend/team-chat-store";
 import type { TeamSyncViewer } from "../src/main/team-api/sync-collections";
 import { channelWaitsMark, type TeamSyncLogSources, teamSyncLogs } from "../src/main/team-api/sync-logs";
 
-function directMessages(database: OpenBotDatabase): void {
+function directMessages(database: BrewBotDatabase): void {
   const chat = new TeamChatStore(database);
   const from = "writer";
   const to = "reader";
@@ -47,7 +47,7 @@ function directMessages(database: OpenBotDatabase): void {
   assert.equal(chat.readConversation(to, from).messages.length, 5);
 }
 
-function waits(database: OpenBotDatabase, agentId: string): void {
+function waits(database: BrewBotDatabase, agentId: string): void {
   const store = new AgentWaitStore({ database });
   const wait = store.open({
     agentId,
@@ -65,7 +65,7 @@ function waits(database: OpenBotDatabase, agentId: string): void {
   assert.deepEqual(store.list(agentId), []);
 }
 
-function threads(database: OpenBotDatabase, agentId: string): void {
+function threads(database: BrewBotDatabase, agentId: string): void {
   const store = new AgentThreadStore(database);
   const { threadId, taskId } = store.create({
     agentId,
@@ -157,7 +157,7 @@ function memories(store: MemoryStore, ownerId: string): void {
   assert.deepEqual(store.list(ownerId), []);
 }
 
-function history(root: string, database: OpenBotDatabase, connectionId: string): void {
+function history(root: string, database: BrewBotDatabase, connectionId: string): void {
   const store = new MessagingHistoryStore(database);
   const channel = "general";
   const file = {
@@ -205,7 +205,7 @@ function history(root: string, database: OpenBotDatabase, connectionId: string):
   assert.deepEqual(store.latest(connectionId, channel, 10), []);
 }
 
-function messaging(root: string, database: OpenBotDatabase, agentId: string): void {
+function messaging(root: string, database: BrewBotDatabase, agentId: string): void {
   const store = new MessagingStore(database);
   const { connectionId } = store.ensureConnection("slack", "workspace", "Workspace");
   store.updateConnection(connectionId, { enabled: true, orchestratorAgentId: agentId });
@@ -310,7 +310,7 @@ function channelContext(store: ChannelStore, channelId: string, agentId: string)
   store.clearAgentContexts(agentId);
 }
 
-function channels(root: string, database: OpenBotDatabase, agentId: string): void {
+function channels(root: string, database: BrewBotDatabase, agentId: string): void {
   const store = new ChannelStore(database);
   const channelId = "review-channel";
   const draft = store.create(channelId, {
@@ -392,7 +392,7 @@ function channels(root: string, database: OpenBotDatabase, agentId: string): voi
   assert.equal(routines.get(channelId, routine.id), null);
 }
 
-function replaceMailbox(root: string, database: OpenBotDatabase, agentId: string): void {
+function replaceMailbox(root: string, database: BrewBotDatabase, agentId: string): void {
   assert.equal(database.readMailboxState(), null);
   const createdAt = new Date().toISOString();
   const path = join(root, "obsolete.txt");
@@ -535,7 +535,7 @@ async function syncLogs(agents: AgentStore, mailbox: MailboxStore, agentId: stri
 
 async function mailboxOperations(
   root: string,
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   agents: AgentStore,
   agentId: string,
 ): Promise<void> {
@@ -583,7 +583,7 @@ async function mailboxOperations(
   assert.equal(restored.getDelivery(delivery.id), null);
 }
 
-export async function communications(root: string, database: OpenBotDatabase, store: AgentStore): Promise<void> {
+export async function communications(root: string, database: BrewBotDatabase, store: AgentStore): Promise<void> {
   const { id } = await runCauseEffect(
     store.createAgent({ name: "Reviewer", description: "Review reports.", avatarSeed: "reviewer", avatarHue: null }),
   );

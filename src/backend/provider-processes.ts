@@ -1,4 +1,4 @@
-import { type AgentProviderId, isAgentProvider } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, isAgentProvider } from "@brewbot/contracts/agent-providers";
 import type { RunningProcess } from "./process-launch";
 
 const processes = new Map<number, AgentProviderId>();

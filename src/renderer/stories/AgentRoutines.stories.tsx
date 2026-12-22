@@ -1,4 +1,4 @@
-import type { Routine, RoutineResultDelivery, RoutineResultDestination, RoutineRun } from "@openbot/contracts/ipc";
+import type { Routine, RoutineResultDelivery, RoutineResultDestination, RoutineRun } from "@brewbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -7,7 +7,7 @@ import AgentSettingsPanel from "../src/features/conversation/AgentSettingsPanel"
 import { desktopEventRoutinesApi } from "../src/features/conversation/routine-webhooks-api";
 import { agentRoutinesPort, eventRoutinesPort } from "../src/features/conversation/routines-port";
 import { STORY_AGENT, STORY_AGENT_STATUS, STORY_MODELS, storyRuntimeSettings } from "./fixtures";
-import { createMockOpenBot, type MockOpenBotOptions } from "./mock-openbot";
+import { createMockBrewBot, type MockBrewBotOptions } from "./mock-openbot";
 
 const morningBrief: Routine = {
   id: "routine-morning-brief",
@@ -59,10 +59,10 @@ function RoutinesStory(props: {
   routines?: Routine[];
   runs?: RoutineRun[];
   localHost?: boolean;
-  results?: Pick<MockOpenBotOptions, "routineResultOptions" | "routineResultDestinations" | "routineResultDeliveries">;
+  results?: Pick<MockBrewBotOptions, "routineResultOptions" | "routineResultDestinations" | "routineResultDeliveries">;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ routines: { chief: props.routines ?? storyRoutines }, ...props.results });
+  const mock = createMockBrewBot({ routines: { chief: props.routines ?? storyRoutines }, ...props.results });
   window.openbot = mock.api;
   if (props.runs) mock.api.agent.listRoutineRuns = async () => structuredClone(props.runs ?? []);
   onCleanup(() => {
@@ -70,7 +70,7 @@ function RoutinesStory(props: {
     window.openbot = previousApi;
   });
   return (
-    <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--openbot-bg-canvas)" }}>
+    <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--brewbot-bg-canvas)" }}>
       <AgentRoutinesSettings
         port={agentRoutinesPort("chief", { localHost: props.localHost, api: mock.api.agent })}
         onCountChange={fn()}
@@ -83,7 +83,7 @@ function RoutinesStory(props: {
 
 function WebhookRoutineStory() {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({ routines: { chief: [] } });
+  const mock = createMockBrewBot({ routines: { chief: [] } });
   window.openbot = mock.api;
   const owner = { kind: "agent", id: "chief" } as const;
   const api = desktopEventRoutinesApi("story-server", false, true);
@@ -127,7 +127,7 @@ function WebhookRoutineStory() {
     window.openbot = previousApi;
   });
   return (
-    <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--openbot-bg-canvas)" }}>
+    <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--brewbot-bg-canvas)" }}>
       <AgentRoutinesSettings port={port} onCountChange={fn()} onBack={fn()} onClose={fn()} />
     </main>
   );
@@ -136,7 +136,7 @@ function WebhookRoutineStory() {
 function FullSettingsPanelStory() {
   const previousApi = window.openbot;
   const previousWidth = window.localStorage.getItem("openbot:side-panel-width");
-  const mock = createMockOpenBot({ routines: { chief: storyRoutines } });
+  const mock = createMockBrewBot({ routines: { chief: storyRoutines } });
   window.openbot = mock.api;
   mock.api.agent.listRoutineRuns = async (input) =>
     input.routineId === morningBrief.id ? structuredClone(fullPanelRuns) : [];
@@ -182,7 +182,7 @@ function FullSettingsPanelStory() {
 const meta = {
   title: "Settings/Agent Routines",
   component: AgentRoutinesSettings,
-  args: { port: agentRoutinesPort("chief", { api: createMockOpenBot().api.agent }), onCountChange: fn() },
+  args: { port: agentRoutinesPort("chief", { api: createMockBrewBot().api.agent }), onCountChange: fn() },
   parameters: { layout: "centered", a11y: { test: "error" } },
 } satisfies Meta<typeof AgentRoutinesSettings>;
 

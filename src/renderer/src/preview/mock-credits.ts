@@ -7,9 +7,9 @@ import {
   creditsMovable,
   isCreditCode,
   normalizeCreditCode,
-} from "@openbot/contracts/credits";
-import type { CreditsDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/credits";
+import type { CreditsDesktopApi } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 const MINUTE_MS = 60 * 1_000;
 const PREVIEW_CODE_CREDITS = 500;
@@ -74,7 +74,7 @@ function previewCreditsState(): CreditsState {
     servers: [
       {
         serverId: "team",
-        name: "OpenBot team",
+        name: "BrewBot team",
         role: "owner",
         balance: 1_799.5,
         expiring: { credits: 30, expiresAt: Date.now() + 12 * DAY_MS },

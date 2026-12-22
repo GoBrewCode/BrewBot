@@ -1,17 +1,17 @@
 import {
   type AgentProviderId,
+  type BrewBotDesktopApi,
   type ContextCompactionSizes,
   type ContextCompactionSizeUpdate,
   contextCompactionSizeOf,
   isContextCompactionSizeProvider,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import type { ProviderCompactionSize } from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { ProviderCompactionSize } from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostContextCompactionSizesCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getContextCompactionSizes" | "setContextCompactionSize"
 >;
 

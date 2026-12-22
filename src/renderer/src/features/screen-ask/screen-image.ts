@@ -1,5 +1,5 @@
-import type { ScreenAskImage, ScreenAskRect } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ScreenAskImage, ScreenAskRect } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { paintMarks, type ScreenMark } from "./screen-markup";
 import { screenTargets } from "./screen-targets";
 

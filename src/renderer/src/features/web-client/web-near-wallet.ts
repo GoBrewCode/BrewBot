@@ -4,14 +4,14 @@ import {
   type NearWalletStatus,
   parseNearDepositAddress,
   parseNearWalletStatus,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   decodeNearWalletSigningPage,
   isNearWalletSigningPage,
   NEAR_WALLET_ROUTES,
   NEAR_WALLET_SIGNING_ORIGIN,
-} from "@openbot/contracts/team-protocol/near-wallet-v1";
+} from "@brewbot/contracts/team-protocol/near-wallet-v1";
 import {
   decodeWebNearSignature,
   encodeWebNearSignatureMark,
@@ -19,10 +19,10 @@ import {
   WEB_NEAR_SIGNATURE_TTL_MS,
   webNearSignatureKey,
   webNearSignatureReceipt,
-} from "@openbot/contracts/web-near-signature";
-import { sourceText } from "@openbot/i18n/source";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/web-near-signature";
+import { sourceText } from "@brewbot/i18n/source";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import type { WebWorkspace } from "./web-client-context";
 
 type NearWalletRoute = (typeof NEAR_WALLET_ROUTES)[keyof typeof NEAR_WALLET_ROUTES];

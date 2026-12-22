@@ -1,13 +1,13 @@
 import { realpath } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_INSTRUCTION_FILE_NAMES,
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   type AgentInstructionsChange,
   type ConversationMessage,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { agentInstructionsRevealPath, readAgentInstructionsFile } from "./workspace-instructions";
 

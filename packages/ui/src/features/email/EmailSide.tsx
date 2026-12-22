@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, type EmailAccount, type EmailFolder, type EmailTag } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, type EmailAccount, type EmailFolder, type EmailTag } from "@brewbot/contracts/ipc";
 import {
   Archive,
   ArrowDown,
@@ -23,9 +23,9 @@ import {
   Smile,
   Star,
   Trash2,
-} from "@openbot/ui";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { EmailAccountPicker } from "./EmailAccountPicker";

@@ -1,4 +1,4 @@
-import * as shapes from "@openbot/brand/icons";
+import * as shapes from "@brewbot/brand/icons";
 import { drawIcon, interfaceIcon } from "./interface-icon";
 
 export const Folder = /*#__PURE__*/ interfaceIcon("folder", () => drawIcon(shapes.Folder));

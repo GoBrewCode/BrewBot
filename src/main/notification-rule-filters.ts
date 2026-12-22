@@ -3,8 +3,8 @@ import {
   NOTIFICATION_KINDS,
   type NotificationDevice,
   type NotificationRules,
-} from "@openbot/contracts/ipc";
-import { notificationAllowed, otherMembersAgentMuted } from "@openbot/team-client/notification-rules";
+} from "@brewbot/contracts/ipc";
+import { notificationAllowed, otherMembersAgentMuted } from "@brewbot/team-client/notification-rules";
 
 export const LONGEST_AWAY_MS = Math.max(...NOTIFICATION_AWAY_SECONDS) * 1_000;
 

@@ -1,5 +1,5 @@
-import type { AppTranslate, TranslatedLocale } from "@openbot/i18n";
-import { localeDirection } from "@openbot/i18n";
+import type { AppTranslate, TranslatedLocale } from "@brewbot/i18n";
+import { localeDirection } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { BrowserWindow, nativeTheme } from "electron";
 import { escapeHtml, lockedDataPagePreferences } from "./locked-data-page";

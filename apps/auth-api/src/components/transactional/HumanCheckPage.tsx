@@ -1,4 +1,4 @@
-import { AppLogo } from "@openbot/brand";
+import { AppLogo } from "@brewbot/brand";
 import { createEffect, createSignal, Match, onCleanup, onSettled, Show, Switch, untrack } from "solid-js";
 import {
   humanCheckSiteKey,

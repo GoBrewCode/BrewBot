@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -44,7 +44,7 @@ const SEEDED_KEYS = {
   remote_sessions: "session_id",
 };
 
-const logger = createOpenBotLogger("session-truth-load-e2e");
+const logger = createBrewBotLogger("session-truth-load-e2e");
 
 type Route = "issue" | "me" | "hosts" | "sessionTicket" | "hostTicket" | "live";
 type Mode = "compare" | "read";

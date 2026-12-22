@@ -45,7 +45,7 @@ export function MarketplaceSkillAgentsScreen() {
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [pending, setPending] = useState(false);
   const { failure, fail, clear } = useSaveFailure();
-  const accent = String(useCSSVariable("--openbot-accent-text"));
+  const accent = String(useCSSVariable("--brewbot-accent-text"));
   const lock = useRef(false);
   const [leaving, setLeaving] = useState(false);
   usePreventRemove(pending, () => undefined);

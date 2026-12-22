@@ -1,9 +1,9 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { LEGACY_MEMBER_LIMITS } from "@openbot/contracts/billing";
-import { HOST_KEY_HANDOVER_LIMIT } from "@openbot/contracts/host-key-handover";
-import { DEFAULT_TEAM_MEMBER_LIMIT } from "@openbot/contracts/input-limits";
+import { LEGACY_MEMBER_LIMITS } from "@brewbot/contracts/billing";
+import { HOST_KEY_HANDOVER_LIMIT } from "@brewbot/contracts/host-key-handover";
+import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
 import { Effect } from "effect";
 import { HOST_D1_TABLES } from "../src/server/host-d1-tables";
 import { observedD1 } from "../src/server/observed-d1";

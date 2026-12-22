@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { SidebarLayoutAction, SidebarLayoutSnapshot } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { SidebarLayoutAction, SidebarLayoutSnapshot } from "@brewbot/contracts/ipc";
 
 export interface SectionDuplicateDeps {
   layout: SidebarLayoutSnapshot;

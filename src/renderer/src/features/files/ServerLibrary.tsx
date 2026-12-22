@@ -4,16 +4,16 @@ import {
   canPreviewAttachment,
   type FilePreview,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
-import { LIBRARY_FOLDERS_CAPABILITY } from "@openbot/contracts/team-protocol/library-folders-v1";
-import { classifyFailure } from "@openbot/telemetry";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
-import type { FileTransferProgress } from "@openbot/ui/features/conversation/FilePreviewPanel";
-import type { StoredFileAction, StoredFileRow } from "@openbot/ui/features/files/files-view";
-import { LibraryPage } from "@openbot/ui/features/files/LibraryPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { AGENT_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-access-v1";
+import { LIBRARY_FOLDERS_CAPABILITY } from "@brewbot/contracts/team-protocol/library-folders-v1";
+import { classifyFailure } from "@brewbot/telemetry";
+import type { AgentProfile } from "@brewbot/ui/data";
+import type { AttachmentMediaSource } from "@brewbot/ui/features/conversation/AttachmentCards";
+import type { FileTransferProgress } from "@brewbot/ui/features/conversation/FilePreviewPanel";
+import type { StoredFileAction, StoredFileRow } from "@brewbot/ui/features/files/files-view";
+import { LibraryPage } from "@brewbot/ui/features/files/LibraryPage";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, Loading, lazy, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { usePlatform } from "../../platform";

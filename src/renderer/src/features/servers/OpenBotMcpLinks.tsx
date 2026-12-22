@@ -1,7 +1,7 @@
-import { canAdministerServer, type ServerSummary } from "@openbot/contracts/ipc";
-import { Alert, AlertContent, AlertDescription } from "@openbot/ui";
-import { type ServerLinkNode, type ServerLinkState, ServerLinks } from "@openbot/ui/features/servers/ServerLinks";
-import { useText } from "@openbot/ui/text";
+import { canAdministerServer, type ServerSummary } from "@brewbot/contracts/ipc";
+import { Alert, AlertContent, AlertDescription } from "@brewbot/ui";
+import { type ServerLinkNode, type ServerLinkState, ServerLinks } from "@brewbot/ui/features/servers/ServerLinks";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createStore, onSettled, Show, untrack } from "solid-js";
 import type { OpenBotMcpCalls } from "./OpenBotMcpPanel";
 

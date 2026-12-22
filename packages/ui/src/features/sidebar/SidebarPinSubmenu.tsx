@@ -1,4 +1,4 @@
-import { ArrowUpToLine, ChevronRight, ContextMenu, Pin, PinOff } from "@openbot/ui";
+import { ArrowUpToLine, ChevronRight, ContextMenu, Pin, PinOff } from "@brewbot/ui";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarFolderPinItem } from "./SidebarFolderPinItem";

@@ -9,7 +9,7 @@ import {
   NO_ANSWER_NOTICE_ITEM_TYPE,
   routineReportMessageId,
   TURN_FAILURE_NOTICE_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { ORDER_KEY_COLUMNS, ORDER_KEY_DESC } from "./conversation-queries";
 import type { DatabaseCore } from "./database-core";
 import {

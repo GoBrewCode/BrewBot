@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { type ConversationMessage, type ConversationSnapshot, isContextResetMarker } from "@openbot/contracts/ipc";
+import { type ConversationMessage, type ConversationSnapshot, isContextResetMarker } from "@brewbot/contracts/ipc";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const fromArgument = argument("from");

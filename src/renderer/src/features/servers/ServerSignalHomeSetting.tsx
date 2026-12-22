@@ -1,5 +1,5 @@
-import type { HostSignalHome, HostSignalHomeSettings, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { BrewBotDesktopApi, HostSignalHome, HostSignalHomeSettings } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Item,
   ItemActions,
@@ -13,11 +13,11 @@ import {
   SelectTrigger,
   SelectValue,
   SettingsSection,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 
-export type HostSignalHomeCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getSignalHome" | "setSignalHome">;
+export type HostSignalHomeCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getSignalHome" | "setSignalHome">;
 
 export interface ServerSignalHomeOptions {
   calls?: HostSignalHomeCalls;

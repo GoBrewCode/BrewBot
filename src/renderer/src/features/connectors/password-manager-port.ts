@@ -1,12 +1,12 @@
 import type {
-  OpenBotDesktopApi,
+  BrewBotDesktopApi,
   PasswordManagerConnectInput,
   PasswordManagerId,
   PasswordManagerStatus,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
-type DesktopPasswordManagers = OpenBotDesktopApi["passwordManagers"];
+type DesktopPasswordManagers = BrewBotDesktopApi["passwordManagers"];
 
 export type PasswordManagerPort = Pick<
   DesktopPasswordManagers,

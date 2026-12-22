@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { ARTICLE_GRADIENT_BRAND_HEXES } from "@openbot/brand/article-gradient";
-import { avatarHeadColor, serverPlushHex } from "@openbot/brand/bloub-avatar";
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
+import { ARTICLE_GRADIENT_BRAND_HEXES } from "@brewbot/brand/article-gradient";
+import { avatarHeadColor, serverPlushHex } from "@brewbot/brand/bloub-avatar";
+import { coordinatorText } from "@brewbot/contracts/coordinator-text";
 import {
   type AgentApproval,
   type AgentRuntimePrompt,
@@ -14,13 +14,13 @@ import {
   type SidebarPin,
   sidebarFolderParents,
   sidebarFolderPath,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   markdownPlainText,
   markdownPreviewSource,
   markdownPreviewText,
-} from "@openbot/contracts/markdown-preview-text";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/markdown-preview-text";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 import {
   WATCH_APPROVAL_LIMIT,
   WATCH_CHANNEL_MEMBERS,
@@ -35,16 +35,16 @@ import {
   watchChannelsWithinLimit,
   watchText,
   watchTimestamp,
-} from "@openbot/contracts/watch-protocol";
-import { type AppFormat, createFormat } from "@openbot/i18n/format";
+} from "@brewbot/contracts/watch-protocol";
+import { type AppFormat, createFormat } from "@brewbot/i18n/format";
 import {
   localizeSourceText,
   type MobileTranslate,
   mobileTranslateFor,
   resolveLocale,
   type TranslatedLocale,
-} from "@openbot/i18n/mobile";
-import { feedbackApproval } from "@openbot/team-client/feedback-approval";
+} from "@brewbot/i18n/mobile";
+import { feedbackApproval } from "@brewbot/team-client/feedback-approval";
 
 const WATCH_TEXT_KEYS = [
   "mobile.watch.state.approval",
@@ -364,7 +364,7 @@ function hostChannel(input: HostWatchSnapshotInput, placed: PlacedChannel): Watc
     server: input.serverName,
     color: lead
       ? avatarHeadColor(lead.avatarSeed, lead.avatarHue, lead.avatarColor ?? null)
-      : ARTICLE_GRADIENT_BRAND_HEXES["--openbot-accent"],
+      : ARTICLE_GRADIENT_BRAND_HEXES["--brewbot-accent"],
     members: members.slice(0, WATCH_CHANNEL_MEMBERS),
     ...(pinned ? { pinned } : {}),
     ...(folder ? { folder } : {}),
@@ -440,7 +440,7 @@ export function buildHostWatchSnapshot(input: HostWatchSnapshotInput): WatchSnap
     generatedAt: input.now,
     live: true,
     paused: false,
-    accent: ARTICLE_GRADIENT_BRAND_HEXES["--openbot-accent"],
+    accent: ARTICLE_GRADIENT_BRAND_HEXES["--brewbot-accent"],
     language: text.locale,
     text: watchTexts(text.t, waiting),
     servers: [

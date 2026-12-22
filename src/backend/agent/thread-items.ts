@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { RequestError } from "@agentclientprotocol/sdk";
-import { isKeyOnlyProvider } from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { isKeyOnlyProvider } from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentStepActivity,
   agentProviderName,
@@ -9,11 +9,11 @@ import {
   CONVERSATION_TRACE_TEXT_LIMIT,
   type ConversationMessage,
   DEFAULT_PROVIDER_ACCOUNT_ID,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
+import { classifyFailure } from "@brewbot/telemetry";
 import {
   type AgentProvider,
   MissingClaudeSessionError,
@@ -23,7 +23,7 @@ import {
 } from "../agent-client";
 import { AppServerError } from "../app-server-client";
 import { OPENBOT_BROWSER_NAMESPACE } from "../browser-tools";
-import { piOpenBotToolName } from "../pi-mcp-names";
+import { piBrewBotToolName } from "../pi-mcp-names";
 import {
   bridgedToolName,
   type DynamicToolCallParams,
@@ -594,7 +594,7 @@ const toolProgressMessages = [
   [/(agent|delegate|message|send)/u, "status.agent.agentCoordinating", "status.agent.agentResponseReviewing"],
 ] as const;
 
-export function openBotTool(item: ThreadItem): string | null {
+export function brewBotTool(item: ThreadItem): string | null {
   const bridged = bridgedToolName(item);
   if (bridged) return bridged.startsWith("openbot.") ? bridged.slice("openbot.".length) : null;
   const acp = acpBridgedTool(item);
@@ -603,14 +603,14 @@ export function openBotTool(item: ThreadItem): string | null {
   if (item.type === "mcpToolCall" && getString(item, "server") !== "openbot") return null;
   if (item.type !== "dynamicToolCall" && item.type !== "mcpToolCall") return null;
   const tool = getString(item, "tool");
-  return piOpenBotToolName(tool) ?? tool;
+  return piBrewBotToolName(tool) ?? tool;
 }
 
 const TOOL_LOADING_NAMES: ReadonlySet<string> = new Set(["toolsearch", "tool_search", "tool_describe"]);
 
-function isToolLoading(item: ThreadItem, openBot: string | null): boolean {
+function isToolLoading(item: ThreadItem, brewBot: string | null): boolean {
   const name = (getString(item, "name") ?? getString(item, "tool") ?? "").toLowerCase();
-  return TOOL_LOADING_NAMES.has(name) || (openBot !== null && TOOL_LOADING_NAMES.has(openBot));
+  return TOOL_LOADING_NAMES.has(name) || (brewBot !== null && TOOL_LOADING_NAMES.has(brewBot));
 }
 
 function browserTool(item: ThreadItem): string | null {
@@ -664,7 +664,7 @@ function messageRecipients(item: ThreadItem): string[] {
 
 export function toolTraceDetail(item: ThreadItem, redact: (text: string) => string) {
   const command = getString(item, "command");
-  const recipients = openBotTool(item) === "send_message" ? messageRecipients(item) : [];
+  const recipients = brewBotTool(item) === "send_message" ? messageRecipients(item) : [];
   const name = toolTraceName(item);
   const toolName = name && /^[\p{L}\p{N}_.:-]+$/u.test(name) ? redactText(redact(name)) : null;
   return { command, toolName, recipientAgentIds: recipients.length > 0 ? recipients : null };
@@ -841,26 +841,26 @@ export function toolProgressText(item: ThreadItem, completed: boolean): string |
   if (getString(item, "server") === COMPUTER_USE_MCP_SERVER_NAME || descriptor.includes(COMPUTER_USE_MCP_SERVER_NAME)) {
     return sourceText(completed ? "status.computerUse.progressDeciding" : "status.computerUse.progressActing");
   }
-  const openBot = openBotTool(item);
-  if (openBot === "wait_for_command") return completed ? null : sourceText("status.agent.commandRunningUnnamed");
-  if (openBot === "search_memories" || openBot === "list_memories") {
+  const brewBot = brewBotTool(item);
+  if (brewBot === "wait_for_command") return completed ? null : sourceText("status.agent.commandRunningUnnamed");
+  if (brewBot === "search_memories" || brewBot === "list_memories") {
     return completed ? null : sourceText("status.agent.memoriesSearching");
   }
-  if (openBot === "history_search" || openBot === "history_read") {
+  if (brewBot === "history_search" || brewBot === "history_read") {
     return completed ? null : sourceText("status.agent.chatsSearching");
   }
-  if (openBot === "remember" || openBot === "forget_memory" || openBot === "set_memory_inclusion") {
+  if (brewBot === "remember" || brewBot === "forget_memory" || brewBot === "set_memory_inclusion") {
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.memoriesUpdating");
   }
-  if (openBot === "dashboard" || openBot === "dashboard_page")
+  if (brewBot === "dashboard" || brewBot === "dashboard_page")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.dashboardUpdating");
-  if (openBot === "set_backdrop") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.backdropSetting");
-  if (openBot === "home_screen_widget")
+  if (brewBot === "set_backdrop") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.backdropSetting");
+  if (brewBot === "home_screen_widget")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.widgetUpdating");
-  if (openBot === "read_local_skill") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.skillReading");
-  if (openBot === "send_feedback")
+  if (brewBot === "read_local_skill") return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.skillReading");
+  if (brewBot === "send_feedback")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.feedbackPreparing");
-  if (openBot === "withdraw_feedback")
+  if (brewBot === "withdraw_feedback")
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.feedbackWithdrawing");
   const skill = getString(item, "name") === "Skill" ? getString(item, "skill") : null;
   if (skill) return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.skillUsing", { name: skill });
@@ -875,7 +875,7 @@ export function toolProgressText(item: ThreadItem, completed: boolean): string |
   if (description) return redactText(description);
   const label = completed ? null : stepLabel(item);
   if (label) return label;
-  if (isToolLoading(item, openBot)) {
+  if (isToolLoading(item, brewBot)) {
     return completed ? TOOL_RESULT_PROGRESS : sourceText("status.agent.toolStepWorking");
   }
   for (const [pattern, running, reviewing] of toolProgressMessages) {
@@ -912,10 +912,10 @@ export function toolActivity(item: ThreadItem, completed: boolean): AgentStepAct
   if (!isToolItem(item)) return null;
   if (completed) return "reviewing";
   if (browserTool(item) !== null) return "browsing";
-  const openBot = openBotTool(item);
-  if (openBot === "send_message") return "delegating";
-  if (openBot === "web_search") return "searching";
-  if (READING_OPENBOT_TOOLS.has(openBot ?? "")) return "reading";
+  const brewBot = brewBotTool(item);
+  if (brewBot === "send_message") return "delegating";
+  if (brewBot === "web_search") return "searching";
+  if (READING_OPENBOT_TOOLS.has(brewBot ?? "")) return "reading";
   return TOOL_USAGE_ACTIVITIES[toolUsage(item)?.kind ?? "other"];
 }
 

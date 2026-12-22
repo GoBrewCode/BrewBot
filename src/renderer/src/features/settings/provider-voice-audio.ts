@@ -1,9 +1,9 @@
-import type { AgentProviderId, OpenBotDesktopApi, SetVoiceAudioInput, VoiceAudioSetting } from "@openbot/contracts/ipc";
-import type { ProviderSwitchSetting } from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+import type { AgentProviderId, BrewBotDesktopApi, SetVoiceAudioInput, VoiceAudioSetting } from "@brewbot/contracts/ipc";
+import type { ProviderSwitchSetting } from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
-export type HostVoiceAudioCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getVoiceAudio" | "setVoiceAudio">;
+export type HostVoiceAudioCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getVoiceAudio" | "setVoiceAudio">;
 
 export interface HostVoiceAudioOptions {
   calls?: HostVoiceAudioCalls;

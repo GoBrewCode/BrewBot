@@ -1,6 +1,6 @@
 import { dirname, isAbsolute, normalize, sep } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isString } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isString } from "@brewbot/contracts/runtime-values";
 import { type AppServerNotification, getArray, getRecord, getString, isRecord } from "../protocol";
 
 interface StartedFileChange {

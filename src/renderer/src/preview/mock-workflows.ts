@@ -1,10 +1,10 @@
 import {
   type AgentTask,
   applyWorkflowFolderAction,
+  type BrewBotDesktopApi,
   EMPTY_WORKFLOW_FOLDERS,
   isWorkflowStepKind,
   nodeAgentId,
-  type OpenBotDesktopApi,
   prunedWorkflowFolders,
   type StartWorkflowRunInput,
   WORKFLOW_AUTO_VERSION_INTERVAL_MS,
@@ -40,10 +40,10 @@ import {
   workflowFixedCatalogModel,
   workflowGitHubTriggerRepositories,
   workflowGraphFormat,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { nextValidRoutineOccurrence } from "@openbot/team-client/routine-schedule";
-import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@openbot/team-client/workflow-decoding";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { nextValidRoutineOccurrence } from "@brewbot/team-client/routine-schedule";
+import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@brewbot/team-client/workflow-decoding";
 import { mockWebhookUrlToken } from "./mock-events";
 
 const PREVIEW_HOOKS = "https://hooks.openbot.run/wf";
@@ -204,7 +204,7 @@ export function mockWorkflows(
   seeds: readonly MockWorkflowSeed[],
   emit: (workflowId: string) => void,
   emitFolders: () => void = () => undefined,
-): OpenBotDesktopApi["workflows"] {
+): BrewBotDesktopApi["workflows"] {
   const records = new Map<string, MockWorkflowRecord>();
   const stamp = () => new Date().toISOString();
   const webhooks = new Set<string>();

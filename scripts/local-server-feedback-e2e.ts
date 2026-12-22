@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { type Feedback, parseFeedback } from "@openbot/contracts/feedback";
-import type { HostStatus, ServerSummary } from "@openbot/contracts/ipc";
+import { type Feedback, parseFeedback } from "@brewbot/contracts/feedback";
+import type { HostStatus, ServerSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 
 Bun.plugin({

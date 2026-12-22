@@ -16,7 +16,7 @@ export const messages = {
   "notification.channelTitle": "{agent} di {channel}",
   "notification.channelMessage": "Mengirim pesan.",
   "notification.usageLimit.title": "Akun {provider} mencapai batas",
-  "notification.usageLimit.body": { other: "{count} agen menunggu. OpenBot akan mencoba lagi nanti." },
+  "notification.usageLimit.body": { other: "{count} agen menunggu. BrewBot akan mencoba lagi nanti." },
   "notification.usageLimit.bodyResets": { other: "{count} agen menunggu. Batas direset {reset}." },
   "notification.machineAlert.disk": "{server}: disk terisi {percent}",
   "notification.machineAlert.memory": "{server}: memori terpakai {percent}",
@@ -24,7 +24,7 @@ export const messages = {
   "notification.machineAlert.body":
     "Penggunaan melebihi ambang peringatan {level}. Lihat Pengaturan server > Penyimpanan.",
   "notification.test": "Notifikasi berfungsi.",
-  "notification.welcome": "OpenBot akan memberi tahu Anda di sini saat agen memerlukan bantuan Anda.",
+  "notification.welcome": "BrewBot akan memberi tahu Anda di sini saat agen memerlukan bantuan Anda.",
   "notification.toast.region": "Notifikasi",
   "notification.toast.close": "Tutup notifikasi",
 } as const satisfies PartialTranslation<typeof source>;

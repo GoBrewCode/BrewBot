@@ -1,4 +1,4 @@
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
+import type { AgentEvent, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
 
 export interface MobilePromptSuggestion {
   threadId: string;

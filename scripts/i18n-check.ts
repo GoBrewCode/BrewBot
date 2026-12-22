@@ -1,10 +1,10 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import type { Message, PluralMessage } from "@openbot/i18n";
-import { TRANSLATED_LOCALES } from "@openbot/i18n";
-import { matchingSourceKeys } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { Message, PluralMessage } from "@brewbot/i18n";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n";
+import { matchingSourceKeys } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { HANT_LOCALE, HANT_SOURCE_LOCALE, staleHantFiles, writeHantCatalog } from "./i18n-hant";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -54,7 +54,7 @@ const RELEASED_SOURCE_KEYS = new Set([
   "error.provider.codeLoginRefused",
 ]);
 
-const logger = createOpenBotLogger("i18n-check");
+const logger = createBrewBotLogger("i18n-check");
 const failures: string[] = [];
 const OBJECT_START = "export const messages = {";
 const LEADING_KEY = /^(?:\s|\/\/[^\n]*)*"([^"\\]+)"\s*:/;

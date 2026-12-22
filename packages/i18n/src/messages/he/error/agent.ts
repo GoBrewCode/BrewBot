@@ -11,7 +11,7 @@ export const messages = {
     "ארגומנטים שגויים להיסטוריה: {detail} תקן את הארגומנטים ונסה שוב. openbot.tool_describe מחזיר את הסכמה.",
   "error.agent.toolRequestInvalid": "ארגומנטים לא תקינים לגילוי כלים. יש להשתמש בסכימה המוצהרת ובשם כלי מקורי מלא.",
   "error.agent.mcpTaskToolsOff":
-    "הכלי לא רץ. הכלים של OpenBot כבויים במשימה ששלח שרת אחר או אפליקציה. רק האצלה פועלת, כשהגישה של השולח מתירה אותה. אין לנסות כלים אחרים של OpenBot במשימה הזו. יש לתת את התשובה כטקסט. אם כלי של השרת ששלח את המשימה מקבל קבצים, אפשר לשלוח בו קבצים.",
+    "הכלי לא רץ. הכלים של BrewBot כבויים במשימה ששלח שרת אחר או אפליקציה. רק האצלה פועלת, כשהגישה של השולח מתירה אותה. אין לנסות כלים אחרים של BrewBot במשימה הזו. יש לתת את התשובה כטקסט. אם כלי של השרת ששלח את המשימה מקבל קבצים, אפשר לשלוח בו קבצים.",
   "error.agent.toolCallArgumentsNotObject":
     "הכלי לא רץ. ב-tool_call, arguments חייב להיות אובייקט JSON ולא טקסט. יש לשלוח את הקריאה שוב עם arguments כאובייקט.",
   "error.agent.toolCallDiscoveryTool":
@@ -27,7 +27,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "הכלי לא רץ. {name} צריך אובייקט או רשימה ב-{paths}, אבל כל אחד מפריטי הרשימה האלה הגיע כ-null. יש לשלוח את הקריאה שוב ולתת כל אחד מהפריטים האלה כמחרוזת שמכילה את ה-JSON שלו.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe לא מצא כלי OpenBot בשם {names}. הוא מתאר רק את כלי OpenBot והדפדפן ש-openbot.tool_search מציג, ולא כלי MCP.",
+    "tool_describe לא מצא כלי BrewBot בשם {names}. הוא מתאר רק את כלי BrewBot והדפדפן ש-openbot.tool_search מציג, ולא כלי MCP.",
   "error.agent.toolDescribeDiscoveryNames": "קרא ל-{names} ישירות. tool_describe לא מתאר את כלי החיפוש.",
   "error.agent.routineScheduleArgumentsInvalid":
     "לוח הזמנים של השגרה אינו תקין: {detail} יש לתקן את לוח הזמנים ולנסות שוב. openbot.tool_describe מחזיר את הסכמה.",
@@ -48,7 +48,7 @@ export const messages = {
   "error.agent.gone": "הסוכן הזה כבר לא קיים.",
   "error.agent.instructionsTooLarge": "קובץ ההנחיות גדול מדי לפתיחה כאן. יש לקצר אותו בעורך טקסט.",
   "error.agent.instructionsOutside":
-    "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן OpenBot אינו פותח אותו.",
+    "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן BrewBot אינו פותח אותו.",
   "error.agent.instructionsReadFailed": "לא ניתן לקרוא את קובץ ההנחיות.",
   "error.agent.instructionsSaveFailed": "לא ניתן לשמור את קובץ ההנחיות.",
   "error.agent.profileGenerationBusy": "יצירת הפרופיל עמוסה. יש לנסות שוב בעוד רגע.",
@@ -101,30 +101,30 @@ export const messages = {
   "error.agent.hostLimit": "במארח יכולים להיות עד {limit} סוכנים.",
   "error.agent.changedWhileDuplicating": "הסוכן השתנה בזמן השכפול. יש לנסות שוב.",
   "error.agent.duplicatedAgentGone": "הסוכן המשוכפל כבר לא קיים.",
-  "error.agent.stateCorrupt": "מצב הסוכנים פגום או מגרסה חדשה יותר של OpenBot; OpenBot מסרב לדרוס אותו.",
-  "error.agent.oldRoleField": "פרופילי הסוכנים השמורים משתמשים בשדה role הישן; יש לעדכן את הנתונים לפני הפעלת OpenBot.",
-  "error.agent.duplicateIds": "מצב הסוכנים מכיל מזהי סוכן כפולים; OpenBot מסרב לדרוס אותו.",
-  "error.agent.copyNameFailed": "OpenBot לא הצליח ליצור שם ייחודי להעתק הסוכן.",
+  "error.agent.stateCorrupt": "מצב הסוכנים פגום או מגרסה חדשה יותר של BrewBot; BrewBot מסרב לדרוס אותו.",
+  "error.agent.oldRoleField": "פרופילי הסוכנים השמורים משתמשים בשדה role הישן; יש לעדכן את הנתונים לפני הפעלת BrewBot.",
+  "error.agent.duplicateIds": "מצב הסוכנים מכיל מזהי סוכן כפולים; BrewBot מסרב לדרוס אותו.",
+  "error.agent.copyNameFailed": "BrewBot לא הצליח ליצור שם ייחודי להעתק הסוכן.",
   "error.agent.endpointRemoved": "נקודת הקצה שהסוכן הזה השתמש בה הוסרה. יש לבחור עבורו מודל אחר.",
   "error.agent.turnStalled":
-    "{provider} הפסיק להגיב, ולכן OpenBot סיים את התור הזה. יש לשלוח את ההודעה שוב, או לבחור מודל אחר.",
-  "error.agent.stepStalled": 'השלב "{detail}" לא התקדם זמן רב, ולכן OpenBot סיים את התור הזה. יש לשלוח את ההודעה שוב.',
+    "{provider} הפסיק להגיב, ולכן BrewBot סיים את התור הזה. יש לשלוח את ההודעה שוב, או לבחור מודל אחר.",
+  "error.agent.stepStalled": 'השלב "{detail}" לא התקדם זמן רב, ולכן BrewBot סיים את התור הזה. יש לשלוח את ההודעה שוב.',
   "error.agent.promptCancelled": "{provider} ביטל את ההודעה הזו לפני שהתחילה. יש לשלוח את ההודעה שוב.",
   "error.agent.toolLoopStopped":
-    "{provider} חזר על שלב שנכשל פעמים רבות, ולכן OpenBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
+    "{provider} חזר על שלב שנכשל פעמים רבות, ולכן BrewBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
   "error.agent.repeatedStepStopped":
-    "{provider} חזר על אותו שלב פעמים רבות, ולכן OpenBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
+    "{provider} חזר על אותו שלב פעמים רבות, ולכן BrewBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
   "error.agent.answerCutOff": "הסוכן נעצר לפני שסיים את התשובה שלו, ולכן התשובה אינה מלאה. שלחו את ההודעה שוב.",
   "error.agent.compactionConnectionLost":
     "החיבור נפסק בזמן שהסוכן כיווץ את ההקשר שלו, ולכן המשימה נעצרה. יש לבדוק את חיבור האינטרנט ולשלוח הודעה כדי להמשיך.",
   "error.agent.compactionConnectionLostAddress":
     "החיבור נפסק בזמן שהסוכן כיווץ את ההקשר שלו, ולכן המשימה נעצרה. יש לבדוק את חיבור האינטרנט. יש לוודא גם ש-{variable} תחת משתנים בהגדרות של {provider} הוא כתובת ה-API של שירות המודלים שלך, ולרוב היא מסתיימת ב-/v1. לאחר מכן יש לשלוח הודעה.",
   "error.agent.compactionLoopStopped":
-    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן OpenBot עצר את התור הזה. בחר מודל עם חלון הקשר גדול יותר. אם אתה או הסוכן שיניתם מתי {provider} דוחס, בטל את השינוי.",
+    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן BrewBot עצר את התור הזה. בחר מודל עם חלון הקשר גדול יותר. אם אתה או הסוכן שיניתם מתי {provider} דוחס, בטל את השינוי.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן OpenBot עצר את התור הזה. ההודעה הבאה שלך תתחיל סשן {provider} חדש בצ'אט הזה. הסוכן עלול לשכוח חלק מהפרטים של העבודה הקודמת שלו, לכן חזור על מה שחשוב.",
+    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן BrewBot עצר את התור הזה. ההודעה הבאה שלך תתחיל סשן {provider} חדש בצ'אט הזה. הסוכן עלול לשכוח חלק מהפרטים של העבודה הקודמת שלו, לכן חזור על מה שחשוב.",
   "error.agent.compactionRepeatStopped":
-    "{provider} נאלץ לקצר את הצ'אט הזה שוב ושוב בתור אחד, כי קובץ או תוצאה של כלי לא נכנסים לחלון ההקשר של המודל. OpenBot עצר את התור הזה. בקש מהסוכן לקרוא חלק קטן יותר מהקובץ, או בחר מודל עם חלון הקשר גדול יותר.",
+    "{provider} נאלץ לקצר את הצ'אט הזה שוב ושוב בתור אחד, כי קובץ או תוצאה של כלי לא נכנסים לחלון ההקשר של המודל. BrewBot עצר את התור הזה. בקש מהסוכן לקרוא חלק קטן יותר מהקובץ, או בחר מודל עם חלון הקשר גדול יותר.",
   "error.agent.selectedGone": "הסוכן שנבחר כבר לא קיים.",
   "error.agent.profileEndpointsChanged": "נקודות הקצה המותאמות השתנו בזמן היצירה. יש לנסות שוב.",
   "error.agent.profileInvalid": "הספק החזיר פרופיל לא תקין. יש לנסות לשנות את ההנחיה.",
@@ -139,21 +139,21 @@ export const messages = {
   "error.agent.stopBeforeDelete": "יש לעצור את הסוכן ולבטל את ההודעות שלו בתור לפני המחיקה.",
   "error.agent.deleteIncomplete": "לא ניתן היה להסיר את נתוני הסוכן לגמרי. יש לנסות למחוק את הסוכן שוב.",
   "error.agent.deleteFolderInUse":
-    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. יש למחוק את הסוכן שוב כשהעבודה הזו מסתיימת, או אחרי הפעלה מחדש של OpenBot.",
+    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. יש למחוק את הסוכן שוב כשהעבודה הזו מסתיימת, או אחרי הפעלה מחדש של BrewBot.",
   "error.agent.deleteFolderLocked":
     "תוכנה אחרת עדיין משתמשת בתיקייה של הסוכן הזה, למשל תוכנה שהסוכן הפעיל. יש לסגור את התוכנה הזו או להפעיל מחדש את המחשב שהסוכן הזה פועל בו, ואז למחוק את הסוכן שוב.",
   "error.agent.deleteFolderNoPermission":
     "ל-OpenBot אין הרשאה להסיר חלק מהקבצים בתיקייה של הסוכן הזה. יש לבקש ממנהל המחשב שהסוכן הזה פועל בו להסיר אותם, ואז למחוק את הסוכן שוב.",
   "error.agent.deleteWhenFolderFree":
-    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. OpenBot ימחק את הסוכן הזה כשהעבודה הזו תסתיים.",
+    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. BrewBot ימחק את הסוכן הזה כשהעבודה הזו תסתיים.",
   "error.agent.duplicationBusy": "הסוכן הזה כבר משוכפל.",
   "error.agent.waitBeforeDuplicate": "יש להמתין שהסוכן יסיים ולרוקן את התור שלו לפני השכפול.",
   "error.agent.saveOtherAgent": "השמירה הזו שייכת לסוכן אחר.",
   "error.agent.savedGone": "הסוכן השמור כבר לא קיים.",
   "error.agent.storedProfileUnreadable":
-    'בפרופיל סוכן שמור יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת OpenBot.',
+    'בפרופיל סוכן שמור יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת BrewBot.',
   "error.agent.storedProfileUnreadableId":
-    'בפרופיל הסוכן השמור {id} יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת OpenBot.',
+    'בפרופיל הסוכן השמור {id} יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת BrewBot.',
   "error.agent.queueEditRejected": "עריכת התור נדחתה: {reason}",
   "error.agent.computerUseLocalOnly": "אפשר לשנות שליטה במחשב רק במחשב שמריץ את הסוכן.",
   "error.agent.automationLocalOnly": "אפשר לאפשר סקריפטים מקומיים רק במחשב שמריץ את הסוכן.",
@@ -202,7 +202,7 @@ export const messages = {
     "צילום מסך לא פועל בשיחה ב-Slack, ב-Discord או ב-Telegram, כי אנשים אחרים מקבלים את הקבצים שלו.",
   "error.agent.screenCaptureDeclined": "המשתמש לא אישר את צילום המסך הזה. דבר לא צולם.",
   "error.agent.creditMediaDeclined": "המשתמש לא אישר את היצירה הזו. לא נוצלו קרדיטים.",
-  "error.agent.creditMediaNotSaved": "הקובץ נוצר, אבל OpenBot לא הצליח לשמור אותו בצ׳אט.",
+  "error.agent.creditMediaNotSaved": "הקובץ נוצר, אבל BrewBot לא הצליח לשמור אותו בצ׳אט.",
   "error.agent.mcpServerDeclined": "המשתמש לא אישר את שינוי שרת ה-MCP הזה. דבר לא השתנה.",
   "error.agent.mcpToolDeclined": "המשתמש לא אישר את הקריאה לכלי MCP הזה. הכלי לא הופעל.",
   "error.agent.mcpServerNotSaved": "שרת ה-MCP לא הגיב, ולכן לא נשמר. {error}",
@@ -211,9 +211,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "שרת ה-MCP {name} מריץ פקודה מקומית, ולכן אינו מקבל כותרות. בקש מהמשתמש להזין את המפתחות שלו בחנות, אפליקציות, {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "רק המשתמש של OpenBot זה, בצ'אט איתך, יכול לתת את המפתחות של שרת ה-MCP {name}. בקש מהמשתמש להזין אותם בחנות, אפליקציות, {name}.",
+    "רק המשתמש של BrewBot זה, בצ'אט איתך, יכול לתת את המפתחות של שרת ה-MCP {name}. בקש מהמשתמש להזין אותם בחנות, אפליקציות, {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} הוא חלק מ-OpenBot, ולכן כלי ה-MCP לא יכולים לבדוק, להפעיל, לכבות או להסיר אותו. המשתמש שולט בו במחשב שמריץ את OpenBot: חיבור GitHub בחנות, אפליקציות, GitHub, ושליטה במחשב בהגדרות, שליטה במחשב.",
+    "{name} הוא חלק מ-OpenBot, ולכן כלי ה-MCP לא יכולים לבדוק, להפעיל, לכבות או להסיר אותו. המשתמש שולט בו במחשב שמריץ את BrewBot: חיבור GitHub בחנות, אפליקציות, GitHub, ושליטה במחשב בהגדרות, שליטה במחשב.",
   "error.agent.mcpServerUnknown": "אין שרת MCP בשם {name}. אפשר לקרוא ל-list_mcp_servers כדי לראות את השמות.",
   "error.agent.screenCaptureWindowMissing":
     "החלון הזה אינו פתוח כעת. יש לקרוא ל-list_capture_sources כדי לקבל את מזהי החלונות הנוכחיים.",
@@ -222,7 +222,7 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "האזור אינו בתוך תצוגה אחת. יש להשתמש בנקודות שולחן עבודה בתוך גבולות תצוגה אחת מתוך list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "ל-OpenBot אין הרשאת Screen Recording. יש לבקש מהמשתמש לפתוח את System Settings > Privacy & Security > Screen & System Audio Recording, להפעיל את OpenBot, ואז לצאת מ-OpenBot ולפתוח אותו שוב.",
+    "ל-OpenBot אין הרשאת Screen Recording. יש לבקש מהמשתמש לפתוח את System Settings > Privacy & Security > Screen & System Audio Recording, להפעיל את BrewBot, ואז לצאת מ-OpenBot ולפתוח אותו שוב.",
   "error.agent.screenCaptureListPermission":
     "ל-OpenBot עדיין אין הרשאת Screen Recording, ולכן הוא לא יכול להציג את רשימת החלונות. כדי לצלם תצוגה, יש לקרוא ל-capture_screen עם target screen. המשתמש מאשר קודם את הצילום, ואז macOS עשוי לבקש מהמשתמש את ההרשאה.",
   "error.agent.screenCaptureEmptyWindows":

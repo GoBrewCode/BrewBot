@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
+import { itemTypeCountsAsUnread } from "@brewbot/contracts/conversation-read";
 import {
   AGENT_RUNTIME_TEXT_LIMIT,
   type ChannelCommand,
@@ -10,21 +10,21 @@ import {
   type SidebarLayoutSnapshot,
   type SidebarPin,
   type TeamMemberSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { TEAM_CLIENT_KIND_HEADER } from "@openbot/contracts/team-protocol/client-kind-v1";
-import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { TEAM_CLIENT_KIND_HEADER } from "@brewbot/contracts/team-protocol/client-kind-v1";
+import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol/v1";
-import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import type { WatchCommand, WatchErrorCode, WatchResult, WatchSnapshot } from "@openbot/contracts/watch-protocol";
-import { localizeSourceText } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/team-protocol/v1";
+import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import type { WatchCommand, WatchErrorCode, WatchResult, WatchSnapshot } from "@brewbot/contracts/watch-protocol";
+import { localizeSourceText } from "@brewbot/i18n/mobile";
 import { Effect, Option, Result, Schema } from "effect";
 import type { TeamApiAgents } from "./team-api/dependencies";
 import { seesChannel, withVisiblePreview } from "./team-api/route-channels";

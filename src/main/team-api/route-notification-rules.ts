@@ -4,13 +4,13 @@ import {
   parseRemoveNotificationExceptionInput,
   parseSetNotificationDefaultsInput,
   parseSetNotificationExceptionInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   NOTIFICATION_ONLY_MY_AGENTS_CAPABILITY,
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
-} from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/notification-rules-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { ChannelService } from "../../backend/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents, TeamApiNotificationRules } from "./dependencies";

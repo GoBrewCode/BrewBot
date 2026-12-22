@@ -4,40 +4,40 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type AgentSummary, isQueueSnapshot, type QueueSnapshot } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
+import { type AgentSummary, isQueueSnapshot, type QueueSnapshot } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import {
   supportsTeamSemanticTags,
   TEAM_HISTORY_EXTENT_CAPABILITY,
   TEAM_QUEUE_WINDOW_CAPABILITY,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { QUEUE_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/team-protocol/current";
+import { teamHttpCodec } from "@brewbot/contracts/team-protocol/http-codecs";
+import { QUEUE_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
 import {
   SYNC_LIMITS,
   type SyncServerMessage,
   type SyncUpsert,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_CAPABILITIES_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol/v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_CAPABILITIES_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol/v1";
 import {
   decodeTeamProtocolV2RpcFrame,
   encodeTeamProtocolV2Frame,
   TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES,
-} from "@openbot/contracts/team-protocol/v2";
+} from "@brewbot/contracts/team-protocol/v2";
 import {
   decodeTeamProtocolV6WebRtcHttpResponse,
   encodeTeamProtocolV6WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v6-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v6-webrtc-adapter";
 import {
   decodeTeamProtocolV7WebRtcHttpResponse,
   encodeTeamProtocolV7WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v7-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v7-webrtc-adapter";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { HttpError } from "../src/main/team-api/http-error";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { requestCapabilities, requestProtocol } from "../src/main/team-api/request-helpers";
@@ -572,7 +572,7 @@ async function checkMixed(origin: string, mailbox: MailboxStore): Promise<void> 
 
 const root = await mkdtemp(join(tmpdir(), "openbot-queue-window-"));
 const path = join(root, "profile");
-const database = new OpenBotDatabase(path);
+const database = new BrewBotDatabase(path);
 let host: { origin: string; close(): void } | null = null;
 try {
   const mailbox = new MailboxStore(path, join(root, "shared"), database);

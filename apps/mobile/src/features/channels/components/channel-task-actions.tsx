@@ -1,4 +1,4 @@
-import type { ChannelTask } from "@openbot/contracts/ipc";
+import type { ChannelTask } from "@brewbot/contracts/ipc";
 import { Button, Typography } from "heroui-native";
 import { useEffect, useState } from "react";
 import { View } from "react-native";

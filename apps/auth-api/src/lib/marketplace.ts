@@ -1,4 +1,4 @@
-import type { MarketplaceAgentDetail, MarketplaceAgentRoutine, MarketplaceSkillSummary } from "@openbot/contracts/ipc";
+import type { MarketplaceAgentDetail, MarketplaceAgentRoutine, MarketplaceSkillSummary } from "@brewbot/contracts/ipc";
 import { createServerFn } from "@tanstack/solid-start";
 
 export type MarketplaceRoutineView = Omit<MarketplaceAgentRoutine, "instruction">;

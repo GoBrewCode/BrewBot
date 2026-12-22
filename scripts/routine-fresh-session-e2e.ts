@@ -15,8 +15,8 @@ import {
   ROUTINE_REPORTED_ANSWER_ITEM_TYPE,
   routineCardMessageId,
   routineReportMessageId,
-} from "@openbot/contracts/ipc";
-import { isAgentTaskListed, routineRunDetails } from "@openbot/team-client/agent-tasks";
+} from "@brewbot/contracts/ipc";
+import { isAgentTaskListed, routineRunDetails } from "@brewbot/team-client/agent-tasks";
 import { Effect } from "effect";
 import {
   groupActivityRows,
@@ -52,7 +52,7 @@ const { CURRENT_MESSAGE_SEPARATOR, HANDOFF_START } = await import("../src/backen
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 
 const BASE_TOKENS = 3_000;
 const HISTORY_CHARACTERS = 45_000;
@@ -471,7 +471,7 @@ function pass(name: string, condition: boolean, detail?: string) {
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 function openHost(profile = userData) {
-  const database = new OpenBotDatabase(profile);
+  const database = new BrewBotDatabase(profile);
   const store = new AgentStore(profile, home, database);
   const mailbox = new MailboxStore(profile, store.sharedRoot, store.database);
   const agents = new AgentService({

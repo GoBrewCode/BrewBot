@@ -2,23 +2,23 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/connector";
 
 export const messages = {
-  "error.connector.githubUnavailable": "בגרסה הזאת של OpenBot אין GitHub App.",
+  "error.connector.githubUnavailable": "בגרסה הזאת של BrewBot אין GitHub App.",
   "error.connector.githubDenied": "ההתחברות ל-GitHub נדחתה.",
   "error.connector.githubCodeExpired": "הקוד של GitHub פג תוקף. יש לחבר את GitHub מחדש.",
   "error.connector.githubDeviceFlowDisabled": "ה-GitHub App לא מאפשר התחברות מהתקן.",
   "error.connector.githubClientUnknown": "GitHub לא מכיר את ה-Client ID של ה-GitHub App הזה.",
   "error.connector.githubUnexpected": "GitHub שלח תשובה לא צפויה: {detail}",
-  "error.connector.githubUnreachable": "OpenBot לא מצליח להגיע אל GitHub: {detail}",
+  "error.connector.githubUnreachable": "BrewBot לא מצליח להגיע אל GitHub: {detail}",
   "error.connector.githubOffline":
-    "OpenBot לא מצליח להגיע אל GitHub. יש לבדוק את החיבור לאינטרנט ואת הגדרות ה-DNS של המחשב או השרת שמריץ את OpenBot, ולנסות שוב.",
+    "BrewBot לא מצליח להגיע אל GitHub. יש לבדוק את החיבור לאינטרנט ואת הגדרות ה-DNS של המחשב או השרת שמריץ את BrewBot, ולנסות שוב.",
   "error.connector.githubExpired": "החיבור ל-GitHub פג תוקף. יש לחבר את GitHub מחדש.",
-  "error.connector.githubTooManyAccounts": "OpenBot יכול לחבר עד {limit} חשבונות GitHub. יש להסיר קודם חשבון אחד.",
+  "error.connector.githubTooManyAccounts": "BrewBot יכול לחבר עד {limit} חשבונות GitHub. יש להסיר קודם חשבון אחד.",
   "error.connector.githubFileUnreadable": "קובץ החיבור ל-GitHub אינו קריא.",
   "error.connector.githubFileTooLarge": "קובץ החיבור ל-GitHub גדול מדי.",
   "error.connector.linkDenied": "ההתחברות ל-Link נדחתה.",
   "error.connector.linkCodeExpired": "ההתחברות ל-Link פגה. יש לחבר את Link מחדש.",
   "error.connector.linkUnexpected": "Link שלח תשובה לא צפויה: {detail}",
-  "error.connector.linkUnreachable": "OpenBot לא מצליח להגיע אל Link: {detail}",
+  "error.connector.linkUnreachable": "BrewBot לא מצליח להגיע אל Link: {detail}",
   "error.connector.linkExpired": "החיבור ל-Link פג תוקף. יש לחבר את Link מחדש.",
   "error.connector.linkNotConnected": "Link לא מחובר. אפשר לחבר אותו בהגדרות השרת > כספת > כרטיסים.",
   "error.connector.linkNoCard": "בחשבון Link אין כרטיס. יש להוסיף כרטיס ב-Link.",
@@ -26,7 +26,7 @@ export const messages = {
   "error.connector.linkFileTooLarge": "קובץ החיבור ל-Link גדול מדי.",
   "error.connector.nearSignIn": "יש להתחבר ל-OpenBot כדי להשתמש בארנק הקריפטו.",
   "error.connector.nearServiceUnavailable": "שירות ארנק הקריפטו לא זמין. יש לנסות שוב מאוחר יותר.",
-  "error.connector.nearWalletNotFound": "הארנק הזה לא שייך לחשבון OpenBot הזה או לשרת הזה.",
+  "error.connector.nearWalletNotFound": "הארנק הזה לא שייך לחשבון BrewBot הזה או לשרת הזה.",
   "error.connector.nearWalletLimit": "יותר מדי ארנקים חדשים היום. יש לנסות שוב מחר.",
   "error.connector.nearProviderBusy": "NEAR Intents לא עונה כרגע. יש לנסות שוב בעוד כמה דקות.",
   "error.connector.nearNoWallet": "לא הוגדר ארנק קריפטו. אפשר להגדיר אותו בהגדרות השרת > כספת > קריפטו.",
@@ -41,7 +41,7 @@ export const messages = {
   "error.connector.nearRecipientInvalid": "{recipient} אינו חשבון NEAR ואינו chain:address.",
   "error.connector.nearRefused": "ה-NEAR Intents Agent API דחה את הבקשה: {detail}",
   "error.connector.nearUnexpected": "ה-NEAR Intents Agent API שלח תשובה לא צפויה: {detail}",
-  "error.connector.nearUnreachable": "OpenBot לא מצליח להגיע אל ה-NEAR Intents Agent API: {detail}",
+  "error.connector.nearUnreachable": "BrewBot לא מצליח להגיע אל ה-NEAR Intents Agent API: {detail}",
   "error.connector.nearFileUnreadable": "קובץ ארנק הקריפטו אינו קריא.",
   "error.connector.nearFileTooLarge": "קובץ ארנק הקריפטו גדול מדי.",
   "error.connector.nearSigningCanceled": "החתימה בוטלה.",
@@ -52,38 +52,38 @@ export const messages = {
   "error.connector.nearPolicyPending": "שינוי המדיניות לא הסתיים. יש לנסות שוב בעוד כמה דקות.",
   "error.connector.nearDeclined": "הבעלים דחה את התשלום.",
   "error.connector.nearUncertain":
-    "OpenBot לא יודע אם התשלום נשלח. אין לשלם שוב. הבעלים יכול לבדוק את היסטוריית הארנק.",
+    "BrewBot לא יודע אם התשלום נשלח. אין לשלם שוב. הבעלים יכול לבדוק את היסטוריית הארנק.",
   "error.connector.nearPaymentFailed": "התשלום נכשל: {detail}",
   "error.connector.nearPaymentUnknown": "התשלום הזה כבר לא ממתין לתשובה.",
   "error.connector.nearRuleFull": "בכלל תשלום יכולים להיות לכל היותר {limit} נמענים.",
   "error.connector.nearRulesFull": "בארנק יכולים להיות לכל היותר {limit} כללי תשלום.",
   "error.connector.onePasswordCliMissing":
-    "OpenBot לא מוצא את ה-CLI של 1Password. יש להתקין אותו ולהפעיל את האינטגרציה שלו באפליקציית 1Password, או להשתמש באסימון של חשבון שירות.",
+    "BrewBot לא מוצא את ה-CLI של 1Password. יש להתקין אותו ולהפעיל את האינטגרציה שלו באפליקציית 1Password, או להשתמש באסימון של חשבון שירות.",
   "error.connector.onePasswordCliInstallFailed":
-    "OpenBot לא הצליח להתקין את ה-CLI של 1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+    "BrewBot לא הצליח להתקין את ה-CLI של 1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "error.connector.onePasswordCliSignedOut":
     "ה-CLI של 1Password לא מחובר. יש להפעיל את האינטגרציה שלו באפליקציית 1Password ולהתחבר שוב.",
   "error.connector.onePasswordAppUnreachable":
-    "OpenBot לא מצליח להתחבר לאפליקציית 1Password. יש לפתוח את 1Password ולבטל את הנעילה. בהגדרות > מפתחים יש לוודא ש״Integrate with 1Password CLI״ מופעל. לאחר מכן יש לנסות שוב.",
+    "BrewBot לא מצליח להתחבר לאפליקציית 1Password. יש לפתוח את 1Password ולבטל את הנעילה. בהגדרות > מפתחים יש לוודא ש״Integrate with 1Password CLI״ מופעל. לאחר מכן יש לנסות שוב.",
   "error.connector.onePasswordCliFailed": "ה-CLI של 1Password נכשל: {detail}",
   "error.connector.onePasswordCliForbidden":
     "חשבון 1Password שלך לא מאפשר לך ליצור את הכספת המשותפת או חשבון שירות. יש לבקש את ההרשאה הזו מבעלים או ממנהל של החשבון, או לבקש מהם אסימון של חשבון שירות וללחוץ על ״שימוש באסימון״.",
   "error.connector.onePasswordUnexpected": "1Password שלח תשובה לא צפויה: {detail}",
   "error.connector.onePasswordTokenRejected": "1Password לא קיבל את האסימון של חשבון השירות.",
   "error.connector.onePasswordUnreachable":
-    "OpenBot לא הצליח להתחבר ל-1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+    "BrewBot לא הצליח להתחבר ל-1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "error.connector.onePasswordRateLimited": "1Password קיבל יותר מדי בקשות. יש להמתין כמה דקות ולנסות שוב.",
   "error.connector.onePasswordRequestLimit":
     "1Password קיבל יותר מדי בקשות מחשבונות שירות. יש לנסות שוב בעוד שעה. אם זה עדיין נכשל, חשבון 1Password הגיע למגבלה היומית שלו: יש לנסות שוב בעוד 24 שעות. כל חשבונות השירות בחשבון נספרים במגבלה הזו.",
   "error.connector.onePasswordNoVault": "חשבון השירות לא יכול לקרוא אף כספת. יש לתת לו גישה לכספת ולנסות שוב.",
   "error.connector.onePasswordReadFailed":
-    "OpenBot לא יכול לקרוא את פרטי ההתחברות שלך ב-1Password. יש לנתק את 1Password ולחבר אותו שוב.",
+    "BrewBot לא יכול לקרוא את פרטי ההתחברות שלך ב-1Password. יש לנתק את 1Password ולחבר אותו שוב.",
   "error.connector.onePasswordFileUnreadable": "קובץ החיבור ל-1Password אינו קריא.",
   "error.connector.onePasswordFileTooLarge": "קובץ החיבור ל-1Password גדול מדי.",
   "error.connector.bitwardenFailed":
     "לא ניתן לקרוא את Bitwarden. יש להתקין את ה-CLI bw, להתחבר, לבטל את הנעילה וליצור תיקייה אחת בשם Shared with OpenBot. יש להתחבר עם מפתח סשן חדש.",
   "error.connector.bitwardenCliMissing":
-    "OpenBot לא מוצא את ה-CLI של Bitwarden. התקינו את bw, ודאו שהוא פועל בטרמינל חדש ואז התחברו שוב.",
+    "BrewBot לא מוצא את ה-CLI של Bitwarden. התקינו את bw, ודאו שהוא פועל בטרמינל חדש ואז התחברו שוב.",
   "error.connector.bitwardenFolderMissing":
     "ב-Bitwarden צריכה להיות בדיוק תיקייה אחת בשם Shared with OpenBot. צרו אותה או מחקו את התיקייה העודפת, ואז התחברו שוב.",
   "error.connector.bitwardenHostInput":
@@ -99,9 +99,9 @@ export const messages = {
   "error.connector.bitwardenCliCannotStart":
     "ה-CLI של Bitwarden לא הופעל בשרת הזה. יש להתחבר שוב. אם הוא עדיין לא מופעל, יש לבחור עזרה > דיווח על בעיה.",
   "error.connector.bitwardenCliOutdated":
-    "Bitwarden דחה את ה-CLI של Bitwarden בשרת הזה כי הוא ישן מדי. עדכנו את OpenBot בשרת הזה ואז התחברו שוב. אם התקנתם את bw בשרת הזה בעצמכם, עדכנו גם אותו.",
+    "Bitwarden דחה את ה-CLI של Bitwarden בשרת הזה כי הוא ישן מדי. עדכנו את BrewBot בשרת הזה ואז התחברו שוב. אם התקנתם את bw בשרת הזה בעצמכם, עדכנו גם אותו.",
   "error.connector.bitwardenFileUnreadable": "קובץ החיבור ל-Bitwarden אינו קריא.",
-  "error.connector.passwordManagerUnknown": "OpenBot לא מכיר את מנהל הסיסמאות הזה.",
+  "error.connector.passwordManagerUnknown": "BrewBot לא מכיר את מנהל הסיסמאות הזה.",
   "error.connector.passwordManagerMethod": "מנהל הסיסמאות הזה לא יכול להתחבר בדרך הזאת.",
   "error.connector.passwordManagerNoSignIn": "אין דף התחברות פתוח. יש להתחבר שוב.",
   "error.connector.protonPassFailed": "לא ניתן לחבר את Proton Pass. יש להתחבר שוב.",

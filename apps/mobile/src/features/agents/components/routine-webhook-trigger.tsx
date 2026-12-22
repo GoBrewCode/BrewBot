@@ -3,9 +3,9 @@ import {
   eventFilterDraft,
   eventFilterPointerValid,
   MASKED_WEBHOOK_SECRET,
-} from "@openbot/contracts/event-filter-value";
-import type { EventFilter } from "@openbot/contracts/ipc-events";
-import { webhookUrlWithToken } from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@brewbot/contracts/event-filter-value";
+import type { EventFilter } from "@brewbot/contracts/ipc-events";
+import { webhookUrlWithToken } from "@brewbot/contracts/signal-protocol/webhook-route";
 import * as Clipboard from "expo-clipboard";
 import { Button, Typography } from "heroui-native";
 import { type ReactNode, useState } from "react";
@@ -124,7 +124,7 @@ export function RoutineWebhookTrigger({
 }) {
   const { t } = useText();
   const { copied, copy } = useCopy();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const [eventsOpen, setEventsOpen] = useState(false);
   const update = (id: string, change: Partial<FilterDraft>) =>
     onFiltersChange(filters.map((item) => (item.id === id ? { ...item, ...change } : item)));

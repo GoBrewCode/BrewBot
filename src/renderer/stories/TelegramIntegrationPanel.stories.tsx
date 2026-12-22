@@ -1,9 +1,9 @@
-import type { MessagingConnection } from "@openbot/contracts/ipc";
+import type { MessagingConnection } from "@brewbot/contracts/ipc";
 import {
   TelegramConnectDialog,
   type TelegramIntegrationAgent,
   TelegramIntegrationPanel,
-} from "@openbot/ui/features/settings/TelegramIntegrationPanel";
+} from "@brewbot/ui/features/settings/TelegramIntegrationPanel";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { STORY_AGENT_SUMMARIES } from "./fixtures";

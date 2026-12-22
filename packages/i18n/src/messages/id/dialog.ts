@@ -21,9 +21,9 @@ export const messages = {
   "dialog.saveExportSkill": "Simpan keahlian yang diekspor",
   "dialog.saveTransfer": "Simpan file transfer",
   "dialog.chooseTransfer": "Pilih file transfer",
-  "dialog.filter.transfer": "File transfer OpenBot",
+  "dialog.filter.transfer": "File transfer BrewBot",
   "dialog.saveWorkflow": "Simpan file alur kerja",
-  "dialog.filter.workflow": "File alur kerja OpenBot",
+  "dialog.filter.workflow": "File alur kerja BrewBot",
   "dialog.chooseExternalLinkApp": "Pilih browser",
   "dialog.filter.applications": "Aplikasi",
 } as const satisfies PartialTranslation<typeof source>;

@@ -4,7 +4,7 @@ import { EventEmitter } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { decodeTeamProtocolV2FileControlFrame, encodeTeamProtocolV2Frame } from "@openbot/contracts/team-protocol/v2";
+import { decodeTeamProtocolV2FileControlFrame, encodeTeamProtocolV2Frame } from "@brewbot/contracts/team-protocol/v2";
 import { Effect, Result } from "effect";
 import { createRemoteFileReceiver } from "../packages/team-client/src/file-download";
 import { MOBILE_ATTACHMENT_BYTES } from "../packages/team-client/src/file-upload";

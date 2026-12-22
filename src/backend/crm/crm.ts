@@ -1,14 +1,14 @@
-import { DEFAULT_CRM_SETTINGS } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { DEFAULT_CRM_SETTINGS } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 import { type CrmAgentOperations, CrmAgentView } from "./crm-agent-view";
 import { CrmError, type CrmPeopleOperations, type CrmSettingsStore } from "./crm-handle";
 import { type CrmSourceDependencies, makeCrmSources } from "./crm-source";
 import { CrmStore } from "./crm-store";
 
 export interface CrmDependencies {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   changed: (customerIds: readonly string[] | null) => void;
   now?: () => Date;
   sources?: CrmSourceDependencies;

@@ -1,5 +1,5 @@
-import { BILLING_PLAN_IDS } from "@openbot/contracts/billing";
-import { parseCustomServerPlan } from "@openbot/contracts/custom-server-plans";
+import { BILLING_PLAN_IDS } from "@brewbot/contracts/billing";
+import { parseCustomServerPlan } from "@brewbot/contracts/custom-server-plans";
 import {
   type DirectConversationPage,
   type DirectConversationReadState,
@@ -32,7 +32,7 @@ import {
   type TeamPresenceSnapshot,
   type TeamRole,
   type TeamSessionSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeList,
   decodeRecord,
@@ -42,9 +42,9 @@ import {
   requiredBoolean,
   requiredNumber,
   requiredString,
-} from "@openbot/contracts/ipc-decoding";
-import { type DynamicRecord, isBoolean, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { type ServerAppearance, serverAppearanceOrNull } from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/ipc-decoding";
+import { type DynamicRecord, isBoolean, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { type ServerAppearance, serverAppearanceOrNull } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 
 const HOST_PHASES = ["unconfigured", "idle", "starting", "online", "stopping", "error"] as const;
 const TEAM_ROLES = ["owner", "admin", "member"] as const;

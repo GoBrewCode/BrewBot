@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { CDPSession, Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import { type AutomationSession, assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -22,7 +22,7 @@ const accountWaitS = Number(argument("account-wait") ?? "6");
 assert.ok(Number.isFinite(accountWaitS) && accountWaitS > 0, "--account-wait takes a number of seconds.");
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
 const OUT = resolve(ROOT, ".openbot-build", NAME, label);
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 interface SplashLog {
   screens: { at: number; pileAge: number; where: string; goneAt?: number }[];

@@ -1,16 +1,16 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   decodeHostOnePasswordConnectorStatus,
   type OnePasswordConnectInput,
   type OnePasswordHostConnectInput,
-} from "@openbot/contracts/ipc";
-import type { TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/ipc";
+import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
 import {
   ONEPASSWORD_CONNECTOR_CAPABILITY,
   ONEPASSWORD_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/onepassword-connector-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/onepassword-connector-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { OnePasswordConnectorService } from "../onepassword-connector-service";

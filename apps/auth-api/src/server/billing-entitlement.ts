@@ -8,8 +8,8 @@ import {
   type BillingSubscriptionStatus,
   LEGACY_MEMBER_LIMITS,
   memberLimitForPlan,
-} from "@openbot/contracts/billing";
-import { isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/billing";
+import { isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import { OPEN_STATUSES_SQL } from "./billing-errors";
 
 const ENTITLED_STATUSES: readonly BillingSubscriptionStatus[] = ["active", "trialing", "past_due"];

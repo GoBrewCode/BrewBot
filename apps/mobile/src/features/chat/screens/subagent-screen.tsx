@@ -1,4 +1,4 @@
-import type { ConversationSubagent, ConversationSubagentStepKind } from "@openbot/contracts/ipc";
+import type { ConversationSubagent, ConversationSubagentStepKind } from "@brewbot/contracts/ipc";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { View } from "react-native";

@@ -1,4 +1,4 @@
-import type { CreditServerWallet } from "@openbot/contracts/credits";
+import type { CreditServerWallet } from "@brewbot/contracts/credits";
 import { router } from "expo-router";
 import { Stack } from "expo-router/stack";
 import { Typography } from "heroui-native";

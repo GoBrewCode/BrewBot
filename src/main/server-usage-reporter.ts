@@ -1,6 +1,6 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@brewbot/contracts/team-protocol/client-kind-v1";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { DAY_CHANGE_SPREAD_MS } from "./account-activity-reporter";
@@ -23,7 +23,7 @@ const DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
-const logger = createOpenBotLogger("server-usage");
+const logger = createBrewBotLogger("server-usage");
 
 interface ServerUsageClient {
   activeMembers: number;

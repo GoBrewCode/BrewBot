@@ -1,6 +1,6 @@
-import type { WorkflowRunStatus } from "@openbot/contracts/ipc";
-import type { AppFormat, AppTranslate } from "@openbot/i18n";
-import { Button, CirclePause, History, Hourglass, LabelTooltipTrigger, LoaderCircle, Play, X } from "@openbot/ui";
+import type { WorkflowRunStatus } from "@brewbot/contracts/ipc";
+import type { AppFormat, AppTranslate } from "@brewbot/i18n";
+import { Button, CirclePause, History, Hourglass, LabelTooltipTrigger, LoaderCircle, Play, X } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";

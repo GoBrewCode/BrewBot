@@ -1,4 +1,4 @@
-import { WIDGET_ICON_SHAPES } from "@openbot/brand/widget-icons";
+import { WIDGET_ICON_SHAPES } from "@brewbot/brand/widget-icons";
 import {
   type CustomWidgetDesign,
   fillWidgetText,
@@ -22,7 +22,7 @@ import {
   type WidgetPaint,
   type WidgetValue,
   widgetBoundValue,
-} from "@openbot/contracts/custom-widget-design";
+} from "@brewbot/contracts/custom-widget-design";
 import {
   WIDGET_SYSTEM_BACKGROUND,
   type WidgetAppearance,

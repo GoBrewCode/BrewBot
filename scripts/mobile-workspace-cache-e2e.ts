@@ -6,11 +6,11 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promise
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { CHANNEL_CHATS_CAPABILITY, decodeChannelPage, decodeChannelSummaries } from "@openbot/contracts/ipc";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { AGENT_MESSAGES_SYNC_LOG, CHANNEL_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
-import { syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { createOpenBotLogger } from "@openbot/logging";
+import { CHANNEL_CHATS_CAPABILITY, decodeChannelPage, decodeChannelSummaries } from "@brewbot/contracts/ipc";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
+import { AGENT_MESSAGES_SYNC_LOG, CHANNEL_MESSAGES_SYNC_LOG } from "@brewbot/contracts/team-protocol/sync-logs";
+import { syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { plugin } from "bun";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -37,7 +37,7 @@ const SIGNAL_HOME = {
 const MAX_CACHE_JSON = 6 * 1024 * 1024;
 const FORMAT_ONE_COMMIT = "36f908b57e~1";
 const require = createRequire(import.meta.url);
-const logger = createOpenBotLogger("mobile-workspace-cache-e2e");
+const logger = createBrewBotLogger("mobile-workspace-cache-e2e");
 
 const keychain = new Map<string, string>();
 

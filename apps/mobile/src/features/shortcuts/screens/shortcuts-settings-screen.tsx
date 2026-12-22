@@ -87,7 +87,7 @@ function AssistantSettings({ device }: { device: NonNullable<typeof assistant> }
   const [status, setStatus] = useState(() => device.status());
   const [preferences, setPreferences] = useState(() => device.preferences?.());
   const selected = status !== "other";
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
 
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
@@ -176,7 +176,7 @@ function AssistantSettings({ device }: { device: NonNullable<typeof assistant> }
 
 function VoiceSettingsRow() {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <SettingsRow
       leading={<AudioWaveform size={ICON_SIZE} color={muted} />}
@@ -190,7 +190,7 @@ function VoiceSettingsRow() {
 function AgentHero() {
   const { t } = useText();
   const reduced = useReducedMotion();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const ready = useShortcutAgent((state) => state.account !== null);
   const saving = useShortcutAgent((state) => state.saving);
   const hasAgents = useMobileWorkspaceSelector((current) => current.agents.length > 0);
@@ -305,7 +305,7 @@ function SwitchBadge({ saving }: { saving: boolean }) {
 
 function ShortcutList() {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const failed = useShortcutAgent((state) => state.failed);
   const { agent } = useChosenAgent();
   const name = agent?.name;
@@ -353,7 +353,7 @@ function ShortcutList() {
 
 function ShortcutPlaces() {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <SettingsSection title={t("mobile.settings.shortcuts.useWith")}>
       <SettingsRow

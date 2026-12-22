@@ -3,7 +3,6 @@ import { access, chmod, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { sep, win32 } from "node:path";
-import type { IPty } from "@lydell/node-pty";
 import {
   TERMINAL_OUTPUT_LIMIT,
   TERMINAL_SCROLLBACK_LIMIT,
@@ -12,13 +11,14 @@ import {
   type TerminalOutput,
   type TerminalSize,
   type TerminalSnapshot,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
+import type { IPty } from "@lydell/node-pty";
 import { Effect, Option, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("agent-terminals");
+const logger = createBrewBotLogger("agent-terminals");
 
 class TerminalStartFailure extends Schema.TaggedError<TerminalStartFailure>()("TerminalStartFailure", {
   cause: Schema.Defect(),

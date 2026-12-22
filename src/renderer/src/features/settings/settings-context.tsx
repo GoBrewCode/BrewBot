@@ -1,4 +1,4 @@
-import type { MobilePlatformLogoVariant } from "@openbot/brand";
+import type { MobilePlatformLogoVariant } from "@brewbot/brand";
 import {
   type ApprovalAutomationPreference,
   agentAutoApprovalEnabled,
@@ -7,13 +7,13 @@ import {
   type ExternalLinkTarget,
   LOCAL_SERVER_ID,
   type McpSignInState,
-} from "@openbot/contracts/ipc";
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import type { McpInstallRequest, McpInstallServer } from "@openbot/contracts/mcp-install-links";
-import type { AppTextKey } from "@openbot/i18n";
-import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
-import type { MobileInstallRequest } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-links";
+import type { McpInstallRequest, McpInstallServer } from "@brewbot/contracts/mcp-install-links";
+import type { AppTextKey } from "@brewbot/i18n";
+import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
+import type { MobileInstallRequest } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, flush, onSettled } from "solid-js";
 import { isActionSoundEnabled, readActionSoundTheme, setActionSoundChoice } from "../../action-sounds";
 import { actionToast } from "../../action-toast";

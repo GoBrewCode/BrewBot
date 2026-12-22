@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as everyMessageMigration } from "./migrations/0076-messaging-group-every-message";
 import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -27,13 +27,13 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
+  expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${version + 1} failed`);
   db.exec("DROP TRIGGER stop_at_version");
 }
 
 function migrateToEveryMessage(db: DatabaseSync): void {
   if (LATEST_SCHEMA_VERSION > everyMessageMigration.version) migrateUpTo(db, everyMessageMigration.version);
-  else migrateOpenBotDatabase(db);
+  else migrateBrewBotDatabase(db);
 }
 
 function seed(db: DatabaseSync): void {
@@ -120,7 +120,7 @@ describe("messaging group every message migration", () => {
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations
       WHEN new.version=${everyMessageMigration.version}
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${everyMessageMigration.version} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${everyMessageMigration.version} failed`);
     expect(contents(db)).toEqual(before);
     expect(columns(db)).toEqual(columnsBefore);
     expect(
@@ -156,10 +156,10 @@ describe("messaging group every message migration", () => {
     const before = contents(db);
     const columnsBefore = columns(db);
     db.prepare("INSERT INTO schema_migrations VALUES(?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version=51");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 51");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 51");
     expect(contents(db)).toEqual(before);
     expect(columns(db)).toEqual(columnsBefore);
   });
@@ -174,7 +174,7 @@ describe("messaging group every message migration", () => {
 
     const db = databaseAt(PREVIOUS);
     seed(db);
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     db.exec(
       "UPDATE projection_messaging_allowed_senders SET every_message=1 WHERE sender_id='120363000000000001@g.us'",
     );
@@ -187,17 +187,17 @@ describe("messaging group every message migration", () => {
     });
     const older = await import("./openbot-database-schema");
     expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateOpenBotDatabase(db)).toThrow(older.NewerDatabaseError);
+    expect(() => older.migrateBrewBotDatabase(db)).toThrow(older.NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 
   it("refuses a value other than 0 or 1, in an upgraded and in a new database", () => {
     const upgraded = databaseAt(PREVIOUS);
     seed(upgraded);
-    migrateOpenBotDatabase(upgraded);
+    migrateBrewBotDatabase(upgraded);
     const created = new DatabaseSync(":memory:");
     databases.push(created);
-    migrateOpenBotDatabase(created);
+    migrateBrewBotDatabase(created);
     seed(created);
     for (const db of [upgraded, created]) {
       expect(() =>

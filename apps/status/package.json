@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/status",
+  "name": "@brewbot/status",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
-    "@openbot/brand": "workspace:*",
-    "@openbot/logging": "workspace:*",
-    "@openbot/ui": "workspace:*",
+    "@brewbot/brand": "workspace:*",
+    "@brewbot/logging": "workspace:*",
+    "@brewbot/ui": "workspace:*",
     "@solidjs/web": "catalog:",
     "effect": "catalog:",
     "solid-js": "2.0.3"

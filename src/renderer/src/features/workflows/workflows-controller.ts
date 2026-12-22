@@ -19,26 +19,26 @@ import {
   type WorkflowSaveResult,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   WORKFLOW_PRESENCE_LIMITS,
   type WorkflowSpot,
   type WorkflowSpotEvent,
   type WorkflowSpotInput,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import type { AppTextKey } from "@openbot/i18n";
-import { toast } from "@openbot/ui";
-import type { WorkflowCanvasProps } from "@openbot/ui/features/workflows/WorkflowCanvas";
-import { showWorkflowDeleteToast } from "@openbot/ui/features/workflows/WorkflowDeleteUndoToast";
-import type { WorkflowCanvasTabs } from "@openbot/ui/features/workflows/WorkflowTabs";
-import type { WorkflowBuild } from "@openbot/ui/features/workflows/workflow-build";
+} from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import type { AppTextKey } from "@brewbot/i18n";
+import { toast } from "@brewbot/ui";
+import type { WorkflowCanvasProps } from "@brewbot/ui/features/workflows/WorkflowCanvas";
+import { showWorkflowDeleteToast } from "@brewbot/ui/features/workflows/WorkflowDeleteUndoToast";
+import type { WorkflowCanvasTabs } from "@brewbot/ui/features/workflows/WorkflowTabs";
+import type { WorkflowBuild } from "@brewbot/ui/features/workflows/workflow-build";
 import {
   EMPTY_GITHUB_HISTORY,
   githubItemUrl,
   type WorkflowGitHubCanvas,
-} from "@openbot/ui/features/workflows/workflow-github";
-import { stableJson } from "@openbot/ui/features/workflows/workflow-history";
-import { mergeWorkflowGraphs } from "@openbot/ui/features/workflows/workflow-merge";
+} from "@brewbot/ui/features/workflows/workflow-github";
+import { stableJson } from "@brewbot/ui/features/workflows/workflow-history";
+import { mergeWorkflowGraphs } from "@brewbot/ui/features/workflows/workflow-merge";
 import type {
   WorkflowChannel,
   WorkflowDiscordServer,
@@ -46,14 +46,14 @@ import type {
   WorkflowPlace,
   WorkflowSlackWorkspace,
   WorkflowTelegramChat,
-} from "@openbot/ui/features/workflows/workflow-model";
-import type { WorkflowOwnSpot } from "@openbot/ui/features/workflows/workflow-presence";
+} from "@brewbot/ui/features/workflows/workflow-model";
+import type { WorkflowOwnSpot } from "@brewbot/ui/features/workflows/workflow-presence";
 import {
   EMPTY_WORKFLOW_RUN_VIEW,
   WORKFLOW_RUN_PAGE as RUN_PAGE,
   sameWorkflowStep,
-} from "@openbot/ui/features/workflows/workflow-run-view";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/workflows/workflow-run-view";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onSettled, untrack } from "solid-js";
 import { agentAskedHere } from "../../agent-requests";
 import type { DesktopAnalyticsScope, WorkflowAnalyticsAction } from "../../analytics";

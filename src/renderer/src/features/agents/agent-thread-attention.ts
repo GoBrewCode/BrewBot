@@ -1,9 +1,9 @@
-import { X_AGENT_LISTING_ID } from "@openbot/contracts/browser-extension-x";
-import type { AgentApproval, AgentTask, BrowserTakeoverRequest } from "@openbot/contracts/ipc";
-import { isAgentTaskListed, isAgentTaskOpen, taskApproval } from "@openbot/team-client/agent-tasks";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { SidebarApproval, SidebarAttention } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import type { SidebarAgentState } from "@openbot/ui/features/sidebar/sidebar-types";
+import { X_AGENT_LISTING_ID } from "@brewbot/contracts/browser-extension-x";
+import type { AgentApproval, AgentTask, BrowserTakeoverRequest } from "@brewbot/contracts/ipc";
+import { isAgentTaskListed, isAgentTaskOpen, taskApproval } from "@brewbot/team-client/agent-tasks";
+import type { AgentProfile } from "@brewbot/ui/data";
+import type { SidebarApproval, SidebarAttention } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
+import type { SidebarAgentState } from "@brewbot/ui/features/sidebar/sidebar-types";
 import { createEffect } from "solid-js";
 import type { AgentTasks } from "../agent-tasks/agent-tasks-state";
 import type { ThreadWaits } from "../agent-threads/conversation-threads";

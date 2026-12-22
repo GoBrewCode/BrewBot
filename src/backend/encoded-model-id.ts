@@ -1,4 +1,4 @@
-import { decodedModelId, ENCODED_MODEL_PREFIX, encodedModelId, isAgentModel } from "@openbot/contracts/ipc";
+import { decodedModelId, ENCODED_MODEL_PREFIX, encodedModelId, isAgentModel } from "@brewbot/contracts/ipc";
 
 export { encodedModelId };
 

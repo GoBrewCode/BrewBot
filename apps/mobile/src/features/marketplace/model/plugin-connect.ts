@@ -1,6 +1,6 @@
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import { isMcpAppAccount } from "@openbot/contracts/mcp-accounts";
-import { isListingUrl, type McpAuthValues, mcpFlowFields } from "@openbot/contracts/mcp-connect-flows";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
+import { isMcpAppAccount } from "@brewbot/contracts/mcp-accounts";
+import { isListingUrl, type McpAuthValues, mcpFlowFields } from "@brewbot/contracts/mcp-connect-flows";
 import type {
   MobilePlugin,
   MobilePluginApp,

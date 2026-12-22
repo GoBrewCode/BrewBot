@@ -1,4 +1,4 @@
-import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import type { CustomWidget } from "@brewbot/contracts/custom-widgets";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";

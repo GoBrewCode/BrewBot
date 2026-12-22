@@ -18,7 +18,7 @@ export const messages = {
   "plugin.uninstallDialog.confirm": "确认断开",
   "plugin.uninstallDialog.appsLabel": "要移除的应用：{number}",
   "plugin.uninstallDialog.appsTitle": "已从这台主机移除的应用",
-  "plugin.uninstallDialog.appsNote": "它们的工具将不再可用，OpenBot 为它们保存的任何登录信息也会被清除。",
+  "plugin.uninstallDialog.appsNote": "它们的工具将不再可用，BrewBot 为它们保存的任何登录信息也会被清除。",
   "plugin.uninstallDialog.skillsLabel": "要移除的技能：{number}",
   "plugin.uninstallDialog.skillsTitle": "已从 {agentName} 移除的技能",
 } as const satisfies PartialTranslation<typeof source>;

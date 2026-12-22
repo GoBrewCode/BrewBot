@@ -828,7 +828,7 @@ Each side thread has the same Computer Use as the agent's chat when the agent ha
 `start_task` task, a branch, a routine thread and a channel thread (see
 [channels](channels-and-messaging.md)). A side thread and the chat of one agent can then drive the
 screen at the same time, as two agents can. The runs of a routine thread also keep the tools of
-the chat that side threads do not have: `OpenBotToolRouter` does not count a routine thread as an
+the chat that side threads do not have: `BrewBotToolRouter` does not count a routine thread as an
 execution thread, so a run can call `await_event` and `start_task`. A side thread that the user
 opened can call `await_event` too, but not `start_task`. A thread that the agent started cannot. A wait keeps no thread column: `AgentWaits`
 finds the side thread from the mailbox message of the wait's request. `RoutineScheduler` sends a run
@@ -1564,7 +1564,7 @@ agents of the active server and opens a task beside the list in `AgentThreadView
 The panel archives, restores and opens the task in the chat. A read there marks the thread read. A running
 task that waits for an approval, a question or a browser takeover goes to Needs you; the chat answers a
 question or takeover, so the panel links there. The Tasks page and the phone share the section and title
-rules in `@openbot/team-client/agent-tasks`.
+rules in `@brewbot/team-client/agent-tasks`.
 On the phone, the server drawer opens the Tasks screen (`apps/mobile/src/app/(app)/server-tasks.tsx`) when
 the host serves the capability. A task opens as a full screen (`apps/mobile/src/app/(app)/task/[taskId].tsx`)
 with the message list and header of the agent's chat, the task actions in place of the browser
@@ -2289,14 +2289,14 @@ The optional `bubbles` argument (`yours`, `agents`: `#rrggbb`) goes in the page 
 client gets the colors with the page file and the protocol does not change. `WindowBackdrop` reads
 them with `chatBackdropBubbles` while that page shows and sets them in
 `features/window/backdrop-bubbles.tsx`; the render root gives them to `ChatMessageRow` through the
-`BackdropBubbles` context of `@openbot/ui`. They replace the chat color of the reader's own bubbles
+`BackdropBubbles` context of `@brewbot/ui`. They replace the chat color of the reader's own bubbles
 and of agent bubbles, not the saved agent `chatColor`. A built-in scene or a picture has no bubble
 colors.
 
 `html_render` publishes a visual reply: an HTML page that shows above the agent's reply. On desktop
 and in the web client, a button on the page opens it as a file tab of the side panel too. The router
 stores the page as a generated `text/html` attachment and adds an assistant message with the item
-type `visual-reply:<height>` and the page title as its text (`@openbot/contracts/chat-visual`). A
+type `visual-reply:<height>` and the page title as its text (`@brewbot/contracts/chat-visual`). A
 client that does not know the item type shows the title and the file. A visual message is not
 readable: unread counts, latest-message previews and mobile read state skip it. The desktop serves
 the page on `openbot-visual:` (`openbot-remote-visual:` for a remote host) with

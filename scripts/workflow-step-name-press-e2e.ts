@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { WORKFLOW_STEP_NAME_FIELD } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { WORKFLOW_STEP_NAME_FIELD } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation/instance-registry";
@@ -16,7 +16,7 @@ const DRAGGED_ID = "video-dragged";
 const DRAG_PX = 120;
 const PRESS_HEIGHTS = [0.2, 0.5, 0.8];
 const WAIT_MS = 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createBrewBotLogger(NAME);
 
 const allowMutations = process.argv.includes("--allow-mutations");
 const outDir = join(ROOT, ".openbot-build", NAME);

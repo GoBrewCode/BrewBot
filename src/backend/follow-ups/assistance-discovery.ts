@@ -1,9 +1,9 @@
-import type { FollowUpItem } from "@openbot/contracts/team-protocol/follow-ups-v1";
+import type { FollowUpItem } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type AssistanceChoice,
   type AssistanceIssue,
   reserveBlocksReview,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { Effect, Result } from "effect";
 import type { Assistance } from "./assistance";
 import { confirmedPlans, conflictSource } from "./assistance-events";

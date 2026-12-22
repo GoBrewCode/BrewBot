@@ -1,4 +1,4 @@
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import {
   type ActiveRoutineCard,
   type AgentTask,
@@ -11,8 +11,8 @@ import {
   routineCardMessageId,
   routineReportMessageId,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import type { AgentRoutineStore } from "../agent-routine-store";
 import type { AgentStore } from "../agent-store";

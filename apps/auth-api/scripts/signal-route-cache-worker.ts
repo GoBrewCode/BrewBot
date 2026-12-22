@@ -1,5 +1,5 @@
-import type { IngressHomeRequest, IngressTicketRoute } from "@openbot/contracts/remote-control-plane";
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+import type { IngressHomeRequest, IngressTicketRoute } from "@brewbot/contracts/remote-control-plane";
+import type { IngressRoute } from "@brewbot/contracts/signal-protocol/ingress-queue";
 import { Effect } from "effect";
 import { HostCredentialCache } from "../src/server/host-credential-cache";
 import { RemoteControlPlane } from "../src/server/remote-control-plane";

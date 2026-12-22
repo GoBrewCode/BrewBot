@@ -1,4 +1,4 @@
-import { Star } from "@openbot/ui/icons";
+import { Star } from "@brewbot/ui/icons";
 import { createSignal, onSettled } from "solid-js";
 import { EXTERNAL_LINK_REL, OPENBOT_LINKS } from "../../lib/landing-links";
 import { SiteLogoLink } from "../brand/SiteLogoLink";

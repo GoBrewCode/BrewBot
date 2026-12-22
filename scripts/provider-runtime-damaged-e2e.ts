@@ -5,7 +5,7 @@ import { lstatSync, mkdirSync, readFileSync, utimesSync, writeFileSync } from "n
 import { chmod, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import type { ProviderRuntimeSnapshot } from "@openbot/contracts/ipc";
+import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect, Result } from "effect";
 import lockValue from "../native-runtime.lock.json";
 import { type CodexCliInfo, chooseInstalledFirst, noteManagedStartFailure, resolveCodexCli } from "../src/backend/cli";

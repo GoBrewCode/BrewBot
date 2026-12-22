@@ -1,4 +1,4 @@
-import type { ThreadReadingPlace, ThreadReadingPlaces } from "@openbot/ui/features/conversation/threads/thread-types";
+import type { ThreadReadingPlace, ThreadReadingPlaces } from "@brewbot/ui/features/conversation/threads/thread-types";
 
 const KEPT_PLACES = 200;
 

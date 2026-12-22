@@ -1,7 +1,7 @@
-import type { DashboardPageEventAction } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, LayoutDashboard } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { DashboardPageEventAction } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, LayoutDashboard } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 import { UiBlockCard } from "../conversation/ui-blocks/UiBlockCard";
 

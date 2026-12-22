@@ -1,4 +1,4 @@
-import { AGENT_ACCESS_ROLE_NAME_LIMIT } from "@openbot/contracts/ipc";
+import { AGENT_ACCESS_ROLE_NAME_LIMIT } from "@brewbot/contracts/ipc";
 import * as Crypto from "expo-crypto";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";

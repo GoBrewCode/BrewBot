@@ -13,7 +13,7 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 83;
 const INDEX = "channel_messages_turn";
@@ -34,7 +34,7 @@ function open(version: number): DatabaseSync {
   buildDatabaseAtVersion(db, version);
   seedEveryTable(db);
   seedTurns(db);
-  migrateOpenBotDatabase(db, { throughVersion: VERSION - 1 });
+  migrateBrewBotDatabase(db, { throughVersion: VERSION - 1 });
   return db;
 }
 
@@ -90,7 +90,7 @@ describe("channel message turns migration", () => {
     const db = open(version);
     const before = readTableRows(db);
     const answers = turnMessages(db, ["turn-a", "turn-b", "turn-a"]);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expect(turnMessages(db, ["turn-a", "turn-b", "turn-a"])).toEqual(answers);
     expect(answers.map((json) => JSON.parse(json).id)).toEqual(["turn-work", "turn-answer"]);
@@ -100,7 +100,7 @@ describe("channel message turns migration", () => {
 
   it("finds turn messages through the new index", () => {
     const db = open(VERSION - 1);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     const plan = query(db, `EXPLAIN QUERY PLAN ${CHANNEL_MESSAGES_OF_TURNS_SQL}`, "[]", "channel", 0)
       .map((row) => String(row.detail))
       .join("\n");
@@ -112,12 +112,12 @@ describe("channel message turns migration", () => {
     const before = readTableRows(db);
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${VERSION}
       BEGIN SELECT RAISE(ABORT, 'fixture failure'); END;`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
     expect(latestAppliedVersion(db)).toBe(VERSION - 1);
     expect(indexes(db)).toEqual([]);
     expect(readTableRows(db)).toEqual(before);
     db.exec("DROP TRIGGER fail_marker");
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expect(indexes(db)).toEqual([{ name: INDEX }]);
     expectHealthy(db);
@@ -127,11 +127,11 @@ describe("channel message turns migration", () => {
     const db = open(VERSION - 1);
     const before = readTableRows(db);
     db.exec(`CREATE TABLE ${INDEX} (conflict TEXT)`);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(`migration to version ${VERSION} failed`);
     expect(latestAppliedVersion(db)).toBe(VERSION - 1);
     expect(indexes(db)).toEqual([]);
     db.exec(`DROP TABLE ${INDEX}`);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expect(indexes(db)).toEqual([{ name: INDEX }]);
     expectHealthy(db);
@@ -141,20 +141,20 @@ describe("channel message turns migration", () => {
     const db = open(VERSION - 1);
     const before = readTableRows(db);
     db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(readTableRows(db)).toEqual(before);
     expect(indexes(db)).toEqual([]);
   });
 
   it("keeps the data when it runs again", () => {
     const db = open(VERSION - 1);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     const before = readTableRows(db);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(VERSION);
-    migrateOpenBotDatabase(db, { throughVersion: VERSION });
+    migrateBrewBotDatabase(db, { throughVersion: VERSION });
     expect(readTableRows(db)).toEqual(before);
     expect(indexes(db)).toEqual([{ name: INDEX }]);
     expectHealthy(db);

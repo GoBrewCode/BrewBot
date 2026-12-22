@@ -1,9 +1,9 @@
-import { DEFAULT_WHATSAPP_FAILURE_NOTICES } from "@openbot/contracts/ipc";
+import { DEFAULT_WHATSAPP_FAILURE_NOTICES } from "@brewbot/contracts/ipc";
 import {
   WHATSAPP_FAILURE_NOTICES_CAPABILITY,
   WHATSAPP_FAILURE_NOTICES_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-failure-notices-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/whatsapp-failure-notices-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseSetWhatsAppFailureNoticesInput } from "../ipc/messaging-inputs";
 import type { TeamApiConnectors } from "./dependencies";

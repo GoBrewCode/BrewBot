@@ -5,15 +5,15 @@ import {
   type AgentSummary,
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type ProviderAccountPoolStrategy,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import { PROVIDER_ACCOUNT_MODELS_LIMIT } from "@openbot/contracts/team-protocol/provider-account-models-v1";
+} from "@brewbot/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
+import { PROVIDER_ACCOUNT_MODELS_LIMIT } from "@brewbot/contracts/team-protocol/provider-account-models-v1";
 import {
   PROVIDER_ACCOUNTS_PARTS,
   type ProviderAccountsPart,
-} from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
-import { PROVIDER_ACCOUNTS_MESSAGE_LIMIT } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/provider-accounts-events-v1";
+import { PROVIDER_ACCOUNTS_MESSAGE_LIMIT } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit, Option, Semaphore } from "effect";
 import { providerLabel } from "../backend/agent/thread-items";
 import { AgentLifecycleFailed, type AgentService } from "../backend/agent-service";

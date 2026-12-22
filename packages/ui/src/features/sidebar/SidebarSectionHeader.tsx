@@ -1,4 +1,4 @@
-import { SIDEBAR_FOLDER_LEVELS } from "@openbot/contracts/ipc";
+import { SIDEBAR_FOLDER_LEVELS } from "@brewbot/contracts/ipc";
 import {
   ArrowDown,
   ArrowUp,
@@ -13,7 +13,7 @@ import {
   FolderOpen,
   FolderPlus,
   Trash2,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createMemo, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarSectionAction, SidebarSectionEditor } from "./SidebarSectionEditor";

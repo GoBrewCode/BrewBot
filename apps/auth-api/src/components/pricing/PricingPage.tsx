@@ -1,9 +1,9 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
-import { type LicenseTier, pricingOrderSearch } from "@openbot/contracts/license";
-import type { TranslatedLocale } from "@openbot/i18n";
-import { Checkbox } from "@openbot/ui/checkbox";
-import { OrderForm, type OrderFormOrder } from "@openbot/ui/features/billing/OrderForm";
-import { TextProvider, useText } from "@openbot/ui/text";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
+import { type LicenseTier, pricingOrderSearch } from "@brewbot/contracts/license";
+import type { TranslatedLocale } from "@brewbot/i18n";
+import { Checkbox } from "@brewbot/ui/checkbox";
+import { OrderForm, type OrderFormOrder } from "@brewbot/ui/features/billing/OrderForm";
+import { TextProvider, useText } from "@brewbot/ui/text";
 import { Link } from "@tanstack/solid-router";
 import { type Accessor, createSignal, createUniqueId, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
@@ -14,8 +14,8 @@ import { SiteHeader } from "../landing/SiteHeader";
 import { useSitePath } from "../landing/SiteText";
 import { ButtonLink } from "../ui/button";
 import { CONSENT_POLICY_MARKER, CONSENT_TERMS_MARKER, type PricingPageText } from "./pricing-page-text";
-import "@openbot/ui/styles.css";
-import "@openbot/ui/styles/action-menu.css";
+import "@brewbot/ui/styles.css";
+import "@brewbot/ui/styles/action-menu.css";
 import "./PricingPage.css";
 
 const RARITY = [

@@ -1,33 +1,33 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 
 export interface SettingsPort {
-  getAgentDefaults: OpenBotDesktopApi["getAgentDefaults"];
-  getAgentMemoryLimitPreference: OpenBotDesktopApi["getAgentMemoryLimitPreference"];
-  getAnalyticsPreference: OpenBotDesktopApi["getAnalyticsPreference"];
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppBehaviorPreference: OpenBotDesktopApi["getAppBehaviorPreference"];
-  getApprovalAutomation: OpenBotDesktopApi["getApprovalAutomation"];
-  getBusyMessageModePreference: OpenBotDesktopApi["getBusyMessageModePreference"];
-  getExternalLinkPreference: OpenBotDesktopApi["getExternalLinkPreference"];
-  listExternalLinkBrowsers: OpenBotDesktopApi["listExternalLinkBrowsers"];
-  chooseExternalLinkApp: OpenBotDesktopApi["chooseExternalLinkApp"];
-  onExternalLinkFallback: OpenBotDesktopApi["onExternalLinkFallback"];
-  getRemoteNetworkRoute: OpenBotDesktopApi["getRemoteNetworkRoute"];
-  getRemoteSessionReusePreference: OpenBotDesktopApi["getRemoteSessionReusePreference"];
-  onAgentMemoryLimitPreference: OpenBotDesktopApi["onAgentMemoryLimitPreference"];
-  onAnalyticsPreference: OpenBotDesktopApi["onAnalyticsPreference"];
-  onApprovalAutomation: OpenBotDesktopApi["onApprovalAutomation"];
-  onOpenSettings: OpenBotDesktopApi["onOpenSettings"];
-  onTelemetryPreference: OpenBotDesktopApi["onTelemetryPreference"];
-  onOpenUpdateSettings: OpenBotDesktopApi["onOpenUpdateSettings"];
-  setAnalyticsPreference: OpenBotDesktopApi["setAnalyticsPreference"];
-  setAppBehaviorPreference: OpenBotDesktopApi["setAppBehaviorPreference"];
-  setExternalLinkPreference: OpenBotDesktopApi["setExternalLinkPreference"];
-  setRemoteNetworkRoute: OpenBotDesktopApi["setRemoteNetworkRoute"];
-  setRemoteSessionReusePreference: OpenBotDesktopApi["setRemoteSessionReusePreference"];
-  setTelemetryPreference: OpenBotDesktopApi["setTelemetryPreference"];
+  getAgentDefaults: BrewBotDesktopApi["getAgentDefaults"];
+  getAgentMemoryLimitPreference: BrewBotDesktopApi["getAgentMemoryLimitPreference"];
+  getAnalyticsPreference: BrewBotDesktopApi["getAnalyticsPreference"];
+  getAppInfo: BrewBotDesktopApi["getAppInfo"];
+  getAppBehaviorPreference: BrewBotDesktopApi["getAppBehaviorPreference"];
+  getApprovalAutomation: BrewBotDesktopApi["getApprovalAutomation"];
+  getBusyMessageModePreference: BrewBotDesktopApi["getBusyMessageModePreference"];
+  getExternalLinkPreference: BrewBotDesktopApi["getExternalLinkPreference"];
+  listExternalLinkBrowsers: BrewBotDesktopApi["listExternalLinkBrowsers"];
+  chooseExternalLinkApp: BrewBotDesktopApi["chooseExternalLinkApp"];
+  onExternalLinkFallback: BrewBotDesktopApi["onExternalLinkFallback"];
+  getRemoteNetworkRoute: BrewBotDesktopApi["getRemoteNetworkRoute"];
+  getRemoteSessionReusePreference: BrewBotDesktopApi["getRemoteSessionReusePreference"];
+  onAgentMemoryLimitPreference: BrewBotDesktopApi["onAgentMemoryLimitPreference"];
+  onAnalyticsPreference: BrewBotDesktopApi["onAnalyticsPreference"];
+  onApprovalAutomation: BrewBotDesktopApi["onApprovalAutomation"];
+  onOpenSettings: BrewBotDesktopApi["onOpenSettings"];
+  onTelemetryPreference: BrewBotDesktopApi["onTelemetryPreference"];
+  onOpenUpdateSettings: BrewBotDesktopApi["onOpenUpdateSettings"];
+  setAnalyticsPreference: BrewBotDesktopApi["setAnalyticsPreference"];
+  setAppBehaviorPreference: BrewBotDesktopApi["setAppBehaviorPreference"];
+  setExternalLinkPreference: BrewBotDesktopApi["setExternalLinkPreference"];
+  setRemoteNetworkRoute: BrewBotDesktopApi["setRemoteNetworkRoute"];
+  setRemoteSessionReusePreference: BrewBotDesktopApi["setRemoteSessionReusePreference"];
+  setTelemetryPreference: BrewBotDesktopApi["setTelemetryPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     | "listAgents"
     | "listChannels"
     | "updateAgent"
@@ -41,11 +41,11 @@ export interface SettingsPort {
     | "onSyncChanged"
   >;
   dynamicIsland: Pick<
-    OpenBotDesktopApi["dynamicIsland"],
+    BrewBotDesktopApi["dynamicIsland"],
     "getBuiltInDisplayGeometry" | "getPreference" | "onPreference" | "setPreference" | "setXWayland"
   >;
-  notifications: Pick<OpenBotDesktopApi["notifications"], "getPreference" | "openSettings" | "setPreference" | "test">;
-  update: Pick<OpenBotDesktopApi["update"], "getPreference" | "onPreference" | "setPreference">;
+  notifications: Pick<BrewBotDesktopApi["notifications"], "getPreference" | "openSettings" | "setPreference" | "test">;
+  update: Pick<BrewBotDesktopApi["update"], "getPreference" | "onPreference" | "setPreference">;
 }
 
 export function settingsPort(): SettingsPort {

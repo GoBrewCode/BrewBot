@@ -8,7 +8,7 @@ import {
   serverRecapWeekCount,
   serverRecapWeekday,
   serverRecapWeekOf,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export const WRAPPED_PROFILES = [
   "routineKeeper",

@@ -1,18 +1,18 @@
-import { defaultFollowUpPreferences, type FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { ServerSummary } from "@openbot/contracts/ipc";
+import { defaultFollowUpPreferences, type FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
 import type {
   FollowUpChange,
   FollowUpInclusion,
   FollowUpServerStatus,
   FollowUpSnapshot,
   FollowUpsEvent,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { AssistanceChange, AssistanceSnapshot } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import type { AppTextKey } from "@openbot/i18n";
-import type { FollowUpGroup, FollowUpServer } from "@openbot/team-client/follow-ups";
-import { toast } from "@openbot/ui";
-import type { FollowUpSettingsAction } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { AssistanceChange, AssistanceSnapshot } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import type { AppTextKey } from "@brewbot/i18n";
+import type { FollowUpGroup, FollowUpServer } from "@brewbot/team-client/follow-ups";
+import { toast } from "@brewbot/ui";
+import type { FollowUpSettingsAction } from "@brewbot/ui/features/follow-ups/FollowUpsPanel";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, onSettled, untrack } from "solid-js";
 
 interface FollowUpsSource {

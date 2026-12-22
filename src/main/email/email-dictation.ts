@@ -4,7 +4,7 @@ import {
   type EmailEnhanceInput,
   type EmailEnhanceResult,
   isAgentProvider,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { EmailError } from "./email-operations";
 

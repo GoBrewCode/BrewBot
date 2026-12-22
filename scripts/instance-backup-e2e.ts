@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 
 const reportRoot = resolve(".openbot-build/instance-backup-e2e");
 const dind = `openbot-backup-e2e-${randomBytes(4).toString("hex")}`;
@@ -77,7 +77,7 @@ async function writeFixture(root: string): Promise<void> {
     }
   };
   prepare(join(config, "openbot.db"), (db) => {
-    migrateOpenBotDatabase(db);
+    migrateBrewBotDatabase(db);
     const thread = "check-restore";
     const memory = "Use metric units.";
     db.prepare(`INSERT INTO projection_agents

@@ -1,12 +1,12 @@
-import { AppLogo } from "@openbot/brand";
-import type { MarketplaceAgentSummary } from "@openbot/contracts/ipc";
-import { ShieldCheck } from "@openbot/ui/icons";
+import { AppLogo } from "@brewbot/brand";
+import type { MarketplaceAgentSummary } from "@brewbot/contracts/ipc";
+import { ShieldCheck } from "@brewbot/ui/icons";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Loading, lazy, onSettled, Show } from "solid-js";
 import { isVerifiedAgent } from "./marketplace-prototype-fixtures";
 
 const AgentAvatar = lazy(() =>
-  import("@openbot/ui/features/agents/AgentAvatar").then((module) => ({ default: module.AgentAvatar })),
+  import("@brewbot/ui/features/agents/AgentAvatar").then((module) => ({ default: module.AgentAvatar })),
 );
 
 const SHARE_HOST = "openbot.run";

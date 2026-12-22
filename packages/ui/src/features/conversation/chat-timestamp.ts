@@ -1,4 +1,4 @@
-import type { AppFormat } from "@openbot/i18n";
+import type { AppFormat } from "@brewbot/i18n";
 import { currentText } from "../../text";
 
 export interface ChatTimestampOptions {

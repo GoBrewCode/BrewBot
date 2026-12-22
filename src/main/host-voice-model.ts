@@ -12,9 +12,9 @@ import {
   VOICE_MODELS,
   type VoiceModelStatus,
   type VoiceSettings,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { encodeVoiceServerWav } from "@openbot/contracts/voice-server";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { encodeVoiceServerWav } from "@brewbot/contracts/voice-server";
 import { Deferred, Effect } from "effect";
 import { PreferenceStore } from "./preference-file";
 import type { VoiceServerService } from "./voice-server-service";

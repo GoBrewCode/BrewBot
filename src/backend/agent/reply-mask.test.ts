@@ -1,4 +1,4 @@
-import { replaceSecretValueGroup } from "@openbot/logging";
+import { replaceSecretValueGroup } from "@brewbot/logging";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { modelTextMask } from "../mcp-redaction";
 import { ReplyMask } from "./reply-mask";

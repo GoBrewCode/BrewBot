@@ -3,7 +3,7 @@ import {
   SIGNAL_TEAM_RELAY_FRAME_LIMIT,
   SIGNAL_TEAM_RELAY_GRANT_PATTERN,
   SIGNAL_TEAM_RELAY_READY,
-} from "@openbot/contracts/signal-protocol/messages";
+} from "@brewbot/contracts/signal-protocol/messages";
 
 const GRANT_LIFETIME_MS = 20_000;
 const JOIN_DEADLINE_MS = 5_000;

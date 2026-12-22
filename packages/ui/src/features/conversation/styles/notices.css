@@ -2,8 +2,8 @@
   --notice-composer-overlap: 14px;
   --notice-inset: 6px;
 
-  --notice-accent: var(--openbot-warning);
-  --notice-surface: var(--openbot-warning-soft);
+  --notice-accent: var(--brewbot-warning);
+  --notice-surface: var(--brewbot-warning-soft);
 
   position: relative;
   z-index: 10;
@@ -15,24 +15,24 @@
   gap: 10px;
   border: none;
 
-  border-radius: var(--openbot-radius-card);
+  border-radius: var(--brewbot-radius-card);
   background: var(--notice-surface);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .composer-notice {
-    animation: queue-panel-in var(--openbot-duration-normal) cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: queue-panel-in var(--brewbot-duration-normal) cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
 
 .composer-notice[data-tone="danger"] {
-  --notice-accent: var(--openbot-danger-text);
-  --notice-surface: var(--openbot-danger-soft);
+  --notice-accent: var(--brewbot-danger-text);
+  --notice-surface: var(--brewbot-danger-soft);
 }
 
 .composer-notice[data-tone="info"] {
-  --notice-accent: var(--openbot-accent-text);
-  --notice-surface: var(--openbot-accent-soft);
+  --notice-accent: var(--brewbot-accent-text);
+  --notice-surface: var(--brewbot-accent-soft);
 }
 
 .composer-notice:not(:has(.ui-button)) {
@@ -71,15 +71,15 @@
 
 .composer-notice-copy strong {
   color: var(--notice-accent);
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .composer-notice-copy p {
   margin: 0;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
   line-height: 1.35;
 }
 

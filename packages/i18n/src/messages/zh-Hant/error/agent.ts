@@ -12,7 +12,7 @@ export const messages = {
     "歷史記錄引數不正確：{detail} 請更正引數後重試。openbot.tool_describe 可提供架構。",
   "error.agent.toolRequestInvalid": "工具發現的引數無效。請使用宣告的結構和原始的限定工具名稱。",
   "error.agent.mcpTaskToolsOff":
-    "工具未執行。在其他伺服器或應用傳送的任務中，OpenBot 工具已關閉。只有傳送方的存取權限允許時，委派才會執行。不要在該任務中嘗試其他 OpenBot 工具。以文字給出你的回答。如果傳送該任務的伺服器有接受檔案的工具，你可以用它傳送檔案。",
+    "工具未執行。在其他伺服器或應用傳送的任務中，BrewBot 工具已關閉。只有傳送方的存取權限允許時，委派才會執行。不要在該任務中嘗試其他 BrewBot 工具。以文字給出你的回答。如果傳送該任務的伺服器有接受檔案的工具，你可以用它傳送檔案。",
   "error.agent.toolCallArgumentsNotObject":
     "工具未執行。在 tool_call 中，arguments 必須是 JSON 物件，而不是文字。請將 arguments 作為物件，再次傳送呼叫。",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "工具未執行。{name} 在 {paths} 需要物件或清單，但這些清單項都以 null 到達。請再次傳送呼叫，並將每一項作為包含其 JSON 的字串傳入。",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe 未找到名為 {names} 的 OpenBot 工具。它只描述 openbot.tool_search 列出的 OpenBot 和瀏覽器工具，不描述 MCP 工具。",
+    "tool_describe 未找到名為 {names} 的 BrewBot 工具。它只描述 openbot.tool_search 列出的 BrewBot 和瀏覽器工具，不描述 MCP 工具。",
   "error.agent.toolDescribeDiscoveryNames": "請直接呼叫 {names}。tool_describe 不描述發現工具。",
   "error.agent.routineScheduleArgumentsInvalid":
     "自動化任務的時間表無效：{detail} 請更正時間表後重試。openbot.tool_describe 可提供架構。",
@@ -48,7 +48,7 @@ export const messages = {
   "error.agent.promptAnswersTooLong": "提示的回答太長。",
   "error.agent.gone": "該智慧體已不存在。",
   "error.agent.instructionsTooLarge": "指令檔案太大，無法在這裡開啟。請在文字編輯器中縮短它。",
-  "error.agent.instructionsOutside": "指令檔案指向助手工作區之外的位置，因此 OpenBot 不會開啟它。",
+  "error.agent.instructionsOutside": "指令檔案指向助手工作區之外的位置，因此 BrewBot 不會開啟它。",
   "error.agent.instructionsReadFailed": "無法讀取指令檔案。",
   "error.agent.instructionsSaveFailed": "無法儲存指令檔案。",
   "error.agent.profileGenerationBusy": "資料生成正忙，請稍後再試。",
@@ -97,29 +97,29 @@ export const messages = {
   "error.agent.hostLimit": "一台主機最多可以有 {limit} 個助手。",
   "error.agent.changedWhileDuplicating": "複製助手時該助手發生了變化。請重試。",
   "error.agent.duplicatedAgentGone": "複製出的智慧體已不存在。",
-  "error.agent.stateCorrupt": "助手狀態已損壞，或來自更新版本的 OpenBot；拒絕覆蓋它。",
-  "error.agent.oldRoleField": "已儲存的助手資料使用舊的 role 欄位；請先更新資料，再啟動 OpenBot。",
+  "error.agent.stateCorrupt": "助手狀態已損壞，或來自更新版本的 BrewBot；拒絕覆蓋它。",
+  "error.agent.oldRoleField": "已儲存的助手資料使用舊的 role 欄位；請先更新資料，再啟動 BrewBot。",
   "error.agent.duplicateIds": "助手狀態包含重複的助手 ID；拒絕覆蓋它。",
-  "error.agent.copyNameFailed": "OpenBot 無法為助手副本建立唯一的名稱。",
+  "error.agent.copyNameFailed": "BrewBot 無法為助手副本建立唯一的名稱。",
   "error.agent.endpointRemoved": "該助手使用的端點已被移除。請為它選擇其他模型。",
-  "error.agent.turnStalled": "{provider} 停止了響應，因此 OpenBot 結束了這一輪。請重新發送訊息，或選擇其他模型。",
-  "error.agent.stepStalled": "步驟「{detail}」長時間沒有進展，因此 OpenBot 結束了該輪次。請重新發送訊息。",
+  "error.agent.turnStalled": "{provider} 停止了響應，因此 BrewBot 結束了這一輪。請重新發送訊息，或選擇其他模型。",
+  "error.agent.stepStalled": "步驟「{detail}」長時間沒有進展，因此 BrewBot 結束了該輪次。請重新發送訊息。",
   "error.agent.promptCancelled": "{provider} 在開始處理前取消了這條訊息。請重新發送訊息。",
   "error.agent.toolLoopStopped":
-    "{provider} 多次重複了一個失敗的步驟，因此 OpenBot 停止了該輪次。請重新發送訊息，或選擇其他模型。",
+    "{provider} 多次重複了一個失敗的步驟，因此 BrewBot 停止了該輪次。請重新發送訊息，或選擇其他模型。",
   "error.agent.repeatedStepStopped":
-    "{provider} 多次重複了同一個步驟，因此 OpenBot 停止了該輪次。請重新發送訊息，或選擇其他模型。",
+    "{provider} 多次重複了同一個步驟，因此 BrewBot 停止了該輪次。請重新發送訊息，或選擇其他模型。",
   "error.agent.answerCutOff": "智慧體在完成回答之前停止了，因此回答不完整。請重新發送訊息。",
   "error.agent.compactionConnectionLost":
     "助手壓縮上下文時連線中斷，因此任務已停止。請檢查網路連線，然後傳送訊息以繼續。",
   "error.agent.compactionConnectionLostAddress":
     "助手壓縮上下文時連線中斷，因此任務已停止。請檢查網路連線，並確認 {provider} 設定中「變數」下的 {variable} 是模型服務的 API 地址（通常以 /v1 結尾）。然後傳送一條訊息。",
   "error.agent.compactionLoopStopped":
-    "{provider} 反覆壓縮上下文，但每次壓縮後仍然太滿，無法繼續，因此 OpenBot 停止了這一輪。請選擇上下文視窗更大的模型。如果你或智慧體更改過 {provider} 的壓縮時機，請撤銷該更改。",
+    "{provider} 反覆壓縮上下文，但每次壓縮後仍然太滿，無法繼續，因此 BrewBot 停止了這一輪。請選擇上下文視窗更大的模型。如果你或智慧體更改過 {provider} 的壓縮時機，請撤銷該更改。",
   "error.agent.compactionLoopFreshSession":
-    "{provider} 反覆壓縮上下文，但每次壓縮後仍然太滿，無法繼續，因此 OpenBot 停止了這一輪。你的下一條訊息會在此對話中開啟新的 {provider} 會話。智慧體可能會忘記之前工作的部分細節，請重複重要的內容。",
+    "{provider} 反覆壓縮上下文，但每次壓縮後仍然太滿，無法繼續，因此 BrewBot 停止了這一輪。你的下一條訊息會在此對話中開啟新的 {provider} 會話。智慧體可能會忘記之前工作的部分細節，請重複重要的內容。",
   "error.agent.compactionRepeatStopped":
-    "由於某個檔案或工具結果放不進模型的上下文視窗，{provider} 在一個回合中不得不反覆縮短此聊天。OpenBot 已停止此回合。請讓智慧體讀取檔案中較小的一部分，或選擇上下文視窗更大的模型。",
+    "由於某個檔案或工具結果放不進模型的上下文視窗，{provider} 在一個回合中不得不反覆縮短此聊天。BrewBot 已停止此回合。請讓智慧體讀取檔案中較小的一部分，或選擇上下文視窗更大的模型。",
   "error.agent.selectedGone": "所選智慧體已不存在。",
   "error.agent.profileEndpointsChanged": "生成期間自定義端點發生了變化。請重試。",
   "error.agent.profileInvalid": "供應商返回了無效的資料。請嘗試修改你的提示。",
@@ -134,19 +134,19 @@ export const messages = {
   "error.agent.stopBeforeDelete": "請先停止該助手並取消其排隊訊息，再刪除它。",
   "error.agent.deleteIncomplete": "無法完全移除該助手的資料。請重試刪除該助手。",
   "error.agent.deleteFolderInUse":
-    "另一個助手的工作仍在使用此助手的資料夾。請在該工作結束後，或重新啟動 OpenBot 後，再次刪除此助手。",
+    "另一個助手的工作仍在使用此助手的資料夾。請在該工作結束後，或重新啟動 BrewBot 後，再次刪除此助手。",
   "error.agent.deleteFolderLocked":
     "另一個程式（例如助手啟動的程式）仍在使用此助手的資料夾。請關閉該程式或重新啟動執行此助手的電腦，然後再次刪除此助手。",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot 沒有權限刪除此助手資料夾中的部分檔案。請讓執行此助手的電腦的管理員刪除這些檔案，然後再次刪除此助手。",
-  "error.agent.deleteWhenFolderFree": "另一個助手的工作仍在使用此助手的資料夾。該工作結束後，OpenBot 會刪除此助手。",
+    "BrewBot 沒有權限刪除此助手資料夾中的部分檔案。請讓執行此助手的電腦的管理員刪除這些檔案，然後再次刪除此助手。",
+  "error.agent.deleteWhenFolderFree": "另一個助手的工作仍在使用此助手的資料夾。該工作結束後，BrewBot 會刪除此助手。",
   "error.agent.duplicationBusy": "該智慧體正在複製中。",
   "error.agent.waitBeforeDuplicate": "請等助手完成並清空其佇列後，再複製它。",
   "error.agent.saveOtherAgent": "此次儲存屬於另一個助手。",
   "error.agent.savedGone": "儲存的智慧體已不存在。",
-  "error.agent.storedProfileUnreadable": "已儲存的助手資料中「{field}」的值無法讀取；請先更新資料，再啟動 OpenBot。",
+  "error.agent.storedProfileUnreadable": "已儲存的助手資料中「{field}」的值無法讀取；請先更新資料，再啟動 BrewBot。",
   "error.agent.storedProfileUnreadableId":
-    "已儲存的助手資料 {id} 中「{field}」的值無法讀取；請先更新資料，再啟動 OpenBot。",
+    "已儲存的助手資料 {id} 中「{field}」的值無法讀取；請先更新資料，再啟動 BrewBot。",
   "error.agent.queueEditRejected": "佇列修改未被接受：{reason}",
   "error.agent.computerUseLocalOnly": "Computer Use只能在執行該智慧體的電腦上更改。",
   "error.agent.automationLocalOnly": "只有執行該智慧體的電腦才能允許本機指令碼。",
@@ -175,7 +175,7 @@ export const messages = {
     "該伺服器記憶體不足。你的訊息會在佇列中等待，記憶體空閒後開始。更大的方案會給伺服器更多記憶體。",
   "error.agent.lowMemoryServer": "該伺服器記憶體不足。你的訊息會在佇列中等待，記憶體空閒後開始。",
   "error.agent.workspaceOnlyToolMissing":
-    "「僅工作區」需要 {tool}，但 OpenBot 沒有找到它。請安裝它，或在助手設定中選擇「完全訪問」。",
+    "「僅工作區」需要 {tool}，但 BrewBot 沒有找到它。請安裝它，或在助手設定中選擇「完全訪問」。",
   "error.agent.codexSandboxUnavailable":
     "「僅工作區」需要 Codex 沙盒，但 Codex 無法在這台電腦上啟動它，所以助手的命令會失敗。請在助手設定中選擇先詢問或完全訪問。",
   "error.agent.codexSandboxLinkRefused":
@@ -192,7 +192,7 @@ export const messages = {
   "error.agent.screenCaptureShared": "在 Slack、Discord 或 Telegram 對話中無法使用螢幕擷取，因為其他人會拿到它的檔案。",
   "error.agent.screenCaptureDeclined": "使用者沒有允許此次螢幕擷取。未擷取任何內容。",
   "error.agent.creditMediaDeclined": "使用者未允許此次生成。未花費任何點數。",
-  "error.agent.creditMediaNotSaved": "檔案已生成，但 OpenBot 無法將其儲存到聊天中。",
+  "error.agent.creditMediaNotSaved": "檔案已生成，但 BrewBot 無法將其儲存到聊天中。",
   "error.agent.mcpServerDeclined": "使用者沒有允許此次 MCP 伺服器更改。未做任何更改。",
   "error.agent.mcpToolDeclined": "使用者未允許這次 MCP 工具呼叫，工具沒有執行。",
   "error.agent.mcpServerNotSaved": "MCP 伺服器沒有響應，因此未儲存。{error}",
@@ -201,22 +201,22 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "MCP 伺服器 {name} 執行本機命令，因此不接受標頭。請讓使用者在「市場 → 應用 → {name}」中輸入它的金鑰。",
   "error.agent.mcpServerHeadersNeedPerson":
-    "只有此 OpenBot 的使用者可以在與你的聊天中提供 MCP 伺服器 {name} 的金鑰。請讓使用者在「市場 → 應用 → {name}」中輸入金鑰。",
+    "只有此 BrewBot 的使用者可以在與你的聊天中提供 MCP 伺服器 {name} 的金鑰。請讓使用者在「市場 → 應用 → {name}」中輸入金鑰。",
   "error.agent.mcpServerBuiltIn":
-    "{name} 是 OpenBot 的一部分，MCP 工具無法測試、開啟、關閉或移除它。使用者在執行 OpenBot 的電腦上管理它：GitHub 連線在 市場、應用、GitHub，Computer Use 在 設定、Computer Use。",
+    "{name} 是 BrewBot 的一部分，MCP 工具無法測試、開啟、關閉或移除它。使用者在執行 BrewBot 的電腦上管理它：GitHub 連線在 市場、應用、GitHub，Computer Use 在 設定、Computer Use。",
   "error.agent.mcpServerUnknown": "沒有名為 {name} 的 MCP 伺服器。呼叫 list_mcp_servers 檢視名稱。",
   "error.agent.screenCaptureWindowMissing": "該視窗目前未開啟。呼叫 list_capture_sources 取得目前的視窗 ID。",
   "error.agent.screenCaptureDisplayMissing": "該顯示器目前未連線。呼叫 list_capture_sources 取得目前的顯示器 ID。",
   "error.agent.screenCaptureRegionOutside":
     "該區域不在同一塊顯示器內。請使用 list_capture_sources 返回的某一塊顯示器範圍內的桌面座標點。",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot 沒有「螢幕錄製」權限。請讓使用者開啟「系統設定 > 隱私與安全性 > 螢幕與系統音訊錄製」，開啟 OpenBot，然後退出並重新開啟 OpenBot。",
+    "BrewBot 沒有「螢幕錄製」權限。請讓使用者開啟「系統設定 > 隱私與安全性 > 螢幕與系統音訊錄製」，開啟 BrewBot，然後退出並重新開啟 BrewBot。",
   "error.agent.screenCaptureListPermission":
-    "OpenBot 還沒有螢幕錄製權限，因此無法列出視窗。要擷取顯示器，請以 target screen 呼叫 capture_screen。使用者先批准擷取，然後 macOS 可能會向使用者請求該權限。",
+    "BrewBot 還沒有螢幕錄製權限，因此無法列出視窗。要擷取顯示器，請以 target screen 呼叫 capture_screen。使用者先批准擷取，然後 macOS 可能會向使用者請求該權限。",
   "error.agent.screenCaptureEmptyWindows":
     "Windows 返回了空影像。請讓使用者解鎖電腦並關閉受保護的內容。組織的策略也可能阻止螢幕擷取。",
   "error.agent.screenCaptureFailed": "螢幕擷取失敗。請重試。",
-  "error.agent.screenCaptureDenied": "桌面沒有允許 OpenBot 截圖。在桌面的隱私設定中允許 OpenBot 截圖，然後重試。",
+  "error.agent.screenCaptureDenied": "桌面沒有允許 BrewBot 截圖。在桌面的隱私設定中允許 BrewBot 截圖，然後重試。",
   "error.agent.terminalNoAgent": "此助手的資料夾不在這台電腦上。",
   "error.agent.terminalFailed": "無法啟動終端。",
   "error.agent.retryUnavailable": "現在無法重試此輪。",

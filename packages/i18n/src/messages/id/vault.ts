@@ -4,9 +4,9 @@ import type { messages as source } from "../en/vault";
 export const messages = {
   "vault.items.title": "Item tersimpan",
   "vault.items.description":
-    "Semua agen di server ini dapat menggunakan item ini. OpenBot memasukkan kata sandi, nomor kartu, dan kode keamanan langsung di halaman sehingga agen tidak pernah melihatnya. Agen membaca kunci API dari file, bukan dari obrolan.",
+    "Semua agen di server ini dapat menggunakan item ini. BrewBot memasukkan kata sandi, nomor kartu, dan kode keamanan langsung di halaman sehingga agen tidak pernah melihatnya. Agen membaca kunci API dari file, bukan dari obrolan.",
   "vault.items.scopedDescription":
-    "Setiap item tersedia bagi agen yang Anda pilih. OpenBot memasukkan kata sandi, nomor kartu, dan kode keamanan langsung di halaman sehingga agen tidak pernah melihatnya. Agen membaca kunci API dari file, bukan dari obrolan. Semua agen berjalan sebagai pengguna sistem yang sama sehingga agen juga dapat membaca file kunci API yang ditujukan untuk agen lain.",
+    "Setiap item tersedia bagi agen yang Anda pilih. BrewBot memasukkan kata sandi, nomor kartu, dan kode keamanan langsung di halaman sehingga agen tidak pernah melihatnya. Agen membaca kunci API dari file, bukan dari obrolan. Semua agen berjalan sebagai pengguna sistem yang sama sehingga agen juga dapat membaca file kunci API yang ditujukan untuk agen lain.",
   "vault.agents.label": "Agen",
   "vault.agents.all": "Semua agen",
   "vault.agents.some": "{chosen} dari {total}",
@@ -103,15 +103,15 @@ export const messages = {
   "vault.importMenu": "Impor dari CSV",
   "vault.importTitle": "Impor dari file CSV",
   "vault.importDescription":
-    "Impor data masuk dari file CSV yang diekspor oleh 1Password, Bitwarden, Chrome, Edge, Firefox, Safari, Apple Passwords, LastPass, NordPass, atau Proton Pass. OpenBot membaca file di komputer ini tanpa mengunggahnya.",
+    "Impor data masuk dari file CSV yang diekspor oleh 1Password, Bitwarden, Chrome, Edge, Firefox, Safari, Apple Passwords, LastPass, NordPass, atau Proton Pass. BrewBot membaca file di komputer ini tanpa mengunggahnya.",
   "vault.importChoose": "Pilih file CSV",
   "vault.importDone": "Diimpor: {imported}. Dilewati: {skipped}.",
   "vault.unavailableTitle": "Komputer ini tidak dapat menyimpan rahasia",
   "vault.unavailableDescription":
-    "OpenBot mengenkripsi Brankas dengan penyimpanan rahasia sistem. Siapkan keyring, lalu buka kembali halaman ini.",
-  "vault.unreadableTitle": "OpenBot tidak dapat membaca Brankas",
+    "BrewBot mengenkripsi Brankas dengan penyimpanan rahasia sistem. Siapkan keyring, lalu buka kembali halaman ini.",
+  "vault.unreadableTitle": "BrewBot tidak dapat membaca Brankas",
   "vault.unreadableDescription":
-    "File Brankas ada di komputer ini, tetapi OpenBot tidak dapat mendekripsinya. Hal ini dapat terjadi jika rantai kunci sistem berubah. Reset Brankas untuk memulai kembali tanpa item.",
+    "File Brankas ada di komputer ini, tetapi BrewBot tidak dapat mendekripsinya. Hal ini dapat terjadi jika rantai kunci sistem berubah. Reset Brankas untuk memulai kembali tanpa item.",
   "vault.link.group": "Akun pembayaran",
   "vault.link.name": "Link",
   "vault.link.connect": "Hubungkan",
@@ -125,7 +125,7 @@ export const messages = {
     "Agen tidak dapat lagi meminta pembayaran dengan Link. Akun Link dan kartu Anda tetap seperti semula.",
   "vault.reset": "Reset Brankas",
   "vault.resetTitle": "Reset Brankas?",
-  "vault.resetDescription": "OpenBot menghapus file Brankas dan seluruh isinya. Tindakan ini tidak dapat diurungkan.",
+  "vault.resetDescription": "BrewBot menghapus file Brankas dan seluruh isinya. Tindakan ini tidak dapat diurungkan.",
   "vault.request.private": "Disimpan di Brankas Anda. {agent} tidak pernah melihatnya.",
   "vault.request.privateUnnamed": "Disimpan di Brankas Anda. Agen tidak pernah melihatnya.",
   "vault.request.addLogin": "Tambahkan data masuk",
@@ -142,7 +142,7 @@ export const messages = {
   "vault.twoStep.remaining": { other: "{count} detik hingga kode berikutnya" },
   "vault.twoStep.setupTitle": "Siapkan kode dua langkah",
   "vault.twoStep.setupIntro":
-    "Di {site}, aktifkan verifikasi dua langkah dengan aplikasi autentikator. Saat situs menampilkan kode QR, berikan kuncinya kepada OpenBot.",
+    "Di {site}, aktifkan verifikasi dua langkah dengan aplikasi autentikator. Saat situs menampilkan kode QR, berikan kuncinya kepada BrewBot.",
   "vault.twoStep.keyLabel": "Kunci penyiapan atau tautan otpauth://",
   "vault.twoStep.keyHint":
     "Sebagian besar situs menampilkannya di bawah kode QR, di bagian “Tidak dapat memindai?” atau “Masukkan kunci secara manual”.",
@@ -158,7 +158,7 @@ export const messages = {
   "vault.near.name": "Dompet kripto",
   "vault.near.open": "Buka dompet kripto",
   "vault.near.connect": "Hubungkan",
-  "vault.near.signedOut": "Masuk ke OpenBot untuk menyiapkan dompet kripto.",
+  "vault.near.signedOut": "Masuk ke BrewBot untuk menyiapkan dompet kripto.",
   "vault.near.paused": "Dijeda",
   "vault.near.failed": "Gagal mengubah dompet kripto.",
   "vault.near.waiting": "Menunggu tanda tangan Anda di browser…",
@@ -166,7 +166,7 @@ export const messages = {
   "vault.near.openAgain": "Buka lagi",
   "vault.near.signature.label": "Tanda tangan di browser",
   "vault.near.signature.register": "Buat kunci sandi Anda",
-  "vault.near.signature.registerDetail": "Hanya di perangkat Anda. OpenBot tidak pernah menyimpannya.",
+  "vault.near.signature.registerDetail": "Hanya di perangkat Anda. BrewBot tidak pernah menyimpannya.",
   "vault.near.signature.create": "Setujui dompet baru",
   "vault.near.signature.createDetail":
     "Semua agen dapat membayar hingga {amount} per hari. Anda dapat mengubahnya nanti.",
@@ -192,7 +192,7 @@ export const messages = {
     "Browser Anda tidak memberi tahu kami apakah kunci sandi ini sudah dicadangkan. Pastikan pengelola kunci sandi Anda menyinkronkannya.",
   "vault.near.backup.notChecked": "Cadangan belum diperiksa",
   "vault.near.backup.noCopy":
-    "OpenBot tidak menyimpan salinan kunci sandi Anda. Hanya Anda yang dapat menandatangani transaksi dompet ini.",
+    "BrewBot tidak menyimpan salinan kunci sandi Anda. Hanya Anda yang dapat menandatangani transaksi dompet ini.",
   "vault.near.backup.checked": "Diperiksa {date}",
   "vault.near.backup.check": "Periksa cadangan",
   "vault.near.backup.checkAgain": "Periksa lagi",
@@ -261,7 +261,7 @@ export const messages = {
   "vault.near.disconnect": "Putuskan koneksi",
   "vault.near.disconnectTitle": "Putuskan koneksi dompet kripto?",
   "vault.near.disconnectDescription":
-    "Agen tidak dapat lagi membayar dari dompet ini dan OpenBot menghapus data koneksinya. Dana tetap berada di dompet di NEAR Intents.",
+    "Agen tidak dapat lagi membayar dari dompet ini dan BrewBot menghapus data koneksinya. Dana tetap berada di dompet di NEAR Intents.",
   "vault.near.payment": "{amount} {symbol}",
   "vault.near.overLimit": "Melebihi batas harian",
   "vault.near.approve": "Setujui",

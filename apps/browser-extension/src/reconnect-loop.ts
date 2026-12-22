@@ -2,7 +2,7 @@ import {
   REMOTE_HEALTHY_CONNECTION_MS,
   REMOTE_RETRY_DELAYS_MS,
   remoteCooldownDelay,
-} from "@openbot/team-client/remote-recovery";
+} from "@brewbot/team-client/remote-recovery";
 import { hostProblem } from "./host-connection-error";
 
 export type ReconnectTimers = (run: () => void, delayMs: number) => () => void;

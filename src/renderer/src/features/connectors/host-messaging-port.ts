@@ -1,5 +1,5 @@
-import type { MessagingDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { MessagingDesktopApi } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import type { MessagingApi } from "./messaging-connector";
 
 export type HostMessagingApi = Pick<

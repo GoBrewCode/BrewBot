@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { DASHBOARD_ARTIFACT_DESCRIPTION } from "@openbot/contracts/artifact-links";
+import { DASHBOARD_ARTIFACT_DESCRIPTION } from "@brewbot/contracts/artifact-links";
 import { type Unstable_DevWorker, unstable_dev } from "wrangler";
 import type { CatalogFlags, ProbeOptions, ProbeRequest, SeedIds } from "./catalog-site-reads-worker";
 

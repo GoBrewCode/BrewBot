@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { AgentEvent, ConversationPage } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import type { AgentEvent, ConversationPage } from "@brewbot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { Effect } from "effect";
 import type { RemoteRequestFn } from "../src/main/remote-server-client";
 import { RemoteEventRefresh } from "../src/main/remote-server-event-refresh";

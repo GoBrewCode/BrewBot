@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import type { CreateChannelRoutineInput } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import type { CreateChannelRoutineInput } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import type { Locator } from "playwright-core";
 import {
   ChannelClient,

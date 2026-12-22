@@ -1,4 +1,4 @@
-import { NOTIFICATION_SOUNDS } from "@openbot/contracts/notification-relay";
+import { NOTIFICATION_SOUNDS } from "@brewbot/contracts/notification-relay";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useUniwind } from "uniwind";

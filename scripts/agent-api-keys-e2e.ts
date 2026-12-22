@@ -4,9 +4,9 @@ import { lstat, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "n
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import type { AgentEvent, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { type UiBlockSpec, uiBlockAnswersFromResponse } from "@openbot/contracts/ui-blocks";
-import { redactPostText, redactText } from "@openbot/logging";
+import type { AgentEvent, ConversationSnapshot } from "@brewbot/contracts/ipc";
+import { type UiBlockSpec, uiBlockAnswersFromResponse } from "@brewbot/contracts/ui-blocks";
+import { redactPostText, redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 
 function runTool(command: string, args: readonly string[]): Promise<string> {

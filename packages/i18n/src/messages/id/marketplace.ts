@@ -24,7 +24,7 @@ export const messages = {
   "marketplace.description.apps": "Hubungkan alat dan layanan yang digunakan agen Anda.",
   "marketplace.description.agents": "Agen siap pakai dengan instruksi dan keahlian sendiri.",
   "marketplace.description.skills": "Instruksi yang mengajarkan agen cara mengerjakan tugas atau menggunakan alat.",
-  "marketplace.plugins.missing": "Plugin ini tidak ada di katalog OpenBot.",
+  "marketplace.plugins.missing": "Plugin ini tidak ada di katalog BrewBot.",
   "marketplace.agents.loadingDetail": "Memuat detail agen…",
   "marketplace.agents.skills": "Keahlian",
   "marketplace.agents.routines": "Rutinitas",
@@ -35,15 +35,15 @@ export const messages = {
   "marketplace.agents.all": "Semua agen",
   "marketplace.agents.missing": "Agen ini tidak ada di Marketplace.",
   "marketplace.agents.trust.reviewed":
-    "Dibuat oleh pengguna OpenBot lain. OpenBot telah meninjaunya sebelum diterbitkan.",
+    "Dibuat oleh pengguna BrewBot lain. BrewBot telah meninjaunya sebelum diterbitkan.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Dibuat oleh pengguna OpenBot lain. OpenBot telah meninjaunya sebelum diterbitkan. Setelah ditambahkan, agen ini dapat bertindak atas nama Anda.",
-  "marketplace.agents.trust.pending": "Dibagikan oleh pembuatnya sebelum ditinjau OpenBot.",
+    "Dibuat oleh pengguna BrewBot lain. BrewBot telah meninjaunya sebelum diterbitkan. Setelah ditambahkan, agen ini dapat bertindak atas nama Anda.",
+  "marketplace.agents.trust.pending": "Dibagikan oleh pembuatnya sebelum ditinjau BrewBot.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Dibagikan oleh pembuatnya sebelum ditinjau OpenBot. Setelah ditambahkan, agen ini dapat bertindak atas nama Anda.",
+    "Dibagikan oleh pembuatnya sebelum ditinjau BrewBot. Setelah ditambahkan, agen ini dapat bertindak atas nama Anda.",
   "marketplace.agents.source.pending": "Belum ditinjau",
   "marketplace.skill.loading": "Memuat keahlian",
-  "marketplace.try.readFailed": "OpenBot tidak dapat membaca keahlian agen ini. Coba lagi.",
+  "marketplace.try.readFailed": "BrewBot tidak dapat membaca keahlian agen ini. Coba lagi.",
   "marketplace.try.enable": "Aktifkan keahlian ini di pengaturan agen untuk mencobanya.",
   "marketplace.try.repair": "Perbaiki keahlian ini di pengaturan agen untuk mencobanya.",
   "marketplace.try.update": "Perbarui keahlian ini untuk mencoba versi ini.",
@@ -112,8 +112,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "Balas postingan di X dengan menyebut @openbot_ dan agen akan mengerjakannya",
   "marketplace.xApp.description":
-    "X menambahkan satu agen, juga bernama X, ke server ini. Di X, balas postingan apa pun dan sebut @openbot_ beserta permintaan Anda, misalnya untuk meringkas, menerjemahkan, membuat draf balasan, menyimpan catatan, atau mengatur pengingat. Ekstensi OpenBot untuk Chrome membaca postingan dan mengirimkannya ke agen X. X memposting balasan Anda seperti biasa. Jawaban tersedia di obrolan X di OpenBot. Agen X tidak pernah memposting, menyukai, mengikuti, atau mengirim pesan di X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X menambahkan satu agen, juga bernama X, ke server ini. Di X, balas postingan apa pun dan sebut @openbot_ beserta permintaan Anda, misalnya untuk meringkas, menerjemahkan, membuat draf balasan, menyimpan catatan, atau mengatur pengingat. Ekstensi BrewBot untuk Chrome membaca postingan dan mengirimkannya ke agen X. X memposting balasan Anda seperti biasa. Jawaban tersedia di obrolan X di BrewBot. Agen X tidak pernah memposting, menyukai, mengikuti, atau mengirim pesan di X.",
+  "marketplace.xApp.developer": "BrewBot",
   "marketplace.xApp.notSetUp": "Belum disiapkan",
   "marketplace.xApp.setUp": "Siapkan",
   "marketplace.xApp.howTitle": "Cara kerja",
@@ -122,30 +122,30 @@ export const messages = {
     "Balas postingan apa pun dan sebut @openbot_ beserta permintaan Anda, misalnya “@openbot_ ringkas ini”.",
   "marketplace.xApp.howSendTitle": "Ekstensi mengirimkannya.",
   "marketplace.xApp.howSend":
-    "OpenBot untuk Chrome membaca postingan dan postingan di atasnya, lalu mengirimkannya ke agen X. X memposting balasan Anda seperti biasa.",
+    "BrewBot untuk Chrome membaca postingan dan postingan di atasnya, lalu mengirimkannya ke agen X. X memposting balasan Anda seperti biasa.",
   "marketplace.xApp.howWorkTitle": "X mengerjakan tugasnya.",
   "marketplace.xApp.howWork":
-    "Jawaban tersedia di obrolan X di OpenBot. Tidak ada konten dari OpenBot yang muncul di X.",
+    "Jawaban tersedia di obrolan X di BrewBot. Tidak ada konten dari BrewBot yang muncul di X.",
   "marketplace.xApp.agentTitle": "Agen",
   "marketplace.xApp.agentDescription": "X menjawab setiap postingan yang Anda kirim dari X dalam obrolannya sendiri.",
   "marketplace.xApp.extensionTitle": "Di Chrome",
-  "marketplace.xApp.extensionDescription": "X hanya berfungsi melalui ekstensi OpenBot untuk Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot untuk Chrome",
+  "marketplace.xApp.extensionDescription": "X hanya berfungsi melalui ekstensi BrewBot untuk Chrome.",
+  "marketplace.xApp.extensionName": "BrewBot untuk Chrome",
   "marketplace.xApp.extensionNote":
     "Buka panel sampingnya dan masuk ke server ini. Ekstensi hanya membaca postingan saat Anda membalas dengan menyebut @openbot_.",
   "marketplace.xApp.getExtension": "Unduh ekstensi",
   "marketplace.xApp.stepExtension": "Ekstensi",
   "marketplace.xApp.stepAgent": "Agen",
   "marketplace.xApp.next": "Berikutnya",
-  "marketplace.xApp.extensionStepTitle": "Tambahkan OpenBot ke Chrome",
+  "marketplace.xApp.extensionStepTitle": "Tambahkan BrewBot ke Chrome",
   "marketplace.xApp.extensionStepDescription":
     "Ekstensi membaca postingan di X saat Anda membalas dengan menyebut @openbot_, lalu mengirimkannya ke server ini.",
-  "marketplace.xApp.extensionStepStore": "Buka halaman OpenBot di Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "Buka halaman BrewBot di Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "Klik Tambahkan ke Chrome",
-  "marketplace.xApp.extensionStepSignIn": "Buka panel samping OpenBot dan masuk ke server ini",
+  "marketplace.xApp.extensionStepSignIn": "Buka panel samping BrewBot dan masuk ke server ini",
   "marketplace.xApp.agentStepTitle": "Tambah agen X",
   "marketplace.xApp.agentStepDescription":
-    "X menerima postingan yang Anda kirim dari X. OpenBot menambahkan agen ini ke server.",
+    "X menerima postingan yang Anda kirim dari X. BrewBot menambahkan agen ini ke server.",
   "marketplace.xApp.agentDoesReceive": "Menerima tiap postingan di X yang Anda balas dengan menyebut @openbot_",
   "marketplace.xApp.agentDoesWork":
     "Meringkas, menerjemahkan, menyusun draf balasan, menyimpan catatan, dan mengatur pengingat",
@@ -182,25 +182,25 @@ export const messages = {
   "marketplace.app.setup.account": "Masuk dengan akun {name} Anda di browser.",
   "marketplace.app.setup.key": "Memerlukan kunci API dari akun {name} Anda.",
   "marketplace.app.setup.keySaved": "{field} disimpan di {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot menghapus data masuk akun ini di {host}.",
+  "marketplace.app.account.removeDescription": "BrewBot menghapus data masuk akun ini di {host}.",
   "marketplace.app.setup.desktop": "Berjalan di aplikasi desktop {name} di {address}.",
   "marketplace.app.setup.desktopConnected": "Terhubung ke {address}.",
   "marketplace.app.setup.open": "Tidak perlu masuk atau menggunakan kunci.",
   "marketplace.app.blocked.update":
-    "{host} menjalankan OpenBot versi lama yang tidak dapat menghubungkan aplikasi. Perbarui OpenBot di {host} atau minta pemiliknya memperbarui OpenBot.",
+    "{host} menjalankan BrewBot versi lama yang tidak dapat menghubungkan aplikasi. Perbarui BrewBot di {host} atau minta pemiliknya memperbarui BrewBot.",
   "marketplace.app.blocked.member":
-    "Hanya pemilik atau admin {host} yang dapat menghubungkan aplikasi di sana. Minta salah satu dari mereka menghubungkan {name} atau memperbarui OpenBot di {host} agar anggota dapat menghubungkan aplikasi.",
-  "marketplace.app.blocked.mac": "{name} hanya berfungsi di Mac yang menjalankan OpenBot.",
+    "Hanya pemilik atau admin {host} yang dapat menghubungkan aplikasi di sana. Minta salah satu dari mereka menghubungkan {name} atau memperbarui BrewBot di {host} agar anggota dapat menghubungkan aplikasi.",
+  "marketplace.app.blocked.mac": "{name} hanya berfungsi di Mac yang menjalankan BrewBot.",
   "marketplace.app.connectAgain": "Hubungkan kembali",
   "marketplace.app.automation.askOnInstall": "Minta akses ke macOS saat instalasi",
   "marketplace.app.automation.title": "Akses ke aplikasi Apple",
   "marketplace.app.automation.description":
     "macOS menampilkan satu permintaan untuk setiap aplikasi. Aplikasi yang tertutup akan terbuka sebentar, lalu tertutup kembali.",
   "marketplace.app.automation.request": "Minta akses",
-  "marketplace.app.automation.allowed": "OpenBot kini dapat mengendalikan semua aplikasi Apple.",
+  "marketplace.app.automation.allowed": "BrewBot kini dapat mengendalikan semua aplikasi Apple.",
   "marketplace.app.automation.refused":
-    "macOS tidak memberikan akses ke {apps}. Izinkan OpenBot di Pengaturan Sistem › Privasi & Keamanan › Otomatisasi.",
-  "marketplace.app.automation.failed": "OpenBot tidak dapat meminta akses ke {apps} dari macOS. Coba lagi.",
+    "macOS tidak memberikan akses ke {apps}. Izinkan BrewBot di Pengaturan Sistem › Privasi & Keamanan › Otomatisasi.",
+  "marketplace.app.automation.failed": "BrewBot tidak dapat meminta akses ke {apps} dari macOS. Coba lagi.",
   "marketplace.app.automation.app.calendar": "Kalender",
   "marketplace.app.automation.app.contacts": "Kontak",
   "marketplace.app.automation.app.mail": "Surat",
@@ -224,7 +224,7 @@ export const messages = {
     "Berapa faktor kesehatan 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c dan seberapa dekat posisinya dengan likuidasi?",
   "marketplace.plugin.t3Code.tagline": "Mulai dan pantau utas T3 Code",
   "marketplace.plugin.t3Code.description":
-    "Izinkan agen memulai utas T3 Code di proyek Anda, menunggu hingga selesai, dan membaca hasilnya. T3 Code menentukan izin OpenBot: Hanya baca, Diawasi, atau Akses penuh.",
+    "Izinkan agen memulai utas T3 Code di proyek Anda, menunggu hingga selesai, dan membaca hasilnya. T3 Code menentukan izin BrewBot: Hanya baca, Diawasi, atau Akses penuh.",
   "marketplace.plugin.t3Code.app": "Utas, proyek, dan model di lingkungan T3 Code.",
   "marketplace.plugin.t3Code.prompt.launch":
     "Mulai utas T3 Code di proyek saya untuk memperbaiki pengujian yang gagal.",
@@ -236,7 +236,7 @@ export const messages = {
   "marketplace.t3Code.step.signIn": "Masuk",
   "marketplace.t3Code.step.agents": "Agen",
   "marketplace.t3Code.where.title": "Di mana T3 Code berjalan?",
-  "marketplace.t3Code.where.description": "OpenBot terhubung ke server MCP milik T3 Code tersebut.",
+  "marketplace.t3Code.where.description": "BrewBot terhubung ke server MCP milik T3 Code tersebut.",
   "marketplace.t3Code.where.choice": "Lokasi T3 Code berjalan",
   "marketplace.t3Code.where.here": "Komputer ini",
   "marketplace.t3Code.where.server": "Server {name}",
@@ -295,7 +295,7 @@ export const messages = {
     "Simpan catatan di Cobrain tentang pekerjaan kita hari ini dan yang masih tersisa.",
   "marketplace.plugin.honcho.tagline": "Memori Anda di berbagai alat AI",
   "marketplace.plugin.honcho.description":
-    "Honcho dari Plastic Labs memberi agen memori jangka panjang tentang Anda yang dapat digunakan bersama oleh alat AI lain yang Anda hubungkan. Agen menyimpan hal yang dipelajari, lalu Honcho menganalisisnya untuk memodelkan preferensi, tujuan, dan cara kerja Anda. Agen mengajukan pertanyaan kepada Honcho sebelum mulai. Agen OpenBot juga tetap memiliki memori sendiri. Memori Honcho dapat Anda gunakan di alat lain. Pesan yang disimpan agen dikirim ke akun Honcho Anda.",
+    "Honcho dari Plastic Labs memberi agen memori jangka panjang tentang Anda yang dapat digunakan bersama oleh alat AI lain yang Anda hubungkan. Agen menyimpan hal yang dipelajari, lalu Honcho menganalisisnya untuk memodelkan preferensi, tujuan, dan cara kerja Anda. Agen mengajukan pertanyaan kepada Honcho sebelum mulai. Agen BrewBot juga tetap memiliki memori sendiri. Memori Honcho dapat Anda gunakan di alat lain. Pesan yang disimpan agen dikirim ke akun Honcho Anda.",
   "marketplace.plugin.honcho.app":
     "Simpan dan telusuri memori jangka panjang di ruang kerja Honcho melalui satu server MCP.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -306,7 +306,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Buat kunci di app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Memori yang terus belajar",
   "marketplace.plugin.hindsight.description":
-    "Hindsight dari Vectorize memberi agen memori jangka panjang di Hindsight Cloud. Agen menyimpan fakta dan peristiwa, mengingatnya berdasarkan makna, waktu, dan entitas, serta menelaahnya untuk membentuk model mental. Memori disimpan di bank. Agen dapat membuat bank untuk tiap proyek atau orang. Agen OpenBot juga menyimpan memori sendiri. Memori Hindsight dapat digunakan bersama oleh alat AI lain yang Anda hubungkan. Informasi yang disimpan agen dikirim ke akun Hindsight Cloud Anda.",
+    "Hindsight dari Vectorize memberi agen memori jangka panjang di Hindsight Cloud. Agen menyimpan fakta dan peristiwa, mengingatnya berdasarkan makna, waktu, dan entitas, serta menelaahnya untuk membentuk model mental. Memori disimpan di bank. Agen dapat membuat bank untuk tiap proyek atau orang. Agen BrewBot juga menyimpan memori sendiri. Memori Hindsight dapat digunakan bersama oleh alat AI lain yang Anda hubungkan. Informasi yang disimpan agen dikirim ke akun Hindsight Cloud Anda.",
   "marketplace.plugin.hindsight.app":
     "Simpan, ingat kembali, dan telaah memori di bank Hindsight Cloud Anda melalui satu server MCP.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -327,7 +327,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Ekstrak ikon pemasaran dalam ukuran 2x untuk paket aplikasi.",
   "marketplace.plugin.paper.tagline": "Memakai Paper Desktop",
   "marketplace.plugin.paper.description":
-    "Paper memungkinkan agen membaca dan menulis file desain yang terbuka di Paper Desktop. Agen dapat memeriksa artboard, pilihan, gaya hasil komputasi, JSX, dan token, serta membuat atau mengubah bingkai, teks, dan gaya. Instal Paper Desktop, jalankan sekali, dan buka file sebelum mulai. OpenBot menjalankan CLI Paper yang diinstal oleh Paper Desktop. Paper tidak memerlukan kunci. Alat tulis mengubah file yang terbuka, jadi tinjau setiap perubahan sebelum menyetujuinya.",
+    "Paper memungkinkan agen membaca dan menulis file desain yang terbuka di Paper Desktop. Agen dapat memeriksa artboard, pilihan, gaya hasil komputasi, JSX, dan token, serta membuat atau mengubah bingkai, teks, dan gaya. Instal Paper Desktop, jalankan sekali, dan buka file sebelum mulai. BrewBot menjalankan CLI Paper yang diinstal oleh Paper Desktop. Paper tidak memerlukan kunci. Alat tulis mengubah file yang terbuka, jadi tinjau setiap perubahan sebelum menyetujuinya.",
   "marketplace.plugin.paper.app":
     "Membaca dan menulis file yang terbuka di Paper Desktop melalui server MCP lokal yang dihubungkan oleh CLI Paper. Harus ada file yang terbuka di Paper Desktop.",
   "marketplace.plugin.paper.prompt.implement":
@@ -338,7 +338,7 @@ export const messages = {
     "Buat daftar token desain di file Paper yang terbuka dan bandingkan dengan tema kita.",
   "marketplace.plugin.paperCloud.tagline": "Tanpa Paper Desktop",
   "marketplace.plugin.paperCloud.description":
-    "Paper memungkinkan agen membaca dan menulis file desain Paper Anda. Agen dapat memeriksa artboard, pilihan, gaya hasil komputasi, JSX, dan token, serta membuat atau mengubah bingkai, teks, dan gaya. Masuk dengan akun Paper Anda. OpenBot terhubung ke server MCP jarak jauh Paper, jadi Anda tidak memerlukan Paper Desktop, juga saat agen Anda berjalan di server. Paper menyebut server ini akses awal. Alat tulis mengubah file Anda, jadi tinjau setiap perubahan sebelum menyetujuinya.",
+    "Paper memungkinkan agen membaca dan menulis file desain Paper Anda. Agen dapat memeriksa artboard, pilihan, gaya hasil komputasi, JSX, dan token, serta membuat atau mengubah bingkai, teks, dan gaya. Masuk dengan akun Paper Anda. BrewBot terhubung ke server MCP jarak jauh Paper, jadi Anda tidak memerlukan Paper Desktop, juga saat agen Anda berjalan di server. Paper menyebut server ini akses awal. Alat tulis mengubah file Anda, jadi tinjau setiap perubahan sebelum menyetujuinya.",
   "marketplace.plugin.paperCloud.app":
     "Membaca dan menulis file Paper Anda melalui server MCP jarak jauh Paper. Setiap pengguna masuk ke akun Paper sendiri.",
   "marketplace.plugin.paperCloud.prompt.tokens":
@@ -375,7 +375,7 @@ export const messages = {
     "Ringkas sepuluh percakapan terakhir agen suara layanan pelanggan saya.",
   "marketplace.plugin.appleApps.tagline": "Mail, Kalender, dan lainnya di Mac Anda",
   "marketplace.plugin.appleApps.description":
-    "Aplikasi Apple memungkinkan agen menggunakan Mail, Kalender, Kontak, Pengingat, Catatan, Pesan, dan Safari di Mac ini. Fitur ini hanya berfungsi di macOS. OpenBot menjalankan mcp-icloud, server komunitas yang tidak dibuat oleh Apple maupun OpenBot. Server mengendalikan aplikasi melalui AppleScript di komputer ini tanpa memerlukan akun atau kunci. Saat instalasi, OpenBot dapat meminta akses ke semua aplikasi ini sekaligus dari macOS, dengan satu permintaan untuk tiap aplikasi. Jika tidak, macOS akan meminta izin saat agen pertama kali menggunakan aplikasi. Untuk mengubahnya nanti, buka Pengaturan Sistem › Privasi & Keamanan › Otomatisasi. Agen dapat mengirim email dan iMessage, serta mengubah atau menghapus acara, kontak, dan pengingat. Tinjau tiap perubahan sebelum menyetujuinya. Data yang dibaca alat, seperti isi email, dikirim ke penyedia model agen.",
+    "Aplikasi Apple memungkinkan agen menggunakan Mail, Kalender, Kontak, Pengingat, Catatan, Pesan, dan Safari di Mac ini. Fitur ini hanya berfungsi di macOS. BrewBot menjalankan mcp-icloud, server komunitas yang tidak dibuat oleh Apple maupun BrewBot. Server mengendalikan aplikasi melalui AppleScript di komputer ini tanpa memerlukan akun atau kunci. Saat instalasi, BrewBot dapat meminta akses ke semua aplikasi ini sekaligus dari macOS, dengan satu permintaan untuk tiap aplikasi. Jika tidak, macOS akan meminta izin saat agen pertama kali menggunakan aplikasi. Untuk mengubahnya nanti, buka Pengaturan Sistem › Privasi & Keamanan › Otomatisasi. Agen dapat mengirim email dan iMessage, serta mengubah atau menghapus acara, kontak, dan pengingat. Tinjau tiap perubahan sebelum menyetujuinya. Data yang dibaca alat, seperti isi email, dikirim ke penyedia model agen.",
   "marketplace.plugin.appleApps.app":
     "Mail, Kalender, Kontak, Pengingat, Catatan, Pesan, dan Safari melalui server mcp-icloud lokal. Memerlukan macOS dan akses Otomatisasi.",
   "marketplace.plugin.appleApps.prompt.unread": "Ringkas email hari ini yang belum saya baca di Apple Mail.",
@@ -624,7 +624,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Tambahkan tindak lanjut ini sebagai kartu di papan Trello saya.",
   "marketplace.plugin.gmail.tagline": "Pencarian email, draf, dan label",
   "marketplace.plugin.gmail.description":
-    "Gmail memungkinkan agen mencari dan membaca utas serta pesan email, menulis draf, menambahkan dan menghapus label, membuat label, memindahkan email ke sampah dan memulihkannya, serta menandai email sebagai spam. Agen hanya mengirim email dengan persetujuan. Agen menulis draf, OpenBot menampilkan penerima, subjek, dan isi pesan, lalu email dikirim hanya saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email secara permanen. Ini server MCP Gmail resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email yang tidak tepercaya.",
+    "Gmail memungkinkan agen mencari dan membaca utas serta pesan email, menulis draf, menambahkan dan menghapus label, membuat label, memindahkan email ke sampah dan memulihkannya, serta menandai email sebagai spam. Agen hanya mengirim email dengan persetujuan. Agen menulis draf, BrewBot menampilkan penerima, subjek, dan isi pesan, lalu email dikirim hanya saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email secara permanen. Ini server MCP Gmail resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email yang tidak tepercaya.",
   "marketplace.plugin.gmail.app":
     "Pencarian email, draf, label, dan sampah melalui server MCP Gmail Google dengan proses masuk di browser.",
   "marketplace.plugin.gmail.prompt.unread": "Ringkas email hari ini yang belum saya baca.",
@@ -633,7 +633,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "Tulis draf balasan untuk email terbaru dari manajer saya.",
   "marketplace.plugin.googleDrive.tagline": "Cari, baca, dan tambahkan file",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive memungkinkan agen mencari file, menampilkan daftar file terbaru, membaca isi dan detail file, melihat siapa yang memiliki akses ke file, serta membuat dan menyalin file. Agen dapat membaca semua file yang dapat dibuka pengguna. Agen dapat membuat file dan menyalin file apa pun yang dapat dibacanya. Server Drive Google tidak memiliki alat untuk mengubah, memindahkan, atau menghapus file. Ini server MCP Drive resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. File dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca file yang tidak tepercaya.",
+    "Google Drive memungkinkan agen mencari file, menampilkan daftar file terbaru, membaca isi dan detail file, melihat siapa yang memiliki akses ke file, serta membuat dan menyalin file. Agen dapat membaca semua file yang dapat dibuka pengguna. Agen dapat membuat file dan menyalin file apa pun yang dapat dibacanya. Server Drive Google tidak memiliki alat untuk mengubah, memindahkan, atau menghapus file. Ini server MCP Drive resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. File dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca file yang tidak tepercaya.",
   "marketplace.plugin.googleDrive.app":
     "Pencarian, pembacaan, dan pembuatan file melalui server MCP Drive Google dengan proses masuk di browser.",
   "marketplace.plugin.googleDrive.prompt.find": "Cari rencana pemasaran di Google Drive saya dan ringkas isinya.",
@@ -641,7 +641,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "Buat salinan file anggaran di Google Drive saya untuk tahun depan.",
   "marketplace.plugin.googleDocs.tagline": "Baca dan edit dokumen",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs memungkinkan agen membaca dokumen dan mengubah isinya. Agen dapat membaca semua dokumen yang dapat dibuka pengguna dan mengedit dokumen yang dapat diedit pengguna. Ini server MCP Docs resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Dokumen dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca dokumen yang tidak tepercaya.",
+    "Google Docs memungkinkan agen membaca dokumen dan mengubah isinya. Agen dapat membaca semua dokumen yang dapat dibuka pengguna dan mengedit dokumen yang dapat diedit pengguna. Ini server MCP Docs resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Dokumen dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca dokumen yang tidak tepercaya.",
   "marketplace.plugin.googleDocs.app":
     "Pembacaan dan pengeditan dokumen melalui server MCP Docs Google dengan proses masuk di browser.",
   "marketplace.plugin.googleDocs.prompt.summarize":
@@ -650,7 +650,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "Cari kalimat yang kurang jelas di dokumen proposal proyek saya.",
   "marketplace.plugin.googleSheets.tagline": "Baca dan perbarui spreadsheet",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets memungkinkan agen membaca spreadsheet dan nilai sel, menulis nilai dan rumus, menambah baris dan kolom, serta mengubah spreadsheet. Agen dapat membaca semua spreadsheet yang dapat dibuka pengguna dan mengubah spreadsheet yang dapat diedit pengguna. Ini server MCP Sheets resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Spreadsheet dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca spreadsheet yang tidak tepercaya.",
+    "Google Sheets memungkinkan agen membaca spreadsheet dan nilai sel, menulis nilai dan rumus, menambah baris dan kolom, serta mengubah spreadsheet. Agen dapat membaca semua spreadsheet yang dapat dibuka pengguna dan mengubah spreadsheet yang dapat diedit pengguna. Ini server MCP Sheets resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Spreadsheet dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca spreadsheet yang tidak tepercaya.",
   "marketplace.plugin.googleSheets.app":
     "Nilai, rumus, dan pembaruan spreadsheet melalui server MCP Sheets Google dengan proses masuk di browser.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Ringkas jumlah total dalam spreadsheet anggaran saya.",
@@ -660,7 +660,7 @@ export const messages = {
     "Tambahkan kolom berisi total tiap baris ke spreadsheet penjualan saya.",
   "marketplace.plugin.googleSlides.tagline": "Baca dan edit presentasi",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides memungkinkan agen membaca presentasi, slide, dan gambar mini slide serta mengubah isi presentasi dengan menambah, mengubah, dan menghapus slide, teks, bentuk, dan gambar. Agen dapat membaca semua presentasi yang dapat dibuka pengguna dan mengedit presentasi yang dapat diedit pengguna. Server Slides Google tidak memiliki alat untuk membuat atau menghapus presentasi. Ini server MCP Slides resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Presentasi dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca presentasi yang tidak tepercaya.",
+    "Google Slides memungkinkan agen membaca presentasi, slide, dan gambar mini slide serta mengubah isi presentasi dengan menambah, mengubah, dan menghapus slide, teks, bentuk, dan gambar. Agen dapat membaca semua presentasi yang dapat dibuka pengguna dan mengedit presentasi yang dapat diedit pengguna. Server Slides Google tidak memiliki alat untuk membuat atau menghapus presentasi. Ini server MCP Slides resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Presentasi dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca presentasi yang tidak tepercaya.",
   "marketplace.plugin.googleSlides.app":
     "Pembacaan dan pengeditan presentasi melalui server MCP Slides Google dengan proses masuk di browser.",
   "marketplace.plugin.googleSlides.prompt.summary": "Ringkas presentasi tinjauan triwulanan saya per slide.",
@@ -670,7 +670,7 @@ export const messages = {
     "Cari dan perbaiki kesalahan ejaan dalam presentasi peluncuran produk saya.",
   "marketplace.plugin.googleCalendar.tagline": "Acara, kalender, dan waktu luang",
   "marketplace.plugin.googleCalendar.description":
-    "Google Kalender memungkinkan agen menampilkan daftar kalender, membaca dan mencari acara, menemukan waktu luang peserta, membuat, mengubah, dan menghapus acara, serta menjawab undangan. Ini server MCP Kalender resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. OpenBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Acara dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca acara yang tidak tepercaya.",
+    "Google Kalender memungkinkan agen menampilkan daftar kalender, membaca dan mencari acara, menemukan waktu luang peserta, membuat, mengubah, dan menghapus acara, serta menjawab undangan. Ini server MCP Kalender resmi dari Google yang masih dalam tahap Pratinjau Developer. Setiap pengguna masuk ke akun Google sendiri melalui browser dan menyetujui akses di halaman persetujuan Google. BrewBot memiliki aplikasi masuk Google sendiri sehingga pengguna tidak perlu menyiapkan Google Cloud. Acara dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca acara yang tidak tepercaya.",
   "marketplace.plugin.googleCalendar.app":
     "Kalender, acara, dan waktu luang melalui server MCP Kalender Google dengan proses masuk di browser.",
   "marketplace.plugin.googleCalendar.prompt.today": "Apa agenda saya di Google Kalender hari ini?",
@@ -730,8 +730,8 @@ export const messages = {
   "marketplace.skills.source.all": "Semua",
   "marketplace.skills.source.verified": "Terverifikasi",
   "marketplace.skills.source.public": "Publik",
-  "marketplace.skills.source.verifiedLong": "Diverifikasi oleh OpenBot",
-  "marketplace.skills.source.publicLong": "Ditinjau oleh OpenBot",
+  "marketplace.skills.source.verifiedLong": "Diverifikasi oleh BrewBot",
+  "marketplace.skills.source.publicLong": "Ditinjau oleh BrewBot",
   "marketplace.skills.sortLabel": "Urutkan",
   "marketplace.skills.sortName": "Urutkan: {name}",
   "marketplace.skills.sort.installs": "Paling sering digunakan",
@@ -755,7 +755,7 @@ export const messages = {
   "marketplace.skills.github.search": "Cari atau tempel tautan GitHub",
   "marketplace.skills.github.reading": "Mencari keahlian di repositori",
   "marketplace.skills.github.trust":
-    "OpenBot belum meninjau keahlian dari GitHub. Baca keahlian sebelum menambahkannya.",
+    "BrewBot belum meninjau keahlian dari GitHub. Baca keahlian sebelum menambahkannya.",
   "marketplace.skills.github.source": "GitHub · {repository} pada {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Buka {repository} di GitHub",
@@ -831,7 +831,7 @@ export const messages = {
   "marketplace.thisAgent": "agen ini",
   "marketplace.plugin.outlookMail.tagline": "Pencarian email, draf, dan folder",
   "marketplace.plugin.outlookMail.description":
-    "Dengan Outlook Mail, agen dapat mencari dan membaca pesan serta percakapan email, menulis dan mengedit draf, mengatur folder, serta menandai pesan sebagai sudah dibaca atau memberinya bendera. Agen hanya dapat mengirim email dengan persetujuan. Agen menulis draf, lalu OpenBot menampilkan penerima, subjek, dan isi email. Email hanya dikirim saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email biasa secara permanen. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email dari sumber yang tidak tepercaya.",
+    "Dengan Outlook Mail, agen dapat mencari dan membaca pesan serta percakapan email, menulis dan mengedit draf, mengatur folder, serta menandai pesan sebagai sudah dibaca atau memberinya bendera. Agen hanya dapat mengirim email dengan persetujuan. Agen menulis draf, lalu BrewBot menampilkan penerima, subjek, dan isi email. Email hanya dikirim saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email biasa secara permanen. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email dari sumber yang tidak tepercaya.",
   "marketplace.plugin.outlookMail.app":
     "Cari dan baca email, buat draf, dan atur folder untuk akun pribadi Outlook.com dan akun Microsoft 365.",
   "marketplace.plugin.outlookMail.prompt.unread": "Ringkas email Outlook hari ini yang belum saya baca.",

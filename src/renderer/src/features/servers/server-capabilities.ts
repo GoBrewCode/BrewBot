@@ -5,19 +5,19 @@ import {
   canAdministerServer,
   pasteCodeSignInSupported,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { ANTIGRAVITY_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/antigravity-code-sign-in-v1";
-import { supportsTeamCapability, type TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
-import { FOLLOW_UPS_CAPABILITY } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import { MISTRAL_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/mistral-code-sign-in-v1";
-import { ASSISTANCE_CAPABILITY } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { PROVIDER_HOST_SIGN_IN_PROVIDERS } from "@openbot/contracts/team-protocol/provider-host-sign-in-v1";
-import { providerSignInRelayProviders } from "@openbot/contracts/team-protocol/provider-sign-in-relays";
-import { PROVIDERS_ADMIN_CODE_SIGN_IN_PROVIDERS } from "@openbot/contracts/team-protocol/providers-v1";
-import { PROVIDERS_SIGN_IN_V3_PROVIDERS } from "@openbot/contracts/team-protocol/providers-v3";
-import { PROVIDERS_V4_SIGN_IN_PROVIDERS } from "@openbot/contracts/team-protocol/providers-v4";
-import { PROVIDERS_V8_CAPABILITY } from "@openbot/contracts/team-protocol/providers-v8";
-import { SIGN_IN_RELAY_PROVIDERS } from "@openbot/contracts/team-protocol/sign-in-relay-v1";
+} from "@brewbot/contracts/ipc";
+import { ANTIGRAVITY_CODE_SIGN_IN_CAPABILITY } from "@brewbot/contracts/team-protocol/antigravity-code-sign-in-v1";
+import { supportsTeamCapability, type TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
+import { FOLLOW_UPS_CAPABILITY } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import { MISTRAL_CODE_SIGN_IN_CAPABILITY } from "@brewbot/contracts/team-protocol/mistral-code-sign-in-v1";
+import { ASSISTANCE_CAPABILITY } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { PROVIDER_HOST_SIGN_IN_PROVIDERS } from "@brewbot/contracts/team-protocol/provider-host-sign-in-v1";
+import { providerSignInRelayProviders } from "@brewbot/contracts/team-protocol/provider-sign-in-relays";
+import { PROVIDERS_ADMIN_CODE_SIGN_IN_PROVIDERS } from "@brewbot/contracts/team-protocol/providers-v1";
+import { PROVIDERS_SIGN_IN_V3_PROVIDERS } from "@brewbot/contracts/team-protocol/providers-v3";
+import { PROVIDERS_V4_SIGN_IN_PROVIDERS } from "@brewbot/contracts/team-protocol/providers-v4";
+import { PROVIDERS_V8_CAPABILITY } from "@brewbot/contracts/team-protocol/providers-v8";
+import { SIGN_IN_RELAY_PROVIDERS } from "@brewbot/contracts/team-protocol/sign-in-relay-v1";
 
 export function serverHasAssistance(server: ServerSummary): boolean {
   return (

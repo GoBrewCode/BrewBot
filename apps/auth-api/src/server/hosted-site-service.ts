@@ -1,10 +1,10 @@
-import { DASHBOARD_ARTIFACT_DESCRIPTION, isArtifactLabel } from "@openbot/contracts/artifact-links";
+import { DASHBOARD_ARTIFACT_DESCRIPTION, isArtifactLabel } from "@brewbot/contracts/artifact-links";
 import {
   type HostedSiteRouteManifest,
   hostedSiteBlockKey,
   hostedSiteDeploymentPrefix,
   hostedSiteRouteKey,
-} from "@openbot/contracts/hosted-sites";
+} from "@brewbot/contracts/hosted-sites";
 import { Effect, Result } from "effect";
 import { sha256 } from "./crypto";
 import {

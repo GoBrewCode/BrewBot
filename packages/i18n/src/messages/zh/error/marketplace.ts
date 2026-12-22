@@ -43,15 +43,15 @@ export const messages = {
   "error.marketplace.secretInRoutine": "发布之前，请从自动化任务“{name}”中移除密钥或电子邮件地址。",
   "error.marketplace.secretInSkill": "发布之前，请从技能“{name}”中移除密钥或电子邮件地址。",
   "error.marketplace.savedSecretInName":
-    "名称中的某个词是 OpenBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
+    "名称中的某个词是 BrewBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
   "error.marketplace.savedSecretInTitle":
-    "称号中的某个词是 OpenBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
+    "称号中的某个词是 BrewBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
   "error.marketplace.savedSecretInInstructions":
-    "指令中的某个词是 OpenBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
+    "指令中的某个词是 BrewBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
   "error.marketplace.savedSecretInRoutine":
-    "自动化任务“{name}”中的某个词是 OpenBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
+    "自动化任务“{name}”中的某个词是 BrewBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
   "error.marketplace.savedSecretInSkill":
-    "技能“{name}”中的某个词是 OpenBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
+    "技能“{name}”中的某个词是 BrewBot 保存的密码或其他密钥，或包含它。请修改该词或该密钥，然后重新发布。",
   "error.marketplace.catalogLoadFailed": "无法加载市场。请重试。",
   "error.marketplace.templateUnreadable": "无法读取这个共享的助手。它的所有者可能已将其移除。",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,18 +1,18 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { OUTLOOK_MCP_PLUGINS } from "@openbot/contracts/outlook-mcp";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { OUTLOOK_MCP_PLUGINS } from "@brewbot/contracts/outlook-mcp";
 import {
   type CatalogPlugin,
   type PluginCatalog,
   pluginsForHost,
   withBundledPlugins,
-} from "@openbot/contracts/plugin-catalog";
+} from "@brewbot/contracts/plugin-catalog";
 import {
   createPluginShareUrl,
   OPENBOT_PLUGIN_ORIGIN,
   OPENBOT_PLUGIN_PATH_PREFIX,
-} from "@openbot/contracts/plugin-links";
-import { OUTLOOK_MCP_CAPABILITY } from "@openbot/contracts/team-protocol/outlook-mcp-v1";
-import type { MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+} from "@brewbot/contracts/plugin-links";
+import { OUTLOOK_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/outlook-mcp-v1";
+import type { MarketplacePluginDetail } from "@brewbot/ui/features/settings/marketplace-plugins";
 import { createSignal } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { MARKETPLACE_PLUGINS } from "./marketplace-plugin-catalog";

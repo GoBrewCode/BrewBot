@@ -3,8 +3,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} 不是合法的 JSON。",
-  "error.import.notAgentExport": "{manifest} 不是 OpenBot 智能体导出文件。",
-  "error.import.newerExportSkill": "该导出文件由更新版本的导出技能生成。请更新 OpenBot 后重试。",
+  "error.import.notAgentExport": "{manifest} 不是 BrewBot 智能体导出文件。",
+  "error.import.newerExportSkill": "该导出文件由更新版本的导出技能生成。请更新 BrewBot 后重试。",
   "error.import.noAgents": "该导出文件不包含任何助手。",
   "error.import.tooManyAgents": "该导出文件包含的助手超过 {limit} 个。",
   "error.import.tooManyChannels": "该导出文件包含的频道超过 {limit} 个。",
@@ -43,7 +43,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "该导出需要服务器上有 {size} GB 可用磁盘空间，目前只有 {free} GB 可用。请先释放服务器空间，然后重新选择导出文件。",
   "error.import.remoteZipTooLargeOldHost":
-    "此服务器只接受不超过 100 MB 的导出文件。请更新服务器上的 OpenBot，以导入更大的导出文件。",
+    "此服务器只接受不超过 100 MB 的导出文件。请更新服务器上的 BrewBot，以导入更大的导出文件。",
   "error.import.skillKept": "{name}：服务器上已有技能“{skill}”，因此该助手使用那个技能。请让管理员更新它。",
   "error.import.skillRenamed": "{name}：技能“{skill}”的名称与另一个技能的名称过于相似，因此保存为“{renamed}”。",
   "error.import.hermesNoProfiles":
@@ -54,11 +54,11 @@ export const messages = {
     "{name}：SOUL.md 超过 {limit} 个字符，因此指令只保留它的开头部分。完整文件在 imported/hermes/SOUL.md。",
   "error.import.hermesSkillSkipped": "{name}：技能“{skill}”被跳过了。{reason}",
   "error.import.hermesSkillCodeAdded": "它包含读取配置文件时没有的代码。请重新读取以允许它。",
-  "error.import.hermesLinkNotSaved": "{name}：OpenBot 无法保存哪个助手来自该配置文件，因此下次导入会把它添加为新助手。",
+  "error.import.hermesLinkNotSaved": "{name}：BrewBot 无法保存哪个助手来自该配置文件，因此下次导入会把它添加为新助手。",
   "error.import.transferRemoteTooLarge":
     "用于已加入服务器的传输文件必须小于 100 MB。请关闭工作区文件，或导出更少的助手。",
-  "error.import.transferNotFile": "该文件不是 OpenBot 传输文件。",
-  "error.import.transferNewer": "该文件由更新版本的 OpenBot 生成。请更新 OpenBot 后重试。",
+  "error.import.transferNotFile": "该文件不是 BrewBot 传输文件。",
+  "error.import.transferNewer": "该文件由更新版本的 BrewBot 生成。请更新 BrewBot 后重试。",
   "error.import.transferEmpty": "该文件不包含任何助手和设置。",
   "error.import.transferTooLarge":
     "传输文件必须小于 2 GB，且不超过 50,000 个文件。请关闭工作区文件，或导出更少的助手。",
@@ -90,7 +90,7 @@ export const messages = {
     "{name}：文件中只包含它 {total} 项技能中的前 {limit} 项，因为一个助手最多可以有 {limit} 项技能。",
   "error.import.transferFilesGone": "导出期间有 {number} 个文件被删除，因此它们不在文件中。",
   "error.import.transferFileBusy": "另一个程序正在使用“{item}”，因此导出无法读取它。关闭该程序，然后重试。",
-  "error.import.transferFileNoAccess": "OpenBot 没有读取“{item}”的权限。更改权限，然后重试。",
+  "error.import.transferFileNoAccess": "BrewBot 没有读取“{item}”的权限。更改权限，然后重试。",
   "error.import.transferFilePathLong":
     "“{item}”的路径过长，因此导出无法读取它。移动它或为它重命名以缩短路径，然后重试。",
   "error.import.transferFileUnreadable": "导出无法读取“{item}”。关闭正在使用它的程序，或将它移出该文件夹，然后重试。",

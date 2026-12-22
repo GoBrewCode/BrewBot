@@ -1,9 +1,9 @@
-import { BROWSER_DOCK_STRIP_HEIGHT } from "@openbot/contracts/ipc";
-import { Alert, AlertContent, AlertDescription, AlertTitle, ArrowLeft, Button, Tabs } from "@openbot/ui";
-import { BrowserPreviewCard } from "@openbot/ui/features/conversation/BrowserPreviewSidebar";
-import { CloseIcon, PlusIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { useText } from "@openbot/ui/text";
-import { clamp, holdFlag } from "@openbot/ui/utils";
+import { BROWSER_DOCK_STRIP_HEIGHT } from "@brewbot/contracts/ipc";
+import { Alert, AlertContent, AlertDescription, AlertTitle, ArrowLeft, Button, Tabs } from "@brewbot/ui";
+import { BrowserPreviewCard } from "@brewbot/ui/features/conversation/BrowserPreviewSidebar";
+import { CloseIcon, PlusIcon } from "@brewbot/ui/features/conversation/ConversationIcons";
+import { useText } from "@brewbot/ui/text";
+import { clamp, holdFlag } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, flush, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { BrowserAddressRow } from "./BrowserAddressRow";
 import { BrowserHttpSignInPopover } from "./BrowserHttpSignInPopover";

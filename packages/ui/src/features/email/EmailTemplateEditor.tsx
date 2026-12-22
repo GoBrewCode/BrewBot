@@ -10,7 +10,7 @@ import {
   type EmailTemplatePicture,
   isAvatarColor,
   isEmailTemplateColor,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Button,
   ConfirmDialog,
@@ -30,8 +30,8 @@ import {
   Trash2,
   Upload,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { ColorPickerTrigger } from "../../color-picker";
 import { ChatColorPicker, useChatColorName } from "../settings/ChatColorPicker";

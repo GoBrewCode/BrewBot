@@ -1,4 +1,4 @@
-import type { VoiceTalkMode } from "@openbot/ui/features/conversation/VoicePill";
+import type { VoiceTalkMode } from "@brewbot/ui/features/conversation/VoicePill";
 import { createEffect, createSignal } from "solid-js";
 import { createModePreference } from "../../send-shortcut-preference";
 

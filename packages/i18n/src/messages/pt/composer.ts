@@ -78,12 +78,12 @@ export const messages = {
   "composer.voice.transcribing": "Transcrevendo comando de voz",
   "composer.voice.start": "Criar comando por voz",
   "composer.voice.blocked":
-    "O acesso ao microfone está bloqueado. Nas configurações do sistema, permita que o OpenBot use o microfone.",
+    "O acesso ao microfone está bloqueado. Nas configurações do sistema, permita que o BrewBot use o microfone.",
   "composer.voice.noMicrophone": "Não há nenhum microfone disponível.",
-  "composer.voice.startFailed": "O OpenBot não pôde iniciar a gravação de voz.",
+  "composer.voice.startFailed": "O BrewBot não pôde iniciar a gravação de voz.",
   "composer.voice.microphoneUnavailable":
-    "O OpenBot não conseguiu abrir o microfone. Feche outros apps que o usam, confira se ele está conectado e permitido nas configurações do sistema e tente de novo.",
-  "composer.voice.transcribeFailed": "O OpenBot não pôde transcrever esta gravação.",
+    "O BrewBot não conseguiu abrir o microfone. Feche outros apps que o usam, confira se ele está conectado e permitido nas configurações do sistema e tente de novo.",
+  "composer.voice.transcribeFailed": "O BrewBot não pôde transcrever esta gravação.",
   "composer.reply.toYou": "Em resposta à sua mensagem",
   "composer.reply.toAgent": "Em resposta ao agente",
   "composer.reply.attachment": "Anexo",

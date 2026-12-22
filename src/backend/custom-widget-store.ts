@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { CustomWidgetDesign, WidgetPictureInfo } from "@openbot/contracts/custom-widget-design";
+import type { CustomWidgetDesign, WidgetPictureInfo } from "@brewbot/contracts/custom-widget-design";
 import {
   CUSTOM_WIDGET_LIMITS,
   type CustomWidget,
@@ -14,10 +14,10 @@ import {
   type CustomWidgetRefreshMinutes,
   type CustomWidgetSnapshot,
   decodeCustomWidget,
-} from "@openbot/contracts/custom-widgets";
-import { isIdentifier } from "@openbot/contracts/ipc-bounded-values";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/custom-widgets";
+import { isIdentifier } from "@brewbot/contracts/ipc-bounded-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";

@@ -1,15 +1,15 @@
 import { chmod, copyFile, stat } from "node:fs/promises";
 import { extname } from "node:path";
-import { parseWhatsAppPhoneNumber } from "@openbot/contracts/ipc";
-import { sourceText, sourceTranslateFor } from "@openbot/i18n/source";
-import { WhatsAppStoreUnreadable } from "@openbot/whatsapp/auth-store";
+import { parseWhatsAppPhoneNumber } from "@brewbot/contracts/ipc";
+import { sourceText, sourceTranslateFor } from "@brewbot/i18n/source";
+import { WhatsAppStoreUnreadable } from "@brewbot/whatsapp/auth-store";
 import {
   type AnyMessageContent,
   isJidGroup,
   type MiscMessageGenerationOptions,
   type WAMessage,
   type WAMessageKey,
-} from "@openbot/whatsapp/baileys";
+} from "@brewbot/whatsapp/baileys";
 import { Effect, Result } from "effect";
 import { imageSize } from "../../image-size";
 import type { AuthoredEntry } from "../messaging-history-store";
@@ -64,7 +64,7 @@ const EDIT_WINDOW_MS = 14 * 60_000;
 const PLACE_NAME_TIMEOUT_MS = 5_000;
 const ACCOUNT_CHECK_TIMEOUT_MS = 5_000;
 const SAVED_HISTORY_NOTE =
-  "WhatsApp sends no older messages to OpenBot. OpenBot has only the messages that it received after the number was linked and the chat was allowed, for 90 days, also those that the user sent from the phone or another linked device. An outgoing message is from this number: the user, or OpenBot. Fewer messages here does not mean that the connection has a problem: tell the user what OpenBot can read.";
+  "WhatsApp sends no older messages to BrewBot. BrewBot has only the messages that it received after the number was linked and the chat was allowed, for 90 days, also those that the user sent from the phone or another linked device. An outgoing message is from this number: the user, or BrewBot. Fewer messages here does not mean that the connection has a problem: tell the user what BrewBot can read.";
 
 const REACTIONS: Record<StatusReaction, string> = {
   received: "👀",
@@ -516,7 +516,7 @@ class WhatsAppAdapter implements MessagingAdapter {
       chatJid: target.platformChannelId,
       threadKey: this.#threadKey(target, postId),
       authorId: whatsAppIdentity(this.#handle)?.number ?? "",
-      authorName: "OpenBot",
+      authorName: "BrewBot",
       text,
       sentAt: new Date().toISOString(),
     });

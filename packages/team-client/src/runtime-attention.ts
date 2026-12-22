@@ -1,4 +1,4 @@
-import type { AgentApproval, AgentPromptQuestion, AgentRuntimeApproval } from "@openbot/contracts/ipc";
+import type { AgentApproval, AgentPromptQuestion, AgentRuntimeApproval } from "@brewbot/contracts/ipc";
 
 export function reconcilePendingRequests<Item extends { requestId: string | number; agentId: string }>(
   current: readonly Item[],

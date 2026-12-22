@@ -2,7 +2,7 @@ import { Schema } from "effect";
 
 export const THREAD_TITLE_DEADLINE = "45 seconds";
 
-export const THREAD_TITLE_MARKER = "OpenBot thread title";
+export const THREAD_TITLE_MARKER = "BrewBot thread title";
 
 const REQUEST_CHARACTERS = 2_000;
 const TITLE_CHARACTERS = 60;

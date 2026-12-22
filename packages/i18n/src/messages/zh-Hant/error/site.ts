@@ -6,7 +6,7 @@ export const messages = {
   "error.site.absolutePath": "請選擇網站目錄的絕對路徑。",
   "error.site.rootSymlink": "託管網站中不允許使用符號連結。",
   "error.site.notDirectory": "網站源必須是目錄。",
-  "error.site.outsideWorkspace": "網站必須位於該助手的工作區或 OpenBot Shared 內。",
+  "error.site.outsideWorkspace": "網站必須位於該助手的工作區或 BrewBot Shared 內。",
   "error.site.packageJsonInvalid": "該網站的 package.json 無效。",
   "error.site.astroServerOutput": "Astro 需要使用靜態輸出。",
   "error.site.astroAdapter": "不允許使用 Astro 伺服器介面卡和 React 整合。",

@@ -4,7 +4,7 @@ import {
   type WatchCommand,
   type WatchResult,
   type WatchSnapshot,
-} from "@openbot/contracts/watch-protocol";
+} from "@brewbot/contracts/watch-protocol";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { useSyncExternalStore } from "react";
 import { endWatchWake, startWatchWake } from "./model/watch-awake";

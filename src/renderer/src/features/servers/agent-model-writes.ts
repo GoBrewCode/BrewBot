@@ -1,13 +1,13 @@
-import { classifyFailure } from "@openbot/telemetry";
-import { TOAST_DURATION } from "@openbot/ui";
-import { reasoningLabel } from "@openbot/ui/components/ProviderModelPicker";
+import { classifyFailure } from "@brewbot/telemetry";
+import { TOAST_DURATION } from "@brewbot/ui";
+import { reasoningLabel } from "@brewbot/ui/components/ProviderModelPicker";
 import {
   type AgentModelChange,
   type AgentModelsCatalog,
   type AgentModelTarget,
   modelOptionOf,
-} from "@openbot/ui/features/settings/agent-models";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/agent-models";
+import { currentText } from "@brewbot/ui/text";
 import { actionToast } from "../../action-toast";
 
 const WRITES_AT_ONCE = 4;

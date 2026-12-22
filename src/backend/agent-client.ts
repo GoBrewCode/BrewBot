@@ -4,8 +4,8 @@ import type {
   AgentSessionSettingsSnapshot,
   AgentSessionSettingValue,
   McpServerConfig,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { hasZeroRealtimeLimit } from "./agent/realtime-limit";
 import type { McpToolArguments } from "./mcp-probe";

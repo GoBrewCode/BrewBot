@@ -1,6 +1,6 @@
-import { type WorkflowMediaInput, workflowCatalogSource } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { Button, Download, Film, Image, Maximize2, Mic, RotateCcw, Stop, Textarea, TriangleAlert } from "@openbot/ui";
+import { type WorkflowMediaInput, workflowCatalogSource } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
+import { Button, Download, Film, Image, Maximize2, Mic, RotateCcw, Stop, Textarea, TriangleAlert } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";

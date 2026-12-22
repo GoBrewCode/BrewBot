@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { type SupportLogLevel, supportLog } from "@/features/support/model/support-log";
 import { pendingNavigation } from "@/shared/lib/pending-navigation";

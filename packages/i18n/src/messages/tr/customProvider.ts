@@ -11,7 +11,7 @@ export const messages = {
   "customProvider.registry.update": "Güncelle",
   "customProvider.registry.remove": "Çalışma zamanını kaldır",
   "customProvider.registry.searchFailed": "Kayıt defterinde arama yapılamadı. Tekrar deneyin.",
-  "customProvider.registry.statusFailed": "Yükleme ilerlemesi denetlenemedi. OpenBot tekrar deneyecek.",
+  "customProvider.registry.statusFailed": "Yükleme ilerlemesi denetlenemedi. BrewBot tekrar deneyecek.",
   "customProvider.registry.installFailed": "Ajan yüklenemedi. Tekrar deneyin.",
   "customProvider.registry.updateFailed": "Ajan güncellenemedi. Tekrar deneyin.",
   "customProvider.registry.removeFailed": "Çalışma zamanı kaldırılamadı. Tekrar deneyin.",
@@ -20,7 +20,7 @@ export const messages = {
   "customProvider.error.providerIdPattern":
     "Küçük harf, rakam, tire veya alt çizgi kullanın; bir harf veya rakamla başlayın.",
   "customProvider.error.providerIdLength": "Sağlayıcı kimliği {max} karakterden kısa olmalı.",
-  "customProvider.error.providerIdBuiltIn": "OpenBot'ta {id} adlı bir sağlayıcı zaten var. Başka bir kimlik seçin.",
+  "customProvider.error.providerIdBuiltIn": "BrewBot'ta {id} adlı bir sağlayıcı zaten var. Başka bir kimlik seçin.",
   "customProvider.error.providerIdSaved":
     "{id} adında bir uç nokta zaten kayıtlı. Önce onu kaldırın ya da farklı bir kimlik seçin.",
   "customProvider.error.displayNameRequired": "Görünen adı girin.",
@@ -46,15 +46,15 @@ export const messages = {
   "customProvider.error.baseUrlInvalid": "{example} gibi eksiksiz bir URL girin.",
   "customProvider.error.baseUrlProtocol": "http:// veya https:// ile başlayan bir URL kullanın.",
   "customProvider.error.baseUrlCredential": "Kimlik bilgisini URL'ye değil, bir üstbilgiye koyun.",
-  "customProvider.saved.restarted": "Kaydedildi. Modeller OpenBot tarafından yükleniyor.",
+  "customProvider.saved.restarted": "Kaydedildi. Modeller BrewBot tarafından yükleniyor.",
 
   "customProvider.saved.skippedBusy": "Kaydedildi. Sağlayıcı listeyi geçerli görev durduktan sonra okur.",
   "customProvider.saved.notRunning": "Kaydedildi. Sağlayıcı bir sonraki başlatılışında listeyi okur.",
-  "customProvider.removed.restarted": "Kaldırıldı. Modeller OpenBot tarafından yükleniyor.",
+  "customProvider.removed.restarted": "Kaldırıldı. Modeller BrewBot tarafından yükleniyor.",
   "customProvider.removed.skippedBusy": "Kaldırıldı. Sağlayıcı listeyi geçerli görev durduktan sonra okur.",
   "customProvider.removed.notRunning": "Kaldırıldı. Sağlayıcı bir sonraki başlatılışında listeyi okur.",
   "customProvider.saveFailed": "Bu uç nokta kaydedilemedi.",
-  "customProvider.removeFailed": "OpenBot {name} öğesini kaldıramadı.",
+  "customProvider.removeFailed": "BrewBot {name} öğesini kaldıramadı.",
   "customProvider.saveUnavailable": "Bu sürüm bir uç nokta kaydedemez.",
   "customProvider.removeUnavailable": "Bu sürüm bir uç noktayı kaldıramaz.",
   "customProvider.form.title": "Özel bir sağlayıcı ekle",
@@ -152,7 +152,7 @@ export const messages = {
   "customProvider.detected.titleServer": "Sunucuda bulundu",
   "customProvider.detected.scanning": "Yerel modeller ve ajanlar taranıyor.",
   "customProvider.detected.scanAgain": "Yeniden tara",
-  "customProvider.detected.empty": "OpenBot yerel model sunucusu veya ACP ajanı bulamadı.",
+  "customProvider.detected.empty": "BrewBot yerel model sunucusu veya ACP ajanı bulamadı.",
   "customProvider.detected.add": "Ekle",
   "customProvider.detected.addLabel": "{name} ekle",
   "customProvider.detected.added": "Eklendi",
@@ -168,10 +168,10 @@ export const messages = {
   "customProvider.detected.showHidden": "Gizli olanları göster ({count})",
   "customProvider.detection.title": "Yerel tespit",
   "customProvider.detection.saveFailed": "Tespit ayarları kaydedilemedi.",
-  "customProvider.detection.description": "OpenBot'un yerel model sunucularını ve ACP ajanlarını nerede aradığı.",
+  "customProvider.detection.description": "BrewBot'un yerel model sunucularını ve ACP ajanlarını nerede aradığı.",
   "customProvider.detection.enabled": "Yerel modelleri ve ajanları tara",
   "customProvider.detection.enabledDescription":
-    "OpenBot, Ollama ve LM Studio'nun varsayılan adreslerine bakar ve PATH'inizde bilinen ACP ajanlarını arar.",
+    "BrewBot, Ollama ve LM Studio'nun varsayılan adreslerine bakar ve PATH'inizde bilinen ACP ajanlarını arar.",
 
   "customProvider.detection.enabledDescriptionServer":
     "Sunucu, Ollama ve LM Studio'nun varsayılan adreslerini kontrol eder ve kendi PATH'inde bilinen ACP ajanlarını arar.",
@@ -193,7 +193,7 @@ export const messages = {
   "customProvider.acp.agentId": "Ajan ID'si",
   "customProvider.acp.agentIdHint": "Küçük harf, rakam veya tire. Daha sonra değiştirilemez.",
   "customProvider.acp.command": "Komut",
-  "customProvider.acp.commandHint": "Başlatılacak program. OpenBot onu PATH'inizde arar.",
+  "customProvider.acp.commandHint": "Başlatılacak program. BrewBot onu PATH'inizde arar.",
 
   "customProvider.acp.commandHintServer": "Başlatılacak program. Sunucu onu kendi PATH'inde arar.",
   "customProvider.acp.args": "Argümanlar",
@@ -201,7 +201,7 @@ export const messages = {
     "Bağımsız değişkenleri boşlukla ayırın. Boşluk içeren bir bağımsız değişkeni tırnak içine alın.",
   "customProvider.acp.usagePrompt": "Kullanım komutu",
   "customProvider.acp.usagePromptHint":
-    "OpenBot bunu en fazla 5 dakikada bir gönderir ve son yanıtı gösterir. Ajanın kendisinin yanıtladığı bir komut kullanın, örneğin /usage.",
+    "BrewBot bunu en fazla 5 dakikada bir gönderir ve son yanıtı gösterir. Ajanın kendisinin yanıtladığı bir komut kullanın, örneğin /usage.",
   "customProvider.acp.env": "Çevre değişkenleri",
   "customProvider.acp.env.name": "{number}. değişkenin adı",
   "customProvider.acp.env.value": "{number}. değişkenin değeri",
@@ -209,7 +209,7 @@ export const messages = {
   "customProvider.acp.env.add": "Yeni değişken ekle",
   "customProvider.acp.check": "Bağlantı",
   "customProvider.acp.checkRun": "Ajanı test et",
-  "customProvider.acp.checkIdle": "OpenBot, komutun yanıt verdiğinden emin olmak için onu bir kez çalıştırır.",
+  "customProvider.acp.checkIdle": "BrewBot, komutun yanıt verdiğinden emin olmak için onu bir kez çalıştırır.",
   "customProvider.acp.checking": "{command} çalıştırılıyor.",
   "customProvider.acp.checkOk": "{name} cevap verdi",
   "customProvider.acp.checkOkVersion": "{name} {version} cevap verdi",
@@ -221,10 +221,10 @@ export const messages = {
   "customProvider.acp.checkFailed": "Ajandan yanıt gelmedi",
   "customProvider.acp.trustTitle": "Bu komut sizin bilgisayarınızda çalıştırılır",
   "customProvider.acp.trustDescription":
-    "OpenBot, komutu kullanıcı hesabınızla başlatır. Ajan dosyaları okuyup değiştirebilir ve komut çalıştırabilir. Yalnızca güvendiğiniz bir ajanı ekleyin.",
+    "BrewBot, komutu kullanıcı hesabınızla başlatır. Ajan dosyaları okuyup değiştirebilir ve komut çalıştırabilir. Yalnızca güvendiğiniz bir ajanı ekleyin.",
   "customProvider.acp.hostTrustTitle": "Bu komut sunucuda çalışır",
   "customProvider.acp.hostTrustDescription":
-    "OpenBot bunu sunucunun kullanıcı hesabıyla başlatır. Ajan sunucudaki dosyaları okuyabilir, değiştirebilir ve orada komutlar çalıştırabilir. Yalnızca güvendiğiniz bir ajanı ekleyin.",
+    "BrewBot bunu sunucunun kullanıcı hesabıyla başlatır. Ajan sunucudaki dosyaları okuyabilir, değiştirebilir ve orada komutlar çalıştırabilir. Yalnızca güvendiğiniz bir ajanı ekleyin.",
   "customProvider.acp.submit": "Ajanı ekle",
   "customProvider.acp.editTitle": "Özel bir ACP ajanını düzenle",
   "customProvider.acp.submitEdit": "Ajanı güncelle",
@@ -240,9 +240,9 @@ export const messages = {
   "customProvider.acp.error.agentIdPattern":
     "Küçük harf, rakam veya tire kullanın; bir harf veya rakamla başlayın. En fazla 40 karakter kullanın.",
   "customProvider.agents.title": "Özel ajanlar",
-  "customProvider.agents.description": "OpenBot'un bu bilgisayarda çalıştırdığı ACP ajanları.",
+  "customProvider.agents.description": "BrewBot'un bu bilgisayarda çalıştırdığı ACP ajanları.",
 
-  "customProvider.agents.hostDescription": "OpenBot'un sunucunun bilgisayarında başlattığı ACP ajanları.",
+  "customProvider.agents.hostDescription": "BrewBot'un sunucunun bilgisayarında başlattığı ACP ajanları.",
   "customProvider.agents.empty": "Özel ajan henüz yok.",
   "customProvider.agents.add": "Ajanı ekle",
   "customProvider.agents.restart": "Ajanları yeniden çalıştır",
@@ -258,10 +258,10 @@ export const messages = {
   "customProvider.agents.confirmDescription":
     "Kayıtlı değişkenleri silinir ve onu kullanan her ajan varsayılan bir modele geçer.",
   "customProvider.agents.saveFailed": "Bu ajan kaydedilemedi.",
-  "customProvider.agents.saved.restarted": "Kaydedildi. Özel ajanlar OpenBot tarafından yeniden başlatıldı.",
+  "customProvider.agents.saved.restarted": "Kaydedildi. Özel ajanlar BrewBot tarafından yeniden başlatıldı.",
   "customProvider.agents.saved.skippedBusy": "Kaydedildi. Özel ajanlar, geçerli görev durduktan sonra yeniden başlar.",
   "customProvider.agents.saved.notRunning": "Kaydedildi. Özel ajanlar bir sonraki başlayışlarında okur.",
-  "customProvider.agents.removed.restarted": "Kaldırıldı. Özel ajanlar OpenBot tarafından yeniden başlatıldı.",
+  "customProvider.agents.removed.restarted": "Kaldırıldı. Özel ajanlar BrewBot tarafından yeniden başlatıldı.",
   "customProvider.agents.removed.skippedBusy":
     "Kaldırıldı. Özel ajanlar, geçerli görev durduktan sonra yeniden başlar.",
   "customProvider.agents.removed.notRunning": "Kaldırıldı. Özel ajanlar bir sonraki başlayışlarında okur.",

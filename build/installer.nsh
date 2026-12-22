@@ -51,7 +51,7 @@
 !macroend
 
 !macro customInstall
-  WriteRegStr SHCTX "Software\Classes\openbot" "" "URL:OpenBot invitations"
+  WriteRegStr SHCTX "Software\Classes\openbot" "" "URL:BrewBot invitations"
   WriteRegStr SHCTX "Software\Classes\openbot" "URL Protocol" ""
   WriteRegStr SHCTX "Software\Classes\openbot\DefaultIcon" "" "$appExe,0"
   WriteRegStr SHCTX "Software\Classes\openbot\shell\open\command" "" '"$appExe" "%1"'
@@ -60,7 +60,7 @@
 !macroend
 
 ; OpenBot keeps the agent workspaces in %USERPROFILE%\OpenBot (`src/backend/agent-store.ts`) and its
-; user data in %APPDATA%\OpenBot (`app.setName` in `src/main/index.ts`). The uninstaller deletes the
+; user data in %APPDATA%\BrewBot (`app.setName` in `src/main/index.ts`). The uninstaller deletes the
 ; installation folder, and an update moves each file in it to a temporary folder that it then
 ; deletes. An installation folder must not be one of these folders or a folder that holds one.
 ; Sets OUT to "1" when the folder in the variable PATH is such a folder, otherwise to "0". A
@@ -75,7 +75,7 @@
   ${endIf}
   ${if} ${PATH} != ""
     !insertmacro openBotHolds ${PATH} "$PROFILE\OpenBot" ${OUT}
-    !insertmacro openBotHolds ${PATH} "$APPDATA\OpenBot" ${OUT}
+    !insertmacro openBotHolds ${PATH} "$APPDATA\BrewBot" ${OUT}
   ${endIf}
   Pop $R9
   Pop $R8
@@ -117,8 +117,8 @@
       ${endIf}
     ${elseIf} ${FileExists} "$PROFILE\OpenBot\${APP_EXECUTABLE_FILENAME}"
       StrCpy $openBotDataFolderInstall "$PROFILE\OpenBot"
-    ${elseIf} ${FileExists} "$APPDATA\OpenBot\${APP_EXECUTABLE_FILENAME}"
-      StrCpy $openBotDataFolderInstall "$APPDATA\OpenBot"
+    ${elseIf} ${FileExists} "$APPDATA\BrewBot\${APP_EXECUTABLE_FILENAME}"
+      StrCpy $openBotDataFolderInstall "$APPDATA\BrewBot"
     ${endIf}
     !insertmacro openBotHoldsUserData $INSTDIR $0
     ${if} $0 == "1"
@@ -269,7 +269,7 @@
 
 ; The uninstaller and each update delete the whole installation folder. electron-builder adds an
 ; OpenBot subfolder only when the chosen path does not contain "OpenBot", so a choice such as
-; %USERPROFILE%\OpenBot (the agent workspaces) or %APPDATA%\OpenBot (the user data) would be
+; %USERPROFILE%\OpenBot (the agent workspaces) or %APPDATA%\BrewBot (the user data) would be
 ; deleted. Another account can also make a folder first and keep its rights on it. Use only a folder
 ; that does not exist or that holds this user's earlier installation. Until then, add an OpenBot
 ; subfolder. The app makes %USERPROFILE%\OpenBot only at its first start, so that folder can also not

@@ -2,8 +2,8 @@ import {
   type CustomWidgetDesign,
   WIDGET_FAMILY_SIZES,
   type WidgetPictureInfo,
-} from "@openbot/contracts/custom-widget-design";
-import type { CustomWidget, CustomWidgetPicture } from "@openbot/contracts/custom-widgets";
+} from "@brewbot/contracts/custom-widget-design";
+import type { CustomWidget, CustomWidgetPicture } from "@brewbot/contracts/custom-widgets";
 import { FilterMode, ImageFormat, MipmapMode, Skia } from "@shopify/react-native-skia";
 import { Directory, File } from "expo-file-system";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";

@@ -1,4 +1,4 @@
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+import type { RemoteMemberRole } from "@brewbot/contracts/signal-protocol/ticket";
 import { Effect, Option, Schema } from "effect";
 import type { HostState } from "./host-state-object";
 import type { HostTruthMembersAnswer, HostTruthMembershipAnswer } from "./host-truth-object";

@@ -3,28 +3,28 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot не удалось зарегистрировать серверы MCP в конфигурации Codex. Проверьте, что файл config.toml Codex корректен и доступен для записи, затем перезапустите OpenBot.",
+    "BrewBot не удалось зарегистрировать серверы MCP в конфигурации Codex. Проверьте, что файл config.toml Codex корректен и доступен для записи, затем перезапустите BrewBot.",
   "error.provider.computerUseConfig":
-    "OpenBot не удалось зарегистрировать Computer Use в конфигурации Codex. Проверьте, что ваш config.toml для Codex корректен и доступен для записи, затем перезапустите OpenBot. Чтобы продолжить без Computer Use, отключите его в настройках агента.",
-  "error.provider.codexUnresponsive": "Codex перестал отвечать, поэтому OpenBot завершил его процесс.",
-  "error.provider.acpUnresponsive": "{provider} не ответил вовремя, поэтому OpenBot завершил его процесс.",
+    "BrewBot не удалось зарегистрировать Computer Use в конфигурации Codex. Проверьте, что ваш config.toml для Codex корректен и доступен для записи, затем перезапустите BrewBot. Чтобы продолжить без Computer Use, отключите его в настройках агента.",
+  "error.provider.codexUnresponsive": "Codex перестал отвечать, поэтому BrewBot завершил его процесс.",
+  "error.provider.acpUnresponsive": "{provider} не ответил вовремя, поэтому BrewBot завершил его процесс.",
   "error.provider.acpSignInLost":
-    "{provider} потерял вход в аккаунт, поэтому OpenBot завершил его процесс. Отправьте сообщение ещё раз.",
+    "{provider} потерял вход в аккаунт, поэтому BrewBot завершил его процесс. Отправьте сообщение ещё раз.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} отклонил сообщение, поэтому OpenBot завершил его процесс. Отправьте сообщение ещё раз.",
+    "{provider} отклонил сообщение, поэтому BrewBot завершил его процесс. Отправьте сообщение ещё раз.",
   "error.provider.acpServerLost": "{provider} потерял соединение. Отправьте сообщение ещё раз.",
-  "error.provider.acpServerLostEnded": "{provider} потерял соединение, поэтому OpenBot завершил его процесс.",
+  "error.provider.acpServerLostEnded": "{provider} потерял соединение, поэтому BrewBot завершил его процесс.",
   "error.provider.acpSettingsTimedOut": "{provider} не ответил вовремя. Повторите попытку чуть позже.",
   "error.provider.acpPlanUsedUp":
     "{provider} сообщает, что лимит вашего тарифа исчерпан. Выберите другую модель или перейдите на более высокий тариф {provider}.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} не загрузил инструменты OpenBot, поэтому этот агент не может ими пользоваться и связываться с коллегами. Политика команды {provider} может блокировать локальные MCP-серверы. Попросите администратора команды разрешить их и повторите попытку.",
+    "{provider} не загрузил инструменты BrewBot, поэтому этот агент не может ими пользоваться и связываться с коллегами. Политика команды {provider} может блокировать локальные MCP-серверы. Попросите администратора команды разрешить их и повторите попытку.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} выполнил это сообщение без инструментов OpenBot, поэтому агент не смог связаться с коллегами, воспользоваться браузером или прикрепить файлы. Повторите попытку.",
+    "{provider} выполнил это сообщение без инструментов BrewBot, поэтому агент не смог связаться с коллегами, воспользоваться браузером или прикрепить файлы. Повторите попытку.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} не удалось запустить MCP-сервер {name}, поэтому ответ остановлен. Этот сервер находится в ваших собственных настройках {provider}, а не в OpenBot. Удалите или исправьте его там, затем начните новый чат.",
+    "{provider} не удалось запустить MCP-сервер {name}, поэтому ответ остановлен. Этот сервер находится в ваших собственных настройках {provider}, а не в BrewBot. Удалите или исправьте его там, затем начните новый чат.",
   "error.provider.endpointsReadOnly":
-    "Сохранённые эндпоинты записаны более новой версией OpenBot, или файл не читается. Обновите OpenBot, чтобы их изменить.",
+    "Сохранённые эндпоинты записаны более новой версией BrewBot, или файл не читается. Обновите BrewBot, чтобы их изменить.",
   "error.provider.endpointNoSecureStorage":
     "На этом компьютере нет защищённого хранилища, поэтому ключ API и заголовок сохранить нельзя. Удалите их или используйте эндпоинт без учётных данных.",
   "error.provider.endpointDuplicate":
@@ -35,14 +35,14 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "Этот компьютер не может прочитать сохранённый ключ API и заголовки. Введите ключ API и заголовки заново, чтобы ничего не потерялось.",
   "error.provider.discoveryTimeout": "Ответа от {host} не последовало в срок.",
-  "error.provider.discoveryUnreachable": "OpenBot не удалось подключиться к {host}.",
+  "error.provider.discoveryUnreachable": "BrewBot не удалось подключиться к {host}.",
   "error.provider.discoveryRedirect": "{host} отправил перенаправление. Введите конечный адрес сервера.",
   "error.provider.discoveryRefused": "{host} отклонил запрос. Проверьте ключ API и заголовки.",
   "error.provider.discoveryHttp": "{host} ответил с кодом HTTP {status}.",
   "error.provider.discoveryTooLarge": "Список моделей, полученный от {host}, чрезмерно большой.",
   "error.provider.discoveryInvalid": "От {host} пришёл не тот список моделей: нужен формат, совместимый с OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "Настройки обнаружения записаны более новой версией OpenBot, или файл не читается. Обновите OpenBot, чтобы их изменить.",
+    "Настройки обнаружения записаны более новой версией BrewBot, или файл не читается. Обновите BrewBot, чтобы их изменить.",
   "error.provider.detectionEntryInvalid":
     "Адрес должен быть URL с http:// или https:// без пароля, а папка — абсолютным путём.",
   "error.provider.detectionEntriesTooMany": "Адресов или папок слишком много.",
@@ -50,7 +50,7 @@ export const messages = {
   "error.provider.credentialFileTooLarge": "Файл с учётными данными провайдера чрезмерно велик.",
   "error.provider.environmentNameInvalid":
     "{name} — недопустимое имя переменной. Используйте буквы, цифры и _ и не начинайте с цифры.",
-  "error.provider.environmentNameReserved": "OpenBot задаёт {name} для этого провайдера. Удалите эту переменную.",
+  "error.provider.environmentNameReserved": "BrewBot задаёт {name} для этого провайдера. Удалите эту переменную.",
   "error.provider.environmentNameDuplicate": "{name} встречается в списке больше одного раза.",
   "error.provider.environmentValueTooLong": "Значение {name} слишком длинное.",
   "error.provider.environmentTooMany": "У провайдера может быть не больше {limit} переменных.",
@@ -78,36 +78,36 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "Контрольная сумма лицензии Bun не совпала.",
   "error.provider.bunxDamaged": "Программа запуска менеджера пакетов Bun отсутствует или повреждена.",
   "error.provider.releaseSourcesUnreachable":
-    "OpenBot не удалось подключиться к источникам релизов провайдера. Проверьте подключение и повторите попытку.",
+    "BrewBot не удалось подключиться к источникам релизов провайдера. Проверьте подключение и повторите попытку.",
   "error.provider.runtimesUnsupported": "На этой платформе среды выполнения провайдеров не поддерживаются.",
-  "error.provider.closing": "OpenBot завершает работу.",
+  "error.provider.closing": "BrewBot завершает работу.",
   "error.provider.removeWhileOn": "Выключите провайдера, прежде чем удалять его загрузку.",
   "error.provider.removeWhileDownloading": "Дождитесь окончания загрузки, затем удалите её.",
   "error.provider.removeIncomplete": "Программа использует файлы этого CLI. Закройте её и повторите попытку.",
   "error.provider.removeDownloadsFailed": "Не удалось удалить загруженные CLI: {providers}.",
-  "error.provider.cliOverride": "Прежде чем обновлять через OpenBot, уберите явно заданный путь к CLI.",
+  "error.provider.cliOverride": "Прежде чем обновлять через BrewBot, уберите явно заданный путь к CLI.",
   "error.provider.runtimeUpdateIncomplete": "Обновление среды выполнения не завершилось.",
   "error.provider.downloadHttp": "Не удалось скачать среду выполнения: HTTP {status}.",
   "error.provider.downloadNoData": "При скачивании среды выполнения не получено данных.",
   "error.provider.downloadStalled":
     "Загрузка остановилась, потому что данные не поступали в течение минуты. Проверьте подключение к интернету и повторите попытку.",
   "error.provider.downloadUnreachable":
-    "OpenBot не смог скачать файл среды выполнения. Проверьте подключение к интернету и повторите попытку.",
+    "BrewBot не смог скачать файл среды выполнения. Проверьте подключение к интернету и повторите попытку.",
   "error.provider.downloadSize": "У скачанной среды выполнения неожиданный размер.",
   "error.provider.downloadIntegrity": "Скачанная среда выполнения не прошла проверку целостности.",
   "error.provider.runtimeReplacing": "Не удалось установить среду выполнения: её заменяет другой экземпляр.",
   "error.provider.runtimeFilesInUse":
     "Не удалось установить среду выполнения: другая программа держит её файлы открытыми. Закройте её и повторите попытку.",
   "error.provider.runtimeInstallFailed":
-    "Загрузка завершена, но OpenBot не смог установить файлы. Их может блокировать антивирус или другая программа. Повторите попытку.",
-  "error.provider.runtimeSetupFailed": "OpenBot не смог завершить настройку. Повторите попытку.",
+    "Загрузка завершена, но BrewBot не смог установить файлы. Их может блокировать антивирус или другая программа. Повторите попытку.",
+  "error.provider.runtimeSetupFailed": "BrewBot не смог завершить настройку. Повторите попытку.",
   "error.provider.metadataHttp": "Не удалось скачать метаданные среды выполнения: HTTP {status}.",
   "error.provider.metadataIntegrity": "Проверка целостности метаданных среды выполнения не пройдена.",
   "error.provider.diskSpace": "Для этого провайдера не хватает свободного места на диске.",
   "error.provider.unexpectedVersion": "Среда выполнения провайдера сообщила неожиданную версию.",
   "error.provider.metadataNoData": "При скачивании метаданных среды выполнения не получено данных.",
   "error.provider.metadataTooLarge": "Метаданные среды выполнения чрезмерно велики.",
-  "error.provider.requestFailed": "OpenBot не удалось загрузить {url}. {reason}",
+  "error.provider.requestFailed": "BrewBot не удалось загрузить {url}. {reason}",
   "error.provider.installRecordMismatch": "Запись об установке среды выполнения не сходится.",
   "error.provider.runtimeChecksum": "Контрольная сумма среды выполнения провайдера не совпала.",
   "error.provider.codexReleaseShape": "У выпуска Codex неожиданная структура.",
@@ -149,30 +149,30 @@ export const messages = {
   "error.provider.noModelNamed": "У {provider} нет доступных моделей.",
   "error.provider.acpModelsNotLoaded": "{provider} не смог загрузить свои модели. Отправьте сообщение ещё раз.",
   "error.provider.acpNoModels":
-    "ACP CLI не объявил ни одной модели ACP. OpenBot не будет подбирать запасную модель наугад.",
+    "ACP CLI не объявил ни одной модели ACP. BrewBot не будет подбирать запасную модель наугад.",
   "error.provider.endpointRemoveBusy":
     "Дождитесь завершения активного хода и очереди, прежде чем удалять этот эндпоинт.",
-  "error.provider.codexOutdated": "Codex CLI {version} устарел. OpenBot требует версию 0.156.0 или новее.",
+  "error.provider.codexOutdated": "Codex CLI {version} устарел. BrewBot требует версию 0.156.0 или новее.",
   "error.provider.codexNotStarted": "Codex CLI найден, но его не удалось запустить.",
   "error.provider.codexNotStartedHint":
     "Codex CLI найден, но его не удалось запустить. Выполните `codex --version` в новом терминале.",
   "error.provider.codexManagedNotStarted":
-    "ChatGPT загружен, но запустить его не удалось. Загрузите его заново в OpenBot.",
-  "error.provider.codexMissing": "ChatGPT не скачан. Скачайте его в OpenBot, чтобы продолжить.",
-  "error.provider.claudeOutdated": "Claude Code {version} устарел. OpenBot требует версию 2.1.232 или новее.",
+    "ChatGPT загружен, но запустить его не удалось. Загрузите его заново в BrewBot.",
+  "error.provider.codexMissing": "ChatGPT не скачан. Скачайте его в BrewBot, чтобы продолжить.",
+  "error.provider.claudeOutdated": "Claude Code {version} устарел. BrewBot требует версию 2.1.232 или новее.",
   "error.provider.claudeNotStarted": "Claude CLI найден, но его не удалось запустить.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI найден, но его не удалось запустить. Выполните `claude --version` в новом терминале.",
   "error.provider.claudeManagedNotStarted":
-    "Claude загружен, но запустить его не удалось. Загрузите его заново в OpenBot.",
-  "error.provider.claudeMissing": "Claude не скачан. Скачайте его в OpenBot, чтобы продолжить.",
-  "error.provider.grokOutdated": "Grok CLI {version} устарел. OpenBot требует версию 1.0.5 или новее.",
+    "Claude загружен, но запустить его не удалось. Загрузите его заново в BrewBot.",
+  "error.provider.claudeMissing": "Claude не скачан. Скачайте его в BrewBot, чтобы продолжить.",
+  "error.provider.grokOutdated": "Grok CLI {version} устарел. BrewBot требует версию 1.0.5 или новее.",
   "error.provider.grokNotStarted": "Grok CLI найден, но его не удалось запустить.",
   "error.provider.grokNotStartedHint":
     "Grok CLI найден, но его не удалось запустить. Выполните `grok --version` в новом терминале.",
-  "error.provider.grokMissing": "Grok не скачан. Скачайте его в OpenBot, чтобы продолжить.",
+  "error.provider.grokMissing": "Grok не скачан. Скачайте его в BrewBot, чтобы продолжить.",
   "error.provider.opencodeNotStarted": "OpenCode не стартовал. Запустите в терминале `opencode --version`.",
-  "error.provider.opencodeMissing": "OpenCode не скачан. Скачайте его в OpenBot, чтобы продолжить.",
+  "error.provider.opencodeMissing": "OpenCode не скачан. Скачайте его в BrewBot, чтобы продолжить.",
   "error.provider.codexVersionUnreadable": "Версию Codex CLI определить не удалось.",
   "error.provider.claudeVersionUnreadable": "Версию Claude CLI определить не удалось.",
   "error.provider.grokVersionUnreadable": "Версию Grok CLI определить не удалось.",
@@ -181,18 +181,18 @@ export const messages = {
   "error.provider.connectBeforeProfile": "Прежде чем создавать профиль, подключите выбранного провайдера.",
   "error.provider.cliNotReady": "CLI {provider} не готов или не выполнен вход.",
   "error.provider.cliTimedOut":
-    "{provider} не успел ответить. Возможно, компьютер перегружен. OpenBot попробует снова.",
+    "{provider} не успел ответить. Возможно, компьютер перегружен. BrewBot попробует снова.",
   "error.provider.cliTimedOutRefresh":
     "{provider} не успел ответить. Возможно, компьютер перегружен. Чтобы попробовать снова, обновите список провайдеров.",
   "error.provider.stoppedBeforeStart": "{provider} остановился до начала этого сообщения. Отправьте сообщение ещё раз.",
   "error.provider.sessionStartTimedOut":
-    "{provider} не открыл новый чат вовремя, поэтому это сообщение не началось. На компьютере, где работает OpenBot, откройте «Провайдеры», выберите {provider} и нажмите «Перезапустить». Затем попробуйте ещё раз.",
+    "{provider} не открыл новый чат вовремя, поэтому это сообщение не началось. На компьютере, где работает BrewBot, откройте «Провайдеры», выберите {provider} и нажмите «Перезапустить». Затем попробуйте ещё раз.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} не открыл этот чат вовремя, поэтому это сообщение не началось. На компьютере, где работает OpenBot, откройте «Провайдеры», выберите {provider} и нажмите «Перезапустить». Затем попробуйте ещё раз.",
+    "{provider} не открыл этот чат вовремя, поэтому это сообщение не началось. На компьютере, где работает BrewBot, откройте «Провайдеры», выберите {provider} и нажмите «Перезапустить». Затем попробуйте ещё раз.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} не открыл этот чат вовремя, поэтому это сообщение не началось. Отправьте сообщение ещё раз.",
   "error.provider.serviceUnreachable":
-    "{provider} не может подключиться к своему сервису. Проверьте подключение к интернету. OpenBot повторит попытку.",
+    "{provider} не может подключиться к своему сервису. Проверьте подключение к интернету. BrewBot повторит попытку.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} не может подключиться к своему сервису. Проверьте подключение к интернету, затем обновите провайдеров.",
   "error.provider.serviceUnreachableTryAgain":
@@ -200,9 +200,9 @@ export const messages = {
   "error.provider.acpStartTimedOut": "{provider} не завершил запуск за {seconds} с. Возможно, компьютер занят.",
   "error.provider.acpModelsTimedOut": "{provider} не вывел список моделей за {seconds} с. Возможно, компьютер занят.",
   "error.provider.startStopped":
-    "{provider} несколько раз подряд не запустился, поэтому OpenBot перестал пытаться. Обновите провайдеров, чтобы повторить попытку.",
+    "{provider} несколько раз подряд не запустился, поэтому BrewBot перестал пытаться. Обновите провайдеров, чтобы повторить попытку.",
   "error.provider.startPaused":
-    "{provider} не запустился несколько раз подряд. OpenBot попробует снова при следующем сообщении или автозадаче. Чтобы попробовать сейчас, обновите провайдеров.",
+    "{provider} не запустился несколько раз подряд. BrewBot попробует снова при следующем сообщении или автозадаче. Чтобы попробовать сейчас, обновите провайдеров.",
   "error.provider.tempDiskSpace":
     "Для запуска {provider} нужно не меньше 1 ГБ свободного места на диске. Освободите место, затем обновите провайдеров.",
   "error.provider.noCodeSignIn": "В {provider} нельзя войти по коду.",
@@ -215,16 +215,16 @@ export const messages = {
   "error.provider.codeLoginUnsupported":
     "Этот сервер не поддерживает вход со вставленным кодом. Выполните вход на компьютере сервера, в его браузере.",
   "error.provider.claudeLoginNotSaved":
-    "Claude не удалось сохранить вход на Mac. Перезапустите Mac, на котором работает OpenBot, и снова подключите Claude.",
+    "Claude не удалось сохранить вход на Mac. Перезапустите Mac, на котором работает BrewBot, и снова подключите Claude.",
   "error.provider.cliBusyRetry": "{provider} CLI выполняет ход. Дождитесь его завершения и повторите попытку.",
   "error.provider.cliSigningIn": "CLI {provider} выполняет вход. Завершите или отмените вход, затем обновите.",
   "error.provider.cliBusyUpdate": "{provider} CLI выполняет ход. Дождитесь его завершения, затем обновите.",
-  "error.provider.cliSelectFailed": "OpenBot не удалось выбрать установленный управляемый CLI.",
+  "error.provider.cliSelectFailed": "BrewBot не удалось выбрать установленный управляемый CLI.",
   "error.provider.noAuthenticatedAccount": "{provider} не вернул аутентифицированную учётную запись.",
   "error.provider.codexModelProvider":
     "Codex на этом компьютере использует другого поставщика моделей, и этот поставщик не использует вход в ChatGPT или ключ API OpenAI. Агенты ChatGPT уже могут использовать этого поставщика. Чтобы использовать аккаунт ChatGPT, снова выберите OpenAI как поставщика моделей Codex.",
   "error.provider.signInExpired": "Срок входа в {provider} истёк. Войдите снова, чтобы продолжить.",
-  "error.provider.cliActivateFailed": "OpenBot не удалось активировать управляемый CLI.",
+  "error.provider.cliActivateFailed": "BrewBot не удалось активировать управляемый CLI.",
   "error.provider.noMainlandChinaSignIn": "У {provider} нет входа для материкового Китая.",
   "error.provider.cliNewVersionNotStarted": "Новая версия не запустилась.",
   "error.provider.cliBusyReconnect":
@@ -253,19 +253,19 @@ export const messages = {
   "error.provider.customEndpointEffortRefused":
     "Эндпоинт «{provider}» отклонил уровень усилий этой модели. В разделе «Настройки сервера → Провайдеры» измените «{provider}». В поле «Уровень усилий» оставьте только уровни, которые принимает эта модель, или выберите «Без рассуждений». Затем повторите попытку.",
   "error.provider.customEndpointNotFound":
-    "OpenBot не может найти {host} — адрес эндпоинта «{provider}». Проверьте его базовый URL в разделе «Настройки сервера → Провайдеры». Если адрес верный, проверьте сетевое подключение компьютера, на котором работает OpenBot. Затем повторите попытку.\n{detail}",
+    "BrewBot не может найти {host} — адрес эндпоинта «{provider}». Проверьте его базовый URL в разделе «Настройки сервера → Провайдеры». Если адрес верный, проверьте сетевое подключение компьютера, на котором работает BrewBot. Затем повторите попытку.\n{detail}",
   "error.provider.customEndpointRefused":
     "Эндпоинт «{provider}» по адресу {host} не принял подключение или закрыл его. Убедитесь, что его сервер работает и что брандмауэр или прокси его не блокирует. Затем повторите попытку.\n{detail}",
   "error.provider.customEndpointCertificate":
-    "Компьютер, на котором работает OpenBot, не доверяет сертификату безопасности эндпоинта «{provider}» по адресу {host}. В разделе «Настройки сервера → Провайдеры» укажите адрес с доверенным сертификатом или добавьте сертификат на этот компьютер. Затем повторите попытку.\n{detail}",
+    "Компьютер, на котором работает BrewBot, не доверяет сертификату безопасности эндпоинта «{provider}» по адресу {host}. В разделе «Настройки сервера → Провайдеры» укажите адрес с доверенным сертификатом или добавьте сертификат на этот компьютер. Затем повторите попытку.\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "OpenBot не удалось подключиться к эндпоинту «{provider}» по адресу {host}. Проверьте его базовый URL в разделе «Настройки сервера → Провайдеры» и сетевое подключение компьютера, на котором работает OpenBot. Затем повторите попытку.\n{detail}",
+    "BrewBot не удалось подключиться к эндпоинту «{provider}» по адресу {host}. Проверьте его базовый URL в разделе «Настройки сервера → Провайдеры» и сетевое подключение компьютера, на котором работает BrewBot. Затем повторите попытку.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "Срок действия API-ключа OpenCode истёк. Создайте новый ключ в OpenCode Console, вставьте его в настройках OpenCode, затем повторите попытку.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go отклонил сохранённый API-ключ. Возможно, срок действия ключа истёк. Создайте новый ключ в OpenCode Console, вставьте его в настройках OpenCode, затем повторите попытку.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode не использовал ключ, сохранённый в OpenBot. Он использовал другой ключ OpenCode Go, который OpenCode хранит сам, и OpenCode Go отклонил этот ключ. Чтобы удалить этот ключ, выполните `opencode auth logout opencode-go` в терминале на компьютере, где работает агент, и выберите ключ. Затем повторите попытку.",
+    "OpenCode не использовал ключ, сохранённый в BrewBot. Он использовал другой ключ OpenCode Go, который OpenCode хранит сам, и OpenCode Go отклонил этот ключ. Чтобы удалить этот ключ, выполните `opencode auth logout opencode-go` в терминале на компьютере, где работает агент, и выберите ключ. Затем повторите попытку.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go отклонил запрос. Новый API-ключ это не исправит. Возможно, ваш план OpenCode Go не активен или OpenCode Go блокирует вашу сеть: некоторые сервисы блокируют VPN, прокси или некоторые страны. Проверьте в OpenCode Console, что план активен, или отключите VPN, затем повторите попытку. Также можно выбрать другую модель.",
   "error.provider.opencodeServiceFailure":
@@ -274,7 +274,7 @@ export const messages = {
     "OpenCode не смог сохранить этот ход в своём хранилище, поэтому ход остановлен. Отправьте сообщение ещё раз. Если это происходит часто, запускайте меньше агентов OpenCode одновременно и проверьте, что на диске есть свободное место.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode остановился, потому что агент открыл слишком большой для него файл. Из-за этого работа всех агентов OpenCode остановилась одновременно. Отправьте сообщение ещё раз. Попросите агентов не открывать файлы больше примерно 7 МБ.",
-  "error.provider.opencodeStillStarting": "OpenCode не успел загрузиться. OpenBot попробует снова.",
+  "error.provider.opencodeStillStarting": "OpenCode не успел загрузиться. BrewBot попробует снова.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode не может подключиться к своей локальной службе на компьютере, где он работает. Это может блокировать брандмауэр, программа безопасности, прокси или VPN. Разрешите OpenCode в этой программе и попробуйте снова.",
   "error.provider.opencodeRateLimited":
@@ -284,11 +284,11 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "Провайдер модели OpenCode сообщил о недопустимом запросе загрузки. Выберите другую модель и продолжите. Проверьте сохранённые регулярные задачи, прежде чем создавать их заново.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "Эта модель не может прочитать файл или изображение в этом чате. OpenBot начал новый сеанс OpenCode с историей чата. Отправьте сообщение ещё раз без файла или выберите модель, которая читает файлы. Если вы добавили эту модель в своего провайдера, снимите отметку «Изображения» в разделе «Принимает» в его настройках.",
+    "Эта модель не может прочитать файл или изображение в этом чате. BrewBot начал новый сеанс OpenCode с историей чата. Отправьте сообщение ещё раз без файла или выберите модель, которая читает файлы. Если вы добавили эту модель в своего провайдера, снимите отметку «Изображения» в разделе «Принимает» в его настройках.",
   "error.provider.opencodeOutOfMemory":
-    "Серверу модели не хватило памяти для этого чата. Начните новый чат или загрузите модель с меньшей длиной контекста и укажите такое же окно в настройках её провайдера в OpenBot.",
+    "Серверу модели не хватило памяти для этого чата. Начните новый чат или загрузите модель с меньшей длиной контекста и укажите такое же окно в настройках её провайдера в BrewBot.",
   "error.provider.opencodeContextTooSmall":
-    "Этот чат не помещается в контекстное окно модели. В Ollama или LM Studio загрузите модель с большей длиной контекста и укажите такое же окно в настройках её провайдера в OpenBot. Или выберите модель побольше.",
+    "Этот чат не помещается в контекстное окно модели. В Ollama или LM Studio загрузите модель с большей длиной контекста и укажите такое же окно в настройках её провайдера в BrewBot. Или выберите модель побольше.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "Тариф провайдера моделей принимает только {limit} токенов в минуту. Этому сообщению нужно {requested} токенов, потому что оно также содержит инструкции и инструменты агента. Ожидание или более короткое сообщение не поможет. Выберите другую модель или тариф побольше в аккаунте провайдера.",
   "error.provider.opencodeFreeLimit":
@@ -312,7 +312,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "Провайдер модели заблокировал это сообщение из-за своих правил безопасности. Отправьте запрос снова другими словами. Если он заблокирует и следующие сообщения, начните новый чат или выберите другую модель.",
   "error.provider.opencodeNetwork":
-    "OpenCode не удалось подключиться к провайдеру модели. Проверьте сетевое подключение компьютера, на котором работает OpenBot, затем повторите попытку.\n{detail}",
+    "OpenCode не удалось подключиться к провайдеру модели. Проверьте сетевое подключение компьютера, на котором работает BrewBot, затем повторите попытку.\n{detail}",
   "error.provider.codexStateBusy":
     "ChatGPT ещё готовит локальную историю после предыдущего запуска. Подождите несколько минут и повторите попытку.",
   "error.provider.codexWorkspaceMissing":
@@ -320,7 +320,7 @@ export const messages = {
   "error.provider.codexThreadInUse":
     "Этот чат открыт в другом приложении Codex, например в приложении Codex для компьютера, Codex CLI или расширении IDE. Писать в чат Codex может только одно приложение одновременно. Закройте чат в том приложении, затем отправьте сообщение ещё раз.",
   "error.provider.realtimeLimitZero":
-    "Linux остановил провайдера, потому что у OpenBot ограничение процессорного времени реального времени равно 0. Это ограничение задаёт ваша система. Установите и запустите rtkit (`rtkit-daemon`), выполните `systemctl --user restart xdg-desktop-portal`, затем перезапустите OpenBot. Один перезапуск xdg-desktop-portal не поможет, пока rtkit не установлен.",
+    "Linux остановил провайдера, потому что у BrewBot ограничение процессорного времени реального времени равно 0. Это ограничение задаёт ваша система. Установите и запустите rtkit (`rtkit-daemon`), выполните `systemctl --user restart xdg-desktop-portal`, затем перезапустите BrewBot. Один перезапуск xdg-desktop-portal не поможет, пока rtkit не установлен.",
   "error.provider.cpuUnsupported":
     "Процессор этого компьютера не может запустить этого провайдера. Используйте другого провайдера.",
   "error.provider.largeMemoryPages":
@@ -357,19 +357,19 @@ export const messages = {
     "{provider} остановился, когда на этом сервере было мало памяти. Пусть одновременно работает меньше агентов, затем отправьте сообщение ещё раз.",
   "error.provider.lowMemoryStoppedHosted":
     "{provider} остановился, когда на этом сервере было мало памяти. Пусть одновременно работает меньше агентов, затем отправьте сообщение ещё раз. Более крупный тариф даёт серверу больше памяти.",
-  "error.provider.chatgptPageFailed": "OpenBot не удалось открыть страницу подключения ChatGPT.",
+  "error.provider.chatgptPageFailed": "BrewBot не удалось открыть страницу подключения ChatGPT.",
   "error.provider.noneReady": "Нет готового провайдера агентов.",
   "error.provider.claudeTurnActive": "Дождитесь завершения активного хода Claude, прежде чем обновлять его контекст.",
   "error.provider.codexLoginRequired": "Для Codex нужен вход по подписке ChatGPT. Выполните `codex login`.",
-  "error.provider.cliUpdateFailed": "OpenBot не удалось обновить {provider} CLI. {reason}",
+  "error.provider.cliUpdateFailed": "BrewBot не удалось обновить {provider} CLI. {reason}",
   "error.provider.tryAgain": "Попробуйте ещё раз.",
   "error.provider.noAgentProcess": "Для этого агента у {provider} нет работающего процесса.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} завершил работу, не дождавшись запуска процесса агента.",
   "error.provider.archiveUnreadable": "Архив среды выполнения нельзя прочитать, или у него неподдерживаемый формат.",
-  "error.provider.antigravityMissing": "Gemini не скачан. Скачайте его в OpenBot, чтобы продолжить.",
+  "error.provider.antigravityMissing": "Gemini не скачан. Скачайте его в BrewBot, чтобы продолжить.",
   "error.provider.antigravityNotStarted": "Сервер Gemini найден, но его версию не удаётся прочитать.",
   "error.provider.antigravityOverrideInvalid":
-    "Сервер Gemini из OPENBOT_ANTIGRAVITY_PATH не найден или не является исполняемым. Исправьте путь или удалите переменную, затем перезапустите OpenBot.",
+    "Сервер Gemini из OPENBOT_ANTIGRAVITY_PATH не найден или не является исполняемым. Исправьте путь или удалите переменную, затем перезапустите BrewBot.",
   "error.provider.antigravityVersionUnreadable": "Версию сервера Gemini определить не удалось.",
   "error.provider.antigravitySignIn": "Чтобы использовать Gemini, войдите через Google.",
   "error.provider.antigravityModelAtCapacity":
@@ -392,11 +392,11 @@ export const messages = {
     "Gemini отклонил этот запрос. Выберите другую модель и отправьте сообщение снова. Если ошибка повторится, начните новый чат.\n{detail}",
   "error.provider.antigravityNetwork": "Gemini потерял соединение. Отправьте сообщение ещё раз. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini отклонил этот запрос и не указал причину. OpenBot начал новый сеанс Gemini с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите другую модель.",
+    "Gemini отклонил этот запрос и не указал причину. BrewBot начал новый сеанс Gemini с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите другую модель.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini не смог прочитать сохранённую историю этого чата. OpenBot начал новый сеанс Gemini с историей чата. Отправьте сообщение ещё раз.",
+    "Gemini не смог прочитать сохранённую историю этого чата. BrewBot начал новый сеанс Gemini с историей чата. Отправьте сообщение ещё раз.",
   "error.provider.acpTurnStuck":
-    "{provider} не завершил предыдущий ход, поэтому не принял это сообщение. OpenBot начал новый сеанс {provider} с историей чата. Отправьте сообщение ещё раз.",
+    "{provider} не завершил предыдущий ход, поэтому не принял это сообщение. BrewBot начал новый сеанс {provider} с историей чата. Отправьте сообщение ещё раз.",
   "error.provider.antigravityLicenseRefused":
     "Google сообщает, что у вашего аккаунта нет лицензии на эту модель. Выберите другую модель и отправьте сообщение снова.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -416,7 +416,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Архив Cursor содержит неожиданный файл.",
   "error.provider.cursorChecksum": "Контрольная сумма среды выполнения Cursor не совпала.",
   "error.provider.cursorReleaseShape": "У выпуска Cursor неожиданная структура.",
-  "error.provider.cursorMissing": "Cursor не скачан. Скачайте его в OpenBot, чтобы продолжить.",
+  "error.provider.cursorMissing": "Cursor не скачан. Скачайте его в BrewBot, чтобы продолжить.",
   "error.provider.cursorNotStarted": "Агент Cursor найден, но его версию не удаётся прочитать.",
   "error.provider.cursorVersionUnreadable": "Версию агента Cursor определить не удалось.",
   "error.provider.cursorSignIn": "Чтобы использовать Cursor, войдите в Cursor или задайте CURSOR_API_KEY.",
@@ -432,16 +432,16 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Пакет Cline не совпадает с записью в каталоге сред выполнения.",
   "error.provider.clineChecksum": "Контрольная сумма среды выполнения Cline не совпала.",
   "error.provider.clineLicenseChecksum": "Контрольная сумма лицензии Cline не совпала.",
-  "error.provider.clineMissing": "Cline не скачан. Скачайте его в OpenBot, чтобы продолжить.",
-  "error.provider.clineOutdated": "Cline CLI {version} устарел. OpenBot требует версию 3.0.68 или новее.",
+  "error.provider.clineMissing": "Cline не скачан. Скачайте его в BrewBot, чтобы продолжить.",
+  "error.provider.clineOutdated": "Cline CLI {version} устарел. BrewBot требует версию 3.0.68 или новее.",
   "error.provider.clineNotStarted": "Cline не стартовал. Запустите в терминале `cline --version`.",
   "error.provider.clineVersionUnreadable": "Версию Cline CLI определить не удалось.",
   "error.provider.clineSignIn": "Чтобы использовать Cline, войдите в Cline или задайте CLINE_API_KEY.",
   "error.provider.kimiArchivePath": "В архиве Kimi неожиданный путь.",
   "error.provider.kimiChecksum": "Контрольная сумма среды выполнения Kimi не совпадает.",
   "error.provider.kimiLicenseChecksum": "Контрольная сумма лицензии Kimi не совпадает.",
-  "error.provider.kimiMissing": "Kimi не загружен. Загрузите его в OpenBot, чтобы продолжить.",
-  "error.provider.kimiOutdated": "Kimi CLI {version} слишком старый. OpenBot требует версию 1.52.0 или новее.",
+  "error.provider.kimiMissing": "Kimi не загружен. Загрузите его в BrewBot, чтобы продолжить.",
+  "error.provider.kimiOutdated": "Kimi CLI {version} слишком старый. BrewBot требует версию 1.52.0 или новее.",
   "error.provider.kimiNotStarted": "Kimi не удалось запустить. Выполните `kimi --version` в терминале.",
   "error.provider.kimiVersionUnreadable": "Не удалось прочитать версию Kimi CLI.",
   "error.provider.kimiSignIn": "Войдите через Kimi Code, чтобы использовать Kimi.",
@@ -467,7 +467,7 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes не смог завершить этот ход, потому что провайдер модели вернул ошибку. Следуйте сообщению провайдера ниже или выберите другую модель для этого агента и отправьте сообщение ещё раз.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes отклонил это сообщение до начала работы. Отправьте его ещё раз. Если Hermes отклоняет каждое сообщение, перезапустите OpenBot на компьютере, где работает этот агент.",
+    "Hermes отклонил это сообщение до начала работы. Отправьте его ещё раз. Если Hermes отклоняет каждое сообщение, перезапустите BrewBot на компьютере, где работает этот агент.",
   "error.provider.hermesConnectionLost":
     "Hermes потерял соединение во время этого сообщения, поэтому не знает, завершена ли работа. Проверьте, что сделал агент, прежде чем отправить сообщение ещё раз.",
   "error.provider.hermesModelSwitchFailed":
@@ -478,31 +478,31 @@ export const messages = {
     "Модель остановилась, не закончив ответ. Отправьте сообщение ещё раз или выберите другую модель для этого агента.",
   "error.provider.usageLimitReached": "Учётная запись достигла лимита использования.",
   "error.provider.claudeContextFull":
-    "Этот чат стал слишком длинным для Claude. OpenBot начал новую сессию Claude Code с историей чата. Повторите попытку.",
+    "Этот чат стал слишком длинным для Claude. BrewBot начал новую сессию Claude Code с историей чата. Повторите попытку.",
   "error.provider.codexContextFull":
-    "Этот чат стал слишком длинным для {provider}. OpenBot начал новый сеанс {provider} с недавней историей чата. Отправьте сообщение ещё раз. Если это сообщение появится снова, откройте настройки агента и начните новый чат.",
+    "Этот чат стал слишком длинным для {provider}. BrewBot начал новый сеанс {provider} с недавней историей чата. Отправьте сообщение ещё раз. Если это сообщение появится снова, откройте настройки агента и начните новый чат.",
   "error.provider.codexContextRestarted":
-    "Этот чат стал слишком длинным для {provider}. OpenBot начал новый сеанс {provider} с недавней историей чата и отправил ваше сообщение ещё раз.",
+    "Этот чат стал слишком длинным для {provider}. BrewBot начал новый сеанс {provider} с недавней историей чата и отправил ваше сообщение ещё раз.",
   "error.provider.claudeApiKeyNoCredit":
     "На API-ключе Anthropic нет кредитов API. Тариф Claude не оплачивает запросы с API-ключом. Пополните кредиты в Anthropic Console или войдите в Claude в настройках и выберите аккаунт Claude в меню моделей агента.",
   "error.provider.claudeAccountNoCredit":
     "На аккаунте Claude слишком мало кредитов. Некоторые запросы, например в быстром режиме, расходуют кредиты использования, даже когда в тарифе Claude ещё есть лимит. Пополните кредиты использования в аккаунте Claude или выберите другую модель в меню моделей агента.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code использует недействительный ключ API Anthropic вместо вашего плана Claude. Удалите ключ из настроек Claude Code или из переменных среды, затем перезапустите OpenBot.",
+    "Claude Code использует недействительный ключ API Anthropic вместо вашего плана Claude. Удалите ключ из настроек Claude Code или из переменных среды, затем перезапустите BrewBot.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code отправляет запросы на {host}, а не в Anthropic: этот адрес API задан в настройках Claude Code или в переменных окружения. {host} отклонил запрос из-за баланса аккаунта, а не из-за тарифа Claude. Пополните баланс аккаунта {host} или выберите другую модель в меню моделей агента.\n{detail}",
   "error.provider.claudeServiceBlocked":
     "Сервис Claude заблокировал этот запрос. Обычно это короткий сбой на стороне Claude, а не проблема с вашим аккаунтом. Отправьте сообщение снова через несколько минут.",
   "error.provider.foreignReasoning":
-    "{provider} не принял прежние рассуждения в этом чате, потому что их получила другая учётная запись или другой ключ API. OpenBot начал новый сеанс {provider} с историей чата. Повторите попытку.",
+    "{provider} не принял прежние рассуждения в этом чате, потому что их получила другая учётная запись или другой ключ API. BrewBot начал новый сеанс {provider} с историей чата. Повторите попытку.",
   "error.provider.blankHistoryText":
-    "Модель не приняла этот чат, потому что в его сохранённой истории есть пустое сообщение. OpenBot начал новую сессию {provider} с историей чата. Повторите попытку.",
+    "Модель не приняла этот чат, потому что в его сохранённой истории есть пустое сообщение. BrewBot начал новую сессию {provider} с историей чата. Повторите попытку.",
   "error.provider.duplicateToolResult":
-    "Модель не приняла этот чат, потому что в его сохранённой истории есть два результата одного вызова инструмента. OpenBot начал новую сессию {provider} с историей чата. Повторите попытку.",
+    "Модель не приняла этот чат, потому что в его сохранённой истории есть два результата одного вызова инструмента. BrewBot начал новую сессию {provider} с историей чата. Повторите попытку.",
   "error.provider.codexHistoryItemMissing":
-    "Codex не смог продолжить этот чат, потому что в его сохранённой истории не хватает элемента. OpenBot начал новую сессию Codex с историей чата. Повторите попытку.",
+    "Codex не смог продолжить этот чат, потому что в его сохранённой истории не хватает элемента. BrewBot начал новую сессию Codex с историей чата. Повторите попытку.",
   "error.provider.codexRequestRefused":
-    "{provider} отклонил запрос этого чата и не указал причину. Это может произойти в длинном чате с большим количеством изображений. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
+    "{provider} отклонил запрос этого чата и не указал причину. Это может произойти в длинном чате с большим количеством изображений. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
   "error.provider.codexSafetyBlocked":
     "{provider} заблокировал это сообщение из-за своих правил безопасности: {reason} Агент больше не видит это сообщение, поэтому оно не мешает вашим следующим сообщениям. Отправьте запрос снова другими словами.",
   "error.provider.codexSafetyBlockedKept":
@@ -518,42 +518,42 @@ export const messages = {
   "error.provider.claudeSafetyBlockedKept":
     "{provider} заблокировал это сообщение из-за своих правил безопасности. Если {provider} блокирует и ваши следующие сообщения, начните новый чат.",
   "error.provider.codexAudioRefused":
-    "Эта модель не может слушать аудио, поэтому она не приняла звук в этом чате. OpenBot начал новый сеанс Codex с историей чата. Чтобы продолжить, отправьте запрос снова и попросите агента работать без звука. Чтобы проверить звук, выберите в меню моделей агента модель, которая может слушать аудио.",
+    "Эта модель не может слушать аудио, поэтому она не приняла звук в этом чате. BrewBot начал новый сеанс Codex с историей чата. Чтобы продолжить, отправьте запрос снова и попросите агента работать без звука. Чтобы проверить звук, выберите в меню моделей агента модель, которая может слушать аудио.",
   "error.provider.codexAudioUnreadable":
-    "Модель не смогла прочитать звук в этом чате. OpenBot начал новый сеанс Codex с историей чата. Попробуйте снова. Если вы отправили аудиофайл, отправьте другой.",
+    "Модель не смогла прочитать звук в этом чате. BrewBot начал новый сеанс Codex с историей чата. Попробуйте снова. Если вы отправили аудиофайл, отправьте другой.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex не смог загрузить настройки вашего аккаунта ChatGPT, поэтому агент остановился. Повторите попытку. Если он снова остановится, выберите «Переподключить» для ChatGPT в разделе «Настройки сервера → Провайдеры».",
   "error.provider.imageTooSmall":
-    "Модель не приняла изображение в этом чате, потому что изображение слишком маленькое. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
+    "Модель не приняла изображение в этом чате, потому что изображение слишком маленькое. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
   "error.provider.imageTooLarge":
-    "Модель не приняла изображение в этом чате, потому что изображение слишком большое. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
+    "Модель не приняла изображение в этом чате, потому что изображение слишком большое. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
   "error.provider.imageCountLimit":
-    "Модель не приняла этот чат, потому что в нем слишком много изображений. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
+    "Модель не приняла этот чат, потому что в нем слишком много изображений. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
   "error.provider.imageCountLimitRepeated":
     "Модель снова не приняла этот чат: в нем слишком много изображений. Задача открывает больше изображений, чем принимает модель, и новый сеанс не поможет. Выберите «Новый чат» и попросите агента открывать меньше изображений на каждом шаге или выберите модель, которая принимает больше изображений.",
   "error.provider.imageUnreadable":
-    "Модель не смогла прочитать изображение в этом чате. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова. Если вы отправили изображение, отправьте другое.",
+    "Модель не смогла прочитать изображение в этом чате. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова. Если вы отправили изображение, отправьте другое.",
   "error.provider.requestTooLarge":
-    "Этот чат стал слишком большим, чтобы отправить его модели. Часто причина — изображения в чате. OpenBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
+    "Этот чат стал слишком большим, чтобы отправить его модели. Часто причина — изображения в чате. BrewBot начал новый сеанс {provider} с историей чата. Попробуйте снова.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode отклонил запрос и не указал причину. Это может произойти в длинном чате или после смены модели. OpenBot начал новый сеанс OpenCode с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите другую модель или меньший уровень усилий.",
+    "OpenCode отклонил запрос и не указал причину. Это может произойти в длинном чате или после смены модели. BrewBot начал новый сеанс OpenCode с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите другую модель или меньший уровень усилий.",
   "error.provider.opencodeInputRefused":
-    "Модель отклонила содержимое этого чата и не указала причину. Причиной может быть файл в чате, например PDF или изображение. OpenBot начал новый сеанс OpenCode с историей чата. Отправьте сообщение ещё раз без файла или выберите другую модель.",
+    "Модель отклонила содержимое этого чата и не указала причину. Причиной может быть файл в чате, например PDF или изображение. BrewBot начал новый сеанс OpenCode с историей чата. Отправьте сообщение ещё раз без файла или выберите другую модель.",
   "error.provider.opencodeCompactionFailed":
-    "Модель не смогла сжать этот длинный чат, чтобы освободить место в окне контекста. OpenBot начал новый сеанс OpenCode с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите более сильную модель.",
+    "Модель не смогла сжать этот длинный чат, чтобы освободить место в окне контекста. BrewBot начал новый сеанс OpenCode с историей чата. Повторите попытку. Если ошибка не исчезнет, выберите более сильную модель.",
   "error.provider.museMcpStartupFault":
-    "Muse не удалось запустить сервер MCP, и он заблокировал MCP в этом сеансе. OpenBot начал новый сеанс Muse с историей чата. Повторите попытку. Если ошибка повторяется, отключите Управление компьютером или неисправный сервер MCP для этого агента.",
+    "Muse не удалось запустить сервер MCP, и он заблокировал MCP в этом сеансе. BrewBot начал новый сеанс Muse с историей чата. Повторите попытку. Если ошибка повторяется, отключите Управление компьютером или неисправный сервер MCP для этого агента.",
   "error.provider.claudeSessionMissing":
-    "Claude Code не нашёл сохранённую сессию этого чата. OpenBot начал новую сессию Claude Code с историей чата. Повторите попытку.",
+    "Claude Code не нашёл сохранённую сессию этого чата. BrewBot начал новую сессию Claude Code с историей чата. Повторите попытку.",
   "error.provider.claudeMcpHistoryRefused":
-    "Модель не смогла прочитать предыдущий вызов инструмента в этом чате. OpenBot начал новый сеанс Claude Code с историей чата. Попробуйте снова. Если ошибка повторяется, выберите другую модель.",
+    "Модель не смогла прочитать предыдущий вызов инструмента в этом чате. BrewBot начал новый сеанс Claude Code с историей чата. Попробуйте снова. Если ошибка повторяется, выберите другую модель.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode не нашёл сохранённую сессию этого чата. OpenBot начал новую сессию OpenCode с историей чата. Повторите попытку.",
+    "OpenCode не нашёл сохранённую сессию этого чата. BrewBot начал новую сессию OpenCode с историей чата. Повторите попытку.",
   "error.provider.sessionTurnLimit":
-    "Сервис модели допускает только определённое число ходов в одной сессии, и этот чат его достиг. OpenBot начал новую сессию {provider} с историей чата. Повторите попытку.",
+    "Сервис модели допускает только определённое число ходов в одной сессии, и этот чат его достиг. BrewBot начал новую сессию {provider} с историей чата. Повторите попытку.",
   "error.provider.grokSignIn": "Чтобы использовать Grok, выполните `grok login` или задайте XAI_API_KEY.",
   "error.provider.acpSignInNoStart":
-    "Провайдер не запустился, поэтому вход не смог начаться. Повторите попытку или перезапустите OpenBot.",
+    "Провайдер не запустился, поэтому вход не смог начаться. Повторите попытку или перезапустите BrewBot.",
   "error.provider.acpSignInTimedOut": "Время ожидания входа истекло.",
   "error.provider.acpSignInStopped": "Вход прервался до завершения.",
   "error.provider.geminiNoBrowserUseCode":
@@ -569,7 +569,7 @@ export const messages = {
   "error.provider.acpSignInFailed": "Вход не завершился.",
   "error.provider.acpSignInFailedReason": "Вход не завершён: {reason}",
   "error.provider.acpSignInNetwork":
-    "Не удалось связаться с сервером провайдера при входе. Проверьте подключение к сети и настройки DNS компьютера, на котором работает OpenBot, и повторите попытку.",
+    "Не удалось связаться с сервером провайдера при входе. Проверьте подключение к сети и настройки DNS компьютера, на котором работает BrewBot, и повторите попытку.",
   "error.provider.acpSignOutFailed": "Выход не завершён.",
   "error.provider.acpSignOutFailedReason": "Выход не завершён: {reason}",
   "error.provider.acpSignInMethodMissing":
@@ -584,7 +584,7 @@ export const messages = {
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini не может открыть файл настроек этого аккаунта, поэтому не может войти. Удалите этот аккаунт и добавьте его снова.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini не может открыть свой файл настроек на этом компьютере, поэтому не может войти. Закройте другие приложения, которые используют Gemini, затем закройте и снова откройте OpenBot.",
+    "Gemini не может открыть свой файл настроек на этом компьютере, поэтому не может войти. Закройте другие приложения, которые используют Gemini, затем закройте и снова откройте BrewBot.",
   "error.provider.geminiVerificationRequired":
     "Google нужно подтвердить ваш аккаунт, прежде чем Gemini сможет ответить. Подтвердите аккаунт Google в браузере, затем отправьте сообщение снова.",
   "error.provider.geminiSignInVerifyAccount":
@@ -592,7 +592,7 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google не разрешает этому аккаунту Google использовать Gemini. Первая вкладка Antigravity в браузере показывает причину. Устраните проблему на этой странице или используйте другой аккаунт Google. Затем попробуйте снова.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google принял вход, но после этого Gemini не смог связаться с Google. Проверьте подключение к сети компьютера, на котором работает OpenBot, и его прокси, если он используется. Затем попробуйте снова.",
+    "Google принял вход, но после этого Gemini не смог связаться с Google. Проверьте подключение к сети компьютера, на котором работает BrewBot, и его прокси, если он используется. Затем попробуйте снова.",
   "error.provider.geminiSignInSetupFailed":
     "Google принял вход, но не смог настроить Gemini для этого аккаунта. Попробуйте позже.",
   "error.provider.keyProviderRefused":
@@ -605,7 +605,7 @@ export const messages = {
     "Сервис модели отклонил запрос. Выберите другую модель или проверьте свой доступ к этой модели в сервисе.",
   "error.provider.modelServiceRefusedReason":
     "Сервис модели отклонил запрос: {reason}. Выберите другую модель или проверьте свой доступ к этой модели в сервисе.",
-  "error.provider.messageTooLarge": "OpenBot остановил {provider}: он отправил сообщение больше {limit} МБ.",
+  "error.provider.messageTooLarge": "BrewBot остановил {provider}: он отправил сообщение больше {limit} МБ.",
   "error.provider.customAgentIdInvalid":
     "ID агента может состоять только из строчных букв, цифр или `-` и не может совпадать с ID встроенного провайдера.",
   "error.provider.customAgentEnvInvalid":
@@ -618,12 +618,12 @@ export const messages = {
     "Аргумент не может содержать перевод строки. Используйте не больше 32 аргументов.",
   "error.provider.customAgentWindowsScript":
     "В аргументах команды .cmd или .bat допустимы только буквы, цифры и символы - _ . , : = @ + / \\",
-  "error.provider.customAgentNotFound": "OpenBot не может найти {command}. Укажите команду с полным путём.",
+  "error.provider.customAgentNotFound": "BrewBot не может найти {command}. Укажите команду с полным путём.",
   "error.provider.customAgentProgramMissing":
-    "OpenBot не может найти программу {agent}. В разделе «Настройки сервера → Провайдеры» установите её снова из реестра ACP или измените её команду в разделе «Свои агенты».",
+    "BrewBot не может найти программу {agent}. В разделе «Настройки сервера → Провайдеры» установите её снова из реестра ACP или измените её команду в разделе «Свои агенты».",
   "error.provider.customAgentCheckTimedOut": "За 20 секунд агент не дал ответа.",
   "error.provider.customAgentCheckStopped": "Агент завершил работу, не успев ответить.",
-  "error.provider.customAgentProtocolVersion": "Агент работает по ACP версии {version}, а OpenBot — по версии 1.",
+  "error.provider.customAgentProtocolVersion": "Агент работает по ACP версии {version}, а BrewBot — по версии 1.",
   "error.provider.customAgentCheckFailed": "Агент не ответил как ACP-агент.",
   "error.provider.customAgentRemoveBusy":
     "Дождитесь завершения активного хода и очереди, прежде чем удалять этого пользовательского агента.",
@@ -631,7 +631,7 @@ export const messages = {
   "error.provider.customAgentMissing": "Этот пользовательский агент сейчас не сохранён. Выберите другую модель.",
   "error.provider.customAgentSignIn": "Войдите с помощью собственной команды агента, затем повторите попытку.",
   "error.provider.customAgentsReadOnly":
-    "Сохранённые пользовательские агенты записаны более новой версией OpenBot, или файл не читается. Обновите OpenBot, чтобы их изменить.",
+    "Сохранённые пользовательские агенты записаны более новой версией BrewBot, или файл не читается. Обновите BrewBot, чтобы их изменить.",
   "error.provider.customAgentNoSecureStorage":
     "На этом компьютере нет защищённого хранилища, поэтому значения переменных среды сохранить нельзя. Удалите их и попробуйте снова.",
   "error.provider.customAgentNotSaved": "Этот пользовательский агент не сохранён. Обновите список и повторите попытку.",
@@ -640,18 +640,18 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} не показал список своих моделей. {reason}",
   "error.provider.customAgentTooMany": "Можно сохранить не больше {count} пользовательских агентов.",
   "error.provider.customAgentEnvValueMissing": "Укажите значение для {name}.",
-  "error.provider.off": "{provider} отключён в OpenBot. Сначала включите его в настройках провайдеров.",
+  "error.provider.off": "{provider} отключён в BrewBot. Сначала включите его в настройках провайдеров.",
   "error.provider.inUse": "{provider} используется агентом. Смените его модель, прежде чем отключать этого провайдера.",
   "error.provider.useBusy": "Дождитесь окончания проверки провайдера или входа и повторите попытку.",
   "error.provider.useSettingsReadOnly":
-    "Сохранённые настройки провайдера не читаются. Обновите OpenBot, прежде чем их менять.",
-  "error.provider.useChangeFailed": "OpenBot не смог изменить настройку провайдера.",
+    "Сохранённые настройки провайдера не читаются. Обновите BrewBot, прежде чем их менять.",
+  "error.provider.useChangeFailed": "BrewBot не смог изменить настройку провайдера.",
   "error.provider.accountsUnsupported": "{provider} поддерживает только один аккаунт.",
   "error.provider.accountPoolUnsupported":
     "{provider} не может распределять агентов между аккаунтами. Выберите аккаунт для каждого агента.",
   "error.provider.accountNeedsConnection": "Подключите {provider}, прежде чем добавлять ещё один аккаунт.",
   "error.provider.usageResetUnsupported": "{provider} не может сбрасывать лимиты использования.",
-  "error.provider.signOutUnsupported": "OpenBot не может отключить вход в {provider}.",
+  "error.provider.signOutUnsupported": "BrewBot не может отключить вход в {provider}.",
   "error.provider.usageResetNotConnected":
     "Снова войдите в этот аккаунт {provider}, прежде чем сбрасывать его использование.",
   "error.provider.accountLimit": "Максимум аккаунтов {provider}: {limit}.",
@@ -664,15 +664,15 @@ export const messages = {
   "error.provider.accountUsesKey":
     "Этот аккаунт {provider} использует сохранённый API-ключ и не имеет входа. Измените ключ в Настройки сервера → Провайдеры.",
   "error.provider.accountNeedsKey":
-    "Новому аккаунту {provider} нужен API-ключ. Обновите OpenBot на этом устройстве, затем добавьте аккаунт ещё раз.",
+    "Новому аккаунту {provider} нужен API-ключ. Обновите BrewBot на этом устройстве, затем добавьте аккаунт ещё раз.",
   "error.provider.accountKeyRefused": "{provider} не принял этот API-ключ. Проверьте ключ и попробуйте ещё раз.",
   "error.provider.accountKeyUnreachable":
-    "OpenBot не смог связаться с {provider}, чтобы проверить API-ключ. Проверьте подключение к интернету и попробуйте ещё раз.",
+    "BrewBot не смог связаться с {provider}, чтобы проверить API-ключ. Проверьте подключение к интернету и попробуйте ещё раз.",
   "error.provider.accountKeySignedOut":
     "{provider} больше не принимает API-ключ этого аккаунта. Укажите для аккаунта новый ключ.",
   "error.provider.accountInUse": "Агент с этим аккаунтом сейчас работает. Попробуйте ещё раз, когда агент остановится.",
   "error.provider.accountsReadOnly":
-    "Не удаётся прочитать сохранённые аккаунты провайдеров. Обновите OpenBot, прежде чем их менять.",
+    "Не удаётся прочитать сохранённые аккаунты провайдеров. Обновите BrewBot, прежде чем их менять.",
   "error.provider.accountSignedOut": "Выполнен выход из аккаунта {provider}. Войдите снова.",
   "error.provider.sessionSettingUnavailable": "Этот параметр недоступен в текущей сессии провайдера.",
   "error.provider.sessionSettingInvalid": "Это значение недоступно для параметра.",
@@ -682,14 +682,14 @@ export const messages = {
     "Pi {version} слишком старый. Установите Pi 1.1.0 или новее для поддержки нативного RPC и MCP.",
   "error.provider.nativeMissing": "CLI {provider} не установлен. Скачайте его в настройках.",
   "error.provider.nativeNotStarted":
-    "OpenBot нашёл установленный вами {provider}, но он не запустился. Обновите или переустановите {provider}, затем попробуйте снова.",
+    "BrewBot нашёл установленный вами {provider}, но он не запустился. Обновите или переустановите {provider}, затем попробуйте снова.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} не запустился на компьютере, на котором работает этот сервер. Перезапустите OpenBot на этом компьютере. Если он всё ещё не запускается, выберите Справка > Сообщить о проблеме.",
+    "{provider} не запустился на компьютере, на котором работает этот сервер. Перезапустите BrewBot на этом компьютере. Если он всё ещё не запускается, выберите Справка > Сообщить о проблеме.",
   "error.provider.nativeVersionUnreadable": "Не удалось прочитать версию CLI {provider}.",
   "error.provider.piSessionBusy": "Дождитесь окончания текущего хода Pi.",
   "error.provider.acpSessionBusy": "{provider} ещё завершает остановленный ход. Повторите попытку чуть позже.",
   "error.provider.acpSettingsConflict":
-    "{provider} изменил этот чат, пока OpenBot применял его настройки. Повторите попытку.",
+    "{provider} изменил этот чат, пока BrewBot применял его настройки. Повторите попытку.",
   "error.provider.acpSessionStale":
     "{provider} не удалось загрузить последнюю версию этого чата. Отправьте сообщение ещё раз.",
   "error.provider.acpModelNotOffered":
@@ -723,7 +723,7 @@ export const messages = {
     "Не удалось подключиться к Muse. Возобновите диалог, чтобы восстановить его сохранённую историю.",
   "error.provider.museChatStopped": "Muse остановился во время этого ответа. Отправьте сообщение ещё раз.",
   "error.provider.museUnknownSession": "Неизвестная сессия Muse.",
-  "error.provider.museInvalidToolResult": "Некорректный результат инструмента OpenBot.",
+  "error.provider.museInvalidToolResult": "Некорректный результат инструмента BrewBot.",
   "error.provider.museMcpRequired": "Muse должен поддерживать серверы MCP для сессии.",
   "error.provider.museSessionMismatch": "Muse вернул другую сессию.",
   "error.provider.museCompactRejected": "Muse не принял сжатие контекста.",

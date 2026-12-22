@@ -105,7 +105,7 @@ export const messages = {
   "channel.settings.deleteHistory.button": "Hapus",
   "channel.settings.deleteHistory.confirmTitle": "Hapus riwayat {name}?",
   "channel.settings.deleteHistory.confirmDescription":
-    "Semua pesan dan file saluran ini dihapus dari OpenBot dan anggota melupakannya. Tindakan ini tidak dapat diurungkan. Anggota, instruksi, memori, rutinitas, dan tugas tidak berubah.",
+    "Semua pesan dan file saluran ini dihapus dari BrewBot dan anggota melupakannya. Tindakan ini tidak dapat diurungkan. Anggota, instruksi, memori, rutinitas, dan tugas tidak berubah.",
   "channel.settings.deleteHistory.confirm": "Hapus riwayat",
   "channel.settings.deleteHistory.failed": "Gagal menghapus riwayat.",
   "channel.settings.routines": "Rutinitas",

@@ -3,7 +3,7 @@ import {
   type NearWalletDesktopApi,
   type NearWalletStatus,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 const serverApis = new Map<string, NearWalletDesktopApi>();
 

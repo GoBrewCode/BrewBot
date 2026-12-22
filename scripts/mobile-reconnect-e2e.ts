@@ -1,7 +1,7 @@
 import { mock } from "bun:test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { NetworkChange } from "../apps/mobile/src/shared/lib/network-change";
 import {
   createRemoteConnectionRecovery,
@@ -450,7 +450,7 @@ async function run() {
   };
   const reportPath = join(OUT, "report.json");
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
-  const logger = createOpenBotLogger("mobile-reconnect-e2e");
+  const logger = createBrewBotLogger("mobile-reconnect-e2e");
   for (const item of checks) {
     if (item.passed) logger.info(`ok ${item.name}`);
     else logger.error(`FAIL ${item.name}`);

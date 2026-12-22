@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AGENT_PROVIDERS, DEFAULT_VOICE_MODEL_ID } from "@openbot/contracts/ipc";
-import { sourceTextValues } from "@openbot/i18n/source";
+import { AGENT_PROVIDERS, DEFAULT_VOICE_MODEL_ID } from "@brewbot/contracts/ipc";
+import { sourceTextValues } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { app, BrowserWindow } from "electron";
 import { AgentService } from "../src/backend/agent-service";
@@ -11,7 +11,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrowserHost } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 type SourceKey = Parameters<typeof sourceTextValues>[1];
 
@@ -126,7 +126,7 @@ async function joinPage(page: MeetPage, index: number) {
   await mkdir(folder, { recursive: true });
   const window = new BrowserWindow({ show: false, width: 1280, height: 800 });
   const browser = new BrowserHost(window, join(folder, "downloads"), join(folder, "tabs.json"), { tabLimit: () => 2 });
-  const database = new OpenBotDatabase(folder);
+  const database = new BrewBotDatabase(folder);
   const store = new AgentStore(folder, join(folder, "home"), database);
   const agents = new AgentService({
     store,

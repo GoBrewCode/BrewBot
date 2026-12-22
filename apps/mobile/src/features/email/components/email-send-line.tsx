@@ -260,7 +260,7 @@ export function EmailSendLine({
 
 function FlyingEnvelope({ flight, origin, to }: { flight: EmailSendFlight; origin: WindowRect; to: WindowRect }) {
   const colors = useEnvelopeColors();
-  const [accent, accentText] = useCSSVariable(["--openbot-accent", "--openbot-accent-text"]);
+  const [accent, accentText] = useCSSVariable(["--brewbot-accent", "--brewbot-accent-text"]);
   const progress = useSharedValue(0);
   const closed = useSharedValue(1);
   const from = flight.from;

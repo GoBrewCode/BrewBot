@@ -1,6 +1,6 @@
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 64,
   name: "provider-history-compaction",
   // A marker only: it changes no table and no row. From this version on, OpenBot replaces each

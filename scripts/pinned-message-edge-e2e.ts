@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@brewbot/i18n";
 import { connectChannelE2e, writeReport } from "./channel-e2e-support";
 import { readSeed, seedMessageId as seedId } from "./pinned-message-e2e-seed";
 

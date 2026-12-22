@@ -1,4 +1,4 @@
-import type { AttachmentSummary, EmailDraftRef, EmailMessageRef } from "@openbot/contracts/ipc";
+import type { AttachmentSummary, EmailDraftRef, EmailMessageRef } from "@brewbot/contracts/ipc";
 import type { ComposeTemplate } from "./compose-templates";
 
 const COMPOSE_MODES = ["new", "reply", "replyAll", "draft"] as const;

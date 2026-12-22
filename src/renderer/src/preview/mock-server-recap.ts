@@ -4,7 +4,7 @@ import {
   serverRecapDayCount,
   serverRecapWeekCount,
   serverRecapWeekOf,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 interface RecapAgentPlan {
   id: string;

@@ -1,9 +1,9 @@
 import {
   ROUTINE_CHECK_SCRIPTS_CAPABILITY,
   ROUTINE_CHECK_SCRIPTS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-check-scripts-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/team-protocol/routine-check-scripts-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import type { TeamApiAgents, TeamApiRoutineRunPlaces } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

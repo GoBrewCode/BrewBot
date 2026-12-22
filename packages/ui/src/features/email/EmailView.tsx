@@ -1,6 +1,6 @@
-import { AppWindow, CircleAlert, IconButton, Mail, Search, Spinner } from "@openbot/ui";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { useText } from "@openbot/ui/text";
+import { AppWindow, CircleAlert, IconButton, Mail, Search, Spinner } from "@brewbot/ui";
+import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, onSettled, Show } from "solid-js";
 import type { SendShortcut } from "../conversation/send-shortcut";
 import { NewEmail } from "./EmailCompose";

@@ -16,6 +16,7 @@ import {
   type AgentSummary,
   type AgentTaskLimitSettings,
   agentAutomationAllowed,
+  agentBrewBotMemoryActive,
   agentComputerUseEnabled,
   agentFastModeSettings,
   agentMemoryAppHasAuthHeader,
@@ -24,7 +25,6 @@ import {
   agentMemoryAppUsesSelfHosted,
   agentMemoryChoice,
   agentNewChatAllowed,
-  agentOpenBotMemoryActive,
   agentQuickAcknowledgementEnabled,
   agentSpeed,
   isAgentMemoryApp,
@@ -38,9 +38,9 @@ import {
   type UpdateAgentPlanCardInput,
   type UpdateAgentSpeedInput,
   type UpdateAgentTaskLimitInput,
-} from "@openbot/contracts/ipc";
-import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { withoutMcpAccountFragment } from "@brewbot/contracts/mcp-accounts";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -208,7 +208,7 @@ export function createAgentHostSettings({
     return yield* readEmailSend(agentId);
   });
   const builtinMemory = (agent: AgentSummary): AgentBuiltinMemorySettings => ({
-    memory: agentOpenBotMemoryActive(agent),
+    memory: agentBrewBotMemoryActive(agent),
   });
   const updateBuiltinMemory = Effect.fn("AgentHostSettings.updateBuiltinMemory")(function* ({
     agentId,

@@ -5,8 +5,8 @@ import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
 import { plugin } from "bun";
 import { sqliteD1 } from "./sqlite-d1";
 

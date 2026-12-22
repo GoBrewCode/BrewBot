@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { Scope } from "effect";
 import { ConversationReader } from "../src/backend/agent/conversation-reader";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
@@ -11,7 +11,7 @@ import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/waiting-replies-old-request-e2e");
@@ -47,7 +47,7 @@ interface Runtime {
 
 function startRuntime(
   store: AgentStore,
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   mailbox: MailboxStore,
   scope: Scope.Scope,
 ): Runtime {
@@ -89,7 +89,7 @@ function exchangeStatus(messages: readonly ConversationMessage[], messageId: str
 async function answeredOldRequest(name: string, expectsAnswer: boolean): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-waiting-replies-old-request-"));
   const scope = Scope.makeUnsafe();
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   let runtime: Runtime | null = null;
   try {
     const store = new AgentStore(join(root, "state"), join(root, "home"), database);

@@ -3,8 +3,8 @@ import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { McpManagementInput, McpManagementState } from "@openbot/contracts/openbot-mcp";
-import { redactText, registerSecretValue } from "@openbot/logging";
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
+import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { z } from "zod";
 import {
@@ -47,7 +47,7 @@ const mcpLinkGrantName = (hostId: string) => `link-${digest(hostId).slice(0, 24)
 
 function linkServerName(name: string): string {
   const trimmed = name.trim().slice(0, 80);
-  return trimmed.toLowerCase() === "openbot" || !trimmed ? "OpenBot server" : trimmed;
+  return ["openbot", "brewbot"].includes(trimmed.toLowerCase()) || !trimmed ? "BrewBot server" : trimmed;
 }
 const privateFile = { mode: 0o600, flag: "wx" };
 const invalid = () => mcpFailure(new Error("MCP access denied"));

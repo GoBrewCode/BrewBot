@@ -1,6 +1,6 @@
-import { isReleasedRoutineSchedule } from "@openbot/contracts/ipc";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { isReleasedRoutineSchedule } from "@brewbot/contracts/ipc";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseCreateRoutine, parseListRoutineRuns, parseUpdateRoutine } from "../ipc/agent-inputs";
 import type { TeamApiAgents } from "./dependencies";

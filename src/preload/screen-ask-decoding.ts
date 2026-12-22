@@ -5,7 +5,7 @@ import {
   type ScreenAskReplies,
   type ScreenAskSnapshot,
   type ScreenAskTarget,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export function decodeScreenAskSnapshot(value: unknown): ScreenAskSnapshot {
   if (isScreenAskSnapshot(value)) return value;

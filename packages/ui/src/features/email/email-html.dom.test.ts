@@ -1,4 +1,4 @@
-import { cleanEmailHtml, EMAIL_CID_ATTRIBUTE, emailHtmlDocument, emailHtmlPolicy } from "@openbot/brand/email-html";
+import { cleanEmailHtml, EMAIL_CID_ATTRIBUTE, emailHtmlDocument, emailHtmlPolicy } from "@brewbot/brand/email-html";
 import { describe, expect, it } from "vitest";
 
 function parse(html: string): Document {

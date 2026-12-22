@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import { CHAT_BACKDROP_ITEM_TYPE } from "@openbot/contracts/chat-visual";
-import { translateFor } from "@openbot/i18n";
+import { CHAT_BACKDROP_ITEM_TYPE } from "@brewbot/contracts/chat-visual";
+import { translateFor } from "@brewbot/i18n";
 import type { Page } from "playwright-core";
 import { argument, ChannelClient, connectChannelE2e, queueBusy, waitFor, writeReport } from "./channel-e2e-support";
 

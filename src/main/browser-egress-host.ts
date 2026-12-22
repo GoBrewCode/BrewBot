@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { isBrowserEgressTargetHost } from "@openbot/contracts/team-protocol/browser-egress-v1";
+import { isBrowserEgressTargetHost } from "@brewbot/contracts/team-protocol/browser-egress-v1";
 import { Effect } from "effect";
 import { RelayAddressRefused, type RelayExit, RelaySiteRefused } from "../backend/browser-profiles/browser-proxy-relay";
 import { type BrowserEgressBridge, BrowserEgressMux, BrowserEgressRefusedError } from "./browser-egress-mux";

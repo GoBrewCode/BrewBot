@@ -13,7 +13,7 @@ import {
   Moon,
   RotateCcw,
   Upload,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

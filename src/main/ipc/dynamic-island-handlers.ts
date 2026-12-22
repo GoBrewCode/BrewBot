@@ -1,4 +1,4 @@
-import { IPC_ENDPOINTS } from "@openbot/contracts/ipc";
+import { IPC_ENDPOINTS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { IpcMainInvokeEvent, WebContents } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";

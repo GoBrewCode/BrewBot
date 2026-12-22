@@ -1,5 +1,5 @@
-import { AVATAR_COLOR_CHOICES, type AvatarColorChoice, isAvatarColorChoice } from "@openbot/brand/bloub-avatar";
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
+import { AVATAR_COLOR_CHOICES, type AvatarColorChoice, isAvatarColorChoice } from "@brewbot/brand/bloub-avatar";
+import type { AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { type ReactNode, useCallback, useMemo, useState } from "react";

@@ -172,7 +172,7 @@ export const messages = {
   "sidebar.delete.pending": "Apagando…",
   "sidebar.delete.title": "Apagar {name}?",
   "sidebar.delete.agentDescription":
-    "Isso remove o agente e a conversa dele no OpenBot do app. A fila, as memórias, as rotinas e a área de trabalho dele são excluídas. O histórico guardado separadamente pelo provedor de CLI conectado não é excluído.",
+    "Isso remove o agente e a conversa dele no BrewBot do app. A fila, as memórias, as rotinas e a área de trabalho dele são excluídas. O histórico guardado separadamente pelo provedor de CLI conectado não é excluído.",
   "sidebar.delete.channelDescription":
     "Isso interrompe o canal. O histórico dele fica em Canais excluídos, só para visualização. Você pode restaurá-lo de lá. Os agentes membros são mantidos.",
   "sidebar.delete.sectionDescription":
@@ -217,6 +217,6 @@ export const messages = {
   "sidebar.community.title": "Puxe uma cadeira.",
   "sidebar.community.body": "Há um lugar para você no futuro da IA. Participe da comunidade no Discord e no X.",
   "sidebar.community.joinDiscord": "Entrar no Discord",
-  "sidebar.community.followX": "Seguir o OpenBot no X",
+  "sidebar.community.followX": "Seguir o BrewBot no X",
   "sidebar.community.dismiss": "Dispensar o convite para a comunidade",
 } as const satisfies PartialTranslation<typeof source>;

@@ -3,7 +3,7 @@ import {
   type CustomProviderHeader,
   type CustomProviderModel,
   customModelKey,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { Schema } from "effect";
 
 export interface CustomProviderConfig {

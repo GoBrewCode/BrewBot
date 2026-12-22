@@ -13,7 +13,7 @@ import {
   type SetBrowserProfileProxyInput,
   type UpdateAgentBrowserProfileInput,
   type UpdateBrowserProfileInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 interface BrowserProxyCalls {
   list(): Promise<BrowserProxyList | null>;

@@ -1,4 +1,4 @@
-import { WIDGET_ICON_SHAPES } from "@openbot/brand/widget-icons";
+import { WIDGET_ICON_SHAPES } from "@brewbot/brand/widget-icons";
 import {
   FilterMode,
   ImageFormat,

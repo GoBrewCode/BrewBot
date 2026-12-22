@@ -1,6 +1,6 @@
-import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES, essentialMemoryBytes } from "@openbot/contracts/agent-memory-context";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
-import { feedbackSentIssue, feedbackWithdrawnItemType } from "@openbot/contracts/feedback";
+import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES, essentialMemoryBytes } from "@brewbot/contracts/agent-memory-context";
+import { agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
+import { feedbackSentIssue, feedbackWithdrawnItemType } from "@brewbot/contracts/feedback";
 import {
   GOOGLE_APPS_CALLS_PER_CREDIT,
   GOOGLE_APPS_DEFAULT_LIMIT,
@@ -9,8 +9,8 @@ import {
   googleAppsMonth,
   googleAppsMonthEnd,
   parseGoogleAppsLimitUpdate,
-} from "@openbot/contracts/google-apps-usage";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/google-apps-usage";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AcpRegistryEntry,
   AgentProviderRef,
@@ -23,7 +23,7 @@ import type {
   ServerNotificationLevel,
   WorkflowBuilderRuntime,
   WorkflowBuilderSession,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AccountUsage,
   AGENT_DEFAULT_KEYS,
@@ -83,6 +83,7 @@ import {
   agentTaskLimit,
   type BackgroundCompactionSetting,
   type BackgroundProcess,
+  type BrewBotDesktopApi,
   type BrowserProfileSummary,
   type BrowserProxySummary,
   type BrowsingMemoryPreference,
@@ -183,7 +184,6 @@ import {
   nextBrowserProfileHue,
   normalizeMcpConfig,
   type OpenAttachmentInput,
-  type OpenBotDesktopApi,
   type OpenSharedFileInput,
   type OpenWorkspaceFileInput,
   type PinnedMessage,
@@ -240,19 +240,19 @@ import {
   WORKFLOW_BUILDER_AGENT_ID,
   type WorkspaceDirectory,
   withAgentVoiceChange,
-} from "@openbot/contracts/ipc";
-import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { ACTIVE_QUEUE_STATUSES } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
+} from "@brewbot/contracts/ipc";
+import { withoutMcpAccountFragment } from "@brewbot/contracts/mcp-accounts";
+import { ACTIVE_QUEUE_STATUSES } from "@brewbot/contracts/team-protocol/agent-active-queues-v1";
 import {
   defaultFollowUpSettings,
   type FollowUpItem,
   type FollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   type AssistanceSnapshot,
   defaultAssistanceSettings,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   AGENT_IMPORT_PREVIEW,
   AGENT_IMPORT_SKILL,
@@ -334,7 +334,7 @@ import { createMockVault } from "./mock-vault";
 import { createMockVoice, type MockVoiceOptions } from "./mock-voice";
 import { type MockWorkflowSeed, mockWorkflows } from "./mock-workflows";
 
-export interface MockOpenBotOptions
+export interface MockBrewBotOptions
   extends MockProviderRuntimeOptions,
     MockVoiceOptions,
     MockAuthOptions,
@@ -460,8 +460,8 @@ function mockCustomProviderModels(provider: CustomProviderSummary): ClientAgentM
   });
 }
 
-export interface MockOpenBotControls {
-  api: OpenBotDesktopApi;
+export interface MockBrewBotControls {
+  api: BrewBotDesktopApi;
   emitAgentEvent: (event: AgentEvent) => void;
   onLatestConversationOpened: (listener: (agentId: string) => void) => () => void;
   onLatestDirectConversationOpened: (listener: (memberId: string) => void) => () => void;
@@ -554,7 +554,7 @@ const MOCK_MCP_TOOL_COUNTS: Record<string, number> = { "Local SQLite": 12, Linea
 const MOCK_MCP_SIGN_IN_URL = "https://mcp.granola.ai/mcp";
 const MOCK_THREAD_NAMING_MS = 2_400;
 
-export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBotControls {
+export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBotControls {
   const appInfo = clone(options.appInfo ?? STORY_APP_INFO);
   let setupState = clone<AppSetupState>(
     options.setupState ?? { completed: true, preferredProvider: "codex", preferredModel: null },
@@ -1332,8 +1332,8 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     return { agentId: WORKFLOW_BUILDER_AGENT_ID, ...builderRuntime, task: task ? clone(task) : null };
   };
   const workflowBuilder = (
-    workflows: OpenBotDesktopApi["workflows"],
-  ): Pick<OpenBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> => ({
+    workflows: BrewBotDesktopApi["workflows"],
+  ): Pick<BrewBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> => ({
     builderOpen: async (input) => {
       await workflows.get(input.workflowId);
       return builderSession(input.workflowId);
@@ -1587,7 +1587,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     () => emitAgentEvent({ type: "dashboard-pages-changed" }),
   );
 
-  const api: OpenBotDesktopApi = {
+  const api: BrewBotDesktopApi = {
     getAppInfo: async () => clone(appInfo),
     getSetupState: async () => clone(setupState),
     saveSetup: async ({ preferredProvider, preferredModel }) => {

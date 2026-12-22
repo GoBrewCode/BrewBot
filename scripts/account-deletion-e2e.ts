@@ -9,8 +9,8 @@ import {
   ACCOUNT_DELETION_DELAY_DAYS,
   type AccountDeletionStatus,
   parseAccountDeletionStatus,
-} from "@openbot/contracts/account-deletion";
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/account-deletion";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 

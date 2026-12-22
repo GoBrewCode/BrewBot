@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { realpathSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
 import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -46,7 +46,7 @@ export async function checkWorktreeApp<T extends object>(
   let instance: ReturnType<typeof appForCheck> | null = null;
   try {
     instance = appForCheck(command);
-    const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger(command), {
+    const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBotLogger(command), {
       ownerPid: instance.pid,
       expectedRendererPort: instance.rendererPort,
     });

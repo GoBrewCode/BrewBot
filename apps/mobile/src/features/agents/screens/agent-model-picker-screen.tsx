@@ -26,7 +26,7 @@ const END_DISTANCE = 600;
 
 export function AgentModelPickerScreen() {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const workspace = useMobileWorkspaceActions();
   const queryScope = useQueryScope();
   const request = useAgentModelPicker((state) => state.request);

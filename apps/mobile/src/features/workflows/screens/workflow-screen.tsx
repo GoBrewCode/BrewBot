@@ -1,4 +1,4 @@
-import { isWorkflowStepKind, type WorkflowNode } from "@openbot/contracts/ipc";
+import { isWorkflowStepKind, type WorkflowNode } from "@brewbot/contracts/ipc";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -58,7 +58,7 @@ export function WorkflowScreen() {
   const commands = useWorkflowCommands(serverId);
   const [starting, setStarting] = useState(false);
   const { theme } = useUniwind();
-  const foreground = String(useCSSVariable("--openbot-text-primary"));
+  const foreground = String(useCSSVariable("--brewbot-text-primary"));
   const view = useWorkflowEditorView((state) => state.view);
   const setView = useWorkflowEditorView((state) => state.setView);
   const workflow = detail.data;

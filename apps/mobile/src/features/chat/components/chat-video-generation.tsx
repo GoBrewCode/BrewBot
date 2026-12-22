@@ -1,4 +1,4 @@
-import type { AttachmentSummary, ImageGenerationAspectRatio, VideoGenerationInfo } from "@openbot/contracts/ipc";
+import type { AttachmentSummary, ImageGenerationAspectRatio, VideoGenerationInfo } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useWindowDimensions, View } from "react-native";

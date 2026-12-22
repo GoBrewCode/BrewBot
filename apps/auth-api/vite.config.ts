@@ -30,15 +30,15 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
       dedupe: ["solid-js", "@solidjs/web", "@solidjs/signals"],
       alias: {
         ...(account || landing ? { "./routeTree.gen": tree } : {}),
-        ...(account ? { "@openbot/i18n/source": "@openbot/i18n/source-english" } : {}),
+        ...(account ? { "@brewbot/i18n/source": "@brewbot/i18n/source-english" } : {}),
         ...(landing
           ? {
               "../server/site-data": fileURLToPath(new URL("./src/server/landing-account.ts", import.meta.url)),
               "./site-data": fileURLToPath(new URL("./src/server/landing-account.ts", import.meta.url)),
             }
           : {}),
-        "@openbot/renderer-preview": rendererPreviewAlias,
-        "@openbot/renderer-web": rendererWebAlias,
+        "@brewbot/renderer-preview": rendererPreviewAlias,
+        "@brewbot/renderer-web": rendererWebAlias,
       },
     },
     optimizeDeps: {

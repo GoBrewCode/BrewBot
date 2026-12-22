@@ -1,31 +1,31 @@
 .license-reminder.ui-dialog-content {
   width: min(440px, 100%);
-  max-height: calc(100dvh - 2 * var(--openbot-space-6));
+  max-height: calc(100dvh - 2 * var(--brewbot-space-6));
   overflow: auto;
-  padding: var(--openbot-space-6) var(--openbot-space-8);
-  border-radius: var(--openbot-radius-modal);
-  background: var(--openbot-bg-sidebar);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  padding: var(--brewbot-space-6) var(--brewbot-space-8);
+  border-radius: var(--brewbot-radius-modal);
+  background: var(--brewbot-bg-sidebar);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
   outline: 0;
 }
 
 .license-reminder .license-reminder-art {
   position: relative;
   height: 140px;
-  margin: calc(-1 * var(--openbot-space-6)) calc(-1 * var(--openbot-space-8)) var(--openbot-space-2);
+  margin: calc(-1 * var(--brewbot-space-6)) calc(-1 * var(--brewbot-space-8)) var(--brewbot-space-2);
   overflow: clip;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 40%, var(--openbot-file-pink-soft), transparent 60%);
+  background: radial-gradient(ellipse at 50% 40%, var(--brewbot-file-pink-soft), transparent 60%);
 }
 
 .license-reminder-art::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(var(--openbot-paper-text-muted) 1px, transparent 1px) 50% 50% / 6px 6px;
-  mask-image: radial-gradient(ellipse at 50% 42%, var(--openbot-drawer-scrim), transparent 76%);
+  background: radial-gradient(var(--brewbot-paper-text-muted) 1px, transparent 1px) 50% 50% / 6px 6px;
+  mask-image: radial-gradient(ellipse at 50% 42%, var(--brewbot-drawer-scrim), transparent 76%);
   opacity: 0.35;
 }
 
@@ -41,7 +41,7 @@
 .license-reminder-art .license-hand {
   position: absolute;
   right: calc(50% + 36px);
-  top: var(--openbot-space-6);
+  top: var(--brewbot-space-6);
   width: 540px;
   aspect-ratio: 728 / 188;
   background: url("../../assets/onboarding/robot-hand-free.webp") center / contain no-repeat;
@@ -58,13 +58,13 @@
   top: 44%;
   width: 44px;
   translate: -50% -50%;
-  color: color-mix(in srgb, var(--openbot-file-red) 58%, var(--openbot-onboarding-more));
+  color: color-mix(in srgb, var(--brewbot-file-red) 58%, var(--brewbot-onboarding-more));
   filter: drop-shadow(0 0 8px currentColor);
 }
 
 .license-reminder-art .license-spark {
   position: absolute;
-  width: var(--openbot-space-3);
+  width: var(--brewbot-space-3);
   aspect-ratio: 1;
   clip-path: polygon(
     33% 0,
@@ -80,7 +80,7 @@
     0 33%,
     33% 33%
   );
-  background: var(--openbot-credit-star-fill);
+  background: var(--brewbot-credit-star-fill);
   top: 20%;
   left: 41%;
 }
@@ -88,19 +88,19 @@
 .license-reminder-art .license-spark:nth-last-child(2) {
   left: 55%;
   top: 63%;
-  background: var(--openbot-onboarding-more);
+  background: var(--brewbot-onboarding-more);
 }
 
 .license-reminder-art .license-spark:last-child {
   left: 45%;
   top: 70%;
-  width: var(--openbot-space-2);
+  width: var(--brewbot-space-2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .license-reminder-art .license-hand {
     animation: license-hand-float 4s ease-in-out -1s infinite;
-    transition: translate var(--openbot-duration-overlay) var(--openbot-ease-out);
+    transition: translate var(--brewbot-duration-overlay) var(--brewbot-ease-out);
   }
 
   .license-reminder-art .license-arm-right .license-hand {
@@ -108,7 +108,7 @@
   }
 
   .license-reminder:has([aria-haspopup="dialog"]:is(:hover, :focus-visible)) .license-hand {
-    translate: var(--openbot-space-2) 0;
+    translate: var(--brewbot-space-2) 0;
   }
 
   .license-reminder:has([aria-haspopup="dialog"]:is(:hover, :focus-visible)) .license-heart {
@@ -119,10 +119,10 @@
 @keyframes license-hand-float {
   from,
   to {
-    transform: translateX(calc(-1 * var(--openbot-space-1-5))) rotate(2.5deg);
+    transform: translateX(calc(-1 * var(--brewbot-space-1-5))) rotate(2.5deg);
   }
   50% {
-    transform: translateX(var(--openbot-space-0-5)) rotate(-2deg);
+    transform: translateX(var(--brewbot-space-0-5)) rotate(-2deg);
   }
 }
 
@@ -144,62 +144,62 @@
 .license-reminder h2 {
   margin: 0;
   text-align: center;
-  font-size: var(--openbot-text-3xl);
-  line-height: var(--openbot-leading-3xl);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-3xl);
+  line-height: var(--brewbot-leading-3xl);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .license-reminder p {
-  margin: var(--openbot-space-2) 0 0;
+  margin: var(--brewbot-space-2) 0 0;
   text-align: center;
   text-wrap: balance;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .license-reminder ul {
   display: grid;
-  gap: var(--openbot-space-4);
-  margin: var(--openbot-space-6) 0;
+  gap: var(--brewbot-space-4);
+  margin: var(--brewbot-space-6) 0;
   padding: 0;
   list-style: none;
 }
 
 .license-reminder li {
   display: flex;
-  gap: var(--openbot-space-3);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  gap: var(--brewbot-space-3);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .license-reminder li strong {
   display: block;
-  margin-bottom: var(--openbot-space-0-5);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-semibold);
-  line-height: var(--openbot-leading-md);
+  margin-bottom: var(--brewbot-space-0-5);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
+  line-height: var(--brewbot-leading-md);
 }
 
 .license-reminder li > svg,
 .license-reminder li .credit-icon {
-  width: var(--openbot-leading-md);
-  height: var(--openbot-leading-md);
+  width: var(--brewbot-leading-md);
+  height: var(--brewbot-leading-md);
   flex: none;
-  color: var(--openbot-file-blue);
+  color: var(--brewbot-file-blue);
 }
 
 .license-reminder li:last-child > svg {
-  color: var(--openbot-file-pink);
+  color: var(--brewbot-file-pink);
 }
 
 .license-reminder footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .license-reminder-overlay:where([data-openbot-no-blur] *) {
-  background: var(--openbot-media-control-scrim);
+  background: var(--brewbot-media-control-scrim);
 }

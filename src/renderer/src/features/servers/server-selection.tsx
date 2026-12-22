@@ -1,13 +1,13 @@
-import type { EmailLink } from "@openbot/contracts/email-links";
+import type { EmailLink } from "@brewbot/contracts/email-links";
 import type {
   AddedAgent,
   AgentProviderId,
   NotificationOpenedEvent,
   ServerSummary,
   WorkflowNotificationOpenedEvent,
-} from "@openbot/contracts/ipc";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { currentText } from "@brewbot/ui/text";
 import { onSettled } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

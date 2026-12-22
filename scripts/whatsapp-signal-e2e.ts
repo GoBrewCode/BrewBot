@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import {
   type AuthenticationCreds,
   addTransactionCapability,
@@ -23,8 +23,8 @@ import {
   type SocketConfig,
   unpadRandomMax16,
   writeRandomPadMax16,
-} from "@openbot/whatsapp/baileys";
-import { makeOpenBotSignalRepository } from "@openbot/whatsapp/signal-repository";
+} from "@brewbot/whatsapp/baileys";
+import { makeBrewBotSignalRepository } from "@brewbot/whatsapp/signal-repository";
 import { Schema } from "effect";
 import { addressToString, jidToAddress } from "../packages/whatsapp/src/signal/address";
 import { publicKeyOf, sharedKey, sign, verify, withKeyType } from "../packages/whatsapp/src/signal/curve";
@@ -64,7 +64,7 @@ import x25519Vectors from "../packages/whatsapp/test-vectors/x25519.json";
 
 const REPORT = resolve(import.meta.dirname, "../.openbot-build/whatsapp-signal-e2e.json");
 const ORACLE = process.env.OPENBOT_WA_ORACLE ?? "";
-const log = createOpenBotLogger("whatsapp-signal-e2e");
+const log = createBrewBotLogger("whatsapp-signal-e2e");
 
 type BaileysLogger = SocketConfig["logger"];
 type E2ESession = Parameters<SignalRepository["injectE2ESession"]>[0]["session"];
@@ -436,7 +436,7 @@ interface Party {
 
 function openRepository(store: MemoryKeyStore, creds: AuthenticationCreds): SignalRepositoryWithLIDStore {
   const keys = addTransactionCapability(store, silentLogger, { maxCommitRetries: 1, delayBetweenTriesMs: 0 });
-  return makeOpenBotSignalRepository({ creds, keys }, silentLogger);
+  return makeBrewBotSignalRepository({ creds, keys }, silentLogger);
 }
 
 function makeParty(jid: string): Party {

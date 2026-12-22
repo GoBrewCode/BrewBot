@@ -2,16 +2,16 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  min-width: var(--openbot-space-8);
-  height: var(--openbot-space-8);
-  color: var(--openbot-text-muted);
+  min-width: var(--brewbot-space-8);
+  height: var(--brewbot-space-8);
+  color: var(--brewbot-text-muted);
 }
 .channel-avatar .agent-avatar {
   position: relative;
-  width: var(--openbot-space-8);
-  height: var(--openbot-space-8);
+  width: var(--brewbot-space-8);
+  height: var(--brewbot-space-8);
   flex-shrink: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .channel-avatar-cluster {
@@ -42,7 +42,7 @@
 }
 
 .channel-avatar:where(:not(.channel-avatar-cluster)) .agent-avatar + .agent-avatar {
-  margin-inline-start: calc(-1 * var(--openbot-space-4));
+  margin-inline-start: calc(-1 * var(--brewbot-space-4));
 }
 
 .channel-avatar-cluster > :only-child {
@@ -81,19 +81,19 @@
   isolation: isolate;
   padding-inline: 4px;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   outline: var(--channel-avatar-ring-outline) solid var(--agent-avatar-outline, transparent);
   box-shadow: 0 0 0 var(--agent-avatar-outline-width) var(--agent-avatar-outline, transparent);
-  background: linear-gradient(to bottom, var(--openbot-felt-plum-top), var(--openbot-felt-plum-bottom));
-  color: var(--openbot-felt-cream);
+  background: linear-gradient(to bottom, var(--brewbot-felt-plum-top), var(--brewbot-felt-plum-bottom));
+  color: var(--brewbot-felt-cream);
 
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.7px var(--openbot-felt-cream-stroke);
+  -webkit-text-stroke: 0.7px var(--brewbot-felt-cream-stroke);
 }
 
 :is(.channel-avatar-count, .agent-row-agent-status-unread, .agent-row-agent-status-waiting)::before {
@@ -140,9 +140,9 @@
 }
 
 .channel-avatar-picture {
-  width: var(--channel-avatar-size, var(--openbot-space-8));
-  min-width: var(--channel-avatar-size, var(--openbot-space-8));
-  height: var(--channel-avatar-size, var(--openbot-space-8));
+  width: var(--channel-avatar-size, var(--brewbot-space-8));
+  min-width: var(--channel-avatar-size, var(--brewbot-space-8));
+  height: var(--channel-avatar-size, var(--brewbot-space-8));
 }
 .channel-avatar-cluster.channel-avatar-picture {
   display: flex;
@@ -154,9 +154,9 @@
   height: 100%;
   place-items: center;
   overflow: hidden;
-  border-radius: var(--openbot-radius-sm);
-  background: color-mix(in oklab, var(--channel-picture-hue) 26%, var(--openbot-bg-control));
-  color: color-mix(in oklab, var(--channel-picture-hue) 78%, var(--openbot-text-primary));
+  border-radius: var(--brewbot-radius-sm);
+  background: color-mix(in oklab, var(--channel-picture-hue) 26%, var(--brewbot-bg-control));
+  color: color-mix(in oklab, var(--channel-picture-hue) 78%, var(--brewbot-text-primary));
 }
 .channel-picture > svg {
   width: 55%;
@@ -164,28 +164,28 @@
 }
 .channel-picture-image {
   object-fit: cover;
-  background: var(--openbot-bg-control);
+  background: var(--brewbot-bg-control);
 }
 .channel-icon-grid .channel-picture {
   width: 32px;
   height: 32px;
 }
 .channel-icon-grid .channel-picture > svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
 }
 .channel-avatar-cluster .channel-picture {
-  border-radius: var(--openbot-radius-lg);
+  border-radius: var(--brewbot-radius-lg);
 }
 .channel-picture-trigger .channel-picture {
-  border-radius: var(--openbot-radius-xl);
+  border-radius: var(--brewbot-radius-xl);
 }
 .channel-picture-editor .avatar-image-upload-preview .channel-picture {
   width: 100%;
   height: 100%;
 }
 .agent-row.sidebar-pinned-row .channel-avatar-cluster .channel-picture {
-  border-radius: var(--openbot-radius-xl);
+  border-radius: var(--brewbot-radius-xl);
 }
 
 .channel-picture-trigger {
@@ -199,7 +199,7 @@
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: var(--openbot-radius-xl);
+  border-radius: var(--brewbot-radius-xl);
   background: transparent;
 }
 .channel-picture-trigger:hover {
@@ -207,7 +207,7 @@
 }
 
 .channel-picture-editor .avatar-image-upload-preview {
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
 }
 .channel-picture-editor .channel-icon-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));

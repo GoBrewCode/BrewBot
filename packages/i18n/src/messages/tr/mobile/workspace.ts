@@ -24,7 +24,7 @@ export const messages = {
   "mobile.workspace.error.removeOwnedServerOnly": "Bu sunucuyu yalnızca sahibi kaldırabilir.",
   "mobile.workspace.error.agentNotOnHost": "Bu ajan bu ana makinede bulunmuyor.",
   "mobile.workspace.error.filesUnsupported":
-    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede OpenBot'u güncelleyin.",
+    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede BrewBot'u güncelleyin.",
   "mobile.workspace.error.agentUnavailableOnHost": "Bu ajana bu ana makinede ulaşılamıyor.",
   "mobile.workspace.error.agentUnavailable": "Ajana ulaşılamıyor.",
   "mobile.workspace.error.formUnavailable": "Bu form artık geçerli değil.",

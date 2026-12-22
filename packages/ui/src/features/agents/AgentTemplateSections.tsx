@@ -1,6 +1,6 @@
-import type { AgentTemplateSkill, MarketplaceAgentRoutine } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { Button, ChevronDown, ChevronRight, Text } from "@openbot/ui";
+import type { AgentTemplateSkill, MarketplaceAgentRoutine } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
+import { Button, ChevronDown, ChevronRight, Text } from "@brewbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { MarkdownMessageText } from "../conversation/MarkdownMessageText";

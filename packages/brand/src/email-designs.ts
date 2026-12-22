@@ -5,7 +5,7 @@ import {
   type EmailTemplateDesign,
   type EmailTemplateStyle,
   isEmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export interface EmailDesignPicture {
   src: string;

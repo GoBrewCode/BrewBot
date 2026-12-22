@@ -1,6 +1,6 @@
 import {
+  type BrewBotDesktopApi,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
   type RoutineFields,
   type RoutineLimitPolicy,
   type RoutineMissedPolicy,
@@ -13,10 +13,10 @@ import {
   type RoutineSchedule,
   type SetRoutineResultDestinationInput,
   type TestRoutineInput,
-} from "@openbot/contracts/ipc";
-import type { EventRoutine, EventRoutineOwner, EventRoutineTriggerInput } from "@openbot/contracts/ipc-events";
-import { ROUTINES_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { parseSyncName } from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/ipc";
+import type { EventRoutine, EventRoutineOwner, EventRoutineTriggerInput } from "@brewbot/contracts/ipc-events";
+import { ROUTINES_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
+import { parseSyncName } from "@brewbot/contracts/team-protocol/sync-v1";
 import type { EventRoutinesApi, RoutineWebhooksApi } from "./routine-webhooks-api";
 
 export interface RoutineSaveInput {
@@ -105,10 +105,10 @@ function agentRoutineResults(agentId: string, serverId?: string | RoutineResults
 }
 
 export type AgentRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   "listRoutines" | "listRoutineRuns" | "createRoutine" | "updateRoutine" | "deleteRoutine" | "testRoutine" | "onEvent"
 > &
-  Partial<Pick<OpenBotDesktopApi["agent"], "onSyncChanged">>;
+  Partial<Pick<BrewBotDesktopApi["agent"], "onSyncChanged">>;
 
 interface AgentRoutinesOptions {
   runCommand?: ((input: TestRoutineInput) => Promise<string>) | undefined;
@@ -208,7 +208,7 @@ export function agentRoutinesPort(agentId: string, options: AgentRoutinesOptions
 }
 
 export type ChannelRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "listChannelRoutines"
   | "listChannelRoutineRuns"
   | "createChannelRoutine"

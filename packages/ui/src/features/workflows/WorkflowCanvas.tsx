@@ -25,8 +25,8 @@ import {
   workflowAssetType,
   workflowFieldsWithoutIds,
   workflowStepFields,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
   BringToFront,
   Button,
@@ -66,7 +66,7 @@ import {
   toast,
   Undo2,
   Ungroup,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

@@ -1,11 +1,11 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import { type BillingDetails, isWithdrawalConsumer } from "@openbot/contracts/billing-details";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import { type BillingDetails, isWithdrawalConsumer } from "@brewbot/contracts/billing-details";
 import type {
   CustomServerCheckoutRequest,
   CustomServerCheckoutResult,
   CustomServerPlan,
-} from "@openbot/contracts/custom-server-plans";
-import type { AgentStepActivity, AvatarHue, ServerSummary } from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/custom-server-plans";
+import type { AgentStepActivity, AvatarHue, ServerSummary } from "@brewbot/contracts/ipc";
 import {
   Alert,
   AlertContent,
@@ -21,7 +21,7 @@ import {
   LifeBuoy,
   MemoryStick,
   RefreshCw,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createSignal, createUniqueId, For, Match, onCleanup, onSettled, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { AgentAvatar } from "../agents/AgentAvatar";

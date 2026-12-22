@@ -1,7 +1,7 @@
-import type { FollowUpItem } from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { OfferKind } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { translateFor } from "@openbot/i18n";
-import { followUpInstant, followUpLocalDate } from "@openbot/team-client/follow-ups";
+import type { FollowUpItem } from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { OfferKind } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { translateFor } from "@brewbot/i18n";
+import { followUpInstant, followUpLocalDate } from "@brewbot/team-client/follow-ups";
 import {
   conflictPlans,
   type EventEvidence,

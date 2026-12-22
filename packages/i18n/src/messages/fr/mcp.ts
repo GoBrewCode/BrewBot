@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Utiliser plutôt une clé API",
   "mcp.connect.useSignIn": "Se connecter plutôt",
   "mcp.connect.keyDescription":
-    "Collez un identifiant de votre compte {name}. OpenBot se connecte avec et le conserve sur {host}.",
+    "Collez un identifiant de votre compte {name}. BrewBot se connecte avec et le conserve sur {host}.",
   "mcp.connect.thisComputer": "cet ordinateur",
   "mcp.connect.noCredentialDescription":
-    "{name} ne demande aucun identifiant. OpenBot se connecte une fois pour voir les outils proposés.",
+    "{name} ne demande aucun identifiant. BrewBot se connecte une fois pour voir les outils proposés.",
   "mcp.connect.connect": "Connecter",
   "mcp.connect.required": "Obligatoire.",
   "mcp.connect.keptOn": "Conservé sur {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Adresse",
   "mcp.local.docs": "Guide d’installation",
   "mcp.signIn.description":
-    "Connectez-vous à votre compte {name}. OpenBot obtient les outils accessibles à ce compte, sans mot de passe.",
+    "Connectez-vous à votre compte {name}. BrewBot obtient les outils accessibles à ce compte, sans mot de passe.",
   "mcp.signIn.waiting": "En attente du navigateur…",
   "mcp.signIn.continue": "Continuer vers {name}",
   "mcp.signIn.pageDescription": "Cette page est ouverte dans le navigateur de {host}. Connectez-vous ici.",
@@ -62,7 +62,7 @@ export const messages = {
   "mcp.panel.editTitle": "Modifier le serveur MCP",
   "mcp.panel.enable": "Activer {name}",
   "mcp.panel.detailsTitle": "Détails",
-  "mcp.panel.detailsDescription": "Nommez ce serveur et choisissez comment OpenBot le joint.",
+  "mcp.panel.detailsDescription": "Nommez ce serveur et choisissez comment BrewBot le joint.",
   "mcp.panel.transport": "Transport",
   "mcp.panel.name": "Nom",
   "mcp.panel.namePlaceholder": "Nom du serveur MCP",
@@ -110,16 +110,16 @@ export const messages = {
   "mcp.panel.signInTo": "Se connecter à {name}",
   "mcp.panel.noSignInNeeded": "{name} n’a pas besoin de connexion. Il fonctionne déjà.",
   "mcp.panel.signInWaiting": {
-    one: "Terminez la connexion dans votre navigateur. OpenBot cesse d’attendre après {count} minute.",
-    other: "Terminez la connexion dans votre navigateur. OpenBot cesse d’attendre après {count} minutes.",
+    one: "Terminez la connexion dans votre navigateur. BrewBot cesse d’attendre après {count} minute.",
+    other: "Terminez la connexion dans votre navigateur. BrewBot cesse d’attendre après {count} minutes.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Ouverture de la page de connexion sur {host}. OpenBot cesse d’attendre après {count} minute.",
-    other: "Ouverture de la page de connexion sur {host}. OpenBot cesse d’attendre après {count} minutes.",
+    one: "Ouverture de la page de connexion sur {host}. BrewBot cesse d’attendre après {count} minute.",
+    other: "Ouverture de la page de connexion sur {host}. BrewBot cesse d’attendre après {count} minutes.",
   },
   "mcp.panel.appTitle": "App de connexion",
   "mcp.panel.appDescription":
-    "Utilisez une app OAuth que vous avez enregistrée auprès du fournisseur du serveur. OpenBot l’utilise quand le serveur ne peut pas enregistrer OpenBot lui-même. Laissez vide pour qu’OpenBot s’enregistre.",
+    "Utilisez une app OAuth que vous avez enregistrée auprès du fournisseur du serveur. BrewBot l’utilise quand le serveur ne peut pas enregistrer BrewBot lui-même. Laissez vide pour que BrewBot s’enregistre.",
   "mcp.panel.appSaveFirst": "Enregistrez d’abord ce serveur. Vous pourrez ensuite ajouter une app de connexion.",
   "mcp.panel.appUrlChanged":
     "Enregistrez d’abord la nouvelle URL du serveur. L’app de connexion appartient à l’URL enregistrée.",
@@ -143,38 +143,38 @@ export const messages = {
   "mcp.panel.appSaved": "App enregistrée. Connectez-vous pour l’utiliser.",
   "mcp.panel.appRemoved": "App supprimée.",
   "mcp.signIn.relayDescription":
-    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, OpenBot envoie la connexion à {host}.",
+    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, BrewBot envoie la connexion à {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, collez ici l’adresse affichée. OpenBot envoie ensuite la connexion à {host}.",
+    "Connectez-vous sur {page} dans votre navigateur. Quand vous avez terminé, collez ici l’adresse affichée. BrewBot envoie ensuite la connexion à {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Connectez-vous sur {page} dans votre navigateur et terminez-y la connexion. {host} détecte la connexion lui-même.",
   "mcp.signIn.relayOpen": "Ouvrir la page de connexion",
   "mcp.signIn.relayCopy": "Copier le lien",
   "mcp.signIn.relayPasteHint":
-    "Si le navigateur ne revient pas vers OpenBot, copiez l’adresse qu’il affiche et collez-la ici.",
+    "Si le navigateur ne revient pas vers BrewBot, copiez l’adresse qu’il affiche et collez-la ici.",
   "mcp.signIn.relayPasteRequired":
-    "OpenBot ne peut pas récupérer seul la connexion depuis le navigateur. Quand vous avez terminé, copiez l’adresse affichée et collez-la ici.",
+    "BrewBot ne peut pas récupérer seul la connexion depuis le navigateur. Quand vous avez terminé, copiez l’adresse affichée et collez-la ici.",
   "mcp.signIn.relayAddress": "Adresse du navigateur",
   "mcp.signIn.relaySend": "Envoyer",
   "mcp.panel.callbackUrlRelayed":
-    "La page de connexion s’ouvre dans votre navigateur, et OpenBot sur votre ordinateur envoie la connexion à {host}. Ajoutez exactement cette URL aux URL de redirection autorisées de l’app.",
+    "La page de connexion s’ouvre dans votre navigateur, et BrewBot sur votre ordinateur envoie la connexion à {host}. Ajoutez exactement cette URL aux URL de redirection autorisées de l’app.",
   "mcp.installLink.title": "Ajouter un serveur MCP depuis un lien",
-  "mcp.installLink.refusedTitle": "OpenBot ne peut pas utiliser ce lien MCP",
+  "mcp.installLink.refusedTitle": "BrewBot ne peut pas utiliser ce lien MCP",
   "mcp.installLink.description":
-    "Une app extérieure à OpenBot a envoyé ce lien. OpenBot remplit le formulaire. Rien n’est enregistré tant que tu n’as pas vérifié les valeurs et choisi Enregistrer.",
+    "Une app extérieure à BrewBot a envoyé ce lien. BrewBot remplit le formulaire. Rien n’est enregistré tant que tu n’as pas vérifié les valeurs et choisi Enregistrer.",
   "mcp.installLink.noServer":
-    "Tu ne peux pas ajouter de serveurs MCP sur tes serveurs OpenBot. Demande l’accès à un admin du serveur.",
+    "Tu ne peux pas ajouter de serveurs MCP sur tes serveurs BrewBot. Demande l’accès à un admin du serveur.",
   "mcp.installLink.server": "Serveur où l’ajouter",
   "mcp.installLink.noticeTitle": "Ces valeurs viennent d’un lien",
   "mcp.installLink.notice":
-    "Une app extérieure à OpenBot a envoyé ce nom et cette adresse. Vérifie-les avant d’enregistrer. N’ajoute que des serveurs de confiance.",
+    "Une app extérieure à BrewBot a envoyé ce nom et cette adresse. Vérifie-les avant d’enregistrer. N’ajoute que des serveurs de confiance.",
   "mcp.installLink.refused.config": "Le lien est endommagé ou incomplet.",
-  "mcp.installLink.refused.name": "Le nom dans le lien manque, est trop long ou est déjà utilisé par OpenBot.",
+  "mcp.installLink.refused.name": "Le nom dans le lien manque, est trop long ou est déjà utilisé par BrewBot.",
   "mcp.installLink.refused.stdio":
-    "Le lien demande à OpenBot d’exécuter une commande. OpenBot n’ajoute que des serveurs MCP HTTP depuis un lien.",
+    "Le lien demande à BrewBot d’exécuter une commande. BrewBot n’ajoute que des serveurs MCP HTTP depuis un lien.",
   "mcp.installLink.refused.transport":
-    "Le serveur utilise SSE. OpenBot se connecte uniquement aux serveurs MCP Streamable HTTP.",
+    "Le serveur utilise SSE. BrewBot se connecte uniquement aux serveurs MCP Streamable HTTP.",
   "mcp.installLink.refused.credentials":
-    "Le lien contient des en-têtes ou des variables d’environnement. OpenBot n’accepte pas de clés depuis un lien. Le serveur doit utiliser une connexion.",
+    "Le lien contient des en-têtes ou des variables d’environnement. BrewBot n’accepte pas de clés depuis un lien. Le serveur doit utiliser une connexion.",
   "mcp.installLink.refused.url": "L’adresse du serveur dans le lien n’est pas une adresse http ou https valide.",
 } as const satisfies PartialTranslation<typeof source>;

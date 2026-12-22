@@ -11,9 +11,9 @@ import type {
   CrmSourceKind,
   CrmStatus,
   CrmTextField,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import type { AppFormat, AppMessages, AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { AppFormat, AppMessages, AppTextKey, AppTranslate } from "@brewbot/i18n";
 import type { AgentProfile } from "../../data";
 
 export type CrmAgent = Pick<AgentProfile, "id" | "name" | "avatarSeed" | "avatarHue" | "avatarColor" | "avatarUrl">;

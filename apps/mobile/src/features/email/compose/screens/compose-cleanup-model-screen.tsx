@@ -25,7 +25,7 @@ import {
 
 export function ComposeCleanupModelScreen() {
   const { t } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const choice = useDictationCleanup((state) => state.choice);
   const [search, setSearch] = useState("");

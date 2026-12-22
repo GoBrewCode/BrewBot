@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   ROUTINE_MINIMUM_INTERVAL_MINUTES,
   type RoutineCalendar,
@@ -10,10 +10,10 @@ import {
   type RoutineFields,
   type RoutineRunFields,
   type RoutineSchedule,
-} from "@openbot/contracts/ipc";
-import type { RoutineCalendarPage } from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
-import type { CompactRoutineCalendar } from "@openbot/contracts/team-protocol/routine-calendar-v1";
-import { errorReference } from "@openbot/user-errors/reference";
+} from "@brewbot/contracts/ipc";
+import type { RoutineCalendarPage } from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
+import type { CompactRoutineCalendar } from "@brewbot/contracts/team-protocol/routine-calendar-v1";
+import { errorReference } from "@brewbot/user-errors/reference";
 import { Effect } from "effect";
 import { type CalendarDay, calendarDayOf } from "./routine-calendar-dates";
 import { intervalMilliseconds, nextValidRoutineOccurrence, validateStoredRoutineSchedule } from "./routine-schedule";

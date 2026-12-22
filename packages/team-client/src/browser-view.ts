@@ -1,4 +1,4 @@
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   BROWSER_VIEW_CONTEXT_MENU_QUERY,
   BROWSER_VIEW_CURSOR_QUERY,
@@ -21,14 +21,14 @@ import {
   decodeBrowserViewSessionResponse,
   encodeBrowserViewInput,
   isBrowserViewUserAction,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
+} from "@brewbot/contracts/team-protocol/browser-view-v1";
 import {
   decodeRemoteDesktopSignalBinary,
   decodeRemoteDesktopSignalControl,
   encodeRemoteDesktopSignalControl,
-} from "@openbot/contracts/team-protocol/remote-stream-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { errorReference } from "@openbot/user-errors/reference";
+} from "@brewbot/contracts/team-protocol/remote-stream-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { errorReference } from "@brewbot/user-errors/reference";
 import { Effect, Result, Schema } from "effect";
 import { runTeamEffect } from "./effect-boundary";
 import { createTeamRequestId } from "./request-id";

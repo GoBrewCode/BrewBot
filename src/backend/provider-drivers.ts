@@ -15,8 +15,8 @@ import {
   type PromptCacheTtl,
   type ProviderEnvironmentProvider,
   type ProviderModelSource,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AcpAgentClient, type AcpHistoryPersistence } from "./acp-client";
 import {
@@ -188,7 +188,7 @@ interface ProviderCliCommand {
   readonly timeoutMs: number;
   readonly closeInput?: true;
   readonly acpLogout?: true | AcpExtensionMethod;
-  readonly pageByOpenBotOn?: readonly NodeJS.Platform[];
+  readonly pageByBrewBotOn?: readonly NodeJS.Platform[];
   readonly pageFromAppServerOn?: readonly NodeJS.Platform[];
   readonly failureText?: (output: string) => string | null;
 }
@@ -287,7 +287,7 @@ const CLAUDE_SIGN_IN: ProviderCliCommand = {
   argv: ["auth", "login", "--claudeai"],
   env: CLAUDE_COMMAND_ENV,
   timeoutMs: CLI_LOGIN_TIMEOUT_MS,
-  pageByOpenBotOn: ["win32", "darwin"],
+  pageByBrewBotOn: ["win32", "darwin"],
   failureText: claudeSignInFailure,
 };
 
@@ -605,7 +605,7 @@ function codexVariableOverrides(variables: Readonly<Record<string, string>>): st
   if (!baseUrl || !/^https?:\/\/[^/\s]+/.test(baseUrl) || /\s/.test(baseUrl)) return [];
   return [
     `model_provider=${CODEX_VARIABLE_PROVIDER}`,
-    `model_providers.${CODEX_VARIABLE_PROVIDER}.name=OpenBot`,
+    `model_providers.${CODEX_VARIABLE_PROVIDER}.name=BrewBot`,
     `model_providers.${CODEX_VARIABLE_PROVIDER}.base_url=${baseUrl}`,
     `model_providers.${CODEX_VARIABLE_PROVIDER}.wire_api=responses`,
     ...("OPENAI_API_KEY" in variables ? [`model_providers.${CODEX_VARIABLE_PROVIDER}.env_key=OPENAI_API_KEY`] : []),

@@ -3,7 +3,7 @@ import {
   type DashboardCard,
   type DashboardSnapshot,
   dashboardSnapshotView,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentDashboard } from "../backend/agent/dashboard-tools";
 import type { DashboardRefresher } from "../backend/dashboard-refresher";

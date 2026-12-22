@@ -1,5 +1,5 @@
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { createContext, useContext } from "react";
 import { Pressable, View } from "react-native";

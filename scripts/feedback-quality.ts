@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { FEEDBACK_REPOSITORY } from "@openbot/contracts/feedback";
+import { FEEDBACK_REPOSITORY } from "@brewbot/contracts/feedback";
 import { Schema } from "effect";
 
 const week = process.argv[2];

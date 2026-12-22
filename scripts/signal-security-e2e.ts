@@ -5,9 +5,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { createHostGrantKeyPair } from "@openbot/contracts/host-grant";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import { createHostGrantKeyPair } from "@brewbot/contracts/host-grant";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
 import {
   GITHUB_DELIVERY_BODY_BYTES_LIMIT,
   GITHUB_DELIVERY_HEADER,
@@ -15,13 +15,13 @@ import {
   GITHUB_EVENTS_PATH,
   GITHUB_ROUTE_AUDIENCE,
   GITHUB_SIGNATURE_HEADER,
-} from "@openbot/contracts/signal-protocol/github-route";
-import { GOOGLE_OAUTH_TOKEN_PATH } from "@openbot/contracts/signal-protocol/google-oauth";
+} from "@brewbot/contracts/signal-protocol/github-route";
+import { GOOGLE_OAUTH_TOKEN_PATH } from "@brewbot/contracts/signal-protocol/google-oauth";
 import {
   createIngressQueueKeyPair,
   importIngressQueuePrivateKey,
   openQueuedDelivery,
-} from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@brewbot/contracts/signal-protocol/ingress-queue";
 import {
   SIGNAL_TEAM_RELAY_CAPABILITY,
   SIGNAL_TEAM_RELAY_FRAME_LIMIT,
@@ -31,14 +31,14 @@ import {
   SLACK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   WEBHOOK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_EVENTS_PATH, SLACK_ROUTE_AUDIENCE } from "@openbot/contracts/signal-protocol/slack-route";
-import { TELEGRAM_ROUTE_AUDIENCE, TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { SLACK_EVENTS_PATH, SLACK_ROUTE_AUDIENCE } from "@brewbot/contracts/signal-protocol/slack-route";
+import { TELEGRAM_ROUTE_AUDIENCE, TELEGRAM_UPDATES_PATH } from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   REMOTE_TICKET_AUDIENCE,
   REMOTE_TICKET_PROTOCOL_VERSION,
   type RemoteTicketClaims,
-} from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/ticket";
 import {
   openWatchReply,
   openWatchRequest,
@@ -50,7 +50,7 @@ import {
   type WatchTicketClaims,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@brewbot/contracts/signal-protocol/watch-relay";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   URL_TOKEN_WEBHOOK_FORMAT,
@@ -59,27 +59,27 @@ import {
   WEBHOOK_ROUTE_AUDIENCE,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@brewbot/contracts/signal-protocol/webhook-route";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import {
   decodeTeamProtocolV2AuthFrame,
   decodeTeamProtocolV2RpcFrame,
   encodeTeamProtocolV2Frame,
   TEAM_WEBRTC_CLIENT_PROTOCOL,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol";
-import type { WatchCommand } from "@openbot/contracts/watch-protocol";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { createRemoteTeamPeer } from "@openbot/team-client/remote-peer";
-import { TeamRelay } from "@openbot/team-client/team-relay";
+} from "@brewbot/contracts/team-protocol";
+import type { WatchCommand } from "@brewbot/contracts/watch-protocol";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { createRemoteTeamPeer } from "@brewbot/team-client/remote-peer";
+import { TeamRelay } from "@brewbot/team-client/team-relay";
 import { decodeJwt, exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/signal-security-e2e");
 const WAIT_MS = 10_000;
 
-const logger = createOpenBotLogger("signal-security-e2e");
+const logger = createBrewBotLogger("signal-security-e2e");
 
 const BOT_ID = "777000111";
 const BOT_TOKEN_SECRET = `AAH-${randomBytes(18).toString("base64url")}`;

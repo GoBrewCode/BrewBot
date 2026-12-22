@@ -1,4 +1,4 @@
-import { NOTIFICATION_SCOPES, type NotificationScope } from "@openbot/contracts/ipc";
+import { NOTIFICATION_SCOPES, type NotificationScope } from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { NotificationExceptionEditor } from "@/features/push-notifications/components/notification-exception-editor";
 import { SettingsContent } from "@/features/settings/components/settings-content";

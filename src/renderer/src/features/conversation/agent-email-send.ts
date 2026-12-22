@@ -1,4 +1,4 @@
-import type { AgentEmailSendSettings } from "@openbot/contracts/ipc";
+import type { AgentEmailSendSettings } from "@brewbot/contracts/ipc";
 import { createEffect, createSignal } from "solid-js";
 import { conversationPort } from "./conversation-port";
 import type { AgentEmailSendCalls } from "./conversation-runtime";

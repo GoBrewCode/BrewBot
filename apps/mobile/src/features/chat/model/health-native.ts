@@ -1,4 +1,4 @@
-import type { HealthType, HealthWorkoutActivity } from "@openbot/contracts/health";
+import type { HealthType, HealthWorkoutActivity } from "@brewbot/contracts/health";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 
 interface NativeHealthReadOptions {

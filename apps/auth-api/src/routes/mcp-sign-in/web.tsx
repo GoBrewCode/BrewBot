@@ -1,10 +1,10 @@
-import { AppLogo } from "@openbot/brand";
+import { AppLogo } from "@brewbot/brand";
 import {
   decodeWebMcpSignInReceipt,
   mcpSignInReturnQuery,
   WEB_MCP_SIGN_IN_CHANNEL,
   webMcpSignInReturn,
-} from "@openbot/contracts/mcp-sign-in-return";
+} from "@brewbot/contracts/mcp-sign-in-return";
 import { createFileRoute } from "@tanstack/solid-router";
 import { createSignal, Match, onCleanup, onSettled, Switch } from "solid-js";
 import { type McpSignInReturnText, mcpSignInReturnText } from "../../components/transactional/page-text";

@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { changeCustomWidgetValues } from "./agent/custom-widget-checks";
 import type { CustomWidgetRefreshResult, CustomWidgetStore, StoredCustomWidget } from "./custom-widget-store";

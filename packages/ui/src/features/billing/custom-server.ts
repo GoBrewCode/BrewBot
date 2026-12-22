@@ -1,5 +1,5 @@
-import { locations, parseConfiguredServer } from "@openbot/contracts/configured-server";
-import type { AppTranslate } from "@openbot/i18n";
+import { locations, parseConfiguredServer } from "@brewbot/contracts/configured-server";
+import type { AppTranslate } from "@brewbot/i18n";
 
 export function configuredServerDescription(configuration: string | undefined, t: AppTranslate) {
   const order = parseConfiguredServer(configuration);

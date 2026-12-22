@@ -2,7 +2,7 @@ import {
   ACCOUNT_BOOKMARK_HEADER,
   ACCOUNT_HOST_BOOKMARK_HEADER,
   newerAccountBookmark,
-} from "@openbot/contracts/account-bookmark";
+} from "@brewbot/contracts/account-bookmark";
 
 const BOOKMARK_HEADERS = [ACCOUNT_BOOKMARK_HEADER, ACCOUNT_HOST_BOOKMARK_HEADER] as const;
 

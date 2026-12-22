@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { parsePricingOrder } from "@openbot/contracts/license";
+import { parsePricingOrder } from "@brewbot/contracts/license";
 import { chromium } from "playwright-core";
 
 const origin = new URL(process.argv[2] ?? "");

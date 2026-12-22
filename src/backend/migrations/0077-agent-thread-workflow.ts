@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 import { isDynamicRecord, isString } from "./runtime-values";
 
 export const V77_AGENT_THREAD_WORKFLOW_INDEX_SQL = `
@@ -18,7 +18,7 @@ function addAgentThreadWorkflow(db: DatabaseSync): void {
   db.exec(V77_AGENT_THREAD_WORKFLOW_INDEX_SQL);
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 77,
   name: "agent-thread-workflow",
   up: addAgentThreadWorkflow,

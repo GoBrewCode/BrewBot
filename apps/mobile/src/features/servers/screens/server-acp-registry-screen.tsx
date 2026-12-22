@@ -1,4 +1,4 @@
-import { type AcpRegistryEntry, suggestedRegistryAgentId } from "@openbot/contracts/ipc";
+import { type AcpRegistryEntry, suggestedRegistryAgentId } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -42,7 +42,7 @@ export function ServerAcpRegistryScreen() {
 
 function RegistryPage({ serverId, admin, registry }: { serverId: string; admin: ProviderAdmin; registry: Registry }) {
   const { t, errorMessage } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<AcpRegistryEntry[] | null>(null);
   const [loading, setLoading] = useState(false);

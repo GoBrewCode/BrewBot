@@ -1,7 +1,7 @@
-import type { CreditTransferDirection } from "@openbot/contracts/credits";
-import { Button, ChevronRight, Dialog, IconButton, Input, X } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { useText } from "@openbot/ui/text";
+import type { CreditTransferDirection } from "@brewbot/contracts/credits";
+import { Button, ChevronRight, Dialog, IconButton, Input, X } from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { matchByName } from "../../components/name-match";
 import { CreditAmount } from "./CreditIcon";

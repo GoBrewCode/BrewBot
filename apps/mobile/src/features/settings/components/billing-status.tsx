@@ -1,5 +1,5 @@
-import type { BillingServerPlan, BillingSubscriptionStatus } from "@openbot/contracts/billing";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { BillingServerPlan, BillingSubscriptionStatus } from "@brewbot/contracts/billing";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { Chip } from "heroui-native";
 import { useText } from "@/shared/lib/text";
 

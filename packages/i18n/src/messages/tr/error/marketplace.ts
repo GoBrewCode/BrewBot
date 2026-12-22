@@ -52,11 +52,11 @@ export const messages = {
   "error.marketplace.secretInRoutine": "Yayımlamadan önce “{name}” rutininden sırrı veya e-posta adresini kaldırın.",
   "error.marketplace.secretInSkill": "Yayımlamadan önce “{name}” becerisinden sırrı veya e-posta adresini kaldırın.",
   "error.marketplace.savedSecretInName":
-    "Addaki bir kelime, OpenBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
+    "Addaki bir kelime, BrewBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
   "error.marketplace.savedSecretInTitle":
-    "Başlıktaki bir kelime, OpenBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
+    "Başlıktaki bir kelime, BrewBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
   "error.marketplace.savedSecretInInstructions":
-    "Talimatlardaki bir kelime, OpenBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
+    "Talimatlardaki bir kelime, BrewBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
   "error.marketplace.savedSecretInRoutine":
     '"{name}" rutinindeki bir kelime, OpenBot\'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.',
   "error.marketplace.savedSecretInSkill":

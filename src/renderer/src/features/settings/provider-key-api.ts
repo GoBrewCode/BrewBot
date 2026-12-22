@@ -1,5 +1,5 @@
-import type { ProviderAdminDesktopApi } from "@openbot/contracts/ipc";
-import type { ProviderKeyApi } from "@openbot/ui/features/settings/OpenCodeKeyDialog";
+import type { ProviderAdminDesktopApi } from "@brewbot/contracts/ipc";
+import type { ProviderKeyApi } from "@brewbot/ui/features/settings/OpenCodeKeyDialog";
 
 export const providerKeyApi: ProviderKeyApi = {
   getProviderApiKeyState: (provider) => window.openbot.getProviderApiKeyState(provider),

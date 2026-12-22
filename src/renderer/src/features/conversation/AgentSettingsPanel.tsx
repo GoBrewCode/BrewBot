@@ -10,7 +10,7 @@ import {
   type ServerNotificationLevel,
   type TestRoutineInput,
   userAssignedSkills,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   Bell,
   Blocks,
@@ -23,29 +23,29 @@ import {
   Switch,
   Table2,
   Upload,
-} from "@openbot/ui";
-import { SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { BrowserProfileSelectProfile } from "@openbot/ui/features/browser/BrowserProfileSelect";
-import { browserProfileProxyNames } from "@openbot/ui/features/browser/BrowserProxies";
+} from "@brewbot/ui";
+import { SettingsLinkGroup, SettingsLinkRow } from "@brewbot/ui/components/SettingsPanel";
+import type { AgentProfile } from "@brewbot/ui/data";
+import type { BrowserProfileSelectProfile } from "@brewbot/ui/features/browser/BrowserProfileSelect";
+import { browserProfileProxyNames } from "@brewbot/ui/features/browser/BrowserProxies";
 import {
   type AgentInstructionsCalls,
   AgentInstructionsView,
-} from "@openbot/ui/features/conversation/AgentInstructionsView";
-import { type AgentMemorySourceApi, AgentMemorySourceRows } from "@openbot/ui/features/conversation/AgentMemorySource";
+} from "@brewbot/ui/features/conversation/AgentInstructionsView";
+import { type AgentMemorySourceApi, AgentMemorySourceRows } from "@brewbot/ui/features/conversation/AgentMemorySource";
 import {
   AgentSessionSettings,
   type AgentSessionSettingsApi,
-} from "@openbot/ui/features/conversation/AgentSessionSettings";
+} from "@brewbot/ui/features/conversation/AgentSessionSettings";
 import SharedAgentSettingsPanel, {
   type AgentBrowserProfileOptions,
   type AgentEmailSendSwitch,
   type AgentNotificationLevelOptions,
   type AgentSettingsPanelProps as SharedAgentSettingsPanelProps,
-} from "@openbot/ui/features/conversation/AgentSettingsPanel";
-import type { AgentSettingLinkId, AgentSettingReveal } from "@openbot/ui/features/conversation/agent-setting-links";
-import { agentFilesLinkValue } from "@openbot/ui/features/files/AgentFilesView";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/conversation/AgentSettingsPanel";
+import type { AgentSettingLinkId, AgentSettingReveal } from "@brewbot/ui/features/conversation/agent-setting-links";
+import { agentFilesLinkValue } from "@brewbot/ui/features/files/AgentFilesView";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { createSidePanelWidth, readSidePanelWidth, saveSidePanelWidth } from "../../components/side-panel-width";

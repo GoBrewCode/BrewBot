@@ -1,4 +1,4 @@
-import type { ServerCompatibility, ServerConnectionIssue, ServerSummary } from "@openbot/contracts/ipc";
+import type { ServerCompatibility, ServerConnectionIssue, ServerSummary } from "@brewbot/contracts/ipc";
 import {
   checkingCompatibility,
   classifyConnectFailure,

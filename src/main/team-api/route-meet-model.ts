@@ -1,6 +1,6 @@
-import { parseMeetModelRequest } from "@openbot/contracts/ipc";
-import { AGENT_MEET_MODEL_CAPABILITY, MEET_MODEL_ROUTE } from "@openbot/contracts/team-protocol/agent-meet-model-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { parseMeetModelRequest } from "@brewbot/contracts/ipc";
+import { AGENT_MEET_MODEL_CAPABILITY, MEET_MODEL_ROUTE } from "@brewbot/contracts/team-protocol/agent-meet-model-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

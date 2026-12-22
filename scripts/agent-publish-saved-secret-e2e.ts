@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { AgentSummary, AgentTemplateSkill } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText, replaceSecretValueGroup } from "@openbot/logging";
+import type { AgentSummary, AgentTemplateSkill } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText, replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { AgentTemplateService } from "../src/main/agent-template-service";

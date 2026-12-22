@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import {
@@ -14,7 +14,7 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
 import { routineTestThreads } from "./routine-test-threads";
 
@@ -92,7 +92,7 @@ interface ProfileOptions {
 
 export async function openFixture(root: string, options: ProfileOptions = {}) {
   const state = join(root, "state");
-  const database = new OpenBotDatabase(state);
+  const database = new BrewBotDatabase(state);
   const errors: string[] = [];
   const limited = new Set<string>();
   let runtime: ConversationRuntime | undefined;

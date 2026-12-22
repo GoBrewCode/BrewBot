@@ -1,9 +1,9 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   openPushNotification,
   type PushNotificationContent,
   type PushNotificationKeys,
-} from "@openbot/team-client/push-notification-seal";
+} from "@brewbot/team-client/push-notification-seal";
 
 const PUSH_INBOX_MAX_AGE_MS = 24 * 60 * 60 * 1_000;
 

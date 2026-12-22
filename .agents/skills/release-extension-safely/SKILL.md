@@ -84,7 +84,7 @@ git diff --name-status v<last>..v<new> -- apps/browser-extension packages/contra
 Then find what the extension imports from outside these paths, and add it:
 
 ```bash
-git grep --no-color -h -o -E "from \"(@openbot/[a-z0-9-]+|\.\./\.\./[^\"]+)" -- apps/browser-extension | sort -u
+git grep --no-color -h -o -E "from \"(@brewbot/[a-z0-9-]+|\.\./\.\./[^\"]+)" -- apps/browser-extension | sort -u
 ```
 
 Route each changed file to a gate, or dismiss it with a reason that you can state. `packages/ui`

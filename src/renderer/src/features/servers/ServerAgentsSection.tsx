@@ -7,16 +7,16 @@ import {
   type AgentVoiceChange,
   type AgentVoiceChanges,
   agentDefaultChoiceValues,
+  type BrewBotDesktopApi,
   type CustomProviderSummary,
-  type OpenBotDesktopApi,
   type UpdateAgentDefaultsInput,
   withAgentVoiceChange,
-} from "@openbot/contracts/ipc";
-import { PROVIDER_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@openbot/ui";
-import type { RoleAgent } from "@openbot/ui/features/servers/ServerRoles";
-import { AgentModelsHubSection, AgentModelsPage } from "@openbot/ui/features/settings/AgentModelsPage";
-import { AgentVoicesList, type AgentVoiceValue } from "@openbot/ui/features/settings/AgentVoiceSelect";
+} from "@brewbot/contracts/ipc";
+import { PROVIDER_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
+import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@brewbot/ui";
+import type { RoleAgent } from "@brewbot/ui/features/servers/ServerRoles";
+import { AgentModelsHubSection, AgentModelsPage } from "@brewbot/ui/features/settings/AgentModelsPage";
+import { AgentVoicesList, type AgentVoiceValue } from "@brewbot/ui/features/settings/AgentVoiceSelect";
 import {
   type AgentModelChange,
   type AgentModelsAgent,
@@ -26,13 +26,13 @@ import {
   restoreAgentModel,
   usesTarget,
   withAgentModelChange,
-} from "@openbot/ui/features/settings/agent-models";
+} from "@brewbot/ui/features/settings/agent-models";
 import {
   type AgentDefaultsAgent,
   agentDefaultSettingTitle,
   SettingsAgentsTab,
-} from "@openbot/ui/features/settings/SettingsAgentsTab";
-import { currentText, useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/SettingsAgentsTab";
+import { currentText, useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, onSettled, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
@@ -54,11 +54,11 @@ import { serverCanAdminister, serverHasAgentDefaults } from "./server-capabiliti
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type HostAgentDefaultsCalls = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   "getAgentDefaultsOverview" | "updateAgentDefaultsOverview" | "setAgentDefaultChoice"
 >;
 
-export type AgentModelCalls = Pick<OpenBotDesktopApi["agent"], "getStatus" | "listModels"> & {
+export type AgentModelCalls = Pick<BrewBotDesktopApi["agent"], "getStatus" | "listModels"> & {
   listAgents: (serverId: string) => Promise<readonly AgentModelsAgent[]>;
   updateAgent: (input: AgentModelChange, serverId: string) => Promise<unknown>;
 };

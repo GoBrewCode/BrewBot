@@ -1,5 +1,5 @@
-import { type AgentVoiceChange, withAgentVoiceChange } from "@openbot/contracts/ipc";
-import { AgentVoicesList, type AgentVoicesListAgent } from "@openbot/ui/features/settings/AgentVoiceSelect";
+import { type AgentVoiceChange, withAgentVoiceChange } from "@brewbot/contracts/ipc";
+import { AgentVoicesList, type AgentVoicesListAgent } from "@brewbot/ui/features/settings/AgentVoiceSelect";
 import { createStore } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

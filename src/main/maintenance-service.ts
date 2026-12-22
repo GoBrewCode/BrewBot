@@ -4,8 +4,8 @@ import { copyFile, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promise
 import { arch, release as osRelease, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
-import type { AgentSummary, ExportResult } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
+import type { AgentSummary, ExportResult } from "@brewbot/contracts/ipc";
+import type { AppTranslate } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { app, type BrowserWindow, dialog } from "electron";
 import type { AgentService } from "../backend/agent-service";
@@ -40,12 +40,12 @@ interface ExportDataContext {
   translate: AppTranslate;
 }
 
-export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function* (
+export const exportBrewBotData = Effect.fn("Archive.exportBrewBotData")(function* (
   context: ExportDataContext,
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `OpenBot-backup-${new Date().toISOString().slice(0, 10)}.zip`,
+    `BrewBot-backup-${new Date().toISOString().slice(0, 10)}.zip`,
     [{ name: context.translate("dialog.filter.zipArchive"), extensions: ["zip"] }],
   );
   if (!destination) return { saved: false };
@@ -55,7 +55,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
     archiveCall(() => mkdtemp(join(tmpdir(), "openbot-export-"))),
     (temporaryRoot) =>
       Effect.gen(function* () {
-        const exportRoot = join(temporaryRoot, "OpenBot Backup");
+        const exportRoot = join(temporaryRoot, "BrewBot Backup");
         yield* archiveCall(() => mkdir(exportRoot, { recursive: true, mode: 0o700 })).pipe(Effect.uninterruptible);
         const agents = context.service.listAgents();
         const [conversations, queues, attachments] = yield* Effect.all(
@@ -78,7 +78,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
         const manifest = {
           schemaVersion: 4,
           exportedAt: new Date().toISOString(),
-          application: { name: "OpenBot", version: app.getVersion() },
+          application: { name: "BrewBot", version: app.getVersion() },
           scope: {
             includes: ["agent profiles", "agent memories", "conversation snapshots", "queues", "attachments"],
             excludes: [
@@ -125,7 +125,7 @@ export const exportOpenBotData = Effect.fn("Archive.exportOpenBotData")(function
             execFileAsync("/usr/bin/ditto", ["-c", "-k", "--keepParent", exportRoot, archiveCandidate]),
           ).pipe(Effect.uninterruptible);
         } else {
-          yield* archiveCall(() => writeDirectoryZip(exportRoot, archiveCandidate, "OpenBot Backup")).pipe(
+          yield* archiveCall(() => writeDirectoryZip(exportRoot, archiveCandidate, "BrewBot Backup")).pipe(
             Effect.uninterruptible,
           );
         }
@@ -153,7 +153,7 @@ export const exportDiagnostics = Effect.fn("Archive.exportDiagnostics")(function
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `OpenBot-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
+    `BrewBot-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
     [{ name: context.translate("dialog.filter.jsonDocument"), extensions: ["json"] }],
   );
   if (!destination) return { saved: false };
@@ -228,7 +228,7 @@ export const exportStartDiagnostics = Effect.fn("Archive.exportStartDiagnostics"
 ): Effect.fn.Return<ExportResult, ArchiveOperationError> {
   const destination = yield* chooseExportDestinationEffect(
     context.parentWindow,
-    `OpenBot-start-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
+    `BrewBot-start-diagnostics-${new Date().toISOString().slice(0, 10)}.json`,
     [{ name: context.translate("dialog.filter.jsonDocument"), extensions: ["json"] }],
   );
   if (!destination) return { saved: false };

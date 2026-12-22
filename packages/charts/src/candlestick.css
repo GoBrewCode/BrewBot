@@ -2,12 +2,12 @@
   --chart-candle-up: var(--chart-3);
   --chart-candle-down: var(--chart-8);
   --chart-candle-volume-opacity: 0.35;
-  --chart-candle-fade: var(--openbot-duration-normal);
+  --chart-candle-fade: var(--brewbot-duration-normal);
   --chart-candle-grow: 800ms;
 }
 
 .openbot-chart-candle {
-  transition: opacity var(--chart-candle-fade) var(--openbot-ease-in-out);
+  transition: opacity var(--chart-candle-fade) var(--brewbot-ease-in-out);
 }
 
 .openbot-chart-candle.is-dimmed {
@@ -23,12 +23,12 @@
 }
 
 .openbot-chart-candle-enter {
-  animation: openbot-chart-fade-in var(--openbot-duration-normal) var(--openbot-ease-out) var(--chart-candle-delay) both;
+  animation: openbot-chart-fade-in var(--brewbot-duration-normal) var(--brewbot-ease-out) var(--chart-candle-delay) both;
 }
 
 .openbot-chart-candle-enter > rect {
   transform-box: view-box;
-  animation: openbot-chart-grow-y var(--chart-candle-grow) var(--openbot-ease-out) var(--chart-candle-delay) both;
+  animation: openbot-chart-grow-y var(--chart-candle-grow) var(--brewbot-ease-out) var(--chart-candle-delay) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

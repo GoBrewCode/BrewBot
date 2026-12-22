@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createUniqueId, For, Show } from "solid-js";
 import { axisValueFormat, formatValue as defaultFormatValue, numericCell } from "./chart-format";
 import { createChartHover } from "./chart-hover";

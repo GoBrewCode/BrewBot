@@ -4,8 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { MANAGED_RUNTIME_PROVIDERS } from "@openbot/contracts/agent-providers";
-import { createOpenBotLogger } from "@openbot/logging";
+import { MANAGED_RUNTIME_PROVIDERS } from "@brewbot/contracts/agent-providers";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { z } from "zod";
 import {
   abortUpload,
@@ -24,7 +24,7 @@ import {
 } from "./pool-archive";
 import { hostingCopy, MACHINE_HOSTING, prepareScript } from "./pool-machine";
 
-const logger = createOpenBotLogger("pool-archive-e2e");
+const logger = createBrewBotLogger("pool-archive-e2e");
 const LEASEWEB_API = "https://api.leaseweb.com/publicCloud/v1/vps";
 const LEASEWEB_ACCOUNTS = ["NL", "DE", "US", "AU", "SG"];
 const IMAGE = "UBUNTU_26_04_64BIT";

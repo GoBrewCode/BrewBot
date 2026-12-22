@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { HostLocalServer } from "@openbot/team-client/team-admin-requests";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { HostLocalServer } from "@brewbot/team-client/team-admin-requests";
 import { useQuery } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";

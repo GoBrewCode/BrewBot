@@ -1,5 +1,5 @@
-import { type AgentSummary, DEFAULT_PROVIDER_ACCOUNT_ID } from "@openbot/contracts/ipc";
-import { type AssistanceChoice, OFFER_KINDS } from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+import { type AgentSummary, DEFAULT_PROVIDER_ACCOUNT_ID } from "@brewbot/contracts/ipc";
+import { type AssistanceChoice, OFFER_KINDS } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { Effect, Schema } from "effect";
 import { backgroundModel, withBackgroundEffort } from "../agent/background-model";
 import { type GenerationObserver, generateTextWithoutTools } from "../agent/profile-generation";

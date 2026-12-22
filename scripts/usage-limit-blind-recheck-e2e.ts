@@ -3,11 +3,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AccountUsage, AgentSummary } from "@openbot/contracts/ipc";
+import type { AccountUsage, AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { UsageLimitGate } from "../src/backend/agent/usage-limit-gate";
 import { AgentStore } from "../src/backend/agent-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/usage-limit-blind-recheck-e2e");
 const MINUTE = 60_000;
@@ -26,7 +26,7 @@ interface FakeTimer {
 
 const report: { cases: CaseReport[]; passed: boolean; error?: string } = { cases: [], passed: false };
 const root = await mkdtemp(join(tmpdir(), "openbot-blind-recheck-"));
-const database = new OpenBotDatabase(join(root, "user-data"));
+const database = new BrewBotDatabase(join(root, "user-data"));
 
 let now = Date.parse("2026-11-28T10:00:00Z");
 const timers: FakeTimer[] = [];

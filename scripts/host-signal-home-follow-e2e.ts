@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { TeamStore } from "../src/main/team-store";
@@ -18,7 +18,7 @@ const HEALTH_CHECK_MS = 100;
 
 type SignalHome = keyof typeof SIGNAL_URLS;
 
-const logger = createOpenBotLogger("host-signal-home-follow-e2e");
+const logger = createBrewBotLogger("host-signal-home-follow-e2e");
 
 interface Check {
   name: string;

@@ -10,7 +10,7 @@ import {
   normalizeMessageContent,
   proto,
   type WAMessage,
-} from "@openbot/whatsapp/baileys";
+} from "@brewbot/whatsapp/baileys";
 import { withMentionNames } from "../messaging-mentions";
 import {
   CANCEL_TEXT,
@@ -21,7 +21,7 @@ import {
 } from "../messaging-types";
 import { WHATSAPP_HISTORY_KEEP_MS } from "./whatsapp-archive";
 import type { WhatsAppChatState } from "./whatsapp-chats";
-import { isFailureNoticeId, isOtherOpenBotPost, isWhatsAppGroupFailure } from "./whatsapp-loop-guard";
+import { isFailureNoticeId, isOtherBrewBotPost, isWhatsAppGroupFailure } from "./whatsapp-loop-guard";
 import { whatsAppText } from "./whatsapp-render";
 import {
   answersEveryMessage,
@@ -170,7 +170,7 @@ export async function whatsAppInbound(
       ([key, value]) => key !== "working" && value && whatsAppText(value).trim() === trimmed,
     );
   if (isSelfChat && customStatus) return null;
-  if (isSelfChat && isOtherOpenBotPost(text)) return historyOnly ? null : { type: "otherOpenBot", chatJid };
+  if (isSelfChat && isOtherBrewBotPost(text)) return historyOnly ? null : { type: "otherOpenBot", chatJid };
   context.chats.rememberKey(id, { fromMe: Boolean(key.fromMe), participant: key.participant ?? null, text });
   if (files[0])
     context.chats.rememberMedia(files[0].id, business ? { ...message, message: mediaOf(business) } : message);
@@ -203,7 +203,7 @@ export async function whatsAppInbound(
       };
   }
 
-  const addressed = !isGroup || namesMe || (everyMessage && !isOtherOpenBotPost(text));
+  const addressed = !isGroup || namesMe || (everyMessage && !isOtherBrewBotPost(text));
   const remembered = {
     id,
     chatJid,

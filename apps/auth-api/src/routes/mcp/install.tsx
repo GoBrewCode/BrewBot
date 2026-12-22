@@ -3,7 +3,7 @@ import {
   OPENBOT_MCP_INSTALL_ORIGIN,
   OPENBOT_MCP_INSTALL_PATH,
   parseMcpInstallUrl,
-} from "@openbot/contracts/mcp-install-links";
+} from "@brewbot/contracts/mcp-install-links";
 import { createFileRoute } from "@tanstack/solid-router";
 import { createIsomorphicFn } from "@tanstack/solid-start";
 import { getRequestUrl } from "@tanstack/solid-start/server";

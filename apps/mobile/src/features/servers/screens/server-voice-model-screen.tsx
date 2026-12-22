@@ -1,4 +1,4 @@
-import type { HostVoiceModelChange, LocalVoiceModelInfo } from "@openbot/contracts/ipc";
+import type { HostVoiceModelChange, LocalVoiceModelInfo } from "@brewbot/contracts/ipc";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -20,7 +20,7 @@ import { Check } from "@/shared/ui/icons";
 
 export function ServerVoiceModelScreen() {
   const { t, format, errorMessage } = useText();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const { available, query, change } = useServerVoiceModel(serverId);
   const [pending, setPending] = useState(false);

@@ -1,4 +1,4 @@
-import type { SupportedAvatarSilhouetteId } from "@openbot/ui/bloub-avatar";
+import type { SupportedAvatarSilhouetteId } from "@brewbot/ui/bloub-avatar";
 
 export interface CardPlacement {
   bodyX: number;

@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process";
 import { realpath } from "node:fs/promises";
 import { extname, join, win32 } from "node:path";
-import { type AgentSummary, isRoutineCheckScriptName, workspaceAccessEnforced } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type AgentSummary, isRoutineCheckScriptName, workspaceAccessEnforced } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { cliSpawnTarget } from "../cli";
 import { isPathInside } from "../path-containment";
@@ -50,7 +50,7 @@ const PASSED_ENVIRONMENT = [
   "ComSpec",
 ];
 
-const logger = createOpenBotLogger("routine-check-script");
+const logger = createBrewBotLogger("routine-check-script");
 
 type RoutineCheckScriptAgent = Pick<
   AgentSummary,

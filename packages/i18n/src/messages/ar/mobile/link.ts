@@ -2,21 +2,21 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "تعذّر على OpenBot الاتصال. أعد المحاولة.",
+  "mobile.link.connectFailed": "تعذّر على BrewBot الاتصال. أعد المحاولة.",
   "mobile.link.invite.signInTitle": "سجّل الدخول للانضمام إلى هذا الخادم",
-  "mobile.link.invite.signInDescription": "امسح رمز QR في OpenBot على حاسوبك. بعد ذلك يمكنك مراجعة الدعوة.",
+  "mobile.link.invite.signInDescription": "امسح رمز QR في BrewBot على حاسوبك. بعد ذلك يمكنك مراجعة الدعوة.",
   "mobile.link.invite.cancel": "إلغاء الدعوة",
   "mobile.link.pairing.title": "ربط هذا الهاتف",
   "mobile.link.pairing.alreadySignedIn": "سجّلت الدخول بالفعل. سجّل الخروج من الإعدادات قبل ربط حساب آخر.",
   "mobile.link.pairing.description": "تابع فقط إذا طلبت رابط Mobile Connect هذا من حاسوبك المكتبي.",
-  "mobile.link.pairing.accountService": "يتصل هذا الرابط بخدمة الحسابات على {origin}، وليس بخدمة حسابات OpenBot.",
+  "mobile.link.pairing.accountService": "يتصل هذا الرابط بخدمة الحسابات على {origin}، وليس بخدمة حسابات BrewBot.",
   "mobile.link.pairing.connect": "ربط",
   "mobile.link.plugin.title": "فتح صفحة الإضافة",
-  "mobile.link.plugin.description": "اعرض هذه الإضافة على موقع OpenBot.",
+  "mobile.link.plugin.description": "اعرض هذه الإضافة على موقع BrewBot.",
   "mobile.link.plugin.openFailed": "تعذّر فتح صفحة الإضافة.",
   "mobile.link.plugin.view": "عرض الإضافة",
   "mobile.link.email.title": "افتح هذا البريد على كمبيوتر",
-  "mobile.link.email.description": "صفحة البريد موجودة في OpenBot على الكمبيوتر. يمكنك أيضًا فتح البريد في متصفح.",
+  "mobile.link.email.description": "صفحة البريد موجودة في BrewBot على الكمبيوتر. يمكنك أيضًا فتح البريد في متصفح.",
   "mobile.link.email.browser": "فتح في المتصفح",
   "mobile.link.email.openFailed": "تعذّر فتح البريد في المتصفح.",
   "mobile.link.unavailable.title": "الرابط غير متاح",
@@ -24,7 +24,7 @@ export const messages = {
   "mobile.link.unavailable.home": "الانتقال إلى الرئيسية",
   "mobile.link.template.signInTitle": "سجّل الدخول لإضافة هذا الوكيل",
   "mobile.link.template.signInDescription":
-    "امسح رمز QR في OpenBot على حاسوبك. بعد ذلك يمكنك مراجعة الوكيل قبل إضافته.",
+    "امسح رمز QR في BrewBot على حاسوبك. بعد ذلك يمكنك مراجعة الوكيل قبل إضافته.",
   "mobile.link.template.loading": "جارٍ تحميل الوكيل…",
   "mobile.link.template.creator": "بواسطة {name}",
   "mobile.link.template.section.instructions": "التعليمات",
@@ -36,7 +36,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "مهارة من المتجر، الإصدار {version}",
   "mobile.link.template.server.title": "إضافة إلى خادم",
   "mobile.link.template.server.footer": "تظهر فقط الخوادم التي أنت مالكها أو مسؤول فيها.",
-  "mobile.link.template.server.updateRequired": "حدّث OpenBot على هذا الخادم لإضافة وكلاء مشتركين.",
+  "mobile.link.template.server.updateRequired": "حدّث BrewBot على هذا الخادم لإضافة وكلاء مشتركين.",
   "mobile.link.template.server.none": "يجب أن تكون مالكًا لخادم أو مسؤولًا فيه لإضافة وكيل مشترك.",
   "mobile.link.template.install.action": "إضافة الوكيل",
   "mobile.link.template.install.pending": "جارٍ الإضافة…",
@@ -46,25 +46,25 @@ export const messages = {
   "mobile.link.template.error.title": "تعذّر تحميل الوكيل",
   "mobile.link.template.error.loadFailed": "تعذّرت قراءة الوكيل المشترك. أعد المحاولة.",
   "mobile.link.template.error.unsupported":
-    "لا يمكن لهذا الخادم إضافة وكلاء مشتركين. حدّث OpenBot على الحاسوب الذي يشغّل الخادم.",
+    "لا يمكن لهذا الخادم إضافة وكلاء مشتركين. حدّث BrewBot على الحاسوب الذي يشغّل الخادم.",
   "mobile.link.mcpInstall.signInTitle": "سجّل الدخول لإضافة خادم MCP هذا",
   "mobile.link.mcpInstall.signInDescription":
-    "امسح رمز QR في OpenBot على حاسوبك. بعد ذلك يمكنك مراجعة خادم MCP قبل إضافته.",
+    "امسح رمز QR في BrewBot على حاسوبك. بعد ذلك يمكنك مراجعة خادم MCP قبل إضافته.",
   "mobile.link.mcpInstall.description": "يطلب رابط خارجي إضافة خادم MCP ‏{name} على العنوان {url}.",
   "mobile.link.mcpInstall.notSaved":
-    "لا يحفظ OpenBot أي شيء حتى تراجع التفاصيل وتضغط إضافة في الصفحة التالية. تابع فقط إذا كنت تثق بهذا الرابط.",
+    "لا يحفظ BrewBot أي شيء حتى تراجع التفاصيل وتضغط إضافة في الصفحة التالية. تابع فقط إذا كنت تثق بهذا الرابط.",
   "mobile.link.mcpInstall.server.title": "إضافة إلى الخادم",
   "mobile.link.mcpInstall.server.footer": "تظهر فقط الخوادم التي يمكنك فيها إدارة خوادم MCP.",
   "mobile.link.mcpInstall.server.none":
-    "لا يمكنك إضافة خوادم MCP على خوادمك. اطلب ذلك من مالك أو مشرف، أو حدّث OpenBot على الخادم.",
+    "لا يمكنك إضافة خوادم MCP على خوادمك. اطلب ذلك من مالك أو مشرف، أو حدّث BrewBot على الخادم.",
   "mobile.link.mcpInstall.refused.title": "تعذّرت إضافة خادم MCP هذا",
-  "mobile.link.mcpInstall.refused.config": "هذا الرابط تالف أو بتنسيق لا يستطيع OpenBot قراءته.",
+  "mobile.link.mcpInstall.refused.config": "هذا الرابط تالف أو بتنسيق لا يستطيع BrewBot قراءته.",
   "mobile.link.mcpInstall.refused.name": "لا يحتوي هذا الرابط على اسم خادم صالح.",
   "mobile.link.mcpInstall.refused.stdio":
     "يطلب هذا الرابط تشغيل أمر. يمكن للروابط إضافة خوادم MCP البعيدة (HTTP) فقط. لإضافة أمر، أضف الخادم يدويًا في إعدادات الخادم.",
   "mobile.link.mcpInstall.refused.transport":
     "يستخدم هذا الرابط نقل SSE. يمكن للروابط إضافة خوادم MCP التي تستخدم Streamable HTTP فقط.",
   "mobile.link.mcpInstall.refused.credentials":
-    "يحتوي هذا الرابط على ترويسات أو قيم بيئة، مثل المفاتيح. لا يأخذها OpenBot من رابط. أضف الخادم يدويًا.",
+    "يحتوي هذا الرابط على ترويسات أو قيم بيئة، مثل المفاتيح. لا يأخذها BrewBot من رابط. أضف الخادم يدويًا.",
   "mobile.link.mcpInstall.refused.url": "لا يحتوي هذا الرابط على عنوان خادم http أو https صالح.",
 } as const satisfies PartialTranslation<typeof source>;

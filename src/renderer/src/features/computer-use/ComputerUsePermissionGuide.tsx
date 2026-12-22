@@ -1,4 +1,4 @@
-import { ArrowUp, Monitor } from "@openbot/ui";
+import { ArrowUp, Monitor } from "@brewbot/ui";
 import { createSignal, onSettled, Show } from "solid-js";
 import { computerUsePort } from "./computer-use-port";
 

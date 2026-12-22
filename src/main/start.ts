@@ -1,4 +1,4 @@
-import { resolveLocale, translateFor } from "@openbot/i18n";
+import { resolveLocale, translateFor } from "@brewbot/i18n";
 import { app, dialog, shell } from "electron";
 import { DOWNLOAD_URL } from "./download-url";
 
@@ -41,7 +41,7 @@ try {
   await import("./index");
 } catch (error) {
   if (!isDamagedInstallation(error)) throw error;
-  report("OpenBot cannot start: a program file is damaged or missing.", error);
+  report("BrewBot cannot start: a program file is damaged or missing.", error);
   if (runsAsServer()) {
     app.exit(1);
   } else {

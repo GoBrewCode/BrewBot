@@ -1,9 +1,9 @@
-import type { ComputerAccessSetting, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, ComputerAccessSetting } from "@brewbot/contracts/ipc";
 import {
   CLIENT_COMPUTER_ACCESS,
   CLIENT_COMPUTER_LIMITS,
   type ClientComputerAccess,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   Input,
   Item,
@@ -19,15 +19,15 @@ import {
   SelectValue,
   SettingsSection,
   Switch,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 
-type ServerComputerAccessCalls = Pick<OpenBotDesktopApi["agent"], "getComputerAccess" | "setComputerAccess">;
+type ServerComputerAccessCalls = Pick<BrewBotDesktopApi["agent"], "getComputerAccess" | "setComputerAccess">;
 
 export interface ServerComputerAccessOptions {
   calls: ServerComputerAccessCalls;
-  onServersChanged: OpenBotDesktopApi["servers"]["onEvent"];
+  onServersChanged: BrewBotDesktopApi["servers"]["onEvent"];
   computerUse: boolean;
 }
 

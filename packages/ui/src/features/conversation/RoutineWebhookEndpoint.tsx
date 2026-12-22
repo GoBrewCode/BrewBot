@@ -1,5 +1,5 @@
-import { MASKED_WEBHOOK_SECRET } from "@openbot/contracts/event-filter-value";
-import { webhookUrlWithToken } from "@openbot/contracts/signal-protocol/webhook-route";
+import { MASKED_WEBHOOK_SECRET } from "@brewbot/contracts/event-filter-value";
+import { webhookUrlWithToken } from "@brewbot/contracts/signal-protocol/webhook-route";
 import {
   Bot,
   Button,
@@ -11,7 +11,7 @@ import {
   KeyRound,
   RefreshCw,
   Text,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 

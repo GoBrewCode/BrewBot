@@ -1,4 +1,4 @@
-import { Button, buttonVariants, Input, ItemActions, ItemGroup, Plus, Textarea } from "@openbot/ui";
+import { Button, buttonVariants, Input, ItemActions, ItemGroup, Plus, Textarea } from "@brewbot/ui";
 import {
   SettingsField,
   SettingsLinkGroup,
@@ -6,16 +6,16 @@ import {
   SettingsPanel,
   SettingsPanelContent,
   SettingsPanelHeader,
-} from "@openbot/ui/components/SettingsPanel";
-import { ChannelContextActions } from "@openbot/ui/features/channels/ChannelContextActions";
-import { ChannelMemberRow } from "@openbot/ui/features/channels/ChannelMemberRow";
+} from "@brewbot/ui/components/SettingsPanel";
+import { ChannelContextActions } from "@brewbot/ui/features/channels/ChannelContextActions";
+import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { saveSidePanelWidth } from "../src/components/side-panel-width";
 import AgentSettingsPanel from "../src/features/conversation/AgentSettingsPanel";
 import { STORY_AGENT, STORY_AGENT_STATUS, STORY_AGENTS, STORY_MODELS, storyRuntimeSettings } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 const members = STORY_AGENTS.slice(0, 4);
 
@@ -94,7 +94,7 @@ function ChannelPanelStory(props: { title: string; body: () => ReturnType<typeof
 
 function AgentPanelStory() {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot({});
+  const mock = createMockBrewBot({});
   window.openbot = mock.api;
   onCleanup(() => {
     mock.dispose();

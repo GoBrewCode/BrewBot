@@ -1,8 +1,8 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentTask, RespondToPromptInput } from "@openbot/contracts/ipc";
-import { isAgentTaskListed } from "@openbot/team-client/agent-tasks";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
+import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AgentTask, RespondToPromptInput } from "@brewbot/contracts/ipc";
+import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Crypto from "expo-crypto";
 import { isLiquidGlassAvailable } from "expo-glass-effect";

@@ -4,7 +4,7 @@ import {
   type EmailAccountPatch,
   emailDomainOf,
   isEmailAddress,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
@@ -71,7 +71,7 @@ export function EmailAccountScreen() {
 function AccountForm({ serverId, account }: { serverId: string; account: EmailAccount }) {
   const { t, errorMessage } = useText();
   const { theme } = useUniwind();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const host = useEmailHost(serverId);
   const queryClient = useQueryClient();
   const queryScope = useQueryScope();

@@ -29,7 +29,7 @@ import {
   UserPlus,
   UsersRound,
   Zap,
-} from "@openbot/ui/icons";
+} from "@brewbot/ui/icons";
 import { Dynamic } from "@solidjs/web";
 
 const landingIcons = {

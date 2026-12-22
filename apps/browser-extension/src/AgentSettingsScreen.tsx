@@ -1,12 +1,12 @@
-import { type AgentProviderId, type AgentProviderRef, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, type AgentProviderRef, isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import type {
   AgentAdminSettings,
   AgentStatus,
   ClientAgentModelOption,
   UpdateAgentAdminSettingsInput,
-} from "@openbot/contracts/ipc";
-import AgentSettingsPanel from "@openbot/ui/features/conversation/AgentSettingsPanel";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import AgentSettingsPanel from "@brewbot/ui/features/conversation/AgentSettingsPanel";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createStore, onSettled, Show } from "solid-js";
 import { lookProfile } from "./agent-look";
 import type { AgentSettingsApi } from "./agent-settings";

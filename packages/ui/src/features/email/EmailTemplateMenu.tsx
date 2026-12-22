@@ -1,5 +1,5 @@
-import { type EmailDesignPicture, renderEmailDesign, renderSignatureCardEmail } from "@openbot/brand/email-designs";
-import { EMAIL_READER_INPUTS } from "@openbot/brand/email-html";
+import { type EmailDesignPicture, renderEmailDesign, renderSignatureCardEmail } from "@brewbot/brand/email-designs";
+import { EMAIL_READER_INPUTS } from "@brewbot/brand/email-html";
 import {
   EMAIL_TEMPLATE_DEFAULT_COLOR,
   EMAIL_TEMPLATE_DESIGNS,
@@ -8,7 +8,7 @@ import {
   type EmailTemplateDesign,
   type EmailTemplatePicture,
   type EmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   buttonVariants,
   ChevronDown,
@@ -20,8 +20,8 @@ import {
   PencilLine,
   Settings,
   Signature,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { MenuMark } from "./EmailParts";

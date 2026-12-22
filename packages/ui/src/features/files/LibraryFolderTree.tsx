@@ -1,4 +1,4 @@
-import { LIBRARY_FOLDER_LIMITS, type LibraryFolder } from "@openbot/contracts/ipc";
+import { LIBRARY_FOLDER_LIMITS, type LibraryFolder } from "@brewbot/contracts/ipc";
 import {
   Archive,
   Button,
@@ -24,9 +24,9 @@ import {
   Trash2,
   UsersRound,
   Waypoints,
-} from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import type { AgentProfile } from "@brewbot/ui/data";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";

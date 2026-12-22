@@ -2,12 +2,12 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ClientComputerAccess } from "@openbot/contracts/team-protocol/client-computer-v1";
+import type { ClientComputerAccess } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   CLIENT_COMPUTER_ROUTES,
   decodeClientComputerAnswer,
   decodeClientComputerPresence,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Fiber } from "effect";
 import { runUserComputerTool, userComputerTurnNote } from "../src/backend/agent/client-computer-tools";
 import {

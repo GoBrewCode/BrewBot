@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { AgentModelOption, ConversationMessage } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentModelOption, ConversationMessage } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
@@ -55,7 +55,7 @@ const protocol = [
   '{"tool":"search_web","query":"public keywords"} for a public research request or current facts such as weather. Copy individual topic words verbatim from the current question text only, separated by spaces. No names of participants, private details, links or words from history. You can search twice. Wait for each result.',
   '{"tool":"create_document","name":"title","text":"complete contents"} to save a text file (up to 24000 characters) when requested.',
   '{"tool":"create_spreadsheet","name":"title","rows":[["Column","Amount"],["Item",30]]} to save a real Excel workbook when requested. Include the header and data. Up to 150 rows and 20 columns, only numbers, booleans and literal strings. Use numbers for amounts. No formulas.',
-  "For a file request, perform any required research first, then return the file action with the full content. This ends the task. Cite verified sources inside the file. Files stay in the OpenBot thread. You cannot publish files or send their contents to Meet. No access to other files, chats, accounts, or actions.",
+  "For a file request, perform any required research first, then return the file action with the full content. This ends the task. Cite verified sources inside the file. Files stay in the BrewBot thread. You cannot publish files or send their contents to Meet. No access to other files, chats, accounts, or actions.",
 ].join("\n");
 
 function publicQuery(query: string, request: MeetRequest) {

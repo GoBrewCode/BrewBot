@@ -1,4 +1,4 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result } from "effect";
 import {
   type PasswordVault,
@@ -8,7 +8,7 @@ import {
   vaultLoginReport,
 } from "./password-vault";
 
-const logger = createOpenBotLogger("password-vault");
+const logger = createBrewBotLogger("password-vault");
 
 export interface PasswordVaultSource {
   prefix: string;

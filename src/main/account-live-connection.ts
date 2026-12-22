@@ -1,13 +1,13 @@
-import { ACCOUNT_LIVE_PATH, type AccountLivePresence, type AccountLiveTopic } from "@openbot/contracts/account-live";
-import type { CentralAuthState } from "@openbot/contracts/ipc";
-import type { RemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
-import { accountBookmark, adoptAccountBookmark } from "@openbot/team-client/account-bookmark";
+import { ACCOUNT_LIVE_PATH, type AccountLivePresence, type AccountLiveTopic } from "@brewbot/contracts/account-live";
+import type { CentralAuthState } from "@brewbot/contracts/ipc";
+import type { RemoteSessionTicket } from "@brewbot/contracts/remote-control-plane";
+import { accountBookmark, adoptAccountBookmark } from "@brewbot/team-client/account-bookmark";
 import {
   type AccountLiveClient,
   type AccountLiveSocket,
   accountLivePresenceUrl,
   startAccountLiveClient,
-} from "@openbot/team-client/account-live";
+} from "@brewbot/team-client/account-live";
 import { Effect } from "effect";
 import WebSocket from "ws";
 import { liveMessageText, openLiveWebSocket } from "./live-websocket";

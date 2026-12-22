@@ -1,6 +1,6 @@
-import { contentIn } from "@openbot/ui/morph-pill";
-import { EASE_OUT, type Spring, springKeyframes } from "@openbot/ui/spring-motion";
-import { mix, prefersReducedMotion } from "@openbot/ui/utils";
+import { contentIn } from "@brewbot/ui/morph-pill";
+import { EASE_OUT, type Spring, springKeyframes } from "@brewbot/ui/spring-motion";
+import { mix, prefersReducedMotion } from "@brewbot/ui/utils";
 
 interface BoxSize {
   width: number;

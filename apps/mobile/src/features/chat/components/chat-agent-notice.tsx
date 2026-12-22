@@ -16,9 +16,9 @@ const NOTICE_ICON_SIZE = 12;
 const ICON_GAP = " ";
 
 const TONE_VARIABLE = {
-  warning: "--openbot-warning-text",
-  danger: "--openbot-danger-text",
-  muted: "--openbot-text-secondary",
+  warning: "--brewbot-warning-text",
+  danger: "--brewbot-danger-text",
+  muted: "--brewbot-text-secondary",
 } as const satisfies Record<AgentNoticeTone, string>;
 
 const TONE_CLASS = {

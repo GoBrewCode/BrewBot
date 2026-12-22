@@ -3,7 +3,7 @@ import {
   type SidebarLayoutSnapshot,
   sidebarFolderAncestors,
   sidebarFolderParents,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type { SidebarPinnedItem } from "./sidebar-pins";
 
 export function sortByLayoutOrder<T extends { id: string }>(items: readonly T[], agentOrder: readonly string[]): T[] {

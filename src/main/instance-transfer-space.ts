@@ -1,7 +1,7 @@
 import { lstat, stat } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import type { ApplyInstanceTransferInput } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ApplyInstanceTransferInput } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { isPathInside } from "../backend/path-containment";
 import { diskSpace } from "../backend/storage-usage";

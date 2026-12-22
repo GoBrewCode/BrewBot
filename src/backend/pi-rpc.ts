@@ -2,10 +2,10 @@ import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { StringDecoder } from "node:string_decoder";
-import type { KeyOnlyProviderId } from "@openbot/contracts/agent-providers";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { KeyOnlyProviderId } from "@brewbot/contracts/agent-providers";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { RequestTimeoutError } from "./agent-client";
 import type { SpawnTarget } from "./process-confinement";
@@ -23,7 +23,7 @@ import { stopWindowsProcessTree } from "./windows-process-tree";
 const PI_RECORD_LIMIT_BYTES = 256 * 1024 * 1024;
 
 export const PI_REQUEST_TIMEOUT_MS = 30_000;
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createBrewBotLogger("provider-runtime");
 
 function piRecord(line: string): DynamicRecord | null {
   let value: unknown;
@@ -119,7 +119,7 @@ export class PiRpc extends EventEmitter<{ record: [DynamicRecord]; diagnostic: [
           if (record) this.#record(record);
           else if (line.trim() && !skippedLine) {
             skippedLine = true;
-            logger.warn("Pi wrote a stdout line that is not an RPC record. OpenBot skips such lines.", {
+            logger.warn("Pi wrote a stdout line that is not an RPC record. BrewBot skips such lines.", {
               provider: this.provider,
               length: line.length,
             });

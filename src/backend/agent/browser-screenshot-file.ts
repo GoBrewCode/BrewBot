@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { parseBrowserToolCall } from "../browser-tools";
 import type { DynamicToolResult } from "../protocol";
 
-const logger = createOpenBotLogger("browser-screenshot-file");
+const logger = createBrewBotLogger("browser-screenshot-file");
 
 export const saveBrowserScreenshot = Effect.fn("saveBrowserScreenshot")(function* (
   workspacePath: () => string,

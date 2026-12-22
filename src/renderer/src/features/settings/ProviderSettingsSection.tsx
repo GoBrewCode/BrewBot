@@ -17,40 +17,40 @@ import {
   type SaveCustomProviderInput,
   savedCustomModelId,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import { Text } from "@openbot/ui";
-import type { ProviderAccountActions } from "@openbot/ui/components/provider-accounts";
-import { servesCustomProvider } from "@openbot/ui/components/provider-row";
-import type { AccountUsageProviderRow } from "@openbot/ui/features/account/account-usage-view";
+} from "@brewbot/contracts/ipc";
+import { Text } from "@brewbot/ui";
+import type { ProviderAccountActions } from "@brewbot/ui/components/provider-accounts";
+import { servesCustomProvider } from "@brewbot/ui/components/provider-row";
+import type { AccountUsageProviderRow } from "@brewbot/ui/features/account/account-usage-view";
 import {
   AcpRegistrySettings,
   type AcpRegistrySettingsApi,
-} from "@openbot/ui/features/custom-providers/AcpRegistrySettings";
+} from "@brewbot/ui/features/custom-providers/AcpRegistrySettings";
 import {
   CustomAgentSettings,
   type CustomAgentSettingsApi,
-} from "@openbot/ui/features/custom-providers/CustomAgentSettings";
-import { CustomProviderDialog } from "@openbot/ui/features/custom-providers/CustomProviderDialog";
-import { CustomProviderPresetDialog } from "@openbot/ui/features/custom-providers/CustomProviderPresetDialog";
-import { savedCustomProviderDraft } from "@openbot/ui/features/custom-providers/custom-provider-form";
-import { localServerProbes, presetSetupProvider } from "@openbot/ui/features/custom-providers/custom-provider-presets";
-import { DetectedProviderSetup } from "@openbot/ui/features/custom-providers/DetectedProviderSetup";
-import { DetectedProviders } from "@openbot/ui/features/custom-providers/DetectedProviders";
+} from "@brewbot/ui/features/custom-providers/CustomAgentSettings";
+import { CustomProviderDialog } from "@brewbot/ui/features/custom-providers/CustomProviderDialog";
+import { CustomProviderPresetDialog } from "@brewbot/ui/features/custom-providers/CustomProviderPresetDialog";
+import { savedCustomProviderDraft } from "@brewbot/ui/features/custom-providers/custom-provider-form";
+import { localServerProbes, presetSetupProvider } from "@brewbot/ui/features/custom-providers/custom-provider-presets";
+import { DetectedProviderSetup } from "@brewbot/ui/features/custom-providers/DetectedProviderSetup";
+import { DetectedProviders } from "@brewbot/ui/features/custom-providers/DetectedProviders";
 import type {
   DetectedProvider,
   DetectedProviderApi,
   ProviderDetection,
-} from "@openbot/ui/features/custom-providers/detected-providers";
+} from "@brewbot/ui/features/custom-providers/detected-providers";
 import {
   ProviderDetectionSettings,
   type ProviderDetectionSettingsValue,
-} from "@openbot/ui/features/custom-providers/ProviderDetectionSettings";
+} from "@brewbot/ui/features/custom-providers/ProviderDetectionSettings";
 import {
   isKeyDialogProvider,
   type KeyDialogProvider,
   OpenCodeKeyDialog,
   type ProviderKeyApi,
-} from "@openbot/ui/features/settings/OpenCodeKeyDialog";
+} from "@brewbot/ui/features/settings/OpenCodeKeyDialog";
 import {
   type ProviderClaudeUserSetup,
   type ProviderCompactionSize,
@@ -61,8 +61,8 @@ import {
   type ProviderSettingsDetail,
   ProviderSettingsPage,
   type ProviderSwitchSetting,
-} from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, Show, untrack } from "solid-js";
 import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";

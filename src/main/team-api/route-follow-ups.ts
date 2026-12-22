@@ -1,6 +1,6 @@
-import { isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { agentAccessRank, isWorkflowBuilderAgentId } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { agentAccessRank, isWorkflowBuilderAgentId } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   FOLLOW_UP_ROUTES,
   FOLLOW_UPS_CAPABILITY,
@@ -8,13 +8,13 @@ import {
   type FollowUpSnapshot,
   isFollowUpChange,
   isFollowUpInclusion,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   ASSISTANCE_CAPABILITY,
   ASSISTANCE_ROUTES,
   isAssistanceChange,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

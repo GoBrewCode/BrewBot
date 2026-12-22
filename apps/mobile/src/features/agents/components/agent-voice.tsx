@@ -1,5 +1,5 @@
-import { CODEX_LIVE_VOICES, type CodexLiveVoice } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import { CODEX_LIVE_VOICES, type CodexLiveVoice } from "@brewbot/contracts/ipc";
+import type { MobileTranslate } from "@brewbot/i18n/mobile";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";

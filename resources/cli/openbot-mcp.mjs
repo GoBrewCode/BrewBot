@@ -10,10 +10,10 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 function profile() {
-  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "OpenBot");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "BrewBot");
   if (process.platform === "win32")
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "OpenBot");
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "OpenBot");
+    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "BrewBot");
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "BrewBot");
 }
 
 const root = process.env.OPENBOT_MCP_DIR || join(profile(), "mcp");
@@ -52,7 +52,7 @@ async function grant(clientFile, name, agentIds, budgetUsd, maxConcurrent) {
     ...(process.env.OPENBOT_MCP_DIR ? { env: { OPENBOT_MCP_DIR: root } } : {}),
   };
   process.stdout.write(`Grant for ${name} stays active until revoked. Keep the token file private (${clientFile}).\n`);
-  process.stdout.write("Restart OpenBot after the first grant. Use this stdio configuration on this computer.\n");
+  process.stdout.write("Restart BrewBot after the first grant. Use this stdio configuration on this computer.\n");
   process.stdout.write(`${JSON.stringify({ mcpServers: { [`openbot-${name}`]: client } }, null, 2)}\n`);
 }
 
@@ -111,7 +111,7 @@ async function serve(token) {
       : {
           jsonrpc: "2.0",
           id: message.id,
-          error: { code: -32000, message: `OpenBot HTTP ${response.status}` },
+          error: { code: -32000, message: `BrewBot HTTP ${response.status}` },
         };
     process.stdout.write(`${JSON.stringify(result)}\n`);
   }
@@ -152,7 +152,7 @@ async function main() {
 
 main().catch((error) => {
   process.stderr.write(
-    `OpenBot MCP failed (${error.code ?? "connection or configuration error"}). Check the grant and restart OpenBot after initial setup.\n`,
+    `BrewBot MCP failed (${error.code ?? "connection or configuration error"}). Check the grant and restart BrewBot after initial setup.\n`,
   );
   process.exitCode = 1;
 });

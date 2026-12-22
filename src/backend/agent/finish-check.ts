@@ -4,14 +4,14 @@ import {
   type ConversationPlan,
   type ConversationTraceStep,
   isRoutineFields,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Schema } from "effect";
 import { tagSafe } from "./developer-instructions";
 import { ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 
 export const FINISH_CHECK_DEADLINE_MS = 30_000;
 
-const FINISH_CHECK_MARKER = "OpenBot finish check";
+const FINISH_CHECK_MARKER = "BrewBot finish check";
 
 export const FINISH_CHECK_ABORT_POLL = "250 millis";
 
@@ -113,7 +113,7 @@ function clockLines(clock: FinishCheckClock | undefined): string[] {
   if (requestedAt === null || now === null) return [];
   return [
     "",
-    `${clock.userTimezone ? "Time zone of the user" : "The user's time zone is not known. Time zone of the computer that runs OpenBot"}: ${clock.timezone}. The request was sent on ${requestedAt}. It is now ${now}. Read times such as today, tomorrow, or in 2 hours in the request from the time it was sent.`,
+    `${clock.userTimezone ? "Time zone of the user" : "The user's time zone is not known. Time zone of the computer that runs BrewBot"}: ${clock.timezone}. The request was sent on ${requestedAt}. It is now ${now}. Read times such as today, tomorrow, or in 2 hours in the request from the time it was sent.`,
   ];
 }
 
@@ -158,7 +158,7 @@ function earlierTurnLines(answers: readonly string[], gaps: readonly string[]): 
   if (answers.length === 0 && gaps.length === 0) return [];
   return [
     "",
-    "OpenBot already continued this request automatically. The work of the earlier turns counts for the request.",
+    "BrewBot already continued this request automatically. The work of the earlier turns counts for the request.",
     ...(answers.length > 0
       ? [
           "The agent's earlier answers to the user in this request, oldest first. The user already sees them:",
@@ -239,7 +239,7 @@ function completedFormLines(forms: readonly string[]): string[] {
   if (forms.length === 0) return [];
   return [
     "",
-    "Forms of this request that the user already completed in the chat. OpenBot keeps the values private and gave the result to the agent:",
+    "Forms of this request that the user already completed in the chat. BrewBot keeps the values private and gave the result to the agent:",
     "<completed-forms>",
     ...forms.slice(-FORM_LINES).map((form) => `- ${clip(oneLine(form), STEP_CHARACTERS)}`),
     "</completed-forms>",
@@ -264,7 +264,7 @@ function shownFileLines(files: readonly string[]): string[] {
   if (files.length === 0) return [];
   return [
     "",
-    "Files that OpenBot already showed to the user in the chat for this request, with the agent's answers:",
+    "Files that BrewBot already showed to the user in the chat for this request, with the agent's answers:",
     "<shown-files>",
     ...fileListLines(files),
     "</shown-files>",
@@ -332,14 +332,14 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
           "</agent_instructions>",
           ...(input.agentInstructionsTruncated
             ? [
-                "OpenBot shortened the instruction file. A rule can be in the omitted part. Do not retry a save or a check only because the rule is absent from this excerpt.",
+                "BrewBot shortened the instruction file. A rule can be in the omitted part. Do not retry a save or a check only because the rule is absent from this excerpt.",
               ]
             : []),
         ]
       : []),
     ...(input.briefedThread
       ? [
-          "The request is a brief that the agent wrote for one of its own background threads. OpenBot shows the last answer of this thread to the user.",
+          "The request is a brief that the agent wrote for one of its own background threads. BrewBot shows the last answer of this thread to the user.",
         ]
       : []),
     ...(input.replies && input.replies.length > 0
@@ -398,7 +398,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
           "</tool-steps>",
           ...(resultsShortened
             ? [
-                `OpenBot shortened each tool result that is longer than ${RESULT_CHARACTERS} characters for this check. A shortened result does not show that the output of the tool was cut off. Do not tell the agent to run a step again only to show more of its result.`,
+                `BrewBot shortened each tool result that is longer than ${RESULT_CHARACTERS} characters for this check. A shortened result does not show that the output of the tool was cut off. Do not tell the agent to run a step again only to show more of its result.`,
               ]
             : []),
         ]),
@@ -421,7 +421,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
     ...(input.awaitsTeammate
       ? [
           "",
-          "The agent sent requests to teammate agents, to its own background threads or to its own background subagents, and they still work on them. OpenBot gives each result to the agent or shows it to the user automatically, with no step of the agent. A background subagent wakes the agent when it ends.",
+          "The agent sent requests to teammate agents, to its own background threads or to its own background subagents, and they still work on them. BrewBot gives each result to the agent or shows it to the user automatically, with no step of the agent. A background subagent wakes the agent when it ends.",
         ]
       : []),
     "",
@@ -450,7 +450,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
       : []),
     ...(routineChanged
       ? [
-          `When the request asks for work at a later time or on a repeat, such as a reminder, a check at a time, or a daily task, a tool step whose result starts with "${ACTIVE_ROUTINE}" does that work: OpenBot runs the routine at its time. That part of the request is done. Do not tell the agent to do that work now, to check the routine again, or to move its time by a few minutes. A part of the request that is for now is still checked.`,
+          `When the request asks for work at a later time or on a repeat, such as a reminder, a check at a time, or a daily task, a tool step whose result starts with "${ACTIVE_ROUTINE}" does that work: BrewBot runs the routine at its time. That part of the request is done. Do not tell the agent to do that work now, to check the routine again, or to move its time by a few minutes. A part of the request that is for now is still checked.`,
         ]
       : []),
     ...(input.requestFromUser && (routineRunShown || routineToolUsed)

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Effect } from "effect";
 import { dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";
-import { openBotToolFailure, openBotToolResult } from "../src/backend/agent/routine-tools";
+import { brewBotToolFailure, brewBotToolResult } from "../src/backend/agent/routine-tools";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
 import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
@@ -91,16 +91,16 @@ const failures: string[] = [];
 let completed: (() => void) | null = null;
 
 async function answer(params: DynamicToolCallParams) {
-  if (params.tool === "tool_search") return openBotToolResult(discoverTools(params, "pi"));
+  if (params.tool === "tool_search") return brewBotToolResult(discoverTools(params, "pi"));
   const resolved = params.tool === "tool_call" ? resolveDeferredTool(params, "pi") : params;
-  if (!resolved) return openBotToolFailure("Unknown tool.");
+  if (!resolved) return brewBotToolFailure("Unknown tool.");
   if (resolved.tool === "dashboard") {
     const parsed = dashboardToolSchema.safeParse(resolved.arguments ?? {});
-    if (!parsed.success) return openBotToolFailure(parsed.error.message);
+    if (!parsed.success) return brewBotToolFailure(parsed.error.message);
     return runCauseEffect(runDashboardTool(service.forAgents(), AGENT_ID, parsed.data, () => `card-${++nextCard}`));
   }
-  if (resolved.tool === "create_routine") return openBotToolResult({ routineId: "routine-1", active: true });
-  return openBotToolFailure(`This test answers only dashboard and create_routine, not ${resolved.tool}.`);
+  if (resolved.tool === "create_routine") return brewBotToolResult({ routineId: "routine-1", active: true });
+  return brewBotToolFailure(`This test answers only dashboard and create_routine, not ${resolved.tool}.`);
 }
 
 client.on("notification", (notification: AppServerNotification) => {
@@ -124,7 +124,7 @@ client.on("request", (request) => {
   };
   const resolved = params.tool === "tool_call" ? resolveDeferredTool(params, "pi") : params;
   void answer(params)
-    .catch((error: unknown) => openBotToolFailure(error instanceof Error ? error.message : String(error)))
+    .catch((error: unknown) => brewBotToolFailure(error instanceof Error ? error.message : String(error)))
     .then((response) => {
       calls.push({
         tool: resolved?.tool ?? params.tool,

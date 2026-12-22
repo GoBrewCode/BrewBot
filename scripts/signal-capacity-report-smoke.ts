@@ -5,10 +5,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK } from "jose";
 
-const logger = createOpenBotLogger("signal-capacity-report-smoke");
+const logger = createBrewBotLogger("signal-capacity-report-smoke");
 const root = resolve(import.meta.dirname, "..");
 const outputDirectory = resolve(root, ".openbot-build/signal-capacity-report");
 const reporterPath = resolve(root, "remote/api/src/capacity-report.ts");

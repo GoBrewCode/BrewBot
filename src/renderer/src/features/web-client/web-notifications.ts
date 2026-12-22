@@ -3,16 +3,16 @@ import type {
   AgentRuntimeSnapshot,
   ClientAgentSummary,
   ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
-import type { AppFormat, AppTranslate } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppFormat, AppTranslate } from "@brewbot/i18n";
 import {
   type AgentNotificationChannel,
   notificationForAgentEvent,
   notificationForUsageLimit,
   notificationRequestKey,
   settledRequestKeys,
-} from "@openbot/team-client/agent-notifications";
-import type { ChannelNotificationContent } from "@openbot/team-client/channel-notifications";
+} from "@brewbot/team-client/agent-notifications";
+import type { ChannelNotificationContent } from "@brewbot/team-client/channel-notifications";
 
 const PERMISSION_ASKED_KEY = "openbot.web.notification-permission-asked";
 const FOCUSED_TAB_KEY = "openbot.web.focused-tab";

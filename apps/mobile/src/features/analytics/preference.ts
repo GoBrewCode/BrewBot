@@ -1,5 +1,5 @@
-import { isBoolean, isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { analyticsOnByDefault, currentAnalyticsInstallId, newAnalyticsInstallId } from "@openbot/telemetry";
+import { isBoolean, isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { analyticsOnByDefault, currentAnalyticsInstallId, newAnalyticsInstallId } from "@brewbot/telemetry";
 import { randomUUID } from "expo-crypto";
 import { getCalendars, getLocales } from "expo-localization";
 import * as SecureStore from "expo-secure-store";

@@ -1,4 +1,4 @@
-import type { ServerNotificationLevel } from "@openbot/contracts/ipc";
+import type { ServerNotificationLevel } from "@brewbot/contracts/ipc";
 import {
   Button,
   Item,
@@ -10,15 +10,15 @@ import {
   SettingsSection,
   SwitchField,
   toast,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import {
   ACTION_SOUND_CHOICES,
   type GeneralSettingsValue,
   TASK_SOUND_CHOICES,
-} from "@openbot/ui/features/settings/app-settings";
-import { NotificationMatrix, NotificationScopeTitle } from "@openbot/ui/features/settings/NotificationMatrix";
-import { NotificationRules } from "@openbot/ui/features/settings/NotificationRules";
-import { SoundChoiceSelect } from "@openbot/ui/features/settings/SoundChoiceSelect";
+} from "@brewbot/ui/features/settings/app-settings";
+import { NotificationMatrix, NotificationScopeTitle } from "@brewbot/ui/features/settings/NotificationMatrix";
+import { NotificationRules } from "@brewbot/ui/features/settings/NotificationRules";
+import { SoundChoiceSelect } from "@brewbot/ui/features/settings/SoundChoiceSelect";
 import { Show } from "solid-js";
 import { playSoundChoice } from "../../completion-sound";
 import { useI18n } from "../../i18n-context";

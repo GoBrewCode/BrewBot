@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import type { ServerNotificationLevel, TeamRole } from "@openbot/contracts/ipc";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
-import type { ClientComputerAccess } from "@openbot/contracts/team-protocol/client-computer-v1";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source";
+import type { ServerNotificationLevel, TeamRole } from "@brewbot/contracts/ipc";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { isString } from "@brewbot/contracts/runtime-values";
+import type { ClientComputerAccess } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
 import {
   isEmptyStoredFile,

@@ -1,5 +1,5 @@
-import type { ChannelPage, ChannelSummary, ConversationMessage, ConversationPage } from "@openbot/contracts/ipc";
-import type { RemoteTeamHost } from "@openbot/team-client";
+import type { ChannelPage, ChannelSummary, ConversationMessage, ConversationPage } from "@brewbot/contracts/ipc";
+import type { RemoteTeamHost } from "@brewbot/team-client";
 import { trustedHostKeys } from "@/features/workspace/model/trusted-host-keys";
 import { createWorkspaceCache, openWorkspaceCache } from "@/features/workspace/model/workspace-cache";
 import type { RemoteAgent } from "@/features/workspace/model/workspace-records";

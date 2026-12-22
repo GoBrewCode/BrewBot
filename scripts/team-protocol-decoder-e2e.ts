@@ -12,8 +12,8 @@ import {
   decodeTeamProtocolV3CurrentHttpRequest,
   TEAM_PROTOCOL_V1,
   TEAM_PROTOCOL_V3,
-} from "@openbot/contracts/team-protocol";
-import { TEAM_PROTOCOL_CAPABILITY_LIMITS } from "@openbot/contracts/team-protocol/capability-limits";
+} from "@brewbot/contracts/team-protocol";
+import { TEAM_PROTOCOL_CAPABILITY_LIMITS } from "@brewbot/contracts/team-protocol/capability-limits";
 import { decodeTeamProtocolV4BaseCurrentHttpRequest } from "../packages/contracts/src/team-protocol/v4-base-adapter";
 import { decodeTeamProtocolV5BaseCurrentHttpRequest } from "../packages/contracts/src/team-protocol/v5-base-adapter";
 import {

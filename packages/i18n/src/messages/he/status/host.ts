@@ -7,7 +7,7 @@ export const messages = {
   "status.host.identityUpdated": "זהות השרת עודכנה.",
   "status.host.starting": "מפעיל את מארח ה-WebRTC…",
   "status.host.ready": "ה-OpenBot הזה מוכן לחיבורי WebRTC.",
-  "status.host.readyEmailSubject": "שרת OpenBot שלך מוכן",
+  "status.host.readyEmailSubject": "שרת BrewBot שלך מוכן",
   "status.host.readyEmailTitle": "השרת שלך מוכן",
   "status.host.readyEmailInstructions":
     "יש להיכנס ל-OpenBot עם כתובת האימייל הזו. לאחר מכן יש לבחור את {name} ברשימת השרתים שלך.",

@@ -1,6 +1,6 @@
-import type { DraftAttachment } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Bot, File, Folder, Plug, type Puzzle, ShieldCheck, Store, UsersRound } from "@openbot/ui";
+import type { DraftAttachment } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Bot, File, Folder, Plug, type Puzzle, ShieldCheck, Store, UsersRound } from "@brewbot/ui";
 import type {
   ComposerAgent,
   ComposerApp,

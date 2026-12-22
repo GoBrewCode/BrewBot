@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export const STATELESS_PROTOCOL_VERSION = "2026-07-28";
 export const MAX_APPROVAL_ROUNDS = 3;

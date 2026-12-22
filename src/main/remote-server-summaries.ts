@@ -1,6 +1,6 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@openbot/contracts/team-protocol/remote-chat-content-v1";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@brewbot/contracts/team-protocol/remote-chat-content-v1";
 import type { RemoteServerConnectionStatus } from "./remote-server-connection-status";
 import type { StoredRemoteServerView } from "./remote-server-store";
 import { remoteServerLogoUrl } from "./remote-server-urls";

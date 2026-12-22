@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue, type SQLOutputValue } from "node:sqlite";
-import { HOSTED_PLAN_SIZE } from "@openbot/contracts/hosted-servers";
+import { HOSTED_PLAN_SIZE } from "@brewbot/contracts/hosted-servers";
 import { Cause, Effect, Exit } from "effect";
 import { BillingError } from "../src/server/billing-errors";
 import { BillingService } from "../src/server/billing-service";

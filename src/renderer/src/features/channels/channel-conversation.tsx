@@ -1,16 +1,16 @@
-import { leadingAddress } from "@openbot/contracts/chat-tag-references";
+import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
 import {
   type AgentApproval,
   type AgentEvent,
   type BrowserTakeoverRequest,
   type CreditsHoldAction,
   channelBrowserAgent,
-} from "@openbot/contracts/ipc";
-import { channelLimitWaits } from "@openbot/team-client/channel-limit-waits";
-import type { AgentMessage } from "@openbot/ui/data";
-import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { channelLimitWaits } from "@brewbot/team-client/channel-limit-waits";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
+import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo } from "solid-js";
 import { agentMessagesEqual } from "../../app-message-projection";
 import { channelAwaitingReplies } from "../../awaiting-replies";

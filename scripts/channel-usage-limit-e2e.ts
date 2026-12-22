@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { agentProviderDescriptor, isAgentProvider } from "@openbot/contracts/agent-providers";
-import { type AgentSummary, type ChannelPage, MODEL_SWITCH_ITEM_TYPES } from "@openbot/contracts/ipc";
+import { agentProviderDescriptor, isAgentProvider } from "@brewbot/contracts/agent-providers";
+import { type AgentSummary, type ChannelPage, MODEL_SWITCH_ITEM_TYPES } from "@brewbot/contracts/ipc";
 import { argument, ChannelClient, connectChannelE2e, SHORT_PROMPT, waitFor, writeReport } from "./channel-e2e-support";
 
 interface Report {

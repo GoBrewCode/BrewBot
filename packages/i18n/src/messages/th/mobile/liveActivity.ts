@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/liveActivity";
 
 export const messages = {
-  "mobile.liveActivity.appName": "OpenBot",
+  "mobile.liveActivity.appName": "BrewBot",
   "mobile.liveActivity.badge.working": "กำลังทำงาน",
   "mobile.liveActivity.badge.message": "ข้อความ",
   "mobile.liveActivity.badge.question": "คำถาม",
@@ -22,7 +22,7 @@ export const messages = {
   "mobile.liveActivity.button.approve": "อนุมัติ",
   "mobile.liveActivity.button.openDetails": "เปิดรายละเอียด",
   "mobile.liveActivity.stale.label": "ไม่เป็นปัจจุบัน",
-  "mobile.liveActivity.stale.detail": "เปิด OpenBot เพื่อดูสถานะปัจจุบัน",
+  "mobile.liveActivity.stale.detail": "เปิด BrewBot เพื่อดูสถานะปัจจุบัน",
   "mobile.liveActivity.confirm.title": "อนุมัติคำสั่งนี้ไหม",
   "mobile.liveActivity.confirm.cancel": "ยกเลิก",
   "mobile.liveActivity.confirm.approve": "อนุมัติ",
@@ -37,7 +37,7 @@ export const messages = {
   "mobile.liveActivity.error.decisionFallback": "เปิดคำขอบนเดสก์ท็อป",
   "mobile.liveActivity.island.taskWorking": "กำลังทำตามคำขอของคุณ",
   "mobile.liveActivity.island.questionHeader": "คำถามจากเอเจนต์ของคุณ",
-  "mobile.liveActivity.island.questionText": "เปิด OpenBot เพื่อตอบคำถามนี้",
+  "mobile.liveActivity.island.questionText": "เปิด BrewBot เพื่อตอบคำถามนี้",
   "mobile.liveActivity.island.optionFallback": "ตัวเลือก {number}",
   "mobile.liveActivity.island.takeoverTitle": "ขั้นตอนในเบราว์เซอร์ต้องการคุณ",
   "mobile.liveActivity.island.takeoverDetail": "ลงชื่อเข้าใช้ ยืนยันตัวตน หรือให้ความยินยอมในเบราว์เซอร์ให้เสร็จ",

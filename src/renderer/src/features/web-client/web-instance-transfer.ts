@@ -2,10 +2,10 @@ import {
   type ClientAgentSummary,
   type InstanceTransferUploadProgress,
   resolveRemoteInstanceTransferResult,
-} from "@openbot/contracts/ipc";
-import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { base64ToBytes } from "@openbot/team-client/base64";
+} from "@brewbot/contracts/ipc";
+import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@brewbot/contracts/team-protocol/instance-transfer-v1";
+import { runTeamEffect } from "@brewbot/team-client";
+import { base64ToBytes } from "@brewbot/team-client/base64";
 import {
   applyInstanceTransfer,
   applyInstanceTransferFullCopy,
@@ -20,8 +20,8 @@ import {
   stageInstanceTransfer,
   stageInstanceTransferInParts,
   type TeamApiRequest,
-} from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/team-api-requests";
+import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import type { ServerTransferCalls } from "../servers/server-transfer-store";
 import { readBase64 } from "./web-agent-import";

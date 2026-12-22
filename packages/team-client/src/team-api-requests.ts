@@ -1,6 +1,5 @@
-import { sha256 } from "@noble/hashes/sha2.js";
-import type { FeedbackPhone } from "@openbot/contracts/feedback";
-import { feedbackChatPath } from "@openbot/contracts/feedback";
+import type { FeedbackPhone } from "@brewbot/contracts/feedback";
+import { feedbackChatPath } from "@brewbot/contracts/feedback";
 import {
   type AgentApproval,
   type AgentImportPreview,
@@ -20,6 +19,7 @@ import {
   type AttachmentSummary,
   BROWSER_SECRET_RESPONSE_PATH,
   type BranchAgentTaskInput,
+  type BrewBotDesktopApi,
   type CancelQueuedMessageInput,
   type ConversationSnapshot,
   type CreateRoutineInput,
@@ -61,7 +61,6 @@ import {
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
-  type OpenBotDesktopApi,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type ReadAgentTaskAroundInput,
@@ -85,50 +84,50 @@ import {
   type StopRoutineRunInput,
   type UpdateQueuedMessageInput,
   type UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_ARCHIVED_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-archived-threads-v1";
-import { AGENT_IMPORT_ROUTES, AGENT_IMPORT_UPLOAD_BYTES } from "@openbot/contracts/team-protocol/agent-import-v1";
+} from "@brewbot/contracts/ipc";
+import { guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_ARCHIVED_THREADS_ROUTES } from "@brewbot/contracts/team-protocol/agent-archived-threads-v1";
+import { AGENT_IMPORT_ROUTES, AGENT_IMPORT_UPLOAD_BYTES } from "@brewbot/contracts/team-protocol/agent-import-v1";
 import {
   AGENT_IMPORT_V2_CHUNK_BYTES,
   AGENT_IMPORT_V2_ROUTES,
   agentImportV2ChunkPath,
-} from "@openbot/contracts/team-protocol/agent-import-v2";
+} from "@brewbot/contracts/team-protocol/agent-import-v2";
 import {
   AGENT_MEMORIES_PAGE_ROUTE,
   AGENT_MEMORIES_PAGE_SIZE,
   AGENT_MEMORY_INCLUSION_ROUTE,
   AGENT_MEMORY_SELECTION_PAGE_ROUTE,
-} from "@openbot/contracts/team-protocol/agent-memories-v1";
+} from "@brewbot/contracts/team-protocol/agent-memories-v1";
 import {
   AGENT_MEMORY_ARCHIVE_ROUTE,
   AGENT_MEMORY_ARCHIVED_PAGE_ROUTE,
   AGENT_MEMORY_ARCHIVED_PAGE_SIZE,
   AGENT_MEMORY_RESTORE_ROUTE,
-} from "@openbot/contracts/team-protocol/agent-memory-archive-v1";
-import { AGENT_QUEUE_TASK_ROUTES } from "@openbot/contracts/team-protocol/agent-queue-task-v1";
-import { AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
+} from "@brewbot/contracts/team-protocol/agent-memory-archive-v1";
+import { AGENT_QUEUE_TASK_ROUTES } from "@brewbot/contracts/team-protocol/agent-queue-task-v1";
+import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import {
   AGENT_THREAD_BRANCHES_ROUTES,
   type AgentThreadBranchLink,
   isAgentThreadBranchLinks,
-} from "@openbot/contracts/team-protocol/agent-thread-branches-v1";
-import { AGENT_THREAD_FILES_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import { AGENT_THREAD_PAGES_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-pages-v1";
-import { AGENT_THREAD_READS_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import { AGENT_THREAD_REPLIES_ROUTES } from "@openbot/contracts/team-protocol/agent-thread-replies-v1";
-import { AGENT_THREAD_UNREAD_ROUTE } from "@openbot/contracts/team-protocol/agent-thread-unread-v1";
-import { AGENT_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-threads-v1";
+} from "@brewbot/contracts/team-protocol/agent-thread-branches-v1";
+import { AGENT_THREAD_FILES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-files-v1";
+import { AGENT_THREAD_PAGES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-pages-v1";
+import { AGENT_THREAD_READS_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
+import { AGENT_THREAD_REPLIES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-replies-v1";
+import { AGENT_THREAD_UNREAD_ROUTE } from "@brewbot/contracts/team-protocol/agent-thread-unread-v1";
+import { AGENT_THREADS_ROUTES } from "@brewbot/contracts/team-protocol/agent-threads-v1";
 import {
   ATTENTION_QUEUE_ROUTES,
   type AttentionQueueSnapshot,
   decodeAttentionQueueResponse,
-} from "@openbot/contracts/team-protocol/attention-queue-v1";
-import { BROWSER_SECRET_VAULT_ROUTES } from "@openbot/contracts/team-protocol/browser-secret-vault-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CONTEXT_RESET_ROUTES } from "@openbot/contracts/team-protocol/context-reset-v1";
+} from "@brewbot/contracts/team-protocol/attention-queue-v1";
+import { BROWSER_SECRET_VAULT_ROUTES } from "@brewbot/contracts/team-protocol/browser-secret-vault-v1";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { CONTEXT_RESET_ROUTES } from "@brewbot/contracts/team-protocol/context-reset-v1";
 import {
   decodeGeminiLiveVoiceSession,
   decodeGeminiLiveVoiceStatus,
@@ -136,58 +135,59 @@ import {
   type GeminiLiveVoiceAskRequest,
   type GeminiLiveVoiceSessionResponse,
   type GeminiLiveVoiceStatus,
-} from "@openbot/contracts/team-protocol/gemini-live-voice-v1";
+} from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
 import {
   INSTANCE_TRANSFER_CHUNK_BYTES,
   INSTANCE_TRANSFER_CHUNKS_ROUTES,
   INSTANCE_TRANSFER_CHUNKS_V1_LIMITS,
-} from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
-import { INSTANCE_TRANSFER_FULL_COPY_ROUTES } from "@openbot/contracts/team-protocol/instance-transfer-full-copy-v1";
-import { INSTANCE_TRANSFER_LARGE_ROUTES } from "@openbot/contracts/team-protocol/instance-transfer-large-v1";
+} from "@brewbot/contracts/team-protocol/instance-transfer-chunks-v1";
+import { INSTANCE_TRANSFER_FULL_COPY_ROUTES } from "@brewbot/contracts/team-protocol/instance-transfer-full-copy-v1";
+import { INSTANCE_TRANSFER_LARGE_ROUTES } from "@brewbot/contracts/team-protocol/instance-transfer-large-v1";
 import {
   INSTANCE_TRANSFER_REMOTE_BYTES,
   INSTANCE_TRANSFER_ROUTES,
-} from "@openbot/contracts/team-protocol/instance-transfer-v1";
+} from "@brewbot/contracts/team-protocol/instance-transfer-v1";
 import {
   decodeLiveVoiceSessionResponse,
   LIVE_VOICE_ROUTES,
   type LiveVoiceSessionResponse,
   type LiveVoiceStartRequest,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
-import { decodeMessagePinsResponse, MESSAGE_PINS_ROUTES } from "@openbot/contracts/team-protocol/message-pins-v1";
+} from "@brewbot/contracts/team-protocol/live-voice-v1";
+import { decodeMessagePinsResponse, MESSAGE_PINS_ROUTES } from "@brewbot/contracts/team-protocol/message-pins-v1";
 import {
   decodePendingApprovalResponse,
   PENDING_APPROVAL_ROUTES,
-} from "@openbot/contracts/team-protocol/pending-approval-v1";
-import { PHONE_FEEDBACK_ROUTES } from "@openbot/contracts/team-protocol/phone-feedback-v1";
-import { ROUTINE_CARDS_ROUTES } from "@openbot/contracts/team-protocol/routine-cards-v1";
+} from "@brewbot/contracts/team-protocol/pending-approval-v1";
+import { PHONE_FEEDBACK_ROUTES } from "@brewbot/contracts/team-protocol/phone-feedback-v1";
+import { ROUTINE_CARDS_ROUTES } from "@brewbot/contracts/team-protocol/routine-cards-v1";
 import {
   decodeRemovedRoutineCheckScript,
   decodeRoutineCheckScripts,
   ROUTINE_CHECK_SCRIPTS_ROUTES,
   type RoutineCheckScriptEntry,
-} from "@openbot/contracts/team-protocol/routine-check-scripts-v1";
+} from "@brewbot/contracts/team-protocol/routine-check-scripts-v1";
 import {
   decodeRoutineEndTime,
   decodeRoutineEndTimes,
   ROUTINE_END_TIMES_ROUTES,
   type RoutineEndTimeEntry,
-} from "@openbot/contracts/team-protocol/routine-end-times-v1";
+} from "@brewbot/contracts/team-protocol/routine-end-times-v1";
 import {
   decodeRoutinePauseReasons,
   ROUTINE_PAUSE_REASONS_ROUTES,
   type RoutinePauseReasonEntry,
-} from "@openbot/contracts/team-protocol/routine-pause-reasons-v1";
+} from "@brewbot/contracts/team-protocol/routine-pause-reasons-v1";
 import {
   decodeRoutineRunPlace,
   decodeRoutineRunPlaces,
   ROUTINE_RUN_PLACE_ROUTES,
   type RoutineRunPlaceEntry,
-} from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { VOICE_AGENT_PREPARE_ROUTE } from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
-import { WORKFLOW_BUILDER_ROUTES } from "@openbot/contracts/team-protocol/workflow-builder-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/routine-run-place-v1";
+import { decodeTeamProtocolV2Json, type TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { VOICE_AGENT_PREPARE_ROUTE } from "@brewbot/contracts/team-protocol/voice-agent-prepare-v1";
+import { WORKFLOW_BUILDER_ROUTES } from "@brewbot/contracts/team-protocol/workflow-builder-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Effect, Schema } from "effect";
 import { base64ToBytes, bytesToBase64 } from "./base64";
 import type { RemoteFileUpload, RemoteFileUploadSource } from "./file-upload";
@@ -486,7 +486,7 @@ export const startAgentTask = Effect.fn("TeamClient.startAgentTask")(function* (
 export function workflowBuilderRequests(
   request: TeamApiRequest,
   supported: () => boolean,
-): Pick<OpenBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> {
+): Pick<BrewBotDesktopApi["workflows"], "builderOpen" | "builderSend" | "builderRuntime"> {
   const post = <T>(path: string, decode: (value: unknown) => T, body: TeamProtocolV2Json): Promise<T> => {
     if (!supported()) return Promise.reject(new Error(sourceText("error.workflow.serverTooOld")));
     return request("POST", path, decode, body);
@@ -1033,7 +1033,7 @@ export const respondToBrowserSecret = Effect.fn("TeamClient.respondToBrowserSecr
 });
 
 export type TeamChannelsApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "listChannels"
   | "readChannel"
   | "channelCommand"
@@ -1106,7 +1106,7 @@ const decodeRoutines = guardedListDecoder(isRoutine, "routine list");
 const decodeRoutineRuns = guardedListDecoder(isRoutineRun, "routine run list");
 
 export type TeamAgentRoutinesApi = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   "listRoutines" | "createRoutine" | "updateRoutine" | "deleteRoutine" | "testRoutine" | "listRoutineRuns"
 >;
 

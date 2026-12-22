@@ -1,4 +1,4 @@
-import type { AgentStatus, ScreenAskRect } from "@openbot/contracts/ipc";
+import type { AgentStatus, ScreenAskRect } from "@brewbot/contracts/ipc";
 import { createSignal, onSettled, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

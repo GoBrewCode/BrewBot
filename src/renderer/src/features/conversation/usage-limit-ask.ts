@@ -1,4 +1,4 @@
-import { isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   type AgentModelChoice,
   type AgentStatus,
@@ -6,15 +6,15 @@ import {
   sameAgentModelChoice,
   type UpdateAgentInput,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import type { AgentProfile } from "@openbot/ui/data";
+} from "@brewbot/contracts/ipc";
+import type { AgentProfile } from "@brewbot/ui/data";
 import {
   type BackupModelSource,
   backupsSkippedForWorkspaceOnly,
   rememberedBackupModels,
   type UsageLimitAskCardProps,
   usageLimitAskOptions,
-} from "@openbot/ui/features/conversation/BackupModels";
+} from "@brewbot/ui/features/conversation/BackupModels";
 import { type Accessor, createEffect } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { useTurns } from "../../turns";

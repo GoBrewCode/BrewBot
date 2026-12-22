@@ -67,12 +67,12 @@ export const messages = {
   "agent.screenAsk.cover": "Details verbergen",
   "agent.screenAsk.shortcut": "Klik op de toetsen om een sneltoets in te stellen die in elke app werkt.",
   "agent.screenAsk.taken": "{shortcut} is niet beschikbaar. Probeer een andere sneltoets.",
-  "agent.screenAsk.takenNotice.title": "{shortcut} opent OpenBot niet",
+  "agent.screenAsk.takenNotice.title": "{shortcut} opent BrewBot niet",
   "agent.screenAsk.takenNotice.description":
     "Een andere app gebruikt {shortcut}. Kies een andere sneltoets om iets over het scherm te vragen.",
   "agent.screenAsk.takenNotice.action": "Sneltoets kiezen",
   "agent.screenAsk.permission":
-    "Sta in Systeeminstellingen toe dat OpenBot het scherm opneemt. Sluit OpenBot af en open het opnieuw.",
+    "Sta in Systeeminstellingen toe dat BrewBot het scherm opneemt. Sluit BrewBot af en open het opnieuw.",
   "agent.dock.label": "Agentdock",
   "agent.dock.chatWith": "Chatten met {name}",
   "agent.dock.add": "Aan het dock toevoegen",

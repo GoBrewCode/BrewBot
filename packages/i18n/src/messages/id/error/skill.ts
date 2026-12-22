@@ -49,7 +49,7 @@ export const messages = {
   "error.skill.ownSkillExists":
     "Agen ini sudah memiliki keahlian sendiri bernama {slug}. Minta agen mengganti nama atau menghapus keahlian itu, lalu tambahkan keahlian ini lagi.",
   "error.skill.managedSlug":
-    "OpenBot memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
+    "BrewBot memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
   "error.skill.templateMarkdownTooLarge":
     "{name}: ukuran SKILL.md melebihi 64 KB. Persingkat isinya sebelum memublikasikan.",
   "error.skill.localNoRevisions": "Keahlian lokal belum memiliki revisi yang dipublikasikan.",
@@ -71,11 +71,11 @@ export const messages = {
   "error.skill.pathSymlink": "Jalur keahlian tidak boleh berisi tautan simbolis.",
   "error.skill.folderNotRead": "{provider} tidak membaca {folder}. Salin folder ini ke {target}.",
   "error.skill.githubLinkInvalid": "Tempelkan tautan ke repositori atau folder GitHub.",
-  "error.skill.githubNotFound": "OpenBot tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
+  "error.skill.githubNotFound": "BrewBot tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
   "error.skill.githubNoSkills": "Tidak ada SKILL.md di {folder}.",
-  "error.skill.githubUnavailable": "OpenBot belum dapat membaca GitHub. Coba lagi nanti.",
-  "error.skill.githubRateLimited": "GitHub membatasi frekuensi akses OpenBot tanpa akun. Coba lagi dalam satu jam.",
-  "error.skill.githubTooLarge": "OpenBot tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
+  "error.skill.githubUnavailable": "BrewBot belum dapat membaca GitHub. Coba lagi nanti.",
+  "error.skill.githubRateLimited": "GitHub membatasi frekuensi akses BrewBot tanpa akun. Coba lagi dalam satu jam.",
+  "error.skill.githubTooLarge": "BrewBot tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
   "error.skill.githubHostTooOld": "Perbarui server ini untuk menambahkan keahlian dari GitHub.",
   "error.skill.publishGithub": "{name} berasal dari GitHub. Anda hanya dapat memublikasikan keahlian yang Anda buat.",
 } as const satisfies PartialTranslation<typeof source>;

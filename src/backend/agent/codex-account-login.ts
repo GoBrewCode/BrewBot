@@ -1,5 +1,5 @@
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Effect } from "effect";
 import type { AgentClient } from "../agent-client";
 import {

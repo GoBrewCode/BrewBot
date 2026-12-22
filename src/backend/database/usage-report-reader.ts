@@ -6,8 +6,8 @@ import {
   type HostAnalyticsInput,
   type SentMessageStats,
   type ServerRecap,
-} from "@openbot/contracts/ipc";
-import { decodeMemberMessageStats } from "@openbot/contracts/team-protocol/member-message-stats-v1";
+} from "@brewbot/contracts/ipc";
+import { decodeMemberMessageStats } from "@brewbot/contracts/team-protocol/member-message-stats-v1";
 import { Effect, Schema, Semaphore } from "effect";
 import type { ServerRecapQuery } from "./server-recap";
 

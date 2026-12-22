@@ -6,10 +6,10 @@ import {
   avatarFileExtension,
   isAvatarMimeType,
   isValidAvatarImage,
-} from "@openbot/contracts/avatar-images";
-import type { AvatarImageInput, Channel } from "@openbot/contracts/ipc";
-import { isUuidV4 } from "@openbot/contracts/validation";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/avatar-images";
+import type { AvatarImageInput, Channel } from "@brewbot/contracts/ipc";
+import { isUuidV4 } from "@brewbot/contracts/validation";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { channelFailure } from "./channel-effects";

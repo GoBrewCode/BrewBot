@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/charts",
+  "name": "@brewbot/charts",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -32,10 +32,10 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
-    "@openbot/brand": "workspace:*",
-    "@openbot/contracts": "workspace:*",
-    "@openbot/i18n": "workspace:*",
-    "@openbot/ui": "workspace:*",
+    "@brewbot/brand": "workspace:*",
+    "@brewbot/contracts": "workspace:*",
+    "@brewbot/i18n": "workspace:*",
+    "@brewbot/ui": "workspace:*",
     "d3-array": "catalog:",
     "d3-hierarchy": "catalog:",
     "d3-sankey": "catalog:",

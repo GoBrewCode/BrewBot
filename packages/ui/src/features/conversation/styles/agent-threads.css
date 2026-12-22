@@ -13,27 +13,27 @@
 }
 
 .conversation-title.ui-button[data-tab] {
-  height: var(--openbot-control-sm);
-  gap: var(--openbot-space-1-5);
+  height: var(--brewbot-control-sm);
+  gap: var(--brewbot-space-1-5);
   padding-block: 0;
-  padding-inline: var(--openbot-space-1-5) var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
-  color: var(--openbot-text-secondary);
+  padding-inline: var(--brewbot-space-1-5) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
+  color: var(--brewbot-text-secondary);
 }
 
 .conversation-title.ui-button[data-tab] h1 {
   color: inherit;
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
 }
 
 .conversation-title.ui-button[data-tab]:hover {
-  background: var(--openbot-bg-control-hover);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-control-hover);
+  color: var(--brewbot-text-primary);
 }
 
 .conversation-title.ui-button[data-tab][data-selected] {
-  background: var(--openbot-bg-control-active);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-primary);
 }
 
 .conversation-heading-group:has(> .conversation-title[data-tab] + .agent-threads-header) {
@@ -61,7 +61,7 @@
 .conversation-heading-group:has(.agent-threads-header[data-fold]) .conversation-title {
   position: relative;
   flex-shrink: 0;
-  padding-inline-end: var(--openbot-space-1-5);
+  padding-inline-end: var(--brewbot-space-1-5);
 }
 
 .conversation-heading-group:has(.agent-threads-header[data-fold])
@@ -106,12 +106,12 @@
   position: absolute;
   top: 50%;
   z-index: 2;
-  height: var(--openbot-control-sm);
+  height: var(--brewbot-control-sm);
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  font-size: var(--openbot-text-sm);
+  font-size: var(--brewbot-text-sm);
   transform: translateY(-50%);
 }
 
@@ -120,7 +120,7 @@
   max-width: 100%;
   padding-inline-end: 0;
   overflow-x: auto;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   background: transparent;
   box-shadow: none;
   scrollbar-width: none;
@@ -129,26 +129,26 @@
 }
 
 .agent-threads-tabs[data-more-before] {
-  mask-image: linear-gradient(to right, transparent, var(--openbot-text-primary) 24px);
+  mask-image: linear-gradient(to right, transparent, var(--brewbot-text-primary) 24px);
 }
 
 .agent-threads-tabs[data-more-after] {
-  mask-image: linear-gradient(to left, transparent, var(--openbot-text-primary) 24px);
+  mask-image: linear-gradient(to left, transparent, var(--brewbot-text-primary) 24px);
 }
 
 .agent-threads-tabs[data-more-before][data-more-after] {
   mask-image: linear-gradient(
     to right,
     transparent,
-    var(--openbot-text-primary) 24px,
-    var(--openbot-text-primary) calc(100% - 24px),
+    var(--brewbot-text-primary) 24px,
+    var(--brewbot-text-primary) calc(100% - 24px),
     transparent
   );
 }
 
 .agent-threads-tabs .agent-threads-fill {
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-bg-control-active);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-control-active);
 }
 
 .agent-threads-tabs .agent-threads-main-key {
@@ -162,14 +162,14 @@
   max-width: 140px;
   flex: 0 1 auto;
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   padding-block: 0;
-  padding-inline: var(--openbot-space-1-5) var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-regular);
-  animation: agent-threads-tab-in var(--openbot-duration-normal) var(--openbot-ease-out);
+  padding-inline: var(--brewbot-space-1-5) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
+  animation: agent-threads-tab-in var(--brewbot-duration-normal) var(--brewbot-ease-out);
   transition:
     color var(--sliding-tabs-duration) var(--sliding-tabs-ease),
     transform var(--sliding-tabs-duration) var(--sliding-tabs-ease);
@@ -202,10 +202,10 @@
 }
 
 .agent-threads-tab.ui-sliding-tabs-trigger[data-renaming] {
-  outline: 1px solid var(--openbot-border-focus);
+  outline: 1px solid var(--brewbot-border-focus);
   outline-offset: -1px;
-  background-color: var(--openbot-bg-control-active);
-  color: var(--openbot-text-primary);
+  background-color: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-primary);
 }
 
 .agent-threads-tab[data-renaming] .agent-threads-tab-title {
@@ -213,8 +213,8 @@
 }
 
 .agent-threads-tab.ui-sliding-tabs-trigger:not([aria-selected="true"], [data-renaming]):is(:hover, [data-menu-open]) {
-  background-color: var(--openbot-bg-control-hover);
-  color: var(--openbot-text-primary);
+  background-color: var(--brewbot-bg-control-hover);
+  color: var(--brewbot-text-primary);
 }
 
 .agent-threads-tab-close {
@@ -222,9 +222,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
-  border-radius: var(--openbot-radius-pill);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .agent-threads-tab-icon,
@@ -239,8 +239,8 @@
 
 .agent-threads-tab-icon > svg,
 .agent-threads-tab-x {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .agent-threads-tab-x {
@@ -248,7 +248,7 @@
 }
 
 .agent-threads-tab:hover:where(:not([data-renaming])) .agent-threads-tab-close {
-  background: var(--openbot-bg-control-hover);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .agent-threads-tab:hover:where(:not([data-renaming])) .agent-threads-tab-icon {
@@ -260,8 +260,8 @@
 }
 
 .agent-threads-tab-close:hover {
-  background: var(--openbot-bg-control-active);
-  color: var(--openbot-text-primary);
+  background: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-primary);
 }
 
 .agent-threads-tab[data-renaming] .agent-threads-tab-close {
@@ -270,9 +270,9 @@
 
 .agent-threads-tab-close:has(.agent-threads-state) {
   width: auto;
-  min-width: var(--openbot-icon-md);
+  min-width: var(--brewbot-icon-md);
   height: auto;
-  min-height: var(--openbot-icon-md);
+  min-height: var(--brewbot-icon-md);
 }
 
 .agent-threads-tab:not(:hover) .agent-threads-tab-icon:has(.agent-threads-state) {
@@ -280,15 +280,15 @@
 }
 
 .agent-threads-icon-button.ui-button {
-  width: var(--openbot-control-sm);
-  height: var(--openbot-control-sm);
+  width: var(--brewbot-control-sm);
+  height: var(--brewbot-control-sm);
   flex: 0 0 auto;
-  border-radius: var(--openbot-radius-sm);
-  color: var(--openbot-text-muted);
+  border-radius: var(--brewbot-radius-sm);
+  color: var(--brewbot-text-muted);
 }
 
 .agent-threads-tabs-area + .agent-threads-icon-button {
-  margin-inline-start: var(--openbot-space-1);
+  margin-inline-start: var(--brewbot-space-1);
 }
 
 .agent-threads-header > .agent-threads-tabs-area + .agent-threads-icon-button {
@@ -298,42 +298,42 @@
 .agent-threads-switcher.ui-button {
   min-width: 0;
   max-width: 200px;
-  height: var(--openbot-control-sm);
+  height: var(--brewbot-control-sm);
   flex: 0 1 auto;
-  gap: var(--openbot-space-1-5);
-  border-radius: var(--openbot-radius-md);
-  background-color: var(--openbot-bg-control-active);
+  gap: var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-md);
+  background-color: var(--brewbot-bg-control-active);
   padding-block: 0;
-  padding-inline: var(--openbot-space-1-5) var(--openbot-space-1);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-regular);
+  padding-inline: var(--brewbot-space-1-5) var(--brewbot-space-1);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
 }
 
 .agent-threads-switcher.ui-button:hover,
 .agent-threads-switcher.ui-button[aria-expanded="true"] {
-  background-color: var(--openbot-bg-control-hover);
+  background-color: var(--brewbot-bg-control-hover);
 }
 
 .agent-threads-switcher-icon {
   display: grid;
   flex: none;
   place-items: center;
-  min-width: var(--openbot-icon-md);
-  min-height: var(--openbot-icon-md);
+  min-width: var(--brewbot-icon-md);
+  min-height: var(--brewbot-icon-md);
 }
 
 .agent-threads-switcher-icon > svg {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
   opacity: 0.7;
 }
 
 .agent-threads-switcher-chevron {
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .agent-threads-menu {
@@ -352,8 +352,8 @@
   mask-image: linear-gradient(
     to bottom,
     transparent,
-    var(--openbot-text-primary) var(--agent-threads-fade-top),
-    var(--openbot-text-primary) calc(100% - var(--agent-threads-fade-bottom)),
+    var(--brewbot-text-primary) var(--agent-threads-fade-top),
+    var(--brewbot-text-primary) calc(100% - var(--agent-threads-fade-bottom)),
     transparent
   );
 }
@@ -378,7 +378,7 @@
   display: flex;
   flex: none;
   align-self: stretch;
-  margin-block: calc(var(--openbot-space-1-5) * -1);
+  margin-block: calc(var(--brewbot-space-1-5) * -1);
 }
 
 .agent-threads-stem-rail,
@@ -392,7 +392,7 @@
 .agent-threads-stem-elbow::after {
   position: absolute;
   inset-inline-start: 7px;
-  border: 0 solid color-mix(in srgb, var(--openbot-text-muted) 60%, transparent);
+  border: 0 solid color-mix(in srgb, var(--brewbot-text-muted) 60%, transparent);
   content: "";
 }
 
@@ -431,8 +431,8 @@
   min-width: 44px;
   flex: 0 0 auto;
   white-space: nowrap;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -443,13 +443,13 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
 }
 
 .agent-threads-unread {
   width: 8px;
   height: 8px;
-  background: var(--openbot-unread-surface);
+  background: var(--brewbot-unread-surface);
 }
 
 .agent-threads-menu-button.ui-button,
@@ -459,19 +459,19 @@
 
 .agent-threads-menu-unread {
   position: absolute;
-  inset-block-start: var(--openbot-space-0-5);
-  inset-inline-end: var(--openbot-space-0-5);
+  inset-block-start: var(--brewbot-space-0-5);
+  inset-inline-end: var(--brewbot-space-0-5);
   width: 8px;
   height: 8px;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-unread-surface);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-unread-surface);
   pointer-events: none;
 }
 
 .agent-threads-state-working {
   width: 24px;
-  background: var(--openbot-bg-control);
-  color: var(--openbot-text-secondary);
+  background: var(--brewbot-bg-control);
+  color: var(--brewbot-text-secondary);
 }
 
 @keyframes agent-threads-tab-in {
@@ -488,11 +488,11 @@
 }
 
 :is(.agent-threads-tab, .agent-threads-switcher, .side-panel-thread-tab)[data-attention="waiting"] {
-  --agent-threads-tint: color-mix(in srgb, var(--openbot-warning-soft) 40%, var(--openbot-transparent));
+  --agent-threads-tint: color-mix(in srgb, var(--brewbot-warning-soft) 40%, var(--brewbot-transparent));
 }
 
 :is(.agent-threads-tab, .agent-threads-switcher, .side-panel-thread-tab)[data-attention="failed"] {
-  --agent-threads-tint: color-mix(in srgb, var(--openbot-danger-soft) 40%, var(--openbot-transparent));
+  --agent-threads-tint: color-mix(in srgb, var(--brewbot-danger-soft) 40%, var(--brewbot-transparent));
 }
 
 .agent-threads-tabs .ui-sliding-tabs-pill:not(.agent-threads-fill) {
@@ -505,13 +505,13 @@
   + .agent-threads-tab::before {
   position: absolute;
   top: 50%;
-  inset-inline-start: calc(var(--openbot-space-1) / -2 - 0.5px);
+  inset-inline-start: calc(var(--brewbot-space-1) / -2 - 0.5px);
   width: 1px;
-  height: var(--openbot-icon-lg);
-  background: var(--openbot-border-strong);
+  height: var(--brewbot-icon-lg);
+  background: var(--brewbot-border-strong);
   content: "";
   transform: translateY(-50%);
-  transition: opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 :where(.conversation-heading-group:has(.conversation-title:is([data-selected], :hover)))
@@ -540,8 +540,8 @@
 
 .agent-threads-tab.ui-sliding-tabs-trigger[data-dragged=""] {
   z-index: 2;
-  background-color: var(--openbot-bg-control-active);
-  color: var(--openbot-text-primary);
+  background-color: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-primary);
   transition: color var(--sliding-tabs-duration) var(--sliding-tabs-ease);
 }
 
@@ -588,10 +588,10 @@
 }
 
 .agent-threads-header[data-drop-target] {
-  border-radius: var(--openbot-radius-md);
-  outline: 1px dashed var(--openbot-text-secondary);
+  border-radius: var(--brewbot-radius-md);
+  outline: 1px dashed var(--brewbot-text-secondary);
   outline-offset: 2px;
-  background: var(--openbot-bg-control-hover);
+  background: var(--brewbot-bg-control-hover);
 }
 
 .agent-threads-tab-mark-slot {
@@ -603,7 +603,7 @@
   transition:
     grid-template-columns var(--sliding-tabs-duration) var(--sliding-tabs-ease),
     margin-inline-start var(--sliding-tabs-duration) var(--sliding-tabs-ease),
-    opacity var(--openbot-duration-fast) var(--openbot-ease-out);
+    opacity var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .agent-threads-tab-mark-slot[data-open] {
@@ -618,7 +618,7 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .agent-threads-menu-item .agent-threads-tab-mark {
@@ -629,8 +629,8 @@
 .agent-threads-state-icon {
   width: 20px;
   height: 20px;
-  background: var(--openbot-bg-control);
-  color: var(--openbot-text-muted);
+  background: var(--brewbot-bg-control);
+  color: var(--brewbot-text-muted);
 }
 
 .agent-threads-state-icon svg {
@@ -639,39 +639,39 @@
 }
 
 .agent-threads-tab-mark[data-kind="waiting"] .agent-threads-state-icon {
-  background: var(--openbot-warning-soft);
-  color: var(--openbot-warning-text);
+  background: var(--brewbot-warning-soft);
+  color: var(--brewbot-warning-text);
 }
 
 .agent-threads-tab-mark[data-kind="failed"] .agent-threads-state-icon {
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger-text);
+  background: var(--brewbot-danger-soft);
+  color: var(--brewbot-danger-text);
 }
 
 .agent-thread-origin {
   margin: 0;
-  padding-top: var(--openbot-chat-entry-gap);
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  padding-top: var(--brewbot-chat-entry-gap);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .agent-thread-branch-divider {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: var(--openbot-space-2);
-  margin: var(--openbot-space-2) 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  gap: var(--brewbot-space-2);
+  margin: var(--brewbot-space-2) 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .agent-thread-branch-divider hr {
   height: 1px;
   flex: 1;
   border: 0;
-  background: var(--openbot-border);
+  background: var(--brewbot-border);
 }
 
 .agent-thread-branch-text,
@@ -680,7 +680,7 @@
   flex: 0 1 auto;
   min-width: 0;
   align-items: center;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   color: inherit;
   font-size: inherit;
 }
@@ -702,15 +702,15 @@
 .agent-thread-queued {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-1);
-  padding-top: var(--openbot-chat-entry-gap);
+  gap: var(--brewbot-space-1);
+  padding-top: var(--brewbot-chat-entry-gap);
 }
 
 .agent-thread-queued-text {
   margin: 0;
   overflow: hidden;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -721,7 +721,7 @@
   flex: 1;
   flex-direction: column;
   overflow-y: auto;
-  padding: var(--openbot-space-2) var(--openbot-space-2) var(--openbot-space-8);
+  padding: var(--brewbot-space-2) var(--brewbot-space-2) var(--brewbot-space-8);
 }
 
 .threads-pane-list {
@@ -739,20 +739,20 @@
 .threads-pane-row.ui-button {
   display: flex;
   width: 100%;
-  height: var(--openbot-control-lg);
+  height: var(--brewbot-control-lg);
   align-items: center;
   justify-content: flex-start;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   padding-block: 0;
-  padding-inline: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-regular);
+  padding-inline: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-regular);
   text-align: start;
 }
 
 .threads-pane-row.ui-button[aria-current="true"] {
-  background: var(--openbot-bg-control-active);
+  background: var(--brewbot-bg-control-active);
 }
 
 .threads-pane-row .agent-threads-menu-stem {
@@ -768,7 +768,7 @@
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  font-size: var(--openbot-text-md);
+  font-size: var(--brewbot-text-md);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -776,8 +776,8 @@
 .threads-pane-time {
   min-width: 44px;
   flex: none;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
   text-align: end;
   white-space: nowrap;
@@ -786,7 +786,7 @@
 .threads-pane-beside.ui-button {
   position: absolute;
   top: 50%;
-  inset-inline-end: var(--openbot-space-1-5);
+  inset-inline-end: var(--brewbot-space-1-5);
   translate: 0 -50%;
   opacity: 0;
 }
@@ -800,17 +800,17 @@
 }
 
 .threads-pane-item[data-beside] .threads-pane-beside.ui-button:not(:hover) {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .threads-pane-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--openbot-space-3);
+  gap: var(--brewbot-space-3);
   margin: auto;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   text-align: center;
 }
 
@@ -823,8 +823,8 @@
     90deg,
     currentColor 0%,
     currentColor 30%,
-    var(--openbot-text-muted) 45%,
-    var(--openbot-text-muted) 55%,
+    var(--brewbot-text-muted) 45%,
+    var(--brewbot-text-muted) 55%,
     currentColor 70%,
     currentColor 100%
   );

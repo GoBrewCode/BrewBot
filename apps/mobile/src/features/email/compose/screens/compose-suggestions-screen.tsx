@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, type EmailSuggestedReply } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, type EmailSuggestedReply } from "@brewbot/contracts/ipc";
 import { router } from "expo-router";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -41,7 +41,7 @@ function WriteReplyButton({ ready, busy, onPress }: { ready: boolean; busy: bool
 export function ComposeSuggestionsScreen() {
   const { t, errorMessage } = useText();
   const bridge = useComposeBridge();
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [choices, setChoices] = useState<readonly EmailSuggestedReply[]>([]);
   const [writing, setWriting] = useState<Writing>("choices");
   const [instruction, setInstruction] = useState("");

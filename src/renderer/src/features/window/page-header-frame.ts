@@ -1,4 +1,4 @@
-import type { PageHeaderFrame } from "@openbot/ui/features/window/PageHeader";
+import type { PageHeaderFrame } from "@brewbot/ui/features/window/PageHeader";
 import type { Accessor } from "solid-js";
 import { usePlatform } from "../../platform";
 import { createNarrowWindow } from "./narrow-window";

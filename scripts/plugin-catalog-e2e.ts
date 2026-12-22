@@ -2,20 +2,20 @@ import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import {
   decodePluginCatalog,
   PLUGIN_CATALOG_PATH,
   type PluginCatalog,
   pluginsForHost,
   withBundledPlugins,
-} from "@openbot/contracts/plugin-catalog";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { PLUGIN_CATALOG_CAPABILITY } from "@openbot/contracts/team-protocol/plugin-catalog-v1";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { runTeamEffect } from "@openbot/team-client";
-import { createMarketplaceCatalog } from "@openbot/team-client/marketplace-catalog";
+} from "@brewbot/contracts/plugin-catalog";
+import { teamCapabilitiesForProtocol } from "@brewbot/contracts/team-protocol/current";
+import { PLUGIN_CATALOG_CAPABILITY } from "@brewbot/contracts/team-protocol/plugin-catalog-v1";
+import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { runTeamEffect } from "@brewbot/team-client";
+import { createMarketplaceCatalog } from "@brewbot/team-client/marketplace-catalog";
 import { Effect, Fiber } from "effect";
 import { TestClock } from "effect/testing";
 import { createPluginCatalogResponder, pluginCatalogResponse } from "../apps/auth-api/src/lib/plugin-catalog-response";

@@ -2,8 +2,8 @@ import {
   expandAttachmentReferences,
   removeAttachmentReferences,
   serializeAttachmentReference,
-} from "@openbot/contracts/attachment-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/attachment-references";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentApproval,
   AgentTask,
@@ -13,26 +13,26 @@ import type {
   ConversationSnapshot,
   DraftAttachment,
   ResponseStyle,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { isAgentTaskListed, plainTaskTitle, taskApproval } from "@openbot/team-client/agent-tasks";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
-import type { AgentTaskWait } from "@openbot/ui/features/conversation/AgentTasks";
-import type { AttachmentDownloads, AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { isAgentTaskListed, plainTaskTitle, taskApproval } from "@brewbot/team-client/agent-tasks";
+import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
+import type { AgentMessage, AgentProfile } from "@brewbot/ui/data";
+import type { AgentTaskWait } from "@brewbot/ui/features/conversation/AgentTasks";
+import type { AttachmentDownloads, AttachmentMediaSource } from "@brewbot/ui/features/conversation/AttachmentCards";
 import {
   type ComposerPasteResult,
   type ComposerSelection,
   insertAtSelection,
   insertPastedText,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
-import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
-import { AgentThreadView, type AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { TaskAnswerCard, TaskPanel } from "@openbot/ui/features/tasks/TaskPanel";
-import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@openbot/ui/features/tasks/TasksPage";
-import { currentText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+} from "@brewbot/ui/features/conversation/ComposerEditor";
+import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
+import type { SendShortcut } from "@brewbot/ui/features/conversation/send-shortcut";
+import { AgentThreadView, type AgentThreadVoice } from "@brewbot/ui/features/conversation/threads/AgentThreadView";
+import { TaskAnswerCard, TaskPanel } from "@brewbot/ui/features/tasks/TaskPanel";
+import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@brewbot/ui/features/tasks/TasksPage";
+import { currentText } from "@brewbot/ui/text";
+import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

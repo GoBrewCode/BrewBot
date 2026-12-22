@@ -211,13 +211,13 @@ export const messages = {
   "chat.marker.settingLink": "A montré un réglage",
   "chat.marker.dashboardPage": "A montré une page du Tableau de bord",
   "chat.marker.customWidgetCreated":
-    "Widget d’écran d’accueil {name} créé. Ouvrez OpenBot sur votre téléphone pour l’ajouter.",
+    "Widget d’écran d’accueil {name} créé. Ouvrez BrewBot sur votre téléphone pour l’ajouter.",
   "chat.marker.customWidgetUpdated":
     "Widget d’écran d’accueil {name} modifié. Votre téléphone affiche la modification.",
   "chat.dashboardPage.created": "Nouvelle page du Tableau de bord",
   "chat.dashboardPage.updated": "Page du Tableau de bord mise à jour",
   "chat.dashboardPage.shown": "Page du Tableau de bord",
-  "chat.settingLink.desktopOnly": "Ouvrez-le dans l'app OpenBot sur votre ordinateur.",
+  "chat.settingLink.desktopOnly": "Ouvrez-le dans l'app BrewBot sur votre ordinateur.",
   "chat.settingLink.agentChatOnly": "Ouvrez-le dans votre discussion avec cet agent.",
   "chat.settingLink.adminOnly": "Seul le propriétaire du serveur ou un administrateur peut modifier ce réglage.",
   "chat.marker.skillSuggestion": "A suggéré une compétence",
@@ -318,7 +318,7 @@ export const messages = {
   "chat.visual.pageTooLarge":
     "La page dépasse {megabytes} Mo. La discussion n’affiche que les pages de {megabytes} Mo au maximum.",
   "chat.visual.pageServerFailed": "Le serveur n’a pas envoyé la page.",
-  "chat.visual.pageUnreadable": "OpenBot ne peut pas lire le fichier de la page.",
+  "chat.visual.pageUnreadable": "BrewBot ne peut pas lire le fichier de la page.",
   "chat.visual.pageMakeAgain": "Demandez à l’agent de recréer la page.",
   "chat.visual.pageMakeSmaller": "Demandez à l’agent une page plus légère.",
   "chat.visual.pageCheckServer": "Vérifiez que le serveur est connecté, puis rouvrez la discussion.",
@@ -556,7 +556,7 @@ export const messages = {
   "chat.suggestion.detailsNamed": "Ouvrir {name} dans la Marketplace",
   "chat.suggestion.dismissed": "Suggestion {name} ignorée.",
   "chat.suggestion.undo": "Annuler",
-  "chat.suggestion.localOnly": "Connectez {name} dans OpenBot sur votre propre ordinateur.",
+  "chat.suggestion.localOnly": "Connectez {name} dans BrewBot sur votre propre ordinateur.",
   "chat.suggestion.unavailable": "Ce serveur ne peut pas connecter {name}.",
   "chat.suggestion.notAllowed": "Seul le propriétaire du serveur ou un administrateur peut connecter {name}.",
   "chat.mcpSignIn.notNeeded": "{name} fonctionne maintenant sans connexion.",
@@ -577,7 +577,7 @@ export const messages = {
   "chat.reference.open.thread": "Ouvrir le fil {name}",
   "chat.feedbackSent.title": "Merci pour votre retour 🙏",
   "chat.feedbackSent.badge": "Envoyé",
-  "chat.feedbackSent.body": "L'équipe OpenBot va le lire et s'en occuper 💜",
+  "chat.feedbackSent.body": "L'équipe BrewBot va le lire et s'en occuper 💜",
   "chat.feedbackSent.openNamed": "Ouvrir l'issue #{number} sur GitHub",
   "chat.feedbackSent.remove": "Supprimer",
   "chat.feedbackSent.removeConfirm":
@@ -593,16 +593,16 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "La demande est dans votre zone de message. Complétez-la, puis envoyez-la.",
   "chat.feedbackSent.keep": "Le garder",
   "chat.feedbackSent.removing": "Suppression…",
-  "chat.feedbackSent.removeFailed": "OpenBot n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
-  "chat.feedbackSent.removeSignedOut": "Connectez-vous à OpenBot pour le supprimer.",
+  "chat.feedbackSent.removeFailed": "BrewBot n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
+  "chat.feedbackSent.removeSignedOut": "Connectez-vous à BrewBot pour le supprimer.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBot ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
+    "BrewBot ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
   "chat.feedbackSent.removeUnavailable":
-    "OpenBot ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
+    "BrewBot ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
   "chat.feedbackSent.removeLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
-  "chat.feedbackSent.removeNotFound": "OpenBot ne trouve pas ce rapport dans la conversation.",
+  "chat.feedbackSent.removeNotFound": "BrewBot ne trouve pas ce rapport dans la conversation.",
   "chat.feedbackSent.removeMoved":
-    "OpenBot ne peut pas supprimer ce rapport. Il a été déplacé ailleurs sur GitHub. Demandez à l'équipe OpenBot de le supprimer.",
+    "BrewBot ne peut pas supprimer ce rapport. Il a été déplacé ailleurs sur GitHub. Demandez à l'équipe BrewBot de le supprimer.",
   "chat.feedbackWithdrawn.title": "Rapport supprimé",
   "chat.feedbackWithdrawn.badge": "Supprimé",
   "chat.feedbackWithdrawn.body":

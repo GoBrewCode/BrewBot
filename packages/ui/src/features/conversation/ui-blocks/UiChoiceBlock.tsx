@@ -5,8 +5,8 @@ import {
   UI_CHOICE_VALUES_KEY,
   type UiBlockSpec,
   type UiChoiceOption,
-} from "@openbot/contracts/ui-blocks";
-import { Button, Input, Kbd } from "@openbot/ui";
+} from "@brewbot/contracts/ui-blocks";
+import { Button, Input, Kbd } from "@brewbot/ui";
 import { createMemo, createStore, createUniqueId, For, Show, untrack } from "solid-js";
 import { useText } from "../../../text";
 import { cx } from "../../../utils";

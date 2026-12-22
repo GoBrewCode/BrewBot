@@ -4,9 +4,9 @@ import type {
   CreditMediaGenerationKind,
   CreditMediaJobRequest,
   CreditMediaModel,
-} from "@openbot/contracts/credit-media";
-import type { MediaApprovalChoice, MediaApprovalOffer } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/credit-media";
+import type { MediaApprovalChoice, MediaApprovalOffer } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect";
 import { z } from "zod";
 import type { CreditsHoldAnswer, CreditsHoldCall, CreditsHoldWallet } from "../src/backend/agent/attention-registry";

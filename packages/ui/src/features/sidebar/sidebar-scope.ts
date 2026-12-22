@@ -230,7 +230,7 @@ export function createSidebarScope(props: SidebarProps) {
       }
       target.scrollIntoView({ block: "nearest", behavior: "instant" });
       if (prefersReducedMotion()) return;
-      target.animate([{ backgroundColor: "var(--openbot-accent-soft)" }, {}], { duration: 300, easing: "ease-out" });
+      target.animate([{ backgroundColor: "var(--brewbot-accent-soft)" }, {}], { duration: 300, easing: "ease-out" });
       target.querySelector(".agent-row-avatar")?.animate(
         [
           { translate: pinned ? "0 8px" : "0 -8px", scale: "0.92" },

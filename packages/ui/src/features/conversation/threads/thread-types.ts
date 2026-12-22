@@ -1,5 +1,5 @@
-import type { AgentTask } from "@openbot/contracts/ipc";
-import type { SidebarWaitReason } from "@openbot/ui/features/sidebar/sidebar-types";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import type { SidebarWaitReason } from "@brewbot/ui/features/sidebar/sidebar-types";
 import type { JSX } from "@solidjs/web";
 
 export type ThreadStatus =

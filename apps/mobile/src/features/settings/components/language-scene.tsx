@@ -1,4 +1,4 @@
-import type { TranslatedLocale } from "@openbot/i18n/mobile";
+import type { TranslatedLocale } from "@brewbot/i18n/mobile";
 import { Image } from "expo-image";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";

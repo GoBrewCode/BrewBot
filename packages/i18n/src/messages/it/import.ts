@@ -29,7 +29,7 @@ export const messages = {
     one: "{count} file",
     other: "{count} file",
   },
-  "import.guide.title": "Porta i tuoi agenti da Grok Bot a OpenBot",
+  "import.guide.title": "Porta i tuoi agenti da Grok Bot a BrewBot",
   "import.guide.lede":
     "Un agente di esportazione in Grok Bot riunisce in un unico file .zip nomi, istruzioni, avatar, skill, routine, memorie e i file che includi.",
   "import.guide.openFailed": "Impossibile aprire l’esportazione",
@@ -89,10 +89,10 @@ export const messages = {
   "import.result.channel": "Canale",
   "import.result.notImportedTitle": "Non importato",
   "import.result.warnings": "Alcuni elementi non sono stati trasferiti",
-  "import.source.ledeServer": "OpenBot li copia sul server. Vedi ogni elemento prima che qualcosa cambi.",
+  "import.source.ledeServer": "BrewBot li copia sul server. Vedi ogni elemento prima che qualcosa cambi.",
   "import.source.hermesNoteServer": "Leggi la cartella Hermes sul server, oppure esporta un file .zip da Hermes.",
   "import.source.hermesNoteExport": "Esporta un file .zip da Hermes.",
   "import.hermes.notFoundServer": "Nessun profilo Hermes su questo server",
   "import.hermes.notFoundServerNote":
-    "OpenBot legge la cartella Hermes del server. Per importare Hermes da questo computer, esporta un file .zip da Hermes.",
+    "BrewBot legge la cartella Hermes del server. Per importare Hermes da questo computer, esporta un file .zip da Hermes.",
 } as const satisfies PartialTranslation<typeof source>;

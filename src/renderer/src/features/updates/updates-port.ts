@@ -1,8 +1,8 @@
-import type { IdleRestartTarget, OpenBotDesktopApi, UpdateStatus } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, IdleRestartTarget, UpdateStatus } from "@brewbot/contracts/ipc";
 
 export interface UpdatesPort {
   update: Pick<
-    OpenBotDesktopApi["update"],
+    BrewBotDesktopApi["update"],
     | "check"
     | "download"
     | "getStatus"

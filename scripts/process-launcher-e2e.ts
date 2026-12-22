@@ -2,10 +2,10 @@ import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { type OutputReport, outputChecks } from "./process-launcher-e2e-output";
 
-const logger = createOpenBotLogger("process-launcher-e2e");
+const logger = createBrewBotLogger("process-launcher-e2e");
 const OUTPUT = resolve(".openbot-build/process-launcher-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const REPORT = join(OUTPUT, "report.json");

@@ -1,7 +1,7 @@
-import { Button, IconButton, Scan, X } from "@openbot/ui";
-import { ScreenShortcutRecorder } from "@openbot/ui/features/settings/KeyboardShortcutsSettings";
-import { defaultShortcut, resolveShortcut, type ShortcutChord } from "@openbot/ui/features/settings/keyboard-shortcuts";
-import { useText } from "@openbot/ui/text";
+import { Button, IconButton, Scan, X } from "@brewbot/ui";
+import { ScreenShortcutRecorder } from "@brewbot/ui/features/settings/KeyboardShortcutsSettings";
+import { defaultShortcut, resolveShortcut, type ShortcutChord } from "@brewbot/ui/features/settings/keyboard-shortcuts";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, onSettled } from "solid-js";
 import { setShortcut, shortcutEnvironment, useShortcutOverrides } from "../../keyboard-shortcut-preference";
 import { screenAskPort } from "./screen-ask-port";

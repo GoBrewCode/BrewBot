@@ -1,4 +1,4 @@
-import { parseCustomServerCheckout } from "@openbot/contracts/custom-server-plans";
+import { parseCustomServerCheckout } from "@brewbot/contracts/custom-server-plans";
 import {
   type HostedServerCheckout,
   type HostedServerSummary,
@@ -7,11 +7,11 @@ import {
   parseHostedServerList,
   parseHostedServerSummary,
   parseServerClaim,
-} from "@openbot/contracts/hosted-servers";
-import type { HostedServersDesktopApi } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { measureRegionalLatency } from "@openbot/ui/features/billing/custom-server";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/hosted-servers";
+import type { HostedServersDesktopApi } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { measureRegionalLatency } from "@brewbot/ui/features/billing/custom-server";
+import { currentText } from "@brewbot/ui/text";
 import type { AddServerResume } from "../servers/AddServerOverlay";
 import { savedPromotionCode } from "./web-billing";
 

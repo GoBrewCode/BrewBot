@@ -4,16 +4,16 @@ import { mkdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { Readable, Writable } from "node:stream";
-import { FEEDBACK_LIMITS, parseFeedback } from "@openbot/contracts/feedback";
+import { FEEDBACK_LIMITS, parseFeedback } from "@brewbot/contracts/feedback";
 import {
   type AgentSummary,
   isAgentSummary,
   LOCAL_SERVER_ID,
   LOCAL_SERVER_LIMIT,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Duration, Effect, Exit, Schema, Scope, Semaphore } from "effect";
 import { CLAUDE_USER_CONFIG_DIR_VARIABLE, claudeUserConfigDirectory } from "../../backend/claude-user-config";
 import { causeHelpers } from "../../backend/effect-boundary";

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { agentProviderDescriptor, isAgentProvider } from "@openbot/contracts/agent-providers";
+import { agentProviderDescriptor, isAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   type AgentTask,
   type ConversationMessage,
   type ConversationSnapshot,
   isContextResetMarker,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const fromArgument = argument("from");

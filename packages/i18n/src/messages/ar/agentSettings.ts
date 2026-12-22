@@ -55,7 +55,7 @@ export const messages = {
   "agentSettings.folders.inWorkspace": "{folder} موجود في مساحة العمل، لذا يمكن لـ {agent} تغييره من قبل",
   "agentSettings.folders.inShared": "{folder} موجود في المجلد المشترك، لذا يمكن لـ {agent} تغييره من قبل",
   "agentSettings.folders.inFolder": "{folder} موجود في {parent}، وهو مضاف من قبل",
-  "agentSettings.folders.protected": "لا يمكنك إضافة {folder}: فهو يحتوي على بيانات OpenBot أو ملفات وكلاء آخرين",
+  "agentSettings.folders.protected": "لا يمكنك إضافة {folder}: فهو يحتوي على بيانات BrewBot أو ملفات وكلاء آخرين",
   "agentSettings.folders.wholeDrive": "{folder} قرص كامل. أضف مجلدًا بداخله",
   "agentSettings.folders.missing": "{folder} ليس مجلدًا على هذا الحاسوب",
   "agentSettings.folders.limit": {
@@ -203,7 +203,7 @@ export const messages = {
   "agentSettings.runtime.workingDirectory": "دليل العمل",
   "agentSettings.runtime.notAvailable": "غير متاح بعد",
   "agentSettings.runtime.fullAccessNote": "يعمل الوكيل بوصول كامل إلى الحاسوب من مساحة عمله والمجلد المشترك.",
-  "agentSettings.runtime.askNote": "يسألك قبل أن يستخدم أداة من OpenBot أو ينشر موقعًا، وعندما يطلب مزوّده الموافقة.",
+  "agentSettings.runtime.askNote": "يسألك قبل أن يستخدم أداة من BrewBot أو ينشر موقعًا، وعندما يطلب مزوّده الموافقة.",
   "agentSettings.runtime.fullNote": "يعمل دون أن يسأل، إلا في الأسئلة التي يوجّهها إليك.",
 
   "agentSettings.access.workspace": "مساحة العمل فقط",
@@ -238,12 +238,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "حذف",
   "agentSettings.deleteHistory.confirmTitle": "هل تريد حذف سجل الدردشة مع {name}؟",
   "agentSettings.deleteHistory.confirmDescription":
-    "تُحذف كل رسائل هذه الدردشة وملفاتها من OpenBot وينساها الوكيل. لا يمكن التراجع عن ذلك. لا تتغير المحادثات الجانبية والتعليمات والنموذج والأدوات والذكريات ومساحة العمل والمتصفح.",
+    "تُحذف كل رسائل هذه الدردشة وملفاتها من BrewBot وينساها الوكيل. لا يمكن التراجع عن ذلك. لا تتغير المحادثات الجانبية والتعليمات والنموذج والأدوات والذكريات ومساحة العمل والمتصفح.",
   "agentSettings.deleteHistory.confirm": "حذف السجل",
   "agentSettings.deleteHistory.failed": "تعذّر حذف السجل.",
   "agentSettings.deleteAgent.title": "حذف الوكيل",
   "agentSettings.deleteAgent.description":
-    "يُحذف الوكيل ومحادثته وذكرياته ومهامه الدورية ومساحة العمل الخاصة به من OpenBot.",
+    "يُحذف الوكيل ومحادثته وذكرياته ومهامه الدورية ومساحة العمل الخاصة به من BrewBot.",
   "agentSettings.deleteAgent.button": "حذف",
 
   "agentSettings.fullAccess.title": "هل تريد منح هذا الوكيل وصولًا كاملًا؟",
@@ -303,7 +303,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedCommand": "الأمر الذي يجب أن يكتب خارجها يسألك أولًا.",
   "agentSettings.runtime.workspaceEnforcedClaude": "تعديل ملف خارجها يسألك أولًا. ولا يستطيع أي أمر الكتابة خارجها.",
   "agentSettings.runtime.workspaceUnlimited":
-    "التحكم في الحاسوب ومتصفح OpenBot غير مقيّدين؛ ويمكنك إيقاف التحكم في الحاسوب أدناه.",
+    "التحكم في الحاسوب ومتصفح BrewBot غير مقيّدين؛ ويمكنك إيقاف التحكم في الحاسوب أدناه.",
   "agentSettings.computerUse.title": "التحكم في الحاسوب",
   "agentSettings.computerUse.description": "السماح لهذا الوكيل بالتحكم في التطبيقات على هذا الحاسوب",
   "agentSettings.automation.title": "البرامج النصية المحلية",
@@ -318,11 +318,11 @@ export const messages = {
   "agentSettings.emailSendWithoutAsking.description":
     "يرسل الوكيل البريد من حساباتك دون بطاقة تأكيد. ترى كل رسالة مرسلة في الدردشة.",
   "agentSettings.emailSendWithoutAsking.failed": "تعذّر تغيير إعداد البريد. حاول مرة أخرى.",
-  "agentSettings.builtinMemory.title": "ذاكرة OpenBot",
+  "agentSettings.builtinMemory.title": "ذاكرة BrewBot",
   "agentSettings.builtinMemory.description":
     "يحفظ الوكيل ذكرياته ويقرؤها. أوقفها لاستخدام تطبيق ذاكرة فقط، مثل Mem0. تبقى الذكريات المحفوظة.",
   "agentSettings.memorySource.title": "الذاكرة",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "BrewBot",
   "agentSettings.memorySource.off": "متوقفة",
   "agentSettings.memorySource.account": "حساب {name}",
   "agentSettings.memorySource.server": "خادم {name}",
@@ -336,10 +336,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "خادم محلي",
   "agentSettings.memorySource.signInTitle": "تسجيل الدخول إلى {name} لـ {agent}",
   "agentSettings.memorySource.signInDescription":
-    "يحفظ {agent} ذكرياته ويجدها في حساب {name} الخاص بك. يستخدم كل وكيل تسجيل دخول خاصًا به. تبقى الذكريات التي حفظها OpenBot.",
+    "يحفظ {agent} ذكرياته ويجدها في حساب {name} الخاص بك. يستخدم كل وكيل تسجيل دخول خاصًا به. تبقى الذكريات التي حفظها BrewBot.",
   "agentSettings.memorySource.localTitle": "توصيل {name} للوكيل {agent}",
   "agentSettings.memorySource.localDescription":
-    "يحفظ {agent} ذكرياته ويجدها على خادم {name} الخاص بك. تبقى الذكريات التي حفظها OpenBot.",
+    "يحفظ {agent} ذكرياته ويجدها على خادم {name} الخاص بك. تبقى الذكريات التي حفظها BrewBot.",
   "agentSettings.memorySource.serverAddress": "عنوان الخادم",
   "agentSettings.memorySource.apiKey": "مفتاح API (اختياري)",
   "agentSettings.memorySource.apiKeyPlaceholder": "اتركه فارغًا إذا لم يكن مطلوبًا",

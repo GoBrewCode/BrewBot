@@ -1,4 +1,4 @@
-import { Button, CalendarClock, Dialog } from "@openbot/ui";
+import { Button, CalendarClock, Dialog } from "@brewbot/ui";
 import { useText } from "../../text";
 
 export interface HostedServerUpsellDialogProps {

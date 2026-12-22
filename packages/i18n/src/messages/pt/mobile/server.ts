@@ -2,15 +2,15 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/server";
 
 export const messages = {
-  "mobile.server.incomingMcp.relayHint": "As solicitações e respostas passam pelo OpenBot. O OpenBot não as armazena.",
+  "mobile.server.incomingMcp.relayHint": "As solicitações e respostas passam pelo BrewBot. O BrewBot não as armazena.",
   "mobile.server.drawer.local": "Local",
   "mobile.server.remoteDesktop.title": "Controlar computador",
   "mobile.server.remoteDesktop.unlockPrompt": "Desbloqueie para controlar o computador",
   "mobile.server.remoteDesktop.connecting": "Conectando ao computador…",
   "mobile.server.remoteDesktop.unsupported":
-    "Este servidor não pode compartilhar a tela. Atualize o OpenBot no computador.",
+    "Este servidor não pode compartilhar a tela. Atualize o BrewBot no computador.",
   "mobile.server.remoteDesktop.notReady":
-    "A área de trabalho remota não está configurada neste computador. Configure no OpenBot do computador, em Configurações.",
+    "A área de trabalho remota não está configurada neste computador. Configure no BrewBot do computador, em Configurações.",
   "mobile.server.remoteDesktop.offline": "O servidor não está conectado. Tente novamente quando ele estiver online.",
   "mobile.server.remoteDesktop.appUpdate": "Atualize o app para controlar um computador.",
   "mobile.server.remoteDesktop.streamNotReady": "O computador não enviou a tela. Tente novamente.",
@@ -121,10 +121,10 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Servidores ocultos",
   "mobile.server.drawer.hideFailed": "Não foi possível ocultar {name}",
   "mobile.server.drawer.showFailed": "Não foi possível mostrar {name}",
-  "mobile.server.drawer.actionFailed": "O OpenBot não conseguiu concluir esta ação. Tente novamente.",
+  "mobile.server.drawer.actionFailed": "O BrewBot não conseguiu concluir esta ação. Tente novamente.",
   "mobile.server.drawer.moveUp": "Subir",
   "mobile.server.drawer.moveDown": "Descer",
-  "mobile.server.drawer.orderHint": "O OpenBot abre no primeiro servidor. A ordem é salva neste dispositivo.",
+  "mobile.server.drawer.orderHint": "O BrewBot abre no primeiro servidor. A ordem é salva neste dispositivo.",
   "mobile.server.drawer.title": "Servidores",
   "mobile.server.drawer.serverSettings": "Configurações do servidor",
   "mobile.server.drawer.serverListHint": "Mostra ou oculta os servidores",
@@ -196,7 +196,7 @@ export const messages = {
   "mobile.server.local.optionHint": "No computador que roda {name}, com seus próprios agentes, conversas e arquivos.",
   "mobile.server.local.title": "Novo servidor",
   "mobile.server.local.description":
-    "O servidor roda no computador que roda {name}, com seus próprios agentes, conversas e arquivos. Ele fica disponível enquanto o OpenBot roda nesse computador.",
+    "O servidor roda no computador que roda {name}, com seus próprios agentes, conversas e arquivos. Ele fica disponível enquanto o BrewBot roda nesse computador.",
   "mobile.server.local.nameLabel": "Nome do servidor",
   "mobile.server.local.nameTooShort": "Use pelo menos {limit} caracteres.",
   "mobile.server.local.create": "Criar",
@@ -208,15 +208,15 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} roda no mesmo computador que {computer}.",
   "mobile.server.local.waiting": "Aguardando {name} ficar online…",
   "mobile.server.local.notPublished":
-    "{name} está rodando, mas este celular ainda não consegue abri-lo. Verifique se o OpenBot no computador que roda {computer} está conectado à conta e online.",
+    "{name} está rodando, mas este celular ainda não consegue abri-lo. Verifique se o BrewBot no computador que roda {computer} está conectado à conta e online.",
   "mobile.server.local.open": "Abrir servidor",
   "mobile.server.local.ownerOnly": "Só o proprietário pode criar um servidor neste computador.",
-  "mobile.server.local.unsupported": "Atualize o OpenBot neste computador para criar um servidor aqui.",
+  "mobile.server.local.unsupported": "Atualize o BrewBot neste computador para criar um servidor aqui.",
   "mobile.server.local.deleteOffline":
-    "Só o computador deste servidor pode excluí-lo. Abra o OpenBot nesse computador e tente de novo.",
+    "Só o computador deste servidor pode excluí-lo. Abra o BrewBot nesse computador e tente de novo.",
   "mobile.server.hosted.intro.title": "Seus agentes sempre ativos",
   "mobile.server.hosted.intro.description":
-    "Um servidor na nuvem executa seus agentes e rotinas quando o computador está desligado. O OpenBot configura e mantém o servidor funcionando.",
+    "Um servidor na nuvem executa seus agentes e rotinas quando o computador está desligado. O BrewBot configura e mantém o servidor funcionando.",
   "mobile.server.hosted.yourServers": "Seus servidores",
   "mobile.server.hosted.soldOut": "Esgotado",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -234,7 +234,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "Aguardando o pagamento",
   "mobile.server.hosted.paymentDescription": "A configuração começa quando o pagamento é confirmado.",
   "mobile.server.hosted.progressTitle": "Configurando {name}",
-  "mobile.server.hosted.progressDescription": "O OpenBot prepara uma máquina privada para você.",
+  "mobile.server.hosted.progressDescription": "O BrewBot prepara uma máquina privada para você.",
   "mobile.server.hosted.closeHint":
     "Você pode fechar esta janela. A configuração continua, e o servidor aparece na sua lista quando estiver pronto.",
   "mobile.server.hosted.readyTitle": "{name} está pronto",
@@ -243,21 +243,21 @@ export const messages = {
   "mobile.server.hosted.open": "Abrir servidor",
   "mobile.server.hosted.failedTitle": "Não foi possível iniciar o servidor",
   "mobile.server.hosted.failedDescription":
-    "Tente novamente. Se falhar de novo, exclua o servidor em Configurações no OpenBot do seu computador.",
+    "Tente novamente. Se falhar de novo, exclua o servidor em Configurações no BrewBot do seu computador.",
   "mobile.server.hosted.retrying": "Iniciando…",
   "mobile.server.hosted.expiredTitle": "A página de pagamento expirou",
   "mobile.server.hosted.expiredDescription": "O servidor não foi pago, então foi removido.",
   "mobile.server.hosted.step.payment": "Confirmar o pagamento",
   "mobile.server.hosted.step.create": "Criar a máquina",
-  "mobile.server.hosted.step.start": "Iniciar o OpenBot",
+  "mobile.server.hosted.step.start": "Iniciar o BrewBot",
   "mobile.server.hosted.step.connect": "Conectar à sua conta",
   "mobile.server.hosted.detail.payment": "Aguardando a Stripe",
   "mobile.server.hosted.detail.reserve": "Reservando uma máquina privada",
-  "mobile.server.hosted.detail.copy": "Copiando o OpenBot para a máquina",
+  "mobile.server.hosted.detail.copy": "Copiando o BrewBot para a máquina",
   "mobile.server.hosted.detail.key": "Adicionando uma chave de login de uso único",
   "mobile.server.hosted.detail.boot": "Ligando a máquina",
-  "mobile.server.hosted.detail.app": "Iniciando o OpenBot",
-  "mobile.server.hosted.detail.wait": "Aguardando a resposta do OpenBot",
+  "mobile.server.hosted.detail.app": "Iniciando o BrewBot",
+  "mobile.server.hosted.detail.wait": "Aguardando a resposta do BrewBot",
   "mobile.server.hosted.detail.signIn": "Entrando com sua conta",
   "mobile.server.hosted.detail.publish": "Adicionando o servidor à sua conta",
   "mobile.server.hosted.detail.check": "Verificando a conexão",
@@ -265,7 +265,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "em andamento",
   "mobile.server.hosted.stepPending": "não iniciado",
   "mobile.server.hosted.stepFailed": "falhou",
-  "mobile.server.scan.notInvitation": "Este código QR não é de um convite do OpenBot.",
+  "mobile.server.scan.notInvitation": "Este código QR não é de um convite do BrewBot.",
   "mobile.server.scan.title": "Escanear convite",
   "mobile.server.role.owner": "proprietário",
   "mobile.server.role.admin": "administrador",
@@ -306,7 +306,7 @@ export const messages = {
   "mobile.server.routines.status.paused": "Pausada",
   "mobile.server.routines.status.failed": "Falhou",
   "mobile.server.routines.status.completed": "Concluída",
-  "mobile.server.threads.unsupported": "Este host não oferece suporte a tópicos. Atualize o OpenBot no host.",
+  "mobile.server.threads.unsupported": "Este host não oferece suporte a tópicos. Atualize o BrewBot no host.",
   "mobile.server.threads.agentLabel": "Iniciar o tópico com {name}",
   "mobile.server.threads.section.needsYou": "Precisa de você",
   "mobile.server.threads.section.closed": "Arquivados",
@@ -375,19 +375,19 @@ export const messages = {
   "mobile.server.settings.restartConfirm": "Reiniciar",
   "mobile.server.settings.restarted": "{name} está reiniciando",
   "mobile.server.settings.restartFailedTitle": "Não foi possível reiniciar {name}",
-  "mobile.server.settings.restartUnsupported": "Atualize o OpenBot neste servidor para reiniciá-lo aqui.",
+  "mobile.server.settings.restartUnsupported": "Atualize o BrewBot neste servidor para reiniciá-lo aqui.",
   "mobile.server.settings.leaveTitle": "Deixar {name}?",
   "mobile.server.settings.leaveBody": "Você precisará de outro convite para entrar de novo.",
   "mobile.server.settings.leave": "Deixar servidor",
   "mobile.server.settings.removeTitle": "Remover {name}?",
   "mobile.server.settings.removeBody":
-    "Isto remove o servidor da sua conta em todos os seus dispositivos e para todos os membros. Os arquivos e chats no computador dele continuam. Para usá-lo de novo, ative “Tornar este servidor público” em Configurações de servidor > Membros no app OpenBot naquele computador. Se aquele computador não tiver uma janela do OpenBot, execute openbot mobile-connect nele. Os outros membros precisam de um novo convite.",
+    "Isto remove o servidor da sua conta em todos os seus dispositivos e para todos os membros. Os arquivos e chats no computador dele continuam. Para usá-lo de novo, ative “Tornar este servidor público” em Configurações de servidor > Membros no app BrewBot naquele computador. Se aquele computador não tiver uma janela do BrewBot, execute openbot mobile-connect nele. Os outros membros precisam de um novo convite.",
   "mobile.server.settings.remove": "Remover servidor",
   "mobile.server.settings.hide": "Ocultar servidor",
   "mobile.server.settings.show": "Mostrar servidor",
   "mobile.server.settings.deleteTitle": "Excluir {name}?",
   "mobile.server.settings.deleteBody":
-    "O OpenBot para o servidor no computador dele e move os agentes, conversas e arquivos para a lixeira desse computador. O servidor sai da lista de servidores em todos os seus dispositivos.",
+    "O BrewBot para o servidor no computador dele e move os agentes, conversas e arquivos para a lixeira desse computador. O servidor sai da lista de servidores em todos os seus dispositivos.",
   "mobile.server.settings.delete": "Excluir servidor",
   "mobile.server.settings.name": "Nome do servidor",
   "mobile.server.settings.nameLength": "Use entre {min} e {max} caracteres.",
@@ -401,7 +401,7 @@ export const messages = {
   "mobile.server.settings.identityNotAllowed":
     "Só um proprietário ou administrador pode alterar o nome e o logo do servidor.",
   "mobile.server.settings.identityUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o nome e o logo dele aqui.",
+    "Atualize o BrewBot neste servidor para alterar o nome e o logo dele aqui.",
   "mobile.server.settings.identityOffline": "Conecte-se a este servidor para alterar o nome e o logo dele.",
   "mobile.server.settings.appearance": "Forma e cor",
   "mobile.server.settings.appearanceShape": "Forma",
@@ -471,7 +471,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "Arquivos do servidor em cache",
   "mobile.server.storage.category.runtimes": "Ambientes de execução dos provedores",
   "mobile.server.storage.category.logs": "Registros",
-  "mobile.server.storage.total": "OpenBot em {name}",
+  "mobile.server.storage.total": "BrewBot em {name}",
   "mobile.server.storage.used": "Usado",
   "mobile.server.storage.byType": "Armazenamento por tipo",
   "mobile.server.storage.free": "{size} livres neste disco",
@@ -492,10 +492,10 @@ export const messages = {
   "mobile.server.storage.clearTitle.caches": "Limpar arquivos do servidor em cache?",
   "mobile.server.storage.clearTitle.logs": "Limpar registros?",
   "mobile.server.storage.clearBody.caches":
-    "Cópias de arquivos do servidor. O OpenBot as baixa novamente quando você as abre.",
+    "Cópias de arquivos do servidor. O BrewBot as baixa novamente quando você as abre.",
   "mobile.server.storage.clearBody.logs": "Registros de diagnóstico. Novos registros começam imediatamente.",
   "mobile.server.storage.clearFailed": "Não foi possível limpar os dados",
-  "mobile.server.storage.clearFailedBody": "O OpenBot não conseguiu limpar estes dados no servidor.",
+  "mobile.server.storage.clearFailedBody": "O BrewBot não conseguiu limpar estes dados no servidor.",
   "mobile.server.storage.noFiles": "Não há arquivos armazenados neste servidor.",
   "mobile.server.library.type.all": "Todos",
   "mobile.server.library.type.images": "Imagens",
@@ -583,14 +583,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoading": "Carregando fuso horário…",
   "mobile.server.settings.timezoneLoadFailed": "Não foi possível carregar o fuso horário do servidor.",
   "mobile.server.settings.timezoneSaveFailed": "Não foi possível salvar o fuso horário. Tente de novo.",
-  "mobile.server.settings.timezoneUnsupported": "Atualize o OpenBot neste servidor para alterar o fuso horário aqui.",
+  "mobile.server.settings.timezoneUnsupported": "Atualize o BrewBot neste servidor para alterar o fuso horário aqui.",
   "mobile.server.settings.signalHomeAutomatic": "Automático",
   "mobile.server.settings.signalHomeNearest": "O servidor do Signal mais próximo",
   "mobile.server.settings.signalHomeInUse": "Em uso: {name}",
   "mobile.server.settings.signalHomeLoading": "Medindo os servidores do Signal…",
   "mobile.server.settings.signalHomeSaveFailed": "Não foi possível mudar o servidor do Signal. Tente novamente.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Atualize o OpenBot neste servidor para mudar aqui o servidor do Signal dele.",
+    "Atualize o BrewBot neste servidor para mudar aqui o servidor do Signal dele.",
   "mobile.server.settings.signalHomeDescription":
     "Os membros se conectam a este servidor por meio deste servidor do Signal. Um servidor do Signal com menor latência dá conexões mais rápidas.",
   "mobile.server.settings.signalHomeFallback":
@@ -616,7 +616,7 @@ export const messages = {
   "mobile.server.settings.voiceModelSaveFailed":
     "Não foi possível alterar o modelo de reconhecimento de fala. Tente de novo.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o reconhecimento de fala aqui.",
+    "Atualize o BrewBot neste servidor para alterar o reconhecimento de fala aqui.",
   "mobile.server.settings.voiceModelReady": "Pronto",
   "mobile.server.settings.voiceModelDownloading": "Baixando: {percent}",
   "mobile.server.settings.voiceModelSize": "Download de {size}",
@@ -637,7 +637,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Não foi possível alterar a chave do servidor. Tente de novo.",
   "mobile.server.settings.keyChangeFailedTitle": "Não foi possível alterar a chave do servidor",
   "mobile.server.settings.keyOwnerOnly": "Só o proprietário pode alterar a chave do servidor.",
-  "mobile.server.settings.keyUnsupported": "Atualize o OpenBot neste servidor para alterar a chave dele aqui.",
+  "mobile.server.settings.keyUnsupported": "Atualize o BrewBot neste servidor para alterar a chave dele aqui.",
   "mobile.server.settings.turnLimit": "Tópicos ao mesmo tempo",
   "mobile.server.settings.turnLimitDescription":
     "Quantos tópicos de agentes podem ser executados ao mesmo tempo neste servidor. Mais tópicos usam mais memória.",
@@ -648,7 +648,7 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Não foi possível carregar os limites de tópicos deste servidor.",
   "mobile.server.settings.turnLimitsSaveFailed": "Não foi possível salvar o limite de tópicos. Tente de novo.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o limite de tópicos aqui.",
+    "Atualize o BrewBot neste servidor para alterar o limite de tópicos aqui.",
   "mobile.server.settings.agentTaskLimit": "Tópicos em paralelo por agente",
   "mobile.server.settings.agentTaskLimitDescription":
     "Quantos tópicos cada agente sem limite próprio pode executar ao mesmo tempo.",
@@ -660,17 +660,17 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "Padrão ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Quando este servidor tem mais de {count} agentes, os apps do OpenBot que não estão atualizados não conseguem se conectar a ele até serem atualizados.",
+    "Quando este servidor tem mais de {count} agentes, os apps do BrewBot que não estão atualizados não conseguem se conectar a ele até serem atualizados.",
   "mobile.server.settings.agentLimitLoadFailed": "Não foi possível carregar o limite de agentes deste servidor.",
   "mobile.server.settings.agentLimitSaveFailed": "Não foi possível salvar o limite de agentes. Tente de novo.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o limite de agentes aqui.",
+    "Atualize o BrewBot neste servidor para alterar o limite de agentes aqui.",
   "mobile.server.settings.memoryLimit": "Memórias por agente",
   "mobile.server.settings.memoryLimitDescription": "Quantas memórias cada agente neste servidor pode manter.",
   "mobile.server.settings.memoryLimitLoadFailed": "Não foi possível carregar o limite de memórias deste servidor.",
   "mobile.server.settings.memoryLimitSaveFailed": "Não foi possível salvar o limite de memórias. Tente de novo.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o limite de memórias aqui.",
+    "Atualize o BrewBot neste servidor para alterar o limite de memórias aqui.",
   "mobile.server.settings.mediaApprovalCredits": "Perguntar antes de gastar mais de",
   "mobile.server.settings.mediaApprovalCreditsUnit": "créditos",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed":
@@ -678,7 +678,7 @@ export const messages = {
   "mobile.server.settings.mediaApprovalCreditsSaveFailed":
     "Não foi possível salvar o limite de aprovação de créditos. Tente de novo.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Atualize o OpenBot neste servidor para alterar aqui o limite de aprovação de créditos.",
+    "Atualize o BrewBot neste servidor para alterar aqui o limite de aprovação de créditos.",
   "mobile.server.settings.mediaApprovalAgents": "Os agentes podem usar créditos",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed":
     "Não foi possível alterar o uso de créditos pelos agentes. Tente de novo.",
@@ -709,7 +709,7 @@ export const messages = {
   "mobile.server.settings.remoteChatContentLoadFailed": "Não foi possível carregar a configuração de conteúdo externo.",
   "mobile.server.settings.learningSaveFailed": "Não foi possível salvar esta configuração. Tente de novo.",
   "mobile.server.settings.learningUnsupported":
-    "Atualize o OpenBot neste servidor para alterar esta configuração aqui.",
+    "Atualize o BrewBot neste servidor para alterar esta configuração aqui.",
   "mobile.server.settings.responseStyleDescription":
     "Natural: os agentes enviam atualizações curtas enquanto trabalham, e o chat as mostra. Clássico: os agentes respondem uma vez, ao terminar.",
   "mobile.server.settings.responseStyleNatural": "Natural",
@@ -726,19 +726,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Não foi possível carregar Sobre mim e as regras.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Não foi possível salvar o texto. Tente de novo.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Atualize o OpenBot neste servidor para alterar Sobre mim e as regras aqui.",
+    "Atualize o BrewBot neste servidor para alterar Sobre mim e as regras aqui.",
   "mobile.server.settings.personalityLoadFailed": "Não foi possível carregar a personalidade do servidor.",
   "mobile.server.settings.personalitySaveFailed": "Não foi possível salvar o estilo de resposta. Tente de novo.",
   "mobile.server.settings.personalityUnsupported":
-    "Atualize o OpenBot neste servidor para alterar o estilo de resposta aqui.",
+    "Atualize o BrewBot neste servidor para alterar o estilo de resposta aqui.",
   "mobile.server.route.browserProfiles": "Perfis do navegador",
   "mobile.server.browserProfiles.unavailable":
     "Só o proprietário ou um administrador de um servidor online pode gerenciar os perfis do navegador dele.",
   "mobile.server.browserProfiles.unsupported":
-    "Atualize o OpenBot neste servidor para gerenciar os perfis do navegador aqui.",
+    "Atualize o BrewBot neste servidor para gerenciar os perfis do navegador aqui.",
   "mobile.server.browserProfiles.loading": "Carregando perfis do navegador…",
-  "mobile.server.browserProfiles.loadFailed": "O OpenBot não conseguiu carregar os perfis do navegador.",
-  "mobile.server.browserProfiles.saveFailed": "O OpenBot não conseguiu alterar o perfil do navegador.",
+  "mobile.server.browserProfiles.loadFailed": "O BrewBot não conseguiu carregar os perfis do navegador.",
+  "mobile.server.browserProfiles.saveFailed": "O BrewBot não conseguiu alterar o perfil do navegador.",
   "mobile.server.browserProfiles.description":
     "Cada perfil guarda seus próprios logins, cookies e dados de sites no computador que executa o servidor. Os agentes que usam o mesmo perfil compartilham os logins.",
   "mobile.server.browserProfiles.shared": "Compartilhado",
@@ -773,13 +773,13 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "Isso exclui os logins, cookies e dados de sites do perfil. As abas abertas dele fecham.",
   "mobile.server.browserProfiles.deleteAgents": "Estes agentes passam para o perfil compartilhado: {agents}.",
-  "mobile.server.browserProxies.unsupported": "Atualize o OpenBot neste servidor para gerenciar os proxies aqui.",
+  "mobile.server.browserProxies.unsupported": "Atualize o BrewBot neste servidor para gerenciar os proxies aqui.",
   "mobile.server.browserProxies.loading": "Carregando proxies…",
-  "mobile.server.browserProxies.loadFailed": "O OpenBot não conseguiu carregar os proxies.",
-  "mobile.server.browserProxies.saveFailed": "O OpenBot não conseguiu alterar o proxy.",
+  "mobile.server.browserProxies.loadFailed": "O BrewBot não conseguiu carregar os proxies.",
+  "mobile.server.browserProxies.saveFailed": "O BrewBot não conseguiu alterar o proxy.",
   "mobile.server.browserProxies.title": "Proxies",
   "mobile.server.browserProxies.sectionHint":
-    "Um perfil com proxy abre as páginas por esse proxy. Um membro compartilha um computador pelo app do OpenBot para computador.",
+    "Um perfil com proxy abre as páginas por esse proxy. Um membro compartilha um computador pelo app do BrewBot para computador.",
   "mobile.server.browserProxies.limit": "Um servidor pode ter no máximo {limit} proxies.",
   "mobile.server.browserProxies.add": "Adicionar proxy",
   "mobile.server.browserProxies.new": "Novo proxy",
@@ -807,7 +807,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "Este não é um endereço de proxy. Use socks5://host:1080, http://user:password@host:3128 ou host:port:user:password.",
   "mobile.server.browserProxies.computerHint":
-    "As páginas dos perfis que usam este computador saem pela conexão de internet dele enquanto o membro o compartilha pelo app do OpenBot para computador. O computador abre apenas endereços públicos da internet.",
+    "As páginas dos perfis que usam este computador saem pela conexão de internet dele enquanto o membro o compartilha pelo app do BrewBot para computador. O computador abre apenas endereços públicos da internet.",
   "mobile.server.browserProxies.profilesTitle": "Perfis",
   "mobile.server.browserProxies.delete": "Excluir proxy",
   "mobile.server.browserProxies.deleteHint": "Excluir passa os perfis deste proxy para “Automático”.",
@@ -825,12 +825,12 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "“Automático” usa as configurações de proxy do computador que executa o servidor. Uma alteração fecha as abas abertas do perfil.",
   "mobile.server.browserProxies.shareHint":
-    "Para usar seu computador, compartilhe-o no app do OpenBot para computador.",
+    "Para usar seu computador, compartilhe-o no app do BrewBot para computador.",
   "mobile.server.vault.importFailedTitle": "Não foi possível importar as senhas",
   "mobile.server.route.connectors": "Conectores",
   "mobile.server.connectors.unavailable":
     "Conecte-se a este servidor como proprietário ou administrador para gerenciar os conectores dele.",
-  "mobile.server.connectors.unsupported": "Atualize o OpenBot neste servidor para gerenciar os conectores dele aqui.",
+  "mobile.server.connectors.unsupported": "Atualize o BrewBot neste servidor para gerenciar os conectores dele aqui.",
   "mobile.server.connectors.loading": "Carregando conectores…",
   "mobile.server.connectors.localOnly": "Só no app para computador",
   "mobile.server.connectors.statusConnected": "Conectado",
@@ -880,7 +880,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "Todos os agentes em {host} podem usar seus repositórios, issues e pull requests do GitHub, além de gh e git.",
-  "mobile.server.connectors.github.unavailable": "O OpenBot neste servidor não consegue conectar o GitHub.",
+  "mobile.server.connectors.github.unavailable": "O BrewBot neste servidor não consegue conectar o GitHub.",
   "mobile.server.connectors.github.connect": "Conectar GitHub",
   "mobile.server.connectors.github.codeTitle": "Digite este código no GitHub",
   "mobile.server.connectors.github.codeFooter":
@@ -893,7 +893,7 @@ export const messages = {
     "Os agentes só podem usar os repositórios em que o aplicativo OpenBot para GitHub está instalado.",
   "mobile.server.connectors.github.repositoriesTitle": "Repositórios",
   "mobile.server.connectors.github.repositoriesLoading": "Lendo os repositórios do GitHub",
-  "mobile.server.connectors.github.repositoriesFailed": "O OpenBot não conseguiu ler os repositórios do GitHub.",
+  "mobile.server.connectors.github.repositoriesFailed": "O BrewBot não conseguiu ler os repositórios do GitHub.",
   "mobile.server.connectors.github.noRepositories":
     "O aplicativo OpenBot para GitHub ainda não está instalado em nenhum repositório.",
   "mobile.server.connectors.github.moreRepositories": {
@@ -909,7 +909,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "Desconectar GitHub",
   "mobile.server.connectors.github.disconnectTitle": "Desconectar GitHub?",
   "mobile.server.connectors.github.disconnectBody":
-    "Isso remove o login de @{login} de {host}, e todos os agentes perdem as ferramentas do GitHub, gh e git. Em seguida, o GitHub abre para você revogar o OpenBot.",
+    "Isso remove o login de @{login} de {host}, e todos os agentes perdem as ferramentas do GitHub, gh e git. Em seguida, o GitHub abre para você revogar o BrewBot.",
   "mobile.server.connectors.github.accountsTitle": "Contas",
   "mobile.server.connectors.github.accountsFooter":
     "Os agentes usam a conta que acede a cada repositório. A primeira conta é a predefinida.",
@@ -920,14 +920,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "Remover @{login}?",
   "mobile.server.connectors.github.expiredAccountTitle": "A sessão de @{login} expirou",
   "mobile.server.connectors.github.removeAccountBody":
-    "Os agentes em {host} perdem os repositórios que só @{login} consegue aceder. As outras contas do GitHub continuam ligadas. Depois o GitHub abre, onde pode revogar o OpenBot.",
+    "Os agentes em {host} perdem os repositórios que só @{login} consegue aceder. As outras contas do GitHub continuam ligadas. Depois o GitHub abre, onde pode revogar o BrewBot.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "Isto remove todas as contas do GitHub de {host}, e cada agente perde as ferramentas do GitHub, gh e git. Depois o GitHub abre, onde pode revogar o OpenBot.",
+    "Isto remove todas as contas do GitHub de {host}, e cada agente perde as ferramentas do GitHub, gh e git. Depois o GitHub abre, onde pode revogar o BrewBot.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Compartilhe um cofre dedicado do 1Password com o OpenBot em {host} por meio de uma conta de serviço, para que os agentes em {host} possam entrar em sites no navegador dele.",
+    "Compartilhe um cofre dedicado do 1Password com o BrewBot em {host} por meio de uma conta de serviço, para que os agentes em {host} possam entrar em sites no navegador dele.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "No 1Password.com, crie uma conta de serviço que possa ler apenas o cofre que você compartilha com o OpenBot e cole o token dela aqui. {host} verifica o token e o guarda; este celular não. Os agentes nunca veem uma senha.",
+    "No 1Password.com, crie uma conta de serviço que possa ler apenas o cofre que você compartilha com o BrewBot e cole o token dela aqui. {host} verifica o token e o guarda; este celular não. Os agentes nunca veem uma senha.",
   "mobile.server.connectors.onePassword.token": "Token da conta de serviço",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "Conectar o 1Password",
@@ -944,9 +944,9 @@ export const messages = {
     "{host} esquece o token. O cofre e a conta de serviço continuam no 1Password; remova-os lá se não precisar mais deles.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Compartilhe um cofre do Proton Pass com o OpenBot em {host}, para que os agentes em {host} possam entrar em sites no navegador dele.",
+    "Compartilhe um cofre do Proton Pass com o BrewBot em {host}, para que os agentes em {host} possam entrar em sites no navegador dele.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "No Proton Pass, crie uma chave de acesso que só possa ler o cofre que você compartilha com o OpenBot e cole-a aqui. {host} guarda a chave; este telefone não.",
+    "No Proton Pass, crie uma chave de acesso que só possa ler o cofre que você compartilha com o BrewBot e cole-a aqui. {host} guarda a chave; este telefone não.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Seu plano Proton não inclui a ferramenta de linha de comando do Proton Pass. Ela precisa de um plano do Proton que inclua o Pass Plus. Outros planos pagos, como o Mail Plus, não a incluem. Mude o plano da sua conta e conecte novamente.",
@@ -994,7 +994,7 @@ export const messages = {
   },
   "mobile.server.connectors.slack.connect": "Conectar Slack",
   "mobile.server.connectors.slack.connectFooter":
-    "O Slack abre em um navegador. Selecione o espaço de trabalho no canto superior direito e depois Permitir. O OpenBot instala um aplicativo chamado OpenBot, que entra em todos os canais públicos.",
+    "O Slack abre em um navegador. Selecione o espaço de trabalho no canto superior direito e depois Permitir. O BrewBot instala um aplicativo chamado BrewBot, que entra em todos os canais públicos.",
   "mobile.server.connectors.slack.add": "Adicionar espaço de trabalho",
   "mobile.server.connectors.slack.limit": {
     one: "Você pode conectar no máximo {count} espaço de trabalho.",
@@ -1004,14 +1004,14 @@ export const messages = {
   "mobile.server.connectors.slack.workspaceDescription":
     "As pessoas mencionam @OpenBot ou enviam uma mensagem direta para ele.",
   "mobile.server.connectors.slack.missingScopes":
-    "O OpenBot não tem estas permissões no Slack: {scopes}. Desconecte o espaço de trabalho e conecte-o novamente.",
-  "mobile.server.connectors.slack.retryAt": "O Slack pediu para o OpenBot aguardar. Ele tentará novamente às {time}.",
+    "O BrewBot não tem estas permissões no Slack: {scopes}. Desconecte o espaço de trabalho e conecte-o novamente.",
+  "mobile.server.connectors.slack.retryAt": "O Slack pediu para o BrewBot aguardar. Ele tentará novamente às {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "O Slack não aceita mais o OpenBot neste espaço de trabalho. Ele pode ter sido desinstalado. Conecte o espaço de trabalho novamente.",
+    "O Slack não aceita mais o BrewBot neste espaço de trabalho. Ele pode ter sido desinstalado. Conecte o espaço de trabalho novamente.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "O OpenBot não consegue ler os tokens salvos em {host}. Desconecte o espaço de trabalho e conecte-o novamente.",
+    "O BrewBot não consegue ler os tokens salvos em {host}. Desconecte o espaço de trabalho e conecte-o novamente.",
   "mobile.server.connectors.slack.helpRelay":
-    "O OpenBot em {host} não consegue receber eventos do Slack. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o OpenBot aberto.",
+    "O BrewBot em {host} não consegue receber eventos do Slack. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o BrewBot aberto.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Este workspace não está vinculado a {host}. Toque em Reconectar para vinculá-lo.",
   "mobile.server.connectors.slack.orchestratorTitle": "Orquestrador do Slack",
@@ -1021,13 +1021,13 @@ export const messages = {
     "Adicione o Orquestrador do Slack para que o Slack receba respostas.",
   "mobile.server.connectors.slack.addAgent": "Adicionar Orquestrador do Slack",
   "mobile.server.connectors.slack.note":
-    "O OpenBot entra automaticamente em todos os canais públicos, inclusive nos novos. Para um canal privado, convide-o: /invite @OpenBot.",
+    "O BrewBot entra automaticamente em todos os canais públicos, inclusive nos novos. Para um canal privado, convide-o: /invite @OpenBot.",
   "mobile.server.connectors.slack.disconnectTitle": "Desconectar {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
-    "O OpenBot para de responder em {workspace} e remove o token do Slack de {host}.",
-  "mobile.server.connectors.slack.disconnectKept": "As conversas e o Orquestrador do Slack continuam no OpenBot.",
+    "O BrewBot para de responder em {workspace} e remove o token do Slack de {host}.",
+  "mobile.server.connectors.slack.disconnectKept": "As conversas e o Orquestrador do Slack continuam no BrewBot.",
   "mobile.server.connectors.slack.disconnectDeleted":
-    "O Orquestrador do Slack e as conversas dele são excluídos do OpenBot.",
+    "O Orquestrador do Slack e as conversas dele são excluídos do BrewBot.",
   "mobile.server.connectors.slack.agentPromptTitle": "Adicionar o Orquestrador do Slack?",
   "mobile.server.connectors.slack.agentPromptBody":
     "Este novo agente responde a tudo que as pessoas enviam para @OpenBot em {workspace}.",
@@ -1041,7 +1041,7 @@ export const messages = {
   },
   "mobile.server.connectors.discord.connect": "Conectar Discord",
   "mobile.server.connectors.discord.connectFooter":
-    "O Discord abre em um navegador. Selecione o servidor do Discord e depois Autorizar. O OpenBot adiciona um bot chamado OpenBot.",
+    "O Discord abre em um navegador. Selecione o servidor do Discord e depois Autorizar. O BrewBot adiciona um bot chamado BrewBot.",
   "mobile.server.connectors.discord.add": "Adicionar servidor do Discord",
   "mobile.server.connectors.discord.limit": {
     one: "Você pode conectar no máximo {count} servidor do Discord.",
@@ -1049,17 +1049,17 @@ export const messages = {
   },
   "mobile.server.connectors.discord.workspaceTitle": "Servidor do Discord",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Mencione @OpenBot em um canal. Responda ao OpenBot para continuar.",
+    "Mencione @OpenBot em um canal. Responda ao BrewBot para continuar.",
   "mobile.server.connectors.discord.missingScopes":
-    "O OpenBot não tem estas permissões no Discord: {scopes}. Desconecte o servidor do Discord e conecte-o novamente.",
+    "O BrewBot não tem estas permissões no Discord: {scopes}. Desconecte o servidor do Discord e conecte-o novamente.",
   "mobile.server.connectors.discord.retryAt":
-    "O Discord pediu para o OpenBot aguardar. Ele tentará novamente às {time}.",
+    "O Discord pediu para o BrewBot aguardar. Ele tentará novamente às {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "O Discord não aceita mais o OpenBot neste servidor do Discord. Ele pode ter sido removido. Conecte o servidor do Discord novamente.",
+    "O Discord não aceita mais o BrewBot neste servidor do Discord. Ele pode ter sido removido. Conecte o servidor do Discord novamente.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "O OpenBot não consegue ler os tokens salvos em {host}. Desconecte o servidor do Discord e conecte-o novamente.",
+    "O BrewBot não consegue ler os tokens salvos em {host}. Desconecte o servidor do Discord e conecte-o novamente.",
   "mobile.server.connectors.discord.helpRelay":
-    "O OpenBot em {host} não consegue receber eventos do Discord. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o OpenBot aberto.",
+    "O BrewBot em {host} não consegue receber eventos do Discord. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o BrewBot aberto.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Este servidor do Discord não está vinculado a {host}. Toque em Reconectar para vinculá-lo.",
   "mobile.server.connectors.discord.orchestratorTitle": "Orquestrador do Discord",
@@ -1068,20 +1068,20 @@ export const messages = {
   "mobile.server.connectors.discord.orchestratorNone":
     "Adicione o Orquestrador do Discord para que o Discord receba respostas.",
   "mobile.server.connectors.discord.addAgent": "Adicionar Orquestrador do Discord",
-  "mobile.server.connectors.discord.note": "O OpenBot vê os canais que a função dele pode visualizar.",
+  "mobile.server.connectors.discord.note": "O BrewBot vê os canais que a função dele pode visualizar.",
   "mobile.server.connectors.discord.disconnectTitle": "Desconectar {workspace}?",
   "mobile.server.connectors.discord.disconnectBody":
-    "O OpenBot para de responder em {workspace} e remove a conexão do Discord de {host}.",
-  "mobile.server.connectors.discord.disconnectKept": "As conversas e o Orquestrador do Discord continuam no OpenBot.",
+    "O BrewBot para de responder em {workspace} e remove a conexão do Discord de {host}.",
+  "mobile.server.connectors.discord.disconnectKept": "As conversas e o Orquestrador do Discord continuam no BrewBot.",
   "mobile.server.connectors.discord.disconnectDeleted":
-    "O Orquestrador do Discord e as conversas dele são excluídos do OpenBot.",
+    "O Orquestrador do Discord e as conversas dele são excluídos do BrewBot.",
   "mobile.server.connectors.discord.agentPromptTitle": "Adicionar o Orquestrador do Discord?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Este novo agente responde a tudo que as pessoas enviam para @OpenBot em {workspace}.",
   "mobile.server.connectors.discord.installFailed": "O Discord não concluiu a autorização. Tente novamente.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "Adicione o bot do OpenBot a um grupo do Telegram ou abra um chat direto com ele. O Orquestrador do Telegram consulta o agente certo e responde.",
+    "Adicione o bot do BrewBot a um grupo do Telegram ou abra um chat direto com ele. O Orquestrador do Telegram consulta o agente certo e responde.",
   "mobile.server.connectors.telegram.attention": {
     one: "{count} chat precisa de atenção",
     other: "{count} chats precisam de atenção",
@@ -1094,13 +1094,13 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "O bot foi removido, ou o grupo virou um supergrupo. Vincule de novo com “Vincular outro chat”.",
   "mobile.server.connectors.telegram.helpRelay":
-    "O OpenBot em {host} não consegue receber mensagens do Telegram. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o OpenBot aberto.",
+    "O BrewBot em {host} não consegue receber mensagens do Telegram. Em {host}, entre na sua conta, dê um nome ao servidor nas Configurações do servidor e mantenha o BrewBot aberto.",
   "mobile.server.connectors.telegram.helpError":
-    "O OpenBot não consegue acessar este chat. Reconecte ou desconecte o chat.",
+    "O BrewBot não consegue acessar este chat. Reconecte ou desconecte o chat.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Este chat não está vinculado a {host}. Toque em Reconectar para vinculá-lo.",
   "mobile.server.connectors.telegram.retryAt":
-    "O Telegram pediu para o OpenBot aguardar. Ele tentará novamente às {time}.",
+    "O Telegram pediu para o BrewBot aguardar. Ele tentará novamente às {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Vincular um chat",
   "mobile.server.connectors.telegram.linkAnother": "Vincular outro chat",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1113,16 +1113,16 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Abrir um chat direto",
   "mobile.server.connectors.telegram.orchestratorTitle": "Orquestrador do Telegram",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Este agente recebe as mensagens para o OpenBot de todos os seus chats do Telegram. Ele mesmo responde às curtas, encaminha o restante do trabalho ao agente certo e publica a resposta no chat.",
+    "Este agente recebe as mensagens para o BrewBot de todos os seus chats do Telegram. Ele mesmo responde às curtas, encaminha o restante do trabalho ao agente certo e publica a resposta no chat.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Adicione o Orquestrador do Telegram para que o Telegram receba respostas.",
   "mobile.server.connectors.telegram.addAgent": "Adicionar Orquestrador do Telegram",
   "mobile.server.connectors.telegram.disconnectTitle": "Desconectar {chat}?",
   "mobile.server.connectors.telegram.disconnectBody":
-    "O bot do OpenBot sai de {chat} e o OpenBot para de responder lá.",
-  "mobile.server.connectors.telegram.disconnectKept": "As conversas e o Orquestrador do Telegram continuam no OpenBot.",
+    "O bot do BrewBot sai de {chat} e o BrewBot para de responder lá.",
+  "mobile.server.connectors.telegram.disconnectKept": "As conversas e o Orquestrador do Telegram continuam no BrewBot.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "Este é o último chat, então o Orquestrador do Telegram e as conversas dele são excluídos do OpenBot.",
+    "Este é o último chat, então o Orquestrador do Telegram e as conversas dele são excluídos do BrewBot.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
   "mobile.server.connectors.whatsapp.description":
     "Vincule um número do WhatsApp a este servidor. O Orquestrador do WhatsApp consulta o agente certo e responde.",
@@ -1133,36 +1133,36 @@ export const messages = {
   "mobile.server.connectors.whatsapp.numbersTitle": "Números",
   "mobile.server.connectors.whatsapp.linkNumber": "Vincular um número",
   "mobile.server.connectors.whatsapp.ownNumberNote":
-    "Seu chat “Mensagem para você mesmo” e as pessoas que você permitir falam com o OpenBot.",
+    "Seu chat “Mensagem para você mesmo” e as pessoas que você permitir falam com o BrewBot.",
   "mobile.server.connectors.whatsapp.dedicatedNote":
-    "Seu chat “Mensagem para você mesmo” e as pessoas que você permitir falam com o OpenBot. Outras pessoas recebem um código para passar a você.",
+    "Seu chat “Mensagem para você mesmo” e as pessoas que você permitir falam com o BrewBot. Outras pessoas recebem um código para passar a você.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "O WhatsApp removeu este servidor dos dispositivos conectados. Vincule o número novamente.",
   "mobile.server.connectors.whatsapp.helpError":
-    "O OpenBot não consegue acessar o WhatsApp neste número. Reconecte ou desconecte o número.",
+    "O BrewBot não consegue acessar o WhatsApp neste número. Reconecte ou desconecte o número.",
   "mobile.server.connectors.whatsapp.helpReconnecting":
-    "O OpenBot perdeu a conexão com o WhatsApp e se reconecta sozinho. As publicações dos agentes aguardam alguns minutos.",
+    "O BrewBot perdeu a conexão com o WhatsApp e se reconecta sozinho. As publicações dos agentes aguardam alguns minutos.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "O OpenBot não consegue ler as chaves salvas deste número. Vincule o número novamente.",
+    "O BrewBot não consegue ler as chaves salvas deste número. Vincule o número novamente.",
   "mobile.server.connectors.whatsapp.retryAt":
-    "O WhatsApp pediu para o OpenBot aguardar. Ele tentará novamente às {time}.",
+    "O WhatsApp pediu para o BrewBot aguardar. Ele tentará novamente às {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Vincular de novo",
   "mobile.server.connectors.whatsapp.ownNumber": "Número pessoal",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Só o seu chat “Mensagem para você mesmo” e as pessoas que você permitir podem escrever. Outras pessoas não recebem resposta. Quando desativado, o OpenBot responde a pessoas desconhecidas com um código.",
+    "Só o seu chat “Mensagem para você mesmo” e as pessoas que você permitir podem escrever. Outras pessoas não recebem resposta. Quando desativado, o BrewBot responde a pessoas desconhecidas com um código.",
   "mobile.server.connectors.whatsapp.workingMessage": "Mensagem “Trabalhando nisso…”",
   "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "O OpenBot a envia enquanto o agente trabalha e depois a substitui pela resposta. Uma solicitação que espera outra anterior também recebe uma mensagem de espera. Só o seu chat “Mensagem para você mesmo” recebe essas mensagens, não os outros chats e grupos. Desative para enviar só a resposta.",
+    "O BrewBot a envia enquanto o agente trabalha e depois a substitui pela resposta. Uma solicitação que espera outra anterior também recebe uma mensagem de espera. Só o seu chat “Mensagem para você mesmo” recebe essas mensagens, não os outros chats e grupos. Desative para enviar só a resposta.",
   "mobile.server.connectors.whatsapp.statusReactions": "Reações de status",
   "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "O OpenBot reage com 👀 quando uma mensagem chega e com ✅ quando a resposta está pronta. Desative para não enviar reações.",
+    "O BrewBot reage com 👀 quando uma mensagem chega e com ✅ quando a resposta está pronta. Desative para não enviar reações.",
   "mobile.server.connectors.whatsapp.privateGroupFailures": "Enviar avisos de falha dos grupos em particular",
   "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
-    "O OpenBot envia o aviso, o nome do grupo e o horário para “Mensagem para você mesmo”. O grupo não recebe o aviso nem a reação ❌.",
+    "O BrewBot envia o aviso, o nome do grupo e o horário para “Mensagem para você mesmo”. O grupo não recebe o aviso nem a reação ❌.",
   "mobile.server.connectors.whatsapp.failureLanguage": "Idioma do aviso",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "Orquestrador do WhatsApp",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Este agente recebe as mensagens para o OpenBot de todos os seus números vinculados. Ele mesmo responde às curtas, encaminha o restante do trabalho ao agente certo e responde no WhatsApp.",
+    "Este agente recebe as mensagens para o BrewBot de todos os seus números vinculados. Ele mesmo responde às curtas, encaminha o restante do trabalho ao agente certo e responde no WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "Adicione o Orquestrador do WhatsApp para que o WhatsApp receba respostas.",
   "mobile.server.connectors.whatsapp.addAgent": "Adicionar o Orquestrador do WhatsApp",
@@ -1172,14 +1172,14 @@ export const messages = {
   "mobile.server.connectors.whatsapp.linkDescription":
     "Selecione o número e depois vincule este servidor pelo WhatsApp no seu celular.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "No telefone, vincule com um código de pareamento. Para escanear um código QR, use o OpenBot em um computador.",
+    "No telefone, vincule com um código de pareamento. Para escanear um código QR, use o BrewBot em um computador.",
   "mobile.server.connectors.whatsapp.kindLabel": "Número",
   "mobile.server.connectors.whatsapp.kindPersonal": "Meu número pessoal",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "O OpenBot responde só ao seu chat “Mensagem para você mesmo” e às pessoas que você permitir. Outras pessoas não recebem resposta.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Um número só para o OpenBot",
+    "O BrewBot responde só ao seu chat “Mensagem para você mesmo” e às pessoas que você permitir. Outras pessoas não recebem resposta.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Um número só para o BrewBot",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "O OpenBot responde deste número a cada pessoa desconhecida com um código para passar a você. Você as aprova aqui.",
+    "O BrewBot responde deste número a cada pessoa desconhecida com um código para passar a você. Você as aprova aqui.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Número de telefone",
   "mobile.server.connectors.whatsapp.phoneDescription": "Com o código do país, como +44 7700 900123.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Digite o número de telefone com o código do país.",
@@ -1199,21 +1199,21 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedBusy":
     "Outra vinculação está em andamento. Aguarde até que ela termine e tente novamente.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "O OpenBot não consegue acessar o WhatsApp. Verifique a conexão com a internet.",
+    "O BrewBot não consegue acessar o WhatsApp. Verifique a conexão com a internet.",
   "mobile.server.connectors.whatsapp.tryAgain": "Tentar de novo",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Este novo agente responde às mensagens para o OpenBot em {number} e em cada número que você vincular depois.",
-  "mobile.server.connectors.whatsapp.doneTitle": "O OpenBot está vinculado a {number}",
+    "Este novo agente responde às mensagens para o BrewBot em {number} e em cada número que você vincular depois.",
+  "mobile.server.connectors.whatsapp.doneTitle": "O BrewBot está vinculado a {number}",
   "mobile.server.connectors.whatsapp.done": "Concluir",
   "mobile.server.connectors.whatsapp.disconnectTitle": "Desconectar {number}?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "O OpenBot sai do WhatsApp em {number}. Se o OpenBot estava desligado, remova também o dispositivo em WhatsApp > Dispositivos conectados.",
+    "O BrewBot sai do WhatsApp em {number}. Se o BrewBot estava desligado, remova também o dispositivo em WhatsApp > Dispositivos conectados.",
   "mobile.server.connectors.whatsapp.disconnectEffect":
     "Ninguém poderá mais acessar seus agentes por meio de {number}.",
   "mobile.server.connectors.whatsapp.removeEffectKept":
-    "As conversas e o Orquestrador do WhatsApp continuam no OpenBot.",
+    "As conversas e o Orquestrador do WhatsApp continuam no BrewBot.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "Este é o último número, então o Orquestrador do WhatsApp e as conversas dele são excluídos do OpenBot.",
+    "Este é o último número, então o Orquestrador do WhatsApp e as conversas dele são excluídos do BrewBot.",
   "mobile.server.connectors.whatsapp.keep": "Manter vinculado",
   "mobile.server.connectors.whatsapp.sendersTitle": "Quem pode escrever para {number}",
   "mobile.server.connectors.whatsapp.sendersDescription":
@@ -1226,7 +1226,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.makeReadOnly": "Tornar somente leitura",
   "mobile.server.connectors.whatsapp.allowWork": "Permitir dar tarefas",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Somente leitura: os agentes podem ler este chat, e o OpenBot nunca escreve nele.",
+    "Somente leitura: os agentes podem ler este chat, e o BrewBot nunca escreve nele.",
   "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Cada mensagem",
   "mobile.server.connectors.whatsapp.answerEveryMessage": "Responder a cada mensagem",
   "mobile.server.connectors.whatsapp.answerMentionsOnly": "Responder somente a menções",
@@ -1246,7 +1246,7 @@ export const messages = {
     "As pessoas deste grupo podem passar trabalho para seus agentes quando mencionam o número ou respondem às mensagens dele.",
   "mobile.server.connectors.whatsapp.groupSearch": "Buscar grupos",
   "mobile.server.connectors.whatsapp.groupsLoading": "Lendo os grupos…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "O OpenBot não conseguiu ler os grupos",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "O BrewBot não conseguiu ler os grupos",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Este número não está em nenhum grupo.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Nenhum grupo tem este nome.",
   "mobile.server.connectors.whatsapp.groupAdded": "Adicionado",
@@ -1273,9 +1273,9 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Não foi possível carregar os downloads deste servidor.",
   "mobile.server.providers.unavailable":
     "Conecte-se a este servidor como proprietário ou administrador para gerenciar os provedores.",
-  "mobile.server.providers.unsupported": "Atualize o OpenBot neste servidor para gerenciar os provedores aqui.",
+  "mobile.server.providers.unsupported": "Atualize o BrewBot neste servidor para gerenciar os provedores aqui.",
   "mobile.server.providers.signInUnsupported": "Este servidor não consegue entrar neste provedor pelo celular.",
-  "mobile.server.providers.actionFailed": "O OpenBot não conseguiu concluir esta ação. Tente de novo.",
+  "mobile.server.providers.actionFailed": "O BrewBot não conseguiu concluir esta ação. Tente de novo.",
   "mobile.server.providers.actionFailedTitle": "Não foi possível concluir a ação",
   "mobile.server.providers.openFailed": "Não foi possível abrir a página de login.",
   "mobile.server.providers.copyFailed": "Não foi possível copiar o código.",
@@ -1285,11 +1285,11 @@ export const messages = {
   "mobile.server.providers.connect": "Conectar",
   "mobile.server.providers.reconnect": "Reconectar",
   "mobile.server.providers.connectHint":
-    "O servidor inicia o login. Depois o OpenBot mostra as etapas, e você as conclui neste celular.",
+    "O servidor inicia o login. Depois o BrewBot mostra as etapas, e você as conclui neste celular.",
   "mobile.server.providers.relayHint":
-    "O OpenBot abre a página de login do provedor neste celular. Se você precisar copiar algo de volta, o OpenBot mostra as etapas antes.",
-  "mobile.server.providers.connectOnComputer": "Conecte este provedor no OpenBot em um computador.",
-  "mobile.server.providers.turnOnOnComputer": "Ative este provedor no OpenBot em um computador.",
+    "O BrewBot abre a página de login do provedor neste celular. Se você precisar copiar algo de volta, o BrewBot mostra as etapas antes.",
+  "mobile.server.providers.connectOnComputer": "Conecte este provedor no BrewBot em um computador.",
+  "mobile.server.providers.turnOnOnComputer": "Ative este provedor no BrewBot em um computador.",
   "mobile.server.providers.signInTo": "Entrar em {name}",
   "mobile.server.providers.starting": "Iniciando o login no servidor…",
   "mobile.server.providers.openPage": "Abrir página de login",
@@ -1300,15 +1300,15 @@ export const messages = {
     "No ChatGPT em um computador, abra as configurações de segurança e ative o login com código de dispositivo para o Codex. Em uma conta de trabalho, o administrador do workspace ativa isso.",
   "mobile.server.providers.codeStepCopy": "Copie o código.",
   "mobile.server.providers.codeStepEnter": "Abra a página de login e digite o código.",
-  "mobile.server.providers.codeStepReturn": "Volte ao OpenBot. O login termina sozinho.",
+  "mobile.server.providers.codeStepReturn": "Volte ao BrewBot. O login termina sozinho.",
   "mobile.server.providers.pasteStepSignIn": "Abra a página de login e entre.",
   "mobile.server.providers.pasteStepCopy": "Copie o código que a página mostra.",
-  "mobile.server.providers.pasteStepReturn": "Volte ao OpenBot e cole o código abaixo.",
+  "mobile.server.providers.pasteStepReturn": "Volte ao BrewBot e cole o código abaixo.",
   "mobile.server.providers.relayStepSignIn": "Abra a página de login e entre.",
   "mobile.server.providers.relayStepBlank": "A última página não carrega. Isso é o esperado.",
   "mobile.server.providers.relayStepCopy": "Toque na barra de endereço e copie o endereço completo.",
-  "mobile.server.providers.relayStepReturn": "Volte ao OpenBot e cole o endereço abaixo.",
-  "mobile.server.providers.linkHint": "Entre na página. O OpenBot continua sozinho.",
+  "mobile.server.providers.relayStepReturn": "Volte ao BrewBot e cole o endereço abaixo.",
+  "mobile.server.providers.linkHint": "Entre na página. O BrewBot continua sozinho.",
   "mobile.server.providers.relayWaiting": "Aguardando a página de login do servidor…",
   "mobile.server.providers.code": "Código da página",
   "mobile.server.providers.codePlaceholder": "Cole o código aqui",
@@ -1388,7 +1388,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Os agentes compartilham estas contas. Uma conta nova entra pela página dela neste celular.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Os agentes compartilham estas contas. Adicione uma conta no OpenBot em um computador.",
+    "Os agentes compartilham estas contas. Adicione uma conta no BrewBot em um computador.",
   "mobile.server.providers.inUse": "Em uso",
   "mobile.server.providers.notInPool": "Fora do grupo",
   "mobile.server.providers.leaveOutOfPool": "Tirar do grupo",
@@ -1437,7 +1437,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "O Claude Code resume os turnos antigos de um chat quando o chat atinge este tamanho. Menor mantém os turnos rápidos e baratos. Maior mantém mais detalhes. Um modelo com uma janela menor compacta no próprio limite.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "O OpenBot resume os turnos antigos de um chat quando o chat atinge este tamanho. Menor mantém os turnos rápidos e baratos. Maior mantém mais detalhes. Um modelo com uma janela menor compacta no próprio limite.",
+    "O BrewBot resume os turnos antigos de um chat quando o chat atinge este tamanho. Menor mantém os turnos rápidos e baratos. Maior mantém mais detalhes. Um modelo com uma janela menor compacta no próprio limite.",
   "mobile.server.providers.compactWindowDefault": "Padrão do Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Limite do modelo",
   "mobile.server.providers.compactWindowTokens": "{size} tokens",
@@ -1462,9 +1462,9 @@ export const messages = {
   "mobile.server.providers.disconnect": "Desconectar",
   "mobile.server.providers.disconnectTitle": "Desconectar {name}?",
   "mobile.server.providers.disconnectBody":
-    "O OpenBot encerra a sessão de {provider} no servidor. Os agentes aguardam até você conectar {provider} novamente.",
+    "O BrewBot encerra a sessão de {provider} no servidor. Os agentes aguardam até você conectar {provider} novamente.",
   "mobile.server.providers.disconnectUsesKeyBody":
-    "O OpenBot encerra a sessão de {provider} no servidor. Depois, os agentes usam a chave de API salva e a Anthropic cobra o crédito de API da chave.",
+    "O BrewBot encerra a sessão de {provider} no servidor. Depois, os agentes usam a chave de API salva e a Anthropic cobra o crédito de API da chave.",
   "mobile.server.providers.resetUsage": "Redefinir uso",
   "mobile.server.providers.resettingUsage": "Redefinindo…",
   "mobile.server.providers.resetUsageTitle": "Redefinir o uso de {name}?",
@@ -1483,7 +1483,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Runtime",
   "mobile.server.providers.updateTo": "Atualizar para {version}",
   "mobile.server.providers.versionInstalledByUser": "{version} · instalada por você",
-  "mobile.server.providers.versionDownloaded": "{version} · baixada pelo OpenBot",
+  "mobile.server.providers.versionDownloaded": "{version} · baixada pelo BrewBot",
   "mobile.server.providers.keyFree": "Grátis",
   "mobile.server.providers.keyOptional": "Opcional. Uma chave adiciona modelos pagos.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1513,9 +1513,9 @@ export const messages = {
   "mobile.server.acpRegistry.removeFailedTitle": "Não foi possível remover o runtime",
   "mobile.server.acpRegistry.cancelFailedTitle": "Não foi possível cancelar a instalação",
   "mobile.server.customProviders.removeFailedTitle": "Não foi possível remover o endpoint",
-  "mobile.server.mcp.unsupported": "Atualize o OpenBot neste servidor para gerenciar os servidores MCP dele aqui.",
+  "mobile.server.mcp.unsupported": "Atualize o BrewBot neste servidor para gerenciar os servidores MCP dele aqui.",
   "mobile.server.mcp.accessUnsupported":
-    "Atualize o OpenBot neste servidor para escolher quem recebe os servidores MCP dele.",
+    "Atualize o BrewBot neste servidor para escolher quem recebe os servidores MCP dele.",
   "mobile.server.mcp.loading": "Carregando servidores MCP…",
   "mobile.server.mcp.loadFailed": "Não foi possível carregar os servidores MCP deste servidor.",
   "mobile.server.mcp.gone": "Este servidor MCP não está mais neste servidor.",
@@ -1525,7 +1525,7 @@ export const messages = {
     "Estes valores vêm de um link externo. Confira o nome e o endereço antes de adicionar o servidor.",
   "mobile.server.mcp.name": "Nome",
   "mobile.server.mcp.namePlaceholder": "Nome do servidor MCP",
-  "mobile.server.mcp.nameReserved": "O OpenBot já usa o nome {name}.",
+  "mobile.server.mcp.nameReserved": "O BrewBot já usa o nome {name}.",
   "mobile.server.mcp.transport": "Transporte",
   "mobile.server.mcp.stdio": "Comando (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1536,12 +1536,12 @@ export const messages = {
   "mobile.server.mcp.command": "Comando",
   "mobile.server.mcp.commandHint": "Somente o programa. Coloque cada palavra seguinte em Argumentos.",
   "mobile.server.mcp.arguments": "Argumentos",
-  "mobile.server.mcp.argumentsHint": "O OpenBot passa cada argumento ao programa como uma palavra.",
+  "mobile.server.mcp.argumentsHint": "O BrewBot passa cada argumento ao programa como uma palavra.",
   "mobile.server.mcp.addArgument": "Adicionar argumento",
   "mobile.server.mcp.argument": "Argumento {position}",
   "mobile.server.mcp.removeArgument": "Remover argumento {position}",
   "mobile.server.mcp.environment": "Variáveis de ambiente",
-  "mobile.server.mcp.environmentHint": "O OpenBot passa estas variáveis ao servidor MCP quando ele inicia.",
+  "mobile.server.mcp.environmentHint": "O BrewBot passa estas variáveis ao servidor MCP quando ele inicia.",
   "mobile.server.mcp.addVariable": "Adicionar variável",
   "mobile.server.mcp.variableKey": "Nome da variável {position}",
   "mobile.server.mcp.variableValue": "Valor da variável {position}",
@@ -1556,7 +1556,7 @@ export const messages = {
   "mobile.server.mcp.url": "URL do servidor",
   "mobile.server.mcp.urlInvalid": "Digite um endereço http ou https.",
   "mobile.server.mcp.headers": "Cabeçalhos",
-  "mobile.server.mcp.headersHint": "O OpenBot envia estes cabeçalhos com cada solicitação.",
+  "mobile.server.mcp.headersHint": "O BrewBot envia estes cabeçalhos com cada solicitação.",
   "mobile.server.mcp.addHeader": "Adicionar cabeçalho",
   "mobile.server.mcp.headerName": "Nome do cabeçalho {position}",
   "mobile.server.mcp.headerValue": "Valor do cabeçalho {position}",
@@ -1575,15 +1575,15 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Conectado, mas o servidor não oferece ferramentas. Confira quais ferramentas estão ativadas nas configurações do serviço e teste de novo.",
   "mobile.server.mcp.signInOnComputer":
-    "Este servidor MCP pede login. Entre pelo OpenBot em um computador e teste de novo.",
+    "Este servidor MCP pede login. Entre pelo BrewBot em um computador e teste de novo.",
   "mobile.server.mcp.signIn": "Entrar",
   "mobile.server.mcp.signInHere": "Este servidor MCP pede que você entre. Toque em Entrar e teste de novo.",
   "mobile.server.mcp.signInNotOffered":
-    "Este servidor não permite que o OpenBot entre. Um servidor que aceita uma chave no endereço ou nos cabeçalhos não precisa de login: toque em Testar conexão para ver se ele encontra as ferramentas. Se ele não encontrar nenhuma, conecte de outra forma, como com um servidor MCP local.",
+    "Este servidor não permite que o BrewBot entre. Um servidor que aceita uma chave no endereço ou nos cabeçalhos não precisa de login: toque em Testar conexão para ver se ele encontra as ferramentas. Se ele não encontrar nenhuma, conecte de outra forma, como com um servidor MCP local.",
   "mobile.server.mcp.signedInDescription": "{server} está conectado a este servidor MCP.",
   "mobile.server.mcp.signOut": "Sair",
   "mobile.server.mcp.saveFailed": "Não foi possível salvar a alteração. Tente de novo.",
-  "mobile.server.mcp.actionFailed": "O OpenBot não conseguiu concluir esta ação. Tente novamente.",
+  "mobile.server.mcp.actionFailed": "O BrewBot não conseguiu concluir esta ação. Tente novamente.",
   "mobile.server.mcp.toggleFailedTitle": "Não foi possível alterar {name}",
   "mobile.server.mcp.signOutFailedTitle": "Não foi possível sair de {name}",
   "mobile.server.mcp.removeFailedTitle": "Não foi possível remover {name}",
@@ -1641,8 +1641,8 @@ export const messages = {
   "mobile.server.settings.updates": "Atualizações",
   "mobile.server.settings.updateAvailable": "Atualização disponível",
   "mobile.server.route.updates": "Atualizações",
-  "mobile.server.update.hostTitle": "OpenBot em {name}",
-  "mobile.server.update.version": "OpenBot {version}",
+  "mobile.server.update.hostTitle": "BrewBot em {name}",
+  "mobile.server.update.version": "BrewBot {version}",
   "mobile.server.update.status.idle": "Busque atualizações para encontrar a versão mais recente.",
   "mobile.server.update.status.checking": "Buscando atualizações…",
   "mobile.server.update.status.available": "{version} está disponível.",
@@ -1650,28 +1650,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "Baixando {version}…",
   "mobile.server.update.status.ready": "{version} foi baixada.",
   "mobile.server.update.status.installing": "{name} está reiniciando para instalar a atualização.",
-  "mobile.server.update.status.upToDate": "O OpenBot está atualizado em {name}.",
+  "mobile.server.update.status.upToDate": "O BrewBot está atualizado em {name}.",
   "mobile.server.update.status.checkFailed": "{name} não conseguiu buscar atualizações. Tente novamente.",
   "mobile.server.update.status.downloadFailed": "{name} não conseguiu baixar a atualização. Tente novamente.",
   "mobile.server.update.status.installFailed":
-    "{name} não conseguiu instalar a atualização. Verifique se nenhum outro usuário desse computador está executando o OpenBot e tente novamente.",
+    "{name} não conseguiu instalar a atualização. Verifique se nenhum outro usuário desse computador está executando o BrewBot e tente novamente.",
   "mobile.server.update.releaseCheckFailed":
     "{name} não conseguiu ler o feed de versões. Verifique a conexão de rede do computador anfitrião e tente de novo.",
   "mobile.server.update.releaseUnavailable":
     "A verificação de versões não está disponível nesta compilação. Peça ao administrador do computador anfitrião para buscar uma versão compatível.",
   "mobile.server.update.externalTitle": "O computador anfitrião controla a instalação",
   "mobile.server.update.path.hostManager":
-    "O OpenBot Host Manager instala atualizações quando todos os usuários estão ociosos. Se uma atualização não iniciar, peça ao administrador do computador anfitrião para verificar o status do Host Manager.",
+    "O BrewBot Host Manager instala atualizações quando todos os usuários estão ociosos. Se uma atualização não iniciar, peça ao administrador do computador anfitrião para verificar o status do Host Manager.",
   "mobile.server.update.path.hosted":
     "O serviço hospedado baixa atualizações em segundo plano. Uma atualização baixada inicia na próxima inicialização do servidor. Aguarde o trabalho ativo terminar antes de parar e retomar o servidor. Se ele continuar em uma versão antiga, contate o administrador do computador anfitrião.",
   "mobile.server.update.path.system":
-    "No computador anfitrião, execute sudo openbot update para instalar a versão mais recente. Este comando interrompe o OpenBot. Aguarde o trabalho ativo terminar primeiro. Downloads automáticos são instalados na próxima inicialização.",
+    "No computador anfitrião, execute sudo openbot update para instalar a versão mais recente. Este comando interrompe o BrewBot. Aguarde o trabalho ativo terminar primeiro. Downloads automáticos são instalados na próxima inicialização.",
   "mobile.server.update.path.container":
-    "No computador anfitrião do Docker, baixe a nova imagem do OpenBot e crie o contêiner de novo com os mesmos volumes de dados. Aguarde o trabalho ativo terminar primeiro. Mantenha os volumes existentes para preservar seus dados.",
+    "No computador anfitrião do Docker, baixe a nova imagem do BrewBot e crie o contêiner de novo com os mesmos volumes de dados. Aguarde o trabalho ativo terminar primeiro. Mantenha os volumes existentes para preservar seus dados.",
   "mobile.server.update.path.manual":
-    "Esta instalação não pode se substituir. Peça ao administrador do computador anfitrião para instalar a versão compatível de github.com/openbot-hub/openbot/releases. Mantenha os dados existentes do OpenBot.",
+    "Esta instalação não pode se substituir. Peça ao administrador do computador anfitrião para instalar a versão compatível de github.com/openbot-hub/openbot/releases. Mantenha os dados existentes do BrewBot.",
   "mobile.server.update.path.unavailable":
-    "Esta é uma compilação de desenvolvimento. Use uma versão instalada do OpenBot para verificar atualizações.",
+    "Esta é uma compilação de desenvolvimento. Use uma versão instalada do BrewBot para verificar atualizações.",
   "mobile.server.update.check": "Buscar atualizações",
   "mobile.server.update.start": "Atualizar quando ocioso",
   "mobile.server.update.restartNow": "Reiniciar agora",
@@ -1681,7 +1681,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} solicitou esta atualização.",
   "mobile.server.update.automatic": "{name} instala atualizações automaticamente.",
   "mobile.server.update.autoDownloadTitle": "Baixar atualizações automaticamente",
-  "mobile.server.update.autoDownloadDescription": "{name} baixa cada nova versão do OpenBot quando ela é lançada.",
+  "mobile.server.update.autoDownloadDescription": "{name} baixa cada nova versão do BrewBot quando ela é lançada.",
   "mobile.server.update.autoInstallTitle": "Instalar atualizações automaticamente",
   "mobile.server.update.autoInstallDescription":
     "{name} reinicia para aplicar uma atualização baixada quando seus agentes estão ociosos. Os membros são desconectados por um breve período e se reconectam automaticamente.",
@@ -1691,20 +1691,20 @@ export const messages = {
   "mobile.server.update.waitingFor": "Aguardando {reasons}.",
   "mobile.server.update.disabledTitle": "As atualizações remotas estão desativadas",
   "mobile.server.update.disabledDescription":
-    "O usuário de {name} desativou as atualizações por membros do servidor. Peça que atualize o OpenBot ou que abra Configurações > Atualizações nesse computador e ative “Permitir atualizações por membros do servidor”.",
+    "O usuário de {name} desativou as atualizações por membros do servidor. Peça que atualize o BrewBot ou que abra Configurações > Atualizações nesse computador e ative “Permitir atualizações por membros do servidor”.",
   "mobile.server.update.managedTitle": "Um Host Manager controla as atualizações",
   "mobile.server.update.managedDescription":
-    "O OpenBot Host Manager atualiza {name}. Entre em contato com o administrador do computador anfitrião.",
+    "O BrewBot Host Manager atualiza {name}. Entre em contato com o administrador do computador anfitrião.",
   "mobile.server.update.unsupportedTitle": "{name} não pode se atualizar sozinho",
   "mobile.server.update.unsupportedDescription":
-    "Esta compilação do OpenBot não tem um atualizador. Instale uma nova versão em {name}.",
+    "Esta compilação do BrewBot não tem um atualizador. Instale uma nova versão em {name}.",
   "mobile.server.update.restarting": "Reiniciando…",
   "mobile.server.update.loadFailed": "O status da atualização de {name} não foi carregado.",
-  "mobile.server.update.dialog.offerTitle": "Atualizar {name} para o OpenBot {version}",
+  "mobile.server.update.dialog.offerTitle": "Atualizar {name} para o BrewBot {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} usa o OpenBot {current}. Primeiro ele baixa a atualização e depois reinicia.",
+    "{name} usa o BrewBot {current}. Primeiro ele baixa a atualização e depois reinicia.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} usa o OpenBot {current}. A atualização foi baixada. {name} reinicia para instalá-la.",
+    "{name} usa o BrewBot {current}. A atualização foi baixada. {name} reinicia para instalá-la.",
   "mobile.server.update.dialog.waitIdleDescription":
     "A reinicialização aguarda a conclusão dos turnos de agente e das execuções de rotina.",
   "mobile.server.update.dialog.updateNow": "Atualizar agora",
@@ -1720,11 +1720,11 @@ export const messages = {
   "mobile.server.update.reason.fileTransfer": "uma transferência de arquivo",
   "mobile.server.update.reason.browserControl": "controle do navegador por um agente",
   "mobile.server.update.reason.updateOperation": "outra etapa da atualização",
-  "mobile.server.update.reason.initialization": "a inicialização do OpenBot",
+  "mobile.server.update.reason.initialization": "a inicialização do BrewBot",
   "mobile.server.update.reason.other": "outros trabalhos",
   "mobile.server.update.actionFailed": "A ação do servidor falhou.",
   "mobile.server.update.actionFailedTitle": "Não foi possível concluir a ação de atualização",
-  "mobile.server.update.unavailable": "Conecte-se a este servidor para ver as atualizações do OpenBot.",
+  "mobile.server.update.unavailable": "Conecte-se a este servidor para ver as atualizações do BrewBot.",
   "mobile.server.update.loading": "Carregando atualizações…",
   "mobile.server.route.sites": "Sites",
   "mobile.server.settings.sites": "Sites",
@@ -1742,13 +1742,13 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Este endereço retornará 410 Gone imediatamente.",
   "mobile.server.sites.deleteFailed": "Não foi possível excluir o site.",
   "mobile.server.sites.openFailed": "Não foi possível abrir o site.",
-  "mobile.server.sites.unsupported": "Atualize o OpenBot neste servidor para ver os sites dele aqui.",
+  "mobile.server.sites.unsupported": "Atualize o BrewBot neste servidor para ver os sites dele aqui.",
   "mobile.server.sites.offline": "Conecte-se a este servidor para ver os sites dele.",
   "mobile.server.route.roles": "Permissões",
   "mobile.server.route.role": "Função",
   "mobile.server.roles.description":
     "Escolha os agentes que os membros podem usar. Proprietários e administradores podem usar todos os agentes.",
-  "mobile.server.roles.unsupported": "Atualize o OpenBot neste servidor para gerenciar funções.",
+  "mobile.server.roles.unsupported": "Atualize o BrewBot neste servidor para gerenciar funções.",
   "mobile.server.roles.loading": "Carregando funções…",
   "mobile.server.roles.loadFailed": "Não foi possível carregar as funções deste servidor.",
   "mobile.server.roles.saveFailed": "Não foi possível salvar as funções. Tente de novo.",
@@ -1806,7 +1806,7 @@ export const messages = {
   "mobile.server.route.audit": "Registro de auditoria",
   "mobile.server.audit.description":
     "Alterações nos membros, funções e acesso a agentes deste servidor, das mais recentes para as mais antigas. O host guarda as 500 alterações mais recentes.",
-  "mobile.server.audit.unsupported": "Atualize o OpenBot neste servidor para ver o registro de auditoria.",
+  "mobile.server.audit.unsupported": "Atualize o BrewBot neste servidor para ver o registro de auditoria.",
   "mobile.server.audit.loading": "Carregando alterações…",
   "mobile.server.audit.loadFailed": "Não foi possível carregar o registro de auditoria deste servidor.",
   "mobile.server.audit.filter": "Tipo de alteração",
@@ -1832,7 +1832,7 @@ export const messages = {
   "mobile.server.audit.agentLevel": "{agent} para {role}: {change}",
   "mobile.server.settings.importAgents": "Importar agentes",
   "mobile.server.route.import": "Importar agentes",
-  "mobile.server.import.unsupported": "Atualize o OpenBot neste servidor para importar agentes aqui.",
+  "mobile.server.import.unsupported": "Atualize o BrewBot neste servidor para importar agentes aqui.",
   "mobile.server.import.unavailable": "Conecte-se a este servidor para importar agentes.",
   "mobile.server.import.count.agent": { one: "{count} agente", other: "{count} agentes" },
   "mobile.server.import.count.channel": { one: "{count} canal", other: "{count} canais" },
@@ -1842,10 +1842,10 @@ export const messages = {
   "mobile.server.import.count.file": { one: "{count} arquivo", other: "{count} arquivos" },
   "mobile.server.import.sourceTitle": "Onde estão seus agentes agora?",
   "mobile.server.import.sourceLede":
-    "O OpenBot copia os agentes para este servidor. Você vê cada item antes de qualquer alteração.",
+    "O BrewBot copia os agentes para este servidor. Você vê cada item antes de qualquer alteração.",
   "mobile.server.import.hermesNote": "Exporte um arquivo .zip do Hermes.",
   "mobile.server.import.grokNote": "Na nuvem. Um agente de exportação lá cria um arquivo .zip.",
-  "mobile.server.import.transfer": "Outro servidor OpenBot",
+  "mobile.server.import.transfer": "Outro servidor BrewBot",
   "mobile.server.import.transferNote": "Use Transferência para mover agentes e configurações juntos.",
   "mobile.server.import.grokLede":
     "Um agente de exportação no Grok Bot reúne nomes, instruções, avatares, habilidades, rotinas, memórias e os arquivos que você incluir em um único arquivo .zip.",
@@ -1908,7 +1908,7 @@ export const messages = {
   "mobile.server.route.transferExport": "Exportar",
   "mobile.server.route.transferImport": "Importar",
   "mobile.server.route.transferCopy": "Copiar para outro servidor",
-  "mobile.server.transfer.unsupported": "Atualize o OpenBot neste servidor para transferi-lo aqui.",
+  "mobile.server.transfer.unsupported": "Atualize o BrewBot neste servidor para transferi-lo aqui.",
   "mobile.server.transfer.unavailable":
     "Conecte-se a este servidor como proprietário ou administrador para transferi-lo.",
   "mobile.server.transfer.title": "Mover este servidor para outro computador",
@@ -1952,8 +1952,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Lendo o arquivo…",
   "mobile.server.transfer.sending": "Enviando o arquivo… {percent}%",
   "mobile.server.transfer.openFailed": "Não foi possível abrir o arquivo.",
-  "mobile.server.transfer.source": "OpenBot {version} · exportado em {date}",
-  "mobile.server.transfer.sourceNoDate": "OpenBot {version}",
+  "mobile.server.transfer.source": "BrewBot {version} · exportado em {date}",
+  "mobile.server.transfer.sourceNoDate": "BrewBot {version}",
   "mobile.server.transfer.importWarnings": "Antes de a importação começar",
   "mobile.server.transfer.importAgents": "Agentes no arquivo",
   "mobile.server.transfer.nameExists": "Nome já usado",
@@ -1998,7 +1998,7 @@ export const messages = {
   "mobile.server.route.ownerTransfer": "Transferir propriedade",
   "mobile.server.ownerTransfer.unavailable":
     "Conecte-se a este servidor como proprietário para transferir a propriedade.",
-  "mobile.server.ownerTransfer.hosted": "O OpenBot hospeda este servidor, então o proprietário não pode mudar.",
+  "mobile.server.ownerTransfer.hosted": "O BrewBot hospeda este servidor, então o proprietário não pode mudar.",
   "mobile.server.ownerTransfer.lede":
     "O novo proprietário recebe um e-mail e precisa aceitar com a sessão iniciada nesse e-mail. Depois disso, você é removido deste servidor.",
   "mobile.server.ownerTransfer.email": "E-mail do novo proprietário",
@@ -2024,7 +2024,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "A transferência não foi cancelada.",
   "mobile.server.ownerTransfer.incomingTitle": "Ser proprietário de {server}?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} quer tornar você proprietário de {server}. Você terá controle total do servidor, e os agentes, chats, rotinas e logins salvos continuam nele. {name} perde o acesso. Quem ainda consegue entrar no computador que executa o servidor pode usar sua conta OpenBot. Troque as senhas e chaves SSH dele.",
+    "{name} quer tornar você proprietário de {server}. Você terá controle total do servidor, e os agentes, chats, rotinas e logins salvos continuam nele. {name} perde o acesso. Quem ainda consegue entrar no computador que executa o servidor pode usar sua conta BrewBot. Troque as senhas e chaves SSH dele.",
   "mobile.server.ownerTransfer.accept": "Aceitar",
   "mobile.server.ownerTransfer.decline": "Recusar",
   "mobile.server.ownerTransfer.accepted": "Agora você é proprietário de {server}.",
@@ -2065,7 +2065,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Algumas atualizações não começaram",
   "mobile.server.route.googleApps": "Apps do Google",
   "mobile.server.googleApps.unsupported":
-    "Este servidor não pode mostrar o uso dos apps do Google. Atualize o OpenBot no servidor.",
+    "Este servidor não pode mostrar o uso dos apps do Google. Atualize o BrewBot no servidor.",
   "mobile.server.googleApps.loadFailed": "Não foi possível carregar o uso dos apps do Google.",
   "mobile.server.googleApps.loading": "Carregando o uso dos apps do Google…",
   "mobile.server.googleApps.limitSaveFailed": "Não foi possível salvar o limite mensal de créditos. Tente novamente.",

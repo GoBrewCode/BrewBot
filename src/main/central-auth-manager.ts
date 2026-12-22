@@ -2,10 +2,10 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@openbot/contracts/account-deletion";
-import { ACCOUNT_LIVE_PATH } from "@openbot/contracts/account-live";
-import { companySignInErrorKey } from "@openbot/contracts/company-sign-in";
-import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
+import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@brewbot/contracts/account-deletion";
+import { ACCOUNT_LIVE_PATH } from "@brewbot/contracts/account-live";
+import { companySignInErrorKey } from "@brewbot/contracts/company-sign-in";
+import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@brewbot/contracts/credit-media";
 import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
@@ -17,10 +17,10 @@ import {
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
   extensionSignInRequestPath,
-} from "@openbot/contracts/extension-sign-in";
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import type { HostKeyHandover } from "@openbot/contracts/host-key-handover";
-import { parseHostedServerClaim } from "@openbot/contracts/hosted-servers";
+} from "@brewbot/contracts/extension-sign-in";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import type { HostKeyHandover } from "@brewbot/contracts/host-key-handover";
+import { parseHostedServerClaim } from "@brewbot/contracts/hosted-servers";
 import type {
   AvatarColor,
   AvatarImageInput,
@@ -32,22 +32,22 @@ import type {
   MobileConnectedDevice,
   MobileConnectLink,
   MobileConnectTicket,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   decodeCompanySignInScimToken,
   decodeCompanySignInSettings,
   isSignalHomeId,
   type TestCompanySignInInput,
   type TestCompanySignInResult,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
-import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@brewbot/contracts/ipc";
+import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
+import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
 import {
   createMobileConnectUrl,
   isMobileConnectHostBinding,
   type MobileConnectHostBinding,
-} from "@openbot/contracts/mobile-connect";
-import { isMcpPeerHostId } from "@openbot/contracts/openbot-mcp";
+} from "@brewbot/contracts/mobile-connect";
+import { isMcpPeerHostId } from "@brewbot/contracts/openbot-mcp";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -56,7 +56,7 @@ import {
   decodeOwnerTransfer,
   decodePendingOwnerTransfer,
   type OwnerTransfer,
-} from "@openbot/contracts/owner-transfer";
+} from "@brewbot/contracts/owner-transfer";
 import {
   decodeIngressTickets,
   decodeRemoteSessionStart,
@@ -66,26 +66,26 @@ import {
   type IngressTickets,
   type RemoteSessionStart,
   type RemoteSessionTicket,
-} from "@openbot/contracts/remote-control-plane";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/remote-control-plane";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   GITHUB_REPOSITORY_NAME_PATTERN,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
-import { TELEGRAM_LINK_CODE_PATTERN } from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@brewbot/contracts/signal-protocol/github-route";
+import { TELEGRAM_LINK_CODE_PATTERN } from "@brewbot/contracts/signal-protocol/telegram-route";
 import {
   REMOTE_TICKET_AUDIENCE,
   type RemoteMemberRole,
   type RemoteTicketClaims,
-} from "@openbot/contracts/signal-protocol/ticket";
-import { WATCH_TICKET_AUDIENCE, type WatchTicketClaims } from "@openbot/contracts/signal-protocol/watch-relay";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
-import { AccountAccessTokens, isAccountAccessTokenExpired } from "@openbot/team-client/account-access-token";
-import { ListedOwnerTransfers } from "@openbot/team-client/listed-owner-transfers";
-import { referenceFrom, safeReference } from "@openbot/user-errors";
+} from "@brewbot/contracts/signal-protocol/ticket";
+import { WATCH_TICKET_AUDIENCE, type WatchTicketClaims } from "@brewbot/contracts/signal-protocol/watch-relay";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { normalizeEmailAddress } from "@brewbot/contracts/validation";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
+import { AccountAccessTokens, isAccountAccessTokenExpired } from "@brewbot/team-client/account-access-token";
+import { ListedOwnerTransfers } from "@brewbot/team-client/listed-owner-transfers";
+import { referenceFrom, safeReference } from "@brewbot/user-errors";
 import { Deferred, Duration, Effect, Exit, type Layer, Result, Schema, Semaphore } from "effect";
 import { createLocalJWKSet, type JWTPayload, jwtVerify } from "jose";
 import { z } from "zod";
@@ -155,7 +155,7 @@ interface StoredMobileConnectLink {
 
 const MOBILE_CONNECT_LINK_TOKEN = /^[A-Za-z0-9_-]{32,128}$/u;
 
-const logger = createOpenBotLogger("central-auth");
+const logger = createBrewBotLogger("central-auth");
 
 type StoredSessionStage = "read" | "decrypt" | "decode" | "encrypt" | "write";
 

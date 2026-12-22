@@ -8,8 +8,8 @@ import {
   TERMINAL_SCROLLBACK_LIMIT,
   type TerminalExit,
   type TerminalOutput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AgentTerminals, type TerminalAgent } from "../src/main/agent-terminals";
 

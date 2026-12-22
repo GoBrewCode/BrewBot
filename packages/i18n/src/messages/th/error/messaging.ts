@@ -5,21 +5,21 @@ export const messages = {
   "error.messaging.notConnected": "ยังไม่ได้เชื่อมต่อเวิร์กสเปซ Slack นี้",
   "error.messaging.unsupported": "คอมพิวเตอร์นี้ไม่สามารถเชื่อมต่อกับ Slack",
   "error.messaging.relayUnavailable":
-    "OpenBot ไม่สามารถรับเหตุการณ์ Slack บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
+    "BrewBot ไม่สามารถรับเหตุการณ์ Slack บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
   "error.messaging.discordNotConnected": "ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ Discord นี้",
   "error.messaging.discordUnsupported": "คอมพิวเตอร์นี้ไม่สามารถเชื่อมต่อกับ Discord",
   "error.messaging.discordRelayUnavailable":
-    "OpenBot ไม่สามารถรับเหตุการณ์ Discord บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
-  "error.messaging.discordRolesUnsupported": "OpenBot ยังไม่สามารถแสดงรายการบทบาท Discord ลองอีกครั้งภายหลัง",
+    "BrewBot ไม่สามารถรับเหตุการณ์ Discord บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
+  "error.messaging.discordRolesUnsupported": "BrewBot ยังไม่สามารถแสดงรายการบทบาท Discord ลองอีกครั้งภายหลัง",
   "error.messaging.telegramNotConnected": "ยังไม่ได้เชื่อมต่อแชท Telegram นี้",
   "error.messaging.telegramUnsupported": "คอมพิวเตอร์นี้ไม่สามารถเชื่อมต่อกับ Telegram",
   "error.messaging.telegramRelayUnavailable":
-    "OpenBot ไม่สามารถเข้าถึง Telegram บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
+    "BrewBot ไม่สามารถเข้าถึง Telegram บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
   "error.messaging.telegramRelayUnreachable":
-    "OpenBot ไม่สามารถเชื่อมต่อกับบริการของตนจากคอมพิวเตอร์นี้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต VPN พร็อกซี หรือไฟร์วอลล์ แล้วลองอีกครั้ง",
+    "BrewBot ไม่สามารถเชื่อมต่อกับบริการของตนจากคอมพิวเตอร์นี้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต VPN พร็อกซี หรือไฟร์วอลล์ แล้วลองอีกครั้ง",
   "error.messaging.telegramRelayCertificate":
-    "OpenBot ไม่สามารถสร้างการเชื่อมต่อที่ปลอดภัยกับบริการของตนจากคอมพิวเตอร์นี้ ซอฟต์แวร์ความปลอดภัยที่สแกนทราฟฟิก HTTPS หรือวันที่และเวลาที่ไม่ถูกต้องบนคอมพิวเตอร์นี้อาจเป็นสาเหตุ ตรวจสอบรายการเหล่านี้ แล้วลองอีกครั้ง",
-  "error.messaging.telegramServiceUnavailable": "OpenBot ไม่สามารถเชื่อมต่อ Telegram ในขณะนี้ ลองอีกครั้งภายหลัง",
+    "BrewBot ไม่สามารถสร้างการเชื่อมต่อที่ปลอดภัยกับบริการของตนจากคอมพิวเตอร์นี้ ซอฟต์แวร์ความปลอดภัยที่สแกนทราฟฟิก HTTPS หรือวันที่และเวลาที่ไม่ถูกต้องบนคอมพิวเตอร์นี้อาจเป็นสาเหตุ ตรวจสอบรายการเหล่านี้ แล้วลองอีกครั้ง",
+  "error.messaging.telegramServiceUnavailable": "BrewBot ไม่สามารถเชื่อมต่อ Telegram ในขณะนี้ ลองอีกครั้งภายหลัง",
   "error.messaging.whatsappNotConnected": "ยังไม่ได้เชื่อมต่อหมายเลข WhatsApp นี้",
   "error.messaging.whatsappUnsupported": "คอมพิวเตอร์นี้ไม่สามารถเชื่อมต่อกับ WhatsApp",
   "error.messaging.whatsappTooManySenders": "หมายเลข WhatsApp หนึ่งหมายเลขอนุญาตผู้ติดต่อและกลุ่มได้สูงสุด 200 รายการ",

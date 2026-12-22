@@ -11,7 +11,7 @@ export const messages = {
     "Таблиц пока нет. Агент создаёт таблицу сам, когда задаче нужны записи между ходами, и ею может пользоваться любой агент.",
   "sharedTable.loadFailed": "Таблицы не загрузились.",
   "sharedTable.deleteFailed": "Не удалось удалить.",
-  "sharedTable.madeOutside": "Создано вне OpenBot · удалить может любой агент",
+  "sharedTable.madeOutside": "Создано вне BrewBot · удалить может любой агент",
   "sharedTable.keptBy": "Хранит: {name}",
   "sharedTable.keptByDeleted": "Принадлежит агенту, которого больше нет",
   "sharedTable.deleteName": "Удалить «{name}»",

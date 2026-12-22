@@ -1,10 +1,10 @@
-import { isValidRemoteApiUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { isUuidV4 } from "@openbot/contracts/validation";
-import { replaceSecretValueGroup } from "@openbot/logging";
-import { accountAccessTokens } from "@openbot/team-client/account-access-token";
-import { verifyEd25519Base64Url } from "@openbot/team-client/ed25519";
-import { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
+import { isValidRemoteApiUrl, selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { isUuidV4 } from "@brewbot/contracts/validation";
+import { replaceSecretValueGroup } from "@brewbot/logging";
+import { accountAccessTokens } from "@brewbot/team-client/account-access-token";
+import { verifyEd25519Base64Url } from "@brewbot/team-client/ed25519";
+import { RemoteTeamDirectoryClient } from "@brewbot/team-client/remote-directory";
 import { type App, requestUrl } from "obsidian";
 
 const SESSION = "openbot-session-v1";

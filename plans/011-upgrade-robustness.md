@@ -98,7 +98,7 @@ Not confirmed: desktop users other than the developer (no central source).
 | 3 | A server stops a start loop and reports the reason through the Team API | DONE: the loop stops (#10775, `932be637d6`); safe mode (#12185, `af09bea47a`); `copy_release` stays a copy (see below) |
 | 4 | Desktop start recovery offers only a release that can open the database | DONE (#10780, `dfca5813c1`) |
 | 5 | Versioned JSON stores keep data after a downgrade; agent-data database has a version | DONE (#10776, `7190edc2a2`) |
-| 6 | No implicit `new OpenBotDatabase()`; one release version comparator | DONE (#10774, `af22902d8f`) |
+| 6 | No implicit `new BrewBotDatabase()`; one release version comparator | DONE (#10774, `af22902d8f`) |
 | 15 | Copy `openbot.db` before a migration (PR #7150) | DROPPED: not practical for large databases (#7150 closed) |
 | 24 | Minimum app version for each surface; blocking "Update required" screen | DONE (#10803, `0428b8e694`; a manual minimum with a 60-day floor) |
 
@@ -184,7 +184,7 @@ build, the OTA bundles, and the commit that `openbot.run/app` serves.
 
 What the deletion PR must still move, because current code uses it:
 
-- 31 files outside the contracts package import `@openbot/contracts/team-protocol/v2`. Point them at
+- 31 files outside the contracts package import `@brewbot/contracts/team-protocol/v2`. Point them at
   `team-protocol/webrtc-framing` before `v2.ts` goes.
 - The WebRTC response encoders of protocols 4-8 in `src/main/team-webrtc-host-peer.ts`
   (`webRtcResponseEncoder`, selected by the peer protocol). The v3 encoder is no longer imported there.
@@ -270,7 +270,7 @@ the agent-data database.
 ### 6. Database instances and version comparison
 
 Evidence: `src/backend/mailbox-store.ts` and `src/backend/agent-store.ts` default to
-`new OpenBotDatabase(userDataPath)`. Four release comparators differ: `update-service.ts`
+`new BrewBotDatabase(userDataPath)`. Four release comparators differ: `update-service.ts`
 `isNewerRelease`, `host-release-service.ts` `newerRelease`, `packages/contracts/src/mobile-features.ts`
 `isNewerMobileVersion`, and `newer()` in `scripts/hosting/openbot-hosted-update`.
 

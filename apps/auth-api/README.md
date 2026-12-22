@@ -552,7 +552,7 @@ to `LANDING`. The more specific Cloudflare routes serve static files directly. T
 route takes precedence over `/app*`. A query string on `/app` stays in the browser. The browser
 continues to use the same origin for its session cookie and `/api/browser/*` requests.
 
-The production account build uses `@openbot/i18n/source-english` for API messages. It excludes
+The production account build uses `@brewbot/i18n/source-english` for API messages. It excludes
 the browser translation loader from the server router. The landing site and browser app keep
 the translated catalogs. The combined development server keeps its normal language settings.
 
@@ -587,8 +587,8 @@ check fails, the script deploys the objects Worker. In both cases, the account W
 
 An update of the objects Worker can close live connections. Keep desktop IPC and unrelated
 messages out of its bundle. The account services that it uses import the color check from
-`@openbot/contracts/avatar-color` and the English billing and remote errors from
-`@openbot/i18n/source-account`. Run `bun scripts/cloudflare-objects-e2e.ts` to check the bundle
+`@brewbot/contracts/avatar-color` and the English billing and remote errors from
+`@brewbot/i18n/source-account`. Run `bun scripts/cloudflare-objects-e2e.ts` to check the bundle
 and deployment decisions locally.
 
 The service applies limits per email, per IP, per challenge, and per resend.

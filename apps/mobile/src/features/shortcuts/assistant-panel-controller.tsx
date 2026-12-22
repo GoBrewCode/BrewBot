@@ -1,4 +1,4 @@
-import { isNoAnswerNotice, isTurnFailureNotice, latestTurnAnswer } from "@openbot/contracts/ipc";
+import { isNoAnswerNotice, isTurnFailureNotice, latestTurnAnswer } from "@brewbot/contracts/ipc";
 import { useCallback, useEffect, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { create } from "zustand";

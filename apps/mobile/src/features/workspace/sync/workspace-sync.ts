@@ -7,10 +7,10 @@ import type {
   SidebarLayoutSnapshot,
   SidebarPinsSnapshot,
   WorkflowSummary,
-} from "@openbot/contracts/ipc";
-import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { SIDEBAR_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+} from "@brewbot/contracts/ipc";
+import { AGENT_HIDDEN_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-notification-levels-v1";
+import { SIDEBAR_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import {
   HIDDEN_AGENTS_SYNC_COLLECTION,
   NOTIFICATION_LEVELS_SYNC_COLLECTION,
@@ -20,9 +20,9 @@ import {
   SIDEBAR_PINS_SYNC_COLLECTION,
   SYNC_SNAPSHOT_KEY,
   WORKFLOWS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import { WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-v1";
-import type { SyncCollection } from "@openbot/team-client/sync-client";
+} from "@brewbot/contracts/team-protocol/sync-collections";
+import { WORKFLOWS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows-v1";
+import type { SyncCollection } from "@brewbot/team-client/sync-client";
 import type { RemoteAgent } from "../model/workspace-records";
 import { createConversationLogs } from "./message-logs";
 import type { MobileServerSync } from "./server-sync";

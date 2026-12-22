@@ -6,33 +6,33 @@ import {
   BROWSER_SECRET_RESPONSE_PATH,
   CHANNEL_PARALLEL_LIMIT_CAPABILITY,
   CHANNEL_TASK_RETRY_CAPABILITY,
-} from "@openbot/contracts/ipc";
-import { type McpLinkResult, parseMcpLinkRequest } from "@openbot/contracts/openbot-mcp";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_BACKGROUND_WORK_CAPABILITY } from "@openbot/contracts/team-protocol/agent-background-work-v1";
-import { AGENT_PENDING_RUNTIME_CAPABILITY } from "@openbot/contracts/team-protocol/agent-pending-runtime-v1";
-import { AGENT_PLAN_STEPS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-plan-steps-v1";
-import { AGENT_TASK_UI_BLOCKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-task-ui-blocks-v1";
+} from "@brewbot/contracts/ipc";
+import { type McpLinkResult, parseMcpLinkRequest } from "@brewbot/contracts/openbot-mcp";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_BACKGROUND_WORK_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-background-work-v1";
+import { AGENT_PENDING_RUNTIME_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-pending-runtime-v1";
+import { AGENT_PLAN_STEPS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-plan-steps-v1";
+import { AGENT_TASK_UI_BLOCKS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-task-ui-blocks-v1";
 import {
   addAttachmentDimensions,
   TEAM_ATTACHMENT_DIMENSIONS_CAPABILITY,
   withAttachmentDimensions,
-} from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
-import { browserViewStreamSessionId } from "@openbot/contracts/team-protocol/browser-view-v1";
-import { TEAM_PROTOCOL_CAPABILITY_LIMITS } from "@openbot/contracts/team-protocol/capability-limits";
+} from "@brewbot/contracts/team-protocol/attachment-dimensions-v1";
+import { browserViewStreamSessionId } from "@brewbot/contracts/team-protocol/browser-view-v1";
+import { TEAM_PROTOCOL_CAPABILITY_LIMITS } from "@brewbot/contracts/team-protocol/capability-limits";
 import {
   CAPABILITIES_REQUIRED_CODE,
   CAPABILITY_SESSION_CAPABILITY,
-} from "@openbot/contracts/team-protocol/capability-session-v1";
-import { CHANNEL_TASK_STARTS_CAPABILITY } from "@openbot/contracts/team-protocol/channel-task-starts-v1";
-import { readTeamClientKind, TEAM_CLIENT_KIND_HEADER } from "@openbot/contracts/team-protocol/client-kind-v1";
+} from "@brewbot/contracts/team-protocol/capability-session-v1";
+import { CHANNEL_TASK_STARTS_CAPABILITY } from "@brewbot/contracts/team-protocol/channel-task-starts-v1";
+import { readTeamClientKind, TEAM_CLIENT_KIND_HEADER } from "@brewbot/contracts/team-protocol/client-kind-v1";
 import {
   CONDITIONAL_READ_CAPABILITY,
   CONDITIONAL_READ_NOT_MODIFIED,
   isConditionalReadRevision,
   isConditionalReadRoute,
-} from "@openbot/contracts/team-protocol/conditional-read-v1";
+} from "@brewbot/contracts/team-protocol/conditional-read-v1";
 import {
   AGENT_ERROR_LINK_CAPABILITY,
   AGENT_TURN_RETRY_CAPABILITY,
@@ -65,73 +65,73 @@ import {
   TEAM_USAGE_READ_FAILED_REASON_CAPABILITY,
   TEAM_USAGE_TERTIARY_CAPABILITY,
   TEAM_VIDEO_GENERATION_CAPABILITY,
-} from "@openbot/contracts/team-protocol/current";
-import { toWireAgentKeysObjectForPath } from "@openbot/contracts/team-protocol/current-agent-keys";
-import { FRAME_DEFLATE_CAPABILITY } from "@openbot/contracts/team-protocol/frame-deflate-v1";
+} from "@brewbot/contracts/team-protocol/current";
+import { toWireAgentKeysObjectForPath } from "@brewbot/contracts/team-protocol/current-agent-keys";
+import { FRAME_DEFLATE_CAPABILITY } from "@brewbot/contracts/team-protocol/frame-deflate-v1";
 import {
   INLINE_FILE_BODIES_CAPABILITY,
   INLINE_FILE_BODY_MAX_BYTES,
-} from "@openbot/contracts/team-protocol/inline-file-bodies-v1";
+} from "@brewbot/contracts/team-protocol/inline-file-bodies-v1";
 import {
   LARGE_AGENT_LISTS_CAPABILITY,
   LARGE_AGENT_LISTS_CLOSE_REASON,
-} from "@openbot/contracts/team-protocol/large-agent-lists-v1";
-import { MCP_MANY_SERVERS_CAPABILITY } from "@openbot/contracts/team-protocol/mcp-many-servers-v1";
+} from "@brewbot/contracts/team-protocol/large-agent-lists-v1";
+import { MCP_MANY_SERVERS_CAPABILITY } from "@brewbot/contracts/team-protocol/mcp-many-servers-v1";
 import {
   addNearPayments,
   TEAM_NEAR_PAYMENT_CAPABILITY,
   withNearPayments,
-} from "@openbot/contracts/team-protocol/near-payment-v1";
-import { OPENBOT_MCP_LINK_ROUTE } from "@openbot/contracts/team-protocol/openbot-mcp-v1";
-import { optionalTeamEvent } from "@openbot/contracts/team-protocol/optional-events";
+} from "@brewbot/contracts/team-protocol/near-payment-v1";
+import { OPENBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { optionalTeamEvent } from "@brewbot/contracts/team-protocol/optional-events";
 import {
   addPromptQuestionDetails,
   TEAM_PROMPT_DETAIL_CAPABILITY,
   withPromptQuestionDetails,
-} from "@openbot/contracts/team-protocol/prompt-detail-v1";
+} from "@brewbot/contracts/team-protocol/prompt-detail-v1";
 import {
   PROVIDER_ACCOUNT_USAGE_CAPABILITY,
   providerAccountUsageSendMode,
-} from "@openbot/contracts/team-protocol/provider-account-usage-v1";
-import { PROVIDER_MANY_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-many-accounts-v1";
-import { PROVIDER_MANY_ACCOUNTS_V2_CAPABILITY } from "@openbot/contracts/team-protocol/provider-many-accounts-v2";
-import { QUEUE_HOLD_CAPABILITY, QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/queue-hold-v1";
-import { QUEUE_WELCOME_CAPABILITY } from "@openbot/contracts/team-protocol/queue-welcome-v1";
-import { ROUTINE_CARDS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-cards-v1";
-import { ROUTINE_RESULTS_WHATSAPP_CAPABILITY } from "@openbot/contracts/team-protocol/routine-results-whatsapp-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
+} from "@brewbot/contracts/team-protocol/provider-account-usage-v1";
+import { PROVIDER_MANY_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-many-accounts-v1";
+import { PROVIDER_MANY_ACCOUNTS_V2_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-many-accounts-v2";
+import { QUEUE_HOLD_CAPABILITY, QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@brewbot/contracts/team-protocol/queue-hold-v1";
+import { QUEUE_WELCOME_CAPABILITY } from "@brewbot/contracts/team-protocol/queue-welcome-v1";
+import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
+import { ROUTINE_RESULTS_WHATSAPP_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-results-whatsapp-v1";
+import { teamSideRouteCodec } from "@brewbot/contracts/team-protocol/side-routes";
 import {
   addSkillSuggestionNames,
   SKILL_LEARNING_CAPABILITY,
   withSkillSuggestionNames,
-} from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { STORAGE_WORKFLOW_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/storage-workflow-files-v1";
+} from "@brewbot/contracts/team-protocol/skill-learning-v1";
+import { STORAGE_WORKFLOW_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/storage-workflow-files-v1";
 import {
   decodeSyncServerMessage,
   isSyncClientMessage,
   type SyncClientMessage,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@brewbot/contracts/team-protocol/sync-v1";
 import {
   addUiBlockAutoAnswers,
   TEAM_UI_BLOCK_AUTO_ANSWER_CAPABILITY,
   withUiBlockAutoAnswers,
-} from "@openbot/contracts/team-protocol/ui-block-auto-answer-v1";
+} from "@brewbot/contracts/team-protocol/ui-block-auto-answer-v1";
 import {
   addUiBlockHealthRequests,
   TEAM_UI_BLOCK_HEALTH_CAPABILITY,
   withUiBlockHealthRequests,
-} from "@openbot/contracts/team-protocol/ui-block-health-v1";
+} from "@brewbot/contracts/team-protocol/ui-block-health-v1";
 import {
   addUiBlockLocationRequests,
   TEAM_UI_BLOCK_LOCATION_CAPABILITY,
   withUiBlockLocationRequests,
-} from "@openbot/contracts/team-protocol/ui-block-location-v1";
+} from "@brewbot/contracts/team-protocol/ui-block-location-v1";
 import {
   addUiBlockVaultRequests,
   TEAM_UI_BLOCK_VAULT_CAPABILITY,
   withUiBlockVaultRequests,
-} from "@openbot/contracts/team-protocol/ui-block-vault-v1";
-import { encodeTeamProtocolV1ClientEvent } from "@openbot/contracts/team-protocol/v1";
+} from "@brewbot/contracts/team-protocol/ui-block-vault-v1";
+import { encodeTeamProtocolV1ClientEvent } from "@brewbot/contracts/team-protocol/v1";
 import {
   decodeTeamProtocolV2AuthFrame,
   decodeTeamProtocolV2EventFrame,
@@ -141,42 +141,42 @@ import {
   type TeamProtocolV2Json,
   type TeamProtocolV2RpcFrame,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol/v2";
-import { createTeamProtocolV2Event } from "@openbot/contracts/team-protocol/v2-adapter";
+} from "@brewbot/contracts/team-protocol/v2";
+import { createTeamProtocolV2Event } from "@brewbot/contracts/team-protocol/v2-adapter";
 import {
   createTeamProtocolV4Event,
   decodeTeamProtocolV4WebRtcHttpRequest,
   encodeTeamProtocolV4WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v4-webrtc-adapter";
-import { TEAM_LOCAL_PROVIDERS_CAPABILITY } from "@openbot/contracts/team-protocol/v5";
+} from "@brewbot/contracts/team-protocol/v4-webrtc-adapter";
+import { TEAM_LOCAL_PROVIDERS_CAPABILITY } from "@brewbot/contracts/team-protocol/v5";
 import {
   createTeamProtocolV5Event,
   decodeTeamProtocolV5WebRtcHttpRequest,
   encodeTeamProtocolV5WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v5-webrtc-adapter";
-import { TEAM_CURSOR_CLINE_CAPABILITY } from "@openbot/contracts/team-protocol/v6";
+} from "@brewbot/contracts/team-protocol/v5-webrtc-adapter";
+import { TEAM_CURSOR_CLINE_CAPABILITY } from "@brewbot/contracts/team-protocol/v6";
 import {
   createTeamProtocolV6Event,
   decodeTeamProtocolV6WebRtcHttpRequest,
   encodeTeamProtocolV6WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v6-webrtc-adapter";
-import { TEAM_PI_MUSE_CAPABILITY } from "@openbot/contracts/team-protocol/v7";
+} from "@brewbot/contracts/team-protocol/v6-webrtc-adapter";
+import { TEAM_PI_MUSE_CAPABILITY } from "@brewbot/contracts/team-protocol/v7";
 import {
   createTeamProtocolV7Event,
   decodeTeamProtocolV7WebRtcHttpRequest,
   encodeTeamProtocolV7WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v7-webrtc-adapter";
-import { TEAM_OPEN_PROVIDERS_CAPABILITY } from "@openbot/contracts/team-protocol/v8";
+} from "@brewbot/contracts/team-protocol/v7-webrtc-adapter";
+import { TEAM_OPEN_PROVIDERS_CAPABILITY } from "@brewbot/contracts/team-protocol/v8";
 import {
   createTeamProtocolV8Event,
   decodeTeamProtocolV8WebRtcHttpRequest,
   encodeTeamProtocolV8WebRtcHttpResponse,
-} from "@openbot/contracts/team-protocol/v8-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v8-webrtc-adapter";
 import {
   decodeTeamProtocolSupportV9,
   TEAM_LONG_CAPABILITY_LISTS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/v9";
-import { decodeTeamProtocolV9WebRtcHttpRequest } from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v9";
+import { decodeTeamProtocolV9WebRtcHttpRequest } from "@brewbot/contracts/team-protocol/v9-webrtc-adapter";
 import {
   decodeTeamProtocolSupportV10,
   readTeamCapabilitiesV10,
@@ -184,21 +184,21 @@ import {
   TEAM_CAPABILITY_BASELINE_CAPABILITY,
   TEAM_PROTOCOL_V10,
   TEAM_PROTOCOL_V10_ABSENT_LIMIT,
-} from "@openbot/contracts/team-protocol/v10";
-import { decodeTeamProtocolV10WebRtcHttpRequest } from "@openbot/contracts/team-protocol/v10-webrtc-adapter";
+} from "@brewbot/contracts/team-protocol/v10";
+import { decodeTeamProtocolV10WebRtcHttpRequest } from "@brewbot/contracts/team-protocol/v10-webrtc-adapter";
 import {
   addVoiceRecordings,
   VOICE_MESSAGE_AUDIO_CAPABILITY,
   withVoiceRecordings,
-} from "@openbot/contracts/team-protocol/voice-message-audio-v1";
+} from "@brewbot/contracts/team-protocol/voice-message-audio-v1";
 import {
   FILE_REQUEST_ID_CAPABILITY,
   type TeamProtocolV2CompatibilityRequest,
   type TeamProtocolV2InlineCompatibility,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
-import { WORKFLOW_SPOT_CONTROL } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/webrtc-framing";
+import { WORKFLOW_SPOT_CONTROL } from "@brewbot/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, ManagedRuntime } from "effect";
 import type * as Ws from "ws";
 import { reportOriginalFailure } from "../backend/effect-boundary";
@@ -220,7 +220,7 @@ import { rawDataBytes, sendableCloseCode } from "./ws-raw-data";
 
 const requireModule = createRequire(import.meta.url);
 const webSockets: typeof Ws = requireModule(join(dirname(requireModule.resolve("ws/package.json")), "index.js"));
-const logger = createOpenBotLogger("team-webrtc-host-peer");
+const logger = createBrewBotLogger("team-webrtc-host-peer");
 const MAXIMUM_BUFFERED_EVENTS = 2_000;
 const MAXIMUM_PENDING_SYNC_CONTROLS = 256;
 const INLINE_COMPATIBILITY_REQUEST_ID = "auth-compatibility";

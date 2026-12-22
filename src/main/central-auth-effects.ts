@@ -1,4 +1,4 @@
-import { accountBookmarkHeaders, rememberAccountBookmark } from "@openbot/team-client/account-bookmark";
+import { accountBookmarkHeaders, rememberAccountBookmark } from "@brewbot/team-client/account-bookmark";
 import { Context, Effect, Layer, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 

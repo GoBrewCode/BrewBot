@@ -1,12 +1,12 @@
-import { type AndroidLiveUpdateRelayPush, LIVE_ACTIVITY_SEALED_LIMIT } from "@openbot/contracts/live-activity-relay";
+import { type AndroidLiveUpdateRelayPush, LIVE_ACTIVITY_SEALED_LIMIT } from "@brewbot/contracts/live-activity-relay";
 import {
   type AndroidNotificationRelayPush,
   NOTIFICATION_SEALED_LIMIT,
   NOTIFICATION_SOUNDS,
   type NotificationSound,
-} from "@openbot/contracts/notification-relay";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { ANDROID_PUSH_TOKEN_PATTERN } from "@openbot/contracts/team-protocol/push-notifications-android-v1";
+} from "@brewbot/contracts/notification-relay";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { ANDROID_PUSH_TOKEN_PATTERN } from "@brewbot/contracts/team-protocol/push-notifications-android-v1";
 import { Effect, Schema } from "effect";
 import { importPKCS8, SignJWT } from "jose";
 

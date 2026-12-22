@@ -1,4 +1,4 @@
-import { Button } from "@openbot/ui";
+import { Button } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

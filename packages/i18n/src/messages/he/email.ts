@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "הדואר נשאר בשרת הדואר.",
   "email.scope.removeTitle": "להסיר את {address}?",
   "email.scope.removeBody":
-    "OpenBot מפסיק לקרוא את תיבת הדואר הזו. הסוכנים והחברים בשרת הזה מאבדים אליה גישה. הדואר נשאר בשרת הדואר.",
+    "BrewBot מפסיק לקרוא את תיבת הדואר הזו. הסוכנים והחברים בשרת הזה מאבדים אליה גישה. הדואר נשאר בשרת הדואר.",
   "email.scope.removeConfirm": "הסרת תיבת הדואר",
   "email.aliases.menu": "כינויים",
   "email.aliases.title": "כינויים של {address}",
@@ -173,7 +173,7 @@ export const messages = {
   "email.toast.syncTitle": "טוען דואר עבור {address}",
   "email.toast.syncProgress": "{loaded} מתוך {total}",
   "email.toast.limitedTitle": "שרת הדואר מגביל את {address}",
-  "email.toast.limitedRetry": "OpenBot ינסה שוב ב־{time}",
+  "email.toast.limitedRetry": "BrewBot ינסה שוב ב־{time}",
 
   "email.compose.new": "אימייל חדש",
   "email.compose.from": "מאת",
@@ -295,7 +295,7 @@ export const messages = {
   "email.connect.appPassword": "סיסמת אפליקציה",
   "email.connect.found": "נמצאו הגדרות עבור {provider}.",
   "email.connect.foundServer": "נמצאו הגדרות שרת.",
-  "email.connect.notFound": "OpenBot לא מצא את הגדרות השרת. יש להזין אותן למטה.",
+  "email.connect.notFound": "BrewBot לא מצא את הגדרות השרת. יש להזין אותן למטה.",
   "email.connect.appPasswordNeeded": "החשבון הזה צריך סיסמת אפליקציה.",
   "email.connect.appPasswordLink": "יצירת סיסמת אפליקציה",
   "email.connect.servers": "הגדרות שרת",
@@ -317,7 +317,7 @@ export const messages = {
   "email.link.copied": "הקישור הועתק",
   "email.link.copyFailed": "לא ניתן להעתיק את הקישור.",
   "email.link.unavailable": "להודעה הזו אין מזהה הודעה, ולכן אין לה קישור.",
-  "email.link.notFound": "OpenBot לא מוצא את ההודעה הזו. היא נמחקה או נמצאת בתיבה שאינך יכול לראות.",
+  "email.link.notFound": "BrewBot לא מוצא את ההודעה הזו. היא נמחקה או נמצאת בתיבה שאינך יכול לראות.",
   "email.link.openFailed": "לא ניתן לפתוח את ההודעה.",
-  "email.link.noServer": "אינך חבר בשרת OpenBot של ההודעה הזו.",
+  "email.link.noServer": "אינך חבר בשרת BrewBot של ההודעה הזו.",
 } as const satisfies PartialTranslation<typeof source>;

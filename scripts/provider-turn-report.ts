@@ -1,6 +1,6 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
-import { AGENT_PROVIDERS } from "@openbot/contracts/agent-providers";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/agent-providers";
 import { Option, Schema } from "effect";
 
 const count = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));

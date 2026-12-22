@@ -1,12 +1,12 @@
-import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
-import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@openbot/contracts/custom-widgets";
-import { GOOGLE_APPS_STOP_ITEM_TYPE_PREFIX } from "@openbot/contracts/google-apps-stop-events";
+import { itemTypeCountsAsUnread } from "@brewbot/contracts/conversation-read";
+import { CUSTOM_WIDGET_EVENT_ITEM_TYPE_PREFIX } from "@brewbot/contracts/custom-widgets";
+import { GOOGLE_APPS_STOP_ITEM_TYPE_PREFIX } from "@brewbot/contracts/google-apps-stop-events";
 import type {
   ConversationMessageAuthor,
   ConversationReadState,
   DirectConversationSnapshot,
   DirectMessage,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   CONTEXT_RESET_ITEM_TYPE,
   DASHBOARD_PAGE_EVENT_ITEM_TYPE_PREFIX,
@@ -17,8 +17,8 @@ import {
   ROUTINE_RUN_EVENT_ITEM_TYPE_PREFIX,
   SETTING_LINK_ITEM_TYPE_PREFIX,
   SKILL_EVENT_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@brewbot/contracts/ipc";
+import type { AgentMessage } from "@brewbot/ui/data";
 
 export type AgentAutoReadEntry =
   | { messageId: string; status: "pending"; optimisticState: ConversationReadState | null }

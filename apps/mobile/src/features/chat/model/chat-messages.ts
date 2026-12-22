@@ -1,5 +1,5 @@
-import type { AgentProviderId, AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
+import type { AgentProviderId, AgentProviderRef } from "@brewbot/contracts/agent-providers";
+import { chatVisualReply } from "@brewbot/contracts/chat-visual";
 import {
   claudeAsideNotesWithLaterNote,
   isAcpNoteItemId,
@@ -8,12 +8,12 @@ import {
   liftsVisualBlock,
   narrationKey,
   showsNarration,
-} from "@openbot/contracts/conversation-narration";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
-import { type CustomWidgetEventAction, customWidgetEvent } from "@openbot/contracts/custom-widgets";
-import { feedbackRequest, feedbackSentIssue } from "@openbot/contracts/feedback";
+} from "@brewbot/contracts/conversation-narration";
+import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
+import { itemTypeCountsAsUnread } from "@brewbot/contracts/conversation-read";
+import { coordinatorText } from "@brewbot/contracts/coordinator-text";
+import { type CustomWidgetEventAction, customWidgetEvent } from "@brewbot/contracts/custom-widgets";
+import { feedbackRequest, feedbackSentIssue } from "@brewbot/contracts/feedback";
 import type {
   AgentContextState,
   AgentExchangeSummary,
@@ -36,7 +36,7 @@ import type {
   SkillSuggestionEvent,
   TurnRetryOffer,
   VideoGenerationInfo,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   CONVERSATION_MEMORY_CHANGES_ITEM_TYPE,
@@ -68,18 +68,18 @@ import {
   signInFailureProvider,
   skillConversationEvent,
   skillSuggestionEvent,
-} from "@openbot/contracts/ipc";
-import { OUTLOOK_MCP_PLUGINS } from "@openbot/contracts/outlook-mcp";
-import type { ConversationUiBlock } from "@openbot/contracts/ui-blocks";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { isNextStepContinuationNotice } from "@openbot/team-client/conversation-visibility";
+} from "@brewbot/contracts/ipc";
+import { OUTLOOK_MCP_PLUGINS } from "@brewbot/contracts/outlook-mcp";
+import type { ConversationUiBlock } from "@brewbot/contracts/ui-blocks";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import { isNextStepContinuationNotice } from "@brewbot/team-client/conversation-visibility";
 import {
   appendMeetMessage,
   type MeetTranscript,
   markMeetWindowEnd,
   meetWorkNote,
-} from "@openbot/team-client/meet-transcript";
+} from "@brewbot/team-client/meet-transcript";
 import { MOBILE_PLUGINS } from "../../marketplace/model/plugin-catalog.generated";
 import { isMobileConnectorId } from "../../servers/model/connectors";
 import { thinkingRowId } from "./turn-thinking";

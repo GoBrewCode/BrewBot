@@ -1,36 +1,36 @@
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
-@import "@openbot/brand/tokens.css";
-@import "@openbot/brand/tokens-light.css";
-@import "@openbot/brand/logo.css";
-@import "@openbot/ui/styles.css";
-@import "@openbot/ui/features/account/otp-input.css";
-@import "@openbot/ui/features/account/auth.css";
-@import "@openbot/ui/styles/sr-only.css";
-@import "@openbot/ui/styles/sliding-tabs.css";
-@import "@openbot/ui/styles/action-menu.css";
-@import "@openbot/ui/styles/scroll-edges.css";
-@import "@openbot/ui/styles/reference-chip.css";
-@import "@openbot/ui/styles/chart.css";
-@import "@openbot/ui/features/conversation/conversation.css";
-@import "@openbot/ui/features/agents/first-agent-setup.css";
-@import "@openbot/ui/features/channels/channel-avatar.css";
-@import "@openbot/ui/features/channels/channel-activity.css";
-@import "@openbot/ui/styles/settings-panel.css";
-@import "@openbot/ui/features/settings/chat-color-picker.css";
-@import "@openbot/ui/features/agents/avatar-editor.css";
+@import "@brewbot/brand/tokens.css";
+@import "@brewbot/brand/tokens-light.css";
+@import "@brewbot/brand/logo.css";
+@import "@brewbot/ui/styles.css";
+@import "@brewbot/ui/features/account/otp-input.css";
+@import "@brewbot/ui/features/account/auth.css";
+@import "@brewbot/ui/styles/sr-only.css";
+@import "@brewbot/ui/styles/sliding-tabs.css";
+@import "@brewbot/ui/styles/action-menu.css";
+@import "@brewbot/ui/styles/scroll-edges.css";
+@import "@brewbot/ui/styles/reference-chip.css";
+@import "@brewbot/ui/styles/chart.css";
+@import "@brewbot/ui/features/conversation/conversation.css";
+@import "@brewbot/ui/features/agents/first-agent-setup.css";
+@import "@brewbot/ui/features/channels/channel-avatar.css";
+@import "@brewbot/ui/features/channels/channel-activity.css";
+@import "@brewbot/ui/styles/settings-panel.css";
+@import "@brewbot/ui/features/settings/chat-color-picker.css";
+@import "@brewbot/ui/features/agents/avatar-editor.css";
 
 @source "../../../packages/ui/src";
 
 :root {
   color-scheme: dark;
-  --ext-canvas: var(--openbot-bg-native-canvas);
-  --ext-control: var(--openbot-bg-grouped);
-  --ext-control-active: var(--openbot-bg-control-active);
+  --ext-canvas: var(--brewbot-bg-native-canvas);
+  --ext-control: var(--brewbot-bg-grouped);
+  --ext-control-active: var(--brewbot-bg-control-active);
   --ext-bubble-agent: color-mix(in srgb, var(--ext-control) 60%, var(--ext-canvas));
   --ext-ease-push: cubic-bezier(0.32, 0.72, 0, 1);
   --ext-menu-ease: cubic-bezier(0, 0, 0.58, 1);
-  font-family: var(--openbot-font-sans);
+  font-family: var(--brewbot-font-sans);
 }
 
 :root[data-openbot-color-scheme="light"] {
@@ -50,7 +50,7 @@ body,
 body {
   overflow: hidden;
   background: var(--ext-canvas);
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,7 +69,7 @@ textarea {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--openbot-text-muted);
+  outline: 2px solid var(--brewbot-text-muted);
   outline-offset: 2px;
 }
 
@@ -104,8 +104,8 @@ textarea:focus-visible {
 }
 
 .ext-app-signin-compact .account-login-brand-lockup {
-  gap: var(--openbot-space-3);
-  margin-bottom: var(--openbot-space-6);
+  gap: var(--brewbot-space-3);
+  margin-bottom: var(--brewbot-space-6);
 }
 
 .ext-app-signin-compact .account-login-logo {
@@ -114,27 +114,27 @@ textarea:focus-visible {
 }
 
 .ext-app-signin-compact .account-login-wordmark {
-  font-size: var(--openbot-text-2xl);
+  font-size: var(--brewbot-text-2xl);
 }
 
 .ext-connection-notice.ui-alert {
-  grid-template-columns: var(--openbot-icon-md) minmax(0, 1fr) auto;
-  column-gap: var(--openbot-space-2);
-  row-gap: var(--openbot-space-1);
-  min-height: calc(var(--openbot-control-xs) + 2 * var(--openbot-space-2));
-  padding: var(--openbot-space-2) var(--openbot-space-2) var(--openbot-space-2) var(--openbot-space-3);
+  grid-template-columns: var(--brewbot-icon-md) minmax(0, 1fr) auto;
+  column-gap: var(--brewbot-space-2);
+  row-gap: var(--brewbot-space-1);
+  min-height: calc(var(--brewbot-control-xs) + 2 * var(--brewbot-space-2));
+  padding: var(--brewbot-space-2) var(--brewbot-space-2) var(--brewbot-space-2) var(--brewbot-space-3);
   text-align: start;
 }
 
 .ext-connection-notice .ui-alert-title {
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .ext-connection-toggle.ui-button {
   max-width: 100%;
   border: 0;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
   color: inherit;
   font: inherit;
   text-align: start;
@@ -143,10 +143,10 @@ textarea:focus-visible {
 
 .ext-connection-chevron {
   flex: none;
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
-  color: var(--openbot-text-muted);
-  transition: transform var(--openbot-duration-fast) var(--openbot-ease-out);
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
+  color: var(--brewbot-text-muted);
+  transition: transform var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .ext-connection-chevron[data-open="true"] {
@@ -155,10 +155,10 @@ textarea:focus-visible {
 
 .ext-connection-details {
   grid-column: 2 / -1;
-  padding: 0 var(--openbot-space-1) var(--openbot-space-1) 0;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  padding: 0 var(--brewbot-space-1) var(--brewbot-space-1) 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .ext-connection-details p {
@@ -167,7 +167,7 @@ textarea:focus-visible {
 
 .ext-connection-tips {
   display: grid;
-  gap: var(--openbot-space-0-5);
+  gap: var(--brewbot-space-0-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -175,7 +175,7 @@ textarea:focus-visible {
 
 .ext-connection-tips li {
   display: grid;
-  grid-template-columns: var(--openbot-space-3) minmax(0, 1fr);
+  grid-template-columns: var(--brewbot-space-3) minmax(0, 1fr);
 }
 
 .ext-connection-tips li::before {
@@ -183,18 +183,18 @@ textarea:focus-visible {
   width: 4px;
   height: 4px;
   margin-top: 7px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: currentColor;
 }
 
 .ext-app-signin-card {
   display: grid;
   justify-items: center;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-6) var(--openbot-space-4) var(--openbot-space-3);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-bubble);
-  background: var(--openbot-bg-surface);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-6) var(--brewbot-space-4) var(--brewbot-space-3);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-bubble);
+  background: var(--brewbot-bg-surface);
   text-align: center;
 }
 
@@ -204,16 +204,16 @@ textarea:focus-visible {
 
 .ext-app-signin-title {
   margin: 0;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-2xl);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-2xl);
   font-weight: 580;
   letter-spacing: -0.02em;
 }
 
 .ext-app-signin-text {
-  margin: calc(var(--openbot-space-2) * -1) 0 0;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-md);
+  margin: calc(var(--brewbot-space-2) * -1) 0 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-md);
   text-wrap: balance;
 }
 
@@ -222,12 +222,12 @@ textarea:focus-visible {
   min-width: 0;
   max-width: 100%;
   align-items: center;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-1) var(--openbot-space-3) var(--openbot-space-1) var(--openbot-space-1);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-pill);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-1) var(--brewbot-space-3) var(--brewbot-space-1) var(--brewbot-space-1);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-pill);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
 }
 
 .ext-app-signin-account > span:last-child {
@@ -242,17 +242,17 @@ textarea:focus-visible {
   width: 20px;
   height: 20px;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-accent-soft);
-  color: var(--openbot-accent-text);
-  font-size: var(--openbot-text-sm);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-accent-soft);
+  color: var(--brewbot-accent-text);
+  font-size: var(--brewbot-text-sm);
   font-weight: 650;
 }
 
 .ext-app-signin-digits {
   display: flex;
-  gap: var(--openbot-space-2);
-  margin: var(--openbot-space-1) 0;
+  gap: var(--brewbot-space-2);
+  margin: var(--brewbot-space-1) 0;
 }
 
 .ext-app-signin-digits > span {
@@ -260,10 +260,10 @@ textarea:focus-visible {
   width: 64px;
   height: 80px;
   place-items: center;
-  border: 1px solid var(--openbot-border-strong);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
   font-size: 44px;
   font-weight: 620;
   letter-spacing: -0.03em;
@@ -275,9 +275,9 @@ textarea:focus-visible {
   width: 56px;
   height: 56px;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger-text);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-danger-soft);
+  color: var(--brewbot-danger-text);
 }
 
 .ext-app-signin-result svg {
@@ -296,7 +296,7 @@ textarea:focus-visible {
   padding: 24px;
   text-align: center;
   font-size: 15px;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .ext-state p {
@@ -306,7 +306,7 @@ textarea:focus-visible {
 .ext-text-button {
   border: 0;
   padding: 6px 10px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--ext-control);
   cursor: pointer;
   font-size: 14px;
@@ -351,22 +351,22 @@ textarea:focus-visible {
 
 .ext-connect-title {
   margin: 0;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 26px;
-  font-weight: var(--openbot-weight-bold);
+  font-weight: var(--brewbot-weight-bold);
   line-height: 32px;
   letter-spacing: -0.52px;
 }
 
 .ext-connect-caption {
   margin: 0;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 13px;
   line-height: 18px;
 }
 
 .ext-connect-caption[data-failed] {
-  color: var(--openbot-danger);
+  color: var(--brewbot-danger);
 }
 
 .ext-connect-row .ext-connect-caption {
@@ -382,9 +382,9 @@ textarea:focus-visible {
   flex: none;
   place-items: center;
   border: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--ext-control);
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
   transition: background-color 150ms ease-out;
 }
@@ -414,7 +414,7 @@ textarea:focus-visible {
   padding: 0 12px;
   border-radius: 16px;
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
   text-align: start;
   transition: background-color 150ms ease-out;
@@ -440,12 +440,12 @@ textarea:focus-visible {
 
 .ext-connect-row-name {
   font-size: 16px;
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
   line-height: 21px;
 }
 
 .ext-connect-row[aria-current="true"] .ext-connect-row-name {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
 }
 
 .ext-connect-account {
@@ -454,7 +454,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 10px;
   margin: 0 0 8px;
-  border-top: 1px solid var(--openbot-border);
+  border-top: 1px solid var(--brewbot-border);
   padding: 16px 0 8px 12px;
 }
 
@@ -467,9 +467,9 @@ textarea:focus-visible {
   overflow: hidden;
   border-radius: 50%;
   background: var(--ext-control-active);
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 12px;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .ext-connect-avatar img {
@@ -479,14 +479,14 @@ textarea:focus-visible {
 }
 
 .ext-connect-account-name {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 14px;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   line-height: 19px;
 }
 
 .ext-connect-account-email {
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   font-size: 12.5px;
   line-height: 16px;
 }
@@ -499,12 +499,12 @@ textarea:focus-visible {
   gap: 6px;
   border: 0;
   padding: 0 12px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--ext-control);
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
   font-size: 13px;
-  font-weight: var(--openbot-weight-medium);
+  font-weight: var(--brewbot-weight-medium);
   transition: background-color 150ms ease-out;
 }
 
@@ -535,7 +535,7 @@ textarea:focus-visible {
   place-items: center;
   border-radius: 24px;
   background: var(--ext-control);
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-connect-empty-text {
@@ -546,9 +546,9 @@ textarea:focus-visible {
 
 .ext-connect-empty-title {
   margin: 0;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-size: 18px;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   line-height: 24px;
 }
 
@@ -575,13 +575,13 @@ textarea:focus-visible {
   min-width: 192px;
   max-width: 300px;
   overflow: hidden;
-  padding: var(--openbot-space-1-5);
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-sheet);
+  padding: var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-sheet);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--openbot-text-primary) 5%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--openbot-text-primary) 11%, transparent),
-    0 12px 32px var(--openbot-shadow-menu);
+    inset 0 1px 0 color-mix(in srgb, var(--brewbot-text-primary) 5%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brewbot-text-primary) 11%, transparent),
+    0 12px 32px var(--brewbot-shadow-menu);
   transform-origin: top;
   animation: ext-menu-in 200ms var(--ext-menu-ease) both;
 }
@@ -608,16 +608,16 @@ textarea:focus-visible {
 .ext-menu-item {
   display: flex;
   width: 100%;
-  height: var(--openbot-control-md);
+  height: var(--brewbot-control-md);
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   border: 0;
-  padding: var(--openbot-space-1-5) 10px;
+  padding: var(--brewbot-space-1-5) 10px;
   border-radius: 10px;
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
-  font-size: var(--openbot-text-lg);
+  font-size: var(--brewbot-text-lg);
   text-align: start;
   transition:
     transform 200ms var(--ext-menu-ease),
@@ -629,7 +629,7 @@ textarea:focus-visible {
 }
 
 .ext-menu-item:hover {
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
 }
 
 .ext-menu-item > svg {
@@ -646,16 +646,16 @@ textarea:focus-visible {
 
 .ext-menu-separator {
   height: 1px;
-  margin: var(--openbot-space-1-5) calc(var(--openbot-space-1-5) * -1);
+  margin: var(--brewbot-space-1-5) calc(var(--brewbot-space-1-5) * -1);
   border: 0;
-  background: var(--openbot-border);
+  background: var(--brewbot-border);
 }
 
 .ext-menu-label {
   margin: 0;
-  padding: var(--openbot-space-1-5) 10px;
-  font-size: var(--openbot-text-sm);
-  color: var(--openbot-text-muted);
+  padding: var(--brewbot-space-1-5) 10px;
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-menu-chevron {
@@ -716,7 +716,7 @@ textarea:focus-visible {
   min-height: 0;
   flex: 1;
   overflow-y: auto;
-  padding-bottom: var(--openbot-space-2);
+  padding-bottom: var(--brewbot-space-2);
   scrollbar-width: none;
 }
 
@@ -728,25 +728,25 @@ textarea:focus-visible {
   flex: none;
   align-items: center;
   padding: 2px 3px 0 10px;
-  border-bottom: 1px solid var(--openbot-border);
+  border-bottom: 1px solid var(--brewbot-border);
 }
 
 .ph-server {
   display: flex;
   min-width: 0;
   max-width: 100%;
-  height: var(--openbot-control-sm);
+  height: var(--brewbot-control-sm);
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   border: 0;
-  padding: 0 var(--openbot-space-2) 0 var(--openbot-space-1);
-  border-radius: var(--openbot-radius-pill);
+  padding: 0 var(--brewbot-space-2) 0 var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-pill);
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-semibold);
-  line-height: var(--openbot-leading-md);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
+  line-height: var(--brewbot-leading-md);
 }
 
 .ph-server:hover,
@@ -755,8 +755,8 @@ textarea:focus-visible {
 }
 
 .ph-server-mark {
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
+  width: var(--brewbot-icon-lg);
+  height: var(--brewbot-icon-lg);
   flex: none;
 }
 
@@ -769,12 +769,12 @@ textarea:focus-visible {
 
 .ph-server-chevron {
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ph-menu-mark {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
   flex: none;
 }
 
@@ -786,7 +786,7 @@ textarea:focus-visible {
 .ph-offline {
   margin: 8px 20px;
   font-size: 13px;
-  color: var(--openbot-warning);
+  color: var(--brewbot-warning);
 }
 
 .ph-pins {
@@ -818,7 +818,7 @@ textarea:focus-visible {
   overflow: hidden;
   font-size: 12.5px;
   line-height: 16px;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -839,9 +839,9 @@ textarea:focus-visible {
   height: 20px;
   padding: 0 5px;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-felt-plum-bottom);
-  color: var(--openbot-felt-cream);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-felt-plum-bottom);
+  color: var(--brewbot-felt-cream);
   box-shadow: 0 0 0 4px var(--ext-canvas);
   font-size: 12px;
   font-weight: 800;
@@ -857,7 +857,7 @@ textarea:focus-visible {
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ph-row {
@@ -870,16 +870,16 @@ textarea:focus-visible {
   margin: 0 8px 2px;
   border: 0;
   padding: 6px 8px;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
   background: transparent;
   cursor: pointer;
   text-align: start;
   transition: background-color 150ms var(--ext-menu-ease);
-  animation: ph-row-in 240ms var(--openbot-ease-out) backwards;
+  animation: ph-row-in 240ms var(--brewbot-ease-out) backwards;
 }
 
 .ph-row:hover {
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
 }
 
 .ph-row .ph-avatar > .agent-avatar {
@@ -894,7 +894,7 @@ textarea:focus-visible {
   min-width: 15px;
   height: 15px;
   padding: 0 3px;
-  background: linear-gradient(to bottom, var(--openbot-felt-plum-top), var(--openbot-felt-plum-bottom));
+  background: linear-gradient(to bottom, var(--brewbot-felt-plum-top), var(--brewbot-felt-plum-bottom));
   box-shadow: 0 0 0 2.5px var(--ext-canvas);
   font-size: 9.5px;
 }
@@ -933,14 +933,14 @@ textarea:focus-visible {
   flex: none;
   font-size: 12px;
   line-height: 16px;
-  color: var(--openbot-text-readable);
+  color: var(--brewbot-text-readable);
 }
 
 .ph-row-preview {
   overflow: hidden;
   font-size: 13px;
   line-height: 17px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -949,14 +949,14 @@ textarea:focus-visible {
   margin: 0;
   padding: 16px 20px;
   font-size: 14px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-field.ph-search {
   flex-direction: row;
   align-items: center;
-  gap: var(--openbot-space-2);
-  color: var(--openbot-text-muted);
+  gap: var(--brewbot-space-2);
+  color: var(--brewbot-text-muted);
 }
 
 .ph-search > svg {
@@ -971,13 +971,13 @@ textarea:focus-visible {
   padding: 4px 0;
   outline: none;
   background: transparent;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-lg);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-lg);
   line-height: 20px;
 }
 
 .ph-search input::placeholder {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ch-chat {
@@ -997,26 +997,26 @@ textarea:focus-visible {
   align-items: center;
   gap: 2px;
   padding: 2px 3px 0 4px;
-  border-bottom: 1px solid var(--openbot-border);
+  border-bottom: 1px solid var(--brewbot-border);
 }
 
 .ch-back {
   display: grid;
-  width: var(--openbot-control-sm);
-  height: var(--openbot-control-sm);
+  width: var(--brewbot-control-sm);
+  height: var(--brewbot-control-sm);
   flex: none;
   place-items: center;
   border: 0;
   padding: 0;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   background: transparent;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
 }
 
 .ch-back:hover {
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
-  color: var(--openbot-text-primary);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
+  color: var(--brewbot-text-primary);
 }
 
 .ch-back:active,
@@ -1028,17 +1028,17 @@ textarea:focus-visible {
   display: flex;
   min-width: 0;
   max-width: 100%;
-  height: var(--openbot-control-sm);
+  height: var(--brewbot-control-sm);
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   border: 0;
-  padding: 0 var(--openbot-space-2) 0 var(--openbot-space-1);
-  border-radius: var(--openbot-radius-pill);
+  padding: 0 var(--brewbot-space-2) 0 var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-pill);
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
 }
 
 .ch-title:hover:not(:disabled),
@@ -1051,16 +1051,16 @@ textarea:focus-visible {
 }
 
 .ch-title-mark.agent-avatar {
-  --agent-avatar-optical-offset: calc(var(--openbot-icon-lg) * -0.16);
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
+  --agent-avatar-optical-offset: calc(var(--brewbot-icon-lg) * -0.16);
+  width: var(--brewbot-icon-lg);
+  height: var(--brewbot-icon-lg);
 }
 
 .ch-title-name {
   min-width: 0;
   flex: 0 1 auto;
   overflow: hidden;
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--brewbot-weight-semibold);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1069,14 +1069,14 @@ textarea:focus-visible {
   min-width: 0;
   flex: 0 100 auto;
   overflow: hidden;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .ch-title-chevron {
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-chat-menu {
@@ -1109,7 +1109,7 @@ textarea:focus-visible {
   align-self: flex-end;
   background: var(--ext-agent);
   color: var(--ext-on-agent);
-  animation: ch-up-in 240ms var(--openbot-ease-out) backwards;
+  animation: ch-up-in 240ms var(--brewbot-ease-out) backwards;
 }
 
 .ch-files {
@@ -1131,8 +1131,8 @@ textarea:focus-visible {
   align-self: flex-start;
   white-space: normal;
   background: var(--ext-bubble-agent);
-  color: var(--openbot-text-primary);
-  animation: ch-fade-in 220ms var(--openbot-ease-out) backwards;
+  color: var(--brewbot-text-primary);
+  animation: ch-fade-in 220ms var(--brewbot-ease-out) backwards;
 }
 
 @keyframes ch-up-in {
@@ -1164,7 +1164,7 @@ textarea:focus-visible {
 
 .ch-empty span {
   font-size: 14px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-bottom-bar {
@@ -1181,14 +1181,14 @@ textarea:focus-visible {
   flex-direction: column;
   justify-content: center;
   padding: 8px 10px;
-  border: 1px solid var(--openbot-border-strong);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: 24px;
-  background: var(--openbot-bg-surface);
+  background: var(--brewbot-bg-surface);
   transition: border-color 150ms var(--ext-menu-ease);
 }
 
 .ext-field:focus-within {
-  border-color: var(--openbot-text-dim);
+  border-color: var(--brewbot-text-dim);
 }
 
 .ch-bottom {
@@ -1203,7 +1203,7 @@ textarea:focus-visible {
 .ch-field {
   display: flex;
   align-items: flex-end;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
 }
 
 .ch-field textarea {
@@ -1216,8 +1216,8 @@ textarea:focus-visible {
   outline: none;
   resize: none;
   background: transparent;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-lg);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-lg);
   line-height: 20px;
 }
 
@@ -1227,7 +1227,7 @@ textarea:focus-visible {
 }
 
 .ch-field textarea::placeholder {
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ch-send {
@@ -1238,9 +1238,9 @@ textarea:focus-visible {
   place-items: center;
   border: 0;
   padding: 0;
-  border-radius: var(--openbot-radius-pill);
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
-  color: var(--openbot-text-muted);
+  border-radius: var(--brewbot-radius-pill);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
   transition:
     background-color 150ms var(--ext-menu-ease),
@@ -1249,7 +1249,7 @@ textarea:focus-visible {
 }
 
 .ch-send[data-ready] {
-  background: var(--openbot-text-primary);
+  background: var(--brewbot-text-primary);
   color: var(--ext-canvas);
 }
 
@@ -1270,9 +1270,9 @@ textarea:focus-visible {
   place-items: center;
   border: 0;
   padding: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
   transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -1295,8 +1295,8 @@ textarea:focus-visible {
 }
 
 .ch-mic-stop {
-  color: var(--openbot-danger);
-  fill: var(--openbot-danger);
+  color: var(--brewbot-danger);
+  fill: var(--brewbot-danger);
   opacity: 0;
   transform: scale(0.75);
 }
@@ -1333,14 +1333,14 @@ textarea:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--openbot-danger);
+  background: var(--brewbot-danger);
   animation: ch-strip-breathe 700ms cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
 }
 
 .ch-strip-time {
   min-width: 34px;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1369,7 +1369,7 @@ textarea:focus-visible {
 .ch-wave-bar {
   width: 3px;
   border-radius: 1.5px;
-  background: var(--ext-agent, var(--openbot-text-primary));
+  background: var(--ext-agent, var(--brewbot-text-primary));
 }
 
 @keyframes ch-strip-in {
@@ -1420,23 +1420,23 @@ textarea:focus-visible {
 
 .ph-create {
   display: grid;
-  width: var(--openbot-control-sm);
-  height: var(--openbot-control-sm);
+  width: var(--brewbot-control-sm);
+  height: var(--brewbot-control-sm);
   flex: none;
   place-items: center;
   margin-inline-start: auto;
   border: 0;
   padding: 0;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   background: transparent;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
 }
 
 .ph-create:hover,
 .ph-create[aria-expanded="true"] {
   background: var(--ext-control-active);
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .ph-create:active {
@@ -1459,7 +1459,7 @@ textarea:focus-visible {
   gap: 4px;
   border: 0;
   padding: 2px 6px 2px 2px;
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--brewbot-radius-sm);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -1467,7 +1467,7 @@ textarea:focus-visible {
 }
 
 .ph-folder-toggle:hover {
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .ph-folder-toggle span {
@@ -1489,7 +1489,7 @@ textarea:focus-visible {
   margin: 0;
   padding: 4px 20px 8px calc(34px + var(--ph-folder-depth, 0) * 12px);
   font-size: 13px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ph-avatar .channel-avatar {
@@ -1505,7 +1505,7 @@ textarea:focus-visible {
 }
 
 .ch-channel-title .channel-avatar {
-  --agent-row-avatar-size: var(--openbot-icon-lg);
+  --agent-row-avatar-size: var(--brewbot-icon-lg);
   flex: none;
 }
 
@@ -1518,7 +1518,7 @@ textarea:focus-visible {
   border: 0;
   padding: 0 4px;
   background: transparent;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
   font-size: 12.5px;
   font-weight: 600;
@@ -1543,8 +1543,8 @@ textarea:focus-visible {
 .ext-form-title {
   margin: 0;
   overflow: hidden;
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-semibold);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1554,7 +1554,7 @@ textarea:focus-visible {
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  gap: var(--openbot-space-4);
+  gap: var(--brewbot-space-4);
   overflow-y: auto;
   padding: 16px;
 }
@@ -1577,17 +1577,17 @@ textarea:focus-visible {
 }
 
 .ext-form-members legend {
-  margin-bottom: var(--openbot-space-2);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-semibold);
+  margin-bottom: var(--brewbot-space-2);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .ext-form-search {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  margin-bottom: var(--openbot-space-2);
-  color: var(--openbot-text-muted);
+  gap: var(--brewbot-space-2);
+  margin-bottom: var(--brewbot-space-2);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-form-member {
@@ -1596,7 +1596,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 6px 8px;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
   cursor: pointer;
 }
 
@@ -1607,7 +1607,7 @@ textarea:focus-visible {
 }
 
 .ext-form-member:hover {
-  background: color-mix(in srgb, var(--openbot-text-primary) 6%, transparent);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 6%, transparent);
 }
 
 .ext-form-face {
@@ -1648,23 +1648,23 @@ textarea:focus-visible {
 }
 
 .ph-outbox {
-  --ph-outbox-tone: var(--openbot-warning);
+  --ph-outbox-tone: var(--brewbot-warning);
 
   display: grid;
   margin: 8px 12px 4px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ph-outbox-tone) 32%, transparent);
-  border-radius: var(--openbot-radius-card);
+  border-radius: var(--brewbot-radius-card);
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--ph-outbox-tone) 12%, var(--openbot-bg-surface)),
-    color-mix(in srgb, var(--ph-outbox-tone) 5%, var(--openbot-bg-surface))
+    color-mix(in srgb, var(--ph-outbox-tone) 12%, var(--brewbot-bg-surface)),
+    color-mix(in srgb, var(--ph-outbox-tone) 5%, var(--brewbot-bg-surface))
   );
-  animation: ph-outbox-in 220ms var(--openbot-ease-out) both;
+  animation: ph-outbox-in 220ms var(--brewbot-ease-out) both;
 }
 
 .ph-outbox[data-done] {
-  --ph-outbox-tone: var(--openbot-success);
+  --ph-outbox-tone: var(--brewbot-success);
 }
 
 .ph-outbox-head {
@@ -1675,7 +1675,7 @@ textarea:focus-visible {
   border: 0;
   padding: 10px 12px;
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   cursor: pointer;
   font: inherit;
   font-size: 13.5px;
@@ -1690,9 +1690,9 @@ textarea:focus-visible {
   flex: none;
   place-items: center;
   padding: 0 7px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: var(--ph-outbox-tone);
-  color: var(--openbot-bg-canvas);
+  color: var(--brewbot-bg-canvas);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -1700,7 +1700,7 @@ textarea:focus-visible {
 
 .ph-outbox-done {
   flex: none;
-  color: var(--openbot-success);
+  color: var(--brewbot-success);
 }
 
 .ph-outbox-title {
@@ -1713,8 +1713,8 @@ textarea:focus-visible {
 
 .ph-outbox-chevron {
   flex: none;
-  color: var(--openbot-text-muted);
-  transition: transform 200ms var(--openbot-ease-out);
+  color: var(--brewbot-text-muted);
+  transition: transform 200ms var(--brewbot-ease-out);
 }
 
 .ph-outbox[data-open] .ph-outbox-chevron {
@@ -1724,7 +1724,7 @@ textarea:focus-visible {
 .ph-outbox-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms var(--openbot-ease-out);
+  transition: grid-template-rows 220ms var(--brewbot-ease-out);
 }
 
 .ph-outbox[data-open] .ph-outbox-body {
@@ -1755,7 +1755,7 @@ textarea:focus-visible {
   padding: 7px 4px;
   border-top: 1px solid color-mix(in srgb, var(--ph-outbox-tone) 18%, transparent);
   font-size: 13px;
-  transition: opacity 200ms var(--openbot-ease-out);
+  transition: opacity 200ms var(--brewbot-ease-out);
 }
 
 .ph-outbox-row[data-sent] {
@@ -1771,8 +1771,8 @@ textarea:focus-visible {
 }
 
 .ph-outbox-row[data-sent] .ph-outbox-mark {
-  color: var(--openbot-success);
-  animation: ph-outbox-pop 220ms var(--openbot-ease-out);
+  color: var(--brewbot-success);
+  animation: ph-outbox-pop 220ms var(--brewbot-ease-out);
 }
 
 .ph-outbox-dot {
@@ -1792,7 +1792,7 @@ textarea:focus-visible {
 
 .ph-outbox-handle {
   overflow: hidden;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -1800,26 +1800,26 @@ textarea:focus-visible {
 
 .ph-outbox-snippet {
   overflow: hidden;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .ph-outbox-age {
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .ph-outbox-row[data-sent] .ph-outbox-age {
-  color: var(--openbot-success-text);
+  color: var(--brewbot-success-text);
 }
 
 .ph-outbox-foot {
   margin: 0;
   padding: 6px 12px 2px;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   font-size: 12px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
@@ -1833,9 +1833,9 @@ textarea:focus-visible {
   gap: 6px;
   margin: 4px 12px 12px;
   border: 0;
-  border-radius: var(--openbot-radius-md);
+  border-radius: var(--brewbot-radius-md);
   background: color-mix(in srgb, var(--ph-outbox-tone) 18%, transparent);
-  color: var(--openbot-warning-text);
+  color: var(--brewbot-warning-text);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -1890,7 +1890,7 @@ textarea:focus-visible {
 
 .ext-settings-rows > * + *,
 .ext-settings-panel-inner > * + * {
-  border-top: 1px solid var(--openbot-border);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .ext-settings-row {
@@ -1905,11 +1905,11 @@ textarea:focus-visible {
   gap: 8px;
   border: 0;
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
   font: inherit;
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-medium);
-  line-height: var(--openbot-leading-md);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-md);
   text-align: start;
   cursor: pointer;
 }
@@ -1919,16 +1919,16 @@ textarea:focus-visible {
 }
 
 .ext-settings-value {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
 .ext-settings-chevron {
   flex: none;
-  color: var(--openbot-text-muted);
-  transition: transform 220ms var(--openbot-ease-out);
+  color: var(--brewbot-text-muted);
+  transition: transform 220ms var(--brewbot-ease-out);
 }
 
 .ext-settings-disclosure[data-open] .ext-settings-chevron {
@@ -1938,7 +1938,7 @@ textarea:focus-visible {
 .ext-settings-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms var(--openbot-ease-out);
+  transition: grid-template-rows 220ms var(--brewbot-ease-out);
 }
 
 .ext-settings-disclosure[data-open] .ext-settings-panel {
@@ -1961,7 +1961,7 @@ textarea:focus-visible {
   padding: 0 4px 12px;
   font-size: 13px;
   line-height: 1.45;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-settings-site + .ext-settings-note {
@@ -1980,7 +1980,7 @@ textarea:focus-visible {
 
 .ext-settings-site > svg {
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .ext-settings-site-name {
@@ -1998,9 +1998,9 @@ textarea:focus-visible {
   height: 28px;
   place-items: center;
   border: 0;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: transparent;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
   cursor: pointer;
   transition:
     background-color 150ms ease-out,
@@ -2008,8 +2008,8 @@ textarea:focus-visible {
 }
 
 .ext-settings-remove:hover {
-  background: color-mix(in srgb, var(--openbot-danger) 12%, transparent);
-  color: var(--openbot-danger);
+  background: color-mix(in srgb, var(--brewbot-danger) 12%, transparent);
+  color: var(--brewbot-danger);
 }
 
 .ext-settings-remove:active {
@@ -2037,21 +2037,21 @@ textarea:focus-visible {
 }
 
 .ext-ask {
-  --ext-ask-tone: var(--openbot-accent);
+  --ext-ask-tone: var(--brewbot-accent);
 
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
   border: 1px solid color-mix(in srgb, var(--ext-ask-tone) 40%, transparent);
-  border-radius: var(--openbot-radius-card);
-  background: color-mix(in srgb, var(--ext-ask-tone) 8%, var(--openbot-bg-surface));
+  border-radius: var(--brewbot-radius-card);
+  background: color-mix(in srgb, var(--ext-ask-tone) 8%, var(--brewbot-bg-surface));
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
-  animation: ph-outbox-in 220ms var(--openbot-ease-out) both;
+  animation: ph-outbox-in 220ms var(--brewbot-ease-out) both;
 }
 
 .ext-ask:not([data-kind="site"]) {
-  --ext-ask-tone: var(--openbot-warning);
+  --ext-ask-tone: var(--brewbot-warning);
 }
 
 .ext-ask-head {
@@ -2066,7 +2066,7 @@ textarea:focus-visible {
   height: 28px;
   flex: none;
   place-items: center;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--brewbot-radius-pill);
   background: color-mix(in srgb, var(--ext-ask-tone) 22%, transparent);
   color: var(--ext-ask-tone);
 }
@@ -2084,7 +2084,7 @@ textarea:focus-visible {
   margin: 0;
   padding-inline-start: 38px;
   font-size: 13px;
-  color: var(--openbot-text-secondary);
+  color: var(--brewbot-text-secondary);
   overflow-wrap: anywhere;
 }
 
@@ -2092,7 +2092,7 @@ textarea:focus-visible {
   margin: 0;
   padding-inline-start: 38px;
   font-size: 12.5px;
-  color: var(--openbot-warning);
+  color: var(--brewbot-warning);
 }
 
 .ext-ask-buttons {

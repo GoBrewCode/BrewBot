@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { TURNSTILE_ORIGIN } from "./human-check-csp";
 
 const HUMAN_CHECK_API = "/v1/auth/human-check";

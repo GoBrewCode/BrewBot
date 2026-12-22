@@ -1,5 +1,5 @@
-import { PlatformLogo } from "@openbot/brand";
-import type { MobileConnectedDevice } from "@openbot/contracts/ipc";
+import { PlatformLogo } from "@brewbot/brand";
+import type { MobileConnectedDevice } from "@brewbot/contracts/ipc";
 import {
   Button,
   buttonVariants,
@@ -18,7 +18,7 @@ import {
   Smartphone,
   Text,
   Trash2,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import {

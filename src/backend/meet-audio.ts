@@ -8,7 +8,7 @@ export function installMeetListener(
 ) {
   if (location.origin !== origin || location.pathname !== path || window !== window.top) return;
   const audio = new AudioContext({ sampleRate: 48000 });
-  const camera = { deviceId: "openbot-avatar", groupId: "openbot-call", kind: "videoinput", label: "OpenBot" };
+  const camera = { deviceId: "openbot-avatar", groupId: "openbot-call", kind: "videoinput", label: "BrewBot" };
   if (avatar) {
     const query = navigator.permissions.query.bind(navigator.permissions);
     const virtualCamera = Object.assign(new EventTarget(), { name: "camera", state: "granted", onchange: null });
@@ -30,7 +30,7 @@ export function installMeetListener(
       value: async () => [
         hiddenDevice("audioinput"),
         avatar ? { ...camera, toJSON: () => camera } : hiddenDevice("videoinput"),
-        { deviceId: "default", groupId: "openbot-call", kind: "audiooutput", label: "OpenBot" },
+        { deviceId: "default", groupId: "openbot-call", kind: "audiooutput", label: "BrewBot" },
       ],
     },
     getUserMedia: {

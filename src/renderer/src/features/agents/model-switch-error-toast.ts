@@ -1,7 +1,7 @@
-import { matchingSourceKeys } from "@openbot/i18n";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+import { matchingSourceKeys } from "@brewbot/i18n";
+import { classifyFailure } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import { currentText } from "@brewbot/ui/text";
 import { agentErrorDetails, readableAgentError, remoteAgentError } from "./agent-error-text";
 
 export function showModelSwitchErrorToast(input: {

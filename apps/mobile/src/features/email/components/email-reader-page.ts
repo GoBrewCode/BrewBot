@@ -3,7 +3,7 @@ import {
   EMAIL_CID_ATTRIBUTE,
   type EmailHtmlContent,
   emailHtmlDocument,
-} from "@openbot/brand/email-html";
+} from "@brewbot/brand/email-html";
 
 const MAX_PAGE_HEIGHT = 100_000;
 const MIN_SCALE = 0.25;

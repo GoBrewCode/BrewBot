@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OpenBotMigration } from "./migration";
+import type { BrewBotMigration } from "./migration";
 
 export const V79_WORKFLOW_RUN_SOURCE_SQL =
   "source TEXT NOT NULL CHECK(source IN ('manual', 'schedule', 'webhook', 'github', 'discord', 'telegram', 'slack', 'email')),";
@@ -45,7 +45,7 @@ function addEmailWorkflows(db: DatabaseSync): void {
   db.exec(V79_WORKFLOW_RUN_INDEXES_SQL);
 }
 
-export const migration: OpenBotMigration = {
+export const migration: BrewBotMigration = {
   version: 79,
   name: "email-workflows",
   disableForeignKeys: true,

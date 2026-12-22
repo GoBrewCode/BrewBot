@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { COMPUTER_USE_MCP_SERVER_NAME } from "@openbot/contracts/ipc";
+import { COMPUTER_USE_MCP_SERVER_NAME } from "@brewbot/contracts/ipc";
 
 export const COMPUTER_USE_GUIDE_URI = "skill://cua-driver/SKILL.md";
 
@@ -9,7 +9,7 @@ export function piMcpServerName(kind: "external" | "local", name: string): strin
 
 const PI_OPENBOT_TOOL_PREFIX = `mcp__${piMcpServerName("local", "openbot")}__`;
 
-export function piOpenBotToolName(tool: string | null): string | null {
+export function piBrewBotToolName(tool: string | null): string | null {
   return tool?.startsWith(PI_OPENBOT_TOOL_PREFIX) ? tool.slice(PI_OPENBOT_TOOL_PREFIX.length) : null;
 }
 

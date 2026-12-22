@@ -1,6 +1,6 @@
-import type { ClientAgentModelOption, TeamMemberSummary } from "@openbot/contracts/ipc";
-import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
-import { EmailView } from "@openbot/ui/features/email/EmailView";
+import type { ClientAgentModelOption, TeamMemberSummary } from "@brewbot/contracts/ipc";
+import type { SendShortcut } from "@brewbot/ui/features/conversation/send-shortcut";
+import { EmailView } from "@brewbot/ui/features/email/EmailView";
 import { createEffect, untrack } from "solid-js";
 import type { ConversationRuntime } from "../conversation/conversation-runtime";
 import { useRemoteChatContent } from "../servers/remote-chat-content";

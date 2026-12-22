@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "邮件仍保留在邮件服务器上。",
   "email.scope.removeTitle": "要移除 {address} 吗？",
   "email.scope.removeBody":
-    "OpenBot 将停止读取此邮箱。此服务器上的智能体和成员将无法再访问它。邮件仍保留在邮件服务器上。",
+    "BrewBot 将停止读取此邮箱。此服务器上的智能体和成员将无法再访问它。邮件仍保留在邮件服务器上。",
   "email.scope.removeConfirm": "移除邮箱",
   "email.aliases.menu": "别名",
   "email.aliases.title": "{address} 的别名",
@@ -171,7 +171,7 @@ export const messages = {
   "email.toast.syncTitle": "正在加载 {address} 的邮件",
   "email.toast.syncProgress": "{loaded}/{total}",
   "email.toast.limitedTitle": "邮件服务器限制了 {address}",
-  "email.toast.limitedRetry": "OpenBot 将在 {time} 重试",
+  "email.toast.limitedRetry": "BrewBot 将在 {time} 重试",
 
   "email.compose.new": "新邮件",
   "email.compose.from": "发件人",
@@ -293,7 +293,7 @@ export const messages = {
   "email.connect.appPassword": "应用专用密码",
   "email.connect.found": "已找到 {provider} 的设置。",
   "email.connect.foundServer": "已找到服务器设置。",
-  "email.connect.notFound": "OpenBot 未找到服务器设置，请在下方输入。",
+  "email.connect.notFound": "BrewBot 未找到服务器设置，请在下方输入。",
   "email.connect.appPasswordNeeded": "此账户需要应用专用密码。",
   "email.connect.appPasswordLink": "创建应用专用密码",
   "email.connect.servers": "服务器设置",
@@ -315,7 +315,7 @@ export const messages = {
   "email.link.copied": "已复制链接",
   "email.link.copyFailed": "无法复制链接。",
   "email.link.unavailable": "这封邮件没有邮件 ID，因此无法生成链接。",
-  "email.link.notFound": "OpenBot 找不到这封邮件。它已被删除，或位于你无法查看的邮箱中。",
+  "email.link.notFound": "BrewBot 找不到这封邮件。它已被删除，或位于你无法查看的邮箱中。",
   "email.link.openFailed": "无法打开这封邮件。",
-  "email.link.noServer": "你不是这封邮件所在 OpenBot 服务器的成员。",
+  "email.link.noServer": "你不是这封邮件所在 BrewBot 服务器的成员。",
 } as const satisfies PartialTranslation<typeof source>;

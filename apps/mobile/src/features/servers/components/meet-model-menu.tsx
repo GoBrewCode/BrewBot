@@ -1,4 +1,4 @@
-import { type MeetModelId, meetModelChoices, VOICE_MODELS } from "@openbot/contracts/ipc";
+import { type MeetModelId, meetModelChoices, VOICE_MODELS } from "@brewbot/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Typography } from "heroui-native";
 import { useState } from "react";

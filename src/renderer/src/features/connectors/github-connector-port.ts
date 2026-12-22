@@ -1,8 +1,8 @@
-import type { GitHubConnectorStatus, OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { BrewBotDesktopApi, GitHubConnectorStatus } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 export type GitHubConnectorPort = Pick<
-  OpenBotDesktopApi["githubConnector"],
+  BrewBotDesktopApi["githubConnector"],
   | "status"
   | "connect"
   | "cancel"
@@ -92,7 +92,7 @@ export function unavailableGitHubConnectorPort(): GitHubConnectorPort {
 export function hostGitHubConnectorPort(serverId: () => string | undefined): GitHubConnectorPort {
   const call =
     <T, Input extends unknown[] = []>(
-      method: (api: OpenBotDesktopApi["githubConnector"], serverId: string, ...input: Input) => Promise<T>,
+      method: (api: BrewBotDesktopApi["githubConnector"], serverId: string, ...input: Input) => Promise<T>,
     ) =>
     (...input: Input) => {
       const id = serverId();

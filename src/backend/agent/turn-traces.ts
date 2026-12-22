@@ -1,5 +1,5 @@
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   CONVERSATION_MEMORY_CHANGES_ITEM_TYPE,
   CONVERSATION_PLAN_ITEM_TYPE,
@@ -10,8 +10,8 @@ import {
   type ConversationTraceStep,
   type ConversationTraceStepKind,
   type ConversationTurnTrace,
-} from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 
 export interface ToolOutcome {
   tool: string | null;

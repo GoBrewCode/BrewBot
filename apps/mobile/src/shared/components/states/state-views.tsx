@@ -1,4 +1,4 @@
-import { errorReference } from "@openbot/user-errors";
+import { errorReference } from "@brewbot/user-errors";
 import { Button, Typography } from "heroui-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";
@@ -75,7 +75,7 @@ export function InlineAction({
 }
 
 function StateTile({ icon: Icon }: { icon: OpenBotIcon }) {
-  const muted = String(useCSSVariable("--openbot-text-muted") ?? "#979797");
+  const muted = String(useCSSVariable("--brewbot-text-muted") ?? "#979797");
   return (
     <View className="size-16 items-center justify-center rounded-3xl bg-control">
       <Icon color={muted} size={28} />

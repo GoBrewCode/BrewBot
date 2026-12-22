@@ -1,33 +1,33 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi } from "@brewbot/contracts/ipc";
 import type { CompanySignInCalls } from "./features/servers/ServerCompanySignInSection";
 
 export interface AppPort {
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppAppearancePreference: OpenBotDesktopApi["getAppAppearancePreference"];
-  getAppInterfaceSizePreference: OpenBotDesktopApi["getAppInterfaceSizePreference"];
-  getAppLanguagePreference: OpenBotDesktopApi["getAppLanguagePreference"];
-  getAppLogoColorPreference: OpenBotDesktopApi["getAppLogoColorPreference"];
-  listInstalledFonts: OpenBotDesktopApi["listInstalledFonts"];
-  onAppAppearancePreference: OpenBotDesktopApi["onAppAppearancePreference"];
-  onAppInterfaceSizePreference: OpenBotDesktopApi["onAppInterfaceSizePreference"];
-  onAppLanguagePreference: OpenBotDesktopApi["onAppLanguagePreference"];
-  onAppLogoColorPreference: OpenBotDesktopApi["onAppLogoColorPreference"];
-  openExternal: OpenBotDesktopApi["openExternal"];
-  getSentMessageStats: OpenBotDesktopApi["getSentMessageStats"];
-  reportRendererTiming: OpenBotDesktopApi["reportRendererTiming"];
-  openUrl: OpenBotDesktopApi["openUrl"];
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  openEmailWindow: OpenBotDesktopApi["openEmailWindow"];
-  openDashboardWindow: OpenBotDesktopApi["openDashboardWindow"];
-  getChatWindows: OpenBotDesktopApi["getChatWindows"];
-  onChatWindows: OpenBotDesktopApi["onChatWindows"];
-  onQuitShortcutHint: OpenBotDesktopApi["onQuitShortcutHint"];
-  setAppAppearancePreference: OpenBotDesktopApi["setAppAppearancePreference"];
-  setAppInterfaceSizePreference: OpenBotDesktopApi["setAppInterfaceSizePreference"];
-  setAppLanguagePreference: OpenBotDesktopApi["setAppLanguagePreference"];
-  setAppLogoColorPreference: OpenBotDesktopApi["setAppLogoColorPreference"];
+  getAppInfo: BrewBotDesktopApi["getAppInfo"];
+  getAppAppearancePreference: BrewBotDesktopApi["getAppAppearancePreference"];
+  getAppInterfaceSizePreference: BrewBotDesktopApi["getAppInterfaceSizePreference"];
+  getAppLanguagePreference: BrewBotDesktopApi["getAppLanguagePreference"];
+  getAppLogoColorPreference: BrewBotDesktopApi["getAppLogoColorPreference"];
+  listInstalledFonts: BrewBotDesktopApi["listInstalledFonts"];
+  onAppAppearancePreference: BrewBotDesktopApi["onAppAppearancePreference"];
+  onAppInterfaceSizePreference: BrewBotDesktopApi["onAppInterfaceSizePreference"];
+  onAppLanguagePreference: BrewBotDesktopApi["onAppLanguagePreference"];
+  onAppLogoColorPreference: BrewBotDesktopApi["onAppLogoColorPreference"];
+  openExternal: BrewBotDesktopApi["openExternal"];
+  getSentMessageStats: BrewBotDesktopApi["getSentMessageStats"];
+  reportRendererTiming: BrewBotDesktopApi["reportRendererTiming"];
+  openUrl: BrewBotDesktopApi["openUrl"];
+  openChatWindow: BrewBotDesktopApi["openChatWindow"];
+  openEmailWindow: BrewBotDesktopApi["openEmailWindow"];
+  openDashboardWindow: BrewBotDesktopApi["openDashboardWindow"];
+  getChatWindows: BrewBotDesktopApi["getChatWindows"];
+  onChatWindows: BrewBotDesktopApi["onChatWindows"];
+  onQuitShortcutHint: BrewBotDesktopApi["onQuitShortcutHint"];
+  setAppAppearancePreference: BrewBotDesktopApi["setAppAppearancePreference"];
+  setAppInterfaceSizePreference: BrewBotDesktopApi["setAppInterfaceSizePreference"];
+  setAppLanguagePreference: BrewBotDesktopApi["setAppLanguagePreference"];
+  setAppLogoColorPreference: BrewBotDesktopApi["setAppLogoColorPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    BrewBotDesktopApi["agent"],
     | "manageOpenBotMcp"
     | "getMemberMessageStats"
     | "readConversationPage"
@@ -40,17 +40,17 @@ export interface AppPort {
     | "updateAgent"
     | "onScopedEvent"
   >;
-  providerAdmin: Pick<OpenBotDesktopApi["providerAdmin"], "accounts">;
-  agentTemplates: Pick<OpenBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
-  acpRegistry: OpenBotDesktopApi["acpRegistry"];
-  hostedSites: OpenBotDesktopApi["hostedSites"];
-  billing: OpenBotDesktopApi["billing"];
-  credits: OpenBotDesktopApi["credits"];
-  referral: OpenBotDesktopApi["referral"];
-  license: OpenBotDesktopApi["license"];
+  providerAdmin: Pick<BrewBotDesktopApi["providerAdmin"], "accounts">;
+  agentTemplates: Pick<BrewBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
+  acpRegistry: BrewBotDesktopApi["acpRegistry"];
+  hostedSites: BrewBotDesktopApi["hostedSites"];
+  billing: BrewBotDesktopApi["billing"];
+  credits: BrewBotDesktopApi["credits"];
+  referral: BrewBotDesktopApi["referral"];
+  license: BrewBotDesktopApi["license"];
   auth: CompanySignInCalls &
     Pick<
-      OpenBotDesktopApi["auth"],
+      BrewBotDesktopApi["auth"],
       | "listOwnerTransfers"
       | "acceptOwnerTransfer"
       | "declineOwnerTransfer"
@@ -61,17 +61,17 @@ export interface AppPort {
       | "unsnoozeExtensionSignIn"
       | "onExtensionSignInRequestsChanged"
     >;
-  hostedServers: OpenBotDesktopApi["hostedServers"];
-  routineFeed: OpenBotDesktopApi["routineFeed"];
-  events: OpenBotDesktopApi["events"];
-  plugins: Pick<OpenBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
+  hostedServers: BrewBotDesktopApi["hostedServers"];
+  routineFeed: BrewBotDesktopApi["routineFeed"];
+  events: BrewBotDesktopApi["events"];
+  plugins: Pick<BrewBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
   marketplace: Pick<
-    OpenBotDesktopApi["marketplace"],
+    BrewBotDesktopApi["marketplace"],
     "onOpenListing" | "takePendingListing" | "onOpenMcpInstall" | "takePendingMcpInstall"
   >;
-  emailLinks: Pick<OpenBotDesktopApi["emailLinks"], "onOpen" | "takePending" | "openInMainWindow">;
+  emailLinks: Pick<BrewBotDesktopApi["emailLinks"], "onOpen" | "takePending" | "openInMainWindow">;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    BrewBotDesktopApi["servers"],
     "onInvite" | "takePendingInvite" | "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
   >;
 }

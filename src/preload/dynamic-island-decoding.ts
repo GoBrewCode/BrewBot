@@ -8,7 +8,7 @@ import {
   isDynamicIslandPreference,
   isDynamicIslandPresentation,
   isDynamicIslandPublishWakeToken,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export function decodeDynamicIslandPreference(value: unknown): DynamicIslandPreference {
   if (!isDynamicIslandPreference(value)) throw new Error("Invalid Dynamic Island preference response.");

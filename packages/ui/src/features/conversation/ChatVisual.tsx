@@ -13,9 +13,9 @@ import {
   chatVisualStaticFrameUrl,
   chatVisualThemeMessage,
   parseChatVisualMessage,
-} from "@openbot/contracts/chat-visual";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { Button, buttonVariants, DropdownMenu, Ellipsis, Maximize2, PanelRight, Wallpaper } from "@openbot/ui";
+} from "@brewbot/contracts/chat-visual";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { Button, buttonVariants, DropdownMenu, Ellipsis, Maximize2, PanelRight, Wallpaper } from "@brewbot/ui";
 import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 import { documentColorScheme } from "../../document-color-scheme";
@@ -34,29 +34,29 @@ import {
 } from "./SelectionActions";
 
 const THEME_TOKENS: ReadonlyArray<readonly [`--${string}`, string]> = [
-  ["--foreground", "--openbot-text-primary"],
-  ["--muted-foreground", "--openbot-text-muted"],
-  ["--muted", "--openbot-bg-surface"],
-  ["--card", "--openbot-bg-surface"],
-  ["--card-foreground", "--openbot-text-primary"],
-  ["--border", "--openbot-border-strong"],
-  ["--accent", "--openbot-accent-text"],
-  ["--destructive", "--openbot-danger-text"],
-  ["--success", "--openbot-success-text"],
-  ["--chart-1", "--openbot-chart-1"],
-  ["--chart-2", "--openbot-chart-2"],
-  ["--chart-3", "--openbot-chart-3"],
-  ["--chart-4", "--openbot-chart-4"],
-  ["--chart-5", "--openbot-chart-5"],
-  ["--chart-6", "--openbot-chart-6"],
-  ["--chart-7", "--openbot-chart-7"],
-  ["--chart-8", "--openbot-chart-8"],
-  ["--chart-positive", "--openbot-chart-positive"],
-  ["--chart-negative", "--openbot-chart-negative"],
-  ["--chart-other", "--openbot-chart-other"],
-  ["--radius", "--openbot-radius-lg"],
-  ["--font-sans", "--openbot-font-sans"],
-  ["--font-mono", "--openbot-font-mono"],
+  ["--foreground", "--brewbot-text-primary"],
+  ["--muted-foreground", "--brewbot-text-muted"],
+  ["--muted", "--brewbot-bg-surface"],
+  ["--card", "--brewbot-bg-surface"],
+  ["--card-foreground", "--brewbot-text-primary"],
+  ["--border", "--brewbot-border-strong"],
+  ["--accent", "--brewbot-accent-text"],
+  ["--destructive", "--brewbot-danger-text"],
+  ["--success", "--brewbot-success-text"],
+  ["--chart-1", "--brewbot-chart-1"],
+  ["--chart-2", "--brewbot-chart-2"],
+  ["--chart-3", "--brewbot-chart-3"],
+  ["--chart-4", "--brewbot-chart-4"],
+  ["--chart-5", "--brewbot-chart-5"],
+  ["--chart-6", "--brewbot-chart-6"],
+  ["--chart-7", "--brewbot-chart-7"],
+  ["--chart-8", "--brewbot-chart-8"],
+  ["--chart-positive", "--brewbot-chart-positive"],
+  ["--chart-negative", "--brewbot-chart-negative"],
+  ["--chart-other", "--brewbot-chart-other"],
+  ["--radius", "--brewbot-radius-lg"],
+  ["--font-sans", "--brewbot-font-sans"],
+  ["--font-mono", "--brewbot-font-mono"],
 ];
 
 function visualTheme(element: Element): ChatVisualTheme {

@@ -41,7 +41,7 @@ export const messages = {
   "email.scope.removedHint": "郵件仍保留在郵件伺服器上。",
   "email.scope.removeTitle": "要移除 {address} 嗎？",
   "email.scope.removeBody":
-    "OpenBot 將停止讀取此電子郵件。此伺服器上的智慧體和成員將無法再訪問它。郵件仍保留在郵件伺服器上。",
+    "BrewBot 將停止讀取此電子郵件。此伺服器上的智慧體和成員將無法再訪問它。郵件仍保留在郵件伺服器上。",
   "email.scope.removeConfirm": "移除電子郵件",
   "email.aliases.menu": "別名",
   "email.aliases.title": "{address} 的別名",
@@ -172,7 +172,7 @@ export const messages = {
   "email.toast.syncTitle": "正在載入 {address} 的郵件",
   "email.toast.syncProgress": "{loaded}/{total}",
   "email.toast.limitedTitle": "郵件伺服器限制了 {address}",
-  "email.toast.limitedRetry": "OpenBot 將在 {time} 重試",
+  "email.toast.limitedRetry": "BrewBot 將在 {time} 重試",
 
   "email.compose.new": "新郵件",
   "email.compose.from": "發件人",
@@ -294,7 +294,7 @@ export const messages = {
   "email.connect.appPassword": "應用專用密碼",
   "email.connect.found": "已找到 {provider} 的設定。",
   "email.connect.foundServer": "已找到伺服器設定。",
-  "email.connect.notFound": "OpenBot 未找到伺服器設定，請在下方輸入。",
+  "email.connect.notFound": "BrewBot 未找到伺服器設定，請在下方輸入。",
   "email.connect.appPasswordNeeded": "此帳戶需要應用專用密碼。",
   "email.connect.appPasswordLink": "建立應用專用密碼",
   "email.connect.servers": "伺服器設定",
@@ -316,7 +316,7 @@ export const messages = {
   "email.link.copied": "已複製連結",
   "email.link.copyFailed": "無法複製連結。",
   "email.link.unavailable": "這封郵件沒有郵件 ID，因此無法生成連結。",
-  "email.link.notFound": "OpenBot 找不到這封郵件。它已被刪除，或位於你無法檢視的電子郵件中。",
+  "email.link.notFound": "BrewBot 找不到這封郵件。它已被刪除，或位於你無法檢視的電子郵件中。",
   "email.link.openFailed": "無法開啟這封郵件。",
-  "email.link.noServer": "你不是這封郵件所在 OpenBot 伺服器的成員。",
+  "email.link.noServer": "你不是這封郵件所在 BrewBot 伺服器的成員。",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { Image } from "expo-image";
 import { Button, Spinner, Typography } from "heroui-native";
 import { HeroUINativeProvider } from "heroui-native/provider";

@@ -8,12 +8,12 @@ import {
   CHANNEL_RESUME_ITEM_TYPE,
   type ConversationMessage,
   type TeamRole,
-} from "@openbot/contracts/ipc";
-import type { ClientComputerInfo } from "@openbot/contracts/team-protocol/client-computer-v1";
-import { isFixedSourceText, matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@brewbot/contracts/ipc";
+import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { isFixedSourceText, matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { classifyFailure } from "@brewbot/telemetry";
+import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
 import {
   type AgentProvider,
@@ -95,7 +95,7 @@ import { checkAgentFolders, codexSandboxPolicy, providerWorkspace } from "./work
 
 export const REMOVED_ENDPOINT_MESSAGE = sourceText("error.agent.endpointRemoved");
 
-const logger = createOpenBotLogger("drain-scheduler");
+const logger = createBrewBotLogger("drain-scheduler");
 const CHANNEL_START_FAILED = "The provider could not start this assignment. Resume to try again.";
 const PROVIDER_MISSING_KEYS: ReadonlySet<string> = new Set([
   "error.provider.codexMissing",
@@ -1077,7 +1077,7 @@ export class DrainScheduler {
         const adopted = yield* Effect.result(this.#threads.adoptCompactedSession(agent.id, client, threadId, false));
         if (Result.isSuccess(adopted)) threadId = adopted.success ?? threadId;
         else {
-          logger.warn("OpenBot could not switch to the compaction prepared beside the session.", {
+          logger.warn("BrewBot could not switch to the compaction prepared beside the session.", {
             provider: client.provider,
             error: String(adopted.failure.cause),
           });
@@ -1236,7 +1236,7 @@ export class DrainScheduler {
         const stopNote = this.#hooks.stopNote(providerThreadId);
         if (!stopNote || reminder) return {};
         sentStopNotes.set(providerThreadId, stopNote);
-        return { openBotStopNote: stopNote.text };
+        return { brewBotStopNote: stopNote.text };
       };
       const inputForThread = (providerThreadId: string) => {
         if (reminder) {
@@ -1370,7 +1370,7 @@ export class DrainScheduler {
             promptSuggestions: inOwnChat(providerThreadId),
             ...this.#threads.writeAreasParam(agent, client),
             input: yield* drainStep(() => inputForThread(providerThreadId)),
-            ...(reference ? { openBotApiReference: referenceBlock(reference) } : {}),
+            ...(reference ? { brewBotApiReference: referenceBlock(reference) } : {}),
             ...(userText ? { userLanguageSample: userLanguageSample(userText) } : {}),
             ...stopNoteFor(providerThreadId),
             cwd,

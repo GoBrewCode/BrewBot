@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { HARNESS_APPLIED_AT, releasedDatabaseCases } from "./migration-harness";
 import { migration as mailboxIdempotencyMigration } from "./migrations/0072-mailbox-idempotency";
 import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateOpenBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -29,7 +29,7 @@ function databaseAt(version: number): DatabaseSync {
 function migrateUpTo(db: DatabaseSync, version: number): void {
   db.exec(`CREATE TEMP TRIGGER stop_at_version BEFORE INSERT ON schema_migrations WHEN new.version > ${version}
     BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
-  expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+  expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
     `migration to version ${version + 1} failed`,
   );
   db.exec("DROP TRIGGER stop_at_version");
@@ -39,7 +39,7 @@ function migrateToMailboxIdempotency(db: DatabaseSync): void {
   if (LATEST_SCHEMA_VERSION > mailboxIdempotencyMigration.version) {
     migrateUpTo(db, mailboxIdempotencyMigration.version);
   } else {
-    migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
   }
 }
 
@@ -180,7 +180,7 @@ describe("mailbox idempotency migration", () => {
     db.exec(`CREATE TEMP TRIGGER fail_marker BEFORE INSERT ON schema_migrations WHEN new.version=${mailboxIdempotencyMigration.version}
       BEGIN SELECT RAISE(ABORT, 'late failure'); END;`);
 
-    expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+    expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
       `migration to version ${mailboxIdempotencyMigration.version} failed`,
     );
     expect(contents(db)).toEqual(before);
@@ -205,7 +205,7 @@ describe("mailbox idempotency migration", () => {
     const before = contents(db);
     db.exec("CREATE VIEW projection_mailbox_idempotency AS SELECT 1 AS conflict");
 
-    expect(() => migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
+    expect(() => migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT })).toThrow(
       `migration to version ${mailboxIdempotencyMigration.version} failed`,
     );
     expect(
@@ -226,11 +226,11 @@ describe("mailbox idempotency migration", () => {
     const before = contents(db);
 
     db.prepare("INSERT INTO schema_migrations VALUES(?, 'now')").run(LATEST_SCHEMA_VERSION + 1);
-    expect(() => migrateOpenBotDatabase(db)).toThrow(NewerDatabaseError);
+    expect(() => migrateBrewBotDatabase(db)).toThrow(NewerDatabaseError);
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(LATEST_SCHEMA_VERSION + 1);
 
     db.exec("DELETE FROM schema_migrations WHERE version = 20");
-    expect(() => migrateOpenBotDatabase(db)).toThrow("missing version 20");
+    expect(() => migrateBrewBotDatabase(db)).toThrow("missing version 20");
     expect(contents(db)).toEqual(before);
     expect(idempotencyObjects(db)).toEqual([]);
   });
@@ -245,7 +245,7 @@ describe("mailbox idempotency migration", () => {
 
     const db = databaseAt(PREVIOUS);
     seedMailbox(db, JSON.stringify({ idempotency: { "key-1": "msg-1" } }));
-    migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
+    migrateBrewBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
     const after = contents(db);
     const rows = idempotencyRows(db);
 
@@ -256,7 +256,7 @@ describe("mailbox idempotency migration", () => {
     });
     const older = await import("./openbot-database-schema");
     expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateOpenBotDatabase(db)).toThrow(older.NewerDatabaseError);
+    expect(() => older.migrateBrewBotDatabase(db)).toThrow(older.NewerDatabaseError);
     expect(contents(db)).toEqual(after);
     expect(idempotencyRows(db)).toEqual(rows);
   });

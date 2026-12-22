@@ -1,6 +1,6 @@
-import { AGENT_REASONING_EFFORTS, type AgentModelId, type AgentReasoningEffort } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, Play, Sparkles } from "@openbot/ui";
+import { AGENT_REASONING_EFFORTS, type AgentModelId, type AgentReasoningEffort } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
+import { Button, Play, Sparkles } from "@brewbot/ui";
 import { untrack } from "solid-js";
 import { useText } from "../../text";
 import { AnswerAction, AnswerProblems } from "./workflow-answer-parts";

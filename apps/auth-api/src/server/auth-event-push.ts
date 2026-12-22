@@ -2,7 +2,7 @@ import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
-} from "@openbot/contracts/signal-protocol/auth-events";
+} from "@brewbot/contracts/signal-protocol/auth-events";
 import { Effect, Result, Schema } from "effect";
 import { hmacSha256 } from "./crypto";
 import { replicaD1 } from "./observed-d1";

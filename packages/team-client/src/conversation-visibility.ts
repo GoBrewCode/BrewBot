@@ -2,8 +2,8 @@ import {
   type ConversationMessage,
   type ConversationSearchPage,
   isPlanContinuationMarker,
-} from "@openbot/contracts/ipc";
-import { sourceTextValues } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceTextValues } from "@brewbot/i18n/source";
 
 export function isNextStepContinuationNotice(message: ConversationMessage): boolean {
   return isPlanContinuationMarker(message) && sourceTextValues(message.text, "status.agent.nextStepContinues") !== null;

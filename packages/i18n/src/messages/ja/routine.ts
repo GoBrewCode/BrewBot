@@ -10,7 +10,7 @@ export const messages = {
   "routine.kind.yearly": "毎年",
   "routine.kind.custom": "カスタム",
   "routine.kind.interval": "一定間隔",
-  "routine.feed.calendarName": "OpenBot のルーティン",
+  "routine.feed.calendarName": "BrewBot のルーティン",
   "routine.feed.eventAgent": "エージェント: {name}",
   "routine.feed.eventChannel": "チャンネル: {name}",
   "routine.feed.eventTimezone": "タイムゾーン: {timezone}",
@@ -148,7 +148,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "接続がオフか削除されています",
   "routine.delivery.reason.refused": "この場所には投稿できません",
   "routine.delivery.reason.sendFailed": "プラットフォームが受け付けませんでした",
-  "routine.delivery.reason.restart": "送信中に OpenBot が停止しました",
+  "routine.delivery.reason.restart": "送信中に BrewBot が停止しました",
   "routine.delivery.reason.stopped": "この場所への送信がオフになりました",
   "routine.delivery.resend": "再送信",
   "routine.delivery.resending": "送信中…",
@@ -293,9 +293,9 @@ export const messages = {
   "routine.webhook.relayOffline":
     "ホストはオフラインです。接続するまで、このエンドポイントへのリクエストは失敗します。",
   "routine.webhook.hostRemoved":
-    "この OpenBot はアカウントから削除されたため、このエンドポイントは使えなくなりました。もう一度接続して新しいエンドポイントを取得し、送信元に設定してください。",
+    "この BrewBot はアカウントから削除されたため、このエンドポイントは使えなくなりました。もう一度接続して新しいエンドポイントを取得し、送信元に設定してください。",
   "routine.webhook.connectAgain": "再接続",
-  "routine.webhook.connectAgainFailed": "この OpenBot を再接続できませんでした。もう一度お試しください。",
+  "routine.webhook.connectAgainFailed": "この BrewBot を再接続できませんでした。もう一度お試しください。",
   "routine.webhook.events": "イベント",
   "routine.webhook.filterEvents": "イベントを絞り込む",
   "routine.webhook.eventsAll": "すべてのイベント",
@@ -318,7 +318,7 @@ export const messages = {
   "routine.webhook.secretUrl": "シークレット付き URL",
   "routine.webhook.copySecretUrl": "シークレット付き URL をコピー",
   "routine.webhook.secretUrlHint":
-    "OpenBot の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
+    "BrewBot の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
   "routine.webhook.regenerateSecret": "署名シークレットを再生成",
   "routine.webhook.regenerateTitle": "署名シークレットを再生成しますか？",
   "routine.webhook.regenerateDescription":
@@ -347,16 +347,16 @@ export const messages = {
   "routine.settings.limitPolicy": "アカウントが上限に達している場合",
   "routine.settings.limitPolicy.wait": "待機してリセット後に実行",
   "routine.settings.limitPolicy.skip": "この実行をスキップ",
-  "routine.settings.missedPolicy": "予定時刻に OpenBot が閉じていた場合",
+  "routine.settings.missedPolicy": "予定時刻に BrewBot が閉じていた場合",
   "routine.settings.missedPolicy.skip": "この実行をスキップ",
-  "routine.settings.missedPolicy.runOnce": "OpenBot を開いたときに 1 回実行",
+  "routine.settings.missedPolicy.runOnce": "BrewBot を開いたときに 1 回実行",
   "routine.settings.runInThread": "別のスレッドで実行",
   "routine.settings.keepReportsInThread": "レポートをルーティンのスレッドに残す",
   "routine.settings.runInSaveFailed":
     "ルーティンは保存されましたが、別スレッドの設定は保存されていません。もう一度お試しください。",
   "routine.settings.checkScript.label": "チェックスクリプト",
   "routine.settings.checkScript.help":
-    "予定された各実行の前に、OpenBot はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
+    "予定された各実行の前に、BrewBot はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
   "routine.settings.checkScript.remove": "スクリプトを削除",
   "routine.settings.checkScript.removeFailed": "チェックスクリプトを削除できませんでした。もう一度お試しください。",
   "routine.settings.resultDestination": "回答の送信先",
@@ -382,7 +382,7 @@ export const messages = {
     "ルーティン「{name}」は終了時刻に達したため停止しました。これ以上のチェックは行われません。",
   "routine.settings.endTime.label": "終了時刻",
   "routine.settings.endTime.help":
-    "この時刻に OpenBot はルーティンを停止し、チャットに更新を 1 件投稿します。タスクが終わったら、エージェントはそれより早く終了できます。",
+    "この時刻に BrewBot はルーティンを停止し、チャットに更新を 1 件投稿します。タスクが終わったら、エージェントはそれより早く終了できます。",
   "routine.settings.endTime.add": "終了時刻を追加",
   "routine.settings.endTime.remove": "終了時刻を削除",
   "routine.settings.endsAt": "終了: {time}",

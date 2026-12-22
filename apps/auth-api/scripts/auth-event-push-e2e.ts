@@ -12,8 +12,8 @@ import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
-} from "@openbot/contracts/signal-protocol/auth-events";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
+} from "@brewbot/contracts/signal-protocol/auth-events";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/ticket";
 import { Effect, Exit } from "effect";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { D1AuthRepository } from "../src/server/d1-auth-repository";

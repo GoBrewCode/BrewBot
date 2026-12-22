@@ -1,4 +1,4 @@
-import { liveRetryAfterMs } from "@openbot/team-client/account-live";
+import { liveRetryAfterMs } from "@brewbot/team-client/account-live";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import WebSocket from "ws";
 

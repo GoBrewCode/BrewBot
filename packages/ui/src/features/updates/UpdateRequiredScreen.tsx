@@ -1,5 +1,5 @@
-import { AppLogo, type AppLogoVariant } from "@openbot/brand";
-import type { UpdateStatus } from "@openbot/contracts/ipc";
+import { AppLogo, type AppLogoVariant } from "@brewbot/brand";
+import type { UpdateStatus } from "@brewbot/contracts/ipc";
 import { createSignal, Show } from "solid-js";
 import { Button } from "../../button";
 import { TriangleAlert } from "../../icons";
@@ -8,7 +8,7 @@ import { useText } from "../../text";
 import { restartReasonKey } from "./restart-reasons";
 import { needsManualDownload, presentUpdateStatus } from "./update-status";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "BrewBot";
 
 export interface UpdateRequiredScreenProps {
   status: UpdateStatus;

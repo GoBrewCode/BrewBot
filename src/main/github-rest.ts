@@ -4,11 +4,11 @@ import type {
   WorkflowGitHubEvent,
   WorkflowGitHubLabel,
   WorkflowGitHubRepositoryOptions,
-} from "@openbot/contracts/ipc";
-import { WORKFLOW_GITHUB_OPTION_LIMIT } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { WORKFLOW_GITHUB_OPTION_LIMIT } from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { Effect, Option } from "effect";
 import { z } from "zod";
 import { type PullCheck, validRepo } from "../backend/follow-ups/sources";
@@ -43,7 +43,7 @@ const FILES_BYTES_LIMIT = 50 * 1024 * 1024;
 const FILE_TRANSFER_TIMEOUT_MS = 2 * 60 * 1000;
 const FILES_SECTION_LIMIT = GITHUB_BODY_LIMIT / 2;
 const FILE_NAME_LIMIT = 100;
-const FILES_COMMIT_MESSAGE = "Add files for an OpenBot workflow output [skip ci]";
+const FILES_COMMIT_MESSAGE = "Add files for a BrewBot workflow output [skip ci]";
 
 interface FileLink {
   name: string;

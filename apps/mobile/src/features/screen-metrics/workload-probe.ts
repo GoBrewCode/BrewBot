@@ -1,5 +1,5 @@
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import type { RemoteTeamEvent } from "@openbot/team-client/remote-peer";
+import type { ClientAgentSummary } from "@brewbot/contracts/ipc";
+import type { RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 
 const PROBE_GLOBAL = "__openbotWorkload";

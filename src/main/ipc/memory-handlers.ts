@@ -1,7 +1,7 @@
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_MEMORIES_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memories-v1";
-import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memory-archive-v1";
-import { sourceText } from "@openbot/i18n/source";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { AGENT_MEMORIES_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memories-v1";
+import { AGENT_MEMORY_ARCHIVE_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-memory-archive-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   archiveAgentMemory,
   readAgentMemories,
@@ -9,7 +9,7 @@ import {
   readArchivedAgentMemories,
   restoreAgentMemory,
   setAgentMemoryInclusion,
-} from "@openbot/team-client/team-api-requests";
+} from "@brewbot/team-client/team-api-requests";
 import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { decodeAgentMemory } from "../remote-agent-decoding";

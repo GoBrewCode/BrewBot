@@ -1,6 +1,6 @@
-import type { WidgetValue } from "@openbot/contracts/custom-widget-design";
-import type { CustomWidget, CustomWidgetHealthSource } from "@openbot/contracts/custom-widgets";
-import { HEALTH_UNITS, parseHealthReadAnswer } from "@openbot/contracts/health";
+import type { WidgetValue } from "@brewbot/contracts/custom-widget-design";
+import type { CustomWidget, CustomWidgetHealthSource } from "@brewbot/contracts/custom-widgets";
+import { HEALTH_UNITS, parseHealthReadAnswer } from "@brewbot/contracts/health";
 import { nativeHealth } from "@/features/chat/model/health-native";
 import { healthAvailable } from "@/features/chat/model/health-request";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";

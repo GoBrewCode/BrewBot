@@ -1,5 +1,5 @@
-import { type ImageSize, imageSizeFromBytes } from "@openbot/contracts/image-size";
-import { base64ToBytes } from "@openbot/team-client/base64";
+import { type ImageSize, imageSizeFromBytes } from "@brewbot/contracts/image-size";
+import { base64ToBytes } from "@brewbot/team-client/base64";
 
 export type ImageDimensions = ImageSize;
 

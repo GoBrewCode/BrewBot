@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/whatsapp",
+  "name": "@brewbot/whatsapp",
   "version": "0.0.0",
   "private": true,
   "type": "module",

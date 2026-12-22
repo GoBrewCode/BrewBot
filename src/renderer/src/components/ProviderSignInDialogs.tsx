@@ -1,8 +1,8 @@
-import { agentProviderDescriptor } from "@openbot/contracts/ipc";
-import { ProviderCodeLoginDialog } from "@openbot/ui/components/ProviderCodeLoginDialog";
-import { ProviderRegionDialog } from "@openbot/ui/components/ProviderRegionDialog";
-import { ProviderUseAppDialog } from "@openbot/ui/components/ProviderUseAppDialog";
-import { useText } from "@openbot/ui/text";
+import { agentProviderDescriptor } from "@brewbot/contracts/ipc";
+import { ProviderCodeLoginDialog } from "@brewbot/ui/components/ProviderCodeLoginDialog";
+import { ProviderRegionDialog } from "@brewbot/ui/components/ProviderRegionDialog";
+import { ProviderUseAppDialog } from "@brewbot/ui/components/ProviderUseAppDialog";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 import type { ProviderCodeLoginOpener, ProviderConnectionApi } from "./provider-connection-api";
 

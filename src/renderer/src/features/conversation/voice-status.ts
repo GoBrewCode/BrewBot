@@ -1,7 +1,7 @@
-import { type AppTextKey, matchingSourceKeys } from "@openbot/i18n";
-import { currentText } from "@openbot/ui/text";
-import { isDigitallySilent } from "@openbot/ui/voice-recording";
-import { normalizeMessage } from "@openbot/user-errors/reference";
+import { type AppTextKey, matchingSourceKeys } from "@brewbot/i18n";
+import { currentText } from "@brewbot/ui/text";
+import { isDigitallySilent } from "@brewbot/ui/voice-recording";
+import { normalizeMessage } from "@brewbot/user-errors/reference";
 import { currentDevicePlatform } from "../../send-shortcut-preference";
 
 export type VoiceStopNotice = "limit" | "microphone";

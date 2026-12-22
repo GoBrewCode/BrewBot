@@ -1,6 +1,6 @@
-import type { RoutineFields } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import type { AgentProfile } from "@openbot/ui/data";
+import type { RoutineFields } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import type { AgentProfile } from "@brewbot/ui/data";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { StoryConversation } from "./conversation-story-support";
 import { requireFixture, STORY_AGENT, STORY_AGENTS, STORY_MARKETPLACE_AGENT_DETAILS } from "./fixtures";

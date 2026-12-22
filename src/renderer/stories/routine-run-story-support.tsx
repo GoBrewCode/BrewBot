@@ -5,10 +5,10 @@ import {
   routineCardMessageId,
   routineReportMessageId,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import type { RoutineRunCardControls, RoutineRunMarkerModel } from "@openbot/ui/data";
-import { threadLists } from "@openbot/ui/features/conversation/threads/thread-items";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
+} from "@brewbot/contracts/ipc";
+import type { RoutineRunCardControls, RoutineRunMarkerModel } from "@brewbot/ui/data";
+import { threadLists } from "@brewbot/ui/features/conversation/threads/thread-items";
+import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { createMemo, createSignal, onSettled } from "solid-js";
 import { toAgentMessage } from "../src/app-message-projection";
 import type { ConversationThreads } from "../src/features/conversation/conversation-types";

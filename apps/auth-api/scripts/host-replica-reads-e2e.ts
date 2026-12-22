@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@brewbot/contracts/account-bookmark";
 import { Effect, Exit } from "effect";
 import { BillingService } from "../src/server/billing-service";
 import { withD1RequestSession } from "../src/server/d1-request-session";

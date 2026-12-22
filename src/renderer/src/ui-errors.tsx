@@ -1,6 +1,6 @@
-import type { AgentMessage } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
-import { errorReference } from "@openbot/user-errors";
+import type { AgentMessage } from "@brewbot/ui/data";
+import { currentText } from "@brewbot/ui/text";
+import { errorReference } from "@brewbot/user-errors";
 import { createSignal } from "solid-js";
 import { formatMessageTime } from "./app-message-projection";
 import { agentConversationKey } from "./features/conversation/conversation-keys";

@@ -23,7 +23,7 @@ export function ThreadAgentAvatar({
   unread?: number;
   wait?: MobileAgentWaitReason | null;
 }) {
-  const ring = String(useCSSVariable("--openbot-bg-sheet"));
+  const ring = String(useCSSVariable("--brewbot-bg-sheet"));
   return (
     <View
       accessibilityElementsHidden

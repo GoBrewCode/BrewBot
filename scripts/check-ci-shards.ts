@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Schema } from "effect";
 import { parse } from "yaml";
 
@@ -36,7 +36,7 @@ type Condition =
   | { state: "fixable"; shard: number; rest: string | undefined }
   | { state: "invalid" };
 
-const logger = createOpenBotLogger("check-ci-shards");
+const logger = createBrewBotLogger("check-ci-shards");
 const fix = process.argv.includes("--fix");
 
 function usesShard(step: WorkflowStep): boolean {

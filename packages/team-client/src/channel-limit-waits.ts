@@ -1,4 +1,4 @@
-import type { ChannelPage, ChannelTask } from "@openbot/contracts/ipc";
+import type { ChannelPage, ChannelTask } from "@brewbot/contracts/ipc";
 
 export interface ChannelLimitWait {
   taskId: string;

@@ -2,14 +2,14 @@ import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GrokAgentClient } from "../src/backend/grok-client";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   decodeAccountReadResult,
   decodeModelListResponse,
@@ -24,7 +24,7 @@ const EXPECTED = "OPENBOT_SQLITE_SMOKE_OK";
 const root = await mkdtemp(join(tmpdir(), "openbot-provider-storage-smoke-"));
 
 try {
-  const database = new OpenBotDatabase(join(root, "user-data"));
+  const database = new BrewBotDatabase(join(root, "user-data"));
   await runCauseEffect(database.initialize());
   const grokOnly = process.argv.includes("--grok-only");
   if (!grokOnly) {
@@ -44,7 +44,7 @@ try {
   await rm(root, { recursive: true, force: true });
 }
 
-async function runOptionalGrok(database: OpenBotDatabase): Promise<boolean> {
+async function runOptionalGrok(database: BrewBotDatabase): Promise<boolean> {
   let cli: GrokCliInfo;
   try {
     cli = await runCauseEffect(resolveGrokCli());
@@ -74,7 +74,7 @@ async function runOptionalGrok(database: OpenBotDatabase): Promise<boolean> {
 }
 
 async function runProvider(
-  database: OpenBotDatabase,
+  database: BrewBotDatabase,
   provider: AgentProvider,
   client: AgentClient,
   model: AgentSummary["model"],

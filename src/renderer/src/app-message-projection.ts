@@ -1,7 +1,7 @@
-import { customWidgetEvent } from "@openbot/contracts/custom-widgets";
-import { feedbackRequest, feedbackSentIssue } from "@openbot/contracts/feedback";
-import { serverInstallEvent } from "@openbot/contracts/hosted-servers";
-import type { ConversationMessage, ConversationSearchPage, QueueDeliveryStatus } from "@openbot/contracts/ipc";
+import { customWidgetEvent } from "@brewbot/contracts/custom-widgets";
+import { feedbackRequest, feedbackSentIssue } from "@brewbot/contracts/feedback";
+import { serverInstallEvent } from "@brewbot/contracts/hosted-servers";
+import type { ConversationMessage, ConversationSearchPage, QueueDeliveryStatus } from "@brewbot/contracts/ipc";
 import {
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   AGENT_WELCOME_ITEM_TYPE,
@@ -30,15 +30,15 @@ import {
   signInFailureProvider,
   skillConversationEvent,
   skillSuggestionEvent,
-} from "@openbot/contracts/ipc";
-import { sourceText as englishSourceText } from "@openbot/i18n/source";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { isNextStepContinuationNotice } from "@openbot/team-client/conversation-visibility";
-import { meetWorkNote } from "@openbot/team-client/meet-transcript";
+} from "@brewbot/contracts/ipc";
+import { sourceText as englishSourceText } from "@brewbot/i18n/source";
+import { cleanAgentMessageText } from "@brewbot/team-client/agent-message-text";
+import { isNextStepContinuationNotice } from "@brewbot/team-client/conversation-visibility";
+import { meetWorkNote } from "@brewbot/team-client/meet-transcript";
 
-export { toAgentProfile } from "@openbot/ui/features/agents/agent-profile";
+export { toAgentProfile } from "@brewbot/ui/features/agents/agent-profile";
 
-import { googleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
+import { googleAppsStopEvent } from "@brewbot/contracts/google-apps-stop-events";
 import type {
   AgentDeliveryMarkerStatus,
   AgentMessage,
@@ -46,10 +46,10 @@ import type {
   AgentProfile,
   ChatActionMarkerModel,
   ComposerThreadMessageMatch,
-} from "@openbot/ui/data";
-import { formatChatTimestamp } from "@openbot/ui/features/conversation/chat-timestamp";
-import type { TaskListItem } from "@openbot/ui/features/conversation/TaskList";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/data";
+import { formatChatTimestamp } from "@brewbot/ui/features/conversation/chat-timestamp";
+import type { TaskListItem } from "@brewbot/ui/features/conversation/TaskList";
+import { currentText } from "@brewbot/ui/text";
 import { messagePromptRequestKey, promptRequestKey } from "./features/conversation/conversation-keys";
 import { isRoutineEventItem } from "./features/conversation/conversation-read-state";
 

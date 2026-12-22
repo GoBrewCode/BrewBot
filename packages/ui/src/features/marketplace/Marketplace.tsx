@@ -1,9 +1,9 @@
-import { ErrorReference, IconButton, X } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import type { SettingsPageBack } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { PageHeader, type PageHeaderParent } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+import { ErrorReference, IconButton, X } from "@brewbot/ui";
+import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
+import type { SettingsPageBack } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { PageHeader, type PageHeaderParent } from "@brewbot/ui/features/window/PageHeader";
+import { useText } from "@brewbot/ui/text";
+import { holdFlag } from "@brewbot/ui/utils";
 import { createEffect, Match, onCleanup, onSettled, Show, Switch } from "solid-js";
 import { MarketplaceAgentPage } from "./MarketplaceAgentPage";
 import { AgentGroupPage } from "./MarketplaceAgents";

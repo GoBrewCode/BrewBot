@@ -1,14 +1,14 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
+import type { CentralAuthUser } from "@brewbot/contracts/ipc";
 import {
   heatLevel,
   heatmapMonths,
   heatmapWeeks,
   type ProfileDay,
   type ProfileStats,
-} from "@openbot/team-client/profile-stats";
-import { userInitials } from "@openbot/ui";
-import { usageCompact } from "@openbot/ui/features/usage/usage-format";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/team-client/profile-stats";
+import { userInitials } from "@brewbot/ui";
+import { usageCompact } from "@brewbot/ui/features/usage/usage-format";
+import { currentText } from "@brewbot/ui/text";
 import { drawLogo, ellipsize, FONT } from "../agent-templates/agent-template-card";
 
 const WIDTH = 1200;
@@ -62,14 +62,14 @@ function shareColors(): ShareColors {
     return value;
   };
   return {
-    surface: token("--openbot-paper"),
-    text: token("--openbot-paper-text"),
-    muted: token("--openbot-paper-text-muted"),
-    border: token("--openbot-paper-border"),
-    accent: token("--openbot-accent"),
-    accentSoft: token("--openbot-accent-soft"),
-    logo: token("--openbot-logo-production"),
-    logoEye: token("--openbot-logo-production-eye"),
+    surface: token("--brewbot-paper"),
+    text: token("--brewbot-paper-text"),
+    muted: token("--brewbot-paper-text-muted"),
+    border: token("--brewbot-paper-border"),
+    accent: token("--brewbot-accent"),
+    accentSoft: token("--brewbot-accent-soft"),
+    logo: token("--brewbot-logo-production"),
+    logoEye: token("--brewbot-logo-production-eye"),
   };
 }
 

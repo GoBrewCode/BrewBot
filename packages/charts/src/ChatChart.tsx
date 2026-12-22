@@ -4,7 +4,7 @@ import {
   type ChatChartSpec,
   chatChartReferences,
   normalizeChatChartDate,
-} from "@openbot/contracts/chat-chart";
+} from "@brewbot/contracts/chat-chart";
 import { createMemo, Match, Switch } from "solid-js";
 import { BarChart, type BarInterval } from "./BarChart";
 import { CandlestickChart } from "./CandlestickChart";

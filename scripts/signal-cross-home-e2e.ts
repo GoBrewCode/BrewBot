@@ -6,14 +6,14 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { networkInterfaces } from "node:os";
 import { resolve } from "node:path";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
 import {
   SIGNAL_GO_AWAY_CAPABILITY,
   SIGNAL_RESUME_FROM_CAPABILITY,
   type SignalServerMessage,
-} from "@openbot/contracts/signal-protocol/messages";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@brewbot/contracts/signal-protocol/ticket";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -22,7 +22,7 @@ const WAIT_MS = 15_000;
 const RETRY_MS = 200;
 const GO_AWAY_WITHIN_MS = 1_000;
 
-const logger = createOpenBotLogger("signal-cross-home-e2e");
+const logger = createBrewBotLogger("signal-cross-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");

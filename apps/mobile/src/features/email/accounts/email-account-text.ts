@@ -1,6 +1,6 @@
-import type { ChatColorPresetId } from "@openbot/brand/chat-colors";
-import type { EmailErrorCode, EmailSecurity, EmailTemplateDesign } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { ChatColorPresetId } from "@brewbot/brand/chat-colors";
+import type { EmailErrorCode, EmailSecurity, EmailTemplateDesign } from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 
 export const EMAIL_ERROR_KEYS = {
   auth: "error.email.auth",

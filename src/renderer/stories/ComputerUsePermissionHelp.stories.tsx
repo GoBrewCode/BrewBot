@@ -1,10 +1,10 @@
-import type { ComputerUseState, MacPermissionId } from "@openbot/contracts/ipc";
+import type { ComputerUseState, MacPermissionId } from "@brewbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import logo from "../src/assets/openbot-logo-production.png?inline";
 import { ComputerUsePermissionGuide } from "../src/features/computer-use/ComputerUsePermissionGuide";
 import { ComputerUsePermissionHelp } from "../src/features/computer-use/ComputerUsePermissionHelp";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 function state(granted: readonly MacPermissionId[]): ComputerUseState {
   return {
@@ -24,7 +24,7 @@ function MockedHelp(props: {
   guide?: boolean;
 }) {
   const previousApi = window.openbot;
-  const mock = createMockOpenBot();
+  const mock = createMockBrewBot();
   mock.api.computerUse.getState = async () => state(props.granted ?? []);
   mock.api.computerUse.hasScreenRecordingAccess = async () => props.granted?.includes("screen-recording") ?? false;
   const name = props.app === undefined ? "OpenBot" : props.app;

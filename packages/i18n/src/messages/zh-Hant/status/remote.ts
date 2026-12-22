@@ -17,7 +17,7 @@ export const messages = {
   "status.remote.stageCompatibility": "檢查桌面相容性中：{reason}",
   "status.remote.stageAgents": "正在載入智慧體：{reason}",
   "status.remote.stageReads": "讀取已讀狀態中：{reason}",
-  "status.remote.suspendedDetail": "連線前，請更新 OpenBot 手機版或桌面應用。\n{detail}",
+  "status.remote.suspendedDetail": "連線前，請更新 BrewBot 手機版或桌面應用。\n{detail}",
   "status.remote.cooldownDetail": "嘗試 {limit} 次後連線失敗。{minutes}:{seconds} 後重試。\n{detail}",
   "status.remote.cooldown": "嘗試 {limit} 次後連線失敗。{minutes}:{seconds} 後重試。",
   "status.remote.connectionLostDetail": {

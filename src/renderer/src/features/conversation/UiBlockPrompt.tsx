@@ -1,4 +1,4 @@
-import { type VaultItemKind, type VaultSaveInput, vaultExpiryText } from "@openbot/contracts/ipc";
+import { type VaultItemKind, type VaultSaveInput, vaultExpiryText } from "@brewbot/contracts/ipc";
 import {
   type ConversationUiBlock,
   isSecretFormField,
@@ -11,14 +11,14 @@ import {
   uiBlockFallbackQuestions,
   uiBlockOutcomeText,
   uiConfirmAnswersWithPreview,
-} from "@openbot/contracts/ui-blocks";
-import { localizeGmailSendCard } from "@openbot/i18n/source";
-import { HealthRequestCard } from "@openbot/ui/features/conversation/HealthRequestCard";
-import { MarkdownMessageText } from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { UiBlockingBlock } from "@openbot/ui/features/conversation/ui-blocks/UiBlockingBlock";
-import type { VaultRequestScope } from "@openbot/ui/features/vault/VaultPanel";
-import { VaultRequestCard } from "@openbot/ui/features/vault/VaultRequestCard";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ui-blocks";
+import { localizeGmailSendCard } from "@brewbot/i18n/source";
+import { HealthRequestCard } from "@brewbot/ui/features/conversation/HealthRequestCard";
+import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
+import { UiBlockingBlock } from "@brewbot/ui/features/conversation/ui-blocks/UiBlockingBlock";
+import type { VaultRequestScope } from "@brewbot/ui/features/vault/VaultPanel";
+import { VaultRequestCard } from "@brewbot/ui/features/vault/VaultRequestCard";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import type { ConversationProps, PromptAnswer } from "./conversation-types";
 

@@ -1,14 +1,14 @@
 import {
   agentMemoryAppConfig,
   agentMemoryChoice,
+  type BrewBotDesktopApi,
   type ClientAgentSummary,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import type { AgentMemorySourceApi, AgentMemorySourceRelay } from "@openbot/ui/features/conversation/AgentMemorySource";
+} from "@brewbot/contracts/ipc";
+import type { AgentMemorySourceApi, AgentMemorySourceRelay } from "@brewbot/ui/features/conversation/AgentMemorySource";
 
 type MemorySourceCalls = Pick<
-  OpenBotDesktopApi["agent"],
+  BrewBotDesktopApi["agent"],
   | "getAgentMemorySource"
   | "updateAgentMemorySource"
   | "signInMcpServer"

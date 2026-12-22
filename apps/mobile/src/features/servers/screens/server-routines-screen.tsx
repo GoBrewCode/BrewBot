@@ -1,8 +1,8 @@
-import type { RoutineCalendarRoutine, RoutineCalendarRunStatus } from "@openbot/contracts/ipc";
-import { WEEK_PREVIEW_SIZE } from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
-import { type CompactRoutineCalendar, scheduledRunId } from "@openbot/contracts/team-protocol/routine-calendar-v1";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { dayFinder } from "@openbot/team-client/routine-calendar";
+import type { RoutineCalendarRoutine, RoutineCalendarRunStatus } from "@brewbot/contracts/ipc";
+import { WEEK_PREVIEW_SIZE } from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
+import { type CompactRoutineCalendar, scheduledRunId } from "@brewbot/contracts/team-protocol/routine-calendar-v1";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
+import { dayFinder } from "@brewbot/team-client/routine-calendar";
 import {
   addCalendarDays,
   type CalendarDay,
@@ -10,7 +10,7 @@ import {
   calendarDayOf,
   calendarDays,
   calendarWeekStart,
-} from "@openbot/team-client/routine-calendar-dates";
+} from "@brewbot/team-client/routine-calendar-dates";
 import { useInfiniteQuery, useQueries } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
@@ -154,7 +154,7 @@ function upcomingEntries(entriesByDay: ReadonlyMap<CalendarDay, Entry[]>, today:
 export function ServerRoutinesScreen() {
   const { t, format } = useText();
   const { theme } = useUniwind();
-  const foreground = String(useCSSVariable("--openbot-text-primary"));
+  const foreground = String(useCSSVariable("--brewbot-text-primary"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const queryScope = useQueryScope();
   const server = useMobileWorkspaceSelector((workspace) => workspace.servers.find((item) => item.id === serverId));
@@ -609,10 +609,10 @@ function AgentStack({ agents, serverId }: { agents: MobileAgent[]; serverId: str
 }
 
 function StatusMark({ status }: { status: RunStatus }) {
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
-  const accent = String(useCSSVariable("--openbot-accent-text"));
-  const success = String(useCSSVariable("--openbot-success-text"));
-  const danger = String(useCSSVariable("--openbot-danger-text"));
+  const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
+  const accent = String(useCSSVariable("--brewbot-accent-text"));
+  const success = String(useCSSVariable("--brewbot-success-text"));
+  const danger = String(useCSSVariable("--brewbot-danger-text"));
   return (
     <View className="size-4 items-center justify-center">
       {status === "paused" ? (

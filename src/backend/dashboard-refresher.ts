@@ -6,8 +6,8 @@ import {
   type DashboardRefreshFailure,
   dashboardChartSource,
   decodeDashboardCardBody,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Semaphore } from "effect";
 import type { DashboardStore } from "./dashboard-store";
 import { limitProcessOutputDrain, releaseProcessOutput } from "./process-launch";

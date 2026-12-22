@@ -223,7 +223,7 @@ export const messages = {
   "sidebar.delete.pending": "Удаляем…",
   "sidebar.delete.title": "Удалить {name}?",
   "sidebar.delete.agentDescription":
-    "Агент и его диалог в OpenBot будут удалены из приложения. Его очередь, воспоминания, регулярные задачи и рабочее пространство удаляются. История, которую отдельно хранит подключённый CLI-провайдер, не удаляется.",
+    "Агент и его диалог в BrewBot будут удалены из приложения. Его очередь, воспоминания, регулярные задачи и рабочее пространство удаляются. История, которую отдельно хранит подключённый CLI-провайдер, не удаляется.",
   "sidebar.delete.channelDescription":
     "Канал будет остановлен. Его история останется в разделе «Удалённые каналы» только для просмотра, и оттуда канал можно восстановить. Агенты-участники сохраняются.",
   "sidebar.delete.sectionDescription":
@@ -268,6 +268,6 @@ export const messages = {
   "sidebar.community.title": "Присаживайтесь.",
   "sidebar.community.body": "В будущем ИИ есть место для вас. Присоединяйтесь к сообществу в Discord и X.",
   "sidebar.community.joinDiscord": "Войти в Discord",
-  "sidebar.community.followX": "Читать OpenBot в X",
+  "sidebar.community.followX": "Читать BrewBot в X",
   "sidebar.community.dismiss": "Закрыть приглашение в сообщество",
 } as const satisfies PartialTranslation<typeof source>;

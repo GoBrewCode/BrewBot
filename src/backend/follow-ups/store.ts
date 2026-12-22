@@ -1,4 +1,4 @@
-import { type FollowUpPreferences, isFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import { type FollowUpPreferences, isFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   defaultFollowUpSettings,
   FOLLOW_UP_ISSUES,
@@ -6,11 +6,11 @@ import {
   type FollowUpSettings,
   isFollowUpItem,
   isFollowUpSettings,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { Schema } from "effect";
 import { databaseRow, databaseRows, optionalStringColumn, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../openbot-database";
 
 export const Mail = Schema.Struct({
   mailboxId: Schema.String,
@@ -166,7 +166,7 @@ export function initialState(timezone?: string | null): FollowUpState {
 }
 
 export class FollowUpStore {
-  constructor(private readonly database: Pick<OpenBotDatabase, "connection">) {}
+  constructor(private readonly database: Pick<BrewBotDatabase, "connection">) {}
 
   read(memberId: string): FollowUpState | null {
     const row = databaseRow(

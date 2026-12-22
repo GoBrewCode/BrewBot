@@ -1,10 +1,10 @@
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import type {
   AssistanceChange,
   AssistanceOffer,
   AssistanceSettings,
   AssistanceSnapshot,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import {
   type AssistanceDraft,
   alertHours,
@@ -21,7 +21,7 @@ import {
   offerLabel,
   primarySelection,
   unavailableReason,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import {
   ArrowUpRight,
   Button,
@@ -50,8 +50,8 @@ import {
   Sparkles,
   SwitchField,
   Textarea,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import type { FollowUpSettingsAction } from "./FollowUpsPanel";

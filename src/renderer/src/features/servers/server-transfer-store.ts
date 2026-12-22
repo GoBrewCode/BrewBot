@@ -1,26 +1,26 @@
 import type {
+  BrewBotDesktopApi,
   InstanceTransferPreview,
   InstanceTransferResult,
   InstanceTransferSummary,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
+} from "@brewbot/contracts/ipc";
+import { toast } from "@brewbot/ui";
 import type {
   InstanceExportOptions,
   InstanceExportPhase,
   InstanceImportPhase,
   InstanceTransferScreen,
   TransferUploadState,
-} from "@openbot/ui/features/transfer/InstanceTransferView";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/transfer/InstanceTransferView";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, flush, onCleanup } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
 export type ServerTransferCalls = Omit<
-  OpenBotDesktopApi["instanceTransfer"],
+  BrewBotDesktopApi["instanceTransfer"],
   "showExport" | "copy" | "onUploadProgress" | "onDownloadProgress"
 > &
-  Partial<Pick<OpenBotDesktopApi["instanceTransfer"], "showExport" | "onUploadProgress" | "onDownloadProgress">>;
+  Partial<Pick<BrewBotDesktopApi["instanceTransfer"], "showExport" | "onUploadProgress" | "onDownloadProgress">>;
 
 interface ServerTransferState {
   screen: InstanceTransferScreen;

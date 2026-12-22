@@ -5,10 +5,10 @@ import {
   type ConversationMessage,
   type ConversationSnapshot,
   type RespondToApprovalInput,
-} from "@openbot/contracts/ipc";
-import { APPROVAL_REQUEST_SCOPE_CAPABILITY } from "@openbot/contracts/team-protocol/approval-request-scope-v1";
-import { withWholePromptText } from "@openbot/team-client/runtime-attention";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@brewbot/contracts/ipc";
+import { APPROVAL_REQUEST_SCOPE_CAPABILITY } from "@brewbot/contracts/team-protocol/approval-request-scope-v1";
+import { withWholePromptText } from "@brewbot/team-client/runtime-attention";
+import type { AgentMessage } from "@brewbot/ui/data";
 import { createEffect, createMemo, createProjection, createSignal, mapArray } from "solid-js";
 import { findPromptMessage, toAgentMessage, toAgentMessages } from "../../app-message-projection";
 import type { createRemoteAgentAdmin } from "../agents/remote-agent-admin";

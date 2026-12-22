@@ -1,4 +1,4 @@
-import type { FollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
+import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import {
   decodeFollowUpsResponse,
   FOLLOW_UP_ROUTES,
@@ -13,8 +13,8 @@ import {
   isFollowUpDay,
   isFollowUpServerStatus,
   isFollowUpStatus,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
+import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 import {
   ASSISTANCE_ROUTES,
   type AssistanceChange,
@@ -26,9 +26,9 @@ import {
   isAssistanceSettings,
   type OfferKind,
   reserveBlocksReview,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
-import { decodeTeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import type { AppFormat, AppMessages, Translate } from "@openbot/i18n";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
+import { decodeTeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import type { AppFormat, AppMessages, Translate } from "@brewbot/i18n";
 import { routineOnceInstant } from "./routine-schedule";
 import type { TeamApiRequest } from "./team-api-requests";
 
@@ -684,7 +684,7 @@ export const AGENT_CHECK_IN_INSTRUCTION = [
   "Check in on your own: find what needs the user now.",
   "Read your memories, search your past chats, and use the apps and tools that you can already reach, such as mail, calendar, tasks and files.",
   "Look for a date or a deadline that comes soon, a reply or a promise that waits, a question that is still open, and a change in something that the user cares about.",
-  "Only read and check. Do not send, post, pay, buy, delete or change anything outside OpenBot.",
+  "Only read and check. Do not send, post, pay, buy, delete or change anything outside BrewBot.",
   "When something needs the user, write two or three short sentences: what you found, why it matters now, and what you can do next.",
   "Do not tell the user again about a finding that you already told them, unless it changed.",
   "When a check repeats and a fixed routine can do it better, offer that routine in one sentence.",

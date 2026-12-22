@@ -1,6 +1,6 @@
-import { DASHBOARD_PAGE_ICONS, type DashboardPageIcon, isDashboardPageIcon } from "@openbot/contracts/ipc";
-import { ChevronRight, DropdownMenu, LayoutDashboard } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { DASHBOARD_PAGE_ICONS, type DashboardPageIcon, isDashboardPageIcon } from "@brewbot/contracts/ipc";
+import { ChevronRight, DropdownMenu, LayoutDashboard } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { For } from "solid-js";
 import { CHANNEL_ICONS } from "../channels/channel-icons";

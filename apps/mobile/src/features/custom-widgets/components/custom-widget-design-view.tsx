@@ -1,10 +1,10 @@
-import { WIDGET_ICON_SHAPES } from "@openbot/brand/widget-icons";
+import { WIDGET_ICON_SHAPES } from "@brewbot/brand/widget-icons";
 import {
   WIDGET_BAR_HEIGHT,
   WIDGET_LABEL_GAP,
   WIDGET_TEXT_STYLES,
   type WidgetDesignFamily,
-} from "@openbot/contracts/custom-widget-design";
+} from "@brewbot/contracts/custom-widget-design";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import { type ReactNode, useId, useState } from "react";

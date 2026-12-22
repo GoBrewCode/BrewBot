@@ -12,33 +12,33 @@ import type {
   ConversationPage,
   ConversationSnapshot,
   NotificationRules,
-} from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { NOTIFICATION_SEALED_LIMIT } from "@openbot/contracts/notification-relay";
+} from "@brewbot/contracts/ipc";
+import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
+import { NOTIFICATION_SEALED_LIMIT } from "@brewbot/contracts/notification-relay";
 import {
   TEAM_BOOTSTRAP_CAPABILITIES,
   TEAM_CURRENT_CAPABILITIES,
   TEAM_PROTOCOL_V9_ONLY_CAPABILITIES,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import { optionalRouteCodec } from "@openbot/contracts/team-protocol/optional-routes";
+} from "@brewbot/contracts/team-protocol/current";
+import { optionalRouteCodec } from "@brewbot/contracts/team-protocol/optional-routes";
 import {
   PUSH_NOTIFICATION_THREADS_CAPABILITY,
   PUSH_NOTIFICATION_THREADS_ROUTES,
-} from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { createOpenBotLogger } from "@openbot/logging";
-import { type AgentLiveActivityProps, readLiveActivityLink } from "@openbot/team-client/live-activity-props";
+} from "@brewbot/contracts/team-protocol/push-notification-threads-v1";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { type AgentLiveActivityProps, readLiveActivityLink } from "@brewbot/team-client/live-activity-props";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
-import { defaultNotificationDefaults } from "@openbot/team-client/notification-rules";
+} from "@brewbot/team-client/live-activity-seal";
+import { defaultNotificationDefaults } from "@brewbot/team-client/notification-rules";
 import {
   openPushNotification,
   type PushNotificationContent,
   pushNotificationKeys,
-} from "@openbot/team-client/push-notification-seal";
+} from "@brewbot/team-client/push-notification-seal";
 import { Effect } from "effect";
 import {
   liveActivityRoute,
@@ -79,7 +79,7 @@ const NEW_PHONE = "new-phone-session";
 const OLD_PHONE = "old-phone-session";
 const IPHONE = "iphone-session";
 const RULES_PHONE = "rules-phone-session";
-const logger = createOpenBotLogger("thread-notifications-e2e");
+const logger = createBrewBotLogger("thread-notifications-e2e");
 const readOptions = {
   excludeRoutineEvents: true,
   excludeRoutineRunEvents: true,

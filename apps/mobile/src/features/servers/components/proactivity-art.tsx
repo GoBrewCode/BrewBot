@@ -1,4 +1,4 @@
-import type { FollowUpTopic } from "@openbot/contracts/follow-up-preferences";
+import type { FollowUpTopic } from "@brewbot/contracts/follow-up-preferences";
 import { Image } from "expo-image";
 import proactivity from "@/assets/plush/proactivity.webp";
 import deadlines from "@/assets/plush/proactivity-deadlines.webp";

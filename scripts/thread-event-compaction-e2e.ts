@@ -4,12 +4,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { AgentStore } from "../src/backend/agent-store";
 import { databaseRows } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-e2e");
 const UPDATED = "conversation.snapshot-updated";
@@ -289,14 +289,14 @@ const cases: Case[] = [
 ];
 
 interface Side {
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   agentId: string;
   threadId: string;
   totals: { rewritten: number; deleted: number; bytesBefore: number; bytesAfter: number };
 }
 
 async function openSide(root: string): Promise<Side> {
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   await runCauseEffect(store.initialize());
   const agent = await runCauseEffect(

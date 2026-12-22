@@ -2,7 +2,7 @@ import {
   type AgentNotificationLevelsSnapshot,
   agentNotificationLevelMap,
   type ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { useMemo } from "react";
 import { create } from "zustand";
 import { type ServerNotificationSetting, serverNotificationSetting } from "./push-notifications";

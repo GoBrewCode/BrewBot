@@ -6,16 +6,16 @@ import {
   type NearWalletDesktopApi,
   type NearWalletStatus,
   NO_NEAR_WALLET,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { NearPaymentCard } from "@openbot/ui/features/vault/NearPaymentCard";
-import { NearPaymentRecordCard } from "@openbot/ui/features/vault/NearPaymentRecordCard";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+import { NearPaymentCard } from "@brewbot/ui/features/vault/NearPaymentCard";
+import { NearPaymentRecordCard } from "@brewbot/ui/features/vault/NearPaymentRecordCard";
 import {
   NearAddFundsDialog,
   NearBudgetDialog,
   NearSetupDialog,
   VaultNearWalletPage,
-} from "@openbot/ui/features/vault/VaultNearWallet";
+} from "@brewbot/ui/features/vault/VaultNearWallet";
 import { For, onSettled, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

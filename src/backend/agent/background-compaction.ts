@@ -1,10 +1,10 @@
-import { createOpenBotLogger } from "@openbot/logging";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Exit, Fiber } from "effect";
 import type { AgentClient } from "../agent-client";
 
 const BACKGROUND_COMPACTION_SHARE = 0.65;
 
-const logger = createOpenBotLogger("context-compaction");
+const logger = createBrewBotLogger("context-compaction");
 
 interface BackgroundCompactionOptions {
   enabled?: (() => boolean) | undefined;

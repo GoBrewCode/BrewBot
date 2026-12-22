@@ -1,4 +1,4 @@
-import type { ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { MOCK_DASHBOARD_ALL_CHARTS } from "../src/preview/mock-dashboard";
 import { STORY_SNAPSHOTS } from "./fixtures";
 

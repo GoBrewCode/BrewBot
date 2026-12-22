@@ -8,23 +8,23 @@
  * and it gives each file only when the page asks for it, so one file at a time is in memory.
  */
 
-import { CHANNEL_CHATS_CAPABILITY, decodeChannel, isQueuedMessageReceipt } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { TEAM_MESSAGE_CLIENT_ID_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { TEAM_PROTOCOL_V3 } from "@openbot/contracts/team-protocol/v3";
-import { decodeTeamProtocolSupportV9 } from "@openbot/contracts/team-protocol/v9";
-import { runTeamEffect } from "@openbot/team-client";
-import { verifyEd25519Base64Url } from "@openbot/team-client/ed25519";
-import { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
+import { CHANNEL_CHATS_CAPABILITY, decodeChannel, isQueuedMessageReceipt } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
+import { TEAM_MESSAGE_CLIENT_ID_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { TEAM_PROTOCOL_V3 } from "@brewbot/contracts/team-protocol/v3";
+import { decodeTeamProtocolSupportV9 } from "@brewbot/contracts/team-protocol/v9";
+import { runTeamEffect } from "@brewbot/team-client";
+import { verifyEd25519Base64Url } from "@brewbot/team-client/ed25519";
+import { RemoteTeamDirectoryClient } from "@brewbot/team-client/remote-directory";
 import {
   createRemoteTeamPeer,
   MOBILE_ATTACHMENT_BYTES,
   type RemoteFileUpload,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
+} from "@brewbot/team-client/remote-peer";
 
 /** What the extension asks the page to send. The extension has checked the values. */
 interface ShareSendRequest {

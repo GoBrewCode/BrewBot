@@ -1,5 +1,5 @@
-import { isInstallerProvider } from "@openbot/contracts/agent-providers";
-import { isAgentProvider, type ProviderRuntimeSnapshot, providerDisplayName } from "@openbot/contracts/ipc";
+import { isInstallerProvider } from "@brewbot/contracts/agent-providers";
+import { isAgentProvider, type ProviderRuntimeSnapshot, providerDisplayName } from "@brewbot/contracts/ipc";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -207,7 +207,7 @@ export function ServerProvidersScreen() {
 
 function CustomProvidersSection({ serverId, admin }: { serverId: string; admin: ProviderAdmin }) {
   const { t, errorMessage } = useText();
-  const [muted, accent] = useCSSVariable(["--openbot-text-grouped-secondary", "--openbot-accent"]);
+  const [muted, accent] = useCSSVariable(["--brewbot-text-grouped-secondary", "--brewbot-accent"]);
   const { list } = useServerCustomProviders(serverId, admin);
   const open = (customProviderId?: string) =>
     router.push({
@@ -270,7 +270,7 @@ function CustomProvidersSection({ serverId, admin }: { serverId: string; admin: 
 
 function AgentsSection({ serverId, admin }: { serverId: string; admin: ProviderAdmin }) {
   const { t, errorMessage } = useText();
-  const accent = useCSSVariable("--openbot-accent");
+  const accent = useCSSVariable("--brewbot-accent");
   const { list } = useServerCustomAgents(serverId, admin);
   return (
     <SettingsSection

@@ -4,8 +4,8 @@ import {
   type ChannelIcon,
   type ChannelIconName,
   isAvatarHue,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import {
   BookOpen,
   Brain,

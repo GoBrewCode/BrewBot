@@ -22,13 +22,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "モデルプロバイダーがリクエスト数を制限しています。{provider} が再試行しています: {attempt} 回目。",
   "status.provider.endpointRetryNotFound":
-    "OpenBot が「{provider}」のアドレス {host} を見つけられません。再試行しています: {attempt} 回目。",
+    "BrewBot が「{provider}」のアドレス {host} を見つけられません。再試行しています: {attempt} 回目。",
   "status.provider.endpointRetryRefused":
-    "{host} の「{provider}」が接続を受け付けません。OpenBot が再試行しています: {attempt} 回目。",
+    "{host} の「{provider}」が接続を受け付けません。BrewBot が再試行しています: {attempt} 回目。",
   "status.provider.endpointRetryCertificate":
-    "{host} の「{provider}」のセキュリティ証明書が信頼されていません。OpenBot が再試行しています: {attempt} 回目。",
+    "{host} の「{provider}」のセキュリティ証明書が信頼されていません。BrewBot が再試行しています: {attempt} 回目。",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot が {host} の「{provider}」に接続できません。再試行しています: {attempt} 回目。",
+    "BrewBot が {host} の「{provider}」に接続できません。再試行しています: {attempt} 回目。",
   "status.provider.modelRetryRecovered": "モデルプロバイダーが再び応答しています。",
   "status.provider.modelAttemptRetried": "モデルが途中で停止しました。{provider} がもう一度試しました。",
   "status.provider.retryRecovered": "{provider} がサーバーから再び応答を受け取っています。",
@@ -45,7 +45,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude は標準の速度で応答しました。Claude Code はこのターンで高速モードを使えませんでした。",
   "status.provider.claudeOwnApiKey":
-    "Claude Code は Anthropic API キーを使うように設定されています。Anthropic は各リクエストを Claude プランではなく、キーの API クレジットに請求します。プランを使うには、Claude Code の設定または環境変数からキーを削除し、OpenBot を再起動してください。",
+    "Claude Code は Anthropic API キーを使うように設定されています。Anthropic は各リクエストを Claude プランではなく、キーの API クレジットに請求します。プランを使うには、Claude Code の設定または環境変数からキーを削除し、BrewBot を再起動してください。",
   "status.provider.accountRemovesAfterTurn":
-    "実行中のターンが終わると、OpenBot はこのアカウントを削除します。その後、エージェントは他のアカウントを使います。",
+    "実行中のターンが終わると、BrewBot はこのアカウントを削除します。その後、エージェントは他のアカウントを使います。",
 } as const satisfies PartialTranslation<typeof source>;

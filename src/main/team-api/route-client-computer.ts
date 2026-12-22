@@ -3,8 +3,8 @@ import {
   CLIENT_COMPUTER_ROUTES,
   decodeClientComputerAnswer,
   decodeClientComputerPresence,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import type { TeamApiClientComputer } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

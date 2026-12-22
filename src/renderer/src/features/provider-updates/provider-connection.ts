@@ -1,4 +1,4 @@
-import { browserSignInOnThisComputer } from "@openbot/contracts/agent-providers";
+import { browserSignInOnThisComputer } from "@brewbot/contracts/agent-providers";
 import {
   type AgentProviderId,
   type AgentStatus,
@@ -9,13 +9,13 @@ import {
   type ProviderCodeLoginStart,
   type ProviderHostSignInStatus,
   type ProviderRelaySignInStatus,
-} from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n";
-import type { ProviderCodeLoginState } from "@openbot/ui/components/ProviderCodeLoginDialog";
-import type { ProviderRegion } from "@openbot/ui/components/ProviderRegionDialog";
-import type { BrowserViewRuntime } from "@openbot/ui/features/browser/BrowserLiveView";
-import { currentText } from "@openbot/ui/text";
-import { normalizeMessage } from "@openbot/user-errors/reference";
+} from "@brewbot/contracts/ipc";
+import { matchingSourceKeys } from "@brewbot/i18n";
+import type { ProviderCodeLoginState } from "@brewbot/ui/components/ProviderCodeLoginDialog";
+import type { ProviderRegion } from "@brewbot/ui/components/ProviderRegionDialog";
+import type { BrowserViewRuntime } from "@brewbot/ui/features/browser/BrowserLiveView";
+import { currentText } from "@brewbot/ui/text";
+import { normalizeMessage } from "@brewbot/user-errors/reference";
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type {

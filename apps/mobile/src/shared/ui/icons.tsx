@@ -1,5 +1,5 @@
-import * as shapes from "@openbot/brand/icons";
-import { mobileIconShapes } from "@openbot/brand/mobile-icon-shapes";
+import * as shapes from "@brewbot/brand/icons";
+import { mobileIconShapes } from "@brewbot/brand/mobile-icon-shapes";
 import Svg, { Ellipse, Path, Rect, Circle as SvgCircle, type SvgProps } from "react-native-svg";
 
 type IconProps = SvgProps & {

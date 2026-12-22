@@ -1,5 +1,5 @@
-import { sourceText } from "@openbot/i18n/source";
-import type { CauseCode } from "@openbot/telemetry";
+import { sourceText } from "@brewbot/i18n/source";
+import type { CauseCode } from "@brewbot/telemetry";
 import { getString } from "../protocol";
 
 export function isMcpSubsystemDiagnostic(message: string): boolean {

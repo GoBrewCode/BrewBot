@@ -1,8 +1,8 @@
-import { AppLogo } from "@openbot/brand";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isNeverExpiringInvite } from "@openbot/contracts/invite-links";
-import type { InvitePreview, JoinServerInput } from "@openbot/contracts/ipc";
-import type { AppFormat, AppTranslate } from "@openbot/i18n";
+import { AppLogo } from "@brewbot/brand";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isNeverExpiringInvite } from "@brewbot/contracts/invite-links";
+import type { InvitePreview, JoinServerInput } from "@brewbot/contracts/ipc";
+import type { AppFormat, AppTranslate } from "@brewbot/i18n";
 import {
   Alert,
   AlertContent,
@@ -19,9 +19,9 @@ import {
   OctagonX,
   Text,
   X,
-} from "@openbot/ui";
-import { motionDuration, prefersReducedMotion } from "@openbot/ui/utils";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@brewbot/ui";
+import { motionDuration, prefersReducedMotion } from "@brewbot/ui/utils";
+import type { UserErrorDetails } from "@brewbot/user-errors";
 import { createSignal, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

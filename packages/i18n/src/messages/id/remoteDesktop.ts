@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Kendali jarak jauh",
   "remoteDesktop.displayLabel": "Layar jarak jauh",
   "remoteDesktop.selectDisplay": "Pilih layar",
-  "remoteDesktop.backToOpenBot": "Kembali ke OpenBot",
+  "remoteDesktop.backToOpenBot": "Kembali ke BrewBot",
   "remoteDesktop.disconnect": "Putuskan koneksi",
   "remoteDesktop.viewerTitle": "Desktop jarak jauh Sunshine",
   "remoteDesktop.viewerLoadFailed": "Gagal memuat penampil Moonlight.",
@@ -19,7 +19,7 @@ export const messages = {
   "remoteDesktop.openFailed": "Gagal membuka desktop",
   "remoteDesktop.notSharingTitle": "{name} tidak membagikan layarnya",
   "remoteDesktop.notSharingDescription":
-    "Server memblokir OpenBot agar tidak merekam layarnya. Di server tersebut, buka Pengaturan Sistem → Privasi & Keamanan → Perekaman Layar, aktifkan OpenBot, lalu coba lagi di sini.",
+    "Server memblokir BrewBot agar tidak merekam layarnya. Di server tersebut, buka Pengaturan Sistem → Privasi & Keamanan → Perekaman Layar, aktifkan BrewBot, lalu coba lagi di sini.",
   "remoteDesktop.setup.check.screenRecording": "Perekaman Layar",
   "remoteDesktop.setup.check.accessibility": "Aksesibilitas",
   "remoteDesktop.setup.check.service": "Layanan Sunshine",
@@ -39,7 +39,7 @@ export const messages = {
   "remoteDesktop.setup.startFailed": "Gagal memulai uji desktop jarak jauh.",
   "remoteDesktop.setup.connectionLost": "Koneksi uji terputus.",
   "remoteDesktop.setup.hostUpdateRequired":
-    "Perbarui OpenBot di server untuk memeriksa izin dan menguji desktop jarak jauh.",
+    "Perbarui BrewBot di server untuk memeriksa izin dan menguji desktop jarak jauh.",
   "remoteDesktop.setup.permissions": "Izin",
   "remoteDesktop.setup.checked": "Sudah diperiksa",
   "remoteDesktop.setup.checkAgain": "Periksa lagi",
@@ -74,12 +74,12 @@ export const messages = {
   "remoteDesktop.setup.finishTest": "Selesaikan pengujian",
   "remoteDesktop.host.questionTitle": "{name} ingin mengendalikan komputer ini",
   "remoteDesktop.host.questionDetail":
-    "{name} akan melihat layar Anda dan dapat menggunakan mouse serta papan ketik Anda. Jika Anda tidak menjawab dalam 30 detik, OpenBot akan menolak permintaan ini.",
+    "{name} akan melihat layar Anda dan dapat menggunakan mouse serta papan ketik Anda. Jika Anda tidak menjawab dalam 30 detik, BrewBot akan menolak permintaan ini.",
   "remoteDesktop.host.allow": "Izinkan",
   "remoteDesktop.host.deny": "Tolak",
   "remoteDesktop.host.startedTitle": "Kendali jarak jauh dimulai",
   "remoteDesktop.host.startedBody": "{name} kini mengendalikan komputer ini.",
-  "remoteDesktop.host.trayTooltip": "OpenBot: kendali jarak jauh aktif",
+  "remoteDesktop.host.trayTooltip": "BrewBot: kendali jarak jauh aktif",
   "remoteDesktop.host.trayControlledBy": "{name} mengendalikan komputer ini",
   "remoteDesktop.host.stopAll": "Hentikan semua kendali jarak jauh",
 } as const satisfies PartialTranslation<typeof source>;

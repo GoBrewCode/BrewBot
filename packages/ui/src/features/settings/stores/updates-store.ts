@@ -1,6 +1,6 @@
-import type { AppInfo, UpdateStatus } from "@openbot/contracts/ipc";
-import { isUpdateActivePhase } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppInfo, UpdateStatus } from "@brewbot/contracts/ipc";
+import { isUpdateActivePhase } from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import { createMemo, createSignal } from "solid-js";
 import { currentText } from "../../../text";
 import { needsManualDownload, presentUpdateStatus } from "../../updates/update-status";
@@ -26,7 +26,7 @@ export function createSettingsUpdatesStore(props: UpdatesStoreProps) {
     props.updateStatus.currentVersion || props.appInfo?.version || currentText().t("settings.updates.versionUnknown");
   const targetUpdate = () =>
     props.updateStatus.availableVersion
-      ? `OpenBot v${props.updateStatus.availableVersion}`
+      ? `BrewBot v${props.updateStatus.availableVersion}`
       : currentText().t("settings.updates.target.latest");
   const hostMessage = () => {
     const { t, errorMessage } = currentText();
@@ -71,7 +71,7 @@ export function createSettingsUpdatesStore(props: UpdatesStoreProps) {
         return t("settings.updates.status.installing", { target: targetUpdate() });
       case "up-to-date":
         return props.updateStatus.stagedVersion
-          ? t("settings.updates.status.staged", { target: `OpenBot v${props.updateStatus.stagedVersion}` })
+          ? t("settings.updates.status.staged", { target: `BrewBot v${props.updateStatus.stagedVersion}` })
           : earlyAccess()
             ? t("settings.updates.status.upToDateEarlyAccess")
             : t("settings.updates.status.upToDate");

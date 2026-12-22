@@ -1,5 +1,5 @@
-import { OUTLOOK_MCP_PLUGINS } from "@openbot/contracts/outlook-mcp";
-import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@openbot/contracts/plugin-catalog";
+import { OUTLOOK_MCP_PLUGINS } from "@brewbot/contracts/outlook-mcp";
+import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@brewbot/contracts/plugin-catalog";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";

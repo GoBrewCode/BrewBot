@@ -48,7 +48,7 @@ export const messages = {
   "memory.clearAll": "ล้างความจำทั้งหมด",
   "memory.clearTitle": "ล้างความจำทั้งหมดไหม",
   "memory.clearDescription":
-    "OpenBot จะลบความจำที่บันทึกไว้ทั้งหมด {total} รายการของ {name} อย่างถาวร ข้อความต้นฉบับจะยังอยู่ในประวัติบทสนทนา",
+    "BrewBot จะลบความจำที่บันทึกไว้ทั้งหมด {total} รายการของ {name} อย่างถาวร ข้อความต้นฉบับจะยังอยู่ในประวัติบทสนทนา",
   "memory.loadFailed": "โหลดความจำไม่สำเร็จ",
   "memory.saveFailed": "บันทึกความจำไม่สำเร็จ",
   "memory.updateFailed": "อัปเดตความจำไม่สำเร็จ",

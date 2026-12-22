@@ -5,16 +5,16 @@ import {
   type EmailEnhanceInput,
   type EmailEnhanceResult,
   isAgentProvider,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import type {
   EmailCleanupModel,
   EmailCleanupProvider,
   EmailDictationCleanup,
   EmailVoice,
   EmailVoiceTarget,
-} from "@openbot/ui/features/email/EmailDictation";
-import { useText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+} from "@brewbot/ui/features/email/EmailDictation";
+import { useText } from "@brewbot/ui/text";
+import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import { createMemo, createSignal, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { EMPTY_DRAFT } from "../conversation/composer-draft";

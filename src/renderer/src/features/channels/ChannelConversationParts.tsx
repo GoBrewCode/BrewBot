@@ -1,18 +1,18 @@
-import type { ChannelPage, ChannelTaskWait } from "@openbot/contracts/ipc";
-import type { ChannelLimitWait } from "@openbot/team-client/channel-limit-waits";
-import { Button, ErrorReference } from "@openbot/ui";
-import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@openbot/ui/components/SettingsPanel";
-import { ChannelAvatar } from "@openbot/ui/features/channels/ChannelAvatar";
+import type { ChannelPage, ChannelTaskWait } from "@brewbot/contracts/ipc";
+import type { ChannelLimitWait } from "@brewbot/team-client/channel-limit-waits";
+import { Button, ErrorReference } from "@brewbot/ui";
+import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
+import { ChannelAvatar } from "@brewbot/ui/features/channels/ChannelAvatar";
 import {
   type ChannelFolderCalls,
   ChannelFoldersPage,
   createChannelFolders,
-} from "@openbot/ui/features/channels/ChannelFolders";
-import { type ChannelMessageWait, ChannelMessageWaitList } from "@openbot/ui/features/channels/ChannelMessageWaitList";
-import { ChannelStoppedTasks } from "@openbot/ui/features/channels/ChannelStoppedTasks";
-import { type HostFolderPick, HostFolderPicker } from "@openbot/ui/features/conversation/HostFolderPicker";
-import { sidebarUsageResetTime } from "@openbot/ui/features/sidebar/sidebar-filtering";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/channels/ChannelFolders";
+import { type ChannelMessageWait, ChannelMessageWaitList } from "@brewbot/ui/features/channels/ChannelMessageWaitList";
+import { ChannelStoppedTasks } from "@brewbot/ui/features/channels/ChannelStoppedTasks";
+import { type HostFolderPick, HostFolderPicker } from "@brewbot/ui/features/conversation/HostFolderPicker";
+import { sidebarUsageResetTime } from "@brewbot/ui/features/sidebar/sidebar-filtering";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, Show, untrack } from "solid-js";
 import { createSidePanelWidth, readSidePanelWidth, saveSidePanelWidth } from "../../components/side-panel-width";
 import { AgentMemoriesSettings } from "../conversation/AgentMemoriesSettings";

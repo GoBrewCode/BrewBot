@@ -1,16 +1,16 @@
-import type { InstanceTransferResult, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, InstanceTransferResult } from "@brewbot/contracts/ipc";
 import type {
   CopyAgentsAgent,
   CopyAgentsPhase,
   CopyAgentsServer,
-} from "@openbot/ui/features/transfer/CopyAgentsDialog";
-import type { TransferUploadState } from "@openbot/ui/features/transfer/InstanceTransferView";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/transfer/CopyAgentsDialog";
+import type { TransferUploadState } from "@brewbot/ui/features/transfer/InstanceTransferView";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
-export type ServerCopyCalls = Pick<OpenBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
-  Partial<Pick<OpenBotDesktopApi["instanceTransfer"], "onUploadProgress">>;
+export type ServerCopyCalls = Pick<BrewBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
+  Partial<Pick<BrewBotDesktopApi["instanceTransfer"], "onUploadProgress">>;
 
 interface ServerCopyState {
   fromId: string;

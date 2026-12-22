@@ -1,12 +1,12 @@
-import { AppLogo } from "@openbot/brand";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@openbot/contracts/ipc";
-import { referralCodeFromInput } from "@openbot/contracts/referral";
-import { normalizeEmailAddress, normalizeOneTimeCode } from "@openbot/contracts/validation";
-import type { TranslatedLocale } from "@openbot/i18n";
-import { appLanguageOption } from "@openbot/i18n/languages";
-import { ArrowLeft, Button, Confetti, ErrorReference, Globe2, Input, Lock, RefreshCw } from "@openbot/ui";
-import { errorReference, type UserErrorDetails } from "@openbot/user-errors";
+import { AppLogo } from "@brewbot/brand";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@brewbot/contracts/ipc";
+import { referralCodeFromInput } from "@brewbot/contracts/referral";
+import { normalizeEmailAddress, normalizeOneTimeCode } from "@brewbot/contracts/validation";
+import type { TranslatedLocale } from "@brewbot/i18n";
+import { appLanguageOption } from "@brewbot/i18n/languages";
+import { ArrowLeft, Button, Confetti, ErrorReference, Globe2, Input, Lock, RefreshCw } from "@brewbot/ui";
+import { errorReference, type UserErrorDetails } from "@brewbot/user-errors";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, flush, onCleanup, Show, untrack } from "solid-js";
 import { useText } from "../../text";
@@ -50,7 +50,7 @@ const UNCERTAIN_EMAIL_DELIVERY_ISSUES = new Set([
   "email_delivery_unknown",
 ]);
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "BrewBot";
 const EMAIL_PLACEHOLDER = "you@example.com";
 const EMAIL_MARKER = "\u0000";
 const HOUR_SECONDS = 60 * 60;

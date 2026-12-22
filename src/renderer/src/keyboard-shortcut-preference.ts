@@ -1,4 +1,4 @@
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   defaultShortcutConflict,
   type GlobalShortcutCommand,
@@ -14,7 +14,7 @@ import {
   shortcutMatches,
   shortcutText,
   withShortcut,
-} from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@brewbot/ui/features/settings/keyboard-shortcuts";
 import { createHotkeys } from "@tanstack/solid-hotkeys";
 import { createSignal } from "solid-js";
 import { createShortcutPreference, currentDevicePlatform } from "./send-shortcut-preference";

@@ -26,11 +26,11 @@ const childModule = argumentValue("dump");
 const childDatabase = argumentValue("db");
 if (childModule && childDatabase) {
   const source = await readFile(childModule, "utf8");
-  const schema: { migrateOpenBotDatabase: (db: DatabaseSync, options: unknown) => void } = await import(childModule);
+  const schema: { migrateBrewBotDatabase: (db: DatabaseSync, options: unknown) => void } = await import(childModule);
   const db = new DatabaseSync(childDatabase);
-  schema.migrateOpenBotDatabase(
+  schema.migrateBrewBotDatabase(
     db,
-    source.includes("OpenBotMigrationOptions") ? { appliedAt: APPLIED_AT } : APPLIED_AT,
+    source.includes("BrewBotMigrationOptions") ? { appliedAt: APPLIED_AT } : APPLIED_AT,
   );
   const shadowTables = new Set(
     db

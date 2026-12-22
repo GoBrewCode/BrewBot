@@ -1,5 +1,5 @@
-import type { MessagingPlatform } from "@openbot/contracts/ipc";
-import { Bot, ChevronDown, DropdownMenu, Hash, Input, TriangleAlert } from "@openbot/ui";
+import type { MessagingPlatform } from "@brewbot/contracts/ipc";
+import { Bot, ChevronDown, DropdownMenu, Hash, Input, TriangleAlert } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { For, Show, untrack } from "solid-js";
 import { useText } from "../../text";

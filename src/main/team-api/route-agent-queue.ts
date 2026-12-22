@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   isAgentModelChoice,
   type QueueDelivery,
@@ -7,19 +7,19 @@ import {
   type RetryTurnInput,
   type SteerQueuedMessageInput,
   type UpdateQueuedMessageInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   AGENT_BACKGROUND_WORK_STOP_CAPABILITY,
   AGENT_BACKGROUND_WORK_STOP_ROUTE,
-} from "@openbot/contracts/team-protocol/agent-background-work-v1";
-import { TEAM_QUEUE_WINDOW_CAPABILITY } from "@openbot/contracts/team-protocol/current";
+} from "@brewbot/contracts/team-protocol/agent-background-work-v1";
+import { TEAM_QUEUE_WINDOW_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
 import {
   decodeQueueEditRequest,
   QueueEditRejectedError,
   TEAM_QUEUE_EDIT_CAPABILITY,
-} from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { SYNC_LIMITS } from "@openbot/contracts/team-protocol/sync-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/queue-edit-v1";
+import { SYNC_LIMITS } from "@brewbot/contracts/team-protocol/sync-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { SteerUnsupportedError } from "../../backend/agent/queue-controls";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";

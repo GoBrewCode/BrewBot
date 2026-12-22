@@ -3,8 +3,8 @@ import {
   type HostAnalytics,
   type HostAnalyticsInput,
   WORKFLOWS_USAGE_ID,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@brewbot/contracts/ipc";
+import type { AppTextKey } from "@brewbot/i18n";
 import {
   Button,
   ErrorReference,
@@ -15,9 +15,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { AgentUsageReport } from "@openbot/ui/features/usage/AgentUsageReport";
-import { UsageSavingsBand } from "@openbot/ui/features/usage/UsageSavingsBand";
+} from "@brewbot/ui";
+import { AgentUsageReport } from "@brewbot/ui/features/usage/AgentUsageReport";
+import { UsageSavingsBand } from "@brewbot/ui/features/usage/UsageSavingsBand";
 import {
   type UsageAgentLabel,
   type UsageMetric,
@@ -27,11 +27,11 @@ import {
   usagePeriodDays,
   usagePeriodLabels,
   usagePeriods,
-} from "@openbot/ui/features/usage/usage-format";
-import { type UsageSavingsProvider, usageSavings } from "@openbot/ui/features/usage/usage-savings";
-import { PageHeader } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { errorReference } from "@openbot/user-errors";
+} from "@brewbot/ui/features/usage/usage-format";
+import { type UsageSavingsProvider, usageSavings } from "@brewbot/ui/features/usage/usage-savings";
+import { PageHeader } from "@brewbot/ui/features/window/PageHeader";
+import { useText } from "@brewbot/ui/text";
+import { errorReference } from "@brewbot/user-errors";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, onSettled, Show, snapshot } from "solid-js";
 import { desktopAnalytics } from "../../analytics";

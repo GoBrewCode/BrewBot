@@ -5,7 +5,7 @@ import {
   type AssistanceSnapshot,
   CONTACT_FREQUENCIES,
   type ContactFrequency,
-} from "@openbot/contracts/team-protocol/proactive-assistance-v1";
+} from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import {
   type AssistanceDraft,
   alertHours,
@@ -23,7 +23,7 @@ import {
   offerLabel,
   primarySelection,
   unavailableReason,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

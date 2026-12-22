@@ -1,4 +1,4 @@
-import type { AgentEvent } from "@openbot/contracts/ipc";
+import type { AgentEvent } from "@brewbot/contracts/ipc";
 import { composerDraftKey } from "./conversation-keys";
 
 export interface PromptSuggestion {

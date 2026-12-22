@@ -1,10 +1,10 @@
-import { GEMINI_LIVE_PROVIDER_NAME, type OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import { ItemGroup, SettingsSection } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { type BrewBotDesktopApi, GEMINI_LIVE_PROVIDER_NAME } from "@brewbot/contracts/ipc";
+import { ItemGroup, SettingsSection } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { VoiceKeyRow } from "../settings/VoiceModelRow";
 
-export type GeminiLiveKeyCalls = Pick<OpenBotDesktopApi["voice"], "getGeminiLiveStatus" | "setGeminiLiveKey">;
+export type GeminiLiveKeyCalls = Pick<BrewBotDesktopApi["voice"], "getGeminiLiveStatus" | "setGeminiLiveKey">;
 
 export interface ServerGeminiLiveKeyOptions {
   calls?: GeminiLiveKeyCalls;

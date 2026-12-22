@@ -1,10 +1,10 @@
-import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { PreferenceStore } from "./preference-file";
 import type { SecretCipher } from "./provider-credential-store";
 import { loadStoredP256Key, type StoredP256Key } from "./stored-p256-key";
 
-const logger = createOpenBotLogger("watch-relay-key");
+const logger = createBrewBotLogger("watch-relay-key");
 
 export type WatchRelayKey = StoredP256Key;
 

@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Peristiwa tidak tersedia di host ini.",
-  "error.backend.databaseIntegrity": "Database OpenBot gagal dalam pemeriksaan integritas.",
+  "error.backend.databaseIntegrity": "Database BrewBot gagal dalam pemeriksaan integritas.",
   "error.backend.creditsHoldAdminOnly":
     "Hanya pemilik atau admin server ini yang dapat mengizinkan agen menggunakan kredit.",
   "error.backend.creditsHoldShort": "Kredit belum cukup.",
@@ -22,8 +22,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Terlalu banyak tampilan browser yang terbuka di host ini.",
   "error.backend.browserViewEnded": "Tampilan langsung halaman ini telah berakhir.",
   "error.backend.browserViewFailed": "Tampilan langsung halaman ini gagal.",
-  "error.backend.windowTemporarilyUnavailable": "Jendela OpenBot untuk sementara tidak tersedia.",
-  "error.backend.windowUnavailable": "Jendela OpenBot tidak tersedia.",
+  "error.backend.windowTemporarilyUnavailable": "Jendela BrewBot untuk sementara tidak tersedia.",
+  "error.backend.windowUnavailable": "Jendela BrewBot tidak tersedia.",
   "error.backend.sunshineApiHttp": "API Sunshine gagal dengan status HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "Gagal mencadangkan kelompok port Sunshine yang kosong untuk Desktop jarak jauh.",
@@ -40,7 +40,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight menolak pemasangan dengan Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight tidak memberikan PIN pemasangan.",
   "error.backend.moonlightPairingIncomplete": "Pemasangan Moonlight tidak selesai.",
-  "error.backend.moonlightWebNotEmbedded": "Versi Moonlight Web ini bukan versi yang disematkan di OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "Versi Moonlight Web ini bukan versi yang disematkan di BrewBot.",
   "error.backend.moonlightEmptyResponse": "Moonlight memberikan respons kosong.",
   "error.backend.remoteDesktopTimeout": "Waktu permintaan desktop jarak jauh habis.",
   "error.backend.moonlightApiHttp": "API Moonlight gagal dengan status HTTP {status}.",
@@ -60,12 +60,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Host jarak jauh ini tidak mendukung pengambilalihan kendali tab browser.",
   "error.backend.browserSignInUnsupported": "Host jarak jauh ini tidak dapat menerima data masuk dari komputer ini.",
-  "error.backend.browserSignInOpenFailed": "OpenBot gagal membuka jendela masuk.",
+  "error.backend.browserSignInOpenFailed": "BrewBot gagal membuka jendela masuk.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot gagal memuat halaman di jendela masuk. Periksa koneksi internet, lalu buka kembali jendela masuk.",
-  "error.backend.browserSignInReadFailed": "OpenBot gagal membaca data masuk dari jendela.",
+    "BrewBot gagal memuat halaman di jendela masuk. Periksa koneksi internet, lalu buka kembali jendela masuk.",
+  "error.backend.browserSignInReadFailed": "BrewBot gagal membaca data masuk dari jendela.",
   "error.backend.browserSignInSitePrompt":
-    "Situs ini meminta nama pengguna dan kata sandi tersendiri. OpenBot tidak dapat mengirim data masuk jenis ini dari komputer ini.",
+    "Situs ini meminta nama pengguna dan kata sandi tersendiri. BrewBot tidak dapat mengirim data masuk jenis ini dari komputer ini.",
   "error.backend.browserStopUnsupported": "Host jarak jauh ini tidak dapat menghentikan pemuatan halaman.",
   "error.backend.browserLocationFailed": "Gagal menetapkan lokasi untuk halaman ini.",
   "error.backend.browserPermissionsUnsupported": "Host jarak jauh ini tidak dapat menjawab permintaan lokasi.",
@@ -80,23 +80,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine gagal disiapkan. {reason}",
   "error.backend.channelLeadModelUnavailable": "Model pemimpin saluran tidak tersedia.",
   "error.backend.contextCompactionIneffective":
-    "Pemadatan tidak memperkecil obrolan ini. Setelah dua kali dipadatkan, obrolan masih menggunakan {percent}% jendela konteks model sehingga OpenBot menghentikan pemadatan. Alat dan instruksi menggunakan sebagian besar jendela konteks. Nonaktifkan server MCP atau Kendali Komputer yang tidak dibutuhkan agen ini, atau pilih model dengan jendela konteks lebih besar. Lalu mulai obrolan baru.",
+    "Pemadatan tidak memperkecil obrolan ini. Setelah dua kali dipadatkan, obrolan masih menggunakan {percent}% jendela konteks model sehingga BrewBot menghentikan pemadatan. Alat dan instruksi menggunakan sebagian besar jendela konteks. Nonaktifkan server MCP atau Kendali Komputer yang tidak dibutuhkan agen ini, atau pilih model dengan jendela konteks lebih besar. Lalu mulai obrolan baru.",
   "error.backend.contextCompactionStopped":
-    "Pemadatan obrolan ini gagal dua kali berturut-turut sehingga OpenBot menghentikan pemadatan otomatis. Setiap percobaan mengirim seluruh obrolan ke model dan mengurangi kuota paket Anda. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
+    "Pemadatan obrolan ini gagal dua kali berturut-turut sehingga BrewBot menghentikan pemadatan otomatis. Setiap percobaan mengirim seluruh obrolan ke model dan mengurangi kuota paket Anda. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
   "error.backend.contextCompactionRetrying":
-    "Penyedia gagal memadatkan obrolan ini dan sedang mencoba lagi. Pesan baru di obrolan ini menunggu hingga pemadatan selesai. Jika tidak segera selesai, OpenBot akan menghentikan pemadatan dan mengirim pesan Anda.",
+    "Penyedia gagal memadatkan obrolan ini dan sedang mencoba lagi. Pesan baru di obrolan ini menunggu hingga pemadatan selesai. Jika tidak segera selesai, BrewBot akan menghentikan pemadatan dan mengirim pesan Anda.",
   "error.backend.contextCompactionFailed":
     "Gagal memadatkan obrolan ini. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
   "error.backend.contextCompactionTimedOut":
-    "Waktu pemadatan obrolan ini habis sehingga OpenBot menghentikannya. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
+    "Waktu pemadatan obrolan ini habis sehingga BrewBot menghentikannya. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
   "error.backend.providerModelAtCapacity":
     "Kapasitas model sudah penuh. Penyedia akan mencoba lagi dalam beberapa menit. Untuk langsung melanjutkan, hentikan giliran dan pilih model lain.",
   "error.backend.providerRetrying":
     "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Jika agen tidak melanjutkan, hentikan giliran.",
   "error.backend.providerRetryingLargeContext":
-    "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Obrolan ini menggunakan {percent}% jendela konteks model. Jika agen tidak melanjutkan, hentikan giliran. OpenBot akan memadatkan obrolan sebelum pesan berikutnya.",
+    "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Obrolan ini menggunakan {percent}% jendela konteks model. Jika agen tidak melanjutkan, hentikan giliran. BrewBot akan memadatkan obrolan sebelum pesan berikutnya.",
   "error.backend.sharedDataUnavailable": "Data bersama tidak tersedia.",
-  "error.backend.shuttingDown": "OpenBot sedang ditutup.",
+  "error.backend.shuttingDown": "BrewBot sedang ditutup.",
   "error.backend.channelUnconfirmedStart":
     "Awal penugasan di saluran ini belum dikonfirmasi. Periksa hasilnya sebelum menghapus saluran.",
   "error.backend.channelNotFound": "Saluran tidak ditemukan.",
@@ -181,7 +181,7 @@ export const messages = {
     "Pelaksanaan terhenti karena kesalahan tanpa keterangan penyebab. Buka pelaksanaan untuk melihat tindakan agen.",
   "error.backend.turnNotStarted": "Penyedia tidak memulai giliran ini.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} tidak mengonfirmasi tepat waktu bahwa pesan ini mulai diproses. OpenBot tidak mengirim ulang pesan agar pekerjaan tidak dijalankan dua kali. OpenBot menunggu hingga 5 menit agar agen mulai bekerja.",
+    "{provider} tidak mengonfirmasi tepat waktu bahwa pesan ini mulai diproses. BrewBot tidak mengirim ulang pesan agar pekerjaan tidak dijalankan dua kali. BrewBot menunggu hingga 5 menit agar agen mulai bekerja.",
   "error.backend.turnStartAbandoned": "Agen tidak mulai memproses pesan ini dalam 5 menit. Kirim ulang pesan.",
   "error.backend.routineResultConnectionOff": "Koneksi perpesanan ini dinonaktifkan atau dihapus. Pilih tempat lain.",
   "error.backend.routineResultNoDelivery": "Pelaksanaan ini tidak memiliki jawaban yang dapat dikirim ulang.",
@@ -223,7 +223,7 @@ export const messages = {
   "error.backend.fileGone": "File tidak ada atau sudah dihapus.",
   "error.backend.managedAttachmentChanged": "Lampiran terkelola hilang atau telah berubah: {name}",
   "error.backend.mailboxStateCorrupt":
-    "Data status kotak surat rusak atau berasal dari versi OpenBot yang lebih baru. OpenBot tidak akan menimpanya.",
+    "Data status kotak surat rusak atau berasal dari versi BrewBot yang lebih baru. BrewBot tidak akan menimpanya.",
   "error.backend.recipientDeleting": "Penerima sedang dihapus. Coba lagi setelah penghapusan selesai.",
   "error.backend.recipientHidden": "Agen ini disembunyikan. Pulihkan agen untuk mengirim pesan.",
   "error.backend.agentIdUnknown":
@@ -242,7 +242,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "Pembuatan video terputus.",
   "error.backend.grokVideoNoQuota": "Akun Grok Anda tidak dapat membuat video. Gunakan kredit untuk membuat video.",
   "error.backend.attachmentNotRegularFile": "Hanya file biasa yang dapat dilampirkan: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot gagal menyalin {name}.",
+  "error.backend.attachmentCopyFailed": "BrewBot gagal menyalin {name}.",
   "error.backend.routineNameRequired": "Masukkan nama rutinitas.",
   "error.backend.routineNameTooLong": "Nama rutinitas terlalu panjang.",
   "error.backend.routineInstructionRequired": "Masukkan instruksi rutinitas.",
@@ -265,7 +265,7 @@ export const messages = {
   "error.backend.routineWaitForAgent": "Tunggu hingga operasi agen selesai sebelum menjalankan rutinitas.",
   "error.backend.routineRunStarting": "Rutinitas ini masih dalam proses mulai. Coba lagi setelah gilirannya dimulai.",
   "error.backend.routineRunNoSession":
-    "OpenBot tidak dapat menghentikan rutinitas yang sedang berjalan karena sesi penyedianya tidak tersedia.",
+    "BrewBot tidak dapat menghentikan rutinitas yang sedang berjalan karena sesi penyedianya tidak tersedia.",
   "error.backend.interruptSelf": "Agen tidak dapat menghentikan dirinya sendiri.",
   "error.backend.interruptOtherWork":
     "Agen ini mengerjakan tugas yang tidak dimulai oleh pesan Anda. Hanya pengguna atau pengirim tugas itu yang dapat menghentikannya.",
@@ -273,7 +273,7 @@ export const messages = {
     "Dalam giliran ini, agen memproses pesan Anda serta pesan dari pengguna atau agen lain. Hanya pengguna yang dapat menghentikannya dengan memilih Hentikan agen di obrolan agen itu.",
   "error.backend.interruptStarting": "Agen ini masih memulai giliran. Coba lagi setelah giliran dimulai.",
   "error.backend.interruptNoSession":
-    "OpenBot tidak dapat menghentikan agen ini karena sesi penyedianya tidak tersedia.",
+    "BrewBot tidak dapat menghentikan agen ini karena sesi penyedianya tidak tersedia.",
   "error.backend.memoryTextRequired": "Masukkan teks memori.",
   "error.backend.memoryTextTooLong": "Teks memori terlalu panjang.",
   "error.backend.mcpServerGone": "Server MCP ini sudah tidak ada.",
@@ -294,7 +294,7 @@ export const messages = {
     "Buka penantian di obrolan Anda sendiri atau di utas samping. Saluran atau percakapan di aplikasi perpesanan tidak dapat menunggu.",
   "error.backend.agentWaitNoteRequired": "Berikan catatan singkat tentang hal yang ditunggu.",
   "error.backend.agentWaitUnknownFields":
-    "{fields}: bukan kolom openbot.await_event. Berikan hanya note, dan routineId jika perlu. OpenBot membuat waitId dan memberikannya di hasil.",
+    "{fields}: bukan kolom openbot.await_event. Berikan hanya note, dan routineId jika perlu. BrewBot membuat waitId dan memberikannya di hasil.",
   "error.backend.agentWaitRoutineGone": "Agen ini tidak memiliki rutinitas dengan ID ini.",
   "error.backend.agentWaitNoRoutine":
     "Hanya pelaksanaan salah satu rutinitas Anda yang dapat mengaktifkan kembali tugas yang menunggu. Anda belum memiliki rutinitas. Buat rutinitas dengan openbot.create_routine, lalu buka penantian.",
@@ -309,9 +309,9 @@ export const messages = {
   "error.backend.messagePinLimit":
     "Sudah ada 50 pesan yang disematkan di obrolan ini. Lepas satu sematan sebelum menyematkan pesan lain.",
   "error.backend.routineFlowHandoffFailed": "Rutinitas gagal meneruskan pekerjaan ke agen ini.",
-  "error.backend.mcpServerLimit": "OpenBot menyimpan hingga {limit} server MCP.",
+  "error.backend.mcpServerLimit": "BrewBot menyimpan hingga {limit} server MCP.",
   "error.backend.mcpServerNameTaken": "Server MCP bernama {name} sudah ada.",
-  "error.backend.mcpServerInvalid": "OpenBot tidak dapat menyimpan konfigurasi server MCP ini.",
+  "error.backend.mcpServerInvalid": "BrewBot tidak dapat menyimpan konfigurasi server MCP ini.",
   "error.backend.mcpHeaderNameInvalid":
     "Nama header tidak boleh berisi spasi atau simbol seperti : ( ) /. Gunakan nama seperti Authorization, lalu masukkan kunci atau token di Nilai.",
   "error.backend.mcpServerNoAnswer": "Server tidak merespons dalam {seconds} detik.",
@@ -322,19 +322,19 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "Server menolak akun yang Anda gunakan untuk masuk. Pastikan akun ini dapat menggunakan layanan tersebut. Untuk menggunakan akun lain, keluar lalu masuk lagi.",
   "error.backend.mcpSignInClientRefused":
-    "Server masuk menolak OpenBot saat menyelesaikan proses masuk. Masuk lagi agar OpenBot mendaftar ulang ke server.",
+    "Server masuk menolak BrewBot saat menyelesaikan proses masuk. Masuk lagi agar BrewBot mendaftar ulang ke server.",
   "error.backend.googleSignInNeedsAccount":
-    "Masuk ke akun OpenBot terlebih dahulu. OpenBot memerlukan akun ini untuk menyelesaikan proses masuk dengan Google.",
-  "error.backend.googleSignInUnavailable": "OpenBot gagal menyelesaikan proses masuk dengan Google. Coba lagi nanti.",
+    "Masuk ke akun BrewBot terlebih dahulu. BrewBot memerlukan akun ini untuk menyelesaikan proses masuk dengan Google.",
+  "error.backend.googleSignInUnavailable": "BrewBot gagal menyelesaikan proses masuk dengan Google. Coba lagi nanti.",
   "error.backend.googleMcpDailyLimit":
-    "{service} telah mencapai batas harian OpenBot untuk akun Google ini. Layanan dapat digunakan lagi besok.",
+    "{service} telah mencapai batas harian BrewBot untuk akun Google ini. Layanan dapat digunakan lagi besok.",
   "error.backend.googleMcpLimited": "Google membatasi penggunaan {service} untuk sementara. Coba lagi nanti.",
   "error.backend.googleAppsLimitReached":
     "{service} berhenti karena server ini mencapai batas kredit bulanan untuk aplikasi Google. Pemilik atau admin dapat mengubah batas di Pengaturan server > Aplikasi Google.",
   "error.backend.googleAppsNoCredits":
     "{service} berhenti karena kredit server ini tidak cukup untuk panggilan aplikasi Google berikutnya. Pemilik atau admin dapat membeli kredit di Pengaturan server > Aplikasi Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "OpenBot belum dapat memperoleh kredit untuk panggilan {service}. Coba lagi nanti.",
+    "BrewBot belum dapat memperoleh kredit untuk panggilan {service}. Coba lagi nanti.",
   "error.backend.googleAppsMonthlyLimit":
     "Jatah panggilan aplikasi Google berbayar server ini sudah habis bulan ini. Tambahkan kredit, lalu coba lagi.",
   "error.backend.mcpSignInAppRefused":
@@ -343,15 +343,15 @@ export const messages = {
     "Server masuk memerlukan rahasia klien. Masukkan rahasia klien di aplikasi masuk server ini, lalu masuk lagi.",
   "error.backend.mcpCommandNotFound": "Perintah tidak ditemukan: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot tidak dapat menemukan Paper. Instal Paper Desktop di komputer yang menjalankan OpenBot. Jalankan Paper Desktop, buka file, lalu hubungkan lagi. Atau hubungkan aplikasi Paper Cloud, yang berfungsi tanpa Paper Desktop.",
+    "BrewBot tidak dapat menemukan Paper. Instal Paper Desktop di komputer yang menjalankan BrewBot. Jalankan Paper Desktop, buka file, lalu hubungkan lagi. Atau hubungkan aplikasi Paper Cloud, yang berfungsi tanpa Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Jumlah server MCP yang dapat digunakan agen ini terbatas. Untuk menggunakan server ini, nonaktifkan server MCP yang tidak dibutuhkan agen.",
   "error.backend.mcpRegistrationRefused":
-    "Server masuk belum menerima OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Gunakan cara lain untuk terhubung, misalnya server MCP lokal.",
+    "Server masuk belum menerima BrewBot sebagai aplikasi. Penyebabnya bukan akun Anda. Gunakan cara lain untuk terhubung, misalnya server MCP lokal.",
   "error.backend.mcpRegistrationUnavailable":
-    "Server masuk tidak dapat mendaftarkan OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, simpan server ini di Marketplace > Aplikasi, lalu tambahkan aplikasi masuk ke server.",
+    "Server masuk tidak dapat mendaftarkan BrewBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, simpan server ini di Marketplace > Aplikasi, lalu tambahkan aplikasi masuk ke server.",
   "error.backend.mcpSignInAppNeeded":
-    "Server masuk tidak dapat mendaftarkan OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, buka server ini di Marketplace > Aplikasi, klik Uji koneksi, lalu tambahkan aplikasi masuk.",
+    "Server masuk tidak dapat mendaftarkan BrewBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, buka server ini di Marketplace > Aplikasi, klik Uji koneksi, lalu tambahkan aplikasi masuk.",
   "error.backend.mcpSignInAbandonedGeneric": "Proses masuk ditinggalkan.",
   "error.backend.mcpSignInForgotten": "Data masuk MCP dilupakan saat proses masuk masih berlangsung.",
   "error.backend.mcpSignInAbandoned": "Proses masuk MCP ditinggalkan.",
@@ -359,11 +359,11 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "Alamat masuk bukan halaman web.",
   "error.backend.mcpSignInRequired": "Server ini meminta Anda masuk. Pilih Masuk untuk melanjutkan di browser.",
   "error.backend.mcpSignInOnHost":
-    "Server ini meminta Anda masuk. Masuk ke server ini melalui OpenBot di komputer host.",
+    "Server ini meminta Anda masuk. Masuk ke server ini melalui BrewBot di komputer host.",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot tidak dapat memperbarui sesi masuk ke server ini sekarang karena layanan masuknya tidak menjawab. Anda masih masuk. Coba lagi dalam beberapa menit.",
+    "BrewBot tidak dapat memperbarui sesi masuk ke server ini sekarang karena layanan masuknya tidak menjawab. Anda masih masuk. Coba lagi dalam beberapa menit.",
   "error.backend.mcpSignInNeedsHttps":
-    "Server ini meminta Anda masuk dan OpenBot hanya dapat masuk melalui https. Ubah URL menjadi {url}.",
+    "Server ini meminta Anda masuk dan BrewBot hanya dapat masuk melalui https. Ubah URL menjadi {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Server ini hanya menerima proses masuk di {url}. Ubah URL ke alamat ini, lalu masuk lagi.",
   "error.backend.mcpSignInCancelled": "Proses masuk dibatalkan.",
@@ -371,9 +371,9 @@ export const messages = {
   "error.backend.mcpSignInRefused": "Halaman masuk menolak akses. Masuk lagi.",
   "error.backend.mcpSignInResponseTimedOut": "Respons masuk tidak tiba tepat waktu.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot gagal membaca informasi masuk server ini. Periksa alamat server dan coba lagi.",
+    "BrewBot gagal membaca informasi masuk server ini. Periksa alamat server dan coba lagi.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "Server masuk mengirim respons yang tidak dapat dibaca OpenBot. Jika layanan menyediakan kunci API atau token, tambahkan ke pengaturan server ini, lalu uji koneksi lagi.",
+    "Server masuk mengirim respons yang tidak dapat dibaca BrewBot. Jika layanan menyediakan kunci API atau token, tambahkan ke pengaturan server ini, lalu uji koneksi lagi.",
   "error.backend.mcpServerExited":
     "Server berhenti sebelum merespons. Jalankan perintah di terminal untuk melihat kesalahannya.",
   "error.backend.mcpServerExitedWithOutput": "Server berhenti sebelum merespons. Pesan server: {detail}",
@@ -381,13 +381,13 @@ export const messages = {
     "Server gagal dimulai karena unduhan gagal. Periksa koneksi internet, lalu coba lagi.",
   "error.backend.mcpServerFailedToStart": "Server gagal dimulai: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot gagal memulai server MCP {name} karena programnya belum terinstal di komputer yang menjalankan OpenBot. Instal aplikasi yang menyediakan {name} di komputer itu, atau nonaktifkan {name} di Marketplace > Aplikasi.",
+    "BrewBot gagal memulai server MCP {name} karena programnya belum terinstal di komputer yang menjalankan BrewBot. Instal aplikasi yang menyediakan {name} di komputer itu, atau nonaktifkan {name} di Marketplace > Aplikasi.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} tidak dapat menggunakan server MCP {name} karena tidak menerima nama alat {tool}. Penyedia lain tetap dapat menggunakan {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} tidak dapat menggunakan server MCP {name} karena format masukan alat {tool} tidak didukung oleh {provider}. Agen {provider} bekerja tanpa {name}. Agen dengan penyedia lain tetap dapat menggunakannya.",
   "error.backend.mcpServerToolCheckPending":
-    "Agen {provider} tidak menggunakan server MCP {name} di obrolan ini karena {name} tidak mengirim daftar alatnya tepat waktu. Obrolan berikutnya dapat menggunakan {name} setelah OpenBot memeriksa alatnya.",
+    "Agen {provider} tidak menggunakan server MCP {name} di obrolan ini karena {name} tidak mengirim daftar alatnya tepat waktu. Obrolan berikutnya dapat menggunakan {name} setelah BrewBot memeriksa alatnya.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} berhenti menunggu sebelum server dimulai sehingga agennya tidak mendapatkan alat server ini.",
   "error.backend.mcpServerStoppedDuringCall": "Server MCP berhenti sebelum menjawab panggilan ini.",
@@ -400,7 +400,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} gagal memulai server MCP {name}. Buka {name} di Marketplace > Aplikasi, lalu pilih Uji koneksi untuk melihat penyebabnya.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} gagal memulai server MCP {name}. Alatnya tidak tersedia bagi {provider}. Karena {provider} memulai server sendiri, uji koneksi di OpenBot bisa saja berhasil. Mulai obrolan baru untuk mencoba lagi.",
+    "{provider} gagal memulai server MCP {name}. Alatnya tidak tersedia bagi {provider}. Karena {provider} memulai server sendiri, uji koneksi di BrewBot bisa saja berhasil. Mulai obrolan baru untuk mencoba lagi.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} gagal memulai server MCP {name} karena server tidak merespons tepat waktu. Mulai obrolan baru untuk mencoba lagi.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -410,40 +410,40 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} gagal mendapatkan alat GitHub karena GitHub tidak merespons. Buka GitHub di Marketplace > Aplikasi dan hubungkan kembali jika diminta. Lalu mulai obrolan baru untuk mencoba lagi.",
   "error.backend.computerUseNotStarted":
-    "{provider} gagal memulai Kendali Komputer sehingga agen belum dapat menggunakan aplikasi lain. Mulai obrolan baru untuk mencoba lagi. Jika gagal lagi, mulai ulang OpenBot dan periksa konfigurasi di Pengaturan > Kendali Komputer.",
+    "{provider} gagal memulai Kendali Komputer sehingga agen belum dapat menggunakan aplikasi lain. Mulai obrolan baru untuk mencoba lagi. Jika gagal lagi, mulai ulang BrewBot dan periksa konfigurasi di Pengaturan > Kendali Komputer.",
   "error.backend.mcpAppReconnect":
     "{name} di ChatGPT meminta Anda masuk lagi. Hubungkan kembali {name} di ChatGPT, lalu tanya agen lagi.",
   "error.backend.mcpAppAutoReview":
-    "Aplikasi ChatGPT ini tidak berjalan jika agen menggunakan izin Tanya dulu atau Akses penuh. Aplikasi memerlukan peninjauan persetujuan otomatis Codex yang belum didukung OpenBot. Coba pilih Hanya ruang kerja untuk Akses di pengaturan agen, lalu tanya agen lagi.",
+    "Aplikasi ChatGPT ini tidak berjalan jika agen menggunakan izin Tanya dulu atau Akses penuh. Aplikasi memerlukan peninjauan persetujuan otomatis Codex yang belum didukung BrewBot. Coba pilih Hanya ruang kerja untuk Akses di pengaturan agen, lalu tanya agen lagi.",
   "error.backend.mcpServerSignInPage":
-    "Server MCP {name} meminta Anda masuk di halaman web. OpenBot tidak membuka halaman ini atas permintaan server sehingga permintaan ditolak. Buka {name} di Marketplace > Aplikasi dan masuk, lalu tanya agen lagi.",
+    "Server MCP {name} meminta Anda masuk di halaman web. BrewBot tidak membuka halaman ini atas permintaan server sehingga permintaan ditolak. Buka {name} di Marketplace > Aplikasi dan masuk, lalu tanya agen lagi.",
   "error.backend.mcpServerRequestDeclined":
-    "Server MCP {name} meminta sesuatu yang tidak dapat ditampilkan OpenBot sehingga OpenBot menolaknya.",
+    "Server MCP {name} meminta sesuatu yang tidak dapat ditampilkan BrewBot sehingga BrewBot menolaknya.",
   "error.backend.mcpRequestDeclined":
-    "Salah satu server MCP meminta sesuatu yang tidak dapat ditampilkan OpenBot sehingga OpenBot menolaknya.",
+    "Salah satu server MCP meminta sesuatu yang tidak dapat ditampilkan BrewBot sehingga BrewBot menolaknya.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot gagal memulai koneksi masuk lokal untuk server ini. Mulai ulang OpenBot, lalu coba lagi.",
+    "BrewBot gagal memulai koneksi masuk lokal untuk server ini. Mulai ulang BrewBot, lalu coba lagi.",
   "error.backend.mcpOAuthSignInNeeded":
-    "Sesi masuk ke server MCP ini telah berakhir. Pengguna harus masuk lagi ke server melalui OpenBot.",
+    "Sesi masuk ke server MCP ini telah berakhir. Pengguna harus masuk lagi ke server melalui BrewBot.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot tidak dapat memperbarui sesi masuk ke server MCP ini sekarang. Sesi masuk tetap disimpan, dan permintaan berikutnya akan mencoba lagi. Jika kesalahan ini terus terjadi, pengguna dapat keluar dari server di OpenBot lalu masuk lagi.",
+    "BrewBot tidak dapat memperbarui sesi masuk ke server MCP ini sekarang. Sesi masuk tetap disimpan, dan permintaan berikutnya akan mencoba lagi. Jika kesalahan ini terus terjadi, pengguna dapat keluar dari server di BrewBot lalu masuk lagi.",
   "error.backend.mcpOAuthRequestRefused":
-    "Server MCP menolak permintaan ini, tetapi sesi masuknya masih aktif. Akun mungkin tidak dapat menggunakan alat ini atau izin yang diberikan saat masuk belum lengkap. Pengguna dapat memeriksa paket dan akses akun di layanan tersebut atau masuk lagi ke server melalui OpenBot dan mengizinkan semua akses yang diminta.",
+    "Server MCP menolak permintaan ini, tetapi sesi masuknya masih aktif. Akun mungkin tidak dapat menggunakan alat ini atau izin yang diberikan saat masuk belum lengkap. Pengguna dapat memeriksa paket dan akses akun di layanan tersebut atau masuk lagi ke server melalui BrewBot dan mengizinkan semua akses yang diminta.",
   "error.backend.mcpOAuthScopeNeeded":
-    "Server MCP memerlukan akses lebih dari yang diberikan saat masuk untuk memproses permintaan ini. Sesi masuk tetap disimpan untuk alat lain. Pengguna harus masuk lagi ke server melalui OpenBot dan mengizinkan akses yang diminta.",
+    "Server MCP memerlukan akses lebih dari yang diberikan saat masuk untuk memproses permintaan ini. Sesi masuk tetap disimpan untuk alat lain. Pengguna harus masuk lagi ke server melalui BrewBot dan mengizinkan akses yang diminta.",
   "error.backend.mcpApprovalDeclined":
-    "Pengguna tidak menyetujui tindakan ini di OpenBot sehingga aplikasi tidak menjalankannya. Jangan coba lagi kecuali jika pengguna memintanya.",
+    "Pengguna tidak menyetujui tindakan ini di BrewBot sehingga aplikasi tidak menjalankannya. Jangan coba lagi kecuali jika pengguna memintanya.",
   "error.backend.mcpApprovalClosed":
     "Permintaan persetujuan tindakan ini ditutup sebelum pengguna menjawab sehingga aplikasi tidak menjalankannya. Tanyakan kepada pengguna sebelum mencoba lagi.",
   "error.backend.mcpApprovalNobodyAnswers":
-    "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi tidak ada yang dapat menjawab permintaan persetujuan di percakapan ini. Ini dapat terjadi di percakapan aplikasi obrolan atau jika OpenBot tidak mengetahui asal panggilan. Aplikasi tidak menjalankan tindakan ini. Minta pengguna melakukannya di obrolan OpenBot atau langsung di aplikasi tersebut.",
+    "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi tidak ada yang dapat menjawab permintaan persetujuan di percakapan ini. Ini dapat terjadi di percakapan aplikasi obrolan atau jika BrewBot tidak mengetahui asal panggilan. Aplikasi tidak menjalankan tindakan ini. Minta pengguna melakukannya di obrolan BrewBot atau langsung di aplikasi tersebut.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "Server MCP memerlukan akses lebih untuk permintaan ini daripada yang dapat diberikan oleh proses masuk Google OpenBot. Sesi masuk tetap disimpan untuk alat lain, dan masuk lagi tidak dapat memberikan akses ini. Pengguna dapat melakukan tindakan ini di aplikasi itu sendiri, misalnya di halaman webnya, atau menyimpan aplikasi masuk sendiri untuk server ini di OpenBot.",
+    "Server MCP memerlukan akses lebih untuk permintaan ini daripada yang dapat diberikan oleh proses masuk Google BrewBot. Sesi masuk tetap disimpan untuk alat lain, dan masuk lagi tidak dapat memberikan akses ini. Pengguna dapat melakukan tindakan ini di aplikasi itu sendiri, misalnya di halaman webnya, atau menyimpan aplikasi masuk sendiri untuk server ini di BrewBot.",
   "error.backend.mcpApprovalUnavailable":
     "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi agen belum dapat menampilkan permintaan persetujuan. Tidak ada perubahan. Pengguna dapat melakukan tindakan ini langsung di aplikasi, misalnya di halaman webnya.",
-  "error.backend.mcpServerUnreachable": "OpenBot gagal menghubungi server. Periksa URL dan jaringan Anda.",
+  "error.backend.mcpServerUnreachable": "BrewBot gagal menghubungi server. Periksa URL dan jaringan Anda.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot tidak memercayai sertifikat keamanan server ini. Pastikan komputer yang menjalankan OpenBot memercayainya. Jika Anda baru memercayai sertifikat setelah OpenBot dimulai, tutup OpenBot di komputer itu dan buka kembali.",
+    "BrewBot tidak memercayai sertifikat keamanan server ini. Pastikan komputer yang menjalankan BrewBot memercayainya. Jika Anda baru memercayai sertifikat setelah BrewBot dimulai, tutup BrewBot di komputer itu dan buka kembali.",
   "error.backend.mcpLocalServerOff":
     "Tidak ada server yang merespons di {address} pada komputer ini. Mulai server atau aktifkan di aplikasi yang menjalankannya, lalu coba lagi.",
   "error.backend.mcpServerBlocked":
@@ -452,7 +452,7 @@ export const messages = {
     "Ada respons dari alamat ini, tetapi bukan dari server MCP melalui Streamable HTTP. Periksa URL dan perbarui aplikasi yang menjalankan server.",
   "error.backend.mcpServerKeyNotAccepted": "Server tidak menerima kunci API. Periksa kunci, lalu coba lagi.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Perintah ini menjalankan penghubung mcp-remote. Pilih Streamable HTTP dengan URL {url} agar OpenBot menangani proses masuk Anda.",
+    "{reason} Perintah ini menjalankan penghubung mcp-remote. Pilih Streamable HTTP dengan URL {url} agar BrewBot menangani proses masuk Anda.",
   "error.backend.oauthNotHttps": "Endpoint OAuth {origin} tidak menggunakan https sehingga kredensial tidak dikirim.",
   "error.backend.oauthTooManyRedirects": "Endpoint OAuth terlalu sering mengalihkan permintaan.",
   "error.backend.oauthRedirectOrigin":
@@ -485,11 +485,11 @@ export const messages = {
   "error.backend.dashboardRefresh": "Pembaruan otomatis memerlukan perintah dan interval antara 10 detik dan 1 hari.",
   "error.backend.dashboardPageLimit": "Dasbor hanya dapat memuat {limit} halaman.",
   "error.backend.dashboardPageGone": "Halaman tidak ada atau sudah dihapus.",
-  "error.backend.dashboardPagePublishUnavailable": "Masuk ke OpenBot untuk memublikasikan halaman.",
+  "error.backend.dashboardPagePublishUnavailable": "Masuk ke BrewBot untuk memublikasikan halaman.",
   "error.backend.dashboardPageContent":
     "Judul atau teks halaman kosong atau terlalu panjang, atau sumber atau rutinitasnya tidak valid.",
   "error.backend.dashboardPageMasked":
-    "OpenBot menyembunyikan rahasia saat menampilkan halaman. Sebagian teks {field} di baris {line}, karakter {column} akan disembunyikan. Kata sandi, PIN, atau kunci tersimpan mungkin merupakan bagian dari kata atau warna di sana. Mungkin juga ada kolom dengan nama rahasia seperti key. Ubah bagian itu, lalu tulis ulang halaman.",
+    "BrewBot menyembunyikan rahasia saat menampilkan halaman. Sebagian teks {field} di baris {line}, karakter {column} akan disembunyikan. Kata sandi, PIN, atau kunci tersimpan mungkin merupakan bagian dari kata atau warna di sana. Mungkin juga ada kolom dengan nama rahasia seperti key. Ubah bagian itu, lalu tulis ulang halaman.",
   "error.backend.workflowFolderLimit": "Satu server dapat memiliki hingga {limit} folder alur kerja.",
   "error.backend.workflowFolderPlacementLimit": "Terlalu banyak alur kerja di dalam folder.",
   "error.backend.sectionNameDuplicate": "Nama bagian harus unik.",
@@ -503,7 +503,7 @@ export const messages = {
     "Tautan ini mengarah ke folder, bukan file. Minta agen memberikan tautan ke file di dalam folder.",
   "error.backend.spreadsheetTooLarge": "Buku kerja ini terlalu besar untuk diedit di sini. Buka di aplikasi lain.",
   "error.backend.spreadsheetSheetMissing": "Lembar ini sudah tidak ada di buku kerja. Buka kembali file.",
-  "error.backend.spreadsheetEditFailed": "OpenBot gagal mengubah buku kerja ini.",
+  "error.backend.spreadsheetEditFailed": "BrewBot gagal mengubah buku kerja ini.",
   "error.backend.sharedPathNotFile": "Jalur bersama tidak mengarah ke file.",
   "error.backend.workspaceFileOutside": "File ruang kerja harus berada di dalam ruang kerja agen.",
   "error.backend.workspacePathNotFile": "Jalur ruang kerja tidak mengarah ke file.",
@@ -530,14 +530,14 @@ export const messages = {
   "error.backend.approvalInactive": "Permintaan persetujuan ini sudah tidak aktif.",
   "error.backend.approvalOwnerOnly": "Hanya pemilik server yang dapat menyetujui tindakan ini.",
   "error.backend.feedbackNeedsPhone":
-    "Hanya aplikasi OpenBot di ponsel yang dapat mengirim laporan ini karena aplikasi menambahkan versi dan log dukungan ponsel. Buka obrolan ini di ponsel. Jika Anda melihat pesan ini di sana, perbarui aplikasi ponsel.",
+    "Hanya aplikasi BrewBot di ponsel yang dapat mengirim laporan ini karena aplikasi menambahkan versi dan log dukungan ponsel. Buka obrolan ini di ponsel. Jika Anda melihat pesan ini di sana, perbarui aplikasi ponsel.",
   "error.backend.takeoverInactive": "Pengambilalihan browser ini sudah tidak aktif.",
   "error.backend.authSubmitting": "Pengiriman data autentikasi sedang berlangsung.",
-  "error.backend.apiKeyListFailed": "OpenBot gagal membaca kunci API yang tersimpan.",
-  "error.backend.apiKeySaveFailed": "OpenBot gagal menyimpan kunci API. Coba lagi.",
+  "error.backend.apiKeyListFailed": "BrewBot gagal membaca kunci API yang tersimpan.",
+  "error.backend.apiKeySaveFailed": "BrewBot gagal menyimpan kunci API. Coba lagi.",
   "error.backend.apiKeySaving": "Kunci API sedang disimpan.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot gagal membaca kunci API. Masukkan kunci dengan panjang maksimal 8.000 karakter dan pilih siapa yang dapat menggunakannya.",
+    "BrewBot gagal membaca kunci API. Masukkan kunci dengan panjang maksimal 8.000 karakter dan pilih siapa yang dapat menggunakannya.",
   "error.backend.vaultItemSaving": "Item Brankas sedang disimpan.",
   "error.backend.authRequestInactive": "Permintaan autentikasi aman ini sudah tidak aktif.",
   "error.backend.secureAuthUnavailable": "Autentikasi aman tidak tersedia.",
@@ -559,17 +559,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "Proksi {name} tidak merespons sehingga halaman tidak terbuka.",
   "error.backend.browserProxySignInRefused": "Proksi {name} menolak data masuk sehingga halaman tidak terbuka.",
   "error.backend.browserSystemProxyFailed":
-    "Proksi di pengaturan komputer yang menjalankan OpenBot tidak merespons atau menolak koneksi sehingga halaman tidak terbuka. Periksa pengaturan proksi komputer itu.",
+    "Proksi di pengaturan komputer yang menjalankan BrewBot tidak merespons atau menolak koneksi sehingga halaman tidak terbuka. Periksa pengaturan proksi komputer itu.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "Situs atau proksi di pengaturan komputer yang menjalankan OpenBot menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa pengaturan proksi komputer itu.",
+    "Situs atau proksi di pengaturan komputer yang menjalankan BrewBot menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa pengaturan proksi komputer itu.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "Situs atau proksi profil browser ini menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa proksi profil.",
   "error.backend.browserProxyComputerUnreachable":
     "Komputer yang digunakan profil ini tidak merespons sehingga halaman tidak terbuka.",
   "error.backend.browserProxyMemberComputerOffline":
-    "Komputer milik {name} sedang offline sehingga halaman tidak terbuka. Buka OpenBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
+    "Komputer milik {name} sedang offline sehingga halaman tidak terbuka. Buka BrewBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
   "error.backend.browserProxyComputerOffline":
-    "Komputer yang digunakan profil ini sedang offline sehingga halaman tidak terbuka. Buka OpenBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
+    "Komputer yang digunakan profil ini sedang offline sehingga halaman tidak terbuka. Buka BrewBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
   "error.backend.browserProxyComputerSiteNotFound":
     "Komputer yang digunakan profil ini tidak dapat menemukan situs ini sehingga halaman tidak terbuka. Periksa alamatnya. Jika tidak ada situs yang dapat dibuka, periksa koneksi internet komputer itu.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -614,13 +614,13 @@ export const messages = {
     "Server merespons dengan status {status}. Periksa URL. Tautan mungkin salah, kedaluwarsa, atau sudah dihapus.",
   "error.backend.mcpServerTemporaryFailure": "{host} sedang mengalami masalah. Coba lagi dalam beberapa menit.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} memblokir koneksi dari jaringan komputer yang menjalankan OpenBot. Masuk lagi tidak akan membantu. Coba lagi nanti atau gunakan jaringan lain.",
+    "{host} memblokir koneksi dari jaringan komputer yang menjalankan BrewBot. Masuk lagi tidak akan membantu. Coba lagi nanti atau gunakan jaringan lain.",
   "error.backend.mcpServerBearerKey":
     "Server ini menggunakan kunci API dan tidak memerlukan proses masuk. Di bagian Header, isi kunci dengan Authorization dan nilai dengan Bearer, satu spasi, lalu kunci API Anda.",
   "error.backend.mcpSignInAppUrl": "Aplikasi masuk memerlukan URL server yang valid.",
   "error.backend.mcpSignInAppClientId": "Masukkan ID klien aplikasi masuk.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "Server masuk untuk server MCP ini berubah sehingga OpenBot tidak mengirimkan aplikasi masuk kepadanya. Jika perubahan itu benar, hapus aplikasi masuk dan tambahkan kembali.",
+    "Server masuk untuk server MCP ini berubah sehingga BrewBot tidak mengirimkan aplikasi masuk kepadanya. Jika perubahan itu benar, hapus aplikasi masuk dan tambahkan kembali.",
   "error.backend.mcpSignInAppNoServer": "Simpan server MCP ini sebagai server URL sebelum menambahkan aplikasi masuk.",
   "error.backend.mcpSignInAppUnavailable": "Komputer ini tidak dapat menyimpan aplikasi masuk.",
   "error.backend.taskMoveRefused":
@@ -652,11 +652,11 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Agen ini memiliki {count} tugas terbuka. Tutup satu tugas, lalu mulai atau buka tugas lain.",
   "error.backend.taskRemoteUnsupported": "Tugas hanya tersedia untuk agen di komputer ini.",
-  "error.backend.taskMessageFailed": "OpenBot gagal mengirim pesan ke tugas. Coba lagi nanti.",
-  "error.backend.taskStartFailed": "OpenBot gagal memulai tugas. Kerjakan tugasnya dalam giliran ini.",
-  "error.backend.uiBlockActionRunning": "OpenBot masih mengerjakannya. Tunggu hingga selesai.",
+  "error.backend.taskMessageFailed": "BrewBot gagal mengirim pesan ke tugas. Coba lagi nanti.",
+  "error.backend.taskStartFailed": "BrewBot gagal memulai tugas. Kerjakan tugasnya dalam giliran ini.",
+  "error.backend.uiBlockActionRunning": "BrewBot masih mengerjakannya. Tunggu hingga selesai.",
   "error.backend.gmailDraftChanged":
-    "Draf berubah setelah ditampilkan OpenBot sehingga tidak dikirim. Minta agen menampilkannya kembali.",
+    "Draf berubah setelah ditampilkan BrewBot sehingga tidak dikirim. Minta agen menampilkannya kembali.",
   "error.backend.gmailSendFailed": "Gmail tidak mengirim draf: {reason}",
   "error.backend.outlookSendFailed": "Outlook tidak mengirim draf: {reason}",
   "error.backend.memorySourceSignedOut":
@@ -665,7 +665,7 @@ export const messages = {
     "{name} tidak tersedia untuk agen ini. Minta pengguna menghubungkannya kembali di pengaturan Anda.",
   "error.backend.webhookDomainInvalid": "Masukkan nama domain, misalnya hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot gagal menghubungi https://{domain}. Periksa catatan DNS dan sertifikat TLS, lalu coba lagi.",
+    "BrewBot gagal menghubungi https://{domain}. Periksa catatan DNS dan sertifikat TLS, lalu coba lagi.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} tidak meneruskan permintaan webhook secara utuh ke hooks.openbot.run. Periksa proksi, lalu coba lagi.",
   "error.backend.dashboardPageChanged": "Halaman Dasbor berubah. Tinjau dan coba lagi.",

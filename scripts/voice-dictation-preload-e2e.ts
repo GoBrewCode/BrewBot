@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { isLocalVoiceModelId, type LocalVoiceModelId } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isLocalVoiceModelId, type LocalVoiceModelId } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
 import { openScribeSocket } from "../src/main/voice-cloud-stream";
@@ -52,7 +52,7 @@ const WAV_HEADER_BYTES = 44;
 const ONE_SECOND_BYTES = 32_000;
 const NO_CIPHER = { canPersist: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
 
-const logger = createOpenBotLogger("voice-dictation-preload-e2e");
+const logger = createBrewBotLogger("voice-dictation-preload-e2e");
 
 interface HostRecord {
   spawns: number;

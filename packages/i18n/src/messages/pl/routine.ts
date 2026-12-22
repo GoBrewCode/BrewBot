@@ -11,7 +11,7 @@ export const messages = {
   "routine.kind.custom": "Własny",
   "routine.kind.interval": "Interwał",
 
-  "routine.feed.calendarName": "Rutyny OpenBot",
+  "routine.feed.calendarName": "Rutyny BrewBot",
   "routine.feed.eventAgent": "Agent: {name}",
   "routine.feed.eventChannel": "Kanał: {name}",
   "routine.feed.eventTimezone": "Strefa czasowa: {timezone}",
@@ -198,7 +198,7 @@ export const messages = {
   "routine.delivery.reason.connectionGone": "połączenie jest wyłączone lub usunięte",
   "routine.delivery.reason.refused": "nie może publikować w tym miejscu",
   "routine.delivery.reason.sendFailed": "platforma tego nie przyjęła",
-  "routine.delivery.reason.restart": "OpenBot zatrzymał się podczas wysyłania",
+  "routine.delivery.reason.restart": "BrewBot zatrzymał się podczas wysyłania",
   "routine.delivery.reason.stopped": "wysyłanie do tego miejsca zostało wyłączone",
   "routine.delivery.resend": "Wyślij ponownie",
   "routine.delivery.resending": "Wysyłanie…",
@@ -364,7 +364,7 @@ export const messages = {
   "routine.webhook.relayOffline":
     "Host jest offline. Żądania do tego endpointu kończą się błędem, dopóki host się nie połączy.",
   "routine.webhook.hostRemoved":
-    "Ten OpenBot został usunięty z Twojego konta, więc ten endpoint przestał działać. Połącz go ponownie, aby dostać nowy endpoint, i przekaż go nadawcy.",
+    "Ten BrewBot został usunięty z Twojego konta, więc ten endpoint przestał działać. Połącz go ponownie, aby dostać nowy endpoint, i przekaż go nadawcy.",
   "routine.webhook.connectAgain": "Połącz ponownie",
   "routine.webhook.connectAgainFailed": "Nie udało się ponownie połączyć tego OpenBota. Spróbuj jeszcze raz.",
   "routine.webhook.events": "Zdarzenia",
@@ -394,7 +394,7 @@ export const messages = {
   "routine.webhook.secretUrl": "URL z sekretem",
   "routine.webhook.copySecretUrl": "Kopiuj URL z sekretem",
   "routine.webhook.secretUrlHint":
-    "Podaj ten adres URL nadawcy, który nie może utworzyć podpisu OpenBot, np. Tally lub Gumroad. Przyjmuje on dowolną treść JSON lub treść formularza.",
+    "Podaj ten adres URL nadawcy, który nie może utworzyć podpisu BrewBot, np. Tally lub Gumroad. Przyjmuje on dowolną treść JSON lub treść formularza.",
   "routine.webhook.regenerateSecret": "Wygeneruj nowy sekret podpisu",
   "routine.webhook.regenerateTitle": "Wygenerować nowy sekret podpisu?",
   "routine.webhook.regenerateDescription":
@@ -424,15 +424,15 @@ export const messages = {
   "routine.settings.limitPolicy": "Gdy konto osiągnie limit",
   "routine.settings.limitPolicy.wait": "Zaczekaj i uruchom po resecie",
   "routine.settings.limitPolicy.skip": "Pomiń to uruchomienie",
-  "routine.settings.missedPolicy": "Gdy OpenBot był zamknięty w zaplanowanym czasie",
+  "routine.settings.missedPolicy": "Gdy BrewBot był zamknięty w zaplanowanym czasie",
   "routine.settings.missedPolicy.skip": "Pomiń to uruchomienie",
-  "routine.settings.missedPolicy.runOnce": "Uruchom raz po otwarciu OpenBot",
+  "routine.settings.missedPolicy.runOnce": "Uruchom raz po otwarciu BrewBot",
   "routine.settings.runInThread": "Uruchamiaj w osobnym wątku",
   "routine.settings.keepReportsInThread": "Zachowuj raporty w wątku procedury",
   "routine.settings.runInSaveFailed": "Rutyna jest zapisana, ale jej ustawienie osobnego wątku nie. Spróbuj ponownie.",
   "routine.settings.checkScript.label": "Skrypt sprawdzający",
   "routine.settings.checkScript.help":
-    "Przed każdym zaplanowanym uruchomieniem OpenBot uruchamia ten skrypt z folderu skryptów agenta. Gdy skrypt nie znajdzie nic nowego, uruchomienie kończy się bez modelu.",
+    "Przed każdym zaplanowanym uruchomieniem BrewBot uruchamia ten skrypt z folderu skryptów agenta. Gdy skrypt nie znajdzie nic nowego, uruchomienie kończy się bez modelu.",
   "routine.settings.checkScript.remove": "Usuń skrypt",
   "routine.settings.checkScript.removeFailed": "Nie usunięto skryptu sprawdzającego. Spróbuj ponownie.",
   "routine.settings.resultDestination": "Wysyłaj odpowiedzi do",
@@ -458,7 +458,7 @@ export const messages = {
     "Rutyna „{name}” osiągnęła czas zakończenia i została zatrzymana. Kolejne sprawdzenia nie będą wykonywane.",
   "routine.settings.endTime.label": "Czas zakończenia",
   "routine.settings.endTime.help":
-    "O tej godzinie OpenBot zatrzymuje rutynę i publikuje jedną aktualizację w czacie. Agent może zakończyć ją wcześniej, gdy zadanie jest gotowe.",
+    "O tej godzinie BrewBot zatrzymuje rutynę i publikuje jedną aktualizację w czacie. Agent może zakończyć ją wcześniej, gdy zadanie jest gotowe.",
   "routine.settings.endTime.add": "Dodaj czas zakończenia",
   "routine.settings.endTime.remove": "Usuń czas zakończenia",
   "routine.settings.endsAt": "Kończy się {time}",

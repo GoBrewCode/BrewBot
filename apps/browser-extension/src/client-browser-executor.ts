@@ -1,5 +1,5 @@
-import { loaderCirclePath, mousePointerPath } from "@openbot/brand/icons";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { loaderCirclePath, mousePointerPath } from "@brewbot/brand/icons";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_BROWSER_LIMITS,
   type ClientBrowserCommand,
@@ -7,7 +7,7 @@ import {
   type ClientBrowserResult,
   type ClientBrowserTarget,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@brewbot/contracts/team-protocol/client-browser-v1";
 import type { AskKind, OverlayLabels } from "./client-browser-messages";
 
 const ATTACH_IDLE_MS = 30_000;

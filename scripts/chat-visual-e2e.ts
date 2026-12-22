@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import { isAgentProvider } from "@openbot/contracts/agent-providers";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { translateFor } from "@openbot/i18n";
+import { isAgentProvider } from "@brewbot/contracts/agent-providers";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { translateFor } from "@brewbot/i18n";
 import type { FrameLocator, Locator, Page } from "playwright-core";
 import { argument, ChannelClient, connectChannelE2e, WAIT_MS, waitFor, writeReport } from "./channel-e2e-support";
 

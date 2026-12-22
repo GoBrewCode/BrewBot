@@ -20,9 +20,9 @@ import {
   isEmailTemplateLibrary,
   isEmailTemplateResult,
   isEmailThread,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder } from "@openbot/contracts/ipc-decoding";
-import { isBoolean } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { guardedDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isBoolean } from "@brewbot/contracts/runtime-values";
 
 export const decodeEmailSettings = guardedDecoder(isEmailSettings, "email feature settings response");
 export const decodeEmailOverview = guardedDecoder(isEmailOverview, "email overview response");

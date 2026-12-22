@@ -3,7 +3,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "在 OpenBot 中搜尋",
+  "conversation.globalSearch.title": "在 BrewBot 中搜尋",
   "conversation.globalSearch.filter": "過濾結果",
   "conversation.globalSearch.tab.all": "所有",
   "conversation.globalSearch.tab.messages": "訊息",
@@ -119,7 +119,7 @@ export const messages = {
   "conversation.threads.error.start": "無法啟動討論串。",
   "conversation.threads.error.branch": "無法為聊天建立分支。",
   "conversation.threads.error.send": "無法把訊息傳送到討論串。",
-  "conversation.threads.error.files": "此伺服器不接受討論串中的檔案。請更新它上面的 OpenBot。",
+  "conversation.threads.error.files": "此伺服器不接受討論串中的檔案。請更新它上面的 BrewBot。",
   "conversation.threads.error.stop": "無法停止討論串。",
   "conversation.threads.error.archive": "無法歸檔討論串。",
   "conversation.threads.error.restore": "無法恢復討論串。",

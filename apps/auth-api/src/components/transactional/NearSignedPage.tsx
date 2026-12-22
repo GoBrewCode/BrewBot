@@ -1,4 +1,4 @@
-import { AppLogo } from "@openbot/brand";
+import { AppLogo } from "@brewbot/brand";
 import { createSignal, Match, onSettled, Switch } from "solid-js";
 import { handOffNearSignature } from "../landing/web-near-signature-handoff";
 import type { NearSignedText } from "./page-text";

@@ -21,7 +21,7 @@ import {
   type WidgetValue,
   widgetBoundValue,
   widgetTextSlots,
-} from "@openbot/contracts/custom-widget-design";
+} from "@brewbot/contracts/custom-widget-design";
 import type { MobileText } from "@/shared/lib/text";
 import { type CustomWidgetArtSpec, customWidgetArtName } from "./custom-widget-art-spec";
 

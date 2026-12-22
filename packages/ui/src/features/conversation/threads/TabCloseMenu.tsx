@@ -1,5 +1,5 @@
-import { ArrowLeftToLine, ArrowRightToLine, ChevronRight, CircleX, ContextMenu, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { ArrowLeftToLine, ArrowRightToLine, ChevronRight, CircleX, ContextMenu, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 
 export interface TabCloseMenuProps {

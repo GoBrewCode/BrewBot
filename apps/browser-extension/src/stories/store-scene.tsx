@@ -1,5 +1,5 @@
 import "./store-scene.css";
-import { ArrowLeft, ArrowRight, Lock, PanelRight, Pin, Plus, Puzzle, Search, Star, X } from "@openbot/ui";
+import { ArrowLeft, ArrowRight, Lock, PanelRight, Pin, Plus, Puzzle, Search, Star, X } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import openBotIcon from "../../public/icons/icon-32.png";

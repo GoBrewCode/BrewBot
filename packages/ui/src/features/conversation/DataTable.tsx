@@ -1,4 +1,4 @@
-import { Button, Check, Copy } from "@openbot/ui";
+import { Button, Check, Copy } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import type { Tokens } from "marked";
 import { createSignal, For, onCleanup } from "solid-js";

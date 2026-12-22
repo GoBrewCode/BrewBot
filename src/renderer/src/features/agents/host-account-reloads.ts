@@ -1,4 +1,4 @@
-import type { ProviderAccountsReload } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
+import type { ProviderAccountsReload } from "@brewbot/contracts/team-protocol/provider-accounts-events-v1";
 
 const RELOAD_DEBOUNCE = 1_000;
 const RETRY_DELAY_LIMIT = 30_000;

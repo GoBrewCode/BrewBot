@@ -2,15 +2,15 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
+import { attachmentMimeTypeForName } from "@brewbot/contracts/attachment-files";
 import {
   CHAT_BACKDROP_ITEM_TYPE,
   chatVisualItemType,
   withChatBackdropBubbles,
   withChatBackdropRequesters,
-} from "@openbot/contracts/chat-visual";
-import { CREDIT_MEDIA_INPUT_LIMIT_BYTES, creditMediaInputType } from "@openbot/contracts/credit-media";
-import { type CustomWidget, customWidgetEvent, customWidgetEventItemType } from "@openbot/contracts/custom-widgets";
+} from "@brewbot/contracts/chat-visual";
+import { CREDIT_MEDIA_INPUT_LIMIT_BYTES, creditMediaInputType } from "@brewbot/contracts/credit-media";
+import { type CustomWidget, customWidgetEvent, customWidgetEventItemType } from "@brewbot/contracts/custom-widgets";
 import {
   BUG_REPORT_AREAS,
   BUG_REPORT_FREQUENCIES,
@@ -39,13 +39,13 @@ import {
   parseFeedback,
   type SimilarFeedbackIssue,
   withFeedbackPhone,
-} from "@openbot/contracts/feedback";
+} from "@brewbot/contracts/feedback";
 import {
   GOOGLE_APPS_STOP_ITEM_TYPE_PREFIX,
   type GoogleAppsStopEvent,
   googleAppsStopItemType,
-} from "@openbot/contracts/google-apps-stop-events";
-import { GOOGLE_APP_NAMES } from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/google-apps-stop-events";
+import { GOOGLE_APP_NAMES } from "@brewbot/contracts/google-apps-usage";
 import {
   HEALTH_LIMITS,
   HEALTH_UNITS,
@@ -55,14 +55,14 @@ import {
   isHealthWritableQuantityType,
   parseHealthRequest,
   type UiBlockHealthRequest,
-} from "@openbot/contracts/health";
+} from "@brewbot/contracts/health";
 import {
   installServerCommand,
   parseHostedServerName,
   type ServerClaim,
   serverInstallItemType,
-} from "@openbot/contracts/hosted-servers";
-import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@brewbot/contracts/hosted-servers";
+import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   AgentApproval,
   AgentModelChoice,
@@ -78,7 +78,7 @@ import type {
   QueuedMessageReceipt,
   SidebarLayoutSnapshot,
   UpdateAgentInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   type AgentMemorySource,
   type AgentPermissionLevel,
@@ -110,11 +110,11 @@ import {
   VAULT_CHANGE_ITEM_TYPE,
   withoutWorkflowBuilder,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import { isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { isUiBlockId, normalizeUiBlockSpec } from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { isUiBlockId, normalizeUiBlockSpec } from "@brewbot/contracts/ui-blocks";
+import { sourceText } from "@brewbot/i18n/source";
+import { createBrewBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Duration, Effect, Fiber, Option, Result } from "effect";
 import { z } from "zod";
 import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
@@ -345,7 +345,7 @@ import {
 } from "./prompts";
 import { ROUTINE_NO_UPDATE_MARKER, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import type { RoutineScheduler } from "./routine-scheduler";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 import {
   captureScreenToolSchema,
   type ScreenCaptureFailed,
@@ -393,7 +393,7 @@ import { handleUpdateAgentsTool } from "./update-agents-tool";
 import { READ_VIDEO_DEFAULT_FRAMES, readVideoToolSchema, type VideoReaderHost } from "./video-reader";
 import { visualPageText } from "./visual-page-text";
 
-const logger = createOpenBotLogger("openbot-tool-router");
+const logger = createBrewBotLogger("openbot-tool-router");
 
 const secretKeyArgument = z.object({ key: z.string() });
 
@@ -469,7 +469,7 @@ function commandResults(results: readonly CommandWaitResult[], multiple: boolean
     const output = truncated ? `${text.slice(0, side)}\n…\n${text.slice(-side)}` : text;
     return { ...id, ...call, status: "completed", exitCode: result.exitCode, output, truncated };
   });
-  return openBotToolResult(multiple ? { status: "completed", results: entries } : entries[0]);
+  return brewBotToolResult(multiple ? { status: "completed", results: entries } : entries[0]);
 }
 
 export type FeedbackSendResult =
@@ -533,9 +533,9 @@ export interface AgentServerClaims {
 }
 
 const FEEDBACK_SIGNED_OUT_NEXT =
-  "The user is not signed in to OpenBot, so OpenBot did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
+  "The user is not signed in to BrewBot, so BrewBot did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
 const SETTING_CARD_ANSWER_NEXT =
-  "The OpenBot phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
+  "The BrewBot phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
 const FEEDBACK_PHONE_FORM_NEXT =
   " This is the form for the phone app. Tell the user to open the link on the phone, to complete the app version and the device when they are empty (Settings > About in the phone app), and to attach the support log (Settings > Support > Save log file).";
 
@@ -550,9 +550,9 @@ function feedbackLimitedNext(limit: { readonly daily: boolean; readonly retryAft
         ? `in about ${minutes === 1 ? "one minute" : `${minutes} minutes`}`
         : `in about ${Math.ceil(minutes / 60)} hours`;
   const why = limit.daily
-    ? "this account sent the most reports that OpenBot takes in one day"
+    ? "this account sent the most reports that BrewBot takes in one day"
     : "this account sent too many reports in the last minute";
-  return `OpenBot did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
+  return `BrewBot did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
 }
 
 function redactedPhone(phone: FeedbackPhone): FeedbackPhone {
@@ -565,10 +565,10 @@ function redactedPhone(phone: FeedbackPhone): FeedbackPhone {
   };
 }
 
-function feedbackForm(url: string, next: string): OpenBotToolResponse {
+function feedbackForm(url: string, next: string): BrewBotToolResponse {
   if (url.length > FEEDBACK_URL_LIMIT)
-    return openBotToolFailure("The text is too long for a link. Make it shorter and call this again.");
-  return openBotToolResult({ status: "ready", url, next });
+    return brewBotToolFailure("The text is too long for a link. Make it shorter and call this again.");
+  return brewBotToolResult({ status: "ready", url, next });
 }
 
 const TRAILING_VARIATION_SELECTORS = /[\uFE0E\uFE0F]+$/u;
@@ -609,7 +609,7 @@ function listedDescription(description: string): string {
 }
 
 function captureFailure(failure: ScreenCaptureFailed) {
-  return openBotToolFailure(failure.reason);
+  return brewBotToolFailure(failure.reason);
 }
 
 const MAC_PERMISSION_NAMES: Record<MacPermissionId, string> = {
@@ -617,7 +617,7 @@ const MAC_PERMISSION_NAMES: Record<MacPermissionId, string> = {
   accessibility: "Accessibility",
 };
 
-export interface OpenBotToolRouterHooks {
+export interface BrewBotToolRouterHooks {
   listAgents(): AgentSummary[];
   listModels(): AgentModelOption[];
   hiddenModels?(provider: AgentProvider): ReadonlySet<string> | undefined;
@@ -662,7 +662,7 @@ export interface OpenBotToolRouterHooks {
   mcpSignInRequested(agentId: string, threadId: string, server: string): void;
 }
 
-export interface OpenBotToolRouterOptions {
+export interface BrewBotToolRouterOptions {
   capturedSteps?: (session: ProviderSession) => Effect.Effect<Map<string, string> | null, ToolOperationFailed>;
   store: AgentStore;
   mailbox: MailboxStore;
@@ -729,7 +729,7 @@ export interface OpenBotToolRouterOptions {
   clientBrowser?: ClientBrowser | null | undefined;
   clientComputer?: ClientComputer | null | undefined;
   fromChrome?: ((deliveryId: string) => boolean) | undefined;
-  hooks: OpenBotToolRouterHooks;
+  hooks: BrewBotToolRouterHooks;
 }
 
 type PreparedHealthRequest = { reason: string; health: UiBlockHealthRequest } | { error: string };
@@ -785,7 +785,7 @@ function healthWriteRequest(params: DynamicToolCallParams): PreparedHealthReques
   return health ? { reason: parsed.data.reason, health } : { error: "The entries are not valid." };
 }
 
-export class OpenBotToolRouter {
+export class BrewBotToolRouter {
   readonly #history: HistoryTools;
   readonly #store: AgentStore;
   readonly #mailbox: MailboxStore;
@@ -860,11 +860,11 @@ export class OpenBotToolRouter {
   readonly #outlookAccounts: ((agentId?: string) => Effect.Effect<OutlookAccountToken[], McpOperationError>) | null;
   readonly #outlookApi: OutlookApi;
   readonly #vaultItems: VaultItems | null;
-  readonly #hooks: OpenBotToolRouterHooks;
+  readonly #hooks: BrewBotToolRouterHooks;
   readonly #interruptTool: AgentInterruptTool;
   readonly #browserSchemasGiven = new Set<string>();
 
-  constructor(options: OpenBotToolRouterOptions) {
+  constructor(options: BrewBotToolRouterOptions) {
     this.#history = new HistoryTools({
       store: options.store,
       redact: options.hooks.redactMcpForAgent,
@@ -965,8 +965,8 @@ export class OpenBotToolRouter {
     return { ...params, threadId: parent.threadId, turnId: parent.turnId };
   }
 
-  readonly handle = Effect.fn("OpenBotToolRouter.handle")(function* (
-    this: OpenBotToolRouter,
+  readonly handle = Effect.fn("BrewBotToolRouter.handle")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
   ) {
@@ -1011,14 +1011,14 @@ export class OpenBotToolRouter {
             const delegated =
               call && this.#mcpServers && !fromSubagent
                 ? yield* delegateMcpTask(this.#store, this.#mailbox, this.#mcpServers, caller, mcpSender, call).pipe(
-                    Effect.orElseSucceed(() => openBotToolFailure(sourceText("error.agent.toolRequestInvalid"))),
+                    Effect.orElseSucceed(() => brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"))),
                   )
                 : null;
             if (!request.signal?.aborted && client.running)
               client.respond(
                 request.id,
                 delegated ??
-                  openBotToolFailure(
+                  brewBotToolFailure(
                     call
                       ? sourceText("error.agent.mcpTaskToolsOff")
                       : (deferredCallArgumentsError(params, client.provider) ??
@@ -1035,7 +1035,7 @@ export class OpenBotToolRouter {
             };
             if (params.tool === "tool_search" || params.tool === "tool_describe") {
               const agentId = this.#conversation.agentForThread(params.threadId);
-              if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
               let result: ReturnType<typeof discoverTools>;
               try {
                 this.#requireAgent(agentId);
@@ -1043,7 +1043,7 @@ export class OpenBotToolRouter {
               } catch (error) {
                 client.respond(
                   request.id,
-                  openBotToolFailure(
+                  brewBotToolFailure(
                     !(error instanceof UnknownToolNamesError)
                       ? invalid()
                       : mayNameMcpTool(error.names)
@@ -1064,7 +1064,7 @@ export class OpenBotToolRouter {
               const found = deferredMcp ? { ...result, mcpTools: deferredMcp } : result;
               client.respond(
                 request.id,
-                openBotToolResult(signIns.length > 0 ? { ...found, mcpServers: signIns } : found),
+                brewBotToolResult(signIns.length > 0 ? { ...found, mcpServers: signIns } : found),
               );
               return;
             }
@@ -1078,7 +1078,7 @@ export class OpenBotToolRouter {
                 client.respond(
                   request.id,
                   mcpResult ??
-                    openBotToolFailure(
+                    brewBotToolFailure(
                       deferredCallArgumentsError(params, client.provider, () =>
                         this.#deferredMcpNote(client, threadId),
                       ) ?? invalid(),
@@ -1088,7 +1088,7 @@ export class OpenBotToolRouter {
               }
               const nullValue = deferredNullValueError(resolved, client.provider);
               if (nullValue) {
-                client.respond(request.id, openBotToolFailure(nullValue));
+                client.respond(request.id, brewBotToolFailure(nullValue));
                 return;
               }
               params = resolved;
@@ -1096,7 +1096,7 @@ export class OpenBotToolRouter {
             if (params.tool === "wait_for_command" && params.namespace === "openbot" && client.waitForCommands) {
               const input = commandWaitInput.safeParse(params.arguments);
               if (!input.success) {
-                client.respond(request.id, openBotToolFailure(invalid()));
+                client.respond(request.id, brewBotToolFailure(invalid()));
                 return;
               }
               const target =
@@ -1112,7 +1112,7 @@ export class OpenBotToolRouter {
                 .waitForCommands(request.params.threadId, request.params.turnId, target)
                 .pipe(Effect.raceFirst(requestAborted(request.signal)));
               if (!client.running || request.signal?.aborted) return;
-              if (typeof result === "string") client.respond(request.id, openBotToolResult({ status: result }));
+              if (typeof result === "string") client.respond(request.id, brewBotToolResult({ status: result }));
               else
                 client.respond(
                   request.id,
@@ -1124,7 +1124,7 @@ export class OpenBotToolRouter {
           if (params.namespace === "openbot" && (params.tool === "history_search" || params.tool === "history_read")) {
             const scope = this.#conversation.historyScope(params.threadId, client);
             if (!scope || this.#channels.store.channelForThread(scope.threadId)) {
-              client.respond(request.id, openBotToolFailure(sourceText("error.agent.historyUnavailable")));
+              client.respond(request.id, brewBotToolFailure(sourceText("error.agent.historyUnavailable")));
               return;
             }
             const mainThreadId = this.#store.list().find((agent) => agent.id === scope.agentId)?.threadId ?? null;
@@ -1153,11 +1153,11 @@ export class OpenBotToolRouter {
                       : null;
             const browse = isHistoryBrowse(params.tool, params.arguments);
             if (browse && !ownConversation) {
-              client.respond(request.id, openBotToolFailure(sourceText("error.agent.historyUnavailable")));
+              client.respond(request.id, brewBotToolFailure(sourceText("error.agent.historyUnavailable")));
               return;
             }
             if (!browse && targetThreadId === null) {
-              client.respond(request.id, openBotToolFailure(sourceText("error.backend.threadNotFound")));
+              client.respond(request.id, brewBotToolFailure(sourceText("error.backend.threadNotFound")));
               return;
             }
             const searchAll =
@@ -1188,10 +1188,10 @@ export class OpenBotToolRouter {
                   const detail = error.issues
                     .map((issue) => `${issue.path.join(".") || "arguments"}: ${issue.message}`)
                     .join(" ");
-                  return openBotToolFailure(sourceText("error.agent.historyArgumentsInvalid", { detail }));
+                  return brewBotToolFailure(sourceText("error.agent.historyArgumentsInvalid", { detail }));
                 }
-                logger.warn("An OpenBot history tool failed.", { tool: params.tool, error: toLogValue(error) });
-                return openBotToolFailure(sourceText("error.agent.historyUnavailable"));
+                logger.warn("A BrewBot history tool failed.", { tool: params.tool, error: toLogValue(error) });
+                return brewBotToolFailure(sourceText("error.agent.historyUnavailable"));
               });
             const result = yield* history.pipe(
               Effect.catch((failure) => historyFailure(failure.cause)),
@@ -1203,7 +1203,7 @@ export class OpenBotToolRouter {
                 request.id,
                 currentScope?.threadId === scope.threadId
                   ? result
-                  : openBotToolFailure(sourceText("error.agent.historyUnavailable")),
+                  : brewBotToolFailure(sourceText("error.agent.historyUnavailable")),
               );
             return;
           }
@@ -1214,7 +1214,7 @@ export class OpenBotToolRouter {
           };
           if (toolRequest.params.namespace === OPENBOT_BROWSER_NAMESPACE) {
             const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-            if (!agentId) throw new Error("The browsing OpenBot agent is unknown.");
+            if (!agentId) throw new Error("The browsing BrewBot agent is unknown.");
             const channelRefusal = this.#channelBrowserRefusal(
               this.#conversation.publicThreadId(agentId, toolRequest.params.threadId),
               agentId,
@@ -1352,7 +1352,7 @@ export class OpenBotToolRouter {
               const signal = toolRequest.signal;
               if (signal?.aborted) return;
               const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-              if (!agentId) throw new Error("The OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The BrewBot agent is unknown.");
               const agent = this.#conversation.requireKnownAgent(agentId);
               const result = yield* runUserComputerTool(
                 this.#clientComputer,
@@ -1440,7 +1440,7 @@ export class OpenBotToolRouter {
             const correctable = (cause: unknown) =>
               correctableTool ||
               ((WORKFLOW_TOOL_NAMES.has(tool) || CRM_TOOL_NAMES.has(tool)) && cause instanceof z.ZodError);
-            const response = this.#handleOpenBotTool(client, toolRequest, toolRequest.params).pipe(
+            const response = this.#handleBrewBotTool(client, toolRequest, toolRequest.params).pipe(
               Effect.catch((failure) =>
                 correctable(failure.cause) ? correctableFailure(failure.cause) : Effect.fail(failure),
               ),
@@ -1476,7 +1476,7 @@ export class OpenBotToolRouter {
         default:
           client.respondError(request.id, {
             code: -32601,
-            message: `OpenBot does not implement server request ${request.method}.`,
+            message: `BrewBot does not implement server request ${request.method}.`,
           });
       }
     }).pipe(
@@ -1502,8 +1502,8 @@ export class OpenBotToolRouter {
     return mcpToolCallFallback(client, agentId ? this.#store.get(agentId)?.model : undefined);
   }
 
-  readonly #userMcpTool = Effect.fn("OpenBotToolRouter.userMcpTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #userMcpTool = Effect.fn("BrewBotToolRouter.userMcpTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -1534,7 +1534,7 @@ export class OpenBotToolRouter {
         { appTool: [found.config.id, found.tool].join("\u0000") },
       )
       .pipe(Effect.catch(() => Effect.succeed("cancel" as const)));
-    if (decision !== "accept") return openBotToolFailure(sourceText("error.agent.mcpToolDeclined"));
+    if (decision !== "accept") return brewBotToolFailure(sourceText("error.agent.mcpToolDeclined"));
     const relayed =
       client.callRelayedMcpTool?.(params.threadId, found.config, found.tool, call.arguments) ?? Effect.succeed(null);
     const outcome = yield* Effect.result(
@@ -1549,9 +1549,9 @@ export class OpenBotToolRouter {
       ),
     ).pipe(Effect.raceFirst(requestAborted(request.signal)));
     if (Result.isFailure(outcome))
-      return openBotToolFailure(servers.redact(profileToolErrorMessage(outcome.failure.cause)));
+      return brewBotToolFailure(servers.redact(profileToolErrorMessage(outcome.failure.cause)));
     return "error" in outcome.success
-      ? openBotToolFailure(servers.redact(outcome.success.error))
+      ? brewBotToolFailure(servers.redact(outcome.success.error))
       : mcpToolCallResponse(outcome.success.result);
   });
 
@@ -1562,16 +1562,16 @@ export class OpenBotToolRouter {
         ? dataToolErrorMessage
         : profileAgentToolErrorMessage;
     const message = this.#hooks.redactMcp(explain(tool, error));
-    if (error instanceof z.ZodError) return openBotToolFailure(message);
-    logger.warn("An OpenBot tool failed.", { tool, error: message });
-    return openBotToolFailure(message);
+    if (error instanceof z.ZodError) return brewBotToolFailure(message);
+    logger.warn("A BrewBot tool failed.", { tool, error: message });
+    return brewBotToolFailure(message);
   }
 
   #askUi(client: AgentClient, request: AppServerRequest, input: unknown): void {
     const result = askUiToolSchema.safeParse(input);
     if (!result.success) {
       const details = z.prettifyError(result.error);
-      client.respond(request.id, openBotToolFailure(`${details}\nCorrect the arguments and retry.`));
+      client.respond(request.id, brewBotToolFailure(`${details}\nCorrect the arguments and retry.`));
       return;
     }
     const { block, blockId = randomUUID() } = result.data;
@@ -1582,87 +1582,87 @@ export class OpenBotToolRouter {
     }
     const invalid =
       "The block breaks a rule: ids and option labels must be unique, an id must not be botId or a similar name, and a value must be one of its options. Correct the block and retry.";
-    client.respond(request.id, openBotToolFailure(invalid));
+    client.respond(request.id, brewBotToolFailure(invalid));
   }
 
   #locationTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     const parsed = requestLocationToolSchema.safeParse(params.arguments);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "request_location does not work in an external chat. Ask the person for a place in your answer.",
       );
     if (this.#channels.store.channelForThread(threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "request_location does not work in a channel, because all members read it. Ask the person for a place in your answer.",
       );
     const spec = locationFormSpec(parsed.data.reason);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return brewBotToolFailure("BrewBot could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, location: true });
     return null;
   }
 
   #healthTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         `${params.tool} does not work in an external chat. Ask the person for the values in your answer.`,
       );
     if (this.#channels.store.channelForThread(threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         `${params.tool} does not work in a channel, because all members read it. Ask the person for the values in your answer.`,
       );
     const prepared = params.tool === "read_health" ? healthReadRequest(params) : healthWriteRequest(params);
-    if ("error" in prepared) return openBotToolFailure(`${prepared.error}\nCorrect the arguments and retry.`);
+    if ("error" in prepared) return brewBotToolFailure(`${prepared.error}\nCorrect the arguments and retry.`);
     const spec = healthFormSpec(prepared.reason, prepared.health);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return brewBotToolFailure("BrewBot could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, health: prepared.health });
     return null;
   }
 
-  readonly #apiKeyTool = Effect.fn("OpenBotToolRouter.apiKeyTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #apiKeyTool = Effect.fn("BrewBotToolRouter.apiKeyTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     const apiKeys = this.#apiKeys;
-    if (!apiKeys) return openBotToolFailure("This OpenBot server cannot save API keys.");
+    if (!apiKeys) return brewBotToolFailure("This BrewBot server cannot save API keys.");
     if (this.#vaultItems) yield* this.#vaultItems.reload();
     const failed = (failure: { cause: unknown }) =>
       Effect.succeed(
-        openBotToolFailure(
+        brewBotToolFailure(
           failure.cause instanceof Error ? failure.cause.message : sourceText("error.backend.apiKeySaveFailed"),
         ),
       );
     if (params.tool === "list_api_keys")
       return yield* apiKeys.list(agentId).pipe(
-        Effect.map((keys) => openBotToolResult({ keys })),
+        Effect.map((keys) => brewBotToolResult({ keys })),
         Effect.catch((failure) =>
           Effect.sync(() => {
             logger.warn("Unable to list the saved API keys of an agent", { error: apiKeyFailureLog(failure) });
-            return openBotToolFailure(sourceText("error.backend.apiKeyListFailed"));
+            return brewBotToolFailure(sourceText("error.backend.apiKeyListFailed"));
           }),
         ),
       );
     if (params.tool === "remove_api_key") {
       const parsed = removeApiKeyToolSchema.safeParse(params.arguments);
       if (!parsed.success)
-        return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+        return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
       const { name } = parsed.data;
       return yield* apiKeys.remove(agentId, name).pipe(
         Effect.map((removed) => {
           const inVault = this.#vaultItems?.apiKeys(agentId).some((key) => key.name === name) === true;
           if (removed)
-            return openBotToolResult({
+            return brewBotToolResult({
               status: "removed",
               name,
               ...(inVault
@@ -1672,10 +1672,10 @@ export class OpenBotToolRouter {
                 : {}),
             });
           if (inVault)
-            return openBotToolFailure(
+            return brewBotToolFailure(
               `${name} is in the Vault, and other agents can use it. Only the user can delete it, in Server settings > Vault.`,
             );
-          return openBotToolResult({ status: "not_found", name });
+          return brewBotToolResult({ status: "not_found", name });
         }),
         Effect.catch(failed),
       );
@@ -1683,18 +1683,18 @@ export class OpenBotToolRouter {
     if (params.tool === "save_api_key") return yield* this.#saveApiKey(apiKeys, agentId, params);
     const parsed = requestApiKeyToolSchema.safeParse(params.arguments);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId))) {
       const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
       const vaultKey = keys.find((key) => key.name === parsed.data.name && key.source === "vault");
-      if (vaultKey) return openBotToolResult({ status: "saved", ...vaultKey });
-      return openBotToolFailure(
-        "request_api_key does not work in an external chat. Ask the user to give you the key in OpenBot.",
+      if (vaultKey) return brewBotToolResult({ status: "saved", ...vaultKey });
+      return brewBotToolFailure(
+        "request_api_key does not work in an external chat. Ask the user to give you the key in BrewBot.",
       );
     }
     const vault = this.#vaultItems?.ready() === true;
     const spec = apiKeyFormSpec({ ...parsed.data, vault });
-    if (!spec) return openBotToolFailure("OpenBot could not show this form. Use a shorter title and retry.");
+    if (!spec) return brewBotToolFailure("BrewBot could not show this form. Use a shorter title and retry.");
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
       spec,
@@ -1703,19 +1703,19 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #sendEmail = Effect.fn("OpenBotToolRouter.sendEmail")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendEmail = Effect.fn("BrewBotToolRouter.sendEmail")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     if (
       this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)) ||
       this.#mailbox.turnServesExternalChat(agentId, params.turnId)
     )
-      return openBotToolFailure(EMAIL_EXTERNAL_CHAT);
+      return brewBotToolFailure(EMAIL_EXTERNAL_CHAT);
     const plan = yield* this.#email.planSend(
       params.arguments,
       this.#emailContext(agentId, params.turnId, params.threadId),
@@ -1724,7 +1724,7 @@ export class OpenBotToolRouter {
     const automatic = yield* this.#email.sendsWithoutAsking(agentId);
     const spec = emailSendCardSpec(plan.card, automatic ? "automatic" : "ask");
     if (!spec)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "The email is too long to show. Make the text or the list of recipients shorter, or save it as a draft.",
       );
     const { letter } = plan;
@@ -1754,37 +1754,37 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #sendGmailDraft = Effect.fn("OpenBotToolRouter.sendGmailDraft")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendGmailDraft = Effect.fn("BrewBotToolRouter.sendGmailDraft")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     const parsed = sendGmailDraftToolSchema.safeParse(params.arguments);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
-      return openBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in OpenBot.");
+      return brewBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in BrewBot.");
     const readAccounts = this.#gmailAccounts;
     const accounts = readAccounts
       ? yield* readAccounts().pipe(Effect.catch(() => Effect.succeed<GmailAccountToken[]>([])))
       : [];
     if (accounts.length === 0)
-      return openBotToolFailure(
-        "No Gmail account is signed in on this OpenBot server. Ask the user to install Gmail from Apps and sign in.",
+      return brewBotToolFailure(
+        "No Gmail account is signed in on this BrewBot server. Ask the user to install Gmail from Apps and sign in.",
       );
     const draft = yield* findGmailDraft(accounts, parsed.data.draftId, this.#gmailApi).pipe(
       Effect.catch((failure) => Effect.succeed(failure)),
     );
-    if (draft instanceof GmailDraftFailed) return openBotToolFailure(draft.message);
+    if (draft instanceof GmailDraftFailed) return brewBotToolFailure(draft.message);
     if (!draft)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "No signed-in Gmail account has a draft with this id. Use the draft id that create_draft returned.",
       );
     const spec = gmailSendCardSpec(draft);
-    if (!spec) return openBotToolFailure("OpenBot could not show this draft.");
+    if (!spec) return brewBotToolFailure("BrewBot could not show this draft.");
     const api = this.#gmailApi;
     const note = gmailRedirectNote(draft);
     this.#attention.surfaceUiBlock(client, request, {
@@ -1803,37 +1803,37 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #sendOutlookDraft = Effect.fn("OpenBotToolRouter.sendOutlookDraft")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendOutlookDraft = Effect.fn("BrewBotToolRouter.sendOutlookDraft")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling BrewBot agent is unknown.");
     const parsed = sendOutlookDraftToolSchema.safeParse(params.arguments);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
-      return openBotToolFailure("send_outlook_draft does not work in an external chat. Ask the user in OpenBot.");
+      return brewBotToolFailure("send_outlook_draft does not work in an external chat. Ask the user in BrewBot.");
     const readAccounts = this.#outlookAccounts;
     const accounts = readAccounts
       ? yield* readAccounts(agentId).pipe(Effect.catch(() => Effect.succeed<OutlookAccountToken[]>([])))
       : [];
     if (accounts.length === 0)
-      return openBotToolFailure(
-        "No Outlook Mail account is signed in on this OpenBot server. Ask the user to install Outlook Mail from Apps and sign in.",
+      return brewBotToolFailure(
+        "No Outlook Mail account is signed in on this BrewBot server. Ask the user to install Outlook Mail from Apps and sign in.",
       );
     const draft = yield* findOutlookDraft(accounts, parsed.data.draftId, this.#outlookApi).pipe(
       Effect.catch((failure) => Effect.succeed(failure)),
     );
-    if (draft instanceof OutlookDraftFailed) return openBotToolFailure(draft.message);
+    if (draft instanceof OutlookDraftFailed) return brewBotToolFailure(draft.message);
     if (!draft)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "No signed-in Outlook Mail account has a draft with this id. Use the draft id that create_draft returned.",
       );
     const spec = outlookSendCardSpec(draft);
-    if (!spec) return openBotToolFailure("OpenBot could not show this draft.");
+    if (!spec) return brewBotToolFailure("BrewBot could not show this draft.");
     const api = this.#outlookApi;
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
@@ -1854,20 +1854,20 @@ export class OpenBotToolRouter {
     return null;
   });
 
-  readonly #saveGmailAttachments = Effect.fn("OpenBotToolRouter.saveGmailAttachments")(function* (
-    this: OpenBotToolRouter,
+  readonly #saveGmailAttachments = Effect.fn("BrewBotToolRouter.saveGmailAttachments")(function* (
+    this: BrewBotToolRouter,
     agentId: string,
     args: unknown,
   ) {
     const parsed = saveGmailAttachmentsToolSchema.safeParse(args);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const readAccounts = this.#gmailAccounts;
     const accounts = readAccounts
       ? yield* readAccounts(agentId).pipe(Effect.catch(() => Effect.succeed<GmailAccountToken[]>([])))
       : [];
     if (accounts.length === 0)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "No signed-in Gmail account is available to this agent. Check Gmail sign-in and agent access in Apps.",
       );
     const workspacePath = () => this.#conversation.requireKnownAgent(agentId).workspacePath;
@@ -1879,21 +1879,21 @@ export class OpenBotToolRouter {
     );
     switch (result.kind) {
       case "not-found":
-        return openBotToolFailure("No signed-in Gmail account has a thread or message with this id.");
+        return brewBotToolFailure("No signed-in Gmail account has a thread or message with this id.");
       case "failed":
-        return openBotToolFailure("Gmail did not answer. Try again later.");
+        return brewBotToolFailure("Gmail did not answer. Try again later.");
       case "none":
-        return openBotToolFailure("This email has no attachments.");
+        return brewBotToolFailure("This email has no attachments.");
       case "done":
-        return openBotToolResult({
+        return brewBotToolResult({
           saved: result.saved,
           ...(result.notSaved.length > 0 ? { notSaved: result.notSaved } : {}),
         });
     }
   });
 
-  readonly #saveApiKey = Effect.fn("OpenBotToolRouter.saveApiKey")(function* (
-    this: OpenBotToolRouter,
+  readonly #saveApiKey = Effect.fn("BrewBotToolRouter.saveApiKey")(function* (
+    this: BrewBotToolRouter,
     apiKeys: AgentApiKeys,
     agentId: string,
     params: DynamicToolCallParams,
@@ -1902,11 +1902,11 @@ export class OpenBotToolRouter {
     if (raw.success) registerSecretValue(raw.data.key);
     const parsed = saveApiKeyToolSchema.safeParse(params.arguments);
     if (!parsed.success)
-      return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      return brewBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const { name, key, notes } = parsed.data;
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "save_api_key does not work in an external chat. Ask the user to add the key in Server settings > Vault.",
       );
     const channelId = this.#channels.store.channelForThread(threadId);
@@ -1916,26 +1916,26 @@ export class OpenBotToolRouter {
           .localRequestHolds(channelId, agentId, params.turnId, key)
           .pipe(Effect.catch(() => Effect.succeed(false))))
       )
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "In a channel, you can save only a key that this computer's user wrote in the request that started your task. Call request_api_key: the user types the key in a form.",
         );
       const existing = yield* Effect.result(apiKeys.list(agentId));
       if (Result.isFailure(existing) || existing.success.some((entry) => entry.name === name))
-        return openBotToolFailure(
+        return brewBotToolFailure(
           `In a channel, you can only add a key with a new name, and ${name} is saved already. Call request_api_key: the user types the new key in a form.`,
         );
     } else if (!this.#requestedByPerson(agentId, params.turnId, threadId))
-      return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
+      return brewBotToolFailure(
+        "Only a person's message, in your BrewBot chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
       );
     const vault = this.#vaultItems;
-    if (!vault?.ready()) return openBotToolFailure(vaultClosedText(vault?.status()));
+    if (!vault?.ready()) return brewBotToolFailure(vaultClosedText(vault?.status()));
     const agentName = this.#store.list().find((candidate) => candidate.id === agentId)?.name;
     const saved = yield* Effect.result(vault.saveApiKey({ name, key, notes }, { id: agentId, name: agentName }, false));
     if (Result.isFailure(saved)) {
       const { cause } = saved.failure;
       logger.warn("Unable to save an API key in the Vault for an agent", { error: toLogValue(cause) });
-      return openBotToolFailure(
+      return brewBotToolFailure(
         cause instanceof Error && !("code" in cause) ? cause.message : sourceText("error.backend.apiKeySaveFailed"),
       );
     }
@@ -1952,8 +1952,8 @@ export class OpenBotToolRouter {
       logger.warn("Unable to delete an agent's own API key after a Vault save", {
         error: toLogValue(removed.failure.cause),
       });
-      return openBotToolFailure(
-        `The Vault has ${name} now, but OpenBot could not delete your own key with this name, which you still read first. Call remove_api_key name=${name}.`,
+      return brewBotToolFailure(
+        `The Vault has ${name} now, but BrewBot could not delete your own key with this name, which you still read first. Call remove_api_key name=${name}.`,
       );
     }
     const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
@@ -1962,8 +1962,8 @@ export class OpenBotToolRouter {
     const apps = (this.#mcpServers?.list() ?? [])
       .filter((config) => config.transport === "stdio" && config.env.some((pair) => pair.key === name))
       .map((config) => config.name);
-    if (apps.length === 0) return openBotToolResult({ status, name, path });
-    return openBotToolResult({
+    if (apps.length === 0) return brewBotToolResult({ status, name, path });
+    return brewBotToolResult({
       status,
       name,
       path,
@@ -1973,7 +1973,7 @@ export class OpenBotToolRouter {
   });
 
   #acknowledgeRequest(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams): void {
-    const refuse = (message: string) => client.respond(request.id, openBotToolFailure(message));
+    const refuse = (message: string) => client.respond(request.id, brewBotToolFailure(message));
     const agentId = this.#conversation.agentForThread(params.threadId);
     const agent = agentId ? this.#store.list().find((candidate) => candidate.id === agentId) : undefined;
     const defaults = this.#store.agentDefaults();
@@ -2022,8 +2022,8 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly checkFeedback = Effect.fn("OpenBotToolRouter.checkFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly checkFeedback = Effect.fn("BrewBotToolRouter.checkFeedback")(function* (
+    this: BrewBotToolRouter,
     snapshot: ConversationSnapshot,
   ) {
     const sender = this.#feedback;
@@ -2078,13 +2078,13 @@ export class OpenBotToolRouter {
     }
   });
 
-  readonly #sendFeedback = Effect.fn("OpenBotToolRouter.sendFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly #sendFeedback = Effect.fn("BrewBotToolRouter.sendFeedback")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
     const args = params.arguments;
     if (!isRecord(args) || !isString(args.title) || !isString(args.text))
       throw new Error("title and text must be strings.");
@@ -2095,19 +2095,19 @@ export class OpenBotToolRouter {
     const title = this.#hooks
       .redactMcp(redactText(args.title.replace(/\s+/g, " ").trim()))
       .slice(0, FEEDBACK_LIMITS.title);
-    if (!title || !text(args.text)) return openBotToolFailure("title and text must not be empty.");
+    if (!title || !text(args.text)) return brewBotToolFailure("title and text must not be empty.");
     const idea = args.kind === "idea";
     if (
       !idea &&
       args.found_by === "agent" &&
       !isOneOf(["observed", "reproduced", "at_risk"] as const, args.verification)
     )
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "needs_evidence",
         next:
           args.verification === "external" || args.verification === "uncertain"
-            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows an OpenBot fault or the user explicitly requests one."
-            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear OpenBot state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
+            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows a BrewBot fault or the user explicitly requests one."
+            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear BrewBot state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
       });
     const agent = this.#requireAgent(senderAgentId);
     const { provider } = agent;
@@ -2148,10 +2148,10 @@ export class OpenBotToolRouter {
         phoneReport ? `${next}${FEEDBACK_PHONE_FORM_NEXT}` : next,
       );
     if (args.same_as != null && !isIssueNumber(args.same_as))
-      return openBotToolFailure("Invalid issue number. Do not open a new issue.");
+      return brewBotToolFailure("Invalid issue number. Do not open a new issue.");
     const sender = this.#feedback;
     if (args.same_as != null && (!sender?.signedIn() || !facts.version || !facts.os))
-      return openBotToolFailure("Cannot add a comment now. Sign in to OpenBot and try again. Do not open a new issue.");
+      return brewBotToolFailure("Cannot add a comment now. Sign in to BrewBot and try again. Do not open a new issue.");
     if (!sender || !facts.version || !facts.os)
       return form(
         "Give the user this link. Tell them to check the text, complete the empty fields, tick the checklist, and submit. Do not open or submit it for them.",
@@ -2181,9 +2181,9 @@ export class OpenBotToolRouter {
           ),
       sameAs,
     });
-    if (!feedback) return openBotToolFailure("title and text must not be empty.");
+    if (!feedback) return brewBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
-      return openBotToolFailure(
+      return brewBotToolFailure(
         "Only a person's message, in your OpenBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an OpenBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
@@ -2191,7 +2191,7 @@ export class OpenBotToolRouter {
     if (sameAs === null && !this.#feedbackSearched.has(searchKey)) {
       const similar = yield* sender.similar(feedback.title);
       if (similar === null && feedback.foundBy === "agent")
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "search_unavailable",
           next: "Duplicate search failed. Nothing was sent. Continue helping and do not retry now.",
         });
@@ -2201,7 +2201,7 @@ export class OpenBotToolRouter {
           const [oldest] = this.#feedbackSearched;
           if (oldest !== undefined) this.#feedbackSearched.delete(oldest);
         }
-        return openBotToolResult({
+        return brewBotToolResult({
           status: similar === null ? "search_unavailable" : "similar",
           issues: similar,
           next:
@@ -2230,19 +2230,19 @@ export class OpenBotToolRouter {
     };
     const answer = yield* this.#attention.awaitFeedbackApproval(client, request, approval, phoneReport);
     if (answer.decision === "message")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "not_sent",
         next: "The user wrote a new message in this chat instead of answering the card, so the card closed and nothing was sent. Follow that message. When it asks for changes to the report, call send_feedback again with the changed text: a new card asks the user. If the message is not in your input, end your turn: it starts next.",
       });
     if (answer.decision === "cancel")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "cancelled",
         next: phoneReport
-          ? "Nobody sent the report from the phone app, so OpenBot did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
-          : "Nobody answered the card, so OpenBot did not send it. Do not send it another way.",
+          ? "Nobody sent the report from the phone app, so BrewBot did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
+          : "Nobody answered the card, so BrewBot did not send it. Do not send it another way.",
       });
     if (answer.decision !== "accept")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "declined",
         next: phoneReport
           ? "The user selected Not now. Do not send it another way, and do not offer it again unasked. When the user later asks to send it, call send_feedback again. When the phone app cannot connect to this server, tell the user in one sentence that they can report it in the phone app, in Settings > Support > Report a problem on GitHub. Continue to help the user."
@@ -2251,27 +2251,27 @@ export class OpenBotToolRouter {
     const phone = "phone" in answer && answer.phone ? redactedPhone(answer.phone) : undefined;
     const report = feedback.kind === "bug" && phone ? withFeedbackPhone(feedback, phone) : feedback;
     if (feedbackLacksPhone(report))
-      return openBotToolFailure("The report has no data from the phone app, so OpenBot did not send it.");
+      return brewBotToolFailure("The report has no data from the phone app, so BrewBot did not send it.");
     const sent = yield* Effect.result(sender.send(report));
     if (Result.isFailure(sent)) {
       logger.warn("Feedback could not be sent.", { error: toLogValue(sent.failure.cause) });
       if (sameAs !== null)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "The follow-up could not be confirmed. Check the original issue before trying again. Do not open a new issue.",
         );
       return form(
-        "OpenBot could not send it. Give the user this link to the same text on GitHub, to check and submit.",
+        "BrewBot could not send it. Give the user this link to the same text on GitHub, to check and submit.",
         phone,
       );
     }
     if (sent.success.status === "closed")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "closed",
         next: "That issue no longer accepts comments. Nothing was posted. Do not open a new issue without a fresh user request.",
       });
     if (sameAs !== null && sent.success.status !== "sent")
-      return openBotToolFailure(
-        "OpenBot did not post the comment. Check your account and try again later. Do not open a new issue.",
+      return brewBotToolFailure(
+        "BrewBot did not post the comment. Check your account and try again later. Do not open a new issue.",
       );
     if (sent.success.status === "signedOut") return form(FEEDBACK_SIGNED_OUT_NEXT, phone);
     if (sent.success.status === "limited") {
@@ -2302,7 +2302,7 @@ export class OpenBotToolRouter {
     const where = issue.comment
       ? "The report is a comment on an open issue of the same problem on GitHub."
       : "The issue is open on GitHub.";
-    return openBotToolResult({
+    return brewBotToolResult({
       status: "sent",
       url: issue.url,
       number: issue.number,
@@ -2312,23 +2312,23 @@ export class OpenBotToolRouter {
     });
   });
 
-  readonly #withdrawFeedback = Effect.fn("OpenBotToolRouter.withdrawFeedback")(function* (
-    this: OpenBotToolRouter,
+  readonly #withdrawFeedback = Effect.fn("BrewBotToolRouter.withdrawFeedback")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
     const issue = isRecord(params.arguments) ? params.arguments.issue : undefined;
-    if (!isIssueNumber(issue)) return openBotToolFailure("issue must be the number of a sent report.");
+    if (!isIssueNumber(issue)) return brewBotToolFailure("issue must be the number of a sent report.");
     const withdrawal = this.#feedbackWithdrawal;
     if (!withdrawal || !this.#feedback?.signedIn())
-      return openBotToolFailure(
-        "OpenBot cannot remove the report, because the user is not signed in to OpenBot. Ask them to sign in and try again.",
+      return brewBotToolFailure(
+        "BrewBot cannot remove the report, because the user is not signed in to BrewBot. Ask them to sign in and try again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
-      return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can remove a report.",
+      return brewBotToolFailure(
+        "Only a person's message, in your BrewBot chat or a thread they opened, can remove a report.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#attention.awaitToolApproval(
@@ -2349,40 +2349,40 @@ export class OpenBotToolRouter {
       { ownerOnly: true, callAgain: true },
     );
     if (decision === "cancel")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "cancelled",
         next: "Nobody answered the card, so the report is still on GitHub.",
       });
     if (decision !== "accept")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "declined",
         next: "The user selected Not now. The report is still on GitHub. Do not remove it another way.",
       });
     const result = yield* withdrawal.withdraw(senderAgentId, threadId, issue);
     switch (result.status) {
       case "withdrawn":
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "withdrawn",
           next: "The report is not on GitHub anymore. Tell the user in one short sentence. If they wanted to correct it, call send_feedback with the corrected text: it becomes a new report.",
         });
       case "signedOut":
-        return openBotToolFailure(
-          "The user is not signed in to OpenBot, so OpenBot cannot remove the report. Ask them to sign in and try again.",
+        return brewBotToolFailure(
+          "The user is not signed in to BrewBot, so BrewBot cannot remove the report. Ask them to sign in and try again.",
         );
       case "notYours":
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "This account did not send a report on that issue, or the report was sent before OpenBot could remove reports. Tell the user that only the OpenBot team can remove it now, at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "unavailable":
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "OpenBot cannot remove a whole issue now. Tell the user to try again later, or to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "moved":
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "The issue moved to another public repository, so OpenBot cannot remove the report. Tell the user to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "limited":
-        return openBotToolFailure("Too many tries. Wait one minute, then try again once.");
+        return brewBotToolFailure("Too many tries. Wait one minute, then try again once.");
     }
   });
 
@@ -2436,7 +2436,7 @@ export class OpenBotToolRouter {
         ...result.contentItems,
         {
           type: "inputText",
-          text: "OpenBot observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first. Only for a verified OpenBot fault, use send_feedback with found_by=agent and operation set to this tool name.",
+          text: "BrewBot observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first.",
         },
       ],
     };
@@ -2527,30 +2527,30 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly #serverInstallCommand = Effect.fn("OpenBotToolRouter.serverInstallCommand")(function* (
-    this: OpenBotToolRouter,
+  readonly #serverInstallCommand = Effect.fn("BrewBotToolRouter.serverInstallCommand")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
     senderAgentId: string,
-  ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+  ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
     const args = serverInstallCommandToolSchema.parse(params.arguments ?? {}, { reportInput: true });
     const name = parseHostedServerName(args.name);
-    if (!name) return openBotToolFailure("Use a server name of 6 to 32 characters, with letters or digits.");
+    if (!name) return brewBotToolFailure("Use a server name of 6 to 32 characters, with letters or digits.");
     const claims = this.#serverClaims;
     if (!claims)
-      return openBotToolFailure(
-        "This OpenBot cannot make install commands. Tell the user to open Add a server, Other options, in OpenBot on their computer.",
+      return brewBotToolFailure(
+        "This BrewBot cannot make install commands. Tell the user to open Add a server, Other options, in BrewBot on their computer.",
       );
     if (!claims.signedIn())
-      return openBotToolFailure(
+      return brewBotToolFailure(
         claims.signInFromTerminal
-          ? "This server is signed out of its OpenBot account, so OpenBot made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
-          : "OpenBot is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to OpenBot again on the sign-in screen, then ask again.",
+          ? "This server is signed out of its BrewBot account, so BrewBot made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
+          : "BrewBot is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to BrewBot again on the sign-in screen, then ask again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
-      return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can ask for an install command.",
+      return brewBotToolFailure(
+        "Only a person's message, in your BrewBot chat or a thread they opened, can ask for an install command.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#attention.awaitToolApproval(
@@ -2571,20 +2571,20 @@ export class OpenBotToolRouter {
       { ownerOnly: true, callAgain: true },
     );
     if (decision === "cancel")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "cancelled",
-        next: "Nobody answered the card, so OpenBot made no command. Do not install OpenBot another way.",
+        next: "Nobody answered the card, so BrewBot made no command. Do not install BrewBot another way.",
       });
     if (decision !== "accept")
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "declined",
-        next: "The user selected Not now. Do not install OpenBot another way, and do not ask again for this server.",
+        next: "The user selected Not now. Do not install BrewBot another way, and do not ask again for this server.",
       });
     const created = yield* Effect.result(claims.create());
     if (Result.isFailure(created)) {
       logger.warn("A server claim could not be made.", { error: toLogValue(created.failure.cause) });
-      return openBotToolFailure(
-        "OpenBot could not make a command. Tell the user to check that they are signed in to OpenBot and online, then try again.",
+      return brewBotToolFailure(
+        "BrewBot could not make a command. Tell the user to check that they are signed in to BrewBot and online, then try again.",
       );
     }
     const claim = created.success;
@@ -2601,10 +2601,10 @@ export class OpenBotToolRouter {
     );
     if (Result.isFailure(card))
       logger.warn("The server install card could not be added.", { error: toLogValue(card.failure.cause) });
-    return openBotToolResult({
+    return brewBotToolResult({
       command: installServerCommand(claim.claim, name),
       expiresAt: new Date(claim.expiresAt).toISOString(),
-      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "OpenBot is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this OpenBot. A new command needs this tool again.',
+      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "BrewBot is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this BrewBot. A new command needs this tool again.',
     });
   });
 
@@ -2658,8 +2658,8 @@ export class OpenBotToolRouter {
       .filter((agent) => agent.id === senderAgentId || !isWorkflowBuilderAgentId(agent.id));
   }
 
-  readonly #readAgent = Effect.fn("OpenBotToolRouter.readAgent")(function* (
-    this: OpenBotToolRouter,
+  readonly #readAgent = Effect.fn("BrewBotToolRouter.readAgent")(function* (
+    this: BrewBotToolRouter,
     agentId: string,
     senderAgentId: string,
   ) {
@@ -2734,14 +2734,14 @@ export class OpenBotToolRouter {
     };
   });
 
-  readonly #handleOpenBotTool = Effect.fn("OpenBotToolRouter.handleOpenBotTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #handleBrewBotTool = Effect.fn("BrewBotToolRouter.handleBrewBotTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const senderAgentId = this.#conversation.agentForThread(params.threadId);
-    if (!senderAgentId) throw new Error("The sending OpenBot agent is unknown.");
+    if (!senderAgentId) throw new Error("The sending BrewBot agent is unknown.");
 
     if (LOCAL_SKILL_TOOL_DEFINITIONS.some((tool) => tool.name === params.tool)) {
       const reportFailure = (error: unknown) =>
@@ -2755,7 +2755,7 @@ export class OpenBotToolRouter {
         });
       return yield* Effect.gen({ self: this }, function* () {
         if (!this.#localSkillTools) throw new Error("Local skill tools are unavailable.");
-        const result = openBotToolResult(
+        const result = brewBotToolResult(
           yield* runLocalSkillTool(
             this.#localSkillTools(),
             senderAgentId,
@@ -2833,7 +2833,7 @@ export class OpenBotToolRouter {
     if (params.tool.startsWith("messaging_")) {
       const link = this.#messaging.store.linkForThread(executionThreadId);
       if (!link || link.agentId !== senderAgentId)
-        return openBotToolFailure("Messaging tools work only in a turn that answers an external chat message.");
+        return brewBotToolFailure("Messaging tools work only in a turn that answers an external chat message.");
       return yield* this.#messaging.tool(link, params.turnId, params.callId, params.tool, params.arguments);
     }
     const channelId = this.#channels.store.channelForThread(executionThreadId);
@@ -2845,7 +2845,7 @@ export class OpenBotToolRouter {
           );
         return yield* this.#sendNoteToOwnChat(params, senderAgentId, channelId);
       }
-      return openBotToolResult(
+      return brewBotToolResult(
         yield* this.#channels.tool(
           channelId,
           senderAgentId,
@@ -2870,7 +2870,7 @@ export class OpenBotToolRouter {
 
     if (params.tool === "list_channels") {
       const args = listChannelsToolSchema.parse(params.arguments ?? {}, { reportInput: true });
-      return openBotToolResult({
+      return brewBotToolResult({
         channels: this.#channels
           .handoffTargets(args.archived === true)
           .map((channel) => ({ ...channel, instructions: listedDescription(channel.instructions) })),
@@ -2879,10 +2879,10 @@ export class OpenBotToolRouter {
     if (CHANNEL_AGENT_TOOL_NAMES.has(params.tool)) {
       if (channelId) {
         if (!(yield* this.#channels.requestedByLocalPerson(channelId, senderAgentId, params.turnId)))
-          return openBotToolFailure(CHANNEL_AGENT_TOOL_NEEDS_LOCAL_PERSON);
+          return brewBotToolFailure(CHANNEL_AGENT_TOOL_NEEDS_LOCAL_PERSON);
       } else if (!this.#requestedByPerson(senderAgentId, params.turnId, executionThreadId))
-        return openBotToolFailure(
-          "Only a person's message, in your OpenBot chat or a thread they opened, can create or change a channel. Ask the user to request it there.",
+        return brewBotToolFailure(
+          "Only a person's message, in your BrewBot chat or a thread they opened, can create or change a channel. Ask the user to request it there.",
         );
       return yield* handleChannelAgentTool(params, senderAgentId, {
         channels: this.#channels,
@@ -2892,12 +2892,12 @@ export class OpenBotToolRouter {
       });
     }
     if (params.tool === "send_to_channel") {
-      if (channelId) return openBotToolFailure("Use channel_assign or channel_transfer for channel work.");
+      if (channelId) return brewBotToolFailure("Use channel_assign or channel_transfer for channel work.");
       if (
         this.#messaging.store.linkForThread(executionThreadId) ||
         this.#mailbox.answersMessagingRequest(senderAgentId, params.turnId)
       )
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "This request came from an external chat, and a channel result cannot go back to it. Ask the channel members with send_message instead, then answer the one who asked.",
         );
       const args = sendToChannelToolSchema.parse(params.arguments, { reportInput: true });
@@ -2913,7 +2913,7 @@ export class OpenBotToolRouter {
         sourcePaths: args.paths ?? [],
         ...(args.historyScope ? { historyScope: args.historyScope } : {}),
       });
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "posted",
         channel: { id: channel.id, name: channel.name },
         next: "The channel members work on it in the channel, and each member that takes it sends its result back here in a later turn. Do not do the work here and do not wait: tell the user where it went, then end your turn.",
@@ -2947,7 +2947,7 @@ export class OpenBotToolRouter {
     }
 
     if (params.tool === "list_sites") {
-      return openBotToolResult(yield* this.#hostedSites.listSites());
+      return brewBotToolResult(yield* this.#hostedSites.listSites());
     }
 
     if (isHostedSiteMutationTool(params.tool)) throw new Error("Hosted site changes require user approval.");
@@ -2971,11 +2971,11 @@ export class OpenBotToolRouter {
     if (params.tool === "list_library_folders") {
       const args = listLibraryFoldersToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
+      if (!libraryFolders) return brewBotToolFailure("Library folders are not available on this BrewBot.");
       const storedFiles = this.#mailbox.listStoredFiles();
       const fileAgents = yield* libraryFileAgents(libraryFolders, storedFiles);
       const fileWorkflows = yield* libraryFileWorkflows(libraryFolders, storedFiles);
-      return openBotToolResult(
+      return brewBotToolResult(
         listLibraryFolders(
           libraryFolders.getSnapshot(),
           storedFiles,
@@ -2990,8 +2990,8 @@ export class OpenBotToolRouter {
     if (params.tool === "organize_library") {
       const args = organizeLibraryToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
-      return openBotToolResult(
+      if (!libraryFolders) return brewBotToolFailure("Library folders are not available on this BrewBot.");
+      return brewBotToolResult(
         yield* organizeLibrary(libraryFolders, senderAgentId, args, this.#mailbox.listStoredFiles()),
       );
     }
@@ -2999,14 +2999,14 @@ export class OpenBotToolRouter {
     if (params.tool === "dashboard") {
       const args = dashboardToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const dashboard = this.#dashboard;
-      if (!dashboard) return openBotToolFailure("The Dashboard is not available on this OpenBot.");
+      if (!dashboard) return brewBotToolFailure("The Dashboard is not available on this BrewBot.");
       return yield* runDashboardTool(dashboard, senderAgentId, args, randomUUID);
     }
 
     if (params.tool === CUSTOM_WIDGET_TOOL) {
       const args = customWidgetToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const widgets = this.#customWidgets;
-      if (!widgets) return openBotToolFailure("Home Screen widgets are not available on this OpenBot.");
+      if (!widgets) return brewBotToolFailure("Home Screen widgets are not available on this BrewBot.");
       const requesters = this.#turnRequesters(senderAgentId, params.turnId);
       const routineTurn = requesters.length === 0 && this.#routineTurn(senderAgentId, params.turnId);
       return yield* runCustomWidgetTool(widgets, args, {
@@ -3030,9 +3030,9 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure("Dashboard pages are private to OpenBot. Ask in a direct OpenBot chat.");
+        return brewBotToolFailure("Dashboard pages are private to BrewBot. Ask in a direct BrewBot chat.");
       const pages = this.#dashboardPages;
-      if (!pages) return openBotToolFailure("Dashboard pages are not available on this OpenBot.");
+      if (!pages) return brewBotToolFailure("Dashboard pages are not available on this BrewBot.");
       const access = this.#turnMemberAccess(senderAgentId, params.turnId);
       const known = new Set(this.#hooks.listAgents().map((agent) => agent.id));
       const visible = (id: string) => !access || (access.agentLevel(id) !== "none" && (access.admin || known.has(id)));
@@ -3043,7 +3043,7 @@ export class OpenBotToolRouter {
         agentAccessRank(access.agentLevel(senderAgentId)) < agentAccessRank("chat") &&
         !["list", "read", "show"].includes(args.action)
       )
-        return openBotToolFailure("The requester cannot change this Dashboard page.");
+        return brewBotToolFailure("The requester cannot change this Dashboard page.");
       if (
         target?.agentId === senderAgentId &&
         visible(senderAgentId) &&
@@ -3074,7 +3074,7 @@ export class OpenBotToolRouter {
           grantRoot: null,
           permissions: null,
         });
-        if (decision !== "accept") return openBotToolFailure("The Dashboard change was declined.");
+        if (decision !== "accept") return brewBotToolFailure("The Dashboard change was declined.");
         const current = pages.getSnapshot().pages.find((page) => page.id === target.id);
         if (
           current?.agentId !== target.agentId ||
@@ -3082,7 +3082,7 @@ export class OpenBotToolRouter {
           current.updatedAt !== target.updatedAt ||
           !isDeepStrictEqual(current.published, target.published)
         )
-          return openBotToolFailure("The Dashboard changed. Review the page again before you retry.");
+          return brewBotToolFailure("The Dashboard changed. Review the page again before you retry.");
       }
       return yield* runDashboardPageTool(
         pages,
@@ -3132,7 +3132,7 @@ export class OpenBotToolRouter {
           ...(openWaits.has(agent.id) ? { openWaits: openWaits.get(agent.id) } : {}),
         };
       });
-      return openBotToolResult({ agents });
+      return brewBotToolResult({ agents });
     }
 
     if (params.tool === "list_models") {
@@ -3201,7 +3201,7 @@ export class OpenBotToolRouter {
             .pipe(Effect.catch(() => Effect.succeed(null)))
         : null;
       if (channelRun?.part === "member")
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "In a channel routine run, only the owner of the request can end the run with nothing to report. Give your result as usual.",
         );
       const shownToOwner = channelRun?.part === "owner" && !channelRun.quiet;
@@ -3212,7 +3212,7 @@ export class OpenBotToolRouter {
           this.#routines.listFor(pause.agentId).some((routine) => routine.id === pause.routineId && !routine.active),
         );
         this.#noteRoutineRunTurn(params.turnId, { ended: pausedTurn.ended, paused: stillPaused });
-        return openBotToolFailure(
+        return brewBotToolFailure(
           stillPaused.length > 0
             ? "You paused this routine, and it stays paused. Give a short report that says that the routine is paused, and that the user can turn it on again."
             : `Nothing to report is not a stop condition${results.includes("resumed") ? ", so this routine is on again" : ""}. When the task says to stop this routine now, pause it again and give a short report that says that it stopped and why. Otherwise call this tool again.`,
@@ -3222,11 +3222,11 @@ export class OpenBotToolRouter {
         ? "shown"
         : this.#hooks.requestNoUpdate(senderAgentId, executionThreadId, params.turnId, channelRun?.part === "owner");
       if (outcome === null)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "Use this tool only in a routine run, for a teammate's message (an update that wants no answer, a request after your reply to it, a result that comes after you answered in this chat, or a channel result that has nothing new for the user), for a report of your own completed task that has nothing new for the user, or when your background work wakes you again after your report. Give your answer as usual.",
         );
       if (outcome === "unanswered")
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "Send your result to the teammate who asked with openbot.send_message first, then call this tool again.",
         );
       if (
@@ -3236,7 +3236,7 @@ export class OpenBotToolRouter {
           .some(({ delivery }) => delivery.sender.kind === "routine")
       )
         this.#endRoutineRunTurn(params.turnId, "quiet", params);
-      return openBotToolResult(
+      return brewBotToolResult(
         outcome === "quiet"
           ? {
               status: "quiet",
@@ -3258,16 +3258,16 @@ export class OpenBotToolRouter {
             .pipe(Effect.catch(() => Effect.succeed(null)))
         : null;
       if (channelRun?.part === "member")
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "In a channel routine run, only the owner of the request can end the run as failed. Say in your result that the task could not be done, and why.",
         );
       if (!this.#hooks.reportRoutineFailure(senderAgentId, params.turnId, reason, channelRun?.part === "owner"))
-        return openBotToolFailure("Use this tool only in a routine run.");
+        return brewBotToolFailure("Use this tool only in a routine run.");
       const results = this.#endRoutineRunTurn(params.turnId, "failed", params);
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "failed",
         note: results.includes("failed")
-          ? "This run ends as failed. OpenBot could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
+          ? "This run ends as failed. BrewBot could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
           : results.includes("resumed")
             ? "This run ends as failed. A failed run does not stop its routine, so the routine is on again. Give your answer as usual."
             : "This run ends as failed. Give your answer as usual.",
@@ -3286,7 +3286,7 @@ export class OpenBotToolRouter {
     const runPause = this.#runRoutinePause(params, senderAgentId);
     const runTurn = this.#routineRunTurns.get(params.turnId);
     if (runPause !== null && runTurn?.ended)
-      return openBotToolFailure(
+      return brewBotToolFailure(
         runTurn.ended === "failed"
           ? "This run reported that the task could not be done. A failure is not a stop condition, so this routine stays on. Give your answer as usual."
           : "This run ended with nothing to report. Nothing to report is not a stop condition, so this routine stays on. This is not a failure: do not report one. End your turn now.",
@@ -3319,17 +3319,17 @@ export class OpenBotToolRouter {
 
     if (CRM_TOOL_NAMES.has(params.tool)) {
       if (this.#fromRemoteMember(senderAgentId, params.turnId))
-        return openBotToolFailure("A team member's message cannot use the CRM. Ask the member to use the CRM page.");
+        return brewBotToolFailure("A team member's message cannot use the CRM. Ask the member to use the CRM page.");
       if (this.#crmAgentVisibleToMembers(senderAgentId))
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "Team members can see this agent, so it cannot use the CRM. Ask an owner or admin to open Server settings > Permissions. Under Everyone, set this agent to No access. Then remove this agent from each role that grants access to it. Give these steps using the labels in the user's app language.",
         );
       if (
         this.#messaging.store.linkForThread(executionThreadId) ||
         this.#channels.store.channelForThread(executionThreadId)
       )
-        return openBotToolFailure(
-          "The CRM does not work in an external chat or a channel. Use it in your own OpenBot chat.",
+        return brewBotToolFailure(
+          "The CRM does not work in an external chat or a channel. Use it in your own BrewBot chat.",
         );
       const crmResult = yield* handleCrmTool(
         params.tool,
@@ -3347,7 +3347,7 @@ export class OpenBotToolRouter {
         this.#messaging.store.linkForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure(EMAIL_EXTERNAL_CHAT);
+        return brewBotToolFailure(EMAIL_EXTERNAL_CHAT);
       if (params.tool === "save_gmail_attachments")
         return yield* this.#saveGmailAttachments(senderAgentId, params.arguments);
       return yield* this.#email.handle(
@@ -3368,8 +3368,8 @@ export class OpenBotToolRouter {
       WORKFLOW_CHANGE_TOOL_NAMES.has(params.tool) &&
       !this.#requestedInPersonChat(senderAgentId, params.turnId, executionThreadId)
     )
-      return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
+      return brewBotToolFailure(
+        "Only a person's message, in your BrewBot chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
       );
     if (WORKFLOW_TOOL_NAMES.has(params.tool)) {
       const workflowResult = yield* handleWorkflowTool(
@@ -3416,7 +3416,7 @@ export class OpenBotToolRouter {
     ) {
       const args = isRecord(params.arguments) ? params.arguments : {};
       if (args.memoryId !== undefined)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "This channel is isolated, so a memory from it cannot change your own memories. Save the corrected fact without memoryId: it becomes a channel memory.",
         );
       const result = yield* this.#channels.tool(
@@ -3427,7 +3427,7 @@ export class OpenBotToolRouter {
         "channel_remember",
         { text: args.text },
       );
-      return openBotToolResult(
+      return brewBotToolResult(
         isRecord(result) && result.accepted === true
           ? {
               status: "saved",
@@ -3439,8 +3439,8 @@ export class OpenBotToolRouter {
     }
 
     if (AGENT_MEMORY_TOOLS.has(params.tool) && !this.#memoryEnabled(senderAgentId))
-      return openBotToolFailure(
-        "OpenBot memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on OpenBot memory in your settings.",
+      return brewBotToolFailure(
+        "BrewBot memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on BrewBot memory in your settings.",
       );
     const externalMemory = AGENT_MEMORY_TOOLS.has(params.tool) ? this.#externalMemory(senderAgentId) : null;
     if (externalMemory)
@@ -3494,7 +3494,7 @@ export class OpenBotToolRouter {
         appIds = listedAppIds();
       }
       if (!appIds.includes(args.app)) {
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "not_found",
           app: args.app,
           apps: appIds,
@@ -3502,23 +3502,23 @@ export class OpenBotToolRouter {
         });
       }
       if (args.app === "github" && this.#githubConnected() && this.#threadMissesGitHub(executionThreadId))
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "connected_next_turn",
           app: args.app,
           next: "GitHub is now connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Your current session started before this connection, so the GitHub MCP tools and the gh and git sign-in of this connection reach you only from your next turn. In this turn, do not search for the GitHub tools. When the task needs them or this sign-in, end your answer: tell the one who sent this request, in one sentence, that GitHub is connected now, and ask them to send the request again so that you can continue.",
         });
       if (args.app === "github" && this.#githubConnected())
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "connected",
           app: args.app,
-          next: 'GitHub is already connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the OpenBotGit app is not installed on it or does not have the permission. Then tell the user: in OpenBot, open Marketplace > Apps > GitHub > Choose repositories, install OpenBotGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of OpenBotGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by OpenBot.',
+          next: 'GitHub is already connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the OpenBotGit app is not installed on it or does not have the permission. Then tell the user: in BrewBot, open Marketplace > Apps > GitHub > Choose repositories, install OpenBotGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of OpenBotGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by BrewBot.',
         });
       if (isPasswordManagerId(args.app) && this.#passwordManagerConnected(args.app)) {
         const name = PASSWORD_MANAGER_BRANDS[args.app];
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "connected",
           app: args.app,
-          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave OpenBot. On a sign-in page in the OpenBot browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with OpenBot.`,
+          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave BrewBot. On a sign-in page in the BrewBot browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with BrewBot.`,
         });
       }
       const appId = args.app;
@@ -3529,10 +3529,10 @@ export class OpenBotToolRouter {
       const inChannel = this.#channels.store.channelForThread(executionThreadId) !== null;
       const cardPlace = inChannel ? "the channel" : "the chat";
       const channelPath = inChannel
-        ? " An older OpenBot app shows no card in a channel, so always give the Marketplace path. A member who cannot manage apps asks an owner or admin of this server to do it."
+        ? " An older BrewBot app shows no card in a channel, so always give the Marketplace path. A member who cannot manage apps asks an owner or admin of this server to do it."
         : "";
       const askMainChat = () =>
-        openBotToolResult({
+        brewBotToolResult({
           status: "ask_requester",
           app: appId,
           next: `${taskHasNoCard} When you can do the task now another way, do it. Otherwise end your report: the user must connect the app, and you ${mainChatCall}.`,
@@ -3562,7 +3562,7 @@ export class OpenBotToolRouter {
         const agentIds = new Set(this.#hooks.listAgents().map((agent) => agent.id));
         if (running.some((record) => !record.orchestratorAgentId || !agentIds.has(record.orchestratorAgentId))) {
           suggestCard();
-          return openBotToolResult({
+          return brewBotToolResult({
             status: "no_agent",
             app: args.app,
             next: `${name} is connected for every agent of this server, so openbot.messaging_post can post there; do the task. But the ${name} Orchestrator is missing, so no agent answers new messages that people send there, except the ones that a workflow takes. Only the user can add it. ${
@@ -3572,7 +3572,7 @@ export class OpenBotToolRouter {
             }`,
           });
         }
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "connected",
           app: args.app,
           next: `${name} is already connected for every agent of this server, so no card shows. Do not ask the user to connect it again. Call openbot.messaging_list_places for the connection and place ids, then openbot.messaging_post to send the message; search your tools for messaging when they are not in your tool list. When the place is not in the list, tell the user what its result says.`,
@@ -3584,9 +3584,9 @@ export class OpenBotToolRouter {
         suggestCard();
         const failed = this.#messaging.liveState(down.connectionId) === "error";
         const now = failed
-          ? `OpenBot cannot reach ${name} now, and the user must use Reconnect`
-          : `${name} is not connected now. OpenBot connects again by itself, and the user can wait a few minutes or use Reconnect`;
-        return openBotToolResult({
+          ? `BrewBot cannot reach ${name} now, and the user must use Reconnect`
+          : `${name} is not connected now. BrewBot connects again by itself, and the user can wait a few minutes or use Reconnect`;
+        return brewBotToolResult({
           status: "not_connected_now",
           app: args.app,
           next: `${name} is linked on this server, but it is not connected now, so a post waits or fails. Do not say that ${name} is connected. ${
@@ -3600,13 +3600,13 @@ export class OpenBotToolRouter {
       if (unreadable) {
         const name = PLATFORM_NAMES[unreadable.platform];
         suggestCard();
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "keys_unreadable",
           app: args.app,
-          next: `${name} was connected on this server, but OpenBot cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
+          next: `${name} was connected on this server, but BrewBot cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
             inAgentTask
-              ? `${taskHasNoCard} End your report: OpenBot cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
-              : `The card is in ${cardPlace}. End your answer: tell the user in plain words that OpenBot cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.${channelPath}`
+              ? `${taskHasNoCard} End your report: BrewBot cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
+              : `The card is in ${cardPlace}. End your answer: tell the user in plain words that BrewBot cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.${channelPath}`
           }`,
         });
       }
@@ -3626,13 +3626,13 @@ export class OpenBotToolRouter {
       }
       if (inAgentTask) return askMainChat();
       if (this.#servesTeammateRequest(senderAgentId, params.turnId, executionThreadId))
-        return openBotToolResult({
+        return brewBotToolResult({
           status: "ask_requester",
           app: args.app,
           next: `In this turn you answer a teammate, not the user, so no card shows. Do not say that a card is in the chat. When you can do the task now another way, do it. Otherwise end your answer: tell the teammate that the user must connect the app, and that the teammate calls openbot.suggest_marketplace_app with app ${args.app} in its own chat, where the user sees the card.`,
         });
       suggestCard();
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "suggested",
         app: args.app,
         next:
@@ -3655,7 +3655,7 @@ export class OpenBotToolRouter {
         const found = matches.length > 0 || serverPlaces.length > 0 || chatPlaces.length > 0 || phonePlaces.length > 0;
         const apps =
           "An app in Marketplace, such as Telegram, Slack or Notion, is not a setting: for one, call suggest_marketplace_app with its id.";
-        return openBotToolResult({
+        return brewBotToolResult({
           status: found ? "matches" : "not_found",
           matches,
           ...(serverPlaces.length > 0 ? { serverPlaces } : {}),
@@ -3677,14 +3677,14 @@ export class OpenBotToolRouter {
                   ? "A chat place is a feature of the chat itself, with no id and no card: when it fits, tell the user in words where it is and what it does."
                   : "",
                 phonePlaces.length > 0
-                  ? "A phone place is only in the OpenBot phone app, with no id and no card: when it fits, tell the user in words where it is, what it does and on which phones it shows."
+                  ? "A phone place is only in the BrewBot phone app, with no id and no card: when it fits, tell the user in words where it is, what it does and on which phones it shows."
                   : "",
                 apps,
                 "When none fits, try other English words once, then say that you found no setting for it.",
               ]
                 .filter(Boolean)
                 .join(" ")
-            : `No setting matches. ${apps} For a setting, try other English words once, such as the name of the feature. Otherwise say that you found no setting for it, and offer openbot.send_feedback with an idea.`,
+            : `No setting matches. ${apps} For a setting, try other English words once, such as the name of the feature. Otherwise say that you found no setting for it.`,
         });
       }
       const shown = this.#settingForCaller(settingLinkSummary(setting), senderAgentId);
@@ -3694,16 +3694,16 @@ export class OpenBotToolRouter {
         eventType: "setting.shown",
         detail: { settingId: setting },
       });
-      return openBotToolResult({
+      return brewBotToolResult({
         status: "shown",
         setting: shown,
         next:
           setting === "proactivity.enabled"
             ? "Explain the relevant choice in Settings > Proactivity in the user's language. The user controls it. Do not claim that you changed it."
             : setting === "credits.explainer"
-              ? "The card is in the chat. Its Open button shows a short explainer of OpenBot credits, on the desktop app and the web client. In one or two sentences, answer the user's question about credits. Do not describe the card."
+              ? "The card is in the chat. Its Open button shows a short explainer of BrewBot credits, on the desktop app and the web client. In one or two sentences, answer the user's question about credits. Do not describe the card."
               : SETTING_LINK_SCOPES[setting] !== "agent"
-                ? `The card is in the chat. On the OpenBot desktop app, its Open button shows the row in OpenBot Settings of the computer that shows the chat; the web client shows only where it is. ${SETTING_CARD_ANSWER_NEXT}`
+                ? `The card is in the chat. On the BrewBot desktop app, its Open button shows the row in BrewBot Settings of the computer that shows the chat; the web client shows only where it is. ${SETTING_CARD_ANSWER_NEXT}`
                 : this.#channels.store.channelForThread(executionThreadId)
                   ? `The card is in the channel. In a channel it has no Open button: the user opens the row in your agent settings from their own chat with you. ${SETTING_CARD_ANSWER_NEXT}`
                   : `The card is in the chat. Its Open button shows the row in your agent settings in the side panel. ${SETTING_CARD_ANSWER_NEXT}`,
@@ -3737,7 +3737,7 @@ export class OpenBotToolRouter {
 
     if (params.tool === "set_commit_co_author") {
       const setCommitCoAuthor = this.#setCommitCoAuthor;
-      if (!setCommitCoAuthor) return openBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
+      if (!setCommitCoAuthor) return brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
       return yield* handleSetCommitCoAuthorTool(params, {
         current: () => this.#store.agentDefaults().commitCoAuthor,
         set: setCommitCoAuthor,
@@ -3763,14 +3763,14 @@ export class OpenBotToolRouter {
     return yield* this.#sendMessage(params, senderAgentId);
   });
 
-  readonly #renderVisual = Effect.fn("OpenBotToolRouter.renderVisual")(function* (
-    this: OpenBotToolRouter,
+  readonly #renderVisual = Effect.fn("BrewBotToolRouter.renderVisual")(function* (
+    this: BrewBotToolRouter,
     params: DynamicToolCallParams,
     senderAgentId: string,
     executionThreadId: string,
   ) {
     const parsed = htmlRenderToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const args = parsed.data;
     const messageId = visualReplyMessageId(params.threadId, params.turnId, params.callId);
     const shown = this.#remoteChatContent()
@@ -3779,7 +3779,7 @@ export class OpenBotToolRouter {
     if (
       this.#conversation.ensureSnapshot(senderAgentId, executionThreadId).messages.some(({ id }) => id === messageId)
     ) {
-      return openBotToolResult(shown);
+      return brewBotToolResult(shown);
     }
     yield* this.#attachments.addGeneratedMessage({
       agentId: senderAgentId,
@@ -3796,11 +3796,11 @@ export class OpenBotToolRouter {
       eventType: "response.visual-added",
       detail: (attachmentId) => ({ turnId: params.turnId, messageId, attachmentId }),
     });
-    return openBotToolResult(shown);
+    return brewBotToolResult(shown);
   });
 
-  readonly #setBackdrop = Effect.fn("OpenBotToolRouter.setBackdrop")(function* (
-    this: OpenBotToolRouter,
+  readonly #setBackdrop = Effect.fn("BrewBotToolRouter.setBackdrop")(function* (
+    this: BrewBotToolRouter,
     params: DynamicToolCallParams,
     senderAgentId: string,
     executionThreadId: string,
@@ -3809,19 +3809,19 @@ export class OpenBotToolRouter {
       this.#channels.store.channelForThread(executionThreadId) ||
       this.#messaging.store.linkForThread(executionThreadId)
     ) {
-      return openBotToolFailure("Only a turn in your own OpenBot chat can set the backdrop.");
+      return brewBotToolFailure("Only a turn in your own BrewBot chat can set the backdrop.");
     }
     if (this.#conversation.isTaskThread(executionThreadId)) {
-      return openBotToolFailure("Set the backdrop from your own chat, not from a task thread.");
+      return brewBotToolFailure("Set the backdrop from your own chat, not from a task thread.");
     }
     const parsed = setBackdropToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const args = parsed.data;
     const messageId = backdropMessageId(params.threadId, params.turnId, params.callId);
     if (
       this.#conversation.ensureSnapshot(senderAgentId, executionThreadId).messages.some(({ id }) => id === messageId)
     ) {
-      return openBotToolResult({ status: "set", messageId });
+      return brewBotToolResult({ status: "set", messageId });
     }
     yield* this.#attachments.addGeneratedMessage({
       agentId: senderAgentId,
@@ -3846,18 +3846,18 @@ export class OpenBotToolRouter {
       eventType: "response.backdrop-set",
       detail: (attachmentId) => ({ turnId: params.turnId, messageId, attachmentId }),
     });
-    return openBotToolResult({ status: "set", messageId });
+    return brewBotToolResult({ status: "set", messageId });
   });
 
-  readonly #previewVisual = Effect.fn("OpenBotToolRouter.previewVisual")(function* (
-    this: OpenBotToolRouter,
+  readonly #previewVisual = Effect.fn("BrewBotToolRouter.previewVisual")(function* (
+    this: BrewBotToolRouter,
     params: DynamicToolCallParams,
   ) {
     const parsed = htmlPreviewToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const args = parsed.data;
     const preview = this.#visualPreview;
-    if (!preview) return openBotToolFailure("This OpenBot cannot draw a page. Call html_render without a preview.");
+    if (!preview) return brewBotToolFailure("This BrewBot cannot draw a page. Call html_render without a preview.");
     return yield* preview
       .capture({
         html: args.html,
@@ -3875,20 +3875,20 @@ export class OpenBotToolRouter {
             ],
           }),
         ),
-        Effect.catchTag("ChatVisualPreviewFailed", (failure) => Effect.succeed(openBotToolFailure(failure.reason))),
+        Effect.catchTag("ChatVisualPreviewFailed", (failure) => Effect.succeed(brewBotToolFailure(failure.reason))),
       );
   });
 
-  readonly #readImage = Effect.fn("OpenBotToolRouter.readImage")(function* (
-    this: OpenBotToolRouter,
+  readonly #readImage = Effect.fn("BrewBotToolRouter.readImage")(function* (
+    this: BrewBotToolRouter,
     senderAgentId: string,
     params: DynamicToolCallParams,
   ) {
     const parsed = readImageToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const fitImage = this.#fitImage;
-    if (!fitImage) return openBotToolFailure("This OpenBot cannot open images.");
-    if (this.#stalledImageReads.has(senderAgentId)) return openBotToolFailure(READ_IMAGE_STILL_STALLED);
+    if (!fitImage) return brewBotToolFailure("This BrewBot cannot open images.");
+    if (this.#stalledImageReads.has(senderAgentId)) return brewBotToolFailure(READ_IMAGE_STILL_STALLED);
     const read = { finished: false, stalled: false };
     const reading = yield* this.#readImageBytes(senderAgentId, parsed.data.path).pipe(
       Effect.ensuring(
@@ -3909,12 +3909,12 @@ export class OpenBotToolRouter {
       ),
       Effect.timeoutOption(Duration.seconds(READ_IMAGE_TIMEOUT_SECONDS)),
     );
-    if (Option.isNone(bytes)) return openBotToolFailure(READ_IMAGE_STALLED);
+    if (Option.isNone(bytes)) return brewBotToolFailure(READ_IMAGE_STALLED);
     const image = fitImage(bytes.value);
     if (image === "unsupported")
-      return openBotToolFailure("OpenBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
+      return brewBotToolFailure("BrewBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
     if (image === "tooLarge")
-      return openBotToolFailure("The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.");
+      return brewBotToolFailure("The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.");
     const { dataUrl, ...size } = image;
     return {
       success: true,
@@ -3931,8 +3931,8 @@ export class OpenBotToolRouter {
     else this.#stalledImageReads.delete(agentId);
   }
 
-  readonly #readImageBytes = Effect.fn("OpenBotToolRouter.readImageBytes")(function* (
-    this: OpenBotToolRouter,
+  readonly #readImageBytes = Effect.fn("BrewBotToolRouter.readImageBytes")(function* (
+    this: BrewBotToolRouter,
     senderAgentId: string,
     path: string,
   ) {
@@ -3953,14 +3953,14 @@ export class OpenBotToolRouter {
     );
   });
 
-  readonly #readVideo = Effect.fn("OpenBotToolRouter.readVideo")(function* (
-    this: OpenBotToolRouter,
+  readonly #readVideo = Effect.fn("BrewBotToolRouter.readVideo")(function* (
+    this: BrewBotToolRouter,
     params: DynamicToolCallParams,
   ) {
     const parsed = readVideoToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const reader = this.#videoReader;
-    if (!reader) return openBotToolFailure("This OpenBot cannot read videos. Use openbot_browser to read the page.");
+    if (!reader) return brewBotToolFailure("This BrewBot cannot read videos. Use openbot_browser to read the page.");
     return yield* reader.read({ url: parsed.data.url, frames: parsed.data.frames ?? READ_VIDEO_DEFAULT_FRAMES }).pipe(
       Effect.map(({ frames, transcriptNote, framesNote, ...details }): DynamicToolResult => {
         const redact = (note: string | null) => (note === null ? null : this.#hooks.redactMcp(note));
@@ -3979,38 +3979,38 @@ export class OpenBotToolRouter {
         };
       }),
       Effect.catchTag("VideoReadFailed", (failure) =>
-        Effect.succeed(openBotToolFailure(this.#hooks.redactMcp(failure.reason))),
+        Effect.succeed(brewBotToolFailure(this.#hooks.redactMcp(failure.reason))),
       ),
     );
   });
 
-  readonly #screenCaptureTool = Effect.fn("OpenBotToolRouter.screenCaptureTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #screenCaptureTool = Effect.fn("BrewBotToolRouter.screenCaptureTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
     const agent = agentId ? this.#hooks.listAgents().find((candidate) => candidate.id === agentId) : undefined;
-    if (!agent) return openBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
-    if (!agentComputerUseEnabled(agent)) return openBotToolFailure(sourceText("error.agent.screenCaptureOff"));
+    if (!agent) return brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
+    if (!agentComputerUseEnabled(agent)) return brewBotToolFailure(sourceText("error.agent.screenCaptureOff"));
     const host = this.#screenCapture;
-    if (!host) return openBotToolFailure(sourceText("error.agent.screenCaptureUnavailable"));
+    if (!host) return brewBotToolFailure(sourceText("error.agent.screenCaptureUnavailable"));
     const threadId = this.#conversation.publicThreadId(agent.id, params.threadId);
     if (this.#messaging.store.linkForThread(threadId)) {
-      return openBotToolFailure(sourceText("error.agent.screenCaptureShared"));
+      return brewBotToolFailure(sourceText("error.agent.screenCaptureShared"));
     }
     const channelId = this.#channels.store.channelForThread(threadId);
     if (params.tool === "list_capture_sources") {
       const sources = yield* Effect.result(host.listSources());
-      return Result.isFailure(sources) ? captureFailure(sources.failure) : openBotToolResult(sources.success);
+      return Result.isFailure(sources) ? captureFailure(sources.failure) : brewBotToolResult(sources.success);
     }
     const parsed = captureScreenToolSchema.safeParse(params.arguments, { reportInput: true });
-    if (!parsed.success) return openBotToolFailure(profileToolErrorMessage(parsed.error));
+    if (!parsed.success) return brewBotToolFailure(profileToolErrorMessage(parsed.error));
     const capture = parsed.data;
     const messageId = responseAttachmentMessageId(params.threadId, params.turnId, params.callId);
     if (this.#conversation.ensureSnapshot(agent.id, threadId).messages.some(({ id }) => id === messageId)) {
-      return openBotToolResult({ status: "shown", messageId });
+      return brewBotToolResult({ status: "shown", messageId });
     }
     const target = yield* this.#captureApprovalReason(host, capture);
     if (typeof target !== "string") return target;
@@ -4040,14 +4040,14 @@ export class OpenBotToolRouter {
       },
       { alwaysAsk: channelId !== null || promptsForPermission },
     );
-    if (decision !== "accept") return openBotToolFailure(sourceText("error.agent.screenCaptureDeclined"));
+    if (decision !== "accept") return brewBotToolFailure(sourceText("error.agent.screenCaptureDeclined"));
     const image = yield* Effect.result(host.capture(capture));
     if (Result.isFailure(image)) return captureFailure(image.failure);
     return yield* this.#showCapture(agent.id, threadId, params, messageId, image.success);
   });
 
-  readonly #creditMediaTool = Effect.fn("OpenBotToolRouter.creditMediaTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #creditMediaTool = Effect.fn("BrewBotToolRouter.creditMediaTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -4055,7 +4055,7 @@ export class OpenBotToolRouter {
     const calledAt = Date.now();
     const agentId = this.#conversation.agentForThread(params.threadId);
     const tools = this.#creditMediaTools;
-    if (!agentId || !tools) return openBotToolFailure(sourceText("error.billing.mediaSignInRequired"));
+    if (!agentId || !tools) return brewBotToolFailure(sourceText("error.billing.mediaSignInRequired"));
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     const sendLate = request.answerBeforeMs === undefined ? null : this.#attention.lateNoteSender(agentId, threadId);
     const answerBefore =
@@ -4067,7 +4067,7 @@ export class OpenBotToolRouter {
       params.tool !== LIST_MEDIA_MODELS_TOOL &&
       this.#conversation.ensureSnapshot(agentId, threadId).messages.some(({ id }) => id === messageId)
     )
-      return openBotToolResult({ status: "shown", messageId });
+      return brewBotToolResult({ status: "shown", messageId });
     const channelId = this.#channels.store.channelForThread(threadId);
     const approval = (reason: string) => ({
       requestId: request.id,
@@ -4147,7 +4147,7 @@ export class OpenBotToolRouter {
           catch: (error) =>
             error instanceof CreditMediaToolInputFailed
               ? error
-              : new CreditMediaToolInputFailed("OpenBot could not read the input pictures."),
+              : new CreditMediaToolInputFailed("BrewBot could not read the input pictures."),
         }),
       (sources) => Effect.promise(() => Promise.allSettled(sources.map((source) => source.handle.close()))),
     ).pipe(
@@ -4155,14 +4155,14 @@ export class OpenBotToolRouter {
         Effect.fail(
           failure instanceof CreditMediaToolInputFailed
             ? failure
-            : new CreditMediaToolInputFailed("OpenBot could not open the input pictures."),
+            : new CreditMediaToolInputFailed("BrewBot could not open the input pictures."),
         ),
       ),
     );
   }
 
-  readonly #mcpServerTool = Effect.fn("OpenBotToolRouter.mcpServerTool")(function* (
-    this: OpenBotToolRouter,
+  readonly #mcpServerTool = Effect.fn("BrewBotToolRouter.mcpServerTool")(function* (
+    this: BrewBotToolRouter,
     client: AgentClient,
     request: AppServerRequest,
     params: DynamicToolCallParams,
@@ -4170,7 +4170,7 @@ export class OpenBotToolRouter {
     const agentId = this.#conversation.agentForThread(params.threadId);
     const servers = this.#mcpServers;
     if (!agentId || !servers || !isMcpServerTool(params.tool))
-      return openBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
+      return brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     const agent = this.#store.list().find((candidate) => candidate.id === agentId);
     const computerUse = agent ? agentComputerUseEnabled(agent) : false;
@@ -4204,8 +4204,8 @@ export class OpenBotToolRouter {
     });
   });
 
-  readonly #keysFromPerson = Effect.fn("OpenBotToolRouter.keysFromPerson")(function* (
-    this: OpenBotToolRouter,
+  readonly #keysFromPerson = Effect.fn("BrewBotToolRouter.keysFromPerson")(function* (
+    this: BrewBotToolRouter,
     agentId: string,
     turnId: string,
     threadId: string,
@@ -4224,8 +4224,8 @@ export class OpenBotToolRouter {
     return true;
   });
 
-  readonly #searchSignIns = Effect.fn("OpenBotToolRouter.searchSignIns")(function* (
-    this: OpenBotToolRouter,
+  readonly #searchSignIns = Effect.fn("BrewBotToolRouter.searchSignIns")(function* (
+    this: BrewBotToolRouter,
     agentId: string,
     params: DynamicToolCallParams,
   ) {
@@ -4266,7 +4266,7 @@ export class OpenBotToolRouter {
     return change.pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          logger.warn("OpenBot could not update who added an MCP server.", {
+          logger.warn("BrewBot could not update who added an MCP server.", {
             error: failure.cause instanceof Error ? failure.cause.name : "unknown",
           }),
         ),
@@ -4593,7 +4593,7 @@ export class OpenBotToolRouter {
       Effect.mapError(
         (failure) =>
           new CustomWidgetInputFailed({
-            reason: `${failure.cause instanceof Error ? failure.cause.message : "OpenBot could not read the picture."} Give a file in your workspace, the OpenBot shared folder, or a file from this chat such as a generate_image result.`,
+            reason: `${failure.cause instanceof Error ? failure.cause.message : "BrewBot could not read the picture."} Give a file in your workspace, the BrewBot shared folder, or a file from this chat such as a generate_image result.`,
           }),
       ),
     );
@@ -4611,11 +4611,11 @@ export class OpenBotToolRouter {
 
   #customWidgetCreateRefusal(threadId: string, requesters: readonly string[]): string | null {
     if (this.#channels.store.channelForThread(threadId) || this.#messaging.store.linkForThread(threadId))
-      return "Only a turn in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a turn in your own BrewBot chat can create a Home Screen widget.";
     if (this.#conversation.isTaskThread(threadId))
       return "Create a Home Screen widget from your own chat, not from a task thread.";
     if (requesters.length === 0)
-      return "Only a person's message in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a person's message in your own BrewBot chat can create a Home Screen widget.";
     return null;
   }
 
@@ -4689,7 +4689,7 @@ export class OpenBotToolRouter {
     this.#conversation.publishConversation(snapshot);
   }
 
-  readonly #captureApprovalReason = Effect.fn("OpenBotToolRouter.captureApprovalReason")(function* (
+  readonly #captureApprovalReason = Effect.fn("BrewBotToolRouter.captureApprovalReason")(function* (
     host: ScreenCaptureHost,
     capture: ScreenCaptureRequest,
   ) {
@@ -4701,21 +4701,21 @@ export class OpenBotToolRouter {
       const listed = yield* Effect.result(host.listSources());
       if (Result.isFailure(listed)) return captureFailure(listed.failure);
       const window = listed.success.windows.find(({ id }) => id === capture.windowId);
-      if (!window) return openBotToolFailure(sourceText("error.agent.screenCaptureWindowMissing"));
+      if (!window) return brewBotToolFailure(sourceText("error.agent.screenCaptureWindowMissing"));
       return sourceText("status.agent.screenCaptureWindow", { name: window.name });
     }
     const displays = yield* host.listDisplays();
     const display = capture.displayId
       ? displays.find(({ id }) => id === capture.displayId)
       : displays.find(({ primary }) => primary);
-    if (capture.displayId && !display) return openBotToolFailure(sourceText("error.agent.screenCaptureDisplayMissing"));
+    if (capture.displayId && !display) return brewBotToolFailure(sourceText("error.agent.screenCaptureDisplayMissing"));
     return display?.name
       ? sourceText("status.agent.screenCaptureDisplay", { name: display.name })
       : sourceText("status.agent.screenCaptureScreen");
   });
 
-  readonly #showCapture = Effect.fn("OpenBotToolRouter.showCapture")(function* (
-    this: OpenBotToolRouter,
+  readonly #showCapture = Effect.fn("BrewBotToolRouter.showCapture")(function* (
+    this: BrewBotToolRouter,
     agentId: string,
     threadId: string,
     params: DynamicToolCallParams,
@@ -4756,13 +4756,13 @@ export class OpenBotToolRouter {
     return result;
   }, Effect.uninterruptible);
 
-  readonly #createAgent = Effect.fn("OpenBotToolRouter.createAgent")(
+  readonly #createAgent = Effect.fn("BrewBotToolRouter.createAgent")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
       folderRequest: () => AgentFolderToolRequest,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       const args = createAgentToolSchema.parse(params.arguments, { reportInput: true });
       const hue = args.avatarHue ?? null;
       const caller = this.#requireAgent(senderAgentId);
@@ -4907,12 +4907,12 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #updateProfile = Effect.fn("OpenBotToolRouter.updateProfile")(
+  readonly #updateProfile = Effect.fn("BrewBotToolRouter.updateProfile")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       const args = updateProfileToolSchema.parse(params.arguments, { reportInput: true });
       const {
         agentId,
@@ -4947,7 +4947,7 @@ export class OpenBotToolRouter {
       if (!sender) throw new Error("The calling agent no longer exists.");
       const target = this.#requireAgent(agentId, senderAgentId);
       if (widensAgentSettings(target, access, computerUse)) {
-        return openBotToolFailure(sourceText("error.agent.onlyUserWidensSettings"));
+        return brewBotToolFailure(sourceText("error.agent.onlyUserWidensSettings"));
       }
       const accountFor = (ownProvider: AgentProvider) => requestedAccount(target, ownProvider, providerAccountId);
       const statuses = this.#hooks.providerStatuses();
@@ -5046,27 +5046,27 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #react = Effect.fn("OpenBotToolRouter.react")(
+  readonly #react = Effect.fn("BrewBotToolRouter.react")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       const args = params.arguments;
       const emoji = isRecord(args) ? agentReactionEmoji(args.emoji) : undefined;
       if (!emoji)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "emoji must be exactly one complete Unicode emoji, such as 👍, with no text or spaces. Retry with one bare emoji, or answer in text.",
         );
       if (this.#conversation.isExecutionThread(this.#conversation.publicThreadId(senderAgentId, params.threadId)))
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "Reactions show only in your own chat, not in this thread. Do not react here; answer in text if needed.",
         );
       const delivery = this.#mailbox
         .findDeliveriesByTurn(senderAgentId, params.turnId)
         .findLast((candidate) => candidate.delivery.sender.kind === "user");
       if (!delivery)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           "This turn has no user message, so there is nothing to react to. Do not react in this turn; answer in text if needed.",
         );
       yield* this.#mailbox
@@ -5075,18 +5075,18 @@ export class OpenBotToolRouter {
       const snapshot = this.#conversation.ensureSnapshot(senderAgentId, params.threadId);
       this.#mailboxSync.syncMailboxMessages(snapshot);
       this.#conversation.emitConversation(snapshot);
-      return openBotToolResult({ status: "reacted", messageId: delivery.delivery.id, emoji });
+      return brewBotToolResult({ status: "reacted", messageId: delivery.delivery.id, emoji });
     },
     Effect.catchDefect((cause) => Effect.fail(new ToolOperationFailed({ cause }))),
     Effect.uninterruptible,
   );
 
-  readonly #pin = Effect.fn("OpenBotToolRouter.pin")(
+  readonly #pin = Effect.fn("BrewBotToolRouter.pin")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       const args = isRecord(params.arguments) ? params.arguments : {};
       const quote = typeof args.quote === "string" ? args.quote.trim() : "";
       const pinned = args.pinned !== false;
@@ -5102,7 +5102,7 @@ export class OpenBotToolRouter {
           })?.id
         : turnMessages.at(-1);
       if (!target)
-        return openBotToolFailure(
+        return brewBotToolFailure(
           quote
             ? `No ${pinned ? "finished" : "pinned"} message of this chat contains that quote. Copy a short exact part of the message text and call this again.`
             : "This turn has no user message. Pass quote with a short exact part of the message to pin.",
@@ -5110,10 +5110,10 @@ export class OpenBotToolRouter {
       const result = yield* this.#messagePins
         .setByAgent({ agentId: senderAgentId, threadId, messageId: target, pinned })
         .pipe(toToolOperationFailed);
-      if (result.refused) return openBotToolFailure(PIN_REFUSALS[result.refused]);
+      if (result.refused) return brewBotToolFailure(PIN_REFUSALS[result.refused]);
       const taskId = this.#tasks.taskForThread(threadId);
       const pins = result.snapshot.pins.filter((pin) => pin.taskId === taskId);
-      return openBotToolResult({
+      return brewBotToolResult({
         status: pinned ? "pinned" : "unpinned",
         messageId: target,
         pinsInThisChat: pins.map((pin) => ({
@@ -5127,13 +5127,13 @@ export class OpenBotToolRouter {
     Effect.uninterruptible,
   );
 
-  readonly #sendNoteToOwnChat = Effect.fn("OpenBotToolRouter.sendNoteToOwnChat")(
+  readonly #sendNoteToOwnChat = Effect.fn("BrewBotToolRouter.sendNoteToOwnChat")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
       channelId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       const args = isRecord(params.arguments) ? params.arguments : {};
       const paths = args.paths ?? [];
       if (!Array.isArray(paths) || !paths.every((item) => isString(item))) {
@@ -5158,7 +5158,7 @@ export class OpenBotToolRouter {
         })
         .pipe(toToolOperationFailed);
       const deliveries = yield* this.#steerDeliveries(receipt.deliveries);
-      return openBotToolResult({ ...receipt, deliveries, note: OWN_CHAT_NOTE_SENT });
+      return brewBotToolResult({ ...receipt, deliveries, note: OWN_CHAT_NOTE_SENT });
     },
     Effect.catchDefect((cause) => Effect.fail(new ToolOperationFailed({ cause }))),
     Effect.uninterruptible,
@@ -5179,14 +5179,14 @@ export class OpenBotToolRouter {
     );
   }
 
-  readonly #sendMessage = Effect.fn("OpenBotToolRouter.sendMessage")(
+  readonly #sendMessage = Effect.fn("BrewBotToolRouter.sendMessage")(
     function* (
-      this: OpenBotToolRouter,
+      this: BrewBotToolRouter,
       params: DynamicToolCallParams,
       senderAgentId: string,
-    ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
+    ): Effect.fn.Return<BrewBotToolResponse, ToolOperationFailed> {
       if (params.tool !== "send_message" || !isRecord(params.arguments)) {
-        throw new Error(`Unsupported OpenBot tool: ${params.tool}`);
+        throw new Error(`Unsupported BrewBot tool: ${params.tool}`);
       }
       const recipientValues = params.arguments.recipientAgentIds;
       if (!Array.isArray(recipientValues) || !recipientValues.every((item) => isString(item))) {
@@ -5243,7 +5243,7 @@ export class OpenBotToolRouter {
               delivery.expectsReply !== false,
           )
           .map(({ delivery }) => delivery.messageId);
-        return openBotToolFailure(
+        return brewBotToolFailure(
           [
             sourceText("error.backend.replyReferenceUnknown", { id: replyReference }),
             ...(requestIds.length > 0
@@ -5312,7 +5312,7 @@ function sendsOnlyToSelf(args: unknown, senderAgentId: string): boolean {
 }
 
 const OWN_CHAT_NOTE_SENT =
-  "OpenBot sent the note to your main chat for the user to read. It starts no task and gets no reply. Do not wait. If the person asked for a new task thread there, tell them what to type in your main chat to start it. Otherwise continue the channel work here.";
+  "BrewBot sent the note to your main chat for the user to read. It starts no task and gets no reply. Do not wait. If the person asked for a new task thread there, tell them what to type in your main chat to start it. Otherwise continue the channel work here.";
 
 type SentDelivery = QueuedMessageReceipt["deliveries"][number] & {
   outcome?: "steered" | "queued";
@@ -5321,7 +5321,7 @@ type SentDelivery = QueuedMessageReceipt["deliveries"][number] & {
 };
 
 const EMAIL_EXTERNAL_CHAT =
-  "Email tools do not work in an external chat, because other people can read it. Ask the user in OpenBot.";
+  "Email tools do not work in an external chat, because other people can read it. Ask the user in BrewBot.";
 const QUIET_NOTE = "This turn ends without a message or a notification. End your turn now.";
 
 const QUIET_MARKER_NOTE = `This turn ends without a message or a notification. End your turn now with only ${ROUTINE_NO_UPDATE_MARKER} as your answer: no other text.`;

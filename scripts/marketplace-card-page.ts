@@ -1,8 +1,8 @@
+import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { bloubAvatarProfile } from "@brewbot/brand/bloub-avatar";
+import { Blocks, type IconShape, ShieldCheck } from "@brewbot/brand/icons";
+import type { AvatarHue } from "@brewbot/contracts/ipc";
 import { BloubBot } from "@norbert_bodziony/bloub";
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
-import { bloubAvatarProfile } from "@openbot/brand/bloub-avatar";
-import { Blocks, type IconShape, ShieldCheck } from "@openbot/brand/icons";
-import type { AvatarHue } from "@openbot/contracts/ipc";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 

@@ -1,15 +1,15 @@
+import { type ChatChartSpec, parseChatChart } from "@brewbot/contracts/chat-chart";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { TRANSLATED_LOCALES, type TranslatedLocale } from "@brewbot/i18n";
+import { TextProvider } from "@brewbot/ui/text";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
-import { type ChatChartSpec, parseChatChart } from "@openbot/contracts/chat-chart";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TRANSLATED_LOCALES, type TranslatedLocale } from "@openbot/i18n";
-import { TextProvider } from "@openbot/ui/text";
 import { render } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { ChatChart } from "../src/ChatChart";
-import "@openbot/brand/tokens.css";
-import "@openbot/brand/tokens-light.css";
-import "@openbot/ui/styles.css";
-import "@openbot/ui/styles/chart.css";
+import "@brewbot/brand/tokens.css";
+import "@brewbot/brand/tokens-light.css";
+import "@brewbot/ui/styles.css";
+import "@brewbot/ui/styles/chart.css";
 import "./mobile-view.css";
 
 type Scheme = "dark" | "light";

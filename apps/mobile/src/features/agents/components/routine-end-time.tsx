@@ -1,4 +1,4 @@
-import type { RoutineEnded } from "@openbot/contracts/ipc";
+import type { RoutineEnded } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { localDay } from "@/shared/lib/local-day";

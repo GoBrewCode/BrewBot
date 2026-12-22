@@ -3,8 +3,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n";
+import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -37,7 +37,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/openbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -137,7 +137,7 @@ const report: {
   error?: string;
 } = { whileWriting: null, afterDrop: null, statuses: [], passed: false, failures: [] };
 
-const database = new OpenBotDatabase(join(root, "user-data"));
+const database = new BrewBotDatabase(join(root, "user-data"));
 const store = new AgentStore(join(root, "user-data"), home, database);
 const mailbox = new MailboxStore(join(root, "user-data"), store.sharedRoot, store.database);
 const agents = new AgentService({

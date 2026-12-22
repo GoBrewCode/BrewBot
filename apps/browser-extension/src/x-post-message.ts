@@ -1,6 +1,6 @@
-import type { XPost, XReplyPayload } from "@openbot/contracts/browser-extension-x";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { currentText } from "@openbot/ui/text";
+import type { XPost, XReplyPayload } from "@brewbot/contracts/browser-extension-x";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { currentText } from "@brewbot/ui/text";
 
 export function xPostMessage(payload: XReplyPayload): string {
   const { t } = currentText();

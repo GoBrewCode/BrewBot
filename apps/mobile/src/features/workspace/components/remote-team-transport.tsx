@@ -1,8 +1,8 @@
-import type { SyncClientMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
-import type { RemoteTeamDirectoryClient } from "@openbot/team-client";
-import { runTeamEffect } from "@openbot/team-client";
+import type { SyncClientMessage } from "@brewbot/contracts/team-protocol/sync-v1";
+import type { TeamProtocolV2Json } from "@brewbot/contracts/team-protocol/v2";
+import { sourceText } from "@brewbot/i18n/source";
+import type { RemoteTeamDirectoryClient } from "@brewbot/team-client";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   createRemoteCommandMailbox,
   type RemoteDownloadWatch,
@@ -13,7 +13,7 @@ import {
   type RemoteTeamConnectionUpdate,
   type RemoteTeamDiagnostic,
   type RemoteTeamEvent,
-} from "@openbot/team-client/remote-peer";
+} from "@brewbot/team-client/remote-peer";
 import type { DOMProps } from "expo/dom";
 import * as Crypto from "expo-crypto";
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";

@@ -1,8 +1,8 @@
-import { GOOGLE_APP_NAMES, type GoogleApp, type GoogleAppsStop } from "@openbot/contracts/google-apps-usage";
-import { Button } from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { CreditAmount } from "@openbot/ui/features/credits/CreditIcon";
-import { useText } from "@openbot/ui/text";
+import { GOOGLE_APP_NAMES, type GoogleApp, type GoogleAppsStop } from "@brewbot/contracts/google-apps-usage";
+import { Button } from "@brewbot/ui";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
+import { CreditAmount } from "@brewbot/ui/features/credits/CreditIcon";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { CreditsBuyButton } from "../credits/CreditsRailChip";

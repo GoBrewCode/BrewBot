@@ -17,8 +17,8 @@ import {
   encodeAccountLiveHostsRequest,
   encodeAccountLiveTicketRequest,
   isAccountLiveSignInRequests,
-} from "@openbot/contracts/account-live";
-import { decodeRemoteSessionTicket, type RemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
+} from "@brewbot/contracts/account-live";
+import { decodeRemoteSessionTicket, type RemoteSessionTicket } from "@brewbot/contracts/remote-control-plane";
 
 export { accountRetryAfterMs as liveRetryAfterMs } from "./account-retry-after";
 

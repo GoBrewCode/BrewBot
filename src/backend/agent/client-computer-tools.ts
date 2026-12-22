@@ -1,4 +1,4 @@
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isBoolean, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_COMPUTER_FAILURE_CODES,
   CLIENT_COMPUTER_LIMITS,
@@ -8,8 +8,8 @@ import {
   type ClientComputerResult,
   clientComputerNeedsComputerUse,
   decodeClientComputerCommand,
-} from "@openbot/contracts/team-protocol/client-computer-v1";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/team-protocol/client-computer-v1";
+import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { type DynamicToolResult, isRecord } from "../protocol";
 
@@ -46,7 +46,7 @@ export interface ClientComputer {
 }
 
 const NOT_REACHABLE =
-  "This server cannot reach a computer of the person who sent this message now. Sharing can be off for this server, or the computer can be offline or have OpenBot closed. Tell the person to open OpenBot on their computer and make sure that Server Settings > General > Share this computer with agents is on. If it is already on, they can try again in a minute. Do not try another way to reach their computer.";
+  "This server cannot reach a computer of the person who sent this message now. Sharing can be off for this server, or the computer can be offline or have BrewBot closed. Tell the person to open BrewBot on their computer and make sure that Server Settings > General > Share this computer with agents is on. If it is already on, they can try again in a minute. Do not try another way to reach their computer.";
 
 const NOT_PERSON_TURN =
   "This turn cannot use the person's computer, and sharing is not the cause. A shared computer works only in a turn whose messages all come from the one person who shares it, and this turn did not come only from that person (for example, it also holds a message from another agent, a routine or another person). Tell the person to send the request again in their own message. Do not try another way to reach their computer.";
@@ -207,7 +207,7 @@ function renameCheck(
 const COMPUTER_USE_NOTE = `A computer marked Computer Use also lets you control its apps with the mouse and keyboard through two more ${USER_COMPUTER_TOOL} actions (they are not separate tools): first action computer_tools once, for the Computer Use tool names; then action computer_use with tool (one of those names) and arguments (an object), such as get_window_state before click or type_text. For their signed-in Chrome, use get_guide topic browser and get_browser_state on that computer. Use browser_prepare with existing_profile only on request. Only the person can enable access in Settings > Computer Use there. The person sees your cursor and glow on their screen and can stop you.`;
 
 function computerUseMissing(computer: ClientComputerInfo): string {
-  return `Computer Use is not available on "${computer.name}". The person must update OpenBot on that computer and set up Computer Use there. You can still use the other actions.`;
+  return `Computer Use is not available on "${computer.name}". The person must update BrewBot on that computer and set up Computer Use there. You can still use the other actions.`;
 }
 
 export function userComputerTurnNote(computers: readonly ClientComputerInfo[]): string {

@@ -1,4 +1,4 @@
-import { isExtensionSignInSnoozedForever } from "@openbot/contracts/extension-sign-in";
+import { isExtensionSignInSnoozedForever } from "@brewbot/contracts/extension-sign-in";
 import { Button, Spinner, Typography } from "heroui-native";
 import { useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

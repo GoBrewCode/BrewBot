@@ -1,4 +1,4 @@
-import { T3_CODE_CAPABILITY, T3_CODE_ROUTES, type T3CodeRuntime } from "@openbot/contracts/team-protocol/t3-code-v1";
+import { T3_CODE_CAPABILITY, T3_CODE_ROUTES, type T3CodeRuntime } from "@brewbot/contracts/team-protocol/t3-code-v1";
 import { Effect } from "effect";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { requireAdmin } from "./request-helpers";

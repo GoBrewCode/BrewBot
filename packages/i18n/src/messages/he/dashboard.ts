@@ -82,7 +82,7 @@ export const messages = {
   "dashboard.doc.password.change": "שינוי הסיסמה",
   "dashboard.doc.password.remove": "הסרת הסיסמה",
   "dashboard.doc.password.title": "סיסמה עבור “{title}”",
-  "dashboard.doc.password.text": "הקישור הציבורי לא משתנה. OpenBot לא יכול להציג את הסיסמה שוב.",
+  "dashboard.doc.password.text": "הקישור הציבורי לא משתנה. BrewBot לא יכול להציג את הסיסמה שוב.",
   "dashboard.doc.password.save": "שמירה",
   "dashboard.doc.unpublishConfirm.title": "להפסיק לפרסם את “{title}”?",
   "dashboard.doc.unpublishConfirm.text":

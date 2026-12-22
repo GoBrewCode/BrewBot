@@ -1,13 +1,13 @@
-import type { OpenBotDesktopApi, PromptCacheTtl } from "@openbot/contracts/ipc";
+import type { BrewBotDesktopApi, PromptCacheTtl } from "@brewbot/contracts/ipc";
 import type {
   ProviderCacheExpiryCompaction,
   ProviderPromptCache,
-} from "@openbot/ui/features/settings/ProviderSettingsPage";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/settings/ProviderSettingsPage";
+import { useText } from "@brewbot/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
 export type HostPromptCacheTtlCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  BrewBotDesktopApi["hostAdmin"],
   "getPromptCacheTtl" | "setPromptCacheTtl" | "getCacheExpiryCompaction" | "setCacheExpiryCompaction"
 >;
 

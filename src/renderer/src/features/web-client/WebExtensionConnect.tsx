@@ -1,8 +1,8 @@
-import { AppLogo } from "@openbot/brand";
-import type { AppVariant } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { Button } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { AppLogo } from "@brewbot/brand";
+import type { AppVariant } from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { Button } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, onSettled, Show } from "solid-js";
 import {
   answerExtensionTab,
@@ -13,7 +13,7 @@ import {
   rememberExtensionAllowed,
 } from "./web-extension-connect";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "BrewBot";
 
 interface WebExtensionConnectProps {
   variant: AppVariant;

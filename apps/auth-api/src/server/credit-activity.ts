@@ -5,8 +5,8 @@ import {
   type CreditActivityKind,
   type CreditActivityStatus,
   creditsFromTenths,
-} from "@openbot/contracts/credits";
-import { GOOGLE_APPS_MODEL_ID, googleAppsMonth, googleAppsMonthStart } from "@openbot/contracts/google-apps-usage";
+} from "@brewbot/contracts/credits";
+import { GOOGLE_APPS_MODEL_ID, googleAppsMonth, googleAppsMonthStart } from "@brewbot/contracts/google-apps-usage";
 import { Effect } from "effect";
 import { type BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 import { LICENSE_GRANT_PREFIX } from "./credit-grants";

@@ -1,11 +1,11 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   CHANNEL_HISTORY_SCOPE_RUN_LIMIT,
   type ChannelHistoryScope,
   type ChannelMessage,
   type ChannelTask,
-} from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { z } from "zod";
 import type { ChannelStore } from "./channel-store";
 

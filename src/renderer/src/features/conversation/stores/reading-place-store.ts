@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@openbot/ui/data";
+import type { AgentMessage } from "@brewbot/ui/data";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, onCleanup, untrack } from "solid-js";
 import { type ChatReadingPlace, chatReadingPlaces } from "../reading-places";

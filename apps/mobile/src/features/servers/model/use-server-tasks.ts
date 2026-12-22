@@ -1,5 +1,5 @@
-import type { AgentTask } from "@openbot/contracts/ipc";
-import { isAgentTaskListed } from "@openbot/team-client/agent-tasks";
+import type { AgentTask } from "@brewbot/contracts/ipc";
+import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
 import { useQueries } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

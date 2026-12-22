@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { CustomProviderReasoningEffort } from "@openbot/contracts/ipc";
+import type { CustomProviderReasoningEffort } from "@brewbot/contracts/ipc";
 import { Effect, Semaphore } from "effect";
 import {
   type CustomProviderConfig,

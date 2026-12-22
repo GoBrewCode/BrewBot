@@ -1,5 +1,5 @@
-import { type CustomServerPlan, optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import { type HostKeyHandover, optionalHostKeyHandovers } from "@openbot/contracts/host-key-handover";
+import { type CustomServerPlan, optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
+import { type HostKeyHandover, optionalHostKeyHandovers } from "@brewbot/contracts/host-key-handover";
 import {
   createInviteUrl,
   type InviteLinkOptions,
@@ -9,8 +9,8 @@ import {
   OPENBOT_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
-} from "@openbot/contracts/invite-links";
-import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
+} from "@brewbot/contracts/invite-links";
+import type { MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -19,21 +19,21 @@ import {
   decodeOwnerTransfer,
   decodePendingOwnerTransfer,
   type OwnerTransfer,
-} from "@openbot/contracts/owner-transfer";
+} from "@brewbot/contracts/owner-transfer";
 import {
   decodeRemoteSession,
   decodeRemoteSessionStart,
   decodeRemoteSessionTicket,
   type RemoteSessionStart,
   type RemoteSessionTicket,
-} from "@openbot/contracts/remote-control-plane";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/remote-control-plane";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   optionalServerAppearanceField,
   type ServerAppearance,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { referenceFrom, safeReference } from "@openbot/user-errors/reference";
+} from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@brewbot/i18n/source";
+import { referenceFrom, safeReference } from "@brewbot/user-errors/reference";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { accountAccessTokens } from "./account-access-token";
 import {

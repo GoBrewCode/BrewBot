@@ -1,10 +1,10 @@
-import type { AgentMemory } from "@openbot/contracts/ipc";
+import type { AgentMemory } from "@brewbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { AgentMemoriesSettings } from "../src/features/conversation/AgentMemoriesSettings";
 import { agentMemoriesPort } from "../src/features/conversation/memories-port";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-openbot";
 
 function memory(id: string, text: string, origin: AgentMemory["origin"], updatedAt: string): AgentMemory {
   return {
@@ -77,7 +77,7 @@ function AgentMemoriesStory(props: {
   limit?: number;
   archivedIds?: readonly string[];
 }) {
-  const mock = createMockOpenBot({ memories: { chief: props.memories } });
+  const mock = createMockBrewBot({ memories: { chief: props.memories } });
   for (const memoryId of props.archivedIds ?? []) void mock.api.agent.archiveMemory({ agentId: "chief", memoryId });
   const port = agentMemoriesPort("chief", "Chief", props.limit ?? 200, mock.api.agent, props.archivedIds !== undefined);
   onCleanup(() => mock.dispose());

@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { redactPostText } from "@openbot/logging";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
+import { redactPostText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { claudeHistoryReader } from "../src/backend/claude-history";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { importProviderHistory } from "../src/backend/provider-history-import";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-skill-turn-history-e2e");
@@ -127,7 +127,7 @@ async function run(): Promise<void> {
   mkdirSync(projectDirectory, { recursive: true });
   for (const session of Object.values(SESSIONS))
     writeFileSync(join(projectDirectory, `${session}.jsonl`), transcript(session));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   try {
     const agentStore = new AgentStore(join(root, "state"), join(root, "home"), database);
     await runCauseEffect(agentStore.initialize());

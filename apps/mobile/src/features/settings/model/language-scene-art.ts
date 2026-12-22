@@ -1,4 +1,4 @@
-import type { TranslatedLocale } from "@openbot/i18n/mobile";
+import type { TranslatedLocale } from "@brewbot/i18n/mobile";
 import type { SceneBox, SceneMotion, ScenePlace } from "./language-scene-motion";
 
 export interface SceneLayer {

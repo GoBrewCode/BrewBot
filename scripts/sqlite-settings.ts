@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES } from "@openbot/contracts/agent-memory-context";
-import type { CrmChange, McpServerConfig } from "@openbot/contracts/ipc";
+import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES } from "@brewbot/contracts/agent-memory-context";
+import type { CrmChange, McpServerConfig } from "@brewbot/contracts/ipc";
 import { AgentMemoryStore } from "../src/backend/agent-memory-store";
 import type { AgentStore } from "../src/backend/agent-store";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
@@ -10,9 +10,9 @@ import { CrmSourceStore, type SourcePayment, type SourcePlan } from "../src/back
 import { CrmStore, encodeCrmCursor } from "../src/backend/crm/crm-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import type { OpenBotDatabase } from "../src/backend/openbot-database";
+import type { BrewBotDatabase } from "../src/backend/openbot-database";
 
-function browser(database: OpenBotDatabase) {
+function browser(database: BrewBotDatabase) {
   const profiles = new BrowserProfileStore(database);
   const proxies = new BrowserProxyStore(database);
   const profile = profiles.create("Home", 30);
@@ -46,7 +46,7 @@ function browser(database: OpenBotDatabase) {
   assert.equal(profiles.get(profile.id), undefined);
 }
 
-function servers(database: OpenBotDatabase) {
+function servers(database: BrewBotDatabase) {
   const apps = new McpServerStore(database);
   const config: McpServerConfig = {
     id: "",
@@ -77,7 +77,7 @@ function servers(database: OpenBotDatabase) {
   assert.equal(apps.get(bridge.id), null);
 }
 
-function memories(database: OpenBotDatabase, agentId: string, copyId: string) {
+function memories(database: BrewBotDatabase, agentId: string, copyId: string) {
   const memory = new AgentMemoryStore(database);
   const manual = memory.createManual(agentId, "Office");
   const automatic = memory.saveAutomatic({ agentId, text: "Contacts", sourceTurnId: "turn", site: "example.invalid" });
@@ -205,7 +205,7 @@ function crmSource(crm: CrmStore, customerId: string) {
   assert.equal(crm.overview().sources.length, 0);
 }
 
-function customers(database: OpenBotDatabase, agentId: string) {
+function customers(database: BrewBotDatabase, agentId: string) {
   const crm = new CrmStore({ database, now: () => new Date(at) });
   const agent = new CrmAgentView(crm);
   const apply = (change: CrmChange) => {
@@ -303,7 +303,7 @@ function customers(database: OpenBotDatabase, agentId: string) {
   assert.ok(!crm.customers({}).customers.some((entry) => entry.id === customerId));
 }
 
-export async function settings(_root: string, database: OpenBotDatabase, store: AgentStore) {
+export async function settings(_root: string, database: BrewBotDatabase, store: AgentStore) {
   const create = (name: string) =>
     runCauseEffect(store.createAgent({ name, avatarSeed: name, avatarHue: null, description: "Storage" }));
   const agent = await create("records");

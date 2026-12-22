@@ -2,23 +2,23 @@ import type {
   AgentAccessChange,
   AgentAccessRole,
   AgentAccessSnapshot,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
-import { Alert, AlertContent, AlertDescription } from "@openbot/ui";
+  BrewBotDesktopApi,
+} from "@brewbot/contracts/ipc";
+import { AGENT_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-access-v1";
+import { Alert, AlertContent, AlertDescription } from "@brewbot/ui";
 import {
   type RoleAgent,
   type RoleFolders,
   type ServerRolePage,
   ServerRolesPanel,
-} from "@openbot/ui/features/servers/ServerRoles";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/ui/features/servers/ServerRoles";
+import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
-export type HostAgentAccessCalls = Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess" | "setAgentAccess">;
+export type HostAgentAccessCalls = Pick<BrewBotDesktopApi["hostAdmin"], "getAgentAccess" | "setAgentAccess">;
 
 export interface ServerAgentAccessOptions {
   calls?: HostAgentAccessCalls;

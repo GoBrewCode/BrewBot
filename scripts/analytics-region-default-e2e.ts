@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { analyticsOnByDefault } from "@openbot/telemetry";
+import { analyticsOnByDefault } from "@brewbot/telemetry";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "analytics-region-default-e2e");

@@ -1,11 +1,11 @@
-import type { AgentEvent, WorkflowNode } from "@openbot/contracts/ipc";
-import type { ServerView } from "@openbot/ui/features/servers/ServerMenu";
+import type { AgentEvent, WorkflowNode } from "@brewbot/contracts/ipc";
+import type { ServerView } from "@brewbot/ui/features/servers/ServerMenu";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY, SERVER_VIEW_STORAGE_KEY } from "../src/layout-constants";
-import { createMockOpenBot, type MockOpenBotOptions } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
+import { createMockBrewBot, type MockBrewBotOptions } from "../src/preview/mock-openbot";
 import { STORY_AGENT_STATUS, STORY_AGENT_SUMMARIES, STORY_APP_INFO, STORY_SERVERS } from "./fixtures";
 
 const [storyLocalServer, storyRemoteServer] = STORY_SERVERS;
@@ -31,14 +31,14 @@ function useStoredLayoutValue(key: string, value: string): void {
   });
 }
 
-function SidebarStatePlayground(props: { compact: boolean; serverView?: ServerView; options?: MockOpenBotOptions }) {
+function SidebarStatePlayground(props: { compact: boolean; serverView?: ServerView; options?: MockBrewBotOptions }) {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, props.compact ? "true" : "false");
   if (props.serverView) useStoredLayoutValue(SERVER_VIEW_STORAGE_KEY, props.serverView);
-  return <OpenBotPlayground options={props.options} />;
+  return <BrewBotPlayground options={props.options} />;
 }
 
 export const Playground: Story = {
-  render: () => <OpenBotPlayground />,
+  render: () => <BrewBotPlayground />,
 };
 
 export const ExpandedSidebar: Story = {
@@ -128,10 +128,10 @@ function SlowRemotePlayground() {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, "false");
   useStoredLayoutValue(SERVER_VIEW_STORAGE_KEY, "rail");
   return (
-    <OpenBotPlayground
+    <BrewBotPlayground
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockBrewBot(options);
           const listAgents = mock.api.agent.listAgents;
           mock.api.agent.listAgents = async (serverId) => {
             if (serverId === storyRemoteServer?.id)
@@ -224,7 +224,7 @@ export const CanvasMediaSteps: Story = {
 
 export const EmptyWorkspace: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         agents: [],
         servers: STORY_SERVERS.filter((server) => server.kind === "local"),
@@ -240,7 +240,7 @@ export const EmptyWorkspace: Story = {
 
 export const IncompatibleRemoteHost: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         servers: [
           { ...storyLocalServer, active: false },
@@ -270,7 +270,7 @@ export const IncompatibleRemoteHost: Story = {
 
 export const DifferentRemoteVersions: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         servers: [
           { ...storyLocalServer, active: false },
@@ -302,7 +302,7 @@ export const DifferentRemoteVersions: Story = {
 
 export const RemoteHostUpdate: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         servers: [
           storyLocalServer,
@@ -327,17 +327,17 @@ export const RemoteHostUpdate: Story = {
 
 export const Onboarding: Story = {
   render: () => (
-    <OpenBotPlayground options={{ setupState: { completed: false, preferredProvider: null, preferredModel: null } }} />
+    <BrewBotPlayground options={{ setupState: { completed: false, preferredProvider: null, preferredModel: null } }} />
   ),
 };
 
 export const SignedOut: Story = {
-  render: () => <OpenBotPlayground options={{ authState: { status: "signed_out" } }} />,
+  render: () => <BrewBotPlayground options={{ authState: { status: "signed_out" } }} />,
 };
 
 export const AgentStarting: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         agentStatus: {
           ...STORY_AGENT_STATUS,
@@ -352,7 +352,7 @@ export const AgentStarting: Story = {
 
 export const ProviderSignInRequired: Story = {
   render: () => (
-    <OpenBotPlayground
+    <BrewBotPlayground
       options={{
         agentStatus: {
           ...STORY_AGENT_STATUS,
@@ -423,10 +423,10 @@ const STORY_WAITING_EVENTS: AgentEvent[] = [
 function WaitingForInputPlayground(props: { compact: boolean }) {
   useStoredLayoutValue(LEFT_PANEL_COLLAPSED_STORAGE_KEY, props.compact ? "true" : "false");
   return (
-    <OpenBotPlayground
+    <BrewBotPlayground
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockBrewBot(options);
           const subscribe = mock.api.agent.onEvent;
           mock.api.agent.onEvent = (listener) => {
             const unsubscribe = subscribe(listener);
@@ -451,7 +451,7 @@ export const CompactAgentsWaitingForInput: Story = {
   render: () => <WaitingForInputPlayground compact />,
 };
 
-function paywallServers(role: "owner" | "member"): MockOpenBotOptions {
+function paywallServers(role: "owner" | "member"): MockBrewBotOptions {
   if (!storyLocalServer || !storyRemoteServer) return {};
   return {
     servers: [

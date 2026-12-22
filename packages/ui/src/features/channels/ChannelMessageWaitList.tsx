@@ -1,4 +1,4 @@
-import { Button, buttonVariants, ChevronDown, DropdownMenu, Hourglass } from "@openbot/ui";
+import { Button, buttonVariants, ChevronDown, DropdownMenu, Hourglass } from "@brewbot/ui";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { ComposerAgent } from "../../data";
 import { useText } from "../../text";

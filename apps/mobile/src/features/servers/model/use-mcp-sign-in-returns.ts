@@ -1,5 +1,5 @@
-import type { SignInRelayStatus } from "@openbot/contracts/ipc";
-import { sourceText as hostText } from "@openbot/i18n/source";
+import type { SignInRelayStatus } from "@brewbot/contracts/ipc";
+import { sourceText as hostText } from "@brewbot/i18n/source";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

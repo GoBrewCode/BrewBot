@@ -10,11 +10,11 @@ import {
   type WorkflowRunDetail,
   workflowAnswerProblems,
   workflowGraphFormat,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { WorkflowGitHubApi, WorkflowGitHubChange } from "../src/backend/workflows/workflow-github-api";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -70,7 +70,7 @@ const typedGraph = (outputs: readonly WorkflowNode[], replyNode = true): Workflo
 });
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-output-templates-"));
-const database = new OpenBotDatabase(directory);
+const database = new BrewBotDatabase(directory);
 let service: WorkflowsHandle | null = null;
 let modelReplies: string[] = [];
 

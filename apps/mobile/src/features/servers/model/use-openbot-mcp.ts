@@ -1,5 +1,5 @@
-import { canAdministerServer } from "@openbot/contracts/ipc";
-import type { McpManagementInput, McpManagementState } from "@openbot/contracts/openbot-mcp";
+import { canAdministerServer } from "@brewbot/contracts/ipc";
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

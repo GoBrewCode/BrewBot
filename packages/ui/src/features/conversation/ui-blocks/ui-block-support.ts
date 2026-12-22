@@ -3,7 +3,7 @@ import {
   type UiBlockSpec,
   type UiBlockState,
   validateUiBlockResponse,
-} from "@openbot/contracts/ui-blocks";
+} from "@brewbot/contracts/ui-blocks";
 import type { UiBlockCardProps } from "./UiBlockCard";
 
 export interface UiBlockProps<Spec extends UiBlockSpec>

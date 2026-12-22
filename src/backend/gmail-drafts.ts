@@ -1,5 +1,5 @@
-import { normalizeUiBlockSpec, UI_BLOCK_LIMITS, type UiBlockSpec } from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n/source";
+import { normalizeUiBlockSpec, UI_BLOCK_LIMITS, type UiBlockSpec } from "@brewbot/contracts/ui-blocks";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { z } from "zod";
 import { readLimitedBody } from "./limited-body";

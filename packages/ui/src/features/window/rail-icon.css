@@ -16,9 +16,9 @@
 .window-rail-button[aria-expanded="true"]
   > .openbot-icon-circle-question-mark
   :is([data-icon-motion="question"], [data-icon-motion="point"]) {
-  color: var(--openbot-bg-frame);
+  color: var(--brewbot-bg-frame);
 }
 
 .window-rail-button[aria-current="page"] .icon-detail {
-  stroke: var(--openbot-bg-frame);
+  stroke: var(--brewbot-bg-frame);
 }

@@ -1,19 +1,19 @@
-import { canAdministerServer, parseApplyAgentImportInput } from "@openbot/contracts/ipc";
+import { canAdministerServer, parseApplyAgentImportInput } from "@brewbot/contracts/ipc";
 import {
   AGENT_IMPORT_CAPABILITY,
   AGENT_IMPORT_ROUTES,
   AGENT_IMPORT_UPLOAD_BYTES,
-} from "@openbot/contracts/team-protocol/agent-import-v1";
+} from "@brewbot/contracts/team-protocol/agent-import-v1";
 import {
   AGENT_IMPORT_V2_CAPABILITY,
   AGENT_IMPORT_V2_CHUNK_BYTES,
   AGENT_IMPORT_V2_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-import-v2";
+} from "@brewbot/contracts/team-protocol/agent-import-v2";
 import {
   AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS,
   LARGE_AGENT_LISTS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/large-agent-lists-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/large-agent-lists-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgentImport } from "./dependencies";

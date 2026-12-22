@@ -1,4 +1,4 @@
-import BrowserFullView from "@openbot/ui/features/browser/BrowserFullView";
+import BrowserFullView from "@brewbot/ui/features/browser/BrowserFullView";
 import { render } from "@solidjs/web";
 import type {} from "./browser-address-profiles-e2e-scene";
 

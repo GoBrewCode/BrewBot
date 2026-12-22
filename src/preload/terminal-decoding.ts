@@ -5,7 +5,7 @@ import {
   type TerminalExit,
   type TerminalOutput,
   type TerminalSnapshot,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export function decodeTerminalSnapshot(value: unknown): TerminalSnapshot {
   if (!isTerminalSnapshot(value)) throw new Error("Invalid terminal snapshot.");

@@ -116,15 +116,15 @@ const HOST_TABLES: ReadonlySet<string> = new Set(HOST_D1_TABLES.map((table) => t
 export type SessionUsersPruned = (userIds: readonly string[]) => Effect.Effect<void>;
 
 class AuthRetentionDatabase extends Context.Service<AuthRetentionDatabase, D1Database>()(
-  "@openbot/auth-api/AuthRetentionDatabase",
+  "@brewbot/auth-api/AuthRetentionDatabase",
 ) {}
 
 class AuthRetentionBillingDatabase extends Context.Service<AuthRetentionBillingDatabase, D1Database>()(
-  "@openbot/auth-api/AuthRetentionBillingDatabase",
+  "@brewbot/auth-api/AuthRetentionBillingDatabase",
 ) {}
 
 class AuthRetentionHostDatabase extends Context.Service<AuthRetentionHostDatabase, D1Database>()(
-  "@openbot/auth-api/AuthRetentionHostDatabase",
+  "@brewbot/auth-api/AuthRetentionHostDatabase",
 ) {}
 
 class AuthRetentionError extends Schema.TaggedError<AuthRetentionError>()("AuthRetentionError", {

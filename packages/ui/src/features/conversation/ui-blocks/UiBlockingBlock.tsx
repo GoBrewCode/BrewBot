@@ -1,4 +1,4 @@
-import type { UiBlockSpec } from "@openbot/contracts/ui-blocks";
+import type { UiBlockSpec } from "@brewbot/contracts/ui-blocks";
 import { Match, omit, Switch } from "solid-js";
 import { UiChoiceBlock } from "./UiChoiceBlock";
 import { UiConfirmBlock, type UiConfirmBlockProps } from "./UiConfirmBlock";

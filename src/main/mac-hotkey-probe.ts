@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
-import type { GlobalShortcutKey } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { GlobalShortcutKey } from "@brewbot/contracts/ipc";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("mac-hotkey-probe");
+const logger = createBrewBotLogger("mac-hotkey-probe");
 const requireModule = createRequire(import.meta.url);
 
 const CARBON_PATH = "/System/Library/Frameworks/Carbon.framework/Carbon";

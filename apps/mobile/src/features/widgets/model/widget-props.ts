@@ -1,5 +1,5 @@
-import type { RoutineCalendar, RoutineCalendarRoutine, RoutineCalendarRun } from "@openbot/contracts/ipc";
-import type { WatchAgent, WatchSnapshot, WatchWait } from "@openbot/contracts/watch-protocol";
+import type { RoutineCalendar, RoutineCalendarRoutine, RoutineCalendarRun } from "@brewbot/contracts/ipc";
+import type { WatchAgent, WatchSnapshot, WatchWait } from "@brewbot/contracts/watch-protocol";
 import type { MobileText } from "@/shared/lib/text";
 import {
   type WidgetComposeAction,

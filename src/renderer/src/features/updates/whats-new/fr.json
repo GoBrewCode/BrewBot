@@ -32,7 +32,7 @@
           "Les apps connectées, comme Gmail, Google Drive et Linear, fonctionnent maintenant sur un réseau lent.",
           "Un formulaire de connexion, de carte ou de contact d’un agent reste ouvert lorsque vous écrivez un nouveau message.",
           "Les messages d’une discussion ne sautent plus lorsque les anciens messages se chargent.",
-          "OpenBot utilise beaucoup moins de CPU et de GPU lorsqu’il est inactif."
+          "BrewBot utilise beaucoup moins de CPU et de GPU lorsqu’il est inactif."
         ]
       }
     ]
@@ -47,7 +47,7 @@
       {
         "type": "added",
         "items": [
-          "Utilisez OpenBot en Bahasa Indonesia. Sélectionnez-la dans Réglages › Langue.",
+          "Utilisez BrewBot en Bahasa Indonesia. Sélectionnez-la dans Réglages › Langue.",
           "Un agent peut démarrer une nouvelle discussion pour un autre agent. Activez « L’agent démarre de nouvelles discussions » dans les réglages de l’autre agent."
         ]
       },
@@ -61,7 +61,7 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot peut de nouveau démarrer, même avec un historique de messages très volumineux. La vérification de la base de données au démarrage est aussi bien plus rapide sur un disque lent.",
+          "BrewBot peut de nouveau démarrer, même avec un historique de messages très volumineux. La vérification de la base de données au démarrage est aussi bien plus rapide sur un disque lent.",
           "Les grandes planifications ne ralentissent plus le serveur.",
           "Une discussion ne reste plus sur « Réflexion en cours… » après la fin du travail de l’agent.",
           "Claude compacte une discussion à la taille que vous réglez dans « Compacter les chats à ». Une variable d’environnement ne remplace plus cette taille.",
@@ -95,7 +95,7 @@
           "Vous pouvez discuter pendant qu’un agent exécute des routines. Chaque exécution de routine a son propre fil.",
           "Un fil sans activité pendant 14 jours passe dans « Archivés ». Vous pouvez le restaurer à tout moment.",
           "Les agents avec Computer Use peuvent utiliser vos profils Chrome connectés. Pour l’empêcher, désactivez « Utiliser les profils de navigateur connectés » dans Réglages › Computer Use.",
-          "OpenBot met à niveau la Kimi CLI 1.x qu’il a installée vers Kimi Code 2.x. Vos discussions restent. Vous devrez peut-être vous reconnecter."
+          "BrewBot met à niveau la Kimi CLI 1.x qu’il a installée vers Kimi Code 2.x. Vos discussions restent. Vous devrez peut-être vous reconnecter."
         ]
       },
       {
@@ -114,18 +114,18 @@
     "date": "2026-12-17",
     "notices": [
       "Mettez à jour le serveur que vous avez rejoint en version 0.92.0 pour utiliser les nouvelles fonctions du serveur.",
-      "Pour que les agents gèrent les messages de forum Discord dans un serveur Discord que vous avez connecté auparavant, donnez au rôle OpenBot l’autorisation Gérer les fils."
+      "Pour que les agents gèrent les messages de forum Discord dans un serveur Discord que vous avez connecté auparavant, donnez au rôle BrewBot l’autorisation Gérer les fils."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "OpenBot peut faire le point avant une échéance que vous mentionnez dans une discussion principale. Choisissez les serveurs et les sujets dans Réglages › Proactivité.",
+          "BrewBot peut faire le point avant une échéance que vous mentionnez dans une discussion principale. Choisissez les serveurs et les sujets dans Réglages › Proactivité.",
           "Connectez plusieurs comptes GitHub dans Connecteurs › GitHub. Les agents utilisent le compte qui peut accéder à chaque dépôt.",
           "La page E-mail a Toutes les boîtes. Elle affiche les nouveaux e-mails de toutes les boîtes dans une seule liste.",
           "Une carte d’approbation d’un outil d’application comporte « Autoriser pour cette demande ». L’agent ne redemande alors pas avant la fin de sa réponse.",
           "Réglages › Apparence contient de nouveaux réglages de texte : Graisse du texte, Espacement des lettres, Taille du texte du chat et Interligne du chat.",
-          "Sur macOS, désactivez « Afficher OpenBot dans le Dock » dans Réglages › Comportement de l’application pour garder OpenBot uniquement dans la barre des menus."
+          "Sur macOS, désactivez « Afficher BrewBot dans le Dock » dans Réglages › Comportement de l’application pour garder BrewBot uniquement dans la barre des menus."
         ]
       },
       {
@@ -158,7 +158,7 @@
       {
         "type": "added",
         "items": [
-          "Connectez des applications de confiance et d’autres serveurs OpenBot dans Réglages du serveur › MCP access. Vous choisissez les agents et les actions pour chaque clé.",
+          "Connectez des applications de confiance et d’autres serveurs BrewBot dans Réglages du serveur › MCP access. Vous choisissez les agents et les actions pour chaque clé.",
           "Les exécutions d’un même déclencheur peuvent tourner en même temps ou attendre dans une file. Le panneau Exécutions du canevas affiche les exécutions ouvertes et les événements en file d’attente.",
           "Les agents peuvent concevoir des widgets d’écran d’accueil pour l’app téléphone, avec du texte, des icônes, des graphiques et une image de fond.",
           "Vous pouvez laisser un agent envoyer des e-mails sans demander à chaque fois. Chaque e-mail affiche un court compte à rebours, et « Ne pas envoyer » annule l’envoi.",
@@ -178,7 +178,7 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot s’ouvre sous Windows quand Smart App Control est activé.",
+          "BrewBot s’ouvre sous Windows quand Smart App Control est activé.",
           "L’app ne se fige plus pendant des secondes lorsque des agents ont exécuté une routine de nombreuses fois.",
           "Cursor se reconnecte avec Cursor CLI 2026.12.14 et les versions ultérieures."
         ]
@@ -201,7 +201,7 @@
           "Les agents d’un serveur rejoint peuvent utiliser votre propre ordinateur. Activez « Partager cet ordinateur avec les agents » dans Réglages du serveur › Général.",
           "Les agents d’un serveur rejoint peuvent aussi utiliser Computer Use sur votre ordinateur partagé. Ils vous demandent d’abord votre accord, et « Arrêter tout Computer Use » dans la barre des menus les arrête.",
           "Activez « Fait le point seul » dans les réglages d’un agent. L’agent fait le point quatre fois par jour sur ce qui demande votre attention, et n’écrit que lorsqu’il trouve quelque chose.",
-          "Dans une conversation vocale, OpenBot peut envoyer votre enregistrement à un modèle capable d’entendre l’audio. Activez « Envoyer la voix en audio » pour le fournisseur dans Réglages du serveur › Fournisseurs."
+          "Dans une conversation vocale, BrewBot peut envoyer votre enregistrement à un modèle capable d’entendre l’audio. Activez « Envoyer la voix en audio » pour le fournisseur dans Réglages du serveur › Fournisseurs."
         ]
       },
       {
@@ -283,7 +283,7 @@
         "type": "fixed",
         "items": [
           "Une longue discussion ne ralentit plus lorsque vous remontez loin puis redescendez.",
-          "Quand OpenBot redémarre ou plante pendant qu’un agent traite votre message, l’agent poursuit désormais son travail."
+          "Quand BrewBot redémarre ou plante pendant qu’un agent traite votre message, l’agent poursuit désormais son travail."
         ]
       }
     ]
@@ -299,7 +299,7 @@
         "type": "added",
         "items": [
           "Ajoutez Gmail, Google Drive, Docs, Sheets, Slides et Calendar depuis la Marketplace. Connectez-vous avec votre compte Google. Vous n’avez pas besoin de configurer Google Cloud.",
-          "Ouvrez Your Year with OpenBot depuis la carte de la barre latérale pour voir un court récapitulatif de votre année sur un serveur, et partagez-le sous forme d’image ou de vidéo.",
+          "Ouvrez Your Year with BrewBot depuis la carte de la barre latérale pour voir un court récapitulatif de votre année sur un serveur, et partagez-le sous forme d’image ou de vidéo.",
           "Un nouveau fil reçoit désormais un titre court généré par le modèle de l’agent."
         ]
       },
@@ -329,7 +329,7 @@
       {
         "type": "added",
         "items": [
-          "Connectez jusqu’à 5 agents WhatsApp avec leurs clés API dans Marketplace › Apps › WhatsApp, et sélectionnez l’agent OpenBot qui répond à chacun."
+          "Connectez jusqu’à 5 agents WhatsApp avec leurs clés API dans Marketplace › Apps › WhatsApp, et sélectionnez l’agent BrewBot qui répond à chacun."
         ]
       },
       {
@@ -364,7 +364,7 @@
       {
         "type": "fixed",
         "items": [
-          "Une routine qui devait s’exécuter pendant qu’OpenBot redémarrait pour une mise à jour s’exécute désormais après le redémarrage.",
+          "Une routine qui devait s’exécuter pendant que BrewBot redémarrait pour une mise à jour s’exécute désormais après le redémarrage.",
           "Le transfert de serveur conserve désormais les sous-dossiers et les canaux qu’ils contiennent."
         ]
       }
@@ -380,18 +380,18 @@
       {
         "type": "added",
         "items": [
-          "Pendant qu’un fournisseur Claude est occupé, la discussion indique quand OpenBot réessaie. Quand OpenBot arrête de réessayer, une carte vous permet de relancer le même tour, ou de le relancer avec un autre modèle de l’agent.",
+          "Pendant qu’un fournisseur Claude est occupé, la discussion indique quand BrewBot réessaie. Quand BrewBot arrête de réessayer, une carte vous permet de relancer le même tour, ou de le relancer avec un autre modèle de l’agent.",
           "Le menu de la zone de notification ou de la barre des menus affiche chaque agent qui utilise Computer Use, avec un élément qui l’arrête. Seul Computer Use s’arrête : l’agent, son tour et sa discussion restent.",
           "La visionneuse d’images a un nouveau design. Balayez horizontalement sur le trackpad pour changer de photo, tirez vers le bas pour fermer la visionneuse, et double-cliquez sur une photo pour zoomer.",
           "Le rapport d’utilisation affiche le taux de succès du cache de prompt, pour l’ensemble de l’utilisation et pour chaque modèle et agent.",
-          "Sous Windows, Réglages › Comportement de l’application contient un interrupteur « Utiliser la carte graphique ». Désactivez-le si l’îlot dynamique ou le dock des agents affiche des taches noires, puis redémarrez OpenBot."
+          "Sous Windows, Réglages › Comportement de l’application contient un interrupteur « Utiliser la carte graphique ». Désactivez-le si l’îlot dynamique ou le dock des agents affiche des taches noires, puis redémarrez BrewBot."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Quand un agent pose une question, demande une approbation ou a besoin de vous dans son navigateur, la demande apparaît désormais dans une seule carte au-dessus de la zone de message. Appuyez sur 1–9 pour choisir une réponse et sur Enter pour envoyer.",
-          "Les agents cliquent, tapent et ouvrent les pages plus vite dans le navigateur OpenBot et dans votre Chrome. Quand un agent relit la même page, il n’obtient que les parties modifiées, et consomme donc moins de jetons.",
+          "Les agents cliquent, tapent et ouvrent les pages plus vite dans le navigateur BrewBot et dans votre Chrome. Quand un agent relit la même page, il n’obtient que les parties modifiées, et consomme donc moins de jetons.",
           "Sur un serveur rejoint, une vidéo dans une discussion commence à se lire avant que le fichier complet ne soit téléchargé.",
           "Chaque agent qui utilise Computer Use en même temps reçoit son propre contour de fenêtre et son propre curseur."
         ]
@@ -402,7 +402,7 @@
           "Quand le tour d’un agent échoue avant qu’il n’écrive une réponse, la discussion conserve désormais une ligne qui indique la raison.",
           "Un serveur avec beaucoup d’agents ne cesse plus de répondre pendant quelques secondes quand il ouvre des discussions, envoie des mises à jour de discussion ou choisit le tour suivant. Une longue recherche de messages ne bloque plus l’application.",
           "Un message que vous envoyez pendant qu’un agent traite une demande d’un autre agent attend désormais dans la file d’attente et reçoit sa propre réponse.",
-          "Un agent OpenCode, ou un autre agent qui passe par ACP, ne répète plus la même étape des centaines de fois. OpenBot arrête le tour après 8 étapes identiques.",
+          "Un agent OpenCode, ou un autre agent qui passe par ACP, ne répète plus la même étape des centaines de fois. BrewBot arrête le tour après 8 étapes identiques.",
           "Sur un serveur rejoint, les fichiers que vous joignez à un message restent joints quand le serveur redémarre.",
           "Sous Windows, la souris ne saccade plus pendant qu’un agent utilise une app sur votre ordinateur.",
           "Une longue réponse de Claude s’affiche désormais en une seule réponse complète. Avant, elle pouvait se couper en deux au milieu d’un mot.",
@@ -443,7 +443,7 @@
           "Une discussion avec de nombreux blocs de code, tableaux ou formules s’ouvre beaucoup plus vite. Avant, la fenêtre pouvait se figer pendant 20 à 50 secondes.",
           "L’app ne se fige plus lorsque vous envoyez un message dans une longue discussion de groupe, ou lorsqu’un agent commence ou termine son travail là-bas.",
           "La saisie dans l’éditeur d’e-mails est de nouveau rapide dans une boîte aux lettres qui contient beaucoup de dossiers.",
-          "Les agents Hermes, Grok, Gemini (Antigravity), OpenCode et OMP ne reçoivent plus à nouveau les instructions complètes d’OpenBot après une pause de 10 minutes ou plus, et consomment donc moins de jetons.",
+          "Les agents Hermes, Grok, Gemini (Antigravity), OpenCode et OMP ne reçoivent plus à nouveau les instructions complètes de BrewBot après une pause de 10 minutes ou plus, et consomment donc moins de jetons.",
           "La zone de message garde le curseur pendant qu’un agent ouvre ou charge des pages dans le navigateur.",
           "La discussion d’un agent continue lorsqu’un tour se termine alors que le disque est plein. Libérez de l’espace disque et envoyez un nouveau message : vos messages en file d’attente démarrent.",
           "Un agent peut désormais envoyer des fichiers à une personne dans un message direct Slack.",
@@ -467,7 +467,7 @@
           "Donnez à chaque agent sa propre voix. Choisissez une voix féminine ou masculine dans les réglages de l’agent, ou utilisez « Donner une voix différente à chaque agent » dans Réglages du serveur › Agents.",
           "Utilisez quatre nouveaux modèles de reconnaissance vocale pour la dictée : Parakeet Ultra, Qwen3-ASR, SenseVoice Small et Zipformer Thai. Choisissez vos langues dans Réglages › Voix, et les modèles qui les connaissent bien s’affichent en premier.",
           "Commentez des éléments dans la vue complète du navigateur. Cliquez sur un élément de la page, écrivez une note à son sujet, puis envoyez vos notes à l’agent depuis la zone de message.",
-          "L’extension Chrome peut se connecter avec l’app OpenBot. Saisissez votre e-mail dans l’extension, puis appuyez sur le même numéro dans l’app de bureau, l’app web ou l’app mobile."
+          "L’extension Chrome peut se connecter avec l’app BrewBot. Saisissez votre e-mail dans l’extension, puis appuyez sur le même numéro dans l’app de bureau, l’app web ou l’app mobile."
         ]
       },
       {
@@ -482,8 +482,8 @@
       {
         "type": "fixed",
         "items": [
-          "Sous Windows, une mise à jour ferme désormais le dernier processus d’OpenBot avant de remplacer les fichiers. Si une mise à jour ne peut toujours pas remplacer la version précédente, OpenBot se rouvre sur celle-ci et affiche « Installation échouée » avec « Redémarrer ». Avant, OpenBot se fermait et ne revenait pas.",
-          "Sous Windows, OpenBot s’ouvre désormais à vitesse normale après un redémarrage ou un arrêt de l’ordinateur pendant qu’OpenBot tourne. Avant, le démarrage suivant vérifiait toute la base de données avant l’affichage de la fenêtre.",
+          "Sous Windows, une mise à jour ferme désormais le dernier processus de BrewBot avant de remplacer les fichiers. Si une mise à jour ne peut toujours pas remplacer la version précédente, BrewBot se rouvre sur celle-ci et affiche « Installation échouée » avec « Redémarrer ». Avant, BrewBot se fermait et ne revenait pas.",
+          "Sous Windows, BrewBot s’ouvre désormais à vitesse normale après un redémarrage ou un arrêt de l’ordinateur pendant que BrewBot tourne. Avant, le démarrage suivant vérifiait toute la base de données avant l’affichage de la fenêtre.",
           "Les agents gardent désormais la langue de réponse indiquée dans leurs instructions, y compris après la demande d’un membre de l’équipe et après le résumé d’une longue discussion. Avant, leurs messages d’avancement, leurs questions et certaines réponses passaient souvent en anglais.",
           "Une mise à jour d’un agent du Marketplace conserve désormais ses routines telles que vous les avez réglées. Avant, une routine que vous aviez activée pouvait se mettre en pause et perdre sa planification.",
           "Sur une connexion lente à un serveur que vous avez rejoint, ouvrir plusieurs discussions en même temps ne fait plus couper et rétablir la connexion environ une fois par minute.",
@@ -498,15 +498,15 @@
     "date": "2026-12-02",
     "notices": [
       "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Le réglage « Agents sur ce serveur », le portefeuille crypto NEAR, les agents qui poursuivent seuls leur travail et de nombreuses corrections ci-dessous ne fonctionnent sur un serveur que si celui-ci a cette version.",
-      "Reconnectez-vous une fois aux sites web que vous utilisez dans le navigateur intégré. Désormais, ces connexions restent après un redémarrage d’OpenBot ou l’installation d’une mise à jour."
+      "Reconnectez-vous une fois aux sites web que vous utilisez dans le navigateur intégré. Désormais, ces connexions restent après un redémarrage de BrewBot ou l’installation d’une mise à jour."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Utilisez un volet Terminal dans le panneau latéral d’un agent local. C’est un terminal complet qui démarre dans le dossier de l’agent. Le shell continue de tourner quand vous fermez le volet. Il se termine quand vous supprimez l’agent ou quittez OpenBot.",
+          "Utilisez un volet Terminal dans le panneau latéral d’un agent local. C’est un terminal complet qui démarre dans le dossier de l’agent. Le shell continue de tourner quand vous fermez le volet. Il se termine quand vous supprimez l’agent ou quittez BrewBot.",
           "Faites glisser un onglet du panneau latéral pour changer son ordre, le déplacer dans un autre groupe ou scinder un groupe. Une zone en pointillés indique où ira l’onglet. Le panneau latéral compte au maximum 3 groupes.",
-          "Définissez le nombre d’agents qu’un serveur peut avoir. Les propriétaires et administrateurs choisissent de 1 à 500 dans Réglages du serveur › Valeurs par défaut des agents › Agents sur ce serveur. La valeur par défaut reste 100. Tant qu’un serveur compte plus de 100 agents, les apps OpenBot d’une version plus ancienne ne peuvent pas s’y connecter avant de se mettre à jour.",
+          "Définissez le nombre d’agents qu’un serveur peut avoir. Les propriétaires et administrateurs choisissent de 1 à 500 dans Réglages du serveur › Valeurs par défaut des agents › Agents sur ce serveur. La valeur par défaut reste 100. Tant qu’un serveur compte plus de 100 agents, les apps BrewBot d’une version plus ancienne ne peuvent pas s’y connecter avant de se mettre à jour.",
           "Dictez dans la zone de message de l’app web. Le serveur transcrit le texte avec son propre modèle de reconnaissance vocale, qui détecte la langue que vous parlez. Le serveur doit être en version 0.78.0 ou ultérieure.",
           "Configurez le portefeuille crypto NEAR d’un serveur que vous avez rejoint. Les propriétaires et administrateurs le font dans Réglages du serveur › Vault › Crypto, dans l’app de bureau ou dans le client web. La signature avec la clé d’accès s’ouvre dans le navigateur de votre ordinateur. Les cartes de paiement du chat pour ce serveur fonctionnent aussi.",
           "Changez l’offre d’un serveur hébergé dans Facturation. Choisissez « Changer d’offre » dans le menu du serveur. Une montée en gamme commence tout de suite, et vous ne payez que les jours restants de la période. Une offre plus petite prend effet au renouvellement. Après une montée en gamme, le serveur passe sur une machine de la nouvelle offre quand personne ne l’utilise, ou quand vous choisissez « Déplacer maintenant »."
@@ -517,7 +517,7 @@
         "items": [
           "« Charger le contenu distant dans les discussions » est de nouveau activé par défaut. Les pages des agents s’affichent tout de suite, et les images, icônes de sites et diagrammes des discussions se chargent sans clic, comme avant la 0.81.0. Si vous avez désactivé ce réglage, il reste désactivé. Les propriétaires et administrateurs peuvent le désactiver dans Réglages du serveur › Général › Confidentialité.",
           "Un agent en sourdine n’affiche aucun nombre de non-lus. Ses réponses non lues ne s’ajoutent pas aux compteurs des dossiers, à l’onglet Non lus, au filtre Non lues ni au dock des agents. Une question ou une approbation reste affichée. Réactivez l’agent pour revoir son compteur.",
-          "Un serveur que vous avez rejoint et ouvert auparavant affiche tout de suite ses agents et discussions quand vous passez dessus. OpenBot charge les nouvelles données en arrière-plan et n’affiche aucun écran de chargement.",
+          "Un serveur que vous avez rejoint et ouvert auparavant affiche tout de suite ses agents et discussions quand vous passez dessus. BrewBot charge les nouvelles données en arrière-plan et n’affiche aucun écran de chargement.",
           "Un pool de comptes ne déplace plus les agents entre comptes Gemini. Google peut suspendre les comptes qu’un outil change automatiquement. Chaque agent Gemini reste sur le compte que vous choisissez pour lui."
         ]
       },
@@ -528,9 +528,9 @@
           "Un agent dont le plan contient des étapes ouvertes continue tant qu’il y travaille. Avant, il s’arrêtait après un tour qui ne marquait aucune étape comme terminée, et vous deviez envoyer un message ou cliquer sur « Continuer le travail ».",
           "Un agent dont le fil attend votre réponse ou votre approbation apparaît maintenant dans « Besoin de vous » dans la barre latérale. Cliquez sur l’agent pour ouvrir ce fil. Avant, seules les questions de la discussion principale apparaissaient là, et vous deviez retrouver la question sur la page Fils.",
           "Une discussion ne revient plus à un ancien message quand un nouveau message arrive. Avant, cela se produisait après l’ouverture d’un ancien message depuis un message épinglé, un résultat de recherche, un lien de réponse ou une notification, quand la discussion ne pouvait pas l’afficher. Désormais, la discussion va à cet endroit une seule fois, puis reste là où vous êtes.",
-          "Sous Windows, OpenBot ne se ferme plus après quelques réinitialisations du pilote GPU. Les agents et les routines continuent. Si le GPU continue d’échouer, OpenBot redémarre une fois quand les agents sont inactifs et dessine avec le processeur jusqu’au prochain démarrage.",
-          "Sous macOS, OpenBot ne vous ramène plus à son espace quand vous glissez ou passez à un autre espace. Avant, la Dynamic Island ou le dock des agents faisait revenir macOS à la fenêtre OpenBot un instant plus tard, même en plein écran.",
-          "OpenBot ne se fige plus pendant des secondes au démarrage quand vous avez de longues discussions. Le nettoyage en arrière-plan des anciens événements de discussion se fait maintenant par petites étapes et démarre 1 minute après l’ouverture de l’app. Un serveur doit avoir cette version pour recevoir la correction."
+          "Sous Windows, BrewBot ne se ferme plus après quelques réinitialisations du pilote GPU. Les agents et les routines continuent. Si le GPU continue d’échouer, BrewBot redémarre une fois quand les agents sont inactifs et dessine avec le processeur jusqu’au prochain démarrage.",
+          "Sous macOS, BrewBot ne vous ramène plus à son espace quand vous glissez ou passez à un autre espace. Avant, la Dynamic Island ou le dock des agents faisait revenir macOS à la fenêtre BrewBot un instant plus tard, même en plein écran.",
+          "BrewBot ne se fige plus pendant des secondes au démarrage quand vous avez de longues discussions. Le nettoyage en arrière-plan des anciens événements de discussion se fait maintenant par petites étapes et démarre 1 minute après l’ouverture de l’app. Un serveur doit avoir cette version pour recevoir la correction."
         ]
       }
     ]
@@ -561,7 +561,7 @@
         "items": [
           "Un agent Claude Code se rétablit quand Claude Code ne retrouve pas la session enregistrée d’une discussion. Avant, chaque message échouait avec « No conversation found with session ID ».",
           "Sur un serveur que vous avez rejoint, une discussion avec un agent ne cesse plus de se mettre à jour après certains messages.",
-          "Sous Windows, OpenBot se fige moins quand des programmes d’agents démarrent, s’arrêtent ou sont vérifiés, et pendant les premières minutes après une mise à jour.",
+          "Sous Windows, BrewBot se fige moins quand des programmes d’agents démarrent, s’arrêtent ou sont vérifiés, et pendant les premières minutes après une mise à jour.",
           "Quand Google bloque les modèles Gemini de votre forfait jusqu’à une heure de réinitialisation, un agent Antigravity attend cette heure ou passe à son modèle de secours.",
           "Un serveur hébergé redémarre automatiquement une fois quand ses agents ne démarrent pas 15 minutes après son lancement.",
           "La recherche dans les discussions est plus rapide, et les réponses des discussions s’affichent plus vite."
@@ -586,7 +586,7 @@
         "type": "changed",
         "items": [
           "Un fournisseur peut maintenant garder jusqu’à 100 comptes. Avant, la limite était de 20.",
-          "Vos connexions aux serveurs restent ouvertes pendant qu’un serveur Signal d’OpenBot redémarre ou s’arrête pour maintenance.",
+          "Vos connexions aux serveurs restent ouvertes pendant qu’un serveur Signal de BrewBot redémarre ou s’arrête pour maintenance.",
           "Sur un serveur que vous avez rejoint, un serveur MCP ajouté par un membre ne tourne que dans les agents que ce membre peut gérer. Les membres ne voient plus les valeurs secrètes des serveurs MCP qu’ils ne peuvent pas gérer."
         ]
       },
@@ -623,7 +623,7 @@
           "Sur un serveur que vous avez rejoint, l’app de bureau et le client web tiennent à jour d’eux-mêmes les agents, canaux, routines, workflows et derniers messages. Le serveur n’envoie que ce qui a changé.",
           "Sur un serveur que vous avez rejoint, les réactions, les marques de lecture, les bascules de routines, les commandes de canal et les modifications des messages en file d’attente s’affichent aussitôt. Les discussions et les canaux s’ouvrent plus vite.",
           "Un serveur avec beaucoup d’agents ou un long historique de messages utilise beaucoup moins de CPU. Avec 70 000 messages, l’envoi d’un message et l’ouverture d’une conversation sont 5 à 30 fois plus rapides.",
-          "La plupart des prix des crédits OpenBot pour les images et les vidéos baissent, jusqu’à 80 %.",
+          "La plupart des prix des crédits BrewBot pour les images et les vidéos baissent, jusqu’à 80 %.",
           "Les menus, sélecteurs, info-bulles et les cartes d’usage et de crédits sont désormais en verre dépoli. Quand vous désactivez les effets de flou, ils deviennent opaques."
         ]
       },
@@ -634,7 +634,7 @@
           "Quand le responsable du canal ne peut pas acheminer un message, le canal indique maintenant pourquoi et quoi faire ensuite.",
           "Les images d’une discussion sur un serveur que vous avez rejoint ont leur taille correcte avant de charger, pour que la discussion ne bouge pas.",
           "Sous Windows, l’app ne s’arrête plus pendant quelques secondes environ toutes les 5 minutes pendant qu’elle lit l’utilisation du forfait Claude.",
-          "Quand le contrôle de sécurité du modèle refuse une image ou une vidéo payée en crédits OpenBot, le workflow et l’agent indiquent maintenant pourquoi. Aucun crédit n’est utilisé."
+          "Quand le contrôle de sécurité du modèle refuse une image ou une vidéo payée en crédits BrewBot, le workflow et l’agent indiquent maintenant pourquoi. Aucun crédit n’est utilisé."
         ]
       }
     ]
@@ -649,11 +649,11 @@
       {
         "type": "added",
         "items": [
-          "Votre serveur répond directement à l’app OpenBot pour Apple Watch. La montre fonctionne quand OpenBot sur iPhone est en arrière-plan ou fermé. Les demandes et les réponses sont chiffrées de bout en bout entre la montre et le serveur.",
+          "Votre serveur répond directement à l’app BrewBot pour Apple Watch. La montre fonctionne quand BrewBot sur iPhone est en arrière-plan ou fermé. Les demandes et les réponses sont chiffrées de bout en bout entre la montre et le serveur.",
           "Voyez le pointeur et l’étape sélectionnée de chaque autre personne qui a ouvert le même workflow.",
           "Réglages › Fournisseurs › Regrouper les comptes propose un nouveau choix, « Répartir ». Il place les agents sur les comptes qui ont le plus d’utilisation restante, pour que tous les comptes servent. « Remplir d’abord » reste la valeur par défaut.",
           "Chaque paiement du portefeuille NEAR affiche une carte dans la discussion, avec son état et un lien vers la transaction. Quand vous configurez le portefeuille ou modifiez ses dépenses, vous pouvez saisir votre propre limite quotidienne.",
-          "MAGI-2 crée des clips vidéo en 1080p avec son, payés en crédits OpenBot. Un agent qui ne nomme aucun modèle vidéo l’utilise désormais."
+          "MAGI-2 crée des clips vidéo en 1080p avec son, payés en crédits BrewBot. Un agent qui ne nomme aucun modèle vidéo l’utilise désormais."
         ]
       },
       {
@@ -686,7 +686,7 @@
       {
         "type": "added",
         "items": [
-          "Les agents peuvent créer des images et des vidéos avec des crédits OpenBot, et retoucher vos images. La carte d’approbation affiche le modèle, le prix et le prompt. Vous pouvez choisir un autre modèle avant de l’autoriser. L’élément Credits de la barre latérale gauche affiche votre solde. Un propriétaire ou un administrateur peut activer ou désactiver « Les agents peuvent utiliser des crédits ».",
+          "Les agents peuvent créer des images et des vidéos avec des crédits BrewBot, et retoucher vos images. La carte d’approbation affiche le modèle, le prix et le prompt. Vous pouvez choisir un autre modèle avant de l’autoriser. L’élément Credits de la barre latérale gauche affiche votre solde. Un propriétaire ou un administrateur peut activer ou désactiver « Les agents peuvent utiliser des crédits ».",
           "Les agents peuvent payer des sites en crypto depuis un portefeuille NEAR Intents. Connectez-le dans Réglages du serveur › Vault › Crypto avec une clé d’accès, puis faites un dépôt. Chaque paiement attend votre approbation dans la discussion, sauf si vous choisissez « Toujours autoriser » pour ce site. Un budget quotidien limite ce que les agents peuvent dépenser. Le portefeuille sert uniquement sur cet ordinateur, et les paiements utilisent de vrais fonds.",
           "Chaque compte reçoit 10 crédits gratuits de bienvenue. Vous pouvez aussi utiliser un code de crédit sur la page Credits avec Redeem code.",
           "L’onglet de navigateur d’un agent peut demander votre localisation. Le chat vous demande d’abord, et vous choisissez Bloquer, Toujours autoriser ou Autoriser. Avant, le navigateur bloquait toujours la demande.",
@@ -707,8 +707,8 @@
           "L’application se fige moins, surtout sous Windows. Elle garde les résultats des vérifications lentes pendant un court moment et fait le travail lent en arrière-plan.",
           "Quand un agent Claude termine un plan en mode plan, le chat affiche maintenant le plan avec Approuver et Stop planning. Avant, aucune approbation n’apparaissait et l’agent commençait à construire.",
           "Un message d’un autre agent ou d’une routine n’arrête plus le travail d’un agent Claude occupé.",
-          "Une alerte d’un site web dans l’onglet de navigateur d’un agent ne couvre plus la fenêtre d’OpenBot tant que vous ne cliquez pas sur OK. L’alerte se ferme toute seule et l’agent reçoit son texte.",
-          "Sur un bureau Linux X11, la saisie dans OpenBot ne s’arrête plus après qu’un agent utilise Computer Use dans une autre app. Si la saisie s’était déjà arrêtée, déconnectez-vous puis reconnectez-vous une fois."
+          "Une alerte d’un site web dans l’onglet de navigateur d’un agent ne couvre plus la fenêtre de BrewBot tant que vous ne cliquez pas sur OK. L’alerte se ferme toute seule et l’agent reçoit son texte.",
+          "Sur un bureau Linux X11, la saisie dans BrewBot ne s’arrête plus après qu’un agent utilise Computer Use dans une autre app. Si la saisie s’était déjà arrêtée, déconnectez-vous puis reconnectez-vous une fois."
         ]
       }
     ]
@@ -737,7 +737,7 @@
       {
         "type": "fixed",
         "items": [
-          "Sur Mac, Connecter et Ajouter un compte pour Claude ouvrent maintenant la page de connexion de Claude depuis OpenBot.",
+          "Sur Mac, Connecter et Ajouter un compte pour Claude ouvrent maintenant la page de connexion de Claude depuis BrewBot.",
           "Quand la connexion à un serveur que vous avez rejoint cesse d’envoyer des données, l’application se reconnecte toute seule.",
           "Les longs canaux d’un serveur que vous avez rejoint s’ouvrent et se mettent à jour plus vite.",
           "Une sortie de workflow « Notification » ou une étape qui attend une approbation envoie maintenant une notification sur le téléphone.",
@@ -750,19 +750,19 @@
     "version": "0.77.0",
     "date": "2026-11-23",
     "notices": [
-      "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les modèles OpenBot payés en crédits, les workflows suspendus et exportés, les discussions WhatsApp en lecture seule, les demandes de localisation et le choix du serveur Signal ne fonctionnent que si le serveur a cette version.",
-      "Après cette mise à jour, une version plus ancienne d’OpenBot ne peut pas ouvrir vos données."
+      "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les modèles BrewBot payés en crédits, les workflows suspendus et exportés, les discussions WhatsApp en lecture seule, les demandes de localisation et le choix du serveur Signal ne fonctionnent que si le serveur a cette version.",
+      "Après cette mise à jour, une version plus ancienne de BrewBot ne peut pas ouvrir vos données."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Achetez des crédits OpenBot pour vous ou pour un serveur depuis le bouton Credits de la barre de pages ou dans Réglages → Facturation. Une licence payante donne aussi des crédits gratuits chaque mois.",
-          "Les étapes image et vidéo d’un workflow peuvent utiliser les modèles OpenBot que vos crédits paient, sans autre connexion. Réglez Lot sur une étape pour obtenir jusqu’à 4 résultats en même temps.",
+          "Achetez des crédits BrewBot pour vous ou pour un serveur depuis le bouton Credits de la barre de pages ou dans Réglages → Facturation. Une licence payante donne aussi des crédits gratuits chaque mois.",
+          "Les étapes image et vidéo d’un workflow peuvent utiliser les modèles BrewBot que vos crédits paient, sans autre connexion. Réglez Lot sur une étape pour obtenir jusqu’à 4 résultats en même temps.",
           "Suspendez un workflow depuis le menu du workflow. Vous pouvez aussi exporter un workflow dans un fichier et l’importer sur un autre ordinateur ou serveur.",
           "Tapez {{ dans une étape de workflow pour ajouter un champ d’une étape précédente. Les déclencheurs Planification, GitHub, Discord, Telegram et Slack donnent maintenant des champs aussi.",
           "Un agent peut demander votre position quand une demande en a besoin, par exemple « restaurants près de moi ». Rien n’est envoyé tant que vous n’avez pas répondu.",
-          "Rendez un contact ou un groupe WhatsApp autorisé en lecture seule. Vos agents peuvent lire la discussion, et OpenBot n’y écrit jamais."
+          "Rendez un contact ou un groupe WhatsApp autorisé en lecture seule. Vos agents peuvent lire la discussion, et BrewBot n’y écrit jamais."
         ]
       },
       {
@@ -770,7 +770,7 @@
         "items": [
           "Une discussion Claude ou Pi inactive avec 200K jetons de contexte ou plus se compacte toute seule avant que son cache de prompt de 1 heure n’expire. Cela coûte moins que de relire tout le contexte. Désactivez-le dans Réglages du serveur → Fournisseurs.",
           "Choisissez le serveur Signal d’un serveur dans Réglages du serveur → Général. « Automatique » garde le plus proche.",
-          "Les agents Gemini avec Accès complet utilisent les outils d’OpenBot, comme la mémoire, le navigateur et les canaux, sans carte d’approbation."
+          "Les agents Gemini avec Accès complet utilisent les outils de BrewBot, comme la mémoire, le navigateur et les canaux, sans carte d’approbation."
         ]
       },
       {
@@ -779,7 +779,7 @@
           "Un message que vous envoyez à un agent Claude pendant qu’il travaille lui parvient maintenant tout de suite, aussi pendant qu’il exécute un sous-agent ou un long outil.",
           "Un agent ChatGPT (Codex) réglé sur Demander d’abord vous demande maintenant avant d’exécuter une commande ou de modifier un fichier.",
           "Un serveur hébergé ou auto-hébergé qui ne répond plus redémarre maintenant tout seul après 10 minutes.",
-          "Sur macOS, le dock des agents ne ralentit plus OpenBot ni tout l’ordinateur.",
+          "Sur macOS, le dock des agents ne ralentit plus BrewBot ni tout l’ordinateur.",
           "Les longues discussions défilent en douceur. Avant, une discussion de plus de 100 messages saccadait pendant le défilement."
         ]
       }
@@ -789,8 +789,8 @@
     "version": "0.76.0",
     "date": "2026-11-21",
     "notices": [
-      "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les tâches exécutées en même temps, le compte de voix en direct, l’interrupteur de la mémoire d’OpenBot, les dossiers de workflows, les réponses typées des workflows et plus de 10 comptes d’un même fournisseur ne fonctionnent que si le serveur a cette version.",
-      "Après cette mise à jour, une version plus ancienne d’OpenBot ne peut pas ouvrir vos données."
+      "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les tâches exécutées en même temps, le compte de voix en direct, l’interrupteur de la mémoire de BrewBot, les dossiers de workflows, les réponses typées des workflows et plus de 10 comptes d’un même fournisseur ne fonctionnent que si le serveur a cette version.",
+      "Après cette mise à jour, une version plus ancienne de BrewBot ne peut pas ouvrir vos données."
     ],
     "groups": [
       {
@@ -829,23 +829,23 @@
     "date": "2026-11-20",
     "notices": [
       "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les réglages des étapes de workflow, Lancer depuis cette étape, le transfert de propriété, le bouton Tout mettre à jour et de nombreuses corrections pour les agents ne fonctionnent que si le serveur a cette version.",
-      "Après cette mise à jour, une version plus ancienne d’OpenBot ne peut pas ouvrir vos données."
+      "Après cette mise à jour, une version plus ancienne de BrewBot ne peut pas ouvrir vos données."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Parlez à un agent avec Appuyer pour parler. Maintenez le bouton pour parler ou la touche pour parler pendant que vous parlez. OpenBot envoie ce que vous avez dit quand vous relâchez. Changez la touche dans Réglages > Voix.",
+          "Parlez à un agent avec Appuyer pour parler. Maintenez le bouton pour parler ou la touche pour parler pendant que vous parlez. BrewBot envoie ce que vous avez dit quand vous relâchez. Changez la touche dans Réglages > Voix.",
           "Relancez un workflow à partir d’une étape. Dans le menu de l’étape, sélectionnez Lancer depuis cette étape. Les étapes précédentes gardent leurs réponses et ne sont pas relancées.",
           "Consultez les réglages et les entrées qui ont produit le résultat d’une étape de workflow. Sélectionnez Réglages sur l’étape, puis Utiliser ces réglages pour la relancer de la même manière.",
-          "Confiez votre serveur à un autre compte OpenBot. Dans Réglages du serveur > Membres, saisissez l’adresse e-mail du nouveau propriétaire. Le serveur change de mains quand le nouveau propriétaire accepte.",
+          "Confiez votre serveur à un autre compte BrewBot. Dans Réglages du serveur > Membres, saisissez l’adresse e-mail du nouveau propriétaire. Le serveur change de mains quand le nouveau propriétaire accepte.",
           "Mettez à jour tous les fournisseurs en une fois. Réglages > Fournisseurs affiche Tout mettre à jour lorsqu’un ou plusieurs fournisseurs ont une mise à jour."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "OpenBot met à jour chaque heure les CLI des fournisseurs qu’il a téléchargées, lorsqu’une nouvelle version est disponible. La mise à jour attend que les agents soient inactifs.",
+          "BrewBot met à jour chaque heure les CLI des fournisseurs qu’il a téléchargées, lorsqu’une nouvelle version est disponible. La mise à jour attend que les agents soient inactifs.",
           "Chaque fil d’un agent peut utiliser les onglets du navigateur que la discussion principale ou un autre fil de cet agent a ouverts.",
           "L’onglet Routines a disparu de la barre latérale. Les routines continuent de s’exécuter. Gérez-les dans les réglages de l’agent, sur la page Planning et dans Réglages du serveur > Routines."
         ]
@@ -853,7 +853,7 @@
       {
         "type": "fixed",
         "items": [
-          "Le redémarrage pour une mise à jour téléchargée attend maintenant que les agents soient inactifs, avec Annuler le redémarrage. Avant, OpenBot se fermait immédiatement et arrêtait la tâche de l’agent.",
+          "Le redémarrage pour une mise à jour téléchargée attend maintenant que les agents soient inactifs, avec Annuler le redémarrage. Avant, BrewBot se fermait immédiatement et arrêtait la tâche de l’agent.",
           "Un agent ne reste plus « En cours » avec ses messages en attente après un redémarrage ou une limite d’utilisation. Le tour arrêté s’affiche comme interrompu, et les messages en attente démarrent.",
           "Un serveur chargé avec de nombreux agents et appareils rejoints ne manque plus de mémoire et ne se bloque plus lorsqu’il sélectionne le tour suivant.",
           "Un message que vous envoyez après une pause ne reste plus « Non envoyé » avec « Connectez Claude pour continuer. » lorsque Claude est connecté.",
@@ -867,7 +867,7 @@
     "date": "2026-11-19",
     "notices": [
       "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les petites copies des images du canevas de workflow, les durées de vidéo personnalisées et les agents qui terminent une demande sans « Continuer » ne fonctionnent que si le serveur a cette version.",
-      "Sous Linux, si OpenBot reste lent après la mise à jour, supprimez le fichier `~/.config/OpenBot/gpu-crash.json`, puis relancez OpenBot.",
+      "Sous Linux, si BrewBot reste lent après la mise à jour, supprimez le fichier `~/.config/OpenBot/gpu-crash.json`, puis relancez BrewBot.",
       "Si vous avez réglé Réflexion dans Réglages du fournisseur pour un agent Mistral, sélectionnez de nouveau le niveau dans le menu Effort, et réinitialisez l’ancienne ligne Réflexion."
     ],
     "groups": [
@@ -893,9 +893,9 @@
       {
         "type": "fixed",
         "items": [
-          "Un agent Claude ou ChatGPT ne reste plus « En cours » pendant des heures lorsque le fournisseur ne répond plus. Après 15 minutes sans sortie (60 minutes pendant qu’un outil tourne), OpenBot termine le tour, et les messages en file d’attente continuent.",
+          "Un agent Claude ou ChatGPT ne reste plus « En cours » pendant des heures lorsque le fournisseur ne répond plus. Après 15 minutes sans sortie (60 minutes pendant qu’un outil tourne), BrewBot termine le tour, et les messages en file d’attente continuent.",
           "Lorsque « Utiliser ma configuration Claude Code » est désactivé, les agents Claude ne chargent plus vos instructions et règles globales de Claude Code. Chaque tour est plus rapide et coûte moins cher. Pour les garder, activez « Utiliser ma configuration Claude Code ».",
-          "Vos agents continuent de travailler pendant qu’OpenBot télécharge une mise à jour d’un fournisseur. Un téléchargement qui ne reçoit aucune donnée pendant une minute s’arrête, puis reprend là où il s’était arrêté lorsque vous réessayez.",
+          "Vos agents continuent de travailler pendant que BrewBot télécharge une mise à jour d’un fournisseur. Un téléchargement qui ne reçoit aucune donnée pendant une minute s’arrête, puis reprend là où il s’était arrêté lorsque vous réessayez.",
           "Les agents envoient de nouveau des messages directement à leurs agents coéquipiers. Auparavant, une carte demandait d’approuver chaque passation, et le travail s’arrêtait jusqu’à votre approbation.",
           "Un agent doté de modèles de secours automatiques passe à son modèle de secours suivant dans davantage de cas, par exemple après une limite de débit ou lorsque Gemini perd sa connexion à Google."
         ]
@@ -906,7 +906,7 @@
     "version": "0.73.0",
     "date": "2026-11-18",
     "notices": [
-      "Une fois cette version installée, vous ne pouvez plus revenir à une version plus ancienne d’OpenBot sur cet ordinateur ou ce serveur. Cette version réduit la taille de la base de données, et une version plus ancienne ne peut pas l’ouvrir.",
+      "Une fois cette version installée, vous ne pouvez plus revenir à une version plus ancienne de BrewBot sur cet ordinateur ou ce serveur. Cette version réduit la taille de la base de données, et une version plus ancienne ne peut pas l’ouvrir.",
       "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les tailles d’image personnalisées, les modèles et les prix de Sunra et de Higgsfield, et le chargement plus rapide de nombreux agents ne fonctionnent que si le serveur a cette version."
     ],
     "groups": [
@@ -917,14 +917,14 @@
           "Filtrez la barre latérale avec le bouton de filtre à la fin du champ de recherche. Affichez uniquement les agents ou les canaux, uniquement les discussions non lues ou les agents au travail, ou uniquement les discussions des dossiers que vous sélectionnez.",
           "Donnez à une étape Image du canevas de workflow une taille personnalisée en pixels, ou utilisez les proportions 4:5 ou 5:4.",
           "Le canevas de workflow affiche tous les modèles d’image et de vidéo de Sunra et de Higgsfield, et le bouton Lancer affiche le prix en crédits.",
-          "Désactivez le Flou d’arrière-plan et les Visages d’agents animés dans Réglages > Apparence > Mouvement pour rendre OpenBot plus rapide sur un ordinateur lent."
+          "Désactivez le Flou d’arrière-plan et les Visages d’agents animés dans Réglages > Apparence > Mouvement pour rendre BrewBot plus rapide sur un ordinateur lent."
         ]
       },
       {
         "type": "changed",
         "items": [
           "Plusieurs personnes peuvent modifier un même workflow en même temps. Le canevas ajoute les modifications des autres personnes au fur et à mesure qu’elles enregistrent.",
-          "OpenBot utilise beaucoup moins de CPU pendant que de nombreux agents travaillent, et vous pouvez taper sans délai.",
+          "BrewBot utilise beaucoup moins de CPU pendant que de nombreux agents travaillent, et vous pouvez taper sans délai.",
           "Les agents terminent un paiement lorsque la banque demande un code 3-D Secure. Lorsque le code se trouve dans un e-mail ou un SMS que l’agent peut lire, l’agent le saisit.",
           "Réglages du serveur > Transfert > Copier vers un autre serveur copie désormais aussi les workflows et les flux de routine des agents."
         ]
@@ -932,11 +932,11 @@
       {
         "type": "fixed",
         "items": [
-          "La base de données d’OpenBot prend beaucoup moins de place. Après la mise à jour, OpenBot supprime les anciennes copies des messages de discussion par petites étapes.",
+          "La base de données de BrewBot prend beaucoup moins de place. Après la mise à jour, BrewBot supprime les anciennes copies des messages de discussion par petites étapes.",
           "Sous Windows, une mise à jour affiche de nouveau sa progression.",
           "Un serveur rejoint avec de nombreux agents, et un grand canal, s’ouvrent plus vite.",
           "Les discussions Gemini avec de nombreuses images ou un long historique ne s’arrêtent plus, et Gemini ne vous demande plus de vous connecter lorsqu’une nouvelle discussion commence.",
-          "L’application de bureau se reconnecte à un serveur sous OpenBot v0.34.1 ou une version plus ancienne."
+          "L’application de bureau se reconnecte à un serveur sous BrewBot v0.34.1 ou une version plus ancienne."
         ]
       }
     ]
@@ -962,7 +962,7 @@
       {
         "type": "changed",
         "items": [
-          "Les réglages ont une nouvelle mise en page. Les sections sont regroupées sous des titres, et les Réglages du serveur ont de nouvelles sections Mémoire et Valeurs par défaut des agents. Sur macOS, OpenBot utilise la police du système.",
+          "Les réglages ont une nouvelle mise en page. Les sections sont regroupées sous des titres, et les Réglages du serveur ont de nouvelles sections Mémoire et Valeurs par défaut des agents. Sur macOS, BrewBot utilise la police du système.",
           "Ajoutez et modifiez vos serveurs MCP personnalisés dans Marketplace > Apps. Les Réglages du serveur n’ont plus de section MCP.",
           "Dans une discussion avec un agent, vos bulles prennent désormais la couleur de l’avatar de l’agent. Modifiez cela dans Réglages > Apparence > Vos bulles.",
           "Une conversation vocale n’ouvre plus le panneau latéral. Une petite barre en haut de la discussion affiche les commandes vocales."
@@ -975,7 +975,7 @@
           "Davantage d’agents passent à leur modèle de secours lorsqu’une limite d’utilisation ou une erreur du fournisseur arrête une exécution, y compris les agents Grok, Hermes et Claude.",
           "Les agents peuvent utiliser une connexion enregistrée à plus d’endroits, comme un formulaire de connexion dans un cadre.",
           "Une routine reste active après une exécution échouée, et une exécution prévue alors que le fournisseur ne peut pas démarrer est lancée plus tard.",
-          "OpenBot consomme moins de CPU et de batterie : les vidéos de la discussion et des onglets masqués du navigateur se mettent en pause lorsque vous ne les voyez pas."
+          "BrewBot consomme moins de CPU et de batterie : les vidéos de la discussion et des onglets masqués du navigateur se mettent en pause lorsque vous ne les voyez pas."
         ]
       }
     ]
@@ -1013,7 +1013,7 @@
           "Un agent Claude conserve le modèle de son profil lorsque Claude Code change son modèle par défaut.",
           "Lorsque Claude arrête une exécution à la limite de dépenses mensuelle, un agent doté de modèles de secours poursuit avec son modèle suivant.",
           "Les agents obtiennent la transcription complète d’une vidéo sous-titrée, comme une vidéo YouTube.",
-          "OpenBot consomme moins de CPU : les onglets du navigateur que vous ne voyez pas ralentissent, et la lumière animée de la ligne d’activité d’un agent est plus légère."
+          "BrewBot consomme moins de CPU : les onglets du navigateur que vous ne voyez pas ralentissent, et la lumière animée de la ligne d’activité d’un agent est plus légère."
         ]
       }
     ]
@@ -1049,8 +1049,8 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot s’ouvre plus vite lorsque vos discussions sont longues.",
-          "Sous Windows et Linux, OpenBot vous demande confirmation avant de quitter pendant que des agents travaillent. Sélectionnez Continuer pour masquer la fenêtre et laisser les agents terminer.",
+          "BrewBot s’ouvre plus vite lorsque vos discussions sont longues.",
+          "Sous Windows et Linux, BrewBot vous demande confirmation avant de quitter pendant que des agents travaillent. Sélectionnez Continuer pour masquer la fenêtre et laisser les agents terminer.",
           "Les appareils se reconnectent à un serveur lorsque la connexion d’un appareil s’interrompt pendant la configuration. La vue en direct du navigateur d’un agent sur un serveur joint reste aussi ouverte sur une connexion lente.",
           "Lorsque vous demandez à un agent une capture d’écran d’une page web, il joint désormais l’image à sa réponse.",
           "Les modèles gratuits d’OpenCode répondent de nouveau lorsqu’une clé OpenCode Go est enregistrée."
@@ -1062,7 +1062,7 @@
     "version": "0.69.0",
     "date": "2026-11-12",
     "notices": [
-      "Les agents masqués continuent de travailler. OpenBot a désactivé les routines des agents que vous aviez masqués avant cette version. Réactivez les routines que vous voulez."
+      "Les agents masqués continuent de travailler. BrewBot a désactivé les routines des agents que vous aviez masqués avant cette version. Réactivez les routines que vous voulez."
     ],
     "groups": [
       {
@@ -1083,15 +1083,15 @@
           "Un message que vous envoyez à un agent pendant qu’il travaille oriente maintenant le tour en cours. Pour le mettre en file d’attente comme avant, désactivez Orienter les agents pendant leur travail dans Réglages → Agents.",
           "Un agent masqué continue de travailler. Il exécute ses routines et apparaît dans Besoin de vous lorsqu’il attend votre réponse.",
           "Le serveur ouvert apparaît sous forme de logo en bas de la barre des pages. Le bouton Nouveau se trouve à la fin du champ de recherche de la barre latérale.",
-          "OpenBot utilise Electron 45.3.0 avec Chromium 156, et davantage de sites protégés par une vérification anti-robot se chargent dans le navigateur de l’agent."
+          "BrewBot utilise Electron 45.3.0 avec Chromium 156, et davantage de sites protégés par une vérification anti-robot se chargent dans le navigateur de l’agent."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "OpenBot démarre plus vite, surtout sous Windows, et un ordinateur lent reste utilisable après le démarrage.",
-          "OpenBot reste réactif après un redémarrage lorsque vous avez beaucoup de tâches ou de fils.",
-          "Sous Linux et Windows, OpenBot termine son arrêt lorsque vous fermez la fenêtre principale.",
+          "BrewBot démarre plus vite, surtout sous Windows, et un ordinateur lent reste utilisable après le démarrage.",
+          "BrewBot reste réactif après un redémarrage lorsque vous avez beaucoup de tâches ou de fils.",
+          "Sous Linux et Windows, BrewBot termine son arrêt lorsque vous fermez la fenêtre principale.",
           "Les routines s’exécutent à l’heure après la correction de l’horloge de l’ordinateur.",
           "Le texte que vous copiez depuis une discussion ne contient plus de lignes vides au début ou à la fin."
         ]
@@ -1143,7 +1143,7 @@
         "items": [
           "Gemini s’installe et se met à jour à nouveau sous Windows. Dans la 0.67.0, il s’arrêtait avec une erreur liée à un lien ou à un fichier spécial.",
           "Un agent qui envoie un message à un coéquipier occupé sait maintenant si le message est entré dans la tâche en cours de ce coéquipier. Quand le message attend, l’agent peut vous dire pourquoi.",
-          "Pendant Computer Use, les agents ne disent plus que leur curseur n’est pas disponible. OpenBot affiche le curseur à l’endroit où l’agent clique, fait défiler ou déplace."
+          "Pendant Computer Use, les agents ne disent plus que leur curseur n’est pas disponible. BrewBot affiche le curseur à l’endroit où l’agent clique, fait défiler ou déplace."
         ]
       }
     ]
@@ -1171,7 +1171,7 @@
         "items": [
           "Les discussions avec des réponses non lues s’affichent en premier, dans un groupe Non lues. Pour changer l’ordre, sélectionnez Trier les discussions dans le menu de la liste des discussions.",
           "Sur un serveur rejoint, comme un VPS, l’app de bureau et l’app dans le navigateur ont maintenant la plupart des fonctionnalités de cet ordinateur.",
-          "Les agents ajoutent OpenBot comme coauteur de leurs commits git. Vous restez l’auteur. Désactivez-le dans Vos réglages → Agents.",
+          "Les agents ajoutent BrewBot comme coauteur de leurs commits git. Vous restez l’auteur. Désactivez-le dans Vos réglages → Agents.",
           "Les agents terminent les tâches dans le navigateur en moins d’étapes et avec environ 18 % de jetons en moins.",
           "Gemini fonctionne maintenant avec Antigravity CLI. Votre connexion Google reste."
         ]
@@ -1180,8 +1180,8 @@
         "type": "fixed",
         "items": [
           "Un agent Claude que vous arrêtez s’arrête maintenant en environ 10 secondes, et ses messages en file d’attente démarrent.",
-          "Sur Windows, les agents peuvent utiliser le navigateur pendant que la fenêtre d’OpenBot est réduite ou dans la zone de notification.",
-          "Sur macOS, Installer et redémarrer ne ferme plus OpenBot quand il s’exécute depuis son image disque. Il vous demande de déplacer OpenBot dans Applications.",
+          "Sur Windows, les agents peuvent utiliser le navigateur pendant que la fenêtre de BrewBot est réduite ou dans la zone de notification.",
+          "Sur macOS, Installer et redémarrer ne ferme plus BrewBot quand il s’exécute depuis son image disque. Il vous demande de déplacer BrewBot dans Applications.",
           "Dans une conversation vocale, une toux ou un appui sur une touche n’arrête plus la réponse de l’agent."
         ]
       }
@@ -1200,7 +1200,7 @@
           "Sur Windows, l’îlot dynamique et le dock des agents montrent vos agents, comme sur un Mac. Le dock des agents peut aussi contenir des canaux.",
           "Les agents peuvent regarder des vidéos publiques en ligne, comme des liens YouTube ou TikTok.",
           "Sélectionnez plusieurs fichiers dans la Bibliothèque pour les télécharger ou les supprimer en une fois.",
-          "Les agents peuvent envoyer pour vous un rapport de bug ou une idée de fonctionnalité à l’équipe OpenBot."
+          "Les agents peuvent envoyer pour vous un rapport de bug ou une idée de fonctionnalité à l’équipe BrewBot."
         ]
       },
       {
@@ -1218,7 +1218,7 @@
         "items": [
           "La file d’attente d’un agent ne relance plus le même message encore et encore pendant que l’agent attend la réponse à sa propre question.",
           "Un agent ChatGPT ne compacte plus le contexte encore et encore, et ne reste plus sans fin sur « Compactage du contexte ».",
-          "Les agents sur Cursor et quelques autres fournisseurs gardent leurs outils OpenBot après un redémarrage d’OpenBot.",
+          "Les agents sur Cursor et quelques autres fournisseurs gardent leurs outils BrewBot après un redémarrage de BrewBot.",
           "Les agents peuvent utiliser un serveur MCP distant auquel vous êtes connecté, comme n8n, avec la dernière version de MCP."
         ]
       }
@@ -1244,7 +1244,7 @@
         "type": "changed",
         "items": [
           "Les agents utilisent moins de jetons à chaque requête avec Claude, Codex, Pi, OpenCode, Grok et Hermes.",
-          "OpenBot utilise moins de mémoire pour les onglets du navigateur, les agents inactifs et les fenêtres de l’app.",
+          "BrewBot utilise moins de mémoire pour les onglets du navigateur, les agents inactifs et les fenêtres de l’app.",
           "Les onglets de navigateur des agents attendent les vérifications anti-robot qui se valident d’elles-mêmes, et terminent les tâches courtes en moins d’étapes.",
           "Les notifications ont un nouvel aspect."
         ]
@@ -1275,7 +1275,7 @@
           "Démarrez une nouvelle conversation ou compactez le contexte d’un canal depuis ses réglages.",
           "Les membres d’un serveur rejoint peuvent ajouter leurs propres serveurs MCP et connecter des apps comme Trello.",
           "Choisissez qui peut contrôler cet ordinateur avec le bureau distant dans Réglages du serveur → Bureau distant.",
-          "Utilisez OpenBot en hébreu, et connectez GitLab, Omnisend et ElevenLabs dans la Marketplace."
+          "Utilisez BrewBot en hébreu, et connectez GitLab, Omnisend et ElevenLabs dans la Marketplace."
         ]
       },
       {
@@ -1293,8 +1293,8 @@
           "Les mentions dans les messages Slack, Discord, Telegram et WhatsApp notifient maintenant la personne.",
           "Quand le quota d’un fournisseur est épuisé, l’agent continue le travail sur son premier modèle de secours prêt.",
           "Une discussion qui se compactait à nouveau après chaque tour arrête maintenant les compactages automatiques après 2 de suite.",
-          "OpenBot ne se ferme plus quand une action de navigateur d’un agent attend une page qui change d’adresse.",
-          "Les identifiants Proton Pass fonctionnent après un redémarrage d’OpenBot."
+          "BrewBot ne se ferme plus quand une action de navigateur d’un agent attend une page qui change d’adresse.",
+          "Les identifiants Proton Pass fonctionnent après un redémarrage de BrewBot."
         ]
       }
     ]
@@ -1325,7 +1325,7 @@
       {
         "type": "fixed",
         "items": [
-          "Claude reste connecté après un redémarrage ou une mise à jour d’OpenBot, et les agents Claude consomment moins la fenêtre d’utilisation de 5 heures.",
+          "Claude reste connecté après un redémarrage ou une mise à jour de BrewBot, et les agents Claude consomment moins la fenêtre d’utilisation de 5 heures.",
           "Les anciens messages que vous chargez dans une longue discussion restent chargés. La discussion ne revient plus aux derniers messages.",
           "Les compactages automatiques d’une discussion ChatGPT (Codex), Muse, Pi ou Antigravity s’arrêtent après 2 échecs de suite, donc la discussion n’épuise plus la limite du forfait.",
           "La voix GPT fonctionne avec tous les agents, même quand l’agent utilise un modèle Codex.",
@@ -1343,7 +1343,7 @@
         "type": "added",
         "items": [
           "Donnez à un profil de navigateur son propre proxy dans Réglages du serveur → Profils de navigateur, ou utilisez votre propre ordinateur comme proxy sur un serveur rejoint.",
-          "Connectez Proton Pass dans la Marketplace. Le navigateur remplit les identifiants du coffre que vous partagez avec OpenBot.",
+          "Connectez Proton Pass dans la Marketplace. Le navigateur remplit les identifiants du coffre que vous partagez avec BrewBot.",
           "Tapez @ dans la discussion d’un agent pour mentionner un de ses onglets de navigateur ou de ses fils secondaires.",
           "Réglages → Voix propose deux nouveaux modèles de dictée locale : Parakeet Unified EN et Cohere Transcribe.",
           "Un fil affiche un point bleu quand l’agent y a écrit et que vous ne l’avez pas lu.",
@@ -1363,9 +1363,9 @@
       {
         "type": "fixed",
         "items": [
-          "OpenBot consomme moins d’énergie quand il est ouvert sans tâche.",
+          "BrewBot consomme moins d’énergie quand il est ouvert sans tâche.",
           "Les longues discussions défilent sans à-coups et s’ouvrent plus vite.",
-          "OpenBot ne reste plus bloqué sur « Connexion à OpenBot » ou sur l’écran de chargement du serveur au démarrage.",
+          "BrewBot ne reste plus bloqué sur « Connexion à BrewBot » ou sur l’écran de chargement du serveur au démarrage.",
           "Les exécutions de routines ont à nouveau Computer Use quand il est activé pour l’agent."
         ]
       }
@@ -1401,9 +1401,9 @@
         "type": "fixed",
         "items": [
           "Un canal avec un long historique s’ouvre à nouveau rapidement.",
-          "Sur Linux, OpenBot ne vous demande plus de vous reconnecter après chaque redémarrage quand le trousseau ne garde pas sa clé.",
+          "Sur Linux, BrewBot ne vous demande plus de vous reconnecter après chaque redémarrage quand le trousseau ne garde pas sa clé.",
           "Sur Windows, les responsables de canal acheminent à nouveau les messages, et vous pouvez créer un serveur sur cet ordinateur.",
-          "Quand une ancienne version d’OpenBot ouvre des données enregistrées par une version plus récente, elle installe la dernière version."
+          "Quand une ancienne version de BrewBot ouvre des données enregistrées par une version plus récente, elle installe la dernière version."
         ]
       }
     ]
@@ -1417,8 +1417,8 @@
         "type": "added",
         "items": [
           "Parlez à vos agents depuis WhatsApp. Associez un numéro dans Marketplace → Apps → WhatsApp. Un numéro séparé est plus sûr, car WhatsApp peut bloquer les numéros qu’il considère comme automatisés.",
-          "Lancez un workflow quand quelqu’un mentionne OpenBot dans Slack ou dans un groupe Telegram, et renvoyez-y son résultat.",
-          "Utilisez OpenBot en arabe. La mise en page s’inverse de droite à gauche.",
+          "Lancez un workflow quand quelqu’un mentionne BrewBot dans Slack ou dans un groupe Telegram, et renvoyez-y son résultat.",
+          "Utilisez BrewBot en arabe. La mise en page s’inverse de droite à gauche.",
           "Désactivez des modèles dans Réglages du serveur → Fournisseurs. Le sélecteur de modèle affiche d’abord les modèles les plus récents, et les anciens modèles sont dans une section repliée.",
           "Les réglages du serveur ont un journal d’audit des changements de membres, de rôles et d’accès aux agents.",
           "Connexion d’entreprise : le propriétaire d’un serveur peut connecter Microsoft Entra ID, Okta, Google Workspace ou un autre fournisseur OpenID Connect dans Membres → Connexion d’entreprise. Les personnes avec une adresse e-mail de l’entreprise rejoignent alors le serveur sans invitation.",
@@ -1434,7 +1434,7 @@
           "Les messages de discussion utilisent plus de place dans une fenêtre large.",
           "Chaque fichier que vous ouvrez depuis une discussion a son propre onglet dans le panneau latéral.",
           "Un texte collé de plus de 4 000 caractères devient une pièce jointe pasted-text.txt, donc le message garde tout le texte.",
-          "OpenBot est gratuit pour un usage personnel, et le premier lancement l’indique."
+          "BrewBot est gratuit pour un usage personnel, et le premier lancement l’indique."
         ]
       },
       {
@@ -1456,10 +1456,10 @@
       {
         "type": "added",
         "items": [
-          "Kimi est un nouveau fournisseur. OpenBot télécharge la CLI Kimi Code, et vous vous connectez avec votre compte Kimi Code.",
+          "Kimi est un nouveau fournisseur. BrewBot télécharge la CLI Kimi Code, et vous vous connectez avec votre compte Kimi Code.",
           "Utilisez Hermes Agent de Nous Research comme fournisseur, avec vos propres souvenirs, compétences et connexions.",
-          "Sur un Mac, OpenBot a une icône dans la barre des menus. Après la fermeture de la fenêtre, l’icône du Dock se masque et les tâches continuent.",
-          "Lancez un workflow quand quelqu’un mentionne OpenBot dans Discord, et renvoyez son résultat sous forme de réponse, de publication ou de réaction.",
+          "Sur un Mac, BrewBot a une icône dans la barre des menus. Après la fermeture de la fenêtre, l’icône du Dock se masque et les tâches continuent.",
+          "Lancez un workflow quand quelqu’un mentionne BrewBot dans Discord, et renvoyez son résultat sous forme de réponse, de publication ou de réaction.",
           "Les dossiers de la barre latérale peuvent contenir des dossiers, jusqu’à trois niveaux. Faites glisser une discussion ou un dossier dans un dossier.",
           "Choisissez les niveaux de raisonnement Aucun, Minimal et Ultra quand un modèle les propose.",
           "Les agents et canaux épinglés restent les mêmes sur chaque appareil connecté à un serveur.",
@@ -1480,10 +1480,10 @@
       {
         "type": "fixed",
         "items": [
-          "Les mentions et messages directs Slack parviennent à nouveau à OpenBot quand un ordinateur avec l’espace de travail Slack est éteint.",
+          "Les mentions et messages directs Slack parviennent à nouveau à BrewBot quand un ordinateur avec l’espace de travail Slack est éteint.",
           "Les téléphones et autres appareils peuvent se connecter à vos serveurs dès que l’ordinateur sort de veille.",
           "Un envoi dans une discussion ne bloque plus Envoyer dans les autres discussions.",
-          "Le texte que vous copiez depuis OpenBot se colle dans d’autres apps sans les couleurs de l’app."
+          "Le texte que vous copiez depuis BrewBot se colle dans d’autres apps sans les couleurs de l’app."
         ]
       }
     ]
@@ -1497,8 +1497,8 @@
         "type": "added",
         "items": [
           "Lancez un workflow depuis GitHub : un déclencheur GitHub s’exécute sur les nouveaux tickets, commentaires, pull requests, revues, vérifications échouées ou une mention de @openbotgit.",
-          "Modifiez GitHub depuis un workflow : commentez, étiquetez, assignez, relisez, fermez ou créez un ticket en tant qu’app GitHub OpenBot.",
-          "La Marketplace a 17 nouveaux agents OpenBot, comme QA Tester, PR Shepherd et Chief of Staff, et 15 nouvelles compétences pour eux.",
+          "Modifiez GitHub depuis un workflow : commentez, étiquetez, assignez, relisez, fermez ou créez un ticket en tant qu’app GitHub BrewBot.",
+          "La Marketplace a 17 nouveaux agents BrewBot, comme QA Tester, PR Shepherd et Chief of Staff, et 15 nouvelles compétences pour eux.",
           "Utilisation affiche la limite mensuelle d’OpenCode Go dans une troisième barre."
         ]
       },
@@ -1573,7 +1573,7 @@
       {
         "type": "changed",
         "items": [
-          "Un fournisseur utilise la CLI que vous avez installée quand elle a la même version que la copie d’OpenBot ou une version plus récente.",
+          "Un fournisseur utilise la CLI que vous avez installée quand elle a la même version que la copie de BrewBot ou une version plus récente.",
           "Votre choix pour les données analytiques suit votre compte sur vos autres appareils. Si vous aviez désactivé les données analytiques avant cette version, elles restent désactivées sur cet ordinateur jusqu’à ce que vous changiez ce réglage ici.",
           "Faites glisser la poignée du champ Instructions pour l’agrandir."
         ]
@@ -1582,7 +1582,7 @@
         "type": "fixed",
         "items": [
           "Les vérifications Cloudflare passent dans le navigateur intégré.",
-          "Chaque CLI de fournisseur utilise environ moitié moins d’espace disque : OpenBot garde une seule version.",
+          "Chaque CLI de fournisseur utilise environ moitié moins d’espace disque : BrewBot garde une seule version.",
           "Un message que vous envoyez à un agent à une limite d’utilisation réessaie le fournisseur tout de suite.",
           "Dans la barre latérale, une discussion que vous faites glisser arrive dans la section sous le pointeur."
         ]

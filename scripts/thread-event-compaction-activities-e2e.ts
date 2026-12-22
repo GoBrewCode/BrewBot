@@ -3,11 +3,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
+import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { AgentStore } from "../src/backend/agent-store";
 import { databaseRows } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-activities");
 const UPDATED = "conversation.snapshot-updated";
@@ -58,26 +58,26 @@ interface Run {
   messagesAfter: string;
 }
 
-function count(database: OpenBotDatabase, sql: string, ...parameters: string[]): number {
+function count(database: BrewBotDatabase, sql: string, ...parameters: string[]): number {
   return Number(databaseRows(database.connection.prepare(sql).all(...parameters))[0]?.n ?? 0);
 }
 
-function messagesHash(database: OpenBotDatabase, threadId: string): string {
+function messagesHash(database: BrewBotDatabase, threadId: string): string {
   const conversation = database.rebuildThreadProjection(threadId);
   return createHash("sha256").update(JSON.stringify(conversation.messages)).digest("hex");
 }
 
-function lastSequence(database: OpenBotDatabase): number {
+function lastSequence(database: BrewBotDatabase): number {
   return count(database, "SELECT COALESCE(MAX(sequence), 0) AS n FROM orchestration_events");
 }
 
-function queryPlan(database: OpenBotDatabase, sql: string): string {
+function queryPlan(database: BrewBotDatabase, sql: string): string {
   return databaseRows(database.connection.prepare(`EXPLAIN QUERY PLAN ${sql}`).all("thread", 1))
     .map((row) => String(row.detail))
     .join("; ");
 }
 
-function addOtherActivities(database: OpenBotDatabase, agentId: string): void {
+function addOtherActivities(database: BrewBotDatabase, agentId: string): void {
   const db = database.connection;
   const thread = db.prepare(
     `INSERT INTO projection_threads (thread_id, agent_id, title, active_turn_id, created_at, updated_at, last_event_sequence)
@@ -101,7 +101,7 @@ function addOtherActivities(database: OpenBotDatabase, agentId: string): void {
 
 async function run(index: boolean): Promise<Run> {
   const root = await mkdtemp(join(tmpdir(), "openbot-compaction-activities-"));
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new BrewBotDatabase(join(root, "state"));
   try {
     const store = new AgentStore(join(root, "state"), join(root, "home"), database);
     await runCauseEffect(store.initialize());

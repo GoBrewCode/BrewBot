@@ -1,4 +1,4 @@
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import type { QueryScope } from "@/features/workspace/model/query-keys";
 
 const MAX_READS = 256;

@@ -7,8 +7,8 @@ import {
   type SpeechSpeed,
   type SpeechVoice,
   VOICE_TURN_PAUSE_LIMITS,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 

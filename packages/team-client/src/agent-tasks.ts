@@ -1,10 +1,10 @@
-import { chatTagReferences } from "@openbot/contracts/chat-tag-references";
+import { chatTagReferences } from "@brewbot/contracts/chat-tag-references";
 import {
   type AgentTask,
   type ConversationMessage,
   isAgentAnswer,
   ROUTINE_REPORTED_ANSWER_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export function routineRunDetails(messages: readonly ConversationMessage[], runId: string) {
   const request = messages.find((message) => message.routine?.runId === runId);

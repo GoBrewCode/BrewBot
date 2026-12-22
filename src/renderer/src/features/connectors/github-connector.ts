@@ -3,11 +3,11 @@ import {
   type GitHubConnectorRepositories,
   type GitHubConnectorStatus,
   githubConnectorAccountsState,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import type { GitHubConnectorPanelProps } from "@openbot/ui/features/settings/GitHubConnectorPanel";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { toast } from "@brewbot/ui";
+import type { GitHubConnectorPanelProps } from "@brewbot/ui/features/settings/GitHubConnectorPanel";
+import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, onSettled } from "solid-js";
 import {
   type ConnectorAnalyticsAction,

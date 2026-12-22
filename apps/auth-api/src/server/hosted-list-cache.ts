@@ -1,5 +1,5 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
-import type { HostedServerSummary } from "@openbot/contracts/hosted-servers";
+import { newerAccountBookmark } from "@brewbot/contracts/account-bookmark";
+import type { HostedServerSummary } from "@brewbot/contracts/hosted-servers";
 import { Effect } from "effect";
 import { type TruthAddBackCutBindings, truthAddBackCuts } from "./truth-add-back-cuts";
 import { type LocalAnswerCache, localAnswerCache } from "./truth-local-cache";

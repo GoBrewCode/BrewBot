@@ -16,7 +16,7 @@ import {
   parseCreditsState,
   parseCreditTransferRequest,
   personalCreditServer,
-} from "@openbot/contracts/credits";
+} from "@brewbot/contracts/credits";
 import { Effect } from "effect";
 import { createAccountAnalytics } from "../src/server/account-analytics";
 import { BillingError, type BillingOperationError } from "../src/server/billing-errors";

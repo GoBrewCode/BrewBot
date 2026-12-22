@@ -8,8 +8,8 @@ import {
   type ConversationMessage,
   type ConversationTraceStep,
   type RoutineSchedule,
-} from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { strToU8, zlibSync } from "fflate";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import type { AgentStore } from "../src/backend/agent-store";

@@ -1,25 +1,25 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { defaultFollowUpPreferences } from "@openbot/contracts/follow-up-preferences";
-import { AGENT_WELCOME_ITEM_TYPE, type AgentSummary, type ConversationMessage } from "@openbot/contracts/ipc";
+import { defaultFollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
+import { AGENT_WELCOME_ITEM_TYPE, type AgentSummary, type ConversationMessage } from "@brewbot/contracts/ipc";
 import {
   defaultFollowUpSettings,
   type FollowUpsEvent,
   isFollowUpSnapshot,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import type { ComposeInput, ReviewResult } from "../src/backend/follow-ups/review";
 import { type FollowUpPost, FollowUps, type FollowUpsOptions } from "../src/backend/follow-ups/service";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const output = resolve(import.meta.dirname, "../.openbot-build/proactive-messages-e2e");
 mkdirSync(output, { recursive: true });
 const stateDir = mkdtempSync(join(output, "state-"));
-const database = new OpenBotDatabase(stateDir);
+const database = new BrewBotDatabase(stateDir);
 const agent: AgentSummary = {
   id: "ada",
   name: "Ada",

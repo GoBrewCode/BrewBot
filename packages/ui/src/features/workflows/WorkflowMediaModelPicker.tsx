@@ -1,11 +1,11 @@
-import { ProviderLogo } from "@openbot/brand";
-import { creditModelMakerNamed } from "@openbot/contracts/credits";
+import { ProviderLogo } from "@brewbot/brand";
+import { creditModelMakerNamed } from "@brewbot/contracts/credits";
 import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type WorkflowMediaKind,
   workflowMediaResolutions,
   workflowVideoDurations,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   buttonVariants,
   ChevronDown,
@@ -18,7 +18,7 @@ import {
   Popover,
   Search,
   Tabs,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { isApiKeyAccount, providerAccountName } from "../../components/provider-accounts";
 import { useText } from "../../text";

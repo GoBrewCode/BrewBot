@@ -10,8 +10,8 @@ import type {
   CrmSettings,
   CrmSourceConnectInput,
   CrmSourceInput,
-} from "@openbot/contracts/ipc";
-import { CRM_CUSTOMERS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@brewbot/contracts/ipc";
+import { CRM_CUSTOMERS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
 import { appPort } from "../../app-port";
 
 export type CrmChangeCause = "change" | "resync";

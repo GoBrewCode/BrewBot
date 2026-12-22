@@ -3,10 +3,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { WorkflowGraph, WorkflowStep } from "@openbot/contracts/ipc";
+import type { WorkflowGraph, WorkflowStep } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -58,12 +58,12 @@ const GRAPH: WorkflowGraph = {
 };
 
 const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-join-"));
-let database = new OpenBotDatabase(directory);
+let database = new BrewBotDatabase(directory);
 let service: WorkflowsHandle | null = null;
 let generations = 0;
 
 async function open() {
-  database = new OpenBotDatabase(directory);
+  database = new BrewBotDatabase(directory);
   await Effect.runPromise(database.initialize());
   const workflows = await Effect.runPromise(
     createWorkflows({

@@ -1,4 +1,4 @@
-import { renderSignatureCardEmail, signatureCardText } from "@openbot/brand/email-designs";
+import { renderSignatureCardEmail, signatureCardText } from "@brewbot/brand/email-designs";
 import {
   EMAIL_SIGNATURE_CARD_LIMITS,
   EMAIL_TEMPLATE_DEFAULT_COLOR,
@@ -6,9 +6,9 @@ import {
   type EmailSignatureCard,
   type EmailSignatureLink,
   isEmailSignatureLinkUrl,
-} from "@openbot/contracts/ipc";
-import { Button, Field, IconButton, Input, Plus, Textarea, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { Button, Field, IconButton, Input, Plus, Textarea, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { createSignal, For } from "solid-js";
 import { ColorField, PictureField } from "./EmailTemplateEditor";
 import { designPicture, EmailHtmlPreview } from "./EmailTemplateMenu";

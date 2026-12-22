@@ -15,14 +15,14 @@ import {
   type WorkflowRunDetail,
   workflowFileHostExport,
   workflowFromFile,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { sourceText } from "@brewbot/i18n/source";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { decodeRemoteWorkflowDetail } from "../packages/team-client/src/workflow-decoding";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -469,13 +469,13 @@ const posts: string[] = [];
 
 interface Host {
   directory: string;
-  database: OpenBotDatabase;
+  database: BrewBotDatabase;
   workflows: WorkflowsHandle;
 }
 
 async function openHost(name: string): Promise<Host> {
   const directory = await mkdtemp(join(tmpdir(), `openbot-workflow-format-${name}-`));
-  const database = new OpenBotDatabase(directory);
+  const database = new BrewBotDatabase(directory);
   await Effect.runPromise(database.initialize());
   const addedAt = new Date().toISOString();
   const addConnection = database.connection.prepare(

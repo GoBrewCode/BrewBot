@@ -1,5 +1,5 @@
-import { isString } from "@openbot/contracts/runtime-values";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import { isString } from "@brewbot/contracts/runtime-values";
+import { decodeSignalServerMessage } from "@brewbot/contracts/signal-protocol/decode";
 import {
   SIGNAL_CLIENT_RECONNECT_GRACE_MS,
   SIGNAL_HOME_WATCH_CAPABILITY,
@@ -10,26 +10,26 @@ import {
   SIGNAL_TURN_REFRESH_INTERVAL_MS,
   type SignalClientMessage,
   type SignalServerMessage,
-} from "@openbot/contracts/signal-protocol/messages";
-import { BROWSER_EGRESS_CHANNEL } from "@openbot/contracts/team-protocol/browser-egress-v1";
-import { TEAM_PROTOCOL_V2_CHANNELS } from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/signal-protocol/messages";
+import { BROWSER_EGRESS_CHANNEL } from "@brewbot/contracts/team-protocol/browser-egress-v1";
+import { TEAM_PROTOCOL_V2_CHANNELS } from "@brewbot/contracts/team-protocol/v2";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   expectRemoteDescription,
   queueEarlyIceCandidate,
   takeEarlyIceCandidates,
-} from "@openbot/team-client/ice-candidates";
+} from "@brewbot/team-client/ice-candidates";
 import {
   type IceCandidateTally,
   iceCandidateRoute,
   isPrivateHostCandidate,
   tallyIceCandidates,
-} from "@openbot/team-client/ice-diagnostics";
+} from "@brewbot/team-client/ice-diagnostics";
 import {
   REMOTE_REQUEST_MAX_WAIT_MILLISECONDS,
   TRANSPORT_PROGRESS_MIN_BYTES,
-} from "@openbot/team-client/remote-path-watch";
-import { TEAM_RELAY_DELAY_MS, TeamRelay } from "@openbot/team-client/team-relay";
+} from "@brewbot/team-client/remote-path-watch";
+import { TEAM_RELAY_DELAY_MS, TeamRelay } from "@brewbot/team-client/team-relay";
 import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "./team-webrtc-framing";
 import { privateNetworkSdp } from "./team-webrtc-private-network";
 

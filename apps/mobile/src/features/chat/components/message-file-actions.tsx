@@ -1,4 +1,4 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import type { ReactNode } from "react";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";

@@ -8,8 +8,8 @@ import {
   type ComputerUsePermissionApp,
   type ComputerUseState,
   isAvatarColor,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 
 export function decodeScreenRecordingAccess(value: unknown): boolean {
   if (typeof value !== "boolean") throw new Error("Invalid Screen Recording permission.");

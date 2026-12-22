@@ -1,4 +1,4 @@
-import { type BillingPlanId, siteLimitForPlan } from "@openbot/contracts/billing";
+import { type BillingPlanId, siteLimitForPlan } from "@brewbot/contracts/billing";
 import { GlassView } from "expo-glass-effect";
 import { Typography } from "heroui-native";
 import { type PropsWithChildren, type ReactNode, useMemo, useState } from "react";
@@ -13,8 +13,8 @@ import { Check } from "@/shared/ui/icons";
 const OFFER_RADIUS = 16;
 
 function useOfferHighlight() {
-  const color = String(useCSSVariable("--openbot-credit-basic"));
-  const light = String(useCSSVariable("--openbot-credit-card-light"));
+  const color = String(useCSSVariable("--brewbot-credit-basic"));
+  const light = String(useCSSVariable("--brewbot-credit-card-light"));
   return useMemo(() => {
     const tiers: GlowTiers = [color, color, color];
     return { color, light, tiers };
@@ -30,7 +30,7 @@ export function OfferCard({
   const highlight = useOfferHighlight();
   const liquidGlass = useLiquidGlass();
   const glassSurface = glass === true && liquidGlass;
-  const surface = String(useCSSVariable("--openbot-bg-grouped"));
+  const surface = String(useCSSVariable("--brewbot-bg-grouped"));
   const [size, setSize] = useState({ width: 0, height: 0 });
   const measure = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
@@ -112,7 +112,7 @@ export interface PlanFacts {
 
 export function PlanFactList({ facts }: { facts: PlanFacts }) {
   const { t } = useText();
-  const mark = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const mark = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   const lines = [
     t("mobile.server.hosted.members", { count: facts.memberLimit }),
     t("mobile.server.hosted.storage", { count: facts.storageGb }),

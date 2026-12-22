@@ -1,4 +1,4 @@
-import { TRANSLATED_LOCALES } from "@openbot/i18n";
+import { TRANSLATED_LOCALES } from "@brewbot/i18n";
 import { detectAll } from "tinyld";
 
 const languageNames = new Intl.DisplayNames("en", { type: "language", fallback: "none" });

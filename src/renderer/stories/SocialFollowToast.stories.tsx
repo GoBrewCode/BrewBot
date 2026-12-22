@@ -1,6 +1,6 @@
-import { Button, Toaster, toast } from "@openbot/ui";
-import { type SocialFollowStep, SocialFollowToast } from "@openbot/ui/features/social-follow/SocialFollowToast";
-import { SOCIAL_NETWORKS } from "@openbot/ui/features/social-follow/social-networks";
+import { Button, Toaster, toast } from "@brewbot/ui";
+import { type SocialFollowStep, SocialFollowToast } from "@brewbot/ui/features/social-follow/SocialFollowToast";
+import { SOCIAL_NETWORKS } from "@brewbot/ui/features/social-follow/social-networks";
 import { createSignal, onCleanup, onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

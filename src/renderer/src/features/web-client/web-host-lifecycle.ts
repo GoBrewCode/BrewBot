@@ -1,17 +1,17 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
+import type { BillingPlanId } from "@brewbot/contracts/billing";
 import type {
   HostedServerIssue,
   HostedServerSleep,
   HostedServerStart,
   HostedServerStartStep,
-} from "@openbot/contracts/ipc";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@brewbot/contracts/ipc";
+import { runTeamEffect } from "@brewbot/team-client";
 import {
   HOSTED_HOST_READY_LIMIT_MS,
   HOSTED_START_FAILED_READS,
   HOSTED_START_POLL_MS,
   hostedStartStep,
-} from "@openbot/team-client/hosted-server-wake";
+} from "@brewbot/team-client/hosted-server-wake";
 import { createWebHostedServerWake } from "./web-hosted-server-wake";
 
 const SLEEP_RECHECK_MS = 5 * 60_000;

@@ -1,4 +1,4 @@
-import { isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { isKnownAgentProvider } from "@brewbot/contracts/agent-providers";
 import {
   type AgentModelId,
   type AgentPendingRuntime,
@@ -8,11 +8,11 @@ import {
   agentNextProviderAccountId,
   type ClientAgentModelOption,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { findModelOption } from "@openbot/ui/components/provider-accounts";
-import type { DashboardModelPicker } from "@openbot/ui/features/dashboard/DashboardView";
-import { currentText } from "@openbot/ui/text";
+} from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
+import { findModelOption } from "@brewbot/ui/components/provider-accounts";
+import type { DashboardModelPicker } from "@brewbot/ui/features/dashboard/DashboardView";
+import { currentText } from "@brewbot/ui/text";
 import { actionToast } from "../../action-toast";
 
 type RuntimeAgent = Readonly<{

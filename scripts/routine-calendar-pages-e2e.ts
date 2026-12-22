@@ -1,26 +1,26 @@
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@openbot/contracts/team-protocol";
-import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@openbot/contracts/team-protocol/current";
+import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
+import { TEAM_APP_VERSION_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@brewbot/contracts/team-protocol";
+import { teamCapabilitiesForProtocol, teamCapabilityHeaders } from "@brewbot/contracts/team-protocol/current";
 import {
   DAY_PAGE_SIZE,
   decodeRoutineCalendarPage,
   ROUTINE_CALENDAR_PAGE_CODECS,
   ROUTINE_CALENDAR_PAGE_ROUTE,
   ROUTINE_CALENDAR_PAGES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
 import {
   decodeRoutineCalendarResponse,
   ROUTINE_CALENDAR_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-calendar-v1";
-import { TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES } from "@openbot/contracts/team-protocol/v2";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createOpenBotLogger } from "@openbot/logging";
-import { calendarDayOf } from "@openbot/team-client/routine-calendar-dates";
+} from "@brewbot/contracts/team-protocol/routine-calendar-v1";
+import { TEAM_PROTOCOL_V2_MAX_JSON_FRAME_BYTES } from "@brewbot/contracts/team-protocol/v2";
+import { TEAM_PROTOCOL_V10 } from "@brewbot/contracts/team-protocol/v10";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { calendarDayOf } from "@brewbot/team-client/routine-calendar-dates";
 
-const log = createOpenBotLogger("routine-calendar-pages-e2e");
+const log = createBrewBotLogger("routine-calendar-pages-e2e");
 const out = resolve(import.meta.dirname, "../.openbot-build/routine-calendar-pages");
 const [file, from, to, timeZone = "UTC"] = process.argv.slice(2);
 assert.ok(

@@ -24,7 +24,7 @@ export function AgentUnreadBadge({
 }) {
   const { format } = useText();
   const [background] = useThemeColor(["background"]);
-  const [plum, cream] = useCSSVariable(["--openbot-felt-plum-bottom", "--openbot-felt-cream"]);
+  const [plum, cream] = useCSSVariable(["--brewbot-felt-plum-bottom", "--brewbot-felt-cream"]);
   const scale = Math.min(avatarSize, LARGEST_BADGE_AVATAR);
   const baseFelt = Math.round(scale * FELT);
   const baseRing = Math.round(scale * RING);

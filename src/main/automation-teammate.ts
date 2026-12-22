@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { AgentSummary } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { ApprovalAutomationPolicy } from "../backend/agent/approval-automation";
 import { keepTeammateApprovals, teammateLimits } from "../backend/agent/teammate-limits";

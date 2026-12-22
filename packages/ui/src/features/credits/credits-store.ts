@@ -11,9 +11,9 @@ import {
   personalCreditServer,
   primaryCreditServer,
   serverCreditBalances,
-} from "@openbot/contracts/credits";
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@brewbot/contracts/credits";
+import type { ServerSummary } from "@brewbot/contracts/ipc";
+import { classifyFailure } from "@brewbot/telemetry";
 import { createEffect, createSignal, createStore } from "solid-js";
 import { currentText } from "../../text";
 import { toast } from "../../toast";

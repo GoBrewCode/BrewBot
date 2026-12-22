@@ -5,18 +5,18 @@ import {
   type HostTurnLimitsInput,
   isHostAgentTaskLimit,
   isHostTurnLimit,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
+import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
 
-const logger = createOpenBotLogger("host-turn-limits");
+const logger = createBrewBotLogger("host-turn-limits");
 
 function savedLimit<T>(name: string, value: unknown, isValid: (value: unknown) => value is T): T | null {
   if (isValid(value)) return value;
   if (value !== null && value !== undefined)
-    logger.warn(`The saved ${name} is not valid. OpenBot uses the default.`, { value });
+    logger.warn(`The saved ${name} is not valid. BrewBot uses the default.`, { value });
   return null;
 }
 

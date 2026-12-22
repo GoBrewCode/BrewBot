@@ -1,4 +1,4 @@
-import { type WorkflowEdge, type WorkflowGraph, workflowLoopEdges } from "@openbot/contracts/ipc";
+import { type WorkflowEdge, type WorkflowGraph, workflowLoopEdges } from "@brewbot/contracts/ipc";
 
 export interface WorkflowLoop {
   body: readonly string[];

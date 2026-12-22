@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/computerUse";
 
 export const messages = {
-  "error.computerUse.noAppToDrag": "Esta versão do OpenBot não tem nenhum aplicativo para arrastar.",
+  "error.computerUse.noAppToDrag": "Esta versão do BrewBot não tem nenhum aplicativo para arrastar.",
   "error.computerUse.helpWindowChanged": "A janela de ajuda de permissões mudou antes de o arrasto começar.",
-  "error.computerUse.noAppToShow": "Esta versão do OpenBot não tem nenhum aplicativo para mostrar.",
+  "error.computerUse.noAppToShow": "Esta versão do BrewBot não tem nenhum aplicativo para mostrar.",
   "error.computerUse.noDriver": "Este computador não tem um driver do Uso do computador.",
   "error.computerUse.socketPathTooLong":
     "O caminho do socket do Uso do computador tem {length} caracteres, e este sistema permite {limit}.",

@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@brewbot/ui/text";
 import { onSettled } from "solid-js";
 import { useAuth } from "../account/account-context";
 import { serverHasAssistance, serverHasFollowUps } from "../servers/server-capabilities";

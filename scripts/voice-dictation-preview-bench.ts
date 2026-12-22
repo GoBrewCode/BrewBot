@@ -2,8 +2,8 @@ import { execFileSync, fork } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
-import { joinTranscriptText, liveSegmentEnd } from "@openbot/ui/voice-segments";
+import { createBrewBotLogger } from "@brewbot/logging";
+import { joinTranscriptText, liveSegmentEnd } from "@brewbot/ui/voice-segments";
 import {
   TRANSCRIPTION_SESSION_CONFIGS,
   transcriptionHostThreads,
@@ -28,7 +28,7 @@ const SPEECH =
 
 type Strategy = "full-preview" | "segmented-preview";
 
-const logger = createOpenBotLogger("voice-dictation-preview-bench");
+const logger = createBrewBotLogger("voice-dictation-preview-bench");
 
 function option(name: string, fallback: string): string {
   return process.argv.find((value) => value.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;

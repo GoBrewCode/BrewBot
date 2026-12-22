@@ -1,4 +1,4 @@
-import type { WorkflowSummary } from "@openbot/contracts/ipc";
+import type { WorkflowSummary } from "@brewbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useRef, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -43,10 +43,10 @@ export function WorkflowRow({
   const { t, format } = useText();
   const { theme } = useUniwind();
   const [muted, control, iconColor, iconBackground] = useCSSVariable([
-    "--openbot-text-grouped-secondary",
-    "--openbot-bg-control",
-    "--openbot-file-default",
-    "--openbot-file-default-soft",
+    "--brewbot-text-grouped-secondary",
+    "--brewbot-bg-control",
+    "--brewbot-file-default",
+    "--brewbot-file-default-soft",
   ]);
   const menu = useRef<MenuComponentRef | null>(null);
   const [width, setWidth] = useState<number>();

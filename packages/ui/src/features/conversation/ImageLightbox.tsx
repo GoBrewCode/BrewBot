@@ -1,8 +1,8 @@
-import { knownImageSize } from "@openbot/contracts/image-size";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { ATTACHMENT_PREVIEW_EDGE } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { Button, ChevronLeft, ChevronRight, Dialog, Spinner, toast, X } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { knownImageSize } from "@brewbot/contracts/image-size";
+import type { AttachmentSummary } from "@brewbot/contracts/ipc";
+import { ATTACHMENT_PREVIEW_EDGE } from "@brewbot/contracts/team-protocol/attachment-preview-v1";
+import { Button, ChevronLeft, ChevronRight, Dialog, Spinner, toast, X } from "@brewbot/ui";
+import { prefersReducedMotion } from "@brewbot/ui/utils";
 import {
   createEffect,
   createMemo,

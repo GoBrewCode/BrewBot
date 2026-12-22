@@ -34,17 +34,17 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   CONVERSATION_PLAN_ITEM_TYPE,
   conversationPlanText,
   isAgentStatus,
   isForeignProviderId,
   isKnownAgentProvider,
-} from "@openbot/contracts/ipc";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { AgentRuntimeSettings } from "@openbot/ui/features/conversation/AgentSettingsPanel";
-import type { MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+} from "@brewbot/contracts/ipc";
+import type { AgentProfile } from "@brewbot/ui/data";
+import type { AgentRuntimeSettings } from "@brewbot/ui/features/conversation/AgentSettingsPanel";
+import type { MarketplacePluginDetail } from "@brewbot/ui/features/settings/marketplace-plugins";
 import type { McpServerConfig } from "../features/servers/mcp-servers";
 
 const STORY_NOW = "2026-08-19T10:00:00.000Z";
@@ -651,7 +651,7 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
   },
   {
     id: "team",
-    name: "OpenBot team",
+    name: "BrewBot team",
     logoUrl: null,
     notificationsMuted: false,
     notificationsMutedUntil: null,
@@ -685,7 +685,7 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
 export const STORY_BROWSER_TABS: BrowserTab[] = [
   {
     id: "browser-tab-docs",
-    title: "OpenBot documentation",
+    title: "BrewBot documentation",
     url: "https://openbot.run/docs",
     loading: false,
     ownerThreadId: "thread-chief",
@@ -721,7 +721,7 @@ export const STORY_HOST_STATUS: HostStatus = {
   configured: true,
   enabledOnLaunch: true,
   serverId: "team",
-  serverName: "OpenBot team",
+  serverName: "BrewBot team",
   logoUrl: null,
   appearance: null,
   apiUrl: "https://team.example.com",
@@ -889,7 +889,7 @@ export const STORY_UPDATE_STATUS: UpdateStatus = {
 };
 
 export const STORY_APP_INFO = {
-  name: "OpenBot",
+  name: "BrewBot",
   version: "0.1.11",
   platform: "darwin" as const,
   variant: "production" as const,
@@ -908,7 +908,7 @@ export const STORY_MARKETPLACE_SKILLS: MarketplaceSkillSummary[] = [
     name: "Release notes",
     description: "Turns a range of commits into a changelog a reader outside the team can follow.",
     category: "documents",
-    creatorName: "OpenBot",
+    creatorName: "BrewBot",
     version: 4,
     installs: 1_284,
     featured: true,
@@ -964,7 +964,7 @@ export const STORY_MARKETPLACE_SKILLS: MarketplaceSkillSummary[] = [
     name: "Source check",
     description: "Follows every citation in a draft and flags the ones that do not say what is claimed.",
     category: "research",
-    creatorName: "OpenBot",
+    creatorName: "BrewBot",
     version: 3,
     installs: 209,
     featured: false,
@@ -1031,7 +1031,7 @@ export const STORY_INSTALLED_SKILLS: Record<string, InstalledSkill[]> = {
       skillId: "openbot-skill-creator",
       slug: "openbot-skill-creator",
       name: "openbot-skill-creator",
-      description: "Create or revise a reusable local OpenBot skill.",
+      description: "Create or revise a reusable local BrewBot skill.",
       installedVersion: 1,
       availableVersion: 1,
       state: "installed",
@@ -1208,7 +1208,7 @@ export const STORY_MARKETPLACE_AGENTS: MarketplaceAgentSummary[] = [
     name: "Release Manager",
     title: "Ships the release",
     description: "Cuts the tag, writes the notes, and watches the rollout until it is green.",
-    creatorName: "OpenBot",
+    creatorName: "BrewBot",
     version: 6,
     installs: 731,
     featured: true,
@@ -1406,7 +1406,7 @@ export const STORY_MARKETPLACE_AGENTS: MarketplaceAgentSummary[] = [
     name: "Contract Reader",
     title: "Finds the clause that matters",
     description: "Reads a long agreement and reports the dates, the duties, and the ways out.",
-    creatorName: "OpenBot",
+    creatorName: "BrewBot",
     version: 3,
     installs: 245,
     featured: false,

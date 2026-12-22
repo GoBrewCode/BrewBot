@@ -40,7 +40,7 @@ export const messages = {
   "email.scope.removedHint": "Poczta zostaje na serwerze poczty.",
   "email.scope.removeTitle": "Usunąć {address}?",
   "email.scope.removeBody":
-    "OpenBot przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
+    "BrewBot przestanie czytać tę skrzynkę. Agenci i członkowie tego serwera stracą do niej dostęp. Poczta zostaje na serwerze poczty.",
   "email.scope.removeConfirm": "Usuń skrzynkę",
   "email.aliases.menu": "Aliasy",
   "email.aliases.title": "Aliasy {address}",
@@ -184,7 +184,7 @@ export const messages = {
   "email.toast.syncTitle": "Wczytywanie poczty {address}",
   "email.toast.syncProgress": "{loaded} z {total}",
   "email.toast.limitedTitle": "Serwer poczty ogranicza {address}",
-  "email.toast.limitedRetry": "OpenBot spróbuje ponownie o {time}",
+  "email.toast.limitedRetry": "BrewBot spróbuje ponownie o {time}",
 
   "email.compose.new": "Nowy e-mail",
   "email.compose.from": "Od",
@@ -306,7 +306,7 @@ export const messages = {
   "email.connect.appPassword": "Hasło aplikacji",
   "email.connect.found": "Znaleziono ustawienia dla {provider}.",
   "email.connect.foundServer": "Znaleziono ustawienia serwera.",
-  "email.connect.notFound": "OpenBot nie znalazł ustawień serwera. Wpisz je poniżej.",
+  "email.connect.notFound": "BrewBot nie znalazł ustawień serwera. Wpisz je poniżej.",
   "email.connect.appPasswordNeeded": "To konto wymaga hasła aplikacji.",
   "email.connect.appPasswordLink": "Utwórz hasło aplikacji",
   "email.connect.servers": "Ustawienia serwera",
@@ -329,7 +329,7 @@ export const messages = {
   "email.link.copyFailed": "Nie udało się skopiować linku.",
   "email.link.unavailable": "Ten e-mail nie ma identyfikatora wiadomości, więc nie może mieć linku.",
   "email.link.notFound":
-    "OpenBot nie może znaleźć tego e-maila. Został usunięty albo jest w skrzynce, której nie widzisz.",
+    "BrewBot nie może znaleźć tego e-maila. Został usunięty albo jest w skrzynce, której nie widzisz.",
   "email.link.openFailed": "Nie udało się otworzyć e-maila.",
-  "email.link.noServer": "Nie jesteś członkiem serwera OpenBot tego e-maila.",
+  "email.link.noServer": "Nie jesteś członkiem serwera BrewBot tego e-maila.",
 } as const satisfies PartialTranslation<typeof source>;

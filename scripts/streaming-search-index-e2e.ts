@@ -3,10 +3,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "streaming-search-index-e2e";
 const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
@@ -39,19 +39,19 @@ function agentSummary(): AgentSummary {
   };
 }
 
-function searchIndexBytes(database: OpenBotDatabase): number {
+function searchIndexBytes(database: BrewBotDatabase): number {
   const row = database.connection
     .prepare("SELECT COALESCE(SUM(LENGTH(block)), 0) AS bytes FROM thread_message_search_data")
     .get();
   return Number(row?.bytes);
 }
 
-function pendingRows(database: OpenBotDatabase): number {
+function pendingRows(database: BrewBotDatabase): number {
   const row = database.connection.prepare("SELECT COUNT(*) AS n FROM thread_message_search_pending").get();
   return Number(row?.n);
 }
 
-function hits(database: OpenBotDatabase, query: string): number {
+function hits(database: BrewBotDatabase, query: string): number {
   return database.searchConversationMessages(query, AGENT_ID).total;
 }
 
@@ -61,10 +61,10 @@ function percentile(values: readonly number[], quantile: number): number {
 }
 
 const root = await mkdtemp(join(tmpdir(), "openbot-streaming-search-"));
-let database: OpenBotDatabase | undefined;
+let database: BrewBotDatabase | undefined;
 try {
   mkdirSync(OUT, { recursive: true });
-  const opened = new OpenBotDatabase(join(root, "user-data"));
+  const opened = new BrewBotDatabase(join(root, "user-data"));
   database = opened;
   await runCauseEffect(opened.initialize());
   opened.replaceAgents("streaming-search:agent", [agentSummary()], "agent.created");

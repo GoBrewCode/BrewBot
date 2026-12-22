@@ -4,7 +4,7 @@ import type {
   SpreadsheetPreviewSession,
   SpreadsheetViewportFrame,
   SpreadsheetViewportInput,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 
 export type SpreadsheetEditRefusal = "too-large" | "sheet-missing" | "not-editable";
 export type SpreadsheetWorkerRefusal = SpreadsheetEditRefusal | "preview-closed";

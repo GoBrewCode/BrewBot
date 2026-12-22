@@ -6,8 +6,8 @@ import {
   type UiConfirmField,
   type UiConfirmBlock as UiConfirmSpec,
   uiConfirmPreviewEditable,
-} from "@openbot/contracts/ui-blocks";
-import { Button, type ButtonProps, NativeSelect, Textarea } from "@openbot/ui";
+} from "@brewbot/contracts/ui-blocks";
+import { Button, type ButtonProps, NativeSelect, Textarea } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, flush, onSettled, Show } from "solid-js";
 import { useText } from "../../../text";

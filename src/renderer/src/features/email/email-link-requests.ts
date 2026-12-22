@@ -1,4 +1,4 @@
-import type { EmailLink } from "@openbot/contracts/email-links";
+import type { EmailLink } from "@brewbot/contracts/email-links";
 import { createSignal, untrack } from "solid-js";
 
 export interface EmailThreadRequest {

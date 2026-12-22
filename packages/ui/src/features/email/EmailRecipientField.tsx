@@ -1,6 +1,6 @@
-import { isEmailAddress } from "@openbot/contracts/ipc";
-import { Button, IconButton, Input, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { isEmailAddress } from "@brewbot/contracts/ipc";
+import { Button, IconButton, Input, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
 import { For, flush } from "solid-js";
 import { recipientsIn, typedRecipients, withRecipients } from "./email-model";
 

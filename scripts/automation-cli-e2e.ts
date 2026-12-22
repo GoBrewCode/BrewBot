@@ -9,10 +9,10 @@ import {
   DEFAULT_AGENT_DEFAULTS,
   type Routine,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { ContextResetBusyError } from "@openbot/contracts/team-protocol/context-reset-v1";
-import { registerSecretValue } from "@openbot/logging";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@brewbot/contracts/ipc";
+import { ContextResetBusyError } from "@brewbot/contracts/team-protocol/context-reset-v1";
+import { registerSecretValue } from "@brewbot/logging";
+import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect } from "effect";
 import { AgentSettingsRefused } from "../src/backend/agent/agent-settings-refused";
 import { AgentInstructionsRefusedError } from "../src/main/agent-instructions-files";
@@ -211,7 +211,7 @@ const options: AutomationServerOptions = {
         ? [
             {
               requestId: "prompt-1",
-              requiresOpenBot: false,
+              requiresBrewBot: false,
               questions: [{ id: "build", header: "Build", question: "Which build?", isSecret: false, options: null }],
               ...openQuestion,
             },
@@ -234,7 +234,7 @@ const options: AutomationServerOptions = {
               },
             ]
           : [],
-      browserTakeovers: waiting ? [{ requestId: "takeover-1", requiresOpenBot: true }] : [],
+      browserTakeovers: waiting ? [{ requestId: "takeover-1", requiresBrewBot: true }] : [],
     };
   },
   respondToLocalAttention: () => Effect.void,

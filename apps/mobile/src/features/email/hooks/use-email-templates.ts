@@ -1,4 +1,4 @@
-import { EMAIL_EMPTY_TEMPLATE_LIBRARY, type EmailSignatureCardEntry } from "@openbot/contracts/ipc";
+import { EMAIL_EMPTY_TEMPLATE_LIBRARY, type EmailSignatureCardEntry } from "@brewbot/contracts/ipc";
 import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

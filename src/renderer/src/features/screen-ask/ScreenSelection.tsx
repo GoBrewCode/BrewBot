@@ -1,7 +1,7 @@
-import type { AgentDockAgent, ScreenAskRect } from "@openbot/contracts/ipc";
-import { IconButton, Scan, X } from "@openbot/ui";
-import { avatarHeadColor } from "@openbot/ui/bloub-avatar";
-import { useText } from "@openbot/ui/text";
+import type { AgentDockAgent, ScreenAskRect } from "@brewbot/contracts/ipc";
+import { IconButton, Scan, X } from "@brewbot/ui";
+import { avatarHeadColor } from "@brewbot/ui/bloub-avatar";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 import { agentPointerImage } from "../../agent-pointer";
 import { ScreenShortcutWelcome } from "./ScreenShortcutWelcome";

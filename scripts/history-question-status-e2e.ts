@@ -2,13 +2,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentPromptResolution, AgentSummary, ConversationMessage } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { AgentPromptResolution, AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { HistoryTools } from "../src/backend/agent/history-tools";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/history-question-status-e2e");
 const AGENT_ID = "asker";
@@ -87,7 +87,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 mkdirSync(userData, { recursive: true });
 mkdirSync(home, { recursive: true });
-const database = new OpenBotDatabase(userData);
+const database = new BrewBotDatabase(userData);
 try {
   await runCauseEffect(database.initialize());
   database.replaceAgents("history-question-status", [agent], "agents.imported");

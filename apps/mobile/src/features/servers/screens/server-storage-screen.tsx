@@ -1,12 +1,12 @@
-import { hostedPlanDisk } from "@openbot/contracts/hosted-servers";
+import { hostedPlanDisk } from "@brewbot/contracts/hosted-servers";
 import {
   CLEARABLE_STORAGE_CATEGORIES,
   type ClearableStorageCategory,
   canAdministerServer,
   type StorageCategory,
-} from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@brewbot/contracts/ipc";
+import { isOneOf } from "@brewbot/contracts/runtime-values";
+import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -311,12 +311,12 @@ export function ServerStorageScreen() {
 
 function useStorageGroupColors(): Record<StorageGroup, string> {
   return {
-    workspaces: String(useCSSVariable("--openbot-chart-storage-workspaces")),
-    files: String(useCSSVariable("--openbot-chart-storage-files")),
-    chats: String(useCSSVariable("--openbot-chart-storage-chats")),
-    downloads: String(useCSSVariable("--openbot-chart-storage-downloads")),
-    runtimes: String(useCSSVariable("--openbot-chart-storage-runtimes")),
-    app: String(useCSSVariable("--openbot-chart-storage-app")),
+    workspaces: String(useCSSVariable("--brewbot-chart-storage-workspaces")),
+    files: String(useCSSVariable("--brewbot-chart-storage-files")),
+    chats: String(useCSSVariable("--brewbot-chart-storage-chats")),
+    downloads: String(useCSSVariable("--brewbot-chart-storage-downloads")),
+    runtimes: String(useCSSVariable("--brewbot-chart-storage-runtimes")),
+    app: String(useCSSVariable("--brewbot-chart-storage-app")),
   };
 }
 

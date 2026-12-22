@@ -44,7 +44,7 @@ export const messages = {
   "mobile.browser.status.ended": "มุมมองสดสิ้นสุดแล้ว",
   "mobile.browser.status.offline": "เซิร์ฟเวอร์ไม่ได้เชื่อมต่อ",
   "mobile.browser.status.noTab": "{name} ไม่มีแท็บเบราว์เซอร์ที่เปิดอยู่",
-  "mobile.browser.status.unsupported": "เซิร์ฟเวอร์นี้แสดงเบราว์เซอร์บนโทรศัพท์ไม่ได้ อัปเดต OpenBot บนเซิร์ฟเวอร์นี้",
+  "mobile.browser.status.unsupported": "เซิร์ฟเวอร์นี้แสดงเบราว์เซอร์บนโทรศัพท์ไม่ได้ อัปเดต BrewBot บนเซิร์ฟเวอร์นี้",
   "mobile.browser.status.off": "เบราว์เซอร์ใช้ไม่ได้ในแอปเวอร์ชันนี้",
   "mobile.browser.notice.copied": "คัดลอกไปยังโทรศัพท์ของคุณแล้ว",
   "mobile.browser.notice.nothingSelected": "ไม่มีสิ่งใดถูกเลือกบนหน้าเว็บ",
@@ -98,5 +98,5 @@ export const messages = {
   "mobile.browser.httpSignIn.username": "ชื่อผู้ใช้",
   "mobile.browser.httpSignIn.password": "รหัสผ่าน",
   "mobile.browser.httpSignIn.submit": "ลงชื่อเข้าใช้",
-  "mobile.browser.httpSignIn.failed": "OpenBot ส่งข้อมูลลงชื่อเข้าใช้ไม่สำเร็จ",
+  "mobile.browser.httpSignIn.failed": "BrewBot ส่งข้อมูลลงชื่อเข้าใช้ไม่สำเร็จ",
 } as const satisfies PartialTranslation<typeof source>;

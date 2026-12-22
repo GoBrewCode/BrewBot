@@ -48,7 +48,7 @@ export const messages = {
   "memory.unknownDate": "日期不詳",
   "memory.clearAll": "清除所有記憶",
   "memory.clearTitle": "清除所有記憶？",
-  "memory.clearDescription": "OpenBot 將永久刪除 {name} 儲存的全部 {total} 條記憶。原始訊息仍保留在對話歷史中。",
+  "memory.clearDescription": "BrewBot 將永久刪除 {name} 儲存的全部 {total} 條記憶。原始訊息仍保留在對話歷史中。",
   "memory.loadFailed": "記憶載入失敗。",
   "memory.saveFailed": "無法儲存記憶。",
   "memory.updateFailed": "無法更新記憶。",

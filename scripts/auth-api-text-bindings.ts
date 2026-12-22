@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 
-const logger = createOpenBotLogger("auth-api-text-bindings");
+const logger = createBrewBotLogger("auth-api-text-bindings");
 
 const TEXT_BINDINGS_LIMIT = 128;
 const LIVE_SECRET_BINDINGS = 53;

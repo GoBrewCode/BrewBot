@@ -1,35 +1,35 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   CHANNEL_CHATS_CAPABILITY,
   canAdministerServer,
   type RoutineCalendarOwner,
   withoutWorkflowBuilder,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@brewbot/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import {
   ROUTINE_CALENDAR_PAGE_ROUTE,
   ROUTINE_CALENDAR_PAGES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/routine-calendar-pages-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-pages-v1";
 import {
   encodeRoutineCalendarWire,
   ROUTINE_CALENDAR_CAPABILITY,
   ROUTINE_CALENDAR_LIMITS,
   ROUTINE_CALENDAR_ROUTES,
   ROUTINE_CALENDAR_TOO_LARGE,
-} from "@openbot/contracts/team-protocol/routine-calendar-v1";
+} from "@brewbot/contracts/team-protocol/routine-calendar-v1";
 import {
   encodeRoutineCalendarWorkflowsWire,
   ROUTINE_CALENDAR_WORKFLOWS_CAPABILITY,
   ROUTINE_CALENDAR_WORKFLOWS_ROUTES,
   ROUTINE_CALENDAR_WORKFLOWS_TOO_LARGE,
-} from "@openbot/contracts/team-protocol/routine-calendar-workflows-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@brewbot/contracts/team-protocol/routine-calendar-workflows-v1";
+import { sourceText } from "@brewbot/i18n/source";
 import {
   buildWorkflowCalendar,
   calendarExpansion,
   type RoutineCalendarSource,
   visitRoutineCalendar,
-} from "@openbot/team-client/routine-calendar";
+} from "@brewbot/team-client/routine-calendar";
 import { Effect } from "effect";
 import type { ChannelService } from "../../backend/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";

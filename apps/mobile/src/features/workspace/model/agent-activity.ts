@@ -1,5 +1,5 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
+import type { AvatarMood } from "@brewbot/brand/bloub-avatar-motion";
+import type { AgentEvent, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
 
 export type MobileAgentWaitReason = "question" | "approval" | "takeover";
 

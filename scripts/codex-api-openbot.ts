@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { join } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
+import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { automaticApiReference } from "../src/backend/agent/api-reference";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -77,11 +77,11 @@ export async function openbotAttempt(
   const { AgentService } = await import("../src/backend/agent-service");
   const { AgentStore } = await import("../src/backend/agent-store");
   const { MailboxStore } = await import("../src/backend/mailbox-store");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
   const temp = await mkdtemp(join(root, "case-"));
   const home = join(temp, "home");
   await mkdir(home);
-  const database = new OpenBotDatabase(join(temp, "data"));
+  const database = new BrewBotDatabase(join(temp, "data"));
   const store = new AgentStore(database.userDataPath, home, database);
   const mailbox = new MailboxStore(database.userDataPath, store.sharedRoot, database);
   const requests: RequestUsage[] = [];

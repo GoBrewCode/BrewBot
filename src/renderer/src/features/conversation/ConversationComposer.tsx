@@ -4,8 +4,8 @@ import {
   isFreeOpencodeModel,
   isKnownAgentProvider,
   OPENCODE_RECOMMENDED_FREE_MODELS,
-} from "@openbot/contracts/agent-providers";
-import { supportedAttachmentExtensions } from "@openbot/contracts/attachment-files";
+} from "@brewbot/contracts/agent-providers";
+import { supportedAttachmentExtensions } from "@brewbot/contracts/attachment-files";
 import {
   type AccountUsageLimit,
   type AgentModelChoice,
@@ -25,7 +25,7 @@ import {
   routineRunsTurn,
   savedCustomModelId,
   whisperModelBytes,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import {
   TEAM_ANY_FILE_ATTACHMENTS_CAPABILITY,
   TEAM_EML_ATTACHMENTS_CAPABILITY,
@@ -33,41 +33,41 @@ import {
   TEAM_MP4_ATTACHMENTS_CAPABILITY,
   TEAM_SVG_ATTACHMENTS_CAPABILITY,
   TEAM_ZIP_ATTACHMENTS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/current";
-import { sourceText } from "@openbot/i18n/source";
-import { spentUsageWindow } from "@openbot/team-client/plan-limits";
-import { Button, buttonVariants, CopyButton, DropdownMenu, Input, toast } from "@openbot/ui";
-import { findModelOption } from "@openbot/ui/components/provider-accounts";
-import { splitServiceName } from "@openbot/ui/components/provider-model-options";
-import { AwaitingReplies } from "@openbot/ui/features/conversation/AwaitingReplies";
-import { ComposerAddMenu } from "@openbot/ui/features/conversation/ComposerAddMenu";
-import { ComposerAttachmentRow } from "@openbot/ui/features/conversation/ComposerAttachmentRow";
-import { ComposerEditor } from "@openbot/ui/features/conversation/ComposerEditor";
-import { ComposerErrorBanner } from "@openbot/ui/features/conversation/ComposerErrorBanner";
+} from "@brewbot/contracts/team-protocol/current";
+import { sourceText } from "@brewbot/i18n/source";
+import { spentUsageWindow } from "@brewbot/team-client/plan-limits";
+import { Button, buttonVariants, CopyButton, DropdownMenu, Input, toast } from "@brewbot/ui";
+import { findModelOption } from "@brewbot/ui/components/provider-accounts";
+import { splitServiceName } from "@brewbot/ui/components/provider-model-options";
+import { AwaitingReplies } from "@brewbot/ui/features/conversation/AwaitingReplies";
+import { ComposerAddMenu } from "@brewbot/ui/features/conversation/ComposerAddMenu";
+import { ComposerAttachmentRow } from "@brewbot/ui/features/conversation/ComposerAttachmentRow";
+import { ComposerEditor } from "@brewbot/ui/features/conversation/ComposerEditor";
+import { ComposerErrorBanner } from "@brewbot/ui/features/conversation/ComposerErrorBanner";
 import {
   ComposerNotice,
   ComposerSignInNotice,
   ComposerUpdateNotice,
   ComposerUsageLimitNotice,
-} from "@openbot/ui/features/conversation/ComposerNotice";
-import { ComposerReplyPreview } from "@openbot/ui/features/conversation/ComposerReplyPreview";
+} from "@brewbot/ui/features/conversation/ComposerNotice";
+import { ComposerReplyPreview } from "@brewbot/ui/features/conversation/ComposerReplyPreview";
 import {
   ComposerSendControl,
   type ComposerSendVoice,
   ComposerVoiceCallButton,
-} from "@openbot/ui/features/conversation/ComposerSendControl";
-import { ComposerStackCard } from "@openbot/ui/features/conversation/ComposerStackCard";
+} from "@brewbot/ui/features/conversation/ComposerSendControl";
+import { ComposerStackCard } from "@brewbot/ui/features/conversation/ComposerStackCard";
 import {
   ComposerCompactionNotice,
   ContextUsageMeter,
   contextUsageView,
-} from "@openbot/ui/features/conversation/ContextUsage";
-import { type OpenWaitItem, OpenWaits } from "@openbot/ui/features/conversation/OpenWaits";
-import { SpeakingBar } from "@openbot/ui/features/conversation/SpeakingBar";
-import { localizeTeammateAnswer, teammateTurnIds } from "@openbot/ui/features/conversation/teammate-reply-labels";
-import { ComposerVoiceControls } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { useText } from "@openbot/ui/text";
-import { usesTouchLayout } from "@openbot/ui/utils";
+} from "@brewbot/ui/features/conversation/ContextUsage";
+import { type OpenWaitItem, OpenWaits } from "@brewbot/ui/features/conversation/OpenWaits";
+import { SpeakingBar } from "@brewbot/ui/features/conversation/SpeakingBar";
+import { localizeTeammateAnswer, teammateTurnIds } from "@brewbot/ui/features/conversation/teammate-reply-labels";
+import { ComposerVoiceControls } from "@brewbot/ui/features/conversation/VoiceRecordingMorph";
+import { useText } from "@brewbot/ui/text";
+import { usesTouchLayout } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, createStore, For, Loading, lazy, Show, snapshot } from "solid-js";
 import { reportErrorBanner, reportNotification } from "../../error-reports";
 import { deviceSendShortcut, sendShortcutAriaKey, sendShortcutHintKey } from "../../send-shortcut-preference";
@@ -1177,7 +1177,7 @@ function openWaitItems(waits: readonly AgentWait[], queue: QueueSnapshot | undef
 }
 
 const QueuePanel = lazy(() =>
-  import("@openbot/ui/features/conversation/QueuePanel").then((module) => ({ default: module.QueuePanel })),
+  import("@brewbot/ui/features/conversation/QueuePanel").then((module) => ({ default: module.QueuePanel })),
 );
 
 function opencodeModelName(option: ClientAgentModelOption): string {

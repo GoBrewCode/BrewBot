@@ -1,4 +1,4 @@
-import type { ChannelTask } from "@openbot/contracts/ipc";
+import type { ChannelTask } from "@brewbot/contracts/ipc";
 import * as Crypto from "expo-crypto";
 import { useCallback, useRef, useState } from "react";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

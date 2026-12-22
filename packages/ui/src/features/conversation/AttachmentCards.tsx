@@ -1,5 +1,5 @@
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import { type AttachmentSummary, canPreviewAttachment } from "@openbot/contracts/ipc";
+import { attachmentMimeTypeForName, playableMediaKind } from "@brewbot/contracts/attachment-files";
+import { type AttachmentSummary, canPreviewAttachment } from "@brewbot/contracts/ipc";
 import {
   AudioLines,
   Button,
@@ -14,7 +14,7 @@ import {
   RadialProgress,
   RefreshCw,
   Stop,
-} from "@openbot/ui";
+} from "@brewbot/ui";
 import { createEffect, createSignal, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { attachmentReferenceTone } from "./AttachmentReference";

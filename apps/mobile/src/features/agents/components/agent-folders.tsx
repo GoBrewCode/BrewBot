@@ -13,7 +13,7 @@ import {
   agentProviderDescriptor,
   isWholeDrivePath,
   typedHostFolder,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { keepPreviousData, type UseQueryResult, useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";

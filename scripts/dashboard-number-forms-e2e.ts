@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import type { DashboardCard } from "@openbot/contracts/ipc";
+import type { DashboardCard } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import { type AgentDashboard, dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";

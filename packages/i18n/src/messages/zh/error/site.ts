@@ -5,7 +5,7 @@ export const messages = {
   "error.site.absolutePath": "请选择网站目录的绝对路径。",
   "error.site.rootSymlink": "托管网站中不允许使用符号链接。",
   "error.site.notDirectory": "网站源必须是目录。",
-  "error.site.outsideWorkspace": "网站必须位于该助手的工作区或 OpenBot Shared 内。",
+  "error.site.outsideWorkspace": "网站必须位于该助手的工作区或 BrewBot Shared 内。",
   "error.site.packageJsonInvalid": "该网站的 package.json 无效。",
   "error.site.astroServerOutput": "Astro 需要使用静态输出。",
   "error.site.astroAdapter": "不允许使用 Astro 服务器适配器和 React 集成。",

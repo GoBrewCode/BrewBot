@@ -8,7 +8,7 @@ import {
   type ConversationTraceStep,
   isReasoningEffort,
   type RoutineSchedule,
-} from "@openbot/contracts/ipc";
+} from "@brewbot/contracts/ipc";
 import { Schema } from "effect";
 import { withBackgroundEffort } from "../src/backend/agent/background-model";
 import {

@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from "@openbot/ui";
+import { Button, type ButtonProps } from "@brewbot/ui";
 import { createEffect, createSignal, onSettled } from "solid-js";
 
 export interface UiHoldButtonProps extends Pick<ButtonProps, "variant" | "children"> {

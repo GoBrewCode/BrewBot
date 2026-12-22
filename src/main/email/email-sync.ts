@@ -1,4 +1,4 @@
-import type { EmailFolderRole, EmailListInput } from "@openbot/contracts/ipc";
+import type { EmailFolderRole, EmailListInput } from "@brewbot/contracts/ipc";
 import { Deferred, Effect, Exit, Scope } from "effect";
 import type { FolderList } from "./email-folders";
 import type { EmailError } from "./email-operations";

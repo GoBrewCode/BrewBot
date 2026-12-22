@@ -1,12 +1,12 @@
 .credits-rail-star {
   transition:
-    rotate var(--openbot-duration-overlay) var(--openbot-ease-out),
-    scale var(--openbot-duration-overlay) var(--openbot-ease-out);
+    rotate var(--brewbot-duration-overlay) var(--brewbot-ease-out),
+    scale var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 .credits-rail-chip .credit-star,
 .credits-rail-head-star .credit-star {
-  transition: fill var(--openbot-duration-hover) var(--openbot-ease-out);
+  transition: fill var(--brewbot-duration-hover) var(--brewbot-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -19,11 +19,11 @@
 .window-rail-card.credits-rail-card {
   display: grid;
   width: min-content;
-  min-width: min(340px, calc(100vw - var(--openbot-space-4)));
-  max-height: min(calc(100dvh - var(--openbot-space-4)), var(--kb-popper-content-available-height, 100dvh));
+  min-width: min(340px, calc(100vw - var(--brewbot-space-4)));
+  max-height: min(calc(100dvh - var(--brewbot-space-4)), var(--kb-popper-content-available-height, 100dvh));
   overflow: auto;
-  padding: var(--openbot-space-1);
-  gap: var(--openbot-space-1);
+  padding: var(--brewbot-space-1);
+  gap: var(--brewbot-space-1);
   box-shadow: 0 0 0 1px var(--ui-menu-edge);
 }
 
@@ -40,23 +40,23 @@
   }
 
   .credits-rail-chip:hover .credits-rail-tile {
-    background: var(--openbot-bg-control-hover);
+    background: var(--brewbot-bg-control-hover);
   }
 }
 
 .credits-rail-tile {
   display: flex;
-  width: var(--openbot-control-lg);
-  height: var(--openbot-control-lg);
+  width: var(--brewbot-control-lg);
+  height: var(--brewbot-control-lg);
   align-items: center;
   justify-content: center;
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-transparent);
-  transition: background-color var(--openbot-duration-hover) var(--openbot-ease-out);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-transparent);
+  transition: background-color var(--brewbot-duration-hover) var(--brewbot-ease-out);
 }
 
 .credits-rail-chip:is([data-open], [aria-current="page"]) .credits-rail-tile {
-  background: var(--openbot-bg-control-active);
+  background: var(--brewbot-bg-control-active);
 }
 
 .credits-rail-tile .credits-rail-star {
@@ -69,53 +69,53 @@
   min-width: 26px;
   margin-top: -9px;
   padding: 2px 5px;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-credit-star);
-  box-shadow: 0 0 0 2px var(--openbot-bg-frame);
-  color: var(--openbot-credit-tile-ink);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-bold);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-credit-star);
+  box-shadow: 0 0 0 2px var(--brewbot-bg-frame);
+  color: var(--brewbot-credit-tile-ink);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 14px;
   text-align: center;
 }
 
 .credits-rail-count:is([data-compact], [data-elsewhere]) {
-  padding-inline: var(--openbot-space-1);
-  font-size: var(--openbot-text-xs);
+  padding-inline: var(--brewbot-space-1);
+  font-size: var(--brewbot-text-xs);
 }
 
 .credits-rail-count[data-elsewhere] {
   width: max-content;
-  max-width: calc(var(--openbot-space-6) * 2);
-  font-weight: var(--openbot-weight-medium);
+  max-width: calc(var(--brewbot-space-6) * 2);
+  font-weight: var(--brewbot-weight-medium);
   white-space: normal;
 }
 
 .credits-rail-chip[data-agents="off"] .credits-rail-star .credit-star {
-  fill: var(--openbot-text-muted);
+  fill: var(--brewbot-text-muted);
 }
 
 .credits-rail-chip[data-agents="off"] .credits-rail-count,
 .credits-rail-chip[data-empty] .credits-rail-count {
-  background: var(--openbot-bg-control-active);
-  color: var(--openbot-text-secondary);
+  background: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-secondary);
 }
 
 .credits-rail-row {
   display: flex;
   width: 100%;
-  min-height: var(--openbot-control-md);
+  min-height: var(--brewbot-control-md);
   align-items: center;
-  gap: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-sm);
-  padding-inline: var(--openbot-space-2);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-regular);
-  line-height: var(--openbot-leading-md);
+  gap: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-sm);
+  padding-inline: var(--brewbot-space-2);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-regular);
+  line-height: var(--brewbot-leading-md);
   cursor: pointer;
-  transition: background-color var(--openbot-duration-hover) var(--openbot-ease-out);
+  transition: background-color var(--brewbot-duration-hover) var(--brewbot-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -136,7 +136,7 @@
 
 .credits-rail-move-icon {
   flex: none;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .credits-rail-head-icon {
@@ -145,49 +145,49 @@
   height: 20px;
   flex: none;
   place-items: center;
-  color: var(--openbot-text-muted);
+  color: var(--brewbot-text-muted);
 }
 
 .credits-rail-head-icon > svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
 }
 
 .credits-rail-switch.ui-switch {
-  background: var(--openbot-bg-control-active);
-  box-shadow: inset 0 0 0 1px var(--openbot-border-strong);
+  background: var(--brewbot-bg-control-active);
+  box-shadow: inset 0 0 0 1px var(--brewbot-border-strong);
 }
 
 .credits-rail-switch.ui-switch[data-checked] {
   background: linear-gradient(
     135deg,
-    color-mix(in oklab, var(--openbot-credit-star) 62%, var(--openbot-surface-light)),
-    var(--openbot-credit-star)
+    color-mix(in oklab, var(--brewbot-credit-star) 62%, var(--brewbot-surface-light)),
+    var(--brewbot-credit-star)
   );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--openbot-credit-tile-ink) 14%, var(--openbot-transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brewbot-credit-tile-ink) 14%, var(--brewbot-transparent));
 }
 
 .credits-rail-switch .ui-switch-thumb {
-  background: var(--openbot-text-muted);
+  background: var(--brewbot-text-muted);
   box-shadow: none;
 }
 
 .credits-rail-switch .ui-switch-thumb[data-checked] {
-  background: var(--openbot-credit-tile-ink);
+  background: var(--brewbot-credit-tile-ink);
 }
 
 .credits-rail-switch .ui-switch-thumb::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--openbot-bg-control-active);
+  background: var(--brewbot-bg-control-active);
   clip-path: polygon(50% 19%, 56.8% 43.2%, 81% 50%, 56.8% 56.8%, 50% 81%, 43.2% 56.8%, 19% 50%, 43.2% 43.2%);
   rotate: calc(var(--ui-switch-position, 0) * 180deg);
-  transition: background-color var(--openbot-duration-fast) var(--openbot-ease-out);
+  transition: background-color var(--brewbot-duration-fast) var(--brewbot-ease-out);
 }
 
 .credits-rail-switch .ui-switch-thumb[data-checked]::after {
-  background: var(--openbot-credit-star);
+  background: var(--brewbot-credit-star);
 }
 
 .credits-rail-body {
@@ -205,19 +205,19 @@
 .credits-rail-wallet {
   display: flex;
   align-items: baseline;
-  gap: var(--openbot-space-1-5);
+  gap: var(--brewbot-space-1-5);
   contain: inline-size;
-  padding: var(--openbot-space-3) var(--openbot-space-2) 0;
+  padding: var(--brewbot-space-3) var(--brewbot-space-2) 0;
   overflow-wrap: anywhere;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
-  line-height: var(--openbot-leading-sm);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .credits-rail-wallet > span {
   flex: none;
-  color: var(--openbot-text-primary);
+  color: var(--brewbot-text-primary);
 }
 
 .credits-rail-wallet > bdi {
@@ -227,36 +227,36 @@
 }
 
 .credits-rail-wallet > span:not(:only-child)::after {
-  margin-inline-start: var(--openbot-space-1-5);
-  color: var(--openbot-text-secondary);
+  margin-inline-start: var(--brewbot-space-1-5);
+  color: var(--brewbot-text-secondary);
   content: "·";
 }
 
 .credits-rail-head {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-3) var(--openbot-space-2) 10px;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-3) var(--brewbot-space-2) 10px;
 }
 
 .credits-rail-wallet + .credits-rail-head {
-  padding-block-start: var(--openbot-space-1);
+  padding-block-start: var(--brewbot-space-1);
 }
 
 .credits-rail-welcome {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--brewbot-space-2);
   margin: 0;
-  padding: 0 var(--openbot-space-2) var(--openbot-space-2);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  padding: 0 var(--brewbot-space-2) var(--brewbot-space-2);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
 }
 
 .credits-rail-welcome svg {
   width: 14px;
   height: 14px;
-  color: var(--openbot-credit-max);
+  color: var(--brewbot-credit-max);
 }
 
 .credits-rail-head .credits-rail-head-icon > .credits-rail-head-star {
@@ -265,7 +265,7 @@
 }
 
 .credits-rail-body[data-agents="off"] .credits-rail-head-star .credit-star {
-  fill: var(--openbot-text-muted);
+  fill: var(--brewbot-text-muted);
 }
 
 .credits-rail-amount {
@@ -273,100 +273,100 @@
   min-width: 0;
   flex: 1;
   align-items: baseline;
-  gap: var(--openbot-space-1);
+  gap: var(--brewbot-space-1);
 }
 
 .credits-rail-number {
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-3xl);
-  font-weight: var(--openbot-weight-semibold);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-3xl);
+  font-weight: var(--brewbot-weight-semibold);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .credits-rail-unit {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
 }
 
 .credits-rail-rows {
   display: grid;
-  margin-inline: calc(-1 * var(--openbot-space-1));
-  padding: var(--openbot-space-1) var(--openbot-space-1) 0;
-  border-top: 1px solid var(--openbot-border);
+  margin-inline: calc(-1 * var(--brewbot-space-1));
+  padding: var(--brewbot-space-1) var(--brewbot-space-1) 0;
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .credit-balances-panel {
   contain: inline-size;
-  padding-block: var(--openbot-space-1);
-  border-top: 1px solid var(--openbot-border);
+  padding-block: var(--brewbot-space-1);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .credit-balances-heading {
-  padding: var(--openbot-space-2) var(--openbot-space-2) var(--openbot-space-1);
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  padding: var(--brewbot-space-2) var(--brewbot-space-2) var(--brewbot-space-1);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .credit-balances-list + .credit-balances-heading {
-  margin-block-start: var(--openbot-space-1);
-  border-top: 1px solid var(--openbot-border);
+  margin-block-start: var(--brewbot-space-1);
+  border-top: 1px solid var(--brewbot-border);
 }
 
 .credit-balances-list {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   grid-auto-rows: max-content;
-  column-gap: var(--openbot-space-2);
+  column-gap: var(--brewbot-space-2);
   padding: 0;
   margin: 0;
   list-style: none;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
 }
 
 .credit-balances-row {
-  --server-plush-logo-size: var(--openbot-space-6);
+  --server-plush-logo-size: var(--brewbot-space-6);
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  min-height: var(--openbot-control-lg);
-  padding-inline: var(--openbot-space-2);
+  min-height: var(--brewbot-control-lg);
+  padding-inline: var(--brewbot-space-2);
 }
 
 .credit-balances-copy {
   display: grid;
   min-width: 0;
-  gap: var(--openbot-space-0-5);
+  gap: var(--brewbot-space-0-5);
   overflow-wrap: anywhere;
 }
 
 .credit-balances-role {
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-xs);
+  line-height: var(--brewbot-leading-xs);
 }
 
 .credit-balances-row .credit-amount {
   justify-self: end;
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
 }
 
 .credit-balances-row .ui-button {
-  min-width: calc(2 * var(--openbot-control-xl));
-  font-size: var(--openbot-text-sm);
+  min-width: calc(2 * var(--brewbot-control-xl));
+  font-size: var(--brewbot-text-sm);
 }
 
 .credit-balances-panel .credit-balances-all {
   height: auto;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-medium);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
   white-space: normal;
 }
 
@@ -374,8 +374,8 @@
   display: flex;
   flex-direction: column;
   width: min(480px, 100%);
-  max-height: calc(100dvh - var(--openbot-space-8) * 2);
-  gap: var(--openbot-space-3);
+  max-height: calc(100dvh - var(--brewbot-space-8) * 2);
+  gap: var(--brewbot-space-3);
 }
 
 .credit-balances-dialog .ui-input {
@@ -384,26 +384,26 @@
 
 .credit-balances-dialog .credit-balances-list {
   min-height: 0;
-  height: min(72dvh, calc(16 * var(--openbot-control-xl)));
+  height: min(72dvh, calc(16 * var(--brewbot-control-xl)));
   overflow-y: auto;
   overscroll-behavior: contain;
   align-content: start;
-  row-gap: var(--openbot-space-1);
+  row-gap: var(--brewbot-space-1);
 }
 
 .credit-balances-no-match {
   grid-column: 1 / -1;
-  padding: var(--openbot-space-2);
+  padding: var(--brewbot-space-2);
   overflow-wrap: anywhere;
 }
 
 .credit-balances-dialog .credit-balances-row {
-  padding-block: var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
+  padding-block: var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
 }
 
 .credit-balances-row[data-current] {
-  background: var(--openbot-bg-control);
+  background: var(--brewbot-bg-control);
 }
 
 .credits-rail-glow {
@@ -429,20 +429,20 @@
   filter: blur(6px);
   opacity: 0.9;
   transition:
-    inset var(--openbot-duration-overlay) var(--openbot-ease-out),
-    filter var(--openbot-duration-overlay) var(--openbot-ease-out),
-    opacity var(--openbot-duration-overlay) var(--openbot-ease-out);
+    inset var(--brewbot-duration-overlay) var(--brewbot-ease-out),
+    filter var(--brewbot-duration-overlay) var(--brewbot-ease-out),
+    opacity var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
 .credits-rail-glow-ring {
-  background-color: color-mix(in srgb, var(--openbot-credit-star) 22%, var(--openbot-transparent));
+  background-color: color-mix(in srgb, var(--brewbot-credit-star) 22%, var(--brewbot-transparent));
 }
 
 .credits-rail-glow-fill {
   position: absolute;
   inset: var(--credits-rail-glow-width);
   border-radius: inherit;
-  background-color: var(--openbot-credit-tile-ink);
+  background-color: var(--brewbot-credit-tile-ink);
 }
 
 .credits-rail-spin {
@@ -459,19 +459,19 @@
 .credits-rail-spin-a {
   background: conic-gradient(
     from 0deg,
-    var(--openbot-transparent) 0deg 14deg,
-    var(--openbot-file-red) 20deg,
-    var(--openbot-file-yellow) 30deg,
-    var(--openbot-paper) 40deg,
-    var(--openbot-file-teal) 50deg,
-    var(--openbot-file-blue) 58deg,
-    var(--openbot-transparent) 68deg 164deg,
-    var(--openbot-file-blue) 170deg,
-    var(--openbot-file-teal) 178deg,
-    var(--openbot-paper) 186deg,
-    var(--openbot-file-yellow) 194deg,
-    var(--openbot-file-red) 200deg,
-    var(--openbot-transparent) 208deg
+    var(--brewbot-transparent) 0deg 14deg,
+    var(--brewbot-file-red) 20deg,
+    var(--brewbot-file-yellow) 30deg,
+    var(--brewbot-paper) 40deg,
+    var(--brewbot-file-teal) 50deg,
+    var(--brewbot-file-blue) 58deg,
+    var(--brewbot-transparent) 68deg 164deg,
+    var(--brewbot-file-blue) 170deg,
+    var(--brewbot-file-teal) 178deg,
+    var(--brewbot-paper) 186deg,
+    var(--brewbot-file-yellow) 194deg,
+    var(--brewbot-file-red) 200deg,
+    var(--brewbot-transparent) 208deg
   );
   animation: credits-rail-spin-a 10.3s var(--credits-rail-glow-ease) infinite;
 }
@@ -479,12 +479,12 @@
 .credits-rail-spin-b {
   background: conic-gradient(
     from 0deg,
-    var(--openbot-transparent) 0deg 244deg,
-    var(--openbot-file-yellow) 250deg,
-    var(--openbot-paper) 262deg,
-    var(--openbot-file-teal) 276deg,
-    var(--openbot-file-blue) 290deg,
-    var(--openbot-transparent) 300deg
+    var(--brewbot-transparent) 0deg 244deg,
+    var(--brewbot-file-yellow) 250deg,
+    var(--brewbot-paper) 262deg,
+    var(--brewbot-file-teal) 276deg,
+    var(--brewbot-file-blue) 290deg,
+    var(--brewbot-transparent) 300deg
   );
   animation: credits-rail-spin-b 12.7s var(--credits-rail-glow-ease) infinite;
 }
@@ -492,11 +492,11 @@
 .credits-rail-spin-c {
   background: conic-gradient(
     from 0deg,
-    var(--openbot-transparent) 0deg 90deg,
-    var(--openbot-file-red) 96deg,
-    var(--openbot-paper) 104deg,
-    var(--openbot-file-blue) 112deg,
-    var(--openbot-transparent) 120deg
+    var(--brewbot-transparent) 0deg 90deg,
+    var(--brewbot-file-red) 96deg,
+    var(--brewbot-paper) 104deg,
+    var(--brewbot-file-blue) 112deg,
+    var(--brewbot-transparent) 120deg
   );
   animation: credits-rail-spin-c 7.9s var(--credits-rail-glow-ease) infinite;
 }
@@ -504,9 +504,9 @@
 .credits-rail-spin-d {
   background: conic-gradient(
     from 0deg,
-    var(--openbot-transparent) 0deg 30deg,
-    color-mix(in srgb, var(--openbot-paper) 75%, var(--openbot-transparent)) 75deg 120deg,
-    var(--openbot-transparent) 200deg
+    var(--brewbot-transparent) 0deg 30deg,
+    color-mix(in srgb, var(--brewbot-paper) 75%, var(--brewbot-transparent)) 75deg 120deg,
+    var(--brewbot-transparent) 200deg
   );
   animation: credits-rail-spin-d 15.1s var(--credits-rail-glow-ease) infinite;
 }
@@ -634,10 +634,10 @@
 .credits-rail-buy {
   position: relative;
   isolation: isolate;
-  border-radius: var(--openbot-radius-pill);
-  background: var(--openbot-transparent);
-  color: var(--openbot-paper);
-  font-weight: var(--openbot-weight-semibold);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-transparent);
+  color: var(--brewbot-paper);
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .credits-rail-buy :is(.credits-rail-glow-haze, .credits-rail-glow-ring)::before {
@@ -649,24 +649,24 @@
   translate: -50% -50%;
   background: conic-gradient(
     from 0deg,
-    var(--openbot-file-red),
-    var(--openbot-file-yellow),
-    var(--openbot-file-teal),
-    var(--openbot-file-blue),
-    var(--openbot-credit-star),
-    var(--openbot-file-red)
+    var(--brewbot-file-red),
+    var(--brewbot-file-yellow),
+    var(--brewbot-file-teal),
+    var(--brewbot-file-blue),
+    var(--brewbot-credit-star),
+    var(--brewbot-file-red)
   );
   content: "";
   mix-blend-mode: screen;
   opacity: 0;
-  transition: opacity var(--openbot-duration-overlay) var(--openbot-ease-out);
+  transition: opacity var(--brewbot-duration-overlay) var(--brewbot-ease-out);
   animation: credits-rail-spin-b 12.7s var(--credits-rail-glow-ease) infinite;
   will-change: rotate;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .credits-rail-buy:hover:not(:disabled):not([data-disabled]) {
-    background: var(--openbot-transparent);
+    background: var(--brewbot-transparent);
   }
 
   .credits-rail-buy:hover:not(:disabled):not([data-disabled]) .credits-rail-glow-haze {
@@ -684,8 +684,8 @@
 .credits-rail-buy-star {
   position: relative;
   display: inline-grid;
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
   flex: none;
 }
 
@@ -707,7 +707,7 @@
 }
 
 .credits-rail-star-haze > .credits-rail-star-light {
-  background-color: var(--openbot-credit-star);
+  background-color: var(--brewbot-credit-star);
 }
 
 .credits-rail-star-light .credits-rail-spin {
@@ -717,7 +717,7 @@
 }
 
 .credits-rail-buy-star > .credits-rail-star-light {
-  background-color: var(--openbot-paper);
+  background-color: var(--brewbot-paper);
 }
 
 :root[data-openbot-ambient-motion-paused] .credits-rail-spin,

@@ -1,4 +1,4 @@
-import { CUSTOM_WIDGET_LIMITS, customWidgetText } from "@openbot/contracts/custom-widgets";
+import { CUSTOM_WIDGET_LIMITS, customWidgetText } from "@brewbot/contracts/custom-widgets";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";

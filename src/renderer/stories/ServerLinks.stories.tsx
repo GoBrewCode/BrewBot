@@ -1,5 +1,5 @@
-import { SERVER_APPEARANCE_SHAPES, type ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { type ServerLinkNode, type ServerLinkState, ServerLinks } from "@openbot/ui/features/servers/ServerLinks";
+import { SERVER_APPEARANCE_SHAPES, type ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
+import { type ServerLinkNode, type ServerLinkState, ServerLinks } from "@brewbot/ui/features/servers/ServerLinks";
 import { createStore } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

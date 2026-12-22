@@ -2,7 +2,7 @@ import {
   FOLLOW_UP_LIMITS,
   type FollowUpItem,
   type FollowUpSettings as Settings,
-} from "@openbot/contracts/team-protocol/follow-ups-v1";
+} from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import {
   followUpDateFormat,
   followUpInstant,
@@ -15,7 +15,7 @@ import {
   removeUnusedSources,
   toggleChoice,
   unavailableReason,
-} from "@openbot/team-client/follow-ups";
+} from "@brewbot/team-client/follow-ups";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useState } from "react";
@@ -217,7 +217,7 @@ export function FollowUpSettings({
   const { t, format } = useText();
   const { theme } = useUniwind();
   const dark = theme === "dark";
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--brewbot-accent"));
   const [base, setBase] = useState(() => ({
     revision: snapshot.revision,
     settings: { ...snapshot.settings, enabled: snapshot.included },
