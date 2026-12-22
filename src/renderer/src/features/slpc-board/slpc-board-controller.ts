@@ -58,6 +58,9 @@ export function createSlpcBoardController(port: SlpcBoardPort) {
 
   async function reload(): Promise<void> {
     const run = ++loadRun;
+    // shortcut: one microtask keeps the first load out of the component body's owned scope (R-SB-13); upgrade to an explicit ownedWrite only if ordering matters.
+    await Promise.resolve();
+    if (disposed || run !== loadRun) return;
     if (status() !== "ready") setStatus("loading");
     try {
       const [overview, result] = await Promise.all([port.overview(), port.items(toItemsInput(filter(), page()))]);
