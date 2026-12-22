@@ -4,6 +4,7 @@ import type {
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
+  SlpcListItem,
   SlpcOverview,
   SlpcState,
   SlpcWorkItem,
@@ -24,6 +25,10 @@ const COUNTS: Record<SlpcState, number> = {
   Blocked: 0,
   Removed: 0,
 };
+
+function withCounts(item: SlpcWorkItem): SlpcListItem {
+  return { ...item, childTotal: 0, childDone: 0 };
+}
 
 function demoItem(id: number): SlpcWorkItem {
   return {
@@ -71,7 +76,7 @@ function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
     },
     items: async (input): Promise<SlpcItemPage> => {
       calls.items.push(input);
-      return { items: [demoItem(1), demoItem(2)], total: 2, page: input.page ?? 1 };
+      return { items: [withCounts(demoItem(1)), withCounts(demoItem(2))], total: 2, page: input.page ?? 1 };
     },
     item: async (itemId) => detailOf(demoItem(itemId)),
     apply: async (change): Promise<SlpcApplyResult> => {

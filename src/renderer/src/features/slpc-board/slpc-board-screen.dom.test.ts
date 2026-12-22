@@ -1,5 +1,12 @@
-import type { SlpcItemPage, SlpcOverview } from "@brewbot/contracts/ipc";
-import { render, screen, waitFor } from "@solidjs/testing-library";
+import type {
+  SlpcApproveInput,
+  SlpcApproveResult,
+  SlpcItemPage,
+  SlpcItemsInput,
+  SlpcListItem,
+  SlpcOverview,
+} from "@brewbot/contracts/ipc";
+import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
 import type { SlpcBoardHost } from "./slpc-board-port";
@@ -37,5 +44,130 @@ describe("R-SB-13 page loads inside a component scope", () => {
     await waitFor(() => expect(overview).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(items).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
+  });
+});
+
+const GROUPS = [
+  { id: "group-1", name: "Demo group" },
+  { id: "group-2", name: "Second group" },
+];
+
+function waitingItem(id: number, channelId: string): SlpcListItem {
+  return {
+    id,
+    type: "Task",
+    title: `Waiting ${id}`,
+    description: "",
+    acceptanceCriteria: "The form submits.",
+    state: "New",
+    priority: "P2",
+    severity: null,
+    parentId: null,
+    assigneeAgentId: null,
+    assigneeLabel: null,
+    worktreePath: null,
+    worktreeBranch: null,
+    specPath: null,
+    channelId,
+    rootTaskId: null,
+    approvedAt: null,
+    approvedBy: null,
+    goal: false,
+    taskOutcome: null,
+    qcTaskId: null,
+    createdAt: "2026-12-01T00:00:00.000Z",
+    updatedAt: "2026-12-01T00:00:00.000Z",
+    childTotal: 0,
+    childDone: 0,
+  };
+}
+
+function groupedHost() {
+  let all: SlpcListItem[] = [
+    waitingItem(1, "group-1"),
+    waitingItem(2, "group-1"),
+    waitingItem(3, "group-2"),
+    waitingItem(4, "group-2"),
+  ];
+  const listeners = new Set<() => void>();
+  const overview = vi.fn(
+    async (): Promise<SlpcOverview> => ({
+      stateCounts: { New: all.length, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
+      pendingApproval: all.filter((item) => item.approvedAt === null).length,
+    }),
+  );
+  const items = vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {
+    const filter = input.filter ?? {};
+    const shown = all.filter(
+      (item) =>
+        (filter.channelId === undefined || item.channelId === filter.channelId) &&
+        (filter.approval !== "pending" || item.approvedAt === null),
+    );
+    return { items: shown, total: shown.length, page: 1 };
+  });
+  const approve = vi.fn(async (input: SlpcApproveInput): Promise<SlpcApproveResult> => {
+    const ids = new Set(input.items.map((entry) => entry.itemId));
+    all = all.map((item) =>
+      ids.has(item.id) ? { ...item, approvedAt: "2026-12-02T09:00:00.000Z", approvedBy: "you" } : item,
+    );
+    for (const listener of listeners) listener();
+    return { items: input.items.map((entry) => ({ itemId: entry.itemId, approved: true, error: null, item: null })) };
+  });
+  const host: SlpcBoardHost = {
+    overview,
+    items,
+    item: vi.fn(async () => null),
+    apply: vi.fn(async () => ({ itemId: null, item: null })),
+    settings: vi.fn(async () => ({ enabled: true })),
+    setSettings: vi.fn(async (input) => input),
+    roles: vi.fn(async () => []),
+    setRole: vi.fn(async () => []),
+    newGoal: vi.fn(async () => ({ itemId: null, item: null })),
+    approve,
+    dropItem: vi.fn(async () => ({ itemId: null, item: null })),
+    askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    onChanged: vi.fn((next: () => void) => {
+      listeners.add(next);
+      return () => listeners.delete(next);
+    }),
+  };
+  return { host, overview, approve };
+}
+
+describe("R-SW-13 plan panels on the Harness page", () => {
+  it("R-SW-13 waiting for approval with no group filter shows one plan panel per group", async () => {
+    const { host } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
+    fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
+    await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(2));
+    expect(screen.getByText("Demo group")).toBeTruthy();
+    expect(screen.getByText("Second group")).toBeTruthy();
+  });
+
+  it("R-SW-13 waiting for approval with one group filter shows one plan panel", async () => {
+    const { host } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
+    fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
+    const trigger = await screen.findByRole("button", { name: "Group" });
+    fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
+    fireEvent.click(trigger);
+    fireEvent.click(await screen.findByRole("option", { name: "Second group" }));
+    await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(1));
+    expect(screen.getByRole("button", { name: "Group: Second group" })).toBeTruthy();
+  });
+
+  it("R-SW-13 approving in a panel refreshes the waiting count", async () => {
+    const { host, overview, approve } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
+    fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Approve all (2)" })).toHaveLength(2));
+    const before = overview.mock.calls.length;
+    const [firstPanelApprove] = screen.getAllByRole("button", { name: "Approve all (2)" });
+    if (firstPanelApprove) fireEvent.click(firstPanelApprove);
+    await waitFor(() => expect(approve).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(overview.mock.calls.length).toBeGreaterThan(before));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Waiting for approval/ }).textContent).toContain("2"),
+    );
   });
 });

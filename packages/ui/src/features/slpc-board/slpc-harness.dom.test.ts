@@ -1,4 +1,4 @@
-import type { SlpcItemDetail, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcItemDetail, SlpcListItem, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen, within } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcBoardView, type SlpcBoardViewProps } from "./SlpcBoardView";
@@ -29,7 +29,7 @@ const GROUPS = [
   { id: "group-2", name: "Second group" },
 ];
 
-function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type" | "title">): SlpcWorkItem {
+function makeItem(patch: Partial<SlpcListItem> & Pick<SlpcWorkItem, "id" | "type" | "title">): SlpcListItem {
   return {
     description: "",
     acceptanceCriteria: "",
@@ -51,6 +51,8 @@ function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type
     qcTaskId: null,
     createdAt: "2026-12-01T00:00:00.000Z",
     updatedAt: "2026-12-01T00:00:00.000Z",
+    childTotal: 0,
+    childDone: 0,
     ...patch,
   };
 }
@@ -336,5 +338,16 @@ describe("R-SW-11 group filter", () => {
   it("R-SW-11 shows the picked group name on the Group filter", async () => {
     render(() => SlpcBoardView(props({ filter: { ...EMPTY_SLPC_FILTER, channelId: "group-1" } })));
     expect(await screen.findByRole("button", { name: "Group: Demo group" })).toBeTruthy();
+  });
+});
+
+describe("R-SW-11 child progress on a row", () => {
+  it("R-SW-11 shows done of total after the title of a parent row, and nothing for an item with no children", async () => {
+    const parent = makeItem({ id: 21, type: "Epic", title: "Parent demo", childTotal: 4, childDone: 1 });
+    const leaf = makeItem({ id: 22, type: "Task", title: "Leaf demo" });
+    render(() => SlpcBoardView(props({ items: [parent, leaf], total: 2 })));
+    const list = within(await screen.findByRole("list", { name: "Work items" }));
+    expect(list.getByText("1 of 4 done")).toBeTruthy();
+    expect(list.getAllByText(/done$/)).toHaveLength(1);
   });
 });

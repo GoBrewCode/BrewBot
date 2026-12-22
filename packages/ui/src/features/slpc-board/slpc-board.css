@@ -124,6 +124,12 @@
   white-space: nowrap;
 }
 
+.slpc-item-progress {
+  margin-inline-start: var(--brewbot-space-2);
+  font-size: var(--brewbot-text-sm);
+  color: var(--brewbot-text-muted);
+}
+
 .slpc-owner {
   display: inline-flex;
   min-width: 0;

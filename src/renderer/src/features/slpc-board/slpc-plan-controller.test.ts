@@ -43,7 +43,7 @@ function fakePort(all: SlpcWorkItem[], pageSize = 50) {
   const items = vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {
     const page = input.page ?? 1;
     const slice = all.slice((page - 1) * pageSize, page * pageSize);
-    return { items: slice, total: all.length, page };
+    return { items: slice.map((item) => ({ ...item, childTotal: 0, childDone: 0 })), total: all.length, page };
   });
   const port: SlpcPlanPort = {
     items,

@@ -1,4 +1,4 @@
-import type { SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcListItem, SlpcState } from "@brewbot/contracts/ipc";
 import { Button } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
@@ -19,7 +19,7 @@ import {
 export interface SlpcBoardViewProps {
   stateCounts: Readonly<Record<SlpcState, number>>;
   pendingApproval: number;
-  items: readonly SlpcWorkItem[];
+  items: readonly SlpcListItem[];
   total: number;
   page: number;
   filter: SlpcBoardFilter;

@@ -151,7 +151,12 @@ export interface SlpcPage<T> {
   page: number;
 }
 
-export type SlpcItemPage = SlpcPage<SlpcWorkItem>;
+export interface SlpcListItem extends SlpcWorkItem {
+  childTotal: number;
+  childDone: number;
+}
+
+export type SlpcItemPage = SlpcPage<SlpcListItem>;
 
 export interface SlpcItemInput {
   itemId: number;

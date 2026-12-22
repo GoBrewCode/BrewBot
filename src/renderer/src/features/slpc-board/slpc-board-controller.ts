@@ -4,8 +4,8 @@ import type {
   SlpcItemDetail,
   SlpcItemFilter,
   SlpcItemsInput,
+  SlpcListItem,
   SlpcState,
-  SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
 import {
   EMPTY_SLPC_FILTER,
@@ -44,7 +44,7 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
 export function createSlpcBoardController(port: SlpcBoardPort) {
   const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
   const [pendingApproval, setPendingApproval] = createSignal(0);
-  const [items, setItems] = createSignal<readonly SlpcWorkItem[]>([]);
+  const [items, setItems] = createSignal<readonly SlpcListItem[]>([]);
   const [total, setTotal] = createSignal(0);
   const [page, setPageNumber] = createSignal(1);
   const [filter, setFilterValue] = createSignal<SlpcBoardFilter>(EMPTY_SLPC_FILTER);
