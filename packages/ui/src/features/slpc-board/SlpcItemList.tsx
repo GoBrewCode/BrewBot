@@ -1,18 +1,18 @@
 import type { SlpcWorkItem } from "@brewbot/contracts/ipc";
-import { Badge, Button, ChevronLeft, ChevronRight, IconButton, UserRound } from "@brewbot/ui";
+import { Badge, Button, ChevronLeft, ChevronRight, IconButton, TriangleAlert, UserRound } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
 import {
+  awaitsApproval,
   hasNextPage,
-  PRIORITY_KEY,
+  needsAttention,
   pageCount,
-  ROLE_KEY,
   SLPC_PAGE_SIZE,
   type SlpcBoardAgent,
+  type SlpcGroupChoice,
   type SlpcTone,
   STATE_KEY,
-  slpcRoleOf,
   stateTone,
   TYPE_KEY,
 } from "./slpc-board-model";
@@ -35,10 +35,20 @@ export const TONE_VARIANT = {
 } as const satisfies Record<SlpcTone, BadgeVariant>;
 
 function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] }) {
+  const { t } = useText();
   const agent = () => props.agents.find((candidate) => candidate.id === props.item.assigneeAgentId);
   return (
     <span class="slpc-owner">
-      <Show when={agent()} keyed fallback={<OwnerLabel item={props.item} />}>
+      <Show
+        when={agent()}
+        keyed
+        fallback={
+          <>
+            <UserRound class="slpc-owner-icon" aria-hidden="true" />
+            <span>{props.item.assigneeLabel ?? t("slpcBoard.owner.none")}</span>
+          </>
+        }
+      >
         {(found) => (
           <>
             <AgentAvatar agent={found} class="slpc-avatar" motion="hover" />
@@ -50,25 +60,18 @@ function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] })
   );
 }
 
-function OwnerLabel(props: { item: SlpcWorkItem }) {
-  const { t } = useText();
-  return (
-    <>
-      <UserRound class="slpc-owner-icon" aria-hidden="true" />
-      <span>{props.item.assigneeLabel ?? t("slpcBoard.owner.none")}</span>
-    </>
-  );
-}
-
 export function SlpcItemList(props: {
   items: readonly SlpcWorkItem[];
   total: number;
   page: number;
   agents: readonly SlpcBoardAgent[];
+  groups: readonly SlpcGroupChoice[];
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
 }) {
   const { t, format } = useText();
+  const groupName = (channelId: string | null) =>
+    props.groups.find((group) => group.id === channelId)?.name ?? t("slpcBoard.group.none");
   return (
     <div class="slpc-list-wrap">
       <ul class="slpc-list" aria-label={t("slpcBoard.list.label")}>
@@ -77,14 +80,28 @@ export function SlpcItemList(props: {
             <li class="slpc-list-row">
               <Button variant="ghost" class="slpc-item" onClick={() => props.onSelectItem(item.id)}>
                 <span class="slpc-item-id">#{format.number(item.id)}</span>
-                <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
                 <span class="slpc-item-title">{item.title}</span>
-                <Badge class="slpc-item-state" variant={TONE_VARIANT[stateTone(item.state)]}>
-                  {t(STATE_KEY[item.state])}
-                </Badge>
-                <span class="slpc-item-priority">{t(PRIORITY_KEY[item.priority])}</span>
-                <span class="slpc-item-role">{t(ROLE_KEY[slpcRoleOf(item.type)])}</span>
-                <Owner item={item} agents={props.agents} />
+                <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
+                <span class="slpc-item-state">
+                  <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>
+                </span>
+                <Show when={needsAttention(item)}>
+                  <span class="slpc-item-attention">
+                    <TriangleAlert aria-hidden="true" />
+                    {item.taskOutcome === "failed"
+                      ? t("slpcBoard.attention.failed")
+                      : t("slpcBoard.attention.cancelled")}
+                  </span>
+                </Show>
+                <Show when={awaitsApproval(item)}>
+                  <Badge class="slpc-item-approval" variant="warning-light">
+                    {t("slpcBoard.approval.waiting")}
+                  </Badge>
+                </Show>
+                <span class="slpc-item-owner">
+                  <Owner item={item} agents={props.agents} />
+                </span>
+                <span class="slpc-item-group">{groupName(item.channelId)}</span>
               </Button>
             </li>
           )}

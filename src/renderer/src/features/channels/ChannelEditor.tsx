@@ -36,9 +36,13 @@ import { ChannelContextActions } from "@brewbot/ui/features/channels/ChannelCont
 import { type ChannelFolders, ChannelFoldersRow } from "@brewbot/ui/features/channels/ChannelFolders";
 import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
 import { ChannelPictureEditor } from "@brewbot/ui/features/channels/ChannelPictureEditor";
+import { SlpcRoleSelect } from "@brewbot/ui/features/slpc-board/SlpcRoleSelect";
+import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { ContentExitMotion } from "@brewbot/ui/menu-motion";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
+import { createSlpcChannelRoles } from "../slpc-board/slpc-channel-roles";
+import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";
 
@@ -59,6 +63,12 @@ export function ChannelEditor(props: ChannelEditorProps) {
   const { t, format } = useText();
   const agentList = channels.agents;
   const channel = () => channels.state.page?.channel;
+  const harness = useActiveHarnessHost();
+  const harnessRoles = createSlpcChannelRoles(harness, () => channel()?.id);
+  const roleLabel = (agentId: string) => {
+    const role = harnessRoles.roleOf(agentId);
+    return role === null ? undefined : t(ROLE_KEY[role]);
+  };
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
     if (!channels.historyDeletionSupported()) return undefined;
     return () => channels.deleteHistory(channelId);
@@ -514,8 +524,18 @@ export function ChannelEditor(props: ChannelEditorProps) {
               <ChannelMemberRow
                 agent={entry.agent}
                 fallbackName={t("channel.members.unavailable", { id: entry.agentId })}
+                description={roleLabel(entry.agentId)}
                 actions={
                   <ItemActions>
+                    <Show when={harness() && entry.agent}>
+                      {(agent) => (
+                        <SlpcRoleSelect
+                          agentName={agent().name}
+                          value={harnessRoles.roleOf(entry.agentId)}
+                          onChange={(role) => void harnessRoles.setRole(entry.agentId, role)}
+                        />
+                      )}
+                    </Show>
                     <Show when={entry.agent}>
                       {(agent) => (
                         <Tooltip.Root openDelay={250} closeDelay={75} placement="top" gutter={8}>

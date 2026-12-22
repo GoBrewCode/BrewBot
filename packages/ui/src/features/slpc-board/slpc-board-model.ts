@@ -1,5 +1,7 @@
 import {
   SLPC_LIMITS,
+  type SlpcApproveEntry,
+  type SlpcApproveResult,
   type SlpcChange,
   type SlpcEditFields,
   type SlpcInterventionSource,
@@ -22,6 +24,11 @@ export type SlpcBoardAgent = Pick<
 
 export type SlpcBoardStatus = "loading" | "ready" | "error";
 
+export interface SlpcGroupChoice {
+  id: string;
+  name: string;
+}
+
 /** Tone of a state badge. The view maps each tone to a badge variant. */
 export type SlpcTone = "neutral" | "info" | "success" | "warning" | "danger" | "primary";
 
@@ -33,6 +40,9 @@ export interface SlpcBoardFilter {
   type: SlpcType | null;
   role: SlpcRole | null;
   assigneeAgentId: string | null;
+  channelId: string | null;
+  parentId: number | null;
+  approval: boolean;
   text: string;
 }
 
@@ -41,6 +51,9 @@ export const EMPTY_SLPC_FILTER: SlpcBoardFilter = {
   type: null,
   role: null,
   assigneeAgentId: null,
+  channelId: null,
+  parentId: null,
+  approval: false,
   text: "",
 };
 
@@ -122,8 +135,19 @@ export function isFilterEmpty(filter: SlpcBoardFilter): boolean {
     filter.type === null &&
     filter.role === null &&
     filter.assigneeAgentId === null &&
+    filter.channelId === null &&
+    filter.parentId === null &&
+    !filter.approval &&
     filter.text.trim() === ""
   );
+}
+
+export function needsAttention(item: SlpcWorkItem): boolean {
+  return item.state === "Active" && (item.taskOutcome === "failed" || item.taskOutcome === "cancelled");
+}
+
+export function awaitsApproval(item: SlpcWorkItem): boolean {
+  return item.approvedAt === null;
 }
 
 /** Maps a select value back to its option, or null for the "All" option (empty value). */
@@ -251,4 +275,74 @@ export function buildAssignChange(itemId: number, agentId: string | null, label:
   if (agentId !== null) return { kind: "assign", itemId, assignee: { agentId } };
   const name = label.trim();
   return { kind: "assign", itemId, assignee: name === "" ? null : { label: name } };
+}
+
+export interface SlpcPlanDraft {
+  title: string;
+  acceptanceCriteria: string;
+  assigneeAgentId: string | null;
+  assigneeLabel: string;
+}
+
+export function draftFromPlanItem(item: SlpcWorkItem): SlpcPlanDraft {
+  return {
+    title: item.title,
+    acceptanceCriteria: item.acceptanceCriteria,
+    assigneeAgentId: item.assigneeAgentId,
+    assigneeLabel: item.assigneeLabel ?? "",
+  };
+}
+
+export function canSavePlanDraft(draft: SlpcPlanDraft): boolean {
+  const title = draft.title.trim();
+  return title !== "" && title.length <= SLPC_LIMITS.title;
+}
+
+export function buildPlanChanges(
+  before: SlpcWorkItem,
+  draft: SlpcPlanDraft,
+): { update: SlpcChange | null; assign: SlpcChange | null } {
+  const patch: SlpcEditFields = {};
+  const title = draft.title.trim();
+  if (title !== before.title) patch.title = title;
+  const criteria = draft.acceptanceCriteria.trim();
+  if (criteria !== before.acceptanceCriteria) patch.acceptanceCriteria = criteria;
+  const update: SlpcChange | null =
+    Object.keys(patch).length === 0 ? null : { kind: "update", itemId: before.id, ...patch };
+  const label = draft.assigneeLabel.trim();
+  const same =
+    draft.assigneeAgentId === before.assigneeAgentId &&
+    (draft.assigneeAgentId !== null || label === (before.assigneeLabel ?? ""));
+  const assign: SlpcChange | null = same ? null : buildAssignChange(before.id, draft.assigneeAgentId, label);
+  return { update, assign };
+}
+
+export function approveEntries(items: readonly SlpcWorkItem[]): SlpcApproveEntry[] {
+  return items.map((item) => ({ itemId: item.id, updatedAt: item.updatedAt }));
+}
+
+export function doneChildren(children: readonly SlpcWorkItem[]): number {
+  return children.filter((child) => child.state === "Closed").length;
+}
+
+export const PLAN_CHANGED_ERROR = "error.slpc.changed";
+
+export function settleApprove(
+  shown: readonly SlpcWorkItem[],
+  result: SlpcApproveResult,
+): { items: SlpcWorkItem[]; errors: Record<number, string> } {
+  const outcomes = new Map(result.items.map((outcome) => [outcome.itemId, outcome]));
+  const items: SlpcWorkItem[] = [];
+  const errors: Record<number, string> = {};
+  for (const item of shown) {
+    const outcome = outcomes.get(item.id);
+    if (outcome === undefined) {
+      items.push(item);
+      continue;
+    }
+    if (outcome.approved) continue;
+    items.push(outcome.item ?? item);
+    errors[item.id] = outcome.error ?? "error.slpc.approval";
+  }
+  return { items, errors };
 }

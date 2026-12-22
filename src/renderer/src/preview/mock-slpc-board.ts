@@ -1,4 +1,11 @@
-import type { BrewBotDesktopApi, SlpcApplyResult, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type {
+  BrewBotDesktopApi,
+  SlpcApplyResult,
+  SlpcChannelRole,
+  SlpcSetRoleInput,
+  SlpcState,
+  SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
 import { DEFAULT_SLPC_BOARD_SETTINGS } from "@brewbot/contracts/ipc";
 
 const GROUP = "preview-group";
@@ -74,6 +81,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
   let enabled = DEFAULT_SLPC_BOARD_SETTINGS.enabled;
   let items = seed();
   let nextId = 7;
+  let roles: SlpcChannelRole[] = [{ agentId: "demo-lead", role: "lead" }];
   const counts = () => {
     const stateCounts: Record<SlpcState, number> = {
       New: 0,
@@ -113,6 +121,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
         (entry) =>
           entry.state !== "Removed" &&
           (filter.channelId === undefined || entry.channelId === filter.channelId) &&
+          (filter.parentId === undefined || entry.parentId === filter.parentId) &&
           (filter.approval !== "pending" || (entry.channelId !== null && entry.approvedAt === null && !entry.goal)),
       );
       return { items: matched, total: matched.length, page: 1 };
@@ -128,7 +137,30 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
         allowedNextStates: [],
       };
     },
-    apply: async () => ({ itemId: null, item: null }),
+    apply: async (change) => {
+      if (change.kind === "update") {
+        const { kind, itemId, ...fields } = change;
+        const found = items.find((entry) => entry.id === itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const next = { ...found, ...fields, updatedAt: STAMP, approvedAt: null, approvedBy: null };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      if (change.kind === "assign") {
+        const found = items.find((entry) => entry.id === change.itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const assignee = change.assignee;
+        const next = {
+          ...found,
+          assigneeAgentId: assignee !== null && "agentId" in assignee ? assignee.agentId : null,
+          assigneeLabel: assignee !== null && "label" in assignee ? assignee.label : null,
+          updatedAt: STAMP,
+        };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      return changed({ itemId: null, item: null });
+    },
     newGoal: async (input) => {
       const created = item(nextId++, {
         type: "Epic",
@@ -153,8 +185,15 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       return changed({ itemId: null, item: null });
     },
     askForChanges: async () => changed({ itemId: null, item: null }),
-    roles: async () => [],
-    setRole: async () => [],
+    roles: async () => roles,
+    setRole: async (input: SlpcSetRoleInput) => {
+      roles = roles.filter(
+        (entry) => entry.agentId !== input.agentId && (input.role !== "lead" || entry.role !== "lead"),
+      );
+      if (input.role !== null) roles = [...roles, { agentId: input.agentId, role: input.role }];
+      emit();
+      return roles;
+    },
     enabled: async () => ({ enabled }),
     setEnabled: async (input) => {
       if (input.enabled !== enabled) {

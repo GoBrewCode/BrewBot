@@ -6,46 +6,66 @@ import { Match, Show, Switch } from "solid-js";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";
 import { SlpcStateCounts } from "./SlpcStateCounts";
-import type { SlpcBoardAgent, SlpcBoardFilter, SlpcBoardStatus } from "./slpc-board-model";
+import {
+  EMPTY_SLPC_FILTER,
+  isFilterEmpty,
+  type SlpcBoardAgent,
+  type SlpcBoardFilter,
+  type SlpcBoardStatus,
+  type SlpcGroupChoice,
+  type SlpcParentChoice,
+} from "./slpc-board-model";
 
 export interface SlpcBoardViewProps {
   stateCounts: Readonly<Record<SlpcState, number>>;
+  pendingApproval: number;
   items: readonly SlpcWorkItem[];
   total: number;
   page: number;
   filter: SlpcBoardFilter;
   agents: readonly SlpcBoardAgent[];
+  groups: readonly SlpcGroupChoice[];
+  parents: readonly SlpcParentChoice[];
   status: SlpcBoardStatus;
-  /** The load error; shown as text when `status` is "error". */
   error?: unknown;
   onRetry: () => void;
   onFilterChange: (filter: SlpcBoardFilter) => void;
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
-  /** Buttons for the top bar, such as "New request". Added by a later group. */
+  onNewRequest?: () => void;
+  onCreateTeam?: () => void;
   actions?: JSX.Element;
-  /** The item detail sheet. Added by a later group. */
+  notice?: JSX.Element;
+  plan?: JSX.Element;
   detail?: JSX.Element;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
   const { t, errorMessage } = useText();
+  const noFilter = () => isFilterEmpty(props.filter);
   return (
     <section class="slpc-board">
       <header class="slpc-top">
         <h1 class="slpc-title">{t("slpcBoard.page.title")}</h1>
-        <Show when={props.actions} keyed>
-          {(actions) => <div class="slpc-top-tools">{actions}</div>}
-        </Show>
+        <Show when={props.actions}>{(actions) => <div class="slpc-top-tools">{actions()}</div>}</Show>
       </header>
       <div class="slpc-body">
         <div class="slpc-main">
           <SlpcStateCounts
             stateCounts={props.stateCounts}
+            pendingApproval={props.pendingApproval}
             filter={props.filter}
             onFilterChange={props.onFilterChange}
           />
-          <SlpcFilters filter={props.filter} agents={props.agents} onFilterChange={props.onFilterChange} />
+          <SlpcFilters
+            filter={props.filter}
+            agents={props.agents}
+            groups={props.groups}
+            parents={props.parents}
+            onFilterChange={props.onFilterChange}
+          />
+          <Show when={props.notice}>{(notice) => <div class="slpc-notice">{notice()}</div>}</Show>
+          <Show when={props.plan}>{(plan) => <div class="slpc-plan">{plan()}</div>}</Show>
           <Switch>
             <Match when={props.status === "loading"}>
               <p class="slpc-state" role="status">
@@ -60,10 +80,31 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </Button>
               </div>
             </Match>
+            <Match when={props.items.length === 0 && noFilter()}>
+              <div class="slpc-empty">
+                <h2>{t("slpcBoard.firstUse.title")}</h2>
+                <p>{t("slpcBoard.firstUse.hint")}</p>
+                <div class="slpc-empty-actions">
+                  <Show when={props.onCreateTeam}>
+                    <Button variant="outline" size="sm" onClick={() => props.onCreateTeam?.()}>
+                      {t("slpcBoard.firstUse.createTeam")}
+                    </Button>
+                  </Show>
+                  <Show when={props.onNewRequest}>
+                    <Button size="sm" onClick={() => props.onNewRequest?.()}>
+                      {t("slpcBoard.intake.title")}
+                    </Button>
+                  </Show>
+                </div>
+              </div>
+            </Match>
             <Match when={props.items.length === 0}>
               <div class="slpc-empty">
                 <h2>{t("slpcBoard.empty.title")}</h2>
                 <p>{t("slpcBoard.empty.hint")}</p>
+                <Button variant="outline" size="sm" onClick={() => props.onFilterChange(EMPTY_SLPC_FILTER)}>
+                  {t("slpcBoard.filter.clear")}
+                </Button>
               </div>
             </Match>
             <Match when={props.items.length > 0}>
@@ -72,6 +113,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 total={props.total}
                 page={props.page}
                 agents={props.agents}
+                groups={props.groups}
                 onPage={props.onPage}
                 onSelectItem={props.onSelectItem}
               />
