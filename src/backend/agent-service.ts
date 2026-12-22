@@ -520,6 +520,7 @@ import {
 import { type RoutineDueSource, RoutineTimer } from "./routine-timer";
 import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
+import { slpcBoardChangedEvent } from "./slpc-board/slpc-board-changed-event";
 import { shortenDiagnostic } from "./stderr-diagnostics";
 import { extractJsonObject } from "./structured-output";
 import type { UserBrowsingLog } from "./user-browsing-log";
@@ -3848,6 +3849,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   notifyCrmChanged(customerIds: readonly string[] | null = null): void {
     this.#emit(crmChangedEvent(customerIds));
+  }
+
+  notifySlpcBoardChanged(): void {
+    this.#emit(slpcBoardChangedEvent());
   }
 
   notifyEmailChanged(): void {

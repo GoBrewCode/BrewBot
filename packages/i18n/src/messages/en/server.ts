@@ -449,6 +449,9 @@ export const messages = defineMessages("server", {
   "server.settings.experimentalCrm": "CRM",
   "server.settings.experimentalCrmDescription":
     "Show the CRM page to owners and admins, let agents read the CRM, and sync Stripe. When you turn it off, the data stays.",
+  "server.settings.experimentalSlpcBoard": "SLPC board",
+  "server.settings.experimentalSlpcBoardDescription":
+    "Show the SLPC board page on this computer, and let agents read and change its work items. When you turn it off, the data stays.",
   "server.settings.backgroundCompaction": "Background compaction",
   "server.settings.backgroundCompactionDescription":
     "Claude and Pi agents prepare a compaction while they work, so a long chat does not wait for it. Each prepared compaction is one more model call.",

@@ -140,6 +140,7 @@ import { screenAskIpcHandlers } from "./ipc/screen-ask-handlers";
 import { selectionSpeechIpcHandlers } from "./ipc/selection-speech-handlers";
 import { sharedTableIpcHandlers } from "./ipc/shared-table-handlers";
 import { skillIpcHandlers } from "./ipc/skill-handlers";
+import { slpcBoardIpcHandlers } from "./ipc/slpc-board-handlers";
 import { storageIpcHandlers } from "./ipc/storage-handlers";
 import { t3CodeIpcHandlers } from "./ipc/t3-code-handlers";
 import { teamIpcHandlers } from "./ipc/team-handlers";
@@ -967,6 +968,7 @@ function registerIpcHandlers({
   workflows,
   workflowGitHub,
   crm,
+  slpcBoard,
   email,
   routineResults,
 }: ApplicationServices): void {
@@ -1203,6 +1205,7 @@ function registerIpcHandlers({
       translate: language.translate,
     }),
     ...crmIpcHandlers({ crm, remoteServers }),
+    ...slpcBoardIpcHandlers({ slpcBoard }),
     ...emailIpcHandlers({ email, remoteServers, getMainWindow: getDialogParent, translate: language.translate }),
     ...routineResultIpcHandlers({ routineResults, remoteServers }),
     ...channelMemoryIpcHandlers({ service, remoteServers }),

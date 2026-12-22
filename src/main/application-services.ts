@@ -152,6 +152,7 @@ import {
   routineResultNoticeEvent,
 } from "../backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../backend/sidebar-layout-store";
+import { createSlpcBoard, type SlpcBoardHandle } from "../backend/slpc-board/slpc-board";
 import { StorageUsageScanner, StorageUsageService } from "../backend/storage-usage";
 import { TeamChatStore } from "../backend/team-chat-store";
 import { UserBrowsingLog } from "../backend/user-browsing-log";
@@ -583,6 +584,7 @@ import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
 import { SkillLearningPreferenceStore } from "./skill-learning-preference-store";
 import { SkillMarketplaceService } from "./skill-marketplace-service";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
+import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./slpc-board-preference-store";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
 import { StartupTiming } from "./startup-timing";
@@ -710,6 +712,7 @@ const MEDIA_APPROVAL_CREDITS_PREFERENCE_FILE = "openbot-media-approval-credits-v
 const GOOGLE_APPS_USAGE_PREFERENCE_FILE = "openbot-google-apps-usage-v1.json";
 const CREDIT_ASKS_MUTED_PREFERENCE_FILE = "openbot-credit-asks-muted-v1.json";
 const CRM_PREFERENCE_FILE = "openbot-crm-v1.json";
+const SLPC_BOARD_PREFERENCE_FILE = "brewbot-slpc-board-v1.json";
 const CLAUDE_COMPACT_WINDOW_PREFERENCE_FILE = "openbot-claude-compact-window-v1.json";
 const CONTEXT_COMPACTION_SIZES_PREFERENCE_FILE = "openbot-context-compaction-sizes-v1.json";
 const PROVIDER_ENVIRONMENT_PREFERENCE_FILE = "openbot-provider-environment-v1.json";
@@ -799,6 +802,7 @@ const TEARDOWN_ORDER = {
   routineFlows: 103,
   workflows: 103.5,
   crm: 103.75,
+  slpcBoard: 103.78,
   email: 103.8,
   dashboardRefresh: 103.9,
   customWidgetRefresh: 103.92,
@@ -866,6 +870,7 @@ export interface ApplicationServices extends RemoteSessionServices {
   workflowFiles: WorkflowFileExporter;
   workflowGitHub: WorkflowGitHubDirectory;
   crm: CrmHandle;
+  slpcBoard: SlpcBoardHandle;
   email: EmailService;
   routineResults: RoutineResultsHandle;
   providerRuntimes: ProviderRuntimeManager;
@@ -2094,6 +2099,7 @@ export async function createApplicationServices({
   );
   const creditAsks = creditAsksControl(mediaApprovalCreditsSetting, creditAsksMuted);
   const crmPreference = createCrmPreferenceStore(join(app.getPath("userData"), CRM_PREFERENCE_FILE));
+  const slpcBoardPreference = createSlpcBoardPreferenceStore(join(app.getPath("userData"), SLPC_BOARD_PREFERENCE_FILE));
   const claudeCompactWindow = createClaudeCompactWindowPreferenceStore(
     join(app.getPath("userData"), CLAUDE_COMPACT_WINDOW_PREFERENCE_FILE),
   );
@@ -2153,6 +2159,7 @@ export async function createApplicationServices({
       googleAppsAllowance.load(),
       creditAsksMuted.load(),
       crmPreference.load(),
+      slpcBoardPreference.load(),
       claudeCompactWindow.load(),
       contextCompactionSizes.load(),
       providerEnvironment.load(),
@@ -3535,6 +3542,14 @@ export async function createApplicationServices({
     crmHandle = null;
     return Effect.runPromise(crm.close());
   });
+  const slpcBoard = await Effect.runPromise(
+    createSlpcBoard({
+      database: store.database,
+      changed: () => service.notifySlpcBoardChanged(),
+      settings: slpcBoardSettingsStore(slpcBoardPreference),
+    }),
+  );
+  teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => Effect.runPromise(slpcBoard.close()));
   const email = createEmailService({
     directory: app.getPath("userData"),
     cipher: secretCipher,
@@ -5976,6 +5991,7 @@ export async function createApplicationServices({
     workflowFiles,
     workflowGitHub,
     crm,
+    slpcBoard,
     email,
     routineResults: routineResultRuntime,
     providerRuntimes,
