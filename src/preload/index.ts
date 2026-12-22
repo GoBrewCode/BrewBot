@@ -426,6 +426,15 @@ import {
   decodePasswordManagerResponse,
   decodePasswordManagerResponses,
 } from "./password-manager-decoding";
+import {
+  decodeAgentPluginList,
+  decodeChannelPluginList,
+  decodeChannelPluginUsage,
+  decodeNothing,
+  decodePluginPreviewOrNull,
+  decodePluginSummary,
+  decodePluginSummaryList,
+} from "./plugins-decoding";
 import { decodeProviderRuntimeSnapshot } from "./provider-runtime";
 import {
   decodeRoutineResultDeliveries,
@@ -2027,6 +2036,20 @@ const openbotApi: BrewBotDesktopApi = {
   plugins: bridgeGroup(IPC_ENDPOINTS.plugins, {
     takePendingListing: decodePendingListing,
     openListing: dropInvalid(decodePendingListing),
+    list: decodePluginSummaryList,
+    get: decodePluginSummary,
+    preview: decodePluginPreviewOrNull,
+    add: decodePluginSummary,
+    update: decodePluginSummary,
+    remove: decodeNothing,
+  }),
+  channelPlugins: bridgeGroup(IPC_ENDPOINTS.channelPlugins, {
+    list: decodeChannelPluginList,
+    usage: decodeChannelPluginUsage,
+    install: decodeNothing,
+    uninstall: decodeNothing,
+    retry: decodeNothing,
+    forAgent: decodeAgentPluginList,
   }),
   marketplace: bridgeGroup(IPC_ENDPOINTS.marketplace, {
     takePendingListing: decodePendingMarketplaceListing,

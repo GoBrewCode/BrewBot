@@ -958,6 +958,10 @@ function registerIpcHandlers({
   workflowGitHub,
   crm,
   slpcBoard,
+  pluginLibrary,
+  channelPlugins,
+  channelPluginStore,
+  notifyPluginsChanged,
   email,
   routineResults,
 }: ApplicationServices): void {
@@ -1169,6 +1173,12 @@ function registerIpcHandlers({
     }),
     ...pluginIpcHandlers({
       takePendingPluginSlug: () => takePendingDeepLink("plugin")?.slug ?? null,
+      pluginLibrary,
+      channelPlugins,
+      channelStore: channelPluginStore,
+      getMainWindow: getDialogParent,
+      translate: language.translate,
+      notifyChanged: notifyPluginsChanged,
     }),
     ...marketplaceLinkIpcHandlers({
       takePendingListing: () => takePendingDeepLink("marketplace")?.link ?? null,

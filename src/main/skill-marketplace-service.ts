@@ -26,6 +26,7 @@ import {
   decodeMarketplaceSkillPage,
   isGithubSkillId,
   isOtherGithubCommit,
+  isPluginSkillId,
   isSkillCategory,
   marketplaceQueryParams,
   parseGithubSkillId,
@@ -225,9 +226,10 @@ export class SkillMarketplaceService {
       const installed: InstalledSkill[] = [];
       for (const entry of Object.values(lock.skills)) {
         let availableVersion = entry.version;
-        const newest = isGithubSkillId(entry.skillId)
-          ? undefined
-          : yield* Effect.result(this.#availableVersion(entry.skillId));
+        const newest =
+          isGithubSkillId(entry.skillId) || isPluginSkillId(entry.skillId)
+            ? undefined
+            : yield* Effect.result(this.#availableVersion(entry.skillId));
         if (newest && Result.isSuccess(newest)) availableVersion = newest.success;
         const state = yield* installedState(agent.workspacePath, entry);
         installed.push(
@@ -259,7 +261,7 @@ export class SkillMarketplaceService {
   }
 
   #reportInstall(skillId: string, receiptId: string): Effect.Effect<void> {
-    if (skillId.startsWith("local-skill-") || isGithubSkillId(skillId)) return Effect.void;
+    if (skillId.startsWith("local-skill-") || isGithubSkillId(skillId) || isPluginSkillId(skillId)) return Effect.void;
     const url = `/v1/skills/${encodeURIComponent(skillId)}/install`;
     const request = {
       method: "POST",
@@ -317,6 +319,8 @@ export class SkillMarketplaceService {
       }
       if (isGithubSkillId(input.skillId))
         return yield* new SkillMarketplaceFailure({ cause: new Error(sourceText("error.skill.notFound")) });
+      if (isPluginSkillId(input.skillId))
+        return yield* new SkillMarketplaceFailure({ cause: new Error(sourceText("error.skill.pluginManaged")) });
       if (input.versionId) {
         if (input.skillId.startsWith("local-skill-"))
           return yield* new SkillMarketplaceFailure({ cause: new Error(sourceText("error.skill.localHasNoVersion")) });
@@ -332,6 +336,73 @@ export class SkillMarketplaceService {
       if (!input.skillId.startsWith("local-skill-"))
         yield* Cache.set(this.#catalogVersions, input.skillId, detail.version);
       return yield* this.installResolved(agent, detail, bundle, input.replaceModified);
+    });
+  }
+
+  installPluginSkill(input: {
+    agentId: string;
+    detail: MarketplaceSkillDetail;
+    bundle: Uint8Array;
+  }): Effect.Effect<"installed" | "satisfied", SkillMarketplaceFailure> {
+    return this.serialize(input.agentId, this.installPluginSkillEffect(input));
+  }
+
+  private installPluginSkillEffect(input: {
+    agentId: string;
+    detail: MarketplaceSkillDetail;
+    bundle: Uint8Array;
+  }): Effect.Effect<"installed" | "satisfied", SkillMarketplaceFailure> {
+    return Effect.gen({ self: this }, function* (): Effect.fn.Return<
+      "installed" | "satisfied",
+      SkillMarketplaceFailure
+    > {
+      const agent = yield* skillSync(() => this.requireAgent(input.agentId));
+      const { files } = yield* skillSync(() => readSkillArchive(input.bundle));
+      const folders = skillFolders(input.detail.slug, files, packChildren(input.detail.slug, files));
+      const lock = yield* readLock(agent.workspacePath);
+      const existing = lock.skills[input.detail.id];
+      if (existing && (yield* installedState(agent.workspacePath, existing)) === "modified")
+        return yield* new SkillMarketplaceFailure({ cause: new Error(sourceText("error.skill.pluginSkillChanged")) });
+      const ownSkillExists = new SkillMarketplaceFailure({
+        cause: new Error(sourceText("error.skill.ownSkillExists", { slug: input.detail.slug })),
+      });
+      for (const [skillId, entry] of Object.entries(lock.skills)) {
+        if (skillId === input.detail.id || !entryFolders(entry).some((folder) => folders.has(folder))) continue;
+        if (folders.size === 1 && sameFileHashes(entry.files, fileHashes(files))) return "satisfied";
+        return yield* ownSkillExists;
+      }
+      if (!existing) {
+        let same = 0;
+        for (const [folder, folderFiles] of folders) {
+          if (yield* pathExists(disabledDirectory(agent.workspacePath, folder))) return yield* ownSkillExists;
+          for (const target of targetDirectories(agent.workspacePath, folder)) {
+            if (!(yield* pathExists(target))) continue;
+            if (!(yield* copyHas(target, fileHashes(folderFiles)))) return yield* ownSkillExists;
+            same += 1;
+          }
+        }
+        if (same > 0) return "satisfied";
+      }
+      yield* this.writeResolvedEffect(agent, input.detail, input.bundle, false, "automatic");
+      return "installed";
+    });
+  }
+
+  pluginSkills(
+    agentId: string,
+  ): Effect.Effect<
+    { skillId: string; version: number; state: "installed" | "modified" | "needs-repair" }[],
+    SkillMarketplaceFailure
+  > {
+    return Effect.gen({ self: this }, function* () {
+      const agent = yield* skillSync(() => this.requireAgent(agentId));
+      const lock = yield* readLock(agent.workspacePath);
+      const plugin = Object.values(lock.skills).filter((entry) => isPluginSkillId(entry.skillId));
+      return yield* Effect.forEach(plugin, (entry) =>
+        installedState(agent.workspacePath, entry).pipe(
+          Effect.map((state) => ({ skillId: entry.skillId, version: entry.version, state })),
+        ),
+      );
     });
   }
 
@@ -605,11 +676,13 @@ export class SkillMarketplaceService {
       const entry = lock.skills[input.skillId];
       if (!entry) return;
       for (const folder of entryFolders(entry)) yield* assertSkillPaths(agent.workspacePath, folder);
-      if ((yield* installedState(agent.workspacePath, entry)) === "modified" && !input.removeModified) {
+      const modified = (yield* installedState(agent.workspacePath, entry)) === "modified";
+      if (modified && !input.removeModified && !isPluginSkillId(input.skillId)) {
         return yield* new SkillMarketplaceFailure({ cause: new Error(sourceText("error.skill.removeModified")) });
       }
-      for (const folder of entryFolders(entry))
-        yield* removeFolder(agent.workspacePath, folder, entry.enabled !== false);
+      if (!(modified && isPluginSkillId(input.skillId)))
+        for (const folder of entryFolders(entry))
+          yield* removeFolder(agent.workspacePath, folder, entry.enabled !== false);
       delete lock.skills[input.skillId];
       yield* writeLock(agent.workspacePath, lock);
       yield* this.skillsChanged(input.agentId, "manual").pipe(toSkillMarketplaceFailure);
@@ -1126,6 +1199,11 @@ const onlyNewFiles = Effect.fn("SkillMarketplace.onlyNewFiles")(function* (
   }
   return true;
 });
+
+function sameFileHashes(left: Record<string, string>, right: Record<string, string>): boolean {
+  const names = Object.keys(left).sort();
+  return names.join("\n") === Object.keys(right).sort().join("\n") && names.every((name) => left[name] === right[name]);
+}
 
 function fileHashes(files: Record<string, Uint8Array>): Record<string, string> {
   return Object.fromEntries(Object.entries(files).map(([name, bytes]) => [name, sha256(bytes)]));

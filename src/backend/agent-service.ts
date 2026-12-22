@@ -3858,6 +3858,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     this.#emit(slpcBoardChangedEvent());
   }
 
+  notifyPluginsChanged(): void {
+    this.#emit({ type: "plugins-changed" });
+  }
+
   notifyEmailChanged(): void {
     this.#emit({ type: "email-changed" });
   }

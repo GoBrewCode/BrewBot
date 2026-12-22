@@ -628,6 +628,19 @@ import type {
   OnePasswordHostConnectInput,
 } from "./ipc-onepassword-connector";
 import type { PasswordManagerConnectInput, PasswordManagerId, PasswordManagerStatus } from "./ipc-password-managers";
+import type {
+  AddPluginInput,
+  AgentPluginInput,
+  AgentPluginList,
+  ChannelPluginChangeInput,
+  ChannelPluginChannelInput,
+  ChannelPluginList,
+  ChannelPluginRetryInput,
+  ChannelPluginUsageInput,
+  PluginIdInput,
+  PluginPreview,
+  PluginSummary,
+} from "./ipc-plugins";
 import type { PromptCacheTtl, PromptCacheTtlSetting } from "./ipc-prompt-cache";
 import type { PromptSuggestionsSetting } from "./ipc-prompt-suggestions";
 import type {
@@ -2535,6 +2548,20 @@ export const IPC_ENDPOINTS = {
   plugins: {
     takePendingListing: request<undefined, string | null>()("plugins:take-pending-listing"),
     openListing: event<string>()("plugins:open-listing"),
+    list: request<undefined, PluginSummary[]>()("plugins:list"),
+    get: request<PluginIdInput, PluginSummary>()("plugins:get"),
+    preview: request<undefined, PluginPreview | null>()("plugins:preview"),
+    add: request<AddPluginInput, PluginSummary>()("plugins:add"),
+    update: request<PluginIdInput, PluginSummary>()("plugins:update"),
+    remove: request<PluginIdInput, void>()("plugins:remove"),
+  },
+  channelPlugins: {
+    list: scopedRequest<ChannelPluginChannelInput, ChannelPluginList>()("channel-plugins:list"),
+    usage: scopedRequest<ChannelPluginUsageInput, string[]>()("channel-plugins:usage"),
+    install: scopedRequest<ChannelPluginChangeInput, void>()("channel-plugins:install"),
+    uninstall: scopedRequest<ChannelPluginChangeInput, void>()("channel-plugins:uninstall"),
+    retry: scopedRequest<ChannelPluginRetryInput, void>()("channel-plugins:retry"),
+    forAgent: scopedRequest<AgentPluginInput, AgentPluginList>()("channel-plugins:for-agent"),
   },
   marketplace: {
     takePendingListing: request<undefined, MarketplaceListingLink | null>()("marketplace:take-pending-listing"),
@@ -2673,6 +2700,7 @@ export const IPC_GROUP_PATHS = {
   t3Code: "t3Code",
   instanceTransfer: "instanceTransfer",
   plugins: "plugins",
+  channelPlugins: "channelPlugins",
   marketplace: "marketplace",
   emailLinks: "emailLinks",
   host: "host",
