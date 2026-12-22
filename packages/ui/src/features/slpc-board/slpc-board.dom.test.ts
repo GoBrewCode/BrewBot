@@ -43,7 +43,6 @@ function makeItem(patch: Partial<SlpcWorkItem> & Pick<SlpcWorkItem, "id" | "type
   };
 }
 
-const EPIC = makeItem({ id: 1, type: "Epic", title: "Epic demo" });
 const AGENT: SlpcBoardAgent = {
   id: "agent-1",
   name: "Agent demo",
@@ -66,11 +65,14 @@ const EMPTY_COUNTS: Record<SlpcState, number> = {
 function props(patch: Partial<SlpcBoardViewProps> = {}): SlpcBoardViewProps {
   return {
     stateCounts: EMPTY_COUNTS,
+    pendingApproval: 0,
     items: [],
     total: 0,
     page: 1,
     filter: EMPTY_SLPC_FILTER,
     agents: [AGENT],
+    groups: [],
+    parents: [],
     status: "ready",
     onRetry: vi.fn(),
     onFilterChange: vi.fn(),
@@ -105,33 +107,23 @@ describe("R-SB-10 SLPC board UI", () => {
     expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: null });
   });
 
-  it("R-SB-10 shows an Epic as a normal row with its type and role", async () => {
-    render(() => SlpcBoardView(props({ items: [EPIC], total: 1 })));
-    const list = within(await screen.findByRole("list", { name: "Work items" }));
-    expect(list.getByText("#1")).toBeTruthy();
-    expect(list.getByText("Epic")).toBeTruthy();
-    expect(list.getByText("Epic demo")).toBeTruthy();
-    expect(list.getByText("Supervisor")).toBeTruthy();
-  });
-
-  it("R-SB-10 shows the id, type, title, state, priority, role and owner of an item row", async () => {
+  it("R-SB-10 shows the type, title, state, owner and group of an item row", async () => {
     const task = makeItem({
       id: 7,
       type: "Task",
       title: "Task demo",
       state: "Active",
-      priority: "P1",
       assigneeAgentId: "agent-1",
+      channelId: "group-1",
     });
-    render(() => SlpcBoardView(props({ items: [task], total: 1 })));
+    render(() => SlpcBoardView(props({ items: [task], total: 1, groups: [{ id: "group-1", name: "Demo group" }] })));
     const list = within(await screen.findByRole("list", { name: "Work items" }));
     expect(list.getByText("#7")).toBeTruthy();
     expect(list.getByText("Task")).toBeTruthy();
     expect(list.getByText("Task demo")).toBeTruthy();
     expect(list.getByText("Active")).toBeTruthy();
-    expect(list.getByText("P1")).toBeTruthy();
-    expect(list.getByText("Peer")).toBeTruthy();
     expect(list.getByText("Agent demo")).toBeTruthy();
+    expect(list.getByText("Demo group")).toBeTruthy();
   });
 
   it("R-SB-10 shows the label of an owner who is not an agent", async () => {
@@ -139,10 +131,10 @@ describe("R-SB-10 SLPC board UI", () => {
     render(() => SlpcBoardView(props({ items: [bug], total: 1 })));
     const list = within(await screen.findByRole("list", { name: "Work items" }));
     expect(list.getByText("Outside tester")).toBeTruthy();
-    expect(list.getByText("QC")).toBeTruthy();
+    expect(list.getByText("No group")).toBeTruthy();
   });
 
-  it("R-SB-10 sends the changed filter, keeping the other fields", async () => {
+  it("R-SB-10 sends the changed text, keeping the other fields", async () => {
     const onFilterChange = vi.fn();
     const filter: SlpcBoardFilter = { ...EMPTY_SLPC_FILTER, type: "Task" };
     render(() =>
@@ -150,15 +142,16 @@ describe("R-SB-10 SLPC board UI", () => {
         props({ filter, onFilterChange, items: [makeItem({ id: 2, type: "Task", title: "T" })], total: 1 }),
       ),
     );
-    fireEvent.change(await screen.findByRole("combobox", { name: "State" }), { target: { value: "Closed" } });
-    expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: "Closed" });
-    fireEvent.input(screen.getByRole("searchbox"), { target: { value: "login" } });
+    fireEvent.input(await screen.findByRole("searchbox"), { target: { value: "login" } });
     expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, text: "login" });
   });
 
-  it("R-SB-10 shows an empty state when no item matches", async () => {
-    render(() => SlpcBoardView(props()));
+  it("R-SB-10 shows the no-match state with a clear button when a filter is set", async () => {
+    const onFilterChange = vi.fn();
+    render(() => SlpcBoardView(props({ filter: { ...EMPTY_SLPC_FILTER, text: "nothing" }, onFilterChange })));
     expect(await screen.findByText("No work items match")).toBeTruthy();
+    for (const button of screen.getAllByRole("button", { name: "Clear filters" })) fireEvent.click(button);
+    expect(onFilterChange).toHaveBeenLastCalledWith(EMPTY_SLPC_FILTER);
   });
 
   it("R-SB-10 shows a loading state while the board loads", async () => {

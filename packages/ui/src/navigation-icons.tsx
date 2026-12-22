@@ -9,6 +9,8 @@ export const LayoutDashboard = /*#__PURE__*/ interfaceIcon("layout-dashboard", (
 
 export const Workflow = /*#__PURE__*/ interfaceIcon("workflow", () => <g>{drawIcon(shapes.Workflow)}</g>);
 
+export const Harness = /*#__PURE__*/ interfaceIcon("harness", () => <g>{drawIcon(shapes.Network)}</g>);
+
 export const MessageCircle = /*#__PURE__*/ interfaceIcon("message-circle", () => (
   <g>
     {drawIcon(shapes.MessageCircle)}

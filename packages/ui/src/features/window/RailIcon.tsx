@@ -8,6 +8,7 @@ import {
   CircleQuestionMark,
   Ellipsis,
   Folders,
+  Harness,
   LayoutDashboard,
   Mail,
   MessageCircle,
@@ -27,8 +28,7 @@ const pages = {
   library: Folders,
   providers: Sparkles,
   crm: BriefcaseBusiness,
-  // No board icon yet: reuses the workflow glyph until a brand shape is added.
-  slpcBoard: Workflow,
+  slpcBoard: Harness,
   plugins: Blocks,
   email: Mail,
   more: Ellipsis,

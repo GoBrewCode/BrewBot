@@ -1219,6 +1219,15 @@ Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one it
 others; an item can name a parent item (any type) and the list can filter by that parent. The board
 is local to the computer; server sync is not yet built.
 
+The Harness page lists the items of every group. Its filters are state, type, role, group, parent and
+owner, and its state counts include the items that wait for approval. A row names its group. An
+Active item whose task failed shows a warning. The item detail shows its group (Open group), its root
+task (Open task opens the group that holds it), who approved it and when, and how many of its children
+are done. A group with a lead shows New goal and Plan to approve: the plan lists the items that wait
+for approval, and each can be edited, removed or approved, or all can be approved at once. The role of
+each group member is set in the group editor. The UI lives in
+[packages/ui/src/features/slpc-board](../../packages/ui/src/features/slpc-board/).
+
 The board is named Harness in the app. An owner or admin turns it off in Server Settings > Experimental.
 The switch is on by default: a computer with no `brewbot-slpc-board-v1.json` yet, or a file that says
 `enabled: true`, runs it on. The switch is kept in `brewbot-slpc-board-v1.json` in the user data folder

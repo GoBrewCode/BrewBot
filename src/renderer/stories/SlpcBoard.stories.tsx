@@ -1,28 +1,52 @@
+import type { SlpcItemDetail } from "@brewbot/contracts/ipc";
 import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
-import { EMPTY_SLPC_FILTER } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
+import { EMPTY_SLPC_FILTER, type SlpcBoardFilter } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { SLPC_DEMO_COUNTS, SLPC_DEMO_ITEMS, SLPC_EMPTY_COUNTS, SLPC_STORY_AGENTS } from "./slpc-board-fixtures";
+import {
+  SLPC_DEMO_COUNTS,
+  SLPC_DEMO_ITEMS,
+  SLPC_EMPTY_COUNTS,
+  SLPC_FAILED_ITEM,
+  SLPC_MANY_ITEMS,
+  SLPC_STORY_AGENTS,
+  SLPC_STORY_GROUPS,
+} from "./slpc-board-fixtures";
+
+const FILTERED: SlpcBoardFilter = { ...EMPTY_SLPC_FILTER, type: "Bug" };
 
 function BoardStory(props: Partial<SlpcBoardViewProps>) {
   return (
     <div style={{ height: "100vh" }}>
       <SlpcBoardView
         stateCounts={SLPC_DEMO_COUNTS}
+        pendingApproval={2}
         items={SLPC_DEMO_ITEMS}
         total={SLPC_DEMO_ITEMS.length}
         page={1}
         filter={EMPTY_SLPC_FILTER}
         agents={SLPC_STORY_AGENTS}
+        groups={SLPC_STORY_GROUPS}
+        parents={SLPC_DEMO_ITEMS.map(({ id, title, type }) => ({ id, title, type }))}
         status="ready"
         onRetry={() => undefined}
         onFilterChange={() => undefined}
         onPage={() => undefined}
         onSelectItem={() => undefined}
+        onNewRequest={() => undefined}
         {...props}
       />
     </div>
   );
 }
+
+const DETAIL: SlpcItemDetail = {
+  item: SLPC_FAILED_ITEM,
+  activity: [],
+  interventions: [],
+  children: [],
+  allowedNextStates: ["Blocked", "Closed"],
+};
 
 const meta = {
   title: "SLPC/Harness",
@@ -33,11 +57,47 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const WithData: Story = { render: () => <BoardStory /> };
-export const Empty: Story = {
-  render: () => <BoardStory stateCounts={SLPC_EMPTY_COUNTS} items={[]} total={0} />,
+export const FirstUse: Story = {
+  render: () => (
+    <BoardStory
+      stateCounts={SLPC_EMPTY_COUNTS}
+      pendingApproval={0}
+      items={[]}
+      total={0}
+      onCreateTeam={() => undefined}
+    />
+  ),
+};
+export const NoMatch: Story = {
+  render: () => (
+    <BoardStory stateCounts={SLPC_EMPTY_COUNTS} pendingApproval={0} items={[]} total={0} filter={FILTERED} />
+  ),
 };
 export const LoadError: Story = {
   render: () => (
     <BoardStory status="error" items={[]} total={0} error={new globalThis.Error("The board is not reachable.")} />
+  ),
+};
+export const Loading: Story = { render: () => <BoardStory status="loading" items={[]} total={0} /> };
+export const HundredItems: Story = {
+  render: () => <BoardStory items={SLPC_MANY_ITEMS} total={SLPC_MANY_ITEMS.length} page={1} />,
+};
+export const WithDetail: Story = {
+  render: () => (
+    <BoardStory
+      detail={
+        <SlpcSheet
+          detail={DETAIL}
+          agents={SLPC_STORY_AGENTS}
+          parents={[]}
+          groups={SLPC_STORY_GROUPS}
+          busy={false}
+          onClose={() => undefined}
+          onApply={() => undefined}
+          onOpenGroup={() => undefined}
+          onOpenTask={() => undefined}
+        />
+      }
+    />
   ),
 };

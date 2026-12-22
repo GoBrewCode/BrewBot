@@ -34,6 +34,9 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   if (filter.type !== null) itemFilter.type = filter.type;
   if (filter.role !== null) itemFilter.role = filter.role;
   if (filter.assigneeAgentId !== null) itemFilter.assigneeAgentId = filter.assigneeAgentId;
+  if (filter.channelId !== null) itemFilter.channelId = filter.channelId;
+  if (filter.parentId !== null) itemFilter.parentId = filter.parentId;
+  if (filter.approval) itemFilter.approval = "pending";
   const text = filter.text.trim();
   if (text !== "") itemFilter.text = text;
   return { filter: itemFilter, page };
@@ -42,6 +45,7 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
 /** State of the work board page. The page owns no data: it reads the controller and sends changes to it. */
 export function createSlpcBoardController(port: SlpcBoardPort) {
   const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
+  const [pendingApproval, setPendingApproval] = createSignal(0);
   const [items, setItems] = createSignal<readonly SlpcWorkItem[]>([]);
   const [total, setTotal] = createSignal(0);
   const [page, setPageNumber] = createSignal(1);
@@ -66,6 +70,7 @@ export function createSlpcBoardController(port: SlpcBoardPort) {
       const [overview, result] = await Promise.all([port.overview(), port.items(toItemsInput(filter(), page()))]);
       if (disposed || run !== loadRun) return;
       setStateCounts(overview.stateCounts);
+      setPendingApproval(overview.pendingApproval);
       setItems(result.items);
       setTotal(result.total);
       setPageNumber(result.page);
@@ -143,6 +148,7 @@ export function createSlpcBoardController(port: SlpcBoardPort) {
 
   return {
     stateCounts,
+    pendingApproval,
     items,
     total,
     page,
