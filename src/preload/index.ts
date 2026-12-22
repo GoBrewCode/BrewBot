@@ -469,6 +469,7 @@ import {
 } from "./skills-decoding";
 import {
   decodeSlpcApplyResult,
+  decodeSlpcApproveResult,
   decodeSlpcBoardSettings,
   decodeSlpcChannelRoles,
   decodeSlpcItemDetail,
@@ -1183,6 +1184,10 @@ const openbotApi: BrewBotDesktopApi = {
     setEnabled: decodeSlpcBoardSettings,
     roles: decodeSlpcChannelRoles,
     setRole: decodeSlpcChannelRoles,
+    newGoal: decodeSlpcApplyResult,
+    approve: decodeSlpcApproveResult,
+    dropItem: decodeSlpcApplyResult,
+    askForChanges: decodeSlpcApplyResult,
   }),
   email: bridgeGroup(IPC_ENDPOINTS.email, {
     settings: decodeEmailSettings,

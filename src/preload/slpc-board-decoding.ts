@@ -1,5 +1,6 @@
 import {
   isSlpcApplyResult,
+  isSlpcApproveResult,
   isSlpcBoardSettings,
   isSlpcChannelRoles,
   isSlpcItemDetailOrNull,
@@ -13,4 +14,5 @@ export const decodeSlpcItemPage = guardedDecoder(isSlpcItemPage, "SLPC board ite
 export const decodeSlpcItemDetail = guardedDecoder(isSlpcItemDetailOrNull, "SLPC board item response");
 export const decodeSlpcApplyResult = guardedDecoder(isSlpcApplyResult, "SLPC board change response");
 export const decodeSlpcBoardSettings = guardedDecoder(isSlpcBoardSettings, "SLPC board settings response");
+export const decodeSlpcApproveResult = guardedDecoder(isSlpcApproveResult, "SLPC board approve response");
 export const decodeSlpcChannelRoles = guardedDecoder(isSlpcChannelRoles, "SLPC board roles response");

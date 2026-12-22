@@ -195,7 +195,7 @@ describe("R-SW-11 the agent tool and the group", () => {
 
   it("R-SW-11 an edit of the title by a lead clears the approval through the tool", async () => {
     const board = await openBoard();
-    await setRoles(board, { "bot-lead": "lead" });
+    await setRoles(board, { "bot-lead": "lead", "bot-peer": "peer" });
     const task = groupItem("Task", "Approved then renamed");
     await Effect.runPromise(
       board.apply(

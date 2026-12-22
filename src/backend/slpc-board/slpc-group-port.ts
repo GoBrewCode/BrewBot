@@ -1,0 +1,142 @@
+import type { ChannelTaskState } from "@brewbot/contracts/ipc";
+import { Effect } from "effect";
+import type { ChannelActor, ChannelService } from "../channel-service";
+import { channelResultId } from "../channel-service";
+
+export type SlpcGroupTaskState = ChannelTaskState;
+
+export interface SlpcGroupMember {
+  readonly agentId: string;
+  readonly name: string;
+}
+
+export interface SlpcGroup {
+  readonly id: string;
+  readonly name: string;
+  readonly leadAgentId: string | null;
+  readonly members: readonly SlpcGroupMember[];
+  readonly archived: boolean;
+}
+
+export interface SlpcGroupTask {
+  readonly id: string;
+  readonly state: SlpcGroupTaskState;
+  readonly error: string | null;
+}
+
+export interface SlpcGroupRequest {
+  readonly operationId: string;
+  readonly requestMessageId: string;
+  readonly text: string;
+  readonly recipientAgentId: string | null;
+}
+
+export interface SlpcGroupPort {
+  group(channelId: string): SlpcGroup | null;
+  taskForRequest(channelId: string, requestMessageId: string): SlpcGroupTask | null;
+  task(channelId: string, taskId: string): SlpcGroupTask | null;
+  answer(channelId: string, taskId: string): string | null;
+  open(channelId: string, request: SlpcGroupRequest): Effect.Effect<void, unknown>;
+  stop(channelId: string, taskId: string, operationId: string): Effect.Effect<void, unknown>;
+  cancel(channelId: string, taskId: string, operationId: string): Effect.Effect<void, unknown>;
+  say(channelId: string, operationId: string, text: string, recipientAgentId: string): Effect.Effect<void, unknown>;
+}
+
+export const SLPC_ROUTINE_ID = "slpc";
+export const SLPC_ROUTINE_NAME = "Harness";
+
+export function slpcGroupPort(channels: ChannelService, person: () => ChannelActor): SlpcGroupPort {
+  const system: ChannelActor = { id: `routine:${SLPC_ROUTINE_ID}`, name: SLPC_ROUTINE_NAME };
+  const tasksOf = (channelId: string) => channels.store.tasks(channelId).filter((task) => task.parentTaskId === null);
+  const toTask = (task: { id: string; state: ChannelTaskState; error: string | null }): SlpcGroupTask => ({
+    id: task.id,
+    state: task.state,
+    error: task.error,
+  });
+  return {
+    group(channelId) {
+      if (!channels.store.exists(channelId)) return null;
+      const channel = channels.store.get(channelId);
+      const names = new Map(
+        channels
+          .handoffTargets(channel.archived)
+          .filter((target) => target.id === channelId)
+          .flatMap((target) => target.members.map((member) => [member.agentId, member.name] as const)),
+      );
+      return {
+        id: channelId,
+        name: channel.name,
+        leadAgentId: channel.leadAgentId,
+        members: channel.members.map((member) => ({
+          agentId: member.agentId,
+          name: names.get(member.agentId) ?? member.agentId,
+        })),
+        archived: channels.store.archivedIds().has(channelId),
+      };
+    },
+    taskForRequest(channelId, requestMessageId) {
+      const task = tasksOf(channelId).find((item) => item.requestMessageId === requestMessageId);
+      return task ? toTask(task) : null;
+    },
+    task(channelId, taskId) {
+      const task = tasksOf(channelId).find((item) => item.id === taskId);
+      return task ? toTask(task) : null;
+    },
+    answer(channelId, taskId) {
+      const [latest] = channels.store
+        .assignments(channelId)
+        .filter((assignment) => assignment.taskId === taskId)
+        .sort((left, right) => right.taskRevision - left.taskRevision);
+      const result = latest ? channels.store.message(channelId, channelResultId(latest)) : null;
+      if (!result || result.superseded || !result.message.text.trim()) return null;
+      return result.message.text.trim();
+    },
+    open(channelId, request) {
+      return channels
+        .command(
+          {
+            type: "request",
+            operationId: request.operationId,
+            channelId,
+            text: request.text,
+            recipientAgentId: request.recipientAgentId,
+            requestMessageId: request.requestMessageId,
+            origin: {
+              kind: "routine",
+              routineId: SLPC_ROUTINE_ID,
+              routineName: SLPC_ROUTINE_NAME,
+              runId: request.operationId,
+            },
+          },
+          system,
+        )
+        .pipe(Effect.asVoid);
+    },
+    stop(channelId, taskId, operationId) {
+      return channels
+        .command({ type: "stop", operationId, channelId, taskId, recipientAgentId: null }, system)
+        .pipe(Effect.asVoid);
+    },
+    cancel(channelId, taskId, operationId) {
+      return channels
+        .command({ type: "cancel", operationId, channelId, taskId, recipientAgentId: null }, system)
+        .pipe(Effect.asVoid);
+    },
+    say(channelId, operationId, text, recipientAgentId) {
+      return channels
+        .command(
+          {
+            type: "send",
+            operationId,
+            channelId,
+            text,
+            recipientAgentId,
+            replyToMessageId: null,
+            attachmentDraftIds: [],
+          },
+          person(),
+        )
+        .pipe(Effect.asVoid);
+    },
+  };
+}

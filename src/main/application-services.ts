@@ -153,6 +153,7 @@ import {
 } from "../backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../backend/sidebar-layout-store";
 import { createSlpcBoard, type SlpcBoardHandle } from "../backend/slpc-board/slpc-board";
+import { slpcGroupPort } from "../backend/slpc-board/slpc-group-port";
 import { StorageUsageScanner, StorageUsageService } from "../backend/storage-usage";
 import { TeamChatStore } from "../backend/team-chat-store";
 import { UserBrowsingLog } from "../backend/user-browsing-log";
@@ -3549,8 +3550,14 @@ export async function createApplicationServices({
       database: store.database,
       changed: () => service.notifySlpcBoardChanged(),
       settings: slpcBoardSettingsStore(slpcBoardPreference),
+      group: slpcGroupPort(service.channels, () => host.channelActor()),
+      onError: (error) => logger.error("The SLPC board flow failed:", toLogValue(error)),
     }),
   );
+  service.setSlpcResultsListener((channelId) => {
+    void Effect.runPromise(slpcBoard.reconcile(channelId));
+  });
+  void Effect.runPromise(slpcBoard.reconcileAll());
   slpcBoardHandle = slpcBoard;
   teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => {
     slpcBoardHandle = null;

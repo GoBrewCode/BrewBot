@@ -39,6 +39,7 @@ import {
   type SlpcRole,
   type SlpcSeverity,
   type SlpcState,
+  type SlpcTaskOutcome,
   type SlpcType,
   type SlpcWorkItem,
 } from "./slpc-schema";
@@ -50,7 +51,9 @@ export type SlpcStoreErrorCode =
   | "error.slpc.approval"
   | "error.slpc.notApproved"
   | "error.slpc.locked"
-  | "error.slpc.role";
+  | "error.slpc.role"
+  | "error.slpc.assignee"
+  | "error.slpc.changed";
 
 /** A refused write or read. `allowed` lists the moves that a transition may still take. */
 export class SlpcStoreError extends Error {
@@ -112,6 +115,7 @@ export interface SlpcIntakeInput {
   readonly createItem: boolean;
   readonly parentId?: number | null;
   readonly channelId?: string | null;
+  readonly goal?: boolean;
 }
 
 export interface SlpcIntakeResult {
@@ -150,6 +154,9 @@ const ITEM_COLUMNS = `id, type, title, description, acceptance_criteria, state, 
 const CONTENT_FIELDS: readonly EditableField[] = ["title", "description", "acceptanceCriteria"];
 const ACTIVITY_COLUMNS = "id, work_item_id, actor, event, old_state, new_state, detail, created_at";
 const INTERVENTION_COLUMNS = "id, work_item_id, type, source, description, impact, created_at";
+
+const PENDING_APPROVAL_SQL = `channel_id IS NOT NULL AND approved_at IS NULL AND goal = 0
+  AND state IN ('New', 'Accepted', 'Active', 'Blocked')`;
 
 const ROLE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   supervisor: ["Epic"],
@@ -229,6 +236,12 @@ export class SlpcStore {
       const next = this.#validate(current.type, applyPatch(currentValues, patch), id);
       const changed = EDITABLE_FIELDS.filter((field) => !Object.is(next[field], currentValues[field]));
       if (changed.length === 0) return current;
+      if (next.parentId !== null && next.parentId !== current.parentId) {
+        const parent = this.#requireItem(next.parentId);
+        if (parent.channelId !== null && parent.channelId !== current.channelId) {
+          throw new SlpcStoreError("error.slpc.invalid", "A work item of another group cannot be the parent.");
+        }
+      }
       const at = this.#now();
       this.#db
         .prepare(
@@ -343,6 +356,7 @@ export class SlpcStore {
             description: chars.length > 200 ? summary : "",
             parentId: input.parentId ?? null,
             channelId: input.channelId ?? null,
+            goal: input.goal ?? false,
           },
           actorName,
         );
@@ -395,6 +409,7 @@ export class SlpcStore {
       where.push("assignee_label = ?");
       params.push(filter.assigneeLabel);
     }
+    if (filter.approval === "pending") where.push(PENDING_APPROVAL_SQL);
     const text = filter.text?.trim();
     if (text) {
       where.push("title LIKE ? ESCAPE '\\'");
@@ -443,6 +458,51 @@ export class SlpcStore {
       children,
       allowedNextStates: allowedNextStates(item.type, item.state),
     };
+  }
+
+  groupItems(channelId: string): SlpcWorkItem[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state <> 'Removed' ORDER BY id ASC`,
+        )
+        .all(channelId),
+    ).map(itemFromRow);
+  }
+
+  groupChannelIds(): string[] {
+    return databaseRows(
+      this.#db
+        .prepare("SELECT DISTINCT channel_id FROM slpc_work_items WHERE channel_id IS NOT NULL ORDER BY channel_id")
+        .all(),
+    ).map((row) => requiredStringColumn(row, "channel_id"));
+  }
+
+  pendingApprovalCount(): number {
+    const row = databaseRow(
+      this.#db.prepare(`SELECT COUNT(*) AS n FROM slpc_work_items WHERE ${PENDING_APPROVAL_SQL}`).get(),
+    );
+    return row ? requiredNumberColumn(row, "n") : 0;
+  }
+
+  resolvedActivityId(id: number): number | null {
+    const row = databaseRow(
+      this.#db
+        .prepare(
+          "SELECT id FROM slpc_work_item_activity WHERE work_item_id = ? AND new_state = 'Resolved' ORDER BY id DESC LIMIT 1",
+        )
+        .get(id),
+    );
+    return row ? requiredNumberColumn(row, "id") : null;
+  }
+
+  lastActivityDetail(id: number): string | null {
+    const row = databaseRow(
+      this.#db
+        .prepare("SELECT detail FROM slpc_work_item_activity WHERE work_item_id = ? ORDER BY id DESC LIMIT 1")
+        .get(id),
+    );
+    return row ? requiredStringColumn(row, "detail") : null;
   }
 
   /** Number of items in each state, Removed included. Every state is present, zero when empty. */
@@ -505,6 +565,29 @@ export class SlpcStore {
           .run(channelId, agent, role);
       }
       return this.roles(channelId);
+    });
+  }
+
+  note(id: number, actor: string, event: SlpcActivityEvent, detail: string): void {
+    const actorName = textLength(actor, "actor", 1, 255);
+    this.#requireItem(id);
+    this.#activity(id, actorName, event, this.#now(), detail.slice(0, 2000));
+  }
+
+  setDispatch(id: number, rootTaskId: string | null, taskOutcome: SlpcTaskOutcome | null): void {
+    this.#db
+      .prepare("UPDATE slpc_work_items SET root_task_id = ?, task_outcome = ? WHERE id = ?")
+      .run(rootTaskId, taskOutcome, id);
+  }
+
+  setQcTask(id: number, qcTaskId: string | null): void {
+    this.#db.prepare("UPDATE slpc_work_items SET qc_task_id = ? WHERE id = ?").run(qcTaskId, id);
+  }
+
+  remove(id: number): void {
+    withTransaction(this.#db, () => {
+      this.#requireItem(id);
+      this.#db.prepare("DELETE FROM slpc_work_items WHERE id = ?").run(id);
     });
   }
 

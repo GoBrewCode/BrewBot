@@ -8,6 +8,7 @@ function fakeHost() {
   const overview = vi.fn(
     async (): Promise<SlpcOverview> => ({
       stateCounts: { New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
+      pendingApproval: 0,
     }),
   );
   const items = vi.fn(async (): Promise<SlpcItemPage> => ({ items: [], total: 0, page: 1 }));
@@ -18,6 +19,12 @@ function fakeHost() {
     apply: vi.fn(async () => ({ itemId: null, item: null })),
     settings: vi.fn(async () => ({ enabled: true })),
     setSettings: vi.fn(async (input) => input),
+    roles: vi.fn(async () => []),
+    setRole: vi.fn(async () => []),
+    newGoal: vi.fn(async () => ({ itemId: null, item: null })),
+    approve: vi.fn(async () => ({ items: [] })),
+    dropItem: vi.fn(async () => ({ itemId: null, item: null })),
+    askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
     onChanged: vi.fn(() => () => {}),
   };
   return { host, overview, items };

@@ -3854,6 +3854,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     this.#emit(crmChangedEvent(customerIds));
   }
 
+  #slpcResultsListener: ((channelId: string) => void) | null = null;
+
   notifySlpcBoardChanged(): void {
     this.#emit(slpcBoardChangedEvent());
   }
@@ -9482,8 +9484,13 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     yield* this.#steerWhenBusy(agent, task, snapshot, deliveryId, true, true);
   });
 
+  setSlpcResultsListener(listener: (channelId: string) => void): void {
+    this.#slpcResultsListener = listener;
+  }
+
   #returnChannelResults(channelId: string): void {
     if (this.#scope.state._tag === "Closed") return;
+    this.#slpcResultsListener?.(channelId);
     Effect.runFork(
       this.#channelRequestReturns.reconcile(channelId).pipe(
         Effect.catchCause((cause) =>
