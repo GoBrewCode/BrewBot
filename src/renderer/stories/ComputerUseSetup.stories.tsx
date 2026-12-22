@@ -10,6 +10,7 @@ function permissions(granted: readonly MacPermissionId[]): ComputerUseState["per
 
 const permissionsRequired: ComputerUseState = {
   browserProfileAccess: true,
+  backgroundOnly: true,
   status: "permissions-required",
   permissions: permissions([]),
   message: null,
@@ -59,6 +60,7 @@ export const Ready: Story = {
     <MockedSetup
       state={{
         browserProfileAccess: true,
+        backgroundOnly: true,
         status: "ready",
         permissions: permissions(["screen-recording", "accessibility"]),
         message: null,
@@ -72,6 +74,7 @@ export const RestartRequired: Story = {
     <MockedSetup
       state={{
         browserProfileAccess: true,
+        backgroundOnly: true,
         status: "restart-required",
         permissions: permissions(["screen-recording", "accessibility"]),
         message: null,
@@ -89,6 +92,7 @@ export const DriverMissing: Story = {
     <MockedSetup
       state={{
         browserProfileAccess: true,
+        backgroundOnly: true,
         status: "driver-missing",
         permissions: permissions([]),
         message: "This build of BrewBot carries no Computer Use driver.",
@@ -98,7 +102,11 @@ export const DriverMissing: Story = {
 };
 
 export const ReadyWithoutPermissions: Story = {
-  render: () => <MockedSetup state={{ browserProfileAccess: true, status: "ready", permissions: [], message: null }} />,
+  render: () => (
+    <MockedSetup
+      state={{ browserProfileAccess: true, backgroundOnly: true, status: "ready", permissions: [], message: null }}
+    />
+  ),
 };
 
 export const ReadyWithoutInput: Story = {
@@ -106,6 +114,7 @@ export const ReadyWithoutInput: Story = {
     <MockedSetup
       state={{
         browserProfileAccess: true,
+        backgroundOnly: true,
         status: "ready",
         permissions: [],
         message:

@@ -190,6 +190,7 @@ export class CuaDriverRuntime {
   #readySince: number | null = null;
   #permissionsRead = false;
   #browserProfileAccess: boolean | undefined;
+  #backgroundOnlyLoaded = false;
 
   constructor(options: CuaDriverRuntimeOptions) {
     this.#options = options;
@@ -198,7 +199,7 @@ export class CuaDriverRuntime {
     this.#tap = options.actionTap ?? new CuaDriverActionTap();
     this.#tap.onAccessibilityRefused(() => this.#requireRestart());
     this.#tap.onInputAnswered((outcome) => this.#inputAnswered(outcome));
-    this.#state = { ...this.#initialState(), browserProfileAccess: true };
+    this.#state = { ...this.#initialState(), browserProfileAccess: true, backgroundOnly: this.#tap.backgroundOnly };
   }
 
   get lastState(): ComputerUseState {
@@ -313,6 +314,7 @@ export class CuaDriverRuntime {
       Effect.gen({ self: this }, function* () {
         if (this.running()) return;
         yield* this.#loadBrowserProfileAccess();
+        yield* this.#loadBackgroundOnly();
         yield* this.#start();
         this.#announceMcpServer();
       }),
@@ -361,10 +363,40 @@ export class CuaDriverRuntime {
     );
   }
 
+  get #backgroundOnlyFile(): string {
+    return join(this.#options.stateDirectory, "brewbot-background-only.json");
+  }
+
+  readonly #loadBackgroundOnly = Effect.fn("CuaDriver.loadBackgroundOnly")(function* (this: CuaDriverRuntime) {
+    if (this.#backgroundOnlyLoaded) return;
+    const enabled = yield* readPreferenceFile(
+      this.#backgroundOnlyFile,
+      (value) => !(isDynamicRecord(value) && value.version === 1 && value.enabled === false),
+    ).pipe(Effect.catch(() => Effect.succeed(true)));
+    this.#tap.setBackgroundOnly(enabled);
+    this.#backgroundOnlyLoaded = true;
+  });
+
+  setBackgroundOnly(enabled: boolean): Effect.Effect<ComputerUseState, CuaDriverFailure> {
+    return this.#checks.withPermit(
+      Effect.gen({ self: this }, function* () {
+        yield* this.#loadBackgroundOnly();
+        if (enabled !== this.#tap.backgroundOnly) {
+          yield* writePreferenceFile(this.#backgroundOnlyFile, { version: 1, enabled }, { createDirectory: true }).pipe(
+            toCuaDriverFailure,
+          );
+          this.#tap.setBackgroundOnly(enabled);
+        }
+        return yield* this.#check();
+      }).pipe(Effect.uninterruptible),
+    );
+  }
+
   readonly #check = Effect.fn("CuaDriver.state")(function* (
     this: CuaDriverRuntime,
   ): Effect.fn.Return<ComputerUseState, CuaDriverFailure> {
     yield* this.#loadBrowserProfileAccess();
+    yield* this.#loadBackgroundOnly();
     if (!this.#options.supported) return this.#publish(this.#initialState());
     if (!this.#executable) {
       const resolve = this.#options.resolveExecutable;
@@ -722,7 +754,11 @@ export class CuaDriverRuntime {
   }
 
   #publish(driver: DriverState): ComputerUseState {
-    const state = { ...driver, browserProfileAccess: this.#browserProfileAccess === true };
+    const state = {
+      ...driver,
+      browserProfileAccess: this.#browserProfileAccess === true,
+      backgroundOnly: this.#tap.backgroundOnly,
+    };
     if (sameState(this.#state, state)) return this.#state;
     this.#state = state;
     if (state.status === "ready") this.#readySince = Date.now();
@@ -732,12 +768,13 @@ export class CuaDriverRuntime {
   }
 }
 
-type DriverState = Omit<ComputerUseState, "browserProfileAccess">;
+type DriverState = Omit<ComputerUseState, "browserProfileAccess" | "backgroundOnly">;
 
 function sameState(left: ComputerUseState, right: ComputerUseState): boolean {
   return (
     left.status === right.status &&
     left.browserProfileAccess === right.browserProfileAccess &&
+    left.backgroundOnly === right.backgroundOnly &&
     left.message === right.message &&
     left.permissions.length === right.permissions.length &&
     left.permissions.every((permission, index) => {

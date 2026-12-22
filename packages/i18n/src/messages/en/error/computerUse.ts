@@ -13,4 +13,6 @@ export const messages = defineMessages("error.computerUse", {
   "error.computerUse.socketNotReady": "It did not accept a connection in {seconds} seconds. {reason}",
   "error.computerUse.stoppedByUser":
     "The user stopped Computer Use for this agent. Do not use Computer Use again in this turn.",
+  "error.computerUse.backgroundOnly":
+    "Nothing was sent. The user keeps their mouse and keyboard on this computer, so BrewBot refuses bring_to_front, delivery_mode foreground and scope desktop. Do not retry them. Use element actions, set_value, or background clicks and keys on a window. If the app accepts none of them, tell the user in one plain sentence that this step needs their screen, and that they can turn off Keep my mouse and keyboard free in Settings > Computer Use.",
 });

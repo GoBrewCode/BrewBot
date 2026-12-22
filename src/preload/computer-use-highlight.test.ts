@@ -109,7 +109,7 @@ it("accepts only a boolean for BrewBot's Screen Recording access", async () => {
 
 it("rejects a non-boolean browser profile permission from the main process", async () => {
   if (!bridge.api.current) throw new Error("The preload API was not exposed.");
-  const state = { status: "ready", permissions: [], message: null, browserProfileAccess: true };
+  const state = { status: "ready", permissions: [], message: null, browserProfileAccess: true, backgroundOnly: true };
   bridge.invoke.mockResolvedValueOnce({ ...state, browserProfileAccess: "true" }).mockResolvedValueOnce(state);
   await expect(bridge.api.current.computerUse.getState()).rejects.toThrow("Invalid Computer Use state.");
   await expect(bridge.api.current.computerUse.setBrowserProfileAccess(true)).resolves.toEqual(state);

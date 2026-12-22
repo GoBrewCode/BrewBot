@@ -2,20 +2,24 @@ import { agentAccessRank, type DashboardCard, type ServerSummary } from "@brewbo
 import { AGENT_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-access-v1";
 import { DASHBOARD_REFRESH_CAPABILITY } from "@brewbot/contracts/team-protocol/dashboard-v1";
 import { classifyFailure } from "@brewbot/telemetry";
+import { DashboardOverview } from "@brewbot/ui/features/dashboard/DashboardOverview";
 import { type DashboardModelPicker, DashboardView } from "@brewbot/ui/features/dashboard/DashboardView";
 import { activeDashboardPageId, DASHBOARD_CARDS_VIEW } from "@brewbot/ui/features/dashboard/dashboard-pages";
 import { currentText } from "@brewbot/ui/text";
+import type { JSX } from "@solidjs/web";
 import { createEffect, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { appPort } from "../../app-port";
 import { useNavigation } from "../../navigation";
 import { usePlatform } from "../../platform";
+import { createAgentActivity } from "../agents/agent-activity";
 import { useAgents } from "../agents/agents-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
 import { type AgentLevelsSource, createAgentLevels, desktopAgentLevels } from "../conversation/message-delete-access";
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
+import { useWindowPage } from "../window/window-page-context";
 import { serverHasDashboard, serverHasDashboardPages } from "./dashboard-access";
 import { createDashboardHtmlPageSource } from "./dashboard-html-page";
 import { dashboardModelPicker } from "./dashboard-model-picker";
@@ -24,6 +28,7 @@ import { type DashboardPort, dashboardPort } from "./dashboard-port";
 import { dashboardUpdatePrompt } from "./dashboard-prompt";
 import { createDashboardStore } from "./dashboard-store";
 import { createDashboardTabs } from "./dashboard-tabs-store";
+import { createUpcomingRuns } from "./dashboard-upcoming";
 
 export function DashboardScreen(props: {
   serverId: string;
@@ -37,6 +42,7 @@ export function DashboardScreen(props: {
   pagesEnabled?: boolean | undefined;
   onOpenAgentChat?: ((agentId: string) => void) | undefined;
   modelPicker?: ((agentId: string) => DashboardModelPicker | undefined) | undefined;
+  overview?: ((canChat: (agentId: string) => boolean) => JSX.Element) | undefined;
 }) {
   const levelsServerId = () => {
     const server = props.server;
@@ -80,13 +86,15 @@ export function DashboardScreen(props: {
   createEffect(activePage, (pageId) => {
     pages.load(pageId);
   });
+  const canChange = (agentId: string) => agentAccessRank(access(agentId)) >= agentAccessRank("chat");
+  const overview = untrack(() => props.overview);
   return (
     <div class="dashboard-window-page">
       <DashboardView
         cards={store.cards()}
         loaded={store.ready()}
         pagesEnabled={props.pagesEnabled}
-        canChange={(agentId) => agentAccessRank(access(agentId)) >= agentAccessRank("chat")}
+        canChange={canChange}
         pagesLoaded={pagesLoaded()}
         onRetryPages={pages.failed() ? pages.retry : undefined}
         agentName={props.agentName}
@@ -116,6 +124,7 @@ export function DashboardScreen(props: {
         onOpenAgentChat={props.onOpenAgentChat}
         modelPicker={(agentId) => (access(agentId) === "manage" ? props.modelPicker?.(agentId) : undefined)}
         tabs={tabs}
+        overview={overview && (() => overview(canChange))}
       />
     </div>
   );
@@ -175,6 +184,23 @@ function DesktopDashboard(props: { serverId: string; pagesEnabled: boolean }) {
     }
     selectAgent(agentId);
   };
+  const { workingTurns } = createAgentActivity();
+  const windowPage = useWindowPage();
+  const upcoming = createUpcomingRuns(() => props.serverId);
+  const addCard = async (agentId: string, request: string) => {
+    const text = currentText();
+    try {
+      await dashboardPort().sendMessage(props.serverId, agentId, text.t("dashboard.add.prompt", { request }));
+      return true;
+    } catch (error) {
+      actionToast.error(text.t("dashboard.error.askUpdate"), {
+        description: text.errorMessage(error, text.t("dashboard.error.tryAgain")),
+        report: { operation: "other", source: "action", cause_code: classifyFailure(error) },
+      });
+      return false;
+    }
+  };
+  const openSchedule = () => (platform.dashboardWindow ? undefined : () => windowPage.openSchedule(null));
   return (
     <DashboardScreen
       serverId={props.serverId}
@@ -187,6 +213,16 @@ function DesktopDashboard(props: { serverId: string; pagesEnabled: boolean }) {
       pagesEnabled={props.pagesEnabled}
       onOpenAgentChat={openAgentChat}
       modelPicker={modelPicker}
+      overview={(canChat) => (
+        <DashboardOverview
+          agents={agentList().filter((agent) => canChat(agent.id))}
+          working={(agentId) => Boolean(workingTurns()[agentId])}
+          upcoming={upcoming()}
+          onAdd={addCard}
+          onOpenAgent={openAgentChat}
+          onOpenSchedule={openSchedule()}
+        />
+      )}
     />
   );
 }

@@ -157,12 +157,18 @@ describe("IPC group registration", () => {
 });
 
 it("only accepts browser profile access changes from the main frame of the main window", async () => {
-  const state = { status: "ready", permissions: [], message: null, browserProfileAccess: false } as const;
+  const state = {
+    status: "ready",
+    permissions: [],
+    message: null,
+    browserProfileAccess: false,
+    backgroundOnly: true,
+  } as const;
   const change = vi.fn((browserProfileAccess: boolean) => Effect.succeed({ ...state, browserProfileAccess }));
   registerIpcGroup(
     "computerUse",
     computerUseIpcHandlers({
-      cuaDriver: { state: () => Effect.succeed(state), setBrowserProfileAccess: change },
+      cuaDriver: { state: () => Effect.succeed(state), setBrowserProfileAccess: change, setBackgroundOnly: vi.fn() },
       mainRendererIds: () => new Set([7]),
       hasScreenRecordingAccess: () => true,
       openExternal: async () => undefined,
@@ -183,7 +189,7 @@ it("only accepts browser profile access changes from the main frame of the main 
   const event = { senderFrame: mainFrame, sender: { mainFrame, id: 7 } };
   expect(() => invoke({ ...event, sender: { mainFrame, id: 8 } }, "true")).toThrow("Expected the main window.");
   expect(() => invoke({ ...event, senderFrame: { ...mainFrame } }, true)).toThrow("Expected the main window.");
-  expect(() => invoke(event, "true")).toThrow("Expected browser profile access.");
+  expect(() => invoke(event, "true")).toThrow("Expected a Computer Use switch value.");
   expect(change).not.toHaveBeenCalled();
   await invoke(event, true);
   expect(change).toHaveBeenCalledWith(true);

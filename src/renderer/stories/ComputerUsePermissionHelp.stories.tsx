@@ -9,6 +9,7 @@ import { createMockBrewBot } from "./mock-brewbot";
 function state(granted: readonly MacPermissionId[]): ComputerUseState {
   return {
     browserProfileAccess: true,
+    backgroundOnly: true,
     status: granted.length === 2 ? "ready" : "permissions-required",
     permissions: (["screen-recording", "accessibility"] as const).map((id) => ({ id, granted: granted.includes(id) })),
     message: null,

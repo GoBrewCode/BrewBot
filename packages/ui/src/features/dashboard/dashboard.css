@@ -106,6 +106,122 @@
   grid-auto-flow: row dense;
 }
 
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--brewbot-space-2);
+}
+
+.dashboard-overview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  min-width: 0;
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-chart-surface);
+}
+
+.dashboard-add {
+  grid-column: 1 / -1;
+}
+
+.dashboard-add-actions,
+.dashboard-add-ideas,
+.dashboard-overview-header {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+}
+
+.dashboard-add-actions,
+.dashboard-add-ideas {
+  flex-wrap: wrap;
+}
+
+.dashboard-overview-header {
+  justify-content: space-between;
+  min-height: 28px;
+}
+
+.dashboard-overview-title {
+  margin: 0;
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.dashboard-overview-note,
+.dashboard-overview-empty,
+.dashboard-overview-state,
+.dashboard-add-sent {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-add-sent {
+  flex: 1;
+  text-align: end;
+}
+
+.dashboard-overview-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-overview-row.ui-button,
+.dashboard-overview-run {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--brewbot-space-2);
+  width: 100%;
+  min-height: 36px;
+}
+
+.dashboard-overview-row.ui-button {
+  margin-inline: calc(-1 * var(--brewbot-space-2));
+  padding-inline: var(--brewbot-space-2);
+  width: calc(100% + 2 * var(--brewbot-space-2));
+}
+
+.dashboard-overview-avatar.agent-avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.dashboard-overview-run svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--brewbot-text-muted);
+}
+
+.dashboard-overview-name {
+  flex: 1;
+  overflow: hidden;
+  font-size: var(--brewbot-text-sm);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-overview-state[data-working] {
+  color: var(--brewbot-accent-text);
+}
+
+@container dashboard (width < 640px) {
+  .dashboard-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .dashboard-slot {
   grid-column: span max(var(--dashboard-cols), var(--dashboard-min-cols, 1));
   position: relative;

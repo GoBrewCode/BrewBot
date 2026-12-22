@@ -631,6 +631,7 @@
     "./features/crm/crm-state": "./src/features/crm/crm-state.ts",
     "./features/crm/crm.css": "./src/features/crm/crm.css",
     "./features/dashboard/DashboardPageChatCard": "./src/features/dashboard/DashboardPageChatCard.tsx",
+    "./features/dashboard/DashboardOverview": "./src/features/dashboard/DashboardOverview.tsx",
     "./features/dashboard/DashboardView": "./src/features/dashboard/DashboardView.tsx",
     "./features/dashboard/dashboard-pages": "./src/features/dashboard/dashboard-pages.ts",
     "./features/dashboard/dashboard.css": "./src/features/dashboard/dashboard.css",

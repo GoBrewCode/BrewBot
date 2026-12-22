@@ -581,6 +581,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     },
   ];
   let browserProfileAccess = true;
+  let backgroundOnly = true;
   const computerUseState = (): ComputerUseState => {
     const permissions = (["screen-recording", "accessibility"] as const).map((id) => ({
       id,
@@ -588,6 +589,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     }));
     return {
       browserProfileAccess,
+      backgroundOnly,
       status: permissions.every(({ granted }) => granted) ? "ready" : "permissions-required",
       permissions,
       message: null,
@@ -1802,6 +1804,10 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
       getState: async () => computerUseState(),
       setBrowserProfileAccess: async (enabled) => {
         browserProfileAccess = enabled;
+        return computerUseState();
+      },
+      setBackgroundOnly: async (enabled) => {
+        backgroundOnly = enabled;
         return computerUseState();
       },
       hasScreenRecordingAccess: async () => grantedComputerUsePermissions.has("screen-recording"),

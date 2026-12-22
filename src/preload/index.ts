@@ -1076,6 +1076,7 @@ const openbotApi: BrewBotDesktopApi = {
   computerUse: bridgeGroup(IPC_ENDPOINTS.computerUse, {
     getState: decodeComputerUseState,
     setBrowserProfileAccess: decodeComputerUseState,
+    setBackgroundOnly: decodeComputerUseState,
     hasScreenRecordingAccess: decodeScreenRecordingAccess,
     reopenPermissionPane: decodeVoid,
     openPermissionPane: decodeComputerUseState,
