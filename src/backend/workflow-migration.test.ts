@@ -41,6 +41,12 @@ const EMPTY_WORKFLOW_TABLES = {
   proactive_follow_ups: [],
   proactive_assistance: [],
   proactive_assistance_accounts: [],
+  channel_plugins: [],
+  slpc_channel_roles: [],
+  slpc_intakes: [],
+  slpc_interventions: [],
+  slpc_work_item_activity: [],
+  slpc_work_items: [],
   projection_pinned_thread_messages: [],
   sync_message_changes: [],
 
@@ -301,6 +307,12 @@ const EMPTY_V54_TABLES = {
   proactive_follow_ups: [],
   proactive_assistance: [],
   proactive_assistance_accounts: [],
+  channel_plugins: [],
+  slpc_channel_roles: [],
+  slpc_intakes: [],
+  slpc_interventions: [],
+  slpc_work_item_activity: [],
+  slpc_work_items: [],
   projection_pinned_thread_messages: [],
   sync_message_changes: [],
 
@@ -798,6 +810,12 @@ describe("workflow email migration", () => {
       proactive_follow_ups: [],
       proactive_assistance: [],
       proactive_assistance_accounts: [],
+      channel_plugins: [],
+      slpc_channel_roles: [],
+      slpc_intakes: [],
+      slpc_interventions: [],
+      slpc_work_item_activity: [],
+      slpc_work_items: [],
     });
     expectHealthy(db);
     db.exec(emailRun("run-6", 6));

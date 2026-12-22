@@ -31,6 +31,7 @@ export const messages = defineMessages("plugin", {
   "plugin.page.empty.title": "No plugins yet",
   "plugin.page.empty.description": "Add a plugin folder to give your bots new skills.",
   "plugin.page.noMatches": "No plugin matches the search.",
+  "plugin.page.choose": "Choose a plugin to see its skills and groups.",
   "plugin.page.back": "All plugins",
   "plugin.page.builtIn": "Built in",
   "plugin.page.countSkills": { one: "{count} skill", other: "{count} skills" },

@@ -64,6 +64,7 @@
 
 .slpc-harness-block {
   display: grid;
+  grid-column: 1 / -1;
   justify-items: start;
   gap: var(--brewbot-space-2);
 }

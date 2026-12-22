@@ -107,7 +107,11 @@ export function PluginsPageView(props: PluginsPageViewProps) {
               </ul>
             </Show>
           </div>
-          <div class="plugins-detail-pane">{props.detail}</div>
+          <div class="plugins-detail-pane">
+            <Show when={props.selectedId !== null} fallback={<p class="plugins-state">{t("plugin.page.choose")}</p>}>
+              {props.detail}
+            </Show>
+          </div>
         </div>
       </Show>
     </section>

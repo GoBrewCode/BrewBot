@@ -69,6 +69,12 @@ function withBranchLink(
     proactive_follow_ups: [],
     proactive_assistance: [],
     proactive_assistance_accounts: [],
+    channel_plugins: [],
+    slpc_channel_roles: [],
+    slpc_intakes: [],
+    slpc_interventions: [],
+    slpc_work_item_activity: [],
+    slpc_work_items: [],
     projection_pinned_thread_messages: [],
     sync_message_changes: [],
 

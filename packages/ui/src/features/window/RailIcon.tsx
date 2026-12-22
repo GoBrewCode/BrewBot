@@ -1,7 +1,6 @@
 import { Dynamic } from "@solidjs/web";
 import {
   Activity,
-  Blocks,
   Bot,
   BriefcaseBusiness,
   CalendarDays,
@@ -12,6 +11,7 @@ import {
   LayoutDashboard,
   Mail,
   MessageCircle,
+  Puzzle,
   Settings,
   Sparkles,
   Store,
@@ -29,7 +29,7 @@ const pages = {
   providers: Sparkles,
   crm: BriefcaseBusiness,
   slpcBoard: Harness,
-  plugins: Blocks,
+  plugins: Puzzle,
   email: Mail,
   more: Ellipsis,
   marketplace: Store,
