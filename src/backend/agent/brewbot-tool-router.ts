@@ -3348,8 +3348,14 @@ export class BrewBotToolRouter {
     }
 
     if (SLPC_TOOL_NAMES.has(params.tool)) {
-      const actor = this.#hooks.listAgents().find((agent) => agent.id === senderAgentId)?.name ?? senderAgentId;
-      return yield* handleSlpcBoardTool(params.tool, params.arguments, actor, this.#slpcBoard());
+      const name = this.#hooks.listAgents().find((agent) => agent.id === senderAgentId)?.name ?? senderAgentId;
+      const channelId = this.#channels.store.channelForThread(executionThreadId);
+      return yield* handleSlpcBoardTool(
+        params.tool,
+        params.arguments,
+        { agentId: senderAgentId, name, channelId },
+        this.#slpcBoard(),
+      );
     }
 
     if (EMAIL_TOOL_NAMES.has(params.tool) || params.tool === "save_gmail_attachments") {

@@ -89,11 +89,18 @@ describe("R-SB-01 slpc_work_items migration", () => {
       "spec_path",
       "created_at",
       "updated_at",
+      "channel_id",
+      "root_task_id",
+      "approved_at",
+      "approved_by",
+      "goal",
+      "task_outcome",
+      "qc_task_id",
     ]);
     expect(db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get()).toEqual({
       version: LATEST_SCHEMA_VERSION,
     });
-    expect(LATEST_SCHEMA_VERSION).toBe(88);
+    expect(LATEST_SCHEMA_VERSION).toBe(90);
   });
 
   it("R-SB-01 defaults the state to New and the priority to P2", () => {

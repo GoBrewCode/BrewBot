@@ -38,7 +38,9 @@ async function openBoard(enabled = true) {
 }
 
 async function call(tool: string, args: unknown, board: SlpcBoardHandle | null, actor = "peer-demo") {
-  const response = await Effect.runPromise(handleSlpcBoardTool(tool, args, actor, board));
+  const response = await Effect.runPromise(
+    handleSlpcBoardTool(tool, args, { agentId: actor, name: actor, channelId: null }, board),
+  );
   const body = z.record(z.string(), z.unknown()).parse(JSON.parse(response.contentItems[0]?.text ?? "{}"));
   return { success: response.success, body };
 }

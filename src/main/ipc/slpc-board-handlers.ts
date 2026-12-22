@@ -5,8 +5,10 @@ import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 import {
   parseSlpcBoardSettings,
   parseSlpcChange,
+  parseSlpcChannel,
   parseSlpcItem,
   parseSlpcItems,
+  parseSlpcSetRole,
   slpcInvalidError,
 } from "./slpc-board-inputs";
 
@@ -46,6 +48,14 @@ export function slpcBoardIpcHandlers({ slpcBoard }: SlpcBoardIpcDependencies): P
       }),
       setEnabled: scopedHandler(parseSlpcBoardSettings, {
         local: (input) => Effect.runPromise(slpcBoard.setSettings(input)),
+        remote: noRemote,
+      }),
+      roles: scopedHandler(parseSlpcChannel, {
+        local: (input) => Effect.runPromise(slpcBoard.roles(input.channelId)),
+        remote: noRemote,
+      }),
+      setRole: scopedHandler(parseSlpcSetRole, {
+        local: (input) => Effect.runPromise(slpcBoard.setRole(input)),
         remote: noRemote,
       }),
     },

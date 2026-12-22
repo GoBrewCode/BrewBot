@@ -22,9 +22,11 @@ import {
   SLPC_ROLES,
   SLPC_SEVERITIES,
   SLPC_STATES,
+  SLPC_TASK_OUTCOMES,
   SLPC_TYPES,
   type SlpcActivity,
   type SlpcActivityEvent,
+  type SlpcChannelRole,
   type SlpcIntake,
   type SlpcIntervention,
   type SlpcInterventionSource,
@@ -41,7 +43,14 @@ import {
   type SlpcWorkItem,
 } from "./slpc-schema";
 
-export type SlpcStoreErrorCode = "error.slpc.invalid" | "error.slpc.missing" | "error.slpc.transition";
+export type SlpcStoreErrorCode =
+  | "error.slpc.invalid"
+  | "error.slpc.missing"
+  | "error.slpc.transition"
+  | "error.slpc.approval"
+  | "error.slpc.notApproved"
+  | "error.slpc.locked"
+  | "error.slpc.role";
 
 /** A refused write or read. `allowed` lists the moves that a transition may still take. */
 export class SlpcStoreError extends Error {
@@ -68,6 +77,8 @@ export interface SlpcCreateInput {
   readonly worktreePath?: string | null;
   readonly worktreeBranch?: string | null;
   readonly specPath?: string | null;
+  readonly channelId?: string | null;
+  readonly goal?: boolean;
 }
 
 /** Fields of an update. `undefined` keeps the current value; `null` clears a nullable field. */
@@ -100,6 +111,7 @@ export interface SlpcIntakeInput {
   readonly lane: SlpcLane;
   readonly createItem: boolean;
   readonly parentId?: number | null;
+  readonly channelId?: string | null;
 }
 
 export interface SlpcIntakeResult {
@@ -133,7 +145,9 @@ const EDITABLE_FIELDS: readonly EditableField[] = [
 ];
 
 const ITEM_COLUMNS = `id, type, title, description, acceptance_criteria, state, priority, severity, parent_id,
-  assignee_agent_id, assignee_label, worktree_path, worktree_branch, spec_path, created_at, updated_at`;
+  assignee_agent_id, assignee_label, worktree_path, worktree_branch, spec_path, channel_id, root_task_id,
+  approved_at, approved_by, goal, task_outcome, qc_task_id, created_at, updated_at`;
+const CONTENT_FIELDS: readonly EditableField[] = ["title", "description", "acceptanceCriteria"];
 const ACTIVITY_COLUMNS = "id, work_item_id, actor, event, old_state, new_state, detail, created_at";
 const INTERVENTION_COLUMNS = "id, work_item_id, type, source, description, impact, created_at";
 
@@ -161,6 +175,7 @@ export class SlpcStore {
 
   create(input: SlpcCreateInput, actor: string): SlpcWorkItem {
     const actorName = textLength(actor, "actor", 1, 255);
+    const channelId = this.#groupForChild(input.parentId ?? null, input.channelId ?? null);
     const values = this.#validate(
       input.type,
       {
@@ -181,8 +196,8 @@ export class SlpcStore {
       const result = this.#db
         .prepare(
           `INSERT INTO slpc_work_items (type, title, description, acceptance_criteria, state, priority, severity,
-            parent_id, worktree_path, worktree_branch, spec_path, created_at, updated_at)
-           VALUES (?, ?, ?, ?, 'New', ?, ?, ?, ?, ?, ?, ?, ?)`,
+            parent_id, worktree_path, worktree_branch, spec_path, channel_id, goal, created_at, updated_at)
+           VALUES (?, ?, ?, ?, 'New', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .run(
           input.type,
@@ -195,6 +210,8 @@ export class SlpcStore {
           values.worktreePath,
           values.worktreeBranch,
           values.specPath,
+          channelId,
+          input.goal ? 1 : 0,
           at,
           at,
         );
@@ -233,6 +250,7 @@ export class SlpcStore {
           id,
         );
       this.#activity(id, actorName, "updated", at, changed.join(", "));
+      if (changed.some((field) => CONTENT_FIELDS.includes(field))) this.#clearApproval(current, actorName, at);
       return this.#requireItem(id);
     });
   }
@@ -250,6 +268,7 @@ export class SlpcStore {
         .run(agentId, label, at, id);
       const detail = agentId ? `agent:${agentId}` : label ? `label:${label}` : "unassigned";
       this.#activity(id, actorName, "assigned", at, detail);
+      this.#clearApproval(current, actorName, at);
       return this.#requireItem(id);
     });
   }
@@ -293,6 +312,11 @@ export class SlpcStore {
         .run(workItemId, input.type, input.source, description, impact, at);
       if (workItemId !== null) {
         this.#activity(workItemId, actorName, "intervention", at, `${input.type} from ${input.source}`);
+        if (input.type === "approval") {
+          this.#db
+            .prepare("UPDATE slpc_work_items SET approved_at = ?, approved_by = ? WHERE id = ?")
+            .run(at, actorName, workItemId);
+        }
       }
       return this.#intervention(Number(result.lastInsertRowid));
     });
@@ -318,6 +342,7 @@ export class SlpcStore {
             title: chars.slice(0, 200).join(""),
             description: chars.length > 200 ? summary : "",
             parentId: input.parentId ?? null,
+            channelId: input.channelId ?? null,
           },
           actorName,
         );
@@ -353,6 +378,10 @@ export class SlpcStore {
       const types = ROLE_TYPES[filter.role];
       where.push(`type IN (${placeholders(types)})`);
       params.push(...types);
+    }
+    if (filter.channelId !== undefined) {
+      where.push("channel_id = ?");
+      params.push(filter.channelId);
     }
     if (filter.parentId !== undefined) {
       where.push("parent_id = ?");
@@ -435,7 +464,91 @@ export class SlpcStore {
     return counts;
   }
 
+  roles(channelId: string): SlpcChannelRole[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT agent_id, role FROM slpc_channel_roles AS r
+           WHERE r.channel_id = ? AND EXISTS (
+             SELECT 1 FROM projection_channels AS c, json_each(c.channel_json, '$.members') AS m
+             WHERE c.channel_id = r.channel_id AND json_extract(m.value, '$.agentId') = r.agent_id)
+           ORDER BY agent_id`,
+        )
+        .all(channelId),
+    ).map((row) => ({
+      agentId: requiredStringColumn(row, "agent_id"),
+      role: checkedColumn(row, "role", SLPC_ROLES),
+    }));
+  }
+
+  setRole(channelId: string, agentId: string, role: SlpcRole | null): SlpcChannelRole[] {
+    const agent = textLength(agentId, "agentId", 1, 255);
+    if (role !== null) requireEnum(role, SLPC_ROLES, "role");
+    return withTransaction(this.#db, () => {
+      this.#requireChannel(channelId);
+      if (!this.#isMember(channelId, agent)) {
+        throw new SlpcStoreError("error.slpc.invalid", "The agent is not a member of this group.");
+      }
+      if (role === null) {
+        this.#db.prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND agent_id = ?").run(channelId, agent);
+      } else {
+        if (role === "lead") {
+          this.#db
+            .prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND role = 'lead' AND agent_id <> ?")
+            .run(channelId, agent);
+        }
+        this.#db
+          .prepare(
+            `INSERT INTO slpc_channel_roles (channel_id, agent_id, role) VALUES (?, ?, ?)
+             ON CONFLICT(channel_id, agent_id) DO UPDATE SET role = excluded.role`,
+          )
+          .run(channelId, agent, role);
+      }
+      return this.roles(channelId);
+    });
+  }
+
   // ---- private ------------------------------------------------------------------------------
+
+  #groupForChild(parentId: number | null, channelId: string | null): string | null {
+    if (channelId !== null) textLength(channelId, "channelId", 1, 255);
+    if (parentId === null) {
+      if (channelId !== null) this.#requireChannel(channelId);
+      return channelId;
+    }
+    const parentChannel = this.#requireItem(parentId).channelId;
+    if (parentChannel !== null && channelId !== null && channelId !== parentChannel) {
+      throw new SlpcStoreError("error.slpc.invalid", "A work item of another group cannot be the parent.");
+    }
+    return parentChannel ?? channelId;
+  }
+
+  #requireChannel(channelId: string): void {
+    if (
+      !databaseRow(this.#db.prepare("SELECT 1 AS found FROM projection_channels WHERE channel_id = ?").get(channelId))
+    ) {
+      throw new SlpcStoreError("error.slpc.invalid", "The group does not exist.");
+    }
+  }
+
+  #isMember(channelId: string, agentId: string): boolean {
+    return (
+      databaseRow(
+        this.#db
+          .prepare(
+            `SELECT 1 AS found FROM projection_channels AS c, json_each(c.channel_json, '$.members') AS m
+             WHERE c.channel_id = ? AND json_extract(m.value, '$.agentId') = ? LIMIT 1`,
+          )
+          .get(channelId, agentId),
+      ) !== null
+    );
+  }
+
+  #clearApproval(current: SlpcWorkItem, actorName: string, at: string): void {
+    if (current.approvedAt === null || current.goal) return;
+    this.#db.prepare("UPDATE slpc_work_items SET approved_at = NULL, approved_by = NULL WHERE id = ?").run(current.id);
+    this.#activity(current.id, actorName, "updated", at, "approval cleared");
+  }
 
   #requireItem(id: number): SlpcWorkItem {
     const row = databaseRow(this.#db.prepare(`SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE id = ?`).get(id));
@@ -587,6 +700,13 @@ function itemFromRow(row: DynamicRecord): SlpcWorkItem {
     worktreePath: optionalStringColumn(row, "worktree_path"),
     worktreeBranch: optionalStringColumn(row, "worktree_branch"),
     specPath: optionalStringColumn(row, "spec_path"),
+    channelId: optionalStringColumn(row, "channel_id"),
+    rootTaskId: optionalStringColumn(row, "root_task_id"),
+    approvedAt: optionalStringColumn(row, "approved_at"),
+    approvedBy: optionalStringColumn(row, "approved_by"),
+    goal: requiredNumberColumn(row, "goal") === 1,
+    taskOutcome: optionalChecked(row, "task_outcome", SLPC_TASK_OUTCOMES),
+    qcTaskId: optionalStringColumn(row, "qc_task_id"),
     createdAt: requiredStringColumn(row, "created_at"),
     updatedAt: requiredStringColumn(row, "updated_at"),
   };

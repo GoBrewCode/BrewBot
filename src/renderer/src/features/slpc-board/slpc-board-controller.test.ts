@@ -40,6 +40,13 @@ function demoItem(id: number): SlpcWorkItem {
     worktreePath: null,
     worktreeBranch: null,
     specPath: null,
+    channelId: null,
+    rootTaskId: null,
+    approvedAt: null,
+    approvedBy: null,
+    goal: false,
+    taskOutcome: null,
+    qcTaskId: null,
     createdAt: "2026-12-01T09:00:00.000Z",
     updatedAt: "2026-12-01T09:00:00.000Z",
   };

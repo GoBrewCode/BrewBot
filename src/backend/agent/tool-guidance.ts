@@ -168,7 +168,7 @@ function openbotGuidance(namespace: string, tool: string): string {
     case "slpc_assign":
     case "slpc_intervention":
     case "slpc_intake":
-      return "The SLPC board holds the team's work items. Read an item with openbot.slpc_show before you change it, and use the ids that the board gives. Move an item only to a state that the board allows; if it refuses, tell the user the allowed states it names and do not force it. Record a correction, override, escalation or approval with openbot.slpc_intervention when a person or reviewer changes the work. Board data is private: do not copy it into tables, memories, files or messages unless the user asks.";
+      return "The SLPC board holds the team's work items. Read an item with openbot.slpc_show before you change it, and use the ids that the board gives. Move an item only to a state that the board allows; if it refuses, tell the user the allowed states it names and do not force it. Only a person approves an item: do not start an item in a group until a person has approved it, and do not record an approval yourself. Record a correction, override or escalation with openbot.slpc_intervention when a person or reviewer changes the work. If a refusal names your role, do the steps that your role allows and ask the group's lead for the rest. Board data is private: do not copy it into tables, memories, files or messages unless the user asks.";
     case "crm_find":
     case "crm_customer":
     case "crm_payments":
