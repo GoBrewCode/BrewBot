@@ -319,6 +319,7 @@ import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
 import { createMockPasswordManagers } from "./mock-password-managers";
+import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
 import { createMockProviderRuntimes, type MockProviderRuntimeOptions } from "./mock-provider-runtimes";
 import { createMockReferral } from "./mock-referral";
 import { mockRoutineCalendar } from "./mock-routine-calendar";
@@ -4389,13 +4390,8 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     },
     servers: mockTeam.servers,
     localServers: mockTeam.localServers,
-    plugins: {
-      takePendingListing: async () => null,
-      onOpenListing: (listener) => {
-        void listener;
-        return () => undefined;
-      },
-    },
+    plugins: mockPlugins(),
+    channelPlugins: mockChannelPlugins(() => emitAgentEvent({ type: "plugins-changed" })),
     marketplace: {
       takePendingListing: async () => null,
       onOpenListing: (listener) => {

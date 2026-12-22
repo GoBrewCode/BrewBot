@@ -88,6 +88,9 @@ export const messages = defineMessages("error.skill", {
   "error.skill.pluginBuiltIn": "The built-in SLPC plugin cannot be changed or removed.",
   "error.skill.pluginNotFound": "Plugin not found.",
   "error.skill.pluginIdInvalid": "Invalid plugin ID.",
+  "error.skill.pluginManaged": "This skill comes from a group plugin. Change it from the group instead.",
+  "error.skill.pluginSkillChanged":
+    "This plugin skill has local changes. Restore its files or remove it before it can be updated.",
   "error.skill.pluginFolderGone": "The plugin folder is no longer available. Choose it again.",
   "error.skill.pluginRecordInvalid": "The saved plugin record could not be read.",
   "error.skill.pluginNoUsableSkill":

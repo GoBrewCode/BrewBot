@@ -112,6 +112,8 @@ import { BrewBotDatabase } from "../backend/brewbot-database";
 import { type BrowserAgentChat, BrowserHost } from "../backend/browser-host";
 import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
+import { ChannelPlugins } from "../backend/channel-plugins/channel-plugins";
+import { ChannelPluginStore } from "../backend/channel-plugins/channel-plugins-store";
 import { agentLaunchPath } from "../backend/cli";
 import { createConversationSearch } from "../backend/conversation-search";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
@@ -500,6 +502,7 @@ import { PasswordManagersService } from "./password-managers/password-managers-s
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
 import { PluginCatalogService } from "./plugin-catalog-service";
+import { PluginLibrary } from "./plugin-library";
 import { PointerForwardingGate } from "./pointer-forwarding-gate";
 import { ProcessLauncher } from "./process-launcher";
 import { PromptCacheTtlPreferenceStore } from "./prompt-cache-ttl-preference-store";
@@ -585,6 +588,7 @@ import { SkillLearningPreferenceStore } from "./skill-learning-preference-store"
 import { SkillMarketplaceService } from "./skill-marketplace-service";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./slpc-board-preference-store";
+import { slpcPluginRoot } from "./slpc-plugin-root";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
 import { StartupTiming } from "./startup-timing";
@@ -871,6 +875,10 @@ export interface ApplicationServices extends RemoteSessionServices {
   workflowGitHub: WorkflowGitHubDirectory;
   crm: CrmHandle;
   slpcBoard: SlpcBoardHandle;
+  pluginLibrary: PluginLibrary;
+  channelPlugins: ChannelPlugins;
+  channelPluginStore: ChannelPluginStore;
+  notifyPluginsChanged: () => void;
   email: EmailService;
   routineResults: RoutineResultsHandle;
   providerRuntimes: ProviderRuntimeManager;
@@ -3786,6 +3794,22 @@ export async function createApplicationServices({
     new LocalSkillLibrary(join(app.getPath("userData"), "local-skills"), () => service.listAgents()),
     githubSkillSource((url, init) => fetch(url, init)),
   );
+  const pluginLibrary = new PluginLibrary(
+    join(app.getPath("userData"), "plugins"),
+    slpcPluginRoot(app.isPackaged, process.resourcesPath, __dirname),
+  );
+  const channelPluginStore = new ChannelPluginStore(store.database.connection);
+  const channelPlugins = new ChannelPlugins({
+    store: channelPluginStore,
+    source: pluginLibrary,
+    installer: skills,
+    agentIds: () => service.listAgents().map((agent) => agent.id),
+    now: () => new Date().toISOString(),
+    changed: () => service.notifyPluginsChanged(),
+  });
+  agentEventHandlers.push((event) => {
+    if (event.type === "channels-changed") Effect.runFork(channelPlugins.channelChanged(event.channelId));
+  });
   const marketplaceAgents = new AgentMarketplaceService(marketplaceAuth, service, skills);
   const agentTemplates = new AgentTemplateService(
     centralAuth,
@@ -5761,6 +5785,7 @@ export async function createApplicationServices({
         rosterLoaded: rosterLoaded.pipe(Effect.andThen(host.limitEarlierMemberMcpServers())),
         beforeProviderStart: Fiber.join(computerUseWarmUp).pipe(Effect.asVoid),
       });
+      Effect.runFork(channelPlugins.startup());
       if (quitting()) return;
       yield* eventsRuntime.start();
       yield* automation.sync();
@@ -5998,6 +6023,10 @@ export async function createApplicationServices({
     workflowGitHub,
     crm,
     slpcBoard,
+    pluginLibrary,
+    channelPlugins,
+    channelPluginStore,
+    notifyPluginsChanged: () => service.notifyPluginsChanged(),
     email,
     routineResults: routineResultRuntime,
     providerRuntimes,

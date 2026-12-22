@@ -1,6 +1,6 @@
 import { INPUT_LIMITS } from "./input-limits";
 import { isBoundedString, isIdentifier, isNullableBoundedString } from "./ipc-bounded-values";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "./runtime-values";
+import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "./runtime-values";
 
 export const BUILT_IN_SLPC_PLUGIN_ID = "slpc";
 
@@ -124,5 +124,130 @@ function isPluginPreviewSkill(value: unknown): value is PluginPreviewSkill {
     isString(value.name) &&
     isString(value.description) &&
     isNullableBoundedString(value.problem, 1_000)
+  );
+}
+
+export interface ChannelPluginAgentStatus {
+  agentId: string;
+  pluginId: string;
+  state: "installed" | "failed";
+  error: string | null;
+}
+
+export interface ChannelPluginView {
+  pluginId: string;
+  name: string;
+  version: string;
+  revision: number;
+  installedAt: string;
+  agents: ChannelPluginAgentStatus[];
+}
+
+export interface ChannelPluginList {
+  plugins: ChannelPluginView[];
+}
+
+export interface ChannelPluginChannelInput {
+  channelId: string;
+}
+
+export interface ChannelPluginChangeInput {
+  channelId: string;
+  pluginId: string;
+}
+
+export interface ChannelPluginRetryInput {
+  channelId: string;
+  pluginId?: string;
+  agentId?: string;
+}
+
+export interface ChannelPluginUsageInput {
+  pluginId: string;
+}
+
+export interface AgentPluginInput {
+  agentId: string;
+}
+
+export interface AgentPluginSkill {
+  skillId: string;
+  pluginId: string;
+  slug: string;
+  version: number;
+  state: "installed" | "modified" | "needs-repair";
+  channels: { id: string; name: string }[];
+}
+
+export interface AgentPluginList {
+  skills: AgentPluginSkill[];
+}
+
+export function isChannelPluginChannelInput(value: unknown): value is ChannelPluginChannelInput {
+  return isDynamicRecord(value) && isIdentifier(value.channelId);
+}
+
+export function isChannelPluginChangeInput(value: unknown): value is ChannelPluginChangeInput {
+  return isDynamicRecord(value) && isIdentifier(value.channelId) && isIdentifier(value.pluginId);
+}
+
+export function isChannelPluginRetryInput(value: unknown): value is ChannelPluginRetryInput {
+  return (
+    isDynamicRecord(value) &&
+    isIdentifier(value.channelId) &&
+    (value.pluginId === undefined || isIdentifier(value.pluginId)) &&
+    (value.agentId === undefined || isIdentifier(value.agentId))
+  );
+}
+
+export function isChannelPluginUsageInput(value: unknown): value is ChannelPluginUsageInput {
+  return isDynamicRecord(value) && isIdentifier(value.pluginId);
+}
+
+export function isAgentPluginInput(value: unknown): value is AgentPluginInput {
+  return isDynamicRecord(value) && isIdentifier(value.agentId);
+}
+
+export function isChannelPluginList(value: unknown): value is ChannelPluginList {
+  return isDynamicRecord(value) && Array.isArray(value.plugins) && value.plugins.every(isChannelPluginView);
+}
+
+export function isAgentPluginList(value: unknown): value is AgentPluginList {
+  return isDynamicRecord(value) && Array.isArray(value.skills) && value.skills.every(isAgentPluginSkill);
+}
+
+function isChannelPluginView(value: unknown): value is ChannelPluginView {
+  return (
+    isDynamicRecord(value) &&
+    isIdentifier(value.pluginId) &&
+    isString(value.name) &&
+    isString(value.version) &&
+    isNumber(value.revision) &&
+    isString(value.installedAt) &&
+    Array.isArray(value.agents) &&
+    value.agents.every(isChannelPluginAgentStatus)
+  );
+}
+
+function isChannelPluginAgentStatus(value: unknown): value is ChannelPluginAgentStatus {
+  return (
+    isDynamicRecord(value) &&
+    isIdentifier(value.agentId) &&
+    isIdentifier(value.pluginId) &&
+    isOneOf(["installed", "failed"] as const, value.state) &&
+    isNullableBoundedString(value.error, 1_000)
+  );
+}
+
+function isAgentPluginSkill(value: unknown): value is AgentPluginSkill {
+  return (
+    isDynamicRecord(value) &&
+    isBoundedString(value.skillId, PLUGIN_PATH_LIMIT) &&
+    isIdentifier(value.pluginId) &&
+    isString(value.slug) &&
+    isNumber(value.version) &&
+    isOneOf(["installed", "modified", "needs-repair"] as const, value.state) &&
+    Array.isArray(value.channels) &&
+    value.channels.every((channel) => isDynamicRecord(channel) && isIdentifier(channel.id) && isString(channel.name))
   );
 }

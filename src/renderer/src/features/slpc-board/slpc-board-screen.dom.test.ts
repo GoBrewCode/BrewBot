@@ -19,6 +19,8 @@ function fakeHost() {
     settings: vi.fn(async () => ({ enabled: true })),
     setSettings: vi.fn(async (input) => input),
     onChanged: vi.fn(() => () => {}),
+    roles: vi.fn(async () => []),
+    setRole: vi.fn(async () => []),
   };
   return { host, overview, items };
 }
