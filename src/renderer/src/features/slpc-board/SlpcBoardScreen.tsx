@@ -6,9 +6,11 @@ import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDi
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   approveEntries,
+  EMPTY_SLPC_FILTER,
   type SlpcBoardAgent,
   type SlpcGroupChoice,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, Show } from "solid-js";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
@@ -22,6 +24,7 @@ export interface SlpcBoardScreenProps {
   onOpenGroup?: (channelId: string) => void;
   onOpenTask?: (channelId: string, rootTaskId: string) => void;
   onCreateTeam?: () => void;
+  initialFilter?: SlpcHarnessFilter | null;
 }
 
 async function leadGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice[]): Promise<SlpcGroupChoice[]> {
@@ -39,6 +42,13 @@ async function leadGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice[
 export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
   const { t } = useText();
   const board = createSlpcBoardController(props.host);
+  if (props.initialFilter) {
+    board.setFilter({
+      ...EMPTY_SLPC_FILTER,
+      state: props.initialFilter.state ?? null,
+      approval: props.initialFilter.approval === "pending",
+    });
+  }
   const [intakeOpen, setIntakeOpen] = createSignal(false);
   const [goalGroups, setGoalGroups] = createSignal<SlpcGroupChoice[] | null>(null);
   const [goalBusy, setGoalBusy] = createSignal(false);

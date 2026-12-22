@@ -485,6 +485,7 @@ import {
   decodeSlpcItemPage,
   decodeSlpcOverview,
 } from "./slpc-board-decoding";
+import { decodeSlpcTeamDefaults, decodeSlpcTeamPending, decodeSlpcTeamResult } from "./slpc-team-decoding";
 import {
   decodeDirectConversation,
   decodeDirectConversationPage,
@@ -1183,6 +1184,12 @@ const openbotApi: BrewBotDesktopApi = {
     sourceSync: decodeCrmApplyResult,
     settings: decodeCrmSettings,
     setSettings: decodeCrmSettings,
+  }),
+  slpcTeam: bridgeGroup(IPC_ENDPOINTS.slpcTeam, {
+    defaults: decodeSlpcTeamDefaults,
+    pending: decodeSlpcTeamPending,
+    create: decodeSlpcTeamResult,
+    discard: decodeVoid,
   }),
   slpcBoard: bridgeGroup(IPC_ENDPOINTS.slpcBoard, {
     overview: decodeSlpcOverview,

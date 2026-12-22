@@ -1281,6 +1281,31 @@ refuse each agent call with `error.slpc.off`, and the data stays.
 - The renderer page is in progress. Its folder is `src/renderer/src/features/slpc-board/`. The shared
   view is in [`SlpcBoardView.tsx`](../../packages/ui/src/features/slpc-board/SlpcBoardView.tsx).
 
+## SLPC team
+
+The "Create SLPC team" dialog makes a group for the Harness board in one step. The Dashboard
+opens it now. The first-run step, the sidebar and the Harness page do not open it yet.
+
+- The dialog asks for a group name, an optional goal, and one seat for each role (Supervisor, Lead,
+  Peer, QC). A seat is a new bot, with a provider and a model, or an existing bot.
+- The defaults follow the signed-in provider. For Claude, Supervisor and Lead get the newest Opus and
+  Peer and QC get the newest Haiku from the live model list. Another provider uses its default model.
+- The service is `createSlpcTeamService` in [slpc-team-service.ts](../../src/main/slpc-team/slpc-team-service.ts).
+  It checks every seat first. A bot that is not found, a bot in two seats, or a provider that is not
+  signed in stops the create before any write.
+- The steps run in order: the bots, the group (Lead is the group lead), the roles, the SLPC plugin,
+  Harness on, and the goal. Each bot gets an avatar seed from the team id and the role. A retry looks
+  for that seed first, so a crash after a bot was made does not make a second bot.
+- Each step records its progress in `brewbot-slpc-team-v1.json` in the user data folder. An
+  unfinished record is kept until the user continues it or starts over. A create with the same team id
+  continues the record and does not repeat a finished step; a finished record returns its result.
+  Two calls with the same team id run once.
+- Each bot gets a short English instruction that names its skill (`slpc-supervisor`, `slpc-lead`,
+  `slpc-peer` or `slpc-qc`). An existing bot keeps its own description.
+- The Dashboard shows a Harness block with the count of items per state and the items that wait for
+  approval. Each count opens the Harness page with that filter. The block shows only when Harness is on.
+- The team is created on this computer only. A remote server has no route for it.
+
 ## Email tools
 
 Agents read, search, sort and send the mail of the Email page with `email_mailboxes`,

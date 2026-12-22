@@ -1,4 +1,5 @@
 import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
+import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { createEffect, createMemo, createSignal, createStore, untrack } from "solid-js";
 import { usePlatform } from "../../platform";
 import { createSimpleContext } from "../../simple-context";
@@ -45,6 +46,7 @@ const context = createSimpleContext({
     });
     const [workflowRequest, setWorkflowRequest] = createSignal<{ serverId: string; workflowId: string }>();
     const [crmConnectorsRequest, setCrmConnectorsRequest] = createSignal<string>();
+    const [slpcBoardFilter, setSlpcBoardFilter] = createSignal<SlpcHarnessFilter | null>(null);
     const { activeServer, activeServerId } = useServers();
     const crmServerId = createMemo(() => {
       const server = activeServer();
@@ -116,8 +118,15 @@ const context = createSimpleContext({
       open("crm", serverId, source);
     }
 
-    function openSlpcBoard(serverId: string, source: HTMLElement | null) {
+    function openSlpcBoard(serverId: string, source: HTMLElement | null, filter?: SlpcHarnessFilter) {
+      setSlpcBoardFilter(filter ?? null);
       open("slpcBoard", serverId, source);
+    }
+
+    function takeSlpcBoardFilter(): SlpcHarnessFilter | null {
+      const filter = untrack(slpcBoardFilter);
+      setSlpcBoardFilter(null);
+      return filter;
     }
 
     function openPlugins(serverId: string, source: HTMLElement | null) {
@@ -164,6 +173,7 @@ const context = createSimpleContext({
       openLibrary,
       openCrm,
       openSlpcBoard,
+      takeSlpcBoardFilter,
       openPlugins,
       openEmail,
       openDashboard,

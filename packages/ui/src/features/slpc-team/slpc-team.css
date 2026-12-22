@@ -1,0 +1,77 @@
+.slpc-team-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.slpc-team-seats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--brewbot-text-sm);
+}
+
+.slpc-team-seats th,
+.slpc-team-seats td {
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.slpc-team-signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-team-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: var(--brewbot-space-1);
+  list-style: none;
+}
+
+.slpc-team-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-harness-block {
+  display: grid;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-harness-block-title {
+  margin: 0;
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.slpc-harness-block-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-harness-block-count {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.slpc-harness-block-count:focus-visible {
+  outline: 2px solid var(--brewbot-focus-ring);
+  outline-offset: 2px;
+}

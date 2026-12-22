@@ -129,6 +129,7 @@
 @import "@brewbot/ui/features/crm/crm.css";
 @import "@brewbot/ui/features/slpc-board/slpc-board.css";
 @import "@brewbot/ui/features/plugins/plugins.css";
+@import "@brewbot/ui/features/slpc-team/slpc-team.css";
 @import "@brewbot/ui/features/dashboard/dashboard.css";
 @import "@brewbot/ui/features/email/email.css";
 @import "@brewbot/ui/features/wrapped/wrapped.css";
