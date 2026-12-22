@@ -186,6 +186,15 @@ export function WorkspaceShell(props: {
   );
   createEffect(
     () => {
+      if (usage.state.serverId === null || usage.state.view !== "slpcBoard") return false;
+      return usage.slpcBoardEnabled() === false;
+    },
+    (unsupported) => {
+      if (unsupported) usage.closeUsage();
+    },
+  );
+  createEffect(
+    () => {
       const server = activeServer();
       if (usage.state.serverId === null || usage.state.view !== "crm") return false;
       if (usage.crmEnabled() === false) return true;

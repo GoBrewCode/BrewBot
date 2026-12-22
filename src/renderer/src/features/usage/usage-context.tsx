@@ -9,8 +9,19 @@ import { createEmailEnabled } from "../email/email-enabled";
 import { desktopEmailHost } from "../email/email-port";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
+import { createSlpcBoardEnabled } from "../slpc-board/slpc-board-enabled";
+import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
 
-type HostPaneView = "usage" | "schedule" | "tasks" | "workflows" | "library" | "crm" | "email" | "dashboard";
+type HostPaneView =
+  | "usage"
+  | "schedule"
+  | "tasks"
+  | "workflows"
+  | "library"
+  | "crm"
+  | "slpcBoard"
+  | "email"
+  | "dashboard";
 
 const context = createSimpleContext({
   name: "UsageProvider",
@@ -42,6 +53,17 @@ const context = createSimpleContext({
       createMemo(() => {
         const serverId = crmServerId();
         return serverId === undefined ? undefined : desktopCrmHost(serverId);
+      }),
+    );
+    const slpcBoardServerId = createMemo(() => {
+      const server = activeServer();
+      // The SLPC board runs on this computer only.
+      return server?.kind === "local" && serverCanAdminister(server) ? server.id : undefined;
+    });
+    const slpcBoard = createSlpcBoardEnabled(
+      createMemo(() => {
+        const serverId = slpcBoardServerId();
+        return serverId === undefined ? undefined : desktopSlpcBoardHost(serverId);
       }),
     );
     const emailServerId = createMemo(() => {
@@ -93,6 +115,10 @@ const context = createSimpleContext({
       open("crm", serverId, source);
     }
 
+    function openSlpcBoard(serverId: string, source: HTMLElement | null) {
+      open("slpcBoard", serverId, source);
+    }
+
     function openEmail(serverId: string, source: HTMLElement | null) {
       open("email", serverId, source);
     }
@@ -132,9 +158,11 @@ const context = createSimpleContext({
       takeWorkflowRequest: () => setWorkflowRequest(undefined),
       openLibrary,
       openCrm,
+      openSlpcBoard,
       openEmail,
       openDashboard,
       crmEnabled: crm.enabled,
+      slpcBoardEnabled: slpcBoard.enabled,
       emailEnabled: email.enabled,
       crmConnectorsRequest,
       takeCrmConnectorsRequest: () => setCrmConnectorsRequest(undefined),

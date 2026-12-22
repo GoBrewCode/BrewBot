@@ -74,6 +74,7 @@ export const messages = defineMessages("app", {
   "app.rail.creditsViewAll": "View all balances",
   "app.rail.library": "Library",
   "app.rail.crm": "CRM",
+  "app.rail.slpcBoard": "Work board",
   "app.rail.dashboard": "Dashboard",
   "app.rail.marketplace": "Marketplace",
   "app.rail.settings": "Settings",

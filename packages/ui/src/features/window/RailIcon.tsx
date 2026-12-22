@@ -26,6 +26,8 @@ const pages = {
   library: Folders,
   providers: Sparkles,
   crm: BriefcaseBusiness,
+  // No board icon yet: reuses the workflow glyph until a brand shape is added.
+  slpcBoard: Workflow,
   email: Mail,
   more: Ellipsis,
   marketplace: Store,
