@@ -1212,6 +1212,63 @@ does not move the switch.
   counted. Disconnect deletes the key and the source; the rows stay and become editable, and a new
   connection links them again by `source_ref`.
 
+## SLPC board
+
+The SLPC board keeps the work items of the host. A request becomes a work item with an id (`#id`).
+Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is a room: its child items
+are the work of that room. The board is local to the computer; server sync is not yet built.
+
+The board is an experimental feature. An owner or admin turns it on in Server Settings > Experimental.
+The switch is off by default and is kept in `brewbot-slpc-board-v1.json` in the user data folder
+([preference store](../../src/main/slpc-board-preference-store.ts)). While it is off, the page is hidden, the SLPC tools
+refuse each agent call with `error.slpc.off`, and the data stays.
+
+- Migration 88 ([0088-slpc-board.ts](../../src/backend/migrations/0088-slpc-board.ts)) creates four tables:
+  - `slpc_work_items`: id, type, title, description, acceptance criteria, state, priority, severity,
+    parent, assignee (agent id or label), worktree, branch, spec path and times.
+  - `slpc_work_item_activity`: one row for each change of an item. It is deleted with the item.
+  - `slpc_interventions`: a correction, override, escalation or approval. An item id can be NULL
+    (a board-level intervention).
+  - `slpc_intakes`: a request with its type and lane. It can keep the item that it created.
+- Types and roles ([slpc-rules.ts](../../src/backend/slpc-board/slpc-rules.ts)): `Epic` → supervisor; `Feature`,
+  `User Story` and `Technical Story` → lead; `Task` → peer; `Bug` and `Testcase` → qc. The seven types
+  are `Epic`, `Feature`, `User Story`, `Technical Story`, `Task`, `Bug` and `Testcase`. The seven
+  states are `New`, `Accepted`, `Active`, `Resolved`, `Closed`, `Blocked` and `Removed`. A priority
+  is `P0` to `P3` (default `P2`). A severity (`Low`, `Medium`, `High`, `Critical`) is set on a `Bug`
+  only.
+- A move to a state that the table does not allow is refused with `error.slpc.transition`. The
+  refusal gives the allowed states. A move to the same state is accepted, changes nothing and
+  writes no activity. No move leaves `Closed` or `Removed`.
+
+| Type | New | Accepted | Active | Blocked | Resolved | Closed / Removed |
+|---|---|---|---|---|---|---|
+| User Story | Accepted, Removed | Active, Removed | Resolved, Blocked, Removed | Active | Closed, Accepted | — |
+| Task | Active, Removed | — | Resolved, Blocked, Removed | Active | Closed, Active | — |
+| Bug | Active, Removed | — | Resolved, Removed | — | Closed, New | — |
+| Epic | Active | — | Resolved, Blocked | Active | Closed | — |
+| Feature | Active | — | Resolved, Blocked, Removed | Active | Closed | — |
+| Technical Story | Active | — | Resolved, Blocked | Active | Closed | — |
+| Testcase | Active | — | Resolved | — | Closed | — |
+
+- [`slpc-store.ts`](../../src/backend/slpc-board/slpc-store.ts) writes each change in one transaction, so a failure leaves
+  no partial data. The store writes these activity events: `updated` (create and field edits),
+  `assigned`, `state_changed` (old and new state) and `intervention`. The schema also allows
+  `reqs_check` and `review`; the store does not write them yet.
+- A room list shows each Epic with the number of its children and the number that is `Closed`. The
+  item list has 50 items a page, newest first, and hides `Removed` unless a filter asks for it.
+- [`slpc-board.ts`](../../src/backend/slpc-board/slpc-board.ts) is the Effect service. Each accepted write calls the change
+  event, and so does a change of the switch.
+- IPC: `window.brewbot.slpcBoard` has `overview`, `items`, `item`, `apply`, `enabled` and
+  `setEnabled` ([ipc-slpc-board.ts](../../packages/contracts/src/ipc-slpc-board.ts)). `apply` takes one change: `create`,
+  `update`, `assign`, `transition`, `intervention` or `intake`. The main process checks each input.
+  A bad input gets `error.slpc.invalid`; a missing item gets `error.slpc.missing`.
+- The event `slpc-board-changed` has no payload. A client reads the board again when it gets the event.
+- Agents use eight tools ([slpc-board-tool.ts](../../src/backend/agent/slpc-board-tool.ts)): `slpc_list`, `slpc_show`,
+  `slpc_create`, `slpc_update`, `slpc_transition`, `slpc_assign`, `slpc_intervention` and
+  `slpc_intake`. The activity names the agent that called the tool, as the actor.
+- The renderer page is in progress. Its folder is `src/renderer/src/features/slpc-board/`. The shared
+  view is in [`SlpcBoardView.tsx`](../../packages/ui/src/features/slpc-board/SlpcBoardView.tsx).
+
 ## Email tools
 
 Agents read, search, sort and send the mail of the Email page with `email_mailboxes`,
