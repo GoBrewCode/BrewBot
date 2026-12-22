@@ -2,10 +2,12 @@ import type {
   SlpcApplyResult,
   SlpcBoardSettings,
   SlpcChange,
+  SlpcChannelRole,
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
   SlpcOverview,
+  SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
 import { type Effect, Schema } from "effect";
 
@@ -14,7 +16,18 @@ export const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.missing",
   "error.slpc.transition",
   "error.slpc.off",
+  "error.slpc.approval",
+  "error.slpc.notApproved",
+  "error.slpc.locked",
+  "error.slpc.role",
 ] as const;
+
+/** The bot that calls the board, and the group (channel) of its execution thread, or null outside a group. */
+export interface SlpcAgentCaller {
+  readonly agentId: string;
+  readonly name: string;
+  readonly channelId: string | null;
+}
 
 export class SlpcBoardError extends Schema.TaggedError<SlpcBoardError>()("SlpcBoardError", {
   code: Schema.Literals(SLPC_BOARD_ERROR_CODES),
@@ -26,6 +39,9 @@ export interface SlpcBoardOperations {
   items(input: SlpcItemsInput): Effect.Effect<SlpcItemPage, SlpcBoardError>;
   item(id: number): Effect.Effect<SlpcItemDetail | null, SlpcBoardError>;
   apply(change: SlpcChange, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  applyAsAgent(change: SlpcChange, caller: SlpcAgentCaller): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  roles(channelId: string): Effect.Effect<SlpcChannelRole[], SlpcBoardError>;
+  setRole(input: SlpcSetRoleInput): Effect.Effect<SlpcChannelRole[], SlpcBoardError>;
   settings(): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
   setSettings(settings: SlpcBoardSettings): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
 }

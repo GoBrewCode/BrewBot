@@ -735,11 +735,14 @@ import type {
   SlpcApplyResult,
   SlpcBoardSettings,
   SlpcChange,
+  SlpcChannelInput,
+  SlpcChannelRole,
   SlpcItemDetail,
   SlpcItemInput,
   SlpcItemPage,
   SlpcItemsInput,
   SlpcOverview,
+  SlpcSetRoleInput,
 } from "./ipc-slpc-board";
 import type {
   ClearStorageInput,
@@ -2176,6 +2179,8 @@ export const IPC_ENDPOINTS = {
     apply: scopedRequest<SlpcChange, SlpcApplyResult>()("slpc-board:apply"),
     enabled: scopedQuery<SlpcBoardSettings>()("slpc-board:enabled"),
     setEnabled: scopedRequest<SlpcBoardSettings, SlpcBoardSettings>()("slpc-board:set-enabled"),
+    roles: scopedRequest<SlpcChannelInput, SlpcChannelRole[]>()("slpc-board:roles"),
+    setRole: scopedRequest<SlpcSetRoleInput, SlpcChannelRole[]>()("slpc-board:set-role"),
   },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),

@@ -18,6 +18,8 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     items: async () => ({ items: [], total: 0, page: 1 }),
     item: async () => null,
     apply: async () => ({ itemId: null, item: null }),
+    roles: async () => [],
+    setRole: async () => [],
     enabled: async () => ({ enabled }),
     setEnabled: async (input) => {
       if (input.enabled !== enabled) {

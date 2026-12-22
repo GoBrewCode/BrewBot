@@ -19,6 +19,9 @@ export type SlpcSeverity = (typeof SLPC_SEVERITIES)[number];
 export const SLPC_ROLES = ["supervisor", "lead", "peer", "qc"] as const;
 export type SlpcRole = (typeof SLPC_ROLES)[number];
 
+export const SLPC_TASK_OUTCOMES = ["completed", "failed", "cancelled"] as const;
+export type SlpcTaskOutcome = (typeof SLPC_TASK_OUTCOMES)[number];
+
 export const SLPC_ACTIVITY_EVENTS = [
   "assigned",
   "state_changed",
@@ -45,6 +48,7 @@ export const SLPC_LIMITS = {
   branch: 255,
   agentId: 255,
   label: 200,
+  channel: 255,
 } as const;
 
 export interface SlpcWorkItem {
@@ -62,8 +66,30 @@ export interface SlpcWorkItem {
   worktreePath: string | null;
   worktreeBranch: string | null;
   specPath: string | null;
+  channelId: string | null;
+  rootTaskId: string | null;
+  approvedAt: string | null;
+  approvedBy: string | null;
+  goal: boolean;
+  taskOutcome: SlpcTaskOutcome | null;
+  qcTaskId: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface SlpcChannelRole {
+  agentId: string;
+  role: SlpcRole;
+}
+
+export interface SlpcChannelInput {
+  channelId: string;
+}
+
+export interface SlpcSetRoleInput {
+  channelId: string;
+  agentId: string;
+  role: SlpcRole | null;
 }
 
 export interface SlpcActivity {
@@ -102,6 +128,7 @@ export interface SlpcOverview {
 }
 
 export interface SlpcItemFilter {
+  channelId?: string;
   parentId?: number;
   state?: SlpcState;
   type?: SlpcType;
@@ -243,7 +270,16 @@ function isEditFields(value: DynamicRecord, keys: readonly string[]): boolean {
   );
 }
 
-const ITEMS_FILTER_KEYS = ["parentId", "state", "type", "role", "assigneeAgentId", "assigneeLabel", "text"] as const;
+const ITEMS_FILTER_KEYS = [
+  "channelId",
+  "parentId",
+  "state",
+  "type",
+  "role",
+  "assigneeAgentId",
+  "assigneeLabel",
+  "text",
+] as const;
 
 export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
   if (!isDynamicRecord(value) || !hasOnly(value, ["filter", "page"])) return false;
@@ -252,6 +288,7 @@ export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
   const filter = value.filter;
   if (!isDynamicRecord(filter) || !hasOnly(filter, ITEMS_FILTER_KEYS)) return false;
   return (
+    isOptional(filter.channelId, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.channel)) &&
     isOptional(filter.parentId, isItemId) &&
     isOptional(filter.state, (candidate): candidate is SlpcState => isOneOf(SLPC_STATES, candidate)) &&
     isOptional(filter.type, (candidate): candidate is SlpcType => isOneOf(SLPC_TYPES, candidate)) &&
@@ -268,6 +305,25 @@ export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
 
 export function isSlpcItemInput(value: unknown): value is SlpcItemInput {
   return isDynamicRecord(value) && hasOnly(value, ["itemId"]) && isItemId(value.itemId);
+}
+
+function isChannelId(value: unknown): value is string {
+  return isBoundedString(value, SLPC_LIMITS.channel) && value.length > 0;
+}
+
+export function isSlpcChannelInput(value: unknown): value is SlpcChannelInput {
+  return isDynamicRecord(value) && hasOnly(value, ["channelId"]) && isChannelId(value.channelId);
+}
+
+export function isSlpcSetRoleInput(value: unknown): value is SlpcSetRoleInput {
+  return (
+    isDynamicRecord(value) &&
+    hasOnly(value, ["channelId", "agentId", "role"]) &&
+    isChannelId(value.channelId) &&
+    isBoundedString(value.agentId, SLPC_LIMITS.agentId) &&
+    value.agentId.length > 0 &&
+    (value.role === null || isOneOf(SLPC_ROLES, value.role))
+  );
 }
 
 function isAssignee(value: unknown): value is SlpcAssignee {
@@ -350,6 +406,13 @@ export function isSlpcWorkItem(value: unknown): value is SlpcWorkItem {
     isNullableString(value.worktreePath) &&
     isNullableString(value.worktreeBranch) &&
     isNullableString(value.specPath) &&
+    isNullableString(value.channelId) &&
+    isNullableString(value.rootTaskId) &&
+    isNullableString(value.approvedAt) &&
+    isNullableString(value.approvedBy) &&
+    typeof value.goal === "boolean" &&
+    (value.taskOutcome === null || isOneOf(SLPC_TASK_OUTCOMES, value.taskOutcome)) &&
+    isNullableString(value.qcTaskId) &&
     typeof value.createdAt === "string" &&
     typeof value.updatedAt === "string"
   );
@@ -385,6 +448,16 @@ export function isSlpcItemDetail(value: unknown): value is SlpcItemDetail {
     value.children.every(isSlpcWorkItem) &&
     Array.isArray(value.allowedNextStates) &&
     value.allowedNextStates.every((state: unknown) => isOneOf(SLPC_STATES, state))
+  );
+}
+
+export function isSlpcChannelRoles(value: unknown): value is SlpcChannelRole[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) && typeof entry.agentId === "string" && isOneOf(SLPC_ROLES, entry.role),
+    )
   );
 }
 

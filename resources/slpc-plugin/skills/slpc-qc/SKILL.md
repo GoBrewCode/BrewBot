@@ -34,7 +34,7 @@ You do not fix the code. You do not change the acceptance criteria. You do not c
 
 - Record each defect with `slpc_intervention`. Use type correction, source reviewer, and the item ID.
 - Write one defect for each problem. Give the requirement ID, the file and line, the command that shows it, and what you expected.
-- Use type escalation for a blocker that a person must decide. Use the source human or reviewer as the case needs.
+- Use type escalation for a blocker that a person must decide. The source is `reviewer`.
 - Do not record a defect that you could not reproduce. Write it as "not verified" in the verdict instead.
 
 ## Giving the verdict

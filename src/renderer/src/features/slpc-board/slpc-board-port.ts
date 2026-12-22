@@ -2,10 +2,12 @@ import type {
   SlpcApplyResult,
   SlpcBoardSettings,
   SlpcChange,
+  SlpcChannelRole,
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
   SlpcOverview,
+  SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
 
 export interface SlpcBoardHost {
@@ -15,6 +17,8 @@ export interface SlpcBoardHost {
   apply(change: SlpcChange): Promise<SlpcApplyResult>;
   settings(): Promise<SlpcBoardSettings>;
   setSettings(input: SlpcBoardSettings): Promise<SlpcBoardSettings>;
+  roles(channelId: string): Promise<SlpcChannelRole[]>;
+  setRole(input: SlpcSetRoleInput): Promise<SlpcChannelRole[]>;
   onChanged(listener: () => void): () => void;
 }
 
@@ -27,6 +31,8 @@ export function desktopSlpcBoardHost(serverId: string): SlpcBoardHost {
     apply: (change) => api().apply(change, serverId),
     settings: () => api().enabled(serverId),
     setSettings: (input) => api().setEnabled(input, serverId),
+    roles: (channelId) => api().roles({ channelId }, serverId),
+    setRole: (input) => api().setRole(input, serverId),
     onChanged(listener) {
       return window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "slpc-board-changed") listener();

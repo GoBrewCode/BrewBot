@@ -1,0 +1,358 @@
+// @vitest-environment node
+import { DatabaseSync } from "node:sqlite";
+import { Effect } from "effect";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { migrateBrewBotDatabase } from "../brewbot-database-schema";
+import { createSlpcBoard, type SlpcBoardHandle } from "./slpc-board";
+import type { SlpcAgentCaller, SlpcBoardError } from "./slpc-board-handle";
+import { SlpcStore } from "./slpc-store";
+
+const databases: DatabaseSync[] = [];
+const boards: SlpcBoardHandle[] = [];
+let db: DatabaseSync;
+let tick: number;
+
+beforeEach(() => {
+  db = new DatabaseSync(":memory:");
+  databases.push(db);
+  db.exec("PRAGMA foreign_keys = ON");
+  migrateBrewBotDatabase(db);
+  tick = 0;
+  addChannel("group-a", ["bot-lead", "bot-peer", "bot-qc"]);
+  addChannel("group-b", ["bot-other"]);
+});
+
+afterEach(async () => {
+  for (const board of boards.splice(0)) await Effect.runPromise(board.close());
+  for (const connection of databases.splice(0)) connection.close();
+});
+
+function addChannel(channelId: string, agentIds: readonly string[]): void {
+  db.prepare("INSERT INTO projection_channels (channel_id, channel_json) VALUES (?, ?)").run(
+    channelId,
+    JSON.stringify({ channelId, members: agentIds.map((agentId) => ({ agentId })) }),
+  );
+}
+
+async function openBoard(): Promise<SlpcBoardHandle> {
+  const board = await Effect.runPromise(
+    createSlpcBoard({
+      database: { connection: db },
+      changed: () => {},
+      now: () => new Date(Date.UTC(2026, 11, 23, 10, 0, tick++)),
+    }),
+  );
+  boards.push(board);
+  await Effect.runPromise(board.setSettings({ enabled: true }));
+  return board;
+}
+
+function bot(agentId: string, channelId: string | null = "group-a"): SlpcAgentCaller {
+  return { agentId, name: `name-${agentId}`, channelId };
+}
+
+async function personCreates(type: "Task" | "Bug" | "Feature", title: string, channelId?: string) {
+  const store = new SlpcStore(db, () => "2026-12-23T10:00:00.000Z");
+  return store.create({ type, title, channelId: channelId ?? null }, "you");
+}
+
+async function setRole(
+  board: SlpcBoardHandle,
+  agentId: string,
+  role: "lead" | "peer" | "qc" | "supervisor" | null,
+  channelId = "group-a",
+) {
+  return Effect.runPromise(board.setRole({ channelId, agentId, role }));
+}
+
+async function approve(board: SlpcBoardHandle, itemId: number) {
+  return Effect.runPromise(
+    board.apply({ kind: "intervention", itemId, type: "approval", source: "human", description: "Approved" }, "you"),
+  );
+}
+
+async function refusedCode(effect: Effect.Effect<unknown, SlpcBoardError>): Promise<string | null> {
+  return Effect.runPromise(
+    effect.pipe(
+      Effect.as(null),
+      Effect.catch((error) => Effect.succeed(error.code)),
+    ),
+  );
+}
+
+describe("R-SW-09 roles of a group", () => {
+  it("R-SW-09 gives a member bot a role and lists it", async () => {
+    const board = await openBoard();
+    const roles = await setRole(board, "bot-peer", "peer");
+
+    expect(roles).toEqual([{ agentId: "bot-peer", role: "peer" }]);
+    expect(await Effect.runPromise(board.roles("group-a"))).toEqual([{ agentId: "bot-peer", role: "peer" }]);
+  });
+
+  it("R-SW-09 refuses a role for a bot that is not a member of the group", async () => {
+    const board = await openBoard();
+
+    expect(await refusedCode(board.setRole({ channelId: "group-a", agentId: "bot-stranger", role: "peer" }))).toBe(
+      "error.slpc.invalid",
+    );
+    expect(await Effect.runPromise(board.roles("group-a"))).toEqual([]);
+  });
+
+  it("R-SW-09 gives the lead role to one bot at a time in a group", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const roles = await setRole(board, "bot-qc", "lead");
+
+    expect(roles).toEqual([{ agentId: "bot-qc", role: "lead" }]);
+  });
+
+  it("R-SW-09 clears a role with null and keeps the other roles of the group", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    await setRole(board, "bot-peer", "peer");
+    const roles = await setRole(board, "bot-peer", null);
+
+    expect(roles).toEqual([{ agentId: "bot-lead", role: "lead" }]);
+  });
+
+  it("R-SW-09 hides the role of a bot that has left the group", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
+    db.prepare("UPDATE projection_channels SET channel_json = ? WHERE channel_id = 'group-a'").run(
+      JSON.stringify({ channelId: "group-a", members: [{ agentId: "bot-lead" }] }),
+    );
+
+    expect(await Effect.runPromise(board.roles("group-a"))).toEqual([]);
+  });
+
+  it("R-SW-09 refuses a role change for a group that does not exist", async () => {
+    const board = await openBoard();
+
+    expect(await refusedCode(board.setRole({ channelId: "no-such-group", agentId: "bot-peer", role: "peer" }))).toBe(
+      "error.slpc.invalid",
+    );
+  });
+});
+
+describe("R-SW-09 a bot's change in a group is refused by its role", () => {
+  it("R-SW-09 a peer that tries to close its own Task is refused and nothing is written", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Peer task", "group-a");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "assign", itemId: task.id, assignee: { agentId: "bot-peer" } }, bot("bot-lead")),
+    );
+    await approve(board, task.id);
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Active" }, bot("bot-peer")),
+    );
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Resolved" }, bot("bot-peer")),
+    );
+    const before = await Effect.runPromise(board.item(task.id));
+    const code = await refusedCode(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Closed" }, bot("bot-peer")),
+    );
+    const after = await Effect.runPromise(board.item(task.id));
+
+    expect(code).toBe("error.slpc.role");
+    expect(after?.item.state).toBe("Resolved");
+    expect(after?.activity.length).toBe(before?.activity.length);
+  });
+
+  it("R-SW-09 a bot with no role in a group with roles writes nothing", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const code = await refusedCode(
+      board.applyAsAgent({ kind: "create", type: "Bug", title: "Stranger bug" }, bot("bot-stranger")),
+    );
+
+    expect(code).toBe("error.slpc.role");
+    expect(await Effect.runPromise(board.items({ filter: {} }))).toMatchObject({ total: 0 });
+  });
+
+  it("R-SW-09 a bot that records an approval is refused by the service and nothing is approved", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Needs a person", "group-a");
+    const code = await refusedCode(
+      board.applyAsAgent(
+        { kind: "intervention", itemId: task.id, type: "approval", source: "agent", description: "Self approved" },
+        bot("bot-lead"),
+      ),
+    );
+    const detail = await Effect.runPromise(board.item(task.id));
+
+    expect(code).toBe("error.slpc.approval");
+    expect(detail?.item.approvedAt).toBeNull();
+    expect(detail?.interventions).toEqual([]);
+  });
+
+  it("R-SW-09 a bot cannot start an item of a group before a person approved it, even when no roles are set", async () => {
+    const board = await openBoard();
+    const task = await personCreates("Task", "Unapproved", "group-a");
+    const code = await refusedCode(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Active" }, bot("bot-peer")),
+    );
+
+    expect(code).toBe("error.slpc.notApproved");
+  });
+
+  it("R-SW-09 a person's approval lets a bot start the item", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Approved task", "group-a");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "assign", itemId: task.id, assignee: { agentId: "bot-peer" } }, bot("bot-lead")),
+    );
+    await approve(board, task.id);
+    const started = await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Active" }, bot("bot-peer")),
+    );
+
+    expect(started.item?.state).toBe("Active");
+    expect(started.item?.approvedBy).toBe("you");
+  });
+
+  it("R-SW-09 an approval written by a person records the person as approver", async () => {
+    const board = await openBoard();
+    const task = await personCreates("Bug", "Approve me", "group-a");
+    const result = await approve(board, task.id);
+
+    expect(result.item?.approvedAt).not.toBeNull();
+    expect(result.item?.approvedBy).toBe("you");
+  });
+
+  it("R-SW-09 a goal item may not be edited by a bot even though its role allows the edit", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const store = new SlpcStore(db, () => "2026-12-23T10:00:00.000Z");
+    const goal = store.create({ type: "Feature", title: "Goal", channelId: "group-a", goal: true }, "you");
+    const code = await refusedCode(
+      board.applyAsAgent({ kind: "update", itemId: goal.id, title: "Renamed" }, bot("bot-lead")),
+    );
+
+    expect(code).toBe("error.slpc.locked");
+  });
+});
+
+describe("R-SW-11 work items in a group", () => {
+  it("R-SW-11 a bot's create in a group sets the group of the new item", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
+    const result = await Effect.runPromise(
+      board.applyAsAgent({ kind: "create", type: "Bug", title: "Grouped bug" }, bot("bot-peer")),
+    );
+
+    expect(result.item?.channelId).toBe("group-a");
+  });
+
+  it("R-SW-11 a child takes the group of its parent", async () => {
+    const board = await openBoard();
+    const parent = await personCreates("Bug", "Parent bug", "group-a");
+    const child = await Effect.runPromise(
+      board.applyAsAgent(
+        { kind: "create", type: "Testcase", title: "Child case", parentId: parent.id },
+        bot("bot-qc", "group-a"),
+      ),
+    );
+
+    expect(child.item?.channelId).toBe("group-a");
+    expect(child.item?.parentId).toBe(parent.id);
+  });
+
+  it("R-SW-11 a child cannot be made under a parent of another group", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-other", "qc", "group-b");
+    const parent = await personCreates("Bug", "Group a parent", "group-a");
+    const code = await refusedCode(
+      board.applyAsAgent(
+        { kind: "create", type: "Bug", title: "Wrong group child", parentId: parent.id },
+        bot("bot-other", "group-b"),
+      ),
+    );
+
+    expect(code).toBe("error.slpc.invalid");
+  });
+
+  it("R-SW-11 lists only the items of a group when the filter names it", async () => {
+    const board = await openBoard();
+    await personCreates("Task", "In group a", "group-a");
+    await personCreates("Task", "In group b", "group-b");
+    await personCreates("Task", "No group");
+
+    const page = await Effect.runPromise(board.items({ filter: { channelId: "group-a" } }));
+
+    expect(page.total).toBe(1);
+    expect(page.items.map((item) => item.title)).toEqual(["In group a"]);
+  });
+
+  it("R-SW-11 shows the group, root task, approval and goal on the item detail", async () => {
+    const board = await openBoard();
+    const store = new SlpcStore(db, () => "2026-12-23T10:00:00.000Z");
+    const item = store.create({ type: "Feature", title: "Detail", channelId: "group-a", goal: true }, "you");
+    const detail = await Effect.runPromise(board.item(item.id));
+
+    expect(detail?.item).toMatchObject({
+      channelId: "group-a",
+      goal: true,
+      rootTaskId: null,
+      approvedAt: null,
+      taskOutcome: null,
+      qcTaskId: null,
+    });
+  });
+
+  it("R-SW-11 an edit of the title by a bot clears the approval and records it in the activity", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Approved then edited", "group-a");
+    await approve(board, task.id);
+    const edited = await Effect.runPromise(
+      board.applyAsAgent({ kind: "update", itemId: task.id, title: "Edited title" }, bot("bot-lead")),
+    );
+    const detail = await Effect.runPromise(board.item(task.id));
+
+    expect(edited.item?.approvedAt).toBeNull();
+    expect(edited.item?.approvedBy).toBeNull();
+    expect(
+      detail?.activity.some((entry) => entry.detail === "approval cleared" && entry.actor === "name-bot-lead"),
+    ).toBe(true);
+  });
+
+  it("R-SW-11 an assignee change clears the approval too", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Assigned later", "group-a");
+    await approve(board, task.id);
+    const assigned = await Effect.runPromise(
+      board.applyAsAgent({ kind: "assign", itemId: task.id, assignee: { agentId: "bot-peer" } }, bot("bot-lead")),
+    );
+
+    expect(assigned.item?.approvedAt).toBeNull();
+  });
+
+  it("R-SW-11 a priority change keeps the approval", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "lead");
+    const task = await personCreates("Task", "Priority only", "group-a");
+    await approve(board, task.id);
+    const changed = await Effect.runPromise(
+      board.applyAsAgent({ kind: "update", itemId: task.id, priority: "P0" }, bot("bot-lead")),
+    );
+
+    expect(changed.item?.approvedAt).not.toBeNull();
+  });
+
+  it("R-SW-11 a change outside any group is not refused by the group rules", async () => {
+    const board = await openBoard();
+    const task = await personCreates("Task", "No group task");
+    const started = await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: task.id, state: "Active" }, bot("bot-peer", null)),
+    );
+
+    expect(started.item?.state).toBe("Active");
+  });
+});

@@ -1,6 +1,4 @@
 import {
-  SLPC_INTERVENTION_SOURCES,
-  SLPC_INTERVENTION_TYPES,
   SLPC_LANES,
   SLPC_LIMITS,
   SLPC_PRIORITIES,
@@ -14,13 +12,10 @@ import {
 import { Effect, Schema } from "effect";
 import { z } from "zod";
 import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
-import { SlpcBoardError } from "../slpc-board/slpc-board-handle";
+import { type SlpcAgentCaller, SlpcBoardError } from "../slpc-board/slpc-board-handle";
 import { allowedNextStates, SLPC_TRANSITION_ERROR } from "../slpc-board/slpc-rules";
 import { SLPC_OFF_ERROR } from "../slpc-board/slpc-schema";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
-
-// Agent tools over the SLPC board (R-SB-09). Every write goes through handle.apply, so the switch
-// (R-SB-07) and the transition table are enforced by the service; this file only maps input and errors.
 
 class SlpcToolInputError extends Schema.TaggedError<SlpcToolInputError>()("SlpcToolInputError", {
   message: Schema.String,
@@ -44,6 +39,7 @@ const editFields = {
 };
 
 const listSchema = z.strictObject({
+  channelId: z.string().min(1).max(SLPC_LIMITS.channel).optional().describe("the group; defaults to your group"),
   type: z.enum(SLPC_TYPES).optional(),
   state: z.enum(SLPC_STATES).optional(),
   role: z.enum(SLPC_ROLES).optional(),
@@ -67,10 +63,12 @@ const assignSchema = z.strictObject({
     ])
     .describe("{agentId}, {label}, or null to clear"),
 });
+const BOT_INTERVENTION_TYPES = ["correction", "override", "escalation"] as const;
+const BOT_INTERVENTION_SOURCES = ["reviewer", "ci", "agent"] as const;
 const interventionSchema = z.strictObject({
   itemId: itemId.nullable().optional(),
-  type: z.enum(SLPC_INTERVENTION_TYPES),
-  source: z.enum(SLPC_INTERVENTION_SOURCES),
+  type: z.enum(BOT_INTERVENTION_TYPES),
+  source: z.enum(BOT_INTERVENTION_SOURCES),
   description: z.string().trim().min(1).max(SLPC_LIMITS.text),
   impact: body.optional(),
 });
@@ -85,7 +83,8 @@ const intakeSchema = z.strictObject({
 export const SLPC_TOOL_DEFINITIONS = [
   {
     name: "slpc_list",
-    description: "List SLPC board items, filtered by type, state, role, parent, assignee or text. Pages of 50.",
+    description:
+      "List SLPC board items, filtered by group, type, state, role, parent, assignee or text. In a group it lists that group by default. Pages of 50.",
     shape: listSchema.shape,
   },
   {
@@ -115,7 +114,8 @@ export const SLPC_TOOL_DEFINITIONS = [
   },
   {
     name: "slpc_intervention",
-    description: "Record an intervention (correction, override, escalation or approval) on an item or on the board.",
+    description:
+      "Record a correction, override or escalation on an item or on the board. Only a person approves an item, so approval is not available here.",
     shape: interventionSchema.shape,
   },
   {
@@ -152,11 +152,12 @@ function transitionRefused(handle: SlpcBoardHandle, id: number, error: SlpcBoard
 const dispatch = Effect.fn("SlpcBoardTool.dispatch")(function* (
   tool: string,
   args: unknown,
-  actor: string,
+  caller: SlpcAgentCaller,
   handle: SlpcBoardHandle,
 ) {
   if (tool === "slpc_list") {
-    const { page: pageNumber, ...filter } = yield* parse(listSchema, args);
+    const { page: pageNumber, ...input } = yield* parse(listSchema, args);
+    const filter = { ...input, channelId: input.channelId ?? caller.channelId ?? undefined };
     return brewBotToolResult(yield* handle.items({ filter, page: pageNumber ?? 1 }));
   }
   if (tool === "slpc_show") {
@@ -168,7 +169,7 @@ const dispatch = Effect.fn("SlpcBoardTool.dispatch")(function* (
   if (tool === "slpc_transition") {
     const input = yield* parse(transitionSchema, args);
     const change: SlpcChange = { kind: "transition", itemId: input.itemId, state: input.state };
-    return yield* handle.apply(change, actor).pipe(
+    return yield* handle.applyAsAgent(change, caller).pipe(
       Effect.map((result) => brewBotToolResult(result)),
       Effect.catch((error) =>
         error instanceof SlpcBoardError && error.code === SLPC_TRANSITION_ERROR
@@ -179,7 +180,7 @@ const dispatch = Effect.fn("SlpcBoardTool.dispatch")(function* (
   }
 
   const change = yield* changeFor(tool, args);
-  return brewBotToolResult(yield* handle.apply(change, actor));
+  return brewBotToolResult(yield* handle.applyAsAgent(change, caller));
 });
 
 // Input of the write tools, mapped to a change. Each branch parses with its own schema.
@@ -206,19 +207,15 @@ function changeFor(tool: string, args: unknown): Effect.Effect<SlpcChange, SlpcT
   }
 }
 
-/**
- * Runs one SLPC tool. Never fails and never dies: every refusal is a tool failure with a code.
- * `actor` is the name of the agent that called the tool; it is written to the activity log.
- */
 export function handleSlpcBoardTool(
   tool: string,
   args: unknown,
-  actor: string,
+  caller: SlpcAgentCaller,
   handle: SlpcBoardHandle | null,
 ): Effect.Effect<BrewBotToolResponse> {
   if (!handle?.enabled()) return Effect.succeed(failure(SLPC_OFF_ERROR, "The SLPC board is off."));
   if (!SLPC_TOOL_NAMES.has(tool)) return Effect.succeed(failure("error.slpc.invalid", `Unknown tool ${tool}.`));
-  return dispatch(tool, args, actor, handle).pipe(
+  return dispatch(tool, args, caller, handle).pipe(
     Effect.catch((error) =>
       error instanceof SlpcBoardError
         ? Effect.succeed(failure(error.code, error.message))

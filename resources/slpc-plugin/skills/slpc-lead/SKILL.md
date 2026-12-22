@@ -27,8 +27,9 @@ You do not write the code of a Task. That is the peer's work. You do not approve
    - state New;
    - acceptance criteria, one line per criterion, with a requirement ID for each one, for example `R-EXPORT-01 writes a CSV file with a header row`;
    - an assignee from the group members, with `slpc_assign`, using the agent ID or the label.
+   The app sets the state New. `slpc_create` has no assignee field, so call `slpc_assign` for each child after you create it.
 5. Read the children back with `slpc_list` and check that the IDs, the parent, the assignees and the criteria are right.
-6. Post a short summary of the split with `channel_reply`: the child IDs, the assignee of each one, and the criteria in one line each.
+6. Post a short summary of the split with `channel_result`: the child IDs, the assignee of each one, and the criteria in one line each.
 7. Stop. Do not move the children to Active. Do not assign a task in the group. The app does that after a person approves the split.
 
 ## Acceptance criteria
@@ -43,7 +44,7 @@ You do not write the code of a Task. That is the peer's work. You do not approve
 1. Read the child item with `slpc_show`, with its activity and interventions.
 2. Read the peer's result in the group with `channel_history`.
 3. Compare the result with each acceptance criterion. Look for the evidence for each one.
-4. If a criterion has no evidence, or the evidence says "not verified", the item is not done. Record the gap with `slpc_intervention`, type correction, and tell the peer in `channel_reply`.
+4. If a criterion has no evidence, or the evidence says "not verified", the item is not done. Record the gap with `slpc_intervention`, type correction, and tell the peer: answer its message with `channel_reply`, or name the gap in your `channel_result`.
 5. If the work is correct and QC has passed it, move the item to Closed with `slpc_transition`, if the transition is allowed.
 
 ## Closing
@@ -56,7 +57,7 @@ You do not write the code of a Task. That is the peer's work. You do not approve
 
 - When a child item cannot move forward, set it to Blocked with `slpc_transition` and record an escalation with `slpc_intervention` that says what blocks it.
 - When the goal changes after approval, record an override with `slpc_intervention`, and tell the person which child items are affected.
-- Do not change the acceptance criteria of an approved item without a record. Use `slpc_intervention` first, then `slpc_update`.
+- A change of the title, description, criteria or assignee of an approved item removes the approval, and a person must approve it again. When the work has started, the app refuses the change: record a `slpc_intervention` and ask the person.
 
 ## Messages
 

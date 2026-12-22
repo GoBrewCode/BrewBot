@@ -7,7 +7,14 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
-import { SlpcBoardError, type SlpcBoardOperations, type SlpcBoardSettingsStore } from "./slpc-board-handle";
+import {
+  type SlpcAgentCaller,
+  SlpcBoardError,
+  type SlpcBoardOperations,
+  type SlpcBoardSettingsStore,
+} from "./slpc-board-handle";
+import { slpcBotRefusal } from "./slpc-permissions";
+import type { SlpcWorkItem } from "./slpc-schema";
 import { SlpcStore, SlpcStoreError } from "./slpc-store";
 
 export interface SlpcBoardDependencies {
@@ -68,9 +75,22 @@ class SlpcBoard extends Context.Service<SlpcBoard, SlpcBoardOperations & { enabl
             return yield* attempt(() => store.getItem(id));
           }),
           apply: Effect.fn("SlpcBoard.apply")(function* (change, actor) {
-            const result = yield* attempt((): SlpcApplyResult => applyChange(store, change, actor));
+            const result = yield* attempt((): SlpcApplyResult => applyChange(store, change, actor, null));
             yield* Effect.sync(() => dependencies.changed());
             return result;
+          }),
+          applyAsAgent: Effect.fn("SlpcBoard.applyAsAgent")(function* (change, caller) {
+            const result = yield* attempt((): SlpcApplyResult => applyAsBot(store, change, caller));
+            yield* Effect.sync(() => dependencies.changed());
+            return result;
+          }),
+          roles: Effect.fn("SlpcBoard.roles")(function* (channelId) {
+            return yield* attempt(() => store.roles(channelId));
+          }),
+          setRole: Effect.fn("SlpcBoard.setRole")(function* (input) {
+            const roles = yield* attempt(() => store.setRole(input.channelId, input.agentId, input.role));
+            yield* Effect.sync(() => dependencies.changed());
+            return roles;
           }),
           settings: () => Effect.sync(() => settings.get()),
           setSettings: Effect.fn("SlpcBoard.setSettings")(function* (input) {
@@ -85,11 +105,44 @@ class SlpcBoard extends Context.Service<SlpcBoard, SlpcBoardOperations & { enabl
   }
 }
 
-function applyChange(store: SlpcStore, change: SlpcChange, actor: string): SlpcApplyResult {
+interface SlpcTarget {
+  readonly group: string | null;
+  readonly item: SlpcWorkItem | null;
+}
+
+function targetOf(store: SlpcStore, change: SlpcChange, callerChannel: string | null): SlpcTarget {
+  if (change.kind === "create" || change.kind === "intake") {
+    const parent = change.parentId == null ? null : (store.getItem(change.parentId)?.item ?? null);
+    return { group: parent?.channelId ?? callerChannel, item: null };
+  }
+  if (change.itemId === null) return { group: callerChannel, item: null };
+  const item = store.getItem(change.itemId)?.item ?? null;
+  return { group: item?.channelId ?? callerChannel, item };
+}
+
+function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): SlpcApplyResult {
+  const target = targetOf(store, change, caller.channelId);
+  const roles = target.group === null ? [] : store.roles(target.group);
+  const role = roles.find((entry) => entry.agentId === caller.agentId)?.role ?? null;
+  const refusal = slpcBotRefusal({
+    caller: { agentId: caller.agentId, role, groupHasRoles: roles.length > 0 },
+    action: change,
+    item: target.item,
+  });
+  if (refusal !== null) throw new SlpcStoreError(refusal, refusal);
+  return applyChange(store, change, caller.name, caller.channelId);
+}
+
+function applyChange(
+  store: SlpcStore,
+  change: SlpcChange,
+  actor: string,
+  callerChannel: string | null,
+): SlpcApplyResult {
   switch (change.kind) {
     case "create": {
       const { kind: _kind, ...input } = change;
-      const item = store.create(input, actor);
+      const item = store.create({ ...input, channelId: callerChannel }, actor);
       return { itemId: item.id, item };
     }
     case "update": {
@@ -127,6 +180,7 @@ function applyChange(store: SlpcStore, change: SlpcChange, actor: string): SlpcA
           lane: change.lane,
           createItem: change.createItem,
           parentId: change.parentId,
+          channelId: callerChannel,
         },
         actor,
       );

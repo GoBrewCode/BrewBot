@@ -1,12 +1,16 @@
 import {
   isSlpcBoardSettings,
   isSlpcChange,
+  isSlpcChannelInput,
   isSlpcItemInput,
   isSlpcItemsInput,
+  isSlpcSetRoleInput,
   type SlpcBoardSettings,
   type SlpcChange,
+  type SlpcChannelInput,
   type SlpcItemInput,
   type SlpcItemsInput,
+  type SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 
@@ -31,6 +35,16 @@ export function parseSlpcItem(value: unknown): SlpcItemInput {
 
 export function parseSlpcChange(value: unknown): SlpcChange {
   if (!isSlpcChange(value)) invalid();
+  return value;
+}
+
+export function parseSlpcChannel(value: unknown): SlpcChannelInput {
+  if (!isSlpcChannelInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcSetRole(value: unknown): SlpcSetRoleInput {
+  if (!isSlpcSetRoleInput(value)) invalid();
   return value;
 }
 

@@ -3066,6 +3066,24 @@
     "tr",
     "zh"
   ],
+  "error.slpc.approval": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "error.slpc.invalid": [
     "ar",
     "de",
@@ -3084,6 +3102,7 @@
     "tr",
     "zh"
   ],
+  "error.slpc.locked": ["ar", "de", "es", "fr", "he", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "zh"],
   "error.slpc.missing": [
     "ar",
     "de",
@@ -3102,7 +3121,26 @@
     "tr",
     "zh"
   ],
+  "error.slpc.notApproved": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "error.slpc.off": ["ar", "de", "es", "fr", "he", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "zh"],
+  "error.slpc.role": ["ar", "de", "es", "fr", "he", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "zh"],
   "error.slpc.transition": [
     "ar",
     "de",
