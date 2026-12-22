@@ -1,4 +1,10 @@
-import type { AgentProviderId, SlpcTeamDefaults, SlpcTeamPending, SlpcTeamStep } from "@brewbot/contracts/ipc";
+import {
+  type AgentProviderId,
+  isSlpcTeamStep,
+  type SlpcTeamDefaults,
+  type SlpcTeamPending,
+  type SlpcTeamStep,
+} from "@brewbot/contracts/ipc";
 import { SlpcTeamDialog, type SlpcTeamFailureView } from "@brewbot/ui/features/slpc-team/SlpcTeamDialog";
 import {
   type SlpcTeamAgentChoice,
@@ -34,13 +40,18 @@ function signedInProviders(defaults: SlpcTeamDefaults): AgentProviderId[] {
   return defaults.provider === null ? [] : [defaults.provider];
 }
 
+export function slpcTeamErrorStep(error: unknown): SlpcTeamStep {
+  const step = error instanceof Error && "step" in error ? error.step : undefined;
+  return isSlpcTeamStep(step) ? step : "bots";
+}
+
 export function slpcTeamErrorCode(error: unknown): string {
   if (error instanceof Error && "code" in error && typeof error.code === "string") return error.code;
   return "error.slpcTeam.step";
 }
 
 export function SlpcTeamProvider(props: ParentProps<{ onCreated?: (channelId: string) => void }>) {
-  const { t } = useText();
+  const { t, errorMessage } = useText();
   const servers = useServers();
   const agents = useAgents();
   const [session, setSession] = createSignal<Session | null>(null);
@@ -88,8 +99,8 @@ export function SlpcTeamProvider(props: ParentProps<{ onCreated?: (channelId: st
       props.onCreated?.(result.channelId);
       close();
     } catch (error) {
-      setErrorText(error instanceof Error ? error.message : t("error.slpcTeam.step"));
-      setFailure({ step: "bots", code: slpcTeamErrorCode(error) });
+      setErrorText(errorMessage(error, t("error.slpcTeam.step")));
+      setFailure({ step: slpcTeamErrorStep(error), code: slpcTeamErrorCode(error) });
       setBusy(false);
     }
   };
