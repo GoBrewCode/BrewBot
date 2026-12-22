@@ -994,6 +994,8 @@
     "workerd"
   ],
   "overrides": {
+    "http-cache-semantics": "4.3.0",
+    "parse5": "8.1.1",
     "shell-quote": "1.12.0",
     "proxy-addr": "2.0.8",
     "cross-spawn": "7.1.2",
