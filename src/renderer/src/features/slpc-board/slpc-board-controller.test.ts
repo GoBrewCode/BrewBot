@@ -1,0 +1,227 @@
+import type {
+  SlpcApplyResult,
+  SlpcChange,
+  SlpcItemDetail,
+  SlpcItemPage,
+  SlpcItemsInput,
+  SlpcOverview,
+  SlpcState,
+  SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
+import { EMPTY_SLPC_FILTER } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { describe, expect, it } from "vitest";
+import { createSlpcBoardController, type SlpcBoardPort } from "./slpc-board-controller";
+import { slpcBoardAvailable } from "./slpc-board-rail";
+
+const COUNTS: Record<SlpcState, number> = {
+  New: 2,
+  Accepted: 0,
+  Active: 1,
+  Resolved: 0,
+  Closed: 0,
+  Blocked: 0,
+  Removed: 0,
+};
+
+function demoItem(id: number): SlpcWorkItem {
+  return {
+    id,
+    type: "Task",
+    title: `Task demo ${id}`,
+    description: "",
+    acceptanceCriteria: "",
+    state: "New",
+    priority: "P2",
+    severity: null,
+    parentId: null,
+    assigneeAgentId: null,
+    assigneeLabel: null,
+    worktreePath: null,
+    worktreeBranch: null,
+    specPath: null,
+    createdAt: "2026-12-01T09:00:00.000Z",
+    updatedAt: "2026-12-01T09:00:00.000Z",
+  };
+}
+
+function detailOf(item: SlpcWorkItem): SlpcItemDetail {
+  return { item, activity: [], interventions: [], children: [], allowedNextStates: [] };
+}
+
+function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
+  const calls: { overview: number; items: SlpcItemsInput[]; apply: SlpcChange[] } = {
+    overview: 0,
+    items: [],
+    apply: [],
+  };
+  let listener: (() => void) | undefined;
+  const port: SlpcBoardPort = {
+    overview: async (): Promise<SlpcOverview> => {
+      calls.overview += 1;
+      return { stateCounts: COUNTS };
+    },
+    items: async (input): Promise<SlpcItemPage> => {
+      calls.items.push(input);
+      return { items: [demoItem(1), demoItem(2)], total: 2, page: input.page ?? 1 };
+    },
+    item: async (itemId) => detailOf(demoItem(itemId)),
+    apply: async (change): Promise<SlpcApplyResult> => {
+      calls.apply.push(change);
+      return { itemId: 7, item: demoItem(7) };
+    },
+    onChanged: (next) => {
+      listener = () => next();
+      return () => {
+        listener = undefined;
+      };
+    },
+    ...overrides,
+  };
+  return { port, calls, emitChanged: () => listener?.() };
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("R-SB-13 slpc board page controller", () => {
+  it("R-SB-13 loads the counts and the first page, status goes loading then ready", async () => {
+    const { port, calls } = fakePort();
+    const board = createSlpcBoardController(port);
+    expect(board.status()).toBe("loading");
+    await flush();
+    expect(board.status()).toBe("ready");
+    expect(board.stateCounts().New).toBe(2);
+    expect(board.items().map((item) => item.id)).toEqual([1, 2]);
+    expect(board.total()).toBe(2);
+    expect(calls.overview).toBe(1);
+    expect(calls.items).toEqual([{ filter: {}, page: 1 }]);
+    board.dispose();
+  });
+
+  it("R-SB-13 a failed load sets status error, and retry loads again", async () => {
+    let fail = true;
+    const { port, calls } = fakePort({
+      overview: async () => {
+        calls.overview += 1;
+        if (fail) throw new Error("offline");
+        return { stateCounts: COUNTS };
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    expect(board.status()).toBe("error");
+    expect(board.error()).toBeInstanceOf(Error);
+    fail = false;
+    board.retry();
+    await flush();
+    expect(board.status()).toBe("ready");
+    expect(board.error()).toBeUndefined();
+    expect(calls.overview).toBe(2);
+    board.dispose();
+  });
+
+  it("R-SB-13 a slpc-board-changed event reloads the board", async () => {
+    const { port, calls, emitChanged } = fakePort();
+    const board = createSlpcBoardController(port);
+    await flush();
+    emitChanged();
+    await flush();
+    expect(calls.overview).toBe(2);
+    expect(calls.items).toHaveLength(2);
+    board.dispose();
+  });
+
+  it("R-SB-13 setFilter sends the new filter and goes back to page 1", async () => {
+    const { port, calls } = fakePort();
+    const board = createSlpcBoardController(port);
+    await flush();
+    board.setPage(2);
+    await flush();
+    board.setFilter({ ...EMPTY_SLPC_FILTER, state: "Active", text: " demo " });
+    await flush();
+    expect(calls.items.at(-1)).toEqual({ filter: { state: "Active", text: "demo" }, page: 1 });
+    board.dispose();
+  });
+
+  it("R-SB-13 an intake that creates an item opens the new item", async () => {
+    const { port, calls } = fakePort({
+      item: async (itemId) => detailOf(demoItem(itemId)),
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    const change: SlpcChange = {
+      kind: "intake",
+      workType: "Task",
+      summary: "Demo request",
+      lane: "normal",
+      createItem: true,
+    };
+    const result = await board.apply(change);
+    await flush();
+    expect(result?.itemId).toBe(7);
+    expect(calls.apply).toEqual([change]);
+    expect(board.selected()).toBe(7);
+    expect(board.detail()?.item.id).toBe(7);
+    expect(board.busy()).toBe(false);
+    board.dispose();
+  });
+
+  it("R-SB-13 a failed change sets actionError and returns null", async () => {
+    const { port } = fakePort({
+      apply: async () => {
+        throw new Error("rejected");
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    const result = await board.apply({ kind: "transition", itemId: 1, state: "Closed" });
+    expect(result).toBeNull();
+    expect(board.actionError()).toBeInstanceOf(Error);
+    expect(board.busy()).toBe(false);
+    board.dispose();
+  });
+
+  it("R-SB-13 apply intake selects the new item and loads its detail", async () => {
+    const loaded: number[] = [];
+    const { port } = fakePort({
+      item: async (itemId) => {
+        loaded.push(itemId);
+        return detailOf(demoItem(itemId));
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    await board.apply({ kind: "intake", workType: "Task", summary: "Demo request", lane: "normal", createItem: true });
+    await flush();
+    expect(board.selected()).toBe(7);
+    expect(loaded).toContain(7);
+    expect(board.detail()?.item.id).toBe(7);
+    board.dispose();
+  });
+
+  it("R-SB-13 apply transition reloads list and detail", async () => {
+    const { port, calls } = fakePort();
+    const board = createSlpcBoardController(port);
+    board.select(1);
+    await flush();
+    const overviewBefore = calls.overview;
+    const itemsBefore = calls.items.length;
+    await board.apply({ kind: "transition", itemId: 1, state: "Closed" });
+    await flush();
+    expect(calls.apply).toEqual([{ kind: "transition", itemId: 1, state: "Closed" }]);
+    expect(calls.overview).toBeGreaterThan(overviewBefore);
+    expect(calls.items.length).toBeGreaterThan(itemsBefore);
+    expect(board.selected()).toBe(1);
+    expect(board.detail()?.item.id).toBe(1);
+    board.dispose();
+  });
+});
+
+describe("R-SB-13 slpc board rail button", () => {
+  it("R-SB-13 shows only on a local server, for an admin, with the switch on", () => {
+    expect(slpcBoardAvailable(true, true, true)).toBe(true);
+    expect(slpcBoardAvailable(true, true, false)).toBe(false);
+    expect(slpcBoardAvailable(true, true, undefined)).toBe(false);
+    expect(slpcBoardAvailable(false, true, true)).toBe(false);
+    expect(slpcBoardAvailable(true, false, true)).toBe(false);
+  });
+});

@@ -520,6 +520,8 @@ import {
 import { type RoutineDueSource, RoutineTimer } from "./routine-timer";
 import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
+import type { SlpcBoardHandle } from "./slpc-board/slpc-board";
+import { slpcBoardChangedEvent } from "./slpc-board/slpc-board-changed-event";
 import { shortenDiagnostic } from "./stderr-diagnostics";
 import { extractJsonObject } from "./structured-output";
 import type { UserBrowsingLog } from "./user-browsing-log";
@@ -639,6 +641,7 @@ export interface AgentServiceOptions {
   clientBrowser?: ClientBrowser | null;
   clientComputer?: ClientComputer | null;
   crm?: (() => CrmHandle | null) | undefined;
+  slpcBoard?: (() => SlpcBoardHandle | null) | undefined;
   crmAgentVisibleToMembers?: ((agentId: string) => boolean) | undefined;
   email?: (() => AgentEmail | null) | undefined;
   emailLinks?: (() => AgentEmailLinks | null) | undefined;
@@ -2888,6 +2891,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       ...(options.clientComputer === undefined ? {} : { clientComputer: options.clientComputer }),
       fromChrome: (deliveryId) => this.#fromChrome.has(deliveryId),
       ...(options.crm === undefined ? {} : { crm: options.crm }),
+      ...(options.slpcBoard === undefined ? {} : { slpcBoard: options.slpcBoard }),
       ...(options.email === undefined ? {} : { email: options.email }),
       ...(options.emailLinks === undefined ? {} : { emailLinks: options.emailLinks }),
       ...(options.crmAgentVisibleToMembers === undefined
@@ -3848,6 +3852,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   notifyCrmChanged(customerIds: readonly string[] | null = null): void {
     this.#emit(crmChangedEvent(customerIds));
+  }
+
+  notifySlpcBoardChanged(): void {
+    this.#emit(slpcBoardChangedEvent());
   }
 
   notifyEmailChanged(): void {

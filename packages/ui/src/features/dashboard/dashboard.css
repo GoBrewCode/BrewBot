@@ -205,6 +205,7 @@
 
 .dashboard-overview-name {
   flex: 1;
+  color: var(--brewbot-text-primary);
   overflow: hidden;
   font-size: var(--brewbot-text-sm);
   text-align: start;

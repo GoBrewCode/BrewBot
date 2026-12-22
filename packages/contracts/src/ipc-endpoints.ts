@@ -732,6 +732,16 @@ import type {
   UninstallSkillInput,
 } from "./ipc-skills";
 import type {
+  SlpcApplyResult,
+  SlpcBoardSettings,
+  SlpcChange,
+  SlpcItemDetail,
+  SlpcItemInput,
+  SlpcItemPage,
+  SlpcItemsInput,
+  SlpcOverview,
+} from "./ipc-slpc-board";
+import type {
   ClearStorageInput,
   DeleteStoredFileInput,
   GetStorageUsageInput,
@@ -2159,6 +2169,14 @@ export const IPC_ENDPOINTS = {
     settings: scopedQuery<CrmSettings>()("crm:settings"),
     setSettings: scopedRequest<CrmSettings, CrmSettings>()("crm:set-settings"),
   },
+  slpcBoard: {
+    overview: scopedQuery<SlpcOverview>()("slpc-board:overview"),
+    items: scopedRequest<SlpcItemsInput, SlpcItemPage>()("slpc-board:items"),
+    item: scopedRequest<SlpcItemInput, SlpcItemDetail | null>()("slpc-board:item"),
+    apply: scopedRequest<SlpcChange, SlpcApplyResult>()("slpc-board:apply"),
+    enabled: scopedQuery<SlpcBoardSettings>()("slpc-board:enabled"),
+    setEnabled: scopedRequest<SlpcBoardSettings, SlpcBoardSettings>()("slpc-board:set-enabled"),
+  },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),
     setSettings: scopedRequest<EmailSettings, EmailSettings>()("email:set-settings"),
@@ -2615,6 +2633,7 @@ export const IPC_GROUP_PATHS = {
   routineFeed: "routineFeed",
   workflows: "workflows",
   crm: "crm",
+  slpcBoard: "slpcBoard",
   email: "email",
   routineResults: "routineResults",
   billing: "billing",

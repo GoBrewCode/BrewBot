@@ -468,6 +468,13 @@ import {
   decodeSubmissions,
 } from "./skills-decoding";
 import {
+  decodeSlpcApplyResult,
+  decodeSlpcBoardSettings,
+  decodeSlpcItemDetail,
+  decodeSlpcItemPage,
+  decodeSlpcOverview,
+} from "./slpc-board-decoding";
+import {
   decodeDirectConversation,
   decodeDirectConversationPage,
   decodeDirectMessage,
@@ -1165,6 +1172,14 @@ const openbotApi: BrewBotDesktopApi = {
     sourceSync: decodeCrmApplyResult,
     settings: decodeCrmSettings,
     setSettings: decodeCrmSettings,
+  }),
+  slpcBoard: bridgeGroup(IPC_ENDPOINTS.slpcBoard, {
+    overview: decodeSlpcOverview,
+    items: decodeSlpcItemPage,
+    item: decodeSlpcItemDetail,
+    apply: decodeSlpcApplyResult,
+    enabled: decodeSlpcBoardSettings,
+    setEnabled: decodeSlpcBoardSettings,
   }),
   email: bridgeGroup(IPC_ENDPOINTS.email, {
     settings: decodeEmailSettings,

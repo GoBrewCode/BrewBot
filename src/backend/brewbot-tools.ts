@@ -63,6 +63,7 @@ import {
   renameSectionToolSchema,
 } from "./agent/sidebar-tools";
 import { LOCAL_SKILL_TOOL_DEFINITIONS } from "./agent/skill-tools";
+import { SLPC_TOOL_DEFINITIONS } from "./agent/slpc-board-tool";
 import { startNewChatToolSchema } from "./agent/start-new-chat-tool";
 import { readVideoToolShape } from "./agent/video-reader";
 import { CREATE_WEBHOOK_ROUTINE_TOOL, UPDATE_WEBHOOK_ROUTINE_TOOL } from "./agent/webhook-routine-tool";
@@ -383,6 +384,7 @@ export const BREWBOT_TOOL_DEFINITIONS: readonly BrewBotToolDefinition[] = [
   ...WORKFLOW_TOOL_DEFINITIONS,
   WORKFLOW_ANSWER_TOOL_DEFINITION,
   ...CRM_TOOL_DEFINITIONS,
+  ...SLPC_TOOL_DEFINITIONS,
   ...EMAIL_TOOL_DEFINITIONS,
   ...CREDIT_MEDIA_TOOL_DEFINITIONS,
   ...MCP_SERVER_TOOL_DEFINITIONS,

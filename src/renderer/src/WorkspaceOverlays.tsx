@@ -87,6 +87,7 @@ import { useSettings } from "./features/settings/settings-context";
 import { settingsPort } from "./features/settings/settings-port";
 import { endpointWaitAgentNames } from "./features/settings/stores/general-store";
 import { useSidebar } from "./features/sidebar/sidebar-context";
+import { desktopSlpcBoardHost } from "./features/slpc-board/slpc-board-port";
 import { codexLiveAccess as codexLiveAccessOf } from "./features/speech/codex-live-access";
 import { useUpdates } from "./features/updates/updates-context";
 import { useWhatsNew } from "./features/updates/whats-new-context";
@@ -1199,6 +1200,7 @@ function ServerSettings() {
           }
           vault={vault()}
           crm={desktopCrmHost(server().id)}
+          slpcBoard={desktopSlpcBoardHost(server().id)}
           email={desktopEmailHost(server().id)}
         />
       )}

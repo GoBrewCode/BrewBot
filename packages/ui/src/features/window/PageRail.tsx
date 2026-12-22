@@ -264,6 +264,7 @@ export type PageRailPage =
   | "library"
   | "providers"
   | "crm"
+  | "slpcBoard"
   | "email"
   | "marketplace"
   | "credits"
@@ -276,6 +277,7 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "schedule",
   "library",
   "crm",
+  "slpcBoard",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
 
@@ -307,6 +309,7 @@ export interface PageRailProps {
   onPreloadLibrary?: (() => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
+  onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   onCredits?: (() => void) | undefined;
   creditWallet?: CreditsRailMenu | null | undefined;
@@ -572,6 +575,8 @@ export function PageRail(props: PageRailProps) {
         menu: onConnectors && [{ label: t("crm.connectors.title"), icon: Plug, open: onConnectors }],
       });
     }
+    const onSlpcBoard = props.onSlpcBoard;
+    if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
     return list;
   });
   const pinnedPages = createMemo(() => pages().filter((page) => props.pinned.includes(page.id)));

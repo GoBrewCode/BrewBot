@@ -31,6 +31,7 @@ import { serverCanAdminister, serverSupportsCapability } from "../servers/server
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
+import { slpcBoardAvailable } from "../slpc-board/slpc-board-rail";
 import { useUpdates } from "../updates/updates-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
 import { useUsage } from "../usage/usage-context";
@@ -122,6 +123,11 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const crmShown = () => serverCanAdminister(activeServer(), CRM_CAPABILITY) && usage.crmEnabled() === true;
   function crmRailAction(): ((button: HTMLElement) => void) | undefined {
     return crmShown() ? windowPage.openCrm : undefined;
+  }
+  function slpcBoardRailAction(): ((button: HTMLElement) => void) | undefined {
+    const server = activeServer();
+    const shown = slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
+    return shown ? windowPage.openSlpcBoard : undefined;
   }
   function dashboardRailAction(): ((button: HTMLElement) => void) | undefined {
     return serverHasDashboard(activeServer()) ? windowPage.openDashboard : undefined;
@@ -215,6 +221,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       }}
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
+      onSlpcBoard={slpcBoardRailAction()}
       onCredits={creditsRailAction()}
       creditWallet={creditWallet()}
       onCreditMove={creditMove.open}

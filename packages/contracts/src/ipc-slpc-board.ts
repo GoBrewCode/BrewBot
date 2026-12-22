@@ -1,0 +1,399 @@
+import { integerInRange, isBoundedString, isNullableBoundedString } from "./ipc-bounded-values";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isOneOf } from "./runtime-values";
+
+// Wire types of the SLPC board. The backend store (src/backend/slpc-board) re-exports these, so keep
+// the lists in step with the CHECK constraints of migration 0088.
+
+export const SLPC_TYPES = ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"] as const;
+export type SlpcType = (typeof SLPC_TYPES)[number];
+
+export const SLPC_STATES = ["New", "Accepted", "Active", "Resolved", "Closed", "Blocked", "Removed"] as const;
+export type SlpcState = (typeof SLPC_STATES)[number];
+
+export const SLPC_PRIORITIES = ["P0", "P1", "P2", "P3"] as const;
+export type SlpcPriority = (typeof SLPC_PRIORITIES)[number];
+
+export const SLPC_SEVERITIES = ["Low", "Medium", "High", "Critical"] as const;
+export type SlpcSeverity = (typeof SLPC_SEVERITIES)[number];
+
+export const SLPC_ROLES = ["supervisor", "lead", "peer", "qc"] as const;
+export type SlpcRole = (typeof SLPC_ROLES)[number];
+
+export const SLPC_ACTIVITY_EVENTS = [
+  "assigned",
+  "state_changed",
+  "updated",
+  "reqs_check",
+  "review",
+  "intervention",
+] as const;
+export type SlpcActivityEvent = (typeof SLPC_ACTIVITY_EVENTS)[number];
+
+export const SLPC_INTERVENTION_TYPES = ["correction", "override", "escalation", "approval"] as const;
+export type SlpcInterventionType = (typeof SLPC_INTERVENTION_TYPES)[number];
+
+export const SLPC_INTERVENTION_SOURCES = ["human", "reviewer", "ci", "agent"] as const;
+export type SlpcInterventionSource = (typeof SLPC_INTERVENTION_SOURCES)[number];
+
+export const SLPC_LANES = ["tiny", "normal", "high_risk"] as const;
+export type SlpcLane = (typeof SLPC_LANES)[number];
+
+export const SLPC_LIMITS = {
+  title: 200,
+  text: 4_000,
+  path: 1_000,
+  branch: 255,
+  agentId: 255,
+  label: 200,
+} as const;
+
+export interface SlpcWorkItem {
+  id: number;
+  type: SlpcType;
+  title: string;
+  description: string;
+  acceptanceCriteria: string;
+  state: SlpcState;
+  priority: SlpcPriority;
+  severity: SlpcSeverity | null;
+  parentId: number | null;
+  assigneeAgentId: string | null;
+  assigneeLabel: string | null;
+  worktreePath: string | null;
+  worktreeBranch: string | null;
+  specPath: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SlpcActivity {
+  id: number;
+  workItemId: number;
+  actor: string;
+  event: SlpcActivityEvent;
+  oldState: SlpcState | null;
+  newState: SlpcState | null;
+  detail: string;
+  createdAt: string;
+}
+
+export interface SlpcIntervention {
+  id: number;
+  workItemId: number | null;
+  type: SlpcInterventionType;
+  source: SlpcInterventionSource;
+  description: string;
+  impact: string;
+  createdAt: string;
+}
+
+export interface SlpcIntake {
+  id: number;
+  workType: SlpcType;
+  summary: string;
+  lane: SlpcLane;
+  workItemId: number | null;
+  createdAt: string;
+}
+
+/** Item counts for the board's top row: one number per state, Removed included. */
+export interface SlpcOverview {
+  stateCounts: Record<SlpcState, number>;
+}
+
+export interface SlpcItemFilter {
+  parentId?: number;
+  state?: SlpcState;
+  type?: SlpcType;
+  role?: SlpcRole;
+  assigneeAgentId?: string;
+  assigneeLabel?: string;
+  text?: string;
+}
+
+export interface SlpcItemsInput {
+  filter?: SlpcItemFilter;
+  page?: number;
+}
+
+export interface SlpcPage<T> {
+  items: readonly T[];
+  total: number;
+  page: number;
+}
+
+export type SlpcItemPage = SlpcPage<SlpcWorkItem>;
+
+export interface SlpcItemInput {
+  itemId: number;
+}
+
+export interface SlpcItemDetail {
+  item: SlpcWorkItem;
+  activity: readonly SlpcActivity[];
+  interventions: readonly SlpcIntervention[];
+  children: readonly SlpcWorkItem[];
+  /** States the item can move to in one step (R-SB-03). The detail sheet shows only these. */
+  allowedNextStates: readonly SlpcState[];
+}
+
+export type SlpcAssignee = { agentId: string } | { label: string } | null;
+
+/** Fields of a create or an update. Missing keys keep the default (create) or the current value (update). */
+export interface SlpcEditFields {
+  title?: string;
+  description?: string;
+  acceptanceCriteria?: string;
+  priority?: SlpcPriority;
+  severity?: SlpcSeverity | null;
+  parentId?: number | null;
+  worktreePath?: string | null;
+  worktreeBranch?: string | null;
+  specPath?: string | null;
+}
+
+/** One change to the board. `kind` says which write runs. */
+export type SlpcChange =
+  | ({ kind: "create"; type: SlpcType } & SlpcEditFields & { title: string })
+  | ({ kind: "update"; itemId: number } & SlpcEditFields)
+  | { kind: "assign"; itemId: number; assignee: SlpcAssignee }
+  | { kind: "transition"; itemId: number; state: SlpcState }
+  | {
+      kind: "intervention";
+      itemId: number | null;
+      type: SlpcInterventionType;
+      source: SlpcInterventionSource;
+      description: string;
+      impact?: string;
+    }
+  | {
+      kind: "intake";
+      workType: SlpcType;
+      summary: string;
+      lane: SlpcLane;
+      createItem: boolean;
+      parentId?: number | null;
+    };
+
+/** The result of one change. `itemId` is the item written or created, null when no item is involved. */
+export interface SlpcApplyResult {
+  itemId: number | null;
+  item: SlpcWorkItem | null;
+}
+
+export interface SlpcBoardSettings {
+  enabled: boolean;
+}
+
+export const DEFAULT_SLPC_BOARD_SETTINGS: SlpcBoardSettings = { enabled: false };
+
+// ---- guards ---------------------------------------------------------------------------------
+
+const EDIT_KEYS = [
+  "title",
+  "description",
+  "acceptanceCriteria",
+  "priority",
+  "severity",
+  "parentId",
+  "worktreePath",
+  "worktreeBranch",
+  "specPath",
+] as const;
+
+function hasOnly(value: DynamicRecord, keys: readonly string[]): boolean {
+  return Object.keys(value).every((key) => keys.includes(key));
+}
+
+function isOptional<T>(value: unknown, guard: (candidate: unknown) => candidate is T): boolean {
+  return value === undefined || guard(value);
+}
+
+function isItemId(value: unknown): value is number {
+  return integerInRange(value, 1, Number.MAX_SAFE_INTEGER);
+}
+
+function isNullableItemId(value: unknown): value is number | null {
+  return value === null || isItemId(value);
+}
+
+function isEditFields(value: DynamicRecord, keys: readonly string[]): boolean {
+  if (!hasOnly(value, keys)) return false;
+  return (
+    isOptional(value.title, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.title)) &&
+    isOptional(value.description, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.text)) &&
+    isOptional(value.acceptanceCriteria, (candidate): candidate is string =>
+      isBoundedString(candidate, SLPC_LIMITS.text),
+    ) &&
+    isOptional(value.priority, (candidate): candidate is SlpcPriority => isOneOf(SLPC_PRIORITIES, candidate)) &&
+    isOptional(
+      value.severity,
+      (candidate): candidate is SlpcSeverity | null => candidate === null || isOneOf(SLPC_SEVERITIES, candidate),
+    ) &&
+    isOptional(value.parentId, isNullableItemId) &&
+    isOptional(value.worktreePath, (candidate): candidate is string | null =>
+      isNullableBoundedString(candidate, SLPC_LIMITS.path),
+    ) &&
+    isOptional(value.worktreeBranch, (candidate): candidate is string | null =>
+      isNullableBoundedString(candidate, SLPC_LIMITS.branch),
+    ) &&
+    isOptional(value.specPath, (candidate): candidate is string | null =>
+      isNullableBoundedString(candidate, SLPC_LIMITS.path),
+    )
+  );
+}
+
+const ITEMS_FILTER_KEYS = ["parentId", "state", "type", "role", "assigneeAgentId", "assigneeLabel", "text"] as const;
+
+export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
+  if (!isDynamicRecord(value) || !hasOnly(value, ["filter", "page"])) return false;
+  if (value.page !== undefined && !integerInRange(value.page, 1, Number.MAX_SAFE_INTEGER)) return false;
+  if (value.filter === undefined) return true;
+  const filter = value.filter;
+  if (!isDynamicRecord(filter) || !hasOnly(filter, ITEMS_FILTER_KEYS)) return false;
+  return (
+    isOptional(filter.parentId, isItemId) &&
+    isOptional(filter.state, (candidate): candidate is SlpcState => isOneOf(SLPC_STATES, candidate)) &&
+    isOptional(filter.type, (candidate): candidate is SlpcType => isOneOf(SLPC_TYPES, candidate)) &&
+    isOptional(filter.role, (candidate): candidate is SlpcRole => isOneOf(SLPC_ROLES, candidate)) &&
+    isOptional(filter.assigneeAgentId, (candidate): candidate is string =>
+      isBoundedString(candidate, SLPC_LIMITS.agentId),
+    ) &&
+    isOptional(filter.assigneeLabel, (candidate): candidate is string =>
+      isBoundedString(candidate, SLPC_LIMITS.label),
+    ) &&
+    isOptional(filter.text, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.title))
+  );
+}
+
+export function isSlpcItemInput(value: unknown): value is SlpcItemInput {
+  return isDynamicRecord(value) && hasOnly(value, ["itemId"]) && isItemId(value.itemId);
+}
+
+function isAssignee(value: unknown): value is SlpcAssignee {
+  if (value === null) return true;
+  if (!isDynamicRecord(value)) return false;
+  if (hasOnly(value, ["agentId"]))
+    return isBoundedString(value.agentId, SLPC_LIMITS.agentId) && value.agentId.length > 0;
+  if (hasOnly(value, ["label"])) return isBoundedString(value.label, SLPC_LIMITS.label);
+  return false;
+}
+
+export function isSlpcChange(value: unknown): value is SlpcChange {
+  if (!isDynamicRecord(value) || typeof value.kind !== "string") return false;
+  switch (value.kind) {
+    case "create":
+      return (
+        isOneOf(SLPC_TYPES, value.type) &&
+        isBoundedString(value.title, SLPC_LIMITS.title) &&
+        isEditFields(value, ["kind", "type", ...EDIT_KEYS])
+      );
+    case "update":
+      return isItemId(value.itemId) && isEditFields(value, ["kind", "itemId", ...EDIT_KEYS]);
+    case "assign":
+      return hasOnly(value, ["kind", "itemId", "assignee"]) && isItemId(value.itemId) && isAssignee(value.assignee);
+    case "transition":
+      return hasOnly(value, ["kind", "itemId", "state"]) && isItemId(value.itemId) && isOneOf(SLPC_STATES, value.state);
+    case "intervention":
+      return (
+        hasOnly(value, ["kind", "itemId", "type", "source", "description", "impact"]) &&
+        isNullableItemId(value.itemId) &&
+        isOneOf(SLPC_INTERVENTION_TYPES, value.type) &&
+        isOneOf(SLPC_INTERVENTION_SOURCES, value.source) &&
+        isBoundedString(value.description, SLPC_LIMITS.text) &&
+        value.description.trim().length > 0 &&
+        isOptional(value.impact, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.text))
+      );
+    case "intake":
+      return (
+        hasOnly(value, ["kind", "workType", "summary", "lane", "createItem", "parentId"]) &&
+        isOneOf(SLPC_TYPES, value.workType) &&
+        isBoundedString(value.summary, SLPC_LIMITS.text) &&
+        value.summary.trim().length > 0 &&
+        isOneOf(SLPC_LANES, value.lane) &&
+        isBoolean(value.createItem) &&
+        isOptional(value.parentId, isNullableItemId)
+      );
+    default:
+      return false;
+  }
+}
+
+export function isSlpcBoardSettings(value: unknown): value is SlpcBoardSettings {
+  return isDynamicRecord(value) && hasOnly(value, ["enabled"]) && isBoolean(value.enabled);
+}
+
+// ---- response guards (the preload checks what main sends back) -------------------------------
+
+function isNullableString(value: unknown): value is string | null {
+  return value === null || typeof value === "string";
+}
+
+function isNullableNumber(value: unknown): value is number | null {
+  return value === null || typeof value === "number";
+}
+
+export function isSlpcWorkItem(value: unknown): value is SlpcWorkItem {
+  return (
+    isDynamicRecord(value) &&
+    typeof value.id === "number" &&
+    isOneOf(SLPC_TYPES, value.type) &&
+    typeof value.title === "string" &&
+    typeof value.description === "string" &&
+    typeof value.acceptanceCriteria === "string" &&
+    isOneOf(SLPC_STATES, value.state) &&
+    isOneOf(SLPC_PRIORITIES, value.priority) &&
+    (value.severity === null || isOneOf(SLPC_SEVERITIES, value.severity)) &&
+    isNullableNumber(value.parentId) &&
+    isNullableString(value.assigneeAgentId) &&
+    isNullableString(value.assigneeLabel) &&
+    isNullableString(value.worktreePath) &&
+    isNullableString(value.worktreeBranch) &&
+    isNullableString(value.specPath) &&
+    typeof value.createdAt === "string" &&
+    typeof value.updatedAt === "string"
+  );
+}
+
+function isStateCounts(value: unknown): value is Record<SlpcState, number> {
+  return isDynamicRecord(value) && SLPC_STATES.every((state) => typeof value[state] === "number");
+}
+
+export function isSlpcOverview(value: unknown): value is SlpcOverview {
+  return isDynamicRecord(value) && isStateCounts(value.stateCounts);
+}
+
+export function isSlpcItemPage(value: unknown): value is SlpcItemPage {
+  return (
+    isDynamicRecord(value) &&
+    Array.isArray(value.items) &&
+    value.items.every(isSlpcWorkItem) &&
+    typeof value.total === "number" &&
+    typeof value.page === "number"
+  );
+}
+
+export function isSlpcItemDetail(value: unknown): value is SlpcItemDetail {
+  return (
+    isDynamicRecord(value) &&
+    isSlpcWorkItem(value.item) &&
+    Array.isArray(value.activity) &&
+    value.activity.every(isDynamicRecord) &&
+    Array.isArray(value.interventions) &&
+    value.interventions.every(isDynamicRecord) &&
+    Array.isArray(value.children) &&
+    value.children.every(isSlpcWorkItem) &&
+    Array.isArray(value.allowedNextStates) &&
+    value.allowedNextStates.every((state: unknown) => isOneOf(SLPC_STATES, state))
+  );
+}
+
+export function isSlpcItemDetailOrNull(value: unknown): value is SlpcItemDetail | null {
+  return value === null || isSlpcItemDetail(value);
+}
+
+export function isSlpcApplyResult(value: unknown): value is SlpcApplyResult {
+  return (
+    isDynamicRecord(value) && isNullableNumber(value.itemId) && (value.item === null || isSlpcWorkItem(value.item))
+  );
+}
