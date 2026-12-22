@@ -53,6 +53,8 @@ export const Ellipsis = /*#__PURE__*/ interfaceIcon("ellipsis", () => <g>{drawIc
 
 export const Store = /*#__PURE__*/ interfaceIcon("store", () => drawIcon(shapes.Store));
 
+export const Blocks = /*#__PURE__*/ interfaceIcon("blocks", () => <g>{drawIcon(shapes.Blocks)}</g>);
+
 export const CircleQuestionMark = /*#__PURE__*/ interfaceIcon("circle-question-mark", () => (
   <>
     {drawIcon(shapes.CircleQuestionMark)}

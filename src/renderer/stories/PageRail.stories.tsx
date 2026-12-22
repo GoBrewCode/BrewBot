@@ -8,6 +8,7 @@ import { HelpMenu } from "@brewbot/ui/features/updates/HelpMenu";
 import {
   type CustomAgentUsageRailRow,
   type MediaCreditsRailRow,
+  PAGE_RAIL_PINNABLE_PAGES,
   PageRail,
   type PageRailHideableItem,
   type PageRailPage,
@@ -19,6 +20,7 @@ import { createMemo, createSignal, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { createMockCredits } from "../src/preview/mock-credits";
+import { railPinnedPages } from "../src/rail-pins";
 import { STORY_SERVERS } from "./fixtures";
 
 const nowSeconds = Math.floor(Date.now() / 1_000);
@@ -191,11 +193,14 @@ function RailPreview(props: {
   hiddenItems?: readonly PageRailHideableItem[];
   crm?: boolean;
   slpcBoard?: boolean;
+  plugins?: boolean;
   serverLoad?: ServerLoad;
 }) {
   const { t } = useText();
   const [current, setCurrent] = createSignal<PageRailPage | null>("agents");
-  const [pinned, setPinned] = createSignal<readonly PageRailPinnablePage[]>(props.crm ? ["crm"] : []);
+  const [pinned, setPinned] = createSignal<readonly PageRailPinnablePage[]>(
+    railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, props.crm ? { crm: true } : {}),
+  );
   const [creditAgents, setCreditAgents] = createSignal(props.creditAgents);
   const [creditAsk, setCreditAsk] = createSignal(props.creditAsk);
   const [hidden, setHidden] = createSignal<readonly PageRailHideableItem[]>(props.hiddenItems ?? []);
@@ -211,6 +216,10 @@ function RailPreview(props: {
   function slpcBoardAction(): (() => void) | undefined {
     if (!props.slpcBoard) return undefined;
     return () => setCurrent("slpcBoard");
+  }
+  function pluginsAction(): (() => void) | undefined {
+    if (!props.plugins) return undefined;
+    return () => setCurrent("plugins");
   }
   const wallet = createMemo(
     () =>
@@ -257,6 +266,7 @@ function RailPreview(props: {
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
           onSlpcBoard={slpcBoardAction()}
+          onPlugins={pluginsAction()}
           onCredits={creditsAction()}
           creditWallet={wallet()}
           creditAgents={creditAgents()}
@@ -441,6 +451,10 @@ export const CrmMenu: Story = {
 
 export const SlpcBoardButton: Story = {
   args: { slpcBoard: true },
+};
+
+export const PluginsButton: Story = {
+  args: { plugins: true },
 };
 
 export const ServerResources: Story = {

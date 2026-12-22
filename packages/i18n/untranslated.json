@@ -43,6 +43,7 @@
     "zh"
   ],
   "app.rail.customAgentUsage": ["ko"],
+  "app.rail.plugins": ["ar", "de", "es", "fr", "he", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "zh"],
   "app.rail.slpcBoard": [
     "ar",
     "de",
@@ -12615,6 +12616,7 @@
   "mobile.watch.updated": ["ar", "de", "es", "fr", "he", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "notification.workflowApproval": ["ko"],
   "notification.workflowOutput": ["ko"],
+  "plugin.page.title": ["ar", "de", "es", "fr", "he", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "zh"],
   "provider.claudeKey.description": ["zh"],
   "provider.codexKey.description": ["de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "provider.codexKey.descriptionHost": ["de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],

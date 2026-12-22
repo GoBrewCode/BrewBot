@@ -185,7 +185,7 @@ export interface SlpcBoardSettings {
   enabled: boolean;
 }
 
-export const DEFAULT_SLPC_BOARD_SETTINGS: SlpcBoardSettings = { enabled: false };
+export const DEFAULT_SLPC_BOARD_SETTINGS: SlpcBoardSettings = { enabled: true };
 
 // ---- guards ---------------------------------------------------------------------------------
 

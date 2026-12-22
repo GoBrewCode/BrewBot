@@ -24,6 +24,7 @@ import {
   prefetchStorageUsage,
   serverHasStorage,
 } from "../files/storage-usage";
+import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { createCreditAgentsRail } from "../servers/credit-agents-rail";
 import { openCreditPrices } from "../servers/credit-prices";
 import { useServerActions } from "../servers/server-actions";
@@ -129,6 +130,9 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
     const shown = slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
     return shown ? windowPage.openSlpcBoard : undefined;
   }
+  function pluginsRailAction(): ((button: HTMLElement) => void) | undefined {
+    return pluginsPageAvailable(activeServer()) ? windowPage.openPlugins : undefined;
+  }
   function dashboardRailAction(): ((button: HTMLElement) => void) | undefined {
     return serverHasDashboard(activeServer()) ? windowPage.openDashboard : undefined;
   }
@@ -222,6 +226,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
       onSlpcBoard={slpcBoardRailAction()}
+      onPlugins={pluginsRailAction()}
       onCredits={creditsRailAction()}
       creditWallet={creditWallet()}
       onCreditMove={creditMove.open}

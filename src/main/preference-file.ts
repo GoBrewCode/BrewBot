@@ -38,12 +38,19 @@ export function writePreferenceFile<A extends VersionedJsonFile>(
 export class PreferenceStore<A extends object> {
   readonly #path: string;
   readonly #decode: (parsed: unknown) => A | null;
+  readonly #damaged: A | undefined;
   #value: A;
   #writes = Semaphore.makeUnsafe(1);
 
-  constructor(options: { path: string; defaultValue: A; decode: (parsed: unknown) => A | null }) {
+  constructor(options: {
+    path: string;
+    defaultValue: A;
+    decode: (parsed: unknown) => A | null;
+    damagedValue?: A;
+  }) {
     this.#path = options.path;
     this.#decode = options.decode;
+    this.#damaged = options.damagedValue;
     this.#value = { ...options.defaultValue };
   }
 
@@ -52,9 +59,14 @@ export class PreferenceStore<A extends object> {
       const loaded = yield* Effect.result(readPreferenceFile(this.#path, this.#decode));
       if (Result.isSuccess(loaded)) {
         if (loaded.success) this.#value = loaded.success;
-      } else if (!isMissingFileError(loaded.failure.cause) && !(loaded.failure.cause instanceof SyntaxError))
-        return yield* loaded.failure;
+        else this.#useDamagedValue();
+      } else if (loaded.failure.cause instanceof SyntaxError) this.#useDamagedValue();
+      else if (!isMissingFileError(loaded.failure.cause)) return yield* loaded.failure;
     });
+  }
+
+  #useDamagedValue(): void {
+    if (this.#damaged) this.#value = { ...this.#damaged };
   }
 
   get(): A {

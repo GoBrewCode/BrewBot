@@ -8,6 +8,7 @@ export function createSlpcBoardPreferenceStore(path: string): PreferenceStore<Sl
   return new PreferenceStore({
     path,
     defaultValue: DEFAULT_SLPC_BOARD_SETTINGS,
+    damagedValue: { enabled: false },
     decode: (parsed) =>
       isDynamicRecord(parsed) && parsed.version === 1 && isBoolean(parsed.enabled) ? { enabled: parsed.enabled } : null,
   });

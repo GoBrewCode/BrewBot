@@ -1219,9 +1219,10 @@ Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one it
 others; an item can name a parent item (any type) and the list can filter by that parent. The board
 is local to the computer; server sync is not yet built.
 
-The board is an experimental feature. An owner or admin turns it on in Server Settings > Experimental.
-The switch is off by default and is kept in `brewbot-slpc-board-v1.json` in the user data folder
-([preference store](../../src/main/slpc-board-preference-store.ts)). While it is off, the page is hidden, the SLPC tools
+The board is named Harness in the app. An owner or admin turns it off in Server Settings > Experimental.
+The switch is on by default: a computer with no `brewbot-slpc-board-v1.json` yet, or a file that says
+`enabled: true`, runs it on. The switch is kept in `brewbot-slpc-board-v1.json` in the user data folder
+([preference store](../../src/main/slpc-board-preference-store.ts)); a damaged file loads as off. While it is off, the page is hidden, the SLPC tools
 refuse each agent call with `error.slpc.off`, and the data stays.
 
 - Migration 88 ([0088-slpc-board.ts](../../src/backend/migrations/0088-slpc-board.ts)) creates four tables:

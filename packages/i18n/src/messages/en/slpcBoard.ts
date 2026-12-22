@@ -1,7 +1,7 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("slpcBoard", {
-  "slpcBoard.page.title": "Work board",
+  "slpcBoard.page.title": "Harness",
   "slpcBoard.page.previous": "Previous page",
   "slpcBoard.page.next": "Next page",
   "slpcBoard.page.status": "Page {page} of {pages}",

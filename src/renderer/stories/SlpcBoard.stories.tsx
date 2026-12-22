@@ -25,7 +25,7 @@ function BoardStory(props: Partial<SlpcBoardViewProps>) {
 }
 
 const meta = {
-  title: "SLPC/Work board",
+  title: "SLPC/Harness",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

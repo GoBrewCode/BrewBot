@@ -19,6 +19,7 @@ export type WindowPage =
   | "library"
   | "crm"
   | "slpcBoard"
+  | "plugins"
   | "email"
   | "dashboard"
   | "marketplace"
@@ -256,6 +257,11 @@ const context = createSimpleContext({
         leavePricing();
         const serverId = activeServerId();
         if (serverId) usage.openSlpcBoard(serverId, source);
+      },
+      openPlugins(source: HTMLElement | null) {
+        leavePricing();
+        const serverId = activeServerId();
+        if (serverId) usage.openPlugins(serverId, source);
       },
       openEmail(source: HTMLElement | null) {
         leavePricing();

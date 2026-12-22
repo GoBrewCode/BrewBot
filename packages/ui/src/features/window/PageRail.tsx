@@ -265,19 +265,21 @@ export type PageRailPage =
   | "providers"
   | "crm"
   | "slpcBoard"
+  | "plugins"
   | "email"
   | "marketplace"
   | "credits"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
+  "slpcBoard",
+  "plugins",
   "dashboard",
+  "schedule",
   "workflows",
   "tasks",
-  "schedule",
   "library",
   "crm",
-  "slpcBoard",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
 
@@ -310,6 +312,7 @@ export interface PageRailProps {
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
   onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
+  onPlugins?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   onCredits?: (() => void) | undefined;
   creditWallet?: CreditsRailMenu | null | undefined;
@@ -531,6 +534,10 @@ export function PageRail(props: PageRailProps) {
   const pages = createMemo((): RailPage[] => {
     const list: RailPage[] = [];
     const { onWorkflows, onTasks, onSchedule } = props;
+    const onSlpcBoard = props.onSlpcBoard;
+    if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
+    const onPlugins = props.onPlugins;
+    if (onPlugins) list.push({ id: "plugins", label: t("app.rail.plugins"), open: onPlugins });
     const onDashboard = props.onDashboard;
     if (onDashboard) {
       const onDashboardWindow = props.onDashboardWindow;
@@ -543,6 +550,13 @@ export function PageRail(props: PageRailProps) {
         ],
       });
     }
+    if (onSchedule) {
+      list.push({
+        id: "schedule",
+        label: t("app.rail.schedule"),
+        open: onSchedule,
+      });
+    }
     if (onWorkflows) {
       list.push({
         id: "workflows",
@@ -553,13 +567,6 @@ export function PageRail(props: PageRailProps) {
     }
     if (onTasks) {
       list.push({ id: "tasks", label: t("app.rail.tasks"), open: onTasks });
-    }
-    if (onSchedule) {
-      list.push({
-        id: "schedule",
-        label: t("app.rail.schedule"),
-        open: onSchedule,
-      });
     }
     const onLibrary = props.onLibrary;
     if (onLibrary) {
@@ -575,8 +582,6 @@ export function PageRail(props: PageRailProps) {
         menu: onConnectors && [{ label: t("crm.connectors.title"), icon: Plug, open: onConnectors }],
       });
     }
-    const onSlpcBoard = props.onSlpcBoard;
-    if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
     return list;
   });
   const pinnedPages = createMemo(() => pages().filter((page) => props.pinned.includes(page.id)));
