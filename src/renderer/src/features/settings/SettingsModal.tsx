@@ -51,9 +51,8 @@ import { createSettingsHostedServersStore } from "@brewbot/ui/features/settings/
 import { createSettingsMobileConnectStore } from "@brewbot/ui/features/settings/stores/mobile-connect-store";
 import { createSettingsProfileStore } from "@brewbot/ui/features/settings/stores/profile-store";
 import { createSettingsUpdatesStore } from "@brewbot/ui/features/settings/stores/updates-store";
-import { createEffect, createSignal, Loading, Show, untrack } from "solid-js";
+import { createEffect, createSignal, Loading, lazy, Show, untrack } from "solid-js";
 import { useI18n } from "../../i18n-context";
-import { AgentUsagePanel } from "../../lazy-views";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { DefaultServerRecovery } from "../servers/DefaultServerRecovery";
 import type { CodexLiveAccess } from "../speech/codex-live-access";
@@ -71,6 +70,10 @@ import { SettingsNotificationsTab } from "./SettingsNotificationsTab";
 import { SettingsVoiceTab } from "./SettingsVoiceTab";
 import { dynamicIslandSettingsShown, navItem, navItems, type SettingsTab, settingsTabShown } from "./settings-tabs";
 import { createSettingsVoiceStore } from "./settings-voice-store";
+
+const AgentUsagePanel = lazy(() =>
+  import("../usage/AgentUsagePanel").then((module) => ({ default: module.AgentUsagePanel })),
+);
 
 export interface SettingsModalProps {
   followUpSettings?: FollowUpSettingsAction | undefined;

@@ -22,3 +22,8 @@ ecosystem = "npm"
 vulnerability.ignore = true
 effectiveUntil = 2027-03-01
 reason = "Mobile bundler only (metro); reads repository assets at build time; fix is only in the 2.x major that metro does not allow."
+
+[[IgnoredVulns]]
+id = "GHSA-rwwr-mcmf-whxp"
+ignoreUntil = 2027-03-01
+reason = "Build tooling only (electron-builder, expo prebuild); plist 3.1.0 has no binary parser, which the advisory needs; plist 5 is ESM-only and breaks simple-plist."
