@@ -7,7 +7,6 @@ import {
   type SlpcLane,
   type SlpcPriority,
   type SlpcRole,
-  type SlpcRoom,
   type SlpcSeverity,
   type SlpcState,
   type SlpcType,
@@ -109,17 +108,6 @@ export function stateTone(state: SlpcState): SlpcTone {
   return STATE_TONE[state];
 }
 
-export interface RoomProgress {
-  closed: number;
-  total: number;
-  percent: number;
-}
-
-export function roomProgress(room: SlpcRoom): RoomProgress {
-  const percent = room.total === 0 ? 0 : Math.round((room.closed / room.total) * 100);
-  return { closed: room.closed, total: room.total, percent };
-}
-
 export function pageCount(total: number): number {
   return Math.max(1, Math.ceil(total / SLPC_PAGE_SIZE));
 }
@@ -204,6 +192,13 @@ export function buildUpdateChange(before: SlpcWorkItem, draft: SlpcDetailDraft):
   return Object.keys(patch).length === 0 ? null : { kind: "update", itemId: before.id, ...patch };
 }
 
+/** An item that can be the parent of another item. Every item type can be a parent. */
+export interface SlpcParentChoice {
+  id: number;
+  title: string;
+  type: SlpcType;
+}
+
 export interface SlpcIntakeDraft {
   summary: string;
   workType: SlpcType;
@@ -225,20 +220,6 @@ export function buildIntakeChange(draft: SlpcIntakeDraft): SlpcChange {
     createItem: true,
     parentId: draft.parentId,
   };
-}
-
-export interface SlpcRoomDraft {
-  title: string;
-  description: string;
-}
-
-export function canSubmitRoom(draft: SlpcRoomDraft): boolean {
-  const title = draft.title.trim();
-  return title !== "" && title.length <= SLPC_LIMITS.title;
-}
-
-export function buildRoomChange(draft: SlpcRoomDraft): SlpcChange {
-  return { kind: "create", type: "Epic", title: draft.title.trim(), description: draft.description.trim() };
 }
 
 export interface SlpcInterventionDraft {

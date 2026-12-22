@@ -59,7 +59,7 @@ class SlpcBoard extends Context.Service<SlpcBoard, SlpcBoardOperations & { enabl
         return SlpcBoard.of({
           enabled: () => settings.get().enabled,
           overview: Effect.fn("SlpcBoard.overview")(function* () {
-            return yield* attempt(() => ({ rooms: store.listRooms(), stateCounts: store.stateCounts() }));
+            return yield* attempt(() => ({ stateCounts: store.stateCounts() }));
           }),
           items: Effect.fn("SlpcBoard.items")(function* (input) {
             return yield* attempt(() => store.listItems(input.filter ?? {}, input.page ?? 1));

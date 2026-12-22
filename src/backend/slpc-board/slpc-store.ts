@@ -35,7 +35,6 @@ import {
   type SlpcPage,
   type SlpcPriority,
   type SlpcRole,
-  type SlpcRoom,
   type SlpcSeverity,
   type SlpcState,
   type SlpcType,
@@ -332,35 +331,6 @@ export class SlpcStore {
   }
 
   // ---- reads --------------------------------------------------------------------------------
-
-  /** Epics that are not Removed, newest first, with their child counts (Removed children are not counted). */
-  listRooms(): SlpcRoom[] {
-    const epics = this.#db
-      .prepare(
-        `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE type = 'Epic' AND state <> 'Removed'
-         ORDER BY created_at DESC, id DESC`,
-      )
-      .all();
-    const counts = new Map<number, { total: number; closed: number }>();
-    for (const row of databaseRows(
-      this.#db
-        .prepare(
-          `SELECT parent_id, COUNT(*) AS total, SUM(CASE WHEN state = 'Closed' THEN 1 ELSE 0 END) AS closed
-         FROM slpc_work_items WHERE parent_id IS NOT NULL AND state <> 'Removed' GROUP BY parent_id`,
-        )
-        .all(),
-    )) {
-      counts.set(requiredNumberColumn(row, "parent_id"), {
-        total: requiredNumberColumn(row, "total"),
-        closed: requiredNumberColumn(row, "closed"),
-      });
-    }
-    return databaseRows(epics).map((row) => {
-      const item = itemFromRow(row);
-      const count = counts.get(item.id) ?? { total: 0, closed: 0 };
-      return { item, total: count.total, closed: count.closed };
-    });
-  }
 
   /** Items that match `filter`, newest first, 50 per page (page starts at 1). Removed is hidden unless asked for. */
   listItems(filter: SlpcItemFilter = {}, page = 1): SlpcPage<SlpcWorkItem> {

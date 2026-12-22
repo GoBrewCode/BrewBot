@@ -39,65 +39,22 @@
   overflow: hidden;
 }
 
-.slpc-rooms {
+.slpc-counts {
   display: flex;
-  width: 260px;
-  min-height: 0;
-  flex: none;
-  flex-direction: column;
-  gap: var(--brewbot-space-1);
-  padding: var(--brewbot-space-3);
-  overflow-y: auto;
-  border-inline-end: 1px solid var(--brewbot-border);
-}
-
-.slpc-rooms-title {
-  margin: 0 0 var(--brewbot-space-1);
-  font-size: var(--brewbot-text-sm);
-  font-weight: var(--brewbot-weight-semibold);
-  color: var(--brewbot-text-muted);
-}
-
-.slpc-room {
-  display: flex;
-  width: 100%;
   min-width: 0;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--brewbot-space-1);
-  justify-content: flex-start;
-  height: auto;
-  padding: var(--brewbot-space-2);
-  text-align: start;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--brewbot-space-2);
 }
 
-.slpc-room[aria-pressed="true"] {
+.slpc-count[aria-pressed="true"] {
   background: var(--brewbot-bg-control-active);
 }
 
-.slpc-room-title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slpc-room-progress {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: var(--brewbot-space-1);
-}
-
-.slpc-room-count {
-  font-size: var(--brewbot-text-xs);
-  color: var(--brewbot-text-muted);
-}
-
-.slpc-rooms-empty {
-  margin: 0;
-  font-size: var(--brewbot-text-sm);
-  color: var(--brewbot-text-muted);
+.slpc-count-number {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--brewbot-weight-semibold);
 }
 
 .slpc-main {

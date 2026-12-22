@@ -50,7 +50,16 @@ describe("R-SB-06 SlpcBoard service", () => {
     expect(applied.item?.title).toBe("Epic demo");
 
     const overview = await Effect.runPromise(board.overview());
-    expect(overview.rooms.map((room) => room.item.title)).toEqual(["Epic demo"]);
+    expect(overview.stateCounts.New).toBe(1);
+  });
+
+  it("R-SB-08 overview carries only the state counts, with no grouping key", async () => {
+    const board = await openBoard();
+    await Effect.runPromise(board.apply({ kind: "create", type: "Epic", title: "Epic demo" }, "you"));
+
+    const overview = await Effect.runPromise(board.overview());
+
+    expect(Object.keys(overview)).toEqual(["stateCounts"]);
     expect(overview.stateCounts.New).toBe(1);
   });
 
@@ -85,6 +94,6 @@ describe("R-SB-07 SlpcBoard switch", () => {
     expect(board.enabled()).toBe(false);
     expect(changed).toHaveBeenCalledTimes(3);
     const overview = await Effect.runPromise(board.overview());
-    expect(overview.rooms.map((room) => room.item.title)).toEqual(["Epic demo"]);
+    expect(overview.stateCounts.New).toBe(1);
   });
 });

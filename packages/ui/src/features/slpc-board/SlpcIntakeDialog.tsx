@@ -1,9 +1,16 @@
-import { SLPC_LANES, SLPC_TYPES, type SlpcChange, type SlpcLane, type SlpcRoom } from "@brewbot/contracts/ipc";
+import { SLPC_LANES, SLPC_TYPES, type SlpcChange, type SlpcLane } from "@brewbot/contracts/ipc";
 import { Button, Dialog, Field, NativeSelect, Textarea } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createStore, For, Show } from "solid-js";
-import { buildIntakeChange, canSubmitIntake, pickOption, type SlpcIntakeDraft, TYPE_KEY } from "./slpc-board-model";
+import {
+  buildIntakeChange,
+  canSubmitIntake,
+  pickOption,
+  type SlpcIntakeDraft,
+  type SlpcParentChoice,
+  TYPE_KEY,
+} from "./slpc-board-model";
 
 const LANE_KEY = {
   tiny: "slpcBoard.intake.lane.tiny",
@@ -59,7 +66,8 @@ export function SlpcFormDialog(props: {
 }
 
 export interface SlpcIntakeDialogProps {
-  rooms: readonly SlpcRoom[];
+  /** Items that can be the parent; the parent is optional. */
+  parents: readonly SlpcParentChoice[];
   busy: boolean;
   error?: unknown;
   onClose: () => void;
@@ -67,7 +75,7 @@ export interface SlpcIntakeDialogProps {
   onSubmit: (change: SlpcChange) => Promise<void>;
 }
 
-/** "New request": summary, type, lane and room. Nothing is written until the user saves. */
+/** "New request": summary, type, lane and parent. Nothing is written until the user saves. */
 export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
   const { t } = useText();
   const [draft, setDraft] = createStore<SlpcIntakeDraft>({
@@ -125,7 +133,7 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
           <For each={SLPC_LANES}>{(lane) => <option value={lane}>{t(LANE_KEY[lane])}</option>}</For>
         </NativeSelect>
       </Field>
-      <Field label={t("slpcBoard.intake.room")}>
+      <Field label={t("slpcBoard.field.parent")}>
         <NativeSelect
           value={draft.parentId === null ? "" : String(draft.parentId)}
           onChange={(event) =>
@@ -135,7 +143,9 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
           }
         >
           <option value="">{t("slpcBoard.field.parent.none")}</option>
-          <For each={props.rooms}>{(room) => <option value={String(room.item.id)}>{room.item.title}</option>}</For>
+          <For each={props.parents}>
+            {(parent) => <option value={String(parent.id)}>{`#${parent.id} ${parent.title}`}</option>}
+          </For>
         </NativeSelect>
       </Field>
     </SlpcFormDialog>

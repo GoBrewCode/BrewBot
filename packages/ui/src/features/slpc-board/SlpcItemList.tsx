@@ -17,7 +17,7 @@ import {
   TYPE_KEY,
 } from "./slpc-board-model";
 
-type BadgeVariant =
+export type BadgeVariant =
   | "secondary"
   | "primary-light"
   | "info-light"
@@ -25,7 +25,7 @@ type BadgeVariant =
   | "success-light"
   | "destructive-light";
 
-const TONE_VARIANT = {
+export const TONE_VARIANT = {
   neutral: "secondary",
   primary: "primary-light",
   info: "info-light",

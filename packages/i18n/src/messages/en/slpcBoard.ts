@@ -9,10 +9,7 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.loading": "Loading the board…",
   "slpcBoard.retry": "Retry",
 
-  "slpcBoard.rooms.title": "Rooms",
-  "slpcBoard.rooms.all": "All items",
-  "slpcBoard.rooms.empty": "No rooms yet",
-  "slpcBoard.room.progress": "{closed} of {total} closed",
+  "slpcBoard.counts.label": "Items by state",
 
   "slpcBoard.filter.state": "State",
   "slpcBoard.filter.type": "Type",
@@ -109,12 +106,8 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.intake.summary": "Summary",
   "slpcBoard.intake.type": "Type",
   "slpcBoard.intake.lane": "Lane",
-  "slpcBoard.intake.room": "Room",
   "slpcBoard.intake.submit": "Create request",
   "slpcBoard.intake.lane.tiny": "Tiny",
   "slpcBoard.intake.lane.normal": "Normal",
   "slpcBoard.intake.lane.highRisk": "High risk",
-
-  "slpcBoard.roomDialog.title": "New room",
-  "slpcBoard.roomDialog.submit": "Create room",
 });
