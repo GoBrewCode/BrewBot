@@ -516,6 +516,7 @@ export const messages = {
   "settings.tab.agentDock.description": "Scegli dove appare il dock e quali agenti contiene.",
   "settings.tab.updates.title": "Aggiornamenti",
   "settings.tab.updates.description": "Tieni BrewBot aggiornato su questo computer.",
+  "settings.tab.usage.description": "Vedi i limiti del piano e l’uso dei token per questo server.",
   "settings.tab.hostedServers.title": "Server in hosting",
   "settings.tab.hostedServers.description": "Crea server BrewBot che restano attivi anche a computer spento.",
   "settings.tab.appearance.description": "Scegli tema, colori, lingua e caratteri.",

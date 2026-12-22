@@ -475,6 +475,7 @@ export const messages = {
   "settings.tab.agentDock.description": "독이 표시되는 위치와 독에 둘 에이전트를 선택하세요.",
   "settings.tab.updates.title": "업데이트",
   "settings.tab.updates.description": "이 컴퓨터의 BrewBot을 최신 상태로 유지해요.",
+  "settings.tab.usage.description": "이 서버의 요금제 한도와 토큰 사용량을 확인해요.",
   "settings.tab.hostedServers.title": "호스팅 서버",
   "settings.tab.hostedServers.description": "이 컴퓨터가 꺼져 있어도 실행되는 BrewBot 서버를 만들어요.",
   "settings.tab.appearance.description": "테마, 색상, 언어, 글꼴을 설정해요.",

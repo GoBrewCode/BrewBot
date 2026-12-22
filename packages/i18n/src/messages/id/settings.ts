@@ -491,6 +491,7 @@ export const messages = {
   "settings.tab.agentDock.description": "Pilih letak dok dan agen yang ditampilkan.",
   "settings.tab.updates.title": "Pembaruan",
   "settings.tab.updates.description": "Pastikan BrewBot di komputer ini selalu terbaru.",
+  "settings.tab.usage.description": "Lihat batas paket dan penggunaan token untuk server ini.",
   "settings.tab.referral.title": "Undang teman",
   "settings.tab.referral.description": "Tautan undangan, kredit, dan teman Anda yang telah bergabung.",
   "settings.tab.hostedServers.title": "Server terkelola",

@@ -1639,13 +1639,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       if (id) void openHostPage(id, "library", button);
     };
   }
-  function providersRailAction(): ((button: HTMLElement) => void) | undefined {
-    if (!providerSettings()) return undefined;
-    return (button) => {
-      const id = server()?.id;
-      if (id) void openServerSettings(id, button, "providers");
-    };
-  }
   const crmAllowed = () =>
     canAdministerServer(workspace.state.host?.role) && workspace.state.capabilities.includes(CRM_CAPABILITY);
   const crmHost = webCrmHost({
@@ -1695,7 +1688,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const emailSwitch = createEmailEnabled(
     createMemo(() => (emailServerId() === undefined ? undefined : { ...emailHost })),
   );
-  const emailSupported = () => emailAllowed() && emailSwitch.enabled() === true;
   createEffect(
     () =>
       page() === "email" && workspace.state.status === "online" && (!emailAllowed() || emailSwitch.enabled() === false),
@@ -1703,13 +1695,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       if (unsupported) setHostPage(null);
     },
   );
-  function emailRailAction(): ((button: HTMLElement) => void) | undefined {
-    if (!emailSupported()) return undefined;
-    return (button) => {
-      const id = server()?.id;
-      if (id) void openHostPage(id, "email", button);
-    };
-  }
   const dashboardAllowed = () => workspace.state.capabilities.includes(DASHBOARD_CAPABILITY);
   createEffect(
     () => page() === "dashboard" && workspace.state.status === "online" && !dashboardAllowed(),
@@ -3827,10 +3812,8 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               onPreloadWorkflows={() => void WorkflowsCanvas.preload()}
               onLibrary={libraryRailAction()}
               onPreloadLibrary={preloadLibrary}
-              onProviders={providersRailAction()}
               onCrm={crmRailAction()}
               onCrmConnectors={crmConnectorsAction()}
-              onEmail={emailRailAction()}
               onDashboard={dashboardRailAction()}
               onUsage={(button) => {
                 const id = server()?.id;

@@ -21,9 +21,9 @@ settings, the tags and the sender rules.
 
 ## Email switch
 
-Email is on by default. An owner or admin turns it off or on in Server Settings > General > Email
+Email is off by default. An owner or admin turns it on or off in Server Settings > General > Email
 (`ServerEmailSetting`). `email-preferences.json` keeps `enabled`; a file without it, or no file, means
-on, and a saved `false` (from the earlier Experimental switch) stays off. The switch is per server: `EmailSettings { enabled }` through
+off, and a saved `true` turns it on. The switch is per server: `EmailSettings { enabled }` through
 `email.settings` and `email.setSettings`, and on a joined server through `EMAIL_ROUTES.settings`
 (every member) and `EMAIL_ROUTES.setSettings` (owner or admin). While it is off, the page rail does
 not show Email, an open Email page closes, and the host stops the inbox watcher and closes its IMAP
@@ -82,7 +82,7 @@ and thread routes already take one `accountId`, so they need no change.
   the flag false, and the next start tries again.
 - `catchAll` (an entry without it reads as false) lets the account send from each address on the
   domain of its primary address. The user changes it in the Aliases dialog.
-- `email-preferences.json`: the switch `enabled` (on when the file or the field is missing), tags (`id`, `name`, `hue`), sender rules (`accountId`, `address`,
+- `email-preferences.json`: the switch `enabled` (off when the file or the field is missing), tags (`id`, `name`, `hue`), sender rules (`accountId`, `address`,
   `folderPath`), domain rules (`domainRules`: `accountId`, `domain` in lower case, `folderPath`; a file
   without the field reads as no domain rules) and folder icons (`accountId`, `path`, `icon`: one emoji). A folder rename or delete
   moves or removes its icon and the icons of its subfolders, and the sender and domain rules that

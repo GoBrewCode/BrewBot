@@ -274,11 +274,8 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "workflows",
   "tasks",
   "schedule",
-  "usage",
   "library",
-  "providers",
   "crm",
-  "email",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
 
@@ -308,11 +305,8 @@ export interface PageRailProps {
   onPreloadUsage?: (() => void) | undefined;
   onLibrary?: ((button: HTMLElement) => void) | undefined;
   onPreloadLibrary?: (() => void) | undefined;
-  onProviders?: ((button: HTMLElement) => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
-  onEmail?: ((button: HTMLElement) => void) | undefined;
-  onEmailWindow?: (() => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   onCredits?: (() => void) | undefined;
   creditWallet?: CreditsRailMenu | null | undefined;
@@ -564,14 +558,9 @@ export function PageRail(props: PageRailProps) {
         open: onSchedule,
       });
     }
-    list.push({ id: "usage", label: t("app.rail.usage"), open: props.onUsage, preload: props.onPreloadUsage });
     const onLibrary = props.onLibrary;
     if (onLibrary) {
       list.push({ id: "library", label: t("app.rail.library"), open: onLibrary, preload: props.onPreloadLibrary });
-    }
-    const onProviders = props.onProviders;
-    if (onProviders) {
-      list.push({ id: "providers", label: t("app.rail.providers"), open: onProviders });
     }
     const onCrm = props.onCrm;
     if (onCrm) {
@@ -581,16 +570,6 @@ export function PageRail(props: PageRailProps) {
         label: t("app.rail.crm"),
         open: onCrm,
         menu: onConnectors && [{ label: t("crm.connectors.title"), icon: Plug, open: onConnectors }],
-      });
-    }
-    const onEmail = props.onEmail;
-    if (onEmail) {
-      const onEmailWindow = props.onEmailWindow;
-      list.push({
-        id: "email",
-        label: t("app.rail.email"),
-        open: onEmail,
-        menu: onEmailWindow && [{ label: t("email.page.openWindow"), icon: AppWindow, open: () => onEmailWindow() }],
       });
     }
     return list;

@@ -101,6 +101,7 @@ export function WorkspaceConversation(props: { account: () => CentralAuthUser })
     generalSettings,
     openNotificationLevels,
     openAppSettingRow,
+    openAppSettings,
   } = useSettings();
   const {
     providerRuntimeStatuses,
@@ -562,7 +563,7 @@ export function WorkspaceConversation(props: { account: () => CentralAuthUser })
           retryConnection: (serverId) => serversPort().servers.retryConnection(serverId),
           onOpenServer: selectServer,
         }}
-        onOpenUsage={(trigger) => usage.openUsage(activeServer()?.id ?? "local", trigger, activeAgent()?.id)}
+        onOpenUsage={(trigger) => openAppSettings(trigger, "usage")}
         onOpenGoogleAppsSettings={() => openServerSettings(activeServer()?.id ?? "local", null, "google-apps")}
         googleAppsUsageCalls={window.brewbot.hostAdmin}
         agentStatus={panelAgentStatus()}

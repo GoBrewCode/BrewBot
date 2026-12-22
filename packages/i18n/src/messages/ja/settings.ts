@@ -483,6 +483,7 @@ export const messages = {
   "settings.tab.agentDock.description": "ドックを表示する場所と、ドックに置くエージェントを選びます。",
   "settings.tab.updates.title": "アップデート",
   "settings.tab.updates.description": "このコンピューターの BrewBot を最新に保ちます。",
+  "settings.tab.usage.description": "このサーバーのプラン上限とトークン使用量を確認します。",
   "settings.tab.hostedServers.title": "ホスト型サーバー",
   "settings.tab.hostedServers.description":
     "このコンピューターの電源が切れているときも動作する BrewBot サーバーを作成します。",

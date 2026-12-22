@@ -18,7 +18,6 @@ import { useAgents } from "../agents/agents-context";
 import { useCreditModels } from "../credits/credits-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
 import { serverHasDashboard } from "../dashboard/dashboard-access";
-import { serverHasEmail } from "../email/email-access";
 import {
   hostedPlanStorageGb,
   LIBRARY_FILES_INPUT,
@@ -28,11 +27,7 @@ import {
 import { createCreditAgentsRail } from "../servers/credit-agents-rail";
 import { openCreditPrices } from "../servers/credit-prices";
 import { useServerActions } from "../servers/server-actions";
-import {
-  activeServerHasProviderSettings,
-  serverCanAdminister,
-  serverSupportsCapability,
-} from "../servers/server-capabilities";
+import { serverCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
@@ -127,22 +122,9 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
     const server = activeServer();
     return !server || server.kind === "local" || serverSupportsCapability(server, AGENT_TASKS_CAPABILITY);
   };
-  const openProviders = () => {
-    const server = activeServer();
-    if (!server || !activeServerHasProviderSettings(server)) return undefined;
-    return (button: HTMLElement) => openServerSettings(server.id, button, "providers");
-  };
   const crmShown = () => serverCanAdminister(activeServer(), CRM_CAPABILITY) && usage.crmEnabled() === true;
   function crmRailAction(): ((button: HTMLElement) => void) | undefined {
     return crmShown() ? windowPage.openCrm : undefined;
-  }
-  function emailRailAction(): ((button: HTMLElement) => void) | undefined {
-    return serverHasEmail(activeServer()) && usage.emailEnabled() === true ? windowPage.openEmail : undefined;
-  }
-  function emailWindowAction(): (() => void) | undefined {
-    const server = activeServer();
-    if (!server || !emailRailAction() || !platform.appInfo() || platform.secondaryWindow) return undefined;
-    return () => void appPort().openEmailWindow({ serverId: server.id });
   }
   function dashboardRailAction(): ((button: HTMLElement) => void) | undefined {
     return serverHasDashboard(activeServer()) ? windowPage.openDashboard : undefined;
@@ -225,7 +207,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
       onSchedule={windowPage.openSchedule}
       onTasks={tasksAvailable() ? windowPage.openTasks : undefined}
-      onUsage={windowPage.openUsage}
+      onUsage={(button) => openAppSettings(button, "usage")}
       onPreloadUsage={() => preloadUsage(readyUsageServerId())}
       onLibrary={serverHasStorage(activeServer()) ? windowPage.openLibrary : undefined}
       onPreloadLibrary={() => {
@@ -234,11 +216,8 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         void LibraryPanel.preload();
         prefetchStorageUsage({ serverId: server.id, input: LIBRARY_FILES_INPUT });
       }}
-      onProviders={openProviders()}
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
-      onEmail={emailRailAction()}
-      onEmailWindow={emailWindowAction()}
       onCredits={creditsRailAction()}
       creditWallet={creditWallet()}
       onCreditMove={creditMove.open}

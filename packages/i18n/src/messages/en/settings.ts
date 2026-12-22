@@ -486,6 +486,7 @@ export const messages = defineMessages("settings", {
   "settings.tab.agentDock.description": "Choose where the dock shows and which agents are on it.",
   "settings.tab.updates.title": "Updates",
   "settings.tab.updates.description": "Keep BrewBot current on this computer.",
+  "settings.tab.usage.description": "See plan limits and token use for this server.",
   "settings.tab.referral.title": "Invite friends",
   "settings.tab.referral.description": "Your invite link, your credit and the friends who joined.",
   "settings.tab.hostedServers.title": "Hosted servers",

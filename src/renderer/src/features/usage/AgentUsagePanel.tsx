@@ -58,7 +58,7 @@ interface AgentUsagePanelProps {
   agentName?: string;
   serverId: string;
   hostName: string;
-  onBack: () => void;
+  onBack?: (() => void) | undefined;
   port?: UsagePort;
   machine?: JSX.Element;
 }

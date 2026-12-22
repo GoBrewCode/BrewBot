@@ -484,6 +484,7 @@ export const messages = {
   "settings.tab.agentDock.description": "Yuvanın nerede görüneceğini ve hangi ajanların yuvada olacağını seçin.",
   "settings.tab.updates.title": "Güncelleme",
   "settings.tab.updates.description": "Bu bilgisayarda BrewBot'u son sürümde tutun.",
+  "settings.tab.usage.description": "Bu sunucunun plan limitlerini ve token kullanımını görün.",
   "settings.tab.hostedServers.title": "Bulut sunucuları",
   "settings.tab.hostedServers.description": "Bu bilgisayar kapalıyken de çalışan BrewBot sunucuları oluşturun.",
   "settings.tab.appearance.description": "Temayı, renkleri, dili ve yazı tiplerini seçin.",
