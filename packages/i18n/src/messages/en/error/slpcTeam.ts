@@ -7,4 +7,5 @@ export const messages = defineMessages("error.slpcTeam", {
   "error.slpcTeam.model": "The provider does not offer the model for this role. Choose another model.",
   "error.slpcTeam.step": "Creating the SLPC team stopped. Continue to finish the remaining steps.",
   "error.slpcTeam.remote": "The SLPC team can only be created on this computer.",
+  "error.slpcTeam.load": "The SLPC team setup could not load. Try again.",
 });

@@ -1,14 +1,28 @@
 import {
   type AgentProviderId,
+  type AgentStatus,
+  type ClientAgentModelOption,
   SLPC_ROLES,
   type SlpcRole,
   type SlpcTeamCreateInput,
   type SlpcTeamPending,
   type SlpcTeamStep,
 } from "@brewbot/contracts/ipc";
-import { Button, Dialog, Field, Input, NativeSelect, Textarea } from "@brewbot/ui";
+import {
+  Button,
+  Dialog,
+  Field,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { createStore, For, Show } from "solid-js";
+import { createSignal, createStore, For, Show } from "solid-js";
+import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import {
   canCreateTeam,
   type SeatChoice,
@@ -18,7 +32,6 @@ import {
   SLPC_TEAM_GOAL_LIMIT,
   SLPC_TEAM_NAME_LIMIT,
   type SlpcTeamAgentChoice,
-  type SlpcTeamModelChoice,
   type SlpcTeamStepState,
   seatDraftsFromChoices,
   stepStates,
@@ -62,15 +75,18 @@ export interface SlpcTeamDialogProps {
   readonly drafts: SeatDrafts;
   readonly signedIn: readonly AgentProviderId[];
   readonly agents: readonly SlpcTeamAgentChoice[];
-  readonly models: readonly SlpcTeamModelChoice[];
+  readonly modelOptions: readonly ClientAgentModelOption[];
+  readonly agentStatus: AgentStatus;
   readonly pending: SlpcTeamPending | null;
   readonly busy: boolean;
   readonly done: readonly SlpcTeamStep[];
   readonly failure: SlpcTeamFailureView | null;
   readonly errorText: string | null;
+  readonly loadFailed?: boolean;
   readonly onCreate: (input: SlpcTeamCreateInput) => void;
   readonly onStartOver: () => void;
-  readonly onSignIn: () => void;
+  readonly onRetry?: () => void;
+  readonly onSignIn: (trigger: HTMLElement) => void;
   readonly onClose: () => void;
 }
 
@@ -80,23 +96,34 @@ interface DialogDraft {
   seats: Record<SlpcRole, SeatDraft>;
 }
 
+interface SeatOption {
+  readonly id: string;
+  readonly name: string;
+}
+
 export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
   const { t } = useText();
   const [draft, setDraft] = createStore<DialogDraft>({
-    name: SLPC_TEAM_DEFAULT_NAME,
-    goal: "",
+    name: props.pending?.name ?? SLPC_TEAM_DEFAULT_NAME,
+    goal: props.pending?.goal ?? "",
     seats: props.drafts,
   });
-  const noProvider = () => props.signedIn.length === 0;
+  const [form, setForm] = createSignal<HTMLElement | undefined>();
+  const noProvider = () => !props.loadFailed && props.signedIn.length === 0;
   const valid = () =>
     !noProvider() &&
+    !props.loadFailed &&
     canCreateTeam({ name: draft.name, drafts: draft.seats, signedIn: props.signedIn, agents: props.agents });
   const started = () => props.done.length > 0 || props.failure !== null || props.busy;
+  const locked = () => started() || props.pending !== null;
   const steps = () => stepStates({ done: props.done, failedStep: props.failure?.step ?? null, running: props.busy });
   const submit = () => {
     if (!valid() || props.busy) return;
     props.onCreate(toCreateInput({ teamId: props.teamId, name: draft.name, goal: draft.goal, drafts: draft.seats }));
   };
+  const botOptions = (): SeatOption[] => [{ id: "new", name: t("slpcTeam.seats.newBot") }, ...props.agents];
+  const selectedBot = (role: SlpcRole) =>
+    botOptions().find((option) => option.id === seatValue(draft.seats[role].choice)) ?? null;
 
   const chooseSeat = (role: SlpcRole, value: string) => {
     const choice: SeatChoice = value === "new" ? { kind: "new" } : { kind: "agent", agentId: value };
@@ -104,7 +131,11 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
       d.seats = seatDraftsFromChoices(d.seats, role, choice);
     });
   };
-  const modelsFor = (provider: AgentProviderId) => props.models.filter((model) => model.provider === provider);
+  const chooseModel = (role: SlpcRole, provider: AgentProviderId, model: string) => {
+    setDraft((d) => {
+      d.seats[role] = { ...d.seats[role], provider, model };
+    });
+  };
 
   return (
     <Dialog.Root open onOpenChange={(open: boolean) => !open && !props.busy && props.onClose()}>
@@ -113,6 +144,7 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
           <Dialog.Content as="section" class="ui-confirm-dialog slpc-dialog slpc-team-dialog">
             <form
               class="slpc-form"
+              ref={setForm}
               onSubmit={(event) => {
                 event.preventDefault();
                 if (props.pending === null) submit();
@@ -127,7 +159,7 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
               <Show when={noProvider()}>
                 <div class="slpc-team-signin">
                   <p role="status">{t("slpcTeam.noProvider")}</p>
-                  <Button type="button" variant="outline" onClick={() => props.onSignIn()}>
+                  <Button type="button" variant="outline" onClick={(event) => props.onSignIn(event.currentTarget)}>
                     {t("slpcTeam.signIn")}
                   </Button>
                 </div>
@@ -140,7 +172,7 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
                   value={draft.name}
                   maxlength={SLPC_TEAM_NAME_LIMIT}
                   required
-                  disabled={started()}
+                  disabled={locked()}
                   onValueChange={(value: string) => {
                     setDraft((d) => {
                       d.name = value;
@@ -152,7 +184,7 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
                 <Textarea
                   value={draft.goal}
                   maxlength={SLPC_TEAM_GOAL_LIMIT}
-                  disabled={started()}
+                  disabled={locked()}
                   onValueChange={(value: string) => {
                     setDraft((d) => {
                       d.goal = value;
@@ -165,7 +197,6 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
                   <tr>
                     <th scope="col">{t("slpcTeam.seats.role")}</th>
                     <th scope="col">{t("slpcTeam.seats.bot")}</th>
-                    <th scope="col">{t("slpcTeam.seats.provider")}</th>
                     <th scope="col">{t("slpcTeam.seats.model")}</th>
                   </tr>
                 </thead>
@@ -175,53 +206,42 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
                       <tr data-role={role}>
                         <th scope="row">{t(ROLE_KEY[role])}</th>
                         <td>
-                          <NativeSelect
-                            aria-label={t("slpcTeam.seats.bot")}
-                            value={seatValue(draft.seats[role].choice)}
-                            disabled={started()}
-                            onChange={(event) => chooseSeat(role, event.currentTarget.value)}
+                          <Select<SeatOption>
+                            options={botOptions()}
+                            value={selectedBot(role)}
+                            optionValue="id"
+                            optionTextValue="name"
+                            disabled={locked()}
+                            onChange={(option) => {
+                              if (option) chooseSeat(role, option.id);
+                            }}
+                            itemComponent={(item) => (
+                              <SelectItem item={item.item}>{item.item.rawValue.name}</SelectItem>
+                            )}
                           >
-                            <option value="new">{t("slpcTeam.seats.newBot")}</option>
-                            <For each={props.agents}>{(agent) => <option value={agent.id}>{agent.name}</option>}</For>
-                          </NativeSelect>
+                            <SelectTrigger size="sm" aria-label={t("slpcTeam.seats.bot")}>
+                              <SelectValue<SeatOption>>{(state) => state.selectedOption()?.name}</SelectValue>
+                            </SelectTrigger>
+                            <SelectContent mount={form()} />
+                          </Select>
                         </td>
                         <td>
-                          <Show when={draft.seats[role].choice.kind === "new"}>
-                            <NativeSelect
-                              aria-label={t("slpcTeam.seats.provider")}
-                              value={draft.seats[role].provider}
-                              disabled={started()}
-                              onChange={(event) => {
-                                const provider = props.signedIn.find((item) => item === event.currentTarget.value);
-                                if (provider)
-                                  setDraft((d) => {
-                                    d.seats[role] = { ...d.seats[role], provider };
-                                  });
-                              }}
-                            >
-                              <For each={props.signedIn}>
-                                {(provider) => <option value={provider}>{provider}</option>}
-                              </For>
-                            </NativeSelect>
-                          </Show>
-                        </td>
-                        <td>
-                          <Show when={draft.seats[role].choice.kind === "new"}>
-                            <NativeSelect
-                              aria-label={t("slpcTeam.seats.model")}
+                          <Show
+                            when={
+                              draft.seats[role].choice.kind === "new" &&
+                              props.signedIn.includes(draft.seats[role].provider)
+                            }
+                          >
+                            <ProviderModelPicker
+                              variant="field"
+                              ariaLabel={t("slpcTeam.seats.model")}
+                              provider={draft.seats[role].provider}
                               value={draft.seats[role].model}
-                              disabled={started()}
-                              onChange={(event) => {
-                                const model = event.currentTarget.value;
-                                setDraft((d) => {
-                                  d.seats[role] = { ...d.seats[role], model };
-                                });
-                              }}
-                            >
-                              <For each={modelsFor(draft.seats[role].provider)}>
-                                {(model) => <option value={model.id}>{model.name}</option>}
-                              </For>
-                            </NativeSelect>
+                              modelOptions={[...props.modelOptions]}
+                              agentStatus={props.agentStatus}
+                              disabled={locked()}
+                              onChange={(model, provider) => chooseModel(role, provider, model)}
+                            />
                           </Show>
                         </td>
                       </tr>
@@ -245,14 +265,17 @@ export function SlpcTeamDialog(props: SlpcTeamDialogProps) {
                 <Button type="button" variant="ghost" disabled={props.busy} onClick={() => props.onClose()}>
                   {t("common.cancel")}
                 </Button>
-                <Show
-                  when={props.pending !== null}
-                  fallback={
-                    <Button type="submit" disabled={!valid() || props.busy}>
-                      {props.failure ? t("slpcTeam.continue") : t("slpcTeam.create")}
-                    </Button>
-                  }
-                >
+                <Show when={props.loadFailed}>
+                  <Button type="button" onClick={() => props.onRetry?.()}>
+                    {t("common.retry")}
+                  </Button>
+                </Show>
+                <Show when={!props.loadFailed && props.pending === null}>
+                  <Button type="submit" disabled={!valid() || props.busy}>
+                    {props.failure ? t("slpcTeam.continue") : t("slpcTeam.create")}
+                  </Button>
+                </Show>
+                <Show when={!props.loadFailed && props.pending !== null}>
                   <Button type="button" variant="ghost" disabled={props.busy} onClick={() => props.onStartOver()}>
                     {t("slpcTeam.startOver")}
                   </Button>

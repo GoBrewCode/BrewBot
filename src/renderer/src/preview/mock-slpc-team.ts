@@ -1,4 +1,4 @@
-import type { BrewBotDesktopApi, SlpcRole, SlpcTeamDefaults } from "@brewbot/contracts/ipc";
+import type { BrewBotDesktopApi, SlpcRole, SlpcTeamDefaults, SlpcTeamPending } from "@brewbot/contracts/ipc";
 
 const DEMO_SEATS: SlpcTeamDefaults = {
   provider: "claude",
@@ -11,7 +11,7 @@ const DEMO_SEATS: SlpcTeamDefaults = {
 };
 
 export function mockSlpcTeam(): BrewBotDesktopApi["slpcTeam"] {
-  let pending: { teamId: string; name: string; done: never[] } | null = null;
+  let pending: SlpcTeamPending | null = null;
   return {
     defaults: async () => DEMO_SEATS,
     pending: async () => pending,

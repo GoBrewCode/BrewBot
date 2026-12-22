@@ -96,8 +96,8 @@ export function slpcTeamPorts(wiring: SlpcTeamWiring, record: SlpcTeamRecordStor
         const page = await run(wiring.board.items({ filter: { channelId } }));
         return page.items.map((item) => ({ id: item.id, title: item.title }));
       },
-      newGoal: async (channelId, title) => {
-        const result = await run(wiring.board.newGoal({ channelId, title }, LOCAL_ACTOR));
+      newGoal: async (channelId, title, description) => {
+        const result = await run(wiring.board.newGoal({ channelId, title, description }, LOCAL_ACTOR));
         if (result.itemId === null) throw new Error("The SLPC board did not return the goal.");
         return result.itemId;
       },

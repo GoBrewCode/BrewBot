@@ -56,7 +56,7 @@ export interface SlpcTeamPorts {
     roles(channelId: string): Promise<readonly { readonly agentId: string; readonly role: SlpcRole }[]>;
     setRole(channelId: string, agentId: string, role: SlpcRole): Promise<void>;
     goals(channelId: string): Promise<readonly { readonly id: number; readonly title: string }[]>;
-    newGoal(channelId: string, title: string): Promise<number>;
+    newGoal(channelId: string, title: string, description: string): Promise<number>;
   };
   readonly plugins: {
     install(
@@ -121,6 +121,16 @@ export interface SlpcTeamService {
 }
 
 const ROLE_ORDER: readonly SlpcRole[] = SLPC_ROLES;
+const GOAL_TITLE_LIMIT = 200;
+
+export function slpcTeamGoalTitle(goal: string): string {
+  const line =
+    goal
+      .split("\n")
+      .map((entry) => entry.trim())
+      .find((entry) => entry.length > 0) ?? "";
+  return Array.from(line).slice(0, GOAL_TITLE_LIMIT).join("");
+}
 
 export function slpcTeamAvatarSeed(teamId: string, role: SlpcRole): string {
   return `slpc-team-${teamId}-${role}`;
@@ -139,7 +149,9 @@ function isComplete(record: SlpcTeamRecord): boolean {
 }
 
 function toPending(record: SlpcTeamRecord): SlpcTeamPending | null {
-  return isComplete(record) ? null : { teamId: record.teamId, name: record.name, done: record.done };
+  return isComplete(record)
+    ? null
+    : { teamId: record.teamId, name: record.name, goal: record.goal, seats: record.seats, done: record.done };
 }
 
 function completeAgentIds(record: SlpcTeamRecord): Record<SlpcRole, string> {
@@ -285,9 +297,10 @@ export function createSlpcTeamService(ports: SlpcTeamPorts): SlpcTeamService {
       const goal = current.goal?.trim() ?? "";
       let goalItemId: number | null = current.goalItemId;
       if (goal.length > 0 && goalItemId === null) {
+        const title = slpcTeamGoalTitle(goal);
         goalItemId = await runStep("goal", null, async () => {
-          const found = (await ports.board.goals(channelId)).find((item) => item.title === goal);
-          return found ? found.id : ports.board.newGoal(channelId, goal);
+          const found = (await ports.board.goals(channelId)).find((item) => item.title === title);
+          return found ? found.id : ports.board.newGoal(channelId, title, goal);
         });
       }
       await markDone("goal", { goalItemId });
