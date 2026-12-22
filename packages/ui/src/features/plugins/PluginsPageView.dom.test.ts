@@ -46,14 +46,33 @@ describe("R-SW-06 Plugins & skills page", () => {
     expect(props.onRetry).toHaveBeenCalledTimes(1);
   });
 
-  it("R-SW-06 the empty state offers Add from folder", () => {
+  it("R-SW-06 the empty state offers one Add from folder button", () => {
     const props = open({ plugins: [] });
     expect(screen.getByText("No plugins yet")).toBeTruthy();
-    fireEvent.click(
-      screen.getAllByRole("button", { name: "Add from folder" })[1] ??
-        screen.getByRole("button", { name: "Add from folder" }),
-    );
+    expect(screen.getAllByRole("button", { name: "Add from folder" })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Add from folder" }));
     expect(props.onAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it("R-SW-06 the count of skills uses the singular for one skill and the plural otherwise", () => {
+    const plugin = (name: string, skillCount: number): PluginSummary => ({
+      id: name,
+      name,
+      version: "1.0.0",
+      description: "Demo skills.",
+      revision: 1,
+      builtIn: false,
+      sourcePath: `/d/${name}`,
+      skills: Array.from({ length: skillCount }, (_, index) => ({
+        slug: `s${index}`,
+        name: `s${index}`,
+        description: "",
+      })),
+      updatedAt: "2026-12-20T09:00:00.000Z",
+    });
+    open({ plugins: [plugin("Demo one", 1), plugin("Demo two", 2)] });
+    expect(screen.getByText(/1 skill$/)).toBeTruthy();
+    expect(screen.getByText(/2 skills$/)).toBeTruthy();
   });
 
   it("R-SW-06 100 plugins can be searched by name", () => {

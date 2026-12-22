@@ -88,4 +88,16 @@ describe("R-SW-06 plugin detail", () => {
     expect(screen.queryByRole("button", { name: "Remove plugin" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Update from folder" })).toBeNull();
   });
+
+  it("R-SW-06 Install on a group calls onInstall with that group", () => {
+    const props = open();
+    fireEvent.click(screen.getByRole("button", { name: "Install" }));
+    expect(props.onInstall).toHaveBeenCalledWith("group-two");
+  });
+
+  it("R-SW-06 the All plugins back button goes back to the list", () => {
+    const props = open();
+    fireEvent.click(screen.getByRole("button", { name: "All plugins" }));
+    expect(props.onBack).toHaveBeenCalledTimes(1);
+  });
 });

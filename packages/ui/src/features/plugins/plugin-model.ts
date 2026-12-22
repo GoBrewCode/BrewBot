@@ -1,4 +1,9 @@
-import type { ChannelPluginAgentStatus, PluginSummary } from "@brewbot/contracts/ipc";
+import type { ChannelPluginAgentStatus, PluginSummary, SlpcRole } from "@brewbot/contracts/ipc";
+
+export interface GroupRoleAssignment {
+  agentId: string;
+  role: SlpcRole;
+}
 
 export interface PluginGroupBot {
   agentId: string;

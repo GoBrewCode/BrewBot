@@ -33,7 +33,7 @@ export const messages = defineMessages("plugin", {
   "plugin.page.noMatches": "No plugin matches the search.",
   "plugin.page.back": "All plugins",
   "plugin.page.builtIn": "Built in",
-  "plugin.page.countSkills": "{count} skills",
+  "plugin.page.countSkills": { one: "{count} skill", other: "{count} skills" },
 
   "plugin.detail.source": "Source folder",
   "plugin.detail.version": "Version {version}",
@@ -46,8 +46,8 @@ export const messages = defineMessages("plugin", {
   "plugin.detail.groupsFailed": "The groups of this plugin could not be loaded.",
   "plugin.detail.update": "Update from folder",
   "plugin.detail.delete": "Remove plugin",
-  "plugin.detail.botsInstalled": "{count} bots installed",
-  "plugin.detail.botsFailed": "{count} bots failed",
+  "plugin.detail.botsInstalled": { one: "{count} bot installed", other: "{count} bots installed" },
+  "plugin.detail.botsFailed": { one: "{count} bot failed", other: "{count} bots failed" },
   "plugin.detail.install": "Install",
 
   "plugin.add.title": "Add plugin",
@@ -57,7 +57,7 @@ export const messages = defineMessages("plugin", {
   "plugin.add.submitting": "Adding...",
   "plugin.add.needSkill": "Choose at least one skill.",
 
-  "plugin.affected.line": "{group}: {count} bots",
+  "plugin.affected.line": { one: "{group}: {count} bot", other: "{group}: {count} bots" },
   "plugin.affected.none": "No group uses this plugin, so no bot changes.",
   "plugin.affected.label": "Groups that change",
   "plugin.update.title": "Update {name}?",
@@ -75,6 +75,7 @@ export const messages = defineMessages("plugin", {
   "plugin.group.noPluginsLeft": "Every plugin is already installed.",
   "plugin.group.bot.installed": "Installed",
   "plugin.group.bot.failed": "Failed: {error}",
+  "plugin.group.bot.failedShort": "Failed",
   "plugin.group.bot.waiting": "Waiting",
   "plugin.group.retry": "Retry",
   "plugin.group.retryBot": "Retry {name}",
@@ -84,15 +85,22 @@ export const messages = defineMessages("plugin", {
   "plugin.group.removeConfirm": "Remove from group",
   "plugin.group.installFailed": "{name} could not be installed: {error}",
   "plugin.group.loadFailed": "Plugins of this group could not be loaded.",
+  "plugin.group.summary": "{installed} installed, {failed} failed, {waiting} waiting",
+  "plugin.group.allBots": "Show all bots",
+  "plugin.group.rolesFailed": "SLPC roles could not be set: {error}",
 
   "plugin.create.slpc": "SLPC team",
   "plugin.create.slpcHint": "Adds the SLPC workflow plugin. Each member gets an SLPC role.",
   "plugin.create.plugins": "Plugins",
   "plugin.create.roleFor": "SLPC role for {name}",
+  "plugin.create.role": "SLPC role",
+  "plugin.create.setupFailed":
+    "The group was created, but a plugin or SLPC role was not set up. Open the group settings to retry.",
+  "plugin.create.openSettings": "Open group settings",
   "plugin.role.none": "No role",
 
   "plugin.skills.fromPlugins": "From plugins",
   "plugin.skills.from": "From {plugin}",
-  "plugin.skills.groups": "Groups: {groups}",
+  "plugin.skills.groupsLabel": "Groups:",
   "plugin.skills.changeInGroup": "To remove this skill, change the plugin in the group that installs it.",
 });

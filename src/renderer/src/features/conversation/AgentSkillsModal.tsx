@@ -38,8 +38,17 @@ import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack }
 import { desktopAnalytics } from "../../analytics";
 import { SkillPreview } from "../../components/SkillPreview";
 import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPort } from "../../skills-port";
+import { useChannels } from "../channels/channels-context";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { LocalSkillsLibrary } from "./LocalSkillsLibrary";
+
+function mountedChannels() {
+  try {
+    return useChannels();
+  } catch {
+    return null;
+  }
+}
 
 export type AgentSkillsMode = "mutable" | "host" | "readonly" | "hidden";
 
@@ -86,6 +95,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
   const libraryOpen = () => filter() === "local";
   const visibleSkills = createMemo(() => (filter() === "enabled" ? skills().filter(isSkillEnabled) : skills()));
   const ownSkills = createMemo(() => visibleSkills().filter((skill) => !isPluginSkillId(skill.skillId)));
+  const channels = mountedChannels();
   const [pluginSkills, setPluginSkills] = createSignal<AgentPluginSkill[]>([]);
   const [pluginNames, setPluginNames] = createSignal<Readonly<Record<string, string>>>({});
   const pluginRows = createMemo(() =>
@@ -98,7 +108,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
           skillId: skill.skillId,
           name: skill.name,
           pluginName: pluginNames()[pluginId] ?? pluginId,
-          groups: (info?.channels ?? []).map((channel) => channel.name),
+          groups: (info?.channels ?? []).map((channel) => ({ channelId: channel.id, name: channel.name })),
           enabled: isSkillEnabled(skill),
           disabled: savingId() === skill.skillId,
         };
@@ -555,6 +565,10 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
                                         onToggle={(skillId, enabled) => {
                                           const target = skills().find((item) => item.skillId === skillId);
                                           if (target) void setEnabled(target, enabled);
+                                        }}
+                                        onOpenGroup={(channelId) => {
+                                          props.onOpenChange(false);
+                                          void channels?.editChannel(channelId);
                                         }}
                                       />
                                     </Show>

@@ -36,6 +36,7 @@ export function GroupPluginsSettings(props: {
       onInstall={(pluginId) => void group.install(pluginId)}
       onUninstall={(pluginId) => void group.uninstall(pluginId)}
       onRetry={(target) => void group.retry(target)}
+      onRetryRoles={(roles) => void group.retryRoles(roles)}
     />
   );
 }
