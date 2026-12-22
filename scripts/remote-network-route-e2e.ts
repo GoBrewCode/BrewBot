@@ -10,7 +10,7 @@ import { argument, connectChannelE2e, WAIT_MS, waitFor, writeReport } from "./ch
 const NAME = "remote-network-route-e2e";
 const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const UI_WAIT_MS = 30_000;
-const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
+const DEV_HOST_EMAIL = "brewbot-dev-host@example.com";
 const english = translateFor("en");
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const browserExecutable = argument("browser-executable");

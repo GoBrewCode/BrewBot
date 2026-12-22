@@ -1,18 +1,19 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_BODY, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import { WORDMARK_PATHS, WORDMARK_WIDTH } from "@brewbot/brand/wordmark-shape";
 import { BRAND_ROUTE } from "./brand-page";
 
 export const BRAND_ZIP_FILE = "openbot-brand.zip";
 
-type IconColor = "lilac" | "white" | "black";
+type IconColor = "gold" | "white" | "black";
 type IconShape = "rounded" | "square";
 type Ink = "dark" | "light";
 export type BrandSpace = "tight" | "safe";
 
-const FILL: Record<IconColor, string> = { lilac: "#d6adf2", white: "#ffffff", black: "#040007" };
-const EYE: Record<IconColor, string> = { lilac: "#040007", white: "#040007", black: "#ffffff" };
+const FILL: Record<IconColor, string> = { gold: "#f5a623", white: "#ffffff", black: "#040007" };
+const EYE: Record<IconColor, string> = { gold: "#040007", white: "#040007", black: "#ffffff" };
+const SQUARE_BACKGROUND: Record<IconColor, string> = { gold: "#1c1c1e", white: "#1c1c1e", black: "#ffffff" };
 const INK: Record<Ink, string> = { dark: "#040007", light: "#ffffff" };
-const COLOR_NAME: Record<IconColor, string> = { lilac: "Lilac", white: "White", black: "Black" };
+const COLOR_NAME: Record<IconColor, string> = { gold: "Gold", white: "White", black: "Black" };
 
 export interface BrandAsset {
   readonly file: string;
@@ -28,10 +29,14 @@ const LOCKUP_BASELINE = 195;
 const CLEAR_SPACE = APP_LOGO_SIZE / 2;
 
 function mark(color: IconColor, shape: IconShape, x: number, y: number): string {
-  const corner = shape === "rounded" ? APP_LOGO_CORNER : 0;
+  const tile =
+    shape === "square"
+      ? `<rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" fill="${SQUARE_BACKGROUND[color]}"/>`
+      : "";
   return [
     `<g transform="translate(${x} ${y})">`,
-    `<rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" rx="${corner}" fill="${FILL[color]}"/>`,
+    tile,
+    `<path d="${APP_LOGO_BODY.path}" fill="${FILL[color]}"/>`,
     `<g fill="none" stroke="${EYE[color]}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">`,
     `<polyline points="${APP_LOGO_EYE_POINTS.left}"/><polyline points="${APP_LOGO_EYE_POINTS.right}"/>`,
     "</g></g>",
@@ -79,7 +84,7 @@ function lockupAsset(color: IconColor, ink: Ink, space: BrandSpace): BrandAsset 
   };
 }
 
-export const BRAND_ICON = iconAsset("lilac", "rounded");
+export const BRAND_ICON = iconAsset("gold", "rounded");
 
 export const BRAND_ICONS: readonly BrandAsset[] = [
   BRAND_ICON,
@@ -88,14 +93,14 @@ export const BRAND_ICONS: readonly BrandAsset[] = [
 ];
 
 export const BRAND_SQUARES: readonly BrandAsset[] = [
-  iconAsset("lilac", "square"),
+  iconAsset("gold", "square"),
   iconAsset("white", "square"),
   iconAsset("black", "square"),
 ];
 
 const LOCKUP_STYLES: readonly (readonly [IconColor, Ink])[] = [
-  ["lilac", "dark"],
-  ["lilac", "light"],
+  ["gold", "dark"],
+  ["gold", "light"],
   ["white", "light"],
   ["black", "dark"],
 ];
@@ -105,7 +110,7 @@ export const BRAND_LOCKUPS: Record<BrandSpace, readonly BrandAsset[]> = {
   safe: LOCKUP_STYLES.map(([color, ink]) => lockupAsset(color, ink, "safe")),
 };
 
-export const BRAND_LOCKUP = lockupAsset("lilac", "dark", "tight");
+export const BRAND_LOCKUP = lockupAsset("gold", "dark", "tight");
 
 export const BRAND_ASSETS: readonly BrandAsset[] = [
   ...BRAND_ICONS,

@@ -29,8 +29,9 @@
     "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@brewbot/contracts": "workspace:*",
     "@norbert_bodziony/bloub": "catalog:",
-    "@brewbot/contracts": "workspace:*"
+    "open-bot-avatar": "0.5.2"
   },
   "peerDependencies": {
     "@solidjs/web": "catalog:",

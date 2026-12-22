@@ -456,8 +456,6 @@ export const messages = {
   "settings.tab.agentDock.description": "เลือกตำแหน่งที่แท่นแสดงและเอเจนต์ที่อยู่บนแท่น",
   "settings.tab.updates.title": "อัปเดต",
   "settings.tab.updates.description": "ให้ BrewBot บนคอมพิวเตอร์นี้เป็นเวอร์ชันล่าสุดเสมอ",
-  "settings.tab.billing.title": "การเรียกเก็บเงิน",
-  "settings.tab.billing.description": "ไลเซนส์ แพ็กเกจเซิร์ฟเวอร์ วิธีการชำระเงิน และใบแจ้งหนี้",
   "settings.tab.referral.title": "เชิญเพื่อน",
   "settings.tab.referral.description": "ลิงก์คำเชิญ เครดิต และเพื่อนที่เข้าร่วมของคุณ",
   "settings.tab.hostedServers.title": "เซิร์ฟเวอร์โฮสต์",

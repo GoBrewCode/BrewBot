@@ -125,7 +125,7 @@ import type { TeamHostLink } from "./team-webrtc-host-peer";
 import type { WatchRelayTeamApi } from "./watch-relay-commands";
 import { windowsSessionDisconnected } from "./windows-session-state";
 
-export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "openbot-dev-client";
+export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "brewbot-dev-client";
 
 const logger = createBrewBotLogger("host-service");
 const REMOTE_CONTROL_QUESTION_MS = 30_000;

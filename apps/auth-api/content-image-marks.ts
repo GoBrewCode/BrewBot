@@ -1,8 +1,8 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_BODY, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import type { ContentImageMark } from "./content-images";
 import { RIVAL_MARK_SHAPES, type RivalMarkName } from "./src/components/compare/rival-mark-shapes";
 
-export const LOGO_BACKGROUND = "#d6adf2";
+export const LOGO_BACKGROUND = "#f5a623";
 const LOGO_EYE = "#040007";
 export const FONT_FAMILY = '"Inter Variable", Inter, system-ui, sans-serif';
 
@@ -25,10 +25,8 @@ function drawBrewBotMark(context: CanvasRenderingContext2D, x: number, y: number
   context.save();
   context.translate(x, y);
   context.scale(size / APP_LOGO_SIZE, size / APP_LOGO_SIZE);
-  roundedRect(context, 0, 0, APP_LOGO_SIZE, APP_LOGO_SIZE, APP_LOGO_CORNER);
   context.fillStyle = LOGO_BACKGROUND;
-  context.fill();
-  context.clip();
+  context.fill(new Path2D(APP_LOGO_BODY.path));
   context.strokeStyle = LOGO_EYE;
   context.lineWidth = 9.5;
   context.lineCap = "round";

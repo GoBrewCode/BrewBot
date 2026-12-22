@@ -6,7 +6,7 @@ import type { RemoteRequestRecord } from "@brewbot/team-client/sync-profile";
 import type { BrowserContext, Page } from "playwright-core";
 import { WAIT_MS } from "./channel-e2e-support";
 
-export const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
+export const DEV_HOST_EMAIL = "brewbot-dev-host@example.com";
 const english = translateFor("en");
 
 declare global {

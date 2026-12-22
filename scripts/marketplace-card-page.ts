@@ -1,4 +1,4 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_BODY, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import { bloubAvatarProfile } from "@brewbot/brand/bloub-avatar";
 import { Blocks, type IconShape, ShieldCheck } from "@brewbot/brand/icons";
 import type { AvatarHue } from "@brewbot/contracts/ipc";
@@ -30,7 +30,7 @@ const FONT_FAMILY = '"Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe
 const CANVAS = "#1a1a1a";
 const PRIMARY = "#ffffff";
 const SECONDARY = "#dcdcdc";
-const LOGO_BACKGROUND = "#d6adf2";
+const LOGO_BACKGROUND = "#f5a623";
 const LOGO_EYE = "#040007";
 
 const AVATAR = { x: 24, y: (HEIGHT - 540) / 2, size: 540 };
@@ -147,11 +147,8 @@ function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, size:
   context.save();
   context.translate(x, y);
   context.scale(size / APP_LOGO_SIZE, size / APP_LOGO_SIZE);
-  context.beginPath();
-  context.roundRect(0, 0, APP_LOGO_SIZE, APP_LOGO_SIZE, APP_LOGO_CORNER);
   context.fillStyle = LOGO_BACKGROUND;
-  context.fill();
-  context.clip();
+  context.fill(new Path2D(APP_LOGO_BODY.path));
   context.strokeStyle = LOGO_EYE;
   context.lineWidth = 9.5;
   context.lineCap = "round";

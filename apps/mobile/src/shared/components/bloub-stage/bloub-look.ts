@@ -31,7 +31,7 @@ export function bloubGradient(light: string, body: string): string {
 }
 
 export function useBloubColors() {
-  const logo = String(useCSSVariable("--brewbot-logo-production") ?? "#d6adf2");
+  const logo = String(useCSSVariable("--brewbot-logo-production") ?? "#f5a623");
   const canvas = String(useCSSVariable("--brewbot-bg-native-canvas") ?? "#141414");
   const eye = String(useCSSVariable("--brewbot-logo-eye") ?? "#040007");
   const dark = useUniwind().theme === "dark";

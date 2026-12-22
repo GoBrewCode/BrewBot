@@ -19,7 +19,7 @@ const executable = argument("obsidian");
 const service = new URL(argument("auth-api") ?? "about:blank");
 const agentName = argument("agent");
 const serverName = argument("server");
-const email = argument("email") ?? "openbot-dev-host@example.com";
+const email = argument("email") ?? "brewbot-dev-host@example.com";
 assert.ok(executable && existsSync(executable), "Pass --obsidian=<path to the desktop executable>.");
 assert.ok(agentName, "Pass --agent=<name of a test agent>.");
 assert.ok(process.argv.includes("--allow-mutations"), "Pass --allow-mutations to send a message to the test agent.");

@@ -456,8 +456,6 @@ export const messages = {
   "settings.tab.agentDock.description": "选择停靠栏显示的位置，以及其中的智能体。",
   "settings.tab.updates.title": "软件更新",
   "settings.tab.updates.description": "让本机的 BrewBot 始终是最新版本。",
-  "settings.tab.billing.title": "账单与付款",
-  "settings.tab.billing.description": "许可证、服务器套餐、付款方式和发票。",
   "settings.tab.hostedServers.title": "云托管服务器",
   "settings.tab.hostedServers.description": "创建在这台电脑关机时也能运行的 BrewBot 服务器。",
   "settings.tab.appearance.description": "选择主题、颜色、语言和字体。",

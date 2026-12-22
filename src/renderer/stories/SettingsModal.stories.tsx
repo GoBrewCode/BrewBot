@@ -434,10 +434,6 @@ export const AgentDock: Story = {
   render: () => <SettingsModalStory initialOpen agentDock initialTab="agent-dock" />,
 };
 
-export const Billing: Story = {
-  render: () => <SettingsModalStory initialOpen initialTab="billing" />,
-};
-
 export const InviteFriends: Story = {
   render: () => <SettingsModalStory initialOpen initialTab="referral" />,
 };

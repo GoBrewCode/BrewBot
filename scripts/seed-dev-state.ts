@@ -1591,7 +1591,7 @@ async function seedTeam(profilePath: string, agentStore: AgentStore, clock: Seed
   await runCauseEffect(team.initialize());
   const owner = {
     id: "openbot-dev-owner",
-    email: "openbot-dev-host@example.com",
+    email: "brewbot-dev-host@example.com",
     name: "Dev Owner",
     avatarUrl: null,
   };

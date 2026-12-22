@@ -13,7 +13,7 @@ const EXTENSION = resolve(ROOT, "apps/browser-extension");
 const PROFILE = resolve(ROOT, ".brewbot-build/dev-extension-chrome");
 const WAIT_MS = 60_000;
 const english = translateFor("en");
-const email = argument("email") ?? "openbot-dev-host@example.com";
+const email = argument("email") ?? "brewbot-dev-host@example.com";
 const signedOut = process.argv.includes("--signed-out");
 
 const stack = readDevStackRecords().find((record) => resolve(record.projectRoot) === ROOT);

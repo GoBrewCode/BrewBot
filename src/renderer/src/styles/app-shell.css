@@ -696,6 +696,11 @@
   outline-offset: -1px;
 }
 
+.server-rail-logo.app-logo {
+  display: block;
+  border-radius: var(--brewbot-radius-lg);
+}
+
 .server-rail-mark {
   position: absolute;
   top: 50%;
