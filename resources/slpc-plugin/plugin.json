@@ -1,0 +1,5 @@
+{
+  "name": "SLPC",
+  "version": "1.0.0",
+  "description": "SLPC work protocol for BrewBot groups: the shared rules and the supervisor, lead, peer and QC roles."
+}
