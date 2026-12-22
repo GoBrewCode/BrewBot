@@ -1,0 +1,378 @@
+.brewbot-chart-funnel-plot,
+.brewbot-chart-sankey-plot,
+.brewbot-chart-sunburst-plot {
+  cursor: default;
+  user-select: none;
+}
+
+.brewbot-chart-funnel-band {
+  fill: var(--chart-band-hover);
+}
+
+.brewbot-chart-funnel-segment,
+.brewbot-chart-funnel-cell {
+  position: absolute;
+  overflow: visible;
+  transition: opacity 150ms var(--brewbot-ease-out);
+}
+
+.brewbot-chart-funnel-segment {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.brewbot-chart-funnel-segment.is-active {
+  z-index: 2;
+}
+
+.brewbot-chart-funnel-cell {
+  z-index: 3;
+}
+
+.brewbot-chart-funnel-plot .brewbot-chart-tooltip {
+  z-index: 4;
+}
+
+.brewbot-chart-funnel-segment.is-dimmed,
+.brewbot-chart-funnel-cell.is-dimmed {
+  opacity: 0.4;
+}
+
+.brewbot-chart-funnel-shape {
+  position: absolute;
+  inset: 0;
+}
+
+.brewbot-chart-funnel-svg {
+  display: block;
+  overflow: visible;
+}
+
+.brewbot-chart-funnel-enter {
+  animation: brewbot-chart-funnel-enter var(--chart-reveal-duration) cubic-bezier(0.85, 0, 0.15, 1) both;
+}
+
+.brewbot-chart-funnel-label {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  flex-direction: column;
+}
+
+.brewbot-chart-funnel-label-intro {
+  animation: brewbot-chart-fade-in 350ms var(--brewbot-ease-out) both;
+}
+
+.brewbot-chart-funnel-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.brewbot-chart-funnel-label.is-spread .brewbot-chart-funnel-slot.is-value {
+  align-items: flex-end;
+  height: 16%;
+  padding-bottom: var(--brewbot-space-1);
+}
+
+.brewbot-chart-funnel-label.is-spread .brewbot-chart-funnel-slot.is-percent {
+  flex: 1;
+}
+
+.brewbot-chart-funnel-label.is-spread .brewbot-chart-funnel-slot.is-name {
+  align-items: flex-start;
+  height: 16%;
+  padding-top: var(--brewbot-space-1);
+}
+
+.brewbot-chart-funnel-plot.is-vertical .brewbot-chart-funnel-label.is-spread {
+  flex-direction: row;
+}
+
+.brewbot-chart-funnel-plot.is-vertical .brewbot-chart-funnel-label.is-spread .brewbot-chart-funnel-slot.is-value {
+  justify-content: flex-end;
+  align-items: center;
+  width: 16%;
+  height: auto;
+  padding: 0 var(--brewbot-space-2) 0 0;
+}
+
+.brewbot-chart-funnel-plot.is-vertical .brewbot-chart-funnel-label.is-spread .brewbot-chart-funnel-slot.is-name {
+  justify-content: flex-start;
+  align-items: center;
+  width: 16%;
+  height: auto;
+  padding: 0 0 0 var(--brewbot-space-2);
+}
+
+.brewbot-chart-funnel-label.is-grouped {
+  justify-content: center;
+  gap: var(--brewbot-space-1-5);
+  padding: 8% 0;
+}
+
+.brewbot-chart-funnel-plot.is-vertical .brewbot-chart-funnel-label.is-grouped {
+  flex-direction: row;
+  padding: 0 8%;
+}
+
+.brewbot-chart-funnel-value {
+  color: var(--chart-foreground);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.brewbot-chart-funnel-percent {
+  padding: var(--brewbot-space-1) var(--brewbot-space-3);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--chart-foreground);
+  color: var(--chart-surface, var(--brewbot-bg-canvas));
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-bold);
+  line-height: var(--brewbot-leading-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.brewbot-chart-funnel-name {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--chart-label);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brewbot-chart-funnel-label.is-grouped .brewbot-chart-funnel-name {
+  color: var(--chart-foreground);
+}
+
+.brewbot-chart-sankey-link {
+  fill: none;
+  stroke-opacity: 0.5;
+  transition: stroke-opacity 180ms var(--brewbot-ease-out);
+}
+
+.brewbot-chart-sankey-links.is-focused .brewbot-chart-sankey-link {
+  stroke-opacity: 0.1;
+}
+
+.brewbot-chart-sankey-links.is-focused .brewbot-chart-sankey-link.is-highlighted {
+  stroke-opacity: 0.65;
+}
+
+.brewbot-chart-sankey-link-intro {
+  stroke-dasharray: 1;
+  animation: brewbot-chart-sankey-draw calc(var(--chart-reveal-duration) * 0.5) cubic-bezier(0.85, 0, 0.15, 1) both;
+}
+
+.brewbot-chart-sankey-node {
+  transition: opacity 180ms var(--brewbot-ease-out);
+}
+
+.brewbot-chart-sankey-node.is-faded {
+  opacity: 0.4;
+}
+
+.brewbot-chart-sankey-bar-intro {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brewbot-chart-sankey-grow calc(var(--chart-reveal-duration) * 0.4) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brewbot-chart-sankey-name {
+  fill: var(--chart-foreground);
+  font-size: 13px;
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.brewbot-chart-sankey-amount {
+  fill: var(--chart-label);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.brewbot-chart-sankey-name,
+.brewbot-chart-sankey-amount {
+  pointer-events: none;
+}
+
+.brewbot-chart-sankey-label-intro {
+  animation: brewbot-chart-sankey-label 400ms var(--brewbot-ease-out) both;
+}
+
+@keyframes brewbot-chart-sankey-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brewbot-chart-sankey-grow {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes brewbot-chart-sankey-label {
+  from {
+    opacity: 0;
+    transform: translateX(var(--chart-label-from, 0));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.brewbot-chart-sunburst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brewbot-chart-sunburst-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--brewbot-space-1);
+  min-height: var(--brewbot-space-8);
+  margin-bottom: var(--brewbot-space-3);
+}
+
+.brewbot-chart-sunburst-crumb-separator {
+  width: var(--brewbot-space-3);
+  height: var(--brewbot-space-3);
+  color: var(--chart-label);
+}
+
+.brewbot-chart-sunburst-crumb-current {
+  padding: 0 var(--brewbot-space-2);
+  color: var(--chart-foreground);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.brewbot-chart-sunburst-plot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.brewbot-chart-sunburst-intro {
+  animation: brewbot-chart-fade-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brewbot-chart-sunburst-segment {
+  transition: opacity 160ms var(--brewbot-ease-out);
+}
+
+.brewbot-chart-sunburst-segment.is-dimmed {
+  opacity: 0.25;
+}
+
+.brewbot-chart-sunburst-segment.is-zoomable,
+.brewbot-chart-sunburst-center.is-zoomable {
+  cursor: pointer;
+}
+
+.brewbot-chart-sunburst-hit {
+  fill: transparent;
+}
+
+.brewbot-chart-sunburst-arc {
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.brewbot-chart-sunburst-center {
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
+  stroke-width: 1;
+}
+
+.brewbot-chart-sunburst-labels {
+  pointer-events: none;
+}
+
+.brewbot-chart-sunburst-label {
+  fill: var(--chart-foreground);
+  stroke: var(--chart-surface, var(--brewbot-bg-canvas));
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 11px;
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.brewbot-chart-sunburst-details {
+  display: flex;
+  justify-content: center;
+  gap: var(--brewbot-space-2);
+  min-height: var(--brewbot-space-6);
+  margin-top: var(--brewbot-space-3);
+  color: var(--chart-label);
+  font-size: var(--brewbot-text-sm);
+  text-align: center;
+}
+
+.brewbot-chart-sunburst-details-name {
+  color: var(--chart-foreground);
+  white-space: pre;
+}
+
+.brewbot-chart-sunburst-details-value {
+  color: var(--chart-foreground);
+  font-weight: var(--brewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes brewbot-chart-funnel-enter {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brewbot-chart
+    :is(
+      .brewbot-chart-funnel-enter,
+      .brewbot-chart-funnel-label-intro,
+      .brewbot-chart-sankey-link-intro,
+      .brewbot-chart-sankey-bar-intro,
+      .brewbot-chart-sankey-label-intro,
+      .brewbot-chart-sunburst-intro
+    ) {
+    animation: none;
+  }
+
+  .brewbot-chart
+    :is(
+      .brewbot-chart-funnel-segment,
+      .brewbot-chart-funnel-cell,
+      .brewbot-chart-sankey-link,
+      .brewbot-chart-sankey-node,
+      .brewbot-chart-sunburst-segment
+    ) {
+    transition: none;
+  }
+}

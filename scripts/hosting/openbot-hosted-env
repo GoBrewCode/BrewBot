@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+[[ ${BREWBOT_HOSTED_HOST_ID:-} =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "BREWBOT_HOSTED_HOST_ID is missing." >&2; exit 1; }
+[ -n "${BREWBOT_HOSTED_CLAIM:-}" ] || { echo "BREWBOT_HOSTED_CLAIM is missing." >&2; exit 1; }
+[[ $BREWBOT_HOSTED_CLAIM =~ ^[A-Za-z0-9_-]+$ ]] || { echo "BREWBOT_HOSTED_CLAIM is not valid." >&2; exit 1; }
+
+directory="$HOME/.config/openbot-hosted"
+mkdir -p "$directory"
+chmod 0700 "$directory"
+temporary=$(mktemp "$directory/env.XXXXXX")
+printf 'BREWBOT_HOSTED_HOST_ID=%s\nBREWBOT_HOSTED_CLAIM=%s\n' "$BREWBOT_HOSTED_HOST_ID" "$BREWBOT_HOSTED_CLAIM" >"$temporary"
+mv -f "$temporary" "$directory/env"

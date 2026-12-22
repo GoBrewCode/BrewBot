@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "uniwind";
+
+@import "heroui-native/styles";
+
+@import "@brewbot/brand/tokens.css";
+@import "@brewbot/brand/tokens-native.css";
+
+@theme inline {
+  --color-sheet: var(--brewbot-bg-sheet);
+  --color-grouped: var(--brewbot-bg-grouped);
+  --color-grouped-secondary: var(--brewbot-text-grouped-secondary);
+  --color-grouped-border: var(--brewbot-border-grouped);
+  --radius-grouped: var(--brewbot-radius-grouped);
+  --color-canvas: var(--brewbot-bg-native-canvas);
+  --color-sidebar: var(--brewbot-bg-native-sidebar);
+  --color-control: var(--brewbot-bg-control);
+  --color-control-active: var(--brewbot-bg-control-active);
+  --color-raised: var(--brewbot-bg-surface-raised);
+  --color-text-secondary: var(--brewbot-text-secondary);
+  --color-text-dim: var(--brewbot-text-dim);
+  --color-accent-text: var(--brewbot-accent-text);
+  --color-success-text: var(--brewbot-success-text);
+  --color-warning-text: var(--brewbot-warning-text);
+  --color-danger-text: var(--brewbot-danger-text);
+  --color-brand-logo: var(--brewbot-logo-production);
+  --color-action: var(--brewbot-action);
+  --color-action-foreground: var(--brewbot-action-foreground);
+  --color-drawer-scrim: var(--brewbot-drawer-scrim);
+  --color-scroll-edge-overlay: var(--brewbot-scroll-edge-overlay);
+
+  --text-display: 2rem;
+  --text-display--line-height: 2.375rem;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.875rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  --tracking-openbot-tight: var(--brewbot-tracking-tight);
+  --tracking-openbot-wide: var(--brewbot-tracking-wide);
+}
+
+@theme static {
+  --color-accent-hover: color-mix(in oklab, var(--brewbot-action) 90%, var(--brewbot-action-foreground) 10%);
+}
+
+@layer components {
+  .button__root--variant-primary {
+    background-color: var(--color-action);
+  }
+
+  .button__label--variant-primary {
+    color: var(--color-action-foreground);
+  }
+
+  .button__label--variant-secondary {
+    color: var(--color-default-foreground);
+    font-family: var(--font-semibold);
+    font-weight: 600;
+  }
+
+  .menu__content,
+  .menu__content-background,
+  .sub-menu__root,
+  .sub-menu__background {
+    border-radius: 1.5rem;
+  }
+
+  .menu__item,
+  .sub-menu__trigger {
+    padding-block: calc(var(--spacing) * 2.5);
+    border-radius: 1rem;
+  }
+
+  .menu__item-title {
+    font-family: var(--font-normal);
+    font-weight: 400;
+  }
+}
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    @variant dark {
+      --background: var(--brewbot-bg-native-canvas);
+      --overlay: var(--brewbot-bg-surface-raised);
+    }
+
+    --foreground: var(--brewbot-text-primary);
+    --surface: var(--brewbot-bg-surface);
+    --surface-foreground: var(--brewbot-text-primary);
+    --surface-secondary: var(--brewbot-bg-control);
+    --surface-secondary-foreground: var(--brewbot-text-primary);
+    --surface-tertiary: var(--brewbot-bg-surface-raised);
+    --surface-tertiary-foreground: var(--brewbot-text-primary);
+    --overlay-foreground: var(--brewbot-text-primary);
+    --backdrop: var(--brewbot-bg-overlay);
+    --muted: var(--brewbot-text-muted);
+    --default: var(--brewbot-bg-control);
+    --default-foreground: var(--brewbot-text-primary);
+    --accent: var(--brewbot-accent);
+    --accent-foreground: var(--brewbot-text-on-accent);
+    --success: var(--brewbot-success);
+    --success-foreground: var(--brewbot-text-on-status);
+    --warning: var(--brewbot-warning);
+    --warning-foreground: var(--brewbot-text-on-status);
+    --danger: var(--brewbot-danger);
+    --danger-foreground: var(--brewbot-text-on-accent);
+    --border: var(--brewbot-border);
+    --separator: var(--brewbot-border-strong);
+    --focus: var(--brewbot-accent);
+    --link: var(--brewbot-accent-text);
+    --field-background: var(--brewbot-bg-control);
+    --field-foreground: var(--brewbot-text-primary);
+    --field-placeholder: var(--brewbot-text-muted);
+    --field-border: var(--brewbot-border-strong);
+
+    --radius: 0.25rem;
+    --field-radius: 0.75rem;
+    --surface-shadow: var(--brewbot-shadow-card);
+    --overlay-shadow: var(--brewbot-shadow-overlay);
+    --field-shadow: 0 0 0 0 transparent inset;
+  }
+}
+
+@media ios {
+  :root {
+    --font-sans: Inter;
+    --font-normal: Inter;
+    --font-medium: Inter;
+    --font-semibold: Inter;
+    --font-bold: Inter;
+    --font-mono: ui-monospace;
+  }
+}
+
+@media android {
+  :root {
+    --font-sans: Inter;
+    --font-normal: Inter;
+    --font-medium: Inter;
+    --font-semibold: Inter;
+    --font-bold: Inter;
+    --font-mono: monospace;
+  }
+}

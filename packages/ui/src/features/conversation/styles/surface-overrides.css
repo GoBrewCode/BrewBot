@@ -1,0 +1,76 @@
+.settings-panel,
+.browser-panel,
+.remote-desktop-workspace {
+  background: var(--brewbot-bg-canvas);
+}
+
+.composer-reply-preview {
+  border-color: var(--brewbot-border);
+  background: var(--brewbot-bg-surface);
+  color: var(--brewbot-text-primary);
+}
+
+.message-reaction-pill {
+  border-color: var(--brewbot-border);
+  background: transparent;
+  color: var(--brewbot-text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .message-reaction-pill:not(.message-reaction-pill-readonly):hover {
+    background: var(--brewbot-hover);
+  }
+}
+
+.composer,
+.direct-composer {
+  background: var(--brewbot-bg-surface);
+}
+
+.direct-composer > button:hover:not(:disabled) {
+  background: var(--brewbot-accent-hover);
+}
+
+.remote-desktop-stage,
+.remote-desktop-viewer {
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-secondary);
+}
+
+.remote-desktop-header {
+  background: var(--brewbot-bg-sidebar);
+}
+
+.voice-button:active,
+.voice-button-active:active {
+  transform: scale(0.97);
+}
+
+.provider-model-search {
+  height: var(--brewbot-control-md);
+  flex-shrink: 0;
+  margin-bottom: var(--ui-menu-padding);
+  border-color: transparent;
+  border-radius: var(--ui-menu-item-radius);
+  background: var(--ui-menu-item-hover);
+  padding-inline: var(--ui-menu-inset);
+  font-size: var(--brewbot-text-md);
+}
+
+.provider-model-search:focus-visible {
+  border-color: var(--ui-menu-edge);
+}
+
+.provider-model-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.provider-model-group {
+  padding: var(--brewbot-space-2) var(--ui-menu-inset) var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  font-weight: 500;
+}

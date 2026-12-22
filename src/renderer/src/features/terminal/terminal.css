@@ -1,0 +1,40 @@
+.agent-terminal-pane {
+  overflow: hidden;
+}
+
+.agent-terminal-cwd {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--brewbot-text-muted);
+  font-family: var(--brewbot-font-mono);
+  font-size: var(--brewbot-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-terminal-alert {
+  margin: var(--brewbot-space-2) var(--brewbot-space-3) 0;
+}
+
+.agent-terminal-host {
+  min-height: 0;
+  flex: 1;
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+}
+
+.agent-terminal-host .xterm {
+  height: 100%;
+}
+
+.agent-terminal-exit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+}

@@ -1,0 +1,43 @@
+.brewbot-chart-candlestick {
+  --chart-candle-up: var(--chart-3);
+  --chart-candle-down: var(--chart-8);
+  --chart-candle-volume-opacity: 0.35;
+  --chart-candle-fade: var(--brewbot-duration-normal);
+  --chart-candle-grow: 800ms;
+}
+
+.brewbot-chart-candle {
+  transition: opacity var(--chart-candle-fade) var(--brewbot-ease-in-out);
+}
+
+.brewbot-chart-candle.is-dimmed {
+  opacity: var(--chart-dim-opacity);
+}
+
+.brewbot-chart-candle-body {
+  stroke-width: 1;
+}
+
+.brewbot-chart-candle-volume {
+  opacity: var(--chart-candle-volume-opacity);
+}
+
+.brewbot-chart-candle-enter {
+  animation: brewbot-chart-fade-in var(--brewbot-duration-normal) var(--brewbot-ease-out) var(--chart-candle-delay) both;
+}
+
+.brewbot-chart-candle-enter > rect {
+  transform-box: view-box;
+  animation: brewbot-chart-grow-y var(--chart-candle-grow) var(--brewbot-ease-out) var(--chart-candle-delay) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brewbot-chart-candlestick .brewbot-chart-candle-enter,
+  .brewbot-chart-candlestick .brewbot-chart-candle-enter > rect {
+    animation: none;
+  }
+
+  .brewbot-chart-candlestick .brewbot-chart-candle {
+    transition: none;
+  }
+}

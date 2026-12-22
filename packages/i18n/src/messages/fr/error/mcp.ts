@@ -1,0 +1,31 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/error/mcp";
+
+export const messages = {
+  "error.mcp.publicAddressUnavailable": "L’adresse HTTPS publique n’est pas prête. Réessayez dans une minute.",
+  "error.mcp.redirectByName": "Cette adresse n’est pas accessible par un nom.",
+  "error.mcp.redirectNotSignIn": "Cette adresse ne fait pas partie d’une connexion.",
+  "error.mcp.redirectRefused": "La connexion a été refusée. Revenez à BrewBot, puis réessayez.",
+  "error.mcp.redirectNoSignIn": "Cette connexion n’est plus active. Revenez dans BrewBot et relancez la connexion.",
+  "error.mcp.redirectNotWaiting":
+    "BrewBot sur cet ordinateur n’attend pas cette connexion. Si vous l’avez lancée dans l’application web BrewBot, dans l’application mobile ou sur un autre ordinateur, copiez l’adresse complète de cette page depuis la barre d’adresse et collez-la dans la fenêtre de connexion de cet appareil. Si vous l’avez lancée sur cet ordinateur, revenez dans BrewBot et relancez la connexion.",
+  "error.mcp.redirectSignedIn": "BrewBot est connecté. Vous pouvez fermer cette fenêtre.",
+  "error.mcp.redirectNotSaved": "La connexion n’a pas abouti. Revenez dans BrewBot pour en voir la raison.",
+  "error.mcp.signInFileUnreadable": "Impossible de lire le fichier de connexion MCP.",
+  "error.mcp.signInFileTooLarge": "Le fichier de connexion MCP est trop volumineux.",
+  "error.mcp.unsupported": "Ce serveur ne prend pas en charge les serveurs MCP.",
+  "error.mcp.signInOnHost": "La connexion à un serveur MCP ne fonctionne que dans BrewBot sur l’ordinateur hôte.",
+  "error.mcp.signInPageOnServer":
+    "Cette page de connexion s’ouvre uniquement sur le serveur. Demandez à un propriétaire ou à un administrateur du serveur de se connecter.",
+  "error.mcp.signInPageOnServerSwitch":
+    "Cette page de connexion s’ouvre uniquement sur le serveur. Passez à ce serveur, puis choisissez à nouveau Se connecter.",
+  "error.mcp.signInAppUnsupported":
+    "Ce serveur ne prend pas en charge les apps de connexion. Mettez à jour BrewBot sur l’hôte.",
+  "error.mcp.redirectRelayed": "BrewBot a envoyé la connexion au serveur. Vous pouvez fermer cette fenêtre.",
+  "error.mcp.relayEnded": "Cette connexion est terminée. Relancez-la.",
+  "error.mcp.signInLinkNotReady": "La page de connexion n’est pas encore ouverte. Réessayez dans un instant.",
+  "error.mcp.relayNoState":
+    "La page de connexion du serveur ne protège pas son adresse de retour : BrewBot ne l’ouvre donc pas sur cet ordinateur.",
+  "error.mcp.relayAddressInvalid":
+    "Ce n’est pas l’adresse de fin de cette connexion. Copiez l’adresse complète depuis le navigateur.",
+} as const satisfies PartialTranslation<typeof source>;

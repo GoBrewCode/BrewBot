@@ -1,0 +1,5 @@
+[Unit]
+Description=BrewBot CI runner VMs
+
+[Slice]
+CPUWeight=50

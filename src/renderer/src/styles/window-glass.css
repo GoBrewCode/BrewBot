@@ -1,0 +1,449 @@
+:root[data-brewbot-window-glass] {
+  --window-glass-frame: color-mix(in srgb, var(--window-solid-frame) 78%, transparent);
+  --window-glass-card: color-mix(in srgb, var(--window-solid-canvas) 30%, transparent);
+  --window-glass-muted: color-mix(in srgb, var(--brewbot-text-muted), var(--brewbot-text-primary) 36%);
+
+  --window-glass-canvas: color-mix(in srgb, var(--brewbot-bg-canvas) 25%, transparent);
+  --window-glass-sidebar: color-mix(in srgb, var(--brewbot-bg-sidebar) 25%, transparent);
+  --window-glass-frame-fill: color-mix(in srgb, var(--brewbot-bg-frame) 30%, transparent);
+  --window-glass-sheet: color-mix(in srgb, var(--brewbot-bg-sheet) 35%, transparent);
+  --window-glass-sheet-inset: color-mix(in srgb, var(--brewbot-bg-sheet-inset) 25%, transparent);
+  --window-glass-grouped: color-mix(in srgb, var(--brewbot-bg-grouped) 35%, transparent);
+  --window-glass-surface: color-mix(in srgb, var(--brewbot-bg-surface) 55%, transparent);
+  --window-glass-surface-raised: color-mix(in srgb, var(--brewbot-bg-surface-raised) 60%, transparent);
+  --window-glass-control: color-mix(in srgb, var(--brewbot-bg-control) 55%, transparent);
+  --window-glass-control-hover: color-mix(in srgb, var(--brewbot-bg-control-hover) 65%, transparent);
+  --window-glass-control-active: color-mix(in srgb, var(--brewbot-bg-control-active) 75%, transparent);
+  --window-glass-tabs-bar: color-mix(in srgb, var(--brewbot-tabs-bar-bg) 35%, transparent);
+  --window-glass-tabs-pill: color-mix(in srgb, var(--brewbot-tabs-pill-bg) 45%, transparent);
+
+  --window-solid-canvas: oklch(from var(--brewbot-bg-canvas) l c h / 1);
+  --window-solid-sidebar: oklch(from var(--brewbot-bg-sidebar) l c h / 1);
+  --window-solid-frame: oklch(from var(--brewbot-bg-frame) l c h / 1);
+  --window-solid-sheet: oklch(from var(--brewbot-bg-sheet) l c h / 1);
+  --window-solid-sheet-inset: oklch(from var(--brewbot-bg-sheet-inset) l c h / 1);
+  --window-solid-grouped: oklch(from var(--brewbot-bg-grouped) l c h / 1);
+  --window-solid-surface: oklch(from var(--brewbot-bg-surface) l c h / 1);
+  --window-solid-surface-raised: oklch(from var(--brewbot-bg-surface-raised) l c h / 1);
+  --window-solid-control: oklch(from var(--brewbot-bg-control) l c h / 1);
+  --window-solid-control-hover: oklch(from var(--brewbot-bg-control-hover) l c h / 1);
+  --window-solid-control-active: oklch(from var(--brewbot-bg-control-active) l c h / 1);
+  --window-solid-tabs-bar: oklch(from var(--brewbot-tabs-bar-bg) l c h / 1);
+  --window-solid-tabs-pill: oklch(from var(--brewbot-tabs-pill-bg) l c h / 1);
+  --ui-popover-frost: 100%;
+  --ui-popover-frost-filter: none;
+}
+
+:root[data-brewbot-window-glass] .app-window {
+  --brewbot-text-muted: var(--window-glass-muted);
+  --brewbot-text-readable: var(--window-glass-muted);
+  --brewbot-settings-text-muted: var(--window-glass-muted);
+  --brewbot-text-grouped-secondary: var(--window-glass-muted);
+  --brewbot-bg-canvas: var(--window-glass-canvas);
+  --brewbot-bg-sidebar: var(--window-glass-sidebar);
+  --brewbot-bg-frame: var(--window-glass-frame-fill);
+  --brewbot-bg-sheet: var(--window-glass-sheet);
+  --brewbot-bg-sheet-inset: var(--window-glass-sheet-inset);
+  --brewbot-bg-grouped: var(--window-glass-grouped);
+  --brewbot-bg-surface: var(--window-glass-surface);
+  --brewbot-bg-surface-raised: var(--window-glass-surface-raised);
+  --brewbot-bg-control: var(--window-glass-control);
+  --brewbot-bg-control-hover: var(--window-glass-control-hover);
+  --brewbot-bg-control-active: var(--window-glass-control-active);
+  --brewbot-tabs-bar-bg: var(--window-glass-tabs-bar);
+  --brewbot-tabs-pill-bg: var(--window-glass-tabs-pill);
+  --brewbot-queue-surface: var(--brewbot-bg-surface);
+  --background: var(--brewbot-bg-canvas);
+  --surface: var(--brewbot-bg-surface);
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  :is(
+    [data-popper-positioner],
+    [role="dialog"],
+    [role="alertdialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    .ui-popover-menu-surface,
+    .mention-picker,
+    .chat-search,
+    .subagents-dock-bar,
+    .scroll-to-latest,
+    .side-panel-drop,
+    .attachment-drop-overlay,
+    .agent-folders-chat-drop,
+    .browser-preview-open-label,
+    .browser-takeover-preview-open-label,
+    .chat-visual-box:popover-open,
+    .file-preview-truncated,
+    .library-pill,
+    .skills-marketplace-error,
+    .media-generation-chip,
+    .agent-settings-avatar-badge,
+    .profile-edit-photo-badge,
+    .server-install-card-badge,
+    .server-rail-muted,
+    .app-loading,
+    .server-onboarding-screen,
+    .sidebar-agent-drag-preview,
+    .sidebar-person-drag-preview,
+    .sidebar-section-drag-preview,
+    .crm-drawer
+  ) {
+  --brewbot-bg-canvas: var(--window-solid-canvas);
+  --brewbot-bg-sidebar: var(--window-solid-sidebar);
+  --brewbot-bg-frame: var(--window-solid-frame);
+  --brewbot-bg-sheet: var(--window-solid-sheet);
+  --brewbot-bg-sheet-inset: var(--window-solid-sheet-inset);
+  --brewbot-bg-grouped: var(--window-solid-grouped);
+  --brewbot-bg-surface: var(--window-solid-surface);
+  --brewbot-bg-surface-raised: var(--window-solid-surface-raised);
+  --brewbot-bg-control: var(--window-solid-control);
+  --brewbot-bg-control-hover: var(--window-solid-control-hover);
+  --brewbot-bg-control-active: var(--window-solid-control-active);
+  --brewbot-tabs-bar-bg: var(--window-solid-tabs-bar);
+  --brewbot-tabs-pill-bg: var(--window-solid-tabs-pill);
+  --brewbot-queue-surface: var(--brewbot-bg-surface);
+  --background: var(--brewbot-bg-canvas);
+  --surface: var(--brewbot-bg-surface);
+}
+
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-top] .crm-sheet thead :is(th, td),
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-bottom] .crm-sheet tfoot td,
+:root[data-brewbot-window-glass]
+  .app-window
+  .crm-sheet-scroll[data-fade-left]
+  .crm-sheet
+  :is(.crm-sheet-index, :is(th, td):nth-child(2)),
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-right] .crm-sheet .crm-sheet-action {
+  --crm-sheet-bg: var(--window-solid-canvas);
+}
+
+@supports (animation-timeline: view()) {
+  :root[data-brewbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+    --brewbot-bg-sidebar: transparent;
+  }
+
+  :root[data-brewbot-window-glass]
+    .app-window
+    .sidebar:not(.sidebar-compact)
+    .sidebar-folder[data-sticky-level]
+    > .sidebar-section-collapse:not([data-collapsed])
+    > .sidebar-section-body {
+    animation-name: sidebar-folder-body-under-header;
+    animation-fill-mode: forwards;
+    animation-timing-function: linear;
+    animation-timeline: view(block 32px 0px);
+    animation-range: exit-crossing;
+  }
+
+  :root[data-brewbot-window-glass]
+    .app-window
+    .sidebar:not(.sidebar-compact)
+    .sidebar-folder[data-sticky-level="1"]
+    > .sidebar-section-collapse:not([data-collapsed])
+    > .sidebar-section-body {
+    animation-timeline: view(block 64px 0px);
+  }
+
+  :root[data-brewbot-window-glass]
+    .app-window
+    .sidebar:not(.sidebar-compact)
+    .sidebar-folder[data-sticky-level="2"]
+    > .sidebar-section-collapse:not([data-collapsed])
+    > .sidebar-section-body {
+    animation-timeline: view(block 96px 0px);
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  :root[data-brewbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+    --brewbot-bg-sidebar: var(--window-solid-sidebar);
+  }
+}
+
+@keyframes sidebar-folder-body-under-header {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+:root[data-brewbot-window-glass] .app-window :is(.agent-row-agent-status, .ui-bubble-reactions) {
+  --brewbot-bg-surface: var(--window-solid-surface);
+}
+
+:root[data-brewbot-window-glass] body {
+  background: transparent;
+}
+
+:root[data-brewbot-window-glass] .app-window {
+  --window-frame: var(--window-glass-frame);
+}
+
+:root[data-brewbot-window-glass] .chat-backdrop + .app-window {
+  --window-frame: color-mix(in srgb, var(--window-solid-frame) 50%, transparent);
+}
+
+:root[data-brewbot-window-glass] .sidebar .agent-row-active {
+  --sidebar-row-selected: color-mix(in srgb, var(--brewbot-text-primary) 10%, transparent);
+  --brewbot-text-muted: var(--brewbot-text-secondary);
+  --brewbot-text-readable: var(--brewbot-text-secondary);
+  background: var(--sidebar-row-selected);
+}
+
+:root[data-brewbot-window-glass] .app-window .composer:not(:focus-within) {
+  border-color: color-mix(in srgb, var(--brewbot-text-primary) 14%, transparent);
+}
+
+@media (max-width: 720px) {
+  :root[data-brewbot-window-glass] .app-window > .app-frame-edge:not(.app-frame-edge-layout) {
+    background: var(--window-glass-card);
+  }
+}
+
+:root[data-brewbot-window-glass] .chat-backdrop + .app-window > .app-frame-edge-layout > .sidebar::after {
+  position: absolute;
+  z-index: -1;
+  inset: var(--left-header-height) 0 0;
+  border-start-start-radius: calc(var(--brewbot-radius-card) - 1px);
+  border-end-start-radius: calc(var(--brewbot-radius-card) - 1px);
+  background: color-mix(in srgb, var(--window-solid-sidebar) 50%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout,
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout > .server-rail {
+  background: transparent;
+}
+
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout::before,
+:root[data-brewbot-window-glass]
+  .app-window
+  > .app-frame-edge-layout
+  .side-panel-maximized
+  > :is(.settings-panel, .browser-panel) {
+  background: var(--window-glass-card);
+}
+
+:root[data-brewbot-window-glass]
+  .chat-backdrop
+  + .app-window
+  > .app-frame-edge-layout[data-window-page-kind="settings"]::before {
+  background: var(--window-glass-surface-raised);
+}
+
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge > .sidebar,
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge :is(.channel-empty, .channel-title),
+:root[data-brewbot-window-glass]
+  .app-window
+  > .app-frame-edge
+  > .sidebar
+  :is(.sidebar-section-agent-drop-target, .sidebar-pinned-group-agent-drop-target)
+  > * {
+  --agent-avatar-outline: transparent;
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  > .app-frame-edge
+  > .sidebar
+  .agent-row:not(:hover, .agent-row-active)
+  .channel-avatar-cluster
+  .agent-avatar:has(> .bloub-avatar-svg image),
+:root[data-brewbot-window-glass]
+  .app-window
+  > .app-frame-edge
+  > .sidebar
+  .agent-list[data-sidebar-dragging]
+  .agent-row:hover:not(.agent-row-active)
+  .channel-avatar-cluster
+  .agent-avatar:has(> .bloub-avatar-svg image) {
+  filter: none;
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  > .app-frame-edge
+  :is(.channel-empty, .channel-title)
+  .channel-avatar
+  .agent-avatar
+  + .agent-avatar {
+  margin-inline-start: 0;
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  :is(.schedule-pane, .agent-usage, .tasks-page, .workflows-notice, .settings-page-content .agent-files-view) {
+  background: transparent;
+}
+
+:root[data-brewbot-window-glass] .app-window .tasks-page-composer.composer-wrap {
+  background: transparent;
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  .tasks-page:not([data-empty])
+  > .tasks-page-scroll[data-composer-stuck]
+  .tasks-page-composer.composer-wrap {
+  background: var(--window-glass-card);
+}
+
+:root[data-brewbot-window-glass][data-brewbot-no-blur]
+  .app-window
+  :is(
+    .marketplace-skill-group-bar,
+    .agent-instructions-bar,
+    .tasks-page:not([data-empty]) > .tasks-page-scroll[data-composer-stuck] .tasks-page-composer.composer-wrap
+  ) {
+  background: var(--window-solid-canvas);
+}
+
+:root[data-brewbot-window-glass][data-brewbot-no-blur] .app-window :is(.trace-row[data-parent], .trace-axis-row) {
+  --trace-surface: var(--window-solid-surface);
+}
+
+:root[data-brewbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::before {
+  background: linear-gradient(to bottom, var(--window-glass-card) 28%, transparent 100%);
+}
+
+:root[data-brewbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::after {
+  background: linear-gradient(to top, var(--window-glass-card) 28%, transparent 100%);
+}
+
+:root[data-brewbot-window-glass] .app-window .settings-panel-content.scroll-fade-top .agent-instructions-bar {
+  background: var(--window-solid-canvas);
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  :is(
+    .marketplace-skill-group-bar,
+    .settings-panel-content:not(.scroll-fade-top) .agent-instructions-bar,
+    .tasks-page:not([data-empty]) > .tasks-page-scroll[data-composer-stuck] .tasks-page-composer.composer-wrap,
+    .trace-row[data-parent],
+    .trace-axis-row
+  ) {
+  backdrop-filter: blur(var(--brewbot-space-4));
+}
+
+:root[data-brewbot-window-glass] .app-window .composer-stack {
+  clip-path: inset(0 0 var(--composer-stack-overlap) 0);
+}
+
+:root[data-brewbot-window-glass] .app-window .wfn-stage {
+  --wfn-glass: color-mix(in srgb, var(--window-solid-surface-raised) 75%, transparent);
+  --wfn-card: var(--window-solid-canvas);
+  --wfn-field: var(--window-solid-surface-raised);
+  --wfn-port: color-mix(in srgb, var(--brewbot-text-primary) 10%, var(--window-solid-canvas));
+}
+
+:root[data-brewbot-window-glass][data-brewbot-no-blur] :is(.wfn-stage, .wfn-menu, .wfn-popover) {
+  --wfn-glass: var(--window-solid-surface-raised);
+}
+
+:root[data-brewbot-window-glass][data-brewbot-no-blur] .wfn-strip :is(button, .wfn-strip-item) {
+  background-color: var(--wfn-glass);
+}
+
+:root[data-brewbot-window-glass] .app-window .wfn-composer {
+  --wfn-composer-surface: var(--wfn-glass);
+  backdrop-filter: var(--wfn-glass-blur);
+}
+
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="light"] .app-window .wfn-stage {
+  --wfn-card: var(--window-solid-surface);
+  --wfn-field: var(--window-solid-control-hover);
+}
+
+:root[data-brewbot-window-glass] .app-window .ui-bubble.message-bubble-colored > .ui-bubble-content {
+  --brewbot-bg-canvas: var(--window-glass-canvas);
+  --brewbot-bg-sidebar: var(--window-glass-sidebar);
+  --brewbot-bg-surface: var(--window-glass-surface);
+  --brewbot-bg-surface-raised: var(--window-glass-surface-raised);
+  --brewbot-bg-control: var(--window-glass-control);
+  --brewbot-bg-control-hover: var(--window-glass-control-hover);
+  --brewbot-bg-control-active: var(--window-glass-control-active);
+}
+
+:root[data-brewbot-window-glass] .app-window .ui-bubble.message-bubble-member > .ui-bubble-content {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--message-author-color, var(--brewbot-accent)) 22%, var(--window-solid-surface-raised)) 60%,
+    transparent
+  );
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  .message-entry-agent
+  .ui-bubble-variant-muted.message-bubble-colored
+  > .ui-bubble-content,
+:root[data-brewbot-window-glass]
+  .app-window
+  .agent-dock-bubble.ui-bubble-variant-muted.message-bubble-colored
+  > .ui-bubble-content {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--message-chat-color) var(--message-bubble-tint-amount), var(--window-solid-surface)) 55%,
+    transparent
+  );
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  .message-entry-user
+  .ui-bubble.message-bubble-colored
+  > .ui-bubble-content {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--message-chat-color) var(--message-bubble-tint-amount), var(--window-solid-surface-raised))
+      60%,
+    transparent
+  );
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  .message-entry-user
+  .ui-bubble.message-bubble-colored.message-bubble-solid
+  > .ui-bubble-content {
+  --message-solid-text: var(--brewbot-bubble-tone-light);
+  --message-solid-surface: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--brewbot-text-primary) var(--message-surface-lift), var(--message-chat-color)) 45%,
+    transparent
+  );
+  --brewbot-bg-canvas: var(--message-solid-surface);
+  --brewbot-bg-sidebar: var(--message-solid-surface);
+  --brewbot-bg-surface: var(--message-solid-surface);
+  --brewbot-bg-surface-raised: var(--message-solid-surface);
+  --brewbot-bg-control: var(--message-solid-surface);
+  --brewbot-bg-control-hover: var(--message-solid-surface);
+  --brewbot-bg-control-active: var(--message-solid-surface);
+  background: oklch(from var(--message-chat-color) min(l, 0.51) c h / var(--message-glass-solid-opacity, 65%));
+}
+
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="light"]
+  .app-window
+  .message-entry-user
+  .ui-bubble.message-bubble-colored.message-bubble-solid
+  > .ui-bubble-content {
+  --message-glass-solid-opacity: 90%;
+}
+
+:root[data-brewbot-window-glass]
+  .app-window
+  .message-entry-user
+  .ui-bubble.message-bubble-colored.message-bubble-solid.message-bubble-solid-dark-text
+  > .ui-bubble-content {
+  --message-solid-text: var(--brewbot-paper-text);
+  background: oklch(from var(--message-chat-color) max(l, 0.68) c h / 90%);
+}

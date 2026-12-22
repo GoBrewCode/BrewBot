@@ -1,0 +1,85 @@
+.reference-chip,
+.composer-mention-token {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--brewbot-space-6);
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--brewbot-space-1);
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--brewbot-radius-sm);
+  background: var(--brewbot-border);
+  padding-block: var(--brewbot-space-1);
+  padding-inline: var(--brewbot-space-1) var(--brewbot-space-1-5);
+  color: var(--brewbot-text-primary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: 500;
+  line-height: var(--brewbot-space-4);
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.reference-chip[data-kind="dashboard"],
+.reference-chip[data-kind="mcp"],
+.reference-chip[data-kind="plugin"],
+.reference-chip[data-kind="skill"] {
+  background: var(--brewbot-accent-soft);
+  color: var(--brewbot-accent-text);
+}
+
+.reference-chip:is([data-kind="tab"], [data-kind="thread"], [data-kind="dashboard"]) {
+  max-width: min(260px, 100%);
+}
+
+button.reference-chip[data-kind="dashboard"]:hover {
+  background: color-mix(in srgb, var(--brewbot-accent-text) 22%, transparent);
+}
+
+.reference-chip[data-kind="quote"] {
+  max-width: min(240px, 100%);
+  font-weight: 450;
+}
+
+.reference-chip[data-kind="agent"]:hover,
+button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thread"]):hover {
+  background: var(--brewbot-border-strong);
+  color: var(--brewbot-text-primary);
+}
+
+.reference-chip .reference-chip-icon {
+  display: inline-grid;
+  width: var(--brewbot-space-4);
+  height: var(--brewbot-space-4);
+  flex: 0 0 var(--brewbot-space-4);
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--brewbot-radius-xs);
+  color: inherit;
+}
+
+.reference-chip .reference-chip-icon:has(> svg.brewbot-icon) {
+  overflow: visible;
+}
+
+.reference-chip-icon > img,
+.reference-chip-icon > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:is(.message-reference-chip, .composer-mention-token) .reference-chip-icon > svg.brewbot-icon {
+  width: var(--brewbot-icon-xs);
+  height: var(--brewbot-icon-xs);
+}
+
+.reference-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,142 @@
+:root[data-brewbot-color-scheme="light"] {
+  color-scheme: light;
+
+  --brewbot-onboarding-free: #4b3a6e;
+  --brewbot-onboarding-more: #b33b0c;
+  --brewbot-bg-canvas: #f5f5f6;
+  --brewbot-bg-canvas-clear: rgba(245, 245, 246, 0);
+  --brewbot-bg-frame: #e8e8eb;
+  --brewbot-bg-sidebar: #f5f5f6;
+  --brewbot-bg-native-sidebar: #f5f5f6;
+  --brewbot-bg-sheet: #ffffff;
+  --brewbot-bg-sheet-inset: #f0f0f2;
+  --brewbot-bg-grouped: #ffffff;
+  --brewbot-text-grouped-secondary: #6b6b70;
+  --brewbot-border-grouped: #e3e3e6;
+  --brewbot-marketplace-detail-bg: #ececee;
+  --brewbot-bg-surface: #ffffff;
+  --brewbot-bg-surface-raised: #fcfcfc;
+  --brewbot-bg-control: #ffffff;
+  --brewbot-bg-control-hover: #f0f0f2;
+  --brewbot-bg-control-active: #e8e8eb;
+  --brewbot-tabs-bar-bg: #ececee;
+  --brewbot-tabs-pill-bg: #ffffff;
+  --brewbot-bg-overlay: rgba(245, 245, 246, 0.92);
+  --brewbot-dialog-overlay: rgba(20, 20, 20, 0.12);
+  --brewbot-dialog-ring: rgba(20, 20, 20, 0.1);
+  --brewbot-bg-glass: rgba(255, 255, 255, 0.76);
+  --brewbot-glass-surface: rgba(20, 20, 20, 0.04);
+  --brewbot-glass-surface-hover: rgba(20, 20, 20, 0.07);
+  --brewbot-glass-border: rgba(20, 20, 20, 0.12);
+  --brewbot-glass-highlight: rgba(255, 255, 255, 0.6);
+  --brewbot-glass-shadow: transparent;
+  --brewbot-scroll-edge-overlay: rgba(245, 245, 246, 0.72);
+
+  --brewbot-border: rgba(20, 20, 20, 0.07);
+  --brewbot-border-strong: rgba(20, 20, 20, 0.1);
+  --brewbot-image-outline: rgba(20, 20, 20, 0.1);
+  --brewbot-hover: rgba(20, 20, 20, 0.05);
+
+  --brewbot-text-primary: #141414;
+  --brewbot-text-secondary: #3a3a3c;
+  --brewbot-text-muted: #6b6b70;
+  --brewbot-text-dim: #8e8e93;
+  --brewbot-text-placeholder: #5c5c61;
+  --brewbot-text-readable: rgba(20, 20, 20, 0.6);
+  --brewbot-settings-text-muted: rgba(20, 20, 20, 0.6);
+
+  --brewbot-surface-light: #1c1c1e;
+  --brewbot-text-on-light: #ffffff;
+  --brewbot-text-muted-on-light: rgba(255, 255, 255, 0.64);
+  --brewbot-text-dim-on-light: rgba(255, 255, 255, 0.4);
+  --brewbot-border-on-light: rgba(255, 255, 255, 0.16);
+
+  --brewbot-accent-hover: #006ad4;
+  --brewbot-accent-text: #0064c8;
+  --brewbot-accent-soft: rgba(0, 124, 247, 0.12);
+  --brewbot-accent-strong: rgba(0, 124, 247, 0.26);
+
+  --brewbot-chart-series-codex: #8e4fc0;
+  --brewbot-chart-series-grok: #16849b;
+  --brewbot-chart-series-extra-1: #c4336b;
+  --brewbot-chart-series-extra-2: #148a61;
+  --brewbot-chart-series-extra-3: #a86f00;
+  --brewbot-chart-series-extra-4: #2f74c9;
+  --brewbot-chart-storage-workspaces: #2f74c9;
+  --brewbot-chart-storage-files: #c64d1d;
+  --brewbot-chart-storage-chats: #148a61;
+  --brewbot-chart-storage-downloads: #6f62d6;
+  --brewbot-chart-storage-runtimes: #a86f00;
+  --brewbot-chart-1: #5752e8;
+  --brewbot-chart-2: #ad7300;
+  --brewbot-chart-3: #803ca5;
+  --brewbot-chart-4: #54717b;
+  --brewbot-chart-5: #25262a;
+  --brewbot-chart-6: #087c76;
+  --brewbot-chart-7: #b33870;
+  --brewbot-chart-8: #c55019;
+  --brewbot-chart-positive: #007a5c;
+  --brewbot-chart-negative: #c73648;
+  --brewbot-chart-surface: var(--brewbot-bg-surface);
+  --brewbot-chart-grid: rgba(71, 83, 106, 0.14);
+  --brewbot-chart-baseline: rgba(71, 83, 106, 0.26);
+  --brewbot-chart-crosshair: rgba(63, 64, 86, 0.55);
+  --brewbot-chart-band-hover: rgba(20, 20, 20, 0.045);
+  --brewbot-chart-area-blend: normal;
+  --brewbot-chart-area-opacity: 0.2;
+  --brewbot-chart-focus-fill-opacity: 0.35;
+
+  --brewbot-success: #1fa85a;
+  --brewbot-success-text: #187a41;
+  --brewbot-success-soft: rgba(31, 168, 90, 0.12);
+  --brewbot-success-wash: rgba(31, 168, 90, 0.06);
+  --brewbot-warning: #f08a00;
+  --brewbot-warning-text: #9c5200;
+  --brewbot-warning-soft: rgba(240, 138, 0, 0.14);
+  --brewbot-approval-badge-soft: rgba(240, 138, 0, 0.18);
+  --brewbot-danger: #e8222d;
+  --brewbot-danger-hover: #f04a53;
+  --brewbot-danger-text: #c0141d;
+  --brewbot-danger-soft: rgba(232, 34, 45, 0.12);
+  --brewbot-danger-soft-hover: rgba(232, 34, 45, 0.2);
+  --brewbot-danger-focus: rgba(232, 34, 45, 0.36);
+  --brewbot-danger-border: rgba(232, 34, 45, 0.45);
+
+  --brewbot-question-option: #16849b;
+  --brewbot-question-option-soft: rgba(22, 132, 155, 0.12);
+  --brewbot-question-option-hover: rgba(22, 132, 155, 0.18);
+  --brewbot-question-option-pressed: rgba(22, 132, 155, 0.24);
+  --brewbot-question-badge-text: #0f6a7d;
+  --brewbot-question-badge-soft: rgba(22, 132, 155, 0.14);
+  --brewbot-message-badge-text: #0a5fb8;
+  --brewbot-message-badge-soft: rgba(0, 124, 247, 0.12);
+  --brewbot-badge-new: #e0004a;
+  --brewbot-badge-new-soft: rgba(224, 0, 74, 0.12);
+
+  --brewbot-file-blue: #1a66c4;
+  --brewbot-file-blue-soft: rgba(31, 111, 209, 0.12);
+  --brewbot-file-yellow: #9c5200;
+  --brewbot-file-yellow-soft: rgba(240, 138, 0, 0.14);
+  --brewbot-file-orange: #a8521a;
+  --brewbot-file-orange-soft: rgba(181, 90, 31, 0.12);
+  --brewbot-file-teal: #127589;
+  --brewbot-file-teal-soft: rgba(22, 132, 155, 0.12);
+  --brewbot-file-green: #187a41;
+  --brewbot-file-green-soft: rgba(31, 168, 90, 0.12);
+  --brewbot-file-red: #c0141d;
+  --brewbot-file-red-soft: rgba(232, 34, 45, 0.12);
+  --brewbot-file-pink: #a3478f;
+  --brewbot-file-pink-soft: rgba(163, 71, 143, 0.12);
+  --brewbot-file-default: #0064c8;
+  --brewbot-file-default-soft: rgba(0, 124, 247, 0.12);
+
+  --brewbot-data-table-header-text: #6b6b70;
+  --brewbot-data-table-text: #1c1c1e;
+
+  --brewbot-shadow-popover-ambient: transparent;
+  --brewbot-shadow-dialog: transparent;
+  --brewbot-shadow-menu: transparent;
+  --brewbot-shadow-ring: rgba(20, 20, 20, 0.04);
+  --brewbot-shadow-overlay: 0 0 0 transparent;
+  --brewbot-credit-star-fill: #9a6ad6;
+}

@@ -1,0 +1,92 @@
+@import "../styles.css";
+@source "../";
+
+.brewbot-playground-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--brewbot-bg-canvas);
+}
+
+.brewbot-playground-loading {
+  width: 100%;
+  height: 100%;
+  background: var(--brewbot-bg-canvas);
+}
+
+.brewbot-playground-root .unread-messages-banner {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .brewbot-playground-root .app-frame,
+  .brewbot-playground-root .app-frame-with-server-rail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 68px minmax(0, 1fr);
+  }
+
+  .brewbot-playground-root .server-rail,
+  .brewbot-playground-root .left-panel-resizer,
+  .brewbot-playground-root .sidebar-topbar,
+  .brewbot-playground-root .sidebar-search-wrap,
+  .brewbot-playground-root .sidebar-list-context-trigger,
+  .brewbot-playground-root .sidebar-chat-group > header {
+    display: none;
+  }
+
+  .brewbot-playground-root .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--brewbot-border);
+  }
+
+  .brewbot-playground-root .agent-list,
+  .brewbot-playground-root .sidebar-compact .agent-list {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: var(--brewbot-space-1-5);
+    padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  }
+
+  .brewbot-playground-root .agent-list-content,
+  .brewbot-playground-root .sidebar-chat-group,
+  .brewbot-playground-root .sidebar-section-collapse,
+  .brewbot-playground-root .sidebar-section-body {
+    display: flex;
+    align-items: center;
+    gap: var(--brewbot-space-1-5);
+    margin: 0;
+  }
+
+  .brewbot-playground-root .agent-row,
+  .brewbot-playground-root .sidebar-compact .agent-row {
+    --agent-row-avatar-size: 36px;
+    --sidebar-pinned-avatar-size: 36px;
+
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin: 0;
+    padding: 6px;
+  }
+
+  .brewbot-playground-root .sidebar-compact .agent-row-avatar {
+    transform: none;
+  }
+
+  .brewbot-playground-root .agent-row-copy {
+    display: none;
+  }
+
+  .brewbot-playground-root .app-frame-panes,
+  .brewbot-playground-root .conversation-panel,
+  .brewbot-playground-root .app-frame-with-server-rail .conversation-panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

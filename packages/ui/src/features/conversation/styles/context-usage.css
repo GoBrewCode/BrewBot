@@ -1,0 +1,340 @@
+.context-meter-trigger {
+  color: var(--brewbot-text-muted);
+}
+
+.context-meter-ring {
+  width: var(--brewbot-icon-md);
+}
+
+.context-meter-ring .ui-radial-progress-track,
+.context-meter-ring .ui-radial-progress-indicator {
+  stroke-width: 6;
+}
+
+.context-meter-ring[data-level="quiet"] {
+  --ui-radial-progress-color: var(--brewbot-text-dim);
+}
+
+.context-meter-ring[data-level="normal"] {
+  --ui-radial-progress-color: var(--brewbot-text-secondary);
+}
+
+.context-meter-ring[data-compacting] {
+  --ui-radial-progress-color: var(--brewbot-warning);
+}
+
+.context-meter-ring[data-compacting] .ui-radial-progress-chart {
+  animation: ui-spin 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-meter-ring[data-compacting] .ui-radial-progress-chart {
+    animation: none;
+  }
+}
+
+.context-meter-popover {
+  z-index: var(--brewbot-layer-popover);
+  display: flex;
+  width: 280px;
+  flex-direction: column;
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-3) var(--brewbot-space-4) var(--brewbot-space-4);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
+  transform-origin: var(--kb-popover-content-transform-origin);
+  animation: ui-menu-in var(--ui-menu-duration) var(--ui-menu-ease) both;
+}
+
+.context-meter-popover:not([data-expanded]) {
+  animation: ui-menu-out var(--ui-menu-duration) var(--ui-menu-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-meter-popover,
+  .context-meter-popover:not([data-expanded]) {
+    animation: none;
+  }
+}
+
+.context-meter-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+}
+
+.context-meter-title {
+  margin: 0;
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.context-meter-percent {
+  color: var(--brewbot-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.context-meter-percent[data-level="warning"] {
+  color: var(--brewbot-warning-text);
+}
+
+.context-meter-percent[data-level="danger"] {
+  color: var(--brewbot-danger-text);
+}
+
+.context-meter-tokens,
+.context-meter-note {
+  margin: 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
+}
+
+.context-meter-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-1-5);
+  margin: 0 calc(-1 * var(--brewbot-space-4)) calc(-1 * var(--brewbot-space-4));
+  border-top: 1px solid var(--brewbot-border);
+  padding: var(--brewbot-space-1-5);
+}
+
+.context-meter-action {
+  width: 100%;
+  height: var(--brewbot-control-md);
+  justify-content: flex-start;
+  gap: var(--brewbot-space-2);
+  border-radius: var(--ui-menu-item-radius);
+  padding: 0 var(--ui-menu-inset);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-regular);
+}
+
+.context-meter-action:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--ui-menu-item-hover);
+}
+
+.context-meter-action > svg {
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
+  flex: 0 0 auto;
+  color: var(--brewbot-text-secondary);
+}
+
+.context-meter-tokens {
+  margin-top: calc(-1 * var(--brewbot-space-2));
+  font-variant-numeric: tabular-nums;
+}
+
+.context-usage-bar {
+  position: relative;
+  display: flex;
+  height: var(--brewbot-space-2);
+  gap: var(--brewbot-space-0-5);
+  direction: ltr;
+}
+
+.context-usage-segment {
+  min-width: var(--brewbot-space-1);
+  flex-basis: 0;
+  border-radius: var(--brewbot-radius-xs);
+  background: var(--context-color);
+}
+
+.context-usage-segment[data-category="used"] {
+  --context-color: var(--brewbot-text-secondary);
+}
+
+.context-meter-popover:has(.context-meter-percent[data-level="warning"]) [data-category="used"] {
+  --context-color: var(--brewbot-warning);
+}
+
+.context-meter-popover:has(.context-meter-percent[data-level="danger"]) [data-category="used"] {
+  --context-color: var(--brewbot-danger);
+}
+
+.context-usage-segment[data-category="free"] {
+  min-width: 0;
+  background: var(--brewbot-border);
+}
+
+.context-meter-popover [data-category="systemPrompt"] {
+  --context-color: var(--brewbot-chart-storage-workspaces);
+}
+.context-meter-popover [data-category="memoryFiles"] {
+  --context-color: var(--brewbot-chart-storage-chats);
+}
+.context-meter-popover [data-category="tools"] {
+  --context-color: var(--brewbot-chart-storage-downloads);
+}
+.context-meter-popover [data-category="skills"] {
+  --context-color: var(--brewbot-chart-storage-runtimes);
+}
+.context-meter-popover [data-category="toolResults"] {
+  --context-color: var(--brewbot-chart-storage-files);
+}
+.context-meter-popover [data-category="messages"] {
+  --context-color: var(--brewbot-text-secondary);
+}
+.context-meter-popover [data-category="other"] {
+  --context-color: var(--brewbot-text-dim);
+}
+.context-meter-popover .context-meter-category[data-category="free"] {
+  --context-color: var(--brewbot-border);
+}
+
+.context-meter-categories {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.context-meter-category {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-0-5) 0;
+  font-size: var(--brewbot-text-sm);
+  line-height: var(--brewbot-leading-sm);
+}
+
+.context-meter-swatch {
+  width: var(--brewbot-space-2);
+  height: var(--brewbot-space-2);
+  align-self: center;
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--context-color);
+}
+
+.context-meter-category-label {
+  overflow: hidden;
+  color: var(--brewbot-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context-meter-category-tokens {
+  color: var(--brewbot-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.context-usage-threshold {
+  position: absolute;
+  top: calc(-1 * var(--brewbot-space-1));
+  bottom: calc(-1 * var(--brewbot-space-1));
+  width: var(--brewbot-space-0-5);
+  border-radius: var(--brewbot-radius-xs);
+  background: var(--brewbot-text-primary);
+  transform: translateX(-50%);
+}
+
+.context-compaction-notice[data-tone="success"] {
+  --notice-accent: var(--brewbot-success-text);
+  --notice-surface: var(--brewbot-success-soft);
+}
+
+.context-compaction-notice[data-leaving] {
+  animation: context-compaction-notice-out var(--brewbot-duration-toast-exit) var(--brewbot-ease-in-out) forwards;
+}
+
+@keyframes context-compaction-notice-out {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-compaction-notice[data-leaving] {
+    animation: context-compaction-notice-fade 1ms forwards;
+  }
+}
+
+@keyframes context-compaction-notice-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.context-compaction-notice .composer-notice-icon {
+  width: var(--brewbot-icon-md);
+  height: var(--brewbot-icon-md);
+}
+
+.context-compaction-notice-copy {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context-compaction-notice-copy strong {
+  color: var(--notice-accent);
+  font-weight: 600;
+}
+
+.context-compaction-notice:has(.composer-notice-dismiss) {
+  --notice-inset: 8px;
+}
+
+.context-compaction-notice .composer-notice-dismiss {
+  width: var(--brewbot-control-xs);
+  height: var(--brewbot-control-xs);
+  min-height: 0;
+  margin-block: calc(-1 * var(--brewbot-space-1));
+  padding: 0;
+  align-self: center;
+}
+
+.context-compaction-notice-percent {
+  flex: none;
+  color: var(--notice-accent);
+  font-size: var(--brewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.context-compaction-body {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+}
+
+.context-compaction-icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.context-compaction-icon svg {
+  width: var(--brewbot-icon-xs);
+  height: var(--brewbot-icon-xs);
+}
+
+.context-compaction-marker[data-status="completed"] .context-compaction-icon {
+  color: var(--brewbot-success-text);
+}
+
+.context-compaction-marker[data-status="failed"] .context-compaction-icon {
+  color: var(--brewbot-warning-text);
+}
+
+.context-compaction-marker .chat-action-marker-content {
+  min-width: 0;
+  white-space: normal;
+}
+
+.context-compaction-detail {
+  white-space: normal;
+}

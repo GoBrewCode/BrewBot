@@ -1,0 +1,7 @@
+.schedule-pane {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--brewbot-bg-canvas);
+  padding: var(--brewbot-space-4) var(--brewbot-space-6) var(--brewbot-space-6);
+}

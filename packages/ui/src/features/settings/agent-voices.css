@@ -1,0 +1,10 @@
+.agent-voices-list .agent-voices-columns {
+  min-height: 0;
+  padding-block: var(--brewbot-space-2);
+}
+
+.agent-voices-list .agent-voices-columns span {
+  width: 168px;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+}

@@ -1,0 +1,54 @@
+.brewbot-chart-story {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--brewbot-space-8);
+  --chart-surface: var(--brewbot-bg-canvas);
+
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
+}
+
+.brewbot-chart-story-single {
+  max-width: 880px;
+}
+
+.brewbot-chart-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--brewbot-space-8);
+}
+
+.brewbot-chart-story-card {
+  --chart-surface: var(--brewbot-bg-grouped);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-4);
+  min-width: 0;
+  padding: var(--brewbot-space-6);
+  border: 1px solid var(--brewbot-border-grouped);
+  border-radius: var(--brewbot-radius-grouped);
+  background: var(--brewbot-bg-grouped);
+}
+
+.brewbot-chart-story-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.brewbot-chart-story-title {
+  margin: 0;
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.brewbot-chart-story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-8);
+}
+
+.brewbot-chart-story-spark {
+  padding-top: calc(var(--brewbot-space-8) * 2);
+}

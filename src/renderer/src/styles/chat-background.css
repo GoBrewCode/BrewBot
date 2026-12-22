@@ -1,0 +1,47 @@
+:root[data-brewbot-color-scheme="dark"][data-brewbot-chat-background-dark] {
+  --chat-background: oklch(from var(--brewbot-chat-background-dark) min(l, 0.3) min(c, 0.05) h);
+}
+
+:root[data-brewbot-color-scheme="light"][data-brewbot-chat-background-light] {
+  --chat-background: oklch(from var(--brewbot-chat-background-light) max(l, 0.95) min(c, 0.02) h);
+}
+
+:root[data-brewbot-color-scheme="dark"][data-brewbot-chat-background-dark]
+  :is(.conversation-panel:not(.window-page), .direct-conversation),
+:root[data-brewbot-color-scheme="light"][data-brewbot-chat-background-light]
+  :is(.conversation-panel:not(.window-page), .direct-conversation) {
+  --brewbot-bg-canvas: var(--chat-background);
+  --brewbot-bg-canvas-clear: oklch(from var(--chat-background) l c h / 0);
+}
+
+:root[data-brewbot-color-scheme="light"][data-brewbot-chat-background-light]
+  :is(.conversation-panel:not(.window-page), .direct-conversation) {
+  --brewbot-scroll-edge-overlay: oklch(from var(--chat-background) l c h / 0.72);
+}
+
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="dark"][data-brewbot-chat-background-dark]
+  .app-window
+  :is(.conversation-panel:not(.window-page), .direct-conversation),
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="light"][data-brewbot-chat-background-light]
+  .app-window
+  :is(.conversation-panel:not(.window-page), .direct-conversation) {
+  --brewbot-bg-canvas: color-mix(in srgb, var(--chat-background) 25%, transparent);
+}
+
+:root[data-brewbot-color-scheme="dark"][data-brewbot-chat-background-dark]
+  .app-window
+  > .app-frame-edge-layout
+  :is(.conversation-panel:not(.window-page), .direct-conversation)::before,
+:root[data-brewbot-color-scheme="light"][data-brewbot-chat-background-light]
+  .app-window
+  > .app-frame-edge-layout
+  :is(.conversation-panel:not(.window-page), .direct-conversation)::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--left-header-height) 0 0;
+  border-start-end-radius: calc(var(--brewbot-radius-card) - 1px);
+  border-end-end-radius: calc(var(--brewbot-radius-card) - 1px);
+  background: var(--brewbot-bg-canvas);
+  content: "";
+  pointer-events: none;
+}

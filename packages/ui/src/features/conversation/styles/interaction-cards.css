@@ -1,0 +1,51 @@
+.conversation-interaction-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-canvas);
+  color: var(--brewbot-text-primary);
+  padding: var(--brewbot-space-4);
+}
+
+.conversation-interaction-header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--brewbot-space-3);
+}
+
+.conversation-interaction-header > :is(strong, h2) {
+  min-width: 0;
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-medium);
+  line-height: var(--brewbot-leading-lg);
+  overflow-wrap: anywhere;
+}
+
+.conversation-interaction-status[data-slot="badge"] {
+  flex: 0 0 auto;
+  gap: var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-md);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.conversation-interaction-status svg {
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
+  flex: 0 0 auto;
+}
+
+.conversation-interaction-spinner {
+  animation: ui-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-interaction-spinner {
+    animation: none;
+  }
+}

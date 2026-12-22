@@ -1,0 +1,11 @@
+/* A stylesheet in the widened scan's reach that spends none of the budget. */
+.panel {
+  color: var(--brewbot-text);
+  font-size: var(--brewbot-text-sm);
+  border-radius: 0;
+  transition: none;
+}
+
+.panel .brewbot-icon-clean-glyph > * {
+  fill: none;
+}

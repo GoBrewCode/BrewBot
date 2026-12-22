@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ShortcutsModule"]
+  },
+  "android": {
+    "modules": ["run.brewbot.shortcuts.AssistantModule"]
+  }
+}
