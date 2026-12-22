@@ -15,7 +15,6 @@ export const messages = defineMessages("slpcTeam", {
   "slpcTeam.seats.role": "Role",
   "slpcTeam.seats.bot": "Bot",
   "slpcTeam.seats.newBot": "New bot",
-  "slpcTeam.seats.provider": "Provider",
   "slpcTeam.seats.model": "Model",
   "slpcTeam.role.supervisor": "Supervisor",
   "slpcTeam.role.lead": "Lead",

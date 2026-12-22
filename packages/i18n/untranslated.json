@@ -3321,6 +3321,24 @@
     "tr",
     "zh"
   ],
+  "error.slpcTeam.load": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "error.slpcTeam.model": [
     "ar",
     "de",
@@ -17712,24 +17730,6 @@
     "zh"
   ],
   "slpcTeam.seats.newBot": [
-    "ar",
-    "de",
-    "es",
-    "fr",
-    "he",
-    "id",
-    "it",
-    "ja",
-    "ko",
-    "nl",
-    "pl",
-    "pt",
-    "ru",
-    "th",
-    "tr",
-    "zh"
-  ],
-  "slpcTeam.seats.provider": [
     "ar",
     "de",
     "es",

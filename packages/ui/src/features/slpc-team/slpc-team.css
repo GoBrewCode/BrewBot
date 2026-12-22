@@ -1,5 +1,8 @@
 .slpc-dialog.slpc-team-dialog {
   width: min(680px, calc(100vw - var(--brewbot-space-8)));
+  max-height: calc(100vh - var(--brewbot-space-8));
+  overflow-y: auto;
+  box-shadow: none;
 }
 
 .slpc-team-seats {
@@ -13,6 +16,28 @@
   padding: var(--brewbot-space-1) var(--brewbot-space-2);
   text-align: left;
   vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .slpc-team-seats thead {
+    display: none;
+  }
+
+  .slpc-team-seats,
+  .slpc-team-seats tbody,
+  .slpc-team-seats tr,
+  .slpc-team-seats th,
+  .slpc-team-seats td {
+    display: block;
+    width: 100%;
+  }
+
+  .slpc-team-seats tr {
+    display: grid;
+    gap: var(--brewbot-space-1);
+    padding: var(--brewbot-space-2) 0;
+    border-bottom: 1px solid var(--brewbot-border);
+  }
 }
 
 .slpc-team-signin {

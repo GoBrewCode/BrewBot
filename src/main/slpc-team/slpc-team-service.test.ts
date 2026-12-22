@@ -32,10 +32,11 @@ interface Fake {
   calls: Record<string, number>;
   channels: Map<string, { members: readonly string[]; leadAgentId: string }>;
   roles: Map<string, SlpcRole>;
-  goals: { id: number; title: string }[];
+  goals: { id: number; title: string; description: string }[];
   plugin: { enabled: boolean };
   records: { value: SlpcTeamRecord | null; saves: number; failSave: number[] };
   failOnce: Set<string>;
+  failAfter: Set<string>;
   signedIn: AgentProviderId[];
 }
 
@@ -51,6 +52,7 @@ function makeFake(
   const plugin: Fake["plugin"] = { enabled: false };
   const records: Fake["records"] = { value: null, saves: 0, failSave: [] };
   const failOnce: Set<string> = new Set();
+  const failAfter: Set<string> = new Set();
   const count = (name: string) => {
     calls[name] = (calls[name] ?? 0) + 1;
     if (failOnce.has(name)) {
@@ -95,10 +97,14 @@ function makeFake(
         roles.set(agentId, role);
       },
       goals: async () => goals,
-      newGoal: async (_channelId, title) => {
+      newGoal: async (_channelId, title, description) => {
         count("newGoal");
         const id = goals.length + 1;
-        goals.push({ id, title });
+        goals.push({ id, title, description });
+        if (failAfter.has("newGoal")) {
+          failAfter.delete("newGoal");
+          throw new Error("newGoal failed after the goal was made");
+        }
         return id;
       },
     },
@@ -127,7 +133,7 @@ function makeFake(
       },
     },
   };
-  return { agents, calls, channels, roles, goals, plugin, records, failOnce, signedIn, ports };
+  return { agents, calls, channels, roles, goals, plugin, records, failOnce, failAfter, signedIn, ports };
 }
 
 function newBots(teamId: string): SlpcTeamCreateInput {
@@ -210,7 +216,48 @@ describe("R-SW-08 create SLPC team service", () => {
     const error = await failure(service.create(newBots("team-step")));
     expect(error.step).toBe("group");
     expect(error.code).toBe("error.slpcTeam.step");
-    expect(await service.pending()).toEqual({ teamId: "team-step", name: "SLPC team", done: ["bots"] });
+    expect(await service.pending()).toEqual({
+      teamId: "team-step",
+      name: "SLPC team",
+      goal: "Demo goal",
+      seats: newBots("team-step").seats,
+      done: ["bots"],
+    });
+  });
+
+  it("R-SW-08 shows the name, goal and seats of an unfinished team when it continues after a restart", async () => {
+    const fake = makeFake();
+    const service = createSlpcTeamService(fake.ports);
+    fake.failOnce.add("channelSave");
+    await expect(service.create(newBots("team-shown"))).rejects.toBeInstanceOf(SlpcTeamError);
+    const pending = await service.pending();
+    expect(pending?.name).toBe("SLPC team");
+    expect(pending?.goal).toBe("Demo goal");
+    expect(pending?.seats.lead).toEqual({ provider: "claude", model: "claude-opus-5-5" });
+    expect(pending?.seats.qc).toEqual({ provider: "claude", model: "claude-haiku-5-5" });
+  });
+
+  it("R-SW-08 puts the first line, at most 200 characters, in the goal title and the full text in the description", async () => {
+    const fake = makeFake();
+    const service = createSlpcTeamService(fake.ports);
+    const long = "L".repeat(250);
+    const goal = `\n  ${long}\nSecond line of the goal`;
+    await service.create({ ...newBots("team-title"), goal });
+    expect(fake.goals).toHaveLength(1);
+    expect(fake.goals[0]?.title).toBe("L".repeat(200));
+    expect(fake.goals[0]?.description).toBe(goal.trim());
+  });
+
+  it("R-SW-08 keeps one goal when the goal step fails after the goal exists and the team continues", async () => {
+    const fake = makeFake();
+    const service = createSlpcTeamService(fake.ports);
+    const goal = "Line one of a long goal\nLine two\nLine three";
+    fake.failAfter.add("newGoal");
+    await expect(service.create({ ...newBots("team-goal"), goal })).rejects.toBeInstanceOf(SlpcTeamError);
+    expect(fake.goals).toHaveLength(1);
+    const result = await service.create({ ...newBots("team-goal"), goal });
+    expect(fake.goals).toHaveLength(1);
+    expect(result.goalItemId).toBe(1);
   });
 
   it("R-SW-08 continues after a restart with a new service instance on the same record file", async () => {

@@ -31,12 +31,6 @@ export interface SlpcTeamAgentChoice {
   readonly name: string;
 }
 
-export interface SlpcTeamModelChoice {
-  readonly provider: AgentProviderId;
-  readonly id: AgentModelId;
-  readonly name: string;
-}
-
 export type SlpcTeamStepState = "done" | "running" | "failed" | "waiting";
 
 const UNSIGNED_SEAT: SlpcTeamDefaultSeat = { provider: "claude", model: "" };
@@ -55,6 +49,20 @@ export function seatDraftsFromDefaults(defaults: SlpcTeamDefaults): SeatDrafts {
     peer: { choice: { kind: "new" }, ...seats.peer },
     qc: { choice: { kind: "new" }, ...seats.qc },
   };
+}
+
+export function seatDraftsFromSeats(seats: Readonly<Record<SlpcRole, SlpcTeamSeat>>, fallback: SeatDrafts): SeatDrafts {
+  const seat = (role: SlpcRole): SeatDraft => {
+    const stored = seats[role];
+    if ("agentId" in stored)
+      return {
+        choice: { kind: "agent", agentId: stored.agentId },
+        provider: fallback[role].provider,
+        model: fallback[role].model,
+      };
+    return { choice: { kind: "new" }, provider: stored.provider, model: stored.model };
+  };
+  return { supervisor: seat("supervisor"), lead: seat("lead"), peer: seat("peer"), qc: seat("qc") };
 }
 
 export function seatDraftsFromChoices(drafts: SeatDrafts, role: SlpcRole, choice: SeatChoice): SeatDrafts {

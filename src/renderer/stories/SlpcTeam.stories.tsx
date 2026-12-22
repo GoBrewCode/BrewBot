@@ -1,4 +1,4 @@
-import type { SlpcOverview } from "@brewbot/contracts/ipc";
+import type { SlpcOverview, SlpcTeamPending, SlpcTeamStep } from "@brewbot/contracts/ipc";
 import { SlpcHarnessBlock } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { SlpcTeamDialog } from "@brewbot/ui/features/slpc-team/SlpcTeamDialog";
 import {
@@ -7,46 +7,79 @@ import {
   seatDraftsFromDefaults,
 } from "@brewbot/ui/features/slpc-team/slpc-team-model";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { STORY_AGENT_STATUS, STORY_MODELS } from "./fixtures";
 
 const DEFAULTS = {
-  provider: "claude" as const,
+  provider: "codex" as const,
   seats: {
-    supervisor: { provider: "claude" as const, model: "claude-opus-5-6" },
-    lead: { provider: "claude" as const, model: "claude-opus-5-6" },
-    peer: { provider: "claude" as const, model: "claude-haiku-5-5" },
-    qc: { provider: "claude" as const, model: "claude-haiku-5-5" },
+    supervisor: { provider: "codex" as const, model: "gpt-6.3-astra" },
+    lead: { provider: "codex" as const, model: "gpt-6.3-astra" },
+    peer: { provider: "codex" as const, model: "gpt-6-luna" },
+    qc: { provider: "codex" as const, model: "gpt-6-luna" },
   },
 };
 const DRAFTS: SeatDrafts = seatDraftsFromDefaults(DEFAULTS);
-const MODELS = [
-  { provider: "claude" as const, id: "claude-opus-5-6", name: "Opus 5.6" },
-  { provider: "claude" as const, id: "claude-haiku-5-5", name: "Haiku 5.5" },
-];
+const NO_PROVIDER_STATUS = { ...STORY_AGENT_STATUS, providers: [] };
 const AGENTS: SlpcTeamAgentChoice[] = Array.from({ length: 100 }, (_, index) => ({
   id: `demo-bot-${index + 1}`,
   name: `Demo bot ${index + 1}`,
 }));
+const RESTART_PENDING: SlpcTeamPending = {
+  teamId: "story-team-restart",
+  name: "Demo team",
+  goal: "Demo goal",
+  seats: {
+    supervisor: { provider: "codex", model: "gpt-6.3-astra" },
+    lead: { agentId: "demo-bot-7" },
+    peer: { provider: "codex", model: "gpt-6-luna" },
+    qc: { provider: "codex", model: "gpt-6-luna" },
+  },
+  done: ["bots"],
+};
 const COUNTS: SlpcOverview = {
   stateCounts: { New: 4, Accepted: 2, Active: 3, Resolved: 1, Closed: 9, Blocked: 0, Removed: 0 },
   pendingApproval: 2,
 };
 const NOOP = () => undefined;
 
-function DialogStory(props: { signedIn?: "claude"[]; agents?: SlpcTeamAgentChoice[]; failed?: boolean }) {
+interface DialogStoryProps {
+  agents?: SlpcTeamAgentChoice[];
+  noProvider?: boolean;
+  failed?: boolean;
+  running?: boolean;
+  pending?: SlpcTeamPending | null;
+  loadFailed?: boolean;
+}
+
+function DialogStory(props: DialogStoryProps) {
+  const status = props.noProvider ? NO_PROVIDER_STATUS : STORY_AGENT_STATUS;
+  const signedIn = (status.providers ?? [])
+    .filter((provider) => provider.state === "available")
+    .map((provider) => provider.id);
+  const done: SlpcTeamStep[] = props.running ? ["bots", "group"] : props.failed ? ["bots"] : [];
   return (
     <SlpcTeamDialog
       teamId="story-team"
       drafts={DRAFTS}
-      signedIn={props.signedIn ?? ["claude"]}
+      signedIn={signedIn}
       agents={props.agents ?? []}
-      models={MODELS}
-      pending={null}
-      busy={false}
-      done={props.failed ? ["bots"] : []}
+      modelOptions={STORY_MODELS}
+      agentStatus={status}
+      pending={props.pending ?? null}
+      busy={props.running ?? false}
+      done={done}
       failure={props.failed ? { step: "group", code: "error.slpcTeam.step" } : null}
-      errorText={props.failed ? "Creating the SLPC team stopped." : null}
+      errorText={
+        props.failed
+          ? "Creating the SLPC team stopped."
+          : props.loadFailed
+            ? "The SLPC team setup could not load. Try again."
+            : null
+      }
+      loadFailed={props.loadFailed ?? false}
       onCreate={NOOP}
       onStartOver={NOOP}
+      onRetry={NOOP}
       onSignIn={NOOP}
       onClose={NOOP}
     />
@@ -63,8 +96,13 @@ type Story = StoryObj<typeof meta>;
 
 export const WithData: Story = { render: () => <DialogStory /> };
 export const WithHundredBots: Story = { render: () => <DialogStory agents={AGENTS} /> };
-export const NoProvider: Story = { render: () => <DialogStory signedIn={[]} /> };
+export const Running: Story = { render: () => <DialogStory running /> };
 export const Failed: Story = { render: () => <DialogStory failed /> };
+export const NoProvider: Story = { render: () => <DialogStory noProvider /> };
+export const ContinueAfterRestart: Story = {
+  render: () => <DialogStory agents={AGENTS} pending={RESTART_PENDING} />,
+};
+export const LoadFailed: Story = { render: () => <DialogStory loadFailed /> };
 
 export const HarnessBlockData: Story = {
   render: () => <SlpcHarnessBlock status="ready" overview={COUNTS} onRetry={NOOP} onOpen={NOOP} onCreateTeam={NOOP} />,

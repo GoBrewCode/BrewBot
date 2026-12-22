@@ -1,4 +1,11 @@
-import type { AgentProviderId, SlpcTeamCreateInput, SlpcTeamPending, SlpcTeamStep } from "@brewbot/contracts/ipc";
+import type {
+  AgentProviderId,
+  AgentStatus,
+  ClientAgentModelOption,
+  SlpcTeamCreateInput,
+  SlpcTeamPending,
+  SlpcTeamStep,
+} from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcHarnessBlock } from "./SlpcHarnessBlock";
@@ -8,6 +15,7 @@ import {
   duplicateAgentSeats,
   seatDraftsFromChoices,
   seatDraftsFromDefaults,
+  seatDraftsFromSeats,
   stepStates,
   toCreateInput,
 } from "./slpc-team-model";
@@ -24,6 +32,35 @@ const DRAFTS = seatDraftsFromDefaults({
   },
 });
 
+const MODEL_OPTIONS: ClientAgentModelOption[] = [
+  {
+    provider: "claude",
+    id: "claude-opus-5-6",
+    name: "Opus 5.6",
+    description: "Most capable model.",
+    defaultReasoningEffort: "medium",
+    supportedReasoningEfforts: ["medium"],
+  },
+  {
+    provider: "claude",
+    id: "claude-haiku-5-5",
+    name: "Haiku 5.5",
+    description: "Fast model.",
+    defaultReasoningEffort: "medium",
+    supportedReasoningEfforts: ["medium"],
+  },
+];
+
+const STATUS: AgentStatus = {
+  phase: "ready",
+  cliVersion: "2.1.231",
+  auth: { kind: "chatgpt", email: "person@example.com" },
+  providers: [{ id: "claude", state: "available", version: "2.1.231", message: null, email: null }],
+  capabilities: { chat: "ready", browser: "ready", computerUse: "ready" },
+  message: null,
+  fullAccess: true,
+};
+
 function dialog(
   overrides: {
     pending?: SlpcTeamPending | null;
@@ -33,34 +70,36 @@ function dialog(
     done?: SlpcTeamStep[];
     failure?: { step: SlpcTeamStep; code: string } | null;
     errorText?: string | null;
+    loadFailed?: boolean;
   } = {},
 ) {
   const onCreate = vi.fn((_input: SlpcTeamCreateInput) => undefined);
   const onStartOver = vi.fn(() => undefined);
-  const onSignIn = vi.fn(() => undefined);
+  const onSignIn = vi.fn((_trigger: HTMLElement) => undefined);
   const onClose = vi.fn(() => undefined);
+  const onRetry = vi.fn(() => undefined);
   render(() =>
     SlpcTeamDialog({
       teamId: overrides.teamId ?? "team-1",
-      drafts: DRAFTS,
+      drafts: overrides.pending ? seatDraftsFromSeats(overrides.pending.seats, DRAFTS) : DRAFTS,
       signedIn: overrides.signedIn ?? ["claude"],
       agents: [],
-      models: [
-        { provider: "claude", id: "claude-opus-5-6", name: "Opus 5.6" },
-        { provider: "claude", id: "claude-haiku-5-5", name: "Haiku 5.5" },
-      ],
+      modelOptions: MODEL_OPTIONS,
+      agentStatus: STATUS,
       pending: overrides.pending ?? null,
       busy: overrides.busy ?? false,
       done: overrides.done ?? [],
       failure: overrides.failure ?? null,
       errorText: overrides.errorText ?? null,
+      loadFailed: overrides.loadFailed ?? false,
       onCreate,
       onStartOver,
+      onRetry,
       onSignIn,
       onClose,
     }),
   );
-  return { onCreate, onStartOver, onSignIn, onClose };
+  return { onCreate, onStartOver, onSignIn, onClose, onRetry };
 }
 
 describe("R-SW-08 create SLPC team dialog", () => {
@@ -84,10 +123,60 @@ describe("R-SW-08 create SLPC team dialog", () => {
     expect(screen.getByRole("button", { name: "Create team" })).toHaveProperty("disabled", true);
     fireEvent.click(screen.getByRole("button", { name: "Sign in to a provider" }));
     expect(props.onSignIn).toHaveBeenCalledTimes(1);
+    expect(props.onSignIn.mock.calls[0]?.[0]).toBeInstanceOf(HTMLElement);
+  });
+
+  it("R-SW-08 shows the model name of each new seat and no raw provider id", async () => {
+    dialog();
+    await flush();
+    expect(screen.getAllByText("Opus 5.6").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Haiku 5.5").length).toBeGreaterThan(0);
+    expect(screen.queryByText("claude")).toBeNull();
+    expect(screen.queryByRole("columnheader", { name: "Provider" })).toBeNull();
+  });
+
+  it("R-SW-08 continues an unfinished team with its name, goal and locked seats", async () => {
+    const pending: SlpcTeamPending = {
+      teamId: "team-old",
+      name: "Demo team",
+      goal: "Demo goal",
+      seats: DEFAULTS_SEATS,
+      done: [],
+    };
+    dialog({ teamId: "team-old", pending });
+    await flush();
+    expect(screen.getByLabelText(/Group name/)).toHaveProperty("value", "Demo team");
+    expect(screen.getByLabelText("Goal (optional)")).toHaveProperty("value", "Demo goal");
+    expect(screen.getByLabelText(/Group name/)).toHaveProperty("disabled", true);
+  });
+
+  it("R-SW-08 shows a load error with Retry instead of the sign-in offer", async () => {
+    const props = dialog({ loadFailed: true, signedIn: [], errorText: "The SLPC team setup could not load." });
+    await flush();
+    expect(screen.getByRole("alert").textContent).toContain("could not load");
+    expect(screen.queryByRole("button", { name: "Sign in to a provider" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(props.onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("R-SW-08 sends the full multi-line goal and keeps the name trimmed", async () => {
+    const props = dialog();
+    await flush();
+    const goal = "First line of the goal\nSecond line";
+    fireEvent.input(screen.getByLabelText("Goal (optional)"), { target: { value: goal } });
+    await flush();
+    fireEvent.click(screen.getByRole("button", { name: "Create team" }));
+    expect(props.onCreate.mock.calls[0]?.[0].goal).toBe(goal);
   });
 
   it("R-SW-08 offers Continue and Start over for an unfinished team and keeps its team id", async () => {
-    const pending: SlpcTeamPending = { teamId: "team-old", name: "SLPC team", done: ["bots"] };
+    const pending: SlpcTeamPending = {
+      teamId: "team-old",
+      name: "SLPC team",
+      goal: null,
+      seats: DEFAULTS_SEATS,
+      done: ["bots"],
+    };
     const props = dialog({ teamId: "team-old", pending });
     await flush();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
@@ -114,6 +203,20 @@ describe("R-SW-08 create SLPC team dialog", () => {
     await flush();
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(props.onClose).toHaveBeenCalled();
+  });
+
+  it("R-SW-19 does not close on Escape while the team is being created", async () => {
+    const props = dialog({ busy: true, done: ["bots"] });
+    await flush();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(props.onClose).not.toHaveBeenCalled();
+  });
+
+  it("R-SW-19 gives every bot choice and every model choice an accessible name", async () => {
+    dialog();
+    await flush();
+    expect(screen.getAllByRole("button", { name: /^Bot/ })).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: /Model/ })).toHaveLength(4);
   });
 });
 
@@ -165,6 +268,13 @@ describe("R-SW-17 Harness dashboard block", () => {
     expect(onCreateTeam).toHaveBeenCalledTimes(1);
   });
 });
+
+const DEFAULTS_SEATS = {
+  supervisor: { provider: "claude" as const, model: "claude-opus-5-6" },
+  lead: { provider: "claude" as const, model: "claude-opus-5-6" },
+  peer: { provider: "claude" as const, model: "claude-haiku-5-5" },
+  qc: { provider: "claude" as const, model: "claude-haiku-5-5" },
+};
 
 const DEFAULTS = {
   provider: "claude" as const,

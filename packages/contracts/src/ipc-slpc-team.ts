@@ -61,6 +61,8 @@ export interface SlpcTeamFailure {
 export interface SlpcTeamPending {
   readonly teamId: string;
   readonly name: string;
+  readonly goal: string | null;
+  readonly seats: Readonly<Record<SlpcRole, SlpcTeamSeat>>;
   readonly done: readonly SlpcTeamStep[];
 }
 
@@ -116,10 +118,12 @@ export function isSlpcTeamResult(value: unknown): value is SlpcTeamResult {
 
 export function isSlpcTeamPending(value: unknown): value is SlpcTeamPending | null {
   if (value === null) return true;
+  if (!isDynamicRecord(value) || !isString(value.teamId) || !isString(value.name)) return false;
+  if (value.goal !== null && !isBoundedString(value.goal, MAX_TEAM_GOAL)) return false;
+  const seats = value.seats;
   return (
-    isDynamicRecord(value) &&
-    isString(value.teamId) &&
-    isString(value.name) &&
+    isDynamicRecord(seats) &&
+    SLPC_ROLES.every((role) => isSlpcTeamSeat(seats[role])) &&
     Array.isArray(value.done) &&
     value.done.every(isSlpcTeamStep)
   );
