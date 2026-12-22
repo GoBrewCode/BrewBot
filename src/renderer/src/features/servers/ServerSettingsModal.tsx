@@ -89,6 +89,7 @@ import type {
   ProviderPromptSuggestionsSource,
 } from "../settings/provider-prompt-suggestions";
 import type { HostVoiceAudioOptions, ProviderVoiceAudioSource } from "../settings/provider-voice-audio";
+import type { SlpcBoardHost } from "../slpc-board/slpc-board-port";
 import { type ServerVaultOptions, ServerVaultPanel } from "../vault/ServerVaultPanel";
 import { type LinkServer, type OpenBotMcpCalls, OpenBotMcpPanel } from "./BrewBotMcpPanel";
 import type { ServerAgentLimitOptions } from "./ServerAgentLimitSetting";
@@ -128,6 +129,7 @@ import {
 } from "./ServerSharedInstructionsSetting";
 import type { ServerSignalHomeOptions } from "./ServerSignalHomeSetting";
 import type { ServerSkillLearningOptions } from "./ServerSkillLearningSetting";
+import { ServerSlpcBoardSetting } from "./ServerSlpcBoardSetting";
 import type { ServerTimezoneOptions } from "./ServerTimezoneSetting";
 import { type ServerTransferOptions, ServerTransferPanel } from "./ServerTransferPanel";
 import type { ServerTurnLimitsOptions } from "./ServerTurnLimitsSetting";
@@ -209,6 +211,7 @@ export interface ServerSettingsModalProps {
   computerAccess?: ServerComputerAccessOptions | undefined;
   vault?: ServerVaultOptions | undefined;
   crm?: CrmHost | undefined;
+  slpcBoard?: SlpcBoardHost | undefined;
   email?: EmailHost | undefined;
   backgroundCompaction?: ServerBackgroundCompactionOptions | undefined;
   initialSection?: ServerSettingsSection | null;
@@ -316,7 +319,11 @@ const SECTION_ROWS: Partial<Record<Section, readonly AppTextKey[]>> = {
   providers: ["provider.settings.accounts", "provider.account.add"],
   storage: ["settings.backgroundProcesses.title"],
   "google-apps": ["settings.googleApps.limit.title", "settings.googleApps.balance.title"],
-  experimental: ["server.settings.experimentalCrm", "server.settings.backgroundCompaction"],
+  experimental: [
+    "server.settings.experimentalCrm",
+    "server.settings.experimentalSlpcBoard",
+    "server.settings.backgroundCompaction",
+  ],
 };
 
 const NAV_SECTIONS: ReadonlyArray<{ value: Section; icon: typeof Settings; group?: AppTextKey }> = [
@@ -461,6 +468,12 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     if (!props.crm || !actionsAvailable() || !serverCanAdminister(props.server, CRM_CAPABILITY)) return undefined;
     return props.crm;
   }
+  function slpcBoardHost(): SlpcBoardHost | undefined {
+    // The SLPC board runs on this computer only; a remote server has no route for it.
+    if (!props.slpcBoard || !actionsAvailable() || props.server.kind !== "local") return undefined;
+    if (!serverCanAdminister(props.server)) return undefined;
+    return props.slpcBoard;
+  }
   function emailHost(): EmailHost | undefined {
     if (!props.email || !actionsAvailable() || !serverCanAdminister(props.server, EMAIL_CAPABILITY)) return undefined;
     return props.email;
@@ -471,7 +484,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
       return undefined;
     return options;
   }
-  const experimentalAvailable = () => Boolean(crmHost() || backgroundCompactionOptions());
+  const experimentalAvailable = () => Boolean(crmHost() || slpcBoardHost() || backgroundCompactionOptions());
   function googleAppsOptions(): ServerGoogleAppsOptions | undefined {
     const options = props.googleApps;
     if (!options || !actionsAvailable() || !serverCanAdminister(props.server, GOOGLE_APPS_USAGE_CAPABILITY))
@@ -1162,6 +1175,9 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
               <ItemGroup class="settings-modal-card">
                 <Show when={crmHost()}>
                   {(crm) => <ServerCrmSetting host={crm()} disabled={Boolean(busy())} run={run} />}
+                </Show>
+                <Show when={slpcBoardHost()}>
+                  {(board) => <ServerSlpcBoardSetting host={board()} disabled={Boolean(busy())} run={run} />}
                 </Show>
                 <Show when={backgroundCompactionOptions()}>
                   {(options) => (

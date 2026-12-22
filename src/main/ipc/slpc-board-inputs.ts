@@ -1,0 +1,40 @@
+import {
+  isSlpcBoardSettings,
+  isSlpcChange,
+  isSlpcItemInput,
+  isSlpcItemsInput,
+  type SlpcBoardSettings,
+  type SlpcChange,
+  type SlpcItemInput,
+  type SlpcItemsInput,
+} from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
+
+/** A refused request: an Error with the `error.slpc.invalid` code, never a crash of the main process. */
+export function slpcInvalidError(): Error {
+  return Object.assign(new Error(sourceText("error.slpc.invalid")), { code: "error.slpc.invalid" });
+}
+
+function invalid(): never {
+  throw slpcInvalidError();
+}
+
+export function parseSlpcItems(value: unknown): SlpcItemsInput {
+  if (!isSlpcItemsInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcItem(value: unknown): SlpcItemInput {
+  if (!isSlpcItemInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcChange(value: unknown): SlpcChange {
+  if (!isSlpcChange(value)) invalid();
+  return value;
+}
+
+export function parseSlpcBoardSettings(value: unknown): SlpcBoardSettings {
+  if (!isSlpcBoardSettings(value)) invalid();
+  return value;
+}

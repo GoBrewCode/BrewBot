@@ -327,6 +327,7 @@ import { type MockRoutineResultsOptions, mockRoutineResults } from "./mock-routi
 import { DYNAMIC_DUO_PLAN, mockServerRecap } from "./mock-server-recap";
 import { applySidebarLayoutAction } from "./mock-sidebar-layout";
 import { createMockSkills, type MockSkillsOptions } from "./mock-skills";
+import { mockSlpcBoard } from "./mock-slpc-board";
 import { createMockStorage } from "./mock-storage";
 import { clone, type Listener, type MockRuntime, matchesQuery } from "./mock-support";
 import { createMockTeam, type MockTeamOptions } from "./mock-team";
@@ -2038,6 +2039,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
       return { ...workflows, ...workflowBuilder(workflows) };
     })(),
     crm: mockCrm(options.crm ?? {}, () => emitAgentEvent({ type: "crm-changed" })),
+    slpcBoard: mockSlpcBoard(() => emitAgentEvent({ type: "slpc-board-changed" })),
     email: mockEmail(options.email ?? mockEmailDemo(), (type) => emitAgentEvent({ type })),
     routineResults: mockRoutineResults(routines, options, (agentId) =>
       emitAgentEvent({ type: "routines-changed", agentId }),

@@ -103,6 +103,7 @@ export type AgentEvent =
   | { type: "workflows-changed"; workflowId: string; agentId?: string; fromSync?: true }
   | WorkflowSpotEvent
   | { type: "crm-changed" }
+  | { type: "slpc-board-changed" }
   | { type: "email-changed" }
   | { type: "email-templates-changed" }
   | { type: "email-sync-changed"; accounts: EmailSyncStatus[] }
@@ -281,6 +282,7 @@ export function isAgentEvent(value: unknown): value is AgentEvent {
     case "dashboard-changed":
       return isNumber(value.cards) && Number.isSafeInteger(value.cards) && value.cards >= 0;
     case "crm-changed":
+    case "slpc-board-changed":
     case "dashboard-pages-changed":
     case "custom-widgets-changed":
     case "email-changed":
