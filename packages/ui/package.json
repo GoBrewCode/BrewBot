@@ -631,6 +631,8 @@
     "./features/crm/crm-state": "./src/features/crm/crm-state.ts",
     "./features/crm/crm.css": "./src/features/crm/crm.css",
     "./features/slpc-board/SlpcBoardView": "./src/features/slpc-board/SlpcBoardView.tsx",
+    "./features/slpc-board/SlpcIntakeDialog": "./src/features/slpc-board/SlpcIntakeDialog.tsx",
+    "./features/slpc-board/SlpcSheet": "./src/features/slpc-board/SlpcSheet.tsx",
     "./features/slpc-board/slpc-board-model": "./src/features/slpc-board/slpc-board-model.ts",
     "./features/slpc-board/slpc-board.css": "./src/features/slpc-board/slpc-board.css",
     "./features/dashboard/DashboardPageChatCard": "./src/features/dashboard/DashboardPageChatCard.tsx",
