@@ -140,7 +140,12 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
         >
           <option value="">{t("slpcBoard.field.parent.none")}</option>
           <For each={props.parents}>
-            {(parent) => <option value={String(parent.id)}>{`#${parent.id} ${parent.title}`}</option>}
+            {(parent) => (
+              <option
+                value={String(parent.id)}
+                selected={draft.parentId === parent.id}
+              >{`#${parent.id} ${parent.title}`}</option>
+            )}
           </For>
         </NativeSelect>
       </Field>

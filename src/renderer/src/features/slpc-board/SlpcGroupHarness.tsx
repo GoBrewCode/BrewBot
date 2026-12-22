@@ -53,7 +53,9 @@ function GroupHarnessBar(props: {
     );
     props.host.items({ filter: { channelId: props.channelId, approval: "pending" }, page: 1 }).then(
       (page) => {
-        if (!disposed) setPending(page.total);
+        if (disposed) return;
+        setPending(page.total);
+        if (page.total > 0) setStatus(null);
       },
       () => undefined,
     );

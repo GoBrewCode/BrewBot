@@ -146,6 +146,12 @@ describe("R-SW-13 plan to approve", () => {
     expect(props.onRemove).not.toHaveBeenCalled();
   });
 
+  it("R-SW-13 a row names the group member who gets the item, so the person knows what is approved", () => {
+    render(() => SlpcPlanToApprove(plan({ items: [pending(11, { assigneeAgentId: MEMBER.id })] })));
+    expect(pick(screen.getAllByRole("listitem"), 0).textContent).toContain("Agent demo");
+    expect(screen.queryByText("Unassigned")).toBeNull();
+  });
+
   it("R-SW-13 shows an empty plan with nothing to approve", async () => {
     render(() => SlpcPlanToApprove(plan({ items: [] })));
     expect(screen.getByText("Nothing waits for approval.")).toBeTruthy();

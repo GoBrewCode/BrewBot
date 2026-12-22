@@ -93,7 +93,6 @@ export const messages = defineMessages("plugin", {
   "plugin.create.slpcHint": "Adds the SLPC workflow plugin. Each member gets an SLPC role.",
   "plugin.create.plugins": "Plugins",
   "plugin.create.roleFor": "SLPC role for {name}",
-  "plugin.create.role": "SLPC role",
   "plugin.create.setupFailed":
     "The group was created, but a plugin or SLPC role was not set up. Open the group settings to retry.",
   "plugin.create.openSettings": "Open group settings",

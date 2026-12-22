@@ -144,8 +144,10 @@ export function needsAttention(item: SlpcWorkItem): boolean {
   return item.state === "Active" && (item.taskOutcome === "failed" || item.taskOutcome === "cancelled");
 }
 
+const APPROVAL_STATES: readonly SlpcState[] = ["New", "Accepted", "Active", "Blocked"];
+
 export function awaitsApproval(item: SlpcWorkItem): boolean {
-  return item.approvedAt === null;
+  return item.channelId !== null && item.approvedAt === null && !item.goal && APPROVAL_STATES.includes(item.state);
 }
 
 export function pickOption<T extends string>(options: readonly T[], value: string): T | null {

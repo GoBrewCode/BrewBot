@@ -7,6 +7,18 @@
   overflow: hidden;
 }
 
+.window-page:has(> .plugins-page) {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.window-page > .plugins-page {
+  height: auto;
+  flex: 1;
+  pointer-events: auto;
+}
+
 .plugins-top {
   display: flex;
   min-width: 0;
@@ -231,15 +243,6 @@
   display: flex;
   flex: none;
   gap: var(--brewbot-space-2);
-}
-
-.plugin-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--brewbot-space-4);
-  background: var(--brewbot-bg-canvas);
 }
 
 .plugin-dialog {
@@ -469,10 +472,14 @@
 .group-slpc-role-row {
   display: flex;
   min-width: 0;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--brewbot-space-2);
+}
+
+.group-slpc-role-row > :last-child {
+  width: 160px;
+  flex: none;
 }
 
 .group-slpc-role-name {

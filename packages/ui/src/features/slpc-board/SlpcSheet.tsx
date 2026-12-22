@@ -168,21 +168,23 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
           </Show>
         </div>
       </section>
-      <section class="slpc-holder">
-        <h3 class="slpc-section-title">{t("slpcBoard.approval.title")}</h3>
-        <Show when={approvedAt()} fallback={<p class="slpc-muted">{t("slpcBoard.approval.waiting")}</p>}>
-          {(when) => (
-            <p class="slpc-muted">{t("slpcBoard.approval.by", { name: item().approvedBy ?? "", when: when() })}</p>
-          )}
-        </Show>
-        <Show when={awaitsApproval(item()) && item().channelId !== null && props.onApprove}>
-          <div class="slpc-transitions">
-            <Button size="sm" disabled={props.busy} onClick={() => props.onApprove?.(item())}>
-              {t("slpcBoard.approval.approve")}
-            </Button>
-          </div>
-        </Show>
-      </section>
+      <Show when={approvedAt() !== null || awaitsApproval(item())}>
+        <section class="slpc-holder">
+          <h3 class="slpc-section-title">{t("slpcBoard.approval.title")}</h3>
+          <Show when={approvedAt()} fallback={<p class="slpc-muted">{t("slpcBoard.approval.waiting")}</p>}>
+            {(when) => (
+              <p class="slpc-muted">{t("slpcBoard.approval.by", { name: item().approvedBy ?? "", when: when() })}</p>
+            )}
+          </Show>
+          <Show when={awaitsApproval(item()) && props.onApprove}>
+            <div class="slpc-transitions">
+              <Button size="sm" disabled={props.busy} onClick={() => props.onApprove?.(item())}>
+                {t("slpcBoard.approval.approve")}
+              </Button>
+            </div>
+          </Show>
+        </section>
+      </Show>
       <Show when={props.detail.children.length > 0}>
         <section class="slpc-holder">
           <h3 class="slpc-section-title">{t("slpcBoard.children.title")}</h3>
@@ -281,7 +283,13 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
             }
           >
             <option value="">{t("slpcBoard.field.parent.none")}</option>
-            <For each={parentChoices()}>{(parent) => <option value={String(parent.id)}>{parent.label}</option>}</For>
+            <For each={parentChoices()}>
+              {(parent) => (
+                <option value={String(parent.id)} selected={draft.parentId === parent.id}>
+                  {parent.label}
+                </option>
+              )}
+            </For>
           </NativeSelect>
         </Field>
         <Field label={t("slpcBoard.field.worktreePath")}>
@@ -336,7 +344,13 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
             }
           >
             <option value="">{t("slpcBoard.owner.none")}</option>
-            <For each={props.agents}>{(agent) => <option value={agent.id}>{agent.name}</option>}</For>
+            <For each={props.agents}>
+              {(agent) => (
+                <option value={agent.id} selected={holder.agentId === agent.id}>
+                  {agent.name}
+                </option>
+              )}
+            </For>
           </NativeSelect>
         </Field>
         <Field label={t("slpcBoard.field.holderName")}>
@@ -382,7 +396,7 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
         </Show>
       </section>
 
-      <SlpcTimeline activity={props.detail.activity} interventions={props.detail.interventions} />
+      <SlpcTimeline agents={props.agents} activity={props.detail.activity} interventions={props.detail.interventions} />
       <SlpcInterventionForm itemId={item().id} busy={props.busy} onApply={props.onApply} />
     </div>
   );

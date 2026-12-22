@@ -42,9 +42,8 @@ export function createPluginsController(
     }
   }
 
-  async function loadGroups(): Promise<void> {
+  async function loadGroups(pluginId = selectedId()): Promise<void> {
     const run = ++groupRun;
-    const pluginId = selectedId();
     if (pluginId === null) {
       setGroups([]);
       setGroupsStatus("ready");
@@ -86,7 +85,7 @@ export function createPluginsController(
   function select(pluginId: string | null): void {
     setSelectedId(pluginId);
     setGroups([]);
-    void loadGroups();
+    void loadGroups(pluginId);
   }
 
   async function run(key: string, action: () => Promise<void>, after?: () => void): Promise<boolean> {

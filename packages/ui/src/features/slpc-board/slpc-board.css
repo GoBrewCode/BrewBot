@@ -519,6 +519,10 @@
   gap: var(--brewbot-space-2);
 }
 
+.slpc-plan-dialog .slpc-plan-title {
+  display: none;
+}
+
 .slpc-dialog.slpc-plan-dialog {
   width: min(720px, calc(100vw - var(--brewbot-space-8)));
 }

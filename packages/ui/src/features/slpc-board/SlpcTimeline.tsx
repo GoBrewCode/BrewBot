@@ -2,7 +2,7 @@ import type { SlpcActivity, SlpcIntervention } from "@brewbot/contracts/ipc";
 import { Badge } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
-import { STATE_KEY } from "./slpc-board-model";
+import { type SlpcBoardAgent, STATE_KEY } from "./slpc-board-model";
 
 const EVENT_KEY = {
   assigned: "slpcBoard.event.assigned",
@@ -27,9 +27,18 @@ const INTERVENTION_SOURCE_KEY = {
   agent: "slpcBoard.intervention.source.agent",
 } as const;
 
-export function SlpcTimeline(props: { activity: readonly SlpcActivity[]; interventions: readonly SlpcIntervention[] }) {
+export function SlpcTimeline(props: {
+  agents: readonly SlpcBoardAgent[];
+  activity: readonly SlpcActivity[];
+  interventions: readonly SlpcIntervention[];
+}) {
   const { t, format } = useText();
   const when = (iso: string) => format.date(new Date(iso), { dateStyle: "medium", timeStyle: "short" });
+  const named = (text: string) =>
+    props.agents.reduce(
+      (result, agent) => result.replaceAll(`agent:${agent.id}`, agent.name).replaceAll(agent.id, agent.name),
+      text,
+    );
   return (
     <div class="slpc-timeline">
       <h3 class="slpc-section-title">{t("slpcBoard.timeline.title")}</h3>
@@ -39,7 +48,7 @@ export function SlpcTimeline(props: { activity: readonly SlpcActivity[]; interve
             {(entry) => (
               <li class="slpc-timeline-row">
                 <span class="slpc-timeline-event">{t(EVENT_KEY[entry.event])}</span>
-                <span class="slpc-timeline-actor">{entry.actor}</span>
+                <span class="slpc-timeline-actor">{named(entry.actor)}</span>
                 {entry.oldState && entry.newState ? (
                   <span class="slpc-timeline-change">
                     {t("slpcBoard.timeline.change", {
@@ -49,7 +58,7 @@ export function SlpcTimeline(props: { activity: readonly SlpcActivity[]; interve
                   </span>
                 ) : null}
                 <Show when={entry.detail !== ""}>
-                  <span class="slpc-timeline-detail">{entry.detail}</span>
+                  <span class="slpc-timeline-detail">{named(entry.detail)}</span>
                 </Show>
                 <time class="slpc-timeline-time" datetime={entry.createdAt}>
                   {when(entry.createdAt)}

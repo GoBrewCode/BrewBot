@@ -53,7 +53,13 @@ export function SlpcNewGoalDialog(props: SlpcNewGoalDialogProps) {
               })
             }
           >
-            <For each={props.groups}>{(group) => <option value={group.id}>{group.name}</option>}</For>
+            <For each={props.groups}>
+              {(group) => (
+                <option value={group.id} selected={draft.channelId === group.id}>
+                  {group.name}
+                </option>
+              )}
+            </For>
           </NativeSelect>
         </Field>
       </Show>

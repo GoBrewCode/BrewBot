@@ -24,7 +24,7 @@ export function PluginAddDialog(props: PluginAddDialogProps) {
   return (
     <Dialog.Root open onOpenChange={(open) => !open && !props.pending && props.onCancel()}>
       <Dialog.Portal>
-        <Dialog.Overlay class="plugin-dialog-backdrop">
+        <Dialog.Overlay class="ui-confirm-dialog-overlay">
           <Dialog.Content class="plugin-dialog">
             <header class="plugin-dialog-header">
               <Dialog.Title>{t("plugin.add.title")}</Dialog.Title>

@@ -25,6 +25,10 @@ export interface SlpcPlanToApproveProps {
 
 export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
   const titleId = createUniqueId();
+  const assigneeName = (item: SlpcWorkItem) =>
+    props.members.find((member) => member.id === item.assigneeAgentId)?.name ??
+    item.assigneeLabel ??
+    t("slpcBoard.owner.none");
   const { t, format } = useText();
   const [editingId, setEditingId] = createSignal<number | null>(null);
   const [draft, setDraft] = createStore<SlpcPlanDraft>({
@@ -92,7 +96,7 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
                         <span class="slpc-item-id">#{format.number(item.id)}</span>
                         <span class="slpc-plan-name">{item.title}</span>
                         <Badge variant="secondary">{t(TYPE_KEY[item.type])}</Badge>
-                        <span class="slpc-muted">{item.assigneeLabel ?? t("slpcBoard.owner.none")}</span>
+                        <span class="slpc-muted">{assigneeName(item)}</span>
                       </div>
                       <div class="slpc-plan-actions">
                         <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => startEdit(item)}>
@@ -158,7 +162,13 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
                         }
                       >
                         <option value="">{t("slpcBoard.owner.none")}</option>
-                        <For each={props.members}>{(member) => <option value={member.id}>{member.name}</option>}</For>
+                        <For each={props.members}>
+                          {(member) => (
+                            <option value={member.id} selected={draft.assigneeAgentId === member.id}>
+                              {member.name}
+                            </option>
+                          )}
+                        </For>
                       </NativeSelect>
                     </Field>
                     <Field label={t("slpcBoard.field.holderName")}>

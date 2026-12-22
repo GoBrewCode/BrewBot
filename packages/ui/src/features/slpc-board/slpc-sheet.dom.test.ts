@@ -1,5 +1,6 @@
 import type { SlpcActivity, SlpcChange, SlpcItemDetail, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcSheet, type SlpcSheetProps } from "./SlpcSheet";
 import type { SlpcBoardAgent, SlpcParentChoice } from "./slpc-board-model";
@@ -98,6 +99,37 @@ describe("R-SB-11 item detail sheet", () => {
     expect(screen.getByRole("button", { name: "Blocked" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Removed" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Closed" })).toBeNull();
+  });
+
+  it("R-SW-16 the parent and the owner stay shown when the lists behind them load again", async () => {
+    const [parents, setParents] = createSignal([PARENT]);
+    const [agents, setAgents] = createSignal([AGENT]);
+    const held = makeItem({ id: 7, type: "Task", title: "Task demo", parentId: PARENT.id, assigneeAgentId: AGENT.id });
+    render(() => {
+      const base = props({ detail: detail(held) });
+      return SlpcSheet({
+        ...base,
+        get parents() {
+          return parents();
+        },
+        get agents() {
+          return agents();
+        },
+      });
+    });
+    setParents([{ ...PARENT }]);
+    setAgents([{ ...AGENT }]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getByRole("combobox", { name: /Parent/ })).toHaveProperty("value", String(PARENT.id));
+    expect(screen.getByRole("combobox", { name: /Owner/ })).toHaveProperty("value", AGENT.id);
+  });
+
+  it("R-SW-16 the history shows the name of a bot, not its id", () => {
+    const activity = [makeActivity({ id: 1, event: "assigned", detail: `agent:${AGENT.id}` })];
+    render(() => SlpcSheet(props({ detail: detail(TASK, { activity }) })));
+    const history = screen.getByRole("list", { name: "History" });
+    expect(history.textContent).toContain(AGENT.name);
+    expect(history.textContent).not.toContain(AGENT.id);
   });
 
   it("R-SB-11 sends a transition change when a move button is pressed", () => {

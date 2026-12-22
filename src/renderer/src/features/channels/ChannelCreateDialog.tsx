@@ -223,15 +223,13 @@ export function ChannelCreateDialog() {
                       return (
                         <div class="group-slpc-role-row">
                           <span class="group-slpc-role-name">{name()}</span>
-                          <Field label={t("plugin.create.role")} htmlFor={selectId}>
-                            <SlpcRoleSelect
-                              id={selectId}
-                              label={t("plugin.create.roleFor", { name: name() })}
-                              value={roleOf(member.agentId)}
-                              disabled={channels.state.pending}
-                              onChange={(role) => setRoles((current) => ({ ...current, [member.agentId]: role }))}
-                            />
-                          </Field>
+                          <SlpcRoleSelect
+                            id={selectId}
+                            label={t("plugin.create.roleFor", { name: name() })}
+                            value={roleOf(member.agentId)}
+                            disabled={channels.state.pending}
+                            onChange={(role) => setRoles((current) => ({ ...current, [member.agentId]: role }))}
+                          />
                         </div>
                       );
                     }}

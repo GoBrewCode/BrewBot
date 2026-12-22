@@ -41,13 +41,13 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   return { filter: itemFilter, page };
 }
 
-export function createSlpcBoardController(port: SlpcBoardPort) {
+export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: SlpcBoardFilter = EMPTY_SLPC_FILTER) {
   const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
   const [pendingApproval, setPendingApproval] = createSignal(0);
   const [items, setItems] = createSignal<readonly SlpcListItem[]>([]);
   const [total, setTotal] = createSignal(0);
   const [page, setPageNumber] = createSignal(1);
-  const [filter, setFilterValue] = createSignal<SlpcBoardFilter>(EMPTY_SLPC_FILTER);
+  const [filter, setFilterValue] = createSignal<SlpcBoardFilter>(initialFilter);
   const [status, setStatus] = createSignal<SlpcBoardStatus>("loading");
   const [error, setError] = createSignal<unknown>();
   const [selectedId, setSelectedId] = createSignal<number | null>(null);
@@ -81,9 +81,8 @@ export function createSlpcBoardController(port: SlpcBoardPort) {
     }
   }
 
-  async function loadDetail(): Promise<void> {
+  async function loadDetail(itemId = selectedId()): Promise<void> {
     const run = ++detailRun;
-    const itemId = selectedId();
     if (itemId === null) {
       setDetail(null);
       return;
@@ -100,7 +99,7 @@ export function createSlpcBoardController(port: SlpcBoardPort) {
   function select(id: number | null): void {
     setSelectedId(id);
     setDetail(null);
-    void loadDetail();
+    void loadDetail(id);
   }
 
   function setFilter(next: SlpcBoardFilter): void {

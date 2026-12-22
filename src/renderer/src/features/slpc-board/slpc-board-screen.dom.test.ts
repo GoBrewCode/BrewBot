@@ -7,6 +7,7 @@ import type {
   SlpcOverview,
 } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
+import { createComponent } from "@solidjs/web";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
 import type { SlpcBoardHost } from "./slpc-board-port";
@@ -44,6 +45,13 @@ describe("R-SB-13 page loads inside a component scope", () => {
     await waitFor(() => expect(overview).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(items).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
+  });
+
+  it("R-SW-19 a filter from the Dashboard is used for the first load inside a component scope", async () => {
+    const { host, items } = fakeHost();
+    render(() => createComponent(SlpcBoardScreen, { host, agents: [], initialFilter: { state: "Closed" } }));
+    await waitFor(() => expect(items).toHaveBeenCalledWith({ filter: { state: "Closed" }, page: 1 }));
+    expect(items).toHaveBeenCalledTimes(1);
   });
 });
 
