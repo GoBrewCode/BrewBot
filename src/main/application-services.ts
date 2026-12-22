@@ -1907,6 +1907,7 @@ export async function createApplicationServices({
   let agentBrowserProfiles: BrowserProfileService | null = null;
   let browserMemberName: (memberId: string) => string | null = () => null;
   let crmHandle: CrmHandle | null = null;
+  let slpcBoardHandle: SlpcBoardHandle | null = null;
   let emailHandle: EmailService | null = null;
   const agentThreads = new AgentThreadStore(store.database);
   const agentMemoryOn = (agentId: string) => {
@@ -2997,6 +2998,7 @@ export async function createApplicationServices({
     clientBrowser,
     clientComputer,
     crm: () => crmHandle,
+    slpcBoard: () => slpcBoardHandle,
     email: () => emailHandle,
     emailLinks: () => {
       const serverId = teamStore.getIdentity()?.serverId;
@@ -3549,7 +3551,11 @@ export async function createApplicationServices({
       settings: slpcBoardSettingsStore(slpcBoardPreference),
     }),
   );
-  teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => Effect.runPromise(slpcBoard.close()));
+  slpcBoardHandle = slpcBoard;
+  teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => {
+    slpcBoardHandle = null;
+    return Effect.runPromise(slpcBoard.close());
+  });
   const email = createEmailService({
     directory: app.getPath("userData"),
     cipher: secretCipher,
