@@ -54,6 +54,7 @@ const RAIL_PINNED_BY_DEFAULT: ReadonlySet<PageRailPinnablePage> = new Set([
   "workflows",
   "library",
   "crm",
+  "slpcBoard",
 ]);
 
 const railPinChoicesSchema = z.record(z.string(), z.boolean().optional().catch(undefined));
