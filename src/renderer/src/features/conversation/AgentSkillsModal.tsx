@@ -5,8 +5,15 @@ import {
   MANAGED_SKILL_FOLDERS,
 } from "@brewbot/contracts/agent-providers";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
-import type { FilePreview, InstalledSkill, MarketplaceSkillDetail } from "@brewbot/contracts/ipc";
-import { assignedSkillCount, isFolderSkill, isSkillEnabled, userAssignedSkills } from "@brewbot/contracts/ipc";
+import type { AgentPluginSkill, FilePreview, InstalledSkill, MarketplaceSkillDetail } from "@brewbot/contracts/ipc";
+import {
+  assignedSkillCount,
+  isFolderSkill,
+  isPluginSkillId,
+  isSkillEnabled,
+  parsePluginSkillId,
+  userAssignedSkills,
+} from "@brewbot/contracts/ipc";
 import type { AppTranslate } from "@brewbot/i18n";
 import {
   Button,
@@ -25,11 +32,13 @@ import {
 import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
 import { SkillGlyph } from "@brewbot/ui/features/conversation/SkillGlyph";
 import { SkillLibraryToolbar } from "@brewbot/ui/features/conversation/SkillLibraryToolbar";
+import { AgentPluginSkillRows } from "@brewbot/ui/features/plugins/AgentPluginSkillRows";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { SkillPreview } from "../../components/SkillPreview";
 import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPort } from "../../skills-port";
+import { desktopPluginsHost } from "../plugins/plugins-port";
 import { LocalSkillsLibrary } from "./LocalSkillsLibrary";
 
 export type AgentSkillsMode = "mutable" | "host" | "readonly" | "hidden";
@@ -76,6 +85,25 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
   const [filter, setFilter] = createSignal("all");
   const libraryOpen = () => filter() === "local";
   const visibleSkills = createMemo(() => (filter() === "enabled" ? skills().filter(isSkillEnabled) : skills()));
+  const ownSkills = createMemo(() => visibleSkills().filter((skill) => !isPluginSkillId(skill.skillId)));
+  const [pluginSkills, setPluginSkills] = createSignal<AgentPluginSkill[]>([]);
+  const [pluginNames, setPluginNames] = createSignal<Readonly<Record<string, string>>>({});
+  const pluginRows = createMemo(() =>
+    visibleSkills()
+      .filter((skill) => isPluginSkillId(skill.skillId))
+      .map((skill) => {
+        const info = pluginSkills().find((item) => item.skillId === skill.skillId);
+        const pluginId = info?.pluginId ?? parsePluginSkillId(skill.skillId)?.pluginId ?? "";
+        return {
+          skillId: skill.skillId,
+          name: skill.name,
+          pluginName: pluginNames()[pluginId] ?? pluginId,
+          groups: (info?.channels ?? []).map((channel) => channel.name),
+          enabled: isSkillEnabled(skill),
+          disabled: savingId() === skill.skillId,
+        };
+      }),
+  );
   const [savingId, setSavingId] = createSignal<string | null>(null);
   const [confirm, setConfirm] = createSignal<ConfirmRequest | null>(null);
   const scrollFades = createScrollFades();
@@ -116,6 +144,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
       );
       if (request !== listRequest || agentId !== props.agentId || !props.open) return;
       setSkills(next);
+      void loadPluginSkills();
       props.onCountChange(next.length);
       const targetId = props.selectionRequest?.skillId;
       if (showLoading && targetId) {
@@ -145,6 +174,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
       setFilter("all");
       void untrack(() => loadSkills());
       void untrack(loadCatalog);
+      void untrack(loadPluginSkills);
     },
   );
 
@@ -157,6 +187,19 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
       });
     },
   );
+
+  async function loadPluginSkills(): Promise<void> {
+    const agentId = props.agentId;
+    try {
+      const port = desktopPluginsHost(props.serverId);
+      const [installedPlugins, names] = await Promise.all([port.agentSkills(agentId), port.list()]);
+      if (agentId !== props.agentId) return;
+      setPluginSkills(installedPlugins);
+      setPluginNames(Object.fromEntries(names.map((plugin) => [plugin.id, plugin.name])));
+    } catch {
+      if (agentId === props.agentId) setPluginSkills([]);
+    }
+  }
 
   async function loadCatalog(): Promise<void> {
     const catalogPort = catalogCalls();
@@ -505,7 +548,17 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
                                     data-page-id="1"
                                     onScroll={scrollFades.measure}
                                   >
-                                    <For each={visibleSkills()} keyed={(skill) => skill.skillId}>
+                                    <Show when={pluginRows().length > 0}>
+                                      <AgentPluginSkillRows
+                                        rows={pluginRows()}
+                                        canToggle={mutable()}
+                                        onToggle={(skillId, enabled) => {
+                                          const target = skills().find((item) => item.skillId === skillId);
+                                          if (target) void setEnabled(target, enabled);
+                                        }}
+                                      />
+                                    </Show>
+                                    <For each={ownSkills()} keyed={(skill) => skill.skillId}>
                                       {(skill) => (
                                         <div
                                           class={

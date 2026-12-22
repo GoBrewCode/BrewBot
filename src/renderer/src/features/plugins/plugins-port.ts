@@ -1,0 +1,51 @@
+import type {
+  AddPluginInput,
+  AgentPluginSkill,
+  ChannelPluginView,
+  PluginPreview,
+  PluginSummary,
+} from "@brewbot/contracts/ipc";
+
+export interface PluginsHost {
+  list(): Promise<PluginSummary[]>;
+  preview(): Promise<PluginPreview | null>;
+  add(input: AddPluginInput): Promise<PluginSummary>;
+  update(pluginId: string): Promise<PluginSummary>;
+  remove(pluginId: string): Promise<void>;
+  groupsUsing(pluginId: string): Promise<string[]>;
+  groupPlugins(channelId: string): Promise<ChannelPluginView[]>;
+  channelNames(): Promise<{ id: string; name: string }[]>;
+  install(channelId: string, pluginId: string): Promise<void>;
+  uninstall(channelId: string, pluginId: string): Promise<void>;
+  retry(channelId: string, target?: { pluginId?: string; agentId?: string }): Promise<void>;
+  agentSkills(agentId: string): Promise<AgentPluginSkill[]>;
+  setRole(channelId: string, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null): Promise<void>;
+  onChanged(listener: () => void): () => void;
+}
+
+export function desktopPluginsHost(serverId?: string): PluginsHost {
+  const plugins = () => window.brewbot.plugins;
+  const groups = () => window.brewbot.channelPlugins;
+  return {
+    list: () => plugins().list(),
+    preview: () => plugins().preview(),
+    add: (input) => plugins().add(input),
+    update: (pluginId) => plugins().update({ pluginId }),
+    remove: (pluginId) => plugins().remove({ pluginId }),
+    groupsUsing: (pluginId) => groups().usage({ pluginId }, serverId),
+    groupPlugins: async (channelId) => (await groups().list({ channelId }, serverId)).plugins,
+    channelNames: () => window.brewbot.agent.listChannels(serverId),
+    install: (channelId, pluginId) => groups().install({ channelId, pluginId }, serverId),
+    uninstall: (channelId, pluginId) => groups().uninstall({ channelId, pluginId }, serverId),
+    retry: (channelId, target) => groups().retry({ channelId, ...target }, serverId),
+    agentSkills: async (agentId) => (await groups().forAgent({ agentId }, serverId)).skills,
+    setRole: (channelId, agentId, role) =>
+      window.brewbot.slpcBoard.setRole({ channelId, agentId, role }, serverId).then(() => undefined),
+    onChanged(listener) {
+      return window.brewbot.agent.onScopedEvent((scoped) => {
+        if ((serverId === undefined || scoped.serverId === serverId) && scoped.event.type === "plugins-changed")
+          listener();
+      });
+    },
+  };
+}
