@@ -91,6 +91,13 @@
 .channel-member .ui-item-title {
   font-weight: var(--brewbot-weight-regular);
 }
+.channel-member:has(.slpc-role-select) {
+  flex-wrap: wrap;
+}
+.channel-member:has(.slpc-role-select) .ui-item-actions {
+  flex-basis: 100%;
+  padding-inline-start: calc(var(--brewbot-space-6) + var(--brewbot-space-2));
+}
 
 .channel-member-add {
   width: 100%;
