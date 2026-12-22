@@ -1,3 +1,4 @@
+import { AppLogo } from "@brewbot/brand";
 import type { HostedServerSleep, ServerConnectionState, ServerSummary } from "@brewbot/contracts/ipc";
 import type { AppTextKey, AppTranslate } from "@brewbot/i18n";
 import {
@@ -664,7 +665,13 @@ export function ServerMark(props: { server: Pick<ServerSummary, "id" | "logoUrl"
   return (
     <Show
       when={!failed() ? props.server.logoUrl : null}
-      fallback={<ServerPlushLogo seed={props.server.id} appearance={props.server.appearance} />}
+      fallback={
+        props.server.appearance ? (
+          <ServerPlushLogo seed={props.server.id} appearance={props.server.appearance} />
+        ) : (
+          <AppLogo variant="production" class="server-rail-logo" />
+        )
+      }
     >
       {(url) => <img class="server-rail-logo" src={url()} alt="" draggable={false} onError={() => setFailed(true)} />}
     </Show>

@@ -2,13 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import {
-  APP_LOGO_BODY,
-  APP_LOGO_CORNER,
-  APP_LOGO_EYE_POINTS,
-  APP_LOGO_HAIR,
-  APP_LOGO_SIZE,
-} from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_BODY, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import {
   APP_LOGO_COLOR_HEX,
   APP_LOGO_COLORS,
@@ -27,12 +21,11 @@ const ICO_SIZES = [16, 24, 32, 48, 64, 256] as const;
 const ICONSET_SIZES = [16, 32, 128, 256, 512] as const;
 const VARIANTS = {
   production: APP_LOGO_COLOR_HEX[DEFAULT_APP_LOGO_COLOR],
-  dev: "#e3b866",
-  preview: "#61c985",
+  dev: APP_LOGO_COLOR_HEX[DEFAULT_APP_LOGO_COLOR],
+  preview: APP_LOGO_COLOR_HEX[DEFAULT_APP_LOGO_COLOR],
 } as const;
 
-const paths = (layers: readonly { path: string; fill: string }[]) =>
-  layers.map((layer) => `<path d="${layer.path}" fill="${layer.fill}"/>`).join("");
+const body = (fill: string) => `<path d="${APP_LOGO_BODY.path}" fill="${fill}"/>`;
 const eyes = (stroke: string) =>
   `<g fill="none" stroke="${stroke}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">${Object.values(
     APP_LOGO_EYE_POINTS,
@@ -41,8 +34,7 @@ const eyes = (stroke: string) =>
     .join("")}</g>`;
 
 function logoSvg(background: string, size: number): string {
-  const tile = `width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" rx="${APP_LOGO_CORNER}"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}" width="${size}" height="${size}"><title>BrewBot</title><defs><clipPath id="tile"><rect ${tile}/></clipPath></defs><g clip-path="url(#tile)"><rect ${tile} fill="${background}"/>${paths(APP_LOGO_BODY)}${eyes(DEFAULT_APP_LOGO_EYE_HEX)}${paths([APP_LOGO_HAIR])}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}" width="${size}" height="${size}"><title>BrewBot</title>${body(background)}${eyes(DEFAULT_APP_LOGO_EYE_HEX)}</svg>`;
 }
 
 const png = (background: string, size: number) =>
@@ -94,7 +86,7 @@ async function writeIcns(background: string, output: string): Promise<void> {
 
 // macOS tints the menu bar icon, so only its alpha counts: a solid figure with the eyes cut out.
 async function writeTrayIcons(): Promise<void> {
-  const figure = paths([...APP_LOGO_BODY, APP_LOGO_HAIR].map((layer) => ({ ...layer, fill: "#fff" })));
+  const figure = body("#fff");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}"><title>BrewBot menu bar icon</title><mask id="figure">${figure}${eyes("#000").replace('"9.5"', '"18"')}</mask><rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" mask="url(#figure)"/></svg>`;
   const tray = join(BUILD, "macos/tray");
   await writeFile(join(tray, "tray-template.svg"), `${svg}\n`);

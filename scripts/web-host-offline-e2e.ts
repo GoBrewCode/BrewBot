@@ -4,7 +4,7 @@
 // not "Loading" with Connect done. It stops the host's server and starts it again at the end. Pass the
 // Auth API address that the stack log prints:
 // `bun scripts/web-host-offline-e2e.ts --allow-mutations --auth-api=http://localhost:<port>
-//  [--email=openbot-dev-host@example.com] [--browser-executable=<path>]`
+//  [--email=brewbot-dev-host@example.com] [--browser-executable=<path>]`
 //
 // 1. The web app signs in as the host owner with the development code and loads the workspace.
 // 2. The host stops its server. The web app loads the page again: it shows "Connecting to <name>", or
@@ -28,7 +28,7 @@ const UI_WAIT_MS = 60_000;
 const english = translateFor("en");
 const authApi = argument("auth-api")?.replace(/\/$/, "");
 assert.ok(authApi, "Pass --auth-api=<url> from the dev log.");
-const email = argument("email") ?? "openbot-dev-host@example.com";
+const email = argument("email") ?? "brewbot-dev-host@example.com";
 const browserExecutable = argument("browser-executable");
 
 interface Report {

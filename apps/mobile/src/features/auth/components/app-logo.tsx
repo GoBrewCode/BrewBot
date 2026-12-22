@@ -1,7 +1,8 @@
+import { APP_LOGO_BODY } from "@brewbot/brand/app-logo-shape";
 import type { ComponentProps } from "react";
 import { Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
-import Svg, { Polyline, Rect } from "react-native-svg";
+import Svg, { Path, Polyline } from "react-native-svg";
 import { useCSSVariable } from "uniwind";
 
 import { type AppLogoAnimation, useAppLogoMotion } from "@/features/auth/components/use-app-logo-motion";
@@ -28,7 +29,7 @@ function resolveColor(value: string | number | undefined, fallback: string): str
 
 export function AppLogo({ animation = "none", interactive = false, size = VIEWBOX_SIZE }: AppLogoProps) {
   const { t } = useText();
-  const backgroundColor = resolveColor(useCSSVariable("--brewbot-logo-production"), "#d6adf2");
+  const backgroundColor = resolveColor(useCSSVariable("--brewbot-logo-production"), "#f5a623");
   const eyeColor = resolveColor(useCSSVariable("--brewbot-logo-eye"), "#040007");
   const { handlePressIn, leftEyeAnimatedStyle, rightEyeAnimatedStyle } = useAppLogoMotion({ animation, size });
   const eyeLayerStyle = {
@@ -67,7 +68,7 @@ export function AppLogo({ animation = "none", interactive = false, size = VIEWBO
       importantForAccessibility="no-hide-descendants"
     >
       <Svg width={size} height={size} viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}>
-        <Rect width={VIEWBOX_SIZE} height={VIEWBOX_SIZE} rx={50} ry={50} fill={backgroundColor} />
+        <Path d={APP_LOGO_BODY.path} fill={backgroundColor} />
       </Svg>
 
       {eye(LEFT_EYE_CENTER_X, LEFT_EYE_POINTS, leftEyeAnimatedStyle)}

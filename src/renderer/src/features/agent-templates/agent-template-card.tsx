@@ -1,8 +1,6 @@
-import { AppLogo } from "@brewbot/brand";
+import { appLogoSvg } from "@brewbot/brand";
 import { AGENT_TEMPLATE_CARD, type AgentTemplatePreview } from "@brewbot/contracts/ipc";
 import { avatarStyleForSeed, bloubAvatarProfile } from "@brewbot/ui/bloub-avatar";
-import { render } from "@solidjs/web";
-import { flush } from "solid-js";
 import { loadSvg } from "../../avatar-canvas";
 import type { CardArt } from "./card-art";
 import { loadFeltCardArt } from "./felt-card-art";
@@ -156,20 +154,10 @@ export async function drawLogo(
   size: number,
   colors: { logo: string; logoEye: string },
 ): Promise<void> {
-  const host = document.createElement("span");
-  const dispose = render(() => <AppLogo variant="production" />, host);
-  flush();
-  const svg = host.querySelector("svg")?.cloneNode(true);
-  dispose();
+  const template = document.createElement("template");
+  template.innerHTML = appLogoSvg(colors.logo, colors.logoEye);
+  const svg = template.content.querySelector("svg");
   if (!(svg instanceof SVGSVGElement)) return;
-  svg.querySelector(".app-logo-background")?.setAttribute("fill", colors.logo);
-  for (const eye of svg.querySelectorAll(".app-logo-eye")) {
-    eye.setAttribute("fill", "none");
-    eye.setAttribute("stroke", colors.logoEye);
-    eye.setAttribute("stroke-width", "9.5");
-    eye.setAttribute("stroke-linecap", "round");
-    eye.setAttribute("stroke-linejoin", "round");
-  }
   context.drawImage(await loadSvg(svg, size), x, y, size, size);
 }
 function wrapLines(context: CanvasRenderingContext2D, text: string, width: number, max: number): string[] {

@@ -19,7 +19,7 @@ const decodeFlags = Schema.decodeUnknownSync(
 
 function devAccountFlag(accountId: string, value?: 0 | 1) {
   assert.match(accountId, /^[a-f0-9-]{36}$/u);
-  const where = `WHERE id = '${accountId}' AND email IN ('openbot-dev-host@example.com', 'openbot-dev-client@example.com')`;
+  const where = `WHERE id = '${accountId}' AND email IN ('brewbot-dev-host@example.com', 'brewbot-dev-client@example.com')`;
   const sql =
     value === undefined
       ? `SELECT license_reminder_claimed FROM users ${where}`

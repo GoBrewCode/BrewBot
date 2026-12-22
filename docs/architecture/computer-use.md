@@ -529,7 +529,7 @@ shows a black root as if no video came. `xsetroot` gives it an arrow pointer, be
 `scripts/hosting/openbot-desktop` starts Openbox on the agent display, with the configuration and
 the flat light theme in `scripts/hosting/desktop/`. Before Openbox starts, `hsetroot` draws the
 background: the dark color of the app (`#1a1a1a`) with the BrewBot logo (`desktop/openbot-logo.png`,
-the lilac logo with a light name from `@brewbot/brand`) in the center, at each display size. Without
+the gold logo with a light name from `@brewbot/brand`) in the center, at each display size. Without
 `hsetroot`, the white root stays, because a dark screen with no logo looks like no video.
 
 Windows get title bars, and a click focuses and raises a window. A right-click on the empty screen or

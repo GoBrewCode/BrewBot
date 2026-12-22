@@ -1,4 +1,4 @@
-import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_BODY, APP_LOGO_CORNER, APP_LOGO_SIZE } from "@brewbot/brand/app-logo-shape";
 import { appLogoEyes, drawMark, FONT_FAMILY, LOGO_BACKGROUND, roundedRect } from "./content-image-marks";
 import type { ContentImageJob, ContentImageMark } from "./content-images";
 
@@ -325,20 +325,19 @@ function drawFeltBrewBotMark(
   const unit = job.width / 1200;
   const scale = size / APP_LOGO_SIZE;
   const logo = { x, y, width: size, height: size, radius: APP_LOGO_CORNER * scale };
-  const random = seededRandom(`${job.slug}:logo:${Math.round(x)}`);
+  const cat = new Path2D();
+  cat.addPath(new Path2D(APP_LOGO_BODY.path), new DOMMatrix([scale, 0, 0, scale, x, y]));
 
   context.save();
   context.shadowColor = "rgba(0, 0, 0, 0.6)";
   context.shadowBlur = 4 * unit;
   context.shadowOffsetY = 2 * unit;
-  roundedRect(context, x, y, size, size, logo.radius);
   context.fillStyle = LOGO_BACKGROUND;
-  context.fill();
+  context.fill(cat);
   context.restore();
 
   context.save();
-  roundedRect(context, x, y, size, size, logo.radius);
-  context.clip();
+  context.clip(cat);
   context.globalCompositeOperation = "overlay";
   context.globalAlpha = 0.55;
   context.filter = "grayscale(1) contrast(1.7)";
@@ -348,16 +347,6 @@ function drawFeltBrewBotMark(
   context.globalCompositeOperation = "source-over";
   drawInnerShadow(context, logo, "rgba(40, 10, 60, 0.45)", 19.2 * scale, size);
   context.restore();
-
-  drawEdgeFibres(context, logo, random, unit, {
-    spacing: 1.8,
-    spread: 2.5,
-    bias: 0.6,
-    turn: 2.4,
-    length: [0.8, 1.8],
-    width: [0.4, 0.6],
-    colour: (next) => (next() < 0.6 ? "rgba(214, 173, 242, 0.6)" : "rgba(150, 105, 182, 0.55)"),
-  });
 
   context.save();
   context.translate(x, y);

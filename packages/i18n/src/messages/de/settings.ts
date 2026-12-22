@@ -500,8 +500,6 @@ export const messages = {
   "settings.tab.agentDock.description": "Wähle, wo das Dock erscheint und welche Agenten darin sind.",
   "settings.tab.updates.title": "Updates",
   "settings.tab.updates.description": "Halte BrewBot auf diesem Computer aktuell.",
-  "settings.tab.billing.title": "Abrechnung",
-  "settings.tab.billing.description": "Lizenz, Servertarife, Zahlungsmethode und Rechnungen.",
   "settings.tab.hostedServers.title": "Gehostete Server",
   "settings.tab.hostedServers.description": "Erstelle BrewBot-Server, die auch bei ausgeschaltetem Computer laufen.",
   "settings.tab.appearance.description": "Wähle Design, Farben, Sprache und Schriften.",

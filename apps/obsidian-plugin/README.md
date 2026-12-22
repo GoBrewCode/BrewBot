@@ -108,7 +108,7 @@ bun run test:obsidian -- \
   --allow-mutations
 ```
 
-The default email is `openbot-dev-host@example.com`. Use `--email=<test address>` to change it.
+The default email is `brewbot-dev-host@example.com`. Use `--email=<test address>` to change it.
 The report is in `.brewbot-build/obsidian-plugin-e2e/report.json`.
 
 ## License

@@ -30,13 +30,6 @@ import {
   Tabs,
   TriangleAlert,
 } from "@brewbot/ui";
-import { BillingPanel } from "@brewbot/ui/features/billing/BillingPanel";
-import { createBillingStore } from "@brewbot/ui/features/billing/billing-store";
-import { LicenseSection } from "@brewbot/ui/features/billing/LicenseSection";
-import { createLicenseStore } from "@brewbot/ui/features/billing/license-store";
-import { CreditActivitySection } from "@brewbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@brewbot/ui/features/credits/CreditsSection";
-import { createCreditsStore } from "@brewbot/ui/features/credits/credits-store";
 import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@brewbot/ui/features/follow-ups/FollowUpsPanel";
 import { ReferralPanel } from "@brewbot/ui/features/referral/ReferralPanel";
 import { createReferralStore } from "@brewbot/ui/features/referral/referral-store";
@@ -48,6 +41,7 @@ import {
   SettingsNavGroupLabel,
   type SettingsPagePlacement,
 } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import { SettingsHostedServersTab } from "@brewbot/ui/features/settings/SettingsHostedServersTab";
 import type { MobileInstallRequest } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsMobileConnectTab } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsProfileTab } from "@brewbot/ui/features/settings/SettingsProfileTab";
@@ -62,7 +56,6 @@ import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { DefaultServerRecovery } from "../servers/DefaultServerRecovery";
 import type { CodexLiveAccess } from "../speech/codex-live-access";
 import type { LiveVoiceAccountChoice } from "./LiveVoiceAccountRow";
-import { licenseContactUs, trackLicenseEvent } from "./license-analytics";
 import { createNotificationLevelsStore } from "./notification-levels-store";
 import { createNotificationRulesStore, serverKeepsNotificationRules } from "./notification-rules-store";
 import { createProfileActivityStore } from "./profile-activity-store";
@@ -147,9 +140,7 @@ export interface SettingsModalProps {
 
 export function SettingsModal(props: SettingsModalProps) {
   const i18n = useI18n();
-  const [activeTab, setActiveTab] = createSignal<SettingsTab>(
-    untrack(() => (props.initialTab === "hosted-servers" ? "billing" : props.initialTab)) ?? "general",
-  );
+  const [activeTab, setActiveTab] = createSignal<SettingsTab>(untrack(() => props.initialTab) ?? "general");
   let modalElement: HTMLElement | undefined;
   const profile = createSettingsProfileStore(props, () => activeTab() === "profile");
   const profileActivity = createProfileActivityStore(
@@ -168,32 +159,11 @@ export function SettingsModal(props: SettingsModalProps) {
     return props.servers ? i18n.t("server.local.pairingUnavailable") : undefined;
   };
   const updates = createSettingsUpdatesStore(props);
-  const billing = createBillingStore(
-    () => props.billingApi,
-    () => props.open && activeTab() === "billing",
-  );
   const referral = createReferralStore(
     () => props.referralApi,
     () => props.open && activeTab() === "referral",
   );
-  const license = createLicenseStore(
-    () => props.licenseApi,
-    () => props.open && activeTab() === "billing",
-    trackLicenseEvent,
-  );
-  const credits = createCreditsStore(
-    () => props.creditsApi,
-    () => props.open && activeTab() === "billing",
-    (state) => props.onCreditsChange?.(state),
-    { activity: true },
-  );
-  createEffect(
-    () => props.creditsChanges ?? 0,
-    (changes) => {
-      if (changes > 0 && untrack(() => props.open && activeTab() === "billing")) void credits.load();
-    },
-  );
-  const hostedServers = createSettingsHostedServersStore(props, () => activeTab() === "billing");
+  const hostedServers = createSettingsHostedServersStore(props, () => activeTab() === "hosted-servers");
   const voice = createSettingsVoiceStore(() => props.open && activeTab() === "voice");
   const notificationLevels = createNotificationLevelsStore({
     visible: () => props.open && activeTab() === "notifications",
@@ -218,7 +188,7 @@ export function SettingsModal(props: SettingsModalProps) {
   createEffect(
     () => (props.open && props.openTab ? { tab: props.openTab, request: props.openRequest } : undefined),
     (target) => {
-      if (target) setActiveTab(target.tab === "hosted-servers" ? "billing" : target.tab);
+      if (target) setActiveTab(target.tab);
     },
   );
   const agentDockShown = () =>
@@ -455,34 +425,13 @@ export function SettingsModal(props: SettingsModalProps) {
             extensionSignIn={props.extensionSignIn}
             extensionSignInReloadKey={props.extensionSignInReloadKey}
             accountDeletion={props.accountDeletion}
-            onOpenBilling={() => setActiveTab("billing")}
           />
         </Tabs.Content>
 
-        <Tabs.Content value="billing" class="settings-modal-tab-panel" data-tab="billing">
-          <BillingPanel
-            store={billing}
-            available={Boolean(props.billingApi)}
-            hostedServers={hostedServers}
+        <Tabs.Content value="hosted-servers" class="settings-modal-tab-panel" data-tab="hosted-servers">
+          <SettingsHostedServersTab
+            store={hostedServers}
             onAddServer={hostedServers.state.available ? props.onAddHostedServer : undefined}
-            license={
-              <LicenseSection
-                store={license}
-                onManagePayment={() => void billing.openPortal({ flow: "manage" })}
-                onContactUs={licenseContactUs(props.onContactUs)}
-                billingDetails={props.billingApi}
-              />
-            }
-            credits={
-              <Show when={props.onBuyCredits}>
-                {(onBuy) => (
-                  <>
-                    <CreditsSection store={credits} onBuy={(serverId) => onBuy()(serverId)} />
-                    <CreditActivitySection store={credits} />
-                  </>
-                )}
-              </Show>
-            }
           />
         </Tabs.Content>
 

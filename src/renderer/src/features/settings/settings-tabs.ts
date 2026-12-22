@@ -3,7 +3,6 @@ import type { AppTextKey } from "@brewbot/i18n";
 import {
   Bell,
   CircleArrowDown,
-  CreditCard,
   Gift,
   Keyboard,
   Mic,
@@ -33,7 +32,6 @@ export type SettingsTab =
   | "agent-dock"
   | "computer-use"
   | "profile"
-  | "billing"
   | "referral"
   | "mobile-connect"
   | "updates"
@@ -226,14 +224,6 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
       { titleKey: "settings.profile.email.title", descriptionKey: "settings.profile.email.description" },
       { titleKey: "settings.profile.sessions.title", descriptionKey: "settings.profile.sessions.description" },
     ],
-  },
-  {
-    value: "billing",
-    titleKey: "settings.tab.billing.title",
-    descriptionKey: "settings.tab.billing.description",
-    icon: CreditCard,
-    group: "settings.sections.group.account",
-    rows: [],
   },
   {
     value: "referral",

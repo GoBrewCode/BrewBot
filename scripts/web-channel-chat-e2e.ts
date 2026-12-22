@@ -14,7 +14,7 @@ import {
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/web-channel-chat-e2e");
 const UI_WAIT_MS = 30_000;
-const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
+const DEV_HOST_EMAIL = "brewbot-dev-host@example.com";
 const VISUAL_PROMPT =
   "Call the html_render tool once with a small HTML page that shows the word OTTER in a heading. Then reply with DONE only.";
 const english = translateFor("en");
