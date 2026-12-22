@@ -762,6 +762,13 @@ import type {
   SlpcSetRoleInput,
 } from "./ipc-slpc-board";
 import type {
+  SlpcTeamCreateInput,
+  SlpcTeamDefaults,
+  SlpcTeamDiscardInput,
+  SlpcTeamPending,
+  SlpcTeamResult,
+} from "./ipc-slpc-team";
+import type {
   ClearStorageInput,
   DeleteStoredFileInput,
   GetStorageUsageInput,
@@ -2203,6 +2210,12 @@ export const IPC_ENDPOINTS = {
     dropItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:drop-item"),
     askForChanges: scopedRequest<SlpcAskInput, SlpcApplyResult>()("slpc-board:ask-for-changes"),
   },
+  slpcTeam: {
+    defaults: scopedQuery<SlpcTeamDefaults>()("slpc-team:defaults"),
+    pending: scopedQuery<SlpcTeamPending | null>()("slpc-team:pending"),
+    create: scopedRequest<SlpcTeamCreateInput, SlpcTeamResult>()("slpc-team:create"),
+    discard: scopedRequest<SlpcTeamDiscardInput, void>()("slpc-team:discard"),
+  },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),
     setSettings: scopedRequest<EmailSettings, EmailSettings>()("email:set-settings"),
@@ -2674,6 +2687,7 @@ export const IPC_GROUP_PATHS = {
   workflows: "workflows",
   crm: "crm",
   slpcBoard: "slpcBoard",
+  slpcTeam: "slpcTeam",
   email: "email",
   routineResults: "routineResults",
   billing: "billing",
