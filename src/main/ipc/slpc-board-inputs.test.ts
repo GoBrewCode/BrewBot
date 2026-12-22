@@ -1,6 +1,14 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { parseSlpcBoardSettings, parseSlpcChange, parseSlpcItem, parseSlpcItems } from "./slpc-board-inputs";
+import {
+  parseSlpcApprove,
+  parseSlpcAsk,
+  parseSlpcBoardSettings,
+  parseSlpcChange,
+  parseSlpcItem,
+  parseSlpcItems,
+  parseSlpcNewGoal,
+} from "./slpc-board-inputs";
 
 function refusal(parse: () => unknown): { message: string; code: unknown } | null {
   try {
@@ -50,5 +58,35 @@ describe("R-SB-08 SLPC board IPC inputs", () => {
     expect(refusal(() => parseSlpcChange({ kind: "create", type: "Epic" }))?.code).toBe("error.slpc.invalid");
     expect(refusal(() => parseSlpcItem({}))?.code).toBe("error.slpc.invalid");
     expect(refusal(() => parseSlpcBoardSettings({ enabled: "yes" }))?.code).toBe("error.slpc.invalid");
+  });
+});
+
+describe("R-SW-12 R-SW-13 SLPC goal, approval and ask inputs", () => {
+  it("R-SW-12 a goal needs a group and a title, and an empty title is refused", () => {
+    expect(parseSlpcNewGoal({ channelId: "group-a", title: "Demo goal" })).toEqual({
+      channelId: "group-a",
+      title: "Demo goal",
+    });
+    expect(refusal(() => parseSlpcNewGoal({ channelId: "group-a", title: "   " }))?.code).toBe("error.slpc.invalid");
+    expect(refusal(() => parseSlpcNewGoal({ title: "No group" }))?.code).toBe("error.slpc.invalid");
+  });
+
+  it("R-SW-13 approve takes one to 200 entries, each with an item id and the updatedAt the person saw", () => {
+    const entry = { itemId: 4, updatedAt: "2026-12-23T10:00:00.000Z" };
+    expect(parseSlpcApprove({ channelId: "group-a", items: [entry] }).items).toHaveLength(1);
+    expect(refusal(() => parseSlpcApprove({ channelId: "group-a", items: [] }))?.code).toBe("error.slpc.invalid");
+    const many = Array.from({ length: 201 }, () => entry);
+    expect(refusal(() => parseSlpcApprove({ channelId: "group-a", items: many }))?.code).toBe("error.slpc.invalid");
+    expect(refusal(() => parseSlpcApprove({ channelId: "group-a", items: [{ itemId: 4 }] }))?.code).toBe(
+      "error.slpc.invalid",
+    );
+  });
+
+  it("R-SW-13 ask for changes needs a group and a text that is not blank", () => {
+    expect(parseSlpcAsk({ channelId: "group-a", text: "Split it" })).toEqual({
+      channelId: "group-a",
+      text: "Split it",
+    });
+    expect(refusal(() => parseSlpcAsk({ channelId: "group-a", text: "  " }))?.code).toBe("error.slpc.invalid");
   });
 });

@@ -1,11 +1,15 @@
 import type {
   SlpcApplyResult,
+  SlpcApproveInput,
+  SlpcApproveResult,
+  SlpcAskInput,
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelRole,
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
+  SlpcNewGoalInput,
   SlpcOverview,
   SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
@@ -20,6 +24,8 @@ export const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.notApproved",
   "error.slpc.locked",
   "error.slpc.role",
+  "error.slpc.assignee",
+  "error.slpc.changed",
 ] as const;
 
 /** The bot that calls the board, and the group (channel) of its execution thread, or null outside a group. */
@@ -44,6 +50,10 @@ export interface SlpcBoardOperations {
   setRole(input: SlpcSetRoleInput): Effect.Effect<SlpcChannelRole[], SlpcBoardError>;
   settings(): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
   setSettings(settings: SlpcBoardSettings): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
+  newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  approve(input: SlpcApproveInput, actor: string): Effect.Effect<SlpcApproveResult, SlpcBoardError>;
+  dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  askForChanges(input: SlpcAskInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
 }
 
 export interface SlpcBoardSettingsStore {

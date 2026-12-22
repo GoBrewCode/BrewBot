@@ -3,11 +3,14 @@ import type { SlpcBoardOperations } from "../../backend/slpc-board/slpc-board-ha
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 import {
+  parseSlpcApprove,
+  parseSlpcAsk,
   parseSlpcBoardSettings,
   parseSlpcChange,
   parseSlpcChannel,
   parseSlpcItem,
   parseSlpcItems,
+  parseSlpcNewGoal,
   parseSlpcSetRole,
   slpcInvalidError,
 } from "./slpc-board-inputs";
@@ -56,6 +59,22 @@ export function slpcBoardIpcHandlers({ slpcBoard }: SlpcBoardIpcDependencies): P
       }),
       setRole: scopedHandler(parseSlpcSetRole, {
         local: (input) => Effect.runPromise(slpcBoard.setRole(input)),
+        remote: noRemote,
+      }),
+      newGoal: scopedHandler(parseSlpcNewGoal, {
+        local: (input) => Effect.runPromise(slpcBoard.newGoal(input, LOCAL_ACTOR)),
+        remote: noRemote,
+      }),
+      approve: scopedHandler(parseSlpcApprove, {
+        local: (input) => Effect.runPromise(slpcBoard.approve(input, LOCAL_ACTOR)),
+        remote: noRemote,
+      }),
+      dropItem: scopedHandler(parseSlpcItem, {
+        local: (input) => Effect.runPromise(slpcBoard.dropItem(input.itemId, LOCAL_ACTOR)),
+        remote: noRemote,
+      }),
+      askForChanges: scopedHandler(parseSlpcAsk, {
+        local: (input) => Effect.runPromise(slpcBoard.askForChanges(input, LOCAL_ACTOR)),
         remote: noRemote,
       }),
     },

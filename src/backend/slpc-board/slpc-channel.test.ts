@@ -218,6 +218,7 @@ describe("R-SW-09 a bot's change in a group is refused by its role", () => {
 
   it("R-SW-09 an approval written by a person records the person as approver", async () => {
     const board = await openBoard();
+    await setRole(board, "bot-qc", "qc");
     const task = await personCreates("Bug", "Approve me", "group-a");
     const result = await approve(board, task.id);
 
@@ -308,6 +309,7 @@ describe("R-SW-11 work items in a group", () => {
   it("R-SW-11 an edit of the title by a bot clears the approval and records it in the activity", async () => {
     const board = await openBoard();
     await setRole(board, "bot-lead", "lead");
+    await setRole(board, "bot-peer", "peer");
     const task = await personCreates("Task", "Approved then edited", "group-a");
     await approve(board, task.id);
     const edited = await Effect.runPromise(
@@ -325,10 +327,11 @@ describe("R-SW-11 work items in a group", () => {
   it("R-SW-11 an assignee change clears the approval too", async () => {
     const board = await openBoard();
     await setRole(board, "bot-lead", "lead");
+    await setRole(board, "bot-peer", "peer");
     const task = await personCreates("Task", "Assigned later", "group-a");
     await approve(board, task.id);
     const assigned = await Effect.runPromise(
-      board.applyAsAgent({ kind: "assign", itemId: task.id, assignee: { agentId: "bot-peer" } }, bot("bot-lead")),
+      board.applyAsAgent({ kind: "assign", itemId: task.id, assignee: { agentId: "bot-qc" } }, bot("bot-lead")),
     );
 
     expect(assigned.item?.approvedAt).toBeNull();
@@ -337,6 +340,7 @@ describe("R-SW-11 work items in a group", () => {
   it("R-SW-11 a priority change keeps the approval", async () => {
     const board = await openBoard();
     await setRole(board, "bot-lead", "lead");
+    await setRole(board, "bot-peer", "peer");
     const task = await personCreates("Task", "Priority only", "group-a");
     await approve(board, task.id);
     const changed = await Effect.runPromise(

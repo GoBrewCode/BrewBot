@@ -125,6 +125,7 @@ export interface SlpcIntake {
 /** Item counts for the board's top row: one number per state, Removed included. */
 export interface SlpcOverview {
   stateCounts: Record<SlpcState, number>;
+  pendingApproval: number;
 }
 
 export interface SlpcItemFilter {
@@ -136,6 +137,7 @@ export interface SlpcItemFilter {
   assigneeAgentId?: string;
   assigneeLabel?: string;
   text?: string;
+  approval?: "pending";
 }
 
 export interface SlpcItemsInput {
@@ -165,6 +167,38 @@ export interface SlpcItemDetail {
 }
 
 export type SlpcAssignee = { agentId: string } | { label: string } | null;
+
+export interface SlpcNewGoalInput {
+  channelId: string;
+  title: string;
+  description?: string;
+}
+
+export interface SlpcApproveEntry {
+  itemId: number;
+  updatedAt: string;
+}
+
+export interface SlpcApproveInput {
+  channelId: string;
+  items: SlpcApproveEntry[];
+}
+
+export interface SlpcApproveOutcome {
+  itemId: number;
+  approved: boolean;
+  error: string | null;
+  item: SlpcWorkItem | null;
+}
+
+export interface SlpcApproveResult {
+  items: SlpcApproveOutcome[];
+}
+
+export interface SlpcAskInput {
+  channelId: string;
+  text: string;
+}
 
 /** Fields of a create or an update. Missing keys keep the default (create) or the current value (update). */
 export interface SlpcEditFields {
@@ -279,6 +313,7 @@ const ITEMS_FILTER_KEYS = [
   "assigneeAgentId",
   "assigneeLabel",
   "text",
+  "approval",
 ] as const;
 
 export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
@@ -299,12 +334,52 @@ export function isSlpcItemsInput(value: unknown): value is SlpcItemsInput {
     isOptional(filter.assigneeLabel, (candidate): candidate is string =>
       isBoundedString(candidate, SLPC_LIMITS.label),
     ) &&
-    isOptional(filter.text, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.title))
+    isOptional(filter.text, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.title)) &&
+    isOptional(filter.approval, (candidate): candidate is "pending" => candidate === "pending")
   );
 }
 
 export function isSlpcItemInput(value: unknown): value is SlpcItemInput {
   return isDynamicRecord(value) && hasOnly(value, ["itemId"]) && isItemId(value.itemId);
+}
+
+export function isSlpcNewGoalInput(value: unknown): value is SlpcNewGoalInput {
+  return (
+    isDynamicRecord(value) &&
+    hasOnly(value, ["channelId", "title", "description"]) &&
+    isChannelId(value.channelId) &&
+    isBoundedString(value.title, SLPC_LIMITS.title) &&
+    value.title.trim().length > 0 &&
+    isOptional(value.description, (candidate): candidate is string => isBoundedString(candidate, SLPC_LIMITS.text))
+  );
+}
+
+export function isSlpcApproveInput(value: unknown): value is SlpcApproveInput {
+  return (
+    isDynamicRecord(value) &&
+    hasOnly(value, ["channelId", "items"]) &&
+    isChannelId(value.channelId) &&
+    Array.isArray(value.items) &&
+    value.items.length >= 1 &&
+    value.items.length <= 200 &&
+    value.items.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) &&
+        hasOnly(entry, ["itemId", "updatedAt"]) &&
+        isItemId(entry.itemId) &&
+        isBoundedString(entry.updatedAt, 64),
+    )
+  );
+}
+
+export function isSlpcAskInput(value: unknown): value is SlpcAskInput {
+  return (
+    isDynamicRecord(value) &&
+    hasOnly(value, ["channelId", "text"]) &&
+    isChannelId(value.channelId) &&
+    isBoundedString(value.text, SLPC_LIMITS.text) &&
+    value.text.trim().length > 0
+  );
 }
 
 function isChannelId(value: unknown): value is string {
@@ -423,7 +498,7 @@ function isStateCounts(value: unknown): value is Record<SlpcState, number> {
 }
 
 export function isSlpcOverview(value: unknown): value is SlpcOverview {
-  return isDynamicRecord(value) && isStateCounts(value.stateCounts);
+  return isDynamicRecord(value) && isStateCounts(value.stateCounts) && typeof value.pendingApproval === "number";
 }
 
 export function isSlpcItemPage(value: unknown): value is SlpcItemPage {
@@ -468,5 +543,20 @@ export function isSlpcItemDetailOrNull(value: unknown): value is SlpcItemDetail 
 export function isSlpcApplyResult(value: unknown): value is SlpcApplyResult {
   return (
     isDynamicRecord(value) && isNullableNumber(value.itemId) && (value.item === null || isSlpcWorkItem(value.item))
+  );
+}
+
+export function isSlpcApproveResult(value: unknown): value is SlpcApproveResult {
+  return (
+    isDynamicRecord(value) &&
+    Array.isArray(value.items) &&
+    value.items.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) &&
+        typeof entry.itemId === "number" &&
+        typeof entry.approved === "boolean" &&
+        isNullableString(entry.error) &&
+        (entry.item === null || isSlpcWorkItem(entry.item)),
+    )
   );
 }

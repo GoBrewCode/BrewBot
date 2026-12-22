@@ -746,6 +746,9 @@ import type {
 } from "./ipc-skills";
 import type {
   SlpcApplyResult,
+  SlpcApproveInput,
+  SlpcApproveResult,
+  SlpcAskInput,
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelInput,
@@ -754,6 +757,7 @@ import type {
   SlpcItemInput,
   SlpcItemPage,
   SlpcItemsInput,
+  SlpcNewGoalInput,
   SlpcOverview,
   SlpcSetRoleInput,
 } from "./ipc-slpc-board";
@@ -2194,6 +2198,10 @@ export const IPC_ENDPOINTS = {
     setEnabled: scopedRequest<SlpcBoardSettings, SlpcBoardSettings>()("slpc-board:set-enabled"),
     roles: scopedRequest<SlpcChannelInput, SlpcChannelRole[]>()("slpc-board:roles"),
     setRole: scopedRequest<SlpcSetRoleInput, SlpcChannelRole[]>()("slpc-board:set-role"),
+    newGoal: scopedRequest<SlpcNewGoalInput, SlpcApplyResult>()("slpc-board:new-goal"),
+    approve: scopedRequest<SlpcApproveInput, SlpcApproveResult>()("slpc-board:approve"),
+    dropItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:drop-item"),
+    askForChanges: scopedRequest<SlpcAskInput, SlpcApplyResult>()("slpc-board:ask-for-changes"),
   },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),

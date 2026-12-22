@@ -62,7 +62,9 @@ function caller(agentId: string, channelId: string | null = "group-a"): SlpcAgen
 }
 
 async function call(tool: string, args: unknown, board: SlpcBoardHandle, who: SlpcAgentCaller) {
-  const response = await Effect.runPromise(handleSlpcBoardTool(tool, args, who, board));
+  const response = await Effect.runPromise(
+    handleSlpcBoardTool(tool, args, { fromRemoteMember: false, externalChat: false, ...who }, board),
+  );
   const body = z.record(z.string(), z.unknown()).parse(JSON.parse(response.contentItems[0]?.text ?? "{}"));
   return { success: response.success, body };
 }
@@ -73,6 +75,24 @@ function groupItem(type: "Task" | "Bug" | "Feature" | "Testcase", title: string,
   const store = new SlpcStore(db, () => "2026-12-23T10:00:00.000Z");
   return store.create({ type, title, channelId }, "you");
 }
+
+describe("R-SW-09 the agent tool refuses people and chats outside the host", () => {
+  for (const { tool, args } of [
+    { tool: "slpc_list", args: {} },
+    { tool: "slpc_create", args: { type: "Task", title: "From outside" } },
+    { tool: "slpc_transition", args: { itemId: 1, state: "Active" } },
+  ]) {
+    it(`R-SW-09 ${tool} is refused for a remote member's message and for an external chat`, async () => {
+      const board = await openBoard();
+      for (const outside of [{ fromRemoteMember: true }, { externalChat: true }]) {
+        const who = { fromRemoteMember: false, externalChat: false, ...caller("bot-lead"), ...outside };
+        const response = await Effect.runPromise(handleSlpcBoardTool(tool, args, who, board));
+        expect(response.success).toBe(false);
+      }
+      expect((await Effect.runPromise(board.items({}))).total).toBe(0);
+    });
+  }
+});
 
 describe("R-SW-09 the agent tool refuses approvals", () => {
   it("R-SW-09 the schema of slpc_intervention does not accept an approval", async () => {
@@ -195,7 +215,7 @@ describe("R-SW-11 the agent tool and the group", () => {
 
   it("R-SW-11 an edit of the title by a lead clears the approval through the tool", async () => {
     const board = await openBoard();
-    await setRoles(board, { "bot-lead": "lead" });
+    await setRoles(board, { "bot-lead": "lead", "bot-peer": "peer" });
     const task = groupItem("Task", "Approved then renamed");
     await Effect.runPromise(
       board.apply(

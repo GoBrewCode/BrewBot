@@ -1,15 +1,21 @@
 import {
+  isSlpcApproveInput,
+  isSlpcAskInput,
   isSlpcBoardSettings,
   isSlpcChange,
   isSlpcChannelInput,
   isSlpcItemInput,
   isSlpcItemsInput,
+  isSlpcNewGoalInput,
   isSlpcSetRoleInput,
+  type SlpcApproveInput,
+  type SlpcAskInput,
   type SlpcBoardSettings,
   type SlpcChange,
   type SlpcChannelInput,
   type SlpcItemInput,
   type SlpcItemsInput,
+  type SlpcNewGoalInput,
   type SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
@@ -50,5 +56,20 @@ export function parseSlpcSetRole(value: unknown): SlpcSetRoleInput {
 
 export function parseSlpcBoardSettings(value: unknown): SlpcBoardSettings {
   if (!isSlpcBoardSettings(value)) invalid();
+  return value;
+}
+
+export function parseSlpcNewGoal(value: unknown): SlpcNewGoalInput {
+  if (!isSlpcNewGoalInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcApprove(value: unknown): SlpcApproveInput {
+  if (!isSlpcApproveInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcAsk(value: unknown): SlpcAskInput {
+  if (!isSlpcAskInput(value)) invalid();
   return value;
 }
