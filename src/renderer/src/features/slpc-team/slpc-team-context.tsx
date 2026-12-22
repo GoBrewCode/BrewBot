@@ -46,12 +46,12 @@ export function useSlpcTeam(): SlpcTeamOpener {
   return context;
 }
 
-export function slpcTeamErrorStep(error: unknown): SlpcTeamStep {
+function slpcTeamErrorStep(error: unknown): SlpcTeamStep {
   const step = error instanceof Error && "step" in error ? error.step : undefined;
   return isSlpcTeamStep(step) ? step : "bots";
 }
 
-export function slpcTeamErrorCode(error: unknown): string {
+function slpcTeamErrorCode(error: unknown): string {
   if (error instanceof Error && "code" in error && typeof error.code === "string") return error.code;
   return "error.slpcTeam.step";
 }

@@ -28,11 +28,11 @@ export interface SlpcFlowDependencies {
   readonly onError: (error: unknown) => void;
 }
 
-export interface SlpcApprovalRequest extends Omit<SlpcApproveInput, "channelId"> {
+interface SlpcApprovalRequest extends Omit<SlpcApproveInput, "channelId"> {
   readonly channelId: string | null;
 }
 
-export interface SlpcApprovalOutcome {
+interface SlpcApprovalOutcome {
   readonly itemId: number;
   readonly approved: boolean;
   readonly error: SlpcBoardError | null;
@@ -52,7 +52,7 @@ export interface SlpcFlow {
   reconcileAll(): Effect.Effect<void>;
 }
 
-export function pathTo(type: SlpcType, from: SlpcState, to: SlpcState): SlpcState[] | null {
+function pathTo(type: SlpcType, from: SlpcState, to: SlpcState): SlpcState[] | null {
   if (from === to) return [];
   if (allowedNextStates(type, from).includes(to)) return [to];
   const middle = allowedNextStates(type, from).find((next) => allowedNextStates(type, next).includes(to));
@@ -174,7 +174,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             if (latest === null || latest.approvedAt !== item.approvedAt || latest.state !== item.state) return false;
             store.setDispatch(item.id, task.id, null);
             for (const step of steps) store.transition(item.id, step, SYSTEM_ACTOR);
-            store.note(item.id, SYSTEM_ACTOR, "assigned", `dispatched to agent ${assignee} as task ${task.id}`);
+            store.note(item.id, SYSTEM_ACTOR, "assigned", `dispatched to agent ${assignee}`);
             return true;
           }),
         );

@@ -165,5 +165,3 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
     dispose,
   };
 }
-
-export type SlpcBoardController = ReturnType<typeof createSlpcBoardController>;

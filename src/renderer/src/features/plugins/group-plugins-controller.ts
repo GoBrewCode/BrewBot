@@ -24,7 +24,7 @@ function setPending(channelId: string, entries: readonly PendingGroupInstall[]):
   setPendingByChannel((current) => ({ ...current, [channelId]: entries }));
 }
 
-export function addPendingGroupInstall(channelId: string, entry: PendingGroupInstall): void {
+function addPendingGroupInstall(channelId: string, entry: PendingGroupInstall): void {
   setPending(channelId, [...pendingGroupInstalls(channelId), entry]);
 }
 

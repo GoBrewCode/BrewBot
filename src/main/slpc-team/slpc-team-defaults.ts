@@ -20,10 +20,7 @@ function version(id: string, family: "opus" | "haiku"): [number, number] | null 
   return [Number(match[2]), Number(match[3] ?? 0)];
 }
 
-export function newestClaudeModel(
-  models: readonly SlpcTeamModelChoice[],
-  family: "opus" | "haiku",
-): AgentModelId | null {
+function newestClaudeModel(models: readonly SlpcTeamModelChoice[], family: "opus" | "haiku"): AgentModelId | null {
   let best: { id: AgentModelId; at: [number, number] } | null = null;
   for (const model of models) {
     if (model.provider !== "claude") continue;

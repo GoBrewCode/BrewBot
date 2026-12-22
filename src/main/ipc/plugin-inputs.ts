@@ -16,7 +16,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 
-export function pluginInvalidError(): Error {
+function pluginInvalidError(): Error {
   return Object.assign(new Error(sourceText("error.channelPlugins.inputInvalid")), {
     code: "error.channelPlugins.inputInvalid",
   });

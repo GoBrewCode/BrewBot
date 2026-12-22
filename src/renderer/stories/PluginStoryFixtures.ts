@@ -1,9 +1,9 @@
-import type { AgentPluginSkill, ChannelPluginView, PluginPreview, PluginSummary } from "@brewbot/contracts/ipc";
+import type { ChannelPluginView, PluginPreview, PluginSummary } from "@brewbot/contracts/ipc";
 import type { PluginGroupUsage } from "@brewbot/ui/features/plugins/plugin-model";
 
 const UPDATED_AT = "2026-12-20T09:00:00.000Z";
 
-export const PLUGIN_BUILT_IN: PluginSummary = {
+const PLUGIN_BUILT_IN: PluginSummary = {
   id: "slpc",
   name: "SLPC workflow",
   version: "1.0.0",
@@ -132,14 +132,3 @@ export const PLUGIN_PREVIEW_DEMO: PluginPreview = {
     },
   ],
 };
-
-export const AGENT_PLUGIN_SKILLS_DEMO: AgentPluginSkill[] = [
-  {
-    skillId: "plugin:plugin-9a2b7c31-4e5f-4d60-8f7a-1b2c3d4e5f60:demo-draft",
-    pluginId: "plugin-9a2b7c31-4e5f-4d60-8f7a-1b2c3d4e5f60",
-    slug: "demo-draft",
-    version: 1,
-    state: "installed",
-    channels: [{ id: "group-demo", name: "Demo group" }],
-  },
-];

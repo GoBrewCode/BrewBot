@@ -19,7 +19,7 @@ import {
   slpcTeamBotName,
 } from "./slpc-team-roles";
 
-export interface SlpcTeamAgentEntry {
+interface SlpcTeamAgentEntry {
   readonly id: string;
   readonly name: string;
   readonly avatarSeed: string;
@@ -123,7 +123,7 @@ export interface SlpcTeamService {
 const ROLE_ORDER: readonly SlpcRole[] = SLPC_ROLES;
 const GOAL_TITLE_LIMIT = 200;
 
-export function slpcTeamGoalTitle(goal: string): string {
+function slpcTeamGoalTitle(goal: string): string {
   const line =
     goal
       .split("\n")
@@ -132,7 +132,7 @@ export function slpcTeamGoalTitle(goal: string): string {
   return Array.from(line).slice(0, GOAL_TITLE_LIMIT).join("");
 }
 
-export function slpcTeamAvatarSeed(teamId: string, role: SlpcRole): string {
+function slpcTeamAvatarSeed(teamId: string, role: SlpcRole): string {
   return `slpc-team-${teamId}-${role}`;
 }
 

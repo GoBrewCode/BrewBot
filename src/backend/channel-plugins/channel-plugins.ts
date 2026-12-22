@@ -10,7 +10,7 @@ import type { ChannelPluginStore } from "./channel-plugins-store";
 
 export type CauseFailure = { readonly cause: unknown };
 
-export interface ChannelPluginSource {
+interface ChannelPluginSource {
   get(
     pluginId: string,
   ): Effect.Effect<
@@ -23,7 +23,7 @@ export interface ChannelPluginSource {
   ): Effect.Effect<{ detail: MarketplaceSkillDetail; bytes: Uint8Array }, CauseFailure>;
 }
 
-export interface ChannelPluginInstaller {
+interface ChannelPluginInstaller {
   pluginSkills(
     agentId: string,
   ): Effect.Effect<

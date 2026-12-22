@@ -15,7 +15,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { type Effect, Schema } from "effect";
 
-export const SLPC_BOARD_ERROR_CODES = [
+const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.invalid",
   "error.slpc.missing",
   "error.slpc.transition",

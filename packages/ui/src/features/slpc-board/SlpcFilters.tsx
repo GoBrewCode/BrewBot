@@ -16,12 +16,12 @@ import {
 
 const ALL = "__all__";
 
-export interface SlpcFilterChoice {
+interface SlpcFilterChoice {
   value: string;
   label: string;
 }
 
-export function SlpcFilterSelect(props: {
+function SlpcFilterSelect(props: {
   name: string;
   allLabel: string;
   value: string | null;

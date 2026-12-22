@@ -3,9 +3,9 @@ import { Effect } from "effect";
 import type { ChannelActor, ChannelService } from "../channel-service";
 import { channelResultId } from "../channel-service";
 
-export type SlpcGroupTaskState = ChannelTaskState;
+type SlpcGroupTaskState = ChannelTaskState;
 
-export interface SlpcGroupMember {
+interface SlpcGroupMember {
   readonly agentId: string;
   readonly name: string;
 }
@@ -43,8 +43,8 @@ export interface SlpcGroupPort {
   say(channelId: string, operationId: string, text: string, recipientAgentId: string): Effect.Effect<void, unknown>;
 }
 
-export const SLPC_ROUTINE_ID = "slpc";
-export const SLPC_ROUTINE_NAME = "Harness";
+const SLPC_ROUTINE_ID = "slpc";
+const SLPC_ROUTINE_NAME = "Harness";
 
 export function slpcGroupPort(channels: ChannelService, person: () => ChannelActor): SlpcGroupPort {
   const system: ChannelActor = { id: `routine:${SLPC_ROUTINE_ID}`, name: SLPC_ROUTINE_NAME };

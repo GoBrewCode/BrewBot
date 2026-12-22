@@ -523,7 +523,7 @@ describe("R-SW-14 dispatch of approved items", () => {
     expect(sent).toHaveLength(1);
     expect(detail.rootTaskId).toBe(sent[0]?.id ?? null);
     expect(detail.state).toBe("Active");
-    expect(await activityOf(board, item.id)).toContain(`dispatched to agent bot-peer as task ${sent[0]?.id}`);
+    expect(await activityOf(board, item.id)).toContain("dispatched to agent bot-peer");
   });
 
   it("R-SW-14 the bot's text carries the title, the description, the criteria and the #id", async () => {

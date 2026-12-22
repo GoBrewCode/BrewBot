@@ -158,5 +158,3 @@ export function createSlpcPlan(port: SlpcPlanPort, channelId: string) {
     },
   };
 }
-
-export type SlpcPlan = ReturnType<typeof createSlpcPlan>;
