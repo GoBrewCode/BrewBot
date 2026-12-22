@@ -1,0 +1,163 @@
+import type {
+  SlpcApplyResult,
+  SlpcChange,
+  SlpcItemDetail,
+  SlpcItemFilter,
+  SlpcItemsInput,
+  SlpcState,
+  SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
+import {
+  EMPTY_SLPC_FILTER,
+  type SlpcBoardFilter,
+  type SlpcBoardStatus,
+} from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { createSignal } from "solid-js";
+import type { SlpcBoardHost } from "./slpc-board-port";
+
+export type SlpcBoardPort = Pick<SlpcBoardHost, "overview" | "items" | "item" | "apply" | "onChanged">;
+
+const EMPTY_COUNTS: Record<SlpcState, number> = {
+  New: 0,
+  Accepted: 0,
+  Active: 0,
+  Resolved: 0,
+  Closed: 0,
+  Blocked: 0,
+  Removed: 0,
+};
+
+/** Turns the view filter into the wire filter: unset values are left out. */
+function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
+  const itemFilter: SlpcItemFilter = {};
+  if (filter.state !== null) itemFilter.state = filter.state;
+  if (filter.type !== null) itemFilter.type = filter.type;
+  if (filter.role !== null) itemFilter.role = filter.role;
+  if (filter.assigneeAgentId !== null) itemFilter.assigneeAgentId = filter.assigneeAgentId;
+  const text = filter.text.trim();
+  if (text !== "") itemFilter.text = text;
+  return { filter: itemFilter, page };
+}
+
+/** State of the work board page. The page owns no data: it reads the controller and sends changes to it. */
+export function createSlpcBoardController(port: SlpcBoardPort) {
+  const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
+  const [items, setItems] = createSignal<readonly SlpcWorkItem[]>([]);
+  const [total, setTotal] = createSignal(0);
+  const [page, setPageNumber] = createSignal(1);
+  const [filter, setFilterValue] = createSignal<SlpcBoardFilter>(EMPTY_SLPC_FILTER);
+  const [status, setStatus] = createSignal<SlpcBoardStatus>("loading");
+  const [error, setError] = createSignal<unknown>();
+  const [selectedId, setSelectedId] = createSignal<number | null>(null);
+  const [detail, setDetail] = createSignal<SlpcItemDetail | null>(null);
+  const [busy, setBusy] = createSignal(false);
+  const [actionError, setActionError] = createSignal<unknown>();
+  let disposed = false;
+  let loadRun = 0;
+  let detailRun = 0;
+
+  async function reload(): Promise<void> {
+    const run = ++loadRun;
+    if (status() !== "ready") setStatus("loading");
+    try {
+      const [overview, result] = await Promise.all([port.overview(), port.items(toItemsInput(filter(), page()))]);
+      if (disposed || run !== loadRun) return;
+      setStateCounts(overview.stateCounts);
+      setItems(result.items);
+      setTotal(result.total);
+      setPageNumber(result.page);
+      setError(undefined);
+      setStatus("ready");
+    } catch (caught) {
+      if (disposed || run !== loadRun) return;
+      setError(caught);
+      setStatus("error");
+    }
+  }
+
+  async function loadDetail(): Promise<void> {
+    const run = ++detailRun;
+    const itemId = selectedId();
+    if (itemId === null) {
+      setDetail(null);
+      return;
+    }
+    try {
+      const next = await port.item(itemId);
+      if (disposed || run !== detailRun) return;
+      setDetail(next);
+    } catch (caught) {
+      if (!disposed && run === detailRun) setActionError(caught);
+    }
+  }
+
+  function select(id: number | null): void {
+    setSelectedId(id);
+    setDetail(null);
+    void loadDetail();
+  }
+
+  function setFilter(next: SlpcBoardFilter): void {
+    setFilterValue(next);
+    setPageNumber(1);
+    void reload();
+  }
+
+  function setPage(next: number): void {
+    setPageNumber(next);
+    void reload();
+  }
+
+  async function apply(change: SlpcChange): Promise<SlpcApplyResult | null> {
+    setBusy(true);
+    setActionError(undefined);
+    try {
+      const result = await port.apply(change);
+      if (disposed) return result;
+      void reload();
+      const opensNew = change.kind === "create" || change.kind === "intake";
+      if (opensNew && result.itemId !== null) select(result.itemId);
+      else void loadDetail();
+      return result;
+    } catch (caught) {
+      if (!disposed) setActionError(caught);
+      return null;
+    } finally {
+      if (!disposed) setBusy(false);
+    }
+  }
+
+  const stopListening = port.onChanged(() => {
+    void reload();
+    void loadDetail();
+  });
+  void reload();
+
+  function dispose(): void {
+    disposed = true;
+    stopListening();
+  }
+
+  return {
+    stateCounts,
+    items,
+    total,
+    page,
+    filter,
+    status,
+    error,
+    selected: selectedId,
+    detail,
+    busy,
+    actionError,
+    reload,
+    retry: reload,
+    setFilter,
+    setPage,
+    select,
+    apply,
+    dispose,
+  };
+}
+
+export type SlpcBoardController = ReturnType<typeof createSlpcBoardController>;

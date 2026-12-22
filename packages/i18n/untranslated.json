@@ -43,6 +43,24 @@
     "zh"
   ],
   "app.rail.customAgentUsage": ["ko"],
+  "app.rail.slpcBoard": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "app.rail.workflows": ["ko"],
   "billing.credits.activity.added": [
     "ar",

@@ -190,6 +190,7 @@ function RailPreview(props: {
   onCreditMove?: PageRailProps["onCreditMove"];
   hiddenItems?: readonly PageRailHideableItem[];
   crm?: boolean;
+  slpcBoard?: boolean;
   serverLoad?: ServerLoad;
 }) {
   const { t } = useText();
@@ -206,6 +207,10 @@ function RailPreview(props: {
   function crmConnectorsAction(): (() => void) | undefined {
     if (!props.crm) return undefined;
     return () => setCurrent("crm");
+  }
+  function slpcBoardAction(): (() => void) | undefined {
+    if (!props.slpcBoard) return undefined;
+    return () => setCurrent("slpcBoard");
   }
   const wallet = createMemo(
     () =>
@@ -251,6 +256,7 @@ function RailPreview(props: {
           onUsage={() => setCurrent("usage")}
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
+          onSlpcBoard={slpcBoardAction()}
           onCredits={creditsAction()}
           creditWallet={wallet()}
           creditAgents={creditAgents()}
@@ -431,6 +437,10 @@ export const MediaCreditsLow: Story = {
 
 export const CrmMenu: Story = {
   args: { crm: true },
+};
+
+export const SlpcBoardButton: Story = {
+  args: { slpcBoard: true },
 };
 
 export const ServerResources: Story = {
