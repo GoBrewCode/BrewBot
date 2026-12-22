@@ -236,3 +236,134 @@
   margin: 0;
   color: var(--brewbot-text-muted);
 }
+
+/* Detail sheet (R-SB-11) */
+.slpc-sheet {
+  display: flex;
+  width: min(440px, 100%);
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--brewbot-border);
+  background: var(--brewbot-surface);
+  overflow: hidden;
+}
+
+.slpc-sheet-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-bottom: 1px solid var(--brewbot-border);
+}
+
+.slpc-sheet-id {
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.slpc-sheet-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--brewbot-space-4);
+  padding: var(--brewbot-space-3);
+  overflow-y: auto;
+}
+
+.slpc-sheet-error {
+  margin: 0;
+  color: var(--brewbot-danger);
+}
+
+.slpc-form {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-3);
+}
+
+.slpc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-section-title {
+  margin: 0;
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.slpc-holder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-transitions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-muted {
+  margin: 0;
+  color: var(--brewbot-text-muted);
+}
+
+.slpc-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-timeline-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  list-style: none;
+}
+
+.slpc-timeline-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--brewbot-space-2);
+  font-size: var(--brewbot-text-sm);
+}
+
+.slpc-timeline-event,
+.slpc-timeline-actor,
+.slpc-timeline-change,
+.slpc-timeline-detail,
+.slpc-timeline-impact {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.slpc-timeline-time {
+  margin-inline-start: auto;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+}
+
+.slpc-timeline-actor,
+.slpc-timeline-impact {
+  color: var(--brewbot-text-muted);
+}
+
+/* Create dialogs (R-SB-12) */
+.slpc-dialog {
+  width: min(480px, 92vw);
+}
+
+.slpc-dialog-title {
+  margin: 0;
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-semibold);
+}

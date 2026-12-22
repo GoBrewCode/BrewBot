@@ -129,6 +129,25 @@ describe("R-SB-05 getItem", () => {
   it("R-SB-05 returns null for an item that does not exist", () => {
     expect(store.getItem(404)).toBeNull();
   });
+
+  describe("R-SB-11 getItem allowed next states", () => {
+    it("R-SB-11 getItem returns allowed next states for the current state of the item", () => {
+      const task = store.create({ type: "Task", title: "Task demo" }, "a");
+      expect(store.getItem(task.id)?.allowedNextStates).toEqual(["Active", "Removed"]);
+
+      store.transition(task.id, "Active", "a");
+      expect(store.getItem(task.id)?.allowedNextStates).toEqual(["Resolved", "Blocked", "Removed"]);
+
+      store.transition(task.id, "Resolved", "a");
+      expect(store.getItem(task.id)?.allowedNextStates).toEqual(["Closed", "Active"]);
+    });
+
+    it("R-SB-11 getItem returns no next states for a final state", () => {
+      const task = store.create({ type: "Task", title: "Task final" }, "a");
+      store.transition(task.id, "Removed", "a");
+      expect(store.getItem(task.id)?.allowedNextStates).toEqual([]);
+    });
+  });
 });
 
 describe("R-SB-05 stateCounts", () => {
