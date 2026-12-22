@@ -1,3 +1,4 @@
+import type { ChannelPluginView } from "@brewbot/contracts/ipc";
 import { GroupPluginPicker, SlpcRoleSelect } from "@brewbot/ui/features/plugins/GroupPluginPicker";
 import { GroupPluginsSection } from "@brewbot/ui/features/plugins/GroupPluginsSection";
 import { createSignal } from "solid-js";
@@ -5,7 +6,12 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { GROUP_MEMBER_IDS, GROUP_VIEWS_DEMO, PLUGIN_DEMO, PLUGIN_MANY } from "./PluginStoryFixtures";
 
 const MANY_MEMBER_IDS = Array.from({ length: 100 }, (_, index) => `bot-demo-${index + 1}`);
-const agentName = (agentId: string) => `Demo bot ${agentId.replace(/\D+/g, "") || "lead"}`;
+const BOT_NAMES: Readonly<Record<string, string>> = {
+  "bot-lead": "Lead bot",
+  "bot-qc": "QC bot",
+  "bot-peer": "Peer bot",
+};
+const agentName = (agentId: string) => BOT_NAMES[agentId] ?? `Demo bot ${agentId.replace(/\D+/g, "")}`;
 
 function SectionStory(props: {
   installed?: typeof GROUP_VIEWS_DEMO;
@@ -30,6 +36,7 @@ function SectionStory(props: {
         onInstall={() => undefined}
         onUninstall={() => undefined}
         onRetry={() => undefined}
+        onRetryRoles={() => undefined}
       />
     </div>
   );
@@ -70,5 +77,19 @@ export const LoadError: Story = {
 export const HundredBots: Story = {
   render: () => <SectionStory memberIds={MANY_MEMBER_IDS} />,
 };
+const LONG_REASON_VIEWS: ChannelPluginView[] = GROUP_VIEWS_DEMO.map((plugin) => ({
+  ...plugin,
+  agents: plugin.agents.map((agent) =>
+    agent.state === "failed"
+      ? {
+          ...agent,
+          error:
+            "This agent already has its own skill named demo-draft, and its folder cannot be replaced while the bot is still running a task from the Demo group.",
+        }
+      : agent,
+  ),
+}));
+
+export const LongFailureReason: Story = { render: () => <SectionStory installed={LONG_REASON_VIEWS} /> };
 export const CreateGroupPicker: Story = { render: () => <PickerStory plugins={PLUGIN_DEMO} /> };
 export const CreateGroupHundredPlugins: Story = { render: () => <PickerStory plugins={PLUGIN_MANY} /> };

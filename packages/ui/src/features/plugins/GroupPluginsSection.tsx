@@ -14,12 +14,13 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
-import { filterPlugins } from "./plugin-model";
+import { filterPlugins, type GroupRoleAssignment } from "./plugin-model";
 
 export interface GroupPendingInstall {
   pluginId: string;
   name: string;
   error: string;
+  roles?: readonly GroupRoleAssignment[];
 }
 
 export interface GroupPluginsSectionProps {
@@ -36,6 +37,7 @@ export interface GroupPluginsSectionProps {
   onInstall: (pluginId: string) => void;
   onUninstall: (pluginId: string) => void;
   onRetry: (target?: { pluginId?: string; agentId?: string }) => void;
+  onRetryRoles: (roles: readonly GroupRoleAssignment[]) => void;
 }
 
 export function GroupPluginsSection(props: GroupPluginsSectionProps) {
@@ -57,6 +59,19 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
     ),
   );
   const pending = () => props.busy !== null;
+  const summaryOf = (plugin: ChannelPluginView) => {
+    const states = props.memberIds.map((agentId) => plugin.agents.find((agent) => agent.agentId === agentId)?.state);
+    return {
+      installed: states.filter((state) => state === "installed").length,
+      failed: states.filter((state) => state === "failed").length,
+      waiting: states.filter((state) => state === undefined).length,
+    };
+  };
+  const failedBots = (plugin: ChannelPluginView) =>
+    props.memberIds.flatMap((agentId) => {
+      const status = plugin.agents.find((agent) => agent.agentId === agentId);
+      return status?.state === "failed" ? [{ agentId, error: status.error ?? "" }] : [];
+    });
   return (
     <section class="group-plugins" aria-labelledby="group-plugins-title">
       <header class="group-plugins-head">
@@ -135,12 +150,30 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
         {(entry) => (
           <Alert tone="danger" role="alert" class="group-plugins-pending">
             <AlertDescription>
-              {t("plugin.group.installFailed", { name: entry.name, error: entry.error })}
+              {entry.roles
+                ? t("plugin.group.rolesFailed", { error: entry.error })
+                : t("plugin.group.installFailed", { name: entry.name, error: entry.error })}
             </AlertDescription>
-            <Show when={entry.pluginId !== ""}>
-              <Button size="sm" variant="outline" disabled={pending()} onClick={() => props.onInstall(entry.pluginId)}>
-                {t("plugin.group.retry")}
-              </Button>
+            <Show
+              when={entry.roles}
+              fallback={
+                <Show when={entry.pluginId !== ""}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={pending()}
+                    onClick={() => props.onInstall(entry.pluginId)}
+                  >
+                    {t("plugin.group.retry")}
+                  </Button>
+                </Show>
+              }
+            >
+              {(roles) => (
+                <Button size="sm" variant="outline" disabled={pending()} onClick={() => props.onRetryRoles(roles())}>
+                  {t("plugin.group.retry")}
+                </Button>
+              )}
             </Show>
           </Alert>
         )}
@@ -153,60 +186,83 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
       </Show>
       <Show when={props.status === "ready"}>
         <For each={props.installed}>
-          {(plugin) => (
-            <article class="group-plugin" aria-label={plugin.name}>
-              <header class="group-plugin-head">
-                <div>
-                  <strong>{plugin.name}</strong>
-                  <small>{t("plugin.detail.version", { version: plugin.version })}</small>
-                </div>
-                <Button size="sm" variant="ghost" disabled={pending()} onClick={() => setRemoving(plugin)}>
-                  <Trash2 aria-hidden="true" />
-                  {t("common.remove")}
-                </Button>
-              </header>
-              <ul class="group-plugin-bots">
-                <For each={props.memberIds}>
-                  {(agentId) => {
-                    const status = () => plugin.agents.find((agent) => agent.agentId === agentId);
-                    return (
-                      <li class="group-plugin-bot">
-                        <span class="group-plugin-bot-name">{props.agentName(agentId)}</span>
-                        <Show
-                          when={status()}
-                          fallback={<Badge variant="secondary">{t("plugin.group.bot.waiting")}</Badge>}
-                        >
-                          {(current) => (
+          {(plugin) => {
+            const summary = () => summaryOf(plugin);
+            return (
+              <article class="group-plugin" aria-label={plugin.name}>
+                <header class="group-plugin-head">
+                  <div>
+                    <strong>{plugin.name}</strong>
+                    <small>{t("plugin.detail.version", { version: plugin.version })}</small>
+                  </div>
+                  <Button size="sm" variant="ghost" disabled={pending()} onClick={() => setRemoving(plugin)}>
+                    <Trash2 aria-hidden="true" />
+                    {t("common.remove")}
+                  </Button>
+                </header>
+                <p class="group-plugin-summary">
+                  {t("plugin.group.summary", {
+                    installed: summary().installed,
+                    failed: summary().failed,
+                    waiting: summary().waiting,
+                  })}
+                </p>
+                <Show when={failedBots(plugin).length > 0}>
+                  <ul class="group-plugin-bots group-plugin-failed">
+                    <For each={failedBots(plugin)}>
+                      {(bot) => (
+                        <li class="group-plugin-bot">
+                          <span class="group-plugin-bot-name">{props.agentName(bot.agentId)}</span>
+                          <Badge variant="destructive-light" class="group-plugin-reason">
+                            {t("plugin.group.bot.failed", { error: bot.error })}
+                          </Badge>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            aria-label={t("plugin.group.retryBot", { name: props.agentName(bot.agentId) })}
+                            disabled={pending()}
+                            onClick={() => props.onRetry({ pluginId: plugin.pluginId, agentId: bot.agentId })}
+                          >
+                            {t("plugin.group.retry")}
+                          </Button>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                </Show>
+                <details class="group-plugin-all">
+                  <summary>{t("plugin.group.allBots")}</summary>
+                  <ul class="group-plugin-bots">
+                    <For each={props.memberIds}>
+                      {(agentId) => {
+                        const status = () => plugin.agents.find((agent) => agent.agentId === agentId);
+                        return (
+                          <li class="group-plugin-bot">
+                            <span class="group-plugin-bot-name">{props.agentName(agentId)}</span>
                             <Show
-                              when={current().state === "installed"}
-                              fallback={
-                                <>
-                                  <Badge variant="destructive-light">
-                                    {t("plugin.group.bot.failed", { error: current().error ?? "" })}
-                                  </Badge>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    aria-label={t("plugin.group.retryBot", { name: props.agentName(agentId) })}
-                                    disabled={pending()}
-                                    onClick={() => props.onRetry({ pluginId: plugin.pluginId, agentId })}
-                                  >
-                                    {t("plugin.group.retry")}
-                                  </Button>
-                                </>
-                              }
+                              when={status()}
+                              fallback={<Badge variant="secondary">{t("plugin.group.bot.waiting")}</Badge>}
                             >
-                              <Badge variant="success-light">{t("plugin.group.bot.installed")}</Badge>
+                              {(current) => (
+                                <Show
+                                  when={current().state === "installed"}
+                                  fallback={
+                                    <Badge variant="destructive-light">{t("plugin.group.bot.failedShort")}</Badge>
+                                  }
+                                >
+                                  <Badge variant="success-light">{t("plugin.group.bot.installed")}</Badge>
+                                </Show>
+                              )}
                             </Show>
-                          )}
-                        </Show>
-                      </li>
-                    );
-                  }}
-                </For>
-              </ul>
-            </article>
-          )}
+                          </li>
+                        );
+                      }}
+                    </For>
+                  </ul>
+                </details>
+              </article>
+            );
+          }}
         </For>
       </Show>
       <ConfirmDialog

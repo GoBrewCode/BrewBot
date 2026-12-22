@@ -6,7 +6,10 @@ const ROWS: AgentPluginSkillRow[] = [
     skillId: "plugin:plugin-9a2b7c31-4e5f-4d60-8f7a-1b2c3d4e5f60:demo-draft",
     name: "demo-draft",
     pluginName: "Demo writing pack",
-    groups: ["Demo group", "Second group"],
+    groups: [
+      { channelId: "group-demo", name: "Demo group" },
+      { channelId: "group-two", name: "Second group" },
+    ],
     enabled: true,
     disabled: false,
   },
@@ -14,7 +17,7 @@ const ROWS: AgentPluginSkillRow[] = [
     skillId: "plugin:plugin-6f1c2a40-0d7e-4b8a-9c11-3e5d7a9b2f10:demo-notes",
     name: "demo-notes",
     pluginName: "Demo research pack",
-    groups: ["Demo group"],
+    groups: [{ channelId: "group-demo", name: "Demo group" }],
     enabled: false,
     disabled: false,
   },
@@ -24,7 +27,7 @@ const MANY_ROWS: AgentPluginSkillRow[] = Array.from({ length: 100 }, (_, index) 
   skillId: `plugin:plugin-demo-${index + 1}:demo-skill-${index + 1}`,
   name: `demo-skill-${index + 1}`,
   pluginName: `Demo pack ${index + 1}`,
-  groups: ["Demo group"],
+  groups: [{ channelId: "group-demo", name: "Demo group" }],
   enabled: index % 2 === 0,
   disabled: false,
 }));
@@ -32,7 +35,12 @@ const MANY_ROWS: AgentPluginSkillRow[] = Array.from({ length: 100 }, (_, index) 
 function RowsStory(props: { rows: AgentPluginSkillRow[]; canToggle?: boolean }) {
   return (
     <div style={{ width: "32rem", padding: "1rem" }}>
-      <AgentPluginSkillRows rows={props.rows} canToggle={props.canToggle ?? true} onToggle={() => undefined} />
+      <AgentPluginSkillRows
+        rows={props.rows}
+        canToggle={props.canToggle ?? true}
+        onToggle={() => undefined}
+        onOpenGroup={() => undefined}
+      />
     </div>
   );
 }

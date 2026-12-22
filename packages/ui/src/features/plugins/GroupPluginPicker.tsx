@@ -65,6 +65,7 @@ const ROLE_KEY = {
 const ROLE_CHOICES: SlpcRoleChoice[] = ["none", ...SLPC_ROLES];
 
 export interface SlpcRoleSelectProps {
+  id?: string;
   label: string;
   value: SlpcRoleChoice;
   disabled: boolean;
@@ -83,7 +84,7 @@ export function SlpcRoleSelect(props: SlpcRoleSelectProps) {
       }}
       itemComponent={(item) => <SelectItem item={item.item}>{t(ROLE_KEY[item.item.rawValue])}</SelectItem>}
     >
-      <SelectTrigger aria-label={props.label}>
+      <SelectTrigger id={props.id} aria-label={props.label}>
         <SelectValue<SlpcRoleChoice>>{() => t(ROLE_KEY[props.value])}</SelectValue>
       </SelectTrigger>
       <SelectContent />

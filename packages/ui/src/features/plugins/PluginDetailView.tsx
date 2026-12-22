@@ -175,7 +175,12 @@ export function PluginDetailView(props: PluginDetailViewProps) {
                       <Show
                         when={group.installed}
                         fallback={
-                          <Button size="sm" disabled={pending()} onClick={() => props.onInstall(group.channelId)}>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={pending()}
+                            onClick={() => props.onInstall(group.channelId)}
+                          >
                             {t("plugin.detail.install")}
                           </Button>
                         }

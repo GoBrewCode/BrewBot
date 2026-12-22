@@ -66,6 +66,7 @@ function open(overrides: Partial<GroupPluginsSectionProps> = {}) {
     onInstall: vi.fn(),
     onUninstall: vi.fn(),
     onRetry: vi.fn(),
+    onRetryRoles: vi.fn(),
     ...overrides,
   };
   render(() => GroupPluginsSection(props));
@@ -125,5 +126,59 @@ describe("R-SW-07 group Plugins section", () => {
         "Skills install in the folder of each bot. A bot in two groups gets the plugins of both groups.",
       ),
     ).toBeTruthy();
+  });
+
+  it("R-SW-07 each plugin shows one summary line with its installed, failed and waiting bots", () => {
+    open();
+    expect(screen.getByText("1 installed, 1 failed, 1 waiting")).toBeTruthy();
+  });
+
+  it("R-SW-07 with 100 bots the failed bots stay listed and the full list sits behind a disclosure", () => {
+    const memberIds = Array.from({ length: 100 }, (_, index) => `bot-${index + 1}`);
+    const agents = memberIds
+      .slice(0, 99)
+      .map((agentId, index) =>
+        index === 98
+          ? { agentId, pluginId: WRITING, state: "failed" as const, error: "Busy." }
+          : { agentId, pluginId: WRITING, state: "installed" as const, error: null },
+      );
+    open({ memberIds, installed: [{ ...WRITING_VIEW, agents }] });
+    expect(screen.getByText("98 installed, 1 failed, 1 waiting")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Retry bot-99" })).toBeTruthy();
+    const disclosure = document.querySelector("details.group-plugin-all");
+    expect(disclosure?.querySelector("summary")?.textContent).toBe("Show all bots");
+    expect(disclosure?.querySelectorAll("li")).toHaveLength(100);
+  });
+
+  it("R-SW-07 Add plugin lists only plugins not installed, searches them, and installs the chosen one", async () => {
+    const props = open();
+    fireEvent.click(screen.getByRole("button", { name: "Add plugin" }));
+    expect(await screen.findByRole("button", { name: /Demo research pack/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Demo writing pack/ })).toBeNull();
+    fireEvent.input(screen.getByRole("searchbox", { name: "Search plugins" }), { target: { value: "nothing" } });
+    expect(screen.getByText("Every plugin is already installed.")).toBeTruthy();
+    fireEvent.input(screen.getByRole("searchbox", { name: "Search plugins" }), { target: { value: "research" } });
+    fireEvent.click(await screen.findByRole("button", { name: /Demo research pack/ }));
+    expect(props.onInstall).toHaveBeenCalledWith(RESEARCH);
+  });
+
+  it("R-SW-07 Add plugin says so when every plugin is already installed", async () => {
+    open({
+      installed: [WRITING_VIEW, { ...WRITING_VIEW, pluginId: RESEARCH, name: "Demo research pack", agents: [] }],
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Add plugin" }));
+    expect(await screen.findByText("Every plugin is already installed.")).toBeTruthy();
+  });
+
+  it("R-SW-07 a failed SLPC role step shows the reason and Retry sends the failed roles again", () => {
+    const roles = [{ agentId: "bot-lead", role: "lead" as const }];
+    const props = open({
+      installed: [],
+      pending: [{ pluginId: "slpc-roles", name: "SLPC team", error: "Role busy.", roles }],
+    });
+    expect(screen.getByText("SLPC roles could not be set: Role busy.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(props.onRetryRoles).toHaveBeenCalledWith(roles);
+    expect(props.onInstall).not.toHaveBeenCalled();
   });
 });

@@ -20,7 +20,8 @@ import { GroupPluginPicker, type SlpcRoleChoice, SlpcRoleSelect } from "@brewbot
 import { pluginsAfterSlpcSwitch, SLPC_PLUGIN_ID } from "@brewbot/ui/features/plugins/plugin-model";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, createStore, For, onSettled, Show, snapshot } from "solid-js";
-import { addPendingGroupInstall, installGroupPlugins } from "../plugins/group-plugins-controller";
+import { actionToast } from "../../action-toast";
+import { setUpNewGroup } from "../plugins/group-plugins-controller";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useServers } from "../servers/servers-context";
 import { useChannels } from "./channels-context";
@@ -82,23 +83,23 @@ export function ChannelCreateDialog() {
       const chosen = library()
         .filter((plugin) => plugins().includes(plugin.id))
         .map((plugin) => ({ pluginId: plugin.id, name: plugin.name }));
-      await installGroupPlugins(port, channelId, chosen, (caught) =>
-        errorMessage(caught, t("plugin.group.loadFailed")),
-      );
-      if (!slpc()) return;
-      for (const member of snapshot(draft).members) {
-        const role = roleOf(member.agentId);
-        if (role === "none") continue;
-        try {
-          await port.setRole(channelId, member.agentId, role);
-        } catch (caught) {
-          addPendingGroupInstall(channelId, {
-            pluginId: "",
-            name: t("plugin.create.slpc"),
-            error: errorMessage(caught, t("plugin.group.loadFailed")),
-          });
-        }
-      }
+      const roles = slpc()
+        ? snapshot(draft).members.flatMap((member) => {
+            const role = roleOf(member.agentId);
+            return role === "none" ? [] : [{ agentId: member.agentId, role }];
+          })
+        : [];
+      const failures = await setUpNewGroup(port, {
+        channelId,
+        plugins: chosen,
+        roles,
+        roleName: t("plugin.create.slpc"),
+        message: (caught) => errorMessage(caught, t("plugin.group.loadFailed")),
+      });
+      if (failures > 0)
+        actionToast.error(t("plugin.create.setupFailed"), {
+          action: { label: t("plugin.create.openSettings"), onClick: () => void channels.editChannel(channelId) },
+        });
     } finally {
       setSaving(false);
     }
@@ -213,20 +214,24 @@ export function ChannelCreateDialog() {
                 description={t("plugin.create.slpcHint")}
               />
               <Show when={slpc()}>
-                <fieldset class="channel-slpc-roles">
+                <fieldset class="group-slpc-roles">
                   <For each={draft.members}>
                     {(member) => {
                       const name = () =>
                         agentList().find((agent) => agent.id === member.agentId)?.name ?? member.agentId;
+                      const selectId = `group-slpc-role-${member.agentId}`;
                       return (
-                        <div class="channel-slpc-role-row">
-                          <span>{name()}</span>
-                          <SlpcRoleSelect
-                            label={t("plugin.create.roleFor", { name: name() })}
-                            value={roleOf(member.agentId)}
-                            disabled={channels.state.pending}
-                            onChange={(role) => setRoles((current) => ({ ...current, [member.agentId]: role }))}
-                          />
+                        <div class="group-slpc-role-row">
+                          <span class="group-slpc-role-name">{name()}</span>
+                          <Field label={t("plugin.create.role")} htmlFor={selectId}>
+                            <SlpcRoleSelect
+                              id={selectId}
+                              label={t("plugin.create.roleFor", { name: name() })}
+                              value={roleOf(member.agentId)}
+                              disabled={channels.state.pending}
+                              onChange={(role) => setRoles((current) => ({ ...current, [member.agentId]: role }))}
+                            />
+                          </Field>
                         </div>
                       );
                     }}

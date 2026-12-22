@@ -114,6 +114,17 @@
   font-size: var(--brewbot-text-md);
 }
 
+.plugins-empty-page {
+  min-height: 0;
+  flex: 1;
+  justify-content: center;
+  padding: var(--brewbot-space-6);
+}
+
+.plugins-page .plugins-back {
+  display: none;
+}
+
 .plugins-detail-pane {
   min-width: 0;
   min-height: 0;
@@ -299,6 +310,11 @@
   border-radius: var(--brewbot-radius-md);
 }
 
+.plugin-skill-choice > .ui-checkbox,
+.group-plugin-choice > .ui-checkbox {
+  margin-block-start: calc((var(--brewbot-leading-md) - var(--brewbot-icon-md)) / 2);
+}
+
 .plugin-skill-choice-broken {
   color: var(--brewbot-text-muted);
 }
@@ -416,6 +432,54 @@
   gap: var(--brewbot-space-2);
 }
 
+.group-plugin-summary {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+}
+
+.group-plugin-all summary {
+  cursor: pointer;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+}
+
+.group-plugin-all[open] summary {
+  margin-block-end: var(--brewbot-space-1);
+}
+
+.group-plugin-reason {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.group-slpc-roles {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group-slpc-role-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+}
+
+.group-slpc-role-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .group-plugin-bot-name {
   min-width: 0;
   flex: 1;
@@ -456,6 +520,14 @@
   flex-direction: column;
 }
 
+.agent-plugin-skill-groups {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--brewbot-space-1);
+}
+
 @media (max-width: 40rem) {
   .plugins-body {
     grid-template-columns: minmax(0, 1fr);
@@ -465,8 +537,11 @@
     display: none;
   }
 
-  .plugins-page[data-detail="closed"] .plugins-detail-pane,
-  .plugins-page[data-detail="closed"] .plugins-back {
+  .plugins-page[data-detail="open"] .plugins-back {
+    display: inline-flex;
+  }
+
+  .plugins-page[data-detail="closed"] .plugins-detail-pane {
     display: none;
   }
 }

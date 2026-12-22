@@ -1,4 +1,5 @@
 import type { ChannelPluginView, PluginSummary } from "@brewbot/contracts/ipc";
+import type { GroupRoleAssignment } from "@brewbot/ui/features/plugins/plugin-model";
 import { createSignal } from "solid-js";
 import type { PluginsHost } from "./plugins-port";
 
@@ -6,6 +7,7 @@ export interface PendingGroupInstall {
   pluginId: string;
   name: string;
   error: string;
+  roles?: readonly GroupRoleAssignment[];
 }
 
 export const ROLES_PENDING_ID = "slpc-roles";
@@ -49,6 +51,37 @@ export async function installGroupPlugins(
   }
   setPending(channelId, failed);
   return failed;
+}
+
+export async function setUpNewGroup(
+  port: Pick<PluginsHost, "install" | "setRole">,
+  input: {
+    channelId: string;
+    plugins: readonly { pluginId: string; name: string }[];
+    roles: readonly GroupRoleAssignment[];
+    roleName: string;
+    message: (caught: unknown) => string;
+  },
+): Promise<number> {
+  const failedPlugins = await installGroupPlugins(port, input.channelId, input.plugins, input.message);
+  const failedRoles: GroupRoleAssignment[] = [];
+  let roleError = "";
+  for (const item of input.roles) {
+    try {
+      await port.setRole(input.channelId, item.agentId, item.role);
+    } catch (caught) {
+      failedRoles.push(item);
+      if (roleError === "") roleError = input.message(caught);
+    }
+  }
+  if (failedRoles.length > 0)
+    addPendingGroupInstall(input.channelId, {
+      pluginId: ROLES_PENDING_ID,
+      name: input.roleName,
+      error: roleError,
+      roles: failedRoles,
+    });
+  return failedPlugins.length + (failedRoles.length > 0 ? 1 : 0);
 }
 
 export function createGroupPluginsController(
@@ -118,6 +151,14 @@ export function createGroupPluginsController(
         () => port.install(channelId, pluginId),
         () => withoutPending(channelId, pluginId),
         pluginId,
+      ),
+    retryRoles: (roles: readonly GroupRoleAssignment[]) =>
+      act(
+        "retry:roles",
+        async () => {
+          for (const item of roles) await port.setRole(channelId, item.agentId, item.role);
+        },
+        () => withoutPending(channelId, ROLES_PENDING_ID),
       ),
     uninstall: (pluginId: string) =>
       act(`remove:${pluginId}`, () => port.uninstall(channelId, pluginId), undefined, pluginId),
