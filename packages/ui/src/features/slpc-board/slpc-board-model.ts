@@ -34,6 +34,8 @@ export interface SlpcBoardFilter {
   role: SlpcRole | null;
   assigneeAgentId: string | null;
   text: string;
+  /** "pending" shows only the items that wait for a person's approval. */
+  approval?: "pending" | null;
 }
 
 export const EMPTY_SLPC_FILTER: SlpcBoardFilter = {
@@ -42,6 +44,7 @@ export const EMPTY_SLPC_FILTER: SlpcBoardFilter = {
   role: null,
   assigneeAgentId: null,
   text: "",
+  approval: null,
 };
 
 // Rule of the harness: Epic → supervisor; Feature, User Story, Technical Story → lead; Task → peer;
@@ -122,6 +125,7 @@ export function isFilterEmpty(filter: SlpcBoardFilter): boolean {
     filter.type === null &&
     filter.role === null &&
     filter.assigneeAgentId === null &&
+    (filter.approval ?? null) === null &&
     filter.text.trim() === ""
   );
 }

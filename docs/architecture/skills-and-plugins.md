@@ -274,6 +274,13 @@ A pack is one bundle that holds skills of its own in `skills/<slug>-<name>/SKILL
 
 The backend local skill tools derive the agent from the calling provider session. Main-process IPC validates local library inputs independently of sender validation. The renderer reads local previews through that bridge. The released Team API adapters are unchanged; local creation and revision are not exposed as remote operations.
 
+## SLPC plugin in a new team
+
+The built-in SLPC plugin (`resources/slpc-plugin`) is installed in a group by the "Create SLPC team"
+dialog. Its five skills are `slpc-protocol`, `slpc-supervisor`, `slpc-lead`, `slpc-peer` and `slpc-qc`.
+The dialog installs the plugin once, and a bot whose install fails is listed in the result, not
+treated as a failure of the team. See [Agents](agents.md#slpc-team).
+
 ## Plugin distribution
 
 A plugin is one developer's bundle: an MCP server, shown as an app, the skills that drive it, and the listing text. The catalog of available plugins is a static file set that the Account Worker serves from `openbot.run` without an account, and the main process keeps a copy in the user-data directory rather than in SQLite, because a remote catalog is a cache and not the source of truth. An install saves the app as a host-global MCP server and installs the pinned skills into the chosen agent. A share link at `openbot.run/plugins/<slug>` opens a public page, and `openbot://plugins/<slug>` opens the listing in the app; neither one installs anything.

@@ -2,15 +2,27 @@ import { Button } from "@brewbot/ui";
 import { SlpcBoardView } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
-import type { SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { EMPTY_SLPC_FILTER, type SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, Show } from "solid-js";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
-export function SlpcBoardScreen(props: { host: SlpcBoardHost; agents: readonly SlpcBoardAgent[] }) {
+export function SlpcBoardScreen(props: {
+  host: SlpcBoardHost;
+  agents: readonly SlpcBoardAgent[];
+  initialFilter?: SlpcHarnessFilter | null;
+}) {
   const { t } = useText();
   const board = createSlpcBoardController(props.host);
+  if (props.initialFilter) {
+    board.setFilter({
+      ...EMPTY_SLPC_FILTER,
+      state: props.initialFilter.state ?? null,
+      approval: props.initialFilter.approval ?? null,
+    });
+  }
   const [intakeOpen, setIntakeOpen] = createSignal(false);
   onCleanup(board.dispose);
   const parents = () => board.items().map(({ id, title, type }) => ({ id, title, type }));

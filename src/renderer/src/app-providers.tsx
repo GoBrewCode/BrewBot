@@ -45,6 +45,7 @@ import { ServerSwitchProvider } from "./features/servers/server-switch";
 import { ServersProvider, useServers } from "./features/servers/servers-context";
 import { SettingsProvider } from "./features/settings/settings-context";
 import { SidebarProvider } from "./features/sidebar/sidebar-context";
+import { SlpcTeamProvider } from "./features/slpc-team/slpc-team-context";
 import { PresenceProvider } from "./features/team/team-context";
 import { notifyTeamTyping } from "./features/team/team-typing";
 import { UpdatesProvider } from "./features/updates/updates-context";
@@ -186,7 +187,9 @@ function ScopedProviders(props: ParentProps<ScopedConversationProps>): JSX.Eleme
                                       <DynamicIslandBridge />
                                       <ServerBrowserWindowBridge />
                                     </Show>
-                                    <WrappedProvider>{props.children}</WrappedProvider>
+                                    <WrappedProvider>
+                                      <SlpcTeamProvider>{props.children}</SlpcTeamProvider>
+                                    </WrappedProvider>
                                   </ServerScopeProvider>
                                 </AgentActionsProvider>
                               </ServerSelectionProvider>

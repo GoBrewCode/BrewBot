@@ -15,9 +15,12 @@ export function SlpcBoardPage(props: { serverId: string }) {
     const server = servers().find((item) => item.id === props.serverId);
     return slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
   };
+  const initialFilter = usage.takeSlpcBoardFilter();
   return (
     <Show when={allowed() ? props.serverId : null} keyed>
-      {(serverId) => <SlpcBoardScreen host={desktopSlpcBoardHost(serverId)} agents={agentList()} />}
+      {(serverId) => (
+        <SlpcBoardScreen host={desktopSlpcBoardHost(serverId)} agents={agentList()} initialFilter={initialFilter} />
+      )}
     </Show>
   );
 }

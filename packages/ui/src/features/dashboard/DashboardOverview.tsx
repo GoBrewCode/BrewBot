@@ -5,6 +5,7 @@ import type { AgentProfile } from "@brewbot/ui/data";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { AgentSearchSelect, agentOf } from "@brewbot/ui/features/agents/AgentSearchSelect";
 import { useText } from "@brewbot/ui/text";
+import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, Show } from "solid-js";
 import { createClock, upcomingTime } from "./dashboard-time";
 
@@ -21,6 +22,7 @@ export type DashboardOverviewProps = Readonly<{
   onAdd: (agentId: string, request: string) => Promise<boolean>;
   onOpenAgent: (agentId: string) => void;
   onOpenSchedule?: (() => void) | undefined;
+  harness?: JSX.Element;
 }>;
 
 const SHOWN_AGENTS = 5;
@@ -36,6 +38,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
   const { t } = useText();
   return (
     <div class="dashboard-overview">
+      {props.harness}
       <Show when={props.agents.length > 0}>
         <DashboardAdd agents={props.agents} onAdd={props.onAdd} />
       </Show>

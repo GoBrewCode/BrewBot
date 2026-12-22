@@ -34,6 +34,7 @@ function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   if (filter.type !== null) itemFilter.type = filter.type;
   if (filter.role !== null) itemFilter.role = filter.role;
   if (filter.assigneeAgentId !== null) itemFilter.assigneeAgentId = filter.assigneeAgentId;
+  if (filter.approval) itemFilter.approval = filter.approval;
   const text = filter.text.trim();
   if (text !== "") itemFilter.text = text;
   return { filter: itemFilter, page };
