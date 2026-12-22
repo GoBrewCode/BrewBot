@@ -13,7 +13,7 @@ import {
 } from "../packages/team-client/src/remote-recovery";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-reconnect-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-reconnect-e2e");
 const JITTER = 0.2;
 const TIMER_SLACK_MS = 250;
 const FAST_RECOVERY_GOAL_MS = 12_500;

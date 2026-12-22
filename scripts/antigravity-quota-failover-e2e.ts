@@ -11,7 +11,7 @@ import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-quota-failover-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-quota-failover-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-quota-failover-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -24,7 +24,7 @@ const CONTINUATION =
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 process.env.FAKE_AGY_LOG = logPath;
 mkdirSync(home, { recursive: true });
 
@@ -32,7 +32,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { providerResetDelayMs } = await import("../src/backend/agent/provider-diagnostics");
 
 const FAKE_AGY = `#!/usr/bin/env node
@@ -543,7 +543,7 @@ try {
       passed: status === "failed" && sent.length === 1 && error.includes(plain),
     });
     assert.equal(status, "failed", `${name}: the message fails`);
-    assert.deepEqual(sent, ["gemini-lost-c"], `${name}: OpenBot sends the message one time only`);
+    assert.deepEqual(sent, ["gemini-lost-c"], `${name}: BrewBot sends the message one time only`);
     assert.ok(
       error.includes(plain),
       `${name}: the error says that the Gemini service did not complete the request: ${error}`,

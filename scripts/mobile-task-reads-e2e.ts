@@ -20,7 +20,7 @@ import { queryClient as client } from "../apps/mobile/src/shared/lib/query-clien
 
 const root = resolve(import.meta.dirname, "..");
 const mobile = join(root, "apps/mobile/src");
-const out = join(root, ".openbot-build/mobile-task-reads-e2e");
+const out = join(root, ".brewbot-build/mobile-task-reads-e2e");
 const require = createRequire(import.meta.url);
 const { JSDOM }: { JSDOM: new () => { window: Window } } = require("jsdom");
 const dom = new JSDOM();

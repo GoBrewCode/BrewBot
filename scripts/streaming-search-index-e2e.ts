@@ -4,12 +4,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "streaming-search-index-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const AGENT_ID = "streaming-search-agent";
 const THREAD_ID = `openbot-thread-${AGENT_ID}`;
 const TURN_ID = "streaming-search-turn";

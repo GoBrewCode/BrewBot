@@ -19,7 +19,7 @@ import { type ReviewCase, reviewCases } from "./norbiai-review-cases";
 import { git, makeClaudeStream, readObjectArray, reviewFixture } from "./norbiai-review-e2e";
 
 const root = resolve(import.meta.dirname, "..");
-const out = join(root, ".openbot-build");
+const out = join(root, ".brewbot-build");
 const runner = "scripts/norbiai-review.ts";
 const profile = ".github/norbiai-review-prompt.md";
 const options = process.argv.slice(2);

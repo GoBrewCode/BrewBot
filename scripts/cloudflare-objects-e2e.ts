@@ -15,7 +15,7 @@ import {
 } from "./auth-api-objects-worker";
 
 const root = resolve(import.meta.dirname, "..");
-const output = join(root, ".openbot-build/cloudflare-objects-e2e");
+const output = join(root, ".brewbot-build/cloudflare-objects-e2e");
 mkdirSync(output, { recursive: true });
 const api = mkdtempSync(join(output, "api-"));
 const config = builtConfigPath(api);

@@ -3,6 +3,7 @@ import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES } from "@brewbot/contracts/agent-memo
 import type { CrmChange, McpServerConfig } from "@brewbot/contracts/ipc";
 import { AgentMemoryStore } from "../src/backend/agent-memory-store";
 import type { AgentStore } from "../src/backend/agent-store";
+import type { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { type BrowserProxyRow, BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import { CrmAgentView } from "../src/backend/crm/crm-agent-view";
@@ -10,7 +11,6 @@ import { CrmSourceStore, type SourcePayment, type SourcePlan } from "../src/back
 import { CrmStore, encodeCrmCursor } from "../src/backend/crm/crm-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import type { BrewBotDatabase } from "../src/backend/openbot-database";
 
 function browser(database: BrewBotDatabase) {
   const profiles = new BrowserProfileStore(database);

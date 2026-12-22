@@ -1,4 +1,4 @@
-export const WEB_TITLE = "OpenBot web";
+export const WEB_TITLE = "BrewBot web";
 
 export const WEB_HEADERS = {
   "Cache-Control": "no-store",

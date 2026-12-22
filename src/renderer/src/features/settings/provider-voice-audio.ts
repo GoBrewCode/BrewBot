@@ -18,7 +18,7 @@ export function createProviderVoiceAudio(
   status: () => unknown,
 ): () => ((provider: AgentProviderId) => ProviderSwitchSetting | undefined) | undefined {
   const { t } = useText();
-  const calls = (): HostVoiceAudioCalls => source()?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostVoiceAudioCalls => source()?.calls ?? window.brewbot.hostAdmin;
   const setting = createHostSetting<VoiceAudioSetting, SetVoiceAudioInput>({
     serverId: () => source()?.serverId,
     status,

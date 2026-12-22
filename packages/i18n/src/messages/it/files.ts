@@ -137,7 +137,7 @@ export const messages = {
   "files.storage.allFiles": "Tutti i file",
   "files.storage.allFilesOn": "Tutti i file di {host}",
   "files.storage.allFilesDescription": "I file di tutti gli agenti e di tutte le chat",
-  "files.storage.openBotOn": "BrewBot in esecuzione su {host}",
+  "files.storage.brewBotOn": "BrewBot in esecuzione su {host}",
   "files.storage.measuring": "Misurazione in corso…",
   "files.storage.measureAgain": "Rifai la misurazione",
   "files.storage.measuringStorage": "Misurazione dell’archiviazione",

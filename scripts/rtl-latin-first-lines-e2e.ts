@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { dockStoryOptions } from "./browser-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/rtl-latin-first-lines-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/rtl-latin-first-lines-e2e");
 const { storybook, browserExecutable } = dockStoryOptions();
 
 interface LineCase {
@@ -28,8 +28,8 @@ const messageCases: LineCase[] = [
   {
     name: "Latin-first Arabic paragraph",
     selector: ".message-markdown p",
-    text: "OpenBot يعمل الآن",
-    firstWord: "OpenBot",
+    text: "BrewBot يعمل الآن",
+    firstWord: "BrewBot",
     nextWord: "يعمل",
     expected: "rtl",
   },
@@ -84,8 +84,8 @@ const messageCases: LineCase[] = [
   {
     name: "Latin-first Arabic task item",
     selector: ".message-markdown li",
-    text: "OpenBot يعمل الآن على ويندوز",
-    firstWord: "OpenBot",
+    text: "BrewBot يعمل الآن على ويندوز",
+    firstWord: "BrewBot",
     nextWord: "يعمل",
     expected: "rtl",
   },
@@ -196,7 +196,7 @@ try {
   });
   const editor = page.getByRole("textbox", { name: "Message Chief" });
   await editor.waitFor({ timeout: 60_000 });
-  report.lines.push(await readComposer(editor, "OpenBot يعمل الآن على ويندوز", "OpenBot", "يعمل", "rtl"));
+  report.lines.push(await readComposer(editor, "BrewBot يعمل الآن على ويندوز", "BrewBot", "يعمل", "rtl"));
   report.lines.push(await readComposer(editor, "Run npm install first.", "Run", "npm", "ltr"));
   await page.screenshot({ path: resolve(OUT, "composer.png") });
 

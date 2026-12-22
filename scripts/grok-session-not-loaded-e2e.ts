@@ -7,7 +7,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-session-not-loaded-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-session-not-loaded-e2e");
 
 interface LogEntry {
   event: string;
@@ -59,10 +59,10 @@ try {
   assert.deepEqual(
     reloadedEvents,
     ["prompt", "close", "resume", "prompt"],
-    "OpenBot must reload once and send once more.",
+    "BrewBot must reload once and send once more.",
   );
   const neverPrompts = report.log.filter((entry) => entry.sessionId === neverThread && entry.event === "prompt");
-  assert.equal(neverPrompts.length, 2, "OpenBot must send the prompt again only one time.");
+  assert.equal(neverPrompts.length, 2, "BrewBot must send the prompt again only one time.");
 
   report.passed = true;
 } catch (error) {

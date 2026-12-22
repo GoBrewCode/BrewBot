@@ -9,7 +9,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-lost-steer-e2e/channel-steer-timeout");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-lost-steer-e2e/channel-steer-timeout");
 const root = await mkdtemp(join(tmpdir(), "openbot-channel-steer-timeout-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,14 +21,14 @@ const STEER_TIMEOUT_MS = 45_000;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");

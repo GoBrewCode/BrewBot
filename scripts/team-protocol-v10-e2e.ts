@@ -64,14 +64,14 @@ import { Effect } from "effect";
 import { type AgentBrowserHost, turnStoppedNotice } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 import { readWebHostCompatibility } from "../src/renderer/src/features/web-client/web-host-compatibility";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-protocol-v10-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-protocol-v10-e2e");
 const FIXTURES = resolve(import.meta.dirname, "../packages/contracts/src/team-protocol/fixtures");
 const HOST_VERSION = "0.0.0-e2e";
 const CLIENT_VERSION = "0.74.0";

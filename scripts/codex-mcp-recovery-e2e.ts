@@ -11,7 +11,7 @@ import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-mcp-recovery-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-mcp-recovery-e2e");
 const NL = String.fromCharCode(10);
 const MODEL = "gpt-5.4";
 const STDIO_TOOL = "mcp__openbot_stdio__stdio_ping";
@@ -349,7 +349,7 @@ try {
       instance.request(
         "initialize",
         {
-          clientInfo: { name: "openbot_e2e", title: "OpenBot E2E", version: "0.0.0" },
+          clientInfo: { name: "openbot_e2e", title: "BrewBot E2E", version: "0.0.0" },
           capabilities: { experimentalApi: true },
         },
         (value) => value,

@@ -15,7 +15,7 @@ const logger = createBrewBotLogger("kimi-code-carry-over");
 const KIMI_MIGRATE_TIMEOUT_MS = 5 * 60_000;
 const KIMI_CLI_SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 const KIMI_CODE_SESSION_PREFIX = "ses_";
-const KIMI_SIGN_IN_CARRIED_MARKER = ".openbot-sign-in-carried";
+const KIMI_SIGN_IN_CARRIED_MARKER = ".brewbot-sign-in-carried";
 
 class KimiCodeCarryOverFailed extends Schema.TaggedError<KimiCodeCarryOverFailed>()("KimiCodeCarryOverFailed", {
   step: Schema.Literals(["sign-in", "migrate"]),

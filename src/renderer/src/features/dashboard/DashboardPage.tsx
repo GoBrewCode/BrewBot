@@ -137,7 +137,7 @@ function DesktopDashboard(props: { serverId: string; pagesEnabled: boolean }) {
   const sendUpdateRequest = async (card: DashboardCard) => {
     const serverId = props.serverId;
     try {
-      await window.openbot.agent.sendMessage(
+      await window.brewbot.agent.sendMessage(
         { agentId: card.agentId, text: dashboardUpdatePrompt(card), clientMessageId: crypto.randomUUID() },
         serverId,
       );

@@ -47,7 +47,7 @@ export function ServerSignalHomeSetting(
   },
 ) {
   const { t, errorMessage, format } = useText();
-  const calls = (): HostSignalHomeCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostSignalHomeCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostSignalHomeSettings | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   const [changed, setChanged] = createSignal(false);

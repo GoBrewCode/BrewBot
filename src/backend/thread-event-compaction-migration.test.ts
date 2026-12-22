@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./brewbot-database-schema";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as progressMigration } from "./migrations/0065-thread-event-compaction";
 import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -170,7 +170,7 @@ describe("thread event compaction progress migration", () => {
       const registry = await importOriginal<typeof Registry>();
       return { ...registry, MIGRATIONS: registry.MIGRATIONS.filter((entry) => entry.version <= olderNewest) };
     });
-    const older = await import("./openbot-database-schema");
+    const older = await import("./brewbot-database-schema");
     expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
     expect(() => older.migrateBrewBotDatabase(db)).toThrow(older.NewerDatabaseError);
     expect(contents(db)).toEqual(after);

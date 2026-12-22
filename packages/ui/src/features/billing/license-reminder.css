@@ -200,6 +200,6 @@
   gap: var(--brewbot-space-2);
 }
 
-.license-reminder-overlay:where([data-openbot-no-blur] *) {
+.license-reminder-overlay:where([data-brewbot-no-blur] *) {
   background: var(--brewbot-media-control-scrim);
 }

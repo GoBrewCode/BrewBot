@@ -20,6 +20,7 @@ import {
   type WorkflowStepStatus,
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   checkedColumn,
   databaseRow,
@@ -29,7 +30,6 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { BrewBotDatabase } from "../openbot-database";
 import { webhookReceiptCutoff } from "../webhook-route-store";
 import { WorkflowQueueStore } from "./workflow-queue-store";
 import { workflowTransaction } from "./workflow-transaction";

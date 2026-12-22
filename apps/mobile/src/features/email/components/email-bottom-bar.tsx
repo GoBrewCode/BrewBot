@@ -11,7 +11,7 @@ import { useChromeGlass } from "@/shared/lib/chrome-glass";
 import { haptics } from "@/shared/lib/haptics";
 import { isAndroid } from "@/shared/lib/platform";
 import { typeScale } from "@/shared/lib/type-scale";
-import type { OpenBotIcon } from "@/shared/ui/icons";
+import type { BrewBotIcon } from "@/shared/ui/icons";
 
 export const ANDROID_BOTTOM_BAR_HEIGHT = 64;
 const GROUP_GAP = 8;
@@ -23,7 +23,7 @@ export type EmailBarItem =
       kind: "button";
       id: string;
       icon: EmailBarIcon;
-      androidIcon: OpenBotIcon;
+      androidIcon: BrewBotIcon;
       label: string;
       disabled?: boolean;
       onPress: () => void;
@@ -32,7 +32,7 @@ export type EmailBarItem =
       kind: "menu";
       id: string;
       icon: EmailBarIcon;
-      androidIcon: OpenBotIcon;
+      androidIcon: BrewBotIcon;
       label: string;
       actions: MenuAction[];
       onAction: (id: string) => void;
@@ -81,7 +81,7 @@ export function EmailMenuButton({
   plain = false,
 }: {
   label: string;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   actions: MenuAction[];
   onAction: (id: string) => void;
   plain?: boolean;

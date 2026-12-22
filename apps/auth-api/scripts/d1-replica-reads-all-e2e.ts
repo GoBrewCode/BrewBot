@@ -12,7 +12,7 @@ import { getPlatformProxy } from "wrangler";
 
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT_DIR = join(ROOT, ".openbot-build", "d1-replica-reads-all-e2e");
+const OUT_DIR = join(ROOT, ".brewbot-build", "d1-replica-reads-all-e2e");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const API = "https://account.openbot.test";
 const GATEWAY = "https://openbot-media-gateway.internal";
@@ -395,7 +395,7 @@ async function measure() {
     APNS_PRIVATE_KEY: `-----BEGIN PRIVATE KEY-----\n${apnsPkcs8}\n-----END PRIVATE KEY-----`,
     APNS_KEY_ID: "KEY1234567",
     APNS_TEAM_ID: "TEAM123456",
-    APNS_TOPIC: "run.openbot.app",
+    APNS_TOPIC: "run.brewbot.app",
     APNS_PROVIDER_TOKEN: {
       idFromName: (name: string) => name,
       get: () => ({ token: async () => ({ value: "provider-token", issuedAt: Math.floor(Date.now() / 1_000) }) }),

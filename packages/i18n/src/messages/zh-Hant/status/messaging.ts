@@ -68,7 +68,7 @@ export const messages = {
     "👋 *BrewBot 已連線*\n\n在這裡寫下內容即可向你的智慧體提問。WhatsApp 排程助手 會直接回答，或把工作交給合適的智慧體。\n\n傳送 *stop* 可停止請求。",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot 已連線*\n\n你在 BrewBot 中允許的人現在可以給這個號碼發訊息。新的聯絡人會收到一個程式碼：請在 BrewBot 的「請求」中批准。\n\n傳送 *stop* 可停止請求。",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "此 WhatsApp 號碼還關聯了另一個 BrewBot，所以你可能會收到兩條回覆。要解決此問題，請在手機上的 WhatsApp 中開啟「已關聯裝置」，然後登出你不用的 BrewBot。",
   "status.messaging.whatsappPaused":
     "短時間內收到的訊息太多，BrewBot 已在此暫停回覆 10 分鐘。如果此號碼還關聯了另一個 BrewBot，請在手機上的 WhatsApp 中開啟「已關聯裝置」，然後登出你不用的 BrewBot。",

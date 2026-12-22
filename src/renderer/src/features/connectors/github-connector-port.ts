@@ -15,7 +15,7 @@ export type GitHubConnectorPort = Pick<
 >;
 
 export function githubConnectorPort(): GitHubConnectorPort {
-  return window.openbot.githubConnector;
+  return window.brewbot.githubConnector;
 }
 
 const HOST_POLL_MS = 2_000;
@@ -97,7 +97,7 @@ export function hostGitHubConnectorPort(serverId: () => string | undefined): Git
     (...input: Input) => {
       const id = serverId();
       if (!id) return Promise.reject(new Error(sourceText("error.team.connectorsUnsupported")));
-      return method(window.openbot.githubConnector, id, ...input);
+      return method(window.brewbot.githubConnector, id, ...input);
     };
   return polledGitHubConnectorPort({
     status: call((api, id) => api.hostStatus(id)),

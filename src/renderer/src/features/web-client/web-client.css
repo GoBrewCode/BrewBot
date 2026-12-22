@@ -8,7 +8,7 @@
   background: var(--brewbot-bg-canvas);
 }
 
-:root[data-openbot-window-glass] .web-app {
+:root[data-brewbot-window-glass] .web-app {
   background: transparent;
 }
 .web-app-frame {

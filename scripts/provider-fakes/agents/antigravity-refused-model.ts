@@ -41,7 +41,7 @@ async function mcpRequest(server: NonNullable<AcpParams["mcpServers"]>[number], 
   return response.text();
 }
 
-async function listOpenBotTools(sessionId: string): Promise<void> {
+async function listBrewBotTools(sessionId: string): Promise<void> {
   for (const server of servers.get(sessionId) ?? []) {
     if (server.type !== "http" || !server.name.startsWith("openbot")) continue;
     await mcpRequest(server, "initialize", 1);
@@ -59,7 +59,7 @@ const open = (sessionId: string, request: AcpRequest, peer: Parameters<AcpHandle
       : (models.find((model) => !refuse.includes(model)) ?? models[0]);
   if (currentModelId) current.set(sessionId, currentModelId);
   const availableModels = models.map((modelId) => ({ modelId, name: NAMES[modelId] ?? modelId }));
-  void listOpenBotTools(sessionId).then(() => {
+  void listBrewBotTools(sessionId).then(() => {
     logEntry({ event: "open", method: request.method, sessionId, models, refuse });
     peer.reply(request, {
       ...(request.method === "session/new" ? { sessionId } : {}),

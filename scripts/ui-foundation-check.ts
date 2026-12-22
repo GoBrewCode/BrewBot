@@ -79,7 +79,7 @@ export function checkUiFoundation(
     const label = relative(labelRoot, file);
 
     if (/from\s+["'](?:lucide-solid|solid-icons)(?:\/[^"']*)?["']/u.test(source)) {
-      failures.push(`${label}: use OpenBot icons instead of an external icon library`);
+      failures.push(`${label}: use BrewBot icons instead of an external icon library`);
     }
     if (insideUi(file)) continue;
     if (/<(?:button|input|textarea|select)\b/u.test(source)) {
@@ -137,7 +137,7 @@ export function checkUiFoundation(
   for (const path of markup) {
     const source = readFileSync(path, "utf8");
     for (const word of source.matchAll(/[a-zA-Z][a-zA-Z0-9_-]*/gu)) named.add(word[0]);
-    for (const [, icon] of source.matchAll(ICON_DEFINITION)) if (icon !== undefined) named.add(`openbot-icon-${icon}`);
+    for (const [, icon] of source.matchAll(ICON_DEFINITION)) if (icon !== undefined) named.add(`brewbot-icon-${icon}`);
     for (const region of classRegions(source)) {
       for (const [, prefix] of region.matchAll(CLASS_FAMILY_PREFIX)) if (prefix !== undefined) families.push(prefix);
     }

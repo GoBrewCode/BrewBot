@@ -14,7 +14,7 @@ export type PasswordManagerPort = Pick<
 >;
 
 export function passwordManagerPort(): PasswordManagerPort {
-  const api = () => window.openbot.passwordManagers;
+  const api = () => window.brewbot.passwordManagers;
   return {
     list: () => api().list(),
     connect: (input) => api().connect(input),
@@ -99,7 +99,7 @@ export function hostPasswordManagerPort(serverId: () => string | undefined): Pas
     if (!id) throw new Error(sourceText("error.team.connectorsUnsupported"));
     return id;
   };
-  const api = () => window.openbot.passwordManagers;
+  const api = () => window.brewbot.passwordManagers;
   return polledPasswordManagerPort({
     list: async () => api().hostList(server()),
     connect: async (input) => api().hostConnect(input, server()),

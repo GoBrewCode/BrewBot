@@ -7,7 +7,7 @@ import {
 } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
-import type { BrewBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { fingerprint } from "./assistance-store";
 import { DAY, HOUR, iso, MINUTE } from "./policy";
 import { insertEntry, itemCapacity, safeItem } from "./review";

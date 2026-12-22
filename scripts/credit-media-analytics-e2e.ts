@@ -5,7 +5,7 @@ import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
 import type { CreditMediaReport } from "../src/backend/agent/credit-media-tools";
 import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/credit-media-analytics-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/credit-media-analytics-e2e");
 const PROMPT = "a secret prompt about the launch";
 
 const AGENT: AgentSummary = {

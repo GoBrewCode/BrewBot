@@ -6,7 +6,7 @@ import { Effect } from "effect";
 import { GitHubConnectorService } from "../src/main/github-connector-service";
 import { type GitHubConnectorRecord, GitHubConnectorStore } from "../src/main/github-connector-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/github-multiple-accounts-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-multiple-accounts-e2e");
 const API_URL = "http://openbot.invalid";
 const FIRST_TOKEN = "ghu_first_account_e2e";
 const SECOND_TOKEN = "ghu_second_account_e2e";

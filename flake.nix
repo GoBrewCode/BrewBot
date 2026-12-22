@@ -1,5 +1,5 @@
 {
-  description = "OpenBot: a local-first multi-agent desktop workspace";
+  description = "BrewBot: a local-first multi-agent desktop workspace";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 

@@ -554,7 +554,7 @@ public class HealthModule: Module {
   private let store = HKHealthStore()
 
   public func definition() -> ModuleDefinition {
-    Name("OpenBotHealth")
+    Name("BrewBotHealth")
 
     Function("isAvailable") { () -> Bool in
       HKHealthStore.isHealthDataAvailable()

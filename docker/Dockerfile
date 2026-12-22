@@ -4,10 +4,10 @@ ARG BASE=pinned-base
 FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS pinned-base
 
 FROM ${BASE} AS release
-COPY OpenBot.AppImage /tmp/OpenBot.AppImage
+COPY BrewBot.AppImage /tmp/BrewBot.AppImage
 WORKDIR /tmp
-RUN chmod 0700 OpenBot.AppImage \
-  && ./OpenBot.AppImage --appimage-extract >/dev/null \
+RUN chmod 0700 BrewBot.AppImage \
+  && ./BrewBot.AppImage --appimage-extract >/dev/null \
   && chmod -R u+rwX,go=rX squashfs-root \
   && test -x squashfs-root/resources/hosting/openbot-container
 
@@ -22,24 +22,24 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/* /tmp/packages.txt /tmp/optional-packages.txt
 RUN userdel --remove ubuntu \
   && useradd --uid 1000 --user-group --home-dir /data --create-home --shell /bin/bash openbot \
-  && install -d -o openbot -g openbot -m 0700 /run/openbot
+  && install -d -o openbot -g openbot -m 0700 /run/brewbot
 RUN install -d -m 0755 /var/lib/openbot-update/requests /var/lib/openbot-update/status
-COPY --from=release /tmp/squashfs-root /opt/OpenBot/app
-RUN install -d -m 0755 /opt/OpenBot/hosted \
-  && printf 'container\n' >/opt/OpenBot/hosted/mode \
-  && ln -s /opt/OpenBot/app/resources/hosting/openbot /usr/local/bin/openbot
+COPY --from=release /tmp/squashfs-root /opt/BrewBot/app
+RUN install -d -m 0755 /opt/BrewBot/hosted \
+  && printf 'container\n' >/opt/BrewBot/hosted/mode \
+  && ln -s /opt/BrewBot/app/resources/hosting/openbot /usr/local/bin/openbot
 
 ARG VERSION=unknown
 ARG REVISION=unknown
-LABEL org.opencontainers.image.title=OpenBot \
+LABEL org.opencontainers.image.title=BrewBot \
   org.opencontainers.image.source=https://github.com/nightly-labs/openbot \
   org.opencontainers.image.licenses=PolyForm-Noncommercial-1.0.0 \
   org.opencontainers.image.version=${VERSION} \
   org.opencontainers.image.revision=${REVISION}
-ENV LANG=C.UTF-8 XDG_RUNTIME_DIR=/run/openbot
+ENV LANG=C.UTF-8 XDG_RUNTIME_DIR=/run/brewbot
 ENV PATH=${PATH}:/data/.local/bin
 USER openbot
 WORKDIR /data
 VOLUME /data
 STOPSIGNAL SIGTERM
-ENTRYPOINT ["/usr/bin/tini", "--", "/opt/OpenBot/app/resources/hosting/openbot-container"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/opt/BrewBot/app/resources/hosting/openbot-container"]

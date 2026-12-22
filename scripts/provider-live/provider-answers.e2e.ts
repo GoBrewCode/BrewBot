@@ -14,7 +14,7 @@ test("the agent answers a message", async ({ app, screen, browser }) => {
   const agentId = await browser.evaluate(
     async (input) =>
       (
-        await window.openbot.agent.createAgent({
+        await window.brewbot.agent.createAgent({
           name: input.name,
           description: "Answers one test message.",
           avatarSeed: `live-${input.provider}`,
@@ -32,7 +32,7 @@ test("the agent answers a message", async ({ app, screen, browser }) => {
       ANSWER_MS,
       () =>
         browser.evaluate(async (id) => {
-          const conversation = await window.openbot.agent.readConversation(id);
+          const conversation = await window.brewbot.agent.readConversation(id);
           return {
             activeTurnId: conversation.activeTurnId,
             answered: conversation.messages.some(
@@ -53,7 +53,7 @@ test("the agent answers a message", async ({ app, screen, browser }) => {
     throw error;
   } finally {
     await browser
-      .evaluate((id) => window.openbot.agent.deleteAgent(id).then(() => null), agentId)
+      .evaluate((id) => window.brewbot.agent.deleteAgent(id).then(() => null), agentId)
       .catch(() => undefined);
   }
 });

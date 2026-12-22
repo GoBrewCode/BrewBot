@@ -28,7 +28,7 @@ queries that the truth switches add.
 | `--users=<n>` | `200` | Synthetic users. Hosts are users / 5; each user has up to 3 memberships. |
 | `--replica-primary-share=<0..1>` | `0.13` | Part of the `replica` reads that the primary serves in production. See [Replica share](#replica-share). |
 
-The report is `.openbot-build/scale-step-load/report.json`. The exit code is 1 when a projection
+The report is `.brewbot-build/scale-step-load/report.json`. The exit code is 1 when a projection
 criterion fails, or when the `peak` run or the `candidate` run has an error response or a Worker
 error log: then the counts are not valid.
 
@@ -65,7 +65,7 @@ error log: then the counts are not valid.
 4. **Ramp.** Each step sends requests at a fixed rate, open loop. Each request picks a route from the
    weights below. After each step, the script waits until the counts stop changing, then takes them.
 5. **Cleanup.** At the end the script stops the local Worker and deletes
-   `.openbot-build/scale-step-load/work`. The `cleanup` command deletes it after a failed run.
+   `.brewbot-build/scale-step-load/work`. The `cleanup` command deletes it after a failed run.
 
 ### Route weights
 

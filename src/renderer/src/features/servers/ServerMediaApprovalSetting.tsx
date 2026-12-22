@@ -31,7 +31,7 @@ export function ServerMediaApprovalSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostMediaApprovalCreditsCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostMediaApprovalCreditsCalls => props.calls ?? window.brewbot.hostAdmin;
   const settings = () => mediaApprovalCredits(props.serverId);
   const [draft, setDraft] = createSignal<string | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);

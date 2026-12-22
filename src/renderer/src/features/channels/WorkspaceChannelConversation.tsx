@@ -134,7 +134,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
   trackUsageLimitShown(usageLimitAsk);
   const shownAgentStatus = (): AgentStatus =>
     scope.loaded() ? agentStatus() : { ...agentStatus(), phase: "starting" };
-  const responseStyle = createServerResponseStyle(activeServer, window.openbot.hostAdmin);
+  const responseStyle = createServerResponseStyle(activeServer, window.brewbot.hostAdmin);
   return (
     <Conversation
       channel={view.source}

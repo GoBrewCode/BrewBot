@@ -7,7 +7,7 @@ A sandboxed hidden Chromium page owns the WebRTC and WebSocket connections on de
 Electron main uses a `MessagePort` and transfers binary data as `ArrayBuffer`.
 Signal carries the WebRTC setup messages. It can also pass encrypted data on separate sockets
 when both peers support the [Team relay](../../remote/README.md#team-relay).
-OpenBot Mobile uses the same ticket, authentication transcript, framing, RPC codec, and event stream.
+BrewBot Mobile uses the same ticket, authentication transcript, framing, RPC codec, and event stream.
 On a phone build with the `react-native-webrtc` module, each server connection runs in the React
 Native JavaScript runtime (`native-team-transport.ts`): the shared Team client
 (`createRemoteTeamPeer`) uses the native `RTCPeerConnection` and data channels, and carries requests,
@@ -303,7 +303,7 @@ sheet moves its files into the app cache, the user chooses an agent or a channel
 text and files, which follow the attachment rules above. The phone reads the response headers of a
 shared link; a link to an image of at most 10 MB is downloaded and comes as a file instead of the link. Permanent invitation metadata comes from the shared Team client; revocation stops
 new joins without removing existing members.
-iOS associates `https://openbot.run/join` and `https://openbot.run/agents/*` with `run.openbot.mobile`. Changes to associated
+iOS associates `https://openbot.run/join` and `https://openbot.run/agents/*` with `run.brewbot.mobile`. Changes to associated
 domains require a new native app build and deployment of the website association file. Android
 continues to open HTTPS invitations in the browser, whose button opens `openbot://join`. Enabling
 verified Android App Links requires the release app-signing certificate's SHA-256 fingerprint,
@@ -529,7 +529,7 @@ The host sends no file bytes inline in binary frames (`inline-file-binary-v1` is
 removes most of the base64 overhead of an inline file. The direct WebSocket of `/v1/events`
 negotiates permessage-deflate (`src/main/team-api/websocket-compression.ts`: messages of 1024 bytes
 or more, level 3, 10 parallel jobs). `scripts/wire-bwr-bench.ts` measures the saved bytes and writes
-`.openbot-build/wire-bwr-bench/report.json`.
+`.brewbot-build/wire-bwr-bench/report.json`.
 
 ### Server safe mode
 

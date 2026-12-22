@@ -614,8 +614,8 @@ import {
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
 } from "@brewbot/contracts/team-protocol/notification-rules-v1";
-import { OPENBOT_CREDITS_EVENTS_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-credits-events-v1";
-import { OPENBOT_MCP_CAPABILITY, OPENBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_CREDITS_EVENTS_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-credits-events-v1";
+import { BREWBOT_MCP_CAPABILITY, BREWBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { optionalTeamEvent, optionalTeamEventToCurrent } from "@brewbot/contracts/team-protocol/optional-events";
 import { optionalRouteCodec } from "@brewbot/contracts/team-protocol/optional-routes";
 import {
@@ -927,7 +927,7 @@ import { MailboxStore } from "../src/backend/mailbox-store";
 import { MessageDeleteRefused } from "../src/backend/message-delete";
 import { MessagePinRefused } from "../src/backend/message-pins";
 import { MessagingOperationFailed } from "../src/backend/messaging/messaging-service";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
@@ -1060,7 +1060,7 @@ import { visibleWatchChannels } from "../src/main/watch-relay-commands";
 import { CODEX_FILE_CHANGE_PATH, codexFileChangeApproval } from "./file-change-approval-target-e2e";
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-routes-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-api-routes-e2e");
 const APP_VERSION = "0.43.0";
 const PROMPT_DETAIL_E2E_TEXT = "Run:\n```sh\necho hello\n```";
 const MIB = 1024 * 1024;
@@ -3265,7 +3265,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
   };
   if (command === "sync") return "Syncing complete.";
   if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+    return JSON.stringify([{ id: "shared", name: "Shared with BrewBot" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);
@@ -3313,7 +3313,7 @@ const protonPassDriver: PasswordManagerDriver = {
             state: "connected",
             step: null,
             signInUrl: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with BrewBot"],
             loginCount: 0,
           })
         : setProtonPass({ state: "signing-in", step: "browser", signInUrl: PROTON_PASS_SIGN_IN });
@@ -4169,7 +4169,7 @@ try {
   const agentFolders = createAgentFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "BrewBot", "Shared"),
       updateAgent: (input) =>
         Effect.sync(() => {
           record("updateAgentFolders", input);
@@ -4185,7 +4185,7 @@ try {
   const channelFolders = createChannelFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "BrewBot", "Shared"),
       channels: {
         store: {
           get: (channelId) => {
@@ -6176,7 +6176,7 @@ try {
       listening.ready && older.ready && heard && olderMarked && older.state.changed === 0,
       JSON.stringify({ listening: listening.state, older: older.state }),
     );
-    const creditsListening = await openTurnLimitsSocket([OPENBOT_CREDITS_EVENTS_CAPABILITY]);
+    const creditsListening = await openTurnLimitsSocket([BREWBOT_CREDITS_EVENTS_CAPABILITY]);
     const creditsOlder = await openTurnLimitsSocket([]);
     for (const listener of agentEventListeners) listener({ type: "openbot-credits-changed" });
     const creditsHeard = await creditsListening.until(() => creditsListening.state.credits === 1);
@@ -7315,20 +7315,20 @@ try {
   }
 
   {
-    const options = { capabilities: [OPENBOT_MCP_CAPABILITY], protocol: TEAM_PROTOCOL_V10, json: { action: "list" } };
-    const unsupported = await call("POST", OPENBOT_MCP_ROUTE, {
+    const options = { capabilities: [BREWBOT_MCP_CAPABILITY], protocol: TEAM_PROTOCOL_V10, json: { action: "list" } };
+    const unsupported = await call("POST", BREWBOT_MCP_ROUTE, {
       ...options,
       token: owner.sessionToken,
       capabilities: [],
     });
-    const member = await call("POST", OPENBOT_MCP_ROUTE, { ...options, token: bobToken });
-    const admin = await call("POST", OPENBOT_MCP_ROUTE, { ...options, token: adaToken });
-    const malformed = await call("POST", OPENBOT_MCP_ROUTE, {
+    const member = await call("POST", BREWBOT_MCP_ROUTE, { ...options, token: bobToken });
+    const admin = await call("POST", BREWBOT_MCP_ROUTE, { ...options, token: adaToken });
+    const malformed = await call("POST", BREWBOT_MCP_ROUTE, {
       ...options,
       token: owner.sessionToken,
       json: { action: "decide" },
     });
-    const result = await call("POST", OPENBOT_MCP_ROUTE, { ...options, token: owner.sessionToken });
+    const result = await call("POST", BREWBOT_MCP_ROUTE, { ...options, token: owner.sessionToken });
     check(
       "the owner and an admin can manage incoming MCP access with a supported request, and a member cannot",
       unsupported.status === 400 &&
@@ -7528,7 +7528,7 @@ try {
     mkdirSync(join(projects, "app", "build"), { recursive: true });
     mkdirSync(join(projects, ".hidden"), { recursive: true });
     mkdirSync(join(root, "workspaces", "agent-ada"), { recursive: true });
-    mkdirSync(join(root, "OpenBot", "Shared"), { recursive: true });
+    mkdirSync(join(root, "BrewBot", "Shared"), { recursive: true });
     writeFileSync(join(projects, "notes.txt"), "not a folder\n");
     const app = realpathSync(join(projects, "app"));
     const build = realpathSync(join(projects, "app", "build"));
@@ -9645,7 +9645,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that OpenBot memory is on for an agent with no own value",
+      "an admin reads that BrewBot memory is on for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: true }),
       summary(adminRead),
     );
@@ -9655,7 +9655,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "the OpenBot memory routes without the capability get 400 agentSettingsUnsupported",
+      "the BrewBot memory routes without the capability get 400 agentSettingsUnsupported",
       errorIs(unsupported, 400, sourceText("error.team.agentSettingsUnsupported")),
       summary(unsupported),
     );
@@ -9670,7 +9670,7 @@ try {
       ...v10,
     });
     check(
-      "a member cannot read or set OpenBot memory",
+      "a member cannot read or set BrewBot memory",
       errorIs(memberRead, 403, sourceText("error.team.adminRequired")) &&
         errorIs(memberSet, 403, sourceText("error.team.adminRequired")) &&
         callsOf("updateAgent").length === writes,
@@ -9682,7 +9682,7 @@ try {
       ...v10,
     });
     check(
-      "the host refuses an OpenBot memory value that is not a boolean, and writes nothing",
+      "the host refuses an BrewBot memory value that is not a boolean, and writes nothing",
       notBoolean.status === 400 && callsOf("updateAgent").length === writes,
       summary(notBoolean),
     );
@@ -9697,7 +9697,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns off OpenBot memory through the agent writer and reads it back",
+      "an admin turns off BrewBot memory through the agent writer and reads it back",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: false }) &&
         isDeepStrictEqual(readOff.body, { memory: false }) &&
@@ -9715,7 +9715,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns OpenBot memory on again, and an unknown agent gets 404",
+      "an admin turns BrewBot memory on again, and an unknown agent gets 404",
       adminOn.status === 200 &&
         isDeepStrictEqual(adminOn.body, { memory: true }) &&
         errorIs(missing, 404, sourceText("error.team.agentNotFound")),
@@ -9728,7 +9728,7 @@ try {
       ...v10,
     });
     check(
-      "the agent profile update refuses OpenBot memory and writes nothing",
+      "the agent profile update refuses BrewBot memory and writes nothing",
       profilePatch.status === 400 &&
         callsOf("updateAgent").length === writes + 2 &&
         callsOf("updateAgentColor").length === colorWrites,
@@ -9756,7 +9756,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that the memory source is OpenBot for an agent with no own value",
+      "an admin reads that the memory source is BrewBot for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: "openbot", account: null }),
       summary(adminRead),
     );
@@ -10004,7 +10004,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "an admin turns memory off, the app source goes, and the older OpenBot memory route reads off",
+      "an admin turns memory off, the app source goes, and the older BrewBot memory route reads off",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: "off", account: null }) &&
         isDeepStrictEqual(builtinOff.body, { memory: false }) &&
@@ -10015,15 +10015,15 @@ try {
         !memorySourceMcpServers.some((config) => config.id === hindsightId),
       [summary(adminOff), summary(builtinOff), callsOf("removeMcpServer")],
     );
-    const adminOpenBot = await call("POST", AGENT_MEMORY_SOURCE_ROUTES.update, {
+    const adminBrewBot = await call("POST", AGENT_MEMORY_SOURCE_ROUTES.update, {
       token: adaToken,
       json: { agentId: "agent-ada", memory: "openbot" },
       ...v10,
     });
     check(
-      "an admin sets the memory source back to OpenBot",
-      adminOpenBot.status === 200 && isDeepStrictEqual(adminOpenBot.body, { memory: "openbot", account: null }),
-      summary(adminOpenBot),
+      "an admin sets the memory source back to BrewBot",
+      adminBrewBot.status === 200 && isDeepStrictEqual(adminBrewBot.body, { memory: "openbot", account: null }),
+      summary(adminBrewBot),
     );
     memorySourceMcpServers.length = 0;
   }
@@ -15264,7 +15264,7 @@ try {
       capabilities: diskCapabilities,
     });
     check(
-      "the disk route ignores a path in the body and reads the disk of the OpenBot data",
+      "the disk route ignores a path in the body and reads the disk of the BrewBot data",
       withBody.status === 200 && isDeepStrictEqual(withBody.body, expected) && callsOf("disk").length === 3,
       summary(withBody),
     );
@@ -15915,7 +15915,7 @@ try {
     const after = await call("POST", route.settings, { ...setup, json: {} });
     const saved = parseJson(readFileSync(join(root, "context-compaction-sizes.json"), "utf8"));
     check(
-      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each OpenBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
+      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each BrewBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
       list(field(newest.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         !list(field(older.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         isDeepStrictEqual(before.body, sizes({})) &&
@@ -19712,7 +19712,7 @@ try {
     check(
       "an admin connects with an access key; the key reaches the driver and no answer carries it",
       connected.state === "connected" &&
-        isDeepStrictEqual(connected.vaultNames, ["Shared with OpenBot"]) &&
+        isDeepStrictEqual(connected.vaultNames, ["Shared with BrewBot"]) &&
         isDeepStrictEqual(callsOf("protonpass.connect").at(-1), ["key", true]) &&
         !connect.text.includes(PROTON_PASS_KEY) &&
         !after.text.includes(PROTON_PASS_KEY) &&
@@ -22746,7 +22746,7 @@ try {
         field(lockedSetup, "model") === "models/gemini-4-live" &&
         functions.length === 1 &&
         field(functions[0], "name") === "ask_agent" &&
-        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('OpenBot agent "Ada"') &&
+        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('BrewBot agent "Ada"') &&
         isDeepStrictEqual(clientSetup, { setup: lockedSetup }) &&
         !JSON.stringify(started.body).includes("gemini-test-key"),
       [summary(started), tokenRequest?.path, field(tokenRequest?.body, "uses")],
@@ -28116,7 +28116,7 @@ try {
     const problemPaths = list(field(refused.result, "problems")).map((problem) => String(field(problem, "path")));
     const problemText = JSON.stringify(field(refused.result, "problems"));
     check(
-      "OpenBot refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
+      "BrewBot refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
       !refused.success &&
         problemPaths.includes("design.families.small.children[0]") &&
         problemPaths.includes("design.families.small.children[0].text") &&

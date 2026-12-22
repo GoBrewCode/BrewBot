@@ -1,3 +1,4 @@
+import { decodeMcpManagementState } from "@brewbot/contracts/brewbot-mcp";
 import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
@@ -148,7 +149,6 @@ import {
   decodeWebhookSecret,
   decodeWebhookTestResult,
 } from "@brewbot/contracts/ipc-events";
-import { decodeMcpManagementState } from "@brewbot/contracts/openbot-mcp";
 import { decodeAcceptedOwnerTransfer, decodeOwnerTransfer } from "@brewbot/contracts/owner-transfer";
 import { decodeChannelCompactAvailability } from "@brewbot/contracts/team-protocol/channel-compact-availability-v1";
 import { composerFilePreview } from "@brewbot/ui/features/conversation/composer-file-preview";
@@ -2089,4 +2089,4 @@ const openbotApi: BrewBotDesktopApi = {
   }),
 };
 
-contextBridge.exposeInMainWorld("openbot", openbotApi);
+contextBridge.exposeInMainWorld("brewbot", openbotApi);

@@ -22,7 +22,7 @@ import { SettingsSection } from "@/features/settings/components/settings-content
 import { useMobileWorkspace } from "@/features/workspace/context/mobile-workspace-context";
 import { haptics } from "@/shared/lib/haptics";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { Cpu, HardDrive, MemoryStick, type OpenBotIcon } from "@/shared/ui/icons";
+import { type BrewBotIcon, Cpu, HardDrive, MemoryStick } from "@/shared/ui/icons";
 
 const RING_SIZE = 36;
 const RING_STROKE = 2.5;
@@ -34,7 +34,7 @@ const METRIC_LABELS = {
   disk: "mobile.server.machine.disk",
 } as const satisfies Record<MachineMetric, MobileTextKey>;
 
-const METRIC_ICONS: Record<MachineMetric, OpenBotIcon> = { cpu: Cpu, memory: MemoryStick, disk: HardDrive };
+const METRIC_ICONS: Record<MachineMetric, BrewBotIcon> = { cpu: Cpu, memory: MemoryStick, disk: HardDrive };
 
 const METRIC_ORDER = ["cpu", "memory", "disk"] as const satisfies readonly MachineMetric[];
 

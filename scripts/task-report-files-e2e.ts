@@ -11,12 +11,12 @@ import type { BrewBotToolResponse } from "../src/backend/agent/routine-tools";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentTasks } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "task-report-files-e2e");
+const OUT = join(ROOT, ".brewbot-build", "task-report-files-e2e");
 const LONG_ANSWER = `DONE ${"x".repeat(6100)}`;
 
 interface Step {

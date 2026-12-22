@@ -9,7 +9,7 @@ import { AGENT_PROCESS_VARIABLE, readCgroupRoot, readLinuxMemory, ServerMemory }
 
 const NAME = "server-agent-cgroup-e2e";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", NAME);
+const OUT = join(ROOT, ".brewbot-build", NAME);
 const SELF = join(ROOT, "scripts", `${NAME}.ts`);
 const LAUNCHER = join(ROOT, "scripts", "hosting", "openbot-hosted-server");
 const LAUNCHER_FUNCTIONS = ["service_openbot", "service_cgroup", "meminfo_bytes", "split_service_cgroup"];

@@ -1,4 +1,4 @@
-export const EMAIL_CID_ATTRIBUTE = "data-openbot-cid";
+export const EMAIL_CID_ATTRIBUTE = "data-brewbot-cid";
 export const EMAIL_READER_INPUTS = ["pointerdown", "wheel", "touchstart", "keydown"] as const;
 
 export interface EmailHtmlContent {

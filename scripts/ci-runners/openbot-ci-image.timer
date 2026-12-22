@@ -1,5 +1,5 @@
 [Unit]
-Description=Weekly OpenBot CI base image rebuild
+Description=Weekly BrewBot CI base image rebuild
 
 [Timer]
 OnCalendar=Sun 03:00 UTC

@@ -24,7 +24,7 @@ export const messages = {
   "error.connector.linkNoCard": "בחשבון Link אין כרטיס. יש להוסיף כרטיס ב-Link.",
   "error.connector.linkFileUnreadable": "קובץ החיבור ל-Link אינו קריא.",
   "error.connector.linkFileTooLarge": "קובץ החיבור ל-Link גדול מדי.",
-  "error.connector.nearSignIn": "יש להתחבר ל-OpenBot כדי להשתמש בארנק הקריפטו.",
+  "error.connector.nearSignIn": "יש להתחבר ל-BrewBot כדי להשתמש בארנק הקריפטו.",
   "error.connector.nearServiceUnavailable": "שירות ארנק הקריפטו לא זמין. יש לנסות שוב מאוחר יותר.",
   "error.connector.nearWalletNotFound": "הארנק הזה לא שייך לחשבון BrewBot הזה או לשרת הזה.",
   "error.connector.nearWalletLimit": "יותר מדי ארנקים חדשים היום. יש לנסות שוב מחר.",
@@ -35,7 +35,7 @@ export const messages = {
   "error.connector.nearAgentNotAllowed":
     "הסוכן הזה לא יכול לשלם מארנק הקריפטו. אפשר להפעיל זאת בהגדרות השרת > כספת > קריפטו.",
   "error.connector.nearGrantExpired":
-    "ל-OpenBot אין הרשאת תשלום עבור ארנק הקריפטו. אפשר לחדש אותה בהגדרות השרת > כספת > קריפטו.",
+    "ל-BrewBot אין הרשאת תשלום עבור ארנק הקריפטו. אפשר לחדש אותה בהגדרות השרת > כספת > קריפטו.",
   "error.connector.nearUnknownAsset": "בארנק הקריפטו אין נכס {asset}.",
   "error.connector.nearAmountInvalid": "{amount} אינו סכום תקין של {asset}.",
   "error.connector.nearRecipientInvalid": "{recipient} אינו חשבון NEAR ואינו chain:address.",
@@ -81,15 +81,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "קובץ החיבור ל-1Password אינו קריא.",
   "error.connector.onePasswordFileTooLarge": "קובץ החיבור ל-1Password גדול מדי.",
   "error.connector.bitwardenFailed":
-    "לא ניתן לקרוא את Bitwarden. יש להתקין את ה-CLI bw, להתחבר, לבטל את הנעילה וליצור תיקייה אחת בשם Shared with OpenBot. יש להתחבר עם מפתח סשן חדש.",
+    "לא ניתן לקרוא את Bitwarden. יש להתקין את ה-CLI bw, להתחבר, לבטל את הנעילה וליצור תיקייה אחת בשם Shared with BrewBot. יש להתחבר עם מפתח סשן חדש.",
   "error.connector.bitwardenCliMissing":
     "BrewBot לא מוצא את ה-CLI של Bitwarden. התקינו את bw, ודאו שהוא פועל בטרמינל חדש ואז התחברו שוב.",
   "error.connector.bitwardenFolderMissing":
-    "ב-Bitwarden צריכה להיות בדיוק תיקייה אחת בשם Shared with OpenBot. צרו אותה או מחקו את התיקייה העודפת, ואז התחברו שוב.",
+    "ב-Bitwarden צריכה להיות בדיוק תיקייה אחת בשם Shared with BrewBot. צרו אותה או מחקו את התיקייה העודפת, ואז התחברו שוב.",
   "error.connector.bitwardenHostInput":
     "יש להזין כתובת שרת HTTPS, את client_id ו-client_secret של מפתח ה-API ואת הסיסמה הראשית.",
   "error.connector.bitwardenHostFailed":
-    "לא ניתן לפתוח את Bitwarden בשרת הזה. יש לבדוק את כתובת השרת, את מפתח ה-API ואת הסיסמה הראשית, ולוודא שתיקייה אחת נקראת Shared with OpenBot. לאחר מכן יש להתחבר שוב.",
+    "לא ניתן לפתוח את Bitwarden בשרת הזה. יש לבדוק את כתובת השרת, את מפתח ה-API ואת הסיסמה הראשית, ולוודא שתיקייה אחת נקראת Shared with BrewBot. לאחר מכן יש להתחבר שוב.",
   "error.connector.bitwardenHostSignInFailed":
     "לא ניתן להיכנס ל-Bitwarden בשרת הזה. יש לבדוק את כתובת השרת ואת מפתח ה-API ולהתחבר שוב.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -118,5 +118,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "קובץ החיבור ל-Proton Pass אינו קריא.",
   "error.connector.protonPassSignInTimeout": "ההתחברות ל-Proton נמשכה זמן רב מדי. יש להתחבר שוב.",
   "error.connector.protonPassSetupFailed":
-    "לא ניתן ליצור ב-Proton Pass את הכספת Shared with OpenBot או את מפתח הגישה שלה. יש להתחבר שוב.",
+    "לא ניתן ליצור ב-Proton Pass את הכספת Shared with BrewBot או את מפתח הגישה שלה. יש להתחבר שוב.",
 } as const satisfies PartialTranslation<typeof source>;

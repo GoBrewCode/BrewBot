@@ -17,7 +17,7 @@ import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-consent-language-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-consent-language-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const SERVER = "github";
@@ -93,7 +93,7 @@ function askConsent(turnId: string): { id: number; question: AgentPromptQuestion
     },
   });
   const event = events.findLast((item) => item.type === "prompt" && item.requestId === id);
-  assert.ok(event && event.type === "prompt", "OpenBot did not show the MCP consent prompt");
+  assert.ok(event && event.type === "prompt", "BrewBot did not show the MCP consent prompt");
   const question = event.questions.find((item) => item.id === MCP_ELICITATION_DECISION_QUESTION_ID);
   assert.ok(question?.options, "the MCP consent prompt has no choices");
   return { id, question };

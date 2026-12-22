@@ -22,7 +22,7 @@ import {
   type LandingSceneStep,
 } from "./landing-demo-scripts";
 import { LANDING_CONTEXT_TOKENS, LANDING_LEAD_AGENT_ID, landingRuntimeSnapshot } from "./landing-fixtures";
-import type { MockBrewBotControls, MockSentMessage } from "./mock-openbot";
+import type { MockBrewBotControls, MockSentMessage } from "./mock-brewbot";
 
 interface LandingDemoControllerOptions {
   agents: readonly ClientAgentSummary[];

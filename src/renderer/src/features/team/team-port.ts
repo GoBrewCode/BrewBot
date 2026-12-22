@@ -5,5 +5,5 @@ export interface TeamPort {
 }
 
 export function teamPort(): TeamPort {
-  return window.openbot;
+  return window.brewbot;
 }

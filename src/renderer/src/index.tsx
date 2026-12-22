@@ -21,7 +21,7 @@ if (!root) {
 }
 
 performance.mark("openbot:renderer-start");
-if (__OPENBOT_PERF_PROBES__) {
+if (__BREWBOT_PERF_PROBES__) {
   const { installRendererPerfProbes } = await import("./perf-probes");
   installRendererPerfProbes();
 }
@@ -34,7 +34,7 @@ startRendererTiming();
 
 render(
   () => (
-    <RemoteChatContentProvider value={createRemoteChatContent(window.openbot.hostAdmin)}>
+    <RemoteChatContentProvider value={createRemoteChatContent(window.brewbot.hostAdmin)}>
       <WindowBackdropBubbles>
         <App
           chatWindow={readChatWindowTarget(window.location.search)}

@@ -25,7 +25,7 @@ import type { ReadProviderHistory } from "../src/backend/provider-history";
 const LONG_LINES = process.argv.includes("--long-lines");
 const OUT = resolve(
   import.meta.dirname,
-  `../.openbot-build/claude-compaction-instructions-e2e${LONG_LINES ? "-long-lines" : ""}`,
+  `../.brewbot-build/claude-compaction-instructions-e2e${LONG_LINES ? "-long-lines" : ""}`,
 );
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-compaction-instructions-"));
 const userData = join(root, "user-data");
@@ -195,7 +195,7 @@ const sdkClaude = () =>
     ),
     process.platform === "win32" ? "claude.exe" : "claude",
   );
-process.env.OPENBOT_CLAUDE_PATH = process.env.OPENBOT_E2E_CLAUDE_CLI ?? sdkClaude();
+process.env.BREWBOT_CLAUDE_PATH = process.env.BREWBOT_E2E_CLAUDE_CLI ?? sdkClaude();
 const address = api.address();
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`;
 process.env.ANTHROPIC_API_KEY = "sk-ant-e2e";
@@ -211,7 +211,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -430,7 +430,7 @@ try {
   else if (next.lastUserTextHasRules) fail("The next turn sent the instruction file again.");
   if (INSTRUCTIONS.length <= HOOK_CAP) fail("The instruction file is not longer than the hook limit.");
   if (INSTRUCTIONS.length > INSTRUCTION_LIMIT)
-    fail("The instruction file is longer than the limit that OpenBot reads.");
+    fail("The instruction file is longer than the limit that BrewBot reads.");
   report.passed = report.failures.length === 0;
 } catch (error) {
   report.error = error instanceof Error ? (error.stack ?? error.message) : String(error);

@@ -15,7 +15,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-ingress-any-home");
+const OUT = resolve(ROOT, ".brewbot-build/signal-ingress-any-home");
 const WAIT_MS = 20_000;
 const FALLBACK_LIMIT_MS = 5_000;
 const ENTRY_HOST = "signal.entry.test";

@@ -13,8 +13,8 @@ interface NativeProps extends ViewProps {
   onKey: (event: NativeSyntheticEvent<HardwareKey>) => void;
 }
 
-const NativeKeyTarget = requireOptionalNativeModule("OpenBotBrowserKeys")
-  ? requireNativeView<NativeProps>("OpenBotBrowserKeys")
+const NativeKeyTarget = requireOptionalNativeModule("BrewBotBrowserKeys")
+  ? requireNativeView<NativeProps>("BrewBotBrowserKeys")
   : null;
 
 const HIDDEN = { position: "absolute", left: -100, top: 0, width: 1, height: 1, opacity: 0 } as const;

@@ -12,6 +12,7 @@ import {
   type WorkflowGitHubSkipReason,
 } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   checkedColumn,
   databaseRow,
@@ -22,7 +23,6 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { BrewBotDatabase } from "../openbot-database";
 import { workflowTransaction } from "./workflow-transaction";
 
 const OPEN_RUN_STATUSES = ["running", "approval", "stopping"] as const;

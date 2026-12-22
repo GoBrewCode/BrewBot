@@ -87,7 +87,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
       keepGeneration += 1
       let generation = keepGeneration
       let previous = keepTask
-      keepTask = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch link") { [weak self] in
+      keepTask = UIApplication.shared.beginBackgroundTask(withName: "BrewBot watch link") { [weak self] in
         self?.endKeepAwake(generation: generation)
       }
       if previous != .invalid { UIApplication.shared.endBackgroundTask(previous) }
@@ -125,7 +125,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
       lock.unlock()
       pushComplication(payload: payload, session: session)
     } catch {
-      NSLog("[OpenBotWatch] The snapshot did not go to the watch: %@", error.localizedDescription)
+      NSLog("[BrewBotWatch] The snapshot did not go to the watch: %@", error.localizedDescription)
     }
   }
 
@@ -149,7 +149,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
   }
 
   public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-    if let error { NSLog("[OpenBotWatch] The session did not start: %@", error.localizedDescription) }
+    if let error { NSLog("[BrewBotWatch] The session did not start: %@", error.localizedDescription) }
     flushPayload()
     notifyState()
   }
@@ -183,7 +183,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
     }
     let id = UUID().uuidString
     DispatchQueue.main.async { [self] in
-      let task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch command") { [weak self] in
+      let task = UIApplication.shared.beginBackgroundTask(withName: "BrewBot watch command") { [weak self] in
         self?.finish(id: id, reply: ["result": #"{"ok":false,"error":"timeout","message":""}"#])
       }
       lock.lock()

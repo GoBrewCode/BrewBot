@@ -27,8 +27,8 @@ semantics and native verification steps are in [the mobile README](../../apps/mo
 link preference. The side panel and the background service worker call it; the offscreen page does
 not, because it has no `chrome.storage`. Each event posts straight to the OpenPanel `/track` route
 with the public client ID, with no SDK and no queue, so a send never blocks a UI action and a failed
-send is dropped. The build sets `VITE_OPENBOT_ANALYTICS_URL`: OpenPanel for a production build
-against `https://api.openbot.run`, the loopback `OPENBOT_ANALYTICS_CAPTURE_URL` when that is set,
+send is dropped. The build sets `VITE_BREWBOT_ANALYTICS_URL`: OpenPanel for a production build
+against `https://api.openbot.run`, the loopback `BREWBOT_ANALYTICS_CAPTURE_URL` when that is set,
 and empty (no sends) otherwise. `scripts/browser-extension-e2e.ts` builds with a capture server and
 checks the event names, the surface, the opt-out and that no user content is sent.
 
@@ -100,16 +100,16 @@ Database time comes from `AgentDatabaseSupervisor`, from the send of a statement
 the end of the host. The supervisor sends a statement only after the host reports ready, so the
 start of the host process is not counted. Renderer and child process exits other than a
 clean exit are written to the trace as `crash` spans at once, and counted at the next sample. A
-utility process with the reason `killed` is neither: OpenBot stops these processes itself. An exit in
+utility process with the reason `killed` is neither: BrewBot stops these processes itself. An exit in
 the last minute before a quit is not counted: a stop signal can end the child processes before the
 main process starts its teardown. The trace still has it, after the `exit` span of that quit.
 
-`index.ts` writes one `exit` span and one line in `logs/main/main.log` when OpenBot starts to quit.
+`index.ts` writes one `exit` span and one line in `logs/main/main.log` when BrewBot starts to quit.
 The name is the first reason: `main_window_closed` (Windows and Linux, where closing the main
 window quits), `signal`, `session_end` or `quit` (the menu, the tray, an update or a restart). The
 main log holds every line of the `main` logger, redacted, in two files of 1 MB. `crashReporter`
 keeps local crash dumps in `app.getPath("crashDumps")` and never uploads them. A process that ends
-with no `exit` span and no dump was stopped from outside OpenBot (#2675).
+with no `exit` span and no dump was stopped from outside BrewBot (#2675).
 
 `run-marker.ts` keeps `openbot-run-marker-v1.json` in the user data folder of the process that holds
 the single-instance lock. It writes `running` at the start, the time of the last sign of life once a
@@ -151,7 +151,7 @@ renderer exit of the main window writes its reason and exit code to `main.log`. 
 `ApplePersistenceIgnoreState`: else AppKit asks with a modal alert, before `ready`, whether to reopen
 the windows, and the start waits for that answer. A server or a hosted server shows no window; it
 logs the loop and starts as before. `scripts/start-recovery-e2e.ts` forces crashes and a hang with
-`OPENBOT_E2E_FORCE_START_FAILURE`, and stops a renderer with `OPENBOT_E2E_STOP_RENDERER`
+`BREWBOT_E2E_FORCE_START_FAILURE`, and stops a renderer with `BREWBOT_E2E_STOP_RENDERER`
 (`first-load` or `recovery`). A packaged app ignores both.
 
 The pure part (`resource-summary.ts`) keeps each day as sparse histograms with two significant digits,
@@ -271,4 +271,4 @@ The desktop chart adapts Zaidan's chart and interactive area composition. The pi
 `solid-recharts` dependency has a Solid 2 compatibility patch and uses the application's single
 Solid runtime. The patch also sets delegated event handlers on the Solid 2 key (`_$$mousemove`,
 not the Solid 1 `$$mousemove`); with the old key, `@solidjs/web` never calls them, and the tooltip
-follows only `mouseenter`. Chart colors use OpenBot tokens. Daily tables provide exact accessible values.
+follows only `mouseenter`. Chart colors use BrewBot tokens. Daily tables provide exact accessible values.

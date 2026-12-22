@@ -290,6 +290,6 @@ await scenario("N An own skill with the same name and other files stays and name
   return { install, kept: kept === ownText ? "unchanged" : "changed" };
 });
 
-await mkdir(".openbot-build", { recursive: true });
-await writeFile(".openbot-build/skill-install-local-changes-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
+await mkdir(".brewbot-build", { recursive: true });
+await writeFile(".brewbot-build/skill-install-local-changes-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
 if (report.some((entry) => !entry.passed)) process.exitCode = 1;

@@ -16,7 +16,7 @@ import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-activity-priority-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-priority-e2e");
 const STEP_DEADLINE_MS = 15_000;
 const CHANGE_INTERVAL_MS = 30_000;
 const SESSION = "fixture-session";

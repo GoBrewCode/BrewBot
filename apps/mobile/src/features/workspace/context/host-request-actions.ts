@@ -245,7 +245,7 @@ import {
   NOTIFICATION_RULES_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/notification-rules-v1";
 import { ONEPASSWORD_CONNECTOR_CAPABILITY } from "@brewbot/contracts/team-protocol/onepassword-connector-v1";
-import { OPENBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { PASSWORD_MANAGERS_CAPABILITY } from "@brewbot/contracts/team-protocol/password-managers-v1";
 import { ASSISTANCE_CAPABILITY } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { PROVIDER_ACCOUNT_MODELS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-account-models-v1";
@@ -1646,7 +1646,7 @@ export function createHostRequestActions({
       ),
     manageOpenBotMcp: async (input, serverId) =>
       runTeamRequest(
-        manageOpenBotMcp(capabilityApi(serverId, OPENBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
+        manageOpenBotMcp(capabilityApi(serverId, BREWBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
       ),
     listMcpServers: async (serverId) => runTeamRequest(listMcpServers(mcpAdmin(serverId))),
     saveMcpServer: async (config, serverId) => runTeamRequest(saveMcpServer(mcpAdmin(serverId), { config })),

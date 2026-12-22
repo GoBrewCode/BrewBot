@@ -10,7 +10,7 @@ import { liveTokenOwners } from "../src/server/token-owner-reads";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-mobile-revoke-order");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-mobile-revoke-order");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
 const NOW = 1_800_000_000_000;

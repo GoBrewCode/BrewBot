@@ -117,7 +117,7 @@ async function check(scenario: (typeof cases)[number]) {
 
 const results = [];
 for (const scenario of cases) results.push(await check(scenario));
-const out = resolve(import.meta.dirname, "../.openbot-build/mcp-google-discovery-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-discovery-e2e");
 await mkdir(out, { recursive: true });
 await writeFile(resolve(out, "report.json"), `${JSON.stringify(results, null, 2)}\n`);
 process.stdout.write(`Passed ${results.length} Google discovery checks.\n`);

@@ -17,7 +17,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-cross-home");
+const OUT = resolve(ROOT, ".brewbot-build/signal-cross-home");
 const WAIT_MS = 15_000;
 const RETRY_MS = 200;
 const GO_AWAY_WITHIN_MS = 1_000;
@@ -1059,5 +1059,5 @@ const report = {
   skipped,
 };
 writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-logger.info(`Wrote .openbot-build/signal-cross-home/report.json: ${report.passed} passed, ${report.failed} failed.`);
+logger.info(`Wrote .brewbot-build/signal-cross-home/report.json: ${report.passed} passed, ${report.failed} failed.`);
 process.exit(failed.length === 0 ? 0 : 1);

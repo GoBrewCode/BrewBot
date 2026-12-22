@@ -209,9 +209,9 @@ describe("mcpSecretValues", () => {
       ...(process.platform === "win32" ? [] : [home]),
       "header-value",
     ]);
-    const text = `Wrote ${home}/OpenBot/Shared/demo/report.md with tok_9f8e7d6c5b4a`;
+    const text = `Wrote ${home}/BrewBot/Shared/demo/report.md with tok_9f8e7d6c5b4a`;
     expect(redactMcpRecord({ text }, mcpSecretValues([{ ...server, env: server.env.slice(0, 1) }]))).toEqual({
-      text: `Wrote ${home}/OpenBot/Shared/demo/report.md with •••`,
+      text: `Wrote ${home}/BrewBot/Shared/demo/report.md with •••`,
     });
   });
 
@@ -254,8 +254,8 @@ describe("mcpSecretValues", () => {
       );
       expect(extension.secrets).toEqual(["svc-login-7f3k"]);
       expect(extension.environment).toMatchObject({
-        OPENBOT_PI_MCP_VALUE_0: home,
-        OPENBOT_PI_MCP_VALUE_1: "svc-login-7f3k",
+        BREWBOT_PI_MCP_VALUE_0: home,
+        BREWBOT_PI_MCP_VALUE_1: "svc-login-7f3k",
       });
       await Effect.runPromise(extension.close());
     } finally {

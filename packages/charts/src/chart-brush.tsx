@@ -81,7 +81,7 @@ export function ChartBrush(props: ChartBrushProps) {
 
   return (
     <fieldset
-      class={["openbot-chart-brush", { "is-dragging": drag() !== null }]}
+      class={["brewbot-chart-brush", { "is-dragging": drag() !== null }]}
       style={{ height: `${props.height}px` }}
       aria-label={t("chart.range.label")}
       onPointerDown={onPointerDown}
@@ -90,14 +90,14 @@ export function ChartBrush(props: ChartBrushProps) {
       onPointerCancel={() => setDrag(null)}
       onDblClick={() => commit(0, last())}
     >
-      <svg class="openbot-chart-svg" width="100%" height={props.height} aria-hidden="true">
+      <svg class="brewbot-chart-svg" width="100%" height={props.height} aria-hidden="true">
         <For each={props.lines} keyed={false}>
-          {(line) => <path class="openbot-chart-brush-line" d={line().d} stroke={line().color} />}
+          {(line) => <path class="brewbot-chart-brush-line" d={line().d} stroke={line().color} />}
         </For>
-        <rect class="openbot-chart-brush-shade" x="0" y="0" width={Math.max(0, startX())} height={props.height} />
-        <rect class="openbot-chart-brush-shade" x={endX()} y="0" width="100%" height={props.height} />
+        <rect class="brewbot-chart-brush-shade" x="0" y="0" width={Math.max(0, startX())} height={props.height} />
+        <rect class="brewbot-chart-brush-shade" x={endX()} y="0" width="100%" height={props.height} />
         <rect
-          class="openbot-chart-brush-window"
+          class="brewbot-chart-brush-window"
           x={startX()}
           y="0.5"
           width={Math.max(0, endX() - startX())}
@@ -107,7 +107,7 @@ export function ChartBrush(props: ChartBrushProps) {
       </svg>
       <button
         type="button"
-        class="openbot-chart-brush-handle"
+        class="brewbot-chart-brush-handle"
         data-edge="start"
         style={{ left: `${startX()}px` }}
         role="slider"
@@ -120,7 +120,7 @@ export function ChartBrush(props: ChartBrushProps) {
       />
       <button
         type="button"
-        class="openbot-chart-brush-handle"
+        class="brewbot-chart-brush-handle"
         data-edge="end"
         style={{ left: `${endX()}px` }}
         role="slider"

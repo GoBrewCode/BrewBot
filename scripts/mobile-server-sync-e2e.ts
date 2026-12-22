@@ -56,9 +56,9 @@ import { queryClient as client } from "../apps/mobile/src/shared/lib/query-clien
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { decodeCentralAuthUser } from "../src/main/central-auth-records";
@@ -67,7 +67,7 @@ import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-server-sync-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-server-sync-e2e");
 const MOBILE_SRC = join(ROOT, "apps", "mobile", "src");
 const SYNC_DIR = join(MOBILE_SRC, "features", "workspace", "sync");
 const HOST_VERSION = "0.0.0-e2e";

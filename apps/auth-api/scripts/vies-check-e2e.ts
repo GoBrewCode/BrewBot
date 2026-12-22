@@ -14,7 +14,7 @@ import {
 import { StripeClient } from "../src/server/stripe-client";
 import { ViesClient, type ViesTiming } from "../src/server/vies-client";
 
-const OUT = resolve(import.meta.dirname, "../../../.openbot-build/vies-check-e2e.json");
+const OUT = resolve(import.meta.dirname, "../../../.brewbot-build/vies-check-e2e.json");
 const TIMING: ViesTiming = { deadlineMs: 1_500, attemptTimeoutMs: 400, minAttemptMs: 100, retryDelayMs: 50 };
 const VAT_ID = "DE123456789";
 const REQUESTER = "PL1234567890";
@@ -632,7 +632,7 @@ try {
   assert.equal(pendingInvalid.addressLocked, false);
   assert.match(
     pendingInvalid.alerts[0] ?? "",
-    /^VAT check: VIES says that VAT ID .* is not valid, so OpenBot removed it/,
+    /^VAT check: VIES says that VAT ID .* is not valid, so BrewBot removed it/,
   );
   checkoutCases.push(pendingInvalid);
 
@@ -707,7 +707,7 @@ try {
   checkoutCases.push(stripeInvalid);
 
   const stripeInvalidConfirmed = await runStripeCheckCase(
-    "Stripe finds an ID that VIES confirmed invalid: OpenBot's VIES check stays",
+    "Stripe finds an ID that VIES confirmed invalid: BrewBot's VIES check stays",
     "unverified",
     { ...pendingCustomer(), metadata: { openbot_vat_id: VAT_ID, openbot_vat_checked_at: "2026-11-01" } },
   );

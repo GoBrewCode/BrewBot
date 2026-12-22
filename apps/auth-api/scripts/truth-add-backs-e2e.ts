@@ -19,7 +19,7 @@ import {
 } from "./scale-step-stack";
 import type { D1Access, D1Session, ScaleCounts } from "./scale-step-worker";
 
-const OUT = join(ROOT, ".openbot-build", "truth-add-backs");
+const OUT = join(ROOT, ".brewbot-build", "truth-add-backs");
 const WORK = join(OUT, "work");
 const REPORTS: Record<Cadence, string> = {
   event: join(OUT, "report.json"),

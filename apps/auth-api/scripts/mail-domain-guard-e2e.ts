@@ -12,7 +12,7 @@ import { createMailDomainCheck, type MailDomainCheck } from "../src/server/mail-
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "mail-domain-guard");
+const OUT_DIR = join(ROOT, ".brewbot-build", "mail-domain-guard");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const MISSING_DOMAIN = `openbot-no-such-domain-${crypto.randomUUID().slice(0, 8)}.com`;
 

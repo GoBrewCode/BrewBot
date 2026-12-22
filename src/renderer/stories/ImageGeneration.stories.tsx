@@ -3,7 +3,7 @@ import { ImageGeneration, type ImageGenerationProps } from "@brewbot/ui/features
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-const generatedPreview = new URL("../src/assets/openbot-logo-production.png", import.meta.url).href;
+const generatedPreview = new URL("../src/assets/brewbot-logo-production.png", import.meta.url).href;
 
 const generatedAttachment: AttachmentSummary = {
   id: "generated-image-1",

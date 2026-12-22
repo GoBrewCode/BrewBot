@@ -3,8 +3,8 @@ import type { EventRoutineOwner, EventRoutineRun } from "@brewbot/contracts/ipc-
 import { ROUTINE_RECOVERY_RUN_ERROR_LIMIT } from "@brewbot/contracts/team-protocol/routine-recovery-v1";
 import { Effect, Schema } from "effect";
 import type { RoutineScheduler } from "./agent/routine-scheduler";
+import type { BrewBotDatabase } from "./brewbot-database";
 import type { ChannelRoutineScheduler } from "./channel-routine-scheduler";
-import type { BrewBotDatabase } from "./openbot-database";
 import type {
   OwnedRoutineRecord,
   ReceivedWebhookEvent,

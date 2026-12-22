@@ -31,7 +31,7 @@
       "!tools/biome/anti-slop",
       "!tools/ui-foundation/fixtures",
       "!!coverage",
-      "!!.openbot-build",
+      "!!.brewbot-build",
       "!!scripts/provider-live/.e2e",
       "!!Agents",
       "!!Bots",
@@ -159,7 +159,7 @@
                 "patterns": [
                   {
                     "group": ["**/main/**", "**/backend/**", "**/preload/**"],
-                    "message": "The renderer reaches main only through the IPC contract. Declare a channel in packages/contracts and go through window.openbot."
+                    "message": "The renderer reaches main only through the IPC contract. Declare a channel in packages/contracts and go through window.brewbot."
                   }
                 ]
               }
@@ -333,7 +333,7 @@
                 "patterns": [
                   {
                     "group": ["lucide-react-native", "lucide-react-native/**"],
-                    "message": "Import OpenBot icons and their types from @/shared/ui/icons."
+                    "message": "Import BrewBot icons and their types from @/shared/ui/icons."
                   }
                 ]
               }

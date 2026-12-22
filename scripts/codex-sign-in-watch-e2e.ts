@@ -7,7 +7,7 @@ import type { AgentProviderState } from "@brewbot/contracts/ipc";
 import { Effect, Result } from "effect";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-sign-in-watch-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-sign-in-watch-e2e");
 const WAIT_MS = 15_000;
 const root = await mkdtemp(join(tmpdir(), "openbot-codex-sign-in-watch-"));
 const home = join(root, "home");
@@ -17,15 +17,15 @@ const logPath = join(root, "protocol.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = codexHome;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-delete process.env.OPENBOT_CODEX_PATH;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+delete process.env.BREWBOT_CODEX_PATH;
 mkdirSync(codexHome, { recursive: true });
 
 const { ConversationRuntime } = await import("../src/backend/agent/conversation-runtime");
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const FAKE_CODEX = `#!/usr/bin/env node
@@ -35,7 +35,7 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 99.0.0\\n");
   process.exit(0);
 }
-fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, executable: __filename }) + "\\n");
+fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, executable: __filename }) + "\\n");
 process.stdout.on("error", (error) => {
   if (error.code === "EPIPE") process.exit(0);
   throw error;

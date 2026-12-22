@@ -14,7 +14,7 @@ import { ProviderUseSettingsStore } from "../src/main/provider-use-settings-stor
 import { createSystemCliTracker } from "../src/main/system-cli-tracker";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/server-incomplete-codex-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-incomplete-codex-e2e");
 const WAIT_MS = 30_000;
 const VERSION = "999.0.0";
 const SYSTEM_VERSION = "0.167.2";

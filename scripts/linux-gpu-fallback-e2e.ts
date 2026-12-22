@@ -129,7 +129,7 @@ await linuxProbeSuite("gpu-fallback", { steps }, async (root, spawn) => {
   assert.equal(await launch.exited, 0, "a GPU process restart loop ends with a clean quit");
   steps.push({ step: "software start with a GPU process restart loop", ready: launch.ready });
 
-  launch = await start(data, 1000, { OPENBOT_DISABLE_GPU: "0" });
+  launch = await start(data, 1000, { BREWBOT_DISABLE_GPU: "0" });
   assert(launch.ready.hardwareAccelerationEnabled && launch.ready.mode.reason === "environment-on");
   steps.push({ ready: launch.ready, step: "Force hardware acceleration after a crash" });
   await quit(launch);
@@ -195,14 +195,14 @@ await linuxProbeSuite("gpu-fallback", { steps }, async (root, spawn) => {
   await quit(launch);
 
   const forced = join(root, "disabled");
-  launch = await start(forced, 1000, { OPENBOT_DISABLE_GPU: "1" });
+  launch = await start(forced, 1000, { BREWBOT_DISABLE_GPU: "1" });
   assert.equal(launch.ready.mode.reason, "environment-off");
   assert(!launch.ready.hardwareAccelerationEnabled && !existsSync(join(forced, GPU_START_FILE)));
   assert.equal(launch.ready.webglRenderer, null);
   steps.push({ ready: launch.ready, step: "Disable desktop WebGL" });
   await quit(launch);
   const server = join(root, "server");
-  launch = await start(server, 1_000, { OPENBOT_DISABLE_GPU: "0" }, ["--server"]);
+  launch = await start(server, 1_000, { BREWBOT_DISABLE_GPU: "0" }, ["--server"]);
   assert.deepEqual(launch.ready.mode, { hardwareAcceleration: true, reason: "server" });
   assert.equal(launch.ready.gpuCompositing.startsWith("enabled"), false, "a server composites on the CPU");
   assert.notEqual(launch.ready.webglRenderer, null, "a server page gets a WebGL context");
@@ -228,8 +228,8 @@ await linuxProbeSuite("gpu-fallback", { steps }, async (root, spawn) => {
   assert.equal(launch.ready.hardwareAccelerationEnabled, false);
   steps.push({ step: "server after gpu crash", ready: launch.ready });
   await quit(launch);
-  launch = await start(join(root, "server-forced-software"), 1_000, { OPENBOT_DISABLE_GPU: "1" }, ["--server"]);
+  launch = await start(join(root, "server-forced-software"), 1_000, { BREWBOT_DISABLE_GPU: "1" }, ["--server"]);
   assert.deepEqual(launch.ready.mode, { hardwareAcceleration: false, reason: "environment-off" });
-  steps.push({ step: "server with OPENBOT_DISABLE_GPU=1", ready: launch.ready });
+  steps.push({ step: "server with BREWBOT_DISABLE_GPU=1", ready: launch.ready });
   await quit(launch);
 });

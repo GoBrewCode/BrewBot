@@ -8,9 +8,9 @@ import {
   OFFER_KINDS,
 } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { Schema } from "effect";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRow, databaseRows, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { BrewBotDatabase } from "../openbot-database";
 import { DAY, iso, MINUTE } from "./policy";
 import { Mail } from "./store";
 

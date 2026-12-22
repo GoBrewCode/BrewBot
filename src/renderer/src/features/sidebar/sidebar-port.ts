@@ -12,5 +12,5 @@ export interface SidebarPort {
 export type SidebarCardsPort = Pick<SidebarPort, "storage" | "hostAdmin">;
 
 export function sidebarPort(): SidebarPort {
-  return window.openbot;
+  return window.brewbot;
 }

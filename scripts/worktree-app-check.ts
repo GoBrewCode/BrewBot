@@ -40,7 +40,7 @@ export async function checkWorktreeApp<T extends object>(
   run: (page: Page, directory: string) => Promise<void>,
   phase?: "before" | "after",
 ) {
-  const directory = join(import.meta.dirname, "..", ".openbot-build", command, phase ?? "");
+  const directory = join(import.meta.dirname, "..", ".brewbot-build", command, phase ?? "");
   await mkdir(directory, { recursive: true });
   const errors: string[] = [];
   let instance: ReturnType<typeof appForCheck> | null = null;

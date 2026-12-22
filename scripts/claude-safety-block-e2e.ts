@@ -23,7 +23,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-safety-block-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-safety-block-e2e");
 const BLOCKED = "BLOCKED-REQUEST";
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-safety-block-"));
 const userData = join(root, "user-data");
@@ -99,10 +99,10 @@ const api = createServer((request, response) => {
 });
 await new Promise<void>((done) => api.listen(0, "127.0.0.1", done));
 
-const claudePath = process.env.OPENBOT_E2E_CLAUDE_CLI ?? join(homedir(), ".local", "bin", "claude");
+const claudePath = process.env.BREWBOT_E2E_CLAUDE_CLI ?? join(homedir(), ".local", "bin", "claude");
 process.env.HOME = home;
 process.env.CLAUDE_CONFIG_DIR = join(home, ".claude");
-process.env.OPENBOT_CLAUDE_PATH = claudePath;
+process.env.BREWBOT_CLAUDE_PATH = claudePath;
 const address = api.address();
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`;
 process.env.ANTHROPIC_API_KEY = "sk-ant-e2e";
@@ -114,7 +114,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -251,7 +251,7 @@ const report: {
   passed: boolean;
   failures: string[];
   error?: string;
-} = { cli: process.env.OPENBOT_CLAUDE_PATH, steps: {}, passed: false, failures: [] };
+} = { cli: process.env.BREWBOT_CLAUDE_PATH, steps: {}, passed: false, failures: [] };
 
 const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);

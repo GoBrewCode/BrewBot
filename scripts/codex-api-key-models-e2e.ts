@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-api-key-models-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-api-key-models-e2e");
 const API_KEY = "sk-openbot-e2e-models-key-0123456789";
 const API_MODELS = [
   "gpt-5.5",
@@ -45,9 +45,9 @@ const baseUrl = `http://127.0.0.1:${address.port}/v1`;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = codexHome;
-process.env.OPENBOT_FAKE_OPENAI_BASE = baseUrl;
+process.env.BREWBOT_FAKE_OPENAI_BASE = baseUrl;
 const executable = join(root, "codex", "bin", "codex.cjs");
-process.env.OPENBOT_CODEX_PATH = executable;
+process.env.BREWBOT_CODEX_PATH = executable;
 mkdirSync(codexHome, { recursive: true });
 
 const { ConversationRuntime } = await import("../src/backend/agent/conversation-runtime");
@@ -55,7 +55,7 @@ const { creationModel } = await import("../src/backend/agent/model-choice");
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 const { checkCodexApiKey, codexHomeUsesApiKey } = await import("../src/backend/agent/codex-api-models");
 
@@ -90,7 +90,7 @@ const answer = (message) => {
     case "account/rateLimits/read": return write({ id: message.id, result: { rateLimits: { limitId: "codex", primary: null, secondary: null }, rateLimitsByLimitId: null } });
     case "model/list": return write({ id: message.id, result: { data: [{ model: "gpt-5.5", displayName: "GPT-5.5" }] } });
     case "plugin/list": return write({ id: message.id, result: { marketplaces: [] } });
-    case "config/read": return write({ id: message.id, result: { config: { mcp_servers: {}, openai_base_url: process.env.OPENBOT_FAKE_OPENAI_BASE }, layers: [] } });
+    case "config/read": return write({ id: message.id, result: { config: { mcp_servers: {}, openai_base_url: process.env.BREWBOT_FAKE_OPENAI_BASE }, layers: [] } });
     case "config/batchWrite": return write({ id: message.id, result: {} });
     default: return write({ id: message.id, error: { code: -32601, message: "Method not found: " + message.method } });
   }

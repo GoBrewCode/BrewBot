@@ -7,7 +7,7 @@ import { readSkillFrontmatter } from "./skill-frontmatter";
 
 export const HOME_SKILL_FOLDER = ".agents/skills";
 const MAX_HOME_SKILLS = 200;
-export const SKILL_OWNERSHIP_MARKER = ".openbot-managed.json";
+export const SKILL_OWNERSHIP_MARKER = ".brewbot-managed.json";
 const MAX_SKILL_FILE_BYTES = 256 * 1024;
 
 export interface HomeSkill {
@@ -56,7 +56,7 @@ export const skillFolderNames = Effect.fn("HomeSkills.folderNames")(function* (d
 export const userSkillFolderNames = Effect.fn("HomeSkills.userFolderNames")(function* (directory: string) {
   const names: string[] = [];
   for (const name of yield* skillFolderNames(directory)) {
-    if (name.includes(".openbot-")) continue;
+    if (name.includes(".brewbot-")) continue;
     const marker = yield* optionalRead(() => stat(join(directory, name, SKILL_OWNERSHIP_MARKER)));
     if (Option.isNone(marker)) names.push(name);
   }

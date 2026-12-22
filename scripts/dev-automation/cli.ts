@@ -39,7 +39,7 @@ import {
 const logger = createBrewBotLogger("dev-automation", (line) => process.stderr.write(`${line}\n`), "debug");
 
 const DEFAULT_TIMEOUT_MS = 10_000;
-const SCREENSHOT_ROOT = join(process.cwd(), ".openbot-build", "dev-automation");
+const SCREENSHOT_ROOT = join(process.cwd(), ".brewbot-build", "dev-automation");
 const CPU_ROOT = join(SCREENSHOT_ROOT, "cpu");
 const MEMORY_ROOT = join(SCREENSHOT_ROOT, "memory");
 const DEFAULT_CPU_DURATION_MS = 60_000;
@@ -155,7 +155,7 @@ interface AutomationTarget {
 function resolveTarget(flags: Flags, records: DevInstanceRecord[], service: DevInstanceService): AutomationTarget {
   const explicitPort = resolveAutomationPort(
     flagValue(flags, "port") ?? undefined,
-    process.env.OPENBOT_DEV_REMOTE_DEBUGGING_PORT,
+    process.env.BREWBOT_DEV_REMOTE_DEBUGGING_PORT,
   );
   const requestedInstance = flagValue(flags, "instance");
   if (requestedInstance !== null && flagValue(flags, "port") !== null) {

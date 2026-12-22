@@ -8,7 +8,7 @@ import { type MediaGateway, MediaGatewayError } from "../src/server/media-gatewa
 import { migratedDatabase } from "../test/sqlite-d1";
 import { sqliteD1 } from "./sqlite-d1";
 
-const OUT = resolve(import.meta.dirname, "../../../.openbot-build/credit-media-holds-e2e");
+const OUT = resolve(import.meta.dirname, "../../../.brewbot-build/credit-media-holds-e2e");
 const MINUTE = 60_000;
 const MP4 = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x6d, 0x70, 0x34, 0x32]);
 const SPECS = {

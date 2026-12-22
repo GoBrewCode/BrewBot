@@ -34,9 +34,9 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
@@ -47,7 +47,7 @@ import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { WorkflowFoldersService } from "../src/main/workflow-folders-service";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-folders-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-folders-e2e");
 const HOST_VERSION = "0.0.0-e2e";
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const MEMBER = { username: "member-user", password: "member-password-123" };

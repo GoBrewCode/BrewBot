@@ -12,7 +12,7 @@ import type { InstanceTransferOptions } from "../src/main/instance-transfer-serv
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 
 const run = Effect.runPromise;
-const OUT = resolve(import.meta.dirname, "../.openbot-build/instance-transfer-mcp-address-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/instance-transfer-mcp-address-e2e");
 const SECRET = "Zk9TqW3mVb7XpL2nR8cY";
 const LINEAR = "https://mcp.linear.app/mcp";
 const ACCOUNT = `${LINEAR}#account-second`;

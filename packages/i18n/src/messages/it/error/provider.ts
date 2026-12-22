@@ -388,7 +388,7 @@ export const messages = {
   "error.provider.antigravityNotStarted":
     "Il server di Gemini è stato trovato, ma non si riesce a leggere la sua versione.",
   "error.provider.antigravityOverrideInvalid":
-    "Il server di Gemini in OPENBOT_ANTIGRAVITY_PATH non esiste o non è eseguibile. Correggi il percorso o rimuovi la variabile, poi riavvia BrewBot.",
+    "Il server di Gemini in BREWBOT_ANTIGRAVITY_PATH non esiste o non è eseguibile. Correggi il percorso o rimuovi la variabile, poi riavvia BrewBot.",
   "error.provider.antigravityVersionUnreadable": "Impossibile leggere la versione del server Gemini.",
   "error.provider.antigravitySignIn": "Per usare Gemini, accedi con Google.",
   "error.provider.antigravityModelAtCapacity":

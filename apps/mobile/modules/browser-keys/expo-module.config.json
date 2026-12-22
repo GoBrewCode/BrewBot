@@ -4,6 +4,6 @@
     "modules": ["BrowserKeysModule"]
   },
   "android": {
-    "modules": ["run.openbot.browserkeys.BrowserKeysModule"]
+    "modules": ["run.brewbot.browserkeys.BrowserKeysModule"]
   }
 }

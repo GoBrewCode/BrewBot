@@ -10,7 +10,7 @@ import { createFileRoute, shimRouteHandler } from "./file-route-shim";
 import { sqliteD1 } from "./sqlite-d1";
 
 const app = resolve(import.meta.dirname, "..");
-const out = resolve(app, "../../.openbot-build/follow-up-preferences");
+const out = resolve(app, "../../.brewbot-build/follow-up-preferences");
 const migrations = join(app, "migrations");
 const migration = "0112_follow_up_preferences.sql";
 const origin = "https://account.openbot.test";

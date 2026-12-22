@@ -154,11 +154,11 @@
   background: color-mix(in srgb, var(--brewbot-text-primary) 26%, var(--brewbot-bg-surface-raised));
 }
 
-:root[data-openbot-color-scheme="light"] .scroll-edges-edge .scroll-edges-arrow {
+:root[data-brewbot-color-scheme="light"] .scroll-edges-edge .scroll-edges-arrow {
   background: var(--brewbot-bg-surface-raised);
 }
 
-:root[data-openbot-color-scheme="light"] .scroll-edges-edge .scroll-edges-arrow:hover {
+:root[data-brewbot-color-scheme="light"] .scroll-edges-edge .scroll-edges-arrow:hover {
   background: color-mix(in srgb, var(--brewbot-text-primary) 8%, var(--brewbot-bg-surface-raised));
 }
 

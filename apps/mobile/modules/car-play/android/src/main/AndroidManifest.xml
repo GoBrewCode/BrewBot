@@ -7,7 +7,7 @@
       android:name="androidx.car.app.minCarApiLevel"
       android:value="7" />
     <service
-      android:name="run.openbot.car.OpenBotCarAppService"
+      android:name="run.brewbot.car.BrewBotCarAppService"
       android:exported="true">
       <intent-filter>
         <action android:name="androidx.car.app.CarAppService" />

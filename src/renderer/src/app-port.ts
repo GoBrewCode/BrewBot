@@ -77,5 +77,5 @@ export interface AppPort {
 }
 
 export function appPort(): AppPort {
-  return window.openbot;
+  return window.brewbot;
 }

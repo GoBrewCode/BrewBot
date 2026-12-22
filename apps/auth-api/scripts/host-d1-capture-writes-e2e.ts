@@ -9,7 +9,7 @@ import { sqliteD1 } from "./sqlite-d1";
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SCRIPTS = join(ROOT, "apps", "auth-api", "scripts");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
-const OUT = join(ROOT, ".openbot-build", "host-d1-capture-writes");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-capture-writes");
 
 const HOST_TABLE_SCRIPTS = [
   "hosted-pool-assignment",

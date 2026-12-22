@@ -349,9 +349,9 @@
   justify-content: center;
 }
 
-:root[data-openbot-ambient-motion-paused] .hosted-upsell-beam::before,
-:root[data-openbot-ambient-motion-paused] .hosted-upsell-rack span::after,
-:root[data-openbot-ambient-motion-paused]
+:root[data-brewbot-ambient-motion-paused] .hosted-upsell-beam::before,
+:root[data-brewbot-ambient-motion-paused] .hosted-upsell-rack span::after,
+:root[data-brewbot-ambient-motion-paused]
   :is(
     .hosted-upsell-beam-glow > span,
     .hosted-upsell-laptop-lid,

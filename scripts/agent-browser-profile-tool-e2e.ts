@@ -13,14 +13,14 @@ import { brewBotToolFailure } from "../src/backend/agent/routine-tools";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { createBrowserProfileService } from "../src/main/browser-profile-service";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-browser-profile-tool-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-browser-profile-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-browser-profile-tool-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");

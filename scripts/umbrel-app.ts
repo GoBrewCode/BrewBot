@@ -27,7 +27,7 @@ if (submission && !/^https:\/\/github\.com\/getumbrel\/umbrel-apps\/pull\/\d+$/u
 if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u.test(appId)) {
   throw new Error("Give the app id as lowercase letters, digits and dashes, such as --id openbot-server.");
 }
-const out = resolve(ROOT, argument("out") ?? `.openbot-build/umbrel/${appId}`);
+const out = resolve(ROOT, argument("out") ?? `.brewbot-build/umbrel/${appId}`);
 
 const notAppFolder = existsSync(out) && readdirSync(out).length > 0 && !existsSync(join(out, "umbrel-app.yml"));
 if (out === TEMPLATE || notAppFolder) {

@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-usage-metering-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-usage-metering-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-metering-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -17,7 +17,7 @@ const fakeOpenCode = join(root, "opencode");
 const logPath = join(root, "opencode.jsonl");
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 process.env.FAKE_OPENCODE_LOG = logPath;
 mkdirSync(home, { recursive: true });
 
@@ -25,7 +25,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_OPENCODE = `#!/usr/bin/env node
 const fs = require("node:fs");

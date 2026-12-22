@@ -17,7 +17,7 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 const root = resolve(import.meta.dirname, "..");
-const out = join(root, ".openbot-build", "dashboard-chart-perf");
+const out = join(root, ".brewbot-build", "dashboard-chart-perf");
 const english = translateFor("en");
 const service = argument("service") ?? "app";
 const label = argument("label") ?? "latest";
@@ -226,7 +226,7 @@ async function checkFixture(page: Page) {
     const button = (name: string) => card.getByRole("button", { name, exact: true });
     const plot = card.getByRole("img", { name: lastCard, exact: true });
     await plot.press("End");
-    const lastValue = await card.locator(".openbot-chart-tooltip.is-visible").innerText();
+    const lastValue = await card.locator(".brewbot-chart-tooltip.is-visible").innerText();
     await plot.press("Escape");
     await button(english("chat.table.data")).press("Enter");
     const table = card.getByRole("region", { name: english("chat.table.data"), exact: true }).getByRole("table");
@@ -252,7 +252,7 @@ async function checkFixture(page: Page) {
     assert.deepEqual(await readPage(), previous);
     await button(english("dashboard.doc.chart")).press("Enter");
     await plot.press("End");
-    assert.equal(await card.locator(".openbot-chart-tooltip.is-visible").innerText(), lastValue);
+    assert.equal(await card.locator(".brewbot-chart-tooltip.is-visible").innerText(), lastValue);
     await plot.press("Escape");
     const overflow = await scroll.evaluate((element) => {
       element.scrollTop = 0;
@@ -269,7 +269,7 @@ async function checkFixture(page: Page) {
     assert.equal(title.overflow, 0, "Hidden controls took space from the chart title.");
     const categories = page
       .getByRole("article", { name: "Cash balance · USD", exact: true })
-      .locator(".openbot-chart-category");
+      .locator(".brewbot-chart-category");
     await categories.first().waitFor();
     const labels = await categories.evaluateAll((items) =>
       items.map((item) => {

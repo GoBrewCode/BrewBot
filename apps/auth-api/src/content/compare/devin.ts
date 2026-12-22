@@ -1,13 +1,13 @@
-import { OPENBOT_LINKS } from "../../lib/landing-links";
-import { type Comparison, OPENBOT_TEXT } from "./comparison";
+import { BREWBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_TEXT, type Comparison } from "./comparison";
 
 const DEVIN_DOCS = "https://docs.devin.ai";
 
 export const DEVIN_COMPARISON: Comparison = {
   rival: { name: "Devin", mark: "devin" },
   answer:
-    "Choose OpenBot if you want coding agents on your own computer that use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Devin if you want an autonomous software engineer that works in Cognition's cloud, with no computer of yours on, and starts from Slack, GitHub or Linear.",
-  chooseOpenBot: [
+    "Choose BrewBot if you want coding agents on your own computer that use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Devin if you want an autonomous software engineer that works in Cognition's cloud, with no computer of yours on, and starts from Slack, GitHub or Linear.",
+  chooseBrewBot: [
     "You already pay for ChatGPT, Claude, Gemini, Grok, Cursor, Cline or Muse Code, and want your agents to use that plan.",
     "Your code and chats must stay on your own computer, not in Cognition's cloud.",
     "You want no app vendor to keep your code or train models on it.",
@@ -24,7 +24,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "cpu",
       topic: "Models and plans",
-      openbot: OPENBOT_TEXT.models,
+      openbot: BREWBOT_TEXT.models,
       rival:
         "Models from Anthropic, OpenAI, Google, Cognition and open-source labs, paid through your Devin plan. No own API keys, but a personal ChatGPT plan can pay for GPT models on Pro, Max and Teams. On paid plans, Devin Desktop can also run agents such as Codex CLI or Gemini CLI, billed by their provider.",
       better: "openbot",
@@ -32,28 +32,28 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "laptop",
       topic: "Where agents work",
-      openbot: "On the computer that runs OpenBot.",
+      openbot: "On the computer that runs BrewBot.",
       rival:
         "In virtual machines in Cognition's cloud, or on your computer with Devin Desktop or the Devin CLI. The agent's planning always runs in Cognition's cloud.",
     },
     {
       icon: "cloud",
       topic: "When your computer is off",
-      openbot: OPENBOT_TEXT.offline,
+      openbot: BREWBOT_TEXT.offline,
       rival:
         "Devin Cloud keeps working when you close your laptop. Automations start sessions on a schedule or from events.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      openbot: OPENBOT_TEXT.remote,
+      openbot: BREWBOT_TEXT.remote,
       rival:
         "Install the web app from your phone browser. You can start sessions from Slack, Linear or GitHub. The Microsoft Teams and Jira integrations require Enterprise.",
     },
     {
       icon: "refresh",
       topic: "Backup models",
-      openbot: OPENBOT_TEXT.backupModels,
+      openbot: BREWBOT_TEXT.backupModels,
       rival:
         "You choose from Anthropic, OpenAI, Google, Cognition and open models, and the Adaptive router picks one for each task. Cognition describes no move when a provider is down. When your ChatGPT plan reaches its limit, a cloud session pauses.",
       better: "openbot",
@@ -61,7 +61,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "key",
       topic: "Logins and payments",
-      openbot: OPENBOT_TEXT.logins,
+      openbot: BREWBOT_TEXT.logins,
       rival:
         "You save a username and password, site cookies or 2FA codes as encrypted Secrets, and Devin types them in its browser. You can take over its browser for CAPTCHAs and 2FA. Cognition names no password manager and no payment cards.",
       better: "openbot",
@@ -69,28 +69,28 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "mic",
       topic: "Voice",
-      openbot: OPENBOT_TEXT.voice,
+      openbot: BREWBOT_TEXT.voice,
       rival:
         "Voice calls in the web app, on a live speech model, and you can interrupt Devin while it talks. Cognition does not say where it processes speech.",
     },
     {
       icon: "contact",
       topic: "Chat apps",
-      openbot: OPENBOT_TEXT.chatApps,
+      openbot: BREWBOT_TEXT.chatApps,
       rival:
         "Start sessions in Slack, or in Microsoft Teams with Enterprise. You can also message Devin Bots on the web or in Slack, or reach them by text or voice where available.",
     },
     {
       icon: "users",
       topic: "Teams",
-      openbot: OPENBOT_TEXT.teams,
+      openbot: BREWBOT_TEXT.teams,
       rival:
         "Devin can split work across parallel cloud sessions. Teams supports up to 100 users and lets each member run two Free-mode sessions at once.",
     },
     {
       icon: "lock",
       topic: "Your data",
-      openbot: OPENBOT_TEXT.privacy,
+      openbot: BREWBOT_TEXT.privacy,
       rival:
         "Code and sessions are processed in Cognition's cloud. By default, Cognition can use your data for model training; only paid plans can opt out.",
       better: "openbot",
@@ -107,14 +107,14 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "globe",
       topic: "Where you can use it",
-      openbot: OPENBOT_TEXT.regions,
+      openbot: BREWBOT_TEXT.regions,
       rival:
         "Cognition lists no countries; its terms exclude countries under a US embargo. Devin works in Cognition's cloud, and Cognition names no EU data region.",
     },
     {
       icon: "devices",
       topic: "Apps",
-      openbot: OPENBOT_TEXT.apps,
+      openbot: BREWBOT_TEXT.apps,
       rival:
         "Devin Desktop and the Devin CLI for macOS, Windows and Linux, a web app, and plugins for JetBrains IDEs. No native mobile app is listed.",
     },
@@ -127,36 +127,36 @@ export const DEVIN_COMPARISON: Comparison = {
     },
   ],
   intro:
-    "Devin is Cognition's autonomous AI software engineer: it can write, run and test code, and open the pull request. In 2025 Cognition acquired Windsurf, and in June 2026 Windsurf became Devin Desktop. Devin now has four parts: Devin Cloud, Devin Desktop, the Devin CLI and Devin Review. OpenBot's agents are coding agents too. The difference is where they run and whose plan pays for them. Devin works mainly in Cognition's cloud, paid through a Devin plan. OpenBot runs a team of agents on your own computer, with the AI plans you choose.",
+    "Devin is Cognition's autonomous AI software engineer: it can write, run and test code, and open the pull request. In 2025 Cognition acquired Windsurf, and in June 2026 Windsurf became Devin Desktop. Devin now has four parts: Devin Cloud, Devin Desktop, the Devin CLI and Devin Review. BrewBot's agents are coding agents too. The difference is where they run and whose plan pays for them. Devin works mainly in Cognition's cloud, paid through a Devin plan. BrewBot runs a team of agents on your own computer, with the AI plans you choose.",
   sections: [
     {
       title: "Models and the plans you pay for",
-      openbot: OPENBOT_TEXT.plansSection,
+      openbot: BREWBOT_TEXT.plansSection,
       rival:
         "Devin supports the latest models from Anthropic, OpenAI, Google and Cognition, and open-source models such as DeepSeek, Kimi and GLM. You choose a model in Devin Desktop and the CLI, and a mode in Devin Cloud. Cognition's own SWE-2 model is post-trained from Kimi K3. Devin does not take your own API keys: you pay through your Devin plan, and extra use is billed at API prices. On Pro, Max and Teams, you can sign in with a personal ChatGPT Go, Plus or Pro plan, and it pays for the GPT models; other models stay on your Devin quota. On Pro, Max and Teams, Devin Desktop can also run third-party agents such as Codex CLI, Claude Agent, OpenCode and Gemini CLI; their provider bills you directly.",
       better: "openbot",
     },
     {
       title: "Where the work happens",
-      openbot: OPENBOT_TEXT.workSection,
+      openbot: BREWBOT_TEXT.workSection,
       rival:
         "Devin Cloud works in virtual machines in Cognition's cloud, and it keeps working when you close your laptop. Automations start sessions from a schedule, Slack, GitHub, Linear or a webhook. Devin Desktop and the Devin CLI run on your own computer. With Outposts, commands can run on machines that you operate. In every case, the agent's planning and inference run in Cognition's cloud; Enterprise can have a dedicated deployment.",
     },
     {
       title: "Phones and remote access",
-      openbot: OPENBOT_TEXT.phonesSection,
+      openbot: BREWBOT_TEXT.phonesSection,
       rival:
         "Install Devin's web app from your phone browser. Start cloud sessions from Slack, Linear, GitHub or the Devin API. Microsoft Teams and Jira integrations require Enterprise.",
     },
     {
       title: "How agents work as a team",
-      openbot: OPENBOT_TEXT.teamSection,
+      openbot: BREWBOT_TEXT.teamSection,
       rival:
         "Devin Bots are always-on agents with their own identity, memory and permissions. They can break up work and run sessions in parallel. Bots are available on Max, Teams and Enterprise. Teams supports up to 100 users and includes SAML and OIDC single sign-on.",
     },
     {
       title: "Data and privacy",
-      openbot: OPENBOT_TEXT.privacySection,
+      openbot: BREWBOT_TEXT.privacySection,
       rival:
         "Devin processes your code and sessions in Cognition's cloud on AWS, and keeps the data for as long as you are a customer. By default, Cognition can use your data for model training; on a paid plan you can opt out, and on Enterprise it trains only with your written consent. Cognition is SOC 2 Type II certified. A deployment in your own cloud is only for Enterprise.",
       better: "openbot",
@@ -164,18 +164,18 @@ export const DEVIN_COMPARISON: Comparison = {
   ],
   faq: [
     {
-      question: "Is OpenBot an alternative to Devin?",
+      question: "Is BrewBot an alternative to Devin?",
       answer:
-        "Yes, if you want your coding agents on your own computer. Both give you agents that write, run and test code. OpenBot runs a team of agents on your computer with the AI plans you choose. Devin is an autonomous software engineer that works mainly in Cognition's cloud, paid through a Devin plan.",
+        "Yes, if you want your coding agents on your own computer. Both give you agents that write, run and test code. BrewBot runs a team of agents on your computer with the AI plans you choose. Devin is an autonomous software engineer that works mainly in Cognition's cloud, paid through a Devin plan.",
     },
     {
-      question: "Why choose OpenBot over Devin?",
+      question: "Why choose BrewBot over Devin?",
       answer:
-        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. OpenBot keeps your code, chats and files on your own computer, and OpenBot does not train models on them. It has native apps for iPhone and Android. The app is free for noncommercial use, and its source code is on GitHub. Devin is the better fit when you want agents in the cloud that start from Slack, GitHub or Linear.",
+        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. BrewBot keeps your code, chats and files on your own computer, and BrewBot does not train models on them. It has native apps for iPhone and Android. The app is free for noncommercial use, and its source code is on GitHub. Devin is the better fit when you want agents in the cloud that start from Slack, GitHub or Linear.",
     },
     {
-      question: "Can I use my ChatGPT, Claude or Gemini subscription with OpenBot?",
-      answer: OPENBOT_TEXT.plansFaq,
+      question: "Can I use my ChatGPT, Claude or Gemini subscription with BrewBot?",
+      answer: BREWBOT_TEXT.plansFaq,
     },
     {
       question: "Can I use my own API key or plan with Devin?",
@@ -190,21 +190,21 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       question: "Does Devin train on my code?",
       answer:
-        "It can. Cognition's terms say that it may use customer data for model training, and that customers on a paid plan can opt out. On Enterprise, Cognition trains only with your written consent. OpenBot does not train models; your provider's own terms apply to the requests you send it.",
+        "It can. Cognition's terms say that it may use customer data for model training, and that customers on a paid plan can opt out. On Enterprise, Cognition trains only with your written consent. BrewBot does not train models; your provider's own terms apply to the requests you send it.",
     },
     {
       question: "Do agents keep working when my laptop is closed?",
       answer:
-        "Yes, with both. Devin Cloud works in Cognition's cloud, so no computer of yours must stay on. OpenBot agents work on the computer or server that runs OpenBot: keep that computer on, or use a hosted OpenBot server, and connect from your laptop or phone.",
+        "Yes, with both. Devin Cloud works in Cognition's cloud, so no computer of yours must stay on. BrewBot agents work on the computer or server that runs BrewBot: keep that computer on, or use a hosted BrewBot server, and connect from your laptop or phone.",
     },
     {
-      question: "How much do OpenBot and Devin cost?",
+      question: "How much do BrewBot and Devin cost?",
       answer:
-        "OpenBot is free for noncommercial use, and commercial use needs a separate license. Devin has a free plan with a light quota. Pro costs $20 a month and Max costs $200 a month. Teams costs $80 a month in shared on-demand credits for up to 100 users.",
+        "BrewBot is free for noncommercial use, and commercial use needs a separate license. Devin has a free plan with a light quota. Pro costs $20 a month and Max costs $200 a month. Teams costs $80 a month in shared on-demand credits for up to 100 users.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "BrewBot hosted servers", url: BREWBOT_LINKS.hostedServers },
     { label: "Devin", url: "https://devin.ai" },
     { label: "Devin pricing", url: "https://devin.ai/pricing" },
     { label: "Devin Cloud", url: "https://devin.ai/cloud" },
@@ -237,8 +237,8 @@ export const DEVIN_COMPARISON: Comparison = {
     { label: "Devin with your ChatGPT plan", url: "https://docs.devin.ai/admin/billing/chatgpt" },
     { label: "Devin secrets and site cookies", url: "https://docs.devin.ai/product-guides/secrets" },
     { label: "Devin voice mode", url: "https://docs.devin.ai/work-with-devin/voice-mode" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "BrewBot privacy notes", url: BREWBOT_LINKS.privacy },
+    { label: "BrewBot source code", url: BREWBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

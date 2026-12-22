@@ -1,6 +1,6 @@
-export const OPENBOT_AGENT_TEMPLATE_ORIGIN = "https://openbot.run";
-export const OPENBOT_AGENT_TEMPLATE_PATH_PREFIX = "/agents/";
-export const OPENBOT_AGENT_TEMPLATE_HOST = "agents";
+export const BREWBOT_AGENT_TEMPLATE_ORIGIN = "https://openbot.run";
+export const BREWBOT_AGENT_TEMPLATE_PATH_PREFIX = "/agents/";
+export const BREWBOT_AGENT_TEMPLATE_HOST = "agents";
 export const WEB_APP_AGENT_TEMPLATE_PARAM = "agent";
 
 const AGENT_TEMPLATE_ID_PATTERN = /^[A-Za-z0-9_-]{22}$/u;
@@ -10,7 +10,7 @@ export function isAgentTemplateId(value: string): boolean {
 }
 
 export function isAgentTemplateShareOrigin(origin: string): boolean {
-  if (origin === OPENBOT_AGENT_TEMPLATE_ORIGIN) return true;
+  if (origin === BREWBOT_AGENT_TEMPLATE_ORIGIN) return true;
   try {
     const url = new URL(origin);
     return (
@@ -24,15 +24,15 @@ export function isAgentTemplateShareOrigin(origin: string): boolean {
 }
 
 export function agentTemplateShareOrigin(apiOrigin: string): string {
-  return apiOrigin !== OPENBOT_AGENT_TEMPLATE_ORIGIN && isAgentTemplateShareOrigin(apiOrigin)
+  return apiOrigin !== BREWBOT_AGENT_TEMPLATE_ORIGIN && isAgentTemplateShareOrigin(apiOrigin)
     ? apiOrigin
-    : OPENBOT_AGENT_TEMPLATE_ORIGIN;
+    : BREWBOT_AGENT_TEMPLATE_ORIGIN;
 }
 
-export function createAgentTemplateShareUrl(id: string, origin: string = OPENBOT_AGENT_TEMPLATE_ORIGIN): string {
+export function createAgentTemplateShareUrl(id: string, origin: string = BREWBOT_AGENT_TEMPLATE_ORIGIN): string {
   assertAgentTemplateId(id);
   if (!isAgentTemplateShareOrigin(origin)) throw new Error("The BrewBot agent link origin is invalid.");
-  return `${origin}${OPENBOT_AGENT_TEMPLATE_PATH_PREFIX}${id}`;
+  return `${origin}${BREWBOT_AGENT_TEMPLATE_PATH_PREFIX}${id}`;
 }
 
 export function createWebAppAgentTemplatePath(id: string): string {
@@ -47,7 +47,7 @@ export function agentTemplateIdFromWebAppSearch(search: string): string | null {
 
 export function createBrewBotAgentTemplateUrl(id: string): string {
   assertAgentTemplateId(id);
-  return `openbot://${OPENBOT_AGENT_TEMPLATE_HOST}/${id}`;
+  return `openbot://${BREWBOT_AGENT_TEMPLATE_HOST}/${id}`;
 }
 
 export function parseAgentTemplateUrl(value: string): string {
@@ -60,9 +60,9 @@ export function parseAgentTemplateUrl(value: string): string {
 
   const canonical =
     url.protocol === "https:" &&
-    url.origin === OPENBOT_AGENT_TEMPLATE_ORIGIN &&
-    url.pathname.startsWith(OPENBOT_AGENT_TEMPLATE_PATH_PREFIX);
-  const customScheme = url.protocol === "openbot:" && url.hostname === OPENBOT_AGENT_TEMPLATE_HOST;
+    url.origin === BREWBOT_AGENT_TEMPLATE_ORIGIN &&
+    url.pathname.startsWith(BREWBOT_AGENT_TEMPLATE_PATH_PREFIX);
+  const customScheme = url.protocol === "openbot:" && url.hostname === BREWBOT_AGENT_TEMPLATE_HOST;
   if (
     (!canonical && !customScheme) ||
     url.username !== "" ||
@@ -75,7 +75,7 @@ export function parseAgentTemplateUrl(value: string): string {
   }
 
   const rest = canonical
-    ? url.pathname.slice(OPENBOT_AGENT_TEMPLATE_PATH_PREFIX.length)
+    ? url.pathname.slice(BREWBOT_AGENT_TEMPLATE_PATH_PREFIX.length)
     : url.pathname.replace(/^\//u, "");
   const segments = rest.split("/");
   if (segments.length !== 1) throw new Error("The BrewBot agent link is invalid.");

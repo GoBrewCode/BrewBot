@@ -26,7 +26,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { useReducedMotion } from "@/shared/lib/motion";
 import { useText } from "@/shared/lib/text";
 import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
-import { Check, ChevronLeft, Ellipsis, type OpenBotIcon, Sun } from "@/shared/ui/icons";
+import { type BrewBotIcon, Check, ChevronLeft, Ellipsis, Sun } from "@/shared/ui/icons";
 import { saveAutoScan, useCameraPreferences } from "../model/camera-preferences";
 import { cropToPreview } from "../model/crop-to-preview";
 import { liveDocumentScanAvailable, type ScannedPage, straightenPage } from "../model/document-scanner";
@@ -60,7 +60,7 @@ function CameraControl({
   onPress,
 }: {
   disabled?: boolean;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   liquidGlassAvailable: boolean;
   onPress: () => void;

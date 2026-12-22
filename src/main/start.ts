@@ -11,7 +11,7 @@ function isDamagedInstallation(error: unknown): boolean {
 
 function runsAsServer(): boolean {
   return (
-    process.platform === "linux" && (process.env.OPENBOT_SERVER === "1" || process.env.OPENBOT_HOSTED_SERVER === "1")
+    process.platform === "linux" && (process.env.BREWBOT_SERVER === "1" || process.env.BREWBOT_HOSTED_SERVER === "1")
   );
 }
 
@@ -32,7 +32,7 @@ async function showDamagedInstallation(): Promise<void> {
   if (response === 0) await shell.openExternal(DOWNLOAD_URL);
 }
 
-if (__OPENBOT_PERF_PROBES__ && !app.isPackaged && process.env.OPENBOT_PERF_PROBES === "1") {
+if (__BREWBOT_PERF_PROBES__ && !app.isPackaged && process.env.BREWBOT_PERF_PROBES === "1") {
   const { installPerfProbes } = await import("./perf-probes-install");
   installPerfProbes();
 }

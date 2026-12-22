@@ -16,7 +16,7 @@ import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-message-access-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-message-access-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-message-access-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -26,7 +26,7 @@ const planFile = join(root, "plan.json");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { DashboardPagesStore } = await import("../src/backend/dashboard-pages-store");
@@ -35,7 +35,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const PERSON = { id: "local", name: "Alex" };
 const listedAgents = z.object({ agents: z.array(z.object({ id: z.string() })) });
@@ -219,7 +219,7 @@ const hidden: { agentId: string | null } = { agentId: null };
 const pages = new DashboardPagesStore(join(userData, "pages.json"));
 const dashboard = new DashboardPagesService(pages);
 let autoApprove = true;
-const { actionFixture, mcpTables } = await import("./openbot-mcp-actions-e2e");
+const { actionFixture, mcpTables } = await import("./brewbot-mcp-actions-e2e");
 const tables = mcpTables(store.sharedRoot);
 const agents = new AgentService({
   tables,
@@ -641,8 +641,8 @@ try {
 
   await checkDeletedPreviews();
   await checkPreviewOutsideSnapshot();
-  await import("./openbot-mcp-remote-e2e");
-  const { checkOpenBotMcp } = await import("./openbot-mcp-e2e");
+  await import("./brewbot-mcp-remote-e2e");
+  const { checkOpenBotMcp } = await import("./brewbot-mcp-e2e");
   const reviewer = await create("Reviewer");
   await runCauseEffect(
     store.updateAgent({ agentId: reviewer.id, access: "workspace", computerUse: false, taskLimit: 1 }),

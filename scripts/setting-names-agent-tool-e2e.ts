@@ -9,7 +9,7 @@ import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/setting-names-agent-tool-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/setting-names-agent-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-setting-names-tool-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -18,14 +18,14 @@ const fakeLog = join(root, "codex.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const CALL_MARK = "SETTING-CALL";
 const PERSON = { id: "local", name: "Alex" };
@@ -292,7 +292,7 @@ try {
         (answer.phonePlaces ?? []).map(({ title }) => title),
         titles,
       );
-      assert.equal(answer.next.includes("A phone place is only in the OpenBot phone app"), titles.length > 0);
+      assert.equal(answer.next.includes("A phone place is only in the BrewBot phone app"), titles.length > 0);
       if (titles.length > 0) assert.equal(answer.status, "matches");
     });
   }

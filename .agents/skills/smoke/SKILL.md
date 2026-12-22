@@ -1,6 +1,6 @@
 ---
 name: smoke
-description: Start one or more local OpenBot dev instances and smoke test the features that the current changes or a pull request add. Use when asked to smoke test, QA, or check a change or PR in the real app, including two-client team flows, the browser client, and the iOS simulator.
+description: Start one or more local BrewBot dev instances and smoke test the features that the current changes or a pull request add. Use when asked to smoke test, QA, or check a change or PR in the real app, including two-client team flows, the browser client, and the iOS simulator.
 ---
 
 # Smoke
@@ -70,7 +70,7 @@ Rules:
   supervisor prints, or poll `bun run dev:status` until the service is
   live. Use the ports that the stack reports, never a fixed port.
 - Do not pass `--shared`, so that the test does not change the shared
-  `OpenBot Dev` profile. A new profile gets the showcase data of
+  `BrewBot Dev` profile. A new profile gets the showcase data of
   `bun run dev:seed`.
 - Do not run `dev:reset`, or `dev:seed` without `--dry-run`, on a profile
   that you did not create. Ask first.
@@ -106,7 +106,7 @@ cannot show it, or when the user asks for PR evidence. Then use
   applies to `--wait-for`.
 - `dev:automation` cannot close a window, run a script, press a key or
   right-click. For these, use CDP on the instance's `remoteDebuggingPort`,
-  for example a short `playwright-core` script in `.openbot-build/` with
+  for example a short `playwright-core` script in `.brewbot-build/` with
   `chromium.connectOverCDP`. End it with `process.exit(0)`, not
   `browser.close()`.
 - A snapshot stops at 20,000 characters. A menu or dialog in a portal at
@@ -121,7 +121,7 @@ cannot show it, or when the user asks for PR evidence. Then use
   restart can change the ports, and a fixed port can reach another
   worktree's app. A new renderer port also changes the localStorage
   origin: for a persistence check across a restart, start again with
-  `OPENBOT_DEV_RENDERER_PORT=<old port>`.
+  `BREWBOT_DEV_RENDERER_PORT=<old port>`.
 - For the browser client, use the preview or Chrome DevTools tools on the
   URL that the stack reports.
 - For the iOS app, use the device tools to open the simulator. Take a
@@ -134,7 +134,7 @@ Limits of the local stack:
 - The test client of `dev:test-client` joins the host over HTTP, so it
   does not run the WebRTC peer (`createRemoteTeamPeer`). For a change to
   peer auth or the host key, use the web client at `/app` on the Auth API
-  port, or start with `OPENBOT_DEV_CLIENT_TRANSPORT=webrtc`. The local
+  port, or start with `BREWBOT_DEV_CLIENT_TRANSPORT=webrtc`. The local
   Auth API shows the development sign-in code on the page.
 - A dev host keeps its members and invites in its local team store, not
   in the local D1. The web client cannot act as the test-client member,
@@ -150,12 +150,12 @@ Limits of the local stack:
   offers are hidden. This is not a regression.
 - Chromium fake-microphone switches cannot reach the dev app. For voice
   input, run `bun run voice:prepare` (runtime and model, in
-  `.openbot-build/voice/`), then replace
+  `.brewbot-build/voice/`), then replace
   `navigator.mediaDevices.getUserMedia` over CDP with a Web Audio stream
   that plays a WAV file. Assert one word of the transcript, not the exact
   phrase.
 - A provider CLI Delete in the dev app also removes it from the installed
-  OpenBot app, because they share the CLI store. Copy the provider folder
+  BrewBot app, because they share the CLI store. Copy the provider folder
   first and put it back after the test.
 
 When the stack does not behave as expected, read
@@ -181,7 +181,7 @@ or a run of many turns.
 - Stop each stack you started with `bun run dev:stop`. Leave a stack that
   was live before you started.
 - Never kill by process pattern. Kill only a PID that you started.
-- Screenshots, if any, stay in `.openbot-build/dev-automation/`. Do not commit
+- Screenshots, if any, stay in `.brewbot-build/dev-automation/`. Do not commit
   them.
 
 ## Step 5 — Report

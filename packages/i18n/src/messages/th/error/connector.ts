@@ -79,14 +79,14 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "อ่านไฟล์การเชื่อมต่อ 1Password ไม่ได้",
   "error.connector.onePasswordFileTooLarge": "ไฟล์การเชื่อมต่อ 1Password มีขนาดใหญ่เกินไป",
   "error.connector.bitwardenFailed":
-    "อ่าน Bitwarden ไม่ได้ ติดตั้ง bw CLI ลงชื่อเข้าใช้ ปลดล็อก และสร้างโฟลเดอร์หนึ่งโฟลเดอร์ชื่อ Shared with OpenBot เชื่อมต่อด้วยคีย์เซสชันใหม่",
+    "อ่าน Bitwarden ไม่ได้ ติดตั้ง bw CLI ลงชื่อเข้าใช้ ปลดล็อก และสร้างโฟลเดอร์หนึ่งโฟลเดอร์ชื่อ Shared with BrewBot เชื่อมต่อด้วยคีย์เซสชันใหม่",
   "error.connector.bitwardenCliMissing":
     "BrewBot หา Bitwarden CLI ไม่พบ ติดตั้ง bw ตรวจสอบว่าใช้งานได้ในเทอร์มินัลใหม่ แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden ต้องมีโฟลเดอร์ชื่อ Shared with OpenBot เพียงโฟลเดอร์เดียว สร้างโฟลเดอร์หรือนำโฟลเดอร์ที่เกินออก แล้วเชื่อมต่ออีกครั้ง",
+    "Bitwarden ต้องมีโฟลเดอร์ชื่อ Shared with BrewBot เพียงโฟลเดอร์เดียว สร้างโฟลเดอร์หรือนำโฟลเดอร์ที่เกินออก แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.bitwardenHostInput": "ป้อนที่อยู่เซิร์ฟเวอร์ HTTPS, client_id และ client_secret ของคีย์ API และรหัสผ่านหลัก",
   "error.connector.bitwardenHostFailed":
-    "เปิด Bitwarden บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์ คีย์ API และรหัสผ่านหลัก และตรวจสอบว่ามีโฟลเดอร์หนึ่งชื่อ Shared with OpenBot แล้วเชื่อมต่ออีกครั้ง",
+    "เปิด Bitwarden บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์ คีย์ API และรหัสผ่านหลัก และตรวจสอบว่ามีโฟลเดอร์หนึ่งชื่อ Shared with BrewBot แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.bitwardenHostSignInFailed":
     "ลงชื่อเข้าใช้ Bitwarden บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์และคีย์ API แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.bitwardenHostUnlockFailed": "ปลดล็อก Bitwarden บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบรหัสผ่านหลัก แล้วเชื่อมต่ออีกครั้ง",
@@ -112,5 +112,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "อ่านไฟล์การเชื่อมต่อ Proton Pass ไม่ได้",
   "error.connector.protonPassSignInTimeout": "การลงชื่อเข้าใช้ Proton ใช้เวลานานเกินไป เชื่อมต่ออีกครั้ง",
   "error.connector.protonPassSetupFailed":
-    "สร้างตู้เซฟ Shared with OpenBot หรือคีย์การเข้าถึงของตู้เซฟใน Proton Pass ไม่ได้ เชื่อมต่ออีกครั้ง",
+    "สร้างตู้เซฟ Shared with BrewBot หรือคีย์การเข้าถึงของตู้เซฟใน Proton Pass ไม่ได้ เชื่อมต่ออีกครั้ง",
 } as const satisfies PartialTranslation<typeof source>;

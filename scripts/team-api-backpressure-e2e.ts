@@ -16,7 +16,7 @@ import type { TeamApiAgents, TeamApiBrowser, TeamApiMailbox } from "../src/main/
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-backpressure-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-api-backpressure-e2e");
 const DEADLINE_MS = 60_000;
 const BURST = 300;
 const TABS_PER_EVENT = 32;

@@ -66,7 +66,7 @@ export const messages = {
     "👋 *BrewBot เชื่อมต่อแล้ว*\n\nเขียนที่นี่เพื่อถามเอเจนต์ของคุณ WhatsApp Orchestrator จะตอบ หรือส่งงานให้เอเจนต์ที่เหมาะสม\n\nส่ง *stop* เพื่อหยุดคำขอ",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot เชื่อมต่อแล้ว*\n\nคนที่คุณอนุญาตใน BrewBot เขียนถึงหมายเลขนี้ได้แล้ว คนใหม่จะได้รับรหัส: อนุมัติรหัสใน BrewBot ที่ “คำขอ”\n\nส่ง *stop* เพื่อหยุดคำขอ",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "มี BrewBot อื่นเชื่อมโยงกับหมายเลข WhatsApp นี้ คุณจึงอาจได้รับคำตอบสองครั้ง หากต้องการแก้ไข ให้เปิด “อุปกรณ์ที่เชื่อมโยง” ใน WhatsApp บนโทรศัพท์ แล้วออกจากระบบ BrewBot ที่คุณไม่ได้ใช้",
   "status.messaging.whatsappPaused":
     "BrewBot หยุดตอบที่นี่เป็นเวลา 10 นาที: มีข้อความเข้ามามากเกินไปในเวลาสั้นๆ หากมี BrewBot อื่นเชื่อมโยงกับหมายเลขนี้ ให้เปิด “อุปกรณ์ที่เชื่อมโยง” ใน WhatsApp บนโทรศัพท์ แล้วออกจากระบบ BrewBot ที่คุณไม่ได้ใช้",

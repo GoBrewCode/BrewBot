@@ -5,7 +5,7 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'run.openbot'
+group = 'run.brewbot'
 version = '1.0.0'
 
 // The official sherpa-onnx Android build, the version that desktop pins in scripts/prepare-voice.ts.
@@ -36,7 +36,7 @@ def sha256Of = { File file ->
 }
 
 android {
-  namespace "run.openbot.speech"
+  namespace "run.brewbot.speech"
   sourceSets {
     main {
       assets.srcDirs += [vadAssets]
@@ -61,7 +61,7 @@ def verifySherpaOnnx = tasks.register('verifySherpaOnnx') {
     def file = artifact.singleFile
     def actual = sha256Of(file)
     if (actual != sherpaOnnxSha256) {
-      throw new GradleException("OpenBotSpeech: ${file.name} has SHA-256 ${actual}, expected ${sherpaOnnxSha256}")
+      throw new GradleException("BrewBotSpeech: ${file.name} has SHA-256 ${actual}, expected ${sherpaOnnxSha256}")
     }
   }
 }
@@ -80,7 +80,7 @@ def downloadSileroVad = tasks.register('downloadSileroVad') {
     def actual = sha256Of(download)
     if (actual != sileroVadSha256) {
       download.delete()
-      throw new GradleException("OpenBotSpeech: silero_vad.onnx has SHA-256 ${actual}, expected ${sileroVadSha256}")
+      throw new GradleException("BrewBotSpeech: silero_vad.onnx has SHA-256 ${actual}, expected ${sileroVadSha256}")
     }
     download.renameTo(model)
   }

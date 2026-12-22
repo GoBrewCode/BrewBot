@@ -95,7 +95,7 @@ function childEnvironment(
 ): NodeJS.ProcessEnv {
   const environment: NodeJS.ProcessEnv = {};
   for (const [name, value] of Object.entries(process.env)) {
-    if (name === "ELECTRON_RUN_AS_NODE" || name.startsWith("OPENBOT_DEV_")) continue;
+    if (name === "ELECTRON_RUN_AS_NODE" || name.startsWith("BREWBOT_DEV_")) continue;
     environment[name] = value;
   }
   if (providerHomes.CLAUDE_CONFIG_DIR)

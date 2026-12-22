@@ -98,12 +98,12 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.160.1\\n");
   process.exit(0);
 }
-const LOG = process.env.OPENBOT_BENCH_CODEX_LOG;
-const DELTA_MS = Number(process.env.OPENBOT_BENCH_CODEX_DELTA_MS || "50");
-const DELTAS = Number(process.env.OPENBOT_BENCH_CODEX_DELTAS || "400");
-const MARKDOWN = process.env.OPENBOT_BENCH_CODEX_CORPUS === "markdown";
-const REASONING = process.env.OPENBOT_BENCH_CODEX_REASONING === "1";
-const COMMAND_COUNT = Number(process.env.OPENBOT_BENCH_CODEX_COMMANDS || "0");
+const LOG = process.env.BREWBOT_BENCH_CODEX_LOG;
+const DELTA_MS = Number(process.env.BREWBOT_BENCH_CODEX_DELTA_MS || "50");
+const DELTAS = Number(process.env.BREWBOT_BENCH_CODEX_DELTAS || "400");
+const MARKDOWN = process.env.BREWBOT_BENCH_CODEX_CORPUS === "markdown";
+const REASONING = process.env.BREWBOT_BENCH_CODEX_REASONING === "1";
+const COMMAND_COUNT = Number(process.env.BREWBOT_BENCH_CODEX_COMMANDS || "0");
 const COMMANDS = COMMAND_COUNT > 0;
 const REASONING_DELTAS = 40;
 const COMMAND_OUTPUT_DELTAS = 4;
@@ -279,14 +279,14 @@ export async function writeFakeCodex(directory: string, options: FakeCodexOption
   return {
     logPath,
     environment: {
-      OPENBOT_CODEX_PATH: path,
+      BREWBOT_CODEX_PATH: path,
       CODEX_HOME: join(directory, "codex-home"),
-      OPENBOT_BENCH_CODEX_LOG: logPath,
-      OPENBOT_BENCH_CODEX_DELTA_MS: String(options.deltaMs),
-      OPENBOT_BENCH_CODEX_DELTAS: String(options.deltas),
-      OPENBOT_BENCH_CODEX_CORPUS: options.corpus ?? "words",
-      OPENBOT_BENCH_CODEX_REASONING: options.reasoning ? "1" : "0",
-      OPENBOT_BENCH_CODEX_COMMANDS: String(options.commands === true ? DEFAULT_COMMAND_COUNT : options.commands || 0),
+      BREWBOT_BENCH_CODEX_LOG: logPath,
+      BREWBOT_BENCH_CODEX_DELTA_MS: String(options.deltaMs),
+      BREWBOT_BENCH_CODEX_DELTAS: String(options.deltas),
+      BREWBOT_BENCH_CODEX_CORPUS: options.corpus ?? "words",
+      BREWBOT_BENCH_CODEX_REASONING: options.reasoning ? "1" : "0",
+      BREWBOT_BENCH_CODEX_COMMANDS: String(options.commands === true ? DEFAULT_COMMAND_COUNT : options.commands || 0),
     },
   };
 }

@@ -12,7 +12,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-host-home-check");
+const OUT = resolve(ROOT, ".brewbot-build/signal-host-home-check");
 const WAIT_MS = 20_000;
 const RETRY_MS = 100;
 const HOST_MOVE_AFTER_MS = 1_500;

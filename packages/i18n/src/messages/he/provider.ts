@@ -75,7 +75,7 @@ export const messages = {
   "provider.aria.codeFallback": "התחברות ל-{name} עם קוד",
   "provider.aria.addressFallback": "הדבקת כתובת ההתחברות של {name}",
   "provider.aria.moreActions": "פעולות נוספות עבור {name}",
-  "provider.aria.use": "שימוש ב-{name} ב-OpenBot",
+  "provider.aria.use": "שימוש ב-{name} ב-BrewBot",
   "provider.use.inUseOne": "{agent} משתמש ב-{name}. יש לשנות את המודל של הסוכן הזה ואז לכבות את {name}.",
   "provider.use.inUse": {
     one: "סוכן אחד משתמש ב-{name}. יש לשנות את המודל של הסוכן הזה ואז לכבות את {name}.",
@@ -413,7 +413,7 @@ export const messages = {
   "provider.settings.compactWindow": "כיווץ צ׳אטים ב־",
   "provider.settings.compactWindowDescription":
     "Claude Code מסכם את התורות הישנים של צ׳אט כשהצ׳אט מגיע לגודל הזה. נמוך יותר שומר על תורות מהירים וזולים. גבוה יותר שומר יותר פרטים. מודל עם חלון קטן יותר מכווץ במגבלה שלו.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot מסכם את התורות הישנים של צ׳אט כשהצ׳אט מגיע לגודל הזה. נמוך יותר שומר על תורות מהירים וזולים. גבוה יותר שומר יותר פרטים. מודל עם חלון קטן יותר מכווץ במגבלה שלו.",
   "provider.settings.compactWindowDefault": "ברירת המחדל של Claude Code",
   "provider.settings.compactWindowModelLimit": "מגבלת המודל",
@@ -463,9 +463,9 @@ export const messages = {
   "provider.settings.makeDefault": "הגדרה כברירת מחדל",
   "provider.settings.useTitle": "שימוש ב-{name}",
   "provider.settings.deleteTitle": "מחיקת {name}",
-  "provider.settings.deleteOn": "מכבה את {name} ומוחק את ה-CLI ש-OpenBot הוריד. חשבונות, התחברויות וסוכנים נשארים.",
+  "provider.settings.deleteOn": "מכבה את {name} ומוחק את ה-CLI ש-BrewBot הוריד. חשבונות, התחברויות וסוכנים נשארים.",
   "provider.settings.deleteOff":
-    "מוחק את ה-CLI ש-OpenBot הוריד עבור {name} ({size}). חשבונות, התחברויות וסוכנים נשארים.",
+    "מוחק את ה-CLI ש-BrewBot הוריד עבור {name} ({size}). חשבונות, התחברויות וסוכנים נשארים.",
   "provider.settings.removeDownloadFailed": "לא ניתן להסיר את ההורדה.",
   "provider.settings.endpoints": "נקודות קצה",
   "provider.settings.noEndpoints": "אין נקודות קצה.",

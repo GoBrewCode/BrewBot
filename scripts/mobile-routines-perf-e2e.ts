@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-routines-perf");
+const OUT = join(ROOT, ".brewbot-build", "mobile-routines-perf");
 const DEFAULT_LATENCIES = [0, 150, 400];
 const DEFAULT_PREFETCH_MS = 700;
 
@@ -44,7 +44,7 @@ function summarize(opens: DynamicRecord[]) {
 
 async function main() {
   const port = Number(option("control") ?? "0");
-  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL.");
+  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL.");
   const label = option("label") ?? "current";
   const runs = Number(option("runs") ?? "3");
   const latencies = option("latencies")?.split(",").map(Number) ?? DEFAULT_LATENCIES;

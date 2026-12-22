@@ -83,7 +83,7 @@ import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/ui-blocks-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/ui-blocks-e2e");
 const PAGE_PATH = "/v1/agents/agent-1/conversation-page";
 const THREAD = "thread-1";
 const SECRET = "e2e-secret-4be1c0";

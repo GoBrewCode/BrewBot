@@ -5,12 +5,12 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { Effect } from "effect";
 import { withDatabaseTransaction } from "../src/backend/agent/conversation-runtime";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-views-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-views-e2e");
 const AGENTS = 85;
 const MESSAGES = 70_000;
 const QUEUED_PER_AGENT = 3;

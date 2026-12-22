@@ -367,7 +367,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
     return series.isDimmed(stroke.key) || (focused !== null && stroke.side !== "all" && stroke.side !== focused);
   };
   const strokeClass = (stroke: Stroke) => [
-    "openbot-chart-line",
+    "brewbot-chart-line",
     {
       "is-dimmed": isStrokeDimmed(stroke),
       "is-forecast": stroke.forecast,
@@ -570,7 +570,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
   );
 
   return (
-    <figure class="openbot-chart" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader
         legend={legendShown()}
         series={series}
@@ -580,7 +580,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
       />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -600,7 +600,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="trend" />}>
           <Show when={layout().plotWidth > 0}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <defs>
                 <FadeMask
                   id={`${id}-grid`}
@@ -632,7 +632,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 <For each={paths()} keyed={false}>
                   {(path, index) => (
                     <linearGradient id={`${id}-area-${index}`} x1="0" x2="0" y1="0" y2="1">
-                      <stop class="openbot-chart-area-top" offset="0" stop-color={path().color} />
+                      <stop class="brewbot-chart-area-top" offset="0" stop-color={path().color} />
                       <stop offset="1" stop-color={path().color} stop-opacity="0" />
                     </linearGradient>
                   )}
@@ -653,7 +653,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     y1={layout().top}
                     y2={zeroY()}
                   >
-                    <stop class="openbot-chart-area-top" offset="0" stop-color={POSITIVE_COLOR} />
+                    <stop class="brewbot-chart-area-top" offset="0" stop-color={POSITIVE_COLOR} />
                     <stop offset="1" stop-color={POSITIVE_COLOR} stop-opacity="0" />
                   </linearGradient>
                   <linearGradient
@@ -664,7 +664,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     y1={layout().bottom}
                     y2={zeroY()}
                   >
-                    <stop class="openbot-chart-area-top" offset="0" stop-color={NEGATIVE_COLOR} />
+                    <stop class="brewbot-chart-area-top" offset="0" stop-color={NEGATIVE_COLOR} />
                     <stop offset="1" stop-color={NEGATIVE_COLOR} stop-opacity="0" />
                   </linearGradient>
                 </Show>
@@ -673,7 +673,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 <For each={layout().yTicks} keyed={false}>
                   {(tick) => (
                     <line
-                      class="openbot-chart-grid-line"
+                      class="brewbot-chart-grid-line"
                       x1={layout().left}
                       x2={layout().left + layout().plotWidth}
                       y1={tick().position}
@@ -685,18 +685,18 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               </g>
               <g clip-path={`url(#${id}-clip)`}>
                 <g
-                  class={["openbot-chart-marks", { "openbot-chart-reveal": animated(), "is-hovering": isActive() }]}
+                  class={["brewbot-chart-marks", { "brewbot-chart-reveal": animated(), "is-hovering": isActive() }]}
                   mask={marksMask()}
                 >
                   <Show when={bandPath()}>
-                    <path class="openbot-chart-area openbot-chart-range-fill" d={bandPath()} />
+                    <path class="brewbot-chart-area brewbot-chart-range-fill" d={bandPath()} />
                   </Show>
                   <Show when={props.variant === "area"}>
                     <For each={areas()} keyed={false}>
                       {(fill) => (
                         <path
                           class={[
-                            "openbot-chart-area",
+                            "brewbot-chart-area",
                             { "is-dimmed": isStrokeDimmed(fill()), "is-forecast": fill().forecast },
                           ]}
                           d={fill().d}
@@ -716,7 +716,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                       />
                     )}
                   </For>
-                  <g class="openbot-chart-highlight" clip-path={`url(#${id}-highlight)`}>
+                  <g class="brewbot-chart-highlight" clip-path={`url(#${id}-highlight)`}>
                     <For each={strokes()} keyed={false}>
                       {(stroke) => (
                         <path
@@ -734,11 +734,11 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               <Show when={hasMarkers()}>
                 <MarkerMarks glyphs={glyphs()} y={markerY()} bottom={layout().bottom} activeRow={activeIndex()} />
               </Show>
-              <g class={["openbot-chart-ends", { "openbot-chart-end-intro": animated() && intro() }]}>
+              <g class={["brewbot-chart-ends", { "brewbot-chart-end-intro": animated() && intro() }]}>
                 <For each={endMarkers()} keyed={false}>
                   {(marker) => (
                     <circle
-                      class={["openbot-chart-dot", { "is-dimmed": series.isDimmed(marker().key) }]}
+                      class={["brewbot-chart-dot", { "is-dimmed": series.isDimmed(marker().key) }]}
                       cx={marker().x}
                       cy={marker().y}
                       r={DOT_RADIUS}
@@ -747,9 +747,9 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                   )}
                 </For>
               </g>
-              <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+              <g class={["brewbot-chart-hover", { "is-visible": isActive() }]}>
                 <line
-                  class="openbot-chart-crosshair"
+                  class="brewbot-chart-crosshair"
                   x1={hoverX()}
                   x2={hoverX()}
                   y1={layout().top}
@@ -761,14 +761,14 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     return (
                       <>
                         <circle
-                          class="openbot-chart-dot-halo"
+                          class="brewbot-chart-dot-halo"
                           cx={hoverX()}
                           cy={dotY()}
                           r={HALO_RADIUS}
                           fill={point().color}
                         />
                         <circle
-                          class="openbot-chart-dot"
+                          class="brewbot-chart-dot"
                           cx={hoverX()}
                           cy={dotY()}
                           r={DOT_RADIUS}
@@ -780,11 +780,11 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 </For>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <For each={layout().yTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class="openbot-chart-tick openbot-chart-tick-y"
+                    class="brewbot-chart-tick brewbot-chart-tick-y"
                     style={{ left: `${layout().left - LABEL_GAP}px`, top: `${tick().position}px` }}
                   >
                     {tick().label}
@@ -794,7 +794,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               <For each={layout().xTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class={["openbot-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
+                    class={["brewbot-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
                     style={{
                       left: `${tick().position}px`,
                       top: `${layout().bottom + X_LABEL_OFFSET}px`,
@@ -814,9 +814,9 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                   {(marker) => (
                     <span
                       class={[
-                        "openbot-chart-end-label",
+                        "brewbot-chart-end-label",
                         {
-                          "openbot-chart-end-intro": animated() && intro(),
+                          "brewbot-chart-end-intro": animated() && intro(),
                           "is-dimmed": series.isDimmed(marker().key),
                         },
                       ]}
@@ -831,7 +831,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 </For>
               </Show>
               <span
-                class={["openbot-chart-x-pill", { "is-visible": isActive() }]}
+                class={["brewbot-chart-x-pill", { "is-visible": isActive() }]}
                 style={{
                   left: `${hoverX()}px`,
                   top: `${layout().bottom + X_LABEL_OFFSET}px`,

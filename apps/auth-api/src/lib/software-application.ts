@@ -1,8 +1,8 @@
 import { version } from "../../../../package.json";
 import channelScreenshot from "../content/guides/media/openbot-101/a-channel.webp";
-import { OPENBOT_SITE_URL, openBotSoftwareApplication } from "./site-metadata";
+import { BREWBOT_SITE_URL, brewBotSoftwareApplication } from "./site-metadata";
 
-export const OPENBOT_SOFTWARE_APPLICATION = openBotSoftwareApplication({
+export const BREWBOT_SOFTWARE_APPLICATION = brewBotSoftwareApplication({
   version,
-  screenshot: new URL(channelScreenshot, OPENBOT_SITE_URL).toString(),
+  screenshot: new URL(channelScreenshot, BREWBOT_SITE_URL).toString(),
 });

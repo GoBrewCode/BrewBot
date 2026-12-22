@@ -581,7 +581,7 @@ async function main(): Promise<void> {
   const temporaryRoot = configuredRoot ?? (await mkdtemp(join(tmpdir(), "openbot-browser-smoke-")));
   const userDataPath = join(temporaryRoot, "user-data");
   await mkdir(userDataPath, { recursive: true });
-  app.setName("OpenBot");
+  app.setName("BrewBot");
   app.setPath("userData", userDataPath);
   app.setPath("sessionData", userDataPath);
   app.on("render-process-gone", (_event, contents, details) => {
@@ -1142,7 +1142,7 @@ async function main(): Promise<void> {
       true,
     );
     await runCauseEffect(browser.snapshot(v2Tab.id));
-    const noDomRefs = await v2Contents.executeJavaScript("document.querySelector('[data-openbot-ref]') === null", true);
+    const noDomRefs = await v2Contents.executeJavaScript("document.querySelector('[data-brewbot-ref]') === null", true);
     if (noDomRefs !== true) throw new Error("V2 snapshot mutated the page DOM.");
     await runControlActions(browser, v2Tab.id, v2Contents);
     await runKeyboardScenario(browser, origin, temporaryRoot);
@@ -2293,9 +2293,9 @@ async function runStuckPageTakeoverScenario(browser: BrowserHost, origin: string
     const healthyTyped = await typeIntoTakeover(healthy.contents);
     browser.endTakeover(healthy.tab.id);
     const report = { stuckReloaded, stuckLoad, stuckTyped, healthyReloaded, healthyState, healthyTyped };
-    await mkdir(join(process.cwd(), ".openbot-build"), { recursive: true });
+    await mkdir(join(process.cwd(), ".brewbot-build"), { recursive: true });
     await writeFile(
-      join(process.cwd(), ".openbot-build", "browser-takeover-stuck-page.json"),
+      join(process.cwd(), ".brewbot-build", "browser-takeover-stuck-page.json"),
       `${JSON.stringify(report, null, 2)}\n`,
     );
     assert.deepEqual(report, {
@@ -2355,9 +2355,9 @@ async function runSlowScriptPageScenario(origin: string, root: string): Promise<
       openedText: await pageText(openedUrl),
     };
     browser.endTakeover(saved.id);
-    await mkdir(join(process.cwd(), ".openbot-build"), { recursive: true });
+    await mkdir(join(process.cwd(), ".brewbot-build"), { recursive: true });
     await writeFile(
-      join(process.cwd(), ".openbot-build", "browser-slow-script-page.json"),
+      join(process.cwd(), ".brewbot-build", "browser-slow-script-page.json"),
       `${JSON.stringify(report, null, 2)}\n`,
     );
     assert.deepEqual(report, {
@@ -2632,8 +2632,8 @@ async function runTypingFocusScenario(browser: BrowserHost, origin: string): Pro
     }
     const failures = cases.filter(({ safe }) => !safe);
     const report = { status: failures.length ? "issues_found" : "passed", versions: process.versions, cases };
-    await mkdir(".openbot-build", { recursive: true });
-    await writeFile(join(".openbot-build", "browser-typing-focus.json"), JSON.stringify(report, null, 2));
+    await mkdir(".brewbot-build", { recursive: true });
+    await writeFile(join(".brewbot-build", "browser-typing-focus.json"), JSON.stringify(report, null, 2));
     assert.equal(cases.length, 53);
     assert.deepEqual(failures, []);
   } finally {
@@ -2719,9 +2719,9 @@ async function runFocusScenario(browser: BrowserHost, origin: string, window: Br
     openedFocusedTab = webContents.getFocusedWebContents() === openedContents;
   });
   await runCauseEffect(browser.close((await focusedOpen).id));
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(
-    ".openbot-build/browser-focus-same-window.json",
+    ".brewbot-build/browser-focus-same-window.json",
     JSON.stringify(
       { sameWindowFocus, appWindowBlurs, hiddenAddressKeptAppFocus, addressFocusedTab, openedFocusedTab },
       null,
@@ -2799,9 +2799,9 @@ async function runFocusScenario(browser: BrowserHost, origin: string, window: Br
   );
   const closeKeptFocus = webContents.getFocusedWebContents() === focusSentinel.webContents;
   await runCauseEffect(browser.close(opener.id));
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(
-    ".openbot-build/browser-focus-report.json",
+    ".brewbot-build/browser-focus-report.json",
     JSON.stringify({ focusLosses, success: backgroundAction.success, popupKeptFocus, closeKeptFocus }, null, 2),
   );
   if (!popupKeptFocus)
@@ -2854,9 +2854,9 @@ async function runRedirectNavigationScenario(browser: BrowserHost, origin: strin
   } finally {
     await runCauseEffect(browser.close(tab.id));
   }
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(
-    ".openbot-build/browser-redirect-navigation-report.json",
+    ".brewbot-build/browser-redirect-navigation-report.json",
     JSON.stringify({ processAlive: true, attempts: outcomes.length, outcomes }, null, 2),
   );
   const failed = outcomes.filter((outcome) => !outcome.success);
@@ -2881,8 +2881,8 @@ async function runStalledOpenScenario(browser: BrowserHost, origin: string): Pro
     tabsAfter: tabs.length,
     text: toolError(result).slice(0, 300),
   };
-  await mkdir(".openbot-build", { recursive: true });
-  await writeFile(".openbot-build/browser-stalled-open-report.json", JSON.stringify(outcome, null, 2));
+  await mkdir(".brewbot-build", { recursive: true });
+  await writeFile(".brewbot-build/browser-stalled-open-report.json", JSON.stringify(outcome, null, 2));
   if (!outcome.success || !outcome.text.includes("Stalled page") || outcome.tabsAfter !== 1)
     throw new Error(`A page with a stalled image did not open with its snapshot: ${JSON.stringify(outcome)}`);
   if (seconds > STALLED_OPEN_LIMIT_SECONDS)
@@ -3183,9 +3183,9 @@ async function runLiveViewScenario(browser: BrowserHost, tabId: string, contents
   })()`,
     true,
   );
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(
-    ".openbot-build/browser-live-view-frames.json",
+    ".brewbot-build/browser-live-view-frames.json",
     `${JSON.stringify({ captured, delivered: afterStop }, null, 2)}\n`,
   );
   await runLiveViewPageCopy(browser, tabId, contents);
@@ -3282,7 +3282,7 @@ async function runLiveViewPageCopy(browser: BrowserHost, tabId: string, contents
     await click("page-copy-library", "copied by a library selection");
     await click("page-copy-library-data", "copied by a library format");
     const report = { armed, copies };
-    const reportDirectory = join(process.cwd(), ".openbot-build");
+    const reportDirectory = join(process.cwd(), ".brewbot-build");
     await mkdir(reportDirectory, { recursive: true });
     await writeFile(join(reportDirectory, "browser-live-view-page-copy.json"), `${JSON.stringify(report, null, 2)}\n`);
     if (!armed) throw new Error("The live view did not arm the page that loaded for page copies.");
@@ -3491,7 +3491,7 @@ async function runLiveViewClipboard(browser: BrowserHost, tabId: string, content
   const hostClipboardHasMemberText = (await clipboard.readText()).includes(pasted);
   if (hostClipboardHasMemberText) throw new Error("A live view copy or paste wrote the host clipboard.");
 
-  const reportDirectory = join(process.cwd(), ".openbot-build");
+  const reportDirectory = join(process.cwd(), ".brewbot-build");
   await mkdir(reportDirectory, { recursive: true });
   await writeFile(
     join(reportDirectory, "browser-live-view-clipboard.json"),
@@ -4418,8 +4418,8 @@ async function runAgentTabBackgroundScenario(browser: BrowserHost, origin: strin
       if (!existing.has(tab.id)) await runCauseEffect(browser.close(tab.id)).catch(() => undefined);
     }
     await runCauseEffect(browser.setVisible({ visible: true, bounds: shownBounds }));
-    await mkdir(".openbot-build", { recursive: true });
-    await writeFile(".openbot-build/browser-agent-tab-background-report.json", JSON.stringify({ cases }, null, 2));
+    await mkdir(".brewbot-build", { recursive: true });
+    await writeFile(".brewbot-build/browser-agent-tab-background-report.json", JSON.stringify({ cases }, null, 2));
   }
   process.stdout.write(`BrowserHost: ${cases.length} agent tab background cases passed.\n`);
 }
@@ -4453,7 +4453,7 @@ async function runPopupScenario(browser: BrowserHost, origin: string): Promise<v
         .find((item) => item.getURL().endsWith("/popup-login") && !item.isLoading());
       if (!popupContents) throw new Error("Popup contents missing.");
       const shared = await popupContents.executeJavaScript(
-        "(location.hostname === 'localhost' || document.cookie.includes('popup_session=shared')) && !!opener && typeof window.openbot === 'undefined' && typeof require === 'undefined'",
+        "(location.hostname === 'localhost' || document.cookie.includes('popup_session=shared')) && !!opener && typeof window.brewbot === 'undefined' && typeof require === 'undefined'",
       );
       if (!shared) throw new Error("Popup lost session, opener, or isolation.");
       if (button !== "Cross-origin sign-in" && button !== "Iframe sign-in")
@@ -4565,8 +4565,8 @@ async function runCookieBannerScenario(browser: BrowserHost, origin: string): Pr
       takeoverTab: "stopped",
       personTab: { output: personOutput, consentScript: personScript },
     };
-    await mkdir(".openbot-build", { recursive: true });
-    await writeFile(".openbot-build/browser-cookie-banner.json", JSON.stringify(report, null, 2));
+    await mkdir(".brewbot-build", { recursive: true });
+    await writeFile(".brewbot-build/browser-cookie-banner.json", JSON.stringify(report, null, 2));
     if (report.status !== "passed") throw new Error(`A cookie banner was changed: ${JSON.stringify(report)}`);
   } finally {
     await trackStep("close the agent cookie banner tab", () => runCauseEffect(browser.close(agent.tab.id)));
@@ -4643,9 +4643,9 @@ async function runIdentityScenario(browser: BrowserHost, origin: string): Promis
   const second = await checkBrowserIdentity(browser, secondTab.id);
   await runIdentityFrameProbe(browser, origin);
   const requestedHints = await runRequestedHintsProbe(browser, origin);
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(
-    ".openbot-build/browser-identity.json",
+    ".brewbot-build/browser-identity.json",
     JSON.stringify({ initial, reloaded, navigated, second, requestedHints, requests: recordedIdentityAgents }, null, 2),
   );
   process.stdout.write("BrowserHost: matching page, reload, navigation, and second-tab identity passed.\n");
@@ -4727,7 +4727,7 @@ async function checkBrowserIdentity(browser: BrowserHost, tabId: string): Promis
   if (
     !navigatorUserAgent?.includes(`Chrome/${chromiumMajorVersion}`) ||
     navigatorUserAgent.includes("Electron/") ||
-    navigatorUserAgent.includes("OpenBot/") ||
+    navigatorUserAgent.includes("BrewBot/") ||
     getString(identity.requestHeaders, "user-agent") !== navigatorUserAgent ||
     identity.navigatorWebdriver !== false ||
     getString(identity.requestHeaders, "sec-ch-ua-platform") !== `"${getString(identity, "navigatorPlatform")}"` ||
@@ -4735,7 +4735,7 @@ async function checkBrowserIdentity(browser: BrowserHost, tabId: string): Promis
     !navigatorBrands.some(
       (brand) => getString(brand, "brand") === "Chromium" && getString(brand, "version") === chromiumMajorVersion,
     ) ||
-    /Electron|OpenBot/u.test(clientHintBrands) ||
+    /Electron|BrewBot/u.test(clientHintBrands) ||
     clientHintBrands !==
       navigatorBrands.map((brand) => `"${getString(brand, "brand")}";v="${getString(brand, "version")}"`).join(", ")
   ) {

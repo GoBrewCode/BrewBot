@@ -5,7 +5,7 @@ import Speech
 import UIKit
 import os
 
-private let voiceAudioLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceAudio")
+private let voiceAudioLog = Logger(subsystem: "run.brewbot.mobile", category: "VoiceAudio")
 
 private func sessionState(_ session: AVAudioSession) -> String {
   "\(session.category.rawValue) \(session.mode.rawValue) options=\(session.categoryOptions.rawValue) appActive=\(AppPresence.shared.isActive) otherAudio=\(session.isOtherAudioPlaying)"
@@ -315,7 +315,7 @@ private let maximumEngineRestarts = 2
 /// The microphone, converted to 16 kHz mono. In `transcribe` mode it cuts the speech into segments
 /// at the user's pauses and recognizes each one with the loaded recognizer; in `stream` mode it sends the audio.
 private final class SpeechCapture {
-  let queue = DispatchQueue(label: "run.openbot.speech.capture", qos: .userInitiated)
+  let queue = DispatchQueue(label: "run.brewbot.speech.capture", qos: .userInitiated)
   /// Its own engine: the playback engine changes its configuration when a reply starts. Each capture
   /// makes a new one. An engine keeps the microphone format of the route it first saw, and a reply
   /// or a new route between two captures changes that format: the old engine then cannot start.
@@ -527,7 +527,7 @@ private final class SpeechCapture {
   private func openEngine() throws {
     let audio = AVAudioSession.sharedInstance()
     guard audio.recordPermission == .granted else { throw CaptureError.permission }
-    NotificationCenter.default.post(name: Notification.Name("run.openbot.voice.captureWillOpen"), object: nil)
+    NotificationCenter.default.post(name: Notification.Name("run.brewbot.voice.captureWillOpen"), object: nil)
     if conversation && voiceProcessing {
       try activateCallSession("capture", [.defaultToSpeaker, .allowBluetoothHFP], mode: .voiceChat) { session in
         session.category != .playAndRecord || session.mode != .voiceChat
@@ -944,7 +944,7 @@ private enum CaptureError: Error {
 }
 
 private final class CuePlayer {
-  private let queue = DispatchQueue(label: "run.openbot.speech.cue")
+  private let queue = DispatchQueue(label: "run.brewbot.speech.cue")
   private var players: [AVAudioPlayer] = []
 
   func play(_ data: Data) {
@@ -980,7 +980,7 @@ private final class SpeechPlayer {
   private var paused = false
   private let onStart: (String) -> Void
   private let onDone: (String) -> Void
-  let queue = DispatchQueue(label: "run.openbot.speech.playback")
+  let queue = DispatchQueue(label: "run.brewbot.speech.playback")
 
   init(host: @escaping () -> AVAudioEngine?, onStart: @escaping (String) -> Void, onDone: @escaping (String) -> Void) {
     self.host = host
@@ -1203,7 +1203,7 @@ private final class AudioHold {
   private var connected = false
   private(set) var active = false
   private var suspended = false
-  let queue = DispatchQueue(label: "run.openbot.speech.hold")
+  let queue = DispatchQueue(label: "run.brewbot.speech.hold")
 
   func suspend(_ value: Bool) {
     guard suspended != value else { return }
@@ -1268,11 +1268,11 @@ private final class AudioHold {
 }
 
 public class SpeechModule: Module {
-  private let synthesis = DispatchQueue(label: "run.openbot.speech.synthesis", qos: .userInitiated)
+  private let synthesis = DispatchQueue(label: "run.brewbot.speech.synthesis", qos: .userInitiated)
   private var voice: SupertonicVoice?
   /// Only `recognitionQueue` reads and writes it.
   private var recognizer: OfflineSpeechRecognizer?
-  private let recognitionQueue = DispatchQueue(label: "run.openbot.speech.recognition", qos: .userInitiated)
+  private let recognitionQueue = DispatchQueue(label: "run.brewbot.speech.recognition", qos: .userInitiated)
   private var observers: [NSObjectProtocol] = []
   private lazy var capture: SpeechCapture = SpeechCapture(
     recognition: recognitionQueue,
@@ -1349,7 +1349,7 @@ public class SpeechModule: Module {
   }
 
   public func definition() -> ModuleDefinition {
-    Name("OpenBotSpeech")
+    Name("BrewBotSpeech")
 
     Events(
       "onSpeechStart",
@@ -1709,12 +1709,12 @@ public class SpeechModule: Module {
 }
 
 private final class KeyboardLanguage: NSObject {
-  static let storageKey = "run.openbot.speech.keyboard-language"
+  static let storageKey = "run.brewbot.speech.keyboard-language"
   var value: String?
 }
 
 extension UIResponder {
-  @objc fileprivate func openBotReadInputLanguage(_ sender: Any) {
+  @objc fileprivate func brewBotReadInputLanguage(_ sender: Any) {
     guard let request = sender as? KeyboardLanguage else { return }
     request.value = textInputMode?.primaryLanguage
   }
@@ -1723,7 +1723,7 @@ extension UIResponder {
 @discardableResult
 private func rememberKeyboardLanguage() -> String? {
   let request = KeyboardLanguage()
-  UIApplication.shared.sendAction(#selector(UIResponder.openBotReadInputLanguage(_:)), to: nil, from: request, for: nil)
+  UIApplication.shared.sendAction(#selector(UIResponder.brewBotReadInputLanguage(_:)), to: nil, from: request, for: nil)
   guard let language = request.value, language != "emoji", language != "dictation" else { return nil }
   UserDefaults.standard.set(language, forKey: KeyboardLanguage.storageKey)
   return language

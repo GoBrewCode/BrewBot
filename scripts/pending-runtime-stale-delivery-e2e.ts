@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { installFakeAgent, readJsonl, waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pending-runtime-stale-delivery-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pending-runtime-stale-delivery-e2e");
 const FIRST_MODEL = "opencode/model-one";
 const NEXT_PROVIDER = "antigravity";
 const NEXT_MODEL = "gemini-4-neon";
@@ -29,7 +29,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface LogEntry {
   event: string;
@@ -82,8 +82,8 @@ await installFakeAgent(antigravity, "provider-switch", {
   FAKE_LOG: log,
   FAKE_CONTROL: control,
 });
-process.env.OPENBOT_OPENCODE_PATH = opencode;
-process.env.OPENBOT_ANTIGRAVITY_PATH = antigravity;
+process.env.BREWBOT_OPENCODE_PATH = opencode;
+process.env.BREWBOT_ANTIGRAVITY_PATH = antigravity;
 
 const userData = join(root, "user-data");
 const database = new BrewBotDatabase(userData);

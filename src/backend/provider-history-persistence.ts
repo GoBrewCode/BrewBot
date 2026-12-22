@@ -1,9 +1,9 @@
 import { Effect } from "effect";
 import type { AcpHistoryPersistence } from "./acp-client";
 import type { AgentProvider } from "./agent-client";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRow, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
 import type { ProviderHistoryTurnCursor } from "./database/provider-history-store";
-import type { BrewBotDatabase } from "./openbot-database";
 import { providerSync } from "./provider-client-effects";
 import type { ProviderHistoryConsumer, ProviderHistoryRequest } from "./provider-history";
 

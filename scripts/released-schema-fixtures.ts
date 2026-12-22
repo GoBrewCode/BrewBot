@@ -6,9 +6,9 @@ import { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const WORK = join(ROOT, ".openbot-build", "released-schema-fixtures");
+const WORK = join(ROOT, ".brewbot-build", "released-schema-fixtures");
 const OUTPUT = join(ROOT, "src", "backend", "released-schemas", "releases.json");
-const SCHEMA_MODULE = "src/backend/openbot-database-schema.ts";
+const SCHEMA_MODULE = "src/backend/brewbot-database-schema.ts";
 const FIRST_DATABASE_TAG = "v0.1.12";
 const APPLIED_AT = "2026-01-01T00:00:00.000Z";
 

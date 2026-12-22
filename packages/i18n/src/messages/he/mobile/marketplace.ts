@@ -103,7 +103,7 @@ export const messages = {
   "mobile.marketplace.app.stepReturn": "יש לחזור לכאן. {name} מתחבר בשרת שלך.",
   "mobile.marketplace.app.stepBlank": "הדף האחרון לא נטען. זה תקין.",
   "mobile.marketplace.app.stepCopy": "יש ללחוץ על שורת הכתובת ולהעתיק את הכתובת המלאה.",
-  "mobile.marketplace.app.stepPaste": "יש לחזור ל-OpenBot ולהדביק את הכתובת למטה.",
+  "mobile.marketplace.app.stepPaste": "יש לחזור ל-BrewBot ולהדביק את הכתובת למטה.",
   "mobile.marketplace.app.openSignIn": "פתיחת דף ההתחברות",
   "mobile.marketplace.app.keySecure": "המפתח נשלח רק לשרת שלך, בחיבור מוצפן.",
   "mobile.marketplace.app.connecting": "מתחבר",

@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { argument, connectChannelE2e, WAIT_MS, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "mcp-sign-in-card-smoke";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 mkdirSync(OUT, { recursive: true });
 const english = translateFor("en");
 const SERVER_ID = "local";
@@ -48,12 +48,12 @@ page.on("pageerror", (error) => report.pageErrors.push(error.stack ?? error.mess
 const savedRow = () =>
   page.evaluate(
     async ({ serverId, name }) =>
-      (await window.openbot.agent.listMcpServers(serverId)).find((row) => row.name === name) ?? null,
+      (await window.brewbot.agent.listMcpServers(serverId)).find((row) => row.name === name) ?? null,
     { serverId: SERVER_ID, name: SERVER_NAME },
   );
 
 const saveAddress = (row: McpServerConfig | null, url: string) =>
-  page.evaluate(async ({ serverId, config }) => window.openbot.agent.saveMcpServer({ config }, serverId), {
+  page.evaluate(async ({ serverId, config }) => window.brewbot.agent.saveMcpServer({ config }, serverId), {
     serverId: SERVER_ID,
     config: row
       ? { ...row, url }
@@ -75,7 +75,7 @@ const saveAddress = (row: McpServerConfig | null, url: string) =>
 try {
   await saveAddress(await savedRow(), CATALOG_URL);
   const agent = await page.evaluate(async (id) => {
-    const found = (await window.openbot.agent.listAgents()).find((candidate) => candidate.id === id);
+    const found = (await window.brewbot.agent.listAgents()).find((candidate) => candidate.id === id);
     if (!found) throw new Error(`Unknown agent: ${id}`);
     return { name: found.name };
   }, agentId);

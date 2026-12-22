@@ -5,7 +5,7 @@ import { Typography } from "heroui-native";
 import { View } from "react-native";
 import { SheetScrollView } from "@/shared/components/sheet-scroll-view";
 import { useText } from "@/shared/lib/text";
-import { BookmarkPlus, BookmarkX, CircleSlash, type OpenBotIcon, Pencil } from "@/shared/ui/icons";
+import { BookmarkPlus, BookmarkX, type BrewBotIcon, CircleSlash, Pencil } from "@/shared/ui/icons";
 import { memoryChangesSummary } from "../components/chat-memory-changes";
 import { type SubagentColors, useSubagentColors } from "../components/chat-subagents";
 import { firstParam, useConversationMessage } from "../components/use-conversation-message";
@@ -19,7 +19,7 @@ const ACTION_LABELS = {
   notChanged: "mobile.chat.memory.action.notChanged",
 } as const satisfies Record<ConversationMemoryChangeAction, MobileTextKey>;
 
-const ACTION_ICONS: Record<ConversationMemoryChangeAction, OpenBotIcon> = {
+const ACTION_ICONS: Record<ConversationMemoryChangeAction, BrewBotIcon> = {
   saved: BookmarkPlus,
   updated: Pencil,
   forgotten: BookmarkX,

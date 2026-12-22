@@ -20,7 +20,7 @@ import { createWorkerHandler } from "../src/server/worker-handler";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "d1-request-session-e2e");
+const OUT = join(ROOT, ".brewbot-build", "d1-request-session-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const API = "https://account.openbot.test";
 const OTHER_API = "https://other.openbot.test";

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./openbot-mcp": "./src/openbot-mcp.ts",
+    "./brewbot-mcp": "./src/brewbot-mcp.ts",
     "./team-protocol/openbot-mcp-v1": "./src/team-protocol/openbot-mcp-v1.ts",
     "./live-activity-relay": "./src/live-activity-relay.ts",
     "./notification-relay": "./src/notification-relay.ts",

@@ -17,11 +17,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-tasks-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-tasks-e2e");
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const agentArgument = argument("agent");
 assert.ok(agentArgument, "Pass --agent=<agent id> of an agent whose provider is signed in.");
@@ -77,16 +77,16 @@ function switchReport(target: string | null, updated?: ClientAgentSummary) {
 }
 
 function requestRuntime({ provider, model }: Pick<AgentSummary, "provider" | "model">) {
-  return page.evaluate((request) => window.openbot.agent.updateAgent(request), { agentId, provider, model });
+  return page.evaluate((request) => window.brewbot.agent.updateAgent(request), { agentId, provider, model });
 }
 
 function listTasks(): Promise<AgentTasksSnapshot> {
-  return page.evaluate((id) => window.openbot.agent.listTasks(id), agentId);
+  return page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId);
 }
 
 async function readAgent(): Promise<AgentSummary> {
   const agent = await page.evaluate(async (id) => {
-    const agent = (await window.openbot.agent.listAgents()).find((candidate) => candidate.id === id);
+    const agent = (await window.brewbot.agent.listAgents()).find((candidate) => candidate.id === id);
     if (!agent) throw new Error(`Unknown agent: ${id}`);
     return agent;
   }, agentId);
@@ -95,7 +95,7 @@ async function readAgent(): Promise<AgentSummary> {
 }
 
 function setTaskLimit(taskLimit: number | null): Promise<ClientAgentSummary> {
-  return page.evaluate(({ id, limit }) => window.openbot.agent.updateAgent({ agentId: id, taskLimit: limit }), {
+  return page.evaluate(({ id, limit }) => window.brewbot.agent.updateAgent({ agentId: id, taskLimit: limit }), {
     id: agentId,
     limit: taskLimit,
   });
@@ -104,7 +104,7 @@ function setTaskLimit(taskLimit: number | null): Promise<ClientAgentSummary> {
 async function startTask(text: string): Promise<AgentTask> {
   const task = await page.evaluate(
     ({ id, prompt }) =>
-      window.openbot.agent.startTask({ agentId: id, text: prompt, clientMessageId: crypto.randomUUID() }),
+      window.brewbot.agent.startTask({ agentId: id, text: prompt, clientMessageId: crypto.randomUUID() }),
     { id: agentId, prompt: text },
   );
   started.push(task.id);
@@ -164,7 +164,7 @@ try {
   report.raisedLimit = { second: taskIn(raised, second.id).state, limit: raised.limit };
   assert.equal(raised.limit, 2);
 
-  const models = await page.evaluate(() => window.openbot.agent.listModels());
+  const models = await page.evaluate(() => window.brewbot.agent.listModels());
   const target = models.filter(isAgentModelOption).find((model) => model.provider !== before.provider) ?? null;
   const running = await listTasks();
   if (target && taskIn(running, first.id).state === "running") {
@@ -197,7 +197,7 @@ try {
   }
 
   for (const taskId of [first.id, second.id]) {
-    await page.evaluate(({ id, task }) => window.openbot.agent.stopTask({ agentId: id, taskId: task }), {
+    await page.evaluate(({ id, task }) => window.brewbot.agent.stopTask({ agentId: id, taskId: task }), {
       id: agentId,
       task: taskId,
     });
@@ -217,7 +217,7 @@ try {
 } finally {
   for (const taskId of started) {
     await page
-      .evaluate(({ id, task }) => window.openbot.agent.stopTask({ agentId: id, taskId: task }), {
+      .evaluate(({ id, task }) => window.brewbot.agent.stopTask({ agentId: id, taskId: task }), {
         id: agentId,
         task: taskId,
       })
@@ -230,7 +230,7 @@ try {
   }
   for (const taskId of started) {
     await page
-      .evaluate(({ id, task }) => window.openbot.agent.closeTask({ agentId: id, taskId: task }), {
+      .evaluate(({ id, task }) => window.brewbot.agent.closeTask({ agentId: id, taskId: task }), {
         id: agentId,
         task: taskId,
       })

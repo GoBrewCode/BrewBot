@@ -78,15 +78,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "1Password の接続ファイルを読み取れません。",
   "error.connector.onePasswordFileTooLarge": "1Password の接続ファイルが大きすぎます。",
   "error.connector.bitwardenFailed":
-    "Bitwarden を読み取れませんでした。bw CLI をインストールし、サインインしてロックを解除し、Shared with OpenBot という名前のフォルダーを 1 つ作成してください。新しいセッションキーで接続してください。",
+    "Bitwarden を読み取れませんでした。bw CLI をインストールし、サインインしてロックを解除し、Shared with BrewBot という名前のフォルダーを 1 つ作成してください。新しいセッションキーで接続してください。",
   "error.connector.bitwardenCliMissing":
     "BrewBot が Bitwarden CLI を見つけられません。bw をインストールし、新しいターミナルで動くことを確認してから、もう一度接続してください。",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden には Shared with OpenBot という名前のフォルダーがちょうど 1 つ必要です。作成するか余分なフォルダーを削除してから、もう一度接続してください。",
+    "Bitwarden には Shared with BrewBot という名前のフォルダーがちょうど 1 つ必要です。作成するか余分なフォルダーを削除してから、もう一度接続してください。",
   "error.connector.bitwardenHostInput":
     "HTTPS のサーバーのアドレス、API キーの client_id と client_secret、マスターパスワードを入力してください。",
   "error.connector.bitwardenHostFailed":
-    "このサーバーで Bitwarden を開けませんでした。サーバーのアドレス、API キー、マスターパスワードを確認し、Shared with OpenBot という名前のフォルダーが 1 つあることを確認してから、もう一度接続してください。",
+    "このサーバーで Bitwarden を開けませんでした。サーバーのアドレス、API キー、マスターパスワードを確認し、Shared with BrewBot という名前のフォルダーが 1 つあることを確認してから、もう一度接続してください。",
   "error.connector.bitwardenHostSignInFailed":
     "このサーバーで Bitwarden にサインインできませんでした。サーバーのアドレスと API キーを確認してから、もう一度接続してください。",
   "error.connector.bitwardenHostUnlockFailed":
@@ -116,5 +116,5 @@ export const messages = {
   "error.connector.protonPassSignInTimeout":
     "Proton へのサインインに時間がかかりすぎました。もう一度接続してください。",
   "error.connector.protonPassSetupFailed":
-    "Proton Pass で保管庫 Shared with OpenBot またはそのアクセスキーを作成できませんでした。もう一度接続してください。",
+    "Proton Pass で保管庫 Shared with BrewBot またはそのアクセスキーを作成できませんでした。もう一度接続してください。",
 } as const satisfies PartialTranslation<typeof source>;

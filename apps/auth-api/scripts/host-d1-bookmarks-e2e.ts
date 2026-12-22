@@ -16,7 +16,7 @@ import { createWorkerHandler } from "../src/server/worker-handler";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-bookmarks");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-bookmarks");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
 const API = "https://account.openbot.test";

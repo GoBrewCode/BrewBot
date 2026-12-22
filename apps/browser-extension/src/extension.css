@@ -33,7 +33,7 @@
   font-family: var(--brewbot-font-sans);
 }
 
-:root[data-openbot-color-scheme="light"] {
+:root[data-brewbot-color-scheme="light"] {
   color-scheme: light;
   --ext-canvas: #f5f5f7;
   --ext-control: #e9e9ed;

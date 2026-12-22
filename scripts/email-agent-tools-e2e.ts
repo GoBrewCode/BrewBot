@@ -39,11 +39,11 @@ import {
   emailSendCardSpec,
 } from "../src/backend/agent/email-tool";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OPENBOT_TOOL_DEFINITIONS } from "../src/backend/openbot-tools";
 import type { RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-agent-tools-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-agent-tools-e2e");
 const PAGE = 2;
 const SECRET = "e2e-mailbox-secret-71f3c9d2a8";
 const AGENT = "agent-1";
@@ -720,8 +720,8 @@ await mkdir(OUT, { recursive: true });
 let failure: unknown = null;
 let orderId = "";
 try {
-  await step("the eight email tools are in the OpenBot tool catalog", () => {
-    const names = OPENBOT_TOOL_DEFINITIONS.map((tool) => tool.name).filter((name) => EMAIL_TOOL_NAMES.has(name));
+  await step("the eight email tools are in the BrewBot tool catalog", () => {
+    const names = BREWBOT_TOOL_DEFINITIONS.map((tool) => tool.name).filter((name) => EMAIL_TOOL_NAMES.has(name));
     assert.deepEqual(names, [
       "email_mailboxes",
       "email_find",
@@ -888,7 +888,7 @@ try {
 
   await step("a reply to a contact form email goes to its Reply-To address, not to the form sender", async () => {
     const form = addMessage(SUPPORT.id, "t-contact-form", {
-      from: person("OpenBot", "noreply@openbot.test"),
+      from: person("BrewBot", "noreply@openbot.test"),
       replyTo: [person("", "visitor@visitor.test")],
       subject: "Contact form message",
       text: "Please call me back.",

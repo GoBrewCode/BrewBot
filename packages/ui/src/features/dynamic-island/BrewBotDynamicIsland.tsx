@@ -61,7 +61,6 @@ import { AmbientMotion, useAmbientMotion } from "../../ambient-motion";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { StopIcon } from "../conversation/ConversationIcons";
-import { playIdleGreetingMotion } from "./idle-greeting-motion";
 import {
   animateModeLayers,
   type CapturedModeLayerState,
@@ -75,7 +74,8 @@ import {
   primeCompactModeLayerPositions,
   restoreModeTransitionFocus,
   waitForAnimations,
-} from "./openbot-dynamic-island-motion";
+} from "./brewbot-dynamic-island-motion";
+import { playIdleGreetingMotion } from "./idle-greeting-motion";
 
 export interface BrewBotDynamicIslandProps {
   presentation: DynamicIslandPresentation;
@@ -116,7 +116,7 @@ const IDLE_GREETING_INTERVAL = 8_000;
 const QUESTION_SWAP_EXIT_DURATION = 200;
 const QUESTION_SWAP_ENTER_DURATION = 160;
 const QUESTION_SWAP_MIDPOINT_OPACITY = 0.55;
-const OPENBOT_COMPACT_HOVER_MOTION = {
+const BREWBOT_COMPACT_HOVER_MOTION = {
   leadingScale: 1.22,
   trailingScale: 1.08,
   outwardTranslateX: 10,
@@ -192,7 +192,7 @@ const STATUS_SHARED_TRAILING: SharedLeadingMotion = {
   island: { x: 124, y: 51, scale: 1.08 },
 };
 
-const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], BrewBotIslandModeConfig> = {
+const BREWBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], BrewBotIslandModeConfig> = {
   idle: {
     label: "island.label.idle",
   },
@@ -290,7 +290,7 @@ function compactStatusGeometry(
     presentation.mode === "working" ? Math.min(COMPACT_INDICES.length, presentation.working.length) : 0;
   if (!agent && workingAvatarCount === 0) return undefined;
 
-  const badge = OPENBOT_ISLAND_MODE_CONFIG[mode].badge;
+  const badge = BREWBOT_ISLAND_MODE_CONFIG[mode].badge;
   if (!badge) return undefined;
   const badgeWidth = Math.ceil(
     measureCompactText(t(badge.label), 600, STATUS_COMPACT_BADGE_FONT_SIZE) + STATUS_COMPACT_BADGE_CHROME_WIDTH,
@@ -407,7 +407,7 @@ export function BrewBotDynamicIsland(props: BrewBotDynamicIslandProps): JSX.Elem
   const { t } = useText();
   const initialPresentation = untrack(() => props.presentation);
   const [visiblePresentation, setVisiblePresentation] = createSignal(initialPresentation);
-  const config = () => OPENBOT_ISLAND_MODE_CONFIG[visiblePresentation().mode];
+  const config = () => BREWBOT_ISLAND_MODE_CONFIG[visiblePresentation().mode];
   const [compactLayoutPresentation, setCompactLayoutPresentation] = createSignal(initialPresentation);
   const [outgoingPresentation, setOutgoingPresentation] = createSignal<DynamicIslandPresentation>();
   const [modeTransitioning, setModeTransitioning] = createSignal(false);
@@ -615,7 +615,7 @@ export function BrewBotDynamicIsland(props: BrewBotDynamicIslandProps): JSX.Elem
             trailing: sharedTrailing()?.[props.displayMode === "island" ? "island" : "notch"],
           }}
           hoverBehavior={config().badge ? "expand" : "grow"}
-          hoverContentMotion={OPENBOT_COMPACT_HOVER_MOTION}
+          hoverContentMotion={BREWBOT_COMPACT_HOVER_MOTION}
           onHoverChange={setHovered}
           pointerToggle={config().badge ? false : undefined}
           class={[
@@ -823,7 +823,7 @@ function CompactAgentName(props: { name: string; displayMode?: "notch" | "island
 
 function CompactStatusBadge(props: { mode: StatusMode }): JSX.Element {
   const { t } = useText();
-  const config = () => OPENBOT_ISLAND_MODE_CONFIG[props.mode].badge;
+  const config = () => BREWBOT_ISLAND_MODE_CONFIG[props.mode].badge;
   return (
     <Show when={config()}>
       {(badge) => (
@@ -1274,7 +1274,7 @@ export function ApprovalContent(props: {
         <IslandActionError message={props.actionError} />
         <Show when={props.allowDesktopReview !== false}>
           <Button size="sm" variant="ghost" onClick={openInBrewBot}>
-            {t("island.action.reviewInOpenBot")}
+            {t("island.action.reviewInBrewBot")}
           </Button>
         </Show>
         <Show when={props.allowDesktopReview === false && props.item.truncated}>
@@ -1538,7 +1538,7 @@ function QuestionContent(props: {
           {t("island.action.later")}
         </Button>
         <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInBrewBot}>
-          {t("island.action.answerInOpenBot")}
+          {t("island.action.answerInBrewBot")}
         </Button>
         <Show when={choosingSeveral()}>
           <Button size="sm" disabled={currentPickCount() === 0} onClick={submitPicks}>

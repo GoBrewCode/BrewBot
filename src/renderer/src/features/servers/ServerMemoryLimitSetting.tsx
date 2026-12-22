@@ -31,7 +31,7 @@ export function ServerMemoryLimitSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostMemoryLimitCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostMemoryLimitCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostAgentMemoryLimit | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

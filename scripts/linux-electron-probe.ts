@@ -16,7 +16,7 @@ interface StartOptions {
 
 function launchProbe(executable: string, entry: string, log: string, options: StartOptions) {
   const clean = withoutElectronRuntimeFlags(process.env);
-  delete clean.OPENBOT_DISABLE_GPU;
+  delete clean.BREWBOT_DISABLE_GPU;
   const args = [entry, `--user-data-dir=${options.profile}`, ...(options.switches ?? [])];
   const fd = openSync(log, "w", 0o600);
   const child = (() => {
@@ -50,9 +50,9 @@ function launchProbe(executable: string, entry: string, log: string, options: St
     assert(child.stdout);
     const lines = createInterface({ input: child.stdout });
     lines.on("line", (line) => {
-      if (!line.startsWith("OPENBOT_PROBE ")) return;
+      if (!line.startsWith("BREWBOT_PROBE ")) return;
       try {
-        resolve(JSON.parse(line.slice("OPENBOT_PROBE ".length)));
+        resolve(JSON.parse(line.slice("BREWBOT_PROBE ".length)));
       } catch (error) {
         reject(error);
       }
@@ -72,7 +72,7 @@ export async function linuxProbeSuite<T>(
     return;
   }
   const name = `linux-${kind}`;
-  const output = join(import.meta.dirname, "..", ".openbot-build", `${name}-e2e`);
+  const output = join(import.meta.dirname, "..", ".brewbot-build", `${name}-e2e`);
   await mkdir(output, { recursive: true });
   const report = join(output, "report.json");
   const scratch = await mkdtemp(join(tmpdir(), `${name}-`));

@@ -50,7 +50,7 @@ export const messages = {
   "update.idleRestart.cancelFailed": "לא ניתן לבטל את ההפעלה מחדש.",
   "update.idleRestart.requestFailed": "לא ניתן לתזמן את ההפעלה מחדש.",
   "update.idleRestart.failedTitle": "BrewBot לא הופעל מחדש",
-  "update.whatsNew.title": "מה חדש ב-OpenBot",
+  "update.whatsNew.title": "מה חדש ב-BrewBot",
   "update.whatsNew.description": "התכונות והשינויים החדשים בגרסה הזו של BrewBot.",
   "update.whatsNew.version": "גרסה {version}",
   "update.whatsNew.updatedFrom": "עודכן מגרסה {from} לגרסה {to}",

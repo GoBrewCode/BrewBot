@@ -11,11 +11,11 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/webhook-test-event-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/webhook-test-event-e2e");
 
 interface Check {
   name: string;
@@ -47,7 +47,7 @@ function refusal(page: Page, id: string, owner: EventRoutineOwner, serverId: str
   return page.evaluate(
     async ([routineId, routineOwner, server]) => {
       try {
-        await window.openbot.events.sendTestEvent({ id: routineId, owner: routineOwner }, server);
+        await window.brewbot.events.sendTestEvent({ id: routineId, owner: routineOwner }, server);
         return null;
       } catch (error) {
         return error instanceof Error ? error.message : String(error);
@@ -58,7 +58,7 @@ function refusal(page: Page, id: string, owner: EventRoutineOwner, serverId: str
 }
 
 async function runChecks(page: Page, serverId: string, label: string): Promise<void> {
-  const agents = await page.evaluate((id) => window.openbot.agent.listAgents(id), serverId);
+  const agents = await page.evaluate((id) => window.brewbot.agent.listAgents(id), serverId);
   const agent = agents[0];
   assert.ok(agent, `The ${label} host has no agent. Add one on the host first.`);
   const owner = { kind: "agent", id: agent.id } as const;
@@ -72,11 +72,11 @@ async function runChecks(page: Page, serverId: string, label: string): Promise<v
   } satisfies SaveEventRoutineInput;
   const created: string[] = [];
   const save = (input: SaveEventRoutineInput) =>
-    page.evaluate(async ([value, id]) => window.openbot.events.saveRoutine(value, id), [input, serverId] as const);
+    page.evaluate(async ([value, id]) => window.brewbot.events.saveRoutine(value, id), [input, serverId] as const);
   const send = (id: string) =>
     page.evaluate(
       async ([routineId, routineOwner, server]) =>
-        window.openbot.events.sendTestEvent({ id: routineId, owner: routineOwner }, server),
+        window.brewbot.events.sendTestEvent({ id: routineId, owner: routineOwner }, server),
       [id, owner, serverId] as const,
     );
   try {
@@ -104,7 +104,7 @@ async function runChecks(page: Page, serverId: string, label: string): Promise<v
 
     const activity = await page.evaluate(
       ([routineId, routineOwner, server]) =>
-        window.openbot.events.listActivity({ owner: routineOwner, routineId }, server),
+        window.brewbot.events.listActivity({ owner: routineOwner, routineId }, server),
       [saved.routine.id, owner, serverId] as const,
     );
     const tests = activity.filter((receipt) => receipt.deliveryId.startsWith("openbot-test-"));
@@ -125,7 +125,7 @@ async function runChecks(page: Page, serverId: string, label: string): Promise<v
       await page
         .evaluate(
           ([routineId, routineOwner, server]) =>
-            window.openbot.events.deleteRoutine({ id: routineId, owner: routineOwner }, server),
+            window.brewbot.events.deleteRoutine({ id: routineId, owner: routineOwner }, server),
           [id, owner, serverId] as const,
         )
         .catch((error: unknown) => logger.error("Could not delete an E2E routine.", { error }));
@@ -141,7 +141,7 @@ try {
     ownerPid: host.pid,
   });
   try {
-    const servers = await hostSession.page.evaluate(() => window.openbot.servers.list());
+    const servers = await hostSession.page.evaluate(() => window.brewbot.servers.list());
     const local = servers.find((item) => item.kind === "local");
     assert.ok(local, "The host app has no local server.");
     await runChecks(hostSession.page, local.id, "local IPC");
@@ -155,7 +155,7 @@ try {
     ownerPid: client.pid,
   });
   try {
-    const servers = await clientSession.page.evaluate(() => window.openbot.servers.list());
+    const servers = await clientSession.page.evaluate(() => window.brewbot.servers.list());
     const remote = servers.find(
       (item) => item.kind === "remote" && item.compatibility?.capabilities.includes(WEBHOOK_TESTS_CAPABILITY) === true,
     );

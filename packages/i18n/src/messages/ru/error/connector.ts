@@ -77,15 +77,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "Файл подключения к 1Password нельзя прочитать.",
   "error.connector.onePasswordFileTooLarge": "Файл подключения к 1Password слишком большой.",
   "error.connector.bitwardenFailed":
-    "Не удалось прочитать данные Bitwarden. Установите bw CLI, войдите, разблокируйте его и создайте одну папку с именем Shared with OpenBot. Подключитесь с новым ключом сеанса.",
+    "Не удалось прочитать данные Bitwarden. Установите bw CLI, войдите, разблокируйте его и создайте одну папку с именем Shared with BrewBot. Подключитесь с новым ключом сеанса.",
   "error.connector.bitwardenCliMissing":
     "BrewBot не находит Bitwarden CLI. Установите bw, проверьте, что он работает в новом терминале, и подключитесь снова.",
   "error.connector.bitwardenFolderMissing":
-    "В Bitwarden должна быть ровно одна папка с именем Shared with OpenBot. Создайте её или удалите лишнюю, затем подключитесь снова.",
+    "В Bitwarden должна быть ровно одна папка с именем Shared with BrewBot. Создайте её или удалите лишнюю, затем подключитесь снова.",
   "error.connector.bitwardenHostInput":
     "Введите адрес сервера HTTPS, client_id и client_secret ключа API и мастер-пароль.",
   "error.connector.bitwardenHostFailed":
-    "Не удалось открыть Bitwarden на этом сервере. Проверьте адрес сервера, ключ API и мастер-пароль и убедитесь, что одна папка называется Shared with OpenBot. Затем подключитесь снова.",
+    "Не удалось открыть Bitwarden на этом сервере. Проверьте адрес сервера, ключ API и мастер-пароль и убедитесь, что одна папка называется Shared with BrewBot. Затем подключитесь снова.",
   "error.connector.bitwardenHostSignInFailed":
     "Не удалось войти в Bitwarden на этом сервере. Проверьте адрес сервера и ключ API, затем подключитесь снова.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -114,5 +114,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "Не удалось прочитать файл подключения Proton Pass.",
   "error.connector.protonPassSignInTimeout": "Вход в Proton занял слишком много времени. Подключитесь снова.",
   "error.connector.protonPassSetupFailed":
-    "Не удалось создать в Proton Pass хранилище Shared with OpenBot или его ключ доступа. Подключитесь снова.",
+    "Не удалось создать в Proton Pass хранилище Shared with BrewBot или его ключ доступа. Подключитесь снова.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -431,16 +431,16 @@
   }
 }
 
-:dir(rtl) svg[class~="openbot-icon-chevron-right"].subagents-group-chevron {
+:dir(rtl) svg[class~="brewbot-icon-chevron-right"].subagents-group-chevron {
   transform: scaleX(-1);
 }
 
 :dir(rtl)
   .subagents-group-header[aria-expanded="true"]
-  svg[class~="openbot-icon-chevron-right"].subagents-group-chevron {
+  svg[class~="brewbot-icon-chevron-right"].subagents-group-chevron {
   rotate: -90deg;
 }
 
-:dir(rtl) svg[class~="openbot-icon-chevron-right"].subagents-row-chevron {
+:dir(rtl) svg[class~="brewbot-icon-chevron-right"].subagents-row-chevron {
   transform: scaleX(-1);
 }

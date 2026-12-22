@@ -9,12 +9,12 @@
 }
 
 .window-rail-button[aria-current="page"] .icon-solid,
-.window-rail-button[aria-expanded="true"] > .openbot-icon-circle-question-mark .icon-solid {
+.window-rail-button[aria-expanded="true"] > .brewbot-icon-circle-question-mark .icon-solid {
   fill: currentcolor;
 }
 
 .window-rail-button[aria-expanded="true"]
-  > .openbot-icon-circle-question-mark
+  > .brewbot-icon-circle-question-mark
   :is([data-icon-motion="question"], [data-icon-motion="point"]) {
   color: var(--brewbot-bg-frame);
 }

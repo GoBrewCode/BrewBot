@@ -25,8 +25,8 @@ import {
 
 const root = mkdtempSync(join(tmpdir(), "automation-service-"));
 const project = resolve(import.meta.dirname, "..");
-const reportDirectory = join(project, ".openbot-build", "automation-cli-e2e");
-const executable = join(project, "resources", "cli", "openbot-cli.mjs");
+const reportDirectory = join(project, ".brewbot-build", "automation-cli-e2e");
+const executable = join(project, "resources", "cli", "brewbot-cli.mjs");
 
 type State = NonNullable<ReturnType<AutomationServerOptions["delivery"]>>;
 type Execution = {
@@ -278,7 +278,7 @@ const outputs: string[] = [];
 const parsed = (result: Execution) => JSON.parse(result.stdout);
 
 function cli(args: string[], input = "", directory = root): Promise<Execution> {
-  const env = { ...process.env, OPENBOT_AUTOMATION_DIR: directory };
+  const env = { ...process.env, BREWBOT_AUTOMATION_DIR: directory };
   return new Promise((resolve, reject) => {
     const child = execFile(
       "node",
@@ -806,7 +806,7 @@ try {
   );
   busy = false;
   await Effect.runPromise(server.stop());
-  await cliError("Report a stopped server", ["list"], 5, "OpenBot is not running");
+  await cliError("Report a stopped server", ["list"], 5, "BrewBot is not running");
   await check("a wrong command line exits 2 also when the app is stopped", ["agent", "foo", "Ada"], 2, (run) =>
     run.stderr.includes("Usage:"),
   );

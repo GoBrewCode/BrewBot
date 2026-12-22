@@ -1,3 +1,4 @@
+import { decodeMcpManagementState, parseMcpManagementInput } from "@brewbot/contracts/brewbot-mcp";
 import {
   canAdministerServer,
   decodeMcpAccessSnapshot,
@@ -16,7 +17,6 @@ import {
   type ServerSummary,
   type TestMcpServerInput,
 } from "@brewbot/contracts/ipc";
-import { decodeMcpManagementState, parseMcpManagementInput } from "@brewbot/contracts/openbot-mcp";
 import { TEAM_BROWSER_VIEW_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-view-v1";
 import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
 import { MCP_ACCESS_CAPABILITY, MCP_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/mcp-access-v1";
@@ -26,7 +26,7 @@ import {
 } from "@brewbot/contracts/team-protocol/mcp-sign-in-app-v1";
 import { MCP_SIGN_IN_CAPABILITY, MCP_SIGN_IN_ROUTES } from "@brewbot/contracts/team-protocol/mcp-sign-in-v1";
 import { MCP_ROUTES } from "@brewbot/contracts/team-protocol/mcp-v1";
-import { OPENBOT_MCP_CAPABILITY, OPENBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_CAPABILITY, BREWBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import {
   SIGN_IN_RELAY_DEEP_LINK_CAPABILITY,
   SIGN_IN_RELAY_DEEP_LINK_ROUTES,
@@ -232,10 +232,10 @@ export function mcpServerIpcHandlers({
       manageOpenBotMcp: scopedHandler(parseMcpManagementInput, {
         local: (input) => manageOpenBotMcp(openbotMcp, input),
         remote: (input, serverId) => {
-          if (!remoteServers.supportsCapability(serverId, OPENBOT_MCP_CAPABILITY))
+          if (!remoteServers.supportsCapability(serverId, BREWBOT_MCP_CAPABILITY))
             throw new Error(sourceText("error.mcp.unsupported"));
           return runCauseEffect(
-            remoteServers.request(serverId, OPENBOT_MCP_ROUTE, decodeMcpManagementState, {
+            remoteServers.request(serverId, BREWBOT_MCP_ROUTE, decodeMcpManagementState, {
               method: "POST",
               body: input,
             }),

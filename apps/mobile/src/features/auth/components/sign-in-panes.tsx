@@ -28,7 +28,7 @@ import { formatTimer } from "@/shared/lib/countdown";
 import { haptics } from "@/shared/lib/haptics";
 import { SPLASH_EASE_IN_OUT } from "@/shared/lib/splash-motion";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { ChevronDown, type OpenBotIcon, ScanLine } from "@/shared/ui/icons";
+import { type BrewBotIcon, ChevronDown, ScanLine } from "@/shared/ui/icons";
 
 const LABEL_OUT = FadeOut.duration(120).easing(SIGN_IN_TEXT_EASE);
 const LABEL_IN = FadeIn.duration(180).delay(100).easing(SIGN_IN_TEXT_EASE);
@@ -77,7 +77,7 @@ function SignInButton({
   label: string;
   labelKey?: string;
   brand: boolean;
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   onPress: () => void;
   busy?: boolean;
   waiting?: boolean;

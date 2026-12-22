@@ -408,7 +408,7 @@ export function RoutineConversation(props: { phase: RoutinePhase; showLaterMessa
 
   onSettled(() => {
     for (const id of runs())
-      void window.openbot.events.saveRoutine(
+      void window.brewbot.events.saveRoutine(
         {
           id,
           owner: { kind: "agent", id: agent.id },

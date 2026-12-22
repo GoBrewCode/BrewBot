@@ -10,7 +10,7 @@ import { messageChipFileNames } from "../apps/mobile/src/features/chat/model/mes
 import { dockStoryOptions } from "./browser-fixture";
 import { updateStoryArgs } from "./storybook-args";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/markdown-rendering-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/markdown-rendering-e2e");
 const { storybook, browserExecutable } = dockStoryOptions();
 
 const REVIEW = "conversation-messagebody--markdown-review";
@@ -148,7 +148,7 @@ async function checkImageAfterTable(page: Page) {
   await page.getByRole("img", { name: "logo.svg" }).waitFor();
   const body = [
     TABLE,
-    "See `/data/OpenBot/Shared/demo/maczeciarz/` and `banner.svg`.",
+    "See `/data/BrewBot/Shared/demo/maczeciarz/` and `banner.svg`.",
     "",
     "~~~txt",
     "Example",
@@ -166,10 +166,10 @@ async function checkImageAfterTable(page: Page) {
   const files = [
     "    | Document | Ready |",
     "    | --- | --- |",
-    "    | [guide.pdf](/data/OpenBot/Shared/guide.pdf) | Yes |",
+    "    | [guide.pdf](/data/BrewBot/Shared/guide.pdf) | Yes |",
     "",
     "~~~md",
-    "[sample.pdf](/data/OpenBot/Shared/sample.pdf)",
+    "[sample.pdf](/data/BrewBot/Shared/sample.pdf)",
     "~~~",
   ].join("\n");
   await updateStoryArgs(page, story, {

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { dockStoryOptions } from "./browser-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/reply-quote-markdown-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/reply-quote-markdown-e2e");
 const { storybook, browserExecutable } = dockStoryOptions();
 
 interface QuoteResult {

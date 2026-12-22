@@ -1,6 +1,6 @@
 ---
 name: release-extension-safely
-description: Audit a pending OpenBot Chrome extension release for hazards before a release tag sends it to the Chrome Web Store, and run the Release browser extension workflow by hand when the automatic run stopped. Use when asked to release, publish, upload or submit the browser extension, to make the Chrome Web Store zip, or to check whether an extension change is safe to ship.
+description: Audit a pending BrewBot Chrome extension release for hazards before a release tag sends it to the Chrome Web Store, and run the Release browser extension workflow by hand when the automatic run stopped. Use when asked to release, publish, upload or submit the browser extension, to make the Chrome Web Store zip, or to check whether an extension change is safe to ship.
 ---
 
 # Release the extension safely
@@ -114,7 +114,7 @@ Always triggered.
   find apps/browser-extension/dist -name '*.map' | wc -l
   ```
 
-  Stop if `name` is `OpenBot (Dev)`, if any URL has `localhost` or `127.0.0.1`, or if a `.map` file
+  Stop if `name` is `BrewBot (Dev)`, if any URL has `localhost` or `127.0.0.1`, or if a `.map` file
   exists. Switch back to the original branch when you are done.
 
 ### B. Permissions and match patterns
@@ -201,7 +201,7 @@ Always triggered. The fakes do not prove that the zip works in Chrome.
 
 Run `bun scripts/browser-extension-e2e.ts --agent=<agent id> --auth-api=<url>` against this
 worktree's `bun run dev` stack (the `smoke` skill starts it). It writes its report under
-`.openbot-build/`. Then load `apps/browser-extension/dist` from the production build with
+`.brewbot-build/`. Then load `apps/browser-extension/dist` from the production build with
 **Load unpacked** in a Chrome profile of its own, and check that the side panel opens and shows the
 sign-in screen. A failure that the range causes is a **stop**. A dev stack that does not start is
 **needs a human**.

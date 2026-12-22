@@ -5,7 +5,7 @@ import { createReconnectLoop, type ReconnectTimers } from "../apps/browser-exten
 import { askPanels, onlineHostAfter, panelReply } from "../apps/browser-extension/src/x-panel-route";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "browser-extension-reconnect-backoff-e2e");
+const OUT = join(ROOT, ".brewbot-build", "browser-extension-reconnect-backoff-e2e");
 const FULL_JITTER = 0.99999;
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];

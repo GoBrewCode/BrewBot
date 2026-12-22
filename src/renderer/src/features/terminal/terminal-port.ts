@@ -5,5 +5,5 @@ export interface TerminalPort {
 }
 
 export function terminalPort(): TerminalPort {
-  return window.openbot;
+  return window.brewbot;
 }

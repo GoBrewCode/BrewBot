@@ -8,7 +8,7 @@ import { MuseAgentClient } from "../src/backend/muse-client";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-reply-mask-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-reply-mask-e2e");
 const EMAIL = "anna@example.com";
 const SAVED_KEY = "muse-saved-key-7Qx2Lp9";
 

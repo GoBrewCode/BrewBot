@@ -154,7 +154,7 @@ async function pinArtifact(
 
 async function fetchBytes(fetchImpl: PinFetch, url: string, headers: Record<string, string> = {}): Promise<Buffer> {
   const response = await fetchImpl(url, {
-    headers: { "User-Agent": "OpenBot-runtime-pin", ...headers },
+    headers: { "User-Agent": "BrewBot-runtime-pin", ...headers },
     redirect: "follow",
   });
   if (!response.ok) throw new Error(`${url} answered HTTP ${response.status}.`);
@@ -255,7 +255,7 @@ if (import.meta.main) {
     const raw = await readFile(lockPath, "utf8");
     await writeFile(lockPath, pinAntigravityLockDocument(raw, pin));
     process.stdout.write(
-      `Pinned Antigravity CLI ${pin.version} in native-runtime.lock.json. Merge to main to trigger the update for OpenBot users.\n`,
+      `Pinned Antigravity CLI ${pin.version} in native-runtime.lock.json. Merge to main to trigger the update for BrewBot users.\n`,
     );
   }
 }

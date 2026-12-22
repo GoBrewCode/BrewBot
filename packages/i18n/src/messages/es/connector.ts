@@ -16,11 +16,11 @@ export const messages = {
   "connector.github.connectedAs": "Conectado como @{login}",
   "connector.github.repositoriesTitle": "Repositorios",
   "connector.github.repositoriesDescription":
-    "Los agentes solo pueden usar los repositorios donde está instalada la aplicación de GitHub de OpenBot.",
+    "Los agentes solo pueden usar los repositorios donde está instalada la aplicación de GitHub de BrewBot.",
   "connector.github.chooseRepositories": "Elegir repositorios",
   "connector.github.repositoriesLoading": "Leyendo los repositorios de GitHub",
   "connector.github.repositoriesFailed": "BrewBot no pudo leer los repositorios de GitHub.",
-  "connector.github.noRepositories": "La aplicación de GitHub de OpenBot aún no está instalada en ningún repositorio.",
+  "connector.github.noRepositories": "La aplicación de GitHub de BrewBot aún no está instalada en ningún repositorio.",
   "connector.github.moreRepositories": {
     one: "Y {count} repositorio más",
     other: "Y {count} repositorios más",
@@ -523,7 +523,7 @@ export const messages = {
   "connector.onePassword.description":
     "Comparte con BrewBot una bóveda exclusiva de 1Password mediante una cuenta de servicio para que los agentes puedan iniciar sesión en sitios desde el navegador de BrewBot.",
   "connector.onePassword.howItWorks":
-    "Al conectar, se crea una bóveda «Shared with OpenBot» en tu cuenta de 1Password y una cuenta de servicio que solo puede leer esa bóveda. BrewBot rellena los inicios de sesión guardados en su navegador en este equipo, por lo que solo se comparten los elementos que muevas a esa bóveda. Los agentes nunca ven contraseñas.",
+    "Al conectar, se crea una bóveda «Shared with BrewBot» en tu cuenta de 1Password y una cuenta de servicio que solo puede leer esa bóveda. BrewBot rellena los inicios de sesión guardados en su navegador en este equipo, por lo que solo se comparten los elementos que muevas a esa bóveda. Los agentes nunca ven contraseñas.",
   "connector.onePassword.connect": "Conectar 1Password",
   "connector.onePassword.setupTitle": "Configurar",
   "connector.onePassword.stepCliTitle": "Instalar la CLI de 1Password",
@@ -544,7 +544,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "Comprobar",
   "connector.onePassword.stepVaultTitle": "Crear la bóveda compartida",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot crea la bóveda «Shared with OpenBot» y una cuenta de servicio que solo puede leerla. 1Password te pide que lo apruebes.",
+    "BrewBot crea la bóveda «Shared with BrewBot» y una cuenta de servicio que solo puede leerla. 1Password te pide que lo apruebes.",
   "connector.onePassword.useTokenDescription":
     "En lugar de estos pasos, pega un token de cuenta de servicio de 1Password.com.",
   "connector.onePassword.useTokenAction": "Usar token",
@@ -580,9 +580,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Rellena los inicios de sesión del navegador desde Bitwarden.",
   "connector.bitwarden.setup":
-    "Instala la CLI de Bitwarden e inicia sesión con bw login. Crea una carpeta llamada Shared with OpenBot y guarda en ella solo los inicios de sesión que puedan usar los agentes. Ejecuta bw unlock --raw y pega la clave de sesión abajo. No pegues tu contraseña maestra.",
+    "Instala la CLI de Bitwarden e inicia sesión con bw login. Crea una carpeta llamada Shared with BrewBot y guarda en ella solo los inicios de sesión que puedan usar los agentes. Ejecuta bw unlock --raw y pega la clave de sesión abajo. No pegues tu contraseña maestra.",
   "connector.bitwarden.scope":
-    "Todos los agentes de este equipo pueden usar los inicios de sesión coincidentes de Shared with OpenBot. BrewBot usa orígenes HTTPS exactos. No usa elementos que requieran solicitar la contraseña maestra ni una regla personalizada de coincidencia de URI.",
+    "Todos los agentes de este equipo pueden usar los inicios de sesión coincidentes de Shared with BrewBot. BrewBot usa orígenes HTTPS exactos. No usa elementos que requieran solicitar la contraseña maestra ni una regla personalizada de coincidencia de URI.",
   "connector.bitwarden.session":
     "La clave de sesión permanece en memoria. Vuelve a conectarte tras 8 horas sin usar la bóveda o después de cerrar BrewBot. Desconectar detiene el acceso de BrewBot; no bloquea otros clientes de Bitwarden.",
   "connector.bitwarden.sessionKey": "Clave de sesión de Bitwarden",
@@ -598,16 +598,16 @@ export const messages = {
   "connector.bitwarden.descriptionHost":
     "Rellena los inicios de sesión del navegador en {host} desde Bitwarden o Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "{host} inicia sesión con su propia CLI de Bitwarden. En tu caja fuerte, crea una carpeta llamada Shared with OpenBot y pon en ella solo los inicios de sesión que los agentes pueden usar. En la caja fuerte web, abre Configuración › Seguridad › Claves y muestra tu clave de API. Introduce abajo la dirección del servidor, client_id, client_secret y tu contraseña maestra.",
+    "{host} inicia sesión con su propia CLI de Bitwarden. En tu caja fuerte, crea una carpeta llamada Shared with BrewBot y pon en ella solo los inicios de sesión que los agentes pueden usar. En la caja fuerte web, abre Configuración › Seguridad › Claves y muestra tu clave de API. Introduce abajo la dirección del servidor, client_id, client_secret y tu contraseña maestra.",
   "connector.bitwarden.scopeHost":
-    "Todos los agentes de {host} pueden usar los inicios de sesión coincidentes de Shared with OpenBot. BrewBot usa orígenes HTTPS exactos. No usa elementos que piden la contraseña maestra ni los que tienen una regla de coincidencia de URI personalizada.",
+    "Todos los agentes de {host} pueden usar los inicios de sesión coincidentes de Shared with BrewBot. BrewBot usa orígenes HTTPS exactos. No usa elementos que piden la contraseña maestra ni los que tienen una regla de coincidencia de URI personalizada.",
   "connector.bitwarden.sessionHost":
     "{host} guarda la clave de API y la contraseña maestra cifradas, para poder desbloquear de nuevo después de reiniciarse. Este ordenador no las guarda. Desconectar las elimina de {host}. {host} debe llegar a la dirección del servidor por HTTPS.",
   "connector.bitwarden.serverUrl": "Dirección del servidor",
   "connector.bitwarden.folderTitle": "Carpeta compartida",
   "connector.bitwarden.folderDescription":
     "Mueve un inicio de sesión a esta carpeta en Bitwarden para que los agentes puedan usarlo. Retíralo para impedir su uso.",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "Carpeta en Bitwarden",
   "connector.bitwarden.clientId": "client_id de la clave de API",
   "connector.bitwarden.clientSecret": "client_secret de la clave de API",
@@ -628,7 +628,7 @@ export const messages = {
     "Conectar abre el inicio de sesión de Proton en tu navegador. Después, BrewBot crea la bóveda compartida y solo guarda una clave de solo lectura para ella.",
   "connector.protonPass.setupDescriptionHost":
     "Conectar abre el inicio de sesión de Proton en tu navegador. Después, {host} crea la bóveda compartida y solo guarda una clave de solo lectura para ella.",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup":
     "BrewBot crea esta bóveda al conectar. Mueve credenciales a ella para compartirlas.",
   "connector.protonPass.showSteps": "Ver pasos",

@@ -13,9 +13,9 @@ import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/computer-use-chrome");
+const OUT = join(ROOT, ".brewbot-build/computer-use-chrome");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const TITLE = "OpenBot profile fixture";
+const TITLE = "BrewBot profile fixture";
 const MEMBER = "Signed in as Test Member";
 const SESSION = "profile-check";
 
@@ -25,7 +25,7 @@ function runtime(directory: string) {
     endpoint: { kind: "unix-socket", directory: join(directory, "socket") },
     stateDirectory: join(directory, "driver"),
     platform: process.platform,
-    hostBundleId: "run.openbot.computer-use-chrome-e2e",
+    hostBundleId: "run.brewbot.computer-use-chrome-e2e",
     supported: true,
   });
 }

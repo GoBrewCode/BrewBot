@@ -76,8 +76,8 @@ watch_vm() {
 
 vm_ran() {
   case "$1" in
-    *OPENBOT_CI_JOB_RAN*) echo 1 ;;
-    *OPENBOT_CI_NO_JOB*) echo 0 ;;
+    *BREWBOT_CI_JOB_RAN*) echo 1 ;;
+    *BREWBOT_CI_NO_JOB*) echo 0 ;;
     *) [ "$2" -ge "$MIN_VM_SECONDS" ] && echo 1 || echo 0 ;;
   esac
 }
@@ -85,7 +85,7 @@ vm_ran() {
 log_vm() {
   local name=$1 result=$2 t_start=$3 t_jit=$4 t_qemu=$5 t_end=$6 lifetime=$7 gap=${8:-}
   local guest
-  guest=$(sed -n 's/^OPENBOT_CI_STAGES //p' <<< "$result" | tail -1)
+  guest=$(sed -n 's/^BREWBOT_CI_STAGES //p' <<< "$result" | tail -1)
   awk -v guest="start=$t_qemu $guest" -v host="$t_start $t_jit $t_qemu $t_end" -v name="$name" -v gap="$gap" '
     function d(a, b) { return (a in g && b in g) ? sprintf("%.1fs", g[b] - g[a]) : "-" }
     BEGIN {
@@ -98,6 +98,6 @@ log_vm() {
         d("start_host", "start"), ("booted" in g ? g["booted"] "s" : "-"),
         d("start", "net"), d("runner", "listen"), d("runner", "job"), d("job", "end"), d("end", "vm_end")
     }'
-  sed -n 's/^OPENBOT_CI_RUNNER_OUT /runner output: /p' <<< "$result"
+  sed -n 's/^BREWBOT_CI_RUNNER_OUT /runner output: /p' <<< "$result"
   echo "vm stats: runner=$name lifetime=${lifetime}s cpu=$((CPU_TICKS / $(getconf CLK_TCK)))s peak_rss=$((PEAK_KB / 1024))MB"
 }

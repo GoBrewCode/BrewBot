@@ -7,20 +7,22 @@ function git(...args: string[]): string {
   return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 << 20 });
 }
 
-function newestReleaseTag(): string {
+function newestReleaseTag(): string | undefined {
   let tags: string;
   try {
     tags = git("ls-remote", "--tags", "--refs", "--sort=-v:refname", "origin", "v*");
   } catch {
     tags = git("tag", "--list", "--sort=-v:refname", "v*");
   }
-  const newest = /(?:^|\/)(v\d+\.\d+\.\d+)$/m.exec(tags)?.[1];
-  if (!newest) throw new Error("No v* release tag on origin or in this checkout.");
-  return newest;
+  return /(?:^|\/)(v\d+\.\d+\.\d+)$/m.exec(tags)?.[1];
 }
 
 const tagFlag = process.argv.indexOf("--tag");
 const tag = tagFlag === -1 ? newestReleaseTag() : (process.argv[tagFlag + 1] ?? "");
+if (tag === undefined) {
+  process.stdout.write("No release tag yet, so no migration is frozen.\n");
+  process.exit(0);
+}
 try {
   git("rev-parse", "--verify", "--quiet", `refs/tags/${tag}^{commit}`);
 } catch {

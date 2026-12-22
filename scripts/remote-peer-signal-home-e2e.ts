@@ -11,7 +11,7 @@ import {
 } from "../packages/team-client/src/remote-peer";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "remote-peer-signal-home-e2e");
+const OUT = join(ROOT, ".brewbot-build", "remote-peer-signal-home-e2e");
 const SIGNAL_CONNECT_DELAY_MS = 300;
 const STEP_LIMIT_MS = 10_000;
 const HOST_ID = "host-e2e";

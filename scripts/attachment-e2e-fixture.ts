@@ -31,7 +31,7 @@ export async function runAttachmentCase<Report extends { status: string }>(
 ) {
   const title = `${labels[kind]} attachment E2E`;
   const name = `${kind}-attachment`;
-  const target = join(project, ".openbot-build", `${name}-e2e`);
+  const target = join(project, ".brewbot-build", `${name}-e2e`);
   const path = join(target, "report.json");
   const save = (data: (Report & { head: string }) | { status: "fail"; error: string }) =>
     writeFile(path, JSON.stringify(data, null, 2).concat("\n"));

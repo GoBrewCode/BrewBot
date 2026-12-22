@@ -818,11 +818,11 @@ function targetDirectories(workspace: string, slug: string): [string, string] {
 }
 
 function disabledDirectory(workspace: string, slug: string): string {
-  return join(workspace, ".openbot", "skills-disabled", slug);
+  return join(workspace, ".brewbot", "skills-disabled", slug);
 }
 
 function removingDirectory(workspace: string): string {
-  return join(workspace, ".openbot", "skills-removing");
+  return join(workspace, ".brewbot", "skills-removing");
 }
 
 function packChildren(slug: string, files: Record<string, Uint8Array>): string[] {
@@ -1001,8 +1001,8 @@ const replaceTargets = Effect.fn("SkillMarketplace.replaceTargets")(function* (
       for (const write of writes) {
         const { target, files, executable } = write;
         yield* skillIO(() => mkdir(dirname(target), { recursive: true, mode: 0o700 }));
-        const stage = `${target}.openbot-stage-${randomUUID()}`;
-        const backup = (yield* pathExists(target)) ? `${target}.openbot-backup-${randomUUID()}` : null;
+        const stage = `${target}.brewbot-stage-${randomUUID()}`;
+        const backup = (yield* pathExists(target)) ? `${target}.brewbot-backup-${randomUUID()}` : null;
         const previous = yield* Effect.gen(function* () {
           yield* writeFiles(stage, files, executable);
           if (backup) {
@@ -1259,7 +1259,7 @@ function lockedSlugs(lock: SkillsLock): Set<string> {
 }
 
 function lockPath(workspace: string): string {
-  return join(workspace, ".openbot", "skills-lock.json");
+  return join(workspace, ".brewbot", "skills-lock.json");
 }
 const readLock = Effect.fn("SkillMarketplace.readLock")(function* (
   workspace: string,

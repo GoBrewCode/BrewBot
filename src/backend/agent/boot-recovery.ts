@@ -11,12 +11,12 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Cause, Clock, Duration, Effect, Schema } from "effect";
 import { type AgentProvider, MissingPiSessionError, RequestTimeoutError } from "../agent-client";
 import type { AgentStore } from "../agent-store";
+import type { ProviderSession } from "../brewbot-database";
 import { mergeConversationSnapshots } from "../conversation-snapshots";
 import { FIRST_RETENTION_PRUNE_CURSOR, type RetentionPruneCursor } from "../database/retention-pruner";
 import { causeHelpers, reportOriginalFailure } from "../effect-boundary";
 import { LineTooLongError } from "../jsonl";
 import type { DeliveryContext, MailboxStore } from "../mailbox-store";
-import type { ProviderSession } from "../openbot-database";
 import { providerSync } from "../provider-client-effects";
 import type { ReadProviderHistory } from "../provider-history";
 import {

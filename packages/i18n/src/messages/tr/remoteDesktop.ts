@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Uzaktan denetim",
   "remoteDesktop.displayLabel": "Uzaktaki ekran",
   "remoteDesktop.selectDisplay": "Ekran seç",
-  "remoteDesktop.backToOpenBot": "BrewBot'a dön",
+  "remoteDesktop.backToBrewBot": "BrewBot'a dön",
   "remoteDesktop.disconnect": "Bağlantıyı kopar",
   "remoteDesktop.viewerTitle": "Sunshine ile uzak masaüstü",
   "remoteDesktop.viewerLoadFailed": "Moonlight görüntüleyici açılamadı.",

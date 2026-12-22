@@ -448,7 +448,7 @@ export const messages = {
   "provider.settings.compactWindow": "ضغط المحادثات عند",
   "provider.settings.compactWindowDescription":
     "يلخّص Claude Code الأدوار الأقدم في المحادثة عندما تصل إلى هذا الحجم. القيمة الأقل تبقي الأدوار سريعة ورخيصة. القيمة الأعلى تحتفظ بتفاصيل أكثر. النموذج ذو النافذة الأصغر يضغط عند حده الخاص.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "يلخّص BrewBot الأدوار الأقدم في المحادثة عندما تصل إلى هذا الحجم. القيمة الأقل تبقي الأدوار سريعة ورخيصة. القيمة الأعلى تحتفظ بتفاصيل أكثر. النموذج ذو النافذة الأصغر يضغط عند حده الخاص.",
   "provider.settings.compactWindowDefault": "الافتراضي في Claude Code",
   "provider.settings.compactWindowModelLimit": "حد النموذج",

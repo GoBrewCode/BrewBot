@@ -7,11 +7,11 @@ import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-sign-in-reason-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-sign-in-reason-e2e");
 const WAIT_MS = 20_000;
 const PAYMENT = "Muse Code requires a payment method — finish onboarding at https://dev.meta.ai, then log in again.";
 const SECRET = "abcdef1234567890";
@@ -88,8 +88,8 @@ const CASES: Case[] = [
 
 const root = await mkdtemp(join(tmpdir(), "openbot-muse-sign-in-reason-e2e-"));
 const executable = join(root, "bin", "muse");
-const saved = { OPENBOT_MUSE_PATH: process.env.OPENBOT_MUSE_PATH, FAKE_MUSE_DIR: process.env.FAKE_MUSE_DIR };
-process.env.OPENBOT_MUSE_PATH = executable;
+const saved = { BREWBOT_MUSE_PATH: process.env.BREWBOT_MUSE_PATH, FAKE_MUSE_DIR: process.env.FAKE_MUSE_DIR };
+process.env.BREWBOT_MUSE_PATH = executable;
 const store = new AgentStore(join(root, "profile"), join(root, "home"), new BrewBotDatabase(join(root, "profile")));
 const report: {
   passed: boolean;

@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import { RemoteViewerProxy } from "../src/main/remote-viewer-proxy";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/remote-viewer-proxy-e2e");
+const OUT = join(ROOT, ".brewbot-build/remote-viewer-proxy-e2e");
 const SESSION = "session-1";
 const VIEWER = TEAM_API_ROUTES.remoteScreen.viewer(SESSION);
 

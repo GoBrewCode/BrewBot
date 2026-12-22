@@ -14,18 +14,18 @@ import { MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-mo
 
 if (process.platform !== "linux") throw new Error("This check needs the Codex Linux sandbox.");
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-workspace-background-job-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-workspace-background-job-e2e");
 const cli = await runCauseEffect(resolveCodexCli());
 await mkdir(OUT, { recursive: true });
 const root = await mkdtemp(join(OUT, "run-"));
 const home = join(root, "home");
 const codexHome = join(home, ".codex");
 await mkdir(codexHome, { recursive: true });
-Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, OPENBOT_CODEX_PATH: cli.executable });
+Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, BREWBOT_CODEX_PATH: cli.executable });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const JOB = "echo started > job.start; while [ ! -e job.release ]; do sleep 0.1; done; echo done > job.finish";
 const STARTED = "The job runs.";

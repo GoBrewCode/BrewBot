@@ -10,7 +10,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-ended-sign-in-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-ended-sign-in-e2e");
 const KEY = "sk-ant-e2e-ended-sign-in-6b20";
 const MODEL = defaultProviderModel("claude");
 const EXPIRED = sourceText("error.provider.signInExpired", { provider: "Claude" });
@@ -22,7 +22,7 @@ const executable = join(root, "claude");
 for (const name of Object.keys(process.env)) if (/^(ANTHROPIC|CLAUDE)/.test(name)) delete process.env[name];
 process.env.HOME = home;
 process.env.CLAUDE_CONFIG_DIR = claudeHome;
-process.env.OPENBOT_CLAUDE_PATH = executable;
+process.env.BREWBOT_CLAUDE_PATH = executable;
 mkdirSync(home, { recursive: true });
 mkdirSync(claudeHome, { recursive: true });
 
@@ -31,7 +31,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const FAKE_CLAUDE = `#!${process.execPath}
@@ -337,7 +337,7 @@ async function firstKeyAfterTerminalSignIn() {
     await runCauseEffect(service.agents.initialize());
     writeSignIn("rt-terminal");
     pass(
-      "OpenBot still shows the old signed-out state after a sign-in in a terminal",
+      "BrewBot still shows the old signed-out state after a sign-in in a terminal",
       service.claude()?.state === "sign-in-required",
       { state: service.claude()?.state },
     );

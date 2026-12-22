@@ -527,7 +527,7 @@ const tlsPaths =
 const signalRuntime = ManagedRuntime.make(signal.dependencies);
 const discordConfig = config.discord;
 if (!discordConfig) {
-  console.log("OpenBot Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
+  console.log("BrewBot Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
 }
 let discordApi: DiscordApi | null = null;
 let discordGateway: DiscordGateway["Service"] | null = null;
@@ -591,7 +591,7 @@ const writeSnapshotNow = (directory: string) =>
   controlPlane.runPromise(
     Effect.tryPromise(() => sealSnapshotInTurns(statePayload(), config.sessionSecret)).pipe(
       Effect.flatMap((sealed) => writeSnapshotFile(directory, sealed)),
-      Effect.catch(() => Effect.sync(() => console.error("OpenBot Signal could not write its state snapshot."))),
+      Effect.catch(() => Effect.sync(() => console.error("BrewBot Signal could not write its state snapshot."))),
     ),
   );
 let pendingSnapshotWrite: Promise<void> | null = null;
@@ -709,7 +709,7 @@ const replayAuthEventJournal = async (since: number): Promise<boolean> => {
     if (event) applyAuthEvent(signal, event);
   }
   if (journal.bodies.length > 0) lastAuthEventAt = Date.now();
-  if (!journal.complete) console.error("OpenBot Signal could not read its auth event journal.");
+  if (!journal.complete) console.error("BrewBot Signal could not read its auth event journal.");
   return journal.complete;
 };
 
@@ -725,13 +725,13 @@ const importTrustedInTurns = (parts: readonly SnapshotPart[]) =>
 const restoreState = async (): Promise<void> => {
   const joined = await handoff.join();
   if (joined.kind === "refused") {
-    console.error("OpenBot Signal could not join the running Signal process. It stops.");
+    console.error("BrewBot Signal could not join the running Signal process. It stops.");
     process.exit(1);
   }
   if (joined.kind === "joined") {
     const opened = await openSnapshotInTurns(joined.snapshot, config.sessionSecret, config.signalId ?? "", Date.now());
     if (!opened.ok) {
-      console.error(`OpenBot Signal refused the state of the running process (${opened.reason}). It stops.`);
+      console.error(`BrewBot Signal refused the state of the running process (${opened.reason}). It stops.`);
       process.exit(1);
     }
     discordTakeover = new Promise((resolve) => {
@@ -747,28 +747,28 @@ const restoreState = async (): Promise<void> => {
     const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
     if (caughtUp !== "complete")
       console.error(
-        `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. The running process gave its state.`,
+        `BrewBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. The running process gave its state.`,
       );
-    console.log("OpenBot Signal joined the running process and took its state.");
+    console.log("BrewBot Signal joined the running process and took its state.");
     return;
   }
   const sealed = stateDirectory ? await controlPlane.runPromise(readSnapshotFile(stateDirectory)) : null;
   if (!sealed) return;
   const opened = await openSnapshotInTurns(sealed, config.sessionSecret, config.signalId ?? "", Date.now());
   if (!opened.ok) {
-    console.error(`OpenBot Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
+    console.error(`BrewBot Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
     return;
   }
   await importRefusalsInTurns(opened.parts);
   const replayed = await replayAuthEventJournal(opened.head.writtenAt);
   const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
   if (!replayed) {
-    console.error("OpenBot Signal did not restore its trusted sessions. Each session is checked again.");
+    console.error("BrewBot Signal did not restore its trusted sessions. Each session is checked again.");
     return;
   }
   if (caughtUp !== "complete") {
     console.error(
-      `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. Each session is checked again.`,
+      `BrewBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. Each session is checked again.`,
     );
     return;
   }
@@ -778,7 +778,7 @@ const restoreState = async (): Promise<void> => {
     route: Math.min(signal.cutoffs.route, opened.head.routeCutoff),
   });
   lastAuthEventAt = laterTime(lastAuthEventAt, opened.head.lastAuthEventAt);
-  console.log("OpenBot Signal restored its state snapshot.");
+  console.log("BrewBot Signal restored its state snapshot.");
 };
 await restoreState();
 
@@ -826,10 +826,10 @@ handoff.ready();
 if (entry.isEntry && handoff.role === null) setTelegramWebhooks();
 const snapshotTimer = stateDirectory ? setInterval(writeSnapshotWhenIdle, config.snapshotSeconds * 1_000) : null;
 if (stateDirectory && handoff.role === null) void writeSnapshot();
-console.log(`OpenBot Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
+console.log(`BrewBot Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
 
 const protocol = tlsPaths ? "https" : "http";
-console.log(`OpenBot Remote API is ready at ${protocol}://${config.host}:${config.port}`);
+console.log(`BrewBot Remote API is ready at ${protocol}://${config.host}:${config.port}`);
 
 const readCertificateFile = (path: string) =>
   Effect.tryPromise({
@@ -871,9 +871,9 @@ const moveHostsHomedElsewhere = Effect.fn("Signal.moveHostsHomedElsewhere")(func
       settledBefore,
     );
   }
-  if (moved > 0) console.log(`OpenBot Signal closed ${moved} host sockets that have another Signal home.`);
+  if (moved > 0) console.log(`BrewBot Signal closed ${moved} host sockets that have another Signal home.`);
   if (sentHome > 0)
-    console.log(`OpenBot Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
+    console.log(`BrewBot Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
 });
 let pendingHostHomeCheck: Promise<void> | null = null;
 const checkHostHomes = () => {
@@ -882,7 +882,7 @@ const checkHostHomes = () => {
   pendingHostHomeCheck = controlPlane
     .runPromise(moveHostsHomedElsewhere(signalId))
     .catch(() => {
-      console.error("OpenBot Signal could not check the Signal homes of its hosts.");
+      console.error("BrewBot Signal could not check the Signal homes of its hosts.");
     })
     .finally(() => {
       pendingHostHomeCheck = null;
@@ -895,7 +895,7 @@ function reloadTlsWhenChanged(): Promise<void> {
   pendingReload ??= controlPlane
     .runPromise(reloadTlsEffect())
     .catch(() => {
-      console.error("OpenBot Remote API could not reload its TLS certificate.");
+      console.error("BrewBot Remote API could not reload its TLS certificate.");
     })
     .finally(() => {
       pendingReload = null;
@@ -917,7 +917,7 @@ const reloadTlsEffect = Effect.fn("Signal.reloadTls")(function* () {
     void previous.stop(false);
   }
   certificateHash = nextHash;
-  console.log("OpenBot Remote API reloaded its TLS certificate.");
+  console.log("BrewBot Remote API reloaded its TLS certificate.");
 });
 
 function tlsCertificateHash(): Effect.Effect<string | null> {

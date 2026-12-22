@@ -8,7 +8,7 @@ import { TeamStore } from "../src/main/team-store";
 import { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "../src/main/team-webrtc-host-gateway";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/host-signal-home-follow-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/host-signal-home-follow-e2e");
 const HOST_ID = "host-signal-home-follow-e2e";
 const SIGNAL_URLS = { a: "wss://signal-a.e2e.invalid", b: "wss://signal-b.e2e.invalid" };
 const MOVE_WAIT_MS = 30_000;

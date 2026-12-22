@@ -26,7 +26,7 @@
   animation-delay: var(--brewbot-duration-overlay);
 }
 
-:root[data-openbot-ambient-motion-paused]
+:root[data-brewbot-ambient-motion-paused]
   :is(
     .agent-row-thinking-dots i,
     .agent-activity-shine,
@@ -43,7 +43,7 @@
   animation-play-state: paused;
 }
 
-:root[data-openbot-ambient-motion-paused] .task-list-title[data-showing="task"] .task-list-title-task-text {
+:root[data-brewbot-ambient-motion-paused] .task-list-title[data-showing="task"] .task-list-title-task-text {
   animation-play-state: running, paused;
 }
 

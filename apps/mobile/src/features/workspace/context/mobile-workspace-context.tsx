@@ -110,7 +110,7 @@ import { MEDIA_APPROVAL_CREDITS_CAPABILITY } from "@brewbot/contracts/team-proto
 import { MEMORY_REVIEW_CAPABILITY } from "@brewbot/contracts/team-protocol/memory-review-v1";
 import { NOTIFICATION_RULES_CAPABILITY } from "@brewbot/contracts/team-protocol/notification-rules-v1";
 import { ONEPASSWORD_CONNECTOR_CAPABILITY } from "@brewbot/contracts/team-protocol/onepassword-connector-v1";
-import { OPENBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { OUTLOOK_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/outlook-mcp-v1";
 import { OWNER_TRANSFER_CAPABILITY } from "@brewbot/contracts/team-protocol/owner-transfer-v1";
 import { PASSWORD_MANAGERS_CAPABILITY } from "@brewbot/contracts/team-protocol/password-managers-v1";
@@ -509,7 +509,7 @@ interface DelayedCacheWrite {
 
 const EMPTY_SERVER: MobileServer = {
   id: "unavailable",
-  name: "OpenBot",
+  name: "BrewBot",
   logoKey: null,
   kind: "local",
   state: "connecting",
@@ -1895,7 +1895,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
       supportLog.add(
         "info",
         "connection",
-        `${serverId} host OpenBot ${compatibility.appVersion}, protocol ${compatibility.protocol.minimum}-${compatibility.protocol.maximum}, capabilities: ${compatibility.capabilities.join(" ")}`,
+        `${serverId} host BrewBot ${compatibility.appVersion}, protocol ${compatibility.protocol.minimum}-${compatibility.protocol.maximum}, capabilities: ${compatibility.capabilities.join(" ")}`,
       );
       if (negotiated.update === "client_update_required") {
         throw new Error(sourceText("error.remote.mobileUpdateRequired"));
@@ -3678,7 +3678,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
         canDeleteHostedSites: (serverId) => administers(serverId, HOSTED_SITES_CAPABILITY),
         canManageEmail: (serverId) => administers(serverId, EMAIL_CAPABILITY),
         canManageProviders: (serverId) => administers(serverId, PROVIDERS_ADMIN_CAPABILITY),
-        canManageOpenBotMcp: (serverId) => administers(serverId, OPENBOT_MCP_CAPABILITY),
+        canManageOpenBotMcp: (serverId) => administers(serverId, BREWBOT_MCP_CAPABILITY),
         canManageMcpServers: managesMcp,
         canRelayMcpSignIn: (serverId) =>
           managesMcp(serverId) && hasCapability(capabilities, serverId, SIGN_IN_RELAY_CAPABILITY),

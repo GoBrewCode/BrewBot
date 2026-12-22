@@ -26,7 +26,7 @@ export function createProviderPromptCache(
   status: () => unknown,
 ): () => ProviderPromptCache | undefined {
   const { t } = useText();
-  const calls = (): HostPromptCacheTtlCalls => source()?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostPromptCacheTtlCalls => source()?.calls ?? window.brewbot.hostAdmin;
   const setting = createHostSetting<PromptCacheTtl, PromptCacheTtl>({
     serverId: () => source()?.serverId,
     status,

@@ -11,7 +11,7 @@ import { developerInstructions } from "../src/backend/agent/developer-instructio
 import { toolGuidance } from "../src/backend/agent/tool-guidance";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/chat-chart-agent-bench");
+const OUT = resolve(ROOT, ".brewbot-build/chat-chart-agent-bench");
 
 type Prompt = Readonly<{
   id: string;
@@ -247,7 +247,7 @@ function systemPrompt(): string {
   });
   const sections = [base, ...toolGuidance("openbot", "html_render")];
   if (values.skill)
-    sections.push(readFileSync(resolve(ROOT, "resources/managed-skills/openbot-charts/SKILL.md"), "utf8"));
+    sections.push(readFileSync(resolve(ROOT, "resources/managed-skills/brewbot-charts/SKILL.md"), "utf8"));
   const text = sections.join("\n\n");
   if (!values.replace || !values.with) return text;
   const replacements = decodeTexts(readFileSync(values.with, "utf8"));

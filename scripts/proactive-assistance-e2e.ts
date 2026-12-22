@@ -13,16 +13,16 @@ import { createFormat, TRANSLATED_LOCALES, type TranslatedLocale, translateFor }
 import { followUpSourceStatus } from "@brewbot/team-client/follow-ups";
 import { Effect } from "effect";
 import { sideSessionUsageObserver } from "../src/backend/agent/usage-collection";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { AssistanceRequest } from "../src/backend/follow-ups/assistance-review";
 import { DAY, HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import { prompt } from "../src/backend/follow-ups/review";
 import { FollowUps, type FollowUpsOptions } from "../src/backend/follow-ups/service";
 import type { MailCheck } from "../src/backend/follow-ups/sources";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { otherSchedules, schedules } from "./proactive-assistance-languages";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/proactive-assistance");
+const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-assistance");
 mkdirSync(output, { recursive: true });
 const folder = mkdtempSync(join(output, "state-"));
 let database = new BrewBotDatabase(folder);

@@ -13,7 +13,7 @@ import { RemoteServerManager } from "../src/main/remote-server-manager";
 import { RemoteServerStore } from "../src/main/remote-server-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-connected-devices-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-connected-devices-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const SERVER = join(ROOT, "apps", "auth-api", "scripts", "mobile-connected-devices-server.ts");
 const START_LIMIT_MS = 20_000;

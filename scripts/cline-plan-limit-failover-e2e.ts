@@ -10,7 +10,7 @@ import { CLINE_RECOMMENDED_MODELS_URL } from "../src/backend/cline-free-models";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/cline-plan-limit-failover-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/cline-plan-limit-failover-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-cline-plan-limit-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -22,7 +22,7 @@ const BACKUP = "anthropic/claude-sonnet-5.5";
 const RESET_MS = (8 * 60 + 31) * 60_000;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLINE_PATH = executable;
+process.env.BREWBOT_CLINE_PATH = executable;
 mkdirSync(home, { recursive: true });
 
 const realFetch = globalThis.fetch;
@@ -41,7 +41,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface Prompt {
   model: string;

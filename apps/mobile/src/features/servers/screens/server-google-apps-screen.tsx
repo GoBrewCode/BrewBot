@@ -30,9 +30,9 @@ import {
   useMobileWorkspaceSelector,
 } from "@/features/workspace/context/mobile-workspace-context";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { Calendar, Coins, Gauge, HardDrive, Mail, type OpenBotIcon, Plus } from "@/shared/ui/icons";
+import { type BrewBotIcon, Calendar, Coins, Gauge, HardDrive, Mail, Plus } from "@/shared/ui/icons";
 
-const APP_ROWS: Record<GoogleApp, { label: MobileTextKey; icon: OpenBotIcon }> = {
+const APP_ROWS: Record<GoogleApp, { label: MobileTextKey; icon: BrewBotIcon }> = {
   gmail: { label: "mobile.server.googleApps.app.gmail", icon: Mail },
   calendar: { label: "mobile.server.googleApps.app.calendar", icon: Calendar },
   drive: { label: "mobile.server.googleApps.app.drive", icon: HardDrive },

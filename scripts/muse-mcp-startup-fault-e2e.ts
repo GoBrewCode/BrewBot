@@ -10,7 +10,7 @@ import { type AppServerNotification, getString, isRecord } from "../src/backend/
 
 const museArg = process.argv.slice(2).find((arg) => arg.startsWith("--muse="));
 const executable = museArg ? museArg.slice(7) : join(process.env.HOME ?? "", ".local/bin/muse");
-const out = resolve(import.meta.dirname, "../.openbot-build/muse-mcp-startup-fault-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/muse-mcp-startup-fault-e2e");
 const turnDeadlineMs = 180_000;
 
 interface Step {

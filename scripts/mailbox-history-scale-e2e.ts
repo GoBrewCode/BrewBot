@@ -4,12 +4,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-history-scale-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-history-scale-e2e");
 const SIZES = (process.env.HISTORY_SIZES ?? "10000,70000").split(",").map(Number);
 const AGENTS = 85;
 const CYCLES = Number(process.env.HISTORY_CYCLES ?? 120);

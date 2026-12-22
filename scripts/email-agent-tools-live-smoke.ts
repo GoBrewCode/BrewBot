@@ -10,12 +10,12 @@ import { AgentEmailTools } from "../src/backend/agent/email-tool";
 import { createEmailService } from "../src/main/email/email-service";
 import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-agent-tools-live");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-agent-tools-live");
 const FIRST_SYNC_MS = 300_000;
 const ARRIVAL_MS = 180_000;
 const POLL_MS = 3_000;
-const STALE_FOLDER = /(^|[/.])OpenBot test [0-9a-f]{4}$/u;
-const STALE_SUBJECT = /^(Re: )?OpenBot agent test obtest[0-9a-f]{8}$/u;
+const STALE_FOLDER = /(^|[/.])BrewBot test [0-9a-f]{4}$/u;
+const STALE_SUBJECT = /^(Re: )?BrewBot agent test obtest[0-9a-f]{8}$/u;
 
 const cipher: SecretStorageCipher = {
   canPersist: () => true,
@@ -110,8 +110,8 @@ async function main(): Promise<void> {
   const workspace = join(directory, "workspace");
   await mkdir(workspace, { recursive: true });
   const marker = `obtest${randomBytes(4).toString("hex")}`;
-  const tagName = `OpenBot test ${marker.slice(-4)}`;
-  const folderName = `OpenBot test ${marker.slice(-4)}`;
+  const tagName = `BrewBot test ${marker.slice(-4)}`;
+  const folderName = `BrewBot test ${marker.slice(-4)}`;
   const syncEvents: EmailSyncStatus[][] = [];
   const syncWaiters = new Set<() => void>();
   const service = createEmailService({
@@ -190,7 +190,7 @@ async function main(): Promise<void> {
     const found = [];
     for (const args of [
       { folder, limit: 30 },
-      { folder, query: "OpenBot agent test", limit: 20 },
+      { folder, query: "BrewBot agent test", limit: 20 },
     ]) {
       const answer = await call("email_find", args);
       if (answer.ok)
@@ -200,7 +200,7 @@ async function main(): Promise<void> {
   }
 
   async function findMarker(folder: string) {
-    return (await testThreads(folder, new RegExp(`OpenBot agent test ${marker}$`, "u")))[0] ?? null;
+    return (await testThreads(folder, new RegExp(`BrewBot agent test ${marker}$`, "u")))[0] ?? null;
   }
 
   const state: { firstId: string | null; selfId: string | null; folderMade: boolean; tagMade: boolean } = {
@@ -218,7 +218,7 @@ async function main(): Promise<void> {
     const added = await step("add the mailbox", async () => {
       if (!imap || !smtp) throw new Error("no IMAP or SMTP server was found for this address");
       const result = await Effect.runPromise(
-        service.addAccount({ address, name: "OpenBot Agent Test", username, password, imap, smtp }),
+        service.addAccount({ address, name: "BrewBot Agent Test", username, password, imap, smtp }),
       );
       if (!result.ok) throw new Error(`the mail server refused the mailbox: ${result.error}`);
       return JSON.stringify({ provider: detected.providerId, imap: imap.host, smtp: smtp.host });
@@ -403,7 +403,7 @@ async function main(): Promise<void> {
       await step("email_send to the mailbox itself after the Send press", async () => {
         const plan = await Effect.runPromise(
           tools.planSend(
-            { to: [address], subject: `OpenBot agent test ${marker}`, text: `Test mail ${marker}. You can delete it.` },
+            { to: [address], subject: `BrewBot agent test ${marker}`, text: `Test mail ${marker}. You can delete it.` },
             context,
           ),
         );

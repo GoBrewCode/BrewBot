@@ -38,7 +38,7 @@ const cpuSlowdown = Number(option("cpu") ?? "1");
 assert.ok(Number.isFinite(cpuSlowdown) && cpuSlowdown >= 1, "--cpu takes a slowdown factor, 1 or more.");
 const outName = option("out") ?? "long-transcript-perf";
 assert.match(outName, /^\w[\w.-]*$/, "--out takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", outName);
+const OUT = resolve(ROOT, ".brewbot-build", outName);
 const browserExecutable = option("browser-executable");
 const phases = new Set((option("phases") ?? "history,wheel,stream").split(","));
 assert.ok(

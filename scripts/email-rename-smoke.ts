@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
-const REPORT_DIRECTORY = join(".openbot-build", "email-rename-smoke");
+const REPORT_DIRECTORY = join(".brewbot-build", "email-rename-smoke");
 
 interface Step {
   name: string;
@@ -27,19 +27,19 @@ function escaped(text: string): string {
 }
 
 async function accountName(page: Page, accountId: string): Promise<string | null> {
-  const overview = await page.evaluate(() => window.openbot.email.overview());
+  const overview = await page.evaluate(() => window.brewbot.email.overview());
   return overview.accounts.find((entry) => entry.id === accountId)?.name ?? null;
 }
 
 async function main(): Promise<void> {
   const page = await appPage();
-  const overview = await page.evaluate(() => window.openbot.email.overview());
+  const overview = await page.evaluate(() => window.brewbot.email.overview());
   const wanted = process.env.EMAIL_SMOKE_ADDRESS;
   const account = overview.accounts.find((entry) => wanted === undefined || entry.address === wanted);
   if (!account) throw new Error("the app has no mailbox");
   const address = account.address;
   const original = account.name;
-  const name = `OpenBot rename smoke ${randomBytes(4).toString("hex")}`;
+  const name = `BrewBot rename smoke ${randomBytes(4).toString("hex")}`;
   const steps: Step[] = [];
 
   async function step(title: string, run: () => Promise<void>): Promise<boolean> {
@@ -100,7 +100,7 @@ async function main(): Promise<void> {
       }));
   } finally {
     if ((await accountName(page, account.id)) !== original)
-      await page.evaluate(({ accountId, name }) => window.openbot.email.updateAccount({ accountId, name }), {
+      await page.evaluate(({ accountId, name }) => window.brewbot.email.updateAccount({ accountId, name }), {
         accountId: account.id,
         name: original,
       });

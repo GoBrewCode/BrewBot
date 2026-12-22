@@ -7,7 +7,7 @@ import { articleGradient, articleGradientUniforms } from "./src/lib/article-grad
 
 declare global {
   interface Window {
-    openBotContentImage?: { render: (job: ContentImageRenderJob) => Promise<string> };
+    brewBotContentImage?: { render: (job: ContentImageRenderJob) => Promise<string> };
   }
 }
 
@@ -15,7 +15,7 @@ const SCRIM_COLOR = "26, 26, 26";
 const TITLE_MAX_LINES = 3;
 const TITLE_MAX_LINES_WITH_LOCKUP = 2;
 
-window.openBotContentImage = { render: renderContentImage };
+window.brewBotContentImage = { render: renderContentImage };
 
 const WEBP_QUALITY = 0.9;
 
@@ -150,7 +150,7 @@ function drawLockup(context: CanvasRenderingContext2D, job: ContentImageJob, loc
   context.fillStyle = "rgba(255, 255, 255, 0.86)";
   context.textAlign = "center";
   const nameBaseline = logoTop + logoSize + nameGap + nameSize * 0.9;
-  context.fillText(lockup.left?.name ?? "OpenBot", left + logoSize / 2, nameBaseline);
+  context.fillText(lockup.left?.name ?? "BrewBot", left + logoSize / 2, nameBaseline);
   context.fillText(lockup.rivalName, right + logoSize / 2, nameBaseline);
 
   const center = x + padX + column + vsMargin + vsWidth / 2;

@@ -7,11 +7,11 @@ import { Effect, Exit } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-launch-sign-in-recheck-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-launch-sign-in-recheck-e2e");
 const RECOVERY_WAIT_MS = 30_000;
 const PI_VERSION_DELAY_MS = 7_000;
 const SHORT_SERIES_WAIT_MS = 75_000;
@@ -117,21 +117,21 @@ const slowPi = join(root, "bin", "pi");
 const report: Report = { passed: false };
 const saved = {
   GEMINI_HOME: process.env.GEMINI_HOME,
-  OPENBOT_ANTIGRAVITY_PATH: process.env.OPENBOT_ANTIGRAVITY_PATH,
+  BREWBOT_ANTIGRAVITY_PATH: process.env.BREWBOT_ANTIGRAVITY_PATH,
   FAKE_AGY_LOG: process.env.FAKE_AGY_LOG,
   FAKE_AGY_SIGNED_IN: process.env.FAKE_AGY_SIGNED_IN,
   FAKE_AGY_OFFLINE: process.env.FAKE_AGY_OFFLINE,
-  OPENBOT_PI_PATH: process.env.OPENBOT_PI_PATH,
-  OPENBOT_GROK_PATH: process.env.OPENBOT_GROK_PATH,
+  BREWBOT_PI_PATH: process.env.BREWBOT_PI_PATH,
+  BREWBOT_GROK_PATH: process.env.BREWBOT_GROK_PATH,
   PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR,
 };
 process.env.GEMINI_HOME = join(root, "gemini");
-delete process.env.OPENBOT_ANTIGRAVITY_PATH;
+delete process.env.BREWBOT_ANTIGRAVITY_PATH;
 process.env.FAKE_AGY_LOG = log;
 process.env.FAKE_AGY_SIGNED_IN = signedInFile;
 process.env.FAKE_AGY_OFFLINE = offlineFile;
-process.env.OPENBOT_PI_PATH = slowPi;
-process.env.OPENBOT_GROK_PATH = join(root, "bin", "missing-grok");
+process.env.BREWBOT_PI_PATH = slowPi;
+process.env.BREWBOT_GROK_PATH = join(root, "bin", "missing-grok");
 process.env.PI_CODING_AGENT_DIR = join(root, "pi-agent");
 
 async function starts(): Promise<number> {

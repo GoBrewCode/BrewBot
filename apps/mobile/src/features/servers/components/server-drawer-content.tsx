@@ -60,6 +60,7 @@ import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
   Bot,
+  type BrewBotIcon,
   CalendarClock,
   ChartArea,
   Check,
@@ -71,7 +72,6 @@ import {
   ListChecks,
   Mail,
   Monitor,
-  type OpenBotIcon,
   Pin,
   PinOff,
   Plus,
@@ -723,7 +723,7 @@ export const ServerDrawerContent = memo(function ServerDrawerContent({
 });
 
 interface DrawerTool {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   value?: string | null;
   accentValue?: boolean;
@@ -958,7 +958,7 @@ function DrawerEditRow({
   onMove,
   onPinnedChange,
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   pinned: boolean;
   canMoveUp: boolean;
@@ -1069,7 +1069,7 @@ function DrawerDivider() {
 
 interface DrawerRowProps {
   selected: boolean;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   value?: string | null;
   accentValue?: boolean;

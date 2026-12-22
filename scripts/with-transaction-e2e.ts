@@ -4,12 +4,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { withDatabaseTransaction } from "../src/backend/agent/conversation-runtime";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRows, requiredNumberColumn, requiredStringColumn } from "../src/backend/database/database-rows";
 import { withTransaction, withTransactionAsync } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/with-transaction");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/with-transaction");
 const root = await mkdtemp(join(tmpdir(), "openbot-with-transaction-"));
 const userData = join(root, "user-data");
 

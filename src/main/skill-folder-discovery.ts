@@ -83,7 +83,7 @@ const skillFoldersEffect = Effect.fn("SkillFolder.skillFolders")(function* (
     }
     const names = entries
       .map((entry) => entry.name)
-      .filter((name) => !name.startsWith(".") && !name.includes(".openbot-") && !exclude.has(name))
+      .filter((name) => !name.startsWith(".") && !name.includes(".brewbot-") && !exclude.has(name))
       .sort()
       .slice(0, MAX_SKILLS_PER_FOLDER);
     for (const name of names) {

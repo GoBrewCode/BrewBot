@@ -9,7 +9,7 @@ export const messages = {
   "error.host.runtimeNotInstalled": "סביבת הריצה של שולחן עבודה מרוחק אינה מותקנת.",
   "error.host.setupUnavailable": "הגדרת ההרשאות אינה זמינה.",
   "error.host.accountChangedDuringUpdate": "החשבון המחובר השתנה בזמן עדכון השרת הזה.",
-  "error.host.nameBeforePublish": "יש לתת ל-OpenBot הזה שם לפני הפרסום.",
+  "error.host.nameBeforePublish": "יש לתת ל-BrewBot הזה שם לפני הפרסום.",
   "error.host.memberNotFound": "החבר המרוחק לא קיים.",
   "error.host.publishBeforeInvite": "יש להפוך את BrewBot הזה לציבורי לפני יצירת הזמנה.",
   "error.host.teamAccessUnavailable": "הגישה לצוות שלך אינה זמינה.",

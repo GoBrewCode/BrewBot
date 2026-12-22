@@ -12,7 +12,7 @@ declare global {
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/voice-dictation-silent-microphone");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/voice-dictation-silent-microphone");
 const AGENT = "Chief";
 const MICROPHONE = "Muted Test Microphone";
 const SILENT_TEXT = `The microphone “${MICROPHONE}” sent no sound.`;

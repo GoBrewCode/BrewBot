@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import { useLiquidGlass } from "@/shared/lib/use-liquid-glass";
-import { type OpenBotIcon, X } from "@/shared/ui/icons";
+import { type BrewBotIcon, X } from "@/shared/ui/icons";
 import { ChatGlassButton, ChatGlassIconButton, ChatGlassLabel } from "./chat-glass-icon-button";
 
 const GLASS_FALLBACK = "rgba(255, 255, 255, 0.14)";
@@ -22,7 +22,7 @@ export interface AttachmentPreview {
 
 export interface AttachmentPreviewAction {
   label: string;
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   onPress: () => void;
   variant?: "secondary" | "danger-soft";
   disabled?: boolean;

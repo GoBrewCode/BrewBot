@@ -8,7 +8,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-reply-before-step-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-reply-before-step-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-reply-before-step-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -40,7 +40,7 @@ const WAKE_SHAPES = [
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = executable;
+process.env.BREWBOT_ANTIGRAVITY_PATH = executable;
 mkdirSync(home, { recursive: true });
 await installFakeAgent(executable, "antigravity-reply-before-step", { FAKE_LOG: logPath });
 
@@ -48,7 +48,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 
 const unused = () => Effect.die(new Error("Not used by this check."));

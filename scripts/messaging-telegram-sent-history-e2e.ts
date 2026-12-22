@@ -15,6 +15,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
@@ -25,10 +26,9 @@ import {
   TelegramCallError,
 } from "../src/backend/messaging/messaging-types";
 import { telegramDriver } from "../src/backend/messaging/telegram/telegram-driver";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-place-history-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/messaging-place-history-e2e");
 const REPORT = join(OUT, "telegram-sent-history.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-telegram-sent-history-"));
 const userData = join(root, "user-data");
@@ -258,7 +258,7 @@ try {
       const own = messages.find((message) => message.id === reportId);
       assert.ok(own, `The sent post is missing from the history: ${JSON.stringify(messages)}`);
       assert.equal(own.text, "Daily report: 3 tasks done.");
-      assert.equal(own.author, "OpenBot");
+      assert.equal(own.author, "BrewBot");
       return { messages };
     });
 

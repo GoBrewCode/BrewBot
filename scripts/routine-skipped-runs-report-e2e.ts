@@ -10,14 +10,14 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { openFixture as openRoutineFixture } from "./routine-scheduler-fixture";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "routine-skipped-runs-report-e2e");
+const OUT = join(ROOT, ".brewbot-build", "routine-skipped-runs-report-e2e");
 const STEP = 5 * 60_000;
-const NOTE_START = "OpenBot note, not from the user:";
+const NOTE_START = "BrewBot note, not from the user:";
 const RUN_OPEN_REASON = sourceText("status.agent.routineSkippedRunOpen");
 const RUN_QUEUED_REASON = sourceText("status.agent.routineSkippedRunQueued");
 const RUN_WAITS_USAGE_LIMIT_REASON = sourceText("status.agent.routineSkippedRunWaitsUsageLimit");
 const UNKNOWN_CAUSE_REASON =
-  "Skipped: OpenBot did not start the routine at the scheduled time. OpenBot does not know why.";
+  "Skipped: BrewBot did not start the routine at the scheduled time. BrewBot does not know why.";
 
 type Fixture = Awaited<ReturnType<typeof openFixture>>;
 
@@ -192,7 +192,7 @@ async function skippedAtStartup(): Promise<CaseDetails> {
     assert.ok(note, "The run after the restart gets the skip note.");
     assert.ok(
       note.includes(UNKNOWN_CAUSE_REASON) && !note.includes("was closed"),
-      "The note gives no cause that OpenBot does not know.",
+      "The note gives no cause that BrewBot does not know.",
     );
     assert.deepEqual(fixture.errors, []);
     return { skipped, note };

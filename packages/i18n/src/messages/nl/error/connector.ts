@@ -78,15 +78,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "Het verbindingsbestand van 1Password is onleesbaar.",
   "error.connector.onePasswordFileTooLarge": "Het verbindingsbestand van 1Password is te groot.",
   "error.connector.bitwardenFailed":
-    "Kan Bitwarden niet lezen. Installeer de bw-CLI, log in, ontgrendel deze en maak één map met de naam Shared with OpenBot. Verbind met een nieuwe sessiesleutel.",
+    "Kan Bitwarden niet lezen. Installeer de bw-CLI, log in, ontgrendel deze en maak één map met de naam Shared with BrewBot. Verbind met een nieuwe sessiesleutel.",
   "error.connector.bitwardenCliMissing":
     "BrewBot kan de Bitwarden CLI niet vinden. Installeer bw, controleer dat het in een nieuwe terminal werkt en maak daarna opnieuw verbinding.",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden moet precies één map met de naam Shared with OpenBot hebben. Maak die map of verwijder de extra map en maak daarna opnieuw verbinding.",
+    "Bitwarden moet precies één map met de naam Shared with BrewBot hebben. Maak die map of verwijder de extra map en maak daarna opnieuw verbinding.",
   "error.connector.bitwardenHostInput":
     "Voer een HTTPS-serveradres, de client_id en client_secret van de API-sleutel en het hoofdwachtwoord in.",
   "error.connector.bitwardenHostFailed":
-    "Kan Bitwarden niet openen op deze server. Controleer het serveradres, de API-sleutel en het hoofdwachtwoord, en zorg dat één map de naam Shared with OpenBot heeft. Verbind daarna opnieuw.",
+    "Kan Bitwarden niet openen op deze server. Controleer het serveradres, de API-sleutel en het hoofdwachtwoord, en zorg dat één map de naam Shared with BrewBot heeft. Verbind daarna opnieuw.",
   "error.connector.bitwardenHostSignInFailed":
     "Kan niet inloggen bij Bitwarden op deze server. Controleer het serveradres en de API-sleutel en verbind opnieuw.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -115,5 +115,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "Het Proton Pass-verbindingsbestand is onleesbaar.",
   "error.connector.protonPassSignInTimeout": "Het aanmelden bij Proton duurde te lang. Verbind opnieuw.",
   "error.connector.protonPassSetupFailed":
-    "Kan de kluis Shared with OpenBot of de toegangssleutel ervan niet maken in Proton Pass. Verbind opnieuw.",
+    "Kan de kluis Shared with BrewBot of de toegangssleutel ervan niet maken in Proton Pass. Verbind opnieuw.",
 } as const satisfies PartialTranslation<typeof source>;

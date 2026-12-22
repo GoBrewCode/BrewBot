@@ -8,7 +8,7 @@ import { RemoteComputerUse } from "../src/main/client-computer-use";
 import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-browser-setup");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-browser-setup");
 const AGENT_ID = "agent-ada";
 const DRIVER_HINT =
   "The driver could not prove this page belongs to that window, so it did nothing. Bind again with get_browser_state, using the browser's main window and pid, not a helper.";
@@ -145,7 +145,7 @@ async function main(): Promise<void> {
     endpoint: { kind: "unix-socket", directory: join(directory, "s") },
     stateDirectory: join(directory, "d"),
     supported: true,
-    hostBundleId: "run.openbot.computer-use-browser-setup-e2e",
+    hostBundleId: "run.brewbot.computer-use-browser-setup-e2e",
     platform: "linux",
     readPermissions: async () => [],
   });

@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/unread-jump-progress-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/unread-jump-progress-e2e");
 const STORY = "conversation-conversation--progress-reply-while-reading-long-history";
 const SCROLL = ".conversation-scroll";
 const ANSWER = '[data-chat-search-message="progress-reply-turn:assistant"]';

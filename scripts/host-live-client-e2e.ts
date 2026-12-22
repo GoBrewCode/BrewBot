@@ -20,7 +20,7 @@ import {
 } from "../src/main/host-live-connection";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "host-live-client");
+const OUT = join(ROOT, ".brewbot-build", "host-live-client");
 const HOST_ID = "host-live-client-e2e";
 const FIRST_CREDENTIAL = "host-live-client-first-credential-0123456789";
 const SECOND_CREDENTIAL = "host-live-client-second-credential-0123456789";

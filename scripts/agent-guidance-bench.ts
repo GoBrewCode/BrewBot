@@ -9,7 +9,7 @@ import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-guidance-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-guidance-bench");
 const argument = (name: string) => process.argv.find((entry) => entry.startsWith(`--${name}=`))?.slice(name.length + 3);
 const root = resolve(argument("root") ?? resolve(import.meta.dirname, ".."));
 const label = argument("label") ?? "current";
@@ -20,7 +20,7 @@ const maxTurns = Number(argument("max-turns") ?? "14");
 const scenarioFilter = argument("scenarios")?.split(",");
 
 const instructionsModule = await import(join(root, "src/backend/agent/developer-instructions.ts"));
-const personalityModule = await import(join(root, "src/backend/agent/openbot-personality.ts"));
+const personalityModule = await import(join(root, "src/backend/agent/brewbot-personality.ts"));
 const compactionReminder = (sample: string): string =>
   typeof personalityModule.compactionLanguageReminder === "function"
     ? personalityModule.compactionLanguageReminder(personalityModule.userLanguageSample(sample))
@@ -269,7 +269,7 @@ const textResult = (value: unknown): CallToolResult => ({
   content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }],
 });
 
-function openBotHandler(scenario: Scenario, calls: ToolUse[]) {
+function brewBotHandler(scenario: Scenario, calls: ToolUse[]) {
   return async (name: string, input: unknown): Promise<CallToolResult> => {
     calls.push({ name, input });
     if (name === "list_agents")
@@ -373,7 +373,7 @@ async function runOne(scenario: Scenario, index: number, cliPath: string): Promi
   const prompt = [teammates, scenario.prompt(compactionReminder)].filter(Boolean).join("\n\n");
   const openbot = createSdkMcpServer({
     name: "openbot",
-    tools: claudeBrewBotTools(openBotHandler(scenario, record.openbotCalls)),
+    tools: claudeBrewBotTools(brewBotHandler(scenario, record.openbotCalls)),
   });
   try {
     const messages = query({

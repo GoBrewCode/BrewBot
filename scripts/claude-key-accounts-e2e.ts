@@ -14,7 +14,7 @@ import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backe
 import { ProviderCredentialStore } from "../src/main/provider-credential-store";
 import { readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-key-accounts-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-key-accounts-e2e");
 const GOOD_KEY = "sk-ant-e2e-good-41c7d2";
 const SECOND_GOOD_KEY = "sk-ant-e2e-second-9e10aa";
 const BAD_KEY = "sk-ant-e2e-refused-77f0";

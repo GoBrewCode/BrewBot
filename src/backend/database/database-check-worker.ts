@@ -2,7 +2,7 @@ import { basename } from "node:path";
 import { Worker } from "node:worker_threads";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
-import { DamagedDatabaseError } from "../openbot-database-schema";
+import { DamagedDatabaseError } from "../brewbot-database-schema";
 
 const logger = createBrewBotLogger("database-check");
 

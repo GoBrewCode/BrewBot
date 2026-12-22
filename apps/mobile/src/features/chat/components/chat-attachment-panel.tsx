@@ -23,7 +23,7 @@ import { NATIVE_BAR_HEIGHT } from "@/shared/lib/native-bar";
 import { isAndroid } from "@/shared/lib/platform";
 import { useText } from "@/shared/lib/text";
 import { END_X } from "@/shared/lib/text-direction";
-import { Camera, Images, type OpenBotIcon, Paperclip, Sparkles } from "@/shared/ui/icons";
+import { type BrewBotIcon, Camera, Images, Paperclip, Sparkles } from "@/shared/ui/icons";
 import { saveCameraPreviewSize, useCameraPreferences } from "../model/camera-preferences";
 import { documentScannerAvailable, type ScannedPage } from "../model/document-scanner";
 import { ChatCameraContent } from "./chat-camera-panel";
@@ -74,7 +74,7 @@ function AttachmentOption({
   disabled: boolean;
   foreground: ViewStyle["backgroundColor"];
   glyph?: ReactNode;
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   index: number;
   label: string;
   onPress: () => void;

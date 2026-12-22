@@ -55,8 +55,8 @@ const SSH_OPTIONS = [
 const MIRROR_EXCLUDES = [
   ".git",
   "node_modules",
-  ".openbot",
-  ".openbot-build",
+  ".brewbot",
+  ".brewbot-build",
   ".wrangler",
   "out-dev-app",
   "out-dev-test-client",
@@ -67,7 +67,7 @@ const MIRROR_EXCLUDES = [
 ];
 const REMOTE_WATCHER = `
 const { watch } = require("node:fs");
-const skipped = /(^|\\/)(\\.git|node_modules|\\.openbot|\\.openbot-build|\\.wrangler|out-dev-app|out-dev-test-client|\\.expo)(\\/|$)|^apps\\/mobile\\/(ios|android)\\//;
+const skipped = /(^|\\/)(\\.git|node_modules|\\.brewbot|\\.brewbot-build|\\.wrangler|out-dev-app|out-dev-test-client|\\.expo)(\\/|$)|^apps\\/mobile\\/(ios|android)\\//;
 watch(".", { recursive: true }, (_event, file) => {
   if (file && !skipped.test(file)) process.stdout.write(file + "\\n");
 });
@@ -291,7 +291,7 @@ function runLocal(command: string, args: string[], cwd: string, failure: string)
 }
 
 function mirrorRoot(): string {
-  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "OpenBot", "dev-remote");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "BrewBot", "dev-remote");
   const cache = process.env.XDG_CACHE_HOME?.trim();
   return join(cache && isAbsolute(cache) ? cache : join(homedir(), ".cache"), "openbot", "dev-remote");
 }

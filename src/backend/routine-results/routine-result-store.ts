@@ -7,10 +7,10 @@ import {
   type RoutineResultDestination,
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRow, databaseRows } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export interface RoutineResultOutgoing {
   runId: string;

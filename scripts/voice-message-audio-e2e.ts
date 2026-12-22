@@ -11,14 +11,14 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
     voiceMessageAudioE2E?: { arm: () => void };
     voiceMessageFirstText?: Record<string, string>;
     voiceMessageFirstTextStop?: () => void;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/voice-message-audio");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/voice-message-audio");
 const AGENT = "Research";
 const AGENT_ID = "research";
 const runtimeArgument = process.argv.find((argument) => argument.startsWith("--runtime="))?.slice("--runtime=".length);
@@ -102,12 +102,12 @@ async function useOpenMicrophone(page: Page): Promise<void> {
   });
   if (!changed) return;
   await page.reload();
-  await page.waitForFunction(() => typeof window.openbot?.agent?.listAgents === "function");
+  await page.waitForFunction(() => typeof window.brewbot?.agent?.listAgents === "function");
 }
 
 async function installMicrophone(page: Page): Promise<void> {
   await page.evaluate(async (text) => {
-    const speech = await window.openbot.voice.speak({ text, language: "en" });
+    const speech = await window.brewbot.voice.speak({ text, language: "en" });
     const context = new AudioContext();
     const samples = new Int16Array(speech.pcm.buffer, speech.pcm.byteOffset, speech.pcm.byteLength / 2);
     const buffer = context.createBuffer(1, samples.length, speech.sampleRate);
@@ -174,7 +174,7 @@ const pillState = (page: Page) =>
 const latestMessages = (page: Page, scope: string): Promise<ConversationMessage[]> =>
   page.evaluate(
     async ({ agentId, scope }) =>
-      (await window.openbot.agent.readConversationPage({ agentId, anchor: { type: "latest" }, limit: 20 }, scope))
+      (await window.brewbot.agent.readConversationPage({ agentId, anchor: { type: "latest" }, limit: 20 }, scope))
         .messages,
     { agentId: AGENT_ID, scope },
   );
@@ -193,10 +193,10 @@ const watchFirstUserText = (page: Page, scope: string) =>
           if (message.author === "user" && !(message.id in seen)) seen[message.id] = message.text;
         }
       };
-      window.voiceMessageFirstTextStop = window.openbot.agent.onEvent((event) => {
+      window.voiceMessageFirstTextStop = window.brewbot.agent.onEvent((event) => {
         if (event.type === "conversation-page" && event.page.agentId === agentId) record(event.page.messages);
         if (event.type === "conversation-invalidated" && event.agentId === agentId) {
-          void window.openbot.agent
+          void window.brewbot.agent
             .readConversationPage({ agentId, anchor: { type: "latest" }, limit: 5 }, scope)
             .then((page) => record(page.messages));
         }
@@ -307,7 +307,7 @@ function draftEntries(record: DevInstanceRecord): string[] {
 async function textTurnMs(page: Page): Promise<{ firstReplyMs: number | null; reply: string | null }> {
   const before = new Set((await latestMessages(page, "local")).map((message) => message.id));
   const started = Date.now();
-  await page.evaluate(({ agentId, text }) => window.openbot.agent.sendMessage({ agentId, text }, "local"), {
+  await page.evaluate(({ agentId, text }) => window.brewbot.agent.sendMessage({ agentId, text }, "local"), {
     agentId: AGENT_ID,
     text: QUESTION,
   });
@@ -331,7 +331,7 @@ async function transcribeMs(page: Page, url: string): Promise<{ ms: number; text
   return page.evaluate(async (target) => {
     const audio = new Uint8Array(await (await fetch(target)).arrayBuffer());
     const started = performance.now();
-    const { text } = await window.openbot.voice.transcribe({ audio });
+    const { text } = await window.brewbot.voice.transcribe({ audio });
     return { ms: Math.round(performance.now() - started), text };
   }, url);
 }
@@ -346,7 +346,7 @@ const median = (values: number[]) => {
       : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
 };
 
-const original = (await host.evaluate(() => window.openbot.agent.listAgents("local"))).find(
+const original = (await host.evaluate(() => window.brewbot.agent.listAgents("local"))).find(
   (agent) => agent.id === AGENT_ID,
 );
 assert.ok(original, `The host has no agent ${AGENT_ID}.`);
@@ -354,7 +354,7 @@ const originalProvider = original.provider;
 assert.ok(isKnownAgentProvider(originalProvider), `The agent ${AGENT_ID} has no known provider.`);
 await host.waitForFunction(
   async (runtime) =>
-    (await window.openbot.agent.listModels("local")).some(
+    (await window.brewbot.agent.listModels("local")).some(
       (model) => model.provider === runtime.provider && model.id === runtime.model,
     ),
   HEARING_RUNTIME,
@@ -363,7 +363,7 @@ await host.waitForFunction(
 const restoreAgent = () =>
   host.evaluate(
     ({ agentId, provider, model, reasoningEffort }) =>
-      window.openbot.agent.updateAgent({ agentId, provider, model, reasoningEffort }, "local"),
+      window.brewbot.agent.updateAgent({ agentId, provider, model, reasoningEffort }, "local"),
     {
       agentId: AGENT_ID,
       provider: originalProvider,
@@ -372,18 +372,18 @@ const restoreAgent = () =>
     },
   );
 
-const originalVoiceAudio = await host.evaluate(() => window.openbot.hostAdmin.getVoiceAudio("local"));
+const originalVoiceAudio = await host.evaluate(() => window.brewbot.hostAdmin.getVoiceAudio("local"));
 const setVoiceAudio = (enabled: boolean) =>
-  host.evaluate((change) => window.openbot.hostAdmin.setVoiceAudio(change, "local"), {
+  host.evaluate((change) => window.brewbot.hostAdmin.setVoiceAudio(change, "local"), {
     provider: HEARING_RUNTIME.provider,
     enabled,
   });
 const hostHears = async () =>
-  (await host.evaluate(() => window.openbot.agent.listModels("local"))).some(
+  (await host.evaluate(() => window.brewbot.agent.listModels("local"))).some(
     (model) => model.provider === HEARING_RUNTIME.provider && model.id === HEARING_RUNTIME.model && model.hearsAudio,
   );
 const useHearingRuntime = () =>
-  host.evaluate(({ agentId, runtime }) => window.openbot.agent.updateAgent({ agentId, ...runtime }, "local"), {
+  host.evaluate(({ agentId, runtime }) => window.brewbot.agent.updateAgent({ agentId, ...runtime }, "local"), {
     agentId: AGENT_ID,
     runtime: HEARING_RUNTIME,
   });
@@ -441,7 +441,7 @@ async function checkHearingPath(clientInstance: DevInstanceRecord): Promise<void
     { off, on, hearsWhenOff },
   );
 
-  const hostModels = await host.evaluate(() => window.openbot.agent.listModels("local"));
+  const hostModels = await host.evaluate(() => window.brewbot.agent.listModels("local"));
   const hearing = hostModels.filter((model) => model.hearsAudio).map((model) => `${model.provider}:${model.id}`);
   check(
     "models: the host marks only models that hear audio",
@@ -455,19 +455,19 @@ async function checkHearingPath(clientInstance: DevInstanceRecord): Promise<void
   report.local = local;
   checkAudioTurn("local", local);
 
-  const remote = (await client.evaluate(() => window.openbot.servers.list())).find(
+  const remote = (await client.evaluate(() => window.brewbot.servers.list())).find(
     (server) => server.kind === "remote" && server.state === "online",
   );
   assert.ok(remote, "The test client has no online remote server.");
-  await client.evaluate((id) => window.openbot.servers.select(id), remote.id);
+  await client.evaluate((id) => window.brewbot.servers.select(id), remote.id);
   const memberRead = await client
-    .evaluate((scope) => window.openbot.hostAdmin.getVoiceAudio(scope), remote.id)
+    .evaluate((scope) => window.brewbot.hostAdmin.getVoiceAudio(scope), remote.id)
     .then(
       () => "read",
       (error: unknown) => String(error),
     );
   check("remote: a member cannot read the switch of the server", /Administrator access/u.test(memberRead), memberRead);
-  const clientModels = await client.evaluate((scope) => window.openbot.agent.listModels(scope), remote.id);
+  const clientModels = await client.evaluate((scope) => window.brewbot.agent.listModels(scope), remote.id);
   check(
     "remote: the client sees which models hear audio",
     clientModels.some(

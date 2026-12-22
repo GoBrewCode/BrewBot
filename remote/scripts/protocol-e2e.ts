@@ -11,7 +11,7 @@ import { IngressQueue, queueRouteKey } from "../api/src/ingress-queue";
 import { SignalService } from "../api/src/signal-service";
 import { RemoteTokenError } from "../api/src/tokens";
 
-const OUT = resolve(import.meta.dirname, "../../.openbot-build/remote-protocol-e2e");
+const OUT = resolve(import.meta.dirname, "../../.brewbot-build/remote-protocol-e2e");
 const checks: Array<{ name: string; passed: boolean; error?: string }> = [];
 
 function check(name: string, run: () => void | Promise<void>): Promise<void> {

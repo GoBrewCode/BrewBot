@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "การควบคุมระยะไกล",
   "remoteDesktop.displayLabel": "จอแสดงผลระยะไกล",
   "remoteDesktop.selectDisplay": "เลือกจอแสดงผล",
-  "remoteDesktop.backToOpenBot": "กลับไปที่ BrewBot",
+  "remoteDesktop.backToBrewBot": "กลับไปที่ BrewBot",
   "remoteDesktop.disconnect": "ตัดการเชื่อมต่อ",
   "remoteDesktop.viewerTitle": "เดสก์ท็อประยะไกล Sunshine",
   "remoteDesktop.viewerLoadFailed": "โหลดตัวดู Moonlight ไม่ได้",

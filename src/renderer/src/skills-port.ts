@@ -63,7 +63,7 @@ export interface SkillsPort {
 }
 
 export function skillsPort(): SkillsPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export type SkillCatalogCalls = Pick<SkillsPort["skills"], "get" | "list">;

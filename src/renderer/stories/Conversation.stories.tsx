@@ -36,7 +36,7 @@ import {
   STORY_QUEUES,
   STORY_REPLY_QUOTE_BODY,
 } from "./fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 const storyAttachment = CONVERSATION_STORY_ATTACHMENT;
 const messages = CONVERSATION_STORY_MESSAGES;
@@ -95,8 +95,8 @@ const imageGenerationMessages: RendererAgentMessage[] = [
   },
 ];
 
-const generatedImagePreview = new URL("../src/assets/openbot-logo-production.png", import.meta.url).href;
-const generatedImagePreviewAlternate = new URL("../src/assets/openbot-logo-dev.png", import.meta.url).href;
+const generatedImagePreview = new URL("../src/assets/brewbot-logo-production.png", import.meta.url).href;
+const generatedImagePreviewAlternate = new URL("../src/assets/brewbot-logo-dev.png", import.meta.url).href;
 const generatedImageAttachment: AttachmentSummary = {
   id: "generated-image-in-chat",
   name: "generated-image.png",
@@ -231,9 +231,9 @@ const agentMessageGalleryMessages: RendererAgentMessage[] = [
     body: [
       "## Links and references",
       "",
-      "Review [OpenBot documentation](https://openbot.run/docs), the [Kobalte guide](https://kobalte.dev/docs/core/overview/introduction), and https://zaidan.carere.dev/docs/components/kobalte/bubble.",
+      "Review [BrewBot documentation](https://openbot.run/docs), the [Kobalte guide](https://kobalte.dev/docs/core/overview/introduction), and https://zaidan.carere.dev/docs/components/kobalte/bubble.",
       "",
-      "You can also open [ConversationView.tsx](/Users/test/OpenBot/src/renderer/src/features/conversation/ConversationView.tsx), ask @Research, or inspect the attached source file below.",
+      "You can also open [ConversationView.tsx](/Users/test/BrewBot/src/renderer/src/features/conversation/ConversationView.tsx), ask @Research, or inspect the attached source file below.",
       "",
       `Attachment reference: ${serializeAttachmentReference(storyAttachment.name, storyAttachment.id)}.`,
       "",
@@ -523,7 +523,7 @@ const markdownImageMessages: RendererAgentMessage[] = [
       "",
       `![Development logo](${generatedImagePreviewAlternate})`,
       "",
-      `![](${new URL("../src/assets/openbot-logo-preview.png", import.meta.url).href})`,
+      `![](${new URL("../src/assets/brewbot-logo-preview.png", import.meta.url).href})`,
     ].join("\n"),
     time: "10:03",
     kind: "text",
@@ -531,7 +531,7 @@ const markdownImageMessages: RendererAgentMessage[] = [
 ];
 
 const archiveFile =
-  "/Users/demo/OpenBot/Agents/diagnostics-8f4e3a9d/maintenance/sensor-reports/annual-inspection/2026-10-19/archive-before-calibration/raw-measurement-summary-for-test-station-47.json";
+  "/Users/demo/BrewBot/Agents/diagnostics-8f4e3a9d/maintenance/sensor-reports/annual-inspection/2026-10-19/archive-before-calibration/raw-measurement-summary-for-test-station-47.json";
 
 const replyQuoteMessages: RendererAgentMessage[] = [
   {
@@ -1069,7 +1069,7 @@ function MockedConversation(props: {
   conversationError?: string;
   replyToMessageId?: string;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot();
   const controller = createConversationController({ onTypingChange: props.args.onTypingChange });
   const previewUrls = new Set<string>();
@@ -1125,7 +1125,7 @@ function MockedConversation(props: {
       setFirstUnreadMessageId(messageId);
     },
   );
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   if (props.takeoverStateGallery) {
     onSettled(() => {
       const mount = storyFrameElement?.querySelector<HTMLElement>(".conversation-scroll") ?? null;
@@ -1173,7 +1173,7 @@ function MockedConversation(props: {
     if (takeoverGalleryScrollTimer !== undefined) window.clearTimeout(takeoverGalleryScrollTimer);
     for (const previewUrl of previewUrls) URL.revokeObjectURL(previewUrl);
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <div ref={setStoryFrameElement} class="conversation-story-frame">

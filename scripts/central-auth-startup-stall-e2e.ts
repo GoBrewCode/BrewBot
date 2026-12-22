@@ -7,7 +7,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "central-auth-startup-stall-e2e");
+const OUT = join(ROOT, ".brewbot-build", "central-auth-startup-stall-e2e");
 const STARTUP_WINDOW_MS = 1_000;
 const REQUEST_TIMEOUT_MS = 300;
 const BLOCK_MS = 2_000;

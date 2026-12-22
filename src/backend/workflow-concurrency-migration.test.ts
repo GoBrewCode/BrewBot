@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./brewbot-database-schema";
 import { migration as concurrencyMigration } from "./migrations/0080-workflow-concurrency";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {

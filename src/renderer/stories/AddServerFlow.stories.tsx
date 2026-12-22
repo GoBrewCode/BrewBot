@@ -102,7 +102,7 @@ function AddServerFlow(props: FlowProps) {
         </Show>
         <Show when={downloadNote()}>
           <Text tone="muted">
-            "Download OpenBot" was clicked. The browser opens the download page in a new tab here.
+            "Download BrewBot" was clicked. The browser opens the download page in a new tab here.
           </Text>
         </Show>
       </main>

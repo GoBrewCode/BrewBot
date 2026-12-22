@@ -39,7 +39,7 @@ function trackIconMotion(event: AnimationEvent) {
 }
 
 function iconClass(name: string) {
-  return `openbot-icon openbot-icon-${name} ui-glyph-20`;
+  return `brewbot-icon brewbot-icon-${name} ui-glyph-20`;
 }
 
 export function interfaceIcon(name: string, draw: () => JSX.Element) {

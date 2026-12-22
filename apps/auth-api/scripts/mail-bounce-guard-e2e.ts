@@ -20,7 +20,7 @@ import { handleSesWebhook, SesWebhookError } from "../src/server/ses-webhook";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "mail-bounce-guard");
+const OUT_DIR = join(ROOT, ".brewbot-build", "mail-bounce-guard");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const DAY_MS = 24 * 60 * 60_000;
 const START = Date.UTC(2026, 11, 9, 1, 0, 0);

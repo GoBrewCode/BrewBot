@@ -13,10 +13,10 @@ import {
 import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, type Logger } from "@brewbot/logging";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
 import { registerMcpSecretValues } from "./mcp-redaction";
-import type { BrewBotDatabase } from "./openbot-database";
 
 export class McpServerError extends Error {}
 

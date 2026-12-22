@@ -1,4 +1,4 @@
-# OpenBot mobile update server
+# BrewBot mobile update server
 
 This Worker gives the mobile app its over-the-air updates at `https://updates.openbot.run`. It
 answers the [Expo Updates protocol](https://docs.expo.dev/technical-specs/expo-updates-1/), version
@@ -71,7 +71,7 @@ bun run test:mobile-ota
 
 `test:mobile-ota` (`scripts/mobile-ota-e2e.ts` in this folder) runs the Worker code on a local R2
 bucket with the real publish commands, then asks for updates as a phone does. It writes
-`.openbot-build/mobile-ota-e2e/report.json`. Under Bun, the local bucket cannot stream an object
+`.brewbot-build/mobile-ota-e2e/report.json`. Under Bun, the local bucket cannot stream an object
 body, so the script reads each object as a whole. The deployed Worker streams.
 
 ## Deployment

@@ -396,7 +396,7 @@ export const messages = {
   "provider.settings.compactWindow": "ย่อแชทเมื่อถึง",
   "provider.settings.compactWindowDescription":
     "Claude Code จะสรุปรอบที่เก่ากว่าของแชทเมื่อแชทมีขนาดถึงค่านี้ ค่าต่ำทำให้แต่ละรอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างบริบทเล็กกว่าจะย่อเมื่อถึงขีดจำกัดของตนเอง",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot จะสรุปรอบที่เก่ากว่าของแชทเมื่อแชทมีขนาดถึงค่านี้ ค่าต่ำทำให้แต่ละรอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างบริบทเล็กกว่าจะย่อเมื่อถึงขีดจำกัดของตนเอง",
   "provider.settings.compactWindowDefault": "ค่าเริ่มต้นของ Claude Code",
   "provider.settings.compactWindowModelLimit": "ขีดจำกัดของโมเดล",

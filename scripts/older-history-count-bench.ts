@@ -4,13 +4,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { refreshThreadOrder } from "../src/backend/database/thread-message-order";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 function option(name: string): string | undefined {
   return process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -19,7 +19,7 @@ function option(name: string): string | undefined {
 const MESSAGES = Number(option("messages") ?? "28000");
 const RUNS = Number(option("runs") ?? "30");
 const LABEL = option("label") ?? "run";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/older-history-count-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/older-history-count-bench");
 const DEPTHS = {
   fromEnd100: 100,
   fromEnd1000: 1000,

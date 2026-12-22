@@ -6,7 +6,7 @@ import { exportPKCS8, generateKeyPair } from "jose";
 import { FcmRelaySender, readWearRelayPush } from "../src/server/android-notification-relay";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "wear-push-e2e");
+const OUT = join(ROOT, ".brewbot-build", "wear-push-e2e");
 const PROJECT_ID = "openbot-wear-e2e";
 const ACCESS_TOKEN = "wear-e2e-access-token";
 const SEND_URL = `https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`;

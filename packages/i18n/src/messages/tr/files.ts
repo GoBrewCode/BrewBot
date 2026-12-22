@@ -132,7 +132,7 @@ export const messages = {
   "files.storage.allFiles": "Bütün dosyalar",
   "files.storage.allFilesOn": "{host} sunucusundaki bütün dosyalar",
   "files.storage.allFilesDescription": "Bütün ajanların ve sohbetlerin dosyaları",
-  "files.storage.openBotOn": "{host} üzerindeki BrewBot",
+  "files.storage.brewBotOn": "{host} üzerindeki BrewBot",
   "files.storage.measuring": "Boyut hesaplanıyor…",
   "files.storage.measureAgain": "Yeniden ölç",
   "files.storage.measuringStorage": "Depolama ölçülüyor",

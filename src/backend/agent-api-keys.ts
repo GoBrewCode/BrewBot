@@ -13,7 +13,7 @@ const AGENT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
 const VAULT_FOLDER = ".vault";
 
-const WRITTEN_KEYS_FILE = ".openbot-keys";
+const WRITTEN_KEYS_FILE = ".brewbot-keys";
 
 export interface SavedApiKey {
   name: string;

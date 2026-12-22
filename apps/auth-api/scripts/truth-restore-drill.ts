@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build/truth-restore-drill");
+const OUT = join(ROOT, ".brewbot-build/truth-restore-drill");
 const CLOUDFLARE = "https://api.cloudflare.com/client/v4";
 const TEST_WORKER = "openbot-auth-api-test";
 const TEST_API = "https://openbot-auth-api-test.internal9671.workers.dev";

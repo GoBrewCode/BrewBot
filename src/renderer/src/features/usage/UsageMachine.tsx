@@ -16,7 +16,7 @@ const MACHINE_REFRESH_CHECK_MS = 1_000;
 type MachinePort = Pick<BrewBotDesktopApi["storage"], "getMachineMetrics" | "getDisk">;
 
 function machinePort(): MachinePort {
-  return window.openbot.storage;
+  return window.brewbot.storage;
 }
 
 export function UsageMachine(props: { serverId: string }) {

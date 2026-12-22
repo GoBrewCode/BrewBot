@@ -42,7 +42,7 @@ export interface BrowserProfileCalls {
 }
 
 export function desktopBrowserProfileCalls(serverId?: string): BrowserProfileCalls {
-  const agent = () => window.openbot.agent;
+  const agent = () => window.brewbot.agent;
   const eventServerId = serverId ?? LOCAL_SERVER_ID;
   return {
     list: () => agent().listBrowserProfiles(serverId),

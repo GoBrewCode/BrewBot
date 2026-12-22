@@ -30,17 +30,17 @@ interface HarnessReport {
   error?: string;
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-endpoint-prefix-cache-e2e");
-const RUNTIMES = join(homedir(), ".config/OpenBot/provider-runtimes");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/custom-endpoint-prefix-cache-e2e");
+const RUNTIMES = join(homedir(), ".config/BrewBot/provider-runtimes");
 const CLI: Record<Harness, string> = {
-  pi: process.env.OPENBOT_REAL_PI_PATH ?? join(RUNTIMES, "pi/linux-x64/1.10.0/bin/pi"),
-  opencode: process.env.OPENBOT_REAL_OPENCODE_PATH ?? join(RUNTIMES, "opencode/linux-x64/2.6.5/bin/opencode"),
+  pi: process.env.BREWBOT_REAL_PI_PATH ?? join(RUNTIMES, "pi/linux-x64/1.10.0/bin/pi"),
+  opencode: process.env.BREWBOT_REAL_OPENCODE_PATH ?? join(RUNTIMES, "opencode/linux-x64/2.6.5/bin/opencode"),
 };
 const ENDPOINT_ID = "lab";
 const MODEL = "lab-model";
 const TURNS = 3;
 const TURN_TEXT = "PREFIX_CACHE_TURN";
-const CONTINUATION_NOTE = "OpenBot note, not a message from the user";
+const CONTINUATION_NOTE = "BrewBot note, not a message from the user";
 const LATER_STEP_ANSWER = "I read the notes. I will update the summary.";
 
 const harnessArgument = process.argv.indexOf("--harness");
@@ -77,7 +77,7 @@ if (only !== "pi" && only !== "opencode") {
 const harness: Harness = only;
 if (!existsSync(CLI[harness])) {
   process.stdout.write(
-    `REPORT ${JSON.stringify({ harness, cli: CLI[harness], requests: [], passed: false, error: `No ${harness} CLI at ${CLI[harness]}. Set OPENBOT_REAL_${harness.toUpperCase()}_PATH.` })}\n`,
+    `REPORT ${JSON.stringify({ harness, cli: CLI[harness], requests: [], passed: false, error: `No ${harness} CLI at ${CLI[harness]}. Set BREWBOT_REAL_${harness.toUpperCase()}_PATH.` })}\n`,
   );
   process.exit(1);
 }
@@ -89,7 +89,7 @@ for (const key of ["HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME",
 process.env.PI_CODING_AGENT_DIR = join(root, "pi-agent");
 process.env.OPENCODE_DISABLE_MODELS_FETCH = "true";
 process.env.OPENCODE_DISABLE_AUTOUPDATE = "true";
-process.env[`OPENBOT_${harness.toUpperCase()}_PATH`] = CLI[harness];
+process.env[`BREWBOT_${harness.toUpperCase()}_PATH`] = CLI[harness];
 const home = join(root, "home");
 process.env.HOME = home;
 const userData = join(root, "user-data");
@@ -121,7 +121,7 @@ function requestKind(messages: readonly unknown[]): RequestKind {
   if (isDynamicRecord(last) && last.role === "tool") return "tool-result";
   const text = messages.map(messageText).join("\n");
   if (text.includes("Choose one verdict")) return "finish-check";
-  if (text.includes("OpenBot thread title")) return "thread-title";
+  if (text.includes("BrewBot thread title")) return "thread-title";
   if (messageText(last).includes(CONTINUATION_NOTE)) return "continuation";
   return messageText(last).includes(TURN_TEXT) ? "turn" : "other";
 }
@@ -219,7 +219,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const endpoint: ReturnType<ProviderClientContext["customProviders"]>[number] = {

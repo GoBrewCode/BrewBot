@@ -1,6 +1,6 @@
 import { Star } from "@brewbot/ui/icons";
 import { createSignal, onSettled } from "solid-js";
-import { EXTERNAL_LINK_REL, OPENBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_LINKS, EXTERNAL_LINK_REL } from "../../lib/landing-links";
 import { SiteLogoLink } from "../brand/SiteLogoLink";
 import { Button, ButtonLink } from "../ui/button";
 import { SiteLanguageMenu } from "./SiteLanguageMenu";
@@ -8,7 +8,7 @@ import { SiteMobileMenu } from "./SiteMobileMenu";
 import { SiteNavigationMenu } from "./SiteNavigationMenu";
 import { useSiteChrome } from "./SiteText";
 
-const githubStars = Number(import.meta.env.VITE_OPENBOT_GITHUB_STARS) || 16_585;
+const githubStars = Number(import.meta.env.VITE_BREWBOT_GITHUB_STARS) || 16_585;
 const starCount = githubStars < 1_000 ? String(githubStars) : `${(githubStars / 1_000).toFixed(1)}k`;
 
 export interface SiteHeaderProps {
@@ -22,7 +22,7 @@ export function SiteHeader(props: SiteHeaderProps) {
   const actions = (downloadRef?: (element: HTMLElement) => void) => (
     <>
       {props.page === "landing" ? (
-        <Button ref={downloadRef} href={OPENBOT_LINKS.download} variant="primary" size="sm" icon="download">
+        <Button ref={downloadRef} href={BREWBOT_LINKS.download} variant="primary" size="sm" icon="download">
           {text().download}
         </Button>
       ) : (
@@ -63,7 +63,7 @@ export function SiteHeader(props: SiteHeaderProps) {
       <header class="landing-header" data-enter="header" data-stuck={stuckAttribute()} lang={chrome().lang}>
         <div class="site-header-brand">
           <SiteLogoLink />
-          <a href={OPENBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL} class="site-github">
+          <a href={BREWBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL} class="site-github">
             <span class="landing-visually-hidden">{text().github}</span>
             <Star size={13} aria-hidden="true" />
             <bdi dir="ltr">{starCount}</bdi>

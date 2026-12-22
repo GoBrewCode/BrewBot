@@ -178,7 +178,7 @@ async function runCases() {
 }
 
 function runInNode() {
-  const out = resolve(import.meta.dirname, "..", ".openbot-build", "mcp-probe-newer-handshake");
+  const out = resolve(import.meta.dirname, "..", ".brewbot-build", "mcp-probe-newer-handshake");
   const bundle = join(out, "probe.mjs");
   mkdirSync(out, { recursive: true });
   const built = spawnSync("bun", ["build", import.meta.filename, "--target=node", `--outfile=${bundle}`], {

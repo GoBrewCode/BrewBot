@@ -2,7 +2,7 @@ import CarPlay
 import UIKit
 
 @MainActor
-@objc(OpenBotCarPlaySceneDelegate)
+@objc(BrewBotCarPlaySceneDelegate)
 public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
   public func templateApplicationScene(
     _ templateApplicationScene: CPTemplateApplicationScene,
@@ -20,7 +20,7 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
   }
 
   private func startReact() {
-    guard let starter = NSClassFromString("OpenBotHeadlessReact") as AnyObject? else { return }
+    guard let starter = NSClassFromString("BrewBotHeadlessReact") as AnyObject? else { return }
     let selector = NSSelectorFromString("start")
     guard starter.responds(to: selector) else { return }
     _ = starter.perform(selector)

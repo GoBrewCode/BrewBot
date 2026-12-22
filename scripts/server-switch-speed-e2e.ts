@@ -19,7 +19,7 @@ declare global {
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/server-switch-speed-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-switch-speed-e2e");
 const t = translateFor("en");
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const storybook = argument("storybook");
@@ -29,7 +29,7 @@ assert.ok(Number.isFinite(latencyMs) && latencyMs >= 0, "--latency must be a num
 const reducedMotion = process.argv.includes("--reduced-motion");
 
 const REMOTE_ID = "team";
-const REMOTE_NAME = "OpenBot team";
+const REMOTE_NAME = "BrewBot team";
 const LOCAL_NAME = "Local";
 const REMOTE_ONLY_AGENT = "Oh My Pi helper";
 const SHARED_AGENT = "Chief";
@@ -66,7 +66,7 @@ async function installSlowRemote(page: Page): Promise<void> {
         loadingScreenSeen: false,
       };
       window.switchProbe = probe;
-      const agent = window.openbot.agent;
+      const agent = window.brewbot.agent;
       const slow =
         <A extends unknown[], R>(call: (...args: A) => Promise<R>) =>
         async (...args: A): Promise<R> => {

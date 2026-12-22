@@ -7,7 +7,7 @@ import { chromium, type Page } from "playwright-core";
 
 const STEP_TIMEOUT_MS = 150_000;
 const POLL_MS = 200;
-const REPORT_DIRECTORY = join(".openbot-build", "email-sync-smoke");
+const REPORT_DIRECTORY = join(".brewbot-build", "email-sync-smoke");
 
 interface Step {
   name: string;
@@ -33,13 +33,13 @@ async function appPage(): Promise<Page> {
 }
 
 function overview(page: Page): Promise<EmailOverview> {
-  return page.evaluate(() => window.openbot.email.overview());
+  return page.evaluate(() => window.brewbot.email.overview());
 }
 
 function listed(page: Page, input: EmailListInput, marker: string) {
   return page.evaluate(
     async ({ input, marker }) => {
-      const found = (await window.openbot.email.list(input)).threads.find((thread) => thread.subject.includes(marker));
+      const found = (await window.brewbot.email.list(input)).threads.find((thread) => thread.subject.includes(marker));
       return found ? { unread: found.unread, starred: found.starred, refs: found.refs } : null;
     },
     { input, marker },
@@ -58,7 +58,7 @@ async function until<A>(check: () => Promise<A | null | false>): Promise<A> {
 
 function rawMessage(address: string, marker: string): string {
   return [
-    `From: OpenBot Smoke <${address}>`,
+    `From: BrewBot Smoke <${address}>`,
     `To: <${address}>`,
     `Subject: ${marker}`,
     `Date: ${new Date().toUTCString()}`,
@@ -80,7 +80,7 @@ async function main(): Promise<void> {
   const inbox = start.folders.find((folder) => folder.accountId === account.id && folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
   const inboxPath = inbox.path;
-  const marker = `OpenBot sync smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `BrewBot sync smoke ${randomBytes(4).toString("hex")}`;
   const smokeFolder = marker;
   const client = new ImapFlow({
     host: account.imap.host,
@@ -160,7 +160,7 @@ async function main(): Promise<void> {
         const found = await listed(page, { ...own, folderPath: smokeFolder }, marker);
         if (!found?.starred) throw new Error("the moved message is not starred");
         await page.evaluate(
-          ({ accountId, refs }) => window.openbot.email.apply({ kind: "flags", accountId, refs, flagged: false }),
+          ({ accountId, refs }) => window.brewbot.email.apply({ kind: "flags", accountId, refs, flagged: false }),
           { accountId: account.id, refs: found.refs },
         );
         const after = await listed(page, { ...own, folderPath: smokeFolder }, marker);

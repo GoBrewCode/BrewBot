@@ -397,7 +397,7 @@ try {
   process.exitCode = 1;
 } finally {
   await rm(directory, { recursive: true, force: true });
-  const artifactDirectory = new URL("../.openbot-build/", import.meta.url);
+  const artifactDirectory = new URL("../.brewbot-build/", import.meta.url);
   await mkdir(artifactDirectory, { recursive: true });
   await writeFile(
     new URL("transfer-part-reconnect-e2e.json", artifactDirectory),

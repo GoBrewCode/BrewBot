@@ -16,7 +16,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-permission-stop-waiting-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-permission-stop-waiting-e2e");
 const WAIT_MS = 15_000;
 
 type Mode = "answer" | "give up" | "cancel" | "cancel at once";

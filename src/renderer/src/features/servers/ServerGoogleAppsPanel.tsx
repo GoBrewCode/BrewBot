@@ -26,7 +26,7 @@ export function ServerGoogleAppsPanel(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostGoogleAppsUsageCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostGoogleAppsUsageCalls => props.calls ?? window.brewbot.hostAdmin;
   const [state, setState] = createStore<{ loading: boolean; error: string | null }>({ loading: false, error: null });
   let request = 0;
 

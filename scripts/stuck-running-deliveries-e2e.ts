@@ -9,7 +9,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/stuck-running-deliveries-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/stuck-running-deliveries-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-stuck-deliveries-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,9 +21,9 @@ const STALLED_START_MS = 7 * 60_000;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_CONTROL = controlPath;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_FAKE_CODEX_CONTROL = controlPath;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -31,7 +31,7 @@ const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-th
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { StoredStateFailure } = await import("../src/backend/stored-state-effects");
 
 const FAKE_CODEX = `#!/usr/bin/env node
@@ -40,11 +40,11 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.178.0\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
-const control = () => JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_CONTROL, "utf8"));
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
+const control = () => JSON.parse(fs.readFileSync(process.env.BREWBOT_FAKE_CODEX_CONTROL, "utf8"));
 const sessions = process.env.CODEX_HOME + "/sessions";
 const sessionPath = (threadId) => sessions + "/run-" + threadId + ".jsonl";
-const historyPath = (threadId) => process.env.OPENBOT_FAKE_CODEX_CONTROL + "." + threadId;
+const historyPath = (threadId) => process.env.BREWBOT_FAKE_CODEX_CONTROL + "." + threadId;
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 const prefix = "p" + process.pid + "-";
 let buffer = "";
@@ -476,7 +476,7 @@ try {
       if (updates.length !== (followUp === "completed" ? 0 : 1)) return "Codex did not read the update exactly once.";
       if (details.first !== followUp || details.second !== followUp) return "The messages lost the final turn status.";
       if (row?.status !== followUp || !row.completedAt) return "The stored turn lost its final status.";
-      if (details.deliveryTurns.some((id) => id !== turnId)) return "OpenBot ran the messages again.";
+      if (details.deliveryTurns.some((id) => id !== turnId)) return "BrewBot ran the messages again.";
       if (reply?.turnId !== turnId || reply.status !== followUp)
         return "The imported reply lost its original turn or status.";
       if (details.visibleNotes !== 0) return "The private command note is visible.";

@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { AgentTemplateService } from "../src/main/agent-template-service";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-publish-saved-secret-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-publish-saved-secret-e2e");
 const SKILL_NAME = "Trip planner";
 const PROSE = "Use the file path that the user gives. Leave at 9:45 and drive 125 km.";
 

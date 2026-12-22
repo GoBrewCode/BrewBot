@@ -46,7 +46,7 @@ declare class SpeechModule extends NativeModule<SpeechEvents> {
   resumePlayback?(): void;
 }
 
-export const speechNative = requireOptionalNativeModule<SpeechModule>("OpenBotSpeech");
+export const speechNative = requireOptionalNativeModule<SpeechModule>("BrewBotSpeech");
 
 export const conversationAudioSupported =
   typeof speechNative?.setConversation === "function" &&

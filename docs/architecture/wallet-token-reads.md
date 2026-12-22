@@ -5,7 +5,7 @@ and `env.preview` and `env.test` use `off`. With `off`, the queries are the same
 
 Code: `apps/auth-api/src/server/server-wallet-cache.ts`, `token-owner-reads.ts`, `credit-service.ts`,
 `credit-grants.ts`, `credit-media-service.ts` and `remote-control-plane.ts`.
-E2E: `bun run test:wallet-token-reads` (report in `.openbot-build/wallet-token-reads/report.json`).
+E2E: `bun run test:wallet-token-reads` (report in `.brewbot-build/wallet-token-reads/report.json`).
 
 ## `SERVER_WALLET_CACHE`
 

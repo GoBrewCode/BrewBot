@@ -21,7 +21,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-thinking-boundary-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-thinking-boundary-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-thinking-boundary-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -51,7 +51,7 @@ const CHART = [
 ].join("\n");
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -60,7 +60,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { isAnswer } = await import("../src/backend/messaging/messaging-threads");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 const DESKTOP_PROJECTION_MODULE = "../src/renderer/src/app-message-projection";

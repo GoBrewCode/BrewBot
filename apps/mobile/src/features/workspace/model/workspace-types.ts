@@ -1,4 +1,5 @@
 import type { AttachmentSupport } from "@brewbot/contracts/attachment-files";
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/brewbot-mcp";
 import type { CustomWidgetAction, CustomWidgetPicture, CustomWidgetSnapshot } from "@brewbot/contracts/custom-widgets";
 import type { FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import type { GoogleAppsLimitUpdate, GoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
@@ -252,7 +253,6 @@ import type {
   SaveEventRoutineResult,
   WebhookSecret,
 } from "@brewbot/contracts/ipc-events";
-import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
 import type { AgentUsageLimits } from "@brewbot/contracts/team-protocol/agent-usage-limit-v1";
 import type { AttentionQueueSnapshot } from "@brewbot/contracts/team-protocol/attention-queue-v1";
 import type {

@@ -5,7 +5,7 @@ import type { ProbeCalls, ProbeReport, ProbeTake } from "./object-call-failure-w
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "object-call-failure");
+const OUT = join(ROOT, ".brewbot-build", "object-call-failure");
 const ENTRY = join(APP, "scripts", "object-call-failure-worker.ts");
 const PRIVATE_PARTS = ["3f1c2a10-1234-4abc-8def-0123456789ab", "owner@example.test", "0123456789abcdef0123"];
 

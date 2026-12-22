@@ -31,5 +31,5 @@ export interface BrowserPort {
 }
 
 export function browserPort(): BrowserPort {
-  return window.openbot;
+  return window.brewbot;
 }

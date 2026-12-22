@@ -19,7 +19,7 @@ export function ServerBrowsingMemorySetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostBrowsingMemoryCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostBrowsingMemoryCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostBrowsingMemory | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

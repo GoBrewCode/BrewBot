@@ -1,9 +1,9 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { ChannelStore } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const CHANNEL_COUNT = 64;
 const MESSAGE_COUNT = 500;
@@ -12,7 +12,7 @@ const RUNS = 7;
 const MEMBER_ID = "member-bench";
 const SHOWN_MESSAGE_SQL =
   "(instr(message_json, '\"deleted\"') = 0 OR json_extract(message_json, '$.deleted') IS NOT 1)";
-const outputPath = resolve(".openbot-build", "channel-list-bench.json");
+const outputPath = resolve(".brewbot-build", "channel-list-bench.json");
 
 function channel(id: string) {
   return {
@@ -168,7 +168,7 @@ async function main(): Promise<void> {
       tasksInFirstChannelAfterChange: { open: changedSummary.openTasks, active: changedSummary.activeTasks },
     };
     const medianMs = { cold: median(cold), warm: median(warm), oneChanged: median(oneChanged) };
-    await mkdir(resolve(".openbot-build"), { recursive: true });
+    await mkdir(resolve(".brewbot-build"), { recursive: true });
     await writeFile(outputPath, `${JSON.stringify({ counts, runs: RUNS, medianMs }, null, 2)}\n`);
     process.stdout.write(`${outputPath}\n`);
   } finally {

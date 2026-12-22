@@ -21,7 +21,7 @@ export interface FilesPort {
 }
 
 export function filesPort(): FilesPort {
-  const api = window.openbot;
+  const api = window.brewbot;
   return {
     agent: api.agent,
     storage: api.storage,

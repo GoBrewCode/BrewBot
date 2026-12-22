@@ -31,7 +31,7 @@ export function ServerSkillLearningSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostSkillLearningCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostSkillLearningCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostSkillLearning | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

@@ -13,7 +13,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent, writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-prompt-suggestion-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-prompt-suggestion-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-acp-prompt-suggestion-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -23,7 +23,7 @@ const PROVIDER = "opencode";
 const MODEL = "suggest/fake";
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = executable;
+process.env.BREWBOT_OPENCODE_PATH = executable;
 mkdirSync(home, { recursive: true });
 await installFakeAgent(executable, "acp-prompt-suggestion", { FAKE_LOG: logPath });
 
@@ -31,7 +31,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 let suggestionSetting = true;
@@ -235,10 +235,10 @@ try {
     .map((entry) => ({ pid: entry.pid ?? null, promptSuggestions: entry.promptSuggestions ?? null }));
   const advertised = report.initializations.map((entry) => entry.promptSuggestions);
   if (advertised[0] !== true)
-    report.failures.push("The first agent process was not told that OpenBot shows suggestions.");
+    report.failures.push("The first agent process was not told that BrewBot shows suggestions.");
   if (advertised.at(-1) !== false)
-    report.failures.push("An agent process that started with the switch off was told that OpenBot shows suggestions.");
-  if (suggested("OFF-6")) report.failures.push("The agent suggested a message although OpenBot did not ask for it.");
+    report.failures.push("An agent process that started with the switch off was told that BrewBot shows suggestions.");
+  if (suggested("OFF-6")) report.failures.push("The agent suggested a message although BrewBot did not ask for it.");
   report.suggestions = suggestions.map((item) => item.text);
   const expected = ["Next after STEP-1", "Next after EARLY-2", "Next after MIXED-3", "Next after STEP-5"];
   if (JSON.stringify(report.suggestions) !== JSON.stringify(expected))

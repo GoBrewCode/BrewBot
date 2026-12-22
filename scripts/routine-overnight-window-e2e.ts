@@ -14,7 +14,7 @@ import {
 } from "@brewbot/team-client/routine-schedule-draft";
 import { Effect } from "effect";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 
 type HourlyDraft = Extract<RoutineScheduleDraft, { kind: "hourly" }>;
 
@@ -26,7 +26,7 @@ interface WindowCase {
   readBack: HourlyDraft;
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/routine-overnight-window-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/routine-overnight-window-e2e");
 const START = new Date("2035-01-01T00:00:00.000Z");
 const DAYS_CHECKED = 7;
 const MINUTE_MS = 60_000;

@@ -12,7 +12,7 @@ import {
   writeReport,
 } from "./channel-e2e-support";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/web-channel-chat-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/web-channel-chat-e2e");
 const UI_WAIT_MS = 30_000;
 const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
 const VISUAL_PROMPT =

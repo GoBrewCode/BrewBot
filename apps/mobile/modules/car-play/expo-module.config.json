@@ -4,6 +4,6 @@
     "modules": ["CarPlayModule"]
   },
   "android": {
-    "modules": ["run.openbot.car.AndroidAutoModule"]
+    "modules": ["run.brewbot.car.AndroidAutoModule"]
   }
 }

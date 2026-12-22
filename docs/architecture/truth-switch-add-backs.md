@@ -208,7 +208,7 @@ node_modules/.bin/tsx apps/auth-api/scripts/truth-add-backs-e2e.ts cleanup
 
 Run it with Node: under Bun, Wrangler cannot forward the requests. The default cadence is `event`.
 A full run takes about 8 minutes on one worker. Thus it is not in `check:api`. The reports are
-`.openbot-build/truth-add-backs/report.json` (event) and `report-alarm.json` (alarm). The script exits
+`.brewbot-build/truth-add-backs/report.json` (event) and `report-alarm.json` (alarm). The script exits
 with a non-zero code when a request of an event gets a status that is not the expected status. The
 report also keeps the Worker error logs of each profile.
 

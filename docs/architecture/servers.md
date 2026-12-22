@@ -180,7 +180,7 @@ opens the page; it is not a chat tag, so the protocol adapters do not change it,
 the phone shows only the title.
 
 The `publish` action makes a page public as a hosted site (`src/main/dashboard-page-publisher.ts`). Only
-an owner or admin can publish, and only when the host is signed in to OpenBot; otherwise the route
+an owner or admin can publish, and only when the host is signed in to BrewBot; otherwise the route
 answers 403 or 409. The list sets `canPublish` for such a member. A Markdown page becomes one static
 HTML file with no scripts (`src/main/dashboard-page-static.ts`); an HTML page goes as it is. Both pass
 through `redactSecrets`. The host uploads the file with `HostedSiteDesktopService` and keeps the site ID
@@ -226,7 +226,7 @@ page". The page keeps `published.access` (`salt`, `key`) on the host only; the l
 give only `protected: true`. The content hash includes the salt, so a new password uploads the page
 again, and an update with no password field keeps the key with a new IV.
 
-The [chart skill](../../resources/managed-skills/openbot-charts/SKILL.md) gives agents the same
+The [chart skill](../../resources/managed-skills/brewbot-charts/SKILL.md) gives agents the same
 chart format for chat, Dashboard cards and Markdown reports. A card stores the lines inside the
 fence. The Team API sends this source unchanged. The optional display settings go before the CSV
 header. Their values have no commas, so an older reader skips the settings and draws the base
@@ -459,7 +459,7 @@ answers 409 with `error.voice.live.startFailed`: the next step and at most 160 c
 redacted reason. The host log keeps the longer redacted reason. A phone that gets 500 from an older
 host shows `error.voice.live.hostFailed`.
 
-The host starts a temporary voice thread with Codex-managed handoffs. OpenBot supplies the voice
+The host starts a temporary voice thread with Codex-managed handoffs. BrewBot supplies the voice
 instructions without the chat history. The voice can answer simple questions and follow-ups about
 the call directly. These exchanges do not start an agent turn or create chat messages. The voice
 must ask the agent for tasks, chat history, files, tools, private or current information, and any
@@ -586,7 +586,7 @@ handle. A client sends v1 to an older host, and refuses a file over 100 MB there
 
 ### Instance transfer with a joined server
 
-`instance-transfer-v1` moves a server's agents and server settings to or from an OpenBot transfer file
+`instance-transfer-v1` moves a server's agents and server settings to or from an BrewBot transfer file
 (see [Instance transfer](agents.md#instance-transfer)). Only an owner or admin can use it: the file holds
 every agent's memories and files, and an import adds server settings. It is protocol 7 only. Every file
 that crosses the connection is at most 100 MB, the size of one WebRTC file transfer; a computer's own
@@ -1098,7 +1098,7 @@ resolution leave it out. The provider transcript of the tool call can keep it, a
 repeat it in a reply or a thought, which the conversation stores as any other message.
 
 The `ask_ui` tool gives agents only the `confirm` block, to approve an action or a draft; a question
-with options goes to `ask_user`. The contract and every client keep `choice` and `form`: OpenBot
+with options goes to `ask_user`. The contract and every client keep `choice` and `form`: BrewBot
 builds forms itself, such as the API key and Vault cards, and older messages hold both.
 
 `agent-task-ui-blocks-v1` (`team-protocol/agent-task-ui-blocks-v1.ts`) adds the same `uiBlock`, with
@@ -1505,9 +1505,9 @@ host advertises a capability only when its `TeamApiAdmin` member exists.
 | `agent-task-limit-v1` | Agent task limit: how many tasks run at the same time, 1 to 4, or the host default | `agentAdmin` |
 | `agent-new-chat-v1` | Whether the agent starts a new chat itself when its chat gets long. The read gives the agent's choice or the host default; a change saves the agent's choice. Protocol 9 only | `agentAdmin` |
 | `agent-plan-card-v1` | Whether the agent shows its plan before a long task; reads the value that applies on the host. Protocol 9 only | `agentAdmin` |
-| `agent-builtin-memory-v1` | Whether the agent uses OpenBot memory (`/v1/admin/agents/builtin-memory`, `/update`). When it is off, the agent gets no saved memories, its memory tools refuse, and the memory review saves no memories; saved memories stay. A user can then connect a memory app such as Mem0. Protocol 10 only | `agentAdmin` |
+| `agent-builtin-memory-v1` | Whether the agent uses BrewBot memory (`/v1/admin/agents/builtin-memory`, `/update`). When it is off, the agent gets no saved memories, its memory tools refuse, and the memory review saves no memories; saved memories stay. A user can then connect a memory app such as Mem0. Protocol 10 only | `agentAdmin` |
 | `agent-email-send-v1` | Whether the agent sends email without asking (`/v1/admin/agents/email-send`, `/update`). The read gives `emailEnabled` and `sendWithoutAsking`; while email is off on the host, both are false and the clients hide the switch. The value is the same consent as "Send, don't ask again" and the `sendMode` of `email_mailboxes` (`agentsSendWithoutAsking` of `email-preferences.json`). Owners and admins only. Protocol 10 only | `agentAdmin` |
-| `agent-memory-source-v1` | The memory source of the agent: OpenBot, Off, Hindsight or Mem0 (`/v1/admin/agents/memory-source`, `/update`). An app source needs the agent's own MCP row `memory-<app>-<agentId>` with the app URL and an `#account-` sign-in; the host refuses another row with 400 and limits the row to no agent, so only the memory tools use it. The memory tools then save and find memories in the app; memories that OpenBot saved stay. Off writes the same `memory: false` as `agent-builtin-memory-v1`. Protocol 10 only | `agentAdmin` |
+| `agent-memory-source-v1` | The memory source of the agent: BrewBot, Off, Hindsight or Mem0 (`/v1/admin/agents/memory-source`, `/update`). An app source needs the agent's own MCP row `memory-<app>-<agentId>` with the app URL and an `#account-` sign-in; the host refuses another row with 400 and limits the row to no agent, so only the memory tools use it. The memory tools then save and find memories in the app; memories that BrewBot saved stay. Off writes the same `memory: false` as `agent-builtin-memory-v1`. Protocol 10 only | `agentAdmin` |
 | `agent-memory-source-self-hosted-v1` | Local or self-hosted Hindsight servers and optional memory bank names (`bankId`) in the `agent-memory-source-v1` routes. Accepts a custom `http` or `https` URL (or an API key header) on the agent's `memory-hindsight-<agentId>` row without OAuth sign-in, and returns `selfHosted`, `url`, `bankId` and `hasApiKey` (never the key value). Clients without this capability on the host hide the local server option. Protocol 10 only | `agentAdmin` |
 | `agent-defaults-v1` | Server Settings › Agents of the host: the defaults of local scripts, the agent's own new chats and the plan card, the plan start time, the local script limit for each hour, the commit co-author line and "Steer agents while they work", and the own value of each visible agent. An update changes only the fields it sends; a choice sets `default`, `on` or `off` for a list of agents. Owners and admins only. Before it, these defaults were a local choice of the host. Protocol 9 only | `agentAdmin` |
 | `agent-fast-mode-v1` | Whether the agent asks for the fast service tier, and the host models that have one with the tier id (the released model list drops it). A member reads it with view access to the agent and changes it with manage access, as the model and effort. Protocol 9 only | `agentAdmin` |
@@ -1552,14 +1552,14 @@ host advertises a capability only when its `TeamApiAdmin` member exists.
 | `host-shared-instructions-v1` | Read and set Custom behavior: a switch, About me and the rules for every agent. Owner or admin. Protocol 10 | `hostAdmin` |
 | `host-key-rotation-v1` | Change the host's key. Owner only: an admin gets 403 | none: only the mobile app sends it |
 | `host-restart-v1` | Restart a self-hosted or hosted server now. Owner or admin. Only a host in server mode or a hosted server advertises it. Protocol 9 only | `hostAdmin` |
-| `owner-transfer-v1` | No routes. The host can take a new owner: the owner gives the server to another account through the account service, and the host applies the change. Only a host in server mode that OpenBot does not host advertises it | none: the client calls the account service |
+| `owner-transfer-v1` | No routes. The host can take a new owner: the owner gives the server to another account through the account service, and the host applies the change. Only a host in server mode that BrewBot does not host advertises it | none: the client calls the account service |
 | `local-servers-v1` | List the servers that the desktop app runs on the host computer, create one, and delete one. Owner only: an admin gets 403. Only the desktop app's own server advertises it | none: only the mobile app sends it |
 | `agent-memory-limit-v1` | Read and set how many memories each agent keeps | `hostAdmin` |
 | `memory-review-v1` | Read and set how often the host's agents review their memories in the background, or Off | `hostAdmin` |
 | `browsing-memory-v1` | Read and set whether the host records what a person does in an agent's browser tab that they hold, for the memory review of that agent. Protocol 9 only | `hostAdmin` |
 | `browser-teach-v1` | Start and stop the recording of a task that a member shows in an agent's browser tab. The steps go only to the session that started it. Protocol 9 only | none: each member, for a tab they can see |
 | `skill-learning-v1` | Read and set whether the memory reviews of the host's agents save the skills they learn, ask first, or do not look for skills. Sends the skill name of a skill question in chat messages, and saves that skill on Save (any member with chat level). Protocol 9 only | `hostAdmin`, `agent.saveSkillSuggestion` |
-| `feedback-withdraw-v1` | Remove on a feedback thank-you card in an agent's own chat (the owner only, who approves each report). The host takes the report off GitHub with its own OpenBot account, which sent it, and changes the card for every member. Protocol 9 only | `agent.withdrawFeedback` |
+| `feedback-withdraw-v1` | Remove on a feedback thank-you card in an agent's own chat (the owner only, who approves each report). The host takes the report off GitHub with its own BrewBot account, which sent it, and changes the card for every member. Protocol 9 only | `agent.withdrawFeedback` |
 | `agent-notification-levels-v1` | Read and set the member's own notification level of the server and of each agent | none: each member, own levels only |
 | `notification-rules-v1` | Read and set the member's own notification rules: the defaults (kinds, phone only when away, away time) and the exceptions of the server, each agent and each channel, with devices and mute. The `notification-rules-changed` event goes to that member only. Protocol 10 only | none: each member, own rules only |
 | `sidebar-pins-v1` | Read, replace and seed the member's own ordered list of pinned agents and channels | none: each member, own pins only |
@@ -1570,7 +1570,7 @@ host advertises a capability only when its `TeamApiAdmin` member exists.
 | `machine-resources-v1` | Read the disk, memory and CPU use of the host machine; read and set the alert levels and the owner or admin who gets the `machine-alert` event | `storage`, `hostAdmin` |
 | `prompt-cache-ttl-v1` | Read and set how long Claude keeps the prompt cache of the host's agents | `hostAdmin` |
 | `claude-compact-window-v1` | Read and set the size at which Claude Code compacts the chats of the host's agents. Protocol 9 only | `hostAdmin` |
-| `media-approval-credits-v1` | Read and set the OpenBot credits that one `generate_image` or `generate_video` call of the host's agents can spend before the user must approve it, and the default image and video model. Protocol 10 only | `hostAdmin` |
+| `media-approval-credits-v1` | Read and set the BrewBot credits that one `generate_image` or `generate_video` call of the host's agents can spend before the user must approve it, and the default image and video model. Protocol 10 only | `hostAdmin` |
 | `media-approval-choice-v1` | Read the model offer of a pending media approval and allow it with another model, aspect, resolution, duration or sound. Protocol 10 only | `agent` |
 | `credits-hold-own-v1` | Let the server owner pay a credits hold with the owner's own credits, on a desktop host. Protocol 10 only | `agent` |
 | `openbot-credits-events-v1` | The event `openbot-credits-changed`, with no data. The host sends it when a credits image or video job of an agent or a workflow ends, so the desktop and the web client read the Credits rail balance again. No route and no balance travel. Protocol 10 only | none: an event only |
@@ -1583,11 +1583,11 @@ host advertises a capability only when its `TeamApiAdmin` member exists.
 | `provider-default-v1` | Read and set the provider that a new agent of the host starts on | none: only the mobile app sends it |
 | `agent-access-v1` | Read and set the roles that give members access to agents (see [Roles](#roles)) | `hostAdmin` |
 | `server-audit-v1` | Read the changes to the members, roles and agent access of the server (see [Audit log](#audit-log)). Protocol 9 only | `hostAdmin` |
-| `server-recap-v1` | Read the Your Year with OpenBot recap of the server (see [Server recap](#server-recap)). Every member. Protocol 10 only | `agent` |
+| `server-recap-v1` | Read the Your Year with BrewBot recap of the server (see [Server recap](#server-recap)). Every member. Protocol 10 only | `agent` |
 | `routine-calendar-v1` | Read the routine calendar of a range in one request (see the Team API notes). Every member, with the visibility of the agent and channel lists. Protocol 10 only | `agent` |
 | `routine-calendar-pages-v1` | Read local day counts, upcoming runs and pages of calendar records or runs. The host checks agent and channel access on each page. Protocol 10 only | `agent` |
 | `routine-calendar-workflows-v1` | Read the next runs of the workflows with a schedule trigger in a range (see the Team API notes). Every member, with the visibility of the workflow list. Protocol 10 only | `agent` |
-| `discord-access-v1` | Read and set which Discord roles can use OpenBot in a Discord server; list its roles | `messaging` |
+| `discord-access-v1` | Read and set which Discord roles can use BrewBot in a Discord server; list its roles | `messaging` |
 | `events-v1` | Manage webhook routines, their secrets, and activity | `events` |
 | `routine-recovery-v1` | Read and set a routine's missed-run policy; read its runs with the missed occurrences | `events` |
 | `routine-results-v1` | List the messaging connections and their places; read and set where an agent routine sends its answers. Deliveries stay on the host | none: only the mobile app sends it |
@@ -1726,7 +1726,7 @@ them. A host without the capability shows no switch, and its agents get no share
 
 `host-restart-v1` lets an owner or admin restart a self-hosted server from Restart server in the
 server menu (desktop and web client) or in Server settings (mobile). Only a host in server mode
-(`OPENBOT_SERVER=1`) or a hosted server (`OPENBOT_HOSTED_SERVER=1`) advertises it, because only
+(`BREWBOT_SERVER=1`) or a hosted server (`BREWBOT_HOSTED_SERVER=1`) advertises it, because only
 there does a service manager start the app again: systemd (`Restart=always` in `openbot.service`)
 or the Docker restart policy. The host answers, then quits; it does not use `app.relaunch`, which
 would start the app outside `xvfb-run`. Running agent turns stop, as on any restart. A hosted server
@@ -1736,12 +1736,12 @@ uses `host-restart-v1`, and a server on this computer uses `localServers`. A hos
 answer cannot get the request; then the owner runs `sudo openbot restart`, or asks support for a
 hosted server.
 
-`owner-transfer-v1` lets the owner give the server to another OpenBot account from Server Settings ›
+`owner-transfer-v1` lets the owner give the server to another BrewBot account from Server Settings ›
 Members (desktop, web client and mobile). The owner enters an email; the account service stores a
 request in `remote_owner_transfers`, sends an email and an `account-servers-changed` event to that
 account, and the new owner accepts or declines in the app while signed in with that email. The
 request expires after 7 days, and a new request replaces it. A server with a `hosted_servers` row
-(OpenBot hosts it) is refused with `owner_transfer_hosted`, when the request is made and when it is
+(BrewBot hosts it) is refused with `owner_transfer_hosted`, when the request is made and when it is
 accepted. Accept changes, in one D1 batch, `remote_hosts.owner_user_id`, the owner membership (the
 earlier owner is removed), the member and site limits, the hosted sites and the Slack, Discord,
 Telegram and webhook routes of the server, and it raises the auth epoch. A server plan stays with
@@ -1751,7 +1751,7 @@ the change when its account registration gets `host_owner_mismatch` or when a re
 names another account. It then asks `POST /v2/remote/hosts/:hostId/owner-session` with its machine
 token for a session of the new owner, which revokes the session of the earlier owner on the host,
 rebinds the owner of its team file and signs in as the new owner. Only a host in server mode that
-OpenBot does not host does this, because a desktop app must keep the account of the person at the
+BrewBot does not host does this, because a desktop app must keep the account of the person at the
 computer.
 Agents, chats, provider sign-ins, saved keys, Vault logins and browser sign-ins stay on the server.
 
@@ -1919,14 +1919,14 @@ section of the Claude page in Server settings → Providers sets it for this com
 server, on the web client and in the mobile app.
 
 `context-compaction-sizes-v1` (protocol 10) reads and sets the context size of each provider that
-OpenBot compacts: `POST /v1/admin/host/context-compaction-sizes` with `{}` answers
+BrewBot compacts: `POST /v1/admin/host/context-compaction-sizes` with `{}` answers
 `{ sizes: [{ provider, tokens }] }`, and `POST /v1/admin/host/context-compaction-sizes/update` with
 `{ provider, tokens }` sets one and answers the full list. Owners and admins only. The providers are
 `claude`, `codex`, `opencode`, `antigravity`, `pi`, `inception`, `deepseek` and `openrouter`; other
 providers get 400. `tokens` is a whole number from 100,000 to 1,000,000, or `null`. The Claude size
 is the `claude-compact-window-v1` value: Claude Code compacts by itself. The other sizes are in
 `openbot-context-compaction-sizes-v1.json` (`{ version: 1, sizes: { <provider>: tokens } }`). A
-provider without a saved size uses 200,000; `null` is the model limit. OpenBot compacts a chat when
+provider without a saved size uses 200,000; `null` is the model limit. BrewBot compacts a chat when
 its context reaches 80% of `min(model context window, size / 0.8)`, so at the size. The context
 meter shows that share as `autoCompactAt`. A change applies to the next usage report, without a
 restart. The Context section of each of these provider pages in Server settings → Providers sets it
@@ -1937,7 +1937,7 @@ the other providers.
 
 `media-approval-credits-v1` reads and sets the credit approval limit of the host's agents
 (`openbot-media-approval-credits-v1.json`; `credits` is a whole number from 0 to 100,000, default 50).
-When one `generate_image` or `generate_video` call of an agent costs more OpenBot credits than this
+When one `generate_image` or `generate_video` call of an agent costs more BrewBot credits than this
 limit, the user must approve it. With 0 the user approves each paid call. A change applies
 to the next call. The same file keeps `imageModel` and `videoModel`: the model that a call uses when
 the agent names none (without them, `gpt-image-2.6` and `seedance-2.5`), `agents` and `askWhenBlocked` (both default true; a file without them reads as
@@ -2056,7 +2056,7 @@ Code empties its tokens but keeps `oauthAccount` in `.claude.json` (`claude auth
 key: its agents stop with "Your Claude sign-in expired", and the key account and the added accounts
 continue (issue #30232). **Sign in again** or **Disconnect** on the own account row ends this state;
 Disconnect gives the key back to its agents. The first key that a user saves while Claude is signed out
-also runs `claude auth logout`, because the user chose the key. OpenBot reads the sign-in again just
+also runs `claude auth logout`, because the user chose the key. BrewBot reads the sign-in again just
 before that logout and keeps a sign-in that works, for example one made in a terminal.
 A removed key removes its account and moves its agents to the own sign-in.
 A removed account with a saved key comes back at the next account check. An added account never gets
@@ -2066,7 +2066,7 @@ the host advertises the capability.
 `codex-api-key-v1` has no routes. It tells a client that the host logs Codex in with an OpenAI API
 key that the released `apiKeySet` route of `providers-v1`, `-v5` or `-v8` sends for `codex`, as
 `codex login --with-api-key` does on this computer. Codex keeps the key in its own login, not in the
-OpenBot key store. The released agent status does not carry the login type, so `apiKeyState` for
+BrewBot key store. The released agent status does not carry the login type, so `apiKeyState` for
 `codex` answers from that login: `saved` while Codex runs on a key. `apiKeyClear` does not remove the
 login, as on this computer. OpenAI bills each request to the key. The ChatGPT sign-in and the sign-out
 replace the key.
@@ -2174,7 +2174,7 @@ unknown id, so the refusal does not name it. The message that such an agent send
 its automatic result, the note about a failed request, its interrupt notice and a task that it starts
 keep the IDs of those members (`requesterIds` in the stored message), so each next agent in the chain
 keeps to the same levels. The field is optional JSON in `message_json`: there is no migration, and an
-older build ignores it. This is a routing rule for the OpenBot tools, not a wall between agents: an
+older build ignores it. This is a routing rule for the BrewBot tools, not a wall between agents: an
 agent with Full access can still read the files of other agents on the host.
 `scripts/agent-message-access-e2e.ts` checks these rules.
 
@@ -2249,7 +2249,7 @@ has no page or date filter.
 
 Company sign-in connects one server to the company's OpenID Connect provider (Entra ID, Okta, Google
 Workspace or another one). The account service does all provider work
-(`apps/auth-api/src/server/company-sign-in.ts`); the host and the clients see only OpenBot sessions.
+(`apps/auth-api/src/server/company-sign-in.ts`); the host and the clients see only BrewBot sessions.
 Migration `0047_company_sign_in.sql` adds the tables. SAML is not supported.
 
 Setup is desktop only: Server settings → Members → Company sign-in (`ServerCompanySignInSection.tsx`),
@@ -2310,7 +2310,7 @@ member limit of the server and the license users of the owner. The rules:
 SCIM 2.0 (`/scim/v2/Users`, `company-sign-in-scim.ts`) supports what Entra ID and Okta send: list
 with the filter `userName eq "…"`, create, read, and PATCH, PUT and DELETE of `active`. The bearer
 token starts with `obscim_`, shows once, and D1 keeps only its hash. Other attributes belong to the
-OpenBot account and do not change. `active` accepts the strings `"True"` and `"False"`. Off, and
+BrewBot account and do not change. `active` accepts the strings `"True"` and `"False"`. Off, and
 DELETE, end every session of the account, spend its open email and company sign-in codes, and revoke the membership. A
 create for a person who exists sets `active` as a PATCH does. Off → on joins the person again,
 also after that revocation. A repeated on does not change a membership that the owner revoked.
@@ -2562,7 +2562,7 @@ preferences and the account sign-in stay with the desktop. The desktop creates t
 ### Delete and restore the default server
 
 On the computer that stores the workspace, use **Server settings → General → Delete server** or
-the server menu. OpenBot checks the owner before deletion and recovery. It blocks deletion when
+the server menu. BrewBot checks the owner before deletion and recovery. It blocks deletion when
 another account has a host in this workspace. Deletion and restoration restart the installed app.
 In development, start the dev stack again. Wait for agents, workflows and file transfers on
 this computer to finish first. Only the desktop can move these local files and restart the app.
@@ -2583,8 +2583,8 @@ the user can restore the default server, create a server, join one or open accou
 New local servers run as separate processes.
 
 For 30 days, the owner can select **Your settings → General → Restore server** on this computer.
-OpenBot checks all destination paths before it moves the files back. If a move stops partway,
-select Restore server again to continue. OpenBot registers the restored host for its owner.
+BrewBot checks all destination paths before it moves the files back. If a move stops partway,
+select Restore server again to continue. BrewBot registers the restored host for its owner.
 Account changes such as removal of memberships and invitations can require new invitations.
 
 The owner can select **Move to Trash** to end recovery early. Otherwise, the first start after
@@ -2609,7 +2609,7 @@ Cancellation uses the server that issued the ticket.
 
 Each extra server is a headless child process of the same binary (`src/main/local-server-child.ts`).
 `LocalServers` (`src/main/local-servers/local-servers.ts`) starts it with its own `--user-data-dir`
-(`<userData>/local-servers/<id>`) and its own agent root (`~/OpenBot/Servers/<id>`). The child
+(`<userData>/local-servers/<id>`) and its own agent root (`~/BrewBot/Servers/<id>`). The child
 sets up a password host whose one member is the owner, starts the Team API on loopback only, and
 writes one ready line to stdout with the API address and its identity. The line has no secret. The
 desktop pins the identity at the first start, signs in as the owner with the password, and attaches
@@ -2627,7 +2627,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
   all children before the joined-server connections close (step 60). The sibling scan before an
   update leaves out the child PIDs. The desktop installs the update for its children too, so a
   restart when idle and the automatic install also wait while an agent of a child works (the
-  child's `OPENBOT_LOCAL_SERVER_WORKING` line, reason `agent-turn`). After an unexpected exit, the desktop starts the child again
+  child's `BREWBOT_LOCAL_SERVER_WORKING` line, reason `agent-turn`). After an unexpected exit, the desktop starts the child again
   after 5 seconds, at most 3 times in 10 minutes. The owner password is registered for redaction
   and is never logged.
 - **Provider sign-ins.** A server made since #15846 has the folder `provider-homes` in its user
@@ -2637,7 +2637,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
   `GEMINI_HOME`, and the desktop does not know the CLI version of the child. Other providers also
   stay shared. Claude Code reads its user setup from `CLAUDE_CONFIG_DIR` too, so on such a server
   "Use my Claude Code setup" loads the `CLAUDE.md`, skills and agents of `provider-homes/claude`.
-  The child also gets `OPENBOT_CLAUDE_USER_CONFIG_DIR`, the Claude folder of the desktop
+  The child also gets `BREWBOT_CLAUDE_USER_CONFIG_DIR`, the Claude folder of the desktop
   (`~/.claude` or its own `CLAUDE_CONFIG_DIR`), and each Claude session there gets the hooks and the
   enabled user plugins of that folder, as an added Claude account does: the hooks in the flag settings
   file, the plugins as plugin folders (`readClaudeHomeSetup` in `claude-client.ts`). The sign-in
@@ -2671,7 +2671,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
   (`RemoteTeamDirectory`, `isRegisteredThisComputer`), as for a WebRTC server. Before the
   registration, they go to the child's Team API, which lists its owner. Invited people join over WebRTC.
   The child reads its members through the desktop app: it writes the line
-  `OPENBOT_LOCAL_SERVER_REQUEST members` to stdout, and the desktop app answers on the control pipe
+  `BREWBOT_LOCAL_SERVER_REQUEST members` to stdout, and the desktop app answers on the control pipe
   with `members` (the account directory) or `members-unavailable` (not registered, or the read
   failed). After the desktop app changes or removes a member, it writes `members` without a request,
   and the child syncs it and closes the sessions that the directory no longer allows. The sync keeps
@@ -2679,7 +2679,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
 - **Account requests.** Marketplace installs, Slack and Discord connections, and feedback
   (`send_feedback`, its similar-issue search, its follow-up question, and Withdraw) use the desktop
   app's session through `LocalServerMarketplace`: the child writes
-  `OPENBOT_LOCAL_SERVER_REQUEST marketplace` and one JSON request to stdout. `LocalServers` sends
+  `BREWBOT_LOCAL_SERVER_REQUEST marketplace` and one JSON request to stdout. `LocalServers` sends
   only the paths in its allow list, and decodes and encodes each POST body again (`parseFeedback`
   for a report, with its `commentOnly` choice), so the child cannot add fields. A refused or
   failed request answers with the error text and, for an account service error, its status, code and
@@ -2704,7 +2704,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
 Limits:
 
 - A user can create at most `LOCAL_SERVER_LIMIT` (5) servers on this computer, in addition to
-  "Local" if it still exists. Each one is a full OpenBot process that runs all the time. `LocalServers.create`
+  "Local" if it still exists. Each one is a full BrewBot process that runs all the time. `LocalServers.create`
   refuses one more with `error.remote.localServerLimit`. The create dialog tells the user before
   they type a name.
 - A child server is reached as a joined server. Features behind `kind === "local"`, such as
@@ -2725,7 +2725,7 @@ Limits:
 It uses OpenDirectory directly, creates only new empty homes, and stores generated credentials
 in a new root-only file before account creation. It is not installed or called by the daemon.
 The Host PKG installs this as `create-tenants`, alongside the standalone `openbot-host` CLI.
-`openbot-host-service.ts` owns setup/verification sequencing; `openbot-host-macos.ts` owns OS
+`brewbot-host-service.ts` owns setup/verification sequencing; `brewbot-host-macos.ts` owns OS
 operations. Passwords cross only the native helper's captured pipe and the administrator's tty,
 not the host protocol. The root-only recovery file is removed after successful presentation.
 `build-host-installer.ts` and `verify-host-installer.ts` own release packaging and the exact
@@ -2747,7 +2747,7 @@ See [multi-tenant hosting](../multi-tenant-hosting.md) for installation, permiss
 ## Hosted servers
 
 A hosted server is one [boat](https://boat.dev) sandbox for one account. It runs the Linux
-OpenBot build under Xvfb and is a normal Remote host after its first start. The account Worker
+BrewBot build under Xvfb and is a normal Remote host after its first start. The account Worker
 owns the sandbox lifecycle: it creates, resumes and deletes sandboxes, and D1 keeps the desired
 and observed state. A server reports each minute while it is in use, and the Worker stops it after
 15 minutes with no report. boat also stops each sandbox at the end of a 2-hour lease that activity
@@ -2759,8 +2759,8 @@ turns while it is low and limits the turns that run at the same time. See
 [hosted servers](../hosted-servers.md) for the flow, the configuration, the memory guards and the template.
 
 A self-hosted server uses the same Linux build, scripts and units on the owner's own computer, with
-`/opt/OpenBot/hosted/mode` set to `self`. It has no claim: main starts in server mode
-(`src/main/server-mode.ts`, `OPENBOT_SERVER=1`), and the `openbot` terminal command signs it in over
+`/opt/BrewBot/hosted/mode` set to `self`. It has no claim: main starts in server mode
+(`src/main/server-mode.ts`, `BREWBOT_SERVER=1`), and the `openbot` terminal command signs it in over
 a Unix socket in the 0700 runtime directory of the service user. Main publishes the host after each
 sign-in. See [self-hosted servers](../self-hosted-server.md).
 
@@ -2798,7 +2798,7 @@ the time until the workspace can be used, and the host requests that block that 
   method, transport, times, bytes and the requests in flight. The dev test client uses the HTTPS arm
   when its account has no WebRTC membership of the host, so the report names the transport. It records only when a sink is installed. The web harness installs
   `globalThis.__openbotSyncProfile` before the page loads. Desktop main installs a file sink only in an
-  unpackaged build with `OPENBOT_DEV_SYNC_PROFILE=1`; it writes `dev-sync-profile.ndjson` in the profile
+  unpackaged build with `BREWBOT_DEV_SYNC_PROFILE=1`; it writes `dev-sync-profile.ndjson` in the profile
   root, which no export reads. A route keeps its words and `v<n>` segments; every other segment becomes
   `:id`, and query values are dropped. Records never go to the trace file, the logs or analytics.
 - Marks use fixed names only, `openbot:remote-<step>`. Web: `session`, `workspace-code`,
@@ -2819,7 +2819,7 @@ the time until the workspace can be used, and the host requests that block that 
   child by PID on `SIGUSR2` and starts it again. The run measures from the main process start, which
   is the first line of `dev-sync-profile.ndjson`. It writes `steps.md`, the time of each step from
   that origin.
-- `OPENBOT_DEV_CLIENT_TRANSPORT=webrtc` makes the test client sign in as the dev host user. The
+- `BREWBOT_DEV_CLIENT_TRANSPORT=webrtc` makes the test client sign in as the dev host user. The
   account directory then lists the host, and the client connects over `webrtc-v2` as real users do.
   Without it, the client joins over the HTTPS arm. A new `dev:seed` gives the host a new id while the account keeps the old one; pass
   `--host-id=<id>` so the web client opens the new host.
@@ -2830,10 +2830,10 @@ the time until the workspace can be used, and the host requests that block that 
   each document and fetch request of the web page by that time, and each WebSocket message by half
   of it. Module files keep their time, because the dev server sends hundreds of them. The page wrapper
   also delays each `RTCDataChannel` send and message by half of it. For the desktop client, start
-  the stack with `OPENBOT_DEV_RTT_MS=<ms>`: an unpackaged main then delays the account service calls
+  the stack with `BREWBOT_DEV_RTT_MS=<ms>`: an unpackaged main then delays the account service calls
   by the full time and each data-channel send and message by half of it. The desktop Signal socket is
   in the hidden peer window, so it keeps its time. The report warns when this value is not equal to
-  `--latency`. `OPENBOT_DEV_DOWNLINK_KBPS=<kbit/s>` also limits the data that an unpackaged desktop
+  `--latency`. `BREWBOT_DEV_DOWNLINK_KBPS=<kbit/s>` also limits the data that an unpackaged desktop
   client receives on the data channel to that rate. `scripts/workflow-canvas-pictures-perf-e2e.ts`
   uses both values to measure the pictures of the Workflows canvas on a joined server.
 - A failed request records a safe code (`http/<status>/<code>`, `errno/<code>` or `error/<tag>`), and

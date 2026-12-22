@@ -11,7 +11,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "extension-sign-in-list-worker.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "extension-sign-in-list");
+const OUT = join(ROOT, ".brewbot-build", "extension-sign-in-list");
 const USERS = ["legacy", "alice", "bob", "carol", "dave", "erin", "frank", "grace", "hank", "ivan"] as const;
 const FRESH_MS = 60_000;
 const LATER_MS = 10 * 60_000;

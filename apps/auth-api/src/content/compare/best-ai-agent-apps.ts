@@ -1,4 +1,4 @@
-import { OPENBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_LINKS } from "../../lib/landing-links";
 import { BENCHMARK_SOURCES, type RoundupComparison } from "./comparison";
 
 const OPENBOT = "https://github.com/openbot-hub/openbot";
@@ -6,21 +6,21 @@ const OPENBOT = "https://github.com/openbot-hub/openbot";
 export const BEST_AI_AGENT_APPS: RoundupComparison = {
   kind: "roundup",
   answer:
-    "An AI agent app is an app where an AI model does the task for you, not only answers: it reads and writes files, runs commands, uses a browser and keeps going until the work is done. For one coding agent on one AI plan, pick Claude Code, Codex, Cursor or Antigravity. For an agent that keeps working with your computer off, pick a cloud agent like Devin, Manus, Claude Cowork or ChatGPT dots. If you want several of these agents working together on your own computer, with plans you already pay for, that's what we built OpenBot for.",
+    "An AI agent app is an app where an AI model does the task for you, not only answers: it reads and writes files, runs commands, uses a browser and keeps going until the work is done. For one coding agent on one AI plan, pick Claude Code, Codex, Cursor or Antigravity. For an agent that keeps working with your computer off, pick a cloud agent like Devin, Manus, Claude Cowork or ChatGPT dots. If you want several of these agents working together on your own computer, with plans you already pay for, that's what we built BrewBot for.",
   intro:
-    "AI agent apps give a model tools and let it act. A chatbot answers a question; an AI agent app plans the steps, uses the tools and checks its own work. The 13 AI agent apps below differ in three ways: where the agent works (your computer or someone else's), which models it uses and who you pay for them, and how many agents can work together. After OpenBot, the list runs from coding agents to personal assistants. It's not a ranking.",
+    "AI agent apps give a model tools and let it act. A chatbot answers a question; an AI agent app plans the steps, uses the tools and checks its own work. The 13 AI agent apps below differ in three ways: where the agent works (your computer or someone else's), which models it uses and who you pay for them, and how many agents can work together. After BrewBot, the list runs from coding agents to personal assistants. It's not a ranking.",
   apps: [
     {
-      name: "OpenBot",
+      name: "BrewBot",
       mark: "openbot",
       comparisons: [],
       bestFor: "A team of agents on your own computer, with the AI plans you already pay for.",
-      runsOn: "Your computer, a server you manage, or a hosted OpenBot server. Connect from desktop, mobile or web.",
+      runsOn: "Your computer, a server you manage, or a hosted BrewBot server. Connect from desktop, mobile or web.",
       models:
         "Your ChatGPT, Claude, Gemini, Grok, Cursor, GitHub Copilot, Cline or Muse Code plan, free models, Inception's Mercury models, your own model, or any ACP agent.",
       price: "Free for noncommercial use. Hosted servers start at €30 or $36 with monthly billing.",
       summary:
-        "OpenBot runs Codex, Claude Code, Antigravity, Grok CLI, Cursor CLI, GitHub Copilot CLI, Cline, OpenCode, Pi, Muse Code and custom ACP agents as one team on your computer. Each agent gets a job, and they pass work to each other in shared channels. When a plan hits its limit, an agent can move to a backup model on another provider. You follow along from the iPhone and Android apps or the web app, no VPN needed, and agents can answer in Slack, Discord, Telegram and WhatsApp. The OpenBot host stores conversations, and the agent files live in workspace folders.",
+        "BrewBot runs Codex, Claude Code, Antigravity, Grok CLI, Cursor CLI, GitHub Copilot CLI, Cline, OpenCode, Pi, Muse Code and custom ACP agents as one team on your computer. Each agent gets a job, and they pass work to each other in shared channels. When a plan hits its limit, an agent can move to a backup model on another provider. You follow along from the iPhone and Android apps or the web app, no VPN needed, and agents can answer in Slack, Discord, Telegram and WhatsApp. The BrewBot host stores conversations, and the agent files live in workspace folders.",
     },
     {
       name: "Claude Code",
@@ -153,12 +153,12 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
       models: "Meta models, including Muse Spark and specialized models trained using Muse Wonder.",
       price: "Free with a weekly limit. $20 or $100 a month.",
       summary:
-        "Meta's personal agent keeps working after you close the app. You reach it in its iPhone, Android and Mac apps, on the web, or in WhatsApp. It's only for adults (18+) in the US, Canada, the UK, Australia and Singapore. OpenBot runs Muse Code, Meta's coding agent, not this app.",
+        "Meta's personal agent keeps working after you close the app. You reach it in its iPhone, Android and Mac apps, on the web, or in WhatsApp. It's only for adults (18+) in the US, Canada, the UK, Australia and Singapore. BrewBot runs Muse Code, Meta's coding agent, not this app.",
     },
   ],
   benchmark: {
     takeaway:
-      "Four apps on this list are coding agents that Artificial Analysis tests. Since November 2026, the index is on version 2.1, with new tests and a new cost method. The best runs of Antigravity, Claude Code and Devin are within one point: 59, 58 and 58. Codex reaches 53. Cost per task varies far more than score: from $0.90 for Codex with GPT-6.2 Sol to $15.47 for Claude Code with Fable 5.2. OpenBot isn't on the index. It runs these agents rather than competing with them.",
+      "Four apps on this list are coding agents that Artificial Analysis tests. Since November 2026, the index is on version 2.1, with new tests and a new cost method. The best runs of Antigravity, Claude Code and Devin are within one point: 59, 58 and 58. Codex reaches 53. Cost per task varies far more than score: from $0.90 for Codex with GPT-6.2 Sol to $15.47 for Claude Code with Fable 5.2. BrewBot isn't on the index. It runs these agents rather than competing with them.",
     rows: [
       {
         agent: "antigravity",
@@ -193,36 +193,36 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
     {
       question: "What is an AI agent app?",
       answer:
-        "An AI agent app runs an AI model that acts, not only answers. You give it a task, and it plans the steps, reads and writes files, runs commands, uses a browser or your other apps, and checks the result. Some AI agent apps work on your own computer, like Claude Code, Codex and OpenBot. Others work on a cloud computer, like Devin, Manus and ChatGPT dots.",
+        "An AI agent app runs an AI model that acts, not only answers. You give it a task, and it plans the steps, reads and writes files, runs commands, uses a browser or your other apps, and checks the result. Some AI agent apps work on your own computer, like Claude Code, Codex and BrewBot. Others work on a cloud computer, like Devin, Manus and ChatGPT dots.",
     },
     {
       question: "What is the best AI agent app?",
       answer:
-        "Depends where you want the agent to work and which AI plan you pay for. For coding with one model family, it's Claude Code, Codex, Cursor or Antigravity. In the benchmark snapshot below, the listed Antigravity, Claude Code and Devin runs scored within one point. The listed Codex Sol run had the lowest average API cost per task. For an agent that works while your computer is off, Devin, Manus, Claude Cowork and ChatGPT dots run in the cloud. OpenBot runs several coding agents as one team on your own computer.",
+        "Depends where you want the agent to work and which AI plan you pay for. For coding with one model family, it's Claude Code, Codex, Cursor or Antigravity. In the benchmark snapshot below, the listed Antigravity, Claude Code and Devin runs scored within one point. The listed Codex Sol run had the lowest average API cost per task. For an agent that works while your computer is off, Devin, Manus, Claude Cowork and ChatGPT dots run in the cloud. BrewBot runs several coding agents as one team on your own computer.",
     },
     {
       question: "Which AI agent apps are free?",
       answer:
-        "OpenBot is free for noncommercial use, and OpenClaw and Hermes Agent are free under the MIT License. Model usage may cost extra. Some providers also offer free or local models. Cursor, Antigravity, Devin, Manus and Muse have free plans. Codex comes with ChatGPT Free and Go, but only with GPT-6 Luna in the desktop app and no cloud tasks. Claude Code and Claude Cowork require paid access. Dots availability depends on the plan and region.",
+        "BrewBot is free for noncommercial use, and OpenClaw and Hermes Agent are free under the MIT License. Model usage may cost extra. Some providers also offer free or local models. Cursor, Antigravity, Devin, Manus and Muse have free plans. Codex comes with ChatGPT Free and Go, but only with GPT-6 Luna in the desktop app and no cloud tasks. Claude Code and Claude Cowork require paid access. Dots availability depends on the plan and region.",
     },
     {
       question: "Which AI agents run on my own computer?",
       answer:
-        "OpenBot, OpenClaw and Hermes Agent run on a computer you choose. Claude Code, Codex, Cursor and Antigravity run on your computer, and most also have a cloud option. ChatGPT dots, Manus, Muse, Grok Bot and Devin can use your computer too, but they work on a cloud computer by default.",
+        "BrewBot, OpenClaw and Hermes Agent run on a computer you choose. Claude Code, Codex, Cursor and Antigravity run on your computer, and most also have a cloud option. ChatGPT dots, Manus, Muse, Grok Bot and Devin can use your computer too, but they work on a cloud computer by default.",
     },
     {
       question: "Can I use more than one AI agent at a time?",
       answer:
-        "Yes. In OpenBot, Codex, Claude Code, Antigravity, Grok CLI, Cursor CLI, GitHub Copilot CLI, Cline, OpenCode, Pi and Muse Code work as agents on one team. Each one uses your own plan for its provider, and they hand work to each other in shared channels.",
+        "Yes. In BrewBot, Codex, Claude Code, Antigravity, Grok CLI, Cursor CLI, GitHub Copilot CLI, Cline, OpenCode, Pi and Muse Code work as agents on one team. Each one uses your own plan for its provider, and they hand work to each other in shared channels.",
     },
     {
-      question: "Why is OpenBot first on this list?",
+      question: "Why is BrewBot first on this list?",
       answer:
         "Because we make it. Every other entry links to a comparison with its sources and the date we checked them.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "BrewBot hosted servers", url: BREWBOT_LINKS.hostedServers },
     { label: "Claude Code overview", url: "https://code.claude.com/docs/en/overview" },
     { label: "Claude pricing", url: "https://claude.com/pricing" },
     { label: "Codex documentation", url: "https://learn.chatgpt.com/docs" },
@@ -272,8 +272,8 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
     },
     { label: "Specialized Muse models", url: "https://research.meta.ai/blog/specialized-models-for-muse-and-metaai" },
     { label: "Muse subscription plans", url: "https://www.meta.com/help/subscriptions/1021145227643680/" },
-    { label: "OpenBot privacy notes", url: `${OPENBOT}/blob/main/PRIVACY.md` },
-    { label: "OpenBot source code", url: OPENBOT },
+    { label: "BrewBot privacy notes", url: `${OPENBOT}/blob/main/PRIVACY.md` },
+    { label: "BrewBot source code", url: OPENBOT },
     ...BENCHMARK_SOURCES,
   ],
   checkedAt: "2026-11-29",

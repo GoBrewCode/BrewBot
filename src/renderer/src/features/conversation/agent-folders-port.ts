@@ -8,15 +8,15 @@ import type { HostFolderPickMode } from "@brewbot/ui/features/conversation/HostF
 
 export function agentFolderCalls(): AgentFolderCalls {
   return {
-    list: (agentId) => window.openbot.agent.listAgentFolders(agentId),
+    list: (agentId) => window.brewbot.agent.listAgentFolders(agentId),
     choose: (agentId, replace) =>
-      window.openbot.agent.chooseAgentFolder(replace === undefined ? { agentId } : { agentId, replace }),
-    add: (agentId, path) => window.openbot.agent.addAgentFolder({ agentId, path }),
-    remove: (agentId, path) => window.openbot.agent.removeAgentFolder({ agentId, path }),
-    drop: (agentId, folder) => window.openbot.agent.addDroppedAgentFolder(agentId, folder),
-    exclude: (agentId) => window.openbot.agent.chooseAgentExclusion(agentId),
-    addExclusion: (agentId, path) => window.openbot.agent.addAgentExclusion({ agentId, path }),
-    include: (agentId, path) => window.openbot.agent.removeAgentExclusion({ agentId, path }),
+      window.brewbot.agent.chooseAgentFolder(replace === undefined ? { agentId } : { agentId, replace }),
+    add: (agentId, path) => window.brewbot.agent.addAgentFolder({ agentId, path }),
+    remove: (agentId, path) => window.brewbot.agent.removeAgentFolder({ agentId, path }),
+    drop: (agentId, folder) => window.brewbot.agent.addDroppedAgentFolder(agentId, folder),
+    exclude: (agentId) => window.brewbot.agent.chooseAgentExclusion(agentId),
+    addExclusion: (agentId, path) => window.brewbot.agent.addAgentExclusion({ agentId, path }),
+    include: (agentId, path) => window.brewbot.agent.removeAgentExclusion({ agentId, path }),
   };
 }
 
@@ -43,7 +43,7 @@ export function remoteAgentFolderCalls(
   pick: HostFolderPickFn,
   api?: AgentFoldersApi,
 ): AgentFolderCalls {
-  const agent = () => api ?? window.openbot.agent;
+  const agent = () => api ?? window.brewbot.agent;
   const list = (agentId: string) => agent().listAgentFolders(agentId, serverId);
   return {
     list,
@@ -73,7 +73,7 @@ export function remoteAgentFolderCalls(
 }
 
 export function browseHostFolders(serverId: string, agentId: string, path: string | null, api?: AgentFoldersApi) {
-  return (api ?? window.openbot.agent).browseAgentFolders({ agentId, path }, serverId);
+  return (api ?? window.brewbot.agent).browseAgentFolders({ agentId, path }, serverId);
 }
 
 type InstructionsWatcher = Parameters<AgentInstructionsFileCalls["watch"]>[0];
@@ -94,7 +94,7 @@ export function agentInstructionsCalls(
   api?: AgentInstructionsApi,
 ): Omit<AgentInstructionsCalls, "openLink"> {
   const watchers = watchersOf(serverId ?? "");
-  const agent = () => api ?? window.openbot.agent;
+  const agent = () => api ?? window.brewbot.agent;
   return {
     read: (agentId) => agent().readAgentInstructions(agentId, serverId),
     save: async (agentId, text, expected) => {
@@ -106,6 +106,6 @@ export function agentInstructionsCalls(
       watchers.add(watcher);
       return () => watchers.delete(watcher);
     },
-    reveal: serverId === undefined ? (agentId) => window.openbot.agent.revealAgentInstructions(agentId) : undefined,
+    reveal: serverId === undefined ? (agentId) => window.brewbot.agent.revealAgentInstructions(agentId) : undefined,
   };
 }

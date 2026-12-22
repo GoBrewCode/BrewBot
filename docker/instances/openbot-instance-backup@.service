@@ -1,5 +1,5 @@
 [Unit]
-Description=Back up OpenBot instance %i
+Description=Back up BrewBot instance %i
 After=docker.service
 
 [Service]

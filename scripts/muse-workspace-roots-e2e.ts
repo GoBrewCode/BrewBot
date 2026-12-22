@@ -12,7 +12,7 @@ import { providerExited, readJsonl, writeProviderReport } from "./provider-fakes
 const args = process.argv.slice(2);
 const phase = args[0]?.match(/^--phase=(before|after)$/u)?.[1];
 assert.ok(args.length === 1 && phase, "Use --phase=before or --phase=after.");
-const out = resolve(import.meta.dirname, "../.openbot-build/muse-workspace-roots-e2e", phase);
+const out = resolve(import.meta.dirname, "../.brewbot-build/muse-workspace-roots-e2e", phase);
 const deadlineMs = 8000;
 
 const fixture =

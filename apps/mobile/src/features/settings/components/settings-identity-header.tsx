@@ -3,7 +3,7 @@ import { useThemeColor } from "heroui-native/hooks";
 import { type ReactNode, useRef, useState } from "react";
 import { Pressable, type TextInputInstance, View } from "react-native";
 import { useCSSVariable } from "uniwind";
-import { Camera, type OpenBotIcon, Pencil } from "@/shared/ui/icons";
+import { type BrewBotIcon, Camera, Pencil } from "@/shared/ui/icons";
 
 export const IDENTITY_PICTURE_SIZE = 72;
 
@@ -24,7 +24,7 @@ export function SettingsIdentityHeader({
 }: {
   picture: ReactNode;
   pictureLabel?: string;
-  pictureIcon?: OpenBotIcon;
+  pictureIcon?: BrewBotIcon;
   onPicturePress?: () => void;
   pictureDisabled?: boolean;
   name: string;

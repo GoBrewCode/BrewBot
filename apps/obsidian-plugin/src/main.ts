@@ -7,7 +7,7 @@ import { showSignIn } from "./sign-in";
 import { direction, t } from "./text";
 
 const VIEW = "openbot-chat";
-const ICON_ANIMATIONS = "openbot-icon-animations";
+const ICON_ANIMATIONS = "brewbot-icon-animations";
 
 class IconSettings extends PluginSettingTab {
   override icon = CHAT_ICON;
@@ -20,16 +20,16 @@ class IconSettings extends PluginSettingTab {
       .addToggle((toggle) =>
         toggle.setValue(this.app.loadLocalStorage(ICON_ANIMATIONS) !== false).onChange((on) => {
           this.app.saveLocalStorage(ICON_ANIMATIONS, on);
-          document.body.toggleClass("openbot-still-icons", !on);
+          document.body.toggleClass("brewbot-still-icons", !on);
           for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
-            if (leaf.view instanceof OpenBotView) leaf.view.setIconAnimations(on);
+            if (leaf.view instanceof BrewBotView) leaf.view.setIconAnimations(on);
           }
         }),
       );
   }
 }
 
-export default class OpenBotPlugin extends Plugin {
+export default class BrewBotPlugin extends Plugin {
   session: Session | null = null;
 
   override onload(): void {
@@ -37,10 +37,10 @@ export default class OpenBotPlugin extends Plugin {
     protectSession(this.session);
     this.register(() => protectSession(null));
     registerIcons(this);
-    document.body.toggleClass("openbot-still-icons", this.app.loadLocalStorage(ICON_ANIMATIONS) === false);
-    this.register(() => document.body.removeClass("openbot-still-icons"));
+    document.body.toggleClass("brewbot-still-icons", this.app.loadLocalStorage(ICON_ANIMATIONS) === false);
+    this.register(() => document.body.removeClass("brewbot-still-icons"));
     this.addSettingTab(new IconSettings(this.app, this));
-    this.registerView(VIEW, (leaf) => new OpenBotView(leaf, this));
+    this.registerView(VIEW, (leaf) => new BrewBotView(leaf, this));
     this.addRibbonIcon(CHAT_ICON, this.manifest.name, () => void this.open()).addClass("openbot-ribbon");
     this.addCommand({ id: "open-chat", name: t("extension.obsidian.open"), callback: () => void this.open() });
     this.addCommand({
@@ -60,24 +60,24 @@ export default class OpenBotPlugin extends Plugin {
     this.session = session;
     protectSession(session);
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
-      if (leaf.view instanceof OpenBotView) leaf.view.showSession(session, previous?.apiUrl);
+      if (leaf.view instanceof BrewBotView) leaf.view.showSession(session, previous?.apiUrl);
     }
     if (previous) void revokeSession(previous).catch(() => new Notice(t("account.menu.signOutFailed")));
   }
 
   private async open(note?: NoteContext | null): Promise<void> {
     const leaf = await this.app.workspace.ensureSideLeaf(VIEW, "right", { active: true });
-    if (leaf.view instanceof OpenBotView && note !== undefined) leaf.view.attach(note);
+    if (leaf.view instanceof BrewBotView && note !== undefined) leaf.view.attach(note);
   }
 }
 
-class OpenBotView extends ItemView {
+class BrewBotView extends ItemView {
   private panel: ServerPanel | null = null;
   private pendingNote: NoteContext | null = null;
 
   constructor(
     leaf: WorkspaceLeaf,
-    private readonly plugin: OpenBotPlugin,
+    private readonly plugin: BrewBotPlugin,
   ) {
     super(leaf);
   }
@@ -118,7 +118,7 @@ class OpenBotView extends ItemView {
   }
 
   setIconAnimations(on: boolean): void {
-    this.contentEl.toggleClass("openbot-still-icons", !on);
+    this.contentEl.toggleClass("brewbot-still-icons", !on);
   }
 
   attach(note: NoteContext | null): void {

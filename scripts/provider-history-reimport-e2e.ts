@@ -6,10 +6,10 @@ import { type AgentProviderId, type QueueDelivery, ROUTINE_QUIET_ANSWER_ITEM_TYP
 import { redactPostText } from "@brewbot/logging";
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DeliveryContext } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { isRecord } from "../src/backend/protocol";
 import type { ProviderHistoryFragment, ReadProviderHistory } from "../src/backend/provider-history";
 import {
@@ -706,7 +706,7 @@ function count(database: BrewBotDatabase, sql: string, ...parameters: string[]):
 }
 
 if (import.meta.main) {
-  const outputPath = resolve(process.cwd(), ".openbot-build", REPORT_NAME);
+  const outputPath = resolve(process.cwd(), ".brewbot-build", REPORT_NAME);
   const report = await runProviderHistoryReimportCheck(outputPath);
   const failed = Object.entries(report.acceptance).flatMap(([name, passed]) => (passed ? [] : [name]));
   if (failed.length > 0) throw new Error(`Provider history reimport check failed: ${failed.join(", ")}. ${outputPath}`);

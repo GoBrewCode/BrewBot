@@ -1,6 +1,6 @@
 import type { NearOwnerAction } from "@brewbot/contracts/ipc";
 import { WEB_NEAR_SIGNATURE_PATH } from "@brewbot/contracts/web-near-signature";
-import { OPENBOT_SITE_URL } from "./site-metadata";
+import { BREWBOT_SITE_URL } from "./site-metadata";
 
 export type NearJsonValue = string | number | boolean | null | NearJsonValue[] | NearJsonObject;
 export interface NearJsonObject {
@@ -170,7 +170,7 @@ export function nearSignAction(request: NearSignRequest): NearOwnerAction {
 }
 
 function webClientOrigin(page: URL): string {
-  return page.hostname === PASSKEY_WALLET_HOST ? new URL(OPENBOT_SITE_URL).origin : page.origin;
+  return page.hostname === PASSKEY_WALLET_HOST ? new URL(BREWBOT_SITE_URL).origin : page.origin;
 }
 
 export function nearReturnUrl(request: NearSignRequest, data: string, page: URL): string {

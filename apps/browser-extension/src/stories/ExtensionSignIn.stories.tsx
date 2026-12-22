@@ -67,7 +67,7 @@ export const AccountServiceDown: Story = {
     <SignIn
       login={{
         status: "error",
-        issue: { code: "auth_api_unavailable", message: "OpenBot cannot reach its sign-in service. Try again." },
+        issue: { code: "auth_api_unavailable", message: "BrewBot cannot reach its sign-in service. Try again." },
       }}
     />
   ),
@@ -80,7 +80,7 @@ function ConnectionBlocked(props: { block: ConnectionBlock }) {
         status: "error",
         issue: {
           code: "auth_api_unavailable",
-          message: "OpenBot cannot connect to api.openbot.run from this browser.",
+          message: "BrewBot cannot connect to api.openbot.run from this browser.",
         },
       }}
       connectionBlock={props.block}

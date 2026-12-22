@@ -15,7 +15,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-model-restriction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-model-restriction-e2e");
 const RESTRICTED = "claude-fable-5-2";
 const ALLOWED = "claude-opus-5-5";
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-model-restriction-"));
@@ -81,7 +81,7 @@ const api = createServer((request, response) => {
 });
 await new Promise<void>((done) => api.listen(0, "127.0.0.1", done));
 
-const realClaude = process.env.OPENBOT_E2E_CLAUDE_CLI ?? join(homedir(), ".local", "bin", "claude");
+const realClaude = process.env.BREWBOT_E2E_CLAUDE_CLI ?? join(homedir(), ".local", "bin", "claude");
 const restrictedClaude = join(root, "bin", "claude");
 mkdirSync(join(root, "bin"), { recursive: true });
 writeFileSync(
@@ -91,7 +91,7 @@ writeFileSync(
 chmodSync(restrictedClaude, 0o755);
 process.env.HOME = home;
 process.env.CLAUDE_CONFIG_DIR = join(home, ".claude");
-process.env.OPENBOT_CLAUDE_PATH = restrictedClaude;
+process.env.BREWBOT_CLAUDE_PATH = restrictedClaude;
 const address = api.address();
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`;
 process.env.ANTHROPIC_API_KEY = "sk-ant-e2e";
@@ -103,7 +103,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -354,7 +354,7 @@ try {
   const unlisted = await runCauseEffect(
     agents.createAgent({
       name: "Unlisted",
-      description: "Checks a fallback model that OpenBot does not list.",
+      description: "Checks a fallback model that BrewBot does not list.",
       avatarSeed: "unlisted",
       avatarHue: null,
       initialMessage: "E2E-fallback is not listed",

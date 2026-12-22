@@ -3,9 +3,9 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
+import { migrateBrewBotDatabase } from "../src/backend/brewbot-database-schema";
 
-const reportRoot = resolve(".openbot-build/instance-backup-e2e");
+const reportRoot = resolve(".brewbot-build/instance-backup-e2e");
 const dind = `openbot-backup-e2e-${randomBytes(4).toString("hex")}`;
 const script = "/opt/openbot-docker/instances/openbot-instance";
 const data = "/srv/openbot/main/data";
@@ -57,13 +57,13 @@ function summary(result: Run): string {
 }
 
 async function writeFixture(root: string): Promise<void> {
-  const config = join(root, ".config/OpenBot");
-  const shared = join(root, "OpenBot/Shared/Data");
+  const config = join(root, ".config/BrewBot");
+  const shared = join(root, "BrewBot/Shared/Data");
   await mkdir(config, { recursive: true });
   await mkdir(shared, { recursive: true });
   await mkdir(join(root, ".local/share/keyrings"), { recursive: true });
   await mkdir(join(root, ".config/openbot-container"), { recursive: true });
-  await mkdir(join(root, "OpenBot/Agents/E2E"), { recursive: true });
+  await mkdir(join(root, "BrewBot/Agents/E2E"), { recursive: true });
 
   const now = new Date().toISOString();
   const prepare = (filename: string, seed: (connection: DatabaseSync) => void) => {
@@ -113,8 +113,8 @@ async function writeFixture(root: string): Promise<void> {
   await writeFile(join(root, ".config/openbot-container/keyring-password"), randomBytes(32).toString("hex"), {
     mode: 0o600,
   });
-  await writeFile(join(root, "OpenBot/Agents/E2E/notes.md"), "Saved before the backup.\n");
-  await writeFile(join(root, "OpenBot/Agents/E2E/attachment.bin"), randomBytes(256 * 1024));
+  await writeFile(join(root, "BrewBot/Agents/E2E/notes.md"), "Saved before the backup.\n");
+  await writeFile(join(root, "BrewBot/Agents/E2E/attachment.bin"), randomBytes(256 * 1024));
 }
 
 const standIn = `FROM alpine:3.22
@@ -126,10 +126,10 @@ ENTRYPOINT ["/app"]
 
 function liveFiles() {
   const paths = [
-    ".config/OpenBot/openbot.db",
-    "OpenBot/Shared/Data/agent-data.db",
-    "OpenBot/Agents/E2E/notes.md",
-    "OpenBot/Agents/E2E/attachment.bin",
+    ".config/BrewBot/openbot.db",
+    "BrewBot/Shared/Data/agent-data.db",
+    "BrewBot/Agents/E2E/notes.md",
+    "BrewBot/Agents/E2E/attachment.bin",
     ".local/share/keyrings/login.keyring",
     ".config/openbot-container/keyring-password",
     ".e2e-starts",
@@ -181,7 +181,7 @@ function checkDamagedDatabase(path: string, reason: RegExp) {
   );
   const residue = [
     must(`find ${data} -maxdepth 1 -name '.openbot-restore*' -print`),
-    must(`find ${data} -maxdepth 1 -name '.openbot-replaced*' -print`),
+    must(`find ${data} -maxdepth 1 -name '.brewbot-replaced*' -print`),
     must("find /var/tmp -maxdepth 1 -name 'openbot-verify.*' -print"),
   ].filter(Boolean);
   const remaining = completeBackups();
@@ -255,9 +255,9 @@ async function main(): Promise<void> {
       mkfs.ext4 -q -m 0 /srv/openbot/main/data.img
       mount -o loop /srv/openbot/main/data.img ${data}
       cp -a /fixture/. ${data}/ && chown -R 1000:1000 ${data} && chmod 0700 ${data}
-      printf 'OPENBOT_NAME=main\\nOPENBOT_CPUS=1\\nOPENBOT_MEM=1g\\nOPENBOT_DISK=256M\\nOPENBOT_BACKUP_DIR=/backups\\nOPENBOT_BACKUP_KEEP=2\\nOPENBOT_BACKUP_MAX_AGE=24\\n' >/opt/openbot-docker/instances/main.env
+      printf 'BREWBOT_NAME=main\\nBREWBOT_CPUS=1\\nBREWBOT_MEM=1g\\nBREWBOT_DISK=256M\\nBREWBOT_BACKUP_DIR=/backups\\nBREWBOT_BACKUP_KEEP=2\\nBREWBOT_BACKUP_MAX_AGE=24\\n' >/opt/openbot-docker/instances/main.env
       docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/openbot-hub/openbot:latest >/dev/null`);
-    const dataHash = must(`sha256sum ${data}/.config/OpenBot/openbot.db | cut -d ' ' -f 1`);
+    const dataHash = must(`sha256sum ${data}/.config/BrewBot/openbot.db | cut -d ' ' -f 1`);
 
     let result = instance("backups", "main");
     check(
@@ -315,8 +315,8 @@ async function main(): Promise<void> {
       summary(result),
     );
 
-    checkDamagedDatabase(".config/OpenBot/openbot.db", /OpenBot cannot open openbot\.db|openbot\.db is damaged/);
-    checkDamagedDatabase("OpenBot/Shared/Data/agent-data.db", /shared tables cannot open|shared tables are damaged/);
+    checkDamagedDatabase(".config/BrewBot/openbot.db", /BrewBot cannot open openbot\.db|openbot\.db is damaged/);
+    checkDamagedDatabase("BrewBot/Shared/Data/agent-data.db", /shared tables cannot open|shared tables are damaged/);
 
     must(`mv ${data}/.config/openbot-container/keyring-password /root/keyring-password`);
     result = instance("backup", "main");
@@ -335,10 +335,10 @@ async function main(): Promise<void> {
     );
 
     must("mkdir -p /small && mount -t tmpfs -o size=64k tmpfs /small");
-    must("sed -i 's#^OPENBOT_BACKUP_DIR=.*#OPENBOT_BACKUP_DIR=/small#' /opt/openbot-docker/instances/main.env");
+    must("sed -i 's#^BREWBOT_BACKUP_DIR=.*#BREWBOT_BACKUP_DIR=/small#' /opt/openbot-docker/instances/main.env");
     const startsBefore = must(`wc -l < ${data}/.e2e-starts`);
     result = instance("backup", "main");
-    must("sed -i 's#^OPENBOT_BACKUP_DIR=.*#OPENBOT_BACKUP_DIR=/backups#' /opt/openbot-docker/instances/main.env");
+    must("sed -i 's#^BREWBOT_BACKUP_DIR=.*#BREWBOT_BACKUP_DIR=/backups#' /opt/openbot-docker/instances/main.env");
     check(
       "a backup to a full disk fails without a stop",
       result.status !== 0 &&
@@ -371,11 +371,11 @@ async function main(): Promise<void> {
 
     const beforeFailedVerify = completeBackups();
     must(
-      "sed -i 's/^OPENBOT_BACKUP_KEEP=.*/OPENBOT_BACKUP_KEEP=1/' /opt/openbot-docker/instances/main.env && mv /usr/bin/sqlite3 /usr/bin/sqlite3.off",
+      "sed -i 's/^BREWBOT_BACKUP_KEEP=.*/BREWBOT_BACKUP_KEEP=1/' /opt/openbot-docker/instances/main.env && mv /usr/bin/sqlite3 /usr/bin/sqlite3.off",
     );
     result = instance("backup", "main", "--verify");
     must(
-      "mv /usr/bin/sqlite3.off /usr/bin/sqlite3 && sed -i 's/^OPENBOT_BACKUP_KEEP=.*/OPENBOT_BACKUP_KEEP=2/' /opt/openbot-docker/instances/main.env",
+      "mv /usr/bin/sqlite3.off /usr/bin/sqlite3 && sed -i 's/^BREWBOT_BACKUP_KEEP=.*/BREWBOT_BACKUP_KEEP=2/' /opt/openbot-docker/instances/main.env",
     );
     const afterFailedVerify = completeBackups();
     check(
@@ -445,9 +445,9 @@ async function main(): Promise<void> {
     );
     check("down waits for the lock of the instance", waited === "124" && running(), `timeout exit ${waited}`);
 
-    must(`echo changed > ${data}/OpenBot/Agents/E2E/after-backup.md && rm ${data}/OpenBot/Agents/E2E/notes.md`);
+    must(`echo changed > ${data}/BrewBot/Agents/E2E/after-backup.md && rm ${data}/BrewBot/Agents/E2E/notes.md`);
     must(
-      `mkdir -p /trap && ln -s /trap ${data}/.openbot-replaced && ln -s /trap ${data}/.openbot-restore && ln -s /trap ${data}/.openbot-replaced.x && chown -h 1000:1000 ${data}/.openbot-*`,
+      `mkdir -p /trap && ln -s /trap ${data}/.brewbot-replaced && ln -s /trap ${data}/.openbot-restore && ln -s /trap ${data}/.brewbot-replaced.x && chown -h 1000:1000 ${data}/.brewbot-*`,
     );
     result = instance("restore", "main", latest);
     check(
@@ -462,7 +462,7 @@ async function main(): Promise<void> {
     result = instance("restore", "main", "newer", "--replace");
     must("rm -rf /backups/main/newer");
     check(
-      "restore refuses a backup from a newer OpenBot",
+      "restore refuses a backup from a newer BrewBot",
       result.status !== 0 && /99\.0\.0/.test(result.stderr) && running(),
       summary(result),
     );
@@ -473,12 +473,12 @@ async function main(): Promise<void> {
       result.status !== 0 && /did not end/.test(result.stderr) && running(),
       summary(result),
     );
-    must(`rm ${data}/.openbot-replaced.x`);
+    must(`rm ${data}/.brewbot-replaced.x`);
     result = instance("restore", "main", latest, "--replace");
     check("restore with --replace", result.status === 0, summary(result));
     check("instance stays stopped after a restore", !running(), `running=${running()}`);
     const restored = must(
-      `cd ${data} && test -f OpenBot/Agents/E2E/notes.md && test ! -e OpenBot/Agents/E2E/after-backup.md && test -z "$(find . -maxdepth 1 -name '.openbot-*')" && sha256sum .config/OpenBot/openbot.db | cut -d ' ' -f 1`,
+      `cd ${data} && test -f BrewBot/Agents/E2E/notes.md && test ! -e BrewBot/Agents/E2E/after-backup.md && test -z "$(find . -maxdepth 1 -name '.brewbot-*')" && sha256sum .config/BrewBot/openbot.db | cut -d ' ' -f 1`,
     );
     check("restored data is the backup", restored === dataHash, `openbot.db ${restored.slice(0, 12)}`);
     check(

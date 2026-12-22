@@ -58,9 +58,9 @@ export const messages = {
   "error.marketplace.savedSecretInInstructions":
     "Talimatlardaki bir kelime, BrewBot'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.",
   "error.marketplace.savedSecretInRoutine":
-    '"{name}" rutinindeki bir kelime, OpenBot\'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.',
+    '"{name}" rutinindeki bir kelime, BrewBot\'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.',
   "error.marketplace.savedSecretInSkill":
-    '"{name}" becerisindeki bir kelime, OpenBot\'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.',
+    '"{name}" becerisindeki bir kelime, BrewBot\'un sakladığı bir parola veya başka bir gizli bilgiyle aynı ya da onu içeriyor. Bu kelimeyi veya bu gizli bilgiyi değiştirip yeniden yayımlayın.',
   "error.marketplace.catalogLoadFailed": "Pazar yeri getirilemedi. Yeniden deneyin.",
   "error.marketplace.templateUnreadable": "Bu paylaşılan ajan okunamadı. Sahibi onu kaldırmış olabilir.",
 } as const satisfies PartialTranslation<typeof source>;

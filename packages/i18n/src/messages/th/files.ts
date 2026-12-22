@@ -113,7 +113,7 @@ export const messages = {
   "files.storage.allFiles": "ไฟล์ทั้งหมด",
   "files.storage.allFilesOn": "ไฟล์ทั้งหมดบน {host}",
   "files.storage.allFilesDescription": "ไฟล์ของเอเจนต์และแชททั้งหมด",
-  "files.storage.openBotOn": "BrewBot บน {host}",
+  "files.storage.brewBotOn": "BrewBot บน {host}",
   "files.storage.measuring": "กำลังวัด…",
   "files.storage.measureAgain": "วัดอีกครั้ง",
   "files.storage.measuringStorage": "กำลังวัดพื้นที่จัดเก็บ",

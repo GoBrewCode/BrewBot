@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/schedule-server-switch-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/schedule-server-switch-e2e");
 const t = translateFor("en");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(storybook, "Pass --storybook=<url> with the URL that `bun run storybook` reports.");
@@ -52,7 +52,7 @@ try {
   const more = page.getByRole("button", { name: t("app.rail.more"), exact: true });
   await more.waitFor();
   await page.evaluate(() => {
-    const agent = window.openbot.agent;
+    const agent = window.brewbot.agent;
     window.scheduleCalendarRequests = [];
     agent.routineCalendar = async (_input, server) => {
       const serverId = typeof server === "string" ? server : "local";
@@ -74,7 +74,7 @@ try {
     };
   });
 
-  const servers = await page.evaluate(() => window.openbot.servers.list());
+  const servers = await page.evaluate(() => window.brewbot.servers.list());
   const from = servers.find((server) => server.active);
   const to = servers.find((server) => !server.active && server.state === "online");
   assert.ok(from && to, "The preview needs an active server and another online server.");

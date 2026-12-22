@@ -15,7 +15,7 @@ import { plugin } from "bun";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/client-home-watch");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/client-home-watch");
 const APP_VERSION = "0.0.0-e2e";
 const MINUTE = 60_000;
 const TICKET_TTL_MS = 180_000;

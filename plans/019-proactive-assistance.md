@@ -58,7 +58,7 @@ and [better timing](https://github.com/openbot-hub/openbot/issues/33879).
 [Grok Bot describes a primary agent](https://docs.grok.com/grok-bot/initiative) that checks
 for useful work and offers to do it. Use this behavior as the product reference.
 
-| What OpenBot does today | Implementation decision |
+| What BrewBot does today | Implementation decision |
 |---|---|
 | [FollowUps](../src/backend/follow-ups/service.ts) queues direct messages and new mail. A mail review gets no open chat items. | Use the same queue and timer. Match each event to a few permitted plans before a review. |
 | [The review](../src/backend/follow-ups/review.ts) checks quotes, dates and corrections. [Delivery](../src/backend/follow-ups/policy.ts) usually needs a clock time or a failed GitHub check. | Keep these checks. Give a verified change its own reason to contact the user. Never invent a deadline. |
@@ -380,7 +380,7 @@ their current Proactivity settings until they choose a primary agent and confirm
 - Add a real-service E2E script under `scripts/` with a controlled clock, synthetic mailbox,
   temporary SQLite database and recording provider adapter. Count every start, including
   attempts with no answer. Record size, result, delivery count and reason for a skipped call.
-  Write only counts and synthetic case names to `.openbot-build/proactive-assistance/report.json`.
+  Write only counts and synthetic case names to `.brewbot-build/proactive-assistance/report.json`.
 
 **Exit check.** The current behavior is repeatable with no paid requests. The existing
 74 follow-up and 24 message checks passed on the base commit. The source script failed at
@@ -426,7 +426,7 @@ offer. An already answered, cancelled, ambiguous or stale case gets none.
 | Surface | Work |
 |---|---|
 | Team API and shared client | Add bounded request and response codecs beside [follow-ups-v1](../packages/contracts/src/team-protocol/follow-ups-v1.ts). Register optional routes and events. Implement the host checks beside [route-follow-ups.ts](../src/main/team-api/route-follow-ups.ts) and client calls in [team-client](../packages/team-client/src/follow-ups.ts). |
-| Desktop and joined servers | Add scoped [IPC endpoints](../packages/contracts/src/ipc-endpoints.ts), local and remote [handlers](../src/main/ipc/agent-handlers.ts), [preload](../src/preload/index.ts) decoders, the [preview mock](../src/renderer/src/preview/mock-openbot.ts) and [desktop adapter](../src/renderer/src/features/follow-ups/desktop-follow-ups.ts). Preserve sender validation. |
+| Desktop and joined servers | Add scoped [IPC endpoints](../packages/contracts/src/ipc-endpoints.ts), local and remote [handlers](../src/main/ipc/agent-handlers.ts), [preload](../src/preload/index.ts) decoders, the [preview mock](../src/renderer/src/preview/mock-brewbot.ts) and [desktop adapter](../src/renderer/src/features/follow-ups/desktop-follow-ups.ts). Preserve sender validation. |
 | Desktop and web UI | Reuse [shared controls](../packages/ui/src/features/follow-ups/) and the [follow-up controller](../src/renderer/src/features/follow-ups/FollowUps.tsx). Add capability checks in [web-runtime.ts](../src/renderer/src/features/web-client/web-runtime.ts) and [web-host-connections.ts](../src/renderer/src/features/web-client/web-host-connections.ts). Check the 380 px window. |
 | Native mobile | Extend [use-follow-ups.ts](../apps/mobile/src/features/servers/model/use-follow-ups.ts), [the forms](../apps/mobile/src/features/servers/components/follow-up-forms.tsx) and [the screen](../apps/mobile/src/features/servers/screens/follow-ups-screen.tsx). A notification opens the right server and private offer after authentication. |
 

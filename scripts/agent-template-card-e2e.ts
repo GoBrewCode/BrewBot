@@ -14,7 +14,7 @@ import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const require = createRequire(import.meta.url);
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outputDirectory = path.join(projectRoot, ".openbot-build/agent-template-card-e2e");
+const outputDirectory = path.join(projectRoot, ".brewbot-build/agent-template-card-e2e");
 const ELECTRON_SILENCE_MS = 120_000;
 const MIN_COLOR_PIXELS = 20_000;
 const COLOR_TOLERANCE = 6;
@@ -171,7 +171,7 @@ async function bundlePage(directory: string): Promise<string> {
       lib: {
         entry: path.join(projectRoot, "src/renderer/stories/agent-template-card-e2e-page.ts"),
         formats: ["iife"],
-        name: "OpenBotAgentTemplateCardPage",
+        name: "BrewBotAgentTemplateCardPage",
         fileName: () => "page.js",
       },
     },

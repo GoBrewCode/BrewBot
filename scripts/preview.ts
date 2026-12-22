@@ -12,7 +12,7 @@ const { command, args, options } = packageCommand(executable, ["preview", ...pro
 const child = spawn(command, args, {
   ...options,
   cwd: projectRoot,
-  env: { ...withoutElectronRuntimeFlags(process.env), OPENBOT_APP_VARIANT: "preview" },
+  env: { ...withoutElectronRuntimeFlags(process.env), BREWBOT_APP_VARIANT: "preview" },
 });
 
 child.once("error", (error) => {

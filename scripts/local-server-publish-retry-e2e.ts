@@ -11,9 +11,9 @@ import { LocalServers } from "../src/main/local-servers/local-servers";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/local-server-publish-retry-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/local-server-publish-retry-e2e");
 const CHILD = join(OUT, "fake-local-server-child.mjs");
-const READY_VARIABLE = "OPENBOT_E2E_PUBLISH_READY";
+const READY_VARIABLE = "BREWBOT_E2E_PUBLISH_READY";
 const MACHINE_TOKEN = "machine-token-of-the-e2e-server";
 const ACCOUNT = "account-1";
 const STATE_DEADLINE_MS = 30_000;
@@ -95,7 +95,7 @@ function servers(root: string, account: Account): LocalServers {
   return new LocalServers({
     registryPath: join(root, LOCAL_SERVERS_FILE),
     userDataRoot: join(root, "local-servers"),
-    agentRoot: join(root, "OpenBot", "Servers"),
+    agentRoot: join(root, "BrewBot", "Servers"),
     runtimeRoot: join(root, "provider-runtimes"),
     cipher: {
       encrypt: (value) => Buffer.from(`sealed:${value}`).reverse(),

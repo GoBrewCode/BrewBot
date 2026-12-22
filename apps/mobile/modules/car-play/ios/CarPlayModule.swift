@@ -6,7 +6,7 @@ private let speechEvent = "onCarPlaySpeech"
 
 public class CarPlayModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotCarPlay")
+    Name("BrewBotCarPlay")
 
     Events(commandEvent, stateEvent, speechEvent)
 

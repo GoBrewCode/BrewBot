@@ -9,6 +9,7 @@ import {
   type ConversationMessage,
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { ORDER_KEY_DESC } from "../database/conversation-queries";
 import { deleteAggregateHistory, deleteThreadAttachments } from "../database/database-core";
 import {
@@ -21,7 +22,6 @@ import {
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
 import { refreshThreadOrder } from "../database/thread-message-order";
-import type { BrewBotDatabase } from "../openbot-database";
 
 const AGENT_THREAD_ORIGINS = ["user", "agent"] as const;
 export type AgentThreadOrigin = (typeof AGENT_THREAD_ORIGINS)[number];

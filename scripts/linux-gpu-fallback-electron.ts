@@ -44,5 +44,5 @@ void app.whenReady().then(async () => {
     hardwareAccelerationEnabled: app.isHardwareAccelerationEnabled(),
     pid: process.pid,
   };
-  process.stdout.write(`OPENBOT_PROBE ${JSON.stringify(message)}\n`);
+  process.stdout.write(`BREWBOT_PROBE ${JSON.stringify(message)}\n`);
 });

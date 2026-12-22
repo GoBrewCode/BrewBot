@@ -12,7 +12,7 @@ import {
 import { turnThinkingSteps } from "../apps/mobile/src/features/chat/model/turn-thinking";
 import { createTurnSteps } from "../src/renderer/src/features/conversation/turn-steps";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thinking-step-long-text-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thinking-step-long-text-e2e");
 const REPORTED_ROW_CHARACTERS = 655_000;
 const PREVIEW_DEADLINE_MS = 2_000;
 

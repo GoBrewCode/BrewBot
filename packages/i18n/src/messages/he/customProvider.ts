@@ -20,7 +20,7 @@ export const messages = {
   "customProvider.error.providerIdPattern":
     "יש להשתמש באותיות לטיניות קטנות, ספרות, מקפים או קווים תחתונים, ולהתחיל באות או בספרה.",
   "customProvider.error.providerIdLength": "מזהה הספק צריך להיות קצר מ-{max} תווים.",
-  "customProvider.error.providerIdBuiltIn": "ב-OpenBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
+  "customProvider.error.providerIdBuiltIn": "ב-BrewBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
   "customProvider.error.providerIdSaved": "נקודת קצה בשם {id} כבר שמורה. יש להסיר אותה קודם או לבחור מזהה אחר.",
   "customProvider.error.displayNameRequired": "יש להזין שם תצוגה.",
   "customProvider.error.displayNameLength": "שם התצוגה צריך להיות קצר מ-{max} תווים.",
@@ -236,8 +236,8 @@ export const messages = {
   "customProvider.acp.error.agentIdPattern":
     "יש להשתמש באותיות לטיניות קטנות, ספרות או מקפים, ולהתחיל באות או בספרה. אפשר עד 40 תווים.",
   "customProvider.agents.title": "סוכנים מותאמים אישית",
-  "customProvider.agents.description": "סוכני ACP ש-OpenBot מפעיל במחשב הזה.",
-  "customProvider.agents.hostDescription": "סוכני ACP ש-OpenBot מפעיל במחשב של השרת.",
+  "customProvider.agents.description": "סוכני ACP ש-BrewBot מפעיל במחשב הזה.",
+  "customProvider.agents.hostDescription": "סוכני ACP ש-BrewBot מפעיל במחשב של השרת.",
   "customProvider.agents.empty": "עדיין אין סוכנים מותאמים אישית.",
   "customProvider.agents.add": "הוספת סוכן",
   "customProvider.agents.restart": "הפעלה מחדש של הסוכנים",

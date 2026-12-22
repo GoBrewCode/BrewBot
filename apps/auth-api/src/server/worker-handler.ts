@@ -2,7 +2,7 @@ import { ACCOUNT_LIVE_BROWSER_PATH, ACCOUNT_LIVE_PATH, hostLiveHostId } from "@b
 import { Effect, Exit, Result } from "effect";
 import { routeRequest as routeHostedSiteRequest } from "../../../site-router/src/index";
 import { passkeyWalletHostResponse } from "../lib/near-sign-csp";
-import { OPENBOT_SITE_URL } from "../lib/site-metadata";
+import { BREWBOT_SITE_URL } from "../lib/site-metadata";
 import { checkAccessToken, isAccessToken } from "./access-tokens";
 import { sendAccountActivitySnapshots } from "./account-activity";
 import { createAccountAnalytics, createAccountEventDelivery } from "./account-analytics";
@@ -202,7 +202,7 @@ export function createWorkerHandler(
         ? { ...workerBindings, DB: hostD1Main({ ...workerBindings, DB: observedD1(workerBindings.DB) }) }
         : workerBindings,
     );
-    const hostRedirect = canonicalHostRedirect(request) ?? passkeyWalletHostResponse(request, OPENBOT_SITE_URL);
+    const hostRedirect = canonicalHostRedirect(request) ?? passkeyWalletHostResponse(request, BREWBOT_SITE_URL);
     if (hostRedirect) return hostRedirect;
     if (isAccountLiveRequest(request)) {
       const { accountLiveResponse } = await import("./account-live-route");

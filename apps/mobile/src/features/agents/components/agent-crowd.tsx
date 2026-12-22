@@ -7,7 +7,7 @@ import { View } from "react-native";
 import Animated, { cubicBezier } from "react-native-reanimated";
 import { BloubAvatarPreview } from "@/features/agents/components/bloub-avatar";
 import { useMotionPreference } from "@/shared/lib/motion";
-import { CalendarCheck, Code, type OpenBotIcon, PenLine, Search } from "@/shared/ui/icons";
+import { type BrewBotIcon, CalendarCheck, Code, PenLine, Search } from "@/shared/ui/icons";
 
 const EASE_OUT = cubicBezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = cubicBezier(0.77, 0, 0.175, 1);
@@ -45,7 +45,7 @@ const CROWD: readonly SceneBot[] = [
   { seed: "onboarding:hello:bottom-right", hue: 100, mood: "responded", size: 46, x: "67%", y: "89%", floatMs: 3500 },
 ];
 
-const BADGES: readonly { id: string; icon: OpenBotIcon; x: `${number}%`; y: `${number}%`; floatMs: number }[] = [
+const BADGES: readonly { id: string; icon: BrewBotIcon; x: `${number}%`; y: `${number}%`; floatMs: number }[] = [
   { id: "code", icon: Code, x: "12%", y: "13%", floatMs: 3000 },
   { id: "write", icon: PenLine, x: "88%", y: "11%", floatMs: 3400 },
   { id: "plan", icon: CalendarCheck, x: "10%", y: "84%", floatMs: 2800 },

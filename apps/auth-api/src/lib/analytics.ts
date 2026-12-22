@@ -19,11 +19,11 @@ import { type CollectionId, type ContentCollection, findArticle } from "./conten
 import { DOWNLOAD_PLATFORM_ORDER, type DownloadPlatform } from "./download-platforms";
 import { DPA_ROUTE } from "./dpa";
 import {
-  OPENBOT_ALTERNATE_DOWNLOAD_LINKS,
-  OPENBOT_ANDROID_APK_LINK,
-  OPENBOT_DOWNLOAD_LINKS,
-  OPENBOT_DOWNLOAD_PAGE_LINKS,
-  OPENBOT_LINKS,
+  BREWBOT_ALTERNATE_DOWNLOAD_LINKS,
+  BREWBOT_ANDROID_APK_LINK,
+  BREWBOT_DOWNLOAD_LINKS,
+  BREWBOT_DOWNLOAD_PAGE_LINKS,
+  BREWBOT_LINKS,
 } from "./landing-links";
 import { MARKETPLACE_TAB_ROUTES } from "./marketplace-routes";
 import { MOBILE_APPS } from "./mobile-apps";
@@ -33,7 +33,7 @@ import { localizedPagePath, TRANSLATED_SITE_LOCALES } from "./site-paths";
 import { TEAMS_ROUTE } from "./teams-page";
 import { TERMS_ROUTE } from "./terms";
 
-const OPENPANEL_API_URL = "https://analytics.openbot.run/api";
+const OPENPANEL_API_URL = "https://analytics.brewbot.invalid/api";
 const OPENPANEL_CLIENT_ID = "6c989975-87ef-4f0c-857e-ab449a65b5c2";
 const ANALYTICS_SCHEMA_VERSION = 10;
 
@@ -132,7 +132,7 @@ type LandingDestination =
   | "claude";
 
 type CollectionIndexRoute = ContentCollection["indexRoute"];
-type DownloadPagePath = (typeof OPENBOT_DOWNLOAD_PAGE_LINKS)[keyof typeof OPENBOT_DOWNLOAD_PAGE_LINKS];
+type DownloadPagePath = (typeof BREWBOT_DOWNLOAD_PAGE_LINKS)[keyof typeof BREWBOT_DOWNLOAD_PAGE_LINKS];
 type MarketplaceTabPath = (typeof MARKETPLACE_TAB_ROUTES)[keyof typeof MARKETPLACE_TAB_ROUTES];
 export type LandingScreenPath =
   | "/"
@@ -164,7 +164,7 @@ const FIXED_SCREEN_PATHS = [
   COMMERCIAL_LICENSE_ROUTE,
   DPA_ROUTE,
   CLA_ROUTE,
-  ...Object.values(OPENBOT_DOWNLOAD_PAGE_LINKS),
+  ...Object.values(BREWBOT_DOWNLOAD_PAGE_LINKS),
   ...Object.values(MARKETPLACE_TAB_ROUTES),
   "/news",
   "/guides",
@@ -212,23 +212,23 @@ function createOpenPanelClient(options: OpenPanelOptions): OpenPanelClient {
 }
 
 const DOWNLOAD_PLATFORMS_BY_HREF = new Map<string, LandingDownloadPlatform>([
-  [OPENBOT_DOWNLOAD_LINKS.macos, "macos"],
-  [OPENBOT_DOWNLOAD_LINKS.windows, "windows"],
-  [OPENBOT_DOWNLOAD_LINKS.linux, "linux"],
-  [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos, "macos"],
-  [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.linux, "linux"],
+  [BREWBOT_DOWNLOAD_LINKS.macos, "macos"],
+  [BREWBOT_DOWNLOAD_LINKS.windows, "windows"],
+  [BREWBOT_DOWNLOAD_LINKS.linux, "linux"],
+  [BREWBOT_ALTERNATE_DOWNLOAD_LINKS.macos, "macos"],
+  [BREWBOT_ALTERNATE_DOWNLOAD_LINKS.linux, "linux"],
   [MOBILE_APPS.ios.href, "ios"],
   [MOBILE_APPS.android.href, "android"],
-  [OPENBOT_ANDROID_APK_LINK, "android"],
+  [BREWBOT_ANDROID_APK_LINK, "android"],
   [CHROME_EXTENSION.href, "chrome"],
 ]);
 
 const LINK_DESTINATIONS = new Map<string, LandingDestination>([
-  [OPENBOT_LINKS.download, "download_section"],
-  ...Object.values(OPENBOT_DOWNLOAD_PAGE_LINKS).map((path) => [path, "download_page"] as const),
-  [OPENBOT_LINKS.news, "news"],
-  [OPENBOT_LINKS.guides, "guides"],
-  [OPENBOT_LINKS.contact, "contact"],
+  [BREWBOT_LINKS.download, "download_section"],
+  ...Object.values(BREWBOT_DOWNLOAD_PAGE_LINKS).map((path) => [path, "download_page"] as const),
+  [BREWBOT_LINKS.news, "news"],
+  [BREWBOT_LINKS.guides, "guides"],
+  [BREWBOT_LINKS.contact, "contact"],
   [TEAMS_ROUTE, "teams"],
   [PRICING_ROUTE, "pricing"],
   ...TRANSLATED_SITE_LOCALES.flatMap((locale) => [
@@ -236,26 +236,26 @@ const LINK_DESTINATIONS = new Map<string, LandingDestination>([
     [localizedPagePath(locale, "/teams"), "teams"] as const,
     [localizedPagePath(locale, "/pricing"), "pricing"] as const,
   ]),
-  [OPENBOT_LINKS.x, "x"],
-  [OPENBOT_LINKS.threads, "threads"],
-  [OPENBOT_LINKS.linkedin, "linkedin"],
-  [OPENBOT_LINKS.reddit, "reddit"],
-  [OPENBOT_LINKS.instagram, "instagram"],
-  [OPENBOT_LINKS.tiktok, "tiktok"],
-  [OPENBOT_LINKS.facebook, "facebook"],
-  [OPENBOT_LINKS.discord, "discord"],
-  [OPENBOT_LINKS.repository, "repository"],
-  [OPENBOT_LINKS.releases, "releases"],
-  [OPENBOT_LINKS.changelog, "releases"],
-  [OPENBOT_LINKS.license, "license"],
-  [OPENBOT_LINKS.privacy, "privacy"],
+  [BREWBOT_LINKS.x, "x"],
+  [BREWBOT_LINKS.threads, "threads"],
+  [BREWBOT_LINKS.linkedin, "linkedin"],
+  [BREWBOT_LINKS.reddit, "reddit"],
+  [BREWBOT_LINKS.instagram, "instagram"],
+  [BREWBOT_LINKS.tiktok, "tiktok"],
+  [BREWBOT_LINKS.facebook, "facebook"],
+  [BREWBOT_LINKS.discord, "discord"],
+  [BREWBOT_LINKS.repository, "repository"],
+  [BREWBOT_LINKS.releases, "releases"],
+  [BREWBOT_LINKS.changelog, "releases"],
+  [BREWBOT_LINKS.license, "license"],
+  [BREWBOT_LINKS.privacy, "privacy"],
   [PRIVACY_POLICY_ROUTE, "privacy"],
-  [OPENBOT_LINKS.documentation, "documentation"],
-  [OPENBOT_LINKS.troubleshooting, "troubleshooting"],
-  [OPENBOT_LINKS.architecture, "architecture"],
-  [OPENBOT_LINKS.contributing, "contributing"],
-  [OPENBOT_LINKS.codex, "codex"],
-  [OPENBOT_LINKS.claude, "claude"],
+  [BREWBOT_LINKS.documentation, "documentation"],
+  [BREWBOT_LINKS.troubleshooting, "troubleshooting"],
+  [BREWBOT_LINKS.architecture, "architecture"],
+  [BREWBOT_LINKS.contributing, "contributing"],
+  [BREWBOT_LINKS.codex, "codex"],
+  [BREWBOT_LINKS.claude, "claude"],
 ]);
 
 const EVENT_PROPERTY_ALLOWLIST = {
@@ -338,7 +338,7 @@ class LandingAnalytics {
         return;
       }
       const href = link?.getAttribute("href");
-      const platform = DOWNLOAD_PLATFORM_ORDER.find((id) => OPENBOT_DOWNLOAD_LINKS[id] === href);
+      const platform = DOWNLOAD_PLATFORM_ORDER.find((id) => BREWBOT_DOWNLOAD_LINKS[id] === href);
       if (platform) this.#track("join_page_action", { action: "download", platform });
     };
     return this.#replaceClickListener(document, handleClick, "/join");

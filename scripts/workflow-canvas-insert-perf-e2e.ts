@@ -10,7 +10,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-canvas-insert-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "BrewBot Local Dev Host";
 const PHOTO_WIDTH = 2400;
 const PHOTO_HEIGHT = 1800;
 const WAIT_MS = 120_000;
@@ -23,7 +23,7 @@ const label = argument("label") ?? "run";
 const clients = (argument("clients") ?? "local,remote").split(",").filter(Boolean);
 const compare = argument("compare");
 const allowMutations = process.argv.includes("--allow-mutations");
-const outDir = join(ROOT, ".openbot-build", NAME, label);
+const outDir = join(ROOT, ".brewbot-build", NAME, label);
 
 interface InsertTimes {
   feedbackMs: number;
@@ -249,7 +249,7 @@ async function measureClient(clientName: string): Promise<ClientReport> {
     const result: InsertTimes[] = [];
     for (let run = 0; run < runs; run += 1) {
       const title = `Insert ${label} ${clientName} ${Date.now()}`;
-      await host.evaluate((input) => window.openbot.workflows.create(input), {
+      await host.evaluate((input) => window.brewbot.workflows.create(input), {
         title,
         graph: { nodes: [], edges: [], strokes: [] },
       });
@@ -338,8 +338,8 @@ writeFileSync(
       photoCount,
       photoSide: [PHOTO_WIDTH, PHOTO_HEIGHT],
       runs,
-      roundTripMs: Number(process.env.OPENBOT_DEV_RTT_MS) || 0,
-      downlinkKbps: Number(process.env.OPENBOT_DEV_DOWNLINK_KBPS) || 0,
+      roundTripMs: Number(process.env.BREWBOT_DEV_RTT_MS) || 0,
+      downlinkKbps: Number(process.env.BREWBOT_DEV_DOWNLINK_KBPS) || 0,
       at: new Date().toISOString(),
       reports,
     },

@@ -4,11 +4,11 @@ import { createServer, type ServerResponse } from "node:http";
 import { basename, dirname, resolve } from "node:path";
 import { Effect } from "effect";
 import { writeWorkspaceFile } from "../src/backend/agent/email-tool";
+import { saveGmailAttachmentsToolSchema } from "../src/backend/brewbot-tools";
 import { type GmailAttachmentsResult, saveGmailAttachments } from "../src/backend/gmail-attachments";
 import type { GmailAccountToken, GmailApi } from "../src/backend/gmail-drafts";
-import { saveGmailAttachmentsToolSchema } from "../src/backend/openbot-tools";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/gmail-attachments-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/gmail-attachments-e2e");
 const WORKSPACE = resolve(OUT, "workspace");
 const FIRST: GmailAccountToken = { name: "gmail", token: "ya29.e2e-attach-first-5a1c" };
 const SECOND: GmailAccountToken = { name: "gmail work", token: "ya29.e2e-attach-second-8d2e" };

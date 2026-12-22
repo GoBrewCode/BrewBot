@@ -17,7 +17,7 @@ export function ServerGeminiLiveKeySetting(
   },
 ) {
   const { t } = useText();
-  const calls = (): GeminiLiveKeyCalls => props.calls ?? window.openbot.voice;
+  const calls = (): GeminiLiveKeyCalls => props.calls ?? window.brewbot.voice;
   const [saved, setSaved] = createSignal<boolean | null>(null);
 
   createEffect(

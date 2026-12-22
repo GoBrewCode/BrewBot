@@ -9,12 +9,12 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { conversationContentSignature } from "../src/backend/agent/delivery-content";
 import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-queue-emit-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-queue-emit-e2e");
 const SEEDED_ANSWERS = 2_000;
 
 interface StepReport {

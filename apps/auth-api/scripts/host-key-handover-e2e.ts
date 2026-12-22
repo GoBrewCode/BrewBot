@@ -13,7 +13,7 @@ import type { AuthUser } from "../src/server/types";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-key-handover-e2e");
+const OUT = join(ROOT, ".brewbot-build", "host-key-handover-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_ID = "host-1";
 const OWNER: AuthUser = {

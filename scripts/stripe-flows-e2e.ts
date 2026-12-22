@@ -57,7 +57,7 @@ import { EARLY_START_METADATA, STRIPE_API_VERSION, VAT_METADATA } from "../apps/
 import { developmentChildEnvironment, loadSharedDevelopmentEnvironment } from "./development-environment";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REPORT = join(ROOT, ".openbot-build", "stripe-flows-e2e.json");
+const REPORT = join(ROOT, ".brewbot-build", "stripe-flows-e2e.json");
 const SCENARIOS = [
   "renewal",
   "failed-renewal",
@@ -822,7 +822,7 @@ async function payCheckout(
     try {
       await Promise.race([framed.waitFor(), radio.waitFor(), page.locator("#cardNumber").waitFor()]);
     } catch (error) {
-      await page.screenshot({ path: join(ROOT, ".openbot-build", `failed-${screenshot}`), fullPage: true });
+      await page.screenshot({ path: join(ROOT, ".brewbot-build", `failed-${screenshot}`), fullPage: true });
       throw error;
     }
     const embedded = await framed.isVisible();
@@ -875,7 +875,7 @@ async function payCheckout(
     if ((await save.count()) && (await save.isChecked())) await save.dispatchEvent("click");
     const terms = form.locator(id.terms);
     if ((await terms.count()) && !(await terms.isChecked())) await terms.dispatchEvent("click");
-    await page.screenshot({ path: join(ROOT, ".openbot-build", screenshot) });
+    await page.screenshot({ path: join(ROOT, ".brewbot-build", screenshot) });
     await form.getByTestId(id.submit).dispatchEvent("click");
     await page.waitForURL((current) => current.origin === returnOrigin, { timeout: 90_000 });
     return new URL(page.url()).pathname;
@@ -936,7 +936,7 @@ async function connectWeb(account: Account, serverId: string, name: string, scre
     const start = Date.now();
     await page.goto(`${account.api}/app`);
     const fail = async (error: unknown) => {
-      await page.screenshot({ path: join(ROOT, ".openbot-build", `failed-${screenshot}`), fullPage: true });
+      await page.screenshot({ path: join(ROOT, ".brewbot-build", `failed-${screenshot}`), fullPage: true });
       const snapshot = await page.locator("body").ariaSnapshot();
       process.stdout.write(`page: ${page.url()}\n${snapshot}\nconsole:\n${consoleLines.join("\n")}\n`);
       throw error;
@@ -953,7 +953,7 @@ async function connectWeb(account: Account, serverId: string, name: string, scre
       120_000,
     ).catch(fail);
     const connectedAt = Date.now();
-    await page.screenshot({ path: join(ROOT, ".openbot-build", screenshot) });
+    await page.screenshot({ path: join(ROOT, ".brewbot-build", screenshot) });
     const reported = await waitFor(
       "activity report",
       async () => {
@@ -2319,7 +2319,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       );
       record(
         "boat",
-        "OpenBot in the VM redeems its claim and publishes the host with the server name",
+        "BrewBot in the VM redeems its claim and publishes the host with the server name",
         host.host_name === name,
         host,
       );
@@ -2327,7 +2327,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       record("boat", "openbot.service is active in the VM", output.startsWith("active"), output.split("\n"));
       const restart = await boat("POST", `/sandboxes/${sandboxId}/commands`, {
         command: [
-          'test -s "$HOME/.config/OpenBot/openbot-central-auth-v1.bin" || { echo "no stored session"; exit 1; }',
+          'test -s "$HOME/.config/BrewBot/openbot-central-auth-v1.bin" || { echo "no stored session"; exit 1; }',
           "sudo -n systemctl restart openbot.service",
           "id=$(systemctl show -p InvocationID --value openbot.service)",
           "for _ in $(seq 1 30); do",
@@ -4286,7 +4286,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
     }
 
     const business = {
-      companyName: "OpenBot E2E Ltd",
+      companyName: "BrewBot E2E Ltd",
       address: { line1: "1 Grand Canal Square", line2: null, postalCode: "D02 P820", city: "Dublin" },
     };
     const lockedSave = await save({ country: "IE", vatId: "IE6388047V", business });
@@ -4609,7 +4609,7 @@ async function main(args: string[]) {
   if (chrome) await (await chrome).close();
   for (const clock of clocks)
     await stripe("DELETE", `/v1/test_helpers/test_clocks/${clock}`, idSchema).catch(() => null);
-  mkdirSync(join(ROOT, ".openbot-build"), { recursive: true });
+  mkdirSync(join(ROOT, ".brewbot-build"), { recursive: true });
   const kept = previousSteps().filter((step) => !run.includes(step.scenario));
   writeFileSync(
     REPORT,

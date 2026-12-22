@@ -16,7 +16,7 @@ import { getArray, getRecord, getString, isRecord } from "../src/backend/protoco
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-computer-use-process");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-computer-use-process");
 const FAKE_SERVER = resolve(import.meta.dirname, "provider-fakes/stdio-mcp-server.ts");
 const ENDPOINT = "spark";
 const MODEL = "agent-model";

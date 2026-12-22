@@ -11,11 +11,11 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-gemini-thought-signature-e2e");
-const PI_VERSION = process.env.OPENBOT_REAL_PI_VERSION ?? "1.8.0";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-gemini-thought-signature-e2e");
+const PI_VERSION = process.env.BREWBOT_REAL_PI_VERSION ?? "1.8.0";
 const PI =
-  process.env.OPENBOT_REAL_PI_PATH ??
-  join(homedir(), `.config/OpenBot/provider-runtimes/pi/linux-x64/${PI_VERSION}/bin/pi`);
+  process.env.BREWBOT_REAL_PI_PATH ??
+  join(homedir(), `.config/BrewBot/provider-runtimes/pi/linux-x64/${PI_VERSION}/bin/pi`);
 const GEMINI_HOST = "generativelanguage.googleapis.com";
 const MODEL = "gemini-3.8-flash";
 const API_KEY = "gemini-e2e-key";
@@ -127,7 +127,7 @@ function makeCertificates(directory: string): { ca: string; key: string; cert: s
     "-days",
     "1",
     "-subj",
-    "/CN=OpenBot e2e CA",
+    "/CN=BrewBot e2e CA",
     "-addext",
     "basicConstraints=critical,CA:TRUE",
     "-addext",
@@ -197,7 +197,7 @@ const gemini = createHttpsServer(
 const proxy = createHttpServer((_request, response) => response.writeHead(405).end());
 
 try {
-  if (!existsSync(PI)) throw new Error(`No Pi binary at ${PI}. Set OPENBOT_REAL_PI_PATH.`);
+  if (!existsSync(PI)) throw new Error(`No Pi binary at ${PI}. Set BREWBOT_REAL_PI_PATH.`);
   const geminiPort = await listen(gemini);
   proxy.on("connect", (request: IncomingMessage, socket, head: Buffer) => {
     if (request.url !== `${GEMINI_HOST}:443`) {

@@ -2,6 +2,7 @@
 
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./brewbot-database-schema";
 import { runMessageSearch } from "./database/conversation-message-search";
 import { indexPendingMessageSearchBatch } from "./database/message-search-indexer";
 import {
@@ -14,7 +15,6 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 84;
 const PENDING = "thread_message_search_pending";

@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-exit-session-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-exit-session-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-provider-exit-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,9 +21,9 @@ const PROVIDER = process.env.PROBE_PROVIDER === "opencode" ? "opencode" : "codex
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -31,7 +31,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { CuaDriverRuntime } = await import("../src/main/cua-driver-runtime");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -39,7 +39,7 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.160.1\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + "\\n");
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + "\\n");
 log({ start: true });
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 let buffer = "";
@@ -101,7 +101,7 @@ const FAKE_OPENCODE = `#!/usr/bin/env node
 const fs = require("node:fs");
 const NL = String.fromCharCode(10);
 if (process.argv.includes("--version")) { process.stdout.write("1.19.3" + NL); process.exit(0); }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + NL);
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + NL);
 log({ start: true, argv: process.argv.slice(2) });
 const write = (message) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", ...message }) + NL);
 const MODEL = "opencode/big-pickle";
@@ -231,7 +231,7 @@ function driverRuntime(name: string) {
     endpoint: { kind: "unix-socket", directory: join(driverRoot, name) },
     stateDirectory: join(driverRoot, `${name}-home`),
     supported: true,
-    hostBundleId: "run.openbot.e2e",
+    hostBundleId: "run.brewbot.e2e",
     platform: "darwin",
     spawnProcess: (command, args, options) => {
       daemon.child = spawn(command, args, options);

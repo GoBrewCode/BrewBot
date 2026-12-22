@@ -14,7 +14,7 @@ import {
 } from "../src/main/update-service";
 
 const logger = createBrewBotLogger("update-host-takeover-e2e");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/update-host-takeover-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/update-host-takeover-e2e");
 const CURRENT = "1.0.0";
 const TENANT_RELEASE = "1.1.0";
 const HOST_RELEASE = "1.2.0";

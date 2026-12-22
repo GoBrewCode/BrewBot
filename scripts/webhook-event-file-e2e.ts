@@ -11,7 +11,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/webhook-event-file-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/webhook-event-file-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-webhook-event-file-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -20,14 +20,14 @@ const turnLog = join(root, "turns.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { EXTERNAL_EVENT_START, WEBHOOK_DATA_PREVIEW_CHARS, WEBHOOK_INLINE_DATA_CHARS } = await import(
   "../src/backend/webhook-trigger"
 );

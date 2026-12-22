@@ -7,8 +7,8 @@ import type { CreditMediaJob, CreditMediaModel } from "@brewbot/contracts/credit
 import type { WorkflowGraph } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   type CreditMediaGateway,
   CreditMediaGatewayFailed,
@@ -22,7 +22,7 @@ import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-paid-media-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-paid-media-e2e");
 const WAIT_MS = 60_000;
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4]);
 

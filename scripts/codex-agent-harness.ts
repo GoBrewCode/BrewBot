@@ -11,10 +11,10 @@ import { generateTextWithoutTools } from "../src/backend/agent/profile-generatio
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { webSearchToolSchema } from "../src/backend/brewbot-tools";
 import type { CodexCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { codexDisabledServers, toMcpShapeFailed } from "../src/backend/mcp-provider-shapes";
-import { webSearchToolSchema } from "../src/backend/openbot-tools";
 import {
   type DynamicToolCallParams,
   decodeRecordResponse,
@@ -68,7 +68,7 @@ export async function makeGitWorkspace(workspace: string): Promise<(...args: str
   await writeFile(join(workspace, "count.txt"), "42\n");
   const git = (...args: string[]) => execFileSync("git", args, { cwd: workspace, encoding: "utf8" });
   git("init", "-q", "-b", "main");
-  git("config", "user.name", "OpenBot Bench");
+  git("config", "user.name", "BrewBot Bench");
   git("config", "user.email", "bench@example.invalid");
   git("config", "commit.gpgsign", "false");
   git("add", ".");
@@ -145,7 +145,7 @@ export async function startCodexAgent(
   const request = (method: string, params: unknown) =>
     runCauseEffect(client.request(method, params, decodeRecordResponse));
   await request("initialize", {
-    clientInfo: { name: "openbot", title: "OpenBot", version: "0.0.0" },
+    clientInfo: { name: "openbot", title: "BrewBot", version: "0.0.0" },
     capabilities: { experimentalApi: true },
   });
   client.notify("initialized");

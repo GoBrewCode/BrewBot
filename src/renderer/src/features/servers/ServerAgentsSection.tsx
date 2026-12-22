@@ -127,7 +127,7 @@ export function createServerAgentsSection(
 ): ServerAgentsSection {
   const { t } = useText();
   const { props, local, actionsAvailable, busy, run } = host;
-  const calls = (): HostAgentDefaultsCalls => props.agentDefaults?.calls ?? window.openbot.agent;
+  const calls = (): HostAgentDefaultsCalls => props.agentDefaults?.calls ?? window.brewbot.agent;
   const [state, setState] = createStore<AgentsState>({
     overview: null,
     profiles: [],
@@ -257,7 +257,7 @@ export function createServerAgentsSection(
     const options = props.agentDefaults;
     if (!options) return;
     if (options.onAgentsChanged) return options.onAgentsChanged(listener);
-    return window.openbot.agent.onScopedEvent(({ serverId, event }) => {
+    return window.brewbot.agent.onScopedEvent(({ serverId, event }) => {
       if (event.type === "agents-changed" || event.type === "agent-voices-changed") listener(serverId);
     });
   });
@@ -269,7 +269,7 @@ export function createServerAgentsSection(
     const options = props.agentDefaults?.models;
     if (!options) return;
     if (options.onModelsChanged) return options.onModelsChanged(listener);
-    return window.openbot.agent.onScopedEvent(({ serverId, event }) => {
+    return window.brewbot.agent.onScopedEvent(({ serverId, event }) => {
       if (event.type === "status" && (event.status.phase === "ready" || event.status.phase === "blocked"))
         listener(serverId);
     });
@@ -354,7 +354,7 @@ export function createServerAgentsSection(
     const serverId = props.server.id;
     const input: AgentVoiceChanges = { agents: [...entries] };
     const send =
-      props.agentDefaults?.setAgentVoices ?? ((voices) => window.openbot.agent.setAgentVoices(voices, serverId));
+      props.agentDefaults?.setAgentVoices ?? ((voices) => window.brewbot.agent.setAgentVoices(voices, serverId));
     writes++;
     setState((draft) => {
       for (const entry of entries) {

@@ -10,7 +10,7 @@ const PROVIDER_TOKENS = {
 };
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "apns-failure-log");
+const OUT = join(ROOT, ".brewbot-build", "apns-failure-log");
 const SLOW_RESPONSE_MS = 6_000;
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];
@@ -87,7 +87,7 @@ interface ExpectedFailure {
 
 try {
   const sender = new ApnsRelaySender(
-    { topic: "run.openbot.test", origin: server.url.origin },
+    { topic: "run.brewbot.test", origin: server.url.origin },
     PROVIDER_TOKENS,
     (input, init) => fetch(input, init),
   );
@@ -128,7 +128,7 @@ try {
   );
 
   const closed = new ApnsRelaySender(
-    { topic: "run.openbot.test", origin: "http://127.0.0.1:9" },
+    { topic: "run.brewbot.test", origin: "http://127.0.0.1:9" },
     PROVIDER_TOKENS,
     (input, init) => fetch(input, init),
   );

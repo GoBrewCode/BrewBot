@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { installFakeAgent, readJsonl, waitForProvider, writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-partial-model-list-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-partial-model-list-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-partial-list-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -22,7 +22,7 @@ const PARTIAL = [FALLBACK];
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 mkdirSync(home, { recursive: true });
 
 const { PARTIAL_LIST_RECHECK_MS } = await import("../src/backend/acp-flavor");
@@ -30,7 +30,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ListLine {
   event: "setup";
@@ -108,7 +108,7 @@ async function startAntigravity(models: string[]): Promise<string[][]> {
     const row = agents.getStatus().providers?.find((provider) => provider.id === "antigravity");
     return row !== undefined && !row.restartPending;
   });
-  const fresh = await waitForProvider("OpenBot to read the list again after the start", async () => {
+  const fresh = await waitForProvider("BrewBot to read the list again after the start", async () => {
     const lines = (await lists()).filter((line) => !before.has(line.pid));
     if (store.list().some((agent) => agent.model !== MODEL)) return lines;
     for (const pid of new Set(lines.map((line) => line.pid))) {

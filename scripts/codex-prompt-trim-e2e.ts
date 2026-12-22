@@ -10,7 +10,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
 import { modelStreamServer } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-prompt-trim-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-prompt-trim-e2e");
 const NL = String.fromCharCode(10);
 const DEADLINE_MS = 60_000;
 
@@ -128,7 +128,7 @@ try {
       await runCauseEffect(
         client.request(
           "initialize",
-          { clientInfo: { name: "openbot_e2e", title: "OpenBot E2E", version: "0.0.0" }, capabilities: {} },
+          { clientInfo: { name: "openbot_e2e", title: "BrewBot E2E", version: "0.0.0" }, capabilities: {} },
           decodeRecordResponse,
         ),
       );

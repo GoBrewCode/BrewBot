@@ -12,7 +12,7 @@ export const HOST_FILES = [
   `${HOST_MANAGER_DIRECTORY}/host-release.json`,
   HOST_DAEMON_PLIST,
   HOST_AGENT_PLIST,
-  "/usr/local/bin/openbot-host",
+  "/usr/local/bin/brewbot-host",
 ] as const;
 export const hostReleaseSchema = z
   .object({

@@ -14,7 +14,7 @@ export interface SkillLoad {
 
 const SKILL_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/u;
 const PLUGIN_SKILL_NAME = /^(?=.{1,128}$)[A-Za-z0-9][A-Za-z0-9._-]*:[A-Za-z0-9][A-Za-z0-9._-]*$/u;
-const OPENBOT_SKILL_PLUGINS = /^(?:openbot|agents):/u;
+const BREWBOT_SKILL_PLUGINS = /^(?:openbot|agents):/u;
 const SKILL_PATH = /^(?:.*[\\/])?skills[\\/]([^\\/]+)[\\/]SKILL\.md$/u;
 const SKILL_FILE_IN_COMMAND =
   /(?<![^\s'"`;|&<>()=])(?:[^\s'"`;|&<>()]*[\\/])?skills[\\/]([^\\/\s'"`;|&<>()]+)[\\/]SKILL\.md(?![\w.])/gu;
@@ -29,7 +29,7 @@ export function skillLoads(item: unknown, filePaths: readonly unknown[]): SkillL
   if (status === "failed" || status === "declined") return [];
   const name = item.type === "toolCall" ? getString(item, "name") : null;
   if (name === "Skill") {
-    const skill = (getString(item, "skill") ?? "").replace(OPENBOT_SKILL_PLUGINS, "");
+    const skill = (getString(item, "skill") ?? "").replace(BREWBOT_SKILL_PLUGINS, "");
     return SKILL_NAME.test(skill) || PLUGIN_SKILL_NAME.test(skill) ? [{ skill, path: null }] : [];
   }
   const loads = new Map<string, SkillLoad>();

@@ -1,6 +1,6 @@
-# Contributing to OpenBot
+# Contributing to BrewBot
 
-Thanks for helping improve OpenBot. Pull requests with clear verification are the easiest to
+Thanks for helping improve BrewBot. Pull requests with clear verification are the easiest to
 review.
 
 ## What you can send
@@ -26,7 +26,7 @@ These need an issue with the `approved` label before you write code:
   security boundaries, or CI.
 
 To propose one, open a [feature request](https://github.com/openbot-hub/openbot/issues/new?template=feature_request.yml)
-and wait. A maintainer adds `approved` when the change fits OpenBot. Then link the issue in your
+and wait. A maintainer adds `approved` when the change fits BrewBot. Then link the issue in your
 pull request with `Closes #<number>`.
 
 The `Contribution policy` workflow applies these labels:
@@ -48,7 +48,7 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 - Use Discussions for questions and for ideas that are not yet a specific request.
 - Use the security process in `SECURITY.md` for vulnerabilities.
 - Remove credentials, private file paths, conversation contents, and personal data from diagnostics.
-- For a bug, give the platform, the OpenBot version, the operating system, the provider and its CLI
+- For a bug, give the platform, the BrewBot version, the operating system, the provider and its CLI
   version, the exact steps, and the expected and actual results. The bug form asks for each one.
 
 ## Development setup
@@ -111,11 +111,11 @@ Public guides live in `apps/auth-api/src/content/guides/`. To add one:
 3. Run `bun run api:images` and commit the generated files in `apps/auth-api/content-art`.
 4. Open the guide in a local preview and check the guide index, article page, feed and social card.
 
-Write for someone who has OpenBot open and is trying to complete a task. Use short paragraphs, plain English and the
+Write for someone who has BrewBot open and is trying to complete a task. Use short paragraphs, plain English and the
 exact names of buttons, settings and files. Keep product claims tied to the current app. Use `ArticleImage` only
 when the picture adds information that the text does not.
 
-Use `OPENBOT_LINKS` for external links and include useful `alt` text for every image. Do not paste bare URLs into a
+Use `BREWBOT_LINKS` for external links and include useful `alt` text for every image. Do not paste bare URLs into a
 guide.
 
 ### Answering the NorbiAI review
@@ -151,7 +151,7 @@ NorbiAI uses `claude-opus-5-6` through Claude Code CLI (`claude`) on the runner 
 effort.
 
 The [workflow](.github/workflows/norbiai-review.yml) loads the runner, the
-[review profile](.github/norbiai-review-prompt.md) and the applicable nested `AGENTS.md` files from one
+review profile and the applicable nested `AGENTS.md` files from one
 commit. Automatic reviews use the PR base commit. Reviews requested in a comment use the default
 branch commit that triggered the workflow. The PR base still determines the full diff.
 Bun uses an empty config, `--no-env-file` and `--no-install`.
@@ -223,7 +223,7 @@ original commit messages, prior findings or expected answers.
   run with `--reviewer=bf21c48fad` and then with `--reviewer=937dc880fc`.
 - Add `--live` to use the signed-in local `claude` with `claude-opus-5-6` at high effort. A full
   benchmark uses 40 reviews in sequence. GitHub stays local to the test. The benchmark does not run in CI.
-- Read `.openbot-build/norbiai-review-bench-*.json`. Only a complete live run gives a score.
+- Read `.brewbot-build/norbiai-review-bench-*.json`. Only a complete live run gives a score.
   A match needs a blocker in the expected file and line range. Its text must match patterns for
   both the trigger and the failure. The PR title alone cannot give a match.
   `failedReviews` lists reviews that did not complete, for example after the 15-minute limit. A
@@ -241,7 +241,7 @@ Preserve the following boundaries, and their tests where they exist:
 - Queue serialization, idempotency, crash reconciliation, and atomic persistence.
 - The browser tabs' page preload (`src/preload/browser-page.ts`) and service worker preload
   (`src/preload/browser-service-worker.ts`): they only change page values in the page world. They
-  have no IPC and expose no world, so a page gets no `window.openbot` and no path to main.
+  have no IPC and expose no world, so a page gets no `window.brewbot` and no path to main.
   `scripts/verify-preload-bundle.ts` checks this.
 - Secret redaction and agent child-process cleanup.
 
@@ -268,7 +268,7 @@ reason in the pull request. `bun pm untrusted` shows the blocked scripts.
 ## Licensing
 
 Each author of a pull request must sign the
-[OpenBot Contributor License Agreement](CLA.md). You keep the copyright in your contributions and
+[BrewBot Contributor License Agreement](CLA.md). You keep the copyright in your contributions and
 give Synthetify Labs sp. z o.o. a copyright and patent license to use them. Organization members,
 users with write access to this repository and bots do not sign.
 
@@ -277,7 +277,7 @@ in, sign it, and send it to licenses@openbot.run with your GitHub login and the 
 request. A coding agent never signs or sends the agreement for you. You sign one time. When you
 must sign, the `CLA` workflow adds a comment to your pull request and sets the `CLA` status to
 failed. A maintainer records your signature with `bun scripts/cla.ts record <login> <pull request>`,
-which adds it to the `cla-signatures` branch and sets the status again. If you signed the OpenBot
+which adds it to the `cla-signatures` branch and sets the status again. If you signed the BrewBot
 Contributor Assignment Agreement 1.0, you do not sign again. The rules are in `scripts/cla.ts`. Each
 commit author email must be linked to a GitHub account, so that the workflow can find who must sign.
 

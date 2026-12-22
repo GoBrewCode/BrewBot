@@ -58,7 +58,7 @@ function copyChange(snapshot: AgentAccessSnapshot): AgentAccessChange {
 export function createServerRolesSection(host: ServerSettingsSectionHost, visible: () => boolean): ServerRolesSection {
   const { t, errorMessage } = useText();
   const { props, configured, actionsAvailable, busy, run } = host;
-  const calls = (): HostAgentAccessCalls => props.agentAccess?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostAgentAccessCalls => props.agentAccess?.calls ?? window.brewbot.hostAdmin;
   const [state, setState] = createStore<RolesState>({
     snapshot: null,
     agents: [],

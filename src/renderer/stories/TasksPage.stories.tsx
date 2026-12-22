@@ -7,7 +7,7 @@ import { TasksView } from "../src/features/tasks/TasksView";
 import { desktopTasksSource } from "../src/features/tasks/tasks-port";
 import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_AGENTS } from "./fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 const MINUTE = 60_000;
 const NOW = Date.now();
@@ -184,7 +184,7 @@ function TasksPageStory(props: {
   waitsForAnswer?: (task: AgentTask) => boolean;
   startFails?: boolean;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const tasks: Record<string, AgentTask[]> = {};
   for (const task of props.tasks) tasks[task.agentId] = [...(tasks[task.agentId] ?? []), task];
   const mock = createMockBrewBot({
@@ -196,10 +196,10 @@ function TasksPageStory(props: {
       throw new Error("Chief has no provider. Connect one in Settings.");
     };
   }
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <PlatformProvider>
@@ -242,7 +242,7 @@ const WAITING_APPROVAL: AgentApproval = {
   turnId: "task-board-update-turn",
   kind: "file-change",
   command: null,
-  cwd: "/Users/you/OpenBot/Agents/Chief",
+  cwd: "/Users/you/BrewBot/Agents/Chief",
   reason: "Save board-update.md on the Desktop",
   grantRoot: "/Users/you/Desktop",
   permissions: null,

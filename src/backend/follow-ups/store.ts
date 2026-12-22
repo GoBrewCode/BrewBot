@@ -8,9 +8,9 @@ import {
   isFollowUpSettings,
 } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { Schema } from "effect";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRow, databaseRows, optionalStringColumn, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export const Mail = Schema.Struct({
   mailboxId: Schema.String,

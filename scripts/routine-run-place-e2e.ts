@@ -16,11 +16,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/routine-run-place-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/routine-run-place-e2e");
 
 interface Check {
   name: string;
@@ -53,7 +53,7 @@ const skipped: string[] = [];
 const check = (name: string, passed: boolean, detail: unknown = null) => checks.push({ name, passed, detail });
 let cleanup: (() => Promise<void>) | null = null;
 try {
-  const servers = await page.evaluate(() => window.openbot.servers.list());
+  const servers = await page.evaluate(() => window.brewbot.servers.list());
   const server = servers.find(
     (item) =>
       item.kind === "remote" && item.compatibility?.capabilities.includes(ROUTINE_RUN_PLACE_CAPABILITY) === true,
@@ -65,12 +65,12 @@ try {
   );
   assert.ok(server, "No joined server advertises routine-run-place-v1. Start the host from this worktree.");
   const serverId = server.id;
-  const agents = await page.evaluate((id) => window.openbot.agent.listAgents(id), serverId);
+  const agents = await page.evaluate((id) => window.brewbot.agent.listAgents(id), serverId);
   const agent = agents[0];
   assert.ok(agent, "The joined host has no agent. Add one on the host first.");
   const agentId = agent.id;
   const placeOf = async (routineId: string) => {
-    const routines = await page.evaluate(([id, s]) => window.openbot.agent.listRoutines(id, s), [
+    const routines = await page.evaluate(([id, s]) => window.brewbot.agent.listRoutines(id, s), [
       agentId,
       serverId,
     ] as const);
@@ -86,19 +86,19 @@ try {
     schedule: { kind: "hourly", minute: 0 },
     runIn: "thread",
   } satisfies CreateRoutineInput;
-  const created = await page.evaluate(([value, s]) => window.openbot.agent.createRoutine(value, s), [
+  const created = await page.evaluate(([value, s]) => window.brewbot.agent.createRoutine(value, s), [
     input,
     serverId,
   ] as const);
   const routineId = created.id;
   cleanup = () =>
-    page.evaluate(([value, s]) => window.openbot.agent.deleteRoutine(value, s), [
+    page.evaluate(([value, s]) => window.brewbot.agent.deleteRoutine(value, s), [
       { agentId, routineId },
       serverId,
     ] as const);
   check("a new routine can keep its report in the routine thread", created.runIn === "thread", created.runIn);
   if (server.compatibility?.capabilities.includes(ROUTINE_CARDS_CAPABILITY)) {
-    await page.evaluate(([value, s]) => window.openbot.agent.stopRoutineRun(value, s), [
+    await page.evaluate(([value, s]) => window.brewbot.agent.stopRoutineRun(value, s), [
       { agentId, routineId, runId: "old-run" },
       serverId,
     ] as const);
@@ -117,11 +117,11 @@ try {
     active: false,
     schedule: input.schedule,
   } satisfies UpdateRoutineInput;
-  await page.evaluate(([value, s]) => window.openbot.agent.updateRoutine(value, s), [rename, serverId] as const);
+  await page.evaluate(([value, s]) => window.brewbot.agent.updateRoutine(value, s), [rename, serverId] as const);
   check("an update with no runIn keeps the thread place", (await placeOf(routineId)) === "thread", null);
 
   const toChat = { ...rename, runIn: "chat" } satisfies UpdateRoutineInput;
-  const updated = await page.evaluate(([value, s]) => window.openbot.agent.updateRoutine(value, s), [
+  const updated = await page.evaluate(([value, s]) => window.brewbot.agent.updateRoutine(value, s), [
     toChat,
     serverId,
   ] as const);
@@ -148,10 +148,10 @@ try {
       runIn: "thread",
     } satisfies SaveEventRoutineInput;
     const saved = await page.evaluate(
-      async ([value, s]) => (await window.openbot.events.saveRoutine(value, s)).routine,
+      async ([value, s]) => (await window.brewbot.events.saveRoutine(value, s)).routine,
       [event, serverId] as const,
     );
-    const listed = await page.evaluate(([o, s]) => window.openbot.events.listRoutines({ owner: o }, s), [
+    const listed = await page.evaluate(([o, s]) => window.brewbot.events.listRoutines({ owner: o }, s), [
       owner,
       serverId,
     ] as const);
@@ -162,7 +162,7 @@ try {
     );
     const { runIn: _eventPlace, ...eventWithoutPlace } = event;
     const eventKept = await page.evaluate(
-      async ([value, s]) => (await window.openbot.events.saveRoutine(value, s)).routine,
+      async ([value, s]) => (await window.brewbot.events.saveRoutine(value, s)).routine,
       [eventWithoutPlace, serverId] as const,
     );
     check(

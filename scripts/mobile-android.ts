@@ -60,12 +60,12 @@ const buildType = readVariant(args)
 const deviceRequested = args.some((arg) => /^(?:-d|--device)(?:=|$)/u.test(arg));
 if (buildType === "release" && deviceRequested && !process.env.EXPO_PUBLIC_APP_ENV) {
   const browserOverride =
-    process.env.OPENBOT_ANDROID_TEST_BROWSER ??
-    (existsSync(join(repositoryRoot, ".openbot/dev-state.json"))
-      ? readDevelopmentState(repositoryRoot).overrides.OPENBOT_ANDROID_TEST_BROWSER
+    process.env.BREWBOT_ANDROID_TEST_BROWSER ??
+    (existsSync(join(repositoryRoot, ".brewbot/dev-state.json"))
+      ? readDevelopmentState(repositoryRoot).overrides.BREWBOT_ANDROID_TEST_BROWSER
       : undefined);
   if (browserOverride === "1") {
-    process.env.EXPO_PUBLIC_OPENBOT_ANDROID_TEST_BROWSER = "1";
+    process.env.EXPO_PUBLIC_BREWBOT_ANDROID_TEST_BROWSER = "1";
     process.stderr.write("Browser enabled for this local Android device build.\n");
   }
 }
@@ -89,7 +89,7 @@ if (spawnSync("ccache", ["--version"], { stdio: "ignore" }).status === 0) {
   process.env.CMAKE_CXX_COMPILER_LAUNCHER ??= "ccache";
 }
 
-process.env.OPENBOT_KEEP_METRO_CACHE = "1";
+process.env.BREWBOT_KEEP_METRO_CACHE = "1";
 
 run("node", [expo, "prebuild", "--platform", "android", "--no-clean", "--no-install"]);
 

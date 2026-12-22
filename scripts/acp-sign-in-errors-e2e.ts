@@ -7,7 +7,7 @@ import { Effect } from "effect";
 import { antigravitySignInRefusal } from "../src/backend/acp-flavor-antigravity";
 import { isGoogleLocalSignInPage, startAcpAuthentication } from "../src/backend/acp-sign-in";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-sign-in-errors-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-sign-in-errors-e2e");
 const TIMEOUT_MS = 1_500;
 
 const FAKE_AGENT = `

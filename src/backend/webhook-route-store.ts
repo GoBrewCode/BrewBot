@@ -9,8 +9,8 @@ import {
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRows, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
-import type { BrewBotDatabase } from "./openbot-database";
 import { ROUTINE_TABLES } from "./routine-tables";
 
 const RECEIPT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;

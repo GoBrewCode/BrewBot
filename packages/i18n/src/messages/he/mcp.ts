@@ -145,25 +145,25 @@ export const messages = {
     "יש לוודא שדף ההתחברות נמצא ב-{page}, ואז לפתוח אותו בדפדפן ולסיים שם. {host} רואה את ההתחברות בעצמו.",
   "mcp.signIn.relayOpen": "פתיחת דף ההתחברות",
   "mcp.signIn.relayCopy": "העתקת קישור",
-  "mcp.signIn.relayPasteHint": "אם הדפדפן לא חוזר ל-OpenBot, יש להעתיק את הכתובת שהוא מציג ולהדביק אותה כאן.",
+  "mcp.signIn.relayPasteHint": "אם הדפדפן לא חוזר ל-BrewBot, יש להעתיק את הכתובת שהוא מציג ולהדביק אותה כאן.",
   "mcp.signIn.relayPasteRequired":
     "BrewBot לא יכול לקבל את ההתחברות מהדפדפן בעצמו. כשמסיימים, יש להעתיק את הכתובת שהדפדפן מציג ולהדביק אותה כאן.",
   "mcp.signIn.relayAddress": "כתובת הדפדפן",
   "mcp.signIn.relaySend": "שליחה",
   "mcp.panel.callbackUrlRelayed":
-    "דף ההתחברות נפתח בדפדפן שלך, ו-OpenBot במחשב שלך שולח את ההתחברות ל-{host}. יש להוסיף את ה-URL המדויק הזה ל-URL של ההפניה המותרים באפליקציה.",
+    "דף ההתחברות נפתח בדפדפן שלך, ו-BrewBot במחשב שלך שולח את ההתחברות ל-{host}. יש להוסיף את ה-URL המדויק הזה ל-URL של ההפניה המותרים באפליקציה.",
   "mcp.installLink.title": "הוספת שרת MCP מקישור",
   "mcp.installLink.refusedTitle": "BrewBot לא יכול להשתמש בקישור ה-MCP הזה",
   "mcp.installLink.description":
-    "אפליקציה מחוץ ל-OpenBot שלחה את הקישור הזה. BrewBot ממלא את הטופס. שום דבר לא נשמר עד שתבדוק את הערכים ותבחר שמירה.",
-  "mcp.installLink.noServer": "אין לך אפשרות להוסיף שרתי MCP בשרתי ה-OpenBot שלך. בקש גישה ממנהל השרת.",
+    "אפליקציה מחוץ ל-BrewBot שלחה את הקישור הזה. BrewBot ממלא את הטופס. שום דבר לא נשמר עד שתבדוק את הערכים ותבחר שמירה.",
+  "mcp.installLink.noServer": "אין לך אפשרות להוסיף שרתי MCP בשרתי ה-BrewBot שלך. בקש גישה ממנהל השרת.",
   "mcp.installLink.server": "השרת שאליו להוסיף",
   "mcp.installLink.noticeTitle": "הערכים האלה הגיעו מקישור",
   "mcp.installLink.notice":
-    "אפליקציה מחוץ ל-OpenBot שלחה את השם והכתובת האלה. בדוק אותם לפני השמירה. הוסף רק שרתים שאתה סומך עליהם.",
+    "אפליקציה מחוץ ל-BrewBot שלחה את השם והכתובת האלה. בדוק אותם לפני השמירה. הוסף רק שרתים שאתה סומך עליהם.",
   "mcp.installLink.refused.config": "הקישור פגום או חלקי.",
-  "mcp.installLink.refused.name": "השם בקישור חסר, ארוך מדי או ש-OpenBot כבר משתמש בו.",
-  "mcp.installLink.refused.stdio": "הקישור מבקש מ-OpenBot להריץ פקודה. מקישור BrewBot מוסיף רק שרתי MCP מסוג HTTP.",
+  "mcp.installLink.refused.name": "השם בקישור חסר, ארוך מדי או ש-BrewBot כבר משתמש בו.",
+  "mcp.installLink.refused.stdio": "הקישור מבקש מ-BrewBot להריץ פקודה. מקישור BrewBot מוסיף רק שרתי MCP מסוג HTTP.",
   "mcp.installLink.refused.transport": "השרת משתמש ב-SSE. BrewBot מתחבר רק לשרתי MCP מסוג Streamable HTTP.",
   "mcp.installLink.refused.credentials":
     "הקישור מכיל כותרות או משתני סביבה. BrewBot לא מקבל מפתחות מקישור. השרת חייב להשתמש בכניסה.",

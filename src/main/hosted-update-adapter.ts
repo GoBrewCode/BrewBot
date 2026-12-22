@@ -16,12 +16,12 @@ export interface HostedUpdatePaths {
   readonly stagedReady: string;
 }
 
-export const HOSTED_RUNTIME_DIRECTORY = "/run/openbot";
+export const HOSTED_RUNTIME_DIRECTORY = "/run/brewbot";
 
 const HOSTED_UPDATE_PATHS: HostedUpdatePaths = {
   requests: HOSTED_RUNTIME_DIRECTORY,
   state: "/run/openbot-update.state",
-  stagedReady: "/opt/OpenBot/staged.ready",
+  stagedReady: "/opt/BrewBot/staged.ready",
 };
 
 export const CONTAINER_UPDATE_PATHS: HostedUpdatePaths = {

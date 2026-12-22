@@ -7,13 +7,13 @@ import { mcpAccountFragment, withOwnMcpAccount } from "@brewbot/contracts/mcp-ac
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-own-sign-in-e2e");
+const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-own-sign-in-e2e");
 const SHARED = "https://mcp.example.com/mcp";
 const OLD_SHARED = "https://old.example.com/mcp";
 const FREE = "https://free.example.com/mcp";

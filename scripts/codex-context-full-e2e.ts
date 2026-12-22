@@ -11,7 +11,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getString, isRecord } from "../src/backend/protocol";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-context-full-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-context-full-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-context-full-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -23,16 +23,16 @@ const CONTEXT_FULL_TEXT =
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_CONTROL = controlPath;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_FAKE_CODEX_CONTROL = controlPath;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -40,8 +40,8 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.174.0\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
-const control = () => JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_CONTROL, "utf8"));
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
+const control = () => JSON.parse(fs.readFileSync(process.env.BREWBOT_FAKE_CODEX_CONTROL, "utf8"));
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 const full = ${JSON.stringify(CONTEXT_FULL_TEXT)};
 let buffer = "";
@@ -289,7 +289,7 @@ try {
       assert.equal(result.turnStarts.length, 2, `${entry.name}: the message did not run exactly twice`);
       assert.notEqual(result.turnStarts[1]?.threadId, firstSession, `${entry.name}: the retry kept the full session`);
       assert.ok(result.turnStarts[1]?.carriesHandoff, `${entry.name}: the new session had no chat history`);
-      assert.equal(result.compactStarts, 0, `${entry.name}: OpenBot compacted the full session`);
+      assert.equal(result.compactStarts, 0, `${entry.name}: BrewBot compacted the full session`);
       assert.deepEqual(result.warnings, [restartedText], `${entry.name}: the restart notice`);
       assert.ok(
         !JSON.stringify(result).includes("Start a new thread"),
@@ -297,7 +297,7 @@ try {
       );
       if (entry.status === "failed") assert.equal(result.deliveryError, fullText, `${entry.name}: the failure text`);
     } else {
-      assert.equal(result.turnStarts.length, 1, `${entry.name}: OpenBot sent the message again`);
+      assert.equal(result.turnStarts.length, 1, `${entry.name}: BrewBot sent the message again`);
       assert.deepEqual(result.warnings, [], `${entry.name}: a restart notice showed`);
       assert.ok(!JSON.stringify(result).includes(fullText), `${entry.name}: the chat-full text showed`);
     }

@@ -26,7 +26,7 @@ import type {
   StatementCountRow,
 } from "./scale-step-worker";
 
-const OUT = join(ROOT, ".openbot-build", "scale-step-load");
+const OUT = join(ROOT, ".brewbot-build", "scale-step-load");
 const WORK = join(OUT, "work");
 const REPORT = join(OUT, "report.json");
 const OBJECTS_BUCKET = "objects";

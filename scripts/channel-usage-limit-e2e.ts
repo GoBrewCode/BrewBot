@@ -27,7 +27,7 @@ const ended = (channel: ChannelPage) => {
 
 try {
   const spentProvider = argument("spent") ?? "codex";
-  const models = (await page.evaluate(() => window.openbot.agent.listModels())).flatMap((model) =>
+  const models = (await page.evaluate(() => window.brewbot.agent.listModels())).flatMap((model) =>
     isAgentProvider(model.provider) ? [{ ...model, provider: model.provider }] : [],
   );
   const spent = models.find((model) => model.provider === spentProvider);
@@ -59,7 +59,7 @@ try {
   report.moved = { provider: moved.provider, model: moved.model };
   report.taskState = done.tasks.at(-1)?.state ?? "missing";
   report.channelNote = done.messages.some((message) => message.message.itemType === switchNote);
-  const chat = await page.evaluate((id) => window.openbot.agent.readConversation(id), agent.id);
+  const chat = await page.evaluate((id) => window.brewbot.agent.readConversation(id), agent.id);
   report.chatNote = chat.messages.some((message) => message.itemType === switchNote);
 
   assert.ok(

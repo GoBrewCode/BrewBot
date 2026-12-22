@@ -3,13 +3,13 @@ import {
   decodeMcpManagementState,
   parseMcpLinkRequest,
   parseMcpManagementInput,
-} from "../openbot-mcp";
+} from "../brewbot-mcp";
 import { adminRoute, type OptionalRouteCodec } from "./admin-wire";
 
-export const OPENBOT_MCP_CAPABILITY = "openbot-mcp-v1";
-export const OPENBOT_MCP_ROUTE = "/v1/openbot-mcp";
-export const OPENBOT_MCP_LINK_ROUTE = "/v1/openbot-mcp/link";
-export const OPENBOT_MCP_CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
-  [OPENBOT_MCP_ROUTE, adminRoute(parseMcpManagementInput, decodeMcpManagementState)],
-  [OPENBOT_MCP_LINK_ROUTE, adminRoute(parseMcpLinkRequest, decodeMcpLinkResult)],
+export const BREWBOT_MCP_CAPABILITY = "openbot-mcp-v1";
+export const BREWBOT_MCP_ROUTE = "/v1/brewbot-mcp";
+export const BREWBOT_MCP_LINK_ROUTE = "/v1/brewbot-mcp/link";
+export const BREWBOT_MCP_CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
+  [BREWBOT_MCP_ROUTE, adminRoute(parseMcpManagementInput, decodeMcpManagementState)],
+  [BREWBOT_MCP_LINK_ROUTE, adminRoute(parseMcpLinkRequest, decodeMcpLinkResult)],
 ]);

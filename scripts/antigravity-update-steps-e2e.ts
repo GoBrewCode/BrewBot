@@ -9,7 +9,7 @@ import { getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients, writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-update-steps-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-update-steps-e2e");
 
 interface Report {
   passed: boolean;

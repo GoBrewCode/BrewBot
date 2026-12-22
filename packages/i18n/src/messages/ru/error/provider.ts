@@ -369,7 +369,7 @@ export const messages = {
   "error.provider.antigravityMissing": "Gemini не скачан. Скачайте его в BrewBot, чтобы продолжить.",
   "error.provider.antigravityNotStarted": "Сервер Gemini найден, но его версию не удаётся прочитать.",
   "error.provider.antigravityOverrideInvalid":
-    "Сервер Gemini из OPENBOT_ANTIGRAVITY_PATH не найден или не является исполняемым. Исправьте путь или удалите переменную, затем перезапустите BrewBot.",
+    "Сервер Gemini из BREWBOT_ANTIGRAVITY_PATH не найден или не является исполняемым. Исправьте путь или удалите переменную, затем перезапустите BrewBot.",
   "error.provider.antigravityVersionUnreadable": "Версию сервера Gemini определить не удалось.",
   "error.provider.antigravitySignIn": "Чтобы использовать Gemini, войдите через Google.",
   "error.provider.antigravityModelAtCapacity":

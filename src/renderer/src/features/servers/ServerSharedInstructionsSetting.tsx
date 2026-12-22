@@ -34,7 +34,7 @@ export function ServerSharedInstructionsSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostSharedInstructionsCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostSharedInstructionsCalls => props.calls ?? window.brewbot.hostAdmin;
   const [saved, setSaved] = createSignal<HostSharedInstructions | null>(null);
   const [draft, setDraft] = createSignal<HostSharedInstructions | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);

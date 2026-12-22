@@ -8,7 +8,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getString } from "../src/backend/protocol";
 import { makeGitWorkspace, observedQuery, removeRun, startClaudeAgent } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-mcp-cache-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-mcp-cache-bench");
 const SERVER = resolve(import.meta.dirname, "claude-mcp-cache-bench-server.ts");
 const PROMPT = "Reply with the single word OK. Do not use any tool.";
 const MODEL = "claude-haiku-5-5";

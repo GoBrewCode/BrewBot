@@ -18,7 +18,7 @@ import {
 import { ClientComputerHub } from "../src/main/client-computer-hub";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "client-computer-e2e");
+const OUT = join(ROOT, ".brewbot-build", "client-computer-e2e");
 const SERVER_ID = "server-vps";
 const MEMBER_ID = "member-bob";
 const SESSION_ID = "session-bob-desktop";

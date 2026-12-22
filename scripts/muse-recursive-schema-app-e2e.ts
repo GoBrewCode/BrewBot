@@ -11,7 +11,7 @@ import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
 import { MuseAgentClient } from "../src/backend/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-recursive-schema-app-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-recursive-schema-app-e2e");
 
 const museFixture = `#!${process.execPath}
 const fs = require("node:fs");

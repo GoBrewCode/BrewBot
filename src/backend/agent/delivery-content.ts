@@ -29,17 +29,17 @@ import { homeSkillRoot, homeSkillTagSlug } from "../home-skills";
 import type { DeliveryContext } from "../mailbox-store";
 import { QUIET_ANSWER } from "../messaging/messaging-prompt";
 import { isCompactCommand, isSlashCommand } from "../slash-command";
-import { userComputerTurnNote } from "./client-computer-tools";
-import { deliveryObservations } from "./feedback-observations";
-import type { LiveVoiceRelayed } from "./live-voice";
 import {
-  OPENBOT_EXTERNAL_CHAT_VOICE_RULE,
+  BREWBOT_EXTERNAL_CHAT_VOICE_RULE,
   ROUTINE_LANGUAGE_LINE,
   ROUTINE_REPORT_FORMAT_LINE,
   TEAMMATE_REQUEST_LANGUAGE_LINE,
   TEAMMATE_RESULT_FORMAT_LINE,
   USER_LANGUAGE_LINE,
-} from "./openbot-personality";
+} from "./brewbot-personality";
+import { userComputerTurnNote } from "./client-computer-tools";
+import { deliveryObservations } from "./feedback-observations";
+import type { LiveVoiceRelayed } from "./live-voice";
 import { closedQuestionsNote } from "./prompts";
 import { quietRoutineRun, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import { COMPLETE_ROUTINE_TOOL } from "./routine-tools";
@@ -724,7 +724,7 @@ export function deliveryPromptInput(context: DeliveryContext, sources: DeliveryP
     const senderAgentId = delivery.sender.agentId;
     const senderName = agentNames.get(senderAgentId) ?? senderAgentId;
     const routine = answersRequest ? sources.answeredRoutine : null;
-    const externalChatResult = sources.externalChat ? OPENBOT_EXTERNAL_CHAT_VOICE_RULE : null;
+    const externalChatResult = sources.externalChat ? BREWBOT_EXTERNAL_CHAT_VOICE_RULE : null;
     const replyProtocol = answersRequest
       ? [
           routine

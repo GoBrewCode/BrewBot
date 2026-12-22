@@ -1,13 +1,13 @@
-import { OPENBOT_LINKS } from "../../lib/landing-links";
-import { type Comparison, OPENBOT_TEXT } from "./comparison";
+import { BREWBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_TEXT, type Comparison } from "./comparison";
 
 const MANUS_HELP = "https://help.manus.im/en/articles";
 
 export const MANUS_COMPARISON: Comparison = {
   rival: { name: "Manus", mark: "manus" },
   answer:
-    "Choose OpenBot if you want your agents on your own computer, with the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Manus if you want a general agent that works in its own cloud computer, keeps working with no computer of yours on, and chooses the model for you.",
-  chooseOpenBot: [
+    "Choose BrewBot if you want your agents on your own computer, with the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok. The app is free for noncommercial use. Choose Manus if you want a general agent that works in its own cloud computer, keeps working with no computer of yours on, and chooses the model for you.",
+  chooseBrewBot: [
     "You already pay for ChatGPT, Claude, Gemini, Grok, Cursor, Cline or Muse Code, or you run your own model.",
     "Your files and chats must stay on your own computer, not in a cloud in the US or Singapore.",
     "You want a team of coding agents that give work to each other, each with its own job.",
@@ -24,7 +24,7 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "cpu",
       topic: "Models and plans",
-      openbot: OPENBOT_TEXT.models,
+      openbot: BREWBOT_TEXT.models,
       rival:
         "Manus chooses models for its default modes. Manus Flex lets you use a supported provider API key and choose a model.",
       better: "openbot",
@@ -32,7 +32,7 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "laptop",
       topic: "Where agents work",
-      openbot: "On the computer that runs OpenBot.",
+      openbot: "On the computer that runs BrewBot.",
       rival:
         "In a cloud sandbox that Manus runs, by default. With the desktop app, Manus can also run commands in the folders that you allow on your Mac or Windows PC.",
       better: "openbot",
@@ -40,21 +40,21 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "cloud",
       topic: "When your computer is off",
-      openbot: OPENBOT_TEXT.offline,
+      openbot: BREWBOT_TEXT.offline,
       rival:
         "Cloud tasks keep working after you close the app, and scheduled tasks run while you are offline. Tasks on your own computer need it on.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      openbot: OPENBOT_TEXT.remote,
+      openbot: BREWBOT_TEXT.remote,
       rival:
         "Apps for iPhone and Android and a web app. You can also give tasks in Telegram, WhatsApp Business, LINE, Slack or email. The tasks and their files stay in Manus's cloud.",
     },
     {
       icon: "refresh",
       topic: "Backup models",
-      openbot: OPENBOT_TEXT.backupModels,
+      openbot: BREWBOT_TEXT.backupModels,
       rival:
         "Manus chooses the model for each task. With Manus Flex, you can use your own API key. Manus states no move to a backup model.",
       better: "openbot",
@@ -62,7 +62,7 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "key",
       topic: "Logins and payments",
-      openbot: OPENBOT_TEXT.logins,
+      openbot: BREWBOT_TEXT.logins,
       rival:
         "You sign in to sites yourself in Manus's cloud browser, and Manus keeps the session but not your password. You take over the browser for codes and CAPTCHAs. Manus states no password manager or saved cards.",
       better: "openbot",
@@ -70,7 +70,7 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "mic",
       topic: "Voice",
-      openbot: OPENBOT_TEXT.voice,
+      openbot: BREWBOT_TEXT.voice,
       rival:
         "You can give a voice command in the phone app, and Manus writes out the voice messages that you send in chat apps. Manus states no reading of replies aloud.",
       better: "openbot",
@@ -78,20 +78,20 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "contact",
       topic: "Chat apps",
-      openbot: OPENBOT_TEXT.chatApps,
+      openbot: BREWBOT_TEXT.chatApps,
       rival: "Slack, Telegram, LINE and email. Cue, its app for personal agents, also connects to iMessage.",
     },
     {
       icon: "users",
       topic: "Teams",
-      openbot: OPENBOT_TEXT.teams,
+      openbot: BREWBOT_TEXT.teams,
       rival:
         "Wide Research runs many agents in parallel on one task. Up to 50 people can work in one task, and the Team plan pools credits across seats.",
     },
     {
       icon: "lock",
       topic: "Your data",
-      openbot: OPENBOT_TEXT.privacy,
+      openbot: BREWBOT_TEXT.privacy,
       rival:
         "Tasks, files and the commands the agent runs are stored in Manus's cloud, in the US and Singapore. Its terms give Manus a permanent license to use your content, in aggregate, to improve the service.",
       better: "openbot",
@@ -108,14 +108,14 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "globe",
       topic: "Where you can use it",
-      openbot: OPENBOT_TEXT.regions,
+      openbot: BREWBOT_TEXT.regions,
       rival:
         "Worldwide, except countries under a US embargo, for people 18 and over. Its data is stored in the US and Singapore. The website is in 17 languages.",
     },
     {
       icon: "devices",
       topic: "Apps",
-      openbot: OPENBOT_TEXT.apps,
+      openbot: BREWBOT_TEXT.apps,
       rival: "macOS and Windows, apps for iPhone and Android, and the web. A Linux desktop app: not stated by Manus.",
     },
     {
@@ -127,37 +127,37 @@ export const MANUS_COMPARISON: Comparison = {
     },
   ],
   intro:
-    "Manus is a general AI agent from Butterfly Effect, a company in Singapore. Meta acquired Manus in December 2025, and Manus resumed independent operations on 1 September 2026. Both products give you agents that do the work, not only answers. The difference is where the agents run and which model does the thinking. Manus works in its own cloud computer and chooses the model for you. OpenBot runs a team of agents on your own computer, with the AI plans you choose.",
+    "Manus is a general AI agent from Butterfly Effect, a company in Singapore. Meta acquired Manus in December 2025, and Manus resumed independent operations on 1 September 2026. Both products give you agents that do the work, not only answers. The difference is where the agents run and which model does the thinking. Manus works in its own cloud computer and chooses the model for you. BrewBot runs a team of agents on your own computer, with the AI plans you choose.",
   sections: [
     {
       title: "Models and the plans you pay for",
-      openbot: OPENBOT_TEXT.plansSection,
+      openbot: BREWBOT_TEXT.plansSection,
       rival:
         "Manus picks models for its default modes: Manus 2.0 Lite, Manus 2.0 and Manus 2.0 Max. With Manus Flex, you can add an API key from a supported provider and choose a model. The provider bills for inference. Manus credits still cover its own infrastructure and tools.",
       better: "openbot",
     },
     {
       title: "Where the work happens",
-      openbot: OPENBOT_TEXT.workSection,
+      openbot: BREWBOT_TEXT.workSection,
       rival:
         "By default, each Manus task works in a temporary sandbox: a virtual computer with internet access in Manus's cloud. A Cloud Computer that stays on costs $30 or $50 a month more. Cloud tasks and scheduled tasks keep running while you are offline. Since March 2026, the desktop app for macOS and Windows can also let Manus run commands in the folders that you allow on your own computer; those tasks need that computer on.",
       better: "openbot",
     },
     {
       title: "Phones and remote access",
-      openbot: OPENBOT_TEXT.phonesSection,
+      openbot: BREWBOT_TEXT.phonesSection,
       rival:
         "Manus has apps for iPhone and Android and a web app. Its personal agent app, Cue, can connect several messaging platforms at once, including iMessage, Telegram, LINE and Slack. The main Manus app also supports tasks by email.",
     },
     {
       title: "How agents work as a team",
-      openbot: OPENBOT_TEXT.teamSection,
+      openbot: BREWBOT_TEXT.teamSection,
       rival:
         "Manus is one agent that can split a large task: Wide Research starts hundreds of independent agents that work in parallel. Paid plans run up to 20 tasks at the same time. Up to 50 people can work in one task, and only the owner of the task pays the credits. The Team plan pools credits and adds single sign-on; the owner of a team can see all the session data of its members.",
     },
     {
       title: "Data and privacy",
-      openbot: OPENBOT_TEXT.privacySection,
+      openbot: BREWBOT_TEXT.privacySection,
       rival:
         "Manus stores your data in the US and Singapore. Its privacy policy says that it collects the files of each task, the shell commands the agent runs and their output, and the code. Manus says its model providers do not train on your data. For individual plans, it states no training opt-out, and its terms give Manus a permanent license to use your content, in aggregate, to improve the service. The Team plan says Manus does not train models on your data.",
       better: "openbot",
@@ -165,18 +165,18 @@ export const MANUS_COMPARISON: Comparison = {
   ],
   faq: [
     {
-      question: "Is OpenBot an alternative to Manus?",
+      question: "Is BrewBot an alternative to Manus?",
       answer:
-        "Yes, if you want your agents on your own computer. Both give you AI agents that do the work. OpenBot runs a team of agents on your computer with the AI plans you choose. Manus is a general agent that works in a cloud computer that Manus runs, with models that Manus chooses.",
+        "Yes, if you want your agents on your own computer. Both give you AI agents that do the work. BrewBot runs a team of agents on your computer with the AI plans you choose. Manus is a general agent that works in a cloud computer that Manus runs, with models that Manus chooses.",
     },
     {
-      question: "Why choose OpenBot over Manus?",
+      question: "Why choose BrewBot over Manus?",
       answer:
-        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. OpenBot keeps your workspaces, chats and files on your own computer, it runs a team of coding agents, and it has desktop apps for macOS, Windows and Linux. The app is free for noncommercial use, and its source code is on GitHub. Manus is the better fit when you want an agent with no computer of yours to keep on.",
+        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. BrewBot keeps your workspaces, chats and files on your own computer, it runs a team of coding agents, and it has desktop apps for macOS, Windows and Linux. The app is free for noncommercial use, and its source code is on GitHub. Manus is the better fit when you want an agent with no computer of yours to keep on.",
     },
     {
-      question: "Can I use my ChatGPT, Claude or Gemini subscription with OpenBot?",
-      answer: OPENBOT_TEXT.plansFaq,
+      question: "Can I use my ChatGPT, Claude or Gemini subscription with BrewBot?",
+      answer: BREWBOT_TEXT.plansFaq,
     },
     {
       question: "Can I use my own AI plan or model with Manus?",
@@ -201,16 +201,16 @@ export const MANUS_COMPARISON: Comparison = {
     {
       question: "Do agents keep working when my laptop is closed?",
       answer:
-        "Yes, with both. Manus works in its cloud, so no computer of yours must stay on. OpenBot agents work on the computer or server that runs OpenBot: keep that computer on, or use a hosted OpenBot server, and connect from your laptop or phone.",
+        "Yes, with both. Manus works in its cloud, so no computer of yours must stay on. BrewBot agents work on the computer or server that runs BrewBot: keep that computer on, or use a hosted BrewBot server, and connect from your laptop or phone.",
     },
     {
-      question: "How much do OpenBot and Manus cost?",
+      question: "How much do BrewBot and Manus cost?",
       answer:
-        "OpenBot is free for noncommercial use, and commercial use needs a separate license. Manus Free lets you claim 300 credits on days you sign in, up to 1,500 a month, for Lite mode. Pro starts at $20 a month and Team starts at $20 a seat.",
+        "BrewBot is free for noncommercial use, and commercial use needs a separate license. Manus Free lets you claim 300 credits on days you sign in, up to 1,500 a month, for Lite mode. Pro starts at $20 a month and Team starts at $20 a seat.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "BrewBot hosted servers", url: BREWBOT_LINKS.hostedServers },
     { label: "Manus", url: "https://manus.im" },
     { label: "Introducing Manus 2.0", url: "https://manus.im/blog/introducing-manus-2-0" },
     { label: "Manus pricing", url: "https://manus.im/pricing" },
@@ -267,8 +267,8 @@ export const MANUS_COMPARISON: Comparison = {
       label: "Manus daily credit limits",
       url: "https://help.manus.im/en/articles/11985189-what-should-i-do-if-my-daily-refresh-credits-have-not-refreshed",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "BrewBot privacy notes", url: BREWBOT_LINKS.privacy },
+    { label: "BrewBot source code", url: BREWBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

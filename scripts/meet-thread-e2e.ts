@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/meet-thread-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/meet-thread-e2e");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(storybook, "Pass --storybook=<url> with the URL that bun run storybook reports.");
 const story = (name: string) => new URL(`iframe.html?id=conversation-${name}&viewMode=story`, `${storybook}/`).href;
@@ -13,7 +13,7 @@ const followUp = "Please add the date to the heading.";
 
 async function meetingTask(page: Page) {
   return page.evaluate(async (id) => {
-    const agent = window.openbot.agent;
+    const agent = window.brewbot.agent;
     const { tasks } = await agent.listTasks(id);
     const meeting = tasks.find((task) => task.title.startsWith("Google Meet"));
     if (meeting) return meeting;
@@ -81,7 +81,7 @@ async function checkThread(page: Page, live: boolean) {
     await open();
     await active.waitFor();
     cases.push("Close tab keeps the meeting thread live. Archive and Delete are disabled.");
-    await page.evaluate((input) => window.openbot.agent.closeTask(input), { agentId, taskId: task.id });
+    await page.evaluate((input) => window.brewbot.agent.closeTask(input), { agentId, taskId: task.id });
     await main.waitFor();
     await tab.waitFor({ state: "detached" });
     await open();
@@ -145,7 +145,7 @@ async function checkThread(page: Page, live: boolean) {
   const restored = await meetingTask(page);
   assert.equal(restored.threadId, task.threadId);
   assert.notEqual(restored.state, "closed");
-  const history = await page.evaluate((input) => window.openbot.agent.readTask(input), { agentId, taskId: task.id });
+  const history = await page.evaluate((input) => window.brewbot.agent.readTask(input), { agentId, taskId: task.id });
   assert.equal(history.messages.filter((message) => message.author === "user" && message.text === followUp).length, 1);
   cases.push("Sending a message restores the original thread and adds the message once.");
 }

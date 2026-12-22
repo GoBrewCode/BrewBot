@@ -9,8 +9,8 @@ import { AGENT_PROVIDERS, type ConversationMessage } from "@brewbot/contracts/ip
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/visual-update-rows-e2e");
-const ROOT_VARIABLE = "OPENBOT_VISUAL_UPDATE_ROWS_ROOT";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/visual-update-rows-e2e");
+const ROOT_VARIABLE = "BREWBOT_VISUAL_UPDATE_ROWS_ROOT";
 
 if (process.env[ROOT_VARIABLE] === undefined) {
   const tempRoot = await mkdtemp(join(tmpdir(), "openbot-visual-update-rows-"));
@@ -26,7 +26,7 @@ if (process.env[ROOT_VARIABLE] === undefined) {
       XDG_DATA_HOME: join(tempHome, ".local/share"),
       XDG_STATE_HOME: join(tempHome, ".local/state"),
       XDG_CACHE_HOME: join(tempHome, ".cache"),
-      OPENBOT_OPENCODE_PATH: join(tempRoot, "opencode"),
+      BREWBOT_OPENCODE_PATH: join(tempRoot, "opencode"),
       FAKE_OPENCODE_CASES: join(tempRoot, "cases.json"),
     },
   });
@@ -44,7 +44,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 
 const CHART = [

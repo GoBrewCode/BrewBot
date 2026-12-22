@@ -23,18 +23,18 @@ export function createDesktopFollowUps() {
     hasAssistance: serverHasAssistance,
     assistance: (id, change) =>
       change
-        ? window.openbot.agent.changeProactiveAssistance(change, id)
-        : window.openbot.agent.proactiveAssistance(id),
+        ? window.brewbot.agent.changeProactiveAssistance(change, id)
+        : window.brewbot.agent.proactiveAssistance(id),
     account: () => auth.signedInAccount() ?? null,
     save: auth.setFollowUpPreferences,
     syncPreferences: async (id, preferences) => {
-      await window.openbot.agent.followUpStatus(preferences, id);
+      await window.brewbot.agent.followUpStatus(preferences, id);
     },
-    server: (id, change) => window.openbot.agent.followUpServer(change, id),
+    server: (id, change) => window.brewbot.agent.followUpServer(change, id),
     request: (id, change) =>
-      change ? window.openbot.agent.changeFollowUps(change, id) : window.openbot.agent.followUps(id),
+      change ? window.brewbot.agent.changeFollowUps(change, id) : window.brewbot.agent.followUps(id),
     subscribe: (listener) =>
-      window.openbot.agent.onScopedEvent(({ serverId, event }) => {
+      window.brewbot.agent.onScopedEvent(({ serverId, event }) => {
         if (event.type === "follow-ups-changed") listener(serverId, event);
         if (event.type === "agent-access-changed") listener(serverId);
         if (event.type === "agents-changed") listener(serverId, event.type);
@@ -50,7 +50,7 @@ export function createDesktopFollowUps() {
     },
     openSettings: () => settings.openAppSettings(null, "proactivity"),
   });
-  onSettled(() => window.openbot.notifications.onFollowUpsOpened(({ serverId }) => followUps.openAlert(serverId)));
-  onSettled(() => window.openbot.notifications.onFollowUpsNotice(({ serverId }) => followUps.notice(serverId)));
+  onSettled(() => window.brewbot.notifications.onFollowUpsOpened(({ serverId }) => followUps.openAlert(serverId)));
+  onSettled(() => window.brewbot.notifications.onFollowUpsNotice(({ serverId }) => followUps.notice(serverId)));
   return followUps;
 }

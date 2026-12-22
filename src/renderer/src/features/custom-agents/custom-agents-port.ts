@@ -15,7 +15,7 @@ interface CustomAgentsPort {
 }
 
 function customAgentsPort(): CustomAgentsPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export interface CustomAgentsEndpointApi {

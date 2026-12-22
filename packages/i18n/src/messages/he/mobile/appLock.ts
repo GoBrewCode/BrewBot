@@ -17,7 +17,7 @@ export const messages = {
   "mobile.appLock.lockAfter.minutes": { one: "אחרי דקה", two: "אחרי שתי דקות", other: "אחרי {count} דקות" },
   "mobile.appLock.lockAfter.hours": { one: "אחרי שעה", two: "אחרי שעתיים", other: "אחרי {count} שעות" },
   "mobile.appLock.lockWithPhone": "כשהטלפון ננעל",
-  "mobile.appLock.lockAfter.footer": "הזמן מתחיל כשיוצאים מ-OpenBot. BrewBot תמיד ננעל כשהוא מופעל מחדש.",
+  "mobile.appLock.lockAfter.footer": "הזמן מתחיל כשיוצאים מ-BrewBot. BrewBot תמיד ננעל כשהוא מופעל מחדש.",
   "mobile.appLock.device.turnOnPrompt": "הפעלת {method} עבור BrewBot",
   "mobile.appLock.device.failed": "{method} לא אושר. יש לנסות שוב.",
   "mobile.appLock.device.unavailable": "יש להגדיר קודם קוד גישה בטלפון.",
@@ -54,9 +54,9 @@ export const messages = {
   "mobile.appLock.lock.retry": "ניסיון חוזר",
   "mobile.appLock.lock.forgotPin": "שכחת את קוד ה-PIN?",
   "mobile.appLock.lock.signOut": "התנתקות",
-  "mobile.appLock.lock.signOutTitle": "להתנתק מ-OpenBot?",
+  "mobile.appLock.lock.signOutTitle": "להתנתק מ-BrewBot?",
   "mobile.appLock.lock.signOutBody":
-    "פעולה זו מסירה את נעילת האפליקציה ומנתקת אותך בטלפון הזה. כדי להתחבר מחדש יש לסרוק קוד חדש מ-OpenBot במחשב.",
+    "פעולה זו מסירה את נעילת האפליקציה ומנתקת אותך בטלפון הזה. כדי להתחבר מחדש יש לסרוק קוד חדש מ-BrewBot במחשב.",
   "mobile.appLock.lock.delete": "מחיקת ספרה",
   "mobile.appLock.lock.progress": {
     one: "הוזנה ספרה אחת מתוך 4",

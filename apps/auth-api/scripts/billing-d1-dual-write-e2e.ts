@@ -11,7 +11,7 @@ import { freePort } from "./local-ports";
 import { holdLongTimers, PROBE_CLOCK_SOURCE, passHeldTimers } from "./probe-clock";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-d1-dual-write");
+const OUT = join(ROOT, ".brewbot-build", "billing-d1-dual-write");
 const KEY_ID = "billing-dual-1";
 const HOST_ID = "billing-dual-host";
 const OWNER_EMAIL = "billing-dual-owner@example.test";

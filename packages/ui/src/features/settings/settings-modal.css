@@ -885,7 +885,7 @@
 }
 
 .settings-mobile-dialog-footer
-  svg:is([class~="openbot-icon-arrow-left"], [class~="openbot-icon-arrow-right"]):dir(rtl) {
+  svg:is([class~="brewbot-icon-arrow-left"], [class~="brewbot-icon-arrow-right"]):dir(rtl) {
   transform: scaleX(-1);
 }
 

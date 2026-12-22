@@ -419,6 +419,6 @@ try {
   report.passed = true;
 } finally {
   await runCauseEffect(bridge.close());
-  const directory = resolve(import.meta.dirname, "../.openbot-build/acp-mcp-shared-token-e2e");
+  const directory = resolve(import.meta.dirname, "../.brewbot-build/acp-mcp-shared-token-e2e");
   process.stdout.write(await writeProviderReport(directory, report));
 }

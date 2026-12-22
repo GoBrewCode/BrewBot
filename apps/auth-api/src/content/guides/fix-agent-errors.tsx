@@ -10,8 +10,8 @@ export function FixAgentErrors() {
       </p>
 
       <p>
-        Newer OpenBot versions show a clear message for most of these errors. If you still see the raw text, update
-        OpenBot first. On a joined server, the server must also be on the new version.
+        Newer BrewBot versions show a clear message for most of these errors. If you still see the raw text, update
+        BrewBot first. On a joined server, the server must also be on the new version.
       </p>
 
       <h2>Quick reference</h2>
@@ -98,7 +98,7 @@ export function FixAgentErrors() {
       </p>
 
       <ol>
-        <li>Open the date and time settings of the computer that runs OpenBot.</li>
+        <li>Open the date and time settings of the computer that runs BrewBot.</li>
         <li>Turn on the automatic date and time, or set the correct date, time and time zone.</li>
         <li>Send your message again.</li>
       </ol>
@@ -117,8 +117,8 @@ export function FixAgentErrors() {
       </p>
 
       <p>
-        You do not need to do anything. Since version 0.53.0, OpenBot does not show this as an error. If you still see
-        it, update OpenBot.
+        You do not need to do anything. Since version 0.53.0, BrewBot does not show this as an error. If you still see
+        it, update BrewBot.
       </p>
 
       <h2>"workspace routing discovery unauthorized (401)"</h2>
@@ -144,19 +144,19 @@ export function FixAgentErrors() {
 
       <ol>
         <li>Check that the computer is online and that it can open chatgpt.com.</li>
-        <li>Update OpenBot. Newer versions start ChatGPT again after a few seconds by themselves.</li>
+        <li>Update BrewBot. Newer versions start ChatGPT again after a few seconds by themselves.</li>
         <li>If the error stays, turn off the VPN or proxy for a test, then send your message again.</li>
       </ol>
 
       <h2>When the error is not in this list</h2>
 
       <p>
-        Read the full message in the chat. OpenBot tells you when the cause is your sign-in, a usage limit or the
+        Read the full message in the chat. BrewBot tells you when the cause is your sign-in, a usage limit or the
         provider service. If an agent cannot continue with one provider, you can choose another provider or a backup
         model for it. The agent keeps its workspace, its conversation and its identity. To learn more about providers
         and models, read{" "}
         <Link to="/guides/$slug" params={{ slug: "openbot-101" }}>
-          OpenBot 101
+          BrewBot 101
         </Link>
         .
       </p>
@@ -165,19 +165,19 @@ export function FixAgentErrors() {
 
       <h3>Do these errors delete my work?</h3>
       <p>
-        No. They stop one turn. The agent's files and conversation stay on the computer that runs OpenBot, and you can
+        No. They stop one turn. The agent's files and conversation stay on the computer that runs BrewBot, and you can
         send the message again.
       </p>
 
       <h3>Why does the error start with "Internal error"?</h3>
       <p>
-        "Internal error" is the general error type of the protocol that agent programs use to talk to OpenBot. The text
+        "Internal error" is the general error type of the protocol that agent programs use to talk to BrewBot. The text
         after it gives the real cause, as in the errors above.
       </p>
 
       <h3>Where can I see what changed in each version?</h3>
       <p>
-        The <Link to="/changelog">changelog</Link> lists the fixes and the new messages of each OpenBot release.
+        The <Link to="/changelog">changelog</Link> lists the fixes and the new messages of each BrewBot release.
       </p>
     </>
   );

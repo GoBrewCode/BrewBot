@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { createBrewBotLogger } from "@brewbot/logging";
 
 const logger = createBrewBotLogger("windows-launcher-acp-start-e2e");
-const OUTPUT = resolve(".openbot-build/windows-launcher-acp-start-e2e");
+const OUTPUT = resolve(".brewbot-build/windows-launcher-acp-start-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const WORK = join(OUTPUT, "work");
 const AGENT = join(OUTPUT, "fake-acp-agent.cjs");

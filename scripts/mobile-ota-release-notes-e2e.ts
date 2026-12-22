@@ -7,7 +7,7 @@ import { parseChangelog } from "../apps/auth-api/src/lib/changelog";
 import { isNewerMobileVersion } from "../packages/contracts/src/mobile-features";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REPORT = join(root, ".openbot-build", "mobile-ota-release-notes-e2e.json");
+const REPORT = join(root, ".brewbot-build", "mobile-ota-release-notes-e2e.json");
 const CHANGELOG = "apps/mobile/CHANGELOG.md";
 const NOTES = "apps/mobile/changelog.d";
 const VERSION_FILES = [

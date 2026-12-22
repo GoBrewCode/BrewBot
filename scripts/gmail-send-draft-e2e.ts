@@ -8,6 +8,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { sendGmailDraftToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   findGmailDraft,
@@ -20,10 +21,9 @@ import {
   gmailSentOutput,
   sendGmailDraft,
 } from "../src/backend/gmail-drafts";
-import { sendGmailDraftToolSchema } from "../src/backend/openbot-tools";
 import type { RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/gmail-send-draft-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/gmail-send-draft-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const FIRST: GmailAccountToken = { name: "gmail", token: "ya29.e2e-first-account-3b1f" };
@@ -319,7 +319,7 @@ function agentAnswer(raw: string | undefined): {
   messageId?: string;
   note?: string;
 } {
-  assert.ok(raw, "OpenBot did not answer the agent");
+  assert.ok(raw, "BrewBot did not answer the agent");
   const parsed: { contentItems?: Array<{ text?: string }> } = JSON.parse(raw);
   const text = parsed.contentItems?.[0]?.text;
   assert.ok(text, "the answer has no text");

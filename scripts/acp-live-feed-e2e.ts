@@ -13,7 +13,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-live-feed-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-live-feed-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-acp-live-feed-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -23,7 +23,7 @@ const PROVIDER = "opencode";
 const MODEL = "feed/fake";
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = executable;
+process.env.BREWBOT_OPENCODE_PATH = executable;
 mkdirSync(home, { recursive: true });
 await installFakeAgent(executable, "acp-live-feed", { FAKE_LOG: logPath });
 
@@ -31,7 +31,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {

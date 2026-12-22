@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { translateFor } from "@brewbot/i18n";
 import { chromium, type Locator } from "playwright-core";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/proactive-assistance");
+const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-assistance");
 mkdirSync(output, { recursive: true });
 const address = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(address, "Pass --storybook=<url> with this worktree's Storybook URL.");
@@ -52,7 +52,7 @@ const to = alerts.getByRole("button", { name: t("followUps.contactTo") });
 const contact = (area: Locator) => area.getByRole("switch", { name: t("followUps.contact"), exact: true });
 const sendSuggestions = contact(server);
 const save = server.getByRole("button", { name: t("common.save"), exact: true });
-const localAssistance = () => page.evaluate(() => window.openbot.agent.proactiveAssistance("local"));
+const localAssistance = () => page.evaluate(() => window.brewbot.agent.proactiveAssistance("local"));
 const list = settings.getByRole("tabpanel", { name: t("followUps.list"), exact: true });
 const offer = list.locator("article.follow-up-suggestion").first();
 const more = offer.getByRole("button", { name: t("followUps.more") });
@@ -170,8 +170,8 @@ try {
   await search.waitFor({ state: "hidden" });
   assert.equal(await primaryAgent.innerText(), "Chief");
   pass("The picker shows the agent name and model during search. Escape keeps the selected agent");
-  const local = await page.evaluate(() => window.openbot.agent.proactiveAssistance("local"));
-  const joined = await page.evaluate(() => window.openbot.agent.proactiveAssistance("team"));
+  const local = await page.evaluate(() => window.brewbot.agent.proactiveAssistance("local"));
+  const joined = await page.evaluate(() => window.brewbot.agent.proactiveAssistance("team"));
   assert.equal(local.offers.length, 1);
   assert.equal(joined.offers.length, 0);
   pass("Each server has its own controls. Only one server has the private draft");
@@ -235,7 +235,7 @@ try {
   pass("The draft and its sources fit in a 380 px window");
   await list.getByRole("button", { name: t("followUps.following"), exact: true }).click();
   const filter = list.getByRole("button", { name: t("followUps.allServers"), exact: true });
-  await choose(filter, "OpenBot team");
+  await choose(filter, "BrewBot team");
   await offer.waitFor({ state: "hidden" });
   await choose(filter, t("followUps.allServers"));
   await draft.waitFor();
@@ -338,7 +338,7 @@ try {
   const active = await localAssistance();
   assert.deepEqual(active.settings, { ...beforeMessages, contact: true, dailyLimitCents: 240 });
   assert.deepEqual(
-    (await page.evaluate(() => window.openbot.agent.proactiveAssistance("team"))).settings,
+    (await page.evaluate(() => window.brewbot.agent.proactiveAssistance("team"))).settings,
     joined.settings,
   );
   pass("Changing tabs keeps the draft. Save applies the budget and message choice to one server");
@@ -355,7 +355,7 @@ try {
   await limit.fill("3.50");
   await save.waitFor();
   await page.evaluate(async () => {
-    const api = window.openbot.agent;
+    const api = window.brewbot.agent;
     const { revision, account } = await api.proactiveAssistance("local");
     if (!account) throw new Error("Missing test account");
     await api.changeProactiveAssistance(
@@ -409,11 +409,11 @@ try {
   await topicsTab.click();
   await primary.click();
   await reset.waitFor();
-  const rated = await page.evaluate(() => window.openbot.agent.proactiveAssistance("local"));
+  const rated = await page.evaluate(() => window.brewbot.agent.proactiveAssistance("local"));
   assert.equal(rated.ratings[0]?.accepted, true);
   await reset.click();
   await reset.waitFor({ state: "hidden" });
-  const cleared = await page.evaluate(() => window.openbot.agent.proactiveAssistance("local"));
+  const cleared = await page.evaluate(() => window.brewbot.agent.proactiveAssistance("local"));
   assert.deepEqual(cleared.ratings, []);
   pass("A single Useful rating can be reset immediately");
   await page.reload({ waitUntil: "domcontentloaded" });
@@ -423,14 +423,14 @@ try {
   await topicsTab.click();
   await primary.click();
   await reset.waitFor();
-  const dismissed = await page.evaluate(() => window.openbot.agent.proactiveAssistance("local"));
+  const dismissed = await page.evaluate(() => window.brewbot.agent.proactiveAssistance("local"));
   assert.equal(dismissed.ratings[0]?.accepted, false);
   assert.deepEqual(dismissed.offers, []);
   assert.deepEqual(dismissed.stopped, []);
   await reset.click();
   await reset.waitFor({ state: "hidden" });
   pass("Dismiss removes only this draft and leaves the topic on");
-  const team = main.getByRole("region", { name: "OpenBot team" });
+  const team = main.getByRole("region", { name: "BrewBot team" });
   const teamAgent = team.getByRole("button", { name: t("followUps.primary"), exact: true });
   const teamDetails = team.getByRole("button", { name: t("followUps.budgetButton"), exact: true });
   const teamContact = contact(team);
@@ -447,7 +447,7 @@ try {
   await teamContact.press("Space");
   assert.equal(await teamContact.isChecked(), true);
   assert.deepEqual(
-    (await page.evaluate(() => window.openbot.agent.proactiveAssistance("team"))).settings,
+    (await page.evaluate(() => window.brewbot.agent.proactiveAssistance("team"))).settings,
     joined.settings,
   );
   await teamDetails.click();
@@ -472,7 +472,7 @@ try {
   await saveTeam.click();
   await saveTeam.waitFor({ state: "hidden" });
   const teamSettings = await page.evaluate(
-    async () => (await window.openbot.agent.proactiveAssistance("team")).settings,
+    async () => (await window.brewbot.agent.proactiveAssistance("team")).settings,
   );
   assert.equal(teamSettings.contact, true);
   assert.equal(teamSettings.frequency, "normal");
@@ -486,7 +486,7 @@ try {
   await team.getByText(t("followUps.paceHint"), { exact: true }).waitFor();
   await teamContact.press("Space");
   await team.getByText(t("followUps.listOnlyHint"), { exact: true }).waitFor();
-  assert.deepEqual((await page.evaluate(() => window.openbot.agent.proactiveAssistance("team"))).settings, {
+  assert.deepEqual((await page.evaluate(() => window.brewbot.agent.proactiveAssistance("team"))).settings, {
     ...teamSettings,
     contact: false,
   });
@@ -571,7 +571,7 @@ try {
   await saveSources.click();
   await localSources.waitFor();
   assert.ok(await mailboxSummary.isHidden());
-  assert.equal((await page.evaluate(() => window.openbot.agent.followUps("local"))).settings.mailboxId, null);
+  assert.equal((await page.evaluate(() => window.brewbot.agent.followUps("local"))).settings.mailboxId, null);
   pass("The source list reflects saved email access. Removing it requires confirmation and supports cancel");
   await page.setViewportSize({ width: 1200, height: 900 });
   const settingsSearch = page.getByRole("searchbox", { name: t("app.settingsPage.search"), exact: true });
@@ -618,14 +618,14 @@ try {
     .filter({ has: page.getByText(t("followUps.sources"), { exact: true }) })
     .click();
   await permissions.getByText(t("followUps.paused"), { exact: true }).waitFor();
-  const checkTeam = permissions.getByRole("button", { name: `${t("followUps.checkNow")} · OpenBot team` });
+  const checkTeam = permissions.getByRole("button", { name: `${t("followUps.checkNow")} · BrewBot team` });
   assert.ok(await checkTeam.isHidden());
-  await permissions.getByRole("button", { name: `${t("common.edit")} · OpenBot team` }).click();
+  await permissions.getByRole("button", { name: `${t("common.edit")} · BrewBot team` }).click();
   await permissions.getByRole("checkbox", { name: t("followUps.allAgents") }).check();
   await saveSources.click();
   await checkTeam.waitFor();
   await permissions.getByText(t("followUps.agentChats"), { exact: true }).waitFor();
-  assert.ok((await page.evaluate(() => window.openbot.agent.followUps("team"))).settings.enabled);
+  assert.ok((await page.evaluate(() => window.brewbot.agent.followUps("team"))).settings.enabled);
   pass("Search hides unsupported controls. Selecting agents resumes checks on a paused joined server");
   url.searchParams.set("id", "settings-proactivity--private-notice");
   await page.goto(url.href, { waitUntil: "domcontentloaded" });

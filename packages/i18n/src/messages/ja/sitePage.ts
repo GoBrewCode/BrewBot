@@ -295,7 +295,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "「{query}」に一致するスキルはありません。",
   "sitePage.marketplace.emptyApps": "一致するアプリはありません。",
   "sitePage.marketplace.breadcrumb": "パンくずリスト",
-  "sitePage.marketplace.addToOpenBot": "BrewBot に追加",
+  "sitePage.marketplace.addToBrewBot": "BrewBot に追加",
   "sitePage.marketplace.addFromApp":
     "{name} は BrewBot の中から追加します。アプリを入手してから、このリンクをもう一度開いてください。",
   "sitePage.marketplace.downloadFor": "{platform} 版をダウンロード",
@@ -546,7 +546,7 @@ export const messages = {
   "sitePage.site.cta.title": "最初のチームメイトに会いましょう",
   "sitePage.site.cta.description":
     "Codex、Claude、Gemini、Grok、または自分のモデルを、すでに契約しているプランで動かせます。それぞれに専用のワークスペースとコンテキストがあります。作業はあなたのコンピューターに残ります。",
-  "sitePage.site.downloadOpenBot": "BrewBot をダウンロード",
+  "sitePage.site.downloadBrewBot": "BrewBot をダウンロード",
   "sitePage.site.contact": "お問い合わせ",
   "sitePage.site.footer.description":
     "あなたのコンピューターで働き続ける AI のチームメイト。Codex、Claude、Gemini、Grok、Muse Code、Pi、または自分のモデルを、すでに契約しているプランで動かせます。",

@@ -99,7 +99,7 @@ A click on a file or folder link in a chat opens it in a file tab. What the pers
 depend on the agent's access. The access setting limits what the agent itself can change, not what
 its user can view.
 
-- On this computer, a link opens any file or folder that the OpenBot process can read, also for a
+- On this computer, a link opens any file or folder that the BrewBot process can read, also for a
   Workspace only agent (`resolveLocalWorkspaceFile` and `listLocalWorkspaceDirectory` in
   `agent-service.ts`). A relative link still finds a file in the agent's added folders.
   "Open file externally" shows a file outside the workspace in Finder or Explorer; it does not run it.

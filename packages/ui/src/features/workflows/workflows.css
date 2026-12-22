@@ -506,7 +506,7 @@
   overflow: visible;
 }
 
-:root[data-openbot-color-scheme="light"] .wfn-stage .wfn-hud-tools .wfn-hud-tool[data-art] .wfn-tool-art {
+:root[data-brewbot-color-scheme="light"] .wfn-stage .wfn-hud-tools .wfn-hud-tool[data-art] .wfn-tool-art {
   --wfn-art-base: oklch(from var(--wfn-art-color) 0.82 calc(c * 0.75) h);
   --wfn-art-light: oklch(from var(--wfn-art-color) 0.93 calc(c * 0.35) h);
 }
@@ -1663,7 +1663,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.wfn-hud-version .wfn-hud-button > svg[class~="openbot-icon-arrow-left"]:dir(rtl) {
+.wfn-hud-version .wfn-hud-button > svg[class~="brewbot-icon-arrow-left"]:dir(rtl) {
   transform: scaleX(-1);
 }
 

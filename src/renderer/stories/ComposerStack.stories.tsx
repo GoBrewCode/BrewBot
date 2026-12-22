@@ -14,7 +14,7 @@ import { useText } from "@brewbot/ui/text";
 import { type JSX, Portal } from "@solidjs/web";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import type { MockBrewBotControls } from "../src/preview/mock-openbot";
+import type { MockBrewBotControls } from "../src/preview/mock-brewbot";
 import { openChat, PrototypeApp } from "./prototype-support";
 
 const meta = {

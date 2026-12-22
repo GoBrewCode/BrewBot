@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { INSTALL_RECORD } from "../src/main/provider-runtime-descriptors";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-runtime-remove-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-remove-e2e");
 const DAY_MS = 24 * 60 * 60 * 1000;
 const OFF: ManagedProviderId = "cursor";
 const ON: ManagedProviderId = "opencode";
@@ -17,7 +17,7 @@ const SIBLING: ManagedProviderId = "cline";
 const TURNED_OFF: ManagedProviderId = "grok";
 const SHARED: ManagedProviderId = "antigravity";
 const CONFIGURED: ManagedProviderId = "claude";
-const CONFIGURED_ENV = `OPENBOT_${CONFIGURED.toUpperCase()}_PATH`;
+const CONFIGURED_ENV = `BREWBOT_${CONFIGURED.toUpperCase()}_PATH`;
 const PI: ManagedProviderId = "pi";
 const HELD: ManagedProviderId = "muse";
 const READY: ManagedProviderId = "codex";
@@ -364,7 +364,7 @@ try {
       chosenUpdate: { source: "managed", version: "0.201.0", passedOver: "system 0.200.0" },
       chosenNoInstalled: { source: "managed", version: "0.201.0", passedOver: null },
     },
-    "the user's CLI wins when it is as new or chosen, an update starts OpenBot's copy, and the other CLI is named",
+    "the user's CLI wins when it is as new or chosen, an update starts BrewBot's copy, and the other CLI is named",
   );
 
   report.passed = true;

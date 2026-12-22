@@ -45,7 +45,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
       if (args[1] === "folders")
         return JSON.stringify([
           { id: null, name: "No Folder" },
-          { id: "shared", name: "Shared with OpenBot" },
+          { id: "shared", name: "Shared with BrewBot" },
         ]);
       if (args[1] === "totp") {
         codeReads++;
@@ -77,7 +77,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
     { prefix: "bitwarden:", name: "Bitwarden", vault: connector },
     {
       prefix: "openbot:",
-      name: "the OpenBot Vault",
+      name: "the BrewBot Vault",
       vault: {
         connected: () => true,
         loginsFor: () => Effect.succeed(vaultLogins),
@@ -142,8 +142,8 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
     savedKey = STEAM_KEY;
     premium = true;
     if ((await runCauseEffect(vault.secretFor(login.id, ORIGIN, "totp"))) !== STEAM_CODE || codeReads !== 1)
-      throw new Error("A key that OpenBot cannot read did not use the Bitwarden CLI code.");
-    checks.push("a key that OpenBot cannot read uses the Bitwarden CLI code");
+      throw new Error("A key that BrewBot cannot read did not use the Bitwarden CLI code.");
+    checks.push("a key that BrewBot cannot read uses the Bitwarden CLI code");
     premium = false;
     const refusedCode = await runCauseEffect(vault.secretFor(login.id, ORIGIN, "totp"));
     const refusedStatus = connector.status();
@@ -160,7 +160,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
     if (!Result.isFailure(failed) || failed.failure.sources?.join() !== "Bitwarden")
       throw new Error("The failed login list did not name Bitwarden.");
     if (failed.failure.logins?.map(({ id }) => id).join() !== "openbot:vault-login")
-      throw new Error("A Bitwarden failure hid the OpenBot Vault login.");
+      throw new Error("A Bitwarden failure hid the BrewBot Vault login.");
     if (!failedStatus.connected || !failedStatus.error)
       throw new Error("The Bitwarden status did not show the failed read.");
     checks.push("a Bitwarden read failure names Bitwarden, keeps the other logins, and shows the error in its status");
@@ -173,7 +173,7 @@ export async function runBitwardenBrowserSmoke(browser: BrowserHost): Promise<vo
     if (await runCauseEffect(vault.secretFor(login.id, ORIGIN, "password")))
       throw new Error("Disconnected vault returned a password.");
     checks.push("disconnect blocks further reads");
-    const directory = join(process.cwd(), ".openbot-build", "bitwarden");
+    const directory = join(process.cwd(), ".brewbot-build", "bitwarden");
     await mkdir(directory, { recursive: true });
     await writeFile(
       join(directory, "browser-smoke.json"),

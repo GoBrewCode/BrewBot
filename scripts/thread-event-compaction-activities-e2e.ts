@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRows } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-activities");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-event-compaction-activities");
 const UPDATED = "conversation.snapshot-updated";
 const BASE = Date.parse("2026-05-06T12:00:00.000Z");
 const OTHER_THREADS = 200;

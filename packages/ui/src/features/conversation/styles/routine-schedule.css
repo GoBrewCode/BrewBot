@@ -853,8 +853,8 @@ code.routine-webhook-secret {
 
 :dir(rtl)
   .routine-calendar-header
-  :is(svg[class~="openbot-icon-chevron-left"], svg[class~="openbot-icon-chevron-right"]),
-:dir(rtl) .routine-webhook-events-toggle > svg[class~="openbot-icon-chevron-right"],
-:dir(rtl) svg[class~="openbot-icon-chevron-right"].routine-webhook-disclosure-icon {
+  :is(svg[class~="brewbot-icon-chevron-left"], svg[class~="brewbot-icon-chevron-right"]),
+:dir(rtl) .routine-webhook-events-toggle > svg[class~="brewbot-icon-chevron-right"],
+:dir(rtl) svg[class~="brewbot-icon-chevron-right"].routine-webhook-disclosure-icon {
   transform: scaleX(-1);
 }

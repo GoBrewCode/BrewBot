@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/link";
 export const messages = {
   "mobile.link.connectFailed": "BrewBot לא הצליח להתחבר. יש לנסות שוב.",
   "mobile.link.invite.signInTitle": "התחברות להצטרפות לשרת הזה",
-  "mobile.link.invite.signInDescription": "יש לסרוק את קוד ה-QR ב-OpenBot במחשב. לאחר מכן אפשר לעיין בהזמנה.",
+  "mobile.link.invite.signInDescription": "יש לסרוק את קוד ה-QR ב-BrewBot במחשב. לאחר מכן אפשר לעיין בהזמנה.",
   "mobile.link.invite.cancel": "ביטול ההזמנה",
   "mobile.link.pairing.title": "חיבור הטלפון הזה",
   "mobile.link.pairing.alreadySignedIn": "כבר התחברת. יש להתנתק בהגדרות לפני חיבור חשבון אחר.",
@@ -17,7 +17,7 @@ export const messages = {
   "mobile.link.plugin.openFailed": "לא ניתן לפתוח את דף התוסף.",
   "mobile.link.plugin.view": "הצגת התוסף",
   "mobile.link.email.title": "פתיחת ההודעה במחשב",
-  "mobile.link.email.description": "עמוד הדוא״ל נמצא ב-OpenBot במחשב. אפשר גם לפתוח את ההודעה בדפדפן.",
+  "mobile.link.email.description": "עמוד הדוא״ל נמצא ב-BrewBot במחשב. אפשר גם לפתוח את ההודעה בדפדפן.",
   "mobile.link.email.browser": "פתיחה בדפדפן",
   "mobile.link.email.openFailed": "לא ניתן לפתוח את ההודעה בדפדפן.",
   "mobile.link.unavailable.title": "הקישור אינו זמין",
@@ -25,7 +25,7 @@ export const messages = {
   "mobile.link.unavailable.home": "מעבר לדף הבית",
   "mobile.link.template.signInTitle": "התחברות להוספת הסוכן הזה",
   "mobile.link.template.signInDescription":
-    "יש לסרוק את קוד ה-QR ב-OpenBot במחשב. לאחר מכן אפשר לעיין בסוכן לפני שמוסיפים אותו.",
+    "יש לסרוק את קוד ה-QR ב-BrewBot במחשב. לאחר מכן אפשר לעיין בסוכן לפני שמוסיפים אותו.",
   "mobile.link.template.loading": "טוען סוכן…",
   "mobile.link.template.creator": "מאת {name}",
   "mobile.link.template.section.instructions": "הוראות",
@@ -50,7 +50,7 @@ export const messages = {
     "השרת הזה לא יכול להוסיף סוכנים משותפים. יש לעדכן את BrewBot במחשב שמריץ את השרת.",
   "mobile.link.mcpInstall.signInTitle": "התחבר כדי להוסיף את שרת ה-MCP הזה",
   "mobile.link.mcpInstall.signInDescription":
-    "סרוק את קוד ה-QR ב-OpenBot במחשב. אחר כך תוכל לבדוק את שרת ה-MCP לפני שתוסיף אותו.",
+    "סרוק את קוד ה-QR ב-BrewBot במחשב. אחר כך תוכל לבדוק את שרת ה-MCP לפני שתוסיף אותו.",
   "mobile.link.mcpInstall.description": "קישור חיצוני מבקש להוסיף את שרת ה-MCP ‏{name} בכתובת {url}.",
   "mobile.link.mcpInstall.notSaved":
     "BrewBot לא שומר דבר עד שתבדוק את הפרטים ותקיש על הוספה בעמוד הבא. המשך רק אם אתה סומך על הקישור הזה.",
@@ -59,7 +59,7 @@ export const messages = {
   "mobile.link.mcpInstall.server.none":
     "אינך יכול להוסיף שרתי MCP בשרתים שלך. בקש מבעלים או ממנהל, או עדכן את BrewBot בשרת.",
   "mobile.link.mcpInstall.refused.title": "לא ניתן להוסיף את שרת ה-MCP הזה",
-  "mobile.link.mcpInstall.refused.config": "הקישור הזה פגום או בתבנית ש-OpenBot לא יכול לקרוא.",
+  "mobile.link.mcpInstall.refused.config": "הקישור הזה פגום או בתבנית ש-BrewBot לא יכול לקרוא.",
   "mobile.link.mcpInstall.refused.name": "בקישור הזה אין שם שרת תקין.",
   "mobile.link.mcpInstall.refused.stdio":
     "הקישור הזה מבקש להריץ פקודה. קישורים יכולים להוסיף רק שרתי MCP מרוחקים (HTTP). כדי להוסיף פקודה, הוסף את השרת ידנית בהגדרות השרת.",

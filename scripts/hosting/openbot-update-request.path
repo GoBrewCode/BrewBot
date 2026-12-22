@@ -1,9 +1,9 @@
 [Unit]
-Description=Watch for an OpenBot update request
+Description=Watch for an BrewBot update request
 
 [Path]
-PathExists=/run/openbot/update-stage
-PathExists=/run/openbot/update-install
+PathExists=/run/brewbot/update-stage
+PathExists=/run/brewbot/update-install
 
 [Install]
 WantedBy=paths.target

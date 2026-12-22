@@ -6,7 +6,7 @@ import { FullWindowOverlay } from "react-native-screens";
 import { useCSSVariable } from "uniwind";
 import { OverlayModal, SHEET_GAP, sheetBottomSpace, useSettledOverlay } from "@/shared/components/states/overlay-modal";
 import { isIOS } from "@/shared/lib/platform";
-import type { OpenBotIcon } from "@/shared/ui/icons";
+import type { BrewBotIcon } from "@/shared/ui/icons";
 
 const SHEET_RADIUS = isIOS ? 40 : 28;
 
@@ -32,7 +32,7 @@ export function BlockingSheet({
   secondary,
   backdrop = "scrim",
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   title: string;
   message: string;
   detail?: ReactNode;

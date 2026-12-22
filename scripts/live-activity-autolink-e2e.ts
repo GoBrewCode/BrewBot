@@ -225,7 +225,7 @@ export async function checkWidgetReplies(suite: Suite, examples: readonly Exampl
   const match = /^--phase=([A-Za-z0-9][A-Za-z0-9_-]{0,63})$/u.exec(args[0] ?? "--phase=before");
   const phase = args.length <= 1 ? match?.[1] : undefined;
   const folder = phase ?? "invalid-arguments";
-  const output = join(root, ".openbot-build", `live-activity-${suite}-e2e`, folder);
+  const output = join(root, ".brewbot-build", `live-activity-${suite}-e2e`, folder);
   const cases: Awaited<ReturnType<typeof exercise>>[] = [];
   const sourceHashes: Record<string, string> = {};
   let status = "invalid-arguments";

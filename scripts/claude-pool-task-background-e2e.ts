@@ -14,7 +14,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-pool-task-background-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-pool-task-background-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-pool-task-background-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -24,7 +24,7 @@ const CLAUDE_MODEL = defaultProviderModel("claude");
 const BACKGROUND = "START-BACKGROUND-WORK";
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -33,7 +33,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");

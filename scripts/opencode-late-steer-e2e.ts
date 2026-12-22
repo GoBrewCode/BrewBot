@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { readJsonl, waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-steer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-steer-e2e");
 const STEERED_MESSAGE = "Use the other branch.";
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-late-steer-"));
 const home = join(root, "home");
@@ -24,7 +24,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface LogEntry {
   event: string;
@@ -82,7 +82,7 @@ async function race(order: Order): Promise<RaceResult> {
     ].join("\n"),
   );
   await chmod(executable, 0o755);
-  process.env.OPENBOT_OPENCODE_PATH = executable;
+  process.env.BREWBOT_OPENCODE_PATH = executable;
 
   const database = new BrewBotDatabase(join(folder, "user-data"));
   const store = new AgentStore(join(folder, "user-data"), home, database);
@@ -145,7 +145,7 @@ try {
   for (const order of ["read", "before", "after"] as const) {
     const result = await race(order);
     report.races.push(result);
-    assert.equal(result.steeringRequests, 1, `${order}: OpenBot steers the message one time.`);
+    assert.equal(result.steeringRequests, 1, `${order}: BrewBot steers the message one time.`);
     assert.equal(
       result.promptsWithMessage,
       order === "read" ? 0 : 1,

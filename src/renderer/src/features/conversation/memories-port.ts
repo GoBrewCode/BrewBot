@@ -48,7 +48,7 @@ export function agentMemoriesPort(
   agentId: string,
   agentName: string,
   limit: number | null,
-  api: AgentMemoriesApi = window.openbot.agent,
+  api: AgentMemoriesApi = window.brewbot.agent,
   archiveSupported = false,
 ): MemoriesPort {
   return {
@@ -98,7 +98,7 @@ export type ChannelMemoriesApi = Pick<
 export function channelMemoriesPort(
   channelId: string,
   channelName: string,
-  api: ChannelMemoriesApi = window.openbot.agent,
+  api: ChannelMemoriesApi = window.brewbot.agent,
 ): MemoriesPort {
   return {
     ownerId: channelId,

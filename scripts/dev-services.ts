@@ -80,7 +80,7 @@ export function developmentEnvironmentForTarget(
 ): NodeJS.ProcessEnv {
   return {
     ...environment,
-    OPENBOT_DEV_TEST_CLIENT_ENABLED: target === "test-client" ? "1" : "0",
+    BREWBOT_DEV_TEST_CLIENT_ENABLED: target === "test-client" ? "1" : "0",
   };
 }
 
@@ -140,15 +140,15 @@ export function createDevelopmentServiceSpec(
     cwd: projectRoot,
     env: {
       ...childEnvironment,
-      OPENBOT_APP_VARIANT: "dev",
-      OPENBOT_DEV_PROFILE: isTestClient ? "test-client" : "app",
-      OPENBOT_DEV_RENDERER_PORT:
-        childEnvironment.OPENBOT_DEV_RENDERER_PORT ??
+      BREWBOT_APP_VARIANT: "dev",
+      BREWBOT_DEV_PROFILE: isTestClient ? "test-client" : "app",
+      BREWBOT_DEV_RENDERER_PORT:
+        childEnvironment.BREWBOT_DEV_RENDERER_PORT ??
         String(isTestClient ? DEFAULT_RENDERER_PORTS["test-client"] : DEFAULT_RENDERER_PORTS.app),
-      OPENBOT_DEV_REMOTE_DEBUGGING_PORT:
-        childEnvironment.OPENBOT_DEV_REMOTE_DEBUGGING_PORT ??
+      BREWBOT_DEV_REMOTE_DEBUGGING_PORT:
+        childEnvironment.BREWBOT_DEV_REMOTE_DEBUGGING_PORT ??
         String(isTestClient ? DEFAULT_REMOTE_DEBUGGING_PORTS["test-client"] : DEFAULT_REMOTE_DEBUGGING_PORTS.app),
-      OPENBOT_DEV_REMOTE_ROLE: childEnvironment.OPENBOT_DEV_REMOTE_ROLE ?? (isTestClient ? "client" : "host"),
+      BREWBOT_DEV_REMOTE_ROLE: childEnvironment.BREWBOT_DEV_REMOTE_ROLE ?? (isTestClient ? "client" : "host"),
     },
   };
 }
@@ -159,10 +159,10 @@ export function createDevInstanceRecord(
   startedAt: number,
 ): DevInstanceRecord | null {
   if (spec.name !== "app" && spec.name !== "test-client") return null;
-  const rendererPort = readPort(spec.env.OPENBOT_DEV_RENDERER_PORT);
-  const remoteDebuggingPort = readPort(spec.env.OPENBOT_DEV_REMOTE_DEBUGGING_PORT);
+  const rendererPort = readPort(spec.env.BREWBOT_DEV_RENDERER_PORT);
+  const remoteDebuggingPort = readPort(spec.env.BREWBOT_DEV_REMOTE_DEBUGGING_PORT);
   if (!rendererPort || !remoteDebuggingPort) return null;
-  const instanceId = readDevelopmentInstanceId(spec.env.OPENBOT_DEV_INSTANCE_ID);
+  const instanceId = readDevelopmentInstanceId(spec.env.BREWBOT_DEV_INSTANCE_ID);
   const profileKind = spec.name === "test-client" ? "test-client" : "app";
   return {
     service: spec.name,
@@ -182,7 +182,7 @@ export function developmentProfileToSeed(
 ): { profile: string; env: NodeJS.ProcessEnv } | null {
   const app = specs.find((spec) => spec.name === "app");
   if (!app) return null;
-  const instanceId = readDevelopmentInstanceId(app.env.OPENBOT_DEV_INSTANCE_ID);
+  const instanceId = readDevelopmentInstanceId(app.env.BREWBOT_DEV_INSTANCE_ID);
   const profile = resolve(
     resolveDevelopmentAppDataRoot(process.platform, app.env),
     developmentUserDataName("app", instanceId),
@@ -283,16 +283,16 @@ async function main(): Promise<void> {
   const developmentEnvironment = dryRun ? {} : await loadDevelopmentEnvironment(projectRoot);
   const sharedEnvironment = developmentEnvironmentForTarget(target);
   if (hostingTest) {
-    sharedEnvironment.OPENBOT_AUTH_API_URL = TEST_ACCOUNT_API_URL;
-    sharedEnvironment.OPENBOT_MOBILE_AUTH_API_URL = TEST_ACCOUNT_API_URL;
-    sharedEnvironment.OPENBOT_DEV_INSTANCE_ID ??= developmentInstanceIdForWorktree("openbot:hosting-test");
-    sharedEnvironment.OPENBOT_HOSTING_DEVELOPER_KEY = await readHostingDeveloperKey();
-    sharedEnvironment.OPENBOT_DEV_REMOTE_ROLE = "none";
+    sharedEnvironment.BREWBOT_AUTH_API_URL = TEST_ACCOUNT_API_URL;
+    sharedEnvironment.BREWBOT_MOBILE_AUTH_API_URL = TEST_ACCOUNT_API_URL;
+    sharedEnvironment.BREWBOT_DEV_INSTANCE_ID ??= developmentInstanceIdForWorktree("openbot:hosting-test");
+    sharedEnvironment.BREWBOT_HOSTING_DEVELOPER_KEY = await readHostingDeveloperKey();
+    sharedEnvironment.BREWBOT_DEV_REMOTE_ROLE = "none";
     logger.info(`The app signs in to the test account Worker: ${TEST_ACCOUNT_API_URL}.`);
   }
-  sharedEnvironment.OPENBOT_DEV_STACK_ID = String(process.pid);
-  if (foreground) sharedEnvironment.OPENBOT_DEV_WINDOW_FOCUS = "foreground";
-  else sharedEnvironment.OPENBOT_DEV_WINDOW_FOCUS ??= "background";
+  sharedEnvironment.BREWBOT_DEV_STACK_ID = String(process.pid);
+  if (foreground) sharedEnvironment.BREWBOT_DEV_WINDOW_FOCUS = "foreground";
+  else sharedEnvironment.BREWBOT_DEV_WINDOW_FOCUS ??= "background";
 
   const { specs, stack } = await withDevPortAllocation(async (records) => {
     const conflicts = conflictingDevStacks(records, { projectRoot, services });
@@ -307,14 +307,14 @@ async function main(): Promise<void> {
       logger.warn(`This worktree already runs a dev stack:\n${detail}`);
     }
     const instanceId = developmentInstanceIdForStart({
-      configured: sharedEnvironment.OPENBOT_DEV_INSTANCE_ID,
+      configured: sharedEnvironment.BREWBOT_DEV_INSTANCE_ID,
       shared,
       besideOwnStack: conflicts.length > 0,
       projectRoot,
     });
-    if (instanceId !== sharedEnvironment.OPENBOT_DEV_INSTANCE_ID) {
-      sharedEnvironment.OPENBOT_DEV_INSTANCE_ID = instanceId;
-      logger.info("This worktree opens its own dev profile. Pass --shared to open the shared OpenBot Dev profile.");
+    if (instanceId !== sharedEnvironment.BREWBOT_DEV_INSTANCE_ID) {
+      sharedEnvironment.BREWBOT_DEV_INSTANCE_ID = instanceId;
+      logger.info("This worktree opens its own dev profile. Pass --shared to open the shared BrewBot Dev profile.");
     }
     const allocated = await allocateDevelopmentPorts(
       services,
@@ -376,14 +376,14 @@ export function createDevStackRecord(
     if (port !== undefined) ports.push({ name, port });
   };
   for (const spec of specs) {
-    if (spec.name === "api") addPort("api", spec.env.OPENBOT_API_PORT);
+    if (spec.name === "api") addPort("api", spec.env.BREWBOT_API_PORT);
     if (spec.name === "remote") {
       addPort("signal", spec.env.REMOTE_SIGNAL_PORT);
       addPort("signal-health", spec.env.REMOTE_HEALTH_PORT);
     }
     if (spec.name === "app" || spec.name === "test-client") {
-      addPort(`${spec.name}-renderer`, spec.env.OPENBOT_DEV_RENDERER_PORT);
-      addPort(`${spec.name}-debug`, spec.env.OPENBOT_DEV_REMOTE_DEBUGGING_PORT);
+      addPort(`${spec.name}-renderer`, spec.env.BREWBOT_DEV_RENDERER_PORT);
+      addPort(`${spec.name}-debug`, spec.env.BREWBOT_DEV_REMOTE_DEBUGGING_PORT);
     }
   }
   return {
@@ -406,14 +406,14 @@ async function allocateDevelopmentPorts(
 
   if (services.includes("api")) {
     const apiPort = await findAvailablePort(
-      readPort(sharedEnvironment.OPENBOT_API_PORT) ?? DEFAULT_API_PORT,
+      readPort(sharedEnvironment.BREWBOT_API_PORT) ?? DEFAULT_API_PORT,
       reservedPorts,
       heldPorts,
     );
     reservedPorts.add(apiPort);
-    sharedEnvironment.OPENBOT_API_PORT = String(apiPort);
-    if (!sharedEnvironment.OPENBOT_AUTH_API_URL) {
-      sharedEnvironment.OPENBOT_AUTH_API_URL = `http://127.0.0.1:${apiPort}`;
+    sharedEnvironment.BREWBOT_API_PORT = String(apiPort);
+    if (!sharedEnvironment.BREWBOT_AUTH_API_URL) {
+      sharedEnvironment.BREWBOT_AUTH_API_URL = `http://127.0.0.1:${apiPort}`;
     }
     configureSiteHostingDevelopmentEnvironment(sharedEnvironment, apiPort);
     if (services.includes("remote")) {
@@ -442,8 +442,8 @@ async function allocateDevelopmentPorts(
       }
     }
     configureMobileConnectDevelopmentNetwork(services, sharedEnvironment, networkInterfaces());
-    if (sharedEnvironment.OPENBOT_MOBILE_AUTH_API_URL) {
-      logger.info(`Mobile Connect API: ${sharedEnvironment.OPENBOT_MOBILE_AUTH_API_URL}`);
+    if (sharedEnvironment.BREWBOT_MOBILE_AUTH_API_URL) {
+      logger.info(`Mobile Connect API: ${sharedEnvironment.BREWBOT_MOBILE_AUTH_API_URL}`);
     }
     if (apiPort !== DEFAULT_API_PORT) {
       logger.info(`API port ${DEFAULT_API_PORT} is busy. Using ${apiPort}.`);
@@ -456,25 +456,25 @@ async function allocateDevelopmentPorts(
     if (service === "app" || service === "test-client") {
       const defaultPort = DEFAULT_RENDERER_PORTS[service];
       const rendererPort = await findAvailablePort(
-        readPort(environment.OPENBOT_DEV_RENDERER_PORT) ?? defaultPort,
+        readPort(environment.BREWBOT_DEV_RENDERER_PORT) ?? defaultPort,
         reservedPorts,
         heldPorts,
       );
       reservedPorts.add(rendererPort);
-      environment.OPENBOT_DEV_RENDERER_PORT = String(rendererPort);
+      environment.BREWBOT_DEV_RENDERER_PORT = String(rendererPort);
       if (rendererPort !== defaultPort) {
-        environment.OPENBOT_DEV_INSTANCE_ID ??= String(rendererPort);
+        environment.BREWBOT_DEV_INSTANCE_ID ??= String(rendererPort);
         logger.info(`Renderer port ${defaultPort} is busy. Using ${rendererPort} for ${service}.`);
       }
 
       const defaultRemoteDebuggingPort = DEFAULT_REMOTE_DEBUGGING_PORTS[service];
       const remoteDebuggingPort = await findAvailablePort(
-        readPort(environment.OPENBOT_DEV_REMOTE_DEBUGGING_PORT) ?? defaultRemoteDebuggingPort,
+        readPort(environment.BREWBOT_DEV_REMOTE_DEBUGGING_PORT) ?? defaultRemoteDebuggingPort,
         reservedPorts,
         heldPorts,
       );
       reservedPorts.add(remoteDebuggingPort);
-      environment.OPENBOT_DEV_REMOTE_DEBUGGING_PORT = String(remoteDebuggingPort);
+      environment.BREWBOT_DEV_REMOTE_DEBUGGING_PORT = String(remoteDebuggingPort);
       if (remoteDebuggingPort !== defaultRemoteDebuggingPort) {
         logger.info(
           `Electron debug port ${defaultRemoteDebuggingPort} is busy. Using ${remoteDebuggingPort} for ${service}.`,
@@ -555,7 +555,7 @@ async function runDevelopmentServices(specs: DevelopmentServiceSpec[], stack: De
         process.exitCode = code ?? 1;
       });
     });
-    if (spec.name === "api") await waitForDevelopmentApi(spec.env.OPENBOT_API_PORT, child);
+    if (spec.name === "api") await waitForDevelopmentApi(spec.env.BREWBOT_API_PORT, child);
     if (spec.name === "remote") await waitForDevelopmentRemote(spec.env.REMOTE_HEALTH_PORT, child);
   };
 
@@ -608,9 +608,9 @@ export function configureMobileConnectDevelopmentNetwork(
   interfaces: DevelopmentNetworkInterfaces,
 ): void {
   const hasMobileClient = services.some((service) => service === "app" || service === "test-client");
-  const apiPort = readPort(environment.OPENBOT_API_PORT);
+  const apiPort = readPort(environment.BREWBOT_API_PORT);
   if (!apiPort) return;
-  const exposeToLan = hasMobileClient && environment.OPENBOT_API_HOST !== "127.0.0.1";
+  const exposeToLan = hasMobileClient && environment.BREWBOT_API_HOST !== "127.0.0.1";
   const address = exposeToLan ? selectMobileConnectLanAddress(interfaces) : null;
 
   if (services.includes("remote")) {
@@ -627,8 +627,8 @@ export function configureMobileConnectDevelopmentNetwork(
   }
 
   if (!address) return;
-  environment.OPENBOT_API_HOST ??= "0.0.0.0";
-  environment.OPENBOT_MOBILE_AUTH_API_URL ??= `http://${address}:${apiPort}`;
+  environment.BREWBOT_API_HOST ??= "0.0.0.0";
+  environment.BREWBOT_MOBILE_AUTH_API_URL ??= `http://${address}:${apiPort}`;
 }
 
 export function selectMobileConnectLanAddress(interfaces: DevelopmentNetworkInterfaces): string | null {

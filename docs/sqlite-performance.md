@@ -1,7 +1,7 @@
-# Measure OpenBot user storage
+# Measure BrewBot user storage
 
 Run these commands from the repository root with Node 24 and the installed workspace dependencies.
-Each command creates a new directory in `.openbot-build/sqlite/` and prints the path to its JSON report.
+Each command creates a new directory in `.brewbot-build/sqlite/` and prints the path to its JSON report.
 Each run uses synthetic data. It does not open a user's database or send messages to a provider.
 
 ## Trace the statements

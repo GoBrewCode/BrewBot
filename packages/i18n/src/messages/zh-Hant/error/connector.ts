@@ -67,14 +67,14 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "無法讀取 1Password 連線檔案。",
   "error.connector.onePasswordFileTooLarge": "1Password 連線檔案太大。",
   "error.connector.bitwardenFailed":
-    "無法讀取 Bitwarden。請安裝 bw CLI，登入並解鎖它，並建立一個名為 Shared with OpenBot 的資料夾。然後用新的會話金鑰連線。",
+    "無法讀取 Bitwarden。請安裝 bw CLI，登入並解鎖它，並建立一個名為 Shared with BrewBot 的資料夾。然後用新的會話金鑰連線。",
   "error.connector.bitwardenCliMissing":
     "BrewBot 找不到 Bitwarden CLI。請安裝 bw，確認它在新終端中可以執行，然後重新連線。",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden 必須只有一個名為 Shared with OpenBot 的資料夾。請建立它或刪除多餘的資料夾，然後重新連線。",
+    "Bitwarden 必須只有一個名為 Shared with BrewBot 的資料夾。請建立它或刪除多餘的資料夾，然後重新連線。",
   "error.connector.bitwardenHostInput": "輸入 HTTPS 伺服器地址、API 金鑰的 client_id 和 client_secret，以及主密碼。",
   "error.connector.bitwardenHostFailed":
-    "無法在該伺服器上開啟 Bitwarden。請檢查伺服器地址、API 金鑰和主密碼，並確認有一個資料夾名為 Shared with OpenBot。然後重新連線。",
+    "無法在該伺服器上開啟 Bitwarden。請檢查伺服器地址、API 金鑰和主密碼，並確認有一個資料夾名為 Shared with BrewBot。然後重新連線。",
   "error.connector.bitwardenHostSignInFailed":
     "無法在該伺服器上登入 Bitwarden。請檢查伺服器地址和 API 金鑰，然後重新連線。",
   "error.connector.bitwardenHostUnlockFailed": "無法在該伺服器上解鎖 Bitwarden。請檢查主密碼，然後重新連線。",
@@ -99,5 +99,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "無法讀取 Proton Pass 連線檔案。",
   "error.connector.protonPassSignInTimeout": "Proton 登入用時過長。請重新連線。",
   "error.connector.protonPassSetupFailed":
-    "無法在 Proton Pass 中建立保管庫 Shared with OpenBot 或其訪問金鑰。請重新連線。",
+    "無法在 Proton Pass 中建立保管庫 Shared with BrewBot 或其訪問金鑰。請重新連線。",
 } as const satisfies PartialTranslation<typeof source>;

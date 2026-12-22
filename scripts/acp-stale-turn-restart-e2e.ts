@@ -12,7 +12,7 @@ import type { AgentCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
 import { waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-stale-turn-restart-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-stale-turn-restart-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-acp-stale-restart-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,14 +21,14 @@ const HELD_MESSAGE = "Message to another Gemini agent while Gemini waits to rest
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 const FAKE_AGY = `#!/usr/bin/env node

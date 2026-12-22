@@ -25,7 +25,7 @@ declare global {
 }
 
 const NAME = "browser-extension-sync-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 const english = translateFor("en");
 const logger = createBrewBotLogger(NAME);
@@ -95,7 +95,7 @@ const host = await connectChannelE2e(NAME);
 mkdirSync(OUT, { recursive: true });
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: authApi },
+  env: { ...process.env, VITE_BREWBOT_API_URL: authApi },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
@@ -155,7 +155,7 @@ await context.addInitScript(() => {
 });
 
 const target = await host.page.evaluate(async () => {
-  const agent = (await window.openbot.agent.listAgents())[0];
+  const agent = (await window.brewbot.agent.listAgents())[0];
   if (!agent) throw new Error("The host has no agent.");
   return { agentId: agent.id, name: agent.name };
 });
@@ -166,7 +166,7 @@ let channelId: string | null = null;
 function postHostChannelMessage(text: string): Promise<void> {
   return host.page.evaluate(
     async ({ channelId, text }) => {
-      await window.openbot.agent.channelCommand({
+      await window.brewbot.agent.channelCommand({
         type: "send",
         operationId: crypto.randomUUID(),
         channelId,
@@ -209,7 +209,7 @@ async function waitReconnected(page: Page, peersBefore: number): Promise<void> {
 }
 
 async function renameHostAgent(name: string): Promise<void> {
-  await host.page.evaluate(({ agentId, name }) => window.openbot.agent.updateAgent({ agentId, name }), {
+  await host.page.evaluate(({ agentId, name }) => window.brewbot.agent.updateAgent({ agentId, name }), {
     agentId: target.agentId,
     name,
   });
@@ -276,7 +276,7 @@ try {
     async () => {
       channelId = await host.page.evaluate(async (name) => {
         const id = crypto.randomUUID();
-        await window.openbot.agent.channelCommand({
+        await window.brewbot.agent.channelCommand({
           type: "save",
           operationId: crypto.randomUUID(),
           channelId: id,
@@ -340,7 +340,7 @@ try {
 } finally {
   if (renamed) await renameHostAgent(target.name).catch(() => undefined);
   if (channelId)
-    await host.page.evaluate((id) => window.openbot.agent.deleteChannel(id), channelId).catch(() => undefined);
+    await host.page.evaluate((id) => window.brewbot.agent.deleteChannel(id), channelId).catch(() => undefined);
   logger.info(`Report: ${writeReport(NAME, report)}`);
   await context.close();
   rmSync(profile, { recursive: true, force: true });

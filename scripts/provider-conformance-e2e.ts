@@ -18,7 +18,7 @@ import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { referenceRequest } from "./provider-fakes/api-reference";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-conformance-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-conformance-e2e");
 const NOT_COVERED = ["codex", "claude", "pi", "inception", "deepseek", "openrouter", "muse"] as const;
 
 interface DriverCase {

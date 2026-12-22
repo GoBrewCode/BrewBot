@@ -2,16 +2,16 @@ import type { ProviderAdminDesktopApi } from "@brewbot/contracts/ipc";
 import type { ProviderKeyApi } from "@brewbot/ui/features/settings/OpenCodeKeyDialog";
 
 export const providerKeyApi: ProviderKeyApi = {
-  getProviderApiKeyState: (provider) => window.openbot.getProviderApiKeyState(provider),
-  setProviderApiKey: (input) => window.openbot.setProviderApiKey(input),
-  clearProviderApiKey: (provider) => window.openbot.clearProviderApiKey(provider),
-  openExternal: (destination) => window.openbot.openExternal(destination),
+  getProviderApiKeyState: (provider) => window.brewbot.getProviderApiKeyState(provider),
+  setProviderApiKey: (input) => window.brewbot.setProviderApiKey(input),
+  clearProviderApiKey: (provider) => window.brewbot.clearProviderApiKey(provider),
+  openExternal: (destination) => window.brewbot.openExternal(destination),
 };
 
 export function hostProviderKeyApi(
   admin: () => ProviderAdminDesktopApi,
   serverId: string,
-  openExternal: ProviderKeyApi["openExternal"] = (destination) => window.openbot.openExternal(destination),
+  openExternal: ProviderKeyApi["openExternal"] = (destination) => window.brewbot.openExternal(destination),
 ): ProviderKeyApi {
   return {
     onHost: true,

@@ -1,6 +1,6 @@
-export const OPENBOT_PLUGIN_ORIGIN = "https://openbot.run";
-export const OPENBOT_PLUGIN_PATH_PREFIX = "/plugins/";
-export const OPENBOT_PLUGIN_HOST = "plugins";
+export const BREWBOT_PLUGIN_ORIGIN = "https://openbot.run";
+export const BREWBOT_PLUGIN_PATH_PREFIX = "/plugins/";
+export const BREWBOT_PLUGIN_HOST = "plugins";
 export const WEB_APP_PLUGIN_PARAM = "plugin";
 
 const PLUGIN_SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,62}$/u;
@@ -11,7 +11,7 @@ export function isPluginSlug(value: string): boolean {
 
 export function createPluginShareUrl(slug: string): string {
   assertPluginSlug(slug);
-  return `${OPENBOT_PLUGIN_ORIGIN}${OPENBOT_PLUGIN_PATH_PREFIX}${slug}`;
+  return `${BREWBOT_PLUGIN_ORIGIN}${BREWBOT_PLUGIN_PATH_PREFIX}${slug}`;
 }
 
 export function createWebAppPluginPath(slug: string): string {
@@ -26,7 +26,7 @@ export function pluginSlugFromWebAppSearch(search: string): string | null {
 
 export function createBrewBotPluginUrl(slug: string): string {
   assertPluginSlug(slug);
-  return `openbot://${OPENBOT_PLUGIN_HOST}/${slug}`;
+  return `openbot://${BREWBOT_PLUGIN_HOST}/${slug}`;
 }
 
 export function pluginLinkText(url: string): string {
@@ -48,9 +48,9 @@ export function parsePluginUrl(value: string): string {
 
   const canonical =
     url.protocol === "https:" &&
-    url.origin === OPENBOT_PLUGIN_ORIGIN &&
-    url.pathname.startsWith(OPENBOT_PLUGIN_PATH_PREFIX);
-  const customScheme = url.protocol === "openbot:" && url.hostname === OPENBOT_PLUGIN_HOST;
+    url.origin === BREWBOT_PLUGIN_ORIGIN &&
+    url.pathname.startsWith(BREWBOT_PLUGIN_PATH_PREFIX);
+  const customScheme = url.protocol === "openbot:" && url.hostname === BREWBOT_PLUGIN_HOST;
   if (
     (!canonical && !customScheme) ||
     url.username !== "" ||
@@ -62,7 +62,7 @@ export function parsePluginUrl(value: string): string {
     throw new Error("The BrewBot plugin link is invalid.");
   }
 
-  const rest = canonical ? url.pathname.slice(OPENBOT_PLUGIN_PATH_PREFIX.length) : url.pathname.replace(/^\//u, "");
+  const rest = canonical ? url.pathname.slice(BREWBOT_PLUGIN_PATH_PREFIX.length) : url.pathname.replace(/^\//u, "");
   const segments = rest.split("/");
   if (segments.length !== 1) {
     throw new Error("The BrewBot plugin link is invalid.");

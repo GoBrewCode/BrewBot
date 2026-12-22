@@ -6,7 +6,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeAccountRateLimitsReadResult } from "../src/backend/protocol";
 import { claudeUsageQuery } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-weekly-limit-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-weekly-limit-e2e");
 const HOUR = 3_600_000;
 const iso = (hours: number) => new Date(Date.now() + hours * HOUR).toISOString();
 const seconds = (value: string) => Date.parse(value) / 1_000;

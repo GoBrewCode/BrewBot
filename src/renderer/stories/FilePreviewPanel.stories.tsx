@@ -131,7 +131,7 @@ export const Folder: Story = {
     directory: {
       name: "eyeliner",
       path: "research/eyeliner",
-      root: "/Users/demo/OpenBot/Agents/research",
+      root: "/Users/demo/BrewBot/Agents/research",
       parentPath: "research",
       entries: [
         {

@@ -20,7 +20,7 @@ import {
   startCodexAgent,
 } from "./codex-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-prompt-settings-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-prompt-settings-bench");
 const REPLY_PROMPT = "Reply with the single word OK. Do not use any tool.";
 const TASK_PROMPT =
   "Read notes.md and count.txt with one shell command. Then reply with one line: the title of notes.md and the number in count.txt.";
@@ -189,7 +189,7 @@ try {
       for (const skill of listed) assert.ok(!listsSkill(current.context, skill), `current still lists ${skill}.`);
       report.checks.plain = `request_plugin_install and ${listed.join(", ")} dropped; web__run kept`;
     } else {
-      assert.equal(settings["features.tool_suggest"], false, "OpenBot keeps the user's tool_suggest.");
+      assert.equal(settings["features.tool_suggest"], false, "BrewBot keeps the user's tool_suggest.");
       assert.deepEqual(
         settings["skills.config"]?.[0],
         { name: "openai-docs", enabled: true },

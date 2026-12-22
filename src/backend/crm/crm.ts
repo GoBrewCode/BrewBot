@@ -1,7 +1,7 @@
 import { DEFAULT_CRM_SETTINGS } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
-import type { BrewBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { type CrmAgentOperations, CrmAgentView } from "./crm-agent-view";
 import { CrmError, type CrmPeopleOperations, type CrmSettingsStore } from "./crm-handle";
 import { type CrmSourceDependencies, makeCrmSources } from "./crm-source";

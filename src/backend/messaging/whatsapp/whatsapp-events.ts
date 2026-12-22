@@ -63,7 +63,7 @@ export type WhatsAppEvent =
   | { type: "message"; message: InboundMessage; chatJid: string; isGroup: boolean }
   | { type: "action"; action: InboundAction }
   | { type: "pairing"; chatJid: string; senderId: string; name: string }
-  | { type: "otherOpenBot"; chatJid: string };
+  | { type: "otherBrewBot"; chatJid: string };
 
 export interface WhatsAppUpsertWindow {
   openedAt: number;
@@ -170,7 +170,7 @@ export async function whatsAppInbound(
       ([key, value]) => key !== "working" && value && whatsAppText(value).trim() === trimmed,
     );
   if (isSelfChat && customStatus) return null;
-  if (isSelfChat && isOtherBrewBotPost(text)) return historyOnly ? null : { type: "otherOpenBot", chatJid };
+  if (isSelfChat && isOtherBrewBotPost(text)) return historyOnly ? null : { type: "otherBrewBot", chatJid };
   context.chats.rememberKey(id, { fromMe: Boolean(key.fromMe), participant: key.participant ?? null, text });
   if (files[0])
     context.chats.rememberMedia(files[0].id, business ? { ...message, message: mediaOf(business) } : message);

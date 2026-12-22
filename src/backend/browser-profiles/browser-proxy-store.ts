@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { BROWSER_PROXY_SCHEMES, type BrowserProxyScheme } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   checkedColumn,
   databaseRows,
@@ -8,7 +9,6 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export interface BrowserProxyAddressRecord {
   kind: "address";

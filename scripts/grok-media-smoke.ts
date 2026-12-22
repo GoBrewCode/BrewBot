@@ -11,7 +11,7 @@ import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/p
 import { grokEnvironment, makeGitWorkspace, makeGrokHome, startGrokProxy } from "./grok-live-harness";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-media-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-media-smoke");
 const MODEL = process.argv.find((arg) => arg.startsWith("--model="))?.slice("--model=".length) ?? "grok-4.7-build-fast";
 const TASK = [
   "Do these two steps in order.",

@@ -15,7 +15,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-background-later-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-background-later-turn-e2e");
 const REPORT = join(OUT, "report.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-background-later-turn-"));
 const userData = join(root, "user-data");
@@ -35,12 +35,12 @@ const STATUS_ANSWER = "Step 2 is still running. I will report the result when it
 const NEW_WORK_ANSWER = "I will write the notes file next.";
 const NEW_WORK_DONE = "I wrote the notes file.";
 const WAKE_ANSWER = "Step 2 finished. All tests passed.";
-const CHECK_MARKER = "OpenBot finish check";
+const CHECK_MARKER = "BrewBot finish check";
 const WAITING_VERDICT = '|"waiting"';
 const SUBAGENT_WAIT = "its own background subagents";
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -49,7 +49,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -152,7 +152,7 @@ const turn = (message) => {
     log({ event: "new-work-turn", kind });
     return reply(message, ${JSON.stringify(NEW_WORK_ANSWER)});
   }
-  if (text.includes(${JSON.stringify(STATUS)}) || text.includes("OpenBot note")) {
+  if (text.includes(${JSON.stringify(STATUS)}) || text.includes("BrewBot note")) {
     log({ event: "status-turn", kind });
     return reply(message, ${JSON.stringify(STATUS_ANSWER)});
   }

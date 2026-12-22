@@ -46,7 +46,7 @@ export interface MessagingApi {
   setDiscordAccess: (workspaceId: string, allowedRoles: MessagingRole[]) => Promise<DiscordAccess>;
 }
 
-export function localMessagingApi(messaging: () => MessagingDesktopApi = () => window.openbot.messaging): MessagingApi {
+export function localMessagingApi(messaging: () => MessagingDesktopApi = () => window.brewbot.messaging): MessagingApi {
   return {
     statusMessages: (input) => messaging().statusMessages(input),
     overview: (platform) =>

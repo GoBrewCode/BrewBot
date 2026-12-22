@@ -300,7 +300,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "Ninguna habilidad coincide con «{query}».",
   "sitePage.marketplace.emptyApps": "Ninguna app coincide.",
   "sitePage.marketplace.breadcrumb": "Ruta de navegación",
-  "sitePage.marketplace.addToOpenBot": "Añadir a BrewBot",
+  "sitePage.marketplace.addToBrewBot": "Añadir a BrewBot",
   "sitePage.marketplace.addFromApp":
     "{name} se añade desde BrewBot. Descarga la app y luego abre este enlace otra vez.",
   "sitePage.marketplace.downloadFor": "Descargar para {platform}",
@@ -551,7 +551,7 @@ export const messages = {
   "sitePage.site.cta.title": "Conoce a tu primer compañero",
   "sitePage.site.cta.description":
     "Ejecuta Codex, Claude, Gemini, Grok o tu propio modelo con los planes que ya pagas, cada uno con su propio espacio de trabajo y contexto. Tu trabajo se queda en tu ordenador.",
-  "sitePage.site.downloadOpenBot": "Descargar BrewBot",
+  "sitePage.site.downloadBrewBot": "Descargar BrewBot",
   "sitePage.site.contact": "Contacto",
   "sitePage.site.footer.description":
     "Compañeros de IA persistentes en tu propio ordenador. Ejecuta Codex, Claude, Gemini, Grok, Muse Code, Pi o tu propio modelo con los planes que ya pagas.",

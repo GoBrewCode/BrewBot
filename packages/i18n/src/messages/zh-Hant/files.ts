@@ -124,7 +124,7 @@ export const messages = {
   "files.storage.allFiles": "所有檔案",
   "files.storage.allFilesOn": "{host} 上的所有檔案",
   "files.storage.allFilesDescription": "所有智慧體和聊天的檔案",
-  "files.storage.openBotOn": "位於 {host} 的 BrewBot",
+  "files.storage.brewBotOn": "位於 {host} 的 BrewBot",
   "files.storage.measuring": "計算佔用中…",
   "files.storage.measureAgain": "再次計算",
   "files.storage.measuringStorage": "正在統計儲存空間",

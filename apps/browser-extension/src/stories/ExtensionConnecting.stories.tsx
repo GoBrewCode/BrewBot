@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 const USER: CentralAuthUser = { id: "user-story", email: "ola.nowak@example.com", name: "Ola Nowak", avatarUrl: null };
 
-const CURRENT = host("host-openbot", "OpenBot");
+const CURRENT = host("host-openbot", "BrewBot");
 
 const HOSTS: RemoteTeamHost[] = [CURRENT, host("host-studio", "Studio VPS"), host("host-kasia", "Kasia's MacBook Pro")];
 
@@ -58,7 +58,7 @@ export const ServerOffline: Story = {
 };
 
 export const UpdateRequired: Story = {
-  render: () => <Connecting hosts={HOSTS} failure="OpenBot needs an update to work with this extension." />,
+  render: () => <Connecting hosts={HOSTS} failure="BrewBot needs an update to work with this extension." />,
 };
 
 export const NoServers: Story = {

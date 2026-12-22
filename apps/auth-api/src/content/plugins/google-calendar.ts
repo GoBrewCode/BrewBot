@@ -28,12 +28,12 @@ export const GOOGLE_CALENDAR_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Does the Google Calendar plugin need an API key or Google Cloud setup?",
       answer:
-        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through OpenBot's Signal service, which adds the sign-in app's secret and stores nothing. Your events do not go through OpenBot's servers: they go directly between your computer and Google.",
+        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. BrewBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. BrewBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through BrewBot's Signal service, which adds the sign-in app's secret and stores nothing. Your events do not go through BrewBot's servers: they go directly between your computer and Google.",
     },
     {
       question: "What can the agent see and change in Google Calendar?",
       answer:
-        "The agent can read the list of your calendars (calendar.calendarlist.readonly), read your events (calendar.events.readonly), and see when people are free or busy (calendar.events.freebusy). It can also create, change and delete events and answer invitations (calendar.events). A change goes into your real calendar. To remove the access, disconnect Google Calendar in OpenBot.",
+        "The agent can read the list of your calendars (calendar.calendarlist.readonly), read your events (calendar.events.readonly), and see when people are free or busy (calendar.events.freebusy). It can also create, change and delete events and answer invitations (calendar.events). A change goes into your real calendar. To remove the access, disconnect Google Calendar in BrewBot.",
     },
     {
       question: "Is the Calendar MCP server finished?",

@@ -4,9 +4,9 @@ export const COPILOT_PROVIDER: ProviderPage = {
   provider: "copilot",
   name: "GitHub Copilot",
   answer:
-    "OpenBot runs the GitHub Copilot CLI as an agent on macOS, Windows or Linux, with the models of your Copilot plan. You get shared channels with agents on other providers, a backup model when your Copilot quota is used up, and an app on your phone.",
+    "BrewBot runs the GitHub Copilot CLI as an agent on macOS, Windows or Linux, with the models of your Copilot plan. You get shared channels with agents on other providers, a backup model when your Copilot quota is used up, and an app on your phone.",
   connect:
-    "Open More providers and choose GitHub Copilot. OpenBot downloads and pins its own copy of the GitHub Copilot CLI. Then sign in with GitHub in the browser or with a device code, or set `COPILOT_GITHUB_TOKEN`.",
+    "Open More providers and choose GitHub Copilot. BrewBot downloads and pins its own copy of the GitHub Copilot CLI. Then sign in with GitHub in the browser or with a device code, or set `COPILOT_GITHUB_TOKEN`.",
   adds: [
     {
       icon: "laptop",
@@ -30,7 +30,7 @@ export const COPILOT_PROVIDER: ProviderPage = {
     {
       name: "GitHub Copilot CLI",
       platforms: "macOS, Linux, Windows",
-      note: "The agent in the terminal, as `copilot`. This is the one that OpenBot runs.",
+      note: "The agent in the terminal, as `copilot`. This is the one that BrewBot runs.",
     },
     {
       name: "Copilot in editors",
@@ -43,10 +43,10 @@ export const COPILOT_PROVIDER: ProviderPage = {
     {
       question: "Is there a GUI for the GitHub Copilot CLI?",
       answer:
-        "Yes. GitHub's own GitHub Copilot app runs agent sessions on macOS, Windows and Linux. OpenBot is a different app: it runs the Copilot CLI as one agent of a team, next to agents on other providers, with an app for your phone.",
+        "Yes. GitHub's own GitHub Copilot app runs agent sessions on macOS, Windows and Linux. BrewBot is a different app: it runs the Copilot CLI as one agent of a team, next to agents on other providers, with an app for your phone.",
     },
     {
-      question: "Which Copilot plan does OpenBot need?",
+      question: "Which Copilot plan does BrewBot need?",
       answer:
         "GitHub includes Copilot CLI on every plan: Copilot Free with limited use, Pro at $10 a month, Pro+ at $39 and Max at $100. Paid plans include GitHub AI Credits, and the model you choose sets how many credits a message uses. On Copilot Business or Enterprise, your admin must turn on Copilot CLI.",
     },
@@ -61,7 +61,7 @@ export const COPILOT_PROVIDER: ProviderPage = {
         "Yes. On a server, Connect signs in with a code, in the desktop app and in the web app. The agents run on the server, and you chat with them from any device.",
     },
     {
-      question: "Can GitHub Copilot and Claude Code work together in OpenBot?",
+      question: "Can GitHub Copilot and Claude Code work together in BrewBot?",
       answer:
         "Yes. Each agent has its own provider. A Copilot agent and a Claude Code agent can work in the same channel and give tasks to each other.",
     },

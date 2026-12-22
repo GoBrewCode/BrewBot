@@ -358,7 +358,7 @@ export const messages = {
   "crm.source.errorPermission": "המפתח לא יכול לקרוא את כל מה שהסנכרון צריך. יש לתת לו הרשאת Read ב-{source}.",
   "crm.source.errorRateLimited": "{source} קיבל יותר מדי בקשות. הסנכרון הבא ינסה שוב.",
   "crm.source.errorNetwork": "BrewBot לא מצליח להתחבר ל-{source}. הסנכרון הבא ינסה שוב.",
-  "crm.source.errorFailed": "{source} שלח תשובה ש-OpenBot לא מצליח לקרוא. הסנכרון הבא ינסה שוב.",
+  "crm.source.errorFailed": "{source} שלח תשובה ש-BrewBot לא מצליח לקרוא. הסנכרון הבא ינסה שוב.",
   "crm.source.skipped": "לא יובא",
   "crm.source.skippedCurrency": "מטבע אחר: {rows}",
   "crm.source.skippedInterval": "מחזור חיוב אחר: {rows}",

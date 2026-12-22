@@ -246,7 +246,7 @@ function refusalResponse(
     );
   if (refusal.reason === "chart")
     return brewBotToolFailure(
-      `${refusal.message} Use openbot-charts. Give a base type, options, a CSV header and rows with the same column count. Omit the fences.`,
+      `${refusal.message} Use brewbot-charts. Give a base type, options, a CSV header and rows with the same column count. Omit the fences.`,
     );
   return brewBotToolFailure(refusal.message);
 }

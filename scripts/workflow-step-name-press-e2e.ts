@@ -9,7 +9,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-step-name-press";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "BrewBot Local Dev Host";
 const TYPED = "Promo";
 const TYPED_ID = "video-typed";
 const DRAGGED_ID = "video-dragged";
@@ -19,7 +19,7 @@ const WAIT_MS = 60_000;
 const logger = createBrewBotLogger(NAME);
 
 const allowMutations = process.argv.includes("--allow-mutations");
-const outDir = join(ROOT, ".openbot-build", NAME);
+const outDir = join(ROOT, ".brewbot-build", NAME);
 
 interface SavedNode {
   at: { x: number; y: number };
@@ -57,7 +57,7 @@ async function seedWorkflow(page: Page, title: string): Promise<string> {
     at: { x, y: 0 },
     fields: { media: "video", prompt: "A wool-felt robot waves at the camera", aspect: "16:9", duration: 5 },
   });
-  const created = await page.evaluate((input) => window.openbot.workflows.create(input), {
+  const created = await page.evaluate((input) => window.brewbot.workflows.create(input), {
     title,
     graph: { nodes: [video(TYPED_ID, 0), video(DRAGGED_ID, 520)], edges: [], strokes: [] },
   });
@@ -132,7 +132,7 @@ async function savedGraph(page: Page, workflowId: string, expected?: Expected) {
     async ({ workflowId, field, wait, expected, typedId, draggedId }) => {
       const deadline = Date.now() + wait;
       const read = async () => {
-        const detail = await window.openbot.workflows.get(workflowId);
+        const detail = await window.brewbot.workflows.get(workflowId);
         const nodes: Record<string, SavedNode> = Object.fromEntries(
           detail.graph.nodes.map((node) => [
             node.id,
@@ -237,7 +237,7 @@ try {
   assert.deepEqual(shortcut, { pen: "draw", back: "select" }, "The tool shortcuts stopped working.");
 } finally {
   try {
-    if (workflowId) await session.page.evaluate((id) => window.openbot.workflows.delete(id), workflowId);
+    if (workflowId) await session.page.evaluate((id) => window.brewbot.workflows.delete(id), workflowId);
   } finally {
     await session.close();
   }

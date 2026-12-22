@@ -12,7 +12,7 @@ import { AgentUsagePanel } from "../src/features/usage/AgentUsagePanel";
 import { forgetUsageReports } from "../src/features/usage/usage-report-cache";
 import { PlatformProvider } from "../src/platform";
 import { mockHostAnalytics } from "../src/preview/mock-agent-analytics";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 type UsageStoryState =
   | "ready"
@@ -62,9 +62,9 @@ function UsageStory(props: {
   machine?: "normal" | "high";
 }) {
   forgetUsageReports("local");
-  const previous = window.openbot;
+  const previous = window.brewbot;
   const mock = createMockBrewBot();
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   mock.api.agent.getHostAnalytics = async (input) => {
     if (props.state === "error") throw new Error("Host is offline.");
     if (props.state === "unsupported") return null;
@@ -97,7 +97,7 @@ function UsageStory(props: {
   onCleanup(() => {
     forgetUsageReports("local");
     mock.dispose();
-    if (window.openbot === mock.api) window.openbot = previous;
+    if (window.brewbot === mock.api) window.brewbot = previous;
   });
   const machine = () => {
     const load = props.machine;

@@ -5,12 +5,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "large-chat-save-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const TARGET_EVENTS = Number(process.env.LARGE_CHAT_EVENTS ?? 300_000);
 const AGENT_ID = "large-chat-agent";
 const THREAD_ID = `openbot-thread-${AGENT_ID}`;

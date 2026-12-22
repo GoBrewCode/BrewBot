@@ -34,13 +34,13 @@ install -d -m 0755 "$INSTALL" "$INSTALL/hosted"
 recover
 work=$(mktemp -d "$SCRATCH/openbot-update.XXXXXX")
 trap 'rm -rf "$work"' EXIT
-fetch --output "$work/OpenBot.AppImage" "$APPIMAGE_URL"
-echo "$APPIMAGE_SHA256  $work/OpenBot.AppImage" | sha256sum --check --quiet
-unpack "$work/OpenBot.AppImage"
+fetch --output "$work/BrewBot.AppImage" "$APPIMAGE_URL"
+echo "$APPIMAGE_SHA256  $work/BrewBot.AppImage" | sha256sum --check --quiet
+unpack "$work/BrewBot.AppImage"
 prepare_release "$work/squashfs-root"
 installed=$(version_of "$INSTALL/app")
 if [ -n "$installed" ] && newer "$installed" "$(version_of "$work/squashfs-root")"; then
-  fail "OpenBot $installed is installed, and this AppImage has an older version."
+  fail "BrewBot $installed is installed, and this AppImage has an older version."
 fi
 stage_release "$work/squashfs-root"
 swap_in
@@ -52,5 +52,5 @@ install_memory_guard "$SOURCE" || echo "The memory guard is not installed." >&2
 keep_tmp_on_disk || echo "The next boot still puts /tmp in the memory." >&2
 
 install -d -o "$SERVICE_USER" -g "$(id -gn "$SERVICE_USER")" -m 0700 /srv/openbot-hosted
-printf 'OPENBOT_AUTH_API_URL=%s\n' "${AUTH_API_URL%/}" >"$INSTALL/hosted/openbot.env"
+printf 'BREWBOT_AUTH_API_URL=%s\n' "${AUTH_API_URL%/}" >"$INSTALL/hosted/openbot.env"
 chmod 0644 "$INSTALL/hosted/openbot.env"

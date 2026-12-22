@@ -8,7 +8,7 @@ import { readServerUsageReport, recordServerUsage, type ServerUsageReport } from
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "server-usage-e2e");
+const OUT = join(ROOT, ".brewbot-build", "server-usage-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const NOON_25TH = Date.parse("2026-11-25T11:00:00Z");
 

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ImapFlow } from "imapflow";
 import { chromium, type Locator, type Page } from "playwright-core";
 
-const REPORT_DIRECTORY = join(".openbot-build", "email-optimistic-smoke");
+const REPORT_DIRECTORY = join(".brewbot-build", "email-optimistic-smoke");
 const INSTANT_MS = 400;
 const ARRIVAL_MS = 90_000;
 
@@ -73,7 +73,7 @@ async function main(): Promise<void> {
   const address = required("EMAIL_SMOKE_ADDRESS");
   const password = required("EMAIL_SMOKE_PASSWORD");
   const page = await appPage();
-  const overview = await page.evaluate(() => window.openbot.email.overview());
+  const overview = await page.evaluate(() => window.brewbot.email.overview());
   const account = overview.accounts.find((entry) => entry.address === address);
   if (!account) throw new Error("the app has no account for the smoke address");
   const roleFolders = overview.folders.filter(
@@ -83,7 +83,7 @@ async function main(): Promise<void> {
   );
   const inbox = roleFolders.find((folder) => folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
-  const marker = `OpenBot undo smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `BrewBot undo smoke ${randomBytes(4).toString("hex")}`;
   const body = `${marker}: a test of undo send.`;
   const steps: Step[] = [];
 
@@ -157,14 +157,14 @@ async function main(): Promise<void> {
         const sent = roleFolders.find((folder) => folder.role === "sent");
         const found = await page.evaluate(
           async ({ input, marker }) =>
-            (await window.openbot.email.list(input)).threads.some((thread) => thread.subject.includes(marker)),
+            (await window.brewbot.email.list(input)).threads.some((thread) => thread.subject.includes(marker)),
           { input: { accountId: account.id, folderPath: inbox.path }, marker },
         );
         if (found) throw new Error("the undone email arrived");
         if (sent) {
           const inSent = await page.evaluate(
             async ({ input, marker }) =>
-              (await window.openbot.email.list(input)).threads.some((thread) => thread.subject.includes(marker)),
+              (await window.brewbot.email.list(input)).threads.some((thread) => thread.subject.includes(marker)),
             { input: { accountId: account.id, folderPath: sent.path }, marker },
           );
           if (inSent) throw new Error("the undone email is in Sent");

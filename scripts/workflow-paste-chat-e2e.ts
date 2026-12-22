@@ -81,7 +81,7 @@ async function pastePicture(target: Page, name: string, text = false): Promise<P
   );
 }
 
-const before = new Set((await page.evaluate(() => window.openbot.workflows.list())).map((entry) => entry.id));
+const before = new Set((await page.evaluate(() => window.brewbot.workflows.list())).map((entry) => entry.id));
 try {
   await page.bringToFront();
   await openChat();
@@ -146,8 +146,8 @@ try {
   await page
     .evaluate(
       async (known) => {
-        for (const entry of await window.openbot.workflows.list())
-          if (!known.includes(entry.id)) await window.openbot.workflows.delete(entry.id);
+        for (const entry of await window.brewbot.workflows.list())
+          if (!known.includes(entry.id)) await window.brewbot.workflows.delete(entry.id);
       },
       [...before],
     )

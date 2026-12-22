@@ -50,13 +50,13 @@ export const messages = {
   "status.messaging.telegramNotLinked":
     'BrewBot bu sohbete bağlı değil. Bağlamak için BrewBot uygulamasını açın, Pazaryeri → Uygulamalar → Telegram\'a gidin ve "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
   "status.messaging.telegramLinkTaken":
-    'Bu sohbete başka bir BrewBot hesabı bağlı. Sohbeti kendi OpenBot\'unuza bağlamak için önce diğer hesapta bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram → "Bağlantıyı kes".',
+    'Bu sohbete başka bir BrewBot hesabı bağlı. Sohbeti kendi BrewBot\'unuza bağlamak için önce diğer hesapta bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram → "Bağlantıyı kes".',
   "status.messaging.telegramLinkLimit":
     "Bu BrewBot sunucusu en fazla Telegram sohbeti sayısına ulaştı. Bu sohbeti bağlamak için BrewBot'ta başka bir sohbetin bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram.",
   "status.messaging.telegramLinkExpired":
-    'Bu bağlantının süresi doldu veya bağlantı zaten kullanıldı. OpenBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Doğrudan sohbet aç" veya "Bir gruba ekle" seçeneğini seçin.',
+    'Bu bağlantının süresi doldu veya bağlantı zaten kullanıldı. BrewBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Doğrudan sohbet aç" veya "Bir gruba ekle" seçeneğini seçin.',
   "status.messaging.telegramLinkFailed":
-    'BrewBot bu sohbeti bağlayamadı. Birkaç dakika bekleyin. Ardından OpenBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
+    'BrewBot bu sohbeti bağlayamadı. Birkaç dakika bekleyin. Ardından BrewBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
   "status.messaging.telegramLinkRefusedGroup":
     "BrewBot bu grubu bağlayamadı. Olası nedenler: bağlantının süresi doldu, BrewBot sunucusu en fazla sohbet sayısına ulaştı veya bu gruba başka bir BrewBot hesabı bağlı. BrewBot'ta Pazaryeri → Uygulamalar → Telegram'a gidin ve yeniden \"Bir gruba ekle\" seçeneğini seçin.",
   "status.messaging.telegramOrchestratorName": "Telegram Düzenleyicisi",
@@ -73,8 +73,8 @@ export const messages = {
   "status.messaging.whatsappWelcomeOwn":
     "👋 *BrewBot bağlandı*\n\nAjanlarına sormak için buraya yaz. WhatsApp Orchestrator yanıtlar ya da işi doğru ajana verir.\n\nBir isteği durdurmak için *stop* gönder.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *BrewBot bağlandı*\n\nOpenBot'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: BrewBot'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
-  "status.messaging.whatsappOtherOpenBot":
+    "👋 *BrewBot bağlandı*\n\nBrewBot'ta izin verdiğin kişiler artık bu numaraya yazabilir. Yeni bir kişi bir kod alır: BrewBot'ta İstekler altında onayla.\n\nBir isteği durdurmak için *stop* gönder.",
+  "status.messaging.whatsappOtherBrewBot":
     "Bu WhatsApp numarasına başka bir BrewBot da bağlı, bu yüzden iki yanıt alabilirsin. Düzeltmek için telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın BrewBot'tan çıkış yap.",
   "status.messaging.whatsappPaused":
     "BrewBot burada 10 dakika yanıt vermeyi durdurdu: kısa sürede çok fazla mesaj geldi. Bu numaraya başka bir BrewBot da bağlıysa telefonundaki WhatsApp'ta Bağlı cihazlar'ı aç ve kullanmadığın BrewBot'tan çıkış yap.",

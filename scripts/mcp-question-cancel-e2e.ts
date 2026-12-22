@@ -13,7 +13,7 @@ import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/local-
 import { PendingServerRequests } from "../src/backend/pending-server-requests";
 import { type DynamicToolResult, isRecord, PROVIDER_STOPPED_WAITING, type RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-question-cancel-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-question-cancel-e2e");
 const THREAD = "thread-1";
 const CLIENT_TOOL_LIMIT_MS = 1_000;
 

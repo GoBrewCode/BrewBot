@@ -10,15 +10,15 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import { OPENCODE_SENDS_MCP_FORMS_SINCE } from "../src/backend/mcp-approval-filter";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-proxy-elicitation-e2e");
+const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-proxy-elicitation-e2e");
 const CAPABILITIES_META = "io.modelcontextprotocol/clientCapabilities";
 const GOOGLE_REFUSAL =
   "Action could not be completed. This action requires user confirmation, which this client does not support. Use a client that supports form elicitation to perform this action.";
@@ -359,7 +359,7 @@ try {
     const sent = params(forwarded[0]);
     assert.deepEqual(sent.capabilities, { roots: {} });
     assert.ok(isDynamicRecord(sent.clientInfo));
-    assert.equal(sent.clientInfo.title, "OpenCode agent (OpenBot)");
+    assert.equal(sent.clientInfo.title, "OpenCode agent (BrewBot)");
     return JSON.stringify(sent.capabilities);
   });
 

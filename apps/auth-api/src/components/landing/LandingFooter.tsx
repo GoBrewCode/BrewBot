@@ -4,7 +4,7 @@ import { SOCIAL_NETWORKS, type SocialNetworkId } from "@brewbot/ui/features/soci
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
-import { EXTERNAL_LINK_REL, FOOTER_COLUMNS, type FooterLink, OPENBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_LINKS, EXTERNAL_LINK_REL, FOOTER_COLUMNS, type FooterLink } from "../../lib/landing-links";
 import { localizedPath } from "../../lib/site-paths";
 import { createLandingReveal } from "./createLandingReveal";
 import { LandingIcon } from "./LandingIcon";
@@ -40,12 +40,12 @@ function pathMark(path: string) {
 }
 
 const SOCIALS: readonly FooterSocial[] = [
-  { label: "GitHub", href: OPENBOT_LINKS.repository, Mark: pathMark(GITHUB_MARK_PATH) },
-  { label: "X", href: OPENBOT_LINKS.x, Mark: () => <SocialNetworkMark network="x" /> },
-  { label: "Discord", href: OPENBOT_LINKS.discord, Mark: pathMark(DISCORD_MARK_PATH) },
+  { label: "GitHub", href: BREWBOT_LINKS.repository, Mark: pathMark(GITHUB_MARK_PATH) },
+  { label: "X", href: BREWBOT_LINKS.x, Mark: () => <SocialNetworkMark network="x" /> },
+  { label: "Discord", href: BREWBOT_LINKS.discord, Mark: pathMark(DISCORD_MARK_PATH) },
   ...OTHER_NETWORKS.map((network) => ({
     label: SOCIAL_NETWORKS[network].name,
-    href: OPENBOT_LINKS[network],
+    href: BREWBOT_LINKS[network],
     Mark: () => <SocialNetworkMark network={network} />,
   })),
 ];
@@ -69,7 +69,7 @@ export function LandingFooter() {
               aria-label={chrome().text.home}
             >
               <AppLogo variant="production" class="landing-footer-logo" />
-              <span>OpenBot</span>
+              <span>BrewBot</span>
             </Link>
 
             <p class="landing-footer-description">{text().description}</p>

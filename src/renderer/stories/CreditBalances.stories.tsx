@@ -5,14 +5,14 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { useI18n } from "../src/i18n-context";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
+import { createMockBrewBot } from "../src/preview/mock-brewbot";
 import { createMockCredits } from "../src/preview/mock-credits";
-import { createMockBrewBot } from "../src/preview/mock-openbot";
 import { STORY_HOST_STATUS, STORY_SERVERS } from "./fixtures";
 
 const local = { serverId: "local-host", name: "Local computer", role: "owner", balance: 0 } as const;
 const servers: CreditServerWallet[] = [
   local,
-  { serverId: "team", name: "OpenBot team", role: "owner", balance: 1799.5 },
+  { serverId: "team", name: "BrewBot team", role: "owner", balance: 1799.5 },
   { serverId: "design", name: "Design team", role: "member", balance: 300 },
   { serverId: "research", name: "Research server", role: "owner", balance: 0 },
   { serverId: "studio", name: "Film studio", role: "owner", balance: 925 },

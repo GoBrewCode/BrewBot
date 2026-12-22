@@ -25,7 +25,7 @@ import {
 } from "@brewbot/contracts/team-protocol/v8-webrtc-adapter";
 import { decodeTeamProtocolV9WebRtcHttpResponse } from "@brewbot/contracts/team-protocol/v9-webrtc-adapter";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/video-generation-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/video-generation-e2e");
 const PAGE_PATH = "/v1/agents/agent-1/conversation-page";
 
 const steps: Array<{ step: string; result: unknown }> = [];

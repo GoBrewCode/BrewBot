@@ -53,7 +53,7 @@ async function followSignInRelay(
 }
 
 export function memorySourcePort(): MemorySourceCalls {
-  return window.openbot.agent;
+  return window.brewbot.agent;
 }
 
 export function memorySourceChanges(agentId: string, listener: () => void) {

@@ -9,7 +9,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getString, isRecord } from "../src/backend/protocol";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-compaction-queue-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-compaction-queue-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-compaction-queue-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,9 +21,9 @@ const COMPACTION_TIMEOUT_MS = 1_000;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_CONTROL = controlPath;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_FAKE_CODEX_CONTROL = controlPath;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -31,7 +31,7 @@ const { USAGE_CHANGE_DELAY_MS } = await import("../src/backend/agent/context-com
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { StoredStateFailure } = await import("../src/backend/stored-state-effects");
 
 const FAKE_CODEX = `#!/usr/bin/env node
@@ -40,8 +40,8 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.160.1\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
-const control = () => JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_CONTROL, "utf8"));
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
+const control = () => JSON.parse(fs.readFileSync(process.env.BREWBOT_FAKE_CODEX_CONTROL, "utf8"));
 const memorySaved = ${JSON.stringify(memorySaved)};
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 let buffer = "";
@@ -582,7 +582,7 @@ try {
   };
   Object.assign(report, { failedCompactions });
   assert.equal(failedCompactions.turns, 4, "failed compactions: not every message ran");
-  assert.equal(failedCompactions.compactStarts, 2, "failed compactions: OpenBot did not stop after 2 failures");
+  assert.equal(failedCompactions.compactStarts, 2, "failed compactions: BrewBot did not stop after 2 failures");
   assert.equal(failedCompactions.failedEnds, 2, "failed compactions: the compactions did not fail");
   assert.equal(failedCompactions.stoppedNotices, 1, "failed compactions: one notice");
 
@@ -629,7 +629,7 @@ try {
   };
   Object.assign(report, { ineffectiveCompactions });
   assert.equal(ineffectiveCompactions.turns, 4, "ineffective compactions: not every message ran");
-  assert.equal(ineffectiveCompactions.compactStarts, 2, "ineffective compactions: OpenBot did not stop after 2");
+  assert.equal(ineffectiveCompactions.compactStarts, 2, "ineffective compactions: BrewBot did not stop after 2");
   assert.equal(ineffectiveCompactions.notices, 1, "ineffective compactions: one notice");
 
   await writeFile(
@@ -641,7 +641,7 @@ try {
     const sized = await runCauseEffect(
       agents.createAgent({
         name: `Context size ${size ?? "model limit"}`,
-        description: "Checks the OpenBot context size.",
+        description: "Checks the BrewBot context size.",
         avatarSeed: `compaction-size-${size ?? "model"}`,
         avatarHue: null,
         initialMessage: "First message.",

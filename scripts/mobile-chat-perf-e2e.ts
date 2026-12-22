@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-chat-perf");
+const OUT = join(ROOT, ".brewbot-build", "mobile-chat-perf");
 const MODEL_URL =
   "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/decoder.int8.onnx";
 const MEDIA_NAMES = ["perf-small.png", "perf-medium.png", "perf-large.mp4"];
@@ -58,7 +58,7 @@ function summarize(opens: DynamicRecord[]) {
 
 async function main() {
   const port = Number(option("control") ?? "0");
-  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL.");
+  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL.");
   const label = option("label") ?? "current";
   const relaunch = option("relaunch");
   const offline = process.argv.includes("--offline");

@@ -2,6 +2,7 @@
 
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./brewbot-database-schema";
 import {
   buildDatabaseAtVersion,
   healthProblems,
@@ -12,7 +13,6 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 86;
 const SOURCES = new Set([VERSION - 1]);

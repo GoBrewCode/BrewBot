@@ -153,7 +153,7 @@ export function DashboardChart(props: {
     externalTable: (props.spec?.rows.length ?? 0) > CHART_TABLE_PAGE_SIZE,
   }));
   return (
-    <div class={["dashboard-chart-view", { "openbot-chart-fit": props.inCard }]} data-table={table() ? "" : undefined}>
+    <div class={["dashboard-chart-view", { "brewbot-chart-fit": props.inCard }]} data-table={table() ? "" : undefined}>
       <Show
         when={seen()}
         fallback={<div ref={placeholder} style={{ height: `${props.fit.height}px` }} aria-busy="true" />}

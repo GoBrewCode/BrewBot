@@ -8,7 +8,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { buildDesktopProbe, reportDesktopProbe, startDesktopProbe, until } from "./desktop-probe";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "exit-records-e2e");
+const OUT = join(ROOT, ".brewbot-build", "exit-records-e2e");
 const CRASH_RECORD_LIMIT_MS = 5_000;
 
 await mkdir(OUT, { recursive: true });

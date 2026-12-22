@@ -7,9 +7,9 @@ import {
   withBundledPlugins,
 } from "@brewbot/contracts/plugin-catalog";
 import {
+  BREWBOT_PLUGIN_ORIGIN,
+  BREWBOT_PLUGIN_PATH_PREFIX,
   createPluginShareUrl,
-  OPENBOT_PLUGIN_ORIGIN,
-  OPENBOT_PLUGIN_PATH_PREFIX,
 } from "@brewbot/contracts/plugin-links";
 import { OUTLOOK_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/outlook-mcp-v1";
 import type { MarketplacePluginDetail } from "@brewbot/ui/features/settings/marketplace-plugins";
@@ -87,7 +87,7 @@ function marketplacePluginDetail(plugin: CatalogPlugin): MarketplacePluginDetail
 
 function accountServiceIconUrl(slug: string, iconUrl: string | null, appId?: string): string | null {
   if (!iconUrl) return null;
-  const url = new URL(`${OPENBOT_PLUGIN_PATH_PREFIX}icon/${encodeURIComponent(slug)}`, OPENBOT_PLUGIN_ORIGIN);
+  const url = new URL(`${BREWBOT_PLUGIN_PATH_PREFIX}icon/${encodeURIComponent(slug)}`, BREWBOT_PLUGIN_ORIGIN);
   if (appId) url.searchParams.set("app", appId);
   return url.toString();
 }

@@ -11,7 +11,7 @@ import { RequestedUpdate } from "../src/main/requested-update";
 import { checkRestartReadiness, type RestartReadinessInput } from "../src/main/update-readiness";
 
 const logger = createBrewBotLogger("hosted-update-idle-wait-e2e");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/hosted-update-idle-wait-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/hosted-update-idle-wait-e2e");
 const RELEASE = "0.99.0";
 const POLL_MS = 20;
 const MAXIMUM_WAIT_MS = 400;

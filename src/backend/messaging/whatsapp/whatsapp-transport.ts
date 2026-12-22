@@ -155,9 +155,9 @@ export class WhatsAppTransport implements MessagingTransport {
     }
     if (!event || !this.#sink) return;
     if (event.type === "pairing") return this.#pair(event);
-    if (event.type === "otherOpenBot") {
+    if (event.type === "otherBrewBot") {
       if (this.#toldOtherBrewBot) return;
-      this.#toldOtherBrewBot = await this.#tell(event.chatJid, "status.messaging.whatsappOtherOpenBot");
+      this.#toldOtherBrewBot = await this.#tell(event.chatJid, "status.messaging.whatsappOtherBrewBot");
       return;
     }
     if (event.type === "action") {
@@ -254,7 +254,7 @@ export class WhatsAppTransport implements MessagingTransport {
     );
   }
 
-  #tell(chatJid: string, key: "status.messaging.whatsappOtherOpenBot" | "status.messaging.whatsappPaused") {
+  #tell(chatJid: string, key: "status.messaging.whatsappOtherBrewBot" | "status.messaging.whatsappPaused") {
     return Effect.runPromise(
       this.#handle.session.send(chatJid, { text: sourceTranslateFor(this.#runtime.policy.locale())(key) }).pipe(
         Effect.as(true),

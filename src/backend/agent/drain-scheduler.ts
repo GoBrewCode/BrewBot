@@ -44,6 +44,7 @@ import { ProviderSignInError } from "../provider-client-effects";
 import { isCompactCommand } from "../slash-command";
 import { TimeoutError } from "../with-timeout";
 import { type automaticApiReference, referenceBlock } from "./api-reference";
+import { isLanguageSample, userLanguageSample } from "./brewbot-personality";
 import type { ContextCompaction } from "./context-compaction";
 import type { ConversationRuntime } from "./conversation-runtime";
 import {
@@ -71,7 +72,6 @@ import type { MailboxSync } from "./mailbox-sync";
 import { isMcpTaskSender, permitsMcpTasks, readMcpTaskGrant } from "./mcp-task-access";
 import { savedMeetingContext } from "./meet-notes";
 import type { MemoryHold } from "./memory-hold";
-import { isLanguageSample, userLanguageSample } from "./openbot-personality";
 import type { PlanContinuation } from "./plan-continuation";
 import type { ProfileSave } from "./profile-save";
 import { isPlanLimitDiagnostic, providerResetDelayMs, usageLimitCause } from "./provider-diagnostics";

@@ -21,7 +21,7 @@ import { appMinimumVersionProblems } from "./check-app-minimum-version";
 
 const logger = createBrewBotLogger("app-minimum-version-e2e");
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/app-minimum-version-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/app-minimum-version-e2e");
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 

@@ -10,7 +10,7 @@ import { makeCodexHome, makeGitWorkspace, openbotConfig, removeRun, startCodexAg
 
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const MODEL = argument("model") ?? "gpt-6-luna";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-image-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-image-smoke");
 const PROMPT =
   "Generate one square image of a red apple on a white table with your image generation tool. Then reply DONE.";
 

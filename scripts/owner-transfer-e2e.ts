@@ -8,7 +8,7 @@ import { z } from "zod";
 import { developmentChildEnvironment } from "./development-environment";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REPORT = join(ROOT, ".openbot-build", "owner-transfer-e2e.json");
+const REPORT = join(ROOT, ".brewbot-build", "owner-transfer-e2e.json");
 const DAY = 86_400_000;
 const PREFIX = "e2e-owner-transfer";
 const ACCOUNT_NAMES = ["owner", "admin", "recipient", "stranger"] as const;
@@ -194,7 +194,7 @@ async function run(api: string) {
     body: JSON.stringify({ email: recipient.email }),
   });
   record(
-    "a server that OpenBot hosts cannot be transferred",
+    "a server that BrewBot hosts cannot be transferred",
     (await errorCode(hosted)) === "owner_transfer_hosted",
     String(hosted.status),
   );

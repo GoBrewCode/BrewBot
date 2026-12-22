@@ -28,12 +28,12 @@ export const GOOGLE_DOCS_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Does the Google Docs plugin need an API key or Google Cloud setup?",
       answer:
-        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through OpenBot's Signal service, which adds the sign-in app's secret and stores nothing. Your documents do not go through OpenBot's servers: they go directly between your computer and Google.",
+        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. BrewBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. BrewBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through BrewBot's Signal service, which adds the sign-in app's secret and stores nothing. Your documents do not go through BrewBot's servers: they go directly between your computer and Google.",
     },
     {
       question: "What can the agent see and change in Google Docs?",
       answer:
-        "The agent can read all the documents and files that your Google account can open (drive.readonly and documents.readonly). It can edit all the documents that your account can edit (documents), and create files (drive.file). An edit changes the real document; use the version history in Google Docs to go back. To remove the access, disconnect Google Docs in OpenBot.",
+        "The agent can read all the documents and files that your Google account can open (drive.readonly and documents.readonly). It can edit all the documents that your account can edit (documents), and create files (drive.file). An edit changes the real document; use the version history in Google Docs to go back. To remove the access, disconnect Google Docs in BrewBot.",
     },
     {
       question: "Is the Docs MCP server finished?",

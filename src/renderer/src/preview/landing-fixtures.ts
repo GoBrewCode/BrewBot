@@ -24,11 +24,11 @@ import type {
 import { SIDEBAR_UNASSIGNED_SECTION_ID } from "@brewbot/contracts/ipc";
 import { TEAM_CURRENT_CAPABILITIES } from "@brewbot/contracts/team-protocol/current";
 import { TEAM_PROTOCOL_V6 } from "@brewbot/contracts/team-protocol/v6";
-import developmentLogoUrl from "../assets/openbot-logo-dev.png";
-import productionLogoUrl from "../assets/openbot-logo-production.png";
+import developmentLogoUrl from "../assets/brewbot-logo-dev.png";
+import productionLogoUrl from "../assets/brewbot-logo-production.png";
 import { STORY_AGENT_STATUS, STORY_PRESENCE } from "./fixtures";
+import type { MockBrewBotOptions } from "./mock-brewbot";
 import type { MockChannelSeed } from "./mock-channels";
-import type { MockBrewBotOptions } from "./mock-openbot";
 
 const LANDING_PREVIEW_EMAIL = "norbertbodziony@gmail.com";
 const MINUTE_MS = 60_000;
@@ -122,7 +122,7 @@ function landingAgents(at: (minutesAgo: number) => string): ClientAgentSummary[]
     ...fields,
     notifications: true,
     threadId: `thread-${fields.id}`,
-    workspacePath: `/mock/OpenBot/Agents/${fields.id}`,
+    workspacePath: `/mock/BrewBot/Agents/${fields.id}`,
     updatedAt: at(minutesAgo),
     avatarSeed: fields.id,
     avatarHue: hue,

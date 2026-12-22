@@ -4,7 +4,7 @@ import { translateFor } from "@brewbot/i18n";
 import type { Locator } from "playwright-core";
 import { ChannelClient, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/image-lightbox-zoom-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/image-lightbox-zoom-e2e");
 const UI_WAIT_MS = 30_000;
 const IMAGE_NAME = "zoom-check.png";
 const IMAGE_WIDTH = 3200;
@@ -100,7 +100,7 @@ try {
       const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png"));
       if (!blob) throw new Error("The canvas made no PNG.");
       const bytes = new Uint8Array(await blob.arrayBuffer());
-      const drafts = await window.openbot.agent.importAttachmentData(
+      const drafts = await window.brewbot.agent.importAttachmentData(
         [fileName, "second-image.png"].map((name) => ({ name, mimeType: "image/png", bytes })),
         "local",
       );

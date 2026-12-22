@@ -430,7 +430,7 @@ await scenario("receipt interruption", { receiptInterrupt: true }, async (state)
 });
 
 report.status = report.cases.every((item) => item.status === "pass") ? "pass" : "fail";
-await mkdir(".openbot-build", { recursive: true });
-await writeFile(".openbot-build/agent-install-receipt-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
+await mkdir(".brewbot-build", { recursive: true });
+await writeFile(".brewbot-build/agent-install-receipt-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(report)}\n`);
 process.exitCode = report.status === "pass" ? 0 : 1;

@@ -7,13 +7,13 @@ import { Effect } from "effect";
 import { createPiKeyExtension } from "../src/backend/pi-key-providers";
 
 function piPath(): string {
-  const path = process.env.OPENBOT_PI_PATH;
-  if (!path) throw new Error("Set OPENBOT_PI_PATH to a Pi CLI, for example the one that OpenBot downloads.");
+  const path = process.env.BREWBOT_PI_PATH;
+  if (!path) throw new Error("Set BREWBOT_PI_PATH to a Pi CLI, for example the one that BrewBot downloads.");
   return path;
 }
 
 const PI = piPath();
-const OUT = resolve(import.meta.dirname, "../.openbot-build/openrouter-affordable-retry-e2e.json");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/openrouter-affordable-retry-e2e.json");
 const CLAUDE = "anthropic/claude-opus-5";
 const BUDGET_CLAUDE = "anthropic/claude-opus-4.5";
 const COMPLETIONS = "openai/gpt-5.5";

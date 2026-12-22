@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-wayland-input-restart");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-wayland-input-restart");
 const LOSS_DIAGNOSTIC = "Wayland input of the Computer Use driver stopped";
 const RESTART_DIAGNOSTIC = "restarting the Computer Use driver";
 const NO_GRANT_DIAGNOSTIC = "no current Remote Desktop grant";
@@ -183,7 +183,7 @@ async function main(): Promise<void> {
     endpoint: { kind: "unix-socket", directory: join(directory, "e") },
     stateDirectory: join(directory, "home"),
     supported: true,
-    hostBundleId: "run.openbot.computer-use-wayland-input-restart-e2e",
+    hostBundleId: "run.brewbot.computer-use-wayland-input-restart-e2e",
     platform: "linux",
     drawsCursor: false,
     spawnProcess: (_command, args, options) => spawn(process.execPath, [fakeDriver, ...args], options),

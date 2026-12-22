@@ -30,15 +30,15 @@ export function scheduleChange(
 
 export function desktopScheduleSource(showsWorkflows: (serverId: string) => boolean): ScheduleSource {
   return {
-    calendar: (input, serverId) => window.openbot.agent.routineCalendar(input, serverId),
-    workflows: (input, serverId) => window.openbot.agent.routineCalendarWorkflows(input, serverId),
+    calendar: (input, serverId) => window.brewbot.agent.routineCalendar(input, serverId),
+    workflows: (input, serverId) => window.brewbot.agent.routineCalendarWorkflows(input, serverId),
     onStale(serverId, stale) {
-      const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+      const unsubscribe = window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId !== serverId) return;
         const change = scheduleChange(scoped.event, () => showsWorkflows(serverId));
         if (change) stale(change);
       });
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.brewbot.servers.onEvent((servers) => {
         if (servers.some((server) => server.id === serverId && server.state === "online")) stale("calendar");
       });
       return () => {

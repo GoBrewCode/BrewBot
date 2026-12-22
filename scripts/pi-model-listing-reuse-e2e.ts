@@ -28,7 +28,7 @@ lines.on("line", (line) => {
 `;
 
 const root = await mkdtemp(join(tmpdir(), "openbot-pi-listing-"));
-const out = join(process.cwd(), ".openbot-build", "pi-model-listing-reuse");
+const out = join(process.cwd(), ".brewbot-build", "pi-model-listing-reuse");
 await mkdir(out, { recursive: true });
 const log = join(root, "starts.jsonl");
 const executable = join(root, "pi");

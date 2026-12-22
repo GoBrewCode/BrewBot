@@ -10,7 +10,7 @@ import {
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-subagent-steps-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-subagent-steps-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-codex-subagent-steps-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -18,14 +18,14 @@ const fakeCodex = join(root, "codex");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 if (process.argv.includes("--version")) {

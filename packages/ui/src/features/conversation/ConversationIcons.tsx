@@ -84,7 +84,7 @@ export function BrowserForwardIcon() {
 }
 
 export function BrowserStopIcon() {
-  return <X class="browser-toolbar-icon openbot-icon-stop" />;
+  return <X class="browser-toolbar-icon brewbot-icon-stop" />;
 }
 
 export function BrowserReloadIcon() {

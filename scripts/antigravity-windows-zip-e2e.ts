@@ -10,7 +10,7 @@ import lockValue from "../native-runtime.lock.json";
 import { providerRuntimeDescriptor } from "../src/main/provider-runtime-descriptors";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const REPORT = join(".openbot-build", "antigravity-windows-zip-e2e.json");
+const REPORT = join(".brewbot-build", "antigravity-windows-zip-e2e.json");
 const ZIP_LOCAL = 0x04034b50;
 const ZIP_END = 0x06054b50;
 const ZIP_CENTRAL = 0x02014b50;
@@ -116,7 +116,7 @@ try {
   }
 
   const report = { typelessEntryStaged: true, linkTypeRefused: true, locked };
-  await mkdir(".openbot-build", { recursive: true });
+  await mkdir(".brewbot-build", { recursive: true });
   await writeFile(REPORT, `${JSON.stringify(report, null, 2)}\n`);
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } finally {

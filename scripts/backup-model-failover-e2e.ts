@@ -27,7 +27,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/backup-model-failover-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/backup-model-failover-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-backup-model-failover-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -60,14 +60,14 @@ const defaultClaudeConfig = join(home, ".claude");
 const MODEL_NOT_OFFERED = `There's an issue with the selected model (${PRIMARY}). It may not exist or you may not have access to it.`;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = defaultClaudeConfig;
-process.env.OPENBOT_CODEX_PATH = codexExecutable;
+process.env.BREWBOT_CODEX_PATH = codexExecutable;
 process.env.CODEX_HOME = join(home, ".codex");
 const grokExecutable = join(root, "bin", "grok");
 const grokControl = join(root, "grok-control");
 const grokLog = join(root, "grok.jsonl");
-process.env.OPENBOT_GROK_PATH = grokExecutable;
+process.env.BREWBOT_GROK_PATH = grokExecutable;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -76,7 +76,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { CodexAppServerClient } = await import("../src/backend/app-server-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { importProviderHistory } = await import("../src/backend/provider-history-import");
 const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/provider-drivers");

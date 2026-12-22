@@ -79,7 +79,7 @@ export function readLinuxGpuMode(userDataPath: string, server: boolean): LinuxGp
   return resolveLinuxGpuMode({
     platform: process.platform,
     server,
-    disableGpu: process.env.OPENBOT_DISABLE_GPU,
+    disableGpu: process.env.BREWBOT_DISABLE_GPU,
     chromiumMajor: chromiumMajorVersion(),
     crash: linux ? readGpuFailure(join(userDataPath, GPU_CRASH_FILE)) : undefined,
     unfinishedStart: linux ? readUnfinishedStart(join(userDataPath, GPU_START_FILE)) : undefined,
@@ -104,7 +104,7 @@ export function configureLinuxGpu({
       quitOnGpuRestartLoop();
       if (mode.reason === "gpu-process-crash" || mode.reason === "unfinished-start") {
         const marker = join(userDataPath, mode.reason === "unfinished-start" ? GPU_START_FILE : GPU_CRASH_FILE);
-        const override = server ? "" : " or set OPENBOT_DISABLE_GPU=0";
+        const override = server ? "" : " or set BREWBOT_DISABLE_GPU=0";
         logger.warn(
           `Using software rendering (${mode.reason}). Remove ${marker}${override} to retry hardware acceleration.`,
         );

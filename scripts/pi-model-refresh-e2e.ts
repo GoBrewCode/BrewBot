@@ -9,19 +9,19 @@ import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { PiAgentClient } from "../src/backend/pi-client";
 import { getArray, getRecord, getString } from "../src/backend/protocol";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/pi-model-refresh");
+const out = resolve(import.meta.dirname, "../.brewbot-build/pi-model-refresh");
 const root = await mkdtemp(join(tmpdir(), "openbot-pi-models-"));
 const directory = join(root, "agent");
 const failureSwitch = join(root, "fail-listing");
 const failureCount = join(root, "failure-count");
-const realPi = process.env.OPENBOT_PI_PATH ?? "pi";
+const realPi = process.env.BREWBOT_PI_PATH ?? "pi";
 const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 const piExecutable = join(root, "pi-wrapper");
 await writeFile(
@@ -41,7 +41,7 @@ exec ${shellQuote(realPi)} "$@"
 `,
 );
 await chmod(piExecutable, 0o700);
-process.env.OPENBOT_PI_PATH = piExecutable;
+process.env.BREWBOT_PI_PATH = piExecutable;
 const turns: string[] = [];
 const updates: string[][] = [];
 const history: number[] = [];

@@ -15,7 +15,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "account-access-token");
+const OUT = join(ROOT, ".brewbot-build", "account-access-token");
 const SERVER = join(ROOT, "apps", "auth-api", "scripts", "account-access-token-server.ts");
 const MOBILE_ACCOUNT_FETCH = join(ROOT, "apps", "mobile", "src", "features", "auth", "api", "account-fetch.ts");
 const ACCESS_LIFETIME_MS = 10 * 60_000;

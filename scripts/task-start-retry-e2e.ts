@@ -48,7 +48,7 @@ for (const page of [host.page, client.page])
 const started = new Set<string>();
 
 function hostTasks(): Promise<AgentTasksSnapshot> {
-  return host.page.evaluate((id) => window.openbot.agent.listTasks(id), agentId);
+  return host.page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId);
 }
 
 async function startThreeTimes(start: (clientMessageId: string) => Promise<AgentTask>): Promise<PathResult> {
@@ -71,14 +71,14 @@ async function startThreeTimes(start: (clientMessageId: string) => Promise<Agent
 try {
   report.host = await startThreeTimes((clientMessageId) =>
     host.page.evaluate(
-      ({ id, text, clientMessageId }) => window.openbot.agent.startTask({ agentId: id, text, clientMessageId }),
+      ({ id, text, clientMessageId }) => window.brewbot.agent.startTask({ agentId: id, text, clientMessageId }),
       { id: agentId, text: SHORT_PROMPT, clientMessageId },
     ),
   );
   assert.equal(new Set(report.host.taskIds).size, 1, "The host gave more than one task for one client id.");
   assert.equal(report.host.newTasks, 1, "The host made more than one task for one client id.");
 
-  const servers = await client.page.evaluate(() => window.openbot.servers.list());
+  const servers = await client.page.evaluate(() => window.brewbot.servers.list());
   const server = servers.find(
     (item) => item.kind === "remote" && item.compatibility?.capabilities.includes(AGENT_TASKS_CAPABILITY) === true,
   );
@@ -88,7 +88,7 @@ try {
   report.teamApi = await startThreeTimes((clientMessageId) =>
     client.page.evaluate(
       ({ id, text, clientMessageId, server }) =>
-        window.openbot.agent.startTask({ agentId: id, text, clientMessageId }, server),
+        window.brewbot.agent.startTask({ agentId: id, text, clientMessageId }, server),
       { id: agentId, text: SHORT_PROMPT, clientMessageId, server: serverId },
     ),
   );
@@ -99,7 +99,7 @@ try {
 } finally {
   for (const taskId of started)
     await host.page
-      .evaluate((input) => window.openbot.agent.deleteTask(input), { agentId, taskId })
+      .evaluate((input) => window.brewbot.agent.deleteTask(input), { agentId, taskId })
       .catch((error: unknown) => process.stderr.write(`Could not delete task ${taskId}: ${String(error)}\n`));
   writeReport("task-start-retry-e2e", report);
   await client.close();

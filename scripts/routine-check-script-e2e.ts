@@ -15,17 +15,17 @@ import type { RoutineScheduler } from "../src/backend/agent/routine-scheduler";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "routine-check-script-e2e");
-const HOST_SECRET_NAME = "OPENBOT_CHECK_SCRIPT_E2E_HOST_SECRET";
+const OUT = join(ROOT, ".brewbot-build", "routine-check-script-e2e");
+const HOST_SECRET_NAME = "BREWBOT_CHECK_SCRIPT_E2E_HOST_SECRET";
 const SKIP_LINE = '{"wakeAgent": false}';
 
 interface Fixture {
@@ -210,8 +210,8 @@ async function skipWhenNothingIsNew(): Promise<CaseDetails> {
       "feed-check.sh",
       [
         'echo "checked the feed"',
-        `[ -n "$OPENBOT_ROUTINE_ID" ] && [ -n "$OPENBOT_ROUTINE_SCHEDULED_FOR" ] || exit 3`,
-        `[ "$OPENBOT_AGENT_ID" = "${fixture.agentId}" ] || exit 4`,
+        `[ -n "$BREWBOT_ROUTINE_ID" ] && [ -n "$BREWBOT_ROUTINE_SCHEDULED_FOR" ] || exit 3`,
+        `[ "$BREWBOT_AGENT_ID" = "${fixture.agentId}" ] || exit 4`,
         `[ -z "$${HOST_SECRET_NAME}" ] || exit 5`,
         `[ "$PWD" = "$(cd "${fixture.workspacePath}" && pwd -P)" ] || [ "$PWD" = "${fixture.workspacePath}" ] || exit 6`,
         `echo '${SKIP_LINE}'`,

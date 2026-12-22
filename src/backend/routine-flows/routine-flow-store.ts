@@ -11,9 +11,9 @@ import {
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRow, databaseRows, placeholders } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { BrewBotDatabase } from "../openbot-database";
 import { routineFlowConnectProblem, routineFlowDepths } from "./routine-flow-graph";
 
 export class RoutineFlowError extends Error {}

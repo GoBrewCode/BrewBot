@@ -17,7 +17,7 @@ import {
   xorCipher,
 } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-acp-chat-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/custom-acp-chat-start-e2e");
 const MODEL = "efforts/deep";
 
 interface LogEntry {

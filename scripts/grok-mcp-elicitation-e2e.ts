@@ -15,7 +15,7 @@ import { getString, isRecord, PROVIDER_STOPPED_WAITING } from "../src/backend/pr
 import { ApprovalAutomation } from "../src/main/approval-automation-store";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-mcp-elicitation-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-mcp-elicitation-e2e");
 const AGENT = "grok-agent";
 const NL = String.fromCharCode(10);
 

@@ -11,7 +11,7 @@ import { isAndroid, isIOS } from "@/shared/lib/platform";
 import { useText } from "@/shared/lib/text";
 import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
 import { typeScale } from "@/shared/lib/type-scale";
-import { ArrowRight, type OpenBotIcon, Plus, RotateCw } from "@/shared/ui/icons";
+import { ArrowRight, type BrewBotIcon, Plus, RotateCw } from "@/shared/ui/icons";
 import type { MarketplaceListing } from "../model/marketplace-listings";
 import { ListingGradient } from "./listing-gradient";
 import { ListingIcon, useListingSubtitle } from "./marketplace-parts";
@@ -29,7 +29,7 @@ export function ListingHeaderAction({
   label: string;
   onPress: () => void;
 }) {
-  const icon: OpenBotIcon = kind === "update" ? RotateCw : Plus;
+  const icon: BrewBotIcon = kind === "update" ? RotateCw : Plus;
   const press = () => {
     if (hidden || pending) return;
     void haptics.impact("light");

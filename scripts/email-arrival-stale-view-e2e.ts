@@ -12,7 +12,7 @@ import { readArrivalMessage, readOneMessage } from "../src/main/email/email-read
 import { EmailThrottle } from "../src/main/email/email-throttle";
 import { type EmailArrival, EmailWatcher } from "../src/main/email/email-watcher";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-arrival-stale-view-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-arrival-stale-view-e2e");
 const ADDRESS = "support@northwind.test";
 const WAIT_MS = 30_000;
 

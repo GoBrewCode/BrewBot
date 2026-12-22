@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 const root = resolve(import.meta.dirname, "../..");
-const out = join(root, ".openbot-build", "pool-move-assignment-e2e");
+const out = join(root, ".brewbot-build", "pool-move-assignment-e2e");
 const migrations = join(root, "apps/auth-api/migrations");
 mkdirSync(out, { recursive: true });
 

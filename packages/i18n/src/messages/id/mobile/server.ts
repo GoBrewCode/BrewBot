@@ -1106,7 +1106,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.title": "Bitwarden",
   "mobile.server.connectors.bitwarden.description": "Isi data masuk browser di {host} dari Bitwarden atau Vaultwarden.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} masuk dengan CLI Bitwarden miliknya sendiri. Di brankas Anda, buat folder bernama Shared with OpenBot dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda.",
+    "{host} masuk dengan CLI Bitwarden miliknya sendiri. Di brankas Anda, buat folder bernama Shared with BrewBot dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda.",
   "mobile.server.connectors.bitwarden.serverUrl": "Alamat server",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden atau alamat server Vaultwarden Anda. {host} harus dapat mengaksesnya melalui HTTPS.",
@@ -1120,7 +1120,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} sedang masuk ke Bitwarden. Proses masuk pertama dapat memakan waktu beberapa menit.",
   "mobile.server.connectors.bitwarden.folderTitle": "Folder bersama",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "Folder di Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "Pindahkan data masuk ke folder ini di Bitwarden agar agen dapat menggunakannya untuk masuk. Keluarkan data untuk menghentikan akses.",
@@ -1141,11 +1141,11 @@ export const messages = {
   "mobile.server.connectors.github.connectedAs": "Terhubung sebagai @{login}",
   "mobile.server.connectors.github.chooseRepositories": "Pilih repositori",
   "mobile.server.connectors.github.repositoriesFooter":
-    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub OpenBot.",
+    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub BrewBot.",
   "mobile.server.connectors.github.repositoriesTitle": "Repositori",
   "mobile.server.connectors.github.repositoriesLoading": "Membaca repositori dari GitHub",
   "mobile.server.connectors.github.repositoriesFailed": "BrewBot tidak dapat membaca repositori dari GitHub.",
-  "mobile.server.connectors.github.noRepositories": "Aplikasi GitHub OpenBot belum diinstal di repositori mana pun.",
+  "mobile.server.connectors.github.noRepositories": "Aplikasi GitHub BrewBot belum diinstal di repositori mana pun.",
   "mobile.server.connectors.github.moreRepositories": { other: "Dan {count} repositori lainnya" },
   "mobile.server.connectors.github.private": "Pribadi",
   "mobile.server.connectors.github.filterLabel": "Filter repositori",
@@ -1666,7 +1666,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "Padatkan obrolan saat mencapai",
   "mobile.server.providers.compactWindowHint":
     "Claude Code merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "BrewBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "mobile.server.providers.compactWindowDefault": "Bawaan Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Batas model",

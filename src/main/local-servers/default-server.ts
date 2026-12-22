@@ -67,7 +67,7 @@ function conflict(): Error {
 }
 
 function recoveryPath(path: string, recovery: Recovery): string {
-  return join(dirname(path), `.openbot-recovery-${recovery.id}`, basename(path));
+  return join(dirname(path), `.brewbot-recovery-${recovery.id}`, basename(path));
 }
 
 function requiredFile(key: string): boolean {
@@ -157,7 +157,7 @@ export class DefaultServer {
     if (await fileIdentity(join(userData, "avatars"))) {
       for (const name of ["agents", "channels"]) files.set(`avatars/${name}`, join(userData, "avatars", name));
     }
-    const root = join(home, "OpenBot");
+    const root = join(home, "BrewBot");
     if (await fileIdentity(root)) {
       for (const folder of ["Agents", "Bots"]) {
         if (!(await fileIdentity(join(root, folder)))) continue;

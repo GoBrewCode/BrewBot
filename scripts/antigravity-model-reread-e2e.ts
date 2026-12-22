@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-model-reread-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-model-reread-e2e");
 const BEFORE = ["gemini-4-carbon", "gemini-4-argon"];
 const RELEASED = "gemini-4-neon";
 

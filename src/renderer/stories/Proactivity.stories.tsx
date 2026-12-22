@@ -14,7 +14,7 @@ import { onSettled, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { useI18n } from "../src/i18n-context";
 import { STORY_AGENTS, STORY_SERVERS, STORY_SNAPSHOTS } from "../src/preview/fixtures";
-import type { MockBrewBotControls, MockBrewBotOptions } from "../src/preview/mock-openbot";
+import type { MockBrewBotControls, MockBrewBotOptions } from "../src/preview/mock-brewbot";
 import { PrototypeApp } from "./prototype-support";
 
 const meta = {

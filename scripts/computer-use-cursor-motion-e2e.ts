@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-cursor-motion-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-cursor-motion-e2e");
 const STORY = "computer-use-windowhighlight--agent-cursor-motion";
 const VIEWPORT = { width: 1400, height: 900 };
 const SETTLED = 0.5;

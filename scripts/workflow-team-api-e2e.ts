@@ -136,10 +136,10 @@ import { providerLabel } from "../src/backend/agent/thread-items";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/library-folders-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
 import { type WorkflowFileOwnerSources, workflowFileOwners } from "../src/backend/workflows/workflow-file-owners";
@@ -153,7 +153,7 @@ import { LibraryFoldersService } from "../src/main/library-folders-service";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { createWorkflowFileExporter } from "../src/main/workflow-file-export";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-team-api-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-team-api-e2e");
 let sunraSignedIn = false;
 let mediaFileId = "e2e-media-file";
 const sharedFileAgents = new Map<string, string>();
@@ -444,7 +444,7 @@ setInterval(() => {}, 1000);
 `;
 const fakeCodex = join(root, "codex");
 writeFileSync(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 process.env.CODEX_HOME = join(home, ".codex");
 
 interface Host {

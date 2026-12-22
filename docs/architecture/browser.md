@@ -25,7 +25,7 @@ screens switch between the same conversation and workspace components. The share
 panel receives the web live-view runtime and hides unsupported native controls. `BrowserLiveView`
 accepts an explicit runtime; desktop and the existing preview still default to the preload-compatible
 API. The web Storybook runtime uses
-`preview/mock-openbot.ts` through `preview/mock-web-runtime.ts`.
+`preview/mock-brewbot.ts` through `preview/mock-web-runtime.ts`.
 
 The browser runtime uses `packages/team-client` for the directory, authenticated WebRTC peer,
 Signal recovery, file transfers, and browser-view streams. The stream codec lives in contracts;
@@ -96,7 +96,7 @@ so a supplied image or text MIME type cannot enable a preview. Remote support is
 the `media-attachments` capability; released protocol adapters keep their existing meanings.
 
 ZIP attachments use the same contract with `application/zip` and no inline preview. Import copies
-and hashes the archive; OpenBot never extracts it. Remote support is additive through the
+and hashes the archive; BrewBot never extracts it. Remote support is additive through the
 `zip-attachments` capability.
 
 MP4 attachments use the MP3 and MOV contract with `video/mp4`. Remote support is additive through
@@ -147,8 +147,8 @@ Enter key. A page focus or input handler that moves focus stops it with an error
 text is already in the field. The check also reads each frame element that holds the target,
 because a frame in another process can keep its active element after the page takes focus.
 `bun run test:browser --scenario=typing-focus` covers it and writes
-`.openbot-build/browser-typing-focus.json`.
-The browser session and service-worker fallback remove the `OpenBot/` and `Electron/` user-agent
+`.brewbot-build/browser-typing-focus.json`.
+The browser session and service-worker fallback remove the `BrewBot/` and `Electron/` user-agent
 tokens. They keep the installed Chromium major version and host platform, and give the other version
 parts as `0.0.0` (`Chrome/156.0.0.0`), as Chrome does: some bot checks refuse the full version that
 Electron sends. On Linux the platform is `X11; Linux x86_64` on each CPU, as Chrome does, because
@@ -162,7 +162,7 @@ When the system list has such a value, the main process sets `LANGUAGE` at `read
 first window, to the valid languages of the list, or to the app locale (`en_US`) when none is valid.
 A `C.UTF-8` server then gives pages `["en-US","en"]`. A list with only valid languages stays as it
 is. Child processes inherit the new `LANGUAGE`. Requests to `accounts.google.com`
-add an `OpenBot/<app version>` token: Google rejects the account identifier step with no added
+add an `BrewBot/<app version>` token: Google rejects the account identifier step with no added
 token, and it treats an `Electron/` token as an old browser and refuses the Gemini sign-in (#12477).
 `bun run test:browser --scenario=identity --google-live` checks both. This exception does not change
 the page identity or the identity sent to other sites.
@@ -177,7 +177,7 @@ value is the one that `getHighEntropyValues()` gives the page. The record is in 
 load after a restart is as a first visit. Windows sends no platform version: the page reads a
 contract version that the host cannot compute. The focused check is
 `bun run test:browser --scenario=identity`; add `--google-live` for the Google identifier check.
-The local identity report is `.openbot-build/browser-identity.json`.
+The local identity report is `.brewbot-build/browser-identity.json`.
 The tab preload (`src/preload/browser-page.ts`) makes page values agree with Chrome: the outer size,
 the screen position, `window.chrome` and the passkey dialog. It also makes `window.print()` do
 nothing in each window that it installs in: the page, a frame that loads, and a blank frame that the
@@ -185,7 +185,7 @@ page reaches through `contentWindow` or `contentDocument`. Thus a page in an age
 system Print dialog over the app, also not for a person in takeover. In the same windows,
 `navigator.setAppBadge()` and `navigator.clearAppBadge()` do nothing. Each tab session also registers
 a service worker preload (`src/preload/browser-service-worker.ts`) that does the same in the service
-workers of a site. Electron sends these calls to the badge of the OpenBot app icon (the Dock on
+workers of a site. Electron sends these calls to the badge of the BrewBot app icon (the Dock on
 macOS), and no web page must change it. A blank frame that the page
 reaches only by index or name (`frames[0]`) is not covered. Each replaced function is a Proxy that
 reads as native code. Its `setPrototypeOf` trap throws `Cyclic __proto__ value` as a native function
@@ -201,7 +201,7 @@ worker, so WebGL on an `OffscreenCanvas` in a worker still names SwiftShader. A 
 keeps its real names. The check is `bun scripts/browser-fingerprint-e2e.ts`; on Linux it uses the server GPU
 switches, so CI checks the SwiftShader case. It also builds a copy of the preload with `process.arch`
 set to `arm64` and checks the ARM64 names. Its report is
-`.openbot-build/browser-fingerprint-e2e/report.json`.
+`.brewbot-build/browser-fingerprint-e2e/report.json`.
 Website popups are adopted into managed `WebContentsView` tabs through Electron's window creation
 hook. Native guests retain their opener, request body, and the browser session of the opener. Local tab and
 agent tool results expose `openerTabId` while that relationship is live. Independent `noopener`
@@ -213,7 +213,7 @@ agent opens, and a popup of a tab that nobody watches, become the selected tab o
 watches a page: no shown native view and no running live view. Otherwise they stay in the
 background, so an agent does not take the page that a person uses. A popup of the watched tab still
 becomes the selected tab. The check is the `agent-tab-background` scenario of `bun run test:browser`;
-its report is `.openbot-build/browser-agent-tab-background-report.json`.
+its report is `.brewbot-build/browser-agent-tab-background-report.json`.
 Connected pages in a native opener group can retain references to each other's documents, including
 a document that received a secret. The browser blocks that access between sites, so a secure input
 card is available in a connected tab only when no frame in another live connected tab has the
@@ -244,7 +244,7 @@ person opened keeps its banner, and so does a secret tab. A takeover, user contr
 stops the script of the current page. The site stores the refusal in the profile of the tab, so a
 later tab on that site in the same profile shows no banner either. Banners in frames (for example
 Sourcepoint) are not handled. `bun run test:browser --scenario=cookie-banner` covers it and writes
-`.openbot-build/browser-cookie-banner.json`.
+`.brewbot-build/browser-cookie-banner.json`.
 
 Each snapshot also looks for a bot check (`browser-challenge.ts`). It reads the DOM of the main frame
 in an isolated world: vendor markers of the interstitial page (Cloudflare, DataDome, PerimeterX,
@@ -269,7 +269,7 @@ a routine run, a report). A block asks for a report. When an agent calls `reques
 declines and gets the takeover. Full access does not answer this card. An approval is a memory of that
 agent with the `site` field, so later snapshots of the site show it, also in a routine run. When the user
 deletes the memory, the card shows again. The card does not show in a routine run, for an agent with
-OpenBot memory off, or after a try. A decline counts for the current turn. The approval opens no
+BrewBot memory off, or after a try. A decline counts for the current turn. The approval opens no
 permission: it only tells the model what the user decided.
 `bun scripts/browser-check-approval-e2e.ts` and
 `bun scripts/browser-takeover-deadline-e2e.ts` cover it. The `next` texts tell the agent not to reload
@@ -398,7 +398,7 @@ stay white. They stop only a document that has not arrived. The settle wait wait
 time per document (`#readyWaitTimedOutDocument`), so the next actions on a page that never gets ready
 do not each wait for their full timeout. Before, the wait ended at `did-stop-loading`, after all images,
 then waited for a new 250 ms DOM quiet, and did not wait for a fetch that a click started. A local
-fixture with a 1.2-second image and a 300 ms fetch (`.openbot-build/internal-speed/`, 5 runs,
+fixture with a 1.2-second image and a 300 ms fetch (`.brewbot-build/internal-speed/`, 5 runs,
 medians): `open` 1360 → 298 ms, `navigate` 1587 → 284 ms, a link click 1693 → 355 ms, typing with
 submit 1657 → 300 ms, a click that loads data 310 ms without the data → 508 ms with the data in 5 of
 5 runs. A page that changes 120, 200 or 300 ms after its data arrives was read correctly in all runs.
@@ -492,7 +492,7 @@ that the built page is equal to a `full: true` read at the end of each page. It 
 compaction of another thread keeps the diff and that a compaction of the same thread gives a full
 snapshot. These checks and the stale ref check add 5 steps that the summary leaves out
 (`measured: false`). It writes
-`.openbot-build/browser-snapshot-diff/<name>.json`. Tokens are UTF-8 bytes / 4, rounded up.
+`.brewbot-build/browser-snapshot-diff/<name>.json`. Tokens are UTF-8 bytes / 4, rounded up.
 
 | 2026-12-05 | First snapshot | Repeat median (27 reads) | Repeat total | Flow total |
 | --- | --- | --- | --- | --- |
@@ -598,7 +598,7 @@ starts a hidden Electron process with a temporary profile and test forms on the 
 The test must pass without showing a window or requesting OS focus. CI does not run it.
 On Linux, put `xvfb-run -a` before the command.
 
-Open `.openbot-build/browser-fill-fields-e2e/report.json` to see which cases finished and
+Open `.brewbot-build/browser-fill-fields-e2e/report.json` to see which cases finished and
 which runtime versions the test used. Each pair compares one `fill_fields` call with eight
 separate `type` calls. The test runs three pairs to warm up, then measures twenty pairs.
 For each method, the report gives the size of the serialized results in bytes and the number
@@ -630,9 +630,9 @@ in place of a snapshot, so the token counts can be different now.
 One model response can request several tools. Each new model request can include earlier results.
 The guidance in `agent/tool-guidance.ts` asks the agent to put known steps in one `run_script`.
 Use `finalSnapshot: false` when the returned value contains all the data the agent needs.
-Keep sign-in and approval steps separate. OpenBot keeps
+Keep sign-in and approval steps separate. BrewBot keeps
 `openbot_browser` and does not use browser tools that attach to a CDP port: such a port also shows the
-OpenBot windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
+BrewBot windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
 
 Rules for `bench:browser-tools` results:
 
@@ -672,7 +672,7 @@ backend bundle keeps the QuickJS packages external, so the WebAssembly file load
 
 `bun run test:browser-steps` compiles its native fixture and drives a hidden Electron process with
 loopback pages, like the fill fields check. It is a manual check; run it under `xvfb-run -a` on Linux.
-The report is `.openbot-build/browser-steps-e2e/report.json`.
+The report is `.brewbot-build/browser-steps-e2e/report.json`.
 
 ### Browser sessions
 
@@ -737,7 +737,7 @@ in Chromium; `--browser-executable=<path>` selects the browser.
 
 A named profile can use a saved proxy (migration 56: `browser_proxies` and `browser_profile_proxies`).
 Without one it is "Automatic": `{ mode: "system" }`, the proxy settings of the computer that runs
-OpenBot. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
+BrewBot. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
 `scheme://[user[:password]@]host[:port]` with socks5, http or https (`parseBrowserProxyAddress`).
 Without a scheme it is http and needs a port: `user:password@host:port` or the
 `host:port:user:password` form of proxy sellers. The password can contain a raw `/`, `#` or `@`.
@@ -792,7 +792,7 @@ and connects only to a public address (`isPublicAddress`), on any port; it refus
 private, link-local, carrier-grade NAT, multicast and reserved addresses, so the server cannot reach
 the member's network. When the member's app is closed or stops sharing, the computer is offline:
 its connections fail with 502, there is no direct fallback, and the list shows it offline. The page
-error then names the member and says to open OpenBot on that computer or to change the proxy to
+error then names the member and says to open BrewBot on that computer or to change the proxy to
 Automatic. When the client cannot resolve or reach a site, the relay keeps that reason for the host
 (`siteRefusal`), so the page error is about the site and the proxy is not marked as failing. When the
 channel closes while the peer stays connected, the client opens it again with backoff (1 s, doubled
@@ -850,7 +850,7 @@ stops at once with `page_crashed`, and its final snapshot loads the page again. 
 waited for its timeout. A tab with a secret, a typed card, a takeover or user control is not loaded
 again, because a reload could send a form again or lose the work of the person.
 `bun run test:browser-steps` covers the crash, the settle wait and the bot check, and writes
-`.openbot-build/browser-steps-e2e/report.json`.
+`.brewbot-build/browser-steps-e2e/report.json`.
 
 ### Location requests
 
@@ -1081,7 +1081,7 @@ finds the box, not the agent. It refuses the image when a password field, a fram
 CAPTCHA vendor, or an element or text that holds the password touches the box, and it checks again
 after the capture. It cannot see a password that the page draws on a canvas, in a picture or in a closed
 shadow root. The `secret-handoff` scenario of `bun run test:browser` covers it and writes
-`.openbot-build/browser-captcha-after-password.json`.
+`.brewbot-build/browser-captcha-after-password.json`.
 The user's live view and takeover stay. The tab refuses a navigation, redirect or popup whose address
 holds the password (as a whole address value when the password is shorter than 8 characters), adds a
 load diagnostic for it, and does not save such an address. Otherwise it loads the current
@@ -1092,7 +1092,7 @@ unclear OAuth account selection, a CAPTCHA that the agent could not solve,
 passkeys, and a payment confirmation that the agent cannot complete, such as approval in a bank app,
 use takeover.
 
-A bank's payment code at checkout (3-D Secure) is not an OpenBot secret. When the code is in an email
+A bank's payment code at checkout (3-D Secure) is not an BrewBot secret. When the code is in an email
 or SMS that the agent can read, such as a mail tab that it reloads, the agent types it into the bank's frame, so a weekly order
 does not wait for a person. The browser core guidance (`tool-guidance.ts`) limits this to a checkout
 that the user approved, and to a message that names the same merchant and amount; the agent types the

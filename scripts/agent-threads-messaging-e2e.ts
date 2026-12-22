@@ -45,30 +45,30 @@ const started: Array<{ agentId: string; taskId: string }> = [];
 const bridge = {
   agent: (id: string) =>
     page.evaluate(async (agentId) => {
-      const found = (await window.openbot.agent.listAgents()).find((candidate) => candidate.id === agentId);
+      const found = (await window.brewbot.agent.listAgents()).find((candidate) => candidate.id === agentId);
       if (!found) throw new Error(`Unknown agent: ${agentId}`);
       return { name: found.name, provider: found.provider };
     }, id),
   tasks: (id: string): Promise<AgentTask[]> =>
-    page.evaluate((agentId) => window.openbot.agent.listTasks(agentId).then((snapshot) => snapshot.tasks), id),
+    page.evaluate((agentId) => window.brewbot.agent.listTasks(agentId).then((snapshot) => snapshot.tasks), id),
   main: (id: string): Promise<ConversationSnapshot> =>
-    page.evaluate((agentId) => window.openbot.agent.readConversation(agentId), id),
+    page.evaluate((agentId) => window.brewbot.agent.readConversation(agentId), id),
   side: (agentId: string, taskId: string): Promise<ConversationSnapshot> =>
-    page.evaluate((input) => window.openbot.agent.readTask(input), { agentId, taskId }),
+    page.evaluate((input) => window.brewbot.agent.readTask(input), { agentId, taskId }),
   send: (agentId: string, text: string) =>
-    page.evaluate((input) => window.openbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
+    page.evaluate((input) => window.brewbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
       agentId,
       text,
     }),
   stop: (agentId: string, taskId: string) =>
-    page.evaluate((input) => window.openbot.agent.stopTask(input), { agentId, taskId }),
+    page.evaluate((input) => window.brewbot.agent.stopTask(input), { agentId, taskId }),
   close: (agentId: string, taskId: string) =>
-    page.evaluate((input) => window.openbot.agent.closeTask(input), { agentId, taskId }),
+    page.evaluate((input) => window.brewbot.agent.closeTask(input), { agentId, taskId }),
   reopen: (agentId: string, taskId: string) =>
-    page.evaluate((input) => window.openbot.agent.reopenTask(input), { agentId, taskId }),
+    page.evaluate((input) => window.brewbot.agent.reopenTask(input), { agentId, taskId }),
   startTask: async (agentId: string, text: string): Promise<AgentTask> => {
     const task = await page.evaluate(
-      (input) => window.openbot.agent.startTask({ ...input, clientMessageId: crypto.randomUUID() }),
+      (input) => window.brewbot.agent.startTask({ ...input, clientMessageId: crypto.randomUUID() }),
       { agentId, text },
     );
     started.push({ agentId, taskId: task.id });
@@ -292,7 +292,7 @@ try {
     const brief = (m: ConversationMessage) => m.text.startsWith(`Reply with the single word ${pong}`);
     details.mainHasThreadAnswer = has(main, answerWith(pong));
     details.mainHasBrief = has(main, brief);
-    await page.evaluate((input) => window.openbot.agent.deleteTask(input), { agentId: from, taskId: created.id });
+    await page.evaluate((input) => window.brewbot.agent.deleteTask(input), { agentId: from, taskId: created.id });
     started.splice(
       started.findIndex((entry) => entry.taskId === created.id),
       1,
@@ -440,7 +440,7 @@ try {
     const sent = (s: ConversationSnapshot) =>
       s.messages.slice(s.messages.findIndex(fromAgent(from, word)) + 1).some((m) => m.text.includes("16"));
     details.recipientAnsweredBefore = has(recipientBefore, fromAgent(from, word)) && sent(recipientBefore);
-    await page.evaluate((input) => window.openbot.agent.deleteTask(input), { agentId: from, taskId: side.id });
+    await page.evaluate((input) => window.brewbot.agent.deleteTask(input), { agentId: from, taskId: side.id });
     started.splice(
       started.findIndex((entry) => entry.taskId === side.id),
       1,
@@ -617,14 +617,14 @@ try {
     const start = `S13${run}`;
     const personNotice = `P13${run}`;
     const personSlept = `PSLEPT13${run}`;
-    const settings = await page.evaluate((agentId) => window.openbot.agent.getAgentHostSettings(agentId), to);
+    const settings = await page.evaluate((agentId) => window.brewbot.agent.getAgentHostSettings(agentId), to);
     const mode = (busyMessageMode: "steer" | "queue" | null) =>
-      page.evaluate((input) => window.openbot.agent.updateAgentHostSettings(input), {
+      page.evaluate((input) => window.brewbot.agent.updateAgentHostSettings(input), {
         agentId: to,
         busyMessageMode,
       });
     const fromA = async (text: string) => {
-      const queue = await page.evaluate((agentId) => window.openbot.agent.listQueue(agentId), to);
+      const queue = await page.evaluate((agentId) => window.brewbot.agent.listQueue(agentId), to);
       return queue.deliveries.find((entry) => entry.sender.kind === "agent" && entry.text.includes(text)) ?? null;
     };
     const sendFromA = (text: string) =>
@@ -637,7 +637,7 @@ try {
         ].join("\n"),
       );
     await waitFor(page, "B's own chat is idle", () => bridge.main(to), idle, TURN_MS);
-    await page.evaluate((agentId) => window.openbot.agent.clearContext(agentId), to);
+    await page.evaluate((agentId) => window.brewbot.agent.clearContext(agentId), to);
     await mode("steer");
     try {
       await bridge.send(to, `First ${busyFor(120)}, then reply with the single word ${personSlept}.`);
@@ -670,7 +670,7 @@ try {
       assert.notEqual(details.personNoticeTurnId, personTurnId, "The notice ran in the person's turn.");
       await waitFor(page, "B's own chat is idle again", () => bridge.main(to), idle, TURN_MS);
 
-      await page.evaluate((agentId) => window.openbot.agent.clearContext(agentId), to);
+      await page.evaluate((agentId) => window.brewbot.agent.clearContext(agentId), to);
       await bridge.send(
         from,
         [
@@ -744,15 +744,15 @@ try {
     const word = `M15${run}`;
     const ready = `READY15${run}`;
     const done = `DONE15${run}`;
-    const settings = await page.evaluate((agentId) => window.openbot.agent.getAgentHostSettings(agentId), to);
-    const newChat = await page.evaluate((agentId) => window.openbot.agent.getAgentNewChat(agentId), to);
+    const settings = await page.evaluate((agentId) => window.brewbot.agent.getAgentHostSettings(agentId), to);
+    const newChat = await page.evaluate((agentId) => window.brewbot.agent.getAgentNewChat(agentId), to);
     const request = async () => {
-      const queue = await page.evaluate((agentId) => window.openbot.agent.listQueue(agentId), to);
+      const queue = await page.evaluate((agentId) => window.brewbot.agent.listQueue(agentId), to);
       return queue.deliveries.find((entry) => entry.sender.kind === "agent" && entry.text.includes(word)) ?? null;
     };
     await waitFor(page, "B's own chat is idle", () => bridge.main(to), idle, TURN_MS);
-    await page.evaluate((input) => window.openbot.agent.updateAgentNewChat(input), { agentId: to, allowNewChat: true });
-    await page.evaluate((input) => window.openbot.agent.updateAgentHostSettings(input), {
+    await page.evaluate((input) => window.brewbot.agent.updateAgentNewChat(input), { agentId: to, allowNewChat: true });
+    await page.evaluate((input) => window.brewbot.agent.updateAgentHostSettings(input), {
       agentId: to,
       busyMessageMode: "steer" as const,
     });
@@ -799,11 +799,11 @@ try {
       assert.notEqual(details.requestTurnId, turnId, "The request ran in the turn that asked for a new chat.");
       assert.equal(details.newChatsAfter, details.newChatsBefore, "The new chat started before the request ran.");
     } finally {
-      await page.evaluate((input) => window.openbot.agent.updateAgentHostSettings(input), {
+      await page.evaluate((input) => window.brewbot.agent.updateAgentHostSettings(input), {
         agentId: to,
         busyMessageMode: settings.busyMessageMode,
       });
-      await page.evaluate((input) => window.openbot.agent.updateAgentNewChat(input), {
+      await page.evaluate((input) => window.brewbot.agent.updateAgentNewChat(input), {
         agentId: to,
         allowNewChat: newChat.allowNewChat,
       });
@@ -920,9 +920,9 @@ try {
     }
     const first = `M16${run}`;
     const second = `L16${run}`;
-    const settings = await page.evaluate((agentId) => window.openbot.agent.getAgentHostSettings(agentId), from);
+    const settings = await page.evaluate((agentId) => window.brewbot.agent.getAgentHostSettings(agentId), from);
     const mode = (busyMessageMode: "steer" | "queue" | null) =>
-      page.evaluate((input) => window.openbot.agent.updateAgentHostSettings(input), {
+      page.evaluate((input) => window.brewbot.agent.updateAgentHostSettings(input), {
         agentId: from,
         busyMessageMode,
       });
@@ -1040,7 +1040,7 @@ try {
   report.passed = report.steps.every((entry) => entry.passed);
 } finally {
   for (const { agentId, taskId } of started.reverse()) {
-    await page.evaluate((input) => window.openbot.agent.stopTask(input), { agentId, taskId }).catch(() => undefined);
+    await page.evaluate((input) => window.brewbot.agent.stopTask(input), { agentId, taskId }).catch(() => undefined);
     await waitFor(
       page,
       "the cleanup stop",
@@ -1048,7 +1048,7 @@ try {
       (entry) => entry?.state !== "running",
       30_000,
     ).catch(() => undefined);
-    await page.evaluate((input) => window.openbot.agent.deleteTask(input), { agentId, taskId }).catch(() => undefined);
+    await page.evaluate((input) => window.brewbot.agent.deleteTask(input), { agentId, taskId }).catch(() => undefined);
   }
   writeReport("agent-threads-messaging-e2e", report);
   await session.close();

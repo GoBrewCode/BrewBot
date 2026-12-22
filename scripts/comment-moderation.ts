@@ -6,7 +6,7 @@ const OUTSIDE_ASSOCIATIONS = new Set(["NONE", "FIRST_TIME_CONTRIBUTOR", "FIRST_T
 const TRUSTED_PERMISSIONS = new Set(["admin", "maintain", "write", "triage"]);
 const NEW_ACCOUNT_DAYS = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
-const REPORT_PATH = ".openbot-build/comment-moderation/report.json";
+const REPORT_PATH = ".brewbot-build/comment-moderation/report.json";
 
 const TRUSTED_HOSTS = [
   "openbot.run",

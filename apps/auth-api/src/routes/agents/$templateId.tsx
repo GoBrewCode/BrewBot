@@ -12,7 +12,7 @@ async function loadAgentTemplate(templateId: string): Promise<AgentTemplateDetai
 }
 
 const NOT_SHARED_HEAD = {
-  meta: [{ title: "Agent no longer shared — OpenBot" }, { name: "robots", content: "noindex, nofollow" }],
+  meta: [{ title: "Agent no longer shared — BrewBot" }, { name: "robots", content: "noindex, nofollow" }],
 };
 
 export const Route = createFileRoute("/agents/$templateId")({

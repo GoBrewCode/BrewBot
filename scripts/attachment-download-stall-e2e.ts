@@ -16,7 +16,7 @@ const REQUEST_ID = "attachment-stall-request";
 const FILE_BYTES = 300_000;
 const STALL_LIMIT_MS = 75_000;
 const HOST_STOP_LIMIT_MS = 5_000;
-const reportDirectory = join(process.cwd(), ".openbot-build", "attachment-download-stall");
+const reportDirectory = join(process.cwd(), ".brewbot-build", "attachment-download-stall");
 
 class StalledLink extends EventEmitter<BridgeEvents> {
   readonly held: (string | ArrayBuffer)[] = [];

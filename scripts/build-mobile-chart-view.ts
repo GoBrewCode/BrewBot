@@ -28,7 +28,7 @@ function catalogName(language: string): string {
 
 function chartTextOnly(): Plugin {
   return {
-    name: "openbot-chart-text-only",
+    name: "brewbot-chart-text-only",
     enforce: "pre",
     resolveId(id) {
       return UNUSED_LAZY_MODULES.has(id) ? `\0unused:${id}` : null;
@@ -73,7 +73,7 @@ async function inlineDocument(dist: string): Promise<string> {
 }
 
 export async function buildChartViewDocument(): Promise<string> {
-  const dist = await mkdtemp(join(tmpdir(), "openbot-chart-view-"));
+  const dist = await mkdtemp(join(tmpdir(), "brewbot-chart-view-"));
   try {
     await build({
       configFile: false,

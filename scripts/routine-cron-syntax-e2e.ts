@@ -45,7 +45,7 @@ const SOURCES = [
   "packages/contracts/src/ipc-chat-channels.ts",
   "src/backend/agent/routine-scheduler.ts",
   "src/backend/mailbox-store.ts",
-  "src/backend/openbot-database.ts",
+  "src/backend/brewbot-database.ts",
   "packages/team-client/src/routine-schedule.ts",
 ];
 
@@ -362,7 +362,7 @@ try {
 const expectedCases = (VALID.length + INVALID.length * (1 + operations.length)) * 2;
 const passed = !fatal && cases.length === expectedCases && cases.every((result) => result.passed);
 const report = { phase, passed, fatal, sources, expectedCases, cases };
-const directory = join(".openbot-build", "routine-cron-syntax-e2e", phase);
+const directory = join(".brewbot-build", "routine-cron-syntax-e2e", phase);
 await mkdir(join(ROOT, directory), { recursive: true });
 const output = join(directory, "report.json");
 const json = fixtureText(JSON.stringify(report, null, 2), roots);

@@ -25,10 +25,10 @@ const NETWORK_NO_BODIES = { maxTotalBufferSize: 0, maxResourceBufferSize: 0 };
 const SCREENSHOT_WAIT_MS = 15_000;
 const SEND_WAIT_MS = 20_000;
 const TAB_NOT_ANSWERING =
-  "The tab did not answer in time, so OpenBot stopped this action. The action may have happened: read the page before you try again.";
+  "The tab did not answer in time, so BrewBot stopped this action. The action may have happened: read the page before you try again.";
 const OTHER_EXTENSION_REFUSAL = /Cannot access a chrome-extension:\/\/ URL of different extension/iu;
 const OTHER_EXTENSION_BLOCKS =
-  'Another Chrome extension shows its own part inside this page, so Chrome does not let OpenBot read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
+  'Another Chrome extension shows its own part inside this page, so Chrome does not let BrewBot read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
 const SNAPSHOT_TEXT = 40_000;
 const SNAPSHOT_ELEMENTS = 400;
 const FRAME_WAIT_MS = 5_000;
@@ -813,7 +813,7 @@ async function openTab(url: string, context: CommandContext): Promise<ClientBrow
   tabLabels.set(created.id, context.labels);
   await context.addToGroup(created.id);
   const tab = await newTabLoaded(created.id);
-  return result(`Opened ${tab.url ?? url} in a new tab of the OpenBot group.`, tab);
+  return result(`Opened ${tab.url ?? url} in a new tab of the BrewBot group.`, tab);
 }
 
 async function navigate(

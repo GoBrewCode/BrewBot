@@ -20,7 +20,7 @@ export interface ServerTransferOptions {
 }
 
 export function ServerTransferPanel(props: ServerTransferOptions & { serverId: string }) {
-  const store = createServerTransferStore(props.serverId, props.calls ?? window.openbot.instanceTransfer);
+  const store = createServerTransferStore(props.serverId, props.calls ?? window.brewbot.instanceTransfer);
   const [copyOpen, setCopyOpen] = createSignal(false);
   const openCopy = () => (props.copy ? () => setCopyOpen(true) : undefined);
   function openCopyOptions() {
@@ -67,7 +67,7 @@ function ServerCopy(props: { serverId: string; options: ServerCopyOptions; onClo
   const store = createServerCopyStore(
     untrack(() => props.serverId),
     () => props.options.servers,
-    untrack(() => props.options.calls) ?? window.openbot.instanceTransfer,
+    untrack(() => props.options.calls) ?? window.brewbot.instanceTransfer,
   );
   const openServer = () => {
     const toId = store.state.toId;

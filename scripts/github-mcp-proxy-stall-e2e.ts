@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { GITHUB_TOOL_SERVER_NETWORK_FAILURE } from "../src/backend/mcp-probe";
 import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/github-mcp-proxy-stall-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-mcp-proxy-stall-e2e");
 const AGENT_MCP_TIMEOUT_MS = 60_000;
 const SECRET = "github-mcp-proxy-stall-e2e";
 

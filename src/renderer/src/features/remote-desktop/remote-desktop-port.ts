@@ -8,5 +8,5 @@ export interface RemoteDesktopPort {
 }
 
 export function remoteDesktopPort(): RemoteDesktopPort {
-  return window.openbot;
+  return window.brewbot;
 }

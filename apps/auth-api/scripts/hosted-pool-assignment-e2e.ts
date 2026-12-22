@@ -16,7 +16,7 @@ import { HostedServerService } from "../src/server/hosted-server-service";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "hosted-pool-assignment-e2e");
+const OUT = join(ROOT, ".brewbot-build", "hosted-pool-assignment-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const ALERT_URL = "https://alerts.example/webhook";
 const OWNER = {
@@ -71,11 +71,11 @@ async function purchaseStartsOnThePoolOrOnBoat() {
     const method = init.method ?? "GET";
     if (method === "POST" && path === "/sandboxes") {
       const body = JSON.parse(String(init.body));
-      const serverId = String(body.env.OPENBOT_HOSTED_HOST_ID);
+      const serverId = String(body.env.BREWBOT_HOSTED_HOST_ID);
       created.push({
         serverId,
         from: String(body.from),
-        claim: String(body.env.OPENBOT_HOSTED_CLAIM),
+        claim: String(body.env.BREWBOT_HOSTED_CLAIM),
         type: String(body.type),
       });
       return Response.json({ ok: true, sandbox: { id: `bx_${serverId}`, state: "provisioning" } });
@@ -447,7 +447,7 @@ async function purchaseStartsOnThePoolOrOnBoat() {
     !database.prepare("SELECT 1 FROM custom_server_ready_emails WHERE server_id = ?").get("usd-1"),
   );
   check(
-    "the sign-in of OpenBot sets the server to running on its machine",
+    "the sign-in of BrewBot sets the server to running on its machine",
     session?.hostId === "usd-1" &&
       session.user.id === OWNER.id &&
       signedIn?.observed_state === "running" &&

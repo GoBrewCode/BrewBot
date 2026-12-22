@@ -11,7 +11,7 @@ const name = fixtureOption("name") ?? "run";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const buildRoot = await mkdtemp(join(tmpdir(), "openbot-bot-check-"));
-const reportRoot = join(projectRoot, ".openbot-build/browser-bot-check-probe", name);
+const reportRoot = join(projectRoot, ".brewbot-build/browser-bot-check-probe", name);
 const reportPath = join(reportRoot, "report.json");
 try {
   await rm(reportRoot, { recursive: true, force: true });

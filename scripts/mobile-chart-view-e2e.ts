@@ -8,7 +8,7 @@ import { MOCK_DASHBOARD_ALL_CHARTS } from "../src/renderer/src/preview/mock-dash
 import { buildChartViewDocument, CHART_VIEW_MODULE, chartViewModule } from "./build-mobile-chart-view";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-chart-view-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-chart-view-e2e");
 const PHONE_CARD_WIDTH = 334;
 const CHART_HEIGHT = 280;
 const STILL_FRAMES = 10;
@@ -16,7 +16,7 @@ const NARROW_WIDTHS = [1, 10, 40];
 const WAIT_MS = 15_000;
 const PHONE_HEIGHT = 700;
 const TAP_CHARTS = ["line", "bar", "funnel", "pie", "waterfall", "boxplot", "composed", "band", "candlestick"] as const;
-const VISIBLE_TOOLTIP = ".openbot-chart-tooltip.is-visible";
+const VISIBLE_TOOLTIP = ".brewbot-chart-tooltip.is-visible";
 const SCROLLED_TYPES = new Set(["heatmap", "gantt"]);
 const MESSAGE_SHIM =
   "<script>window.openbotTestMessages=[];window.ReactNativeWebView={postMessage:(message)=>window.openbotTestMessages.push(message)};</script>";
@@ -370,9 +370,9 @@ async function main(): Promise<void> {
         await showChart(page, { source: card.body.source, title: card.title, height: CHART_HEIGHT, scheme: "dark" });
         await waitForMessage(page, "shown");
         await waitForStillChart(page);
-        const plot = await page.locator(".openbot-chart-plot").first().boundingBox();
+        const plot = await page.locator(".brewbot-chart-plot").first().boundingBox();
         assert.ok(plot, "the chart has no plot");
-        const ticker = page.locator(".openbot-chart-ticker");
+        const ticker = page.locator(".brewbot-chart-ticker");
         assert.equal(await ticker.count(), 0, "the chart built a date label before the first tap");
         const point = tapPoint(id, plot);
         await page.touchscreen.tap(point.x, point.y);
@@ -383,7 +383,7 @@ async function main(): Promise<void> {
           () => false,
         );
         const inside = await tooltipInside(page);
-        const date = page.locator(".openbot-chart-x-pill.is-visible .openbot-chart-ticker");
+        const date = page.locator(".brewbot-chart-x-pill.is-visible .brewbot-chart-ticker");
         if (id === "line" || id === "band" || id === "candlestick") {
           await date.waitFor({ timeout: WAIT_MS });
           assert.ok((await date.boundingBox())?.width, "the date label has no width");
@@ -412,7 +412,7 @@ async function main(): Promise<void> {
       await waitForStillChart(page);
       const messages = await page.evaluate(() => [...(window.openbotTestMessages ?? [])]);
       const legendBottom = await page.evaluate(() => {
-        const legend = globalThis.document.querySelector(".openbot-chart-radial-legend");
+        const legend = globalThis.document.querySelector(".brewbot-chart-radial-legend");
         return legend ? Math.ceil(legend.getBoundingClientRect().bottom) : 0;
       });
       await page.close();

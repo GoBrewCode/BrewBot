@@ -7,11 +7,11 @@ import { isDeepStrictEqual } from "node:util";
 import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRows } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-event-compaction-e2e");
 const UPDATED = "conversation.snapshot-updated";
 const RECONCILED = "conversation.mailbox-reconciled";
 const BASE = Date.parse("2026-05-06T12:00:00.000Z");

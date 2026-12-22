@@ -13,9 +13,9 @@ const name = "screen-ask-open";
 const runs = Number(argument("runs") ?? "6");
 const label = argument("label") ?? "current";
 const visibleLimitMs = Number(argument("visible-limit-ms") ?? "150");
-const out = resolve(import.meta.dirname, `../.openbot-build/${name}/${label}`);
+const out = resolve(import.meta.dirname, `../.brewbot-build/${name}/${label}`);
 const source = resolve(import.meta.dirname, "screen-ask-open-probe.swift");
-const probe = resolve(import.meta.dirname, `../.openbot-build/${name}/probe`);
+const probe = resolve(import.meta.dirname, `../.brewbot-build/${name}/probe`);
 mkdirSync(out, { recursive: true });
 if (!existsSync(probe) || statSync(probe).mtimeMs < statSync(source).mtimeMs) {
   execFileSync("/usr/bin/swiftc", ["-O", source, "-o", probe], { stdio: "inherit" });
@@ -45,11 +45,11 @@ assert.ok(appPid, "The app process is missing.");
 const welcomeKey = "openbot:screen-ask-welcome";
 
 const { target, savedWelcome } = await page.evaluate(async (key) => {
-  const server = (await window.openbot.servers.list()).find((item) => item.active);
+  const server = (await window.brewbot.servers.list()).find((item) => item.active);
   if (!server) throw new Error("Select the development server.");
-  const [agent] = await window.openbot.agent.listAgents(server.id);
+  const [agent] = await window.brewbot.agent.listAgents(server.id);
   if (!agent) throw new Error("Create a development agent.");
-  if (!(await window.openbot.computerUse.hasScreenRecordingAccess())) throw new Error("Allow Screen Recording.");
+  if (!(await window.brewbot.computerUse.hasScreenRecordingAccess())) throw new Error("Allow Screen Recording.");
   const savedWelcome = localStorage.getItem(key);
   localStorage.setItem(key, "seen");
   return { target: { serverId: server.id, agentId: agent.id }, savedWelcome };
@@ -92,7 +92,7 @@ async function measure(run: number): Promise<ProbeReport> {
   const first = await iterator.next();
   assert.equal(first.value, "ready", "The probe did not start.");
   child.stdin.write("go\n");
-  await page.evaluate((value) => window.openbot.screenAsk.open(value), target);
+  await page.evaluate((value) => window.brewbot.screenAsk.open(value), target);
   const result = await iterator.next();
   assert.ok(typeof result.value === "string", "The probe did not report.");
   return decodeProbeReport(result.value);
@@ -107,7 +107,7 @@ async function dismiss(): Promise<void> {
 const results: (Omit<ProbeReport, "frames"> & { run: number; standby: boolean })[] = [];
 try {
   await waitForStandby();
-  await page.evaluate((value) => window.openbot.screenAsk.open(value), target);
+  await page.evaluate((value) => window.brewbot.screenAsk.open(value), target);
   await dismiss();
   for (let run = 0; run < runs; run++) {
     const standby = await waitForStandby();

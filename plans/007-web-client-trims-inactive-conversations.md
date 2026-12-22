@@ -170,7 +170,7 @@ Do not run `bun run typecheck`, `check:ui` in full, builds or full suites.
      were released and read again); (b) `Question 0:` is visible at the end (the
      history is complete, no gap); (c) `Question 100:` is visible during the second
      scroll (a middle page loads).
-   - Write `.openbot-build/web-client-conversation-trim-e2e/report.json` with
+   - Write `.brewbot-build/web-client-conversation-trim-e2e/report.json` with
      `{ passed, checks }` and exit non-zero on a failure.
    Wait for state (`idle()`, `waitFor` on text), never for a fixed time.
 

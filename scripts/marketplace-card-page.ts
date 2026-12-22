@@ -19,7 +19,7 @@ export interface MarketplaceCardJob {
 
 declare global {
   interface Window {
-    openBotMarketplaceCard?: { render: (job: MarketplaceCardJob) => Promise<string> };
+    brewBotMarketplaceCard?: { render: (job: MarketplaceCardJob) => Promise<string> };
   }
 }
 
@@ -41,7 +41,7 @@ const NAME_MAX_LINES = 2;
 const ROLE = { size: 40, maxLines: 2 };
 const SOURCE = { size: 30, marginTop: 10 };
 
-window.openBotMarketplaceCard = { render: renderMarketplaceCard };
+window.brewBotMarketplaceCard = { render: renderMarketplaceCard };
 
 async function renderMarketplaceCard(job: MarketplaceCardJob): Promise<string> {
   await Promise.all([
@@ -137,10 +137,10 @@ function drawBrand(context: CanvasRenderingContext2D): void {
   drawLogo(context, BRAND.x, BRAND.y, BRAND.logo);
   setFont(context, 600, BRAND.font, -0.02);
   context.fillStyle = PRIMARY;
-  const metrics = context.measureText("OpenBot");
+  const metrics = context.measureText("BrewBot");
   const textHeight = metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent;
   const baseline = BRAND.y + (BRAND.logo - textHeight) / 2 + metrics.fontBoundingBoxAscent;
-  context.fillText("OpenBot", BRAND.x + BRAND.logo + BRAND.gap, baseline);
+  context.fillText("BrewBot", BRAND.x + BRAND.logo + BRAND.gap, baseline);
 }
 
 function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, size: number): void {

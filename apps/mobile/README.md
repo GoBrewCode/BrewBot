@@ -1,4 +1,4 @@
-# OpenBot Mobile
+# BrewBot Mobile
 
 React Native app built with Expo SDK 58, Expo Router, TypeScript 7, Biome, and Bun. The app uses Expo Continuous Native Generation, so native `ios/` and `android/` directories are intentionally not committed.
 
@@ -86,7 +86,7 @@ then build and launch the app with Expo. Expo arguments such as `--device` and
 `--port` pass through. The RocketSim command requires the app in `/Applications`
 or `~/Applications`, or `ROCKETSIM_APP_PATH` set to its `.app` directory. If it is
 missing, the command stops with setup instructions. The standard command does not
-look for RocketSim, even if `ROCKETSIM_APP_PATH` or the old `OPENBOT_ROCKETSIM`
+look for RocketSim, even if `ROCKETSIM_APP_PATH` or the old `BREWBOT_ROCKETSIM`
 variable is set.
 
 The iOS scheme embeds the Apple Watch app, so `xcodebuild` also needs the watchOS simulator runtime
@@ -118,15 +118,15 @@ installs the pods again. Metro keeps its file map cache in `.expo/metro-file-map
 
 The first build in a new worktree also reuses the work of other worktrees through two shared caches
 in `openbot-mobile-cache.noindex` of the common git directory (`git rev-parse --git-common-dir`), on
-the disk of the main checkout. `OPENBOT_MOBILE_BUILD_CACHE=<directory>` puts them in another
-directory; a relative path starts at the checkout root. `OPENBOT_MOBILE_BUILD_CACHE=off` turns them
+the disk of the main checkout. `BREWBOT_MOBILE_BUILD_CACHE=<directory>` puts them in another
+directory; a relative path starts at the checkout root. `BREWBOT_MOBILE_BUILD_CACHE=off` turns them
 off. You can remove the directory at any time.
 
 - `metro/`: Metro transforms of all mobile commands (`metro-cache.js`). Each set of mobile
   dependencies in `bun.lock` and their patches has its own namespace, because the Metro cache key
   does not include the versions of the Babel plugins. Packages that only other workspaces or the dev
   dependencies of the app use are not in the namespace. When `bun.lock` or a patch is newer than the
-  last `bun install` (`node_modules/.openbot-install-stamp`), Metro warns and does not use the shared
+  last `bun install` (`node_modules/.brewbot-install-stamp`), Metro warns and does not use the shared
   cache. A namespace that no worktree used for 14 days is removed. A transform that contains the
   path of the checkout, such as a `use dom` component, stays in `.expo/metro-cache` of the worktree.
   The entries use the file store of `@expo/metro-config`, which writes each entry to a temporary file
@@ -317,7 +317,7 @@ stops at the retry cooldown, then saves the encrypted workspace copy and makes t
 inactive again. The app stays "away" for the hosts, so they continue to send notifications, and a
 chat on screen is not marked as read. A refresh sends no connection analytics.
 
-- iOS uses `BGAppRefreshTask` with the identifier `run.openbot.mobile.refresh` (`UIBackgroundModes`
+- iOS uses `BGAppRefreshTask` with the identifier `run.brewbot.mobile.refresh` (`UIBackgroundModes`
   `fetch` in `app.json`). The local `modules/background-refresh` module registers the task at launch
   and gives each run to JavaScript. iOS lists the app in Settings > General > Background App Refresh.
 - Android uses `expo-background-task` (WorkManager). `package.json` excludes it, `expo-task-manager`
@@ -330,20 +330,20 @@ chat on screen is not marked as read. A refresh sends no connection analytics.
   opens the app again.
 - The support log shows `Background refresh: available` (or the iOS status), and for each run the
   number of servers that loaded, or why the run did nothing (`Background refresh skipped: ...`). On
-  iOS, the device log (subsystem `run.openbot.mobile`, category `BackgroundRefresh`) shows when iOS
+  iOS, the device log (subsystem `run.brewbot.mobile`, category `BackgroundRefresh`) shows when iOS
   started the task and when it ended.
-- Test on a device. iOS has no background tasks in the Simulator. Attach Xcode to `OpenBot`, put
+- Test on a device. iOS has no background tasks in the Simulator. Attach Xcode to `BrewBot`, put
   the app in the background and pause it. Select a thread that is not the main thread
   (`thread select <n>`): on the main thread the command does not return. Then run
   `e -l objc -- @import Foundation`, `e -l objc -- @import BackgroundTasks` and
-  `e -l objc -- (void)[[BGTaskScheduler sharedScheduler] performSelector:NSSelectorFromString(@"_simulateLaunchForTaskWithIdentifier:") withObject:@"run.openbot.mobile.refresh"]`,
+  `e -l objc -- (void)[[BGTaskScheduler sharedScheduler] performSelector:NSSelectorFromString(@"_simulateLaunchForTaskWithIdentifier:") withObject:@"run.brewbot.mobile.refresh"]`,
   and continue. Wait before you open the app: a run with the app in the foreground does nothing.
-  On Android, `adb shell cmd jobscheduler run -f run.openbot.mobile <job id>` starts the job.
+  On Android, `adb shell cmd jobscheduler run -f run.brewbot.mobile <job id>` starts the job.
 
 ## Android digital assistant
 
-In OpenBot, go to Settings > Digital assistant. Tap the picture to select an agent. Tap
-Set as default assistant and select OpenBot in Android. To change the default again, tap
+In BrewBot, go to Settings > Digital assistant. Tap the picture to select an agent. Tap
+Set as default assistant and select BrewBot in Android. To change the default again, tap
 Open Android settings and select another assistant or None.
 
 Use the Android assistant button or gesture to open a panel over the current app. The
@@ -356,7 +356,7 @@ there. Turn off Show over other apps to open the full chat directly.
 
 Offer a screenshot is off by default. To use it, turn it on and allow screen access in
 the Android digital assistant settings. Android requires **Use screen and app data** for
-screenshots. OpenBot ignores the separate app data. When you open the panel, Android
+screenshots. BrewBot ignores the separate app data. When you open the panel, Android
 can supply one image of the previous screen. Tap **Ask about this screen** to attach the
 image. If the panel already shows a reply, tap the attachment icon.
 Tap the preview to enlarge it. Remove it or tap Send to share it in the chat. A voice call
@@ -365,12 +365,12 @@ out turns off Offer a screenshot.
 
 Start voice automatically is off by default. It applies to the selected agent on this phone.
 Changing the agent turns it off. A voice start needs an unlocked phone, an unlocked app,
-an online server and permission to chat. An existing call takes priority. OpenBot does not
+an online server and permission to chat. An existing call takes priority. BrewBot does not
 listen for a wake word. The first call waits for microphone access. If you select Immediately
-in App lock, you must unlock OpenBot after you leave it, even if you open the panel at once.
+in App lock, you must unlock BrewBot after you leave it, even if you open the panel at once.
 
 Android binds the voice interaction service in `modules/shortcuts/android`. Only a system
-gesture can issue a single-use voice request. The app checks that OpenBot is still the active
+gesture can issue a single-use voice request. The app checks that BrewBot is still the active
 assistant when it consumes the request. A public `ACTION_ASSIST` intent alone can open the
 app without starting the microphone. The Android service needs a new native build.
 The panel uses a private translucent Android activity. A navigation sheet needs the main
@@ -378,8 +378,8 @@ app window and cannot show the previous app behind it. The panel shares the app 
 and outbox. It does not need permission to draw over other apps.
 
 To check the flow on a test emulator, use the English `cache.seedSession` light workload
-and turn on gesture navigation. Select OpenBot as the default in Android. Open Settings >
-Digital assistant in OpenBot. Turn on Show over other apps, turn off Offer a screenshot
+and turn on gesture navigation. Select BrewBot as the default in Android. Open Settings >
+Digital assistant in BrewBot. Turn on Show over other apps, turn off Offer a screenshot
 and select None for the agent. With the device session open,
 run `bun scripts/mobile-assistant-e2e.ts <agent-device-command> <screen-height-in-pixels>`
 from the repository root. Use the command bound to that test emulator. To test the
@@ -387,23 +387,23 @@ screenshot preview on a test account, turn on Use screen and app data in Android
 `--screenshot`. Turn that permission off after the test. The test changes
 the selection and checks the panel, screenshot and voice switches. It uses the corner swipe
 over Settings, Home and the agent list. It leaves Agent 2
-selected with voice off. The report is in `.openbot-build/mobile-assistant-e2e/report.json`.
+selected with voice off. The report is in `.brewbot-build/mobile-assistant-e2e/report.json`.
 
-To check voice in the panel, use a test emulator with an online server. Select OpenBot as the
+To check voice in the panel, use a test emulator with an online server. Select BrewBot as the
 default assistant, an agent, a speech model and a reply voice, and turn off Start voice
 automatically. Then run
 `bun scripts/mobile-assistant-voice-e2e.ts <agent-device-command> <adb-serial>`. It fails when voice
 opens an Android permission window although the app has microphone access: that window pauses the
-panel and ends the call. The report is in `.openbot-build/mobile-assistant-voice-e2e/report.json`.
+panel and ends the call. The report is in `.brewbot-build/mobile-assistant-voice-e2e/report.json`.
 
 ## iOS shortcuts
 
-Go to Settings > Shortcuts in OpenBot and select an agent. Say “Siri, talk to my agent in
-OpenBot” or open Shortcuts and select OpenBot. On an iPhone with an Action Button, go to
-Settings > Action Button > Shortcut and select Talk to Agent under OpenBot. To remove the
+Go to Settings > Shortcuts in BrewBot and select an agent. Say “Siri, talk to my agent in
+BrewBot” or open Shortcuts and select BrewBot. On an iPhone with an Action Button, go to
+Settings > Action Button > Shortcut and select Talk to Agent under BrewBot. To remove the
 shortcut from the button, select another action there. Siri stays the system assistant.
 
-The Shortcuts app of iOS 26 and later has four OpenBot shortcuts: List Agents, Send Message, Open
+The Shortcuts app of iOS 26 and later has four BrewBot shortcuts: List Agents, Send Message, Open
 Agent and Talk to Agent. An older iOS has none: their cards need `SnippetIntent`.
 
 The shortcuts run in native code, with no JavaScript of the app. iOS runs a shortcut in the
@@ -426,7 +426,7 @@ start, and iOS suspends the app soon after the intent returns.
   runs the hidden intent Talk with Agent, which starts a voice conversation with that agent as Talk
   to Agent does. The message button of an agent runs the hidden intent Message Agent: it asks for
   the text and sends it to that agent as Send Message does, and the app does not open.
-- The waveform button of the "Ask your agent" Home Screen widget (`OpenBotAgentActions`) runs Talk
+- The waveform button of the "Ask your agent" Home Screen widget (`BrewBotAgentActions`) runs Talk
   with Agent for the agent of Settings > Shortcuts. A widget button runs
   its intent in the widget extension, but iOS runs an `AudioRecordingIntent` or a
   `LiveActivityIntent` in the app when the app has an intent with the same name. So
@@ -439,7 +439,7 @@ start, and iOS suspends the app soon after the intent returns.
 - Open Agent opens the app on the chat of the agent of Settings > Shortcuts. With no agent, it opens
   Settings > Shortcuts. It uses the same `ShortcutBridge` path as the card buttons.
 - Talk to Agent starts a voice conversation with the agent of Settings > Shortcuts. The user can
-  put it on the Action Button. If OpenBot needs microphone access or Live Activities are off,
+  put it on the Action Button. If BrewBot needs microphone access or Live Activities are off,
   the call starts in the app. With microphone access and Live Activities on, the Live Activity
   shows the call in the background. The `AudioRecordingIntent`s ask
   JavaScript through `ShortcutBridge.send` (`src/features/shortcuts/shortcut-voice-call.tsx`), which
@@ -463,7 +463,7 @@ start, and iOS suspends the app soon after the intent returns.
   (`protectedDataAvailable`). On a locked phone the call cannot start before the user opens the
   app. The server of a waiting shortcut call connects also in the background. The
   hold stops when the speech module opens its capture (notification
-  `run.openbot.voice.captureWillOpen`), when the start fails, or after 45 seconds; then it also ends
+  `run.brewbot.voice.captureWillOpen`), when the start fails, or after 45 seconds; then it also ends
   the Live Activity. Leftover activities end 30 seconds after the start when no call runs. Each
   JavaScript step of the start goes to the device log (category `VoiceIntent`) and to Settings >
   Support > Log. The open request also tells JavaScript whether the Live Activity and the microphone
@@ -473,9 +473,9 @@ start, and iOS suspends the app soon after the intent returns.
   so it never changes a session that runs. It adds `.mixWithOthers` only when it sets a new category
   in the background, and removes it when the app is active. When iOS refuses the activation in the
   background, it deactivates the session, sets it as mixable and activates it again. Each session
-  change and failure goes to the device log (subsystem `run.openbot.mobile`, categories `VoiceAudio`
+  change and failure goes to the device log (subsystem `run.brewbot.mobile`, categories `VoiceAudio`
   and `VoiceIntent`).
-- If the app is locked, the shortcut opens OpenBot. If no agent is selected, it opens Settings >
+- If the app is locked, the shortcut opens BrewBot. If no agent is selected, it opens Settings >
   Shortcuts. If the background call has no reply voice or the microphone does not start in time,
   the shortcut shows an error.
 - Send Message sends to the agent of Settings > Shortcuts with the sender of the share extension
@@ -538,7 +538,7 @@ conversation settings and GPT live voice.
   `@brewbot/contracts/speech-models`) through sherpa-onnx (`loadWhisperRecognizer` in `modules/speech`).
   The language is automatic, and each decode allows 15 tokens per second, as on the desktop, so noise
   does not make it repeat words. It needs 6 GB of memory or more.
-- The grades and speeds in `voice-models.ts` are OpenBot's estimates from the published language
+- The grades and speeds in `voice-models.ts` are BrewBot's estimates from the published language
   lists of each model, not measurements. Change them there.
 - Preferred languages (`voice-languages-screen.tsx`) are saved in the voice settings
   (`preferredLanguages`). Until the user chooses, they are the phone's languages.
@@ -675,22 +675,22 @@ bun run mobile:doctor
 
 `scripts/mobile-screen-open-e2e.ts` measures how fast screens open. It opens chat, agent info,
 Settings, Server Settings and the Hidden chats sheet N times from the agent list, and writes the
-p50 and p90 times to `.openbot-build/mobile-screen-open/<label>.json`. It drives the app through the
+p50 and p90 times to `.brewbot-build/mobile-screen-open/<label>.json`. It drives the app through the
 Metro inspector, so it needs no taps and no deep link prompts.
 
 The app records the times with the Expo Router performance marks
 (`unstable_enablePerformanceIntegration`), in `src/features/screen-metrics/screen-open-probe.ts`.
 The probe runs only in a development bundle, or in a bundle that Metro builds with
-`EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1`. It sends no data: the script reads the times over the
+`EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1`. It sends no data: the script reads the times over the
 inspector. `focusMs` is the time from the push to the `expo-router:page-focused` mark, after the
 screen content commits. `paintMs` adds two animation frames.
 
 1. Start Metro and open a development build on a simulator. For times near a release build, start
-   Metro with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and `--no-dev --minify`.
+   Metro with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and `--no-dev --minify`.
 2. Sign in and open the agent list.
 3. Run `bun scripts/mobile-screen-open-e2e.ts --runs=20 --label=before`. Options: `--metro-port`,
    `--screens=chat,settings`, `--device`, `--agent-id`, `--agent-server-id` and `--server-id`.
-4. After a change, run it again with `--label=after --baseline=.openbot-build/mobile-screen-open/before.json`.
+4. After a change, run it again with `--label=after --baseline=.brewbot-build/mobile-screen-open/before.json`.
    The report then has the p50 and p90 differences.
 
 The first run of each screen is in `cold`. `warm` has the other runs. Compare runs on the same
@@ -708,11 +708,11 @@ Metro inspector. The probe has the same switch as the screen open probe and send
 - Event storms: it sends agent events (turn start, progress, reply text, turn end) for 1, 10 and 100
   agents through the same handler as the events from the server, and records the CPU time per event.
 
-It writes `.openbot-build/mobile-agent-load-perf/<label>.json` and one `.cpuprofile` file for each
+It writes `.brewbot-build/mobile-agent-load-perf/<label>.json` and one `.cpuprofile` file for each
 step. Use `--metro=<url>`, `--device=<inspector device name>` and `--baseline=<earlier report>`.
 
-A Release build has no inspector. Build it with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
-`EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, and run the script with
+A Release build has no inspector. Build it with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
+`EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, and run the script with
 `--control=<port>`. The app then asks the script for the next step over HTTP after it shows the agent
 list. On Android, run `adb reverse tcp:<port> tcp:<port>` first. This mode records the blocked frame
 time and the wall time, but no CPU profile. `--startups-only` skips the event storms.
@@ -722,8 +722,8 @@ For a host with many agents, seed the development profile with `bun run dev:seed
 
 `scripts/mobile-chat-perf-e2e.ts` measures a Release build through
 `src/features/screen-metrics/chat-perf-probe.ts`. It has the same switch as the probes above and
-uses the same control channel. Build the app with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
-`EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, then run
+uses the same control channel. Build the app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
+`EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, then run
 `bun scripts/mobile-chat-perf-e2e.ts --control=<port> --relaunch=<command> --settle-ms=3000`.
 
 - Chat open: the time until the rows of 5 agent chats and 3 channels show, and until the server
@@ -737,15 +737,15 @@ uses the same control channel. Build the app with `EXPO_PUBLIC_OPENBOT_SCREEN_ME
 
 `--offline` opens the chats with the host stopped, and `--once` skips the second open. Use
 `--agents=` and `--channels=` to choose the chats and `--baseline=<earlier report>` to compare.
-It writes `.openbot-build/mobile-chat-perf/<label>.json`.
+It writes `.brewbot-build/mobile-chat-perf/<label>.json`.
 
 ### Workspace cache: start and background
 
 `scripts/mobile-workspace-cache-perf-e2e.ts` measures the encrypted workspace cache
 (`src/features/workspace/model/workspace-cache.ts`) in a Release build through
 `src/features/screen-metrics/workspace-cache-perf-probe.ts`. Build the app with
-`EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1`, `EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`
-and `EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL_AT_BOOT=1`, then run
+`EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1`, `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`
+and `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL_AT_BOOT=1`, then run
 `bun scripts/mobile-workspace-cache-perf-e2e.ts --control=<port> --relaunch=<command>`. On Android,
 run `adb reverse tcp:<port> tcp:<port>` first.
 
@@ -761,7 +761,7 @@ simulator or emulator that is signed out: the probe does not replace a real sess
   data), and the longest frame during each write.
 - Read: the time to read the saved workspace and all its chats with a new cache object.
 
-It writes `.openbot-build/mobile-workspace-cache-perf/<label>.json`. Use `--baseline=<earlier
+It writes `.brewbot-build/mobile-workspace-cache-perf/<label>.json`. Use `--baseline=<earlier
 report>` to compare. `scripts/mobile-workspace-cache-e2e.ts` checks the upgrade and rollback of the
 cache files against the code of `main` and of the first released format.
 
@@ -769,8 +769,8 @@ cache files against the code of `main` and of the first released format.
 
 `scripts/mobile-routines-perf-e2e.ts` measures how fast the Schedule screen of a server loads, through
 `src/features/screen-metrics/routines-perf-probe.ts`. It has the same switch and control channel as
-the probes above. Build the app with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
-`EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, open the agent list, then run
+the probes above. Build the app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
+`EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, open the agent list, then run
 `bun scripts/mobile-routines-perf-e2e.ts --control=<port> --label=<name>`.
 
 - For each added latency in `--latencies=` (default `0,150,400` ms), it opens the screen `--runs=`
@@ -784,20 +784,20 @@ the probes above. Build the app with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
 Use an isolated host profile for measurements. Check the active state and trigger times of all
 sample routines before you start the host. A sample routine can start a real agent turn.
 Use `--baseline=<earlier report>` to compare full builds on the same device and data.
-The script writes `.openbot-build/mobile-routines-perf/<label>.json`.
+The script writes `.brewbot-build/mobile-routines-perf/<label>.json`.
 
 To compare a full day with the released route on a built local host, use
 `bun scripts/routine-calendar-pages-e2e.ts <development-connection-file> 2026-12-21T23:00Z 2026-12-22T23:00Z Europe/Warsaw`.
 Use a local development member connection. Keep that file private. The script reads every page
-for the day and writes counts and timings to `.openbot-build/routine-calendar-pages/`.
+for the day and writes counts and timings to `.brewbot-build/routine-calendar-pages/`.
 
 ### Many routines
 
 `scripts/mobile-routines-lag-perf-e2e.ts` measures how the number of routines on a server changes the
 app. It uses the same switch and control channel as the probes above, and
 `src/features/screen-metrics/drawer-perf-probe.tsx` for the side menu. Start `bun run dev`, build the
-app with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
-`EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, pair it, then run
+app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
+`EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, pair it, then run
 `bun scripts/mobile-routines-lag-perf-e2e.ts --control=<port> --routines=40 --active=on --schedule=interval --relaunch=<command>`.
 
 - Before it measures, it deletes all agent routines of the dev app over its debug port and makes
@@ -808,7 +808,7 @@ app with `EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1` and
   menu opens with an empty routine cache, of 3 Schedule page opens, of 5 chat opens and of an event
   storm. For the side menu, it records the JavaScript and the UI thread frames and the team requests.
 
-It writes `.openbot-build/mobile-routines-lag/<label>.json`. The Android emulator draws about 30
+It writes `.brewbot-build/mobile-routines-lag/<label>.json`. The Android emulator draws about 30
 frames each second, so compare the side menu with the idle time of the same run.
 
 ## EAS
@@ -868,20 +868,20 @@ One-time setup:
 1. In GitHub repository settings, create the `release-ios` environment. Under deployment branches
    and tags, select only the `main` branch.
 2. Add environment secrets `EXPO_TOKEN`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_PRIVATE_KEY`.
-   The Expo token needs access to the OpenBot project. The Apple secrets are the Key ID, Issuer ID,
+   The Expo token needs access to the BrewBot project. The Apple secrets are the Key ID, Issuer ID,
    and full `.p8` contents of an App Store Connect team API key with the App Manager role.
 3. Keep the iOS distribution certificate and provisioning profiles configured in EAS. CI downloads
    these existing credentials. If they expire or need repair, update them interactively through
    EAS before retrying; the upload API key is not passed to the build step. Each target has its own
-   profile: the app, `ExpoWidgetsTarget` (`run.openbot.mobile.ExpoWidgetsTarget`),
-   `OpenBotNotificationService` (`run.openbot.mobile.NotificationService`, the Notification Service
-   Extension) and `expo-sharing-extension` (`run.openbot.mobile.ShareExtension`, the share extension).
+   profile: the app, `ExpoWidgetsTarget` (`run.brewbot.mobile.ExpoWidgetsTarget`),
+   `BrewBotNotificationService` (`run.brewbot.mobile.NotificationService`, the Notification Service
+   Extension) and `expo-sharing-extension` (`run.brewbot.mobile.ShareExtension`, the share extension).
    Each extension needs the App Group `group.run.openbot.mobile`. When a release adds a
    target, set up its profile interactively once (`bunx eas-cli credentials -p ios`) before CI builds
    it. Keep the saved push key; do not let EAS make a new one.
 4. Keep the OpenPanel variables in EAS `production` with `Plain text` or `Sensitive` visibility.
    `Secret` variables are unavailable to this local build. Do not copy these values into source.
-5. Ensure App Store Connect has the app `run.openbot.mobile` and the intended TestFlight group.
+5. Ensure App Store Connect has the app `run.brewbot.mobile` and the intended TestFlight group.
 
 After this workflow is merged into `main`, authenticate GitHub CLI with `gh auth login`, then run
 from the repository root:
@@ -970,7 +970,7 @@ One-time setup:
    same as in `release-ios`. The Google secret is the full JSON key of a Google Cloud service account.
 3. In the Google Cloud project of that service account, enable the Google Play Android Developer API.
    In Play Console, under **Users and permissions**, invite the service account email and give it
-   access to `run.openbot.mobile` with the release permissions for testing tracks.
+   access to `run.brewbot.mobile` with the release permissions for testing tracks.
 4. Keep the Android upload keystore configured in EAS as the default build credentials. CI downloads
    it. Play App Signing keeps the app signing key; the EAS keystore is the upload key.
 5. Keep the OpenPanel variables in EAS `production`, as for iOS.
@@ -980,7 +980,7 @@ One-time setup:
    published release, Play accepts only draft releases: dispatch with `release_status` set to `draft`
    and roll out the release in Play Console.
 7. Commit `apps/mobile/google-services.json`, the Firebase file of the Android app
-   `run.openbot.mobile`. `app.config.js` adds it when it exists. Without it the build has no Firebase,
+   `run.brewbot.mobile`. `app.config.js` adds it when it exists. Without it the build has no Firebase,
    and Android gets no notifications. The file has public identifiers only. The account service has
    the key that sends (`FCM_SERVICE_ACCOUNT` in [the account service](../auth-api/README.md)).
 
@@ -1011,7 +1011,7 @@ A successful workflow means Google Play accepted the bundle on the selected trac
 upload store metadata, screenshots or release notes. Write the release notes in Play Console.
 
 Each Android form factor with its own bundle has its own versionCode range of 100000000 codes, so
-the codes of two bundles of `run.openbot.mobile` never collide:
+the codes of two bundles of `run.brewbot.mobile` never collide:
 
 | Form factor | versionCode |
 | --- | --- |
@@ -1054,7 +1054,7 @@ The APK is not public after the build. It becomes public when the version is mar
 2. `scripts/android-apk-release.ts stage` reads the package, the version and the build number in
    the file and checks its signature. It stops when the file is not that build.
 3. The script puts the file on the draft GitHub release `android-v<version>` as
-   `OpenBot-<version>.apk`. Only people who can write to the repository see a draft. A second build
+   `BrewBot-<version>.apk`. Only people who can write to the repository see a draft. A second build
    of a version replaces the file of the first. The release notes have the SHA-256 of the file and
    of the signing certificate.
 
@@ -1112,7 +1112,7 @@ See [Fastlane universal APK download](https://docs.fastlane.tools/actions/downlo
 
 ### Discord announcement
 
-Each store gets its own post in the OpenBot Discord when users of that store can see the version.
+Each store gets its own post in the BrewBot Discord when users of that store can see the version.
 The source is `apps/mobile/CHANGELOG.md`; the gate is production. The `Announce mobile release on
 Discord` workflow (`mobile-release-announcement.yml`) runs only when you start it. After the
 production deploy of a store release, run `gh workflow run mobile-release-announcement.yml --ref main`,
@@ -1129,10 +1129,10 @@ has its own post and its own workflow (`docs/RELEASING.md#discord-announcement`)
 
 | Event | Title | Line under the title |
 | --- | --- | --- |
-| The first store | `OpenBot vx.y.z is out on iOS` | `The Android version comes out later.` |
-| The second store | `OpenBot vx.y.z is out on Android` | `It is already out on iOS.` |
-| Both stores in the same run | `OpenBot vx.y.z is out on iOS and Android` | none |
-| The other store skipped the version | `OpenBot vx.y.z is out on iOS` | none |
+| The first store | `BrewBot vx.y.z is out on iOS` | `The Android version comes out later.` |
+| The second store | `BrewBot vx.y.z is out on Android` | `It is already out on iOS.` |
+| Both stores in the same run | `BrewBot vx.y.z is out on iOS and Android` | none |
+| The other store skipped the version | `BrewBot vx.y.z is out on iOS` | none |
 
 The message mentions the `Mobile Release Pings` role, then has the title, the highlights, and one
 line of links to each store that has the version and to `Full Changelog`, the version on the Mobile
@@ -1162,7 +1162,7 @@ One-time setup:
 1. In GitHub repository settings, create the `release-mobile` environment. Under deployment branches
    and tags, select only the `main` branch.
 2. In Discord, open the settings of the announcement channel, then Integrations > Webhooks. Make a
-   webhook named `OpenBot` with the OpenBot icon. Add its URL as the environment secret
+   webhook named `BrewBot` with the BrewBot icon. Add its URL as the environment secret
    `DISCORD_MOBILE_RELEASE_WEBHOOK_URL`. It can be the same channel as the desktop post.
 3. In Discord, turn on Developer Mode, open Server Settings > Roles, right-click `Mobile Release Pings`
    and select Copy Role ID. Add the ID as the environment variable `DISCORD_MOBILE_RELEASE_ROLE_ID`.
@@ -1171,7 +1171,7 @@ One-time setup:
 ## Over-the-air updates
 
 An over-the-air (OTA) update sends a new JavaScript bundle to the phones that have a store binary.
-It needs no store review. The phones get it from OpenBot's own update server,
+It needs no store review. The phones get it from BrewBot's own update server,
 [`apps/mobile-updates`](../mobile-updates/README.md) at `https://updates.openbot.run`, not from EAS
 Update. `expo-updates` is the client in the app.
 
@@ -1276,7 +1276,7 @@ that its store build accepts.
 The app asks the server at a cold start, and again when it comes back to the foreground, at most
 one time in 15 minutes (`src/features/app-update/model/app-update.ts`). The cold start counts as a
 check, so to see a new update or a rollback at once, close the app fully and open it. It downloads a new bundle in
-the background. The home header then shows **A new OpenBot is ready**, and **Update** restarts the
+the background. The home header then shows **A new BrewBot is ready**, and **Update** restarts the
 app with the new bundle. Without the tap, the next cold start uses it. The bundle is about 25 MB;
 the server sends it compressed, and the phone downloads only the assets that it does not have.
 
@@ -1358,13 +1358,13 @@ of the first version that uses this server, and after a change to `updates` in `
 
 The app uses the official [`@openpanel/react-native` SDK](https://openpanel.dev/docs/sdks/react-native)
 and `expo-application`, following the [React Native guide](https://openpanel.dev/guides/react-native-analytics).
-The endpoint is fixed to `https://analytics.openbot.run/api`. No analytics credentials are committed.
+The endpoint is fixed to `https://analytics.brewbot.invalid/api`. No analytics credentials are committed.
 
 ### Production configuration
 
 1. In the self-hosted OpenPanel dashboard, open the existing **Openbot** project used by desktop and the website.
    Do not create or select a separate **Openbot Mobile** project.
-   Create a separate client for OpenBot Mobile with **write** access only. Copy its Client ID and
+   Create a separate client for BrewBot Mobile with **write** access only. Copy its Client ID and
    Client Secret. Do not use an organization/root client or a client with read access.
 2. In the Expo dashboard, open the **openbot** project → **Environment variables**, select the
    **production** environment, and add:
@@ -1390,7 +1390,7 @@ The endpoint is fixed to `https://analytics.openbot.run/api`. No analytics crede
 React Native requires a Client Secret according to OpenPanel's native SDK guide. In this direct
 native integration it is an **embedded write credential**, not a confidential server secret.
 Expo's `EXPO_PUBLIC_` values are visible in the shipped bundle. Use only a dedicated write client;
-never embed a key for Export, Insights, Manage, or an OpenBot account/session. EAS visibility can hide
+never embed a key for Export, Insights, Manage, or an BrewBot account/session. EAS visibility can hide
 values in its UI but does not hide them in the app. See [OpenPanel client access levels](https://openpanel.dev/docs/api/authentication)
 and [Expo environment variables](https://docs.expo.dev/guides/environment-variables/).
 
@@ -1458,7 +1458,7 @@ If the app cannot identify the cause, it sends `unknown`. It sends no error text
 | `after_auth` | The app could not load the workspace after authentication, or lost a connection. |
 
 Use a mobile activation funnel from open → successful QR redemption → successful connection →
-conversation load or message send. Measure signed-in D1/D7 retention by OpenBot account ID. Eligible
+conversation load or message send. Measure signed-in D1/D7 retention by BrewBot account ID. Eligible
 pre-session events join that account after sign-in. Unclaimed and expired attempts are not sent, so
 this funnel does not measure all abandoned pairing attempts.
 A message receipt means the host accepted the message, not that the agent finished its work.

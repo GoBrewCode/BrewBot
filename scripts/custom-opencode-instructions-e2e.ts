@@ -10,7 +10,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-opencode-instructions-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/custom-opencode-instructions-e2e");
 const EXECUTE_RULE = 'run each other tool as tools.openbot.tool_call({ name: "openbot.create_agent"';
 const OWN_TOOLS_RULE = "Call OpenCode's own tools, such as websearch and shell, directly, never inside execute.";
 
@@ -127,7 +127,7 @@ try {
       turnStatus: turn.status,
     };
     assert.equal(turn.error, null, `The turn of ${id} failed: ${turn.error}`);
-    assert.ok(sent, `${id} must get the OpenBot instructions with its first prompt.`);
+    assert.ok(sent, `${id} must get the BrewBot instructions with its first prompt.`);
   }
 
   const builtIn = instructionsFor("opencode", "spark/agent-model", workspace, false);

@@ -343,7 +343,7 @@ function failureRows(result: QueryResult, versions: { previous: string; next: st
   ];
   if (sendsCause(result, versions.previous) && sendsCause(result, versions.next)) {
     specs.push({
-      metric: "failed turns, OpenBot causes",
+      metric: "failed turns, BrewBot causes",
       column: "own_failed_share",
       unit: "share",
       floor: 0.02,
@@ -524,10 +524,10 @@ function sections(report: Report): Embed[] {
   add(
     "Failed turns",
     failures.map((row) =>
-      statusLine(row, `${group(row)}${row.metric === "failed turns" ? "" : " OpenBot causes only"}`),
+      statusLine(row, `${group(row)}${row.metric === "failed turns" ? "" : " BrewBot causes only"}`),
     ),
     failures,
-    `Providers with ${MIN_TURNS_FOR_SHARE} turns or more in both releases. OpenBot causes leave out limits, sign-in, network and provider outages.`,
+    `Providers with ${MIN_TURNS_FOR_SHARE} turns or more in both releases. BrewBot causes leave out limits, sign-in, network and provider outages.`,
   );
   if (report.risenErrorCodes !== null) {
     const errors = of("errors");
@@ -711,7 +711,7 @@ async function buildReport(connection: Connection): Promise<Report | null> {
 
 function buildDirectory(): string {
   const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-  return join(projectRoot, ".openbot-build", "release-regression");
+  return join(projectRoot, ".brewbot-build", "release-regression");
 }
 
 async function writeReport(report: Report): Promise<string> {

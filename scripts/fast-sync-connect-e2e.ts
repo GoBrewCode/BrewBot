@@ -30,14 +30,14 @@ import { TeamWebRtcPayloadDecoder } from "../packages/team-client/src/webrtc-fra
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api-server";
 
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", "fast-sync-connect-e2e");
+const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", "fast-sync-connect-e2e");
 const REPORT_FILE = join(REPORT_DIRECTORY, "report.json");
 const APP_VERSION = "0.0.0-e2e";
 const ROUND_TRIP_MS = 60;

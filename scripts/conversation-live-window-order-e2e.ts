@@ -12,10 +12,10 @@ import {
 } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/conversation-live-window-order-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/conversation-live-window-order-e2e");
 const UPDATES = 150;
 const SENDS = 6;
 const OLD_TURN = "turn-old";

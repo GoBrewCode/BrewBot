@@ -354,7 +354,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
 
   const isFaded = (row: number) => hover.active() !== null && hover.active() !== row;
   const segmentClass = (segment: RadialSegment) => [
-    "openbot-chart-radial-segment",
+    "brewbot-chart-radial-segment",
     { "is-faded": isFaded(segment.row), "is-dimmed": series.isDimmed(segment.series) },
   ];
 
@@ -370,11 +370,11 @@ export function RadialBarChart(props: RadialBarChartProps) {
   const centerSize = () => frame().inner * 2 - CENTER_INSET;
 
   return (
-    <figure class="openbot-chart openbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart brewbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={showLegend(props)} series={series} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
         role="img"
         aria-label={props.title}
@@ -391,13 +391,13 @@ export function RadialBarChart(props: RadialBarChartProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="ring" />}>
           <Show when={frame().outer > frame().inner}>
-            <svg class="openbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
               <g transform={`translate(${frame().cx},${frame().cy})`}>
                 <Switch>
                   <Match when={variant() === "bars"}>
                     <Show when={props.valueAxis !== false}>
                       <For each={gridRings()} keyed={false}>
-                        {(ring) => <path class="openbot-chart-radial-grid" d={ring().d} />}
+                        {(ring) => <path class="brewbot-chart-radial-grid" d={ring().d} />}
                       </For>
                     </Show>
                     <For each={barSegments()} keyed={false}>
@@ -409,7 +409,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
                       {(track) => (
                         <path
                           class={[
-                            "openbot-chart-radial-track openbot-chart-radial-ring",
+                            "brewbot-chart-radial-track brewbot-chart-radial-ring",
                             { "is-faded": isFaded(track().row) },
                           ]}
                           d={track().d}
@@ -424,11 +424,11 @@ export function RadialBarChart(props: RadialBarChartProps) {
                 </Switch>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <Show when={variant() === "bars" && props.valueAxis !== false}>
                 <For each={gridRings()} keyed={false}>
                   {(ring) => (
-                    <span class="openbot-chart-radial-label" style={{ transform: ring().transform }}>
+                    <span class="brewbot-chart-radial-label" style={{ transform: ring().transform }}>
                       {ring().text}
                     </span>
                   )}
@@ -438,7 +438,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
                 {(label) => (
                   <span
                     class={[
-                      "openbot-chart-radial-label",
+                      "brewbot-chart-radial-label",
                       { "is-active": hover.active() === label().row, "is-faded": isFaded(label().row) },
                     ]}
                     style={{ transform: label().transform }}

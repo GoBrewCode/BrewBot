@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { installFakeAgent, readJsonl, waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-check-approval-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-check-approval-e2e");
 const SITE = "shop.example.test";
 const root = await mkdtemp(join(tmpdir(), "openbot-check-approval-"));
 const home = join(root, "home");
@@ -21,13 +21,13 @@ process.env.XDG_STATE_HOME = join(home, ".local/state");
 mkdirSync(home, { recursive: true });
 const executable = join(root, "bin", "opencode");
 await installFakeAgent(executable, "opencode-takeover", { FAKE_LOG: log });
-process.env.OPENBOT_OPENCODE_PATH = executable;
+process.env.BREWBOT_OPENCODE_PATH = executable;
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const tabs: BrowserTab[] = [];
 const unused = () => Effect.die(new Error("Not used by this check."));

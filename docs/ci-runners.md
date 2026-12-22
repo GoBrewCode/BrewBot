@@ -174,8 +174,8 @@ restarting a slot (`StartLimitIntervalSec=0`). When a slot cannot
 register or start a VM, or the VM ran no job, `slot.sh` counts a failure in
 `$STATE/vms/slot<N>.failures` and waits 10 s before the next start, then longer, up to 5 minutes,
 so a GitHub outage or a broken image does not use up the token's API limit. A VM that ran a job
-clears the count. The guest writes `OPENBOT_CI_JOB_RAN` (a runner `Worker_*.log` exists) or
-`OPENBOT_CI_NO_JOB` to its second serial port, `$STATE/vms/slot<N>.result`. An image from before
+clears the count. The guest writes `BREWBOT_CI_JOB_RAN` (a runner `Worker_*.log` exists) or
+`BREWBOT_CI_NO_JOB` to its second serial port, `$STATE/vms/slot<N>.result`. An image from before
 this marker writes nothing; then a VM that ran 20 s or more counts as a job. Do not use `RestartSteps` for this: systemd counts each normal exit too and never resets
 the count, so after 6 jobs each slot waited 5 minutes between jobs. All slots together get one third of
 the CPU when `system.slice`, where the other services run, also needs it. The units have

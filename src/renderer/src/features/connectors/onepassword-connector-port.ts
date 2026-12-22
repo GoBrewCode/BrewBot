@@ -7,7 +7,7 @@ export type OnePasswordConnectorPort = Omit<
 >;
 
 export function onePasswordConnectorPort(): OnePasswordConnectorPort {
-  return window.openbot.onePasswordConnector;
+  return window.brewbot.onePasswordConnector;
 }
 
 export type HostOnePasswordActions = Pick<OnePasswordConnectorPort, "status" | "connectWithToken" | "disconnect">;
@@ -69,7 +69,7 @@ export function hostOnePasswordConnectorPort(serverId: () => string | undefined)
     if (!id) throw new Error(sourceText("error.team.connectorsUnsupported"));
     return id;
   };
-  const api = () => window.openbot.onePasswordConnector;
+  const api = () => window.brewbot.onePasswordConnector;
   return polledOnePasswordConnectorPort({
     status: async () => api().hostStatus(server()),
     connectWithToken: async (token) => api().hostConnectWithToken({ token }, server()),

@@ -12,7 +12,7 @@ import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/
 import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/dashboard-number-forms-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/dashboard-number-forms-e2e");
 const { values: options } = parseArgs({
   options: { "user-data": { type: "string" }, "agent-id": { type: "string", default: "agent-number-forms" } },
 });

@@ -853,7 +853,7 @@
     "date": "2026-11-19",
     "notices": [
       "Atualize também para esta versão cada servidor em que você entrou. Em um servidor, as pequenas cópias das imagens do canvas do fluxo de trabalho, as durações de vídeo personalizadas e os agentes que concluem um pedido sem \"continuar\" funcionam só quando o servidor tem esta versão.",
-      "No Linux, se o BrewBot continuar lento depois da atualização, apague o arquivo `~/.config/OpenBot/gpu-crash.json` e abra o BrewBot de novo.",
+      "No Linux, se o BrewBot continuar lento depois da atualização, apague o arquivo `~/.config/BrewBot/gpu-crash.json` e abra o BrewBot de novo.",
       "Se você definiu o Raciocínio em Configurações do provedor para um agente Mistral, selecione o nível de novo no menu Esforço e redefina a linha antiga de Raciocínio."
     ],
     "groups": [

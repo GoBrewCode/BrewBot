@@ -4,13 +4,13 @@ export function AIAgentsForContentCreation() {
   return (
     <>
       <p>
-        Say you’re writing a short guide for new teammates on when to start a new thread in OpenBot. You need someone to
+        Say you’re writing a short guide for new teammates on when to start a new thread in BrewBot. You need someone to
         check what the app actually keeps, someone to explain it in plain English and someone to catch any claims the
-        sources don’t support. Here’s how to use three AI agents for content creation and keep their work in one OpenBot
+        sources don’t support. Here’s how to use three AI agents for content creation and keep their work in one BrewBot
         channel.
       </p>
 
-      <h2>1. Set up three agents on the same OpenBot server</h2>
+      <h2>1. Set up three agents on the same BrewBot server</h2>
 
       <p>
         In the desktop app, select the computer or server where the agents will work together. Open its{" "}
@@ -30,7 +30,7 @@ export function AIAgentsForContentCreation() {
         <tbody>
           <tr>
             <td>Researcher</td>
-            <td>ChatGPT, which runs Codex in OpenBot</td>
+            <td>ChatGPT, which runs Codex in BrewBot</td>
             <td>Check the sources and save findings with links and checked dates.</td>
           </tr>
           <tr>
@@ -49,7 +49,7 @@ export function AIAgentsForContentCreation() {
       <p>
         For help with the reviewer’s account or CLI, see{" "}
         <Link to="/providers/$slug" params={{ slug: "grok" }}>
-          how to connect Grok Build in OpenBot
+          how to connect Grok Build in BrewBot
         </Link>
         . You can try the same setup with the providers you already have. The three roles stay the same.
       </p>
@@ -66,8 +66,8 @@ export function AIAgentsForContentCreation() {
       </p>
 
       <p>
-        Ask Researcher to make a subfolder called <code>content-desk</code> in OpenBot’s shared folder and save your
-        task there as <code>brief.md</code>. For this example, ask for a short how-to for someone who’s used OpenBot
+        Ask Researcher to make a subfolder called <code>content-desk</code> in BrewBot’s shared folder and save your
+        task there as <code>brief.md</code>. For this example, ask for a short how-to for someone who’s used BrewBot
         once, with one example of when to start a new thread. Ask Researcher to reply with the full path to the project
         folder on the computer or server running the agents. Paste that path into each message below so all three agents
         open the same files. Keep decisions in the brief or in the channel so the next agent can find them.
@@ -83,13 +83,13 @@ export function AIAgentsForContentCreation() {
       <ol>
         <li>
           <strong>@Researcher</strong> — “Use <code>content-desk/brief.md</code> to check when to start a new thread in
-          OpenBot and what files the same agent can use afterward. Start with OpenBot 101 and the workspace vs. chat
+          BrewBot and what files the same agent can use afterward. Start with BrewBot 101 and the workspace vs. chat
           history guide. Save the findings and source links to <code>content-desk/evidence.md</code>. Flag anything the
           sources don’t establish.”
         </li>
         <li>
           <strong>@Writer</strong> — “Read <code>content-desk/brief.md</code> and <code>content-desk/evidence.md</code>.
-          Write a short guide for a teammate who’s used OpenBot once. Give them one example of a task that deserves its
+          Write a short guide for a teammate who’s used BrewBot once. Give them one example of a task that deserves its
           own thread. Save the draft to <code>content-desk/draft.md</code>.”
         </li>
         <li>
@@ -113,13 +113,13 @@ export function AIAgentsForContentCreation() {
       </p>
 
       <p>
-        OpenBot passes messages between the agents. Each agent runs its own turn through the provider you configured for
+        BrewBot passes messages between the agents. Each agent runs its own turn through the provider you configured for
         it, using that provider’s sign-in or API key. To share the research with another agent, point it to the saved
         evidence file in the request.
       </p>
 
       <p>
-        You can use <Link to="/providers">OpenBot’s provider guides</Link> for account setup and{" "}
+        You can use <Link to="/providers">BrewBot’s provider guides</Link> for account setup and{" "}
         <Link to="/guides/$slug" params={{ slug: "ai-agent-workflows" }}>
           the AI agent workflows guide
         </Link>{" "}

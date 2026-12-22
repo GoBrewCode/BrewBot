@@ -1,6 +1,6 @@
 ---
 name: release-upgrade-safety
-description: Audit a pending OpenBot release for upgrade and data-loss hazards before the version is bumped or tagged. Use when asked to cut a release, create or bump a version, prepare a tag, or check whether a change is safe to ship to installed users.
+description: Audit a pending BrewBot release for upgrade and data-loss hazards before the version is bumped or tagged. Use when asked to cut a release, create or bump a version, prepare a tag, or check whether a change is safe to ship to installed users.
 ---
 
 # Release upgrade safety
@@ -98,9 +98,9 @@ audit delegates a check to can be dismissed by the bucket its file lives in.**
   `userData` does. Route it through gate B.
 - **The tests a gate relies on.** "Not in the shipped app" is true of every test and irrelevant for
   these, because a gate that delegates its check to a test inherits that test's weakening.
-  `openbot-database-schema-parity.test.ts` is the whole mechanical half of gate A's DDL rule,
+  `brewbot-database-schema-parity.test.ts` is the whole mechanical half of gate A's DDL rule,
   and `scripts/frozen-migrations.ts` (`bun run check:migrations`) is the whole frozen-file rule;
-  `openbot-database.test.ts` carries the downgrade guard; `ipc-channel-coverage.test.ts` is gate D's
+  `brewbot-database.test.ts` carries the downgrade guard; `ipc-channel-coverage.test.ts` is gate D's
   only static link between main and preload. Gates C and F have no test; they use a manual check.
   A change that makes one of those assertions vacuous passes every later gate, and once it is tagged the weakening is behind the
   range every future audit starts from. Route a modification or deletion of one through the gate
@@ -127,7 +127,7 @@ Load a gate's reference when its trigger fires, not before. The trigger sets are
 a gate can be selected without opening anything:
 
 - **A. SQLite schema** → [gate-a-sqlite.md](references/gate-a-sqlite.md)
-  `src/backend/migrations/`, `src/backend/openbot-database-schema.ts`,
+  `src/backend/migrations/`, `src/backend/brewbot-database-schema.ts`,
   `src/backend/openbot-database-schema-history.json`, `src/backend/database/`, and the frozen
   migration check (`scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts`).
 - **B. On-disk state outside SQLite** → [gate-b-on-disk-state.md](references/gate-b-on-disk-state.md)
@@ -143,7 +143,7 @@ a gate can be selected without opening anything:
   audit defers its compatibility matrix to.
 - **D. IPC channels** → [gate-d-ipc.md](references/gate-d-ipc.md)
   `packages/contracts/src/ipc-endpoints.ts` **or any of its mirrors** — `src/main/index.ts`,
-  `src/main/ipc/`, `src/preload/index.ts`, `src/renderer/src/preview/mock-openbot.ts`. Deleting a
+  `src/main/ipc/`, `src/preload/index.ts`, `src/renderer/src/preview/mock-brewbot.ts`. Deleting a
   handler or an `invoke` breaks a live channel without touching the list at all.
 - **E. Account Worker** → [gate-e-account-worker.md](references/gate-e-account-worker.md)
   any change under `apps/auth-api/migrations/`, any non-UI file under `apps/auth-api/src/`, and the
@@ -193,7 +193,7 @@ bun run pin:opencode-runtime
 Ask two questions and report the answers with the table:
 
 - **Has the pinned version a published security fix?** If so, moving the pin is part of this
-  release, not the next one. A user cannot update Bun themselves: OpenBot downloaded it, OpenBot
+  release, not the next one. A user cannot update Bun themselves: BrewBot downloaded it, BrewBot
   owns it.
 - **Did the range move a pin?** Then read the diff as a dependency change. A moved `assetSha256`
   with an unmoved `version` is a stop and needs a human: the registry does not rewrite a published

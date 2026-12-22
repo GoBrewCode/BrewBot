@@ -10,6 +10,7 @@ import { Effect, Result, Schema } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { messagingIdempotencyKey } from "../src/backend/messaging/messaging-idempotency";
@@ -21,11 +22,10 @@ import {
   whatsAppAgentDriver,
   whatsAppAgentWorkspaceId,
 } from "../src/backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { parseConnectWhatsAppAgentInput } from "../src/main/ipc/messaging-inputs";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-whatsapp-agent-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/messaging-whatsapp-agent-e2e");
 const REPORT = join(OUT, "report.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-whatsapp-agent-e2e-"));
 const userData = join(root, "user-data");
@@ -506,16 +506,16 @@ try {
           ),
         "a read mark with typing",
       );
-      assert.equal(platform.textsToOwner().length, 0, "OpenBot posted a status message to the owner.");
+      assert.equal(platform.textsToOwner().length, 0, "BrewBot posted a status message to the owner.");
       const request = mailbox.unresolvedMessagingDeliveries(link.linkId)[0];
       assert.ok(request, "No request waits in the owner's chat.");
       const prepared = await runCauseEffect(
         agents.messaging.prepare({ delivery: request.delivery, managedAttachments: [] }),
       );
       const prompt = prepared?.text ?? "";
-      assert.ok(prompt.includes("Message from the OpenBot user"), "The prompt does not say the user wrote it.");
+      assert.ok(prompt.includes("Message from the BrewBot user"), "The prompt does not say the user wrote it.");
       assert.ok(prompt.includes("WhatsApp agent"), "The prompt does not name the WhatsApp agent chat.");
-      assert.ok(!prompt.includes("This person is not the OpenBot user"), "The prompt treats the owner as a stranger.");
+      assert.ok(!prompt.includes("This person is not the BrewBot user"), "The prompt treats the owner as a stranger.");
       const saved = credentials.get(connectionId(agents));
       assert.equal(saved?.whatsappAgentOwnerId, OWNER, "The owner id is not saved for later posts.");
       return { agentId: link.agentId, offset: saved?.whatsappAgentOffset };
@@ -603,7 +603,7 @@ try {
         () => platform.statuses.find((status) => status.message_id === "wamid.busy-3" && status.status === "read"),
         "a read mark on the joined message",
       );
-      assert.deepEqual(platform.textsToOwner().slice(sent), [], "OpenBot posted a status message.");
+      assert.deepEqual(platform.textsToOwner().slice(sent), [], "BrewBot posted a status message.");
       clearQueue(agents, mailbox);
       return { requests: open.length };
     });
@@ -629,7 +629,7 @@ try {
       );
       const texts = platform.sent.slice(sent).map((entry) => entry.text?.body ?? "");
       assert.equal(received(agents, "wamid.edit-3"), false, "The third message reached the agent.");
-      assert.deepEqual(texts, [busy], "OpenBot posted a different status message.");
+      assert.deepEqual(texts, [busy], "BrewBot posted a different status message.");
       assert.ok(
         !platform.statuses.some((status) => status.message_id === "wamid.edit-3"),
         "The refused message got a read mark.",
@@ -725,7 +725,7 @@ try {
       );
       const polls = platform.polls.length;
       await new Promise((resume) => setTimeout(resume, 1_000));
-      assert.equal(platform.polls.length, polls, "OpenBot still polls after the disconnect.");
+      assert.equal(platform.polls.length, polls, "BrewBot still polls after the disconnect.");
       return { polls };
     });
   });

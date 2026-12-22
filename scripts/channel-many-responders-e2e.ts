@@ -4,7 +4,7 @@ import { CHANNEL_ROUTING_EVENT_ITEM_TYPE_PREFIX, type ChannelPage, type ChannelT
 import { translateFor } from "@brewbot/i18n";
 import { ChannelClient, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-many-responders-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-many-responders-e2e");
 const UI_WAIT_MS = 15_000;
 const english = translateFor("en");
 

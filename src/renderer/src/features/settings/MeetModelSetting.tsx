@@ -79,7 +79,7 @@ export function MeetModelSetting(props: MeetModelSettingProps) {
     const callId = props.callId;
     if (modelId) setSaving(true);
     try {
-      const request = props.request ?? window.openbot.agent.meetModelSettings;
+      const request = props.request ?? window.brewbot.agent.meetModelSettings;
       const snapshot = await request(modelId ? { callId, modelId } : { callId }, props.serverId);
       if (run !== generation) return;
       setSettings(snapshot);

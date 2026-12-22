@@ -11,7 +11,7 @@ const PROCESS_GUARD_MS = 180_000;
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const label = process.argv.find((item) => item.startsWith("--label="))?.slice("--label=".length) ?? "after";
 if (!/^[a-z0-9-]+$/u.test(label)) throw new Error("--label takes lowercase letters, digits and hyphens.");
-const outputRoot = join(projectRoot, ".openbot-build/browser-snapshot-diff");
+const outputRoot = join(projectRoot, ".brewbot-build/browser-snapshot-diff");
 const reportPath = join(outputRoot, `${label}.json`);
 const buildRoot = await mkdtemp(join(tmpdir(), "openbot-snapshot-diff-"));
 const runId = randomUUID();

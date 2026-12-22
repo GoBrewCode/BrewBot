@@ -133,9 +133,9 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Model tidak memilih label atau orang dari repositori ini.",
   "error.workflow.githubNotConnected": "Hubungkan GitHub di komputer yang menjalankan alur kerja ini.",
   "error.workflow.githubNoAccess":
-    "GitHub App OpenBot tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
+    "GitHub App BrewBot tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubNoWrite":
-    "GitHub App OpenBot tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
+    "GitHub App BrewBot tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubLocked": "Percakapan ini terkunci di GitHub.",
   "error.workflow.githubRefused": "GitHub menolak perubahan: {detail}",
   "error.workflow.githubUnreachable": "BrewBot gagal menghubungi GitHub. Jalankan langkah ini lagi.",

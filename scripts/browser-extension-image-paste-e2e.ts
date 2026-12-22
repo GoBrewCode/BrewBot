@@ -9,7 +9,7 @@ import { chromium, type Locator, type Page } from "playwright-core";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "browser-extension-image-paste-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 mkdirSync(OUT, { recursive: true });
 const UI_WAIT_MS = 30_000;
@@ -47,7 +47,7 @@ const report: Report = { agentId, pageErrors: [], screenshots: [], passed: false
 const host = await connectChannelE2e(NAME);
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: authApi },
+  env: { ...process.env, VITE_BREWBOT_API_URL: authApi },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
@@ -136,7 +136,7 @@ try {
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker", { timeout: UI_WAIT_MS }));
   const extensionId = new URL(worker.url()).host;
   const agentName = await host.page.evaluate(
-    async (id) => (await window.openbot.agent.listAgents()).find((entry) => entry.id === id)?.name ?? "",
+    async (id) => (await window.brewbot.agent.listAgents()).find((entry) => entry.id === id)?.name ?? "",
     agentId,
   );
   assert.ok(agentName, "The host has no agent with this id.");
@@ -189,7 +189,7 @@ try {
   const mainChat = await waitFor(
     host.page,
     "the host has the main chat message with the image",
-    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.openbot.agent.readConversation(id), agentId),
+    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId),
     (snapshot) => hasImage(snapshot.messages.find((message) => message.text.includes(chatText))),
   );
   report.mainChat = {
@@ -200,7 +200,7 @@ try {
   await shot(page, "2-main-chat-sent");
 
   const before = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), agentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId)).tasks.map((entry) => entry.id),
   );
   await page.getByRole("button", { name: english("extension.chat.threadsMenu", { name: agentName }) }).click();
   await page.getByRole("menuitem", { name: english("extension.chat.newThread") }).click();
@@ -211,7 +211,7 @@ try {
   const tasks = await waitFor(
     host.page,
     "the host lists the new thread",
-    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.openbot.agent.listTasks(id), agentId),
+    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId),
     (snapshot) => snapshot.tasks.some((task) => !before.has(task.id)),
     90_000,
   );
@@ -221,7 +221,7 @@ try {
     host.page,
     "the thread has the message with the image",
     (): Promise<ConversationSnapshot> =>
-      host.page.evaluate((value) => window.openbot.agent.readTask(value), { agentId, taskId: task.id }),
+      host.page.evaluate((value) => window.brewbot.agent.readTask(value), { agentId, taskId: task.id }),
     (snapshot) => hasImage(snapshot.messages.find((message) => message.text.includes(threadText))),
   );
   report.thread = {
@@ -243,7 +243,7 @@ try {
   const channels = await waitFor(
     host.page,
     "the host has the channel",
-    () => host.page.evaluate(() => window.openbot.agent.listChannels()),
+    () => host.page.evaluate(() => window.brewbot.agent.listChannels()),
     (value) => value.some((channel) => channel.name === channelName),
   );
   channelId = channels.find((channel) => channel.name === channelName)?.id ?? null;
@@ -254,7 +254,7 @@ try {
   const channelPage = await waitFor(
     host.page,
     "the channel has the image-only message",
-    () => host.page.evaluate((id) => window.openbot.agent.readChannel({ channelId: id }), channelId ?? ""),
+    () => host.page.evaluate((id) => window.brewbot.agent.readChannel({ channelId: id }), channelId ?? ""),
     (value) => value.messages.some((entry) => entry.author.kind === "member" && hasImage(entry.message)),
   );
   const own = channelPage.messages.find((entry) => entry.author.kind === "member" && hasImage(entry.message));
@@ -278,7 +278,7 @@ try {
   throw error;
 } finally {
   if (channelId)
-    await host.page.evaluate((id) => window.openbot.agent.deleteChannel(id), channelId).catch(() => undefined);
+    await host.page.evaluate((id) => window.brewbot.agent.deleteChannel(id), channelId).catch(() => undefined);
   const path = writeReport(NAME, report);
   process.stdout.write(`${path}\n`);
   await context.close().catch(() => undefined);

@@ -798,7 +798,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.title": "Bitwarden",
   "mobile.server.connectors.bitwarden.description": "在 {host} 上用 Bitwarden 或 Vaultwarden 填充瀏覽器登入資訊。",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} 使用自己的 Bitwarden CLI 登入。請在你的保險庫中建立一個名為 Shared with OpenBot 的資料夾，只把允許助手使用的登入資訊放進去。在網頁版保險庫中開啟「設定 › 安全 › 金鑰」，檢視你的 API 金鑰。",
+    "{host} 使用自己的 Bitwarden CLI 登入。請在你的保險庫中建立一個名為 Shared with BrewBot 的資料夾，只把允許助手使用的登入資訊放進去。在網頁版保險庫中開啟「設定 › 安全 › 金鑰」，檢視你的 API 金鑰。",
   "mobile.server.connectors.bitwarden.serverUrl": "伺服器地址",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden，或你的 Vaultwarden 伺服器地址。{host} 必須能透過 HTTPS 訪問它。",
@@ -811,7 +811,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connecting": "正在連線…",
   "mobile.server.connectors.bitwarden.connectingBody": "{host} 正在登入 Bitwarden。首次登入可能需要幾分鐘。",
   "mobile.server.connectors.bitwarden.folderTitle": "共享資料夾",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "Bitwarden 中的資料夾",
   "mobile.server.connectors.bitwarden.folderFooter":
     "在 Bitwarden 中把登入資訊移入該資料夾，助手即可用它登入。移出後即停止。",
@@ -831,11 +831,11 @@ export const messages = {
   "mobile.server.connectors.github.accountTitle": "帳戶",
   "mobile.server.connectors.github.connectedAs": "目前帳號 @{login}",
   "mobile.server.connectors.github.chooseRepositories": "挑選儲存庫",
-  "mobile.server.connectors.github.repositoriesFooter": "助手只能使用已安裝 OpenBot GitHub 應用的儲存庫。",
+  "mobile.server.connectors.github.repositoriesFooter": "助手只能使用已安裝 BrewBot GitHub 應用的儲存庫。",
   "mobile.server.connectors.github.repositoriesTitle": "儲存庫",
   "mobile.server.connectors.github.repositoriesLoading": "正在讀取 GitHub 上的儲存庫",
   "mobile.server.connectors.github.repositoriesFailed": "BrewBot 讀取不到 GitHub 上的儲存庫。",
-  "mobile.server.connectors.github.noRepositories": "OpenBot GitHub 應用尚未安裝到任何儲存庫。",
+  "mobile.server.connectors.github.noRepositories": "BrewBot GitHub 應用尚未安裝到任何儲存庫。",
   "mobile.server.connectors.github.moreRepositories": {
     other: "另外還有 {count} 個儲存庫",
   },
@@ -1319,7 +1319,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "壓縮聊天的大小",
   "mobile.server.providers.compactWindowHint":
     "當聊天達到此大小時，Claude Code 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "當聊天達到此大小時，BrewBot 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
   "mobile.server.providers.compactWindowDefault": "Claude Code 預設",
   "mobile.server.providers.compactWindowModelLimit": "模型上限",

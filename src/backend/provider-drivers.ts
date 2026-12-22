@@ -211,7 +211,7 @@ const CLI_LOGIN_TIMEOUT_MS = 10 * 60_000;
 const CODEX_KEY_CHECK_TIMEOUT_MS = 15_000;
 
 const CURSOR_KEY_ACCOUNTS_MIN_VERSION = "2026.10.01";
-const OPENCODE_ACCOUNT_KEY_VARIABLE = "OPENBOT_OPENCODE_GO_KEY";
+const OPENCODE_ACCOUNT_KEY_VARIABLE = "BREWBOT_OPENCODE_GO_KEY";
 const NO_OPENCODE_USAGE: AccountRateLimitsReadResult = { rateLimits: null, rateLimitsByLimitId: null };
 
 export interface ProviderHomeAccountSupport {
@@ -408,7 +408,7 @@ function antigravitySettingsUnreadable(appDataDir: string): boolean {
   }
 }
 
-const ANTIGRAVITY_ENV = { WSL_DISTRO_NAME: "OpenBot", ...ANTIGRAVITY_UPDATE_ENV };
+const ANTIGRAVITY_ENV = { WSL_DISTRO_NAME: "BrewBot", ...ANTIGRAVITY_UPDATE_ENV };
 
 const ANTIGRAVITY_APP_DATA = "antigravity-acp";
 
@@ -932,7 +932,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     },
     resolveCli: resolveCodexCli,
     createClient: (cli, requestTimeoutMs, context) => {
-      const { SSL_CERT_FILE: _openBotRoots, ...serverEnvironment } = context.serverEnvironment ?? {};
+      const { SSL_CERT_FILE: _brewBotRoots, ...serverEnvironment } = context.serverEnvironment ?? {};
       const variables = context.providerEnvironment?.("codex") ?? {};
       const overrides = codexVariableOverrides(variables);
       return new CodexAppServerClient(

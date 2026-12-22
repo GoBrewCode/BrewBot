@@ -1,7 +1,7 @@
 import type { ConversationMessage, ConversationTurnTrace } from "@brewbot/contracts/ipc";
 import type { WebRuntimeFactory } from "../features/web-client/web-client-context";
 import type { WebWorkspaceRuntime } from "../features/web-client/web-runtime";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 import { mockWebRuntimeFor } from "./mock-web-runtime";
 
 interface WebBench {

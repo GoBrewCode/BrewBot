@@ -1,9 +1,9 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { ChannelMemory } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { withTransaction } from "./database/sqlite-transaction";
 import { MemoryStore, type MemoryTables, normalizeMemoryText } from "./memory-store";
-import type { BrewBotDatabase } from "./openbot-database";
 
 const CHANNEL_MEMORY_TABLES: MemoryTables = {
   table: "projection_channel_memories",

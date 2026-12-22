@@ -13,7 +13,7 @@ export function devFeatureOverride(feature: MobileFeature): boolean | null {
     feature === "browser" &&
     process.env.EXPO_OS === "android" &&
     !process.env.EXPO_PUBLIC_APP_ENV &&
-    process.env.EXPO_PUBLIC_OPENBOT_ANDROID_TEST_BROWSER === "1"
+    process.env.EXPO_PUBLIC_BREWBOT_ANDROID_TEST_BROWSER === "1"
   ) {
     return true;
   }

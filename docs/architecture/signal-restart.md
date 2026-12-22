@@ -314,7 +314,7 @@ Limits:
 service that runs the real `RemoteControlPlane` on a migrated SQLite database. It checks the switch
 absent, `off`, `on` and `drain`, a socket with no claim on `b`, webhooks to both homes, a Telegram
 link, a resume on `b` and an `entry` request. It writes
-`.openbot-build/signal-host-home-ingress/report.json`.
+`.brewbot-build/signal-host-home-ingress/report.json`.
 
 ## Ingress resume
 
@@ -351,7 +351,7 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
   move is not delivered.
 
 `scripts/signal-ingress-resume-e2e.ts` tests this with the real `SignalIngress` and two handoffs and a
-cold start. It writes `.openbot-build/signal-ingress-resume/report.json`.
+cold start. It writes `.brewbot-build/signal-ingress-resume/report.json`.
 
 ## Metrics
 

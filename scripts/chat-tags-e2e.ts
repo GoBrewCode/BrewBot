@@ -45,23 +45,23 @@ const session = await connectChannelE2e("chat-tags-e2e");
 const { page } = session;
 
 const bridge = {
-  agents: () => page.evaluate(() => window.openbot.agent.listAgents()),
-  main: (): Promise<ConversationSnapshot> => page.evaluate((id) => window.openbot.agent.readConversation(id), agentId),
+  agents: () => page.evaluate(() => window.brewbot.agent.listAgents()),
+  main: (): Promise<ConversationSnapshot> => page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId),
   side: (taskId: string): Promise<ConversationSnapshot> =>
-    page.evaluate((input) => window.openbot.agent.readTask(input), { agentId, taskId }),
+    page.evaluate((input) => window.brewbot.agent.readTask(input), { agentId, taskId }),
   send: (text: string, taskId?: string) =>
-    page.evaluate((input) => window.openbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
+    page.evaluate((input) => window.brewbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
       agentId,
       text,
       ...(taskId ? { taskId } : {}),
     }),
   openTab: (url: string, ownerAgentId: string, ownerThreadId: string) =>
-    page.evaluate((input) => window.openbot.browser.open({ ...input, focus: false }), {
+    page.evaluate((input) => window.brewbot.browser.open({ ...input, focus: false }), {
       url,
       ownerAgentId,
       ownerThreadId,
     }),
-  tabs: () => page.evaluate(() => window.openbot.browser.listTabs()),
+  tabs: () => page.evaluate(() => window.brewbot.browser.listTabs()),
 };
 
 const replyWith = (snapshot: ConversationSnapshot, needles: string[]) =>
@@ -104,7 +104,7 @@ try {
   );
 
   const task = await page.evaluate(
-    (input) => window.openbot.agent.startTask({ ...input, clientMessageId: crypto.randomUUID() }),
+    (input) => window.brewbot.agent.startTask({ ...input, clientMessageId: crypto.randomUUID() }),
     {
       agentId,
       text: `The thread code word is ${words.thread}. Keep it. Reply with the single word ready. Do not use tools.`,
@@ -180,12 +180,12 @@ try {
   report.passed = true;
 } finally {
   for (const tabId of openedTabs) {
-    await page.evaluate((id) => window.openbot.browser.close(id), tabId).catch(() => undefined);
+    await page.evaluate((id) => window.brewbot.browser.close(id), tabId).catch(() => undefined);
   }
   if (taskId) {
     const input = { agentId, taskId };
-    await page.evaluate((value) => window.openbot.agent.stopTask(value), input).catch(() => undefined);
-    await page.evaluate((value) => window.openbot.agent.deleteTask(value), input).catch(() => undefined);
+    await page.evaluate((value) => window.brewbot.agent.stopTask(value), input).catch(() => undefined);
+    await page.evaluate((value) => window.brewbot.agent.deleteTask(value), input).catch(() => undefined);
   }
   writeReport("chat-tags-e2e", report);
   await session.close();

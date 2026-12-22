@@ -16,7 +16,7 @@ import {
 import { Effect } from "effect";
 import { verifyHostKeySignature } from "../src/main/remote-server-host-directory";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/host-key-rotation-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/host-key-rotation-e2e");
 const HOST_LINE = "host-key-rotation ";
 const STEP_DEADLINE_MS = 30_000;
 

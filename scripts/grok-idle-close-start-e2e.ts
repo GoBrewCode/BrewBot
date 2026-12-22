@@ -18,7 +18,7 @@ import {
   writeProviderReport,
 } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-idle-close-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-idle-close-start-e2e");
 const STDIO_SERVER = resolve(import.meta.dirname, "provider-fakes/stdio-mcp-server.ts");
 const MODEL = "grok-fake";
 
@@ -67,7 +67,7 @@ const reopens = (events: readonly string[]) =>
   assert.deepEqual(
     events.filter((event) => event !== "model"),
     ["close", "closed", "resume", "prompt"],
-    "OpenBot must open the session again only after its close ended.",
+    "BrewBot must open the session again only after its close ended.",
   );
 
 const SCENARIOS: Scenario[] = [
@@ -79,7 +79,7 @@ const SCENARIOS: Scenario[] = [
       await resumed;
       return runTurn(client, idle, { model: MODEL, timeoutMs: 15_000 });
     },
-    check: (events) => assert.ok(!events.includes("close"), "OpenBot must not close a session that it resumes."),
+    check: (events) => assert.ok(!events.includes("close"), "BrewBot must not close a session that it resumes."),
   },
   {
     name: "a message waits for the close of its session",

@@ -75,7 +75,7 @@ const BLOCKED_VARIABLES = new Set([
   "COLUMNS",
   "LINES",
 ]);
-const BLOCKED_PREFIXES = ["ELECTRON_", "OPENBOT_DEV_"];
+const BLOCKED_PREFIXES = ["ELECTRON_", "BREWBOT_DEV_"];
 
 function shellEnvironment(source: NodeJS.ProcessEnv): Record<string, string> {
   const environment: Record<string, string> = {};
@@ -86,7 +86,7 @@ function shellEnvironment(source: NodeJS.ProcessEnv): Record<string, string> {
   }
   environment.TERM = "xterm-256color";
   environment.COLORTERM = "truecolor";
-  environment.TERM_PROGRAM = "OpenBot";
+  environment.TERM_PROGRAM = "BrewBot";
   return environment;
 }
 

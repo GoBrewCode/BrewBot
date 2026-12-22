@@ -207,7 +207,7 @@ Test is `openbot-billing-test`, which the preview environment also uses.
    Keep `previous_bookmark` from the result.
 5. Check the result with `bun run api:billing-d1:check` from the repository root, through the
    Dotenvx command (`--env test` for the test database). It compares the main D1 and the billing D1
-   and writes `.openbot-build/billing-d1-check/report.json`. Also count the rows that you expect.
+   and writes `.brewbot-build/billing-d1-check/report.json`. Also count the rows that you expect.
    On the test databases, the check fails with `same: false` also before a restore:
    `BILLING_D1_MODE` is `off` on the test Worker, and the test billing D1 has 3749 load-test rows in
    `credit_ledger` and `credit_grants` that the test main D1 does not have. On test, compare the row
@@ -274,7 +274,7 @@ drill on the test stack. Run it from the repository root through the Dotenvx com
    restore by time gives only step 1.
 5. It removes the drill user, the drill table and the token, and sets `HOST_STATE_MODE` back.
 
-It writes each step, its result and its time to `.openbot-build/truth-restore-drill/report.json`. The
+It writes each step, its result and its time to `.brewbot-build/truth-restore-drill/report.json`. The
 AccountLive and HostState objects of the drill user and host stay, with only drill data. Do not run it
 while a load test or another script changes the test Worker settings.
 

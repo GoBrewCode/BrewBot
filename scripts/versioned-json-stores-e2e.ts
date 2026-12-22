@@ -12,7 +12,7 @@ import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { UserBrowsingLog } from "../src/backend/user-browsing-log";
 import { versionedJsonFallbackPath, versionedJsonLastGoodPath } from "../src/backend/versioned-json-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/versioned-json-stores-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/versioned-json-stores-e2e");
 const FUTURE_VERSION = 99;
 
 interface OpenStore {

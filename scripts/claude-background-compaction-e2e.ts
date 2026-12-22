@@ -21,7 +21,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-background-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-background-compaction-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-background-compaction-"));
 const home = join(root, "home");
 const claudeConfig = join(home, ".claude");
@@ -33,7 +33,7 @@ const THRESHOLD = 800_000;
 const CACHE_EXPIRY_DELAY_MS = 4_000;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -43,7 +43,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { claudeHistoryReader } = await import("../src/backend/claude-history");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const standIn = (logPath: string, releasePath: string) => `#!${process.execPath}
 const fs = require("node:fs");
@@ -69,7 +69,7 @@ const write = (message) => process.stdout.write(JSON.stringify(message) + "\\n")
 const lines = fs.existsSync(transcript)
   ? fs.readFileSync(transcript, "utf8").split("\\n").filter(Boolean).map((line) => JSON.parse(line))
   : [];
-const copy = lines.some((entry) => entry.type === "custom-title" && entry.customTitle === "OpenBot (background compaction)");
+const copy = lines.some((entry) => entry.type === "custom-title" && entry.customTitle === "BrewBot (background compaction)");
 let parentUuid = lines.filter((entry) => typeof entry.uuid === "string" && ["user", "assistant", "system"].includes(entry.type)).at(-1)?.uuid ?? null;
 let contextTokens = fs.existsSync(tokensFile) ? Number(fs.readFileSync(tokensFile, "utf8")) : 0;
 const setTokens = (value) => {
@@ -583,7 +583,7 @@ async function runCase(mode: CaseMode): Promise<CaseReport> {
       if (result.activeSession !== result.copySession)
         failures.push("The active session in the database is not the compacted copy.");
       if (calls.applied.filter(Boolean).length !== 1)
-        failures.push(`OpenBot switched ${calls.applied.filter(Boolean).length} times, not 1.`);
+        failures.push(`BrewBot switched ${calls.applied.filter(Boolean).length} times, not 1.`);
       if (result.copyProcessExited !== true) failures.push("The process that compacted the copy did not stop.");
       const third = log.find((entry) => entry.event === "turn" && entry.prompt.includes("Third message"));
       const fourth = log.find((entry) => entry.event === "turn" && entry.tokens === 150000);

@@ -11,7 +11,7 @@ import { decodeModelListResponse } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/cursor-workspace-trust-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/cursor-workspace-trust-e2e");
 
 interface SessionEntry {
   method: string;
@@ -74,10 +74,10 @@ try {
   report.sessions = await readJsonl<SessionEntry>(sessionLog);
 
   assert.equal(report.modelListError, null, "Cursor lists its models.");
-  assert.deepEqual(report.models, ["auto"], "OpenBot shows the models that Cursor lists.");
+  assert.deepEqual(report.models, ["auto"], "BrewBot shows the models that Cursor lists.");
   assert.equal(report.threadError, null, "A Cursor agent opens a chat in its own folder.");
-  assert.ok(report.agentFolderMarker, "OpenBot trusts the agent folder for Cursor.");
-  assert.equal(report.startFolderMarker, false, "OpenBot does not trust the folder that it runs in.");
+  assert.ok(report.agentFolderMarker, "BrewBot trusts the agent folder for Cursor.");
+  assert.equal(report.startFolderMarker, false, "BrewBot does not trust the folder that it runs in.");
   assert.ok(
     report.sessions.some((entry) => entry.cwd !== agentFolder && entry.cwd !== realpathSync(process.cwd())),
     "Cursor lists its models in a separate empty folder.",

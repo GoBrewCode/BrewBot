@@ -1655,6 +1655,6 @@ body,
   color: var(--brewbot-warning);
 }
 
-.account-login-code-action-change > svg[class~="openbot-icon-arrow-left"]:dir(rtl) {
+.account-login-code-action-change > svg[class~="brewbot-icon-arrow-left"]:dir(rtl) {
   transform: scaleX(-1);
 }

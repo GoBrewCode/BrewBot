@@ -70,7 +70,7 @@ later. The mode does not change these rules.
 ## Check
 
 `bun run test:session-feed-shared` runs two Workers that share one Cache API, as two isolates of one
-location, with a counted D1. It runs the same steps for `off` and for `on`, and writes `.openbot-build/session-feed-shared/report.json`. It checks that:
+location, with a counted D1. It runs the same steps for `off` and for `on`, and writes `.brewbot-build/session-feed-shared/report.json`. It checks that:
 
 - `on` reads D1 once for 8 concurrent lookups (`off`: 8), and makes fewer feed reads in total;
 - `on` does not read D1 while a claim is fresh and the list is usable, and reads it when the claim

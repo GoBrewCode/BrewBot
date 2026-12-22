@@ -7,7 +7,7 @@ import { Option, Schema } from "effect";
 import { freePort } from "./local-ports";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "worker-cost");
+const OUT = join(ROOT, ".brewbot-build", "worker-cost");
 const KEY_ID = "worker-cost-1";
 const EMAIL = "worker-cost@example.test";
 const HOST_ID = "worker-cost-host";

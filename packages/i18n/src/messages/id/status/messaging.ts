@@ -74,7 +74,7 @@ export const messages = {
     "👋 *BrewBot terhubung*\n\nTulis di sini untuk bertanya kepada agen Anda. WhatsApp Orchestrator akan menjawab atau menyerahkan pekerjaan kepada agen yang sesuai.\n\nKirim *stop* untuk menghentikan permintaan.",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot terhubung*\n\nOrang yang Anda izinkan di BrewBot kini dapat mengirim pesan ke nomor ini. Orang baru akan menerima kode. Setujui kode itu di bagian Permintaan di BrewBot.\n\nKirim *stop* untuk menghentikan permintaan.",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "BrewBot lain tertaut ke nomor WhatsApp ini sehingga Anda mungkin menerima dua jawaban. Untuk mengatasinya, buka Perangkat tertaut di WhatsApp pada ponsel Anda dan keluarkan BrewBot yang tidak Anda gunakan.",
   "status.messaging.whatsappPaused":
     "BrewBot berhenti menjawab di sini selama 10 menit karena terlalu banyak pesan masuk dalam waktu singkat. Jika BrewBot lain tertaut ke nomor ini, buka Perangkat tertaut di WhatsApp pada ponsel Anda dan keluarkan BrewBot yang tidak Anda gunakan.",

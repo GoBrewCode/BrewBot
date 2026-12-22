@@ -1,6 +1,6 @@
 # Docker
 
-The OpenBot image is the Linux release, run as a [self-hosted server](self-hosted-server.md) in a
+The BrewBot image is the Linux release, run as a [self-hosted server](self-hosted-server.md) in a
 container. It is a normal Remote host of your account. You use it from the desktop app, the iPhone
 app or `openbot.run/app`. The image is `ghcr.io/openbot-hub/openbot`, for `linux/amd64` and
 `linux/arm64`.
@@ -23,7 +23,7 @@ curl -fsSLO https://raw.githubusercontent.com/openbot-hub/openbot/main/docker/se
 docker run -d --name openbot --restart unless-stopped \
   --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
   --shm-size 1g --stop-timeout 60 \
-  -v openbot-data:/data \
+  -v brewbot-data:/data \
   ghcr.io/openbot-hub/openbot:latest
 docker exec -it openbot openbot login
 ```
@@ -39,7 +39,7 @@ curl -fsSLO https://raw.githubusercontent.com/openbot-hub/openbot/v0.76.1/docker
 Then set `image: ghcr.io/openbot-hub/openbot:0.76.1` in `compose.yaml`, or use
 `ghcr.io/openbot-hub/openbot:0.76.1` in `docker run`.
 
-`openbot login` asks for your email and the code that OpenBot sends to it. An operator who sets up
+`openbot login` asks for your email and the code that BrewBot sends to it. An operator who sets up
 the container for somebody else can use `openbot login --claim` instead (see
 [server claims](self-hosted-server.md#sign-in-with-a-server-claim)). After the sign-in, the
 server shows in the server list of that account. Then connect a provider from the app, as on a
@@ -59,15 +59,15 @@ The options in both examples are necessary:
 | --- | --- |
 | `seccomp=seccomp.json` | The Electron sandbox makes user namespaces. The default seccomp profile of Docker refuses them, and the container stops with a message. See [Security](#security). |
 | `--shm-size 1g` | Chromium uses shared memory. The Docker default of 64 MB is too small. When `/dev/shm` is smaller than 1 GiB, Chromium uses `/tmp`, which is slower. |
-| `--stop-timeout 60` | OpenBot stops its agents and closes its database before it exits. |
-| `-v openbot-data:/data` | All data is in `/data`. Without a volume, it goes away with the container. |
+| `--stop-timeout 60` | BrewBot stops its agents and closes its database before it exits. |
+| `-v brewbot-data:/data` | All data is in `/data`. Without a volume, it goes away with the container. |
 
 For Amazon ECS, see [AWS ECS](aws-ecs.md).
 
-The container publishes no port. OpenBot only connects out: to the account server, to the providers,
+The container publishes no port. BrewBot only connects out: to the account server, to the providers,
 and to Signal and TURN for remote use. The Team API listens on `127.0.0.1` in the container.
 The container does not serve a web interface, except the setup page of
-`OPENBOT_SETUP_PAGE_PORT` (see [Umbrel](umbrel.md#the-setup-page)). Run `openbot login`. Then
+`BREWBOT_SETUP_PAGE_PORT` (see [Umbrel](umbrel.md#the-setup-page)). Run `openbot login`. Then
 sign in to [`openbot.run/app`](https://openbot.run/app) with that account and select the server.
 The image includes no web client for your own domain. Deploy the
 [self-hosted account service](self-hosting.md#what-changes) separately if you need it.
@@ -75,20 +75,20 @@ See that guide for client restrictions.
 
 ## Network
 
-The container uses the Docker bridge network. In the container, OpenBot sees only its bridge
+The container uses the Docker bridge network. In the container, BrewBot sees only its bridge
 address. Devices connect to it through the public address of the host or through TURN. On a public
 server, this is sufficient: a test on a VPS gave the same connection time with the bridge network
 and with host networking.
 
 When the devices are on the same local network or Tailscale tailnet as the host, the bridge network
 can make the connection slow: the container does not see the local or `tailscale0` addresses of the
-host, so devices often use TURN. With host networking, OpenBot sees all addresses of the host, and
+host, so devices often use TURN. With host networking, BrewBot sees all addresses of the host, and
 devices can connect directly. Add `network_mode: host` to the service in `compose.yaml`, or
 `--network host` to `docker run`. Host networking is available on Linux with Docker Engine.
 
 Host networking removes the network isolation of the container:
 
-- Other programs on the host can connect to the listeners of OpenBot on `127.0.0.1`. These
+- Other programs on the host can connect to the listeners of BrewBot on `127.0.0.1`. These
   listeners take tokens and team requests.
 - Agents can connect to the services of the host that listen only on `127.0.0.1`.
 - The virtual displays `:0` and `:1` of the container use abstract X sockets, which are in the
@@ -115,13 +115,13 @@ Public images need no GHCR sign-in. If `latest` or a version without `v` returns
 
 ## Data
 
-`/data` is the home folder of the user `openbot` (UID 1000, GID 1000). OpenBot and its agents run as
+`/data` is the home folder of the user `openbot` (UID 1000, GID 1000). BrewBot and its agents run as
 that user and keep everything there:
 
 | Path | Contents |
 | --- | --- |
-| `/data/.config/OpenBot` | The database `openbot.db`, logs, the downloaded provider runtimes and the browser data. |
-| `/data/OpenBot` | The agent workspaces (`Agents`), `Shared` and `Downloads`. |
+| `/data/.config/BrewBot` | The database `openbot.db`, logs, the downloaded provider runtimes and the browser data. |
+| `/data/BrewBot` | The agent workspaces (`Agents`), `Shared` and `Downloads`. |
 | `/data/.local/share/keyrings`, `/data/.config/openbot-container` | The keyring and its password. The keyring has the key of the encrypted data in `/data`. |
 | `/data/.local/bin` | Programs that you or agents install, for example with `uv` or `pipx`. The image puts this folder on `PATH`. |
 | Other files in `/data` | Provider sign-ins and the files of agent tools, for example `~/.codex` and `~/.claude`. |
@@ -137,7 +137,7 @@ open without its password file. Use one volume for one container at a time.
 For a bind mount, give the folder to the user of the image first:
 
 ```sh
-mkdir openbot-data && sudo chown 1000:1000 openbot-data
+mkdir brewbot-data && sudo chown 1000:1000 brewbot-data
 ```
 
 The data has your account session, your provider sign-ins and your conversations. Protect it as you
@@ -154,11 +154,11 @@ In the container, `openbot status`, `login`, `mobile-connect`, `logout`, `name` 
 | Read the log | `docker logs openbot` |
 | Stop, start, restart | `docker stop openbot`, `docker start openbot`, `docker restart openbot` |
 | Upgrade | `docker compose pull && docker compose up -d`, or pull the image and make the container again with the same volume |
-| Remove | `docker exec openbot openbot logout`, then `docker stop openbot && docker rm openbot`. The data stays in the volume. `docker volume rm openbot-data` deletes it. |
+| Remove | `docker exec openbot openbot logout`, then `docker stop openbot && docker rm openbot`. The data stays in the volume. `docker volume rm brewbot-data` deletes it. |
 
 ## Several instances on one host
 
-`docker/instances/` runs more than one OpenBot container on one Linux host with systemd. Each
+`docker/instances/` runs more than one BrewBot container on one Linux host with systemd. Each
 instance has its own CPU, memory and disk limit, its own data and its own account. Copy the `docker`
 folder of the repository to the host, for example to `/opt/openbot-docker`, and run as root:
 
@@ -170,7 +170,7 @@ folder of the repository to the host, for example to `/opt/openbot-docker`, and 
 
 | Path | Contents |
 | --- | --- |
-| `instances/<name>.env` | The name and the limits of the instance. Change `OPENBOT_CPUS` or `OPENBOT_MEM`, then run `openbot-instance up <name>`. `OPENBOT_DISK` is for information only: a change to it does nothing. |
+| `instances/<name>.env` | The name and the limits of the instance. Change `BREWBOT_CPUS` or `BREWBOT_MEM`, then run `openbot-instance up <name>`. `BREWBOT_DISK` is for information only: a change to it does nothing. |
 | `/srv/openbot/<name>/data.img` | An ext4 image. Its size is the disk limit. `create` reserves all of it on the disk of the host, so the images can never need more space than the host has. |
 | `/srv/openbot/<name>/data` | The mount of the image, which is `/data` in the container. `/etc/fstab` mounts it before Docker starts. `X-fstrim.notrim` stops `fstrim.timer` from freeing the reserved space. |
 | `/srv/openbot/<name>/update-requests` | The update requests of the app. The container writes empty files here. It is a tmpfs of 64 KiB and 16 files, which `/etc/fstab` mounts. |
@@ -179,7 +179,7 @@ folder of the repository to the host, for example to `/opt/openbot-docker`, and 
 The container is `openbot-<name>`. Its root file system is read-only: the container layer is on the
 disk of the host, where Docker on ext4 cannot limit its size. Outside `/data`, the container writes
 only to `tmpfs` folders that count toward the memory limit: `/tmp` (8 GiB), `/var/tmp` (1 GiB),
-`/run/lock` and `/run/openbot`, and to the small tmpfs of its update requests. Before the image is mounted, root owns the folder, so the container cannot write to
+`/run/lock` and `/run/brewbot`, and to the small tmpfs of its update requests. Before the image is mounted, root owns the folder, so the container cannot write to
 `/data` and stops. It never starts with an empty home folder.
 
 ### CPU and memory of the instances
@@ -191,7 +191,7 @@ installs LXCFS with `--enable-cfs` (`lxcfs-openbot.conf`) as its last step; when
 prints a warning and the rest of the setup stays done. When LXCFS runs, `openbot-instance` adds
 `lxcfs.yaml`: the container then reads its own CPU limit in `/proc/cpuinfo`, and its memory limit in
 `/proc/meminfo` and `/proc/swaps`. On cgroup v2, LXCFS 5.0 does not limit the CPU lines of
-`/proc/stat`, which Node's `os.cpus()` counts, so OpenBot limits the Node programs of agents itself
+`/proc/stat`, which Node's `os.cpus()` counts, so BrewBot limits the Node programs of agents itself
 (see [agent processes](hosted-servers.md#memory)). `nproc`, Python's `os.cpu_count()` and other
 programs that read the CPU affinity or `/sys/devices/system/cpu/online` still see the CPUs of the
 host. That file is not mounted: LXCFS lists CPUs 0 to limit-1 in it, but a process still runs on any
@@ -272,7 +272,7 @@ There is no command to remove an instance. To remove one and delete its data: `r
 ### Updates from the app
 
 The owner or an admin updates an instance in Server settings › Updates, or in the update dialog, as on a
-hosted server. The container never gets the Docker socket. OpenBot writes an empty request file to
+hosted server. The container never gets the Docker socket. BrewBot writes an empty request file to
 `/srv/openbot/<name>/update-requests`. `openbot-instance-update@<name>.path` sees it and runs
 `openbot-instance update-request <name>` as root. Root only tests and removes the request; it never
 reads or follows it. It pulls the image of the instance and writes its version to `update-status` only
@@ -280,16 +280,16 @@ when it is newer than the container. For an install, it makes the container agai
 with the same data. It writes the state of the request to `update-status`, which the container mounts
 read-only.
 
-After each download and each start, `openbot-instance` removes the OpenBot images that have no tag
+After each download and each start, `openbot-instance` removes the BrewBot images that have no tag
 and that no container uses (`docker image prune` with the label `org.opencontainers.image.source` of
-OpenBot). Each release adds about 1.4 GB, so without this the disk of the host fills up. Images of
-other programs, tagged images (`OPENBOT_TAG`) and the images that a container uses stay. A host with
+BrewBot). Each release adds about 1.4 GB, so without this the disk of the host fills up. Images of
+other programs, tagged images (`BREWBOT_TAG`) and the images that a container uses stay. A host with
 an older copy of the `docker` folder keeps all old images: copy the new folder to the host, then run
 `docker image prune --filter label=org.opencontainers.image.source=https://github.com/openbot-hub/openbot`
 once.
 
 `setup` installs the units. `create`, `up` and `upgrade` make the folders, add the tmpfs of the
-requests to `/etc/fstab` and enable the path unit of the instance. An instance with `OPENBOT_TAG` in
+requests to `/etc/fstab` and enable the path unit of the instance. An instance with `BREWBOT_TAG` in
 its env file keeps that tag and offers no update in the app. An instance made before this release gets them with `setup`, then
 `openbot-instance upgrade <name>` once. A container started with `docker/compose.yaml` or
 `docker run` has no request folders, so it offers no update in the app.
@@ -305,25 +305,25 @@ archive gives back the same instance, with the same agent, conversation and memo
 Set the folder of the backups in `instances/<name>.env`, then run the first backup as root:
 
 ```sh
-echo OPENBOT_BACKUP_DIR=/var/backups/openbot >>/opt/openbot-docker/instances/main.env
+echo BREWBOT_BACKUP_DIR=/var/backups/openbot >>/opt/openbot-docker/instances/main.env
 /opt/openbot-docker/instances/openbot-instance backup main --verify
 ```
 
 | Setting | Use |
 | --- | --- |
-| `OPENBOT_BACKUP_DIR` | The folder of the backups. Each instance has the folder `<name>` in it. It must not be in the data of an instance, because a backup has the keys of the instance. Use another disk, or copy the folder to another computer. |
-| `OPENBOT_BACKUP_KEEP` | The number of complete backups to keep. The default is 7. An older backup is deleted only after a new one is complete, and with `--verify` only after the new one is verified. |
-| `OPENBOT_BACKUP_MAX_AGE` | Hours. When the newest complete backup is older, `backups` shows it as overdue and exits with 1. |
-| `OPENBOT_BACKUP_WORK` | The folder where `verify` unpacks a backup. The default is `/var/tmp`. It needs free space for the data, and the user of the data must be able to reach it. |
+| `BREWBOT_BACKUP_DIR` | The folder of the backups. Each instance has the folder `<name>` in it. It must not be in the data of an instance, because a backup has the keys of the instance. Use another disk, or copy the folder to another computer. |
+| `BREWBOT_BACKUP_KEEP` | The number of complete backups to keep. The default is 7. An older backup is deleted only after a new one is complete, and with `--verify` only after the new one is verified. |
+| `BREWBOT_BACKUP_MAX_AGE` | Hours. When the newest complete backup is older, `backups` shows it as overdue and exits with 1. |
+| `BREWBOT_BACKUP_WORK` | The folder where `verify` unpacks a backup. The default is `/var/tmp`. It needs free space for the data, and the user of the data must be able to reach it. |
 
-A backup stops the container, waits until OpenBot closes its databases, writes the archive and starts
+A backup stops the container, waits until BrewBot closes its databases, writes the archive and starts
 the container again. The instance is offline while the archive is written. The output and the status
 show how long. A running turn stops, as on a restart. Each backup is a folder `<UTC time>` with:
 
 | File | Contents |
 | --- | --- |
 | `data.tar.zst` | `/data` without `lost+found`. With `gzip` (`data.tar.gz`) when the host has no `zstd`. |
-| `manifest.json` | The OpenBot version and image, the size, the checksum of the archive, the folders in `/data`, the stop and the time offline. |
+| `manifest.json` | The BrewBot version and image, the size, the checksum of the archive, the folders in `/data`, the stop and the time offline. |
 | `required.sha256` | The checksums of `openbot.db`, the keyring, its password and `agent-data.db`. |
 | `instance.env` | A copy of the env file of the instance. |
 | `SHA256SUMS` | The checksums of the other files. |
@@ -335,7 +335,7 @@ than the data uses, the copy stops, or the database or the keyring is missing.
 
 `openbot-instance verify <name> [<backup>]` checks the newest backup or the one given. It needs
 `sqlite3` 3.37 or later on the host. It compares the checksums, unpacks the archive into a temporary
-folder in `OPENBOT_BACKUP_WORK`, and checks that the database, the keyring and its password are there and
+folder in `BREWBOT_BACKUP_WORK`, and checks that the database, the keyring and its password are there and
 are the files that were copied. It runs `PRAGMA integrity_check` on both databases, reads the schema
 version, counts agents, threads, messages, memories and shared tables, and finds shared tables whose
 owner is not an agent of the backup. Nothing in the folder runs: no routine starts and no message goes
@@ -385,35 +385,35 @@ the backup. When it has less, copy the old data to another disk, delete it from
 
 - Start it only when the instance of the backup does not run anywhere else. Two copies would use the
   same server identity and the same account session.
-- `restore` refuses a backup from a newer OpenBot than the image of the instance. Pull a newer image
-  first. An older OpenBot cannot open a database that a newer one migrated. Do not use a backup to go
+- `restore` refuses a backup from a newer BrewBot than the image of the instance. Pull a newer image
+  first. An older BrewBot cannot open a database that a newer one migrated. Do not use a backup to go
   back to an older version.
-- A newer OpenBot migrates the database on its first start. Back up the restored data again before you
+- A newer BrewBot migrates the database on its first start. Back up the restored data again before you
   upgrade when you want to keep the version that the backup had.
 - The provider sign-ins are in the backup. A provider can still ask for a new sign-in when its session
   expired. The account session is in the backup too.
 
 ## Upgrades
 
-When OpenBot cannot start, for example after a failed start of a new image, it stops its start loop
+When BrewBot cannot start, for example after a failed start of a new image, it stops its start loop
 and runs its safe mode: each member's app shows why the server does not start and which version it
 runs. The safe mode opens no database. After one hour it exits, and the restart policy starts the
 container again. A newer image is the fix. See [hosted servers](hosted-servers.md#start-loop).
 
 The entrypoint also starts the [watchdog](hosted-servers.md#watchdog) of the hosted servers. When
 main stops updating its heartbeat file for 10 minutes, for example because its main thread is
-blocked, the watchdog stops OpenBot with `SIGKILL`. The container then exits, and the restart policy
+blocked, the watchdog stops BrewBot with `SIGKILL`. The container then exits, and the restart policy
 starts it again. A blocked main thread cannot answer `docker stop`, so without the watchdog the
 container stayed running and did not answer until someone restarted it.
 
-OpenBot does not update itself in a container. A new image replaces it. An instance of
+BrewBot does not update itself in a container. A new image replaces it. An instance of
 `docker/instances` can ask the host for that from the app, see
-[Updates from the app](#updates-from-the-app). Do not go back to an older tag: an older OpenBot cannot
+[Updates from the app](#updates-from-the-app). Do not go back to an older tag: an older BrewBot cannot
 open a database that a newer one migrated, so it does not start.
 
 ### Select a release in an update script
 
-To control when you upgrade, specify the full version in Compose or set `OPENBOT_TAG` in the
+To control when you upgrade, specify the full version in Compose or set `BREWBOT_TAG` in the
 instance env file. The `latest` tag changes with each published release. The release workflow
 publishes neither `stable` nor a tag for a minor series such as `0.39`.
 
@@ -442,7 +442,7 @@ You can automate the lookup and download. Before you install the image, do these
    - With `docker/compose.yaml` or `docker run`, stop the container. Confirm that it is no longer
      running before you copy the volume. See [Data](#data).
 5. Use the selected image to replace the container. Reuse its volume and runtime options.
-   For `docker/instances`, set `OPENBOT_TAG` in the instance env file and run
+   For `docker/instances`, set `BREWBOT_TAG` in the instance env file and run
    `openbot-instance upgrade <name>`. The command locks the instance to prevent a backup,
    a restore or an update from the app during the upgrade. If you replace the container
    manually, you have no such lock. Before you report success, run `openbot status` and
@@ -470,7 +470,7 @@ sees only the memory of the host, so the guard uses it, and the log has one warn
 
 Main has an OOM score adjustment of 0 in the container, and each process that it starts gets 500.
 So when the container is out of memory, the kernel is more likely to stop a provider CLI, an MCP
-server or an agent tool than OpenBot. Agent processes also run at nice 10, and at the `critical` level
+server or an agent tool than BrewBot. Agent processes also run at nice 10, and at the `critical` level
 main stops leftover agent processes, such as the workers of a build whose parent was stopped. See
 [agent processes](hosted-servers.md#memory). The container does not split its cgroup: agent processes
 share the CPU, disk and memory of the container with main.
@@ -478,16 +478,16 @@ share the CPU, disk and memory of the container with main.
 ## Environment
 
 Pass these with `-e` or the `environment` of the Compose file, never in an image. Agents inherit the
-environment of OpenBot, so they can read these values.
+environment of BrewBot, so they can read these values.
 
 | Variable | Use |
 | --- | --- |
 | `XAI_API_KEY`, `CURSOR_API_KEY`, `CLINE_API_KEY` | A provider API key. |
-| `OPENBOT_CODEX_PATH`, `OPENBOT_CLAUDE_PATH`, `OPENBOT_GROK_PATH`, `OPENBOT_OPENCODE_PATH`, `OPENBOT_CURSOR_PATH`, `OPENBOT_CLINE_PATH`, `OPENBOT_KIMI_PATH`, `OPENBOT_DEVIN_PATH`, `OPENBOT_COPILOT_PATH`, `OPENBOT_MISTRAL_PATH`, `OPENBOT_ANTIGRAVITY_PATH`, `OPENBOT_PI_PATH`, `OPENBOT_MUSE_PATH`, `OPENBOT_HERMES_PATH` | Another provider executable. Mount it read-only in the container. With `OPENBOT_HERMES_PATH`, OpenBot does not offer the Hermes download. |
-| `OPENBOT_AUTH_API_URL` | Another account server, for example a [self-hosted account service](self-hosting.md). |
-| `OPENBOT_REMOTE_SIGNAL_URL` | The Signal of a [self-hosted account service](self-hosting.md#4-start-the-app), as a `wss:` URL. Set it together with `OPENBOT_AUTH_API_URL`. Without that variable, OpenBot does not start. |
-| `OPENBOT_DISPLAY_SIZE` | The size of the virtual display that computer use reads, as `WIDTHxHEIGHT` from 640x480 to 2576x2576. The default is 1280x800. A value that is not valid writes a warning in `docker logs`, and the container starts with 1280x800. See [Display size](self-hosted-server.md#display-size) for when to use 1920x1080. `docker/instances/compose.yaml` does not pass it, so an instance uses 1280x800. |
-| `OPENBOT_SETUP_PAGE_PORT` | A port from 1024 to 65535 for the [setup page](umbrel.md#the-setup-page), which signs the server in from a browser. The Umbrel app sets it. Publish the port only behind a proxy that asks for a password: any client that reaches it can sign in a server that is signed out. |
+| `BREWBOT_CODEX_PATH`, `BREWBOT_CLAUDE_PATH`, `BREWBOT_GROK_PATH`, `BREWBOT_OPENCODE_PATH`, `BREWBOT_CURSOR_PATH`, `BREWBOT_CLINE_PATH`, `BREWBOT_KIMI_PATH`, `BREWBOT_DEVIN_PATH`, `BREWBOT_COPILOT_PATH`, `BREWBOT_MISTRAL_PATH`, `BREWBOT_ANTIGRAVITY_PATH`, `BREWBOT_PI_PATH`, `BREWBOT_MUSE_PATH`, `BREWBOT_HERMES_PATH` | Another provider executable. Mount it read-only in the container. With `BREWBOT_HERMES_PATH`, BrewBot does not offer the Hermes download. |
+| `BREWBOT_AUTH_API_URL` | Another account server, for example a [self-hosted account service](self-hosting.md). |
+| `BREWBOT_REMOTE_SIGNAL_URL` | The Signal of a [self-hosted account service](self-hosting.md#4-start-the-app), as a `wss:` URL. Set it together with `BREWBOT_AUTH_API_URL`. Without that variable, BrewBot does not start. |
+| `BREWBOT_DISPLAY_SIZE` | The size of the virtual display that computer use reads, as `WIDTHxHEIGHT` from 640x480 to 2576x2576. The default is 1280x800. A value that is not valid writes a warning in `docker logs`, and the container starts with 1280x800. See [Display size](self-hosted-server.md#display-size) for when to use 1920x1080. `docker/instances/compose.yaml` does not pass it, so an instance uses 1280x800. |
+| `BREWBOT_SETUP_PAGE_PORT` | A port from 1024 to 65535 for the [setup page](umbrel.md#the-setup-page), which signs the server in from a browser. The Umbrel app sets it. Publish the port only behind a proxy that asks for a password: any client that reaches it can sign in a server that is signed out. |
 
 ## Security
 
@@ -552,7 +552,7 @@ newer Docker was not tested.
 
 The release workflow (`.github/workflows/release.yml`) builds the image on a runner of each
 architecture from the AppImage of that release, after it checks the AppImage against the release
-checksums. `docker/Dockerfile` unpacks the AppImage to `/opt/OpenBot/app` and installs the packages
+checksums. `docker/Dockerfile` unpacks the AppImage to `/opt/BrewBot/app` and installs the packages
 of a self-hosted server from that release. The workflow starts and stops each image once, and pushes
 the images to GHCR only after the GitHub Release is published.
 
@@ -564,12 +564,12 @@ lists are for Ubuntu 24.04.
 
 `tini` is process 1. It starts `resources/hosting/openbot-container` from the release, which checks
 that it can make a user namespace, starts D-Bus, two virtual displays and the keyring, and then
-becomes OpenBot with `OPENBOT_SERVER=1`. OpenBot shows its windows on `:0`, at 1280x800. The agents
-work on `:1`, at the size of `OPENBOT_DISPLAY_SIZE`, which the script names in
-`OPENBOT_AGENT_DISPLAY`. Computer Use and remote desktop use `:1`, so they do not show the OpenBot
+becomes BrewBot with `BREWBOT_SERVER=1`. BrewBot shows its windows on `:0`, at 1280x800. The agents
+work on `:1`, at the size of `BREWBOT_DISPLAY_SIZE`, which the script names in
+`BREWBOT_AGENT_DISPLAY`. Computer Use and remote desktop use `:1`, so they do not show the BrewBot
 window. `:1` has a window manager (Openbox, from `openbot-desktop`), which tini adopts as it adopts
-Xvfb. On a stop, tini gives the signal to OpenBot and waits for it.
-`/opt/OpenBot/hosted/mode` is `container`, so the `openbot` command talks to the control socket and
+Xvfb. On a stop, tini gives the signal to BrewBot and waits for it.
+`/opt/BrewBot/hosted/mode` is `container`, so the `openbot` command talks to the control socket and
 does not use systemd.
 
 ## Limits
@@ -597,10 +597,10 @@ does not use systemd.
 - Host networking: users report that it makes the connection fast on a local network and on a
   Tailscale tailnet. This was not tested here. On a public Ubuntu 24.04 VPS with Docker 29, the
   bridge network connected in 2.0 to 2.6 s and host networking in 2.0 to 2.4 s.
-- The two displays of the entrypoint were tested with a stand-in for OpenBot: `:0` is 1280x800 and
+- The two displays of the entrypoint were tested with a stand-in for BrewBot: `:0` is 1280x800 and
   `:1` has the display size. Computer Use and remote desktop on `:1` were not tested.
 - The Openbox desktop on `:1` was tested in Ubuntu 24.04 and 26.04 containers (arm64) with the
-  steps of `openbot-container` and a stand-in for OpenBot: the background, the menu, the terminal
+  steps of `openbot-container` and a stand-in for BrewBot: the background, the menu, the terminal
   and the file manager, focus, Alt+Tab, Alt+F4, title bar drag, maximize, the close button, and a
   restart after a kill. The image itself was not built with it.
 - Not tested: a Codex agent with Workspace only access in a container. Codex runs its commands in
@@ -612,6 +612,6 @@ does not use systemd.
   bubblewrap.
 - A Claude agent with Workspace only access also runs its commands in bubblewrap, and fails in the
   same way (#32481). For a command whose exit code 1 is a normal result, such as `grep` or `diff`,
-  Claude Code returns this failure as a result that is not an error, so OpenBot looks for the
+  Claude Code returns this failure as a result that is not an error, so BrewBot looks for the
   bubblewrap failure in each command result. The chat then shows a warning that tells the user to
   choose Full access or another provider.

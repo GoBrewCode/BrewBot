@@ -11,6 +11,7 @@ import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
 import type { HostLiveActivityResult } from "@brewbot/contracts/account-live";
 import { isKeyOnlyProvider, isManagedRuntimeProvider } from "@brewbot/contracts/agent-providers";
 import { agentTemplateShareOrigin } from "@brewbot/contracts/agent-template-links";
+import { decodeMcpLinkResult } from "@brewbot/contracts/brewbot-mcp";
 import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
 import { emailLinkWebOrigin } from "@brewbot/contracts/email-links";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
@@ -56,14 +57,13 @@ import {
 } from "@brewbot/contracts/ipc";
 import { decodeRecord, requiredString } from "@brewbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@brewbot/contracts/live-activity-relay";
-import { decodeMcpLinkResult } from "@brewbot/contracts/openbot-mcp";
 import { OUTLOOK_MCP_PLUGINS } from "@brewbot/contracts/outlook-mcp";
 import { isValidSemver } from "@brewbot/contracts/release-version";
 import { AGENT_TASKS_ROUTES } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import { AGENT_THREAD_FILES_ROUTES } from "@brewbot/contracts/team-protocol/agent-thread-files-v1";
 import { CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/channels-v1";
 import { CLIENT_COMPUTER_USE_CAPABILITY } from "@brewbot/contracts/team-protocol/client-computer-v1";
-import { OPENBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactSecrets, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@brewbot/team-client";
@@ -108,6 +108,7 @@ import { AgentRoutineStore } from "../backend/agent-routine-store";
 import { AgentLifecycleFailed, AgentService } from "../backend/agent-service";
 import { AgentStore } from "../backend/agent-store";
 import { AgentThreadStore } from "../backend/agent-threads/agent-thread-store";
+import { BrewBotDatabase } from "../backend/brewbot-database";
 import { type BrowserAgentChat, BrowserHost } from "../backend/browser-host";
 import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
@@ -137,7 +138,6 @@ import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
 import { microsoftSignIn } from "../backend/microsoft-mcp-sign-in";
-import { BrewBotDatabase } from "../backend/openbot-database";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
 import { perfTime } from "../backend/perf-probe-hooks";
@@ -228,6 +228,7 @@ import { BillingDesktopService } from "./billing-service";
 import { managedBitwardenCli } from "./bitwarden-cli-installer";
 import { BitwardenConnectorService } from "./bitwarden-connector-service";
 import { BitwardenConnectorStore } from "./bitwarden-connector-store";
+import { OpenBotMcpServer } from "./brewbot-mcp-server";
 import { BrowserDockOverlay } from "./browser-dock-overlay";
 import { BrowserEgressClient } from "./browser-egress-client";
 import { BrowserEgressHost } from "./browser-egress-host";
@@ -493,7 +494,6 @@ import { NotificationRulesStore } from "./notification-rules-store";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
 import { routeOnePasswordFetchThroughSession } from "./onepassword-fetch";
-import { OpenBotMcpServer } from "./openbot-mcp-server";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
@@ -1118,14 +1118,14 @@ async function createMessagingServices({
   teardown.push(TEARDOWN_ORDER.signalIngress, "the Signal ingress socket", () =>
     Effect.runPromise(signalIngress.dispose()),
   );
-  const developmentSlackCallbackPort = app.isPackaged ? 0 : Number(process.env.OPENBOT_DEV_SLACK_CALLBACK_PORT ?? 0);
+  const developmentSlackCallbackPort = app.isPackaged ? 0 : Number(process.env.BREWBOT_DEV_SLACK_CALLBACK_PORT ?? 0);
   const whatsapp = new WhatsAppRuntime({
     root: join(workspaceData, "whatsapp"),
     createSocket: (config) => makeWASocket(config),
     makeSignalRepository: makeBrewBotSignalRepository,
   });
   const whatsappAgent = new WhatsAppAgentRuntime({
-    origin: app.isPackaged ? undefined : process.env.OPENBOT_DEV_WHATSAPP_AGENT_API_URL || undefined,
+    origin: app.isPackaged ? undefined : process.env.BREWBOT_DEV_WHATSAPP_AGENT_API_URL || undefined,
   });
   const messaging = new MessagingService({
     locale: () => language.locale,
@@ -1833,7 +1833,7 @@ export async function createApplicationServices({
   const developmentUrl = process.env.ELECTRON_RENDERER_URL;
   const teamWebRtcBridge = new TeamWebRtcBridge({
     developmentUrl: developmentUrl ?? null,
-    iceTransportPolicy: developmentUrl && process.env.OPENBOT_DEV_ICE_TRANSPORT_POLICY === "relay" ? "relay" : "all",
+    iceTransportPolicy: developmentUrl && process.env.BREWBOT_DEV_ICE_TRANSPORT_POLICY === "relay" ? "relay" : "all",
   });
   teamWebRtcBridge.on("accountProfileChanged", refreshAccountProfile);
   teardown.push(TEARDOWN_ORDER.teamWebRtcBridge, "the team WebRTC bridge", () =>
@@ -2436,7 +2436,7 @@ export async function createApplicationServices({
   const nearHost: { serverId: () => string | null } = { serverId: () => null };
   const nearSigningPageOrigin = app.isPackaged
     ? NEAR_PASSKEY_WALLET_ORIGIN
-    : nearPasskeyPageOrigin(process.env.OPENBOT_DEV_NEAR_SIGNING_ORIGIN || centralAuthApiUrl());
+    : nearPasskeyPageOrigin(process.env.BREWBOT_DEV_NEAR_SIGNING_ORIGIN || centralAuthApiUrl());
   const nearWallet = new NearWalletService({
     gateway: createNearIntentsGateway({
       auth: centralAuth,
@@ -2449,7 +2449,7 @@ export async function createApplicationServices({
       openExternal: openLink,
       loopback: !app.isPackaged,
     }),
-    baseUrl: app.isPackaged ? undefined : process.env.OPENBOT_DEV_NEAR_AGENT_API_URL || undefined,
+    baseUrl: app.isPackaged ? undefined : process.env.BREWBOT_DEV_NEAR_AGENT_API_URL || undefined,
   });
   await Effect.runPromise(nearWallet.load());
   centralAuth.on("changed", (state) => {
@@ -2554,7 +2554,7 @@ export async function createApplicationServices({
       architecture: process.arch,
       homeDirectory: homedir(),
       pathVariable: process.env.PATH ?? null,
-      overrides: [process.env.OPENBOT_CUA_DRIVER_PATH, process.env.CUA_DRIVER_PATH],
+      overrides: [process.env.BREWBOT_CUA_DRIVER_PATH, process.env.CUA_DRIVER_PATH],
       ...(installDirectory === undefined ? {} : { installDirectory }),
       ...(localAppDataDirectory === undefined ? {} : { localAppDataDirectory }),
       applicationsDirectory: "/Applications",
@@ -3194,10 +3194,10 @@ export async function createApplicationServices({
     agents: service,
     mailbox,
     ...turnHistory,
-    cli: join(app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "resources"), "cli", "openbot-mcp.mjs"),
-    publicOrigin: process.env.OPENBOT_MCP_PUBLIC_ORIGIN,
+    cli: join(app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "resources"), "cli", "brewbot-mcp.mjs"),
+    publicOrigin: process.env.BREWBOT_MCP_PUBLIC_ORIGIN,
     publicAddress: {
-      available: () => process.env.OPENBOT_HOSTED_SERVER === "1",
+      available: () => process.env.BREWBOT_HOSTED_SERVER === "1",
       register: (routeId) => webhookRelay.registerMcpRoute(routeId),
       revoke: (routeId) => webhookRelay.revokeRoute(routeId),
       acquire: () => signalIngress.acquireWebhooks(),
@@ -3211,7 +3211,7 @@ export async function createApplicationServices({
     linkRequest: (hostId, body) =>
       pinLinkHostKey(hostId).pipe(
         Effect.andThen(
-          linkTransport.request(hostId, OPENBOT_MCP_LINK_ROUTE, {
+          linkTransport.request(hostId, BREWBOT_MCP_LINK_ROUTE, {
             method: "POST",
             body: { body },
             timeoutMs: 60_000,
@@ -3522,9 +3522,9 @@ export async function createApplicationServices({
         adapters: [
           stripeSource({
             fetch: (input, init) => net.fetch(input.href, init),
-            ...(app.isPackaged || !process.env.OPENBOT_DEV_STRIPE_API_BASE
+            ...(app.isPackaged || !process.env.BREWBOT_DEV_STRIPE_API_BASE
               ? {}
-              : { apiBase: process.env.OPENBOT_DEV_STRIPE_API_BASE }),
+              : { apiBase: process.env.BREWBOT_DEV_STRIPE_API_BASE }),
           }),
         ],
       },
@@ -3888,8 +3888,8 @@ export async function createApplicationServices({
       applyDevelopmentRemoteAccount({
         role: developmentRemoteRole,
         testClientEnabled: developmentTestClientEnabled,
-        clientTransport: readDevelopmentClientTransport(process.env.OPENBOT_DEV_CLIENT_TRANSPORT),
-        hostEmail: readDevelopmentHostEmail(process.env.OPENBOT_DEV_HOST_EMAIL),
+        clientTransport: readDevelopmentClientTransport(process.env.BREWBOT_DEV_CLIENT_TRANSPORT),
+        hostEmail: readDevelopmentHostEmail(process.env.BREWBOT_DEV_HOST_EMAIL),
         centralAuth,
         teamStore,
         setupFile,
@@ -3940,9 +3940,9 @@ export async function createApplicationServices({
       sourceRoot: resolve(__dirname, "../.."),
       platform: process.platform === "darwin" || process.platform === "win32" ? process.platform : "linux",
       architecture: process.arch,
-      ...(process.env.OPENBOT_REMOTE_DESKTOP_RUNTIME_PATH === undefined
+      ...(process.env.BREWBOT_REMOTE_DESKTOP_RUNTIME_PATH === undefined
         ? {}
-        : { overrideRoot: process.env.OPENBOT_REMOTE_DESKTOP_RUNTIME_PATH }),
+        : { overrideRoot: process.env.BREWBOT_REMOTE_DESKTOP_RUNTIME_PATH }),
     }),
   );
   const agentAdminSettings = createAgentAdminSettings({ agents: service, approvalAutomation });
@@ -4289,7 +4289,7 @@ export async function createApplicationServices({
     atHost: (sessionId) => localServerChild !== null && teamStore.isStoredOwnerSession(sessionId),
     returnOrigin: (client) => {
       const apiOrigin = new URL(centralAuthApiUrl()).origin;
-      const phoneOrigin = readMobileConnectApiUrl(process.env.OPENBOT_MOBILE_AUTH_API_URL, apiOrigin);
+      const phoneOrigin = readMobileConnectApiUrl(process.env.BREWBOT_MOBILE_AUTH_API_URL, apiOrigin);
       return client === "app" && phoneOrigin !== apiOrigin ? phoneOrigin : agentTemplateShareOrigin(apiOrigin);
     },
   });
@@ -4312,7 +4312,7 @@ export async function createApplicationServices({
         ? Effect.succeed(localServersForTeam)
         : Effect.fail(new RemoteWorkflowError({ cause: new Error(sourceText("error.team.localServersUnsupported")) })),
     );
-  const awaySeconds = app.isPackaged ? Number.NaN : Number(process.env.OPENBOT_DEV_AWAY_SECONDS);
+  const awaySeconds = app.isPackaged ? Number.NaN : Number(process.env.BREWBOT_DEV_AWAY_SECONDS);
   const awayAfterMs = Number.isInteger(awaySeconds) && awaySeconds > 0 ? awaySeconds * 1_000 : DESKTOP_USE_MS;
   const computerIdle = createComputerIdle(
     (contents) =>
@@ -5107,12 +5107,12 @@ export async function createApplicationServices({
       (summary) => analytics.handleRemoteConnect(summary),
     ),
   };
-  const developmentRoundTripMs = app.isPackaged ? 0 : Math.max(0, Number(process.env.OPENBOT_DEV_RTT_MS) || 0);
-  const developmentDownlinkKbps = app.isPackaged ? 0 : Math.max(0, Number(process.env.OPENBOT_DEV_DOWNLINK_KBPS) || 0);
+  const developmentRoundTripMs = app.isPackaged ? 0 : Math.max(0, Number(process.env.BREWBOT_DEV_RTT_MS) || 0);
+  const developmentDownlinkKbps = app.isPackaged ? 0 : Math.max(0, Number(process.env.BREWBOT_DEV_DOWNLINK_KBPS) || 0);
   installRemoteSyncProfileSink(
     remoteSyncProfileFile({
       isPackaged: app.isPackaged,
-      setting: process.env.OPENBOT_DEV_SYNC_PROFILE,
+      setting: process.env.BREWBOT_DEV_SYNC_PROFILE,
       userData: app.getPath("userData"),
       roundTripMs: developmentRoundTripMs,
     }),
@@ -5315,7 +5315,7 @@ export async function createApplicationServices({
           },
           registryPath: join(app.getPath("userData"), LOCAL_SERVERS_FILE),
           userDataRoot: join(app.getPath("userData"), "local-servers"),
-          agentRoot: join(homedir(), "OpenBot", "Servers"),
+          agentRoot: join(homedir(), "BrewBot", "Servers"),
           runtimeRoot: providerRuntimesRoot,
           cipher: safeStorageCipher("error.app.macSecureStorageUnavailable"),
           remoteServers,
@@ -5381,7 +5381,7 @@ export async function createApplicationServices({
       startDevelopmentRemoteRole({
         role: developmentRemoteRole,
         testClientEnabled: developmentTestClientEnabled,
-        clientTransport: readDevelopmentClientTransport(process.env.OPENBOT_DEV_CLIENT_TRANSPORT),
+        clientTransport: readDevelopmentClientTransport(process.env.BREWBOT_DEV_CLIENT_TRANSPORT),
         host,
         remoteServers,
       }),
@@ -5499,38 +5499,38 @@ export async function createApplicationServices({
   const voiceModelFetch = (input: string | URL | Request, init?: RequestInit) =>
     net.fetch(input instanceof URL ? input.href : input, init);
   const voice = new VoiceTranscriptionService({
-    resourcesRoot: app.isPackaged ? join(process.resourcesPath, "voice") : resolve(".openbot-build/voice"),
+    resourcesRoot: app.isPackaged ? join(process.resourcesPath, "voice") : resolve(".brewbot-build/voice"),
     modelDirectories: {
       "parakeet-tdt-0.6b-v3": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", PARAKEET_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice/model"),
+        : resolve(".brewbot-build/voice/model"),
       "parakeet-unified-en-0.6b": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", PARAKEET_UNIFIED_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", PARAKEET_UNIFIED_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", PARAKEET_UNIFIED_MODEL_DIRECTORY),
       "bark-3.0-plus": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", BARK_PLUS_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", BARK_PLUS_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", BARK_PLUS_MODEL_DIRECTORY),
       "whisper-turbo": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", WHISPER_TURBO_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", WHISPER_TURBO_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", WHISPER_TURBO_MODEL_DIRECTORY),
       "cohere-transcribe-03-2026": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", COHERE_TRANSCRIBE_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", COHERE_TRANSCRIBE_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", COHERE_TRANSCRIBE_MODEL_DIRECTORY),
       "parakeet-ultra": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", PARAKEET_ULTRA_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", PARAKEET_ULTRA_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", PARAKEET_ULTRA_MODEL_DIRECTORY),
       "qwen3-asr-0.6b": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", QWEN3_ASR_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", QWEN3_ASR_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", QWEN3_ASR_MODEL_DIRECTORY),
       "sense-voice-small": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", SENSE_VOICE_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", SENSE_VOICE_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", SENSE_VOICE_MODEL_DIRECTORY),
       "zipformer-thai": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", ZIPFORMER_THAI_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", ZIPFORMER_THAI_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", ZIPFORMER_THAI_MODEL_DIRECTORY),
       "lomasub-open": app.isPackaged
         ? join(app.getPath("userData"), "runtimes", LOMASUB_OPEN_MODEL_DIRECTORY)
-        : resolve(".openbot-build/voice", LOMASUB_OPEN_MODEL_DIRECTORY),
+        : resolve(".brewbot-build/voice", LOMASUB_OPEN_MODEL_DIRECTORY),
     },
     preferences: voicePreferences,
     apiKeys: { elevenlabs: voiceApiKeys, groq: groqVoiceKeys },
@@ -5558,10 +5558,10 @@ export async function createApplicationServices({
   });
   await runCauseEffect(xaiSpeechKeys.load());
   const speech = new VoiceSpeechService({
-    resourcesRoot: app.isPackaged ? join(process.resourcesPath, "voice") : resolve(".openbot-build/voice"),
+    resourcesRoot: app.isPackaged ? join(process.resourcesPath, "voice") : resolve(".brewbot-build/voice"),
     modelDirectory: app.isPackaged
       ? join(app.getPath("userData"), "runtimes", SUPERTONIC_MODEL_DIRECTORY)
-      : resolve(".openbot-build/voice", SUPERTONIC_MODEL_DIRECTORY),
+      : resolve(".brewbot-build/voice", SUPERTONIC_MODEL_DIRECTORY),
     preferences: speechPreferences,
     spawnHost: spawnVoiceSpeechHost,
     apiKeys: { elevenlabs: voiceApiKeys, xai: xaiSpeechKeys },
@@ -5644,7 +5644,7 @@ export async function createApplicationServices({
   const packagedLinux = process.platform === "linux" && app.isPackaged;
   const containerInstaller = packagedLinux && installationMode === "container" && existsSync(CONTAINER_UPDATE_TRIGGER);
   const selfManaged = installationMode === "self" && serverModeEnvironment !== null;
-  const hasServerInstaller = selfManaged || process.env.OPENBOT_HOSTED_SERVER === "1";
+  const hasServerInstaller = selfManaged || process.env.BREWBOT_HOSTED_SERVER === "1";
   const hostedInstaller =
     containerInstaller || (packagedLinux && hasServerInstaller && existsSync(HOSTED_UPDATE_TRIGGER));
   const updatesEnabled =
@@ -5938,7 +5938,7 @@ export async function createApplicationServices({
     const setupPagePort = serverModeEnvironment?.setupPagePort ?? null;
     let setupPage: ServerSetupPage | null = null;
     if (setupPagePort !== null && installationMode !== "container") {
-      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the BrewBot container. The setup page did not start.");
+      logger.warn("BREWBOT_SETUP_PAGE_PORT works only in the BrewBot container. The setup page did not start.");
     } else if (setupPagePort !== null) {
       const page = new ServerSetupPage({
         port: setupPagePort,

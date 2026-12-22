@@ -5,11 +5,11 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import { afterEach, describe, expect, it } from "vitest";
+import { BrewBotDatabase } from "./brewbot-database";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./brewbot-database-schema";
 import { CRM_TABLES_AFTER_MIGRATION } from "./crm/crm-schema";
 import { runCauseEffect } from "./effect-boundary";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "./migrations/0065-thread-event-compaction";
-import { BrewBotDatabase } from "./openbot-database";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 const roots: string[] = [];

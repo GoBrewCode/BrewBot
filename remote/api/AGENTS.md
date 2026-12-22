@@ -7,16 +7,16 @@ request the relay for its own connection. Never send a grant in a URL. Never log
 keys or frames. Close the pair and cancel unused grants when either control peer leaves, changes or
 loses access. Do not send Team data on the control sockets.
 
-`POST /v1/slack/events` checks the OpenBot Slack
+`POST /v1/slack/events` checks the BrewBot Slack
 app's signature, reads only the app ID (`api_app_id`), the workspace ID (`team_id`), the
 `url_verification` challenge, the event's `type`, `channel_type`, `thread_ts`, `bot_id` and
 `subtype`, and the `user` elements of its rich text blocks that name an app by its bot ID (`B…`) (to
-know whether it addresses OpenBot, never the text), and passes the body to the `ingress`
+know whether it addresses BrewBot, never the text), and passes the body to the `ingress`
 socket of the workspace's host in transit. For an `app_uninstalled` event it also reads `event_time`,
 to ask the account service to release the workspace only for links older than the removal. `POST /v1/telegram/updates/<bot ID>` checks the bot's secret header, reads only the chat ID,
 the callback query ID, a `/start <code>` link code, and the chat type, the entity types and whether the
 message replies, is in a thread, or renames or leaves the chat (to know whether it can address
-OpenBot, never the text), and passes the body to the `ingress` socket of
+BrewBot, never the text), and passes the body to the `ingress` socket of
 the chat's host in the same way. When the account service answers that no host has the chat, a
 direct message, a mention or a command gets one notice from Signal that the chat is not linked, at
 most once a day for each chat (`status.messaging.telegramNotLinked`). When the account service refuses a
@@ -62,14 +62,14 @@ host checks the key and answers in chunks (`mcp-delivery-result`), which Signal 
 the reply is complete. Signal can read these requests and replies, so never log, queue or keep a path,
 key, body or reply. Refuse a request with an `Origin` header. Decided by the developer on 2026-12-22.
 
-Signal also holds the OpenBot Discord bot. `src/discord-gateway.ts` holds the bot token and the
+Signal also holds the BrewBot Discord bot. `src/discord-gateway.ts` holds the bot token and the
 Gateway connection; `src/discord-events.ts` turns a Gateway event into a delivery for the `ingress`
 socket of the guild's host; `src/discord-api.ts` makes the typed Discord calls of `POST
 /v1/discord/api` for a host, only in the guilds routed to its socket. Never log the bot token, a
 `discord-session` token, an interaction token, a message's content or Discord's error text. Never
 let a host call Discord in a guild or channel that is not routed to its socket.
 
-Signal also holds the client secret of the OpenBot Google sign-in app (`src/google-oauth.ts`). A host
+Signal also holds the client secret of the BrewBot Google sign-in app (`src/google-oauth.ts`). A host
 sends only its two Google token requests (`POST /v1/google/oauth/token`, with its remote host ticket):
 the code exchange and the refresh. Signal adds the secret and returns Google's answer. Never log the
 request, the code, a token, the secret or Google's answer, never store them, and never accept another

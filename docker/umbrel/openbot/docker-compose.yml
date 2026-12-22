@@ -17,4 +17,4 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:
-      OPENBOT_SETUP_PAGE_PORT: "8080"
+      BREWBOT_SETUP_PAGE_PORT: "8080"

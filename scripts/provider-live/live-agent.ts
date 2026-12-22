@@ -5,7 +5,7 @@ import { isLiveProvider, LIVE_MODELS, type LiveProvider } from "./targets";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
@@ -32,7 +32,7 @@ export async function readyProvider(browser: Browser): Promise<{ provider: LiveP
   const provider = await waitFor(
     "the app bridge",
     30_000,
-    () => browser.evaluate(async () => (await window.openbot?.getSetupState())?.preferredProvider ?? null),
+    () => browser.evaluate(async () => (await window.brewbot?.getSetupState())?.preferredProvider ?? null),
     (preferred) => preferred !== null,
   );
   if (!isLiveProvider(provider)) throw new Error(`The profile names no live provider: ${String(provider)}`);
@@ -43,12 +43,12 @@ export async function readyProvider(browser: Browser): Promise<{ provider: LiveP
     PROVIDER_READY_MS,
     async () => {
       const found = await browser.evaluate(async (id) => {
-        const current = (await window.openbot.agent.getStatus()).providers?.find((candidate) => candidate.id === id);
+        const current = (await window.brewbot.agent.getStatus()).providers?.find((candidate) => candidate.id === id);
         return current ? { state: current.state, message: current.message } : null;
       }, provider);
       if (found?.state === "not-installed" && !downloadStarted) {
         downloadStarted = true;
-        await browser.evaluate((id) => window.openbot.providerRuntimes.download(id).then(() => null), provider);
+        await browser.evaluate((id) => window.brewbot.providerRuntimes.download(id).then(() => null), provider);
       }
       return found;
     },
@@ -62,7 +62,7 @@ export async function readyProvider(browser: Browser): Promise<{ provider: LiveP
     () =>
       browser.evaluate(
         async (id) =>
-          (await window.openbot.agent.listModels()).filter((model) => model.provider === id).map((model) => model.id),
+          (await window.brewbot.agent.listModels()).filter((model) => model.provider === id).map((model) => model.id),
         provider,
       ),
     (listed) => listed.length > 0,
@@ -78,7 +78,7 @@ const UNFINISHED_DELIVERIES = ["queued", "starting", "running"];
 
 async function removeLeftAgents(browser: Browser): Promise<void> {
   const agentIds = await browser.evaluate(async () =>
-    (await window.openbot.agent.listAgents()).map((agent) => agent.id),
+    (await window.brewbot.agent.listAgents()).map((agent) => agent.id),
   );
   for (const agentId of agentIds) {
     await waitFor(
@@ -87,7 +87,7 @@ async function removeLeftAgents(browser: Browser): Promise<void> {
       () =>
         browser.evaluate(
           async ({ id, unfinished }) => {
-            const agent = window.openbot.agent;
+            const agent = window.brewbot.agent;
             const open = (await agent.listQueue(id)).deliveries.filter((delivery) =>
               unfinished.includes(delivery.status),
             );

@@ -7,7 +7,7 @@ import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
 import { REMOTE_CONNECT_PHASES, RemoteConnectTrace } from "../src/main/remote-connect-trace";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "remote-connect-analytics-e2e");
+const OUT = join(ROOT, ".brewbot-build", "remote-connect-analytics-e2e");
 const HOST = "host-7f3a-marker";
 const OTHER_HOST = "host-91c2-marker";
 const LAST_HOST = "host-55d0-marker";

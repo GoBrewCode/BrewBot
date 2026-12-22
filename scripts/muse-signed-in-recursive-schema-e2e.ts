@@ -12,7 +12,7 @@ import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
 import { MuseAgentClient } from "../src/backend/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-signed-in-recursive-schema-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-signed-in-recursive-schema-e2e");
 
 const PROXY_TOKEN = "local-proxy-token";
 const UPSTREAM_TOKEN = "upstream-access-token";

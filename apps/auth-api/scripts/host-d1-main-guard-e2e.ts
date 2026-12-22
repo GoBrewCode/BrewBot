@@ -14,7 +14,7 @@ import { PERSISTENT_SESSION_EXPIRES_AT } from "../src/server/session-policy";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-main-guard");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-main-guard");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
 const MINUTE = 60_000;
@@ -91,7 +91,7 @@ function boatFetch(state: { hooks: World["hooks"] }) {
       state.hooks.created?.();
       return Response.json({
         ok: true,
-        sandbox: { id: `bx_${String(body.env.OPENBOT_HOSTED_HOST_ID)}`, state: "provisioning" },
+        sandbox: { id: `bx_${String(body.env.BREWBOT_HOSTED_HOST_ID)}`, state: "provisioning" },
       });
     }
     if (path.endsWith("/commands"))

@@ -19,7 +19,7 @@ import { RemoteControlPlane } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = resolve(ROOT, ".openbot-build/signal-host-home-ingress");
+const OUT = resolve(ROOT, ".brewbot-build/signal-host-home-ingress");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const WAIT_MS = 20_000;
 const ENTRY_HOST = "signal.entry.test";

@@ -1,5 +1,5 @@
 [Unit]
-Description=OpenBot CI bridge and firewall
+Description=BrewBot CI bridge and firewall
 After=network-online.target docker.service ufw.service
 Wants=network-online.target
 

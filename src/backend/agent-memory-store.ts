@@ -13,6 +13,7 @@ import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Schema } from "effect";
 import { initializeAgentMemorySelection } from "./agent-memory-selection";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
 import {
@@ -23,7 +24,6 @@ import {
   normalizeMemoryText,
   type SaveMemoryInput,
 } from "./memory-store";
-import type { BrewBotDatabase } from "./openbot-database";
 
 const UNSPACED_SCRIPT =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;

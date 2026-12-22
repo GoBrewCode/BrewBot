@@ -45,13 +45,13 @@ import { isAndroid, longPressDelay } from "@/shared/lib/platform";
 import { useText } from "@/shared/lib/text";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
+  type BrewBotIcon,
   FileCode,
   File as FileIcon,
   FileImage,
   FilePlay,
   FileSpreadsheet,
   FileText,
-  type OpenBotIcon,
 } from "@/shared/ui/icons";
 
 const PADDING = 20;
@@ -71,7 +71,7 @@ const TYPE_LABEL = {
   other: "mobile.server.library.type.other",
 } as const satisfies Record<FileTypeFilter, MobileTextKey>;
 
-const TYPE_ICON: Record<FileType, OpenBotIcon> = {
+const TYPE_ICON: Record<FileType, BrewBotIcon> = {
   images: FileImage,
   documents: FileText,
   code: FileCode,

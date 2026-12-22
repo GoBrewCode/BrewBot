@@ -133,8 +133,8 @@ try {
     hangSilent: hangSilent.error,
     slow: { ...slow, ms: slowMs },
   };
-  const out = resolve(".openbot-build/mcp-stdio-exit-output-e2e.json");
-  await mkdir(resolve(".openbot-build"), { recursive: true });
+  const out = resolve(".brewbot-build/mcp-stdio-exit-output-e2e.json");
+  await mkdir(resolve(".brewbot-build"), { recursive: true });
   await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
   process.stdout.write(`${JSON.stringify(report, null, 2)}\nPASS - ${out}\n`);
 } finally {

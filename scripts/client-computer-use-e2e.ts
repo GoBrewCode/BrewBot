@@ -22,7 +22,7 @@ import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "client-computer-use-e2e");
+const OUT = join(ROOT, ".brewbot-build", "client-computer-use-e2e");
 const DRIVER = join(ROOT, "build", "cua-driver", process.platform, process.arch, "cua-driver");
 const SERVER_ID = "server-vps";
 const MEMBER_ID = "member-bob";
@@ -81,7 +81,7 @@ async function main() {
     endpoint: { kind: "unix-socket", directory: join(directory, "e") },
     stateDirectory: join(directory, "home"),
     supported: true,
-    hostBundleId: "run.openbot.client-computer-use-e2e",
+    hostBundleId: "run.brewbot.client-computer-use-e2e",
     platform: process.platform,
     drawsCursor: false,
   });

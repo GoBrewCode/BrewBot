@@ -9,7 +9,7 @@ import { completeLines } from "./complete-lines";
 const NAME = "main-stall-stack-e2e";
 const logger = createBrewBotLogger(NAME);
 const ROOT = join(import.meta.dirname, "..");
-const BUILD_DIRECTORY = join(ROOT, ".openbot-build", NAME);
+const BUILD_DIRECTORY = join(ROOT, ".brewbot-build", NAME);
 const BUNDLE_DIRECTORY = join(BUILD_DIRECTORY, "bundle");
 const SCENARIOS = ["stall", "memory", "quiet"] as const;
 const MAX_PAUSE_COST_MS = 2_000;

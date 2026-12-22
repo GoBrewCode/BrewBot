@@ -10,12 +10,12 @@ import type { MobileAgent } from "@/features/workspace/context/mobile-workspace-
 import { useText } from "@/shared/lib/text";
 import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
 import {
+  type BrewBotIcon,
   ChevronRight,
   Forward,
   Inbox,
   Megaphone,
   MessagesSquare,
-  type OpenBotIcon,
   Send,
   UserCheck,
 } from "@/shared/ui/icons";
@@ -45,7 +45,7 @@ function exchangeLabel(exchange: AgentExchangeSummary, t: MobileTranslate) {
   return exchange.direction === "outgoing" ? t("mobile.chat.exchange.messaged") : t("mobile.chat.exchange.messageFrom");
 }
 
-function exchangeIcon(exchange: AgentExchangeSummary): OpenBotIcon {
+function exchangeIcon(exchange: AgentExchangeSummary): BrewBotIcon {
   if (exchange.direction === "incoming") return Inbox;
   return exchange.expectsReply === false ? Megaphone : Send;
 }

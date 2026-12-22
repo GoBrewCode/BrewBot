@@ -6,7 +6,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { type OutputReport, outputChecks } from "./process-launcher-e2e-output";
 
 const logger = createBrewBotLogger("process-launcher-e2e");
-const OUTPUT = resolve(".openbot-build/process-launcher-e2e");
+const OUTPUT = resolve(".brewbot-build/process-launcher-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const REPORT = join(OUTPUT, "report.json");
 const ELECTRON = String(createRequire(import.meta.url)("electron"));

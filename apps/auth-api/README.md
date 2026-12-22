@@ -1,6 +1,6 @@
-# OpenBot Auth API
+# BrewBot Auth API
 
-This TanStack Start and Solid 2 package is the central OpenBot account API. It
+This TanStack Start and Solid 2 package is the central BrewBot account API. It
 runs on Cloudflare Workers, stores account and authentication records in D1,
 and stores account avatars in R2. Users sign in with an eight-character
 one-time email code. D1 stores hashes instead of plaintext codes, session tokens,
@@ -9,11 +9,11 @@ and team authentication tickets.
 ## Local development
 
 `.env.dev` is the committed encrypted development file. Local identity keys and saved overrides
-stay in ignored `.openbot/dev-state.json`. A checkout without a development key starts with stable
+stay in ignored `.brewbot/dev-state.json`. A checkout without a development key starts with stable
 generated local defaults. Existing state files remain valid.
 
 The update resets values that exist only in the old generated `.env.dev`; it does not import them.
-Local identity and custom settings already saved in `.openbot/dev-state.json` stay unchanged.
+Local identity and custom settings already saved in `.brewbot/dev-state.json` stay unchanged.
 Set new manual overrides in the shell. The load order is shell values, saved local overrides,
 decrypted development settings, then generated defaults. An explicit empty value is an override.
 Shared settings do not replace the local ticket keys, auth webhook secret, report hash secret, or
@@ -165,9 +165,9 @@ first and then the sent credit. The scenario moves `ready_at` in D1, because the
 not the Stripe test clock.
 
 The `portal` scenario prints a Customer Portal cancel page and waits until you use it. Then it checks
-that the plan change flow of an old app opens the Portal home, and that the Portal has no plan change. The report goes to `.openbot-build/stripe-flows-e2e.json`.
+that the plan change flow of an old app opens the Portal home, and that the Portal has no plan change. The report goes to `.brewbot-build/stripe-flows-e2e.json`.
 
-The `boat` scenario runs only when you name it. It pays for a server, waits until OpenBot in the VM
+The `boat` scenario runs only when you name it. It pays for a server, waits until BrewBot in the VM
 signs in and publishes the host, restarts the service to check the stored session, and deletes the
 server. It needs the real `BOAT_API_KEY`, a template from `bun run hosting:template` whose
 `--auth-api-url` reaches your Worker (for example a `cloudflared tunnel --url` to its port), and
@@ -199,7 +199,7 @@ bun run env:validate:prod
 ```
 
 Commit the encrypted `.env.production` and `.env.dev` files. Never commit `.env.keys` or local
-state from `.openbot/`.
+state from `.brewbot/`.
 
 ## Article artwork
 
@@ -424,7 +424,7 @@ edited text, so the route never edits. Without that variable, an issue answers 5
 `feedback_withdraw_unavailable`; a comment can still go. A new app key makes the earlier marks invalid.
 With no key, the route answers 503, the app gives the GitHub form link instead, and the desktop acts
 as the signed-in user. In GitHub Actions the secret is
-`OPENBOT_GITHUB_APP_PRIVATE_KEY`, because GitHub refuses secret names that start with `GITHUB_`.
+`BREWBOT_GITHUB_APP_PRIVATE_KEY`, because GitHub refuses secret names that start with `GITHUB_`.
 Secrets are never passed as process arguments. The other values are Worker
 variables. The SMTP connection uses TLS from the start and accepts only port 465.
 
@@ -459,7 +459,7 @@ of each archive in `hosted_server_archives`; with another value, no archive can 
 key reads the `openbot-pool-archive-eu` bucket and nothing else. The encrypted `.env.production` has
 all three, and GitHub Actions reads them from the `cloudflare-production` Environment. When you
 change one, change it in both places and deploy the Worker.
-`BROWSER_EXTENSION_IDS` lists the ids of the published OpenBot browser extensions, separated by
+`BROWSER_EXTENSION_IDS` lists the ids of the published BrewBot browser extensions, separated by
 commas (a Chrome id is 32 letters from `a` to `p`). Only they get a sign-in from the web app: the
 extension opens `/app?extension=<id>&challenge=<c>&state=<s>` in its sign-in window, the person
 allows it, `/api/browser/extension/code` gives a one-time code, and the extension spends it with its
@@ -494,7 +494,7 @@ Worker has.
 Use `bun run api:deploy:test` for the isolated `openbot-auth-api-test` Worker
 and the `openbot-auth-test` D1 database.
 
-As a fallback, set `EMAIL_DELIVERY_WEBHOOK_URL` to an HTTPS endpoint. OpenBot
+As a fallback, set `EMAIL_DELIVERY_WEBHOOK_URL` to an HTTPS endpoint. BrewBot
 sends this JSON:
 
 ```json
@@ -565,7 +565,7 @@ different versions. Add a method before a page uses it. Remove a method after al
 
 The three production builds use `build:account`, `build:landing` and `build:web` in this directory.
 The local server, test deployment and pull request preview still use one route tree. The production
-builds generate their own route trees under `.openbot-build/`. Keep the page sources here so the
+builds generate their own route trees under `.brewbot-build/`. Keep the page sources here so the
 preview and production use the same routes. The preview and the static browser app use the same
 page component to load the renderer and the saved language. The pull request preview has no email
 password. Use it to check the signed-out screen. Use the local development server to test email sign-in.
@@ -691,7 +691,7 @@ To deploy your own copy of this Worker with your own Signal, see
 host to Apple Push Notification service. The host seals the content for the phone, so the Worker
 cannot read it. The Worker checks the host credential and `LIVE_ACTIVITY_RATE_LIMITER`, makes the
 APNs payload itself, and stores and logs nothing. An update that shows an event that notifies the
-member has an `alert` with the sound of the phone and "OpenBot" as its only text (iOS shows the text
+member has an `alert` with the sound of the phone and "BrewBot" as its only text (iOS shows the text
 on Apple Watch only); a host cannot give the text.
 
 `POST /v2/remote/hosts/:hostId/android-live-update` forwards a sealed Android Live Update through
@@ -705,7 +705,7 @@ nothing.
 `POST /v2/remote/hosts/:hostId/notification` forwards a sealed iPhone notification in the same way.
 It has its own key in `LIVE_ACTIVITY_RATE_LIMITER`, and it sends nothing for a device session that
 has ended (`RemoteControlPlane.sessionOpen`), because the host does not learn about the end. The
-alert has "OpenBot" as its title and `mutable-content`; the app opens the sealed bytes. When the host
+alert has "BrewBot" as its title and `mutable-content`; the app opens the sealed bytes. When the host
 sends `fallbackBody` (a string of at most `NOTIFICATION_FALLBACK_BODY_LIMIT` characters) and the
 payload stays within 4,096 bytes, the alert also has it as its body, so a notification that the phone
 cannot open does not show an empty card.

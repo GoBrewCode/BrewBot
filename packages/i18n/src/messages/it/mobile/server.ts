@@ -856,7 +856,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "Compila gli accessi del browser su {host} da Bitwarden o Vaultwarden.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} accede con la propria CLI di Bitwarden. Nella tua cassaforte, crea una cartella chiamata Shared with OpenBot e mettici solo gli accessi che gli agenti possono usare. Nella cassaforte web, apri Impostazioni › Sicurezza › Chiavi e mostra la tua chiave API.",
+    "{host} accede con la propria CLI di Bitwarden. Nella tua cassaforte, crea una cartella chiamata Shared with BrewBot e mettici solo gli accessi che gli agenti possono usare. Nella cassaforte web, apri Impostazioni › Sicurezza › Chiavi e mostra la tua chiave API.",
   "mobile.server.connectors.bitwarden.serverUrl": "Indirizzo del server",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden, o l’indirizzo del tuo server Vaultwarden. {host} deve raggiungerlo tramite HTTPS.",
@@ -870,7 +870,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} sta accedendo a Bitwarden. Il primo accesso può richiedere alcuni minuti.",
   "mobile.server.connectors.bitwarden.folderTitle": "Cartella condivisa",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "Cartella in Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "Sposta un accesso in questa cartella in Bitwarden per permettere agli agenti di usarlo. Rimuovilo per smettere.",
@@ -891,12 +891,12 @@ export const messages = {
   "mobile.server.connectors.github.connectedAs": "Connesso come @{login}",
   "mobile.server.connectors.github.chooseRepositories": "Scegli i repository",
   "mobile.server.connectors.github.repositoriesFooter":
-    "Gli agenti possono usare solo i repository in cui è installata la GitHub App di OpenBot.",
+    "Gli agenti possono usare solo i repository in cui è installata la GitHub App di BrewBot.",
   "mobile.server.connectors.github.repositoriesTitle": "Repository",
   "mobile.server.connectors.github.repositoriesLoading": "Lettura dei repository da GitHub",
   "mobile.server.connectors.github.repositoriesFailed": "BrewBot non è riuscito a leggere i repository da GitHub.",
   "mobile.server.connectors.github.noRepositories":
-    "La GitHub App di OpenBot non è ancora installata su nessun repository.",
+    "La GitHub App di BrewBot non è ancora installata su nessun repository.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "E {count} altro repository",
     other: "E altri {count} repository",
@@ -1433,7 +1433,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "Compatta le chat a",
   "mobile.server.providers.compactWindowHint":
     "Claude Code riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "BrewBot riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
   "mobile.server.providers.compactWindowDefault": "Predefinito di Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Limite del modello",

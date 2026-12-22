@@ -4,9 +4,9 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { type AgentMemoryOrigin, MEMORY_SITE_MAX_LENGTH, type MemoryEntry } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRow, databaseRows, requiredStringColumn } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
-import type { BrewBotDatabase } from "./openbot-database";
 
 export interface MemoryTables {
   table: string;

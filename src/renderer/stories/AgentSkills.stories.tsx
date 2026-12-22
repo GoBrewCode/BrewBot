@@ -10,7 +10,7 @@ import {
   STORY_MODELS,
   storyRuntimeSettings,
 } from "./fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 const storyAgent = STORY_AGENT;
 
@@ -19,13 +19,13 @@ function AgentSkillsStory(props: {
   skillsMode?: "mutable" | "readonly" | "hidden";
   onAddFromMarketplace?: (agentId: string) => void;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot({ installedSkills: { chief: props.skills } });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
 
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
 
   return (

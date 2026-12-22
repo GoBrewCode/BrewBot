@@ -13,7 +13,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-agent-steer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/custom-agent-steer-e2e");
 const TURN_TIMEOUT_MS = 20_000;
 type AgentId = "steering" | "idle" | "plain";
 const AGENTS: readonly { id: AgentId; env: { name: string; value: string }[] }[] = [

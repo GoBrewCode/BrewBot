@@ -13,7 +13,7 @@ import { ProviderRuntimeFailure } from "../src/main/provider-runtime-effects";
 import { ProviderRuntimeManager, type ProviderRuntimeManagerOptions } from "../src/main/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-update-retry-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-update-retry-e2e");
 const WAIT_MS = 30_000;
 const VERSION = "999.0.0";
 const root = await mkdtemp(join(tmpdir(), "openbot-provider-update-retry-"));

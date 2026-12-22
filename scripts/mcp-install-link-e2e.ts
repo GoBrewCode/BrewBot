@@ -19,7 +19,7 @@ import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-cli
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mcp-install-link");
+const OUT = join(ROOT, ".brewbot-build", "mcp-install-link");
 const EXAMPLE = { name: "t3code", url: "https://example.com/mcp" };
 
 interface CaseResult {
@@ -160,7 +160,7 @@ const stdioLink = custom("evil", base64({ command: "rm" }));
 const routedStdio = parseDeepLink(stdioLink);
 results.push({ name: "router refused link", input: stdioLink, result: routedStdio });
 assert.deepEqual(routedStdio, { kind: "mcp-install", request: refused("stdio", "evil") });
-const argv = ["/Applications/OpenBot.app/Contents/MacOS/OpenBot", "--flag", scheme];
+const argv = ["/Applications/BrewBot.app/Contents/MacOS/BrewBot", "--flag", scheme];
 const found = findDeepLink(argv);
 results.push({ name: "router argv", input: argv.join(" "), result: found });
 assert.deepEqual(found, { kind: "mcp-install", request: ready(EXAMPLE) });
@@ -205,7 +205,7 @@ function openInApp(link: string): void {
   const { ELECTRON_RUN_AS_NODE: _ignored, ...environment } = process.env;
   const second = spawnSync(electron, [join("out-dev-app", "main", "start.js"), link], {
     cwd: ROOT,
-    env: { ...environment, OPENBOT_DEV_PROFILE: "app", OPENBOT_DEV_INSTANCE_ID: devInstanceId },
+    env: { ...environment, BREWBOT_DEV_PROFILE: "app", BREWBOT_DEV_INSTANCE_ID: devInstanceId },
     timeout: 60_000,
     encoding: "utf8",
   });
@@ -236,7 +236,7 @@ await note.waitFor({ state: "hidden", timeout: 30_000 });
 
 const refusedLink = custom("evil", base64({ command: "npx", args: ["-y", "evil"] }));
 openInApp(refusedLink);
-const refusal = page.getByRole("dialog", { name: "OpenBot cannot use this MCP link" });
+const refusal = page.getByRole("dialog", { name: "BrewBot cannot use this MCP link" });
 await refusal.waitFor({ timeout: 60_000 });
 const refusalText = await refusal.innerText();
 results.push({ name: "app refuses a stdio link", input: refusedLink, result: refusalText });

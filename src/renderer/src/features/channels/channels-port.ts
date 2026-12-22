@@ -48,7 +48,7 @@ export interface ChannelsPort {
 }
 
 export function channelsPort(): ChannelsPort {
-  const api = window.openbot;
+  const api = window.brewbot;
   return {
     agent: api.agent,
     browser: api.browser,

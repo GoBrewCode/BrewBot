@@ -16,8 +16,8 @@ document.documentElement.dir = localeDirection(locale);
 const light = window.matchMedia("(prefers-color-scheme: light)");
 const applyScheme = () =>
   light.matches
-    ? document.documentElement.setAttribute("data-openbot-color-scheme", "light")
-    : document.documentElement.removeAttribute("data-openbot-color-scheme");
+    ? document.documentElement.setAttribute("data-brewbot-color-scheme", "light")
+    : document.documentElement.removeAttribute("data-brewbot-color-scheme");
 applyScheme();
 syncIconAnimations();
 light.addEventListener("change", applyScheme);

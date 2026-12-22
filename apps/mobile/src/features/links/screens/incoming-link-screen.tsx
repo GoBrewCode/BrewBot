@@ -1,4 +1,4 @@
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
+import { BREWBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
 import type { McpInstallRefusal } from "@brewbot/contracts/mcp-install-links";
 import { parseMobileConnectUrl } from "@brewbot/contracts/mobile-connect";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -226,7 +226,7 @@ function IncomingLinkContent({ request }: { request?: string }) {
   }
 
   const pairingService = link.kind === "pairing" && !session ? parseMobileConnectUrl(link.url)?.apiUrl : undefined;
-  const accountService = pairingService && pairingService !== OPENBOT_CONTROL_PLANE_ORIGIN ? pairingService : null;
+  const accountService = pairingService && pairingService !== BREWBOT_CONTROL_PLANE_ORIGIN ? pairingService : null;
 
   return (
     <View

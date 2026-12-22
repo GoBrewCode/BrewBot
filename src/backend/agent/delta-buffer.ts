@@ -1,6 +1,6 @@
 import type { AgentEvent, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
-import type { BrewBotDatabase, StreamingMessageWrite } from "../openbot-database";
+import type { BrewBotDatabase, StreamingMessageWrite } from "../brewbot-database";
 import { perfCount } from "../perf-probe-hooks";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { copyReplyFragment } from "./reply-mask";

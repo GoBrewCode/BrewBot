@@ -564,7 +564,7 @@ interface HistoryReplay {
   error: unknown;
 }
 
-export const OPENBOT_ACP_CLIENT_CAPABILITIES = {
+export const BREWBOT_ACP_CLIENT_CAPABILITIES = {
   fs: { readTextFile: false, writeTextFile: false },
   terminal: false,
   elicitation: { form: {} },
@@ -583,7 +583,7 @@ function promptSuggestionText(update: DynamicRecord | null): string | null {
   return null;
 }
 
-export const OPENBOT_ACP_CLIENT_INFO = { name: "openbot", title: "OpenBot", version: "0.1.0" } as const;
+export const BREWBOT_ACP_CLIENT_INFO = { name: "openbot", title: "BrewBot", version: "0.1.0" } as const;
 
 const START_MODELS_PARAM = "openbotStartModels";
 
@@ -1956,10 +1956,10 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
   ): Effect.Effect<InitializeResponse, ProviderClientOperationError> {
     const capabilities = this.options.promptSuggestions?.()
       ? {
-          ...OPENBOT_ACP_CLIENT_CAPABILITIES,
-          session: { ...OPENBOT_ACP_CLIENT_CAPABILITIES.session, promptSuggestions: {} },
+          ...BREWBOT_ACP_CLIENT_CAPABILITIES,
+          session: { ...BREWBOT_ACP_CLIENT_CAPABILITIES.session, promptSuggestions: {} },
         }
-      : OPENBOT_ACP_CLIENT_CAPABILITIES;
+      : BREWBOT_ACP_CLIENT_CAPABILITIES;
     return providerCall(() =>
       connection.initialize({
         protocolVersion: 1,
@@ -1968,7 +1968,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           : this.#flavor.clientMeta
             ? { ...capabilities, _meta: this.#flavor.clientMeta }
             : capabilities,
-        clientInfo: this.#flavor.clientInfo ?? OPENBOT_ACP_CLIENT_INFO,
+        clientInfo: this.#flavor.clientInfo ?? BREWBOT_ACP_CLIENT_INFO,
       }),
     );
   }

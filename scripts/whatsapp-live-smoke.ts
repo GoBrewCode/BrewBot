@@ -12,7 +12,7 @@ import QRCode from "qrcode";
 import { WhatsAppRuntime } from "../src/backend/messaging/whatsapp/whatsapp-runtime";
 
 const logger = createBrewBotLogger("whatsapp-live-smoke");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/whatsapp-live-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/whatsapp-live-smoke");
 const linkIndex = process.argv.indexOf("--link");
 const peer = linkIndex > 0 ? (process.argv[linkIndex + 1] ?? "").replace(/[^0-9]/gu, "") : null;
 const root = await mkdtemp(join(tmpdir(), "openbot-whatsapp-live-"));
@@ -89,8 +89,8 @@ try {
       300_000,
     );
     report.stages.decrypt = { text: textOf(first).length > 0 };
-    await Effect.runPromise(handle.session.send(peerJid, { text: "OpenBot live smoke: your message arrived." }));
-    const image = Buffer.from(await QRCode.toBuffer("OpenBot live smoke"));
+    await Effect.runPromise(handle.session.send(peerJid, { text: "BrewBot live smoke: your message arrived." }));
+    const image = Buffer.from(await QRCode.toBuffer("BrewBot live smoke"));
     await Effect.runPromise(handle.session.send(peerJid, { image, mimetype: "image/png", caption: "Image check" }));
     report.stages.send = { text: true, image: true };
     logger.info("Sent a text and an image. Check them on the peer phone.");

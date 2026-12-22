@@ -4,7 +4,7 @@ import { DatabaseSync, type SQLInputValue, type SQLOutputValue } from "node:sqli
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Schema } from "effect";
-import { migrateBrewBotDatabase } from "./openbot-database-schema";
+import { migrateBrewBotDatabase } from "./brewbot-database-schema";
 
 export const HARNESS_APPLIED_AT = "2026-11-01T09:00:00.000Z";
 

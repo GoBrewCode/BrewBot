@@ -7,7 +7,7 @@ import type { ClientBrowserCommand } from "@brewbot/contracts/team-protocol/clie
 import { chromium, type Page, type Worker } from "playwright-core";
 
 const NAME = "browser-extension-take-control-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const EXTENSION = resolve(OUT, "extension");
 const EXECUTOR = resolve(import.meta.dirname, "../apps/browser-extension/src/client-browser-executor.ts");
 const LABELS = {
@@ -55,7 +55,7 @@ writeFileSync(
   resolve(EXTENSION, "manifest.json"),
   JSON.stringify({
     manifest_version: 3,
-    name: "OpenBot take control test",
+    name: "BrewBot take control test",
     version: "1.0.0",
     permissions: ["debugger", "tabs", "tabGroups"],
     background: { service_worker: "background.js", type: "module" },

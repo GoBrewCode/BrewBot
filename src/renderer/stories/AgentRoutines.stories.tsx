@@ -7,7 +7,7 @@ import AgentSettingsPanel from "../src/features/conversation/AgentSettingsPanel"
 import { desktopEventRoutinesApi } from "../src/features/conversation/routine-webhooks-api";
 import { agentRoutinesPort, eventRoutinesPort } from "../src/features/conversation/routines-port";
 import { STORY_AGENT, STORY_AGENT_STATUS, STORY_MODELS, storyRuntimeSettings } from "./fixtures";
-import { createMockBrewBot, type MockBrewBotOptions } from "./mock-openbot";
+import { createMockBrewBot, type MockBrewBotOptions } from "./mock-brewbot";
 
 const morningBrief: Routine = {
   id: "routine-morning-brief",
@@ -61,13 +61,13 @@ function RoutinesStory(props: {
   localHost?: boolean;
   results?: Pick<MockBrewBotOptions, "routineResultOptions" | "routineResultDestinations" | "routineResultDeliveries">;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot({ routines: { chief: props.routines ?? storyRoutines }, ...props.results });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   if (props.runs) mock.api.agent.listRoutineRuns = async () => structuredClone(props.runs ?? []);
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--brewbot-bg-canvas)" }}>
@@ -82,9 +82,9 @@ function RoutinesStory(props: {
 }
 
 function WebhookRoutineStory() {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot({ routines: { chief: [] } });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   const owner = { kind: "agent", id: "chief" } as const;
   const api = desktopEventRoutinesApi("story-server", false, true);
   const seeded = api.saveRoutine({
@@ -124,7 +124,7 @@ function WebhookRoutineStory() {
   );
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <main style={{ width: "380px", height: "720px", overflow: "auto", background: "var(--brewbot-bg-canvas)" }}>
@@ -134,17 +134,17 @@ function WebhookRoutineStory() {
 }
 
 function FullSettingsPanelStory() {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const previousWidth = window.localStorage.getItem("openbot:side-panel-width");
   const mock = createMockBrewBot({ routines: { chief: storyRoutines } });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   mock.api.agent.listRoutineRuns = async (input) =>
     input.routineId === morningBrief.id ? structuredClone(fullPanelRuns) : [];
   window.localStorage.setItem("openbot:side-panel-width", "380");
 
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
     if (previousWidth === null) {
       window.localStorage.removeItem("openbot:side-panel-width");
       return;

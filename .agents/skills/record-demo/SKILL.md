@@ -39,7 +39,7 @@ profile already has showcase data; use it. Do not run `dev:seed` for a demo.
    ```
 
    - Use a `<name>` with no `/`, so that the file stays at
-     `.openbot-build/dev-automation/<name>.webm`.
+     `.brewbot-build/dev-automation/<name>.webm`.
 
    - `--page=<target-id|url-substring>` records another window or an
      embedded browser view. `--service=test-client` records the second
@@ -59,9 +59,9 @@ Other surfaces:
 | Surface | Record with |
 | --- | --- |
 | Desktop app, test client | `bun run dev:automation record` |
-| Browser client (`/app`), public web | The harness's preview recording tool, if it has one. Otherwise a temporary script under `.openbot-build/` with Playwright `page.screencast.start({ path })` |
-| iOS simulator | `xcrun simctl io booted recordVideo --codec=h264 .openbot-build/<name>.mp4`, stop with `kill -INT <pid>` |
-| Desktop app at full resolution, or with the embedded browser view (macOS) | `screencapture -x -v -V <seconds> -l<window id> .openbot-build/<name>.mov`. `dev:automation record` captures one page at low resolution and misses the browser view. Take the window ID of this worktree's Electron process, not of the `electron-vite` parent. Let `-V` stop it: `kill -INT` discards the file |
+| Browser client (`/app`), public web | The harness's preview recording tool, if it has one. Otherwise a temporary script under `.brewbot-build/` with Playwright `page.screencast.start({ path })` |
+| iOS simulator | `xcrun simctl io booted recordVideo --codec=h264 .brewbot-build/<name>.mp4`, stop with `kill -INT <pid>` |
+| Desktop app at full resolution, or with the embedded browser view (macOS) | `screencapture -x -v -V <seconds> -l<window id> .brewbot-build/<name>.mov`. `dev:automation record` captures one page at low resolution and misses the browser view. Take the window ID of this worktree's Electron process, not of the `electron-vite` parent. Let `-V` stop it: `kill -INT` discards the file |
 
 Before a take, close toasts and promotion cards that can cover the
 change.
@@ -85,12 +85,12 @@ When a check fails, record again. Do not edit the video.
 
 Use gh 2.101 or later (`gh --version`). Do not commit the video.
 
-- New PR: add `--attach .openbot-build/dev-automation/<name>.webm` to
+- New PR: add `--attach .brewbot-build/dev-automation/<name>.webm` to
   `gh pr create`.
-- Existing PR: `gh pr edit <pr> --attach .openbot-build/dev-automation/<name>.webm`.
+- Existing PR: `gh pr edit <pr> --attach .brewbot-build/dev-automation/<name>.webm`.
   Without a body flag, gh keeps the body and appends the video.
 - To put the video in `## Screenshots`, write
-  `![demo](.openbot-build/dev-automation/<name>.webm)` there in the body
+  `![demo](.brewbot-build/dev-automation/<name>.webm)` there in the body
   file and pass `--body-file <file> --attach <same path>`. gh replaces the
   reference with the uploaded asset.
 

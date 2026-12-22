@@ -20,13 +20,13 @@ export function hostingCopy() {
   return `set -euo pipefail
 rm -rf ${MACHINE_HOSTING}
 install -d -m 0700 ${MACHINE_HOSTING}
-base64 -d <<'OPENBOT_HOSTING' | tar -xz --no-same-owner --strip-components=1 -C ${MACHINE_HOSTING}
+base64 -d <<'BREWBOT_HOSTING' | tar -xz --no-same-owner --strip-components=1 -C ${MACHINE_HOSTING}
 ${archive.toString("base64")}
-OPENBOT_HOSTING
+BREWBOT_HOSTING
 `;
 }
 
-const REMOVE_IMAGE_USER = `if [ ! -e /opt/OpenBot ] && [ "$(id -u ubuntu 2>/dev/null)" = 1000 ] && ! pgrep -u ubuntu >/dev/null; then
+const REMOVE_IMAGE_USER = `if [ ! -e /opt/BrewBot ] && [ "$(id -u ubuntu 2>/dev/null)" = 1000 ] && ! pgrep -u ubuntu >/dev/null; then
   userdel -r ubuntu 2>/dev/null || userdel ubuntu
   if getent group ubuntu >/dev/null; then groupdel ubuntu; fi
   sed -i '/^ubuntu /d' /etc/sudoers.d/90-cloud-init-users 2>/dev/null || true

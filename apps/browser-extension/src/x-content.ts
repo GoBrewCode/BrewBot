@@ -8,8 +8,8 @@ import {
 } from "@brewbot/contracts/browser-extension-x";
 import { decodeXRules, decodeXStatus, X_MESSAGE, type XRequest, type XStatus } from "./x-messages";
 
-const STATE = "data-openbot-x-reply";
-const OWNER = "data-openbot-x-reply-owner";
+const STATE = "data-brewbot-x-reply";
+const OWNER = "data-brewbot-x-reply-owner";
 const PRESENCE_EVENT = "openbot-x-reply-copy";
 const READY_MS = 30_000;
 const NOT_READY_MS = 5_000;
@@ -96,13 +96,13 @@ async function ask<T>(message: XRequest, decode: (value: unknown) => T): Promise
 }
 
 function note(text: string) {
-  if (__OPENBOT_X_NOTES__) console.info(`[OpenBot] ${text}`);
+  if (__BREWBOT_X_NOTES__) console.info(`[BrewBot] ${text}`);
 }
 
 function explain(reason: string) {
   if (reason === logged) return;
   logged = reason;
-  note(reason ? `The reply button stays as X made it: ${reason}` : "The reply button has the OpenBot look.");
+  note(reason ? `The reply button stays as X made it: ${reason}` : "The reply button has the BrewBot look.");
 }
 
 function refreshStatus() {

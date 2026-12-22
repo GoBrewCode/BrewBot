@@ -27,8 +27,8 @@ import type {
 } from "../src/main/voice-transcription-protocol";
 import { VoiceTranscriptionService } from "../src/main/voice-transcription-service";
 
-const RESOURCES_ROOT = resolve(".openbot-build/voice");
-const OUTPUT = resolve(".openbot-build/voice-dictation-preload-e2e");
+const RESOURCES_ROOT = resolve(".brewbot-build/voice");
+const OUTPUT = resolve(".brewbot-build/voice-dictation-preload-e2e");
 const HOST = resolve("src/main/voice-transcription-host.ts");
 const ELECTRON_BINARIES: Partial<Record<NodeJS.Platform, string>> = {
   darwin: "node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",

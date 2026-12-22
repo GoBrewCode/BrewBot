@@ -8,9 +8,9 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { type AgentClient, ProviderModelNotOfferedError } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
@@ -18,7 +18,7 @@ import {
 } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-service-failure-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-service-failure-e2e");
 const WAIT_MS = 30_000;
 const CUSTOM_MODEL = "cc/claude-sonnet-5-5";
 const LOADING_REFUSAL_MS = 4_500;

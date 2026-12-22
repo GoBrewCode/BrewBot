@@ -21,6 +21,7 @@ import {
   type AskChoice,
   type AskKind,
   type AskLabels,
+  BREWBOT_GROUP_TITLE,
   BROWSER_ANSWER_MESSAGE,
   BROWSER_CHANGED_MESSAGE,
   BROWSER_HOLD_MESSAGE,
@@ -33,7 +34,6 @@ import {
   decodeSharingEnabled,
   decodeSharingGroupId,
   decodeSites,
-  OPENBOT_GROUP_TITLE,
   SHARING_ENABLED_KEY,
   SHARING_KEY,
   SITES_KEY,
@@ -100,7 +100,7 @@ async function findGroup(saved: number | null): Promise<number | null> {
     const group = await chrome.tabGroups.get(saved).catch(() => null);
     if (group) return group.id;
   }
-  return (await chrome.tabGroups.query({ title: OPENBOT_GROUP_TITLE }))[0]?.id ?? null;
+  return (await chrome.tabGroups.query({ title: BREWBOT_GROUP_TITLE }))[0]?.id ?? null;
 }
 
 async function sharedGroupId(): Promise<number | null> {
@@ -143,11 +143,11 @@ async function presence(): Promise<ClientBrowserPresence> {
 async function addToGroup(tabId: number): Promise<number | null> {
   const tab = await chrome.tabs.get(tabId);
   if (tab.groupId !== chrome.tabGroups.TAB_GROUP_ID_NONE) return null;
-  const [inWindow] = await chrome.tabGroups.query({ title: OPENBOT_GROUP_TITLE, windowId: tab.windowId });
+  const [inWindow] = await chrome.tabGroups.query({ title: BREWBOT_GROUP_TITLE, windowId: tab.windowId });
   const next = inWindow
     ? await chrome.tabs.group({ tabIds: [tabId], groupId: inWindow.id })
     : await chrome.tabs.group({ tabIds: [tabId], createProperties: { windowId: tab.windowId } });
-  await chrome.tabGroups.update(next, { title: OPENBOT_GROUP_TITLE, color: GROUP_COLOR });
+  await chrome.tabGroups.update(next, { title: BREWBOT_GROUP_TITLE, color: GROUP_COLOR });
   await writeSharingGroupId(next);
   return next;
 }
@@ -375,7 +375,7 @@ export function startClientBrowser(options: Options): ClientBrowserWorker {
     });
     try {
       if (!(await readSharingEnabled())) {
-        return fail("not-shared", "Tab sharing is turned off in the OpenBot extension settings.");
+        return fail("not-shared", "Tab sharing is turned off in the BrewBot extension settings.");
       }
       const result = await runCommand(event.command, {
         groupId: await sharedGroupId(),

@@ -28,7 +28,7 @@ declare class WatchModule extends NativeModule<{
   respond(id: string, result: string): void;
 }
 
-const native = requireOptionalNativeModule<WatchModule>("OpenBotWatch");
+const native = requireOptionalNativeModule<WatchModule>("BrewBotWatch");
 
 export const watchSupported = native?.supported === true;
 

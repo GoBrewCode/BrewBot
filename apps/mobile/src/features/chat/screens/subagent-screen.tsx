@@ -7,11 +7,11 @@ import { SheetScrollView } from "@/shared/components/sheet-scroll-view";
 import { useText } from "@/shared/lib/text";
 import {
   Brain,
+  type BrewBotIcon,
   Code,
   File,
   Globe,
   MessageCircle,
-  type OpenBotIcon,
   Pencil,
   Puzzle,
   Search,
@@ -27,7 +27,7 @@ import {
 import { firstParam, useConversationMessage } from "../components/use-conversation-message";
 import { GENERAL_AGENT_TYPE, SUBAGENT_STATE_LABELS, subagentDuration, subagentElapsedMs } from "../model/subagents";
 
-const STEP_ICONS: Record<ConversationSubagentStepKind, OpenBotIcon> = {
+const STEP_ICONS: Record<ConversationSubagentStepKind, BrewBotIcon> = {
   thinking: Brain,
   text: MessageCircle,
   search: Search,

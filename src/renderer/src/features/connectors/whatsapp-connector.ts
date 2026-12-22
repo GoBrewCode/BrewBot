@@ -46,7 +46,7 @@ export type WhatsAppPort = Pick<
   | "setWhatsAppGroupEveryMessage"
 >;
 
-export const whatsappPort = (): WhatsAppPort => window.openbot.messaging;
+export const whatsappPort = (): WhatsAppPort => window.brewbot.messaging;
 
 export type HostWhatsAppApi = Pick<
   MessagingDesktopApi,
@@ -73,7 +73,7 @@ export type HostWhatsAppApi = Pick<
 
 export function hostWhatsAppPort(
   serverId: () => string | undefined,
-  host: () => HostWhatsAppApi = () => window.openbot.messaging,
+  host: () => HostWhatsAppApi = () => window.brewbot.messaging,
 ): WhatsAppPort {
   const call = <T>(method: (api: HostWhatsAppApi, serverId: string) => Promise<T>) => {
     const id = serverId();
@@ -108,7 +108,7 @@ export type WhatsAppAgentPort = Pick<
   "getWhatsAppAgentOverview" | "connectWhatsAppAgent" | "disconnectWhatsAppAgent"
 >;
 
-export const whatsappAgentPort = (): WhatsAppAgentPort => window.openbot.messaging;
+export const whatsappAgentPort = (): WhatsAppAgentPort => window.brewbot.messaging;
 
 export type HostWhatsAppAgentApi = Pick<
   MessagingDesktopApi,
@@ -117,7 +117,7 @@ export type HostWhatsAppAgentApi = Pick<
 
 export function hostWhatsAppAgentPort(
   serverId: () => string | undefined,
-  host: () => HostWhatsAppAgentApi = () => window.openbot.messaging,
+  host: () => HostWhatsAppAgentApi = () => window.brewbot.messaging,
 ): () => WhatsAppAgentPort | null {
   const port: WhatsAppAgentPort = {
     getWhatsAppAgentOverview: () => host().hostGetWhatsAppAgentOverview(serverId() ?? ""),

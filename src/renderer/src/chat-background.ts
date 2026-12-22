@@ -20,7 +20,7 @@ function render(): void {
     const property = `--brewbot-chat-background-${scheme}`;
     if (color === null) root.style.removeProperty(property);
     else root.style.setProperty(property, color);
-    root.toggleAttribute(`data-openbot-chat-background-${scheme}`, color !== null);
+    root.toggleAttribute(`data-brewbot-chat-background-${scheme}`, color !== null);
   }
 }
 

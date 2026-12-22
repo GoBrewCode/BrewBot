@@ -15,7 +15,7 @@ const PROBE_WORKER = join(APP, "scripts", "account-live-worker.ts");
 const CLIENT_PROBE = join(ROOT, "scripts", "account-live-client-probe.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "account-live");
+const OUT = join(ROOT, ".brewbot-build", "account-live");
 const FAR_FUTURE = 4_102_444_800_000;
 const MESSAGE_LIMIT_MS = 10_000;
 const SOCKETS_PER_USER = 32;

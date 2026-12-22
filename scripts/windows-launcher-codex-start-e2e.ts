@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { createBrewBotLogger } from "@brewbot/logging";
 
 const logger = createBrewBotLogger("windows-launcher-codex-start-e2e");
-const OUTPUT = resolve(".openbot-build/windows-launcher-codex-start-e2e");
+const OUTPUT = resolve(".brewbot-build/windows-launcher-codex-start-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const WORK = join(OUTPUT, "work");
 const REPORT = join(OUTPUT, "report.json");

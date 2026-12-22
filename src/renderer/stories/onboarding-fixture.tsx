@@ -7,7 +7,7 @@ import { fn } from "storybook/test";
 import type { FirstRunFlowProps } from "../src/features/onboarding/FirstRunFlow";
 import { providerKeyApi } from "../src/features/settings/provider-key-api";
 import { STORY_AGENT_STATUS } from "./fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 import { createFakeConnection } from "./provider-connection-fixture";
 
 export const noProvidersConnectedAgentStatus: AgentStatus = {
@@ -92,7 +92,7 @@ const downloadedRuntimeStatuses = (): Record<ManagedProviderId, ProviderRuntimeS
 });
 
 export function MockedOnboardingApi(props: { permissions?: boolean; children: JSX.Element }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot();
   if (props.permissions) {
     mock.api.computerUse.getState = async () => ({
@@ -105,11 +105,11 @@ export function MockedOnboardingApi(props: { permissions?: boolean; children: JS
       message: null,
     });
   }
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   onCleanup(() => {
     mock.dispose();
     toast.dismiss();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <>

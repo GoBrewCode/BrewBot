@@ -329,11 +329,11 @@ export const messages = {
   "error.backend.mcpSignInNoBrowser": "התחברות ה-MCP הזו אינה יכולה לפתוח דפדפן.",
   "error.backend.mcpSignInNotWebPage": "כתובת ההתחברות אינה דף אינטרנט.",
   "error.backend.mcpSignInRequired": "השרת הזה דורש התחברות. יש לבחור Sign in כדי להמשיך בדפדפן.",
-  "error.backend.mcpSignInOnHost": "השרת הזה דורש התחברות. יש להתחבר אליו ב-OpenBot במחשב המארח.",
+  "error.backend.mcpSignInOnHost": "השרת הזה דורש התחברות. יש להתחבר אליו ב-BrewBot במחשב המארח.",
   "error.backend.mcpSignInRenewalUnreached":
     "BrewBot לא הצליח לחדש עכשיו את הכניסה לשרת הזה, כי שירות הכניסה שלו לא ענה. הכניסה שלך עדיין פעילה. נסה שוב בעוד כמה דקות.",
   "error.backend.mcpSignInNeedsHttps":
-    "השרת הזה דורש התחברות, ו-OpenBot מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
+    "השרת הזה דורש התחברות, ו-BrewBot מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
   "error.backend.mcpSignInOtherAddress": "השרת הזה מתחבר רק בכתובת {url}. יש לשנות את הכתובת לכתובת הזו ולהתחבר שוב.",
   "error.backend.mcpSignInCancelled": "ההתחברות בוטלה.",
   "error.backend.mcpSignInTimedOut": "ההתחברות לא הושלמה בדפדפן.",
@@ -342,7 +342,7 @@ export const messages = {
   "error.backend.mcpSignInMetadataUnreadable":
     "BrewBot לא הצליח לקרוא את פרטי ההתחברות של השרת הזה. יש לבדוק את כתובת השרת ולנסות שוב.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "שרת ההתחברות שלח תשובה ש-OpenBot לא יכול לקרוא. אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו להגדרות של השרת הזה ולבדוק שוב את החיבור.",
+    "שרת ההתחברות שלח תשובה ש-BrewBot לא יכול לקרוא. אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו להגדרות של השרת הזה ולבדוק שוב את החיבור.",
   "error.backend.mcpServerExited": "השרת נעצר לפני שענה. יש להריץ את הפקודה במסוף כדי לראות את השגיאה שלו.",
   "error.backend.mcpServerExitedWithOutput": "השרת נעצר לפני שענה. הוא כתב: {detail}",
   "error.backend.mcpServerDownloadFailed": "השרת לא התחיל, כי ההורדה שלו נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.",
@@ -354,7 +354,7 @@ export const messages = {
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} לא יכול להשתמש בשרת ה-MCP {name}, כי לכלי {tool} שלו יש פורמט קלט ש-{provider} לא תומך בו. הסוכנים של {provider} עובדים בלי {name}. סוכנים עם ספקים אחרים עדיין יכולים להשתמש בו.",
   "error.backend.mcpServerToolCheckPending":
-    "הסוכנים של {provider} לא משתמשים בשרת ה-MCP {name} בצ׳אט הזה, כי {name} לא שלח את רשימת הכלים שלו בזמן. צ׳אט מאוחר יותר יוכל להשתמש ב-{name} אחרי ש-OpenBot יבדוק את הכלים שלו.",
+    "הסוכנים של {provider} לא משתמשים בשרת ה-MCP {name} בצ׳אט הזה, כי {name} לא שלח את רשימת הכלים שלו בזמן. צ׳אט מאוחר יותר יוכל להשתמש ב-{name} אחרי ש-BrewBot יבדוק את הכלים שלו.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} הפסיק לחכות לפני שהשרת התחיל, ולכן הסוכנים שלו לא מקבלים את הכלים של השרת הזה.",
   "error.backend.mcpServerStoppedDuringCall": "שרת ה-MCP נעצר לפני שענה לקריאה הזו.",
@@ -367,7 +367,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. יש לפתוח את {name} בחנות, אפליקציות, ולבחור Test connection כדי לראות את הסיבה.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. הכלים שלו אינם זמינים ל-{provider}. {provider} מפעיל את השרת בעצמו, ולכן בדיקת החיבור ב-OpenBot יכולה לעבור. יש להתחיל צ׳אט חדש כדי לנסות שוב.",
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. הכלים שלו אינם זמינים ל-{provider}. {provider} מפעיל את השרת בעצמו, ולכן בדיקת החיבור ב-BrewBot יכולה לעבור. יש להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי השרת לא ענה בזמן. יש להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -380,14 +380,14 @@ export const messages = {
     "{provider} לא הצליח להפעיל שליטה במחשב, ולכן סוכנים לא יכולים להשתמש באפליקציות אחרות כרגע. יש להתחיל צ׳אט חדש כדי לנסות שוב. אם זה נכשל שוב, יש להפעיל מחדש את BrewBot ולבדוק את ההגדרה בהגדרות, שליטה במחשב.",
   "error.backend.mcpOAuthProxyUnavailable":
     "BrewBot לא הצליח להפעיל את חיבור ההתחברות המקומי שלו עבור השרת הזה. יש להפעיל מחדש את BrewBot ולנסות שוב.",
-  "error.backend.mcpOAuthSignInNeeded": "ההתחברות לשרת ה-MCP הזה הסתיימה. המשתמש צריך להתחבר אליו שוב ב-OpenBot.",
+  "error.backend.mcpOAuthSignInNeeded": "ההתחברות לשרת ה-MCP הזה הסתיימה. המשתמש צריך להתחבר אליו שוב ב-BrewBot.",
   "error.backend.mcpOAuthRenewalFailed":
-    "BrewBot לא הצליח לחדש עכשיו את ההתחברות לשרת ה-MCP הזה. ההתחברות נשמרת, והבקשה הבאה תנסה שוב. אם השגיאה נמשכת, המשתמש יכול להתנתק מהשרת ב-OpenBot ולהתחבר שוב.",
+    "BrewBot לא הצליח לחדש עכשיו את ההתחברות לשרת ה-MCP הזה. ההתחברות נשמרת, והבקשה הבאה תנסה שוב. אם השגיאה נמשכת, המשתמש יכול להתנתק מהשרת ב-BrewBot ולהתחבר שוב.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "שרת ה-MCP צריך לבקשה הזו יותר גישה ממה שההתחברות של BrewBot עם Google יכולה לתת. ההתחברות נשמרת עבור הכלים האחרים, והתחברות חדשה לא יכולה לתת את הגישה הזו. המשתמש יכול לבצע את הפעולה הזו באפליקציה עצמה, למשל בדף האינטרנט שלה, או לשמור ב-OpenBot אפליקציית התחברות משלו עבור השרת הזה.",
+    "שרת ה-MCP צריך לבקשה הזו יותר גישה ממה שההתחברות של BrewBot עם Google יכולה לתת. ההתחברות נשמרת עבור הכלים האחרים, והתחברות חדשה לא יכולה לתת את הגישה הזו. המשתמש יכול לבצע את הפעולה הזו באפליקציה עצמה, למשל בדף האינטרנט שלה, או לשמור ב-BrewBot אפליקציית התחברות משלו עבור השרת הזה.",
   "error.backend.mcpServerUnreachable": "BrewBot לא הצליח להגיע אל השרת. יש לבדוק את ה-URL ואת הרשת.",
   "error.backend.mcpServerCertificateUntrusted":
-    "BrewBot לא סומך על אישור האבטחה של השרת הזה. יש לוודא שהמחשב שמריץ את BrewBot סומך עליו. אם סימנת אותו כמהימן אחרי ש-OpenBot נפתח, יש לצאת מ-OpenBot במחשב הזה ולפתוח אותו שוב.",
+    "BrewBot לא סומך על אישור האבטחה של השרת הזה. יש לוודא שהמחשב שמריץ את BrewBot סומך עליו. אם סימנת אותו כמהימן אחרי ש-BrewBot נפתח, יש לצאת מ-BrewBot במחשב הזה ולפתוח אותו שוב.",
   "error.backend.mcpLocalServerOff":
     "אין שרת שעונה בכתובת {address} במחשב הזה. יש להפעיל את השרת, או להדליק אותו באפליקציה שמריצה אותו, ולנסות שוב.",
   "error.backend.mcpServerBlocked":
@@ -396,7 +396,7 @@ export const messages = {
     "משהו ענה בכתובת הזו, אבל לא כשרת MCP דרך Streamable HTTP. יש לבדוק את ה-URL ולעדכן את האפליקציה שמריצה את השרת.",
   "error.backend.mcpServerKeyNotAccepted": "השרת לא קיבל את מפתח ה-API. יש לבדוק את המפתח ולנסות שוב.",
   "error.backend.mcpRemoteBridge":
-    "{reason} הפקודה הזו מריצה את הגשר mcp-remote. במקום זאת יש לבחור Streamable HTTP עם ה-URL {url}, ו-OpenBot יתחבר בשבילך.",
+    "{reason} הפקודה הזו מריצה את הגשר mcp-remote. במקום זאת יש לבחור Streamable HTTP עם ה-URL {url}, ו-BrewBot יתחבר בשבילך.",
   "error.backend.oauthNotHttps": "נקודת הקצה של OAuth {origin} אינה https, ולכן פרטי הגישה לא נשלחו.",
   "error.backend.oauthTooManyRedirects": "נקודת הקצה של OAuth הפנתה יותר מדי פעמים.",
   "error.backend.oauthRedirectOrigin": "נקודת הקצה של OAuth הפנתה אל {origin}, ולכן פרטי הגישה לא הועברו.",
@@ -428,7 +428,7 @@ export const messages = {
   "error.backend.dashboardRefresh": "עדכון אוטומטי צריך פקודה ומרווח זמן בין 10 שניות ליום אחד.",
   "error.backend.dashboardPageLimit": "לוח המחוונים יכול להכיל רק {limit} דפים.",
   "error.backend.dashboardPageGone": "הדף לא קיים או שכבר הוסר.",
-  "error.backend.dashboardPagePublishUnavailable": "יש להתחבר ל-OpenBot כדי לפרסם דף.",
+  "error.backend.dashboardPagePublishUnavailable": "יש להתחבר ל-BrewBot כדי לפרסם דף.",
   "error.backend.dashboardPageContent":
     "הכותרת או הטקסט של הדף ריקים או ארוכים מדי, או שהמקורות או השגרה שלו אינם תקינים.",
   "error.backend.dashboardPageMasked":
@@ -582,7 +582,7 @@ export const messages = {
   "error.backend.taskStartFailed": "BrewBot לא הצליח להתחיל את המשימה. יש לבצע את העבודה בתור הזה במקום.",
   "error.backend.uiBlockActionRunning": "BrewBot עדיין מבצע את הפעולה. יש להמתין עד שתסתיים.",
   "error.backend.gmailDraftChanged":
-    "הטיוטה השתנתה אחרי ש-OpenBot הציג אותה, ולכן היא לא נשלחה. יש לבקש מהסוכן להציג אותה שוב.",
+    "הטיוטה השתנתה אחרי ש-BrewBot הציג אותה, ולכן היא לא נשלחה. יש לבקש מהסוכן להציג אותה שוב.",
   "error.backend.gmailSendFailed": "Gmail לא שלח את הטיוטה: {reason}",
   "error.backend.outlookSendFailed": "Outlook לא שלח את הטיוטה: {reason}",
   "error.backend.memorySourceSignedOut": "{name} לא מחובר עבור הסוכן הזה. יש לבקש מהמשתמש להתחבר שוב בהגדרות שלך.",

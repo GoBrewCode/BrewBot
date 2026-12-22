@@ -28,7 +28,7 @@ const clientCount = z.coerce
   .int()
   .min(1)
   .max(4)
-  .parse(process.env.OPENBOT_REMOTE_E2E_CLIENTS ?? "1");
+  .parse(process.env.BREWBOT_REMOTE_E2E_CLIENTS ?? "1");
 const stateDirectory = await mkdtemp(join(tmpdir(), "openbot-remote-browser-e2e-"));
 const gateway = new RemoteScreenGateway({
   platform,
@@ -39,7 +39,7 @@ const gateway = new RemoteScreenGateway({
   getDisplays: () => [{ id: "1", label: "Primary display", width: 1920, height: 1080, primary: true }],
   getIceServers: () => Effect.succeed([{ urls: "stun:127.0.0.1:3478" }]),
   audit: (event) => {
-    process.stdout.write(`OPENBOT_REMOTE_E2E_AUDIT=${JSON.stringify(event)}\n`);
+    process.stdout.write(`BREWBOT_REMOTE_E2E_AUDIT=${JSON.stringify(event)}\n`);
   },
   onDiagnostic: (source, message) => process.stdout.write(`[${source}] ${message}`),
 });
@@ -76,8 +76,8 @@ for (let index = 0; index < clientCount; index += 1) {
     }),
   );
   const viewerUrl = `${session.viewerUrl}#${session.viewerGrant}`;
-  if (index === 0) process.stdout.write(`OPENBOT_REMOTE_E2E_URL=${viewerUrl}\n`);
-  process.stdout.write(`OPENBOT_REMOTE_E2E_URL_${index + 1}=${viewerUrl}\n`);
+  if (index === 0) process.stdout.write(`BREWBOT_REMOTE_E2E_URL=${viewerUrl}\n`);
+  process.stdout.write(`BREWBOT_REMOTE_E2E_URL_${index + 1}=${viewerUrl}\n`);
 }
 
 let stopping = false;

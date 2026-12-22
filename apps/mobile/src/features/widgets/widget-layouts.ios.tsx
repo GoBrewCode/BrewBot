@@ -39,7 +39,7 @@ import { WIDGET_NAMES } from "./widget-kit.types";
 
 type AgentChoice = { agent?: string };
 
-function openBotWidget(props: WidgetProps, environment: WidgetEnvironment<AgentChoice>): ReactElement {
+function brewBotWidget(props: WidgetProps, environment: WidgetEnvironment<AgentChoice>): ReactElement {
   "widget";
   const family = environment.widgetFamily ?? "systemMedium";
   const full = (environment.widgetRenderingMode ?? "fullColor") === "fullColor";
@@ -738,11 +738,11 @@ function openBotWidget(props: WidgetProps, environment: WidgetEnvironment<AgentC
   );
 }
 
-const needsYou = createWidget(WIDGET_NAMES.needsYou, openBotWidget);
-const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, openBotWidget);
-const recentChats = createWidget(WIDGET_NAMES.recentChats, openBotWidget);
-const routines = createWidget(WIDGET_NAMES.routines, openBotWidget);
-const agentActions = createWidget(WIDGET_NAMES.agentActions, openBotWidget);
+const needsYou = createWidget(WIDGET_NAMES.needsYou, brewBotWidget);
+const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, brewBotWidget);
+const recentChats = createWidget(WIDGET_NAMES.recentChats, brewBotWidget);
+const routines = createWidget(WIDGET_NAMES.routines, brewBotWidget);
+const agentActions = createWidget(WIDGET_NAMES.agentActions, brewBotWidget);
 
 export const nativeWidgets: WidgetKit = {
   dir: widgetsDirectory ?? "",

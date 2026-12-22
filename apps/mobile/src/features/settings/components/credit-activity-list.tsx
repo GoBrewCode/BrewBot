@@ -8,10 +8,10 @@ import { useText } from "@/shared/lib/text";
 import {
   ArrowDown,
   ArrowUp,
+  type BrewBotIcon,
   CreditCard,
   Gift,
   Hourglass,
-  type OpenBotIcon,
   RotateCcw,
   Sparkles,
 } from "@/shared/ui/icons";
@@ -50,7 +50,7 @@ function activityDays(entries: readonly CreditActivityEntry[]): ActivityDay[] {
   return days;
 }
 
-function activityIcon(entry: CreditActivityEntry): OpenBotIcon {
+function activityIcon(entry: CreditActivityEntry): BrewBotIcon {
   switch (entry.kind) {
     case "generation":
       return Sparkles;

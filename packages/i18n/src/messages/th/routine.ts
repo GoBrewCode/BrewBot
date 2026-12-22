@@ -324,7 +324,7 @@ export const messages = {
   "routine.webhook.stepSecret": "เพิ่มรหัสลับสำหรับลงนามให้ผู้ส่ง",
   "routine.webhook.stepSecretHint": "ผู้ส่งลงนามแต่ละคำขอด้วยรหัสลับนี้ BrewBot จะปฏิเสธคำขอที่ไม่มีลายเซ็นที่ถูกต้อง",
   "routine.webhook.howToSign": "วิธีลงนามคำขอ",
-  "routine.webhook.howToSignHint": "เก็บรหัสลับไว้ใน OPENBOT_WEBHOOK_SECRET ฝั่งผู้ส่ง อย่าใส่ไว้ในโค้ด",
+  "routine.webhook.howToSignHint": "เก็บรหัสลับไว้ใน BREWBOT_WEBHOOK_SECRET ฝั่งผู้ส่ง อย่าใส่ไว้ในโค้ด",
   "routine.webhook.stepTest": "ส่งเหตุการณ์ทดสอบ",
   "routine.webhook.stepTestHint": "BrewBot จะลงนามเหตุการณ์ที่ตรงกับงานประจำนี้และรับเป็นคำขอจริง งานประจำจะทำงานหนึ่งครั้ง",
   "routine.webhook.sendTest": "ส่งเหตุการณ์ทดสอบ",

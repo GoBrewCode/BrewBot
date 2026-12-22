@@ -17,7 +17,7 @@ import { withoutNulls } from "./model/native-widget-props";
 import type { WidgetAgent, WidgetProps, WidgetRoutine } from "./model/widget-props";
 import { WIDGET_NAMES, type WidgetKit } from "./widget-kit.types";
 
-function openBotWidget(
+function brewBotWidget(
   props: Exclude<WidgetProps, { kind: "agentActions" }>,
   environment: WidgetEnvironment,
 ): ReactElement {
@@ -357,10 +357,10 @@ function openBotWidget(
   return stacked(next.url, (shape) => card("next", next.url, next.color, next, heroPicture, content(68), shape), rest);
 }
 
-const needsYou = createWidget(WIDGET_NAMES.needsYou, openBotWidget);
-const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, openBotWidget);
-const recentChats = createWidget(WIDGET_NAMES.recentChats, openBotWidget);
-const routines = createWidget(WIDGET_NAMES.routines, openBotWidget);
+const needsYou = createWidget(WIDGET_NAMES.needsYou, brewBotWidget);
+const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, brewBotWidget);
+const recentChats = createWidget(WIDGET_NAMES.recentChats, brewBotWidget);
+const routines = createWidget(WIDGET_NAMES.routines, brewBotWidget);
 
 export const nativeWidgets: WidgetKit = {
   dir: widgetsDirectory ?? "",

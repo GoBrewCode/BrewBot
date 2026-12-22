@@ -509,7 +509,7 @@ export const messages = {
   "connector.onePassword.description":
     "専用の 1Password 保管庫をサービスアカウント経由で BrewBot と共有すると、エージェントが BrewBot のブラウザーでサイトにサインインできます。",
   "connector.onePassword.howItWorks":
-    "接続すると、1Password アカウントに「Shared with OpenBot」保管庫と、その保管庫だけを読み取れるサービスアカウントが設定されます。BrewBot はこのコンピューターの自分のブラウザーで保存済みのログイン情報を入力するので、共有されるのはその保管庫に移動した項目だけです。エージェントがパスワードを見ることはありません。",
+    "接続すると、1Password アカウントに「Shared with BrewBot」保管庫と、その保管庫だけを読み取れるサービスアカウントが設定されます。BrewBot はこのコンピューターの自分のブラウザーで保存済みのログイン情報を入力するので、共有されるのはその保管庫に移動した項目だけです。エージェントがパスワードを見ることはありません。",
   "connector.onePassword.connect": "1Password を接続",
   "connector.onePassword.setupTitle": "設定",
   "connector.onePassword.stepCliTitle": "1Password CLI をインストール",
@@ -530,7 +530,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "再確認",
   "connector.onePassword.stepVaultTitle": "共有保管庫を作成",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot は「Shared with OpenBot」保管庫と、それを読み取ることだけができるサービスアカウントを作成します。1Password から承認を求められます。",
+    "BrewBot は「Shared with BrewBot」保管庫と、それを読み取ることだけができるサービスアカウントを作成します。1Password から承認を求められます。",
   "connector.onePassword.useTokenDescription":
     "これらの手順の代わりに、1Password.com のサービスアカウントのトークンを貼り付けます。",
   "connector.onePassword.useTokenAction": "トークンを使う",
@@ -563,9 +563,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Bitwarden のログイン情報をブラウザーに入力します。",
   "connector.bitwarden.setup":
-    "Bitwarden CLI をインストールし、bw login でサインインしてください。Shared with OpenBot という名前のフォルダーを作成し、エージェントに使わせてよいログイン情報だけを入れてください。bw unlock --raw を実行し、表示されたセッションキーを下に貼り付けてください。マスターパスワードは貼り付けないでください。",
+    "Bitwarden CLI をインストールし、bw login でサインインしてください。Shared with BrewBot という名前のフォルダーを作成し、エージェントに使わせてよいログイン情報だけを入れてください。bw unlock --raw を実行し、表示されたセッションキーを下に貼り付けてください。マスターパスワードは貼り付けないでください。",
   "connector.bitwarden.scope":
-    "このコンピューターのすべてのエージェントが、Shared with OpenBot 内の一致するログイン情報を使えます。BrewBot は HTTPS のオリジンが完全に一致する場合にのみ使います。マスターパスワードの再入力が必要な項目や、カスタムの URI 一致ルールがある項目は使いません。",
+    "このコンピューターのすべてのエージェントが、Shared with BrewBot 内の一致するログイン情報を使えます。BrewBot は HTTPS のオリジンが完全に一致する場合にのみ使います。マスターパスワードの再入力が必要な項目や、カスタムの URI 一致ルールがある項目は使いません。",
   "connector.bitwarden.session":
     "セッションキーはメモリーにのみ保持されます。保管庫を 8 時間使わなかった場合や BrewBot を終了した場合は、もう一度接続してください。切断すると BrewBot のアクセスは停止しますが、他の Bitwarden クライアントはロックされません。",
   "connector.bitwarden.sessionKey": "Bitwarden のセッションキー",
@@ -581,16 +581,16 @@ export const messages = {
   "connector.bitwarden.descriptionHost":
     "{host} のブラウザーのログインを Bitwarden または Vaultwarden から入力します。",
   "connector.bitwarden.setupHost":
-    "{host} は自分の Bitwarden CLI でサインインします。保管庫に Shared with OpenBot という名前のフォルダーを作成し、エージェントが使ってよいログインだけを入れてください。ウェブ保管庫で 設定 › セキュリティ › キー を開き、API キーを表示します。下にサーバーのアドレス、client_id、client_secret、マスターパスワードを入力してください。",
+    "{host} は自分の Bitwarden CLI でサインインします。保管庫に Shared with BrewBot という名前のフォルダーを作成し、エージェントが使ってよいログインだけを入れてください。ウェブ保管庫で 設定 › セキュリティ › キー を開き、API キーを表示します。下にサーバーのアドレス、client_id、client_secret、マスターパスワードを入力してください。",
   "connector.bitwarden.scopeHost":
-    "{host} のすべてのエージェントが Shared with OpenBot の一致するログインを使えます。BrewBot は完全に一致する HTTPS オリジンを使います。マスターパスワードの再入力が必要なアイテムや、カスタムの URI 一致ルールを持つアイテムは使いません。",
+    "{host} のすべてのエージェントが Shared with BrewBot の一致するログインを使えます。BrewBot は完全に一致する HTTPS オリジンを使います。マスターパスワードの再入力が必要なアイテムや、カスタムの URI 一致ルールを持つアイテムは使いません。",
   "connector.bitwarden.sessionHost":
     "{host} は API キーとマスターパスワードを暗号化して保存し、再起動の後にもう一度ロックを解除できます。このコンピューターには保存しません。切断すると {host} から削除されます。{host} は HTTPS でサーバーのアドレスに接続できる必要があります。",
   "connector.bitwarden.serverUrl": "サーバーのアドレス",
   "connector.bitwarden.folderTitle": "共有フォルダ",
   "connector.bitwarden.folderDescription":
     "エージェントにログイン情報でサインインさせるには、Bitwarden でそのログイン情報をこのフォルダに移動してください。やめるには削除してください。",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "Bitwarden のフォルダー",
   "connector.bitwarden.clientId": "API キーの client_id",
   "connector.bitwarden.clientSecret": "API キーの client_secret",
@@ -611,7 +611,7 @@ export const messages = {
     "「接続」でブラウザーに Proton のサインインが開きます。その後、BrewBot が共有保管庫を作成し、読み取り専用キーだけを保持します。",
   "connector.protonPass.setupDescriptionHost":
     "「接続」でブラウザーに Proton のサインインが開きます。その後、{host} が共有保管庫を作成し、読み取り専用キーだけを保持します。",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup":
     "接続すると BrewBot がこの保管庫を作成します。共有するログイン情報をここに移動してください。",
   "connector.protonPass.showSteps": "手順を表示",

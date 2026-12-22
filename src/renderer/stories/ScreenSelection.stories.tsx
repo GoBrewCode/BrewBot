@@ -103,7 +103,7 @@ function SelectAreaStory() {
             initialAgentStatus={providerStatus}
             render={(settings) => (
               <ServerOnboarding
-                serverName="OpenBot"
+                serverName="BrewBot"
                 setup={hostSetupProviderProps(settings)}
                 onClose={fn()}
                 onContinue={fn()}

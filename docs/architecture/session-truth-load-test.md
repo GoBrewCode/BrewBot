@@ -45,7 +45,7 @@ value in both modes.
 4. The warm run ramps the mix from 6k to 48k requests per minute with 300 users.
 5. The cold run (`--only-cold`) uses 3,000 users that each call `/v1/me` one time, with a session
    that was last used 2 days ago. This is the first check of a session in an isolate.
-6. The report goes to `.openbot-build/session-truth-load/report.json`.
+6. The report goes to `.brewbot-build/session-truth-load/report.json`.
 
 Commands:
 

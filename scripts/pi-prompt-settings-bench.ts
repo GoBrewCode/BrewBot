@@ -11,7 +11,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-prompt-settings-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-prompt-settings-bench");
 const REPLY_PROMPT = "Reply with the single word OK. Do not use any tool.";
 const TASK_PROMPT =
   "Read notes.md and count.txt. Then reply with one line: the title of notes.md and the number in count.txt. " +
@@ -55,7 +55,7 @@ const DOCS_EXTENSION = String.raw`export default function (pi) {
 
 const DEFERRED = (...tools: string[]): BridgeChange => ({
   toolExposure: Object.fromEntries(tools.map((tool) => [tool, "deferred" as const])),
-  description: "OpenBot",
+  description: "BrewBot",
 });
 
 const VARIANTS: Variant[] = [
@@ -70,12 +70,12 @@ const VARIANTS: Variant[] = [
   { name: "no-skills", flags: ["--no-skills"] },
   { name: "two-openbot-tools-deferred", bridge: DEFERRED("request_api_key", "suggest_marketplace_app") },
   { name: "ask-ui-deferred-too", bridge: DEFERRED("ask_ui", "request_api_key", "suggest_marketplace_app") },
-  { name: "all-openbot-tools-deferred", bridge: { exposure: "deferred", toolExposure: null, description: "OpenBot" } },
+  { name: "all-openbot-tools-deferred", bridge: { exposure: "deferred", toolExposure: null, description: "BrewBot" } },
 ];
 
 const MEASURE_EXTENSION = `import { appendFileSync } from "node:fs";
 export default function (pi) {
-  const file = process.env.OPENBOT_BENCH_MEASURE_FILE;
+  const file = process.env.BREWBOT_BENCH_MEASURE_FILE;
   if (!file) return;
   const write = (record) => appendFileSync(file, JSON.stringify(record) + "\\n");
   pi.on("before_provider_request", (event) => {
@@ -147,13 +147,13 @@ const report: { cli: { executable: string; version: string }; model: string; tok
 };
 
 function git(cwd: string, ...args: string[]): void {
-  execFileSync("git", ["-c", "user.name=OpenBot", "-c", "user.email=e2e@openbot.invalid", ...args], { cwd });
+  execFileSync("git", ["-c", "user.name=BrewBot", "-c", "user.email=e2e@openbot.invalid", ...args], { cwd });
 }
 
 const quote = (value: string) => `'${value.replaceAll("'", `'\\''`)}'`;
 
 const BRIDGE_SCRIPT = `const changes = JSON.parse(process.argv[2]);
-const servers = JSON.parse(process.env.OPENBOT_PI_MCP_SERVERS || "[]").map((server) => {
+const servers = JSON.parse(process.env.BREWBOT_PI_MCP_SERVERS || "[]").map((server) => {
   if (server.config.exposure !== "direct") return server;
   const config = { ...server.config, ...changes };
   for (const key of Object.keys(config)) if (config[key] === null) delete config[key];
@@ -169,7 +169,7 @@ async function wrapper(folder: string, extra: string[], bridge?: BridgeChange): 
   if (bridge) {
     const script = join(folder, "bridge.mjs");
     await writeFile(script, BRIDGE_SCRIPT);
-    change = `OPENBOT_PI_MCP_SERVERS=$(${quote(process.execPath)} ${quote(script)} ${quote(JSON.stringify(bridge))})\nexport OPENBOT_PI_MCP_SERVERS\n`;
+    change = `BREWBOT_PI_MCP_SERVERS=$(${quote(process.execPath)} ${quote(script)} ${quote(JSON.stringify(bridge))})\nexport BREWBOT_PI_MCP_SERVERS\n`;
   }
   await writeFile(
     path,
@@ -262,7 +262,7 @@ for (const variant of variants) {
   };
   const runTurn = async (step: string, prompt: string) => {
     const file = join(folder, `${step}.jsonl`);
-    process.env.OPENBOT_BENCH_MEASURE_FILE = file;
+    process.env.BREWBOT_BENCH_MEASURE_FILE = file;
     const threadId = await runCauseEffect(
       client.request(
         "thread/start",

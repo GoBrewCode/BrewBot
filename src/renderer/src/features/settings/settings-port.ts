@@ -49,5 +49,5 @@ export interface SettingsPort {
 }
 
 export function settingsPort(): SettingsPort {
-  return window.openbot;
+  return window.brewbot;
 }

@@ -11,8 +11,8 @@ import {
   ConversationRuntime,
 } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { isRecord, type ThreadItem } from "../src/backend/protocol";
 import {
   PROVIDER_HISTORY_PAGE_SIZE,
@@ -379,7 +379,7 @@ function byteLength(value: string): number {
 
 function parseOptions(argv: readonly string[]): Options {
   let totalBytes = DEFAULT_TOTAL_BYTES;
-  let outputPath = resolve(process.cwd(), ".openbot-build", REPORT_NAME);
+  let outputPath = resolve(process.cwd(), ".brewbot-build", REPORT_NAME);
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === "--total-bytes") {

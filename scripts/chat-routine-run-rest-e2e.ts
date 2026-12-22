@@ -12,7 +12,7 @@ import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 const NAME = "chat-routine-run-rest-e2e";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build", NAME);
+const OUT = resolve(ROOT, ".brewbot-build", NAME);
 const SEED_FILE = join(OUT, "seed.json");
 const WAIT_MS = 60_000;
 const RUNS = 150;
@@ -88,7 +88,7 @@ async function seed(): Promise<void> {
   assert.ok(existsSync(profile), `No host profile at ${profile}. Start the dev stack one time, then stop it.`);
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the dev stack first: bun run dev:stop");
-  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
   const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());
@@ -285,16 +285,16 @@ async function run(): Promise<void> {
     page.setDefaultTimeout(WAIT_MS);
     server = await page.evaluate(
       async ({ kind, agentId }) => {
-        const servers = await window.openbot.servers.list();
+        const servers = await window.brewbot.servers.list();
         const target = servers.find((entry) => (kind === "app" ? entry.kind === "local" : entry.kind === "remote"));
         if (!target) return null;
-        if (!target.active) await window.openbot.servers.select(target.id);
-        const latest = await window.openbot.agent.readConversationPage(
+        if (!target.active) await window.brewbot.servers.select(target.id);
+        const latest = await window.brewbot.agent.readConversationPage(
           { agentId, anchor: { type: "latest" }, limit: 1 },
           target.id,
         );
         const throughMessageId = latest.messages.at(-1)?.id ?? null;
-        await window.openbot.agent.markConversationRead({ agentId, throughMessageId }, target.id);
+        await window.brewbot.agent.markConversationRead({ agentId, throughMessageId }, target.id);
         return target.name;
       },
       { kind: service, agentId: seedData.agentId },

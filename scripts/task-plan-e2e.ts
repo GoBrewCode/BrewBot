@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { translateFor } from "@brewbot/i18n";
 import { chromium, type Page } from "playwright-core";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/task-plan-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/task-plan-e2e");
 const t = translateFor("en");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(storybook, "Pass --storybook=<url> with the URL that `bun run storybook` reports.");

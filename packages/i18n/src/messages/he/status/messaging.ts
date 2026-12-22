@@ -10,7 +10,7 @@ export const messages = {
   "status.messaging.failed": "BrewBot לא הצליח לסיים את הבקשה הזו. הפרטים נמצאים במארח BrewBot.",
   "status.messaging.stalled": "הסוכן לא הראה התקדמות זמן רב, ולכן BrewBot סיים את הבקשה הזו. שלח את ההודעה שוב.",
   "status.messaging.noAnswer": "BrewBot סיים בלי תשובה כתובה.",
-  "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-OpenBot.",
+  "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-BrewBot.",
   "status.messaging.delegated": "חבר צוות עובד על זה. התשובה תגיע לכאן.",
   "status.messaging.delegatedBehindOtherWork":
     "חבר צוות יתחיל לעבוד על זה אחרי שיסיים את העבודה הנוכחית. התשובה תגיע לכאן.",
@@ -35,32 +35,32 @@ export const messages = {
   "status.messaging.filesSkipped": "חלק מהקבצים לא נשלחו: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "עונה ב-Slack ושואל את הצוות",
-  "status.messaging.discordNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Discord Orchestrator ב-OpenBot.",
+  "status.messaging.discordNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Discord Orchestrator ב-BrewBot.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "עונה ב-Discord ושואל את הצוות",
   "status.messaging.integrationsSection": "שילובים",
   "status.messaging.signInReceived": "BrewBot קיבל את התקנת Slack. אפשר לסגור את הלשונית הזו.",
-  "status.messaging.signInUnknown": "BrewBot לא התחיל את התקנת Slack הזו. יש להתחיל אותה שוב ב-OpenBot.",
+  "status.messaging.signInUnknown": "BrewBot לא התחיל את התקנת Slack הזו. יש להתחיל אותה שוב ב-BrewBot.",
   "status.messaging.telegramNoAgent":
-    "עדיין אין סוכן שיכול לענות כאן. ב-OpenBot, יש לפתוח את חנות > אפליקציות > Telegram וללחוץ על הוספת סוכן.",
+    "עדיין אין סוכן שיכול לענות כאן. ב-BrewBot, יש לפתוח את חנות > אפליקציות > Telegram וללחוץ על הוספת סוכן.",
   "status.messaging.telegramLinked":
     "BrewBot מחובר לצ'אט הזה. אפשר לתייג את {bot} או להשיב להודעה של BrewBot כדי לשאול את הסוכנים.",
   "status.messaging.telegramNotLinked":
     "BrewBot לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית BrewBot, לעבור אל חנות ← אפליקציות ← Telegram ולבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkTaken":
-    "חשבון BrewBot אחר מחובר לצ'אט הזה. כדי לחבר אותו ל-OpenBot שלך, קודם יש לנתק אותו בחשבון האחר: חנות ← אפליקציות ← Telegram ← „ניתוק”.",
+    "חשבון BrewBot אחר מחובר לצ'אט הזה. כדי לחבר אותו ל-BrewBot שלך, קודם יש לנתק אותו בחשבון האחר: חנות ← אפליקציות ← Telegram ← „ניתוק”.",
   "status.messaging.telegramLinkLimit":
-    "בשרת BrewBot הזה יש את המספר המרבי של צ'אטים ב-Telegram. כדי לחבר את הצ'אט הזה, יש לנתק צ'אט אחר ב-OpenBot: חנות ← אפליקציות ← Telegram.",
+    "בשרת BrewBot הזה יש את המספר המרבי של צ'אטים ב-Telegram. כדי לחבר את הצ'אט הזה, יש לנתק צ'אט אחר ב-BrewBot: חנות ← אפליקציות ← Telegram.",
   "status.messaging.telegramLinkExpired":
-    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-OpenBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
+    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-BrewBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
   "status.messaging.telegramLinkFailed":
-    "ל-OpenBot לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-OpenBot לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
+    "ל-BrewBot לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-BrewBot לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "ל-OpenBot לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת BrewBot יש את המספר המרבי של צ'אטים, או שחשבון BrewBot אחר מחובר לקבוצה הזו. ב-OpenBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
+    "ל-BrewBot לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת BrewBot יש את המספר המרבי של צ'אטים, או שחשבון BrewBot אחר מחובר לקבוצה הזו. ב-BrewBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "עונה ב-Telegram ושואל את הצוות",
   "status.messaging.whatsappGroupFailed": "לא הצלחתי להשלים את הבקשה שלך.",
-  "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-OpenBot.",
+  "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-BrewBot.",
   "status.messaging.whatsappApprovalMenu": "יש להשיב 1 לאישור או 2 לדחייה.",
   "status.messaging.whatsappStopMenu": "יש להשיב stop כדי לעצור.",
   "status.messaging.whatsappPairingCode":
@@ -70,11 +70,11 @@ export const messages = {
   "status.messaging.whatsappWelcomeOwn":
     "👋 *BrewBot מחובר*\n\nאפשר לכתוב כאן כדי לשאול את הסוכנים. WhatsApp Orchestrator עונה, או מעביר את העבודה לסוכן המתאים.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *BrewBot מחובר*\n\nהאנשים שאישרת ב-OpenBot יכולים עכשיו לכתוב למספר הזה. אדם חדש מקבל קוד: יש לאשר אותו ב-OpenBot תחת בקשות.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
-  "status.messaging.whatsappOtherOpenBot":
-    "BrewBot נוסף מקושר למספר הוואטסאפ הזה, ולכן ייתכן שיתקבלו שתי תשובות. כדי לתקן זאת, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-OpenBot שאינו בשימוש.",
+    "👋 *BrewBot מחובר*\n\nהאנשים שאישרת ב-BrewBot יכולים עכשיו לכתוב למספר הזה. אדם חדש מקבל קוד: יש לאשר אותו ב-BrewBot תחת בקשות.\n\nיש לשלוח *stop* כדי לעצור בקשה.",
+  "status.messaging.whatsappOtherBrewBot":
+    "BrewBot נוסף מקושר למספר הוואטסאפ הזה, ולכן ייתכן שיתקבלו שתי תשובות. כדי לתקן זאת, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-BrewBot שאינו בשימוש.",
   "status.messaging.whatsappPaused":
-    "BrewBot הפסיק לענות כאן למשך 10 דקות: הגיעו יותר מדי הודעות בזמן קצר. אם BrewBot נוסף מקושר למספר הזה, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-OpenBot שאינו בשימוש.",
+    "BrewBot הפסיק לענות כאן למשך 10 דקות: הגיעו יותר מדי הודעות בזמן קצר. אם BrewBot נוסף מקושר למספר הזה, יש לפתוח את 'מכשירים מקושרים' בוואטסאפ בטלפון ולהתנתק מה-BrewBot שאינו בשימוש.",
   "status.messaging.whatsappNotDelivered": "וואטסאפ לא קיבל את התשובה הזו, ולכן האדם לא קיבל אותה.",
   "status.messaging.whatsappPartlyDelivered": "וואטסאפ לא קיבל את כל התשובה הזו, ולכן האדם קיבל רק חלק ממנה.",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Orchestrator",

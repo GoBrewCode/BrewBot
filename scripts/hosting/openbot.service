@@ -1,5 +1,5 @@
 [Unit]
-Description=OpenBot hosted server
+Description=BrewBot hosted server
 Wants=network-online.target openbot-update-apply.service
 After=network-online.target display-manager.service
 ConditionPathExists=!/run/openbot-pre-stop
@@ -9,12 +9,12 @@ Type=simple
 User=@SERVICE_USER@
 RuntimeDirectory=openbot
 RuntimeDirectoryMode=0700
-Environment=XDG_RUNTIME_DIR=/run/openbot
+Environment=XDG_RUNTIME_DIR=/run/brewbot
 Environment=TMPDIR=/var/tmp
-ExecStartPre=-+/opt/OpenBot/hosted/openbot-hosted-update trigger
-ExecStartPre=-+/opt/OpenBot/hosted/openbot-hosted-keyring start
-ExecStart=/opt/OpenBot/hosted/openbot-hosted-server
-ExecStop=/opt/OpenBot/hosted/openbot-hosted-server --stop
+ExecStartPre=-+/opt/BrewBot/hosted/openbot-hosted-update trigger
+ExecStartPre=-+/opt/BrewBot/hosted/openbot-hosted-keyring start
+ExecStart=/opt/BrewBot/hosted/openbot-hosted-server
+ExecStop=/opt/BrewBot/hosted/openbot-hosted-server --stop
 Restart=always
 RestartSec=10
 RestartPreventExitStatus=78

@@ -1,4 +1,4 @@
-# OpenBot Remote
+# BrewBot Remote
 
 The Remote API relays SDP and ICE for WebRTC connections. It can also pass encrypted Team data
 between a client and its host on [separate WebSockets](#team-relay). The account service does
@@ -65,7 +65,7 @@ The metrics endpoint reports reserved and connected pairs together in `openbot_r
 
 Run `bun run test:signal` from the repository root to check grants, encryption and revocation.
 With Chrome installed, add `--desktop-relay` to check desktop connections with working, blocked,
-failed and stalled WebRTC. The report is in `.openbot-build/signal-security-e2e/report.json`.
+failed and stalled WebRTC. The report is in `.brewbot-build/signal-security-e2e/report.json`.
 
 For a gradual release, update Signal first, then the hosts, then the clients. Check the number of
 relay pairs, network traffic and available sockets on each Signal server. On a phone in the affected
@@ -75,11 +75,11 @@ The relay cannot help a device that cannot reach Signal or a host that is offlin
 
 ## Slack requests
 
-The OpenBot Slack app sends the events and button presses of every workspace to one request URL,
+The BrewBot Slack app sends the events and button presses of every workspace to one request URL,
 `https://hooks.openbot.run/v1/slack/events`, on every home. Signal checks Slack's signature with the app's signing
 secret, answers Slack's `url_verification` challenge, and reads only the app ID (`api_app_id`), the
 workspace ID, and the event's type, channel type, thread and bot ID (to know whether it addresses
-OpenBot, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
+BrewBot, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
 because the production and development apps share Signal. A request must name the app whose secret
 signed it, so one app's secret cannot reach the other app's hosts; a malformed value turns off only
 the Slack route. Then Signal passes the exact request body to the `ingress` socket of the host that
@@ -114,13 +114,13 @@ log the body. Without `GITHUB_WEBHOOK_SECRET`, the GitHub route answers 503.
 
 ## Discord
 
-The OpenBot Discord bot is one bot for every guild that installs it. Signal holds its bot token
+The BrewBot Discord bot is one bot for every guild that installs it. Signal holds its bot token
 (`DISCORD_BOT_TOKEN`) and its application ID (`DISCORD_APPLICATION_ID`). Without both, or with a
 malformed value, Discord is off: Signal logs one line without the value, keeps no Gateway
 connection, and `POST /v1/discord/api` answers 503. The remote sessions and the Slack route keep
 running.
 
-Signal asks for the privileged Message Content intent, so that OpenBot gets the text of the message
+Signal asks for the privileged Message Content intent, so that BrewBot gets the text of the message
 a person replies to and of the conversation history. Turn on **Message Content Intent** in the
 Developer Portal. When Discord refuses the intent (close code 4014), Signal logs one line and connects
 without it. `DISCORD_MESSAGE_CONTENT=false` stops Signal asking for it.
@@ -136,7 +136,7 @@ still passes on only the messages that mention the bot. From the Gateway, Signal
   channel, author, the author's role IDs, text without the bot's mention, the replied message (with
   its author, text and time when a person wrote it and Discord gave its text), the Discord CDN
   addresses of the attachments and the time to the `ingress` socket of the host that the guild is linked to;
-- each press of an OpenBot button. Signal acknowledges it to Discord at once and passes it on;
+- each press of an BrewBot button. Signal acknowledges it to Discord at once and passes it on;
 - the removal of the bot from a guild, which ends that guild's connection on the host.
 
 A direct message to the bot gets one fixed answer, at most once an hour for each user. Signal does not
@@ -168,7 +168,7 @@ guild. So a link goes also when its host is off and the first unlink failed, or 
 
 ## Telegram updates
 
-One OpenBot bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
+One BrewBot bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
 comma-separated list of bot tokens (`<bot ID>:<secret>`), because the production and development
 bots share Signal. `TELEGRAM_WEBHOOK_SECRET` (at least 32 bytes) is required with them: the webhook
 secret of each bot is the base64url HMAC-SHA256 of `telegram-webhook:<bot ID>` with it. A malformed
@@ -196,7 +196,7 @@ for the sealed queue of a hosted server that sleeps.
 ## Google token requests
 
 Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar) need a sign-in app with a client secret.
-OpenBot has one, and only Signal has its secret. `GOOGLE_OAUTH_CLIENTS` is a comma-separated list of
+BrewBot has one, and only Signal has its secret. `GOOGLE_OAUTH_CLIENTS` is a comma-separated list of
 `<client ID>:<client secret>`, because the production and development apps share Signal. A malformed
 value turns off only this route, which then answers 503.
 
@@ -212,7 +212,7 @@ endpoint for a test.
 
 All messaging platforms share one path (`src/ingress-queue.ts`). For an event whose route has no
 `ingress` socket, Signal asks the account service (`/v2/remote/route-wake`, signed), at most once a
-minute for each route. An event that addresses OpenBot starts a hosted server that sleeps. Signal
+minute for each route. An event that addresses BrewBot starts a hosted server that sleeps. Signal
 then keeps the event's delivery frame, sealed with the host's queue key (`queueKey` in the `ingress`
 hello) and the host ID, for at most 10 minutes, 64 events and 192 KB for each host. When the host's
 socket holds the route again, Signal sends each kept event in order as `queued-delivery`, and keeps it
@@ -233,7 +233,7 @@ service before Signal.
 - A static public IPv4 address.
 - `signal.openbot.run` and `turn.openbot.run` records in DNS only mode.
 - Open ports TCP 443, TCP/UDP 3478, TCP 5349 and UDP 16384-65535 (the coturn relay range). With
-  ufw: `ufw allow 16384:65535/udp comment 'OpenBot TURN relay UDP'`. coturn uses host networking,
+  ufw: `ufw allow 16384:65535/udp comment 'BrewBot TURN relay UDP'`. coturn uses host networking,
   so ufw applies to it. Without this rule, the firewall drops the first packets that a peer sends to
   a relay address, and relay connections become slow or fail.
 - A Cloudflare token scoped to DNS edit for the `openbot.run` zone.
@@ -451,7 +451,7 @@ URLs on 3478 and 5349 fail, and a connection that needs a relay fails with `webr
 `TURN_TLS_PORT=443` makes Signal give `turns:<relay>:443` in place of `turns:<relay>:5349`. The number
 of URLs, and so of allocations, does not change. The default stays 5349.
 
-The remote desktop streamer on the host uses the same three URLs. It builds with the OpenBot patch of
+The remote desktop streamer on the host uses the same three URLs. It builds with the BrewBot patch of
 webrtc-rs (`vendor/remote-desktop/patches/webrtc-rs-0.17.1-openbot.patch`), which adds TURN over TCP
 and TLS. It makes one allocation for each URL. Before this patch it used only the UDP URL, so a host
 on a network that blocks UDP to the relay had no relay for its screen.

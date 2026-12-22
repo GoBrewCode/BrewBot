@@ -8,7 +8,7 @@ import { type AppServerNotification, getRecord, getString, isRecord } from "../s
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-background-command-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-background-command-e2e");
 const WAIT_MS = 60_000;
 
 interface LogEntry {

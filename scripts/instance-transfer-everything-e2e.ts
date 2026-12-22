@@ -33,7 +33,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { GoogleAppsState } from "../src/main/google-apps-allowance";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/instance-transfer-everything-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/instance-transfer-everything-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-transfer-everything-"));
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
@@ -41,14 +41,14 @@ const home = join(root, "home");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { HISTORY_IMPORTED_EVENT } = await import("../src/backend/agent-history-transfer");
 const { InstanceTransferService } = await import("../src/main/instance-transfer-service");
 const { FREE_SPACE_MARGIN_BYTES } = await import("../src/main/instance-transfer-chunks");
@@ -1251,7 +1251,7 @@ try {
     JSON.stringify({ length: newLongDesk?.instructions.length, warnings: exported.warnings }),
   );
   pass(
-    "a workflow with a step that this OpenBot cannot read stays out of the file, and the user is told",
+    "a workflow with a step that this BrewBot cannot read stays out of the file, and the user is told",
     !(manifest.settings?.workflows ?? []).some((workflow) => workflow.title === "Broken row") &&
       exported.warnings.some((warning) => warning.startsWith("Broken row is not imported.")),
     JSON.stringify(exported.warnings),
@@ -1373,7 +1373,7 @@ try {
       !telegramTriggerMatches(unlinkedTelegram, mention("messaging-new")) &&
       !telegramTriggerMatches(unlinkedTelegram, mention("messaging-2")),
   );
-  pass("a saved value that this OpenBot does not know moves as it is", node("slack")?.event === "message");
+  pass("a saved value that this BrewBot does not know moves as it is", node("slack")?.event === "message");
   const movedWorkflows = target.workflows.listWithGraphs();
   pass(
     "every moved workflow is paused",
@@ -1387,7 +1387,7 @@ try {
   const newer = movedWorkflows.find((item) => item.summary.title === "Newer steps");
   const future = newer?.graph.nodes.find((item) => item.id === "future");
   pass(
-    "a step from a newer OpenBot is kept as a locked note with its settings",
+    "a step from a newer BrewBot is kept as a locked note with its settings",
     future?.kind === "note" &&
       future.locked === true &&
       future.fields.text === "Hologram" &&
@@ -1396,7 +1396,7 @@ try {
     JSON.stringify({ graph: newer?.graph, warnings: result.warnings }),
   );
   pass(
-    "the user is told which workflows need a newer OpenBot, and only a workflow with locked notes is told about notes",
+    "the user is told which workflows need a newer BrewBot, and only a workflow with locked notes is told about notes",
     result.warnings.some((warning) => warning.startsWith("Newer steps:") && warning.includes("locked notes")) &&
       result.warnings.some((warning) => warning.startsWith("Paper pipeline:") && warning.includes("newer version")) &&
       !result.warnings.some((warning) => warning.startsWith("Paper pipeline:") && warning.includes("locked notes")),

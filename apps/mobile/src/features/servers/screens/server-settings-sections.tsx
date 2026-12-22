@@ -55,6 +55,7 @@ import {
   AppWindow,
   ArrowLeftRight,
   Bot,
+  type BrewBotIcon,
   Clock,
   Download,
   Earth,
@@ -63,7 +64,6 @@ import {
   HardDrive,
   KeyRound,
   LayoutGrid,
-  type OpenBotIcon,
   RadioTower,
   RefreshCcw,
   RefreshCw,
@@ -111,11 +111,11 @@ function LinkRow({ label, icon, pathname, serverId, trailing, availableOffline =
 
 interface LinkRowProps {
   label: string;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   pathname:
     | "/server-settings/members"
     | "/server-settings/roles"
-    | "/server-settings/openbot-mcp"
+    | "/server-settings/brewbot-mcp"
     | "/server-settings/audit"
     | "/server-settings/vault"
     | "/server-settings/storage"
@@ -160,7 +160,7 @@ export function ServerPeopleSection({ server }: { server: MobileServer }) {
         <LinkRow
           label={t("mobile.server.incomingMcp.title")}
           icon={AppWindow}
-          pathname="/server-settings/openbot-mcp"
+          pathname="/server-settings/brewbot-mcp"
           serverId={server.id}
         />
       ) : null}

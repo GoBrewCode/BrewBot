@@ -10,12 +10,12 @@ import { duplicateAgentIntoLayout } from "../src/backend/agent/duplication-gate"
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/section-duplicate-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/section-duplicate-e2e");
 
 interface Step {
   name: string;

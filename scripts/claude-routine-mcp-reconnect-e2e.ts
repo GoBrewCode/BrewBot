@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
 import { makeGitWorkspace, removeRun } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-routine-mcp-reconnect-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-routine-mcp-reconnect-e2e");
 const MODEL = "claude-haiku-5-5";
 const FAIL_MS = 8_000;
 const TURN_DEADLINE_MS = 180_000;

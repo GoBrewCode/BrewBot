@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import type { ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/conversation-cache-miss-write-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/conversation-cache-miss-write-e2e");
 const SEEDED_MESSAGES = 150;
 const IDLE_LATER_MS = 24 * 60 * 60 * 1000;
 

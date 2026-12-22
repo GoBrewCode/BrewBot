@@ -429,7 +429,7 @@ export const messages = {
   "connector.onePassword.description":
     "แชร์ห้องนิรภัย 1Password เฉพาะกับ BrewBot ผ่านบัญชีบริการ เพื่อให้เอเจนต์ลงชื่อเข้าใช้เว็บไซต์ในเบราว์เซอร์ BrewBot ได้",
   "connector.onePassword.howItWorks":
-    "การเชื่อมต่อจะสร้างห้องนิรภัย “Shared with OpenBot” ในบัญชี 1Password ของคุณ และบัญชีบริการที่อ่านได้เฉพาะห้องนิรภัยนั้น BrewBot จะกรอกข้อมูลเข้าสู่ระบบที่บันทึกไว้ในเบราว์เซอร์บนคอมพิวเตอร์เครื่องนี้ จึงแชร์เฉพาะรายการที่คุณย้ายเข้าห้องนิรภัยนั้นเท่านั้น เอเจนต์จะไม่เห็นรหัสผ่านเลย",
+    "การเชื่อมต่อจะสร้างห้องนิรภัย “Shared with BrewBot” ในบัญชี 1Password ของคุณ และบัญชีบริการที่อ่านได้เฉพาะห้องนิรภัยนั้น BrewBot จะกรอกข้อมูลเข้าสู่ระบบที่บันทึกไว้ในเบราว์เซอร์บนคอมพิวเตอร์เครื่องนี้ จึงแชร์เฉพาะรายการที่คุณย้ายเข้าห้องนิรภัยนั้นเท่านั้น เอเจนต์จะไม่เห็นรหัสผ่านเลย",
   "connector.onePassword.connect": "เชื่อมต่อ 1Password",
   "connector.onePassword.setupTitle": "ตั้งค่า",
   "connector.onePassword.stepCliTitle": "ติดตั้ง 1Password CLI",
@@ -449,7 +449,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "ตรวจสอบอีกครั้ง",
   "connector.onePassword.stepVaultTitle": "สร้างห้องนิรภัยที่แชร์",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot จะสร้างห้องนิรภัย “Shared with OpenBot” และบัญชีบริการที่อ่านได้อย่างเดียว 1Password จะขอให้คุณอนุมัติ",
+    "BrewBot จะสร้างห้องนิรภัย “Shared with BrewBot” และบัญชีบริการที่อ่านได้อย่างเดียว 1Password จะขอให้คุณอนุมัติ",
   "connector.onePassword.useTokenDescription": "แทนที่จะทำตามขั้นตอนเหล่านี้ ให้วางโทเค็นบัญชีบริการจาก 1Password.com",
   "connector.onePassword.useTokenAction": "ใช้โทเค็น",
   "connector.onePassword.tokenLabel": "โทเค็นบัญชีบริการ",
@@ -480,9 +480,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "กรอกข้อมูลเข้าสู่ระบบในเบราว์เซอร์จาก Bitwarden",
   "connector.bitwarden.setup":
-    "ติดตั้ง Bitwarden CLI และลงชื่อเข้าใช้ด้วย bw login สร้างโฟลเดอร์ชื่อ Shared with OpenBot แล้วใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ รัน bw unlock --raw แล้ววางคีย์เซสชันด้านล่าง อย่าวางรหัสผ่านหลักของคุณ",
+    "ติดตั้ง Bitwarden CLI และลงชื่อเข้าใช้ด้วย bw login สร้างโฟลเดอร์ชื่อ Shared with BrewBot แล้วใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ รัน bw unlock --raw แล้ววางคีย์เซสชันด้านล่าง อย่าวางรหัสผ่านหลักของคุณ",
   "connector.bitwarden.scope":
-    "เอเจนต์ทุกตัวบนคอมพิวเตอร์เครื่องนี้ใช้ข้อมูลเข้าสู่ระบบที่ตรงกันใน Shared with OpenBot ได้ BrewBot ใช้ origin แบบ HTTPS ที่ตรงกันทุกตัวอักษร และไม่ใช้รายการที่ต้องถามรหัสผ่านหลักหรือใช้กฎจับคู่ URI แบบกำหนดเอง",
+    "เอเจนต์ทุกตัวบนคอมพิวเตอร์เครื่องนี้ใช้ข้อมูลเข้าสู่ระบบที่ตรงกันใน Shared with BrewBot ได้ BrewBot ใช้ origin แบบ HTTPS ที่ตรงกันทุกตัวอักษร และไม่ใช้รายการที่ต้องถามรหัสผ่านหลักหรือใช้กฎจับคู่ URI แบบกำหนดเอง",
   "connector.bitwarden.session":
     "คีย์เซสชันอยู่ในหน่วยความจำเท่านั้น เชื่อมต่ออีกครั้งหลังจากไม่ได้ใช้ห้องนิรภัย 8 ชั่วโมง หรือหลังจาก BrewBot ปิด การยกเลิกการเชื่อมต่อจะหยุดการเข้าถึงของ BrewBot แต่ไม่ล็อกไคลเอนต์ Bitwarden อื่น",
   "connector.bitwarden.sessionKey": "คีย์เซสชัน Bitwarden",
@@ -497,15 +497,15 @@ export const messages = {
   "connector.bitwarden.actionFailed": "BrewBot เปลี่ยนการเชื่อมต่อ Bitwarden ไม่สำเร็จ",
   "connector.bitwarden.descriptionHost": "กรอกข้อมูลเข้าสู่ระบบในเบราว์เซอร์บน {host} จาก Bitwarden หรือ Vaultwarden",
   "connector.bitwarden.setupHost":
-    "{host} ลงชื่อเข้าใช้ด้วย Bitwarden CLI ของตัวเอง ในห้องนิรภัยของคุณ ให้สร้างโฟลเดอร์ชื่อ Shared with OpenBot แล้วใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ ในเว็บห้องนิรภัย ให้เปิด Settings › Security › Keys แล้วดู API key ของคุณ ป้อนที่อยู่เซิร์ฟเวอร์ client_id, client_secret และรหัสผ่านหลักด้านล่าง",
+    "{host} ลงชื่อเข้าใช้ด้วย Bitwarden CLI ของตัวเอง ในห้องนิรภัยของคุณ ให้สร้างโฟลเดอร์ชื่อ Shared with BrewBot แล้วใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ ในเว็บห้องนิรภัย ให้เปิด Settings › Security › Keys แล้วดู API key ของคุณ ป้อนที่อยู่เซิร์ฟเวอร์ client_id, client_secret และรหัสผ่านหลักด้านล่าง",
   "connector.bitwarden.scopeHost":
-    "เอเจนต์ทุกตัวบน {host} ใช้ข้อมูลเข้าสู่ระบบที่ตรงกันใน Shared with OpenBot ได้ BrewBot ใช้ origin แบบ HTTPS ที่ตรงกันทุกตัวอักษร และไม่ใช้รายการที่ต้องถามรหัสผ่านหลักหรือใช้กฎจับคู่ URI แบบกำหนดเอง",
+    "เอเจนต์ทุกตัวบน {host} ใช้ข้อมูลเข้าสู่ระบบที่ตรงกันใน Shared with BrewBot ได้ BrewBot ใช้ origin แบบ HTTPS ที่ตรงกันทุกตัวอักษร และไม่ใช้รายการที่ต้องถามรหัสผ่านหลักหรือใช้กฎจับคู่ URI แบบกำหนดเอง",
   "connector.bitwarden.sessionHost":
     "{host} เก็บ API key และรหัสผ่านหลักไว้แบบเข้ารหัส เพื่อปลดล็อกอีกครั้งได้หลังรีสตาร์ต คอมพิวเตอร์เครื่องนี้ไม่เก็บไว้ การยกเลิกการเชื่อมต่อจะลบข้อมูลเหล่านี้ออกจาก {host} {host} ต้องเข้าถึงที่อยู่เซิร์ฟเวอร์ผ่าน HTTPS ได้",
   "connector.bitwarden.serverUrl": "ที่อยู่เซิร์ฟเวอร์",
   "connector.bitwarden.folderTitle": "โฟลเดอร์ที่แชร์",
   "connector.bitwarden.folderDescription": "ย้ายข้อมูลเข้าสู่ระบบเข้าโฟลเดอร์นี้ใน Bitwarden เพื่อให้เอเจนต์ใช้ลงชื่อเข้าใช้ นำออกเพื่อหยุด",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "โฟลเดอร์ใน Bitwarden",
   "connector.bitwarden.clientId": "client_id ของ API key",
   "connector.bitwarden.clientSecret": "client_secret ของ API key",
@@ -524,7 +524,7 @@ export const messages = {
     "“เชื่อมต่อ” จะเปิดหน้าลงชื่อเข้าใช้ Proton ในเบราว์เซอร์ของคุณ จากนั้น BrewBot จะสร้างห้องนิรภัยที่แชร์และเก็บไว้เพียงคีย์แบบอ่านอย่างเดียว",
   "connector.protonPass.setupDescriptionHost":
     "“เชื่อมต่อ” จะเปิดหน้าลงชื่อเข้าใช้ Proton ในเบราว์เซอร์ของคุณ จากนั้น {host} จะสร้างห้องนิรภัยที่แชร์และเก็บไว้เพียงคีย์แบบอ่านอย่างเดียว",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup": "BrewBot จะสร้างห้องนิรภัยนี้เมื่อคุณเชื่อมต่อ ย้ายข้อมูลเข้าสู่ระบบเข้าไปเพื่อแชร์",
   "connector.protonPass.showSteps": "แสดงขั้นตอน",
   "connector.protonPass.stepsLabel": "ขั้นตอนการเชื่อมต่อ",

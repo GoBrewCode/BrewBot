@@ -25,7 +25,7 @@ import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activit
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 import { type NotificationRelayRequest, PushNotificationService } from "../src/main/push-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/notification-summary-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/notification-summary-e2e");
 const STEP_DEADLINE_MS = 10_000;
 const MEMBER = "fixture-member";
 const ANDROID = "android-session";

@@ -46,6 +46,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   checkedColumn,
   databaseRow,
@@ -56,7 +57,6 @@ import {
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { BrewBotDatabase } from "../openbot-database";
 import { CrmError } from "./crm-handle";
 
 type CrmErrorKey = Exclude<Extract<keyof SourceMessages, `error.crm.${string}`>, "error.crm.amountDecimals">;

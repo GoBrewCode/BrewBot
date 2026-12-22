@@ -4,6 +4,7 @@ import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { dirname } from "node:path";
 import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@brewbot/contracts/account-deletion";
 import { ACCOUNT_LIVE_PATH } from "@brewbot/contracts/account-live";
+import { isMcpPeerHostId } from "@brewbot/contracts/brewbot-mcp";
 import { companySignInErrorKey } from "@brewbot/contracts/company-sign-in";
 import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@brewbot/contracts/credit-media";
 import {
@@ -47,7 +48,6 @@ import {
   isMobileConnectHostBinding,
   type MobileConnectHostBinding,
 } from "@brewbot/contracts/mobile-connect";
-import { isMcpPeerHostId } from "@brewbot/contracts/openbot-mcp";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -3223,7 +3223,7 @@ export function readCentralAuthApiUrl(value: string | undefined, fallback = "htt
   const url = new URL(value ?? fallback);
   const loopback = url.hostname === "127.0.0.1" || url.hostname === "localhost";
   if ((url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) || url.pathname !== "/") {
-    throw new Error("OPENBOT_AUTH_API_URL must be HTTPS or an HTTP loopback origin.");
+    throw new Error("BREWBOT_AUTH_API_URL must be HTTPS or an HTTP loopback origin.");
   }
   return url.origin;
 }

@@ -7,7 +7,7 @@ import { SettingsSwitch } from "@/features/settings/components/settings-controls
 import { RowIcon } from "@/features/settings/components/settings-row-icon";
 import type { SaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
-import { Check, type OpenBotIcon } from "@/shared/ui/icons";
+import { type BrewBotIcon, Check } from "@/shared/ui/icons";
 
 export type ServerAgentSetting =
   | "turnLimit"
@@ -42,7 +42,7 @@ export function HostSettingLinkRow({
   serverId,
   setting,
 }: {
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   title: string;
   value: string | undefined;
   serverId: string;
@@ -126,7 +126,7 @@ export function HostSwitchPage({
   loadFailed,
   onChange,
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   title: string;
   value: boolean | undefined;
   enabled: boolean;

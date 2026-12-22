@@ -9,7 +9,7 @@ export interface ScreenAskPort {
 }
 
 export function screenAskPort(): ScreenAskPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export async function sendScreenQuestion(

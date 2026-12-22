@@ -13,7 +13,7 @@ import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-mcp-sign-in-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-mcp-sign-in-e2e");
 const NL = String.fromCharCode(10);
 const NAME = "metricool";
 const STATUS_TIMEOUT_MS = 60_000;

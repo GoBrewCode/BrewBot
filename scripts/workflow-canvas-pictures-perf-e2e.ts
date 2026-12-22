@@ -10,7 +10,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-canvas-pictures-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "BrewBot Local Dev Host";
 const PICTURE_SIDE = 1024;
 const COLUMNS = 4;
 const SPACING = 380;
@@ -23,7 +23,7 @@ const label = argument("label") ?? "run";
 const clients = (argument("clients") ?? "remote,local").split(",").filter(Boolean);
 const compare = argument("compare");
 const allowMutations = process.argv.includes("--allow-mutations");
-const outDir = join(ROOT, ".openbot-build", NAME, label);
+const outDir = join(ROOT, ".brewbot-build", NAME, label);
 
 interface PictureTimes {
   mountMs: number;
@@ -125,9 +125,9 @@ async function makePicture(host: Page, name: string): Promise<string> {
       context.putImageData(image, 0, 0);
       const blob = await canvas.convertToBlob({ type: "image/png" });
       const bytes = new Uint8Array(await blob.arrayBuffer());
-      const [draft] = await window.openbot.agent.importAttachmentData([{ name, mimeType: "image/png", bytes }]);
+      const [draft] = await window.brewbot.agent.importAttachmentData([{ name, mimeType: "image/png", bytes }]);
       if (!draft) throw new Error("The host kept no draft.");
-      return window.openbot.workflows.keepPicture(draft.id);
+      return window.brewbot.workflows.keepPicture(draft.id);
     },
     { name, side: PICTURE_SIDE },
   );
@@ -148,7 +148,7 @@ async function seedWorkflow(host: Page, title: string) {
     const name = `${title}-${index}.png`.replaceAll(" ", "-");
     nodes.push(assetNode(index, await makePicture(host, name), name));
   }
-  const created = await host.evaluate((input) => window.openbot.workflows.create(input), {
+  const created = await host.evaluate((input) => window.brewbot.workflows.create(input), {
     title,
     graph: { nodes, edges: [], strokes: [] },
   });
@@ -233,9 +233,9 @@ async function newResult(host: Page, client: Page, workflowId: string, title: st
   const fileId = await makePicture(host, name);
   const savedAt = await host.evaluate(
     async ({ workflowId, node }) => {
-      const detail = await window.openbot.workflows.get(workflowId);
+      const detail = await window.brewbot.workflows.get(workflowId);
       const graph = { ...detail.graph, nodes: [...detail.graph.nodes, node] };
-      const answer = await window.openbot.workflows.saveGraph({ workflowId, baseRevision: detail.revision, graph });
+      const answer = await window.brewbot.workflows.saveGraph({ workflowId, baseRevision: detail.revision, graph });
       if (!answer.ok) throw new Error("The save had a conflict.");
       return Date.now();
     },
@@ -264,9 +264,9 @@ async function measureClient(clientName: string): Promise<ClientReport> {
   try {
     await openWorkflows(page, HOST_NAME);
     const other = `Perf other ${label}`;
-    const listed = await host.evaluate(() => window.openbot.workflows.list());
+    const listed = await host.evaluate(() => window.brewbot.workflows.list());
     if (!listed.some((summary) => summary.title === other))
-      await host.evaluate((title) => window.openbot.workflows.create({ title }), other);
+      await host.evaluate((title) => window.brewbot.workflows.create({ title }), other);
     const result: ClientRun[] = [];
     for (let run = 0; run < runs; run += 1) {
       const title = `Perf ${label} ${clientName} ${Date.now()}`;

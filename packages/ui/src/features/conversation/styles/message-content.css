@@ -1781,7 +1781,7 @@
   vertical-align: top;
 }
 
-.reference-chip.message-reference-chip .reference-chip-icon > svg.openbot-icon {
+.reference-chip.message-reference-chip .reference-chip-icon > svg.brewbot-icon {
   margin-top: var(--brewbot-space-0-5);
 }
 

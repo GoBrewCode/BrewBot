@@ -11,13 +11,13 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/server-mute-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-mute-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const TRUSTED_SENDER = { senderFrame: { url: "openbot-app://app/index.html" } };
 const UNTRUSTED_SENDER = { senderFrame: { url: "https://example.com/" } };

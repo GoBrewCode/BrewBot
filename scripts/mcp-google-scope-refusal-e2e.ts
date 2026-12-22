@@ -13,14 +13,14 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { googleSignIn } from "../src/main/google-token-broker";
 
-const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-google-scope-refusal-e2e");
+const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-scope-refusal-e2e");
 const GMAIL = "https://gmailmcp.googleapis.com/mcp/v1";
 const SETTINGS_SCOPE = "https://www.googleapis.com/auth/gmail.settings.basic";
 const MODIFY_SCOPE = "https://www.googleapis.com/auth/gmail.modify";
@@ -248,7 +248,7 @@ const records = new Map<string, McpOAuthRecord>([
 ]);
 const opened: string[] = [];
 const google = googleSignIn({ prepare: () => Effect.void, ticket: async () => null });
-assert.ok(google, "the OpenBot Google sign-in app is available");
+assert.ok(google, "the BrewBot Google sign-in app is available");
 const oauth = new McpOAuth({
   storage: {
     read: (key) => records.get(key) ?? null,
@@ -311,7 +311,7 @@ try {
     return client;
   };
 
-  await step("the provider path keeps the OpenBot Google sign-in when Gmail asks for a settings scope", async () => {
+  await step("the provider path keeps the BrewBot Google sign-in when Gmail asks for a settings scope", async () => {
     const client = await connect(ROWS.shared);
     const text = await refusalText(client, "create_filter");
     assert.ok(text.includes(UNAVAILABLE), `the refusal text: ${text}`);
@@ -323,7 +323,7 @@ try {
     return text;
   });
 
-  await step("the OpenBot tool path gives the same text and keeps the sign-in", async () => {
+  await step("the BrewBot tool path gives the same text and keeps the sign-in", async () => {
     const outcome = await runCauseEffect(created.callTool(row(ROWS.shared), "create_filter", {}));
     assert.deepEqual(outcome, { error: UNAVAILABLE });
     assert.equal(records.get(keyOf(ROWS.shared))?.neededScope, undefined);

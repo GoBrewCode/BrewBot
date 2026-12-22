@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { providerSync } from "../src/backend/provider-client-effects";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-history-save-failure-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-history-save-failure-e2e");
 const FAILING_TURNS = 10;
 const UNSAVED_LIMIT = 8;
 const SAVE_FAILURE = "disk I/O error";

@@ -56,7 +56,7 @@ function readWindowsPermissions(directory: string) {
     const permissions = powershell(
       `
       $principal = [System.Security.Principal.WindowsIdentity]::GetCurrent()
-      $security = Get-Acl -LiteralPath $env:OPENBOT_REGISTRY_DIRECTORY
+      $security = Get-Acl -LiteralPath $env:BREWBOT_REGISTRY_DIRECTORY
       $identityType = [System.Security.Principal.SecurityIdentifier]
       $security.GetOwner($identityType).Value
       $principal.User.Value
@@ -65,7 +65,7 @@ function readWindowsPermissions(directory: string) {
         if (([int]$ace.FileSystemRights -band ${WINDOWS_WRITE_RIGHTS}) -ne 0) { $ace.IdentityReference.Value }
       }
     `,
-      { ...process.env, OPENBOT_REGISTRY_DIRECTORY: directory },
+      { ...process.env, BREWBOT_REGISTRY_DIRECTORY: directory },
     );
     const [owner, user, ...writers] = permissions.split(/\s+/u);
     return { owner, user, writers };

@@ -805,7 +805,7 @@ export class GitHubInstallationTokens {
             ...init.headers,
             Accept: "application/vnd.github+json",
             Authorization: authorization,
-            "User-Agent": "OpenBot",
+            "User-Agent": "BrewBot",
             "X-GitHub-Api-Version": "2022-11-28",
             ...(cached ? { "If-None-Match": cached.etag } : {}),
           },

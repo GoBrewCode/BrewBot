@@ -1,6 +1,6 @@
 import { isDynamicRecord } from "../runtime-values";
 
-export const OPENBOT_CREDITS_EVENTS_CAPABILITY = "openbot-credits-events-v1";
+export const BREWBOT_CREDITS_EVENTS_CAPABILITY = "openbot-credits-events-v1";
 
 export type BrewBotCreditsEvent = { type: "openbot-credits-changed" };
 

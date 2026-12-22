@@ -234,7 +234,7 @@ export function createMachinePainter(canvas: HTMLCanvasElement, state: MachineSt
     ctx.lineWidth = 14;
     for (const eye of eyes) ctx.stroke(eye);
     done();
-    type("OpenBot", 234, 161, 140, 690, ink, -0.057, "left");
+    type("BrewBot", 234, 161, 140, 690, ink, -0.057, "left");
     type(copy.tagline, 73, 250, 47, 520, ink, -0.046, "left", 717);
     screw(32, 32, -0.62);
     screw(w - 32, h - 31, 0.42);

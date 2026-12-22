@@ -11,7 +11,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { INSTALL_RECORD } from "../src/main/provider-runtime-descriptors";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-start-failure-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-start-failure-e2e");
 const PRINTED = "openbot-e2e-printed-text";
 const VERSION = "999.0.0";
 
@@ -101,7 +101,7 @@ try {
       managedUnreadable: managedText,
       installed: sourceText("error.provider.nativeNotStarted", { provider: "Pi" }),
     },
-    "OpenBot's copy names a step in the app, and the user's own Pi is named as theirs",
+    "BrewBot's copy names a step in the app, and the user's own Pi is named as theirs",
   );
 
   report.logLines = logLines;

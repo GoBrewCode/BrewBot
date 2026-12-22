@@ -23,7 +23,7 @@ export function ChartLegendList(props: {
   const compact = () => props.maxHeight !== undefined && props.items.length * ROW_WITH_TRACK_HEIGHT > props.maxHeight;
   return (
     <ul
-      class={["openbot-chart-radial-legend", { "is-fitted": props.maxHeight !== undefined }]}
+      class={["brewbot-chart-radial-legend", { "is-fitted": props.maxHeight !== undefined }]}
       style={props.maxHeight === undefined ? undefined : { "max-height": `${props.maxHeight}px` }}
       aria-hidden="true"
     >
@@ -31,24 +31,24 @@ export function ChartLegendList(props: {
         {(item, index) => (
           <li
             class={[
-              "openbot-chart-radial-legend-row",
+              "brewbot-chart-radial-legend-row",
               { "is-active": props.active === index, "is-faded": isFaded(index) },
             ]}
             onPointerEnter={() => props.onActive(index)}
             onPointerLeave={() => props.onActive(null)}
           >
-            <span class="openbot-chart-swatch" style={{ background: item().color }} />
-            <span class="openbot-chart-radial-legend-label">{item().label}</span>
-            <span class="openbot-chart-radial-legend-value">
+            <span class="brewbot-chart-swatch" style={{ background: item().color }} />
+            <span class="brewbot-chart-radial-legend-label">{item().label}</span>
+            <span class="brewbot-chart-radial-legend-value">
               {item().value}
               <Show when={item().share}>
-                {(share) => <span class="openbot-chart-radial-legend-share">{share()}</span>}
+                {(share) => <span class="brewbot-chart-radial-legend-share">{share()}</span>}
               </Show>
             </span>
             <Show when={!compact() && item().progress !== undefined}>
-              <span class="openbot-chart-radial-legend-track">
+              <span class="brewbot-chart-radial-legend-track">
                 <span
-                  class="openbot-chart-radial-legend-bar"
+                  class="brewbot-chart-radial-legend-bar"
                   style={{ width: `${clamp01(item().progress ?? 0) * 100}%`, background: item().color }}
                 />
               </span>

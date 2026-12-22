@@ -21,7 +21,7 @@ assert.ok(Number.isFinite(pauseOnlineS) && pauseOnlineS >= 0, "--pause-host-onli
 const accountWaitS = Number(argument("account-wait") ?? "6");
 assert.ok(Number.isFinite(accountWaitS) && accountWaitS > 0, "--account-wait takes a number of seconds.");
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
+const OUT = resolve(ROOT, ".brewbot-build", NAME, label);
 const logger = createBrewBotLogger(NAME);
 
 interface SplashLog {
@@ -92,13 +92,13 @@ const RECORDER = `(() => {
     if (reading) return;
     reading = true;
     try {
-      const remote = (await window.openbot.servers.list()).find((server) => server.kind === "remote");
+      const remote = (await window.brewbot.servers.list()).find((server) => server.kind === "remote");
       const last = log.states[log.states.length - 1];
       const state = remote?.state ?? "none";
       const issue = remote?.issue?.code ?? null;
       if (!last || last.state !== state || last.issue !== issue)
         log.states.push({ at: Math.round(performance.now()), state, issue });
-      const status = (await window.openbot.auth.getState()).status;
+      const status = (await window.brewbot.auth.getState()).status;
       if (log.auth[log.auth.length - 1]?.status !== status) log.auth.push({ at: Math.round(performance.now()), status });
     } finally {
       reading = false;
@@ -128,7 +128,7 @@ function testClient(): DevInstanceRecord {
   assert.equal(
     instances.length,
     1,
-    "Start `OPENBOT_DEV_CLIENT_TRANSPORT=webrtc OPENBOT_DEV_RTT_MS=600 bun run dev:test-client` in this worktree first.",
+    "Start `BREWBOT_DEV_CLIENT_TRANSPORT=webrtc BREWBOT_DEV_RTT_MS=600 bun run dev:test-client` in this worktree first.",
   );
   const [instance] = instances;
   assert.ok(instance);
@@ -211,10 +211,10 @@ async function selectRemoteServer(instance: DevInstanceRecord): Promise<void> {
   const session = await connect(instance);
   try {
     const selected = await session.page.evaluate(`(async () => {
-      const servers = await window.openbot.servers.list();
+      const servers = await window.brewbot.servers.list();
       const remote = servers.find((server) => server.kind === "remote");
       if (!remote) return null;
-      if (!remote.active) await window.openbot.servers.select(remote.id);
+      if (!remote.active) await window.brewbot.servers.select(remote.id);
       return remote.name;
     })()`);
     assert.ok(selected, "The test client has no remote server. Restart the test client after the host registers.");
@@ -322,9 +322,9 @@ async function checkAccountWait(instance: DevInstanceRecord): Promise<RunReport>
     const page = session.page;
     await page.addInitScript(RECORDER);
     resume = pause("The account service", -accountServiceGroup(), accountWaitS);
-    await page.evaluate("void window.openbot.auth.retry().catch(() => undefined)");
+    await page.evaluate("void window.brewbot.auth.retry().catch(() => undefined)");
     await poll("main loads the account", async () =>
-      (await page.evaluate("window.openbot.auth.getState().then((state) => state.status)")) === "loading" ? true : null,
+      (await page.evaluate("window.brewbot.auth.getState().then((state) => state.status)")) === "loading" ? true : null,
     );
     await page.reload({ waitUntil: "commit" });
     await waitForWorkspace(page, "the workspace shows after the account loads");

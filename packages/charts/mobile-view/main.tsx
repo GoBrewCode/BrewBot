@@ -63,7 +63,7 @@ function decodeInput(value: unknown): ChartViewInput | null {
   };
 }
 
-const VISIBLE_TOOLTIP = ".openbot-chart-tooltip.is-visible";
+const VISIBLE_TOOLTIP = ".brewbot-chart-tooltip.is-visible";
 const TOUCH_BOUNDARY_EVENTS = ["pointerover", "pointerenter", "pointerleave", "pointerout", "pointercancel"] as const;
 
 function post(message: string): void {

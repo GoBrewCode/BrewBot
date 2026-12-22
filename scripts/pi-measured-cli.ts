@@ -6,7 +6,7 @@ import { completeLines } from "./complete-lines";
 
 const MEASURE_EXTENSION = `import { appendFileSync } from "node:fs";
 export default function (pi) {
-  const file = process.env.OPENBOT_SMOKE_MEASURE_FILE;
+  const file = process.env.BREWBOT_SMOKE_MEASURE_FILE;
   if (!file) return;
   const write = (record) => appendFileSync(file, JSON.stringify(record) + "\\n");
   pi.on("before_provider_request", (event) => {
@@ -57,7 +57,7 @@ export async function measuredPiCli(root: string) {
   await chmod(wrapper, 0o755);
   process.env.PI_CODING_AGENT_DIR = agentDirectory;
   const measureFile = join(root, "measure.jsonl");
-  process.env.OPENBOT_SMOKE_MEASURE_FILE = measureFile;
+  process.env.BREWBOT_SMOKE_MEASURE_FILE = measureFile;
   let measuredLines = 0;
   const readNewRecords = async (): Promise<MeasureRecord[]> => {
     const lines = completeLines(await readFile(measureFile, "utf8").catch(() => "")).filter(Boolean);

@@ -20,7 +20,7 @@ const terminalInput = "continue once\n";
 const delayedWorkers = longWait ? ["same-response-left", "reversed-right"] : [];
 const OUT = resolve(
   import.meta.dirname,
-  "../.openbot-build/codex-command-steer-e2e",
+  "../.brewbot-build/codex-command-steer-e2e",
   nativeWait ? "native-wait" : longWait ? "long-wait" : ".",
 );
 const cli = await runCauseEffect(resolveCodexCli());
@@ -29,11 +29,11 @@ const root = await mkdtemp(join(OUT, "run-"));
 const home = join(root, "home");
 const codexHome = join(home, ".codex");
 await mkdir(codexHome, { recursive: true });
-Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, OPENBOT_CODEX_PATH: cli.executable });
+Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, BREWBOT_CODEX_PATH: cli.executable });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const turns = new Map<string, { client: CodexAppServerClient; threadId: string }>();
 const turnEnds: string[] = [];
@@ -250,7 +250,7 @@ function modelOutput(input: { type?: string; output?: unknown }[]) {
     if (name !== "same-response" && step === (polling ? 3 : 2)) {
       pair.deliveryMs.push(Date.now() - sentAt);
       assert.equal(history.split(pairStatus(name)).length, 2);
-      const note = history.split("OpenBot interrupted only the wait.").at(-1)?.split("</openbot_steer>")[0] ?? "";
+      const note = history.split("BrewBot interrupted only the wait.").at(-1)?.split("</openbot_steer>")[0] ?? "";
       for (const id of ids) assert.ok(note.includes(String(id)), `Missing ${name} terminal ${id}.`);
       if (polling) assert.match(note, /only the IDs/u);
       return [reply(pairReply(name), "commentary"), batch()];
@@ -351,7 +351,7 @@ function modelOutput(input: { type?: string; output?: unknown }[]) {
     case 19: {
       const history = JSON.stringify(input);
       assert.equal(history.split(CELL_STATUS).length, 2);
-      assert.doesNotMatch(history, /OpenBot interrupted only the wait/u);
+      assert.doesNotMatch(history, /BrewBot interrupted only the wait/u);
       if (nativeWait) assert.ok(history.includes(`WAITING ${processId}`));
       const cell = /Script running with cell ID (\d+)/u.exec(history);
       assert.ok(cell);

@@ -29,7 +29,7 @@ type RunResult =
 
 const outputIndex = process.argv.indexOf("--output");
 const outputRoot = resolve(
-  (outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined) ?? ".openbot-build/codex-unwritable-folder",
+  (outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined) ?? ".brewbot-build/codex-unwritable-folder",
 );
 await mkdir(outputRoot, { recursive: true });
 const expectations: Expectation[] = [];

@@ -369,7 +369,7 @@ export const messages = {
   "provider.settings.compactWindow": "Chats komprimieren bei",
   "provider.settings.compactWindowDescription":
     "Claude Code fasst die älteren Runden eines Chats zusammen, wenn der Chat diese Größe erreicht. Weniger hält Runden schnell und günstig. Mehr behält mehr Details. Ein Modell mit kleinerem Fenster komprimiert an seiner eigenen Grenze.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot fasst die älteren Runden eines Chats zusammen, wenn der Chat diese Größe erreicht. Weniger hält Runden schnell und günstig. Mehr behält mehr Details. Ein Modell mit kleinerem Fenster komprimiert an seiner eigenen Grenze.",
   "provider.settings.compactWindowDefault": "Claude Code-Standard",
   "provider.settings.compactWindowModelLimit": "Modellgrenze",

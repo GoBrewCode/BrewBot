@@ -348,7 +348,7 @@ const report = {
 };
 
 if (process.argv.includes("--json")) {
-  const path = resolve(ROOT, ".openbot-build/i18n-report.json");
+  const path = resolve(ROOT, ".brewbot-build/i18n-report.json");
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(report, null, 2)}\n`);
   logger.info(`Wrote ${relative(ROOT, path)}.`);

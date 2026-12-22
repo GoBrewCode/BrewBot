@@ -10,16 +10,16 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import type { McpFormAnswer } from "../src/backend/mcp-approval-relay";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import type { McpApprovalPrompt } from "../src/backend/mcp-oauth-proxy";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUTPUT = resolve(import.meta.dirname, "../.openbot-build/mcp-proxy-approval-e2e");
+const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-proxy-approval-e2e");
 const PROTOCOL_META = "io.modelcontextprotocol/protocolVersion";
 const CAPABILITIES_META = "io.modelcontextprotocol/clientCapabilities";
 const CLIENT_INFO_META = "io.modelcontextprotocol/clientInfo";
@@ -81,7 +81,7 @@ const approvalSchema = {
   properties: {
     approval_choice: {
       type: "string",
-      title: "Allow OpenBot to delete this event?",
+      title: "Allow BrewBot to delete this event?",
       enum: ["ALLOW_ONCE", "DENY_ONCE"],
       enumNames: ["Allow once", "Deny"],
     },
@@ -523,7 +523,7 @@ try {
     assert.equal(sent.length, 1, "no approval call from the proxy");
     assert.deepEqual(meta(sent[0] ?? {})[CAPABILITIES_META], { elicitation: { form: {} }, sampling: {} });
     assert.equal(result(answer).resultType, "input_required", "the provider gets the form");
-    assert.equal(asked.length, askedBefore, "no OpenBot card");
+    assert.equal(asked.length, askedBefore, "no BrewBot card");
     return String(result(answer).resultType);
   });
 

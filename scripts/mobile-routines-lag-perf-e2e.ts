@@ -9,7 +9,7 @@ import { readDevInstanceRecords, selectDevInstance } from "./dev-automation/inst
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-routines-lag");
+const OUT = join(ROOT, ".brewbot-build", "mobile-routines-lag");
 const STARTUP_TIMEOUT_MS = 120_000;
 const SCHEDULES = ["daily", "weekdays", "weekly"] as const;
 
@@ -57,7 +57,7 @@ function hostSetupExpression(count: number, active: boolean, frequent: boolean):
     return { kind, time: time(index) };
   });
   return `(async () => {
-    const api = window.openbot.agent;
+    const api = window.brewbot.agent;
     const agents = await api.listAgents();
     if (agents.length === 0) throw new Error("The dev app has no agents.");
     let removed = 0;
@@ -186,7 +186,7 @@ async function main() {
   }
   if (process.argv.includes("--setup-only")) process.exit(0);
   const port = Number(option("control") ?? "0");
-  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL.");
+  if (!port) throw new Error("Pass --control=<port> and build the app with EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL.");
   const runs = Number(option("runs") ?? "5");
   const settleMs = Number(option("settle-ms") ?? "8000");
   mkdirSync(OUT, { recursive: true });

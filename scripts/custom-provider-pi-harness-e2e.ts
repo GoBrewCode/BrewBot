@@ -17,7 +17,7 @@ import { getArray, getRecord, getString, isRecord } from "../src/backend/protoco
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-provider-pi-harness");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/custom-provider-pi-harness");
 const REPLY = "pong from the fake endpoint";
 const KEY = "!sk-e2e-$HOME-literal";
 const HEADER_VALUE = "team-$PATH";
@@ -277,7 +277,7 @@ try {
   });
   const refused = messages.filter((message) => message.includes("Key refused"));
   report.failure = { error: failure.error, status: failure.status, messages: refused };
-  assert.ok(refused.length > 0, "The refusal must reach OpenBot.");
+  assert.ok(refused.length > 0, "The refusal must reach BrewBot.");
   assert.ok(
     report.requests.some((request) => request.model === FAILING_MODEL),
     "The endpoint got no request for the failing model.",

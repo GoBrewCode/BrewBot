@@ -32,7 +32,7 @@ import type { LargeTitleScrollProps } from "@/shared/components/large-title";
 import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import { typeScale } from "@/shared/lib/type-scale";
-import { ChartArea, FileText, Hash, type OpenBotIcon } from "@/shared/ui/icons";
+import { type BrewBotIcon, ChartArea, FileText, Hash } from "@/shared/ui/icons";
 import { beforeCardId, cardsInOrder, type DashboardRow, dashboardRows, movedCardIds } from "../model/use-dashboard";
 import { type DashboardCardActions, DashboardCardView } from "./dashboard-card";
 import { TREND_HEIGHT } from "./dashboard-number";
@@ -58,7 +58,7 @@ const COLLAPSE = { duration: 260, easing: EASE, reduceMotion: ReduceMotion.Syste
 const SETTLE = { duration: 180, easing: EASE, reduceMotion: ReduceMotion.System } as const;
 const OVERLAY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
 const OVERLAY_OUT = FadeOut.duration(200).reduceMotion(ReduceMotion.System);
-const KIND_ICON: Readonly<Record<DashboardCard["body"]["kind"], OpenBotIcon>> = {
+const KIND_ICON: Readonly<Record<DashboardCard["body"]["kind"], BrewBotIcon>> = {
   chart: ChartArea,
   stat: Hash,
   numbers: Hash,

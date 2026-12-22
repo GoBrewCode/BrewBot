@@ -204,7 +204,7 @@ function AwaitingReplyList(props: AwaitingReplyListProps) {
                             size="icon-xs"
                             onClick={() => stop()()}
                           >
-                            <X class="openbot-icon-stop" aria-hidden="true" />
+                            <X class="brewbot-icon-stop" aria-hidden="true" />
                           </IconButton>
                         )}
                       </Show>

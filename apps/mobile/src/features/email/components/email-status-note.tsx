@@ -2,7 +2,7 @@ import { Button, Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { View } from "react-native";
 import { typeScale } from "@/shared/lib/type-scale";
-import type { OpenBotIcon } from "@/shared/ui/icons";
+import type { BrewBotIcon } from "@/shared/ui/icons";
 
 export function EmailStatusNote({
   icon: Icon,
@@ -11,7 +11,7 @@ export function EmailStatusNote({
   action,
   loading = false,
 }: {
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   title?: string;
   body?: string;
   action?: { label: string; onPress: () => void };

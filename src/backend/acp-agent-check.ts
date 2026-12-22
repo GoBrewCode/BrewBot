@@ -9,7 +9,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactText, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect } from "effect";
-import { OPENBOT_ACP_CLIENT_CAPABILITIES, OPENBOT_ACP_CLIENT_INFO } from "./acp-client";
+import { BREWBOT_ACP_CLIENT_CAPABILITIES, BREWBOT_ACP_CLIENT_INFO } from "./acp-client";
 import { type AcpModel, modelsFromSessionSetup } from "./acp-configuration";
 import { cliSpawnTarget } from "./cli";
 import {
@@ -30,7 +30,7 @@ const STOP_GRACE_MS = 2_000;
 const DETAIL_LIMIT = 300;
 const STDERR_LINE_LIMIT = 8_192;
 const UNREADABLE_CHARACTER = String.fromCharCode(0xfffd);
-const OPENBOT_ACP_PROTOCOL_VERSION = 1;
+const BREWBOT_ACP_PROTOCOL_VERSION = 1;
 
 export interface AgentCheckTarget {
   executable: string;
@@ -92,9 +92,9 @@ export const checkAcpAgent = Effect.fn("AcpAgent.check")((target: AgentCheckTarg
           );
           const initialization = yield* providerCall(() =>
             connection.initialize({
-              protocolVersion: OPENBOT_ACP_PROTOCOL_VERSION,
-              clientCapabilities: OPENBOT_ACP_CLIENT_CAPABILITIES,
-              clientInfo: OPENBOT_ACP_CLIENT_INFO,
+              protocolVersion: BREWBOT_ACP_PROTOCOL_VERSION,
+              clientCapabilities: BREWBOT_ACP_CLIENT_CAPABILITIES,
+              clientInfo: BREWBOT_ACP_CLIENT_INFO,
             }),
           ).pipe(
             Effect.raceFirst(Deferred.await(ended)),
@@ -104,7 +104,7 @@ export const checkAcpAgent = Effect.fn("AcpAgent.check")((target: AgentCheckTarg
                 Effect.fail(providerFailure(new TimeoutError(sourceText("error.provider.customAgentCheckTimedOut")))),
             }),
           );
-          if (initialization.protocolVersion !== OPENBOT_ACP_PROTOCOL_VERSION) {
+          if (initialization.protocolVersion !== BREWBOT_ACP_PROTOCOL_VERSION) {
             return yield* providerFailure(
               new CheckFailure(
                 sourceText("error.provider.customAgentProtocolVersion", {

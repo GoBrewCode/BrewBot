@@ -26,4 +26,4 @@ declare class HealthModule extends NativeModule {
   write(entries: NativeHealthWriteEntry[]): Promise<string[]>;
 }
 
-export const nativeHealth = requireOptionalNativeModule<HealthModule>("OpenBotHealth");
+export const nativeHealth = requireOptionalNativeModule<HealthModule>("BrewBotHealth");

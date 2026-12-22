@@ -92,8 +92,6 @@ mac:
   hardenedRuntime: true
   icon: build/icon-production.icns
   extraResources:
-    - from: build/macos/Assets.car
-      to: Assets.car
     - from: build/icon-production-macos-safe-area.png
       to: icons/icon-production-macos-safe-area.png
     - from: build/icon-dev-macos-safe-area.png
@@ -104,7 +102,7 @@ mac:
       to: icons/tray
       filter:
         - "*.png"
-    - from: .openbot-build/voice/runtime
+    - from: .brewbot-build/voice/runtime
       to: voice/runtime
     - from: build/remote-desktop-runtime
       to: remote-desktop-runtime
@@ -116,7 +114,6 @@ mac:
   entitlementsInherit: build/entitlements.mac.inherit.plist
   darkModeSupport: true
   extendInfo:
-    CFBundleIconName: Icon
     ElectronTeamID: ZTRDTUL87R
     NSMicrophoneUsageDescription: BrewBot uses the microphone to transcribe voice prompts locally on this Mac.
     NSLocationUsageDescription: BrewBot shares the location of this Mac with a page in the BrewBot browser only when you allow it.
@@ -136,7 +133,7 @@ mac:
 win:
   icon: build/icon-production.ico
   extraResources:
-    - from: .openbot-build/voice/runtime
+    - from: .brewbot-build/voice/runtime
       to: voice/runtime
     - from: build/remote-desktop-runtime
       to: remote-desktop-runtime
@@ -161,7 +158,7 @@ linux:
       filter:
         - "**/*"
         - "!*.ts"
-    - from: .openbot-build/voice/runtime
+    - from: .brewbot-build/voice/runtime
       to: voice/runtime
     - from: build/remote-desktop-runtime
       to: remote-desktop-runtime

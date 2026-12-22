@@ -5,12 +5,12 @@ import { translateFor } from "@brewbot/i18n";
 import { type ChannelE2e, connectChannelE2e, writeReport } from "./channel-e2e-support";
 
 const command = "channel-history-loading-e2e";
-const directory = resolve(import.meta.dirname, "../.openbot-build", command);
+const directory = resolve(import.meta.dirname, "../.brewbot-build", command);
 const report = { firstOpenShowsLoading: false, backShowsCachedMessage: false, backShowsLoading: false, passed: false };
 
 async function joinServer({ page }: ChannelE2e) {
   const selected = await page.evaluate(async () => {
-    const servers = window.openbot.servers;
+    const servers = window.brewbot.servers;
     for (const candidate of await servers.list()) {
       if (candidate.kind !== "remote") continue;
       if (!candidate.active) await servers.select(candidate.id);

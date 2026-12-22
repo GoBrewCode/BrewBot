@@ -22,6 +22,7 @@ import {
   type ConversationPageMeta,
 } from "@brewbot/contracts/team-protocol/sync-logs";
 import { SYNC_LIMITS, type SyncLogReference, type SyncLogRow } from "@brewbot/contracts/team-protocol/sync-v1";
+import type { BrewBotDatabase } from "../../backend/brewbot-database";
 import type { ChannelService } from "../../backend/channel-service";
 import { conversationMarkerSqlFilter } from "../../backend/database/conversation-queries";
 import {
@@ -34,7 +35,6 @@ import {
 } from "../../backend/database/database-rows";
 import { cachedStatement } from "../../backend/database/statement-cache";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { BrewBotDatabase } from "../../backend/openbot-database";
 import type { TeamApiAgents } from "./dependencies";
 import { markerExclusionsForCapabilities, messageTextCut } from "./request-helpers";
 import { channelReadPage, channelVisible, peerChannel, shownChannelMessage } from "./route-channels";

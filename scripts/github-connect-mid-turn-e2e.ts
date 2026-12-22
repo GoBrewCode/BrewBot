@@ -14,7 +14,7 @@ import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
 import { providerSync } from "../src/backend/provider-client-effects";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/github-connect-mid-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-connect-mid-turn-e2e");
 const NL = String.fromCharCode(10);
 const PROVIDER = "pi";
 const MODEL = "probe/fake-coder";
@@ -33,14 +33,14 @@ writeFileSync(join(piDirectory, "settings.json"), "{}\n");
 writeFileSync(join(piDirectory, "auth.json"), "{}");
 process.env.HOME = home;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
-if (process.env.PI_CLI) process.env.OPENBOT_PI_PATH = process.env.PI_CLI;
+if (process.env.PI_CLI) process.env.BREWBOT_PI_PATH = process.env.PI_CLI;
 delete process.env.GH_CONFIG_DIR;
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 type ChatMessage = { role?: string; content?: unknown; tool_calls?: Array<{ function?: { name?: string } }> };

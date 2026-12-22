@@ -96,7 +96,7 @@ const open = Effect.fn("ServerSafeMode.open")(function* (options: ServerSafeMode
         new TeamWebRtcBridge({
           developmentUrl: developmentUrl ?? null,
           iceTransportPolicy:
-            developmentUrl && process.env.OPENBOT_DEV_ICE_TRANSPORT_POLICY === "relay" ? "relay" : "all",
+            developmentUrl && process.env.BREWBOT_DEV_ICE_TRANSPORT_POLICY === "relay" ? "relay" : "all",
         }),
     ),
     (value) => value.stop().pipe(Effect.ignore),

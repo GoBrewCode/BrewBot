@@ -32,7 +32,7 @@ function fromQuestion(messages: readonly AgentMessage[], id: string, createdAt?:
 }
 
 export function ScreenAskHost() {
-  if (!window.openbot?.screenAsk) return null;
+  if (!window.brewbot?.screenAsk) return null;
   const platform = usePlatform();
   const { activeServer } = useServers();
   const { activeAgent, agentList, userHiddenAgentIds, userPausedAgentIds } = useAgents();

@@ -27,7 +27,7 @@ try {
   if (service === "test-client") client = await connectChannelE2e(name, service);
   const { page } = client ?? host;
   report.mainWindowDenied = await page.evaluate(() =>
-    window.openbot.screenAsk.takeSnapshot().then(
+    window.brewbot.screenAsk.takeSnapshot().then(
       () => false,
       () => true,
     ),
@@ -35,14 +35,14 @@ try {
   assert.equal(report.mainWindowDenied, true);
   const target = await page.evaluate(
     async ({ id, kind }) => {
-      const server = (await window.openbot.servers.list()).find((item) => item.active);
+      const server = (await window.brewbot.servers.list()).find((item) => item.active);
       if (server?.kind !== kind || server.state !== "online") throw new Error(`Select the ${kind} development server.`);
       if (
         server.kind === "remote" &&
         !["localhost", "127.0.0.1", "[::1]"].includes(new URL(server.apiUrl ?? "").hostname)
       )
         throw new Error("Join the development server from this worktree.");
-      const agents = await window.openbot.agent.listAgents(server.id);
+      const agents = await window.brewbot.agent.listAgents(server.id);
       if (!agents.some((item) => item.id === id)) throw new Error("The test agent does not exist.");
       return { agentId: id, serverId: server.id };
     },
@@ -128,7 +128,7 @@ try {
         clientMessageId: crypto.randomUUID(),
         text: "How long is the meeting? Give a short answer.",
       };
-      const agent = window.openbot.agent;
+      const agent = window.brewbot.agent;
       const messageId = await port.sendScreenQuestion(agent, input, { blob, retry: false });
       const unusedDraft = async (retry: boolean) => {
         let draftId = "";
@@ -159,7 +159,7 @@ try {
   report.selection = { width: question.width, height: question.height };
   const released = await host.page.evaluate(
     async ({ agentId, question }) => {
-      const stored = await window.openbot.agent.readConversationPage({ agentId, limit: 32 }, "local");
+      const stored = await window.brewbot.agent.readConversationPage({ agentId, limit: 32 }, "local");
       const image = stored.messages.find((item) => item.id === question.messageId)?.attachments?.[0];
       if (!image?.previewUrl) throw new Error("No saved selection on the host.");
       const readable = async (id: string) => {
@@ -214,7 +214,7 @@ try {
       () =>
         page.evaluate(
           async ({ id, target }) => {
-            const chat = await window.openbot.agent.readConversationPage(
+            const chat = await window.brewbot.agent.readConversationPage(
               { agentId: target.agentId, limit: 32 },
               target.serverId,
             );
@@ -265,7 +265,7 @@ try {
       const port: typeof import("../src/renderer/src/features/screen-ask/screen-ask-port") = await import(
         `${base}screen-ask-port.ts`
       );
-      return port.sendScreenQuestion(window.openbot.agent, {
+      return port.sendScreenQuestion(window.brewbot.agent, {
         ...target,
         clientMessageId: crypto.randomUUID(),
         text: "When does it end? Give only the time.",

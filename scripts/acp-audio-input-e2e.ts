@@ -10,7 +10,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { completeProviderTurn, providerExited } from "./provider-fakes/host";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/acp-audio-input-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/acp-audio-input-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-acp-audio-"));
 const MB = 1024 * 1024;
 

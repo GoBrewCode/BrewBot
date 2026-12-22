@@ -19,7 +19,7 @@ import { startRenderRecording } from "./dev-automation/render-metrics";
 
 const NAME = "joined-stream-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build", NAME);
+const OUT = resolve(ROOT, ".brewbot-build", NAME);
 const FAKE_CODEX_DIRECTORY = join(OUT, "fake-codex");
 const FAKE_LOG = join(FAKE_CODEX_DIRECTORY, "codex.jsonl");
 const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
@@ -119,7 +119,7 @@ function toReply(value: unknown): Reply | null {
 
 async function lastReply(page: Page, serverId: string | null): Promise<Reply | null> {
   const serverArgument = serverId === null ? "" : `, ${json(serverId)}`;
-  const value = await page.evaluate(`window.openbot.agent
+  const value = await page.evaluate(`window.brewbot.agent
     .readConversationPage({ agentId: ${json(agentId)}, limit: 1 }${serverArgument})
     .then((page) => {
       const last = page.messages[page.messages.length - 1];
@@ -131,7 +131,7 @@ async function lastReply(page: Page, serverId: string | null): Promise<Reply | n
 
 async function useFakeCodex(host: Page): Promise<void> {
   const chosen = await poll(`the host lists the ${CODEX_MODEL} Codex model`, async () => {
-    const models = await host.evaluate("window.openbot.agent.listModels()");
+    const models = await host.evaluate("window.brewbot.agent.listModels()");
     if (!Array.isArray(models)) return null;
     const model = models.find(
       (entry) => isDynamicRecord(entry) && entry.provider === "codex" && entry.id === CODEX_MODEL,
@@ -145,13 +145,13 @@ async function useFakeCodex(host: Page): Promise<void> {
       ? chosen.defaultReasoningEffort
       : "low";
   await host.evaluate(
-    `window.openbot.agent.updateAgent(${json({ agentId, provider: "codex", model: CODEX_MODEL, reasoningEffort })}).then(() => null)`,
+    `window.brewbot.agent.updateAgent(${json({ agentId, provider: "codex", model: CODEX_MODEL, reasoningEffort })}).then(() => null)`,
   );
 }
 
 async function joinedServerId(testClient: Page): Promise<string> {
   if (serverIdArgument) return serverIdArgument;
-  const servers = await testClient.evaluate("window.openbot.servers.list()");
+  const servers = await testClient.evaluate("window.brewbot.servers.list()");
   assert.ok(Array.isArray(servers), "The test client returned no server list.");
   const remote = servers.filter((server) => isDynamicRecord(server) && server.kind === "remote");
   assert.equal(remote.length, 1, `The test client has ${remote.length} joined servers. Name one with --server-id.`);
@@ -292,7 +292,7 @@ async function run(): Promise<void> {
     const turnsBefore = fakeTurns().length;
     const recordings = [await startRecording("web", web), await startRecording("test-client", client.page)];
     const started = Date.now();
-    await host.page.evaluate(`window.openbot.agent.sendMessage(${json({ agentId, text: PROMPT })}).then(() => null)`);
+    await host.page.evaluate(`window.brewbot.agent.sendMessage(${json({ agentId, text: PROMPT })}).then(() => null)`);
     const turn = await poll("the fake Codex ends the turn", () => fakeTurns()[turnsBefore] ?? null);
     assert.equal(turn.status, "completed", `The fake Codex ended the turn as "${turn.status}".`);
     const accepted = new Set([turn.characters, turn.trimmedCharacters]);

@@ -172,7 +172,7 @@ function parseOptions(argv: readonly string[]): Options {
   const options: Options = {
     scale: "full",
     label: "run",
-    out: resolve(process.cwd(), ".openbot-build/host-scale-bench"),
+    out: resolve(process.cwd(), ".brewbot-build/host-scale-bench"),
     reseed: false,
     accountReload: "parts",
   };
@@ -288,8 +288,8 @@ const paths = {
 
 process.env.HOME = paths.home;
 process.env.CODEX_HOME = join(paths.home, ".codex");
-process.env.OPENBOT_CODEX_PATH = paths.codex;
-process.env.OPENBOT_LOG_LEVEL = "error";
+process.env.BREWBOT_CODEX_PATH = paths.codex;
+process.env.BREWBOT_LOG_LEVEL = "error";
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
@@ -298,7 +298,7 @@ const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-th
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { createConversationSearch } = await import("../src/backend/conversation-search");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");

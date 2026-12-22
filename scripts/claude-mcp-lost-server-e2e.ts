@@ -11,7 +11,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
 import { makeGitWorkspace, observedQuery, removeRun } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-mcp-lost-server-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-mcp-lost-server-e2e");
 const MODEL = "claude-haiku-5-5";
 const CONNECT_LIMIT_MS = 5_000;
 const DEADLINE_MS = 30_000;

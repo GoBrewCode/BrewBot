@@ -20,6 +20,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { toMcpOperationError } from "../src/backend/mcp-effects";
 import {
@@ -38,10 +39,9 @@ import {
 } from "../src/backend/mcp-provider-shapes";
 import { McpServerStore } from "../src/backend/mcp-server-store";
 import { AddressLookupError, isPublicAddress } from "../src/backend/network-address";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-oauth-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-oauth-e2e");
 const REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
 const DEADLINE_MS = 10_000;
 const EMPTY_REPLIES_PATH = "/empty-replies";
@@ -985,7 +985,7 @@ async function proxyCases(auth: Awaited<ReturnType<typeof startAuthorizationServ
       version: "9.9.9-e2e",
       websiteUrl: "https://openbot.run",
     });
-    assert.deepEqual(resource.clients.at(-1), openbotClient("OpenBot"));
+    assert.deepEqual(resource.clients.at(-1), openbotClient("BrewBot"));
     assert.ok(upstream.every((hit) => !/bot/iu.test(hit.userAgent ?? "")));
     const titleOf = async (route: { url: string; bearer: string }) => {
       const before = resource.clients.length;
@@ -998,24 +998,24 @@ async function proxyCases(auth: Awaited<ReturnType<typeof startAuthorizationServ
     };
     const researchRoute = await endpointOf(gateway, direct, "agent-research");
     assert.notEqual(researchRoute.url, directRoute.url);
-    assert.equal(await titleOf(researchRoute), "Research Bot (OpenBot)");
-    assert.equal(await titleOf(chiefRoute), "Ops Bot (OpenBot)");
+    assert.equal(await titleOf(researchRoute), "Research Bot (BrewBot)");
+    assert.equal(await titleOf(chiefRoute), "Ops Bot (BrewBot)");
     const research = agents[0];
     assert.ok(research);
     research.name = "Renamed Bot";
-    assert.equal(await titleOf(researchRoute), "Renamed Bot (OpenBot)");
-    assert.equal(await titleOf(await endpointOf(gateway, direct, "removed-agent")), "OpenBot");
+    assert.equal(await titleOf(researchRoute), "Renamed Bot (BrewBot)");
+    assert.equal(await titleOf(await endpointOf(gateway, direct, "removed-agent")), "BrewBot");
     const hitsBeforeCross = resource.hits.length;
     assert.equal(await rawPost(researchRoute.url, { authorization: `Bearer ${directRoute.bearer}` }), 403);
     assert.equal(await rawPost(directRoute.url, { authorization: `Bearer ${researchRoute.bearer}` }), 403);
     assert.equal(await rawPost(chiefRoute.url, { authorization: `Bearer ${researchRoute.bearer}` }), 403);
     assert.equal(resource.hits.length, hitsBeforeCross, "A request with another route's bearer reached the server.");
     const clientIdentity = {
-      withoutAgent: "OpenBot",
-      agent: "Research Bot (OpenBot)",
-      controlCharacters: "Ops Bot (OpenBot)",
-      renamed: "Renamed Bot (OpenBot)",
-      unknownAgent: "OpenBot",
+      withoutAgent: "BrewBot",
+      agent: "Research Bot (BrewBot)",
+      controlCharacters: "Ops Bot (BrewBot)",
+      renamed: "Renamed Bot (BrewBot)",
+      unknownAgent: "BrewBot",
       userAgentWithoutBot: true,
       crossAgentBearers: 403,
     };

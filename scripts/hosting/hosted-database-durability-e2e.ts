@@ -8,7 +8,7 @@ const logger = createBrewBotLogger("hosted-database-durability-e2e");
 const BOAT_API_URL = "https://boat.dev/api/v1";
 const TTL_SECONDS = 7200;
 const REMOTE_DIRECTORY = "/home/user/openbot-durability";
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", "hosted-database-durability");
+const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", "hosted-database-durability");
 const WRITER_UNIT = "openbot-durability-writer.service";
 const PRE_STOP_FLAG = "/run/openbot-durability-pre-stop";
 const BOAT_PRE_STOP = "/home/user/.boat/pre-stop";
@@ -133,7 +133,7 @@ async function main(): Promise<void> {
   let finalCheck: DynamicRecord | null = null;
   let stoppedBootId: unknown;
   await ensureRunning(boat, options.sandboxId);
-  await saveOpenBotHook(boat, options.sandboxId);
+  await saveBrewBotHook(boat, options.sandboxId);
   for (let cycle = 1; cycle <= options.cycles; cycle += 1) {
     await ensureRunning(boat, options.sandboxId);
     if (cycle === 1) {
@@ -147,7 +147,7 @@ async function main(): Promise<void> {
     const restored = stoppedBootId === undefined ? undefined : check?.bootId !== stoppedBootId;
     logger.info("Checked the restored test database.", { cycle, restored, check });
     if (check?.present === true && !isGood(check, options.mode)) {
-      await restoreOpenBotHook(boat, options.sandboxId);
+      await restoreBrewBotHook(boat, options.sandboxId);
       cycles.push({ cycle, check, restored, stoppedBy: await stop(boat, options.sandboxId) });
       break;
     }
@@ -167,7 +167,7 @@ async function main(): Promise<void> {
     await ensureRunning(boat, options.sandboxId);
     finalCheck = await checkDatabase(boat, options.sandboxId);
     if (finalCheck?.bootId === stoppedBootId) logger.warn("The sandbox did not start again before the final check.");
-    await restoreOpenBotHook(boat, options.sandboxId);
+    await restoreBrewBotHook(boat, options.sandboxId);
     await stop(boat, options.sandboxId);
   }
   const checks = [...cycles.map((cycle) => cycle.check), finalCheck];
@@ -248,7 +248,7 @@ async function checkDatabase(boat: BoatRequester, sandboxId: string): Promise<Dy
   return parseJson(output);
 }
 
-async function saveOpenBotHook(boat: BoatRequester, sandboxId: string): Promise<void> {
+async function saveBrewBotHook(boat: BoatRequester, sandboxId: string): Promise<void> {
   await command(
     boat,
     sandboxId,
@@ -256,7 +256,7 @@ async function saveOpenBotHook(boat: BoatRequester, sandboxId: string): Promise<
   );
 }
 
-async function restoreOpenBotHook(boat: BoatRequester, sandboxId: string): Promise<void> {
+async function restoreBrewBotHook(boat: BoatRequester, sandboxId: string): Promise<void> {
   await command(
     boat,
     sandboxId,

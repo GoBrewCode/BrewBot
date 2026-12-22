@@ -6,14 +6,14 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
   indexRoute: "/guides",
   articleRoute: "/guides/$slug",
   name: "Guides",
-  indexTitle: "OpenBot Guides: How to Run a Team of AI Agents",
+  indexTitle: "BrewBot Guides: How to Run a Team of AI Agents",
   indexDescription:
-    "How OpenBot works and how to run a team of AI agents. Start with how to set up your first agent, then explore practical guides to models, agents, and the Marketplace.",
+    "How BrewBot works and how to run a team of AI agents. Start with how to set up your first agent, then explore practical guides to models, agents, and the Marketplace.",
   indexSocialImage: {
     path: "/social/guides.jpg",
-    alt: "From idea to done. OpenBot agents on a folded paper path",
+    alt: "From idea to done. BrewBot agents on a folded paper path",
   },
-  feedTitle: "OpenBot guides",
+  feedTitle: "BrewBot guides",
   backLabel: "All guides",
   moreTitle: "More guides",
   imageEyebrow: "OPENBOT · GUIDES",
@@ -24,7 +24,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agents-for-content-creation",
       title: "Build a Content Research Team With Codex, Claude, and Grok",
       description:
-        "Set up Codex, Claude and Grok in one OpenBot channel. Give each agent a role and pass shared files from research to writing to fact-checking.",
+        "Set up Codex, Claude and Grok in one BrewBot channel. Give each agent a role and pass shared files from research to writing to fact-checking.",
       publishedAt: "2026-12-10",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "CODEX / CLAUDE / GROK", lines: ["Build a content", "research team."] },
@@ -33,34 +33,34 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agent-tutorial",
       title: "AI Agent Tutorial: Build a Research Teammate Step by Step",
       description:
-        "Build a research agent in OpenBot. Set its instructions and permissions, collect evidence from official sources, and save a report you can verify.",
+        "Build a research agent in BrewBot. Set its instructions and permissions, collect evidence from official sources, and save a report you can verify.",
       publishedAt: "2026-12-08",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AI AGENT TUTORIAL", lines: ["Build a research", "teammate."] },
     },
     {
       slug: "whatsapp-ai-agent",
-      title: "WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp",
+      title: "WhatsApp AI Agent: Talk to Your BrewBot Agents From WhatsApp",
       description:
-        "Link a WhatsApp number to OpenBot and send tasks to your agents from your phone. Allow contacts and groups, send routine results and run it on a server.",
+        "Link a WhatsApp number to BrewBot and send tasks to your agents from your phone. Allow contacts and groups, send routine results and run it on a server.",
       publishedAt: "2026-12-04",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "OPENBOT + WHATSAPP", lines: ["Your agents,", "in WhatsApp."] },
     },
     {
       slug: "upgrade-openbot-hosted-server",
-      title: "How to Upgrade Your OpenBot Hosted Server",
+      title: "How to Upgrade Your BrewBot Hosted Server",
       description:
-        "Upgrade your OpenBot hosted server in Billing. Review the prorated charge, follow the server move, and learn how to switch to a smaller plan at renewal.",
+        "Upgrade your BrewBot hosted server in Billing. Review the prorated charge, follow the server move, and learn how to switch to a smaller plan at renewal.",
       publishedAt: "2026-12-02",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "OPENBOT HOSTED SERVERS", lines: ["Upgrade your", "hosted server."] },
     },
     {
       slug: "is-openbot-open-source",
-      title: "Is OpenBot Open Source? License, GitHub and Commercial Use",
+      title: "Is BrewBot Open Source? License, GitHub and Commercial Use",
       description:
-        "The OpenBot source code is public on GitHub under the PolyForm Noncommercial License 1.0.0. See what you can do for free and when you need a commercial license.",
+        "The BrewBot source code is public on GitHub under the PolyForm Noncommercial License 1.0.0. See what you can do for free and when you need a commercial license.",
       publishedAt: "2026-11-27",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "OPENBOT LICENSE", lines: ["Open source?", "Know the rules."] },
@@ -78,7 +78,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agent-productivity",
       title: "AI Agent Productivity: Why Persistence Beats a Blank Chat",
       description:
-        "See how persistent OpenBot agents can help with recurring work. Follow a weekly client update and check whether saved context reduces setup and corrections.",
+        "See how persistent BrewBot agents can help with recurring work. Follow a weekly client update and check whether saved context reduces setup and corrections.",
       publishedAt: "2026-11-19",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AI AGENT PRODUCTIVITY", lines: ["Keep your work", "moving."] },
@@ -87,7 +87,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agent-workflows",
       title: "AI Agent Workflows: 12 Repeatable Processes for Small Teams",
       description:
-        "Build a small team of OpenBot agents and reuse it across 12 practical workflows. Set roles, share files and connect research, writing and review.",
+        "Build a small team of BrewBot agents and reuse it across 12 practical workflows. Set roles, share files and connect research, writing and review.",
       publishedAt: "2026-11-17",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AI WORKFLOWS", lines: ["Make agents", "work together."] },
@@ -96,7 +96,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-teammates-vs-ai-chatbots",
       title: "AI Teammates vs AI Chatbots: When You Need More Than One Conversation",
       description:
-        "See when a quick AI chat is enough and how to divide research, writing and review between OpenBot agents that can pass files to each other.",
+        "See when a quick AI chat is enough and how to divide research, writing and review between BrewBot agents that can pass files to each other.",
       publishedAt: "2026-11-10",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AI TEAMMATES / CHATBOTS", lines: ["More than", "a chatbot."] },
@@ -105,26 +105,26 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-workspace-vs-chat",
       title: "AI Agent Workspace vs Chat History: What Changes in Practice?",
       description:
-        "Compare an AI agent workspace with chat history in OpenBot. See how saved files, shared work and model changes affect an ongoing research task.",
+        "Compare an AI agent workspace with chat history in BrewBot. See how saved files, shared work and model changes affect an ongoing research task.",
       publishedAt: "2026-11-03",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "WORKSPACE / CHAT HISTORY", lines: ["Give work", "a workspace."] },
     },
     {
       slug: "install-openbot-vps",
-      title: "How to Install OpenBot on a VPS: Ubuntu and Docker Guide",
+      title: "How to Install BrewBot on a VPS: Ubuntu and Docker Guide",
       description:
-        "Install OpenBot on a VPS with Ubuntu or Docker. Connect the server to your account, set up an AI provider, and manage updates, logs and backups.",
+        "Install BrewBot on a VPS with Ubuntu or Docker. Connect the server to your account, set up an AI provider, and manage updates, logs and backups.",
       publishedAt: "2026-10-30",
       updatedAt: "2026-11-29",
       author: NEWS_AUTHOR,
-      imageHeadline: { topic: "UBUNTU / DOCKER", lines: ["Run OpenBot", "on a VPS."] },
+      imageHeadline: { topic: "UBUNTU / DOCKER", lines: ["Run BrewBot", "on a VPS."] },
     },
     {
       slug: "import-hermes-agents",
-      title: "How to Import Hermes Agents into OpenBot",
+      title: "How to Import Hermes Agents into BrewBot",
       description:
-        "Import your Hermes Agent profiles into OpenBot. Choose what to bring over, review instructions, memories and skills, and check your agents after import.",
+        "Import your Hermes Agent profiles into BrewBot. Choose what to bring over, review instructions, memories and skills, and check your agents after import.",
       publishedAt: "2026-10-27",
       updatedAt: "2026-11-29",
       author: NEWS_AUTHOR,
@@ -132,9 +132,9 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
     },
     {
       slug: "import-grok-bot-agents",
-      title: "How to Import Grok Bot Agents into OpenBot",
+      title: "How to Import Grok Bot Agents into BrewBot",
       description:
-        "Move your Grok Bot agents into OpenBot with one ZIP export. Follow the steps for instructions, skills, memories, routines and optional files.",
+        "Move your Grok Bot agents into BrewBot with one ZIP export. Follow the steps for instructions, skills, memories, routines and optional files.",
       publishedAt: "2026-10-23",
       updatedAt: "2026-12-10",
       author: NEWS_AUTHOR,
@@ -144,7 +144,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agents-examples",
       title: "20 Real AI Agent Examples for Work and Business",
       description:
-        "Explore 20 practical AI agent examples for research, content, coding and daily operations. Each OpenBot task ends with a result you can review.",
+        "Explore 20 practical AI agent examples for research, content, coding and daily operations. Each BrewBot task ends with a result you can review.",
       publishedAt: "2026-10-20",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AI AGENT EXAMPLES", lines: ["20 ways agents", "can help."] },
@@ -153,7 +153,7 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "ai-agents-vs-agentic-ai",
       title: "Agentic AI vs AI Agents: What Is the Difference?",
       description:
-        "AI agents vs agentic AI: an AI agent is the worker, agentic AI is how it works. See the key differences in one table, with a simple OpenBot example.",
+        "AI agents vs agentic AI: an AI agent is the worker, agentic AI is how it works. See the key differences in one table, with a simple BrewBot example.",
       publishedAt: "2026-10-16",
       updatedAt: "2026-11-27",
       author: NEWS_AUTHOR,
@@ -163,25 +163,25 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
       slug: "agentic-ai-definition",
       title: "Agentic AI Definition: How It Differs From Chatbots",
       description:
-        "What is agentic AI? Compare OpenBot agents with a typical chatbot: ongoing tasks, saved files, source checking and handoffs between agents.",
+        "What is agentic AI? Compare BrewBot agents with a typical chatbot: ongoing tasks, saved files, source checking and handoffs between agents.",
       publishedAt: "2026-10-13",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "AGENTIC AI", lines: ["What makes AI", "agentic?"] },
     },
     {
       slug: "openbot-hosted-servers",
-      title: "OpenBot Hosted Servers: Plans, Pricing, and How They Work",
+      title: "BrewBot Hosted Servers: Plans, Pricing, and How They Work",
       description:
-        "Compare OpenBot hosted server plans, pricing, storage, and team limits. Learn how to set one up and when self-hosting may suit you better.",
+        "Compare BrewBot hosted server plans, pricing, storage, and team limits. Learn how to set one up and when self-hosting may suit you better.",
       publishedAt: "2026-10-07",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "OPENBOT HOSTED SERVERS", lines: ["Your server,", "your team."] },
     },
     {
       slug: "openbot-marketplace",
-      title: "How to Use the OpenBot Marketplace: Agents, Skills, and Plugins",
+      title: "How to Use the BrewBot Marketplace: Agents, Skills, and Plugins",
       description:
-        "Browse the OpenBot Marketplace, install agents, plugins, and skills, and submit your own agent for review.",
+        "Browse the BrewBot Marketplace, install agents, plugins, and skills, and submit your own agent for review.",
       publishedAt: "2026-09-29",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "OPENBOT MARKETPLACE", lines: ["Find your next", "AI teammate."] },
@@ -197,21 +197,21 @@ export const GUIDES_COLLECTION: ContentCollection<"guides"> = {
     },
     {
       slug: "openbot-101",
-      title: "How to Use OpenBot: Set Up Your First AI Agent",
+      title: "How to Use BrewBot: Set Up Your First AI Agent",
       description:
-        "What OpenBot is, what an agent keeps between runs, and how to get one doing real work on your computer. Start here if you have not opened the app yet.",
+        "What BrewBot is, what an agent keeps between runs, and how to get one doing real work on your computer. Start here if you have not opened the app yet.",
       publishedAt: "2026-09-12",
       author: NEWS_AUTHOR,
       imageHeadline: { topic: "GETTING STARTED", lines: ["Meet your", "first agent."] },
     },
     {
       slug: "wtf-is-openbot",
-      title: "What Is OpenBot? Models, Providers and Agents Explained",
+      title: "What Is BrewBot? Models, Providers and Agents Explained",
       description:
         "A practical explanation of models, providers, agents, and the local-first workspace that brings them together.",
       publishedAt: "2026-09-15",
       author: NEWS_AUTHOR,
-      imageHeadline: { topic: "OPENBOT EXPLAINED", lines: ["What is", "OpenBot?"] },
+      imageHeadline: { topic: "OPENBOT EXPLAINED", lines: ["What is", "BrewBot?"] },
     },
   ]),
 };

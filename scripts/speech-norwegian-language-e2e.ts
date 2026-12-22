@@ -9,7 +9,7 @@ import { type SpeechFetch, speakInCloud } from "../src/main/voice-cloud-speech";
 const decodeSentBody = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ language_code: Schema.optionalKey(Schema.String) })),
 );
-const OUT = resolve(import.meta.dirname, "../.openbot-build/speech-norwegian-language-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/speech-norwegian-language-e2e");
 const FALLBACKS: readonly SpeechLanguage[] = ["en", "da", "sv"];
 
 const SAMPLES: readonly { name: string; text: string; language: SpeechLanguage; norwegian: boolean }[] = [

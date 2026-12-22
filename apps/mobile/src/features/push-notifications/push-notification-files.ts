@@ -8,7 +8,7 @@ declare class PushKeysModule extends NativeModule {
   setRefreshOnPush(enabled: boolean): void;
 }
 
-const native = requireOptionalNativeModule<PushKeysModule>("OpenBotPushKeys");
+const native = requireOptionalNativeModule<PushKeysModule>("BrewBotPushKeys");
 
 export const KEYS_FILE = "push-notifications.json";
 export const UNOPENED_FILE = "push-notification-failures.json";

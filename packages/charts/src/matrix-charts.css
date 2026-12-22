@@ -1,4 +1,4 @@
-.openbot-chart-heatmap {
+.brewbot-chart-heatmap {
   --chart-heatmap-color: var(--chart-1);
   --chart-heatmap-base: var(--chart-surface, var(--brewbot-bg-canvas));
   --chart-heatmap-0: color-mix(in srgb, var(--chart-foreground) 7%, transparent);
@@ -12,27 +12,27 @@
   --chart-heatmap-dim-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.openbot-chart-heatmap-cell {
+.brewbot-chart-heatmap-cell {
   transform-box: fill-box;
   transform-origin: center;
   transition: opacity var(--chart-heatmap-dim-duration) var(--chart-heatmap-dim-ease);
 }
 
-.openbot-chart-heatmap-cell.is-dimmed {
+.brewbot-chart-heatmap-cell.is-dimmed {
   opacity: var(--chart-dim-opacity);
 }
 
-.openbot-chart-heatmap-enter {
-  animation: openbot-chart-heatmap-enter 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.brewbot-chart-heatmap-enter {
+  animation: brewbot-chart-heatmap-enter 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.openbot-chart-heatmap-shimmer {
+.brewbot-chart-heatmap-shimmer {
   fill: var(--chart-heatmap-0);
-  animation: openbot-chart-heatmap-shimmer 1.6s var(--brewbot-ease-in-out) infinite;
+  animation: brewbot-chart-heatmap-shimmer 1.6s var(--brewbot-ease-in-out) infinite;
 }
 
-.openbot-chart-heatmap-month,
-.openbot-chart-heatmap-weekday {
+.brewbot-chart-heatmap-month,
+.brewbot-chart-heatmap-weekday {
   position: absolute;
   color: var(--chart-label);
   font-size: var(--brewbot-text-xs);
@@ -40,11 +40,11 @@
   white-space: nowrap;
 }
 
-.openbot-chart-heatmap-weekday {
+.brewbot-chart-heatmap-weekday {
   transform: translate(-100%, -50%);
 }
 
-.openbot-chart-heatmap-footer {
+.brewbot-chart-heatmap-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -54,19 +54,19 @@
   line-height: var(--brewbot-leading-xs);
 }
 
-.openbot-chart-heatmap-scale {
+.brewbot-chart-heatmap-scale {
   display: flex;
   align-items: center;
   gap: var(--chart-heatmap-swatch-gap);
 }
 
-.openbot-chart-heatmap-scale.is-gradient {
+.brewbot-chart-heatmap-scale.is-gradient {
   gap: 0;
   border-radius: var(--brewbot-radius-xs);
   overflow: hidden;
 }
 
-.openbot-chart-heatmap-step {
+.brewbot-chart-heatmap-step {
   width: var(--chart-heatmap-swatch);
   height: var(--chart-heatmap-swatch);
   border-radius: var(--brewbot-radius-xs);
@@ -74,7 +74,7 @@
   transition: opacity var(--chart-heatmap-dim-duration) var(--chart-heatmap-dim-ease);
 }
 
-.openbot-chart-heatmap-scale.is-gradient .openbot-chart-heatmap-step {
+.brewbot-chart-heatmap-scale.is-gradient .brewbot-chart-heatmap-step {
   width: calc((var(--chart-heatmap-swatch) * 5 + var(--chart-heatmap-swatch-gap) * 4) / 5);
   border-radius: 0;
   background: linear-gradient(
@@ -89,41 +89,41 @@
   background-position: var(--chart-heatmap-offset) 0;
 }
 
-.openbot-chart-heatmap-step.is-dimmed {
+.brewbot-chart-heatmap-step.is-dimmed {
   opacity: var(--chart-dim-opacity);
 }
 
-.openbot-chart-scatter-points,
-.openbot-chart-scatter-point {
+.brewbot-chart-scatter-points,
+.brewbot-chart-scatter-point {
   transition:
     opacity 150ms var(--brewbot-ease-in-out),
     filter 150ms var(--brewbot-ease-in-out);
 }
 
-.openbot-chart-scatter-points.is-hovering,
-.openbot-chart-scatter-point.is-dimmed {
+.brewbot-chart-scatter-points.is-hovering,
+.brewbot-chart-scatter-point.is-dimmed {
   opacity: var(--chart-dim-opacity);
 }
 
-.openbot-chart-scatter-points.is-blurred {
+.brewbot-chart-scatter-points.is-blurred {
   filter: blur(2px);
 }
 
-.openbot-chart-scatter-enter {
-  animation: openbot-chart-scatter-enter 500ms cubic-bezier(0.85, 0, 0.15, 1) backwards;
+.brewbot-chart-scatter-enter {
+  animation: brewbot-chart-scatter-enter 500ms cubic-bezier(0.85, 0, 0.15, 1) backwards;
 }
 
-.openbot-chart-scatter-point,
-.openbot-chart-scatter-active {
+.brewbot-chart-scatter-point,
+.brewbot-chart-scatter-active {
   stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 1;
 }
 
-.openbot-chart-scatter-active {
+.brewbot-chart-scatter-active {
   pointer-events: none;
 }
 
-.openbot-chart-scatter-axis-title {
+.brewbot-chart-scatter-axis-title {
   position: absolute;
   color: var(--chart-label);
   font-size: var(--brewbot-text-xs);
@@ -131,19 +131,19 @@
   white-space: nowrap;
 }
 
-.openbot-chart-radar-ring,
-.openbot-chart-radar-spoke {
+.brewbot-chart-radar-ring,
+.brewbot-chart-radar-spoke {
   fill: none;
   stroke: var(--chart-grid);
   stroke-width: 1;
   stroke-linejoin: round;
 }
 
-.openbot-chart-radar-spoke.is-active {
+.brewbot-chart-radar-spoke.is-active {
   stroke: var(--chart-crosshair);
 }
 
-.openbot-chart-radar-series {
+.brewbot-chart-radar-series {
   cursor: pointer;
   transform-origin: var(--chart-radar-center);
   transition:
@@ -151,15 +151,15 @@
     transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.openbot-chart-radar-series.is-active {
+.brewbot-chart-radar-series.is-active {
   transform: scale(1.05);
 }
 
-.openbot-chart-radar-series.is-dimmed {
+.brewbot-chart-radar-series.is-dimmed {
   opacity: var(--chart-dim-opacity);
 }
 
-.openbot-chart-radar-area {
+.brewbot-chart-radar-area {
   fill-opacity: 0.15;
   stroke-width: 2;
   stroke-linejoin: round;
@@ -168,25 +168,25 @@
     stroke-width 200ms var(--brewbot-ease-out);
 }
 
-.openbot-chart-radar-series.is-active .openbot-chart-radar-area {
+.brewbot-chart-radar-series.is-active .brewbot-chart-radar-area {
   fill-opacity: var(--chart-focus-fill-opacity);
   stroke-width: 3;
 }
 
-.openbot-chart-radar-point {
+.brewbot-chart-radar-point {
   stroke: var(--chart-surface, var(--brewbot-bg-canvas));
   stroke-width: 2;
   transition: r 200ms var(--brewbot-ease-out);
 }
 
-.openbot-chart-radar-metric,
-.openbot-chart-radar-level {
+.brewbot-chart-radar-metric,
+.brewbot-chart-radar-level {
   position: absolute;
   white-space: nowrap;
   transform: translate(-50%, -50%);
 }
 
-.openbot-chart-radar-metric {
+.brewbot-chart-radar-metric {
   color: var(--chart-label);
   font-weight: var(--brewbot-weight-medium);
   font-size: var(--brewbot-text-xs);
@@ -194,11 +194,11 @@
   transition: color var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-radar-metric.is-active {
+.brewbot-chart-radar-metric.is-active {
   color: var(--chart-foreground);
 }
 
-.openbot-chart-radar-level {
+.brewbot-chart-radar-level {
   color: var(--brewbot-text-dim);
   font-size: 9px;
   line-height: 1;
@@ -206,36 +206,36 @@
   transform: translate(var(--brewbot-space-1), -50%);
 }
 
-.openbot-chart-radar-skeleton {
+.brewbot-chart-radar-skeleton {
   position: absolute;
   inset: 0;
-  animation: openbot-chart-pulse 1.6s var(--brewbot-ease-in-out) infinite;
+  animation: brewbot-chart-pulse 1.6s var(--brewbot-ease-in-out) infinite;
 }
 
-.openbot-chart-radar-skeleton polygon {
+.brewbot-chart-radar-skeleton polygon {
   fill: none;
   stroke: var(--chart-skeleton);
   stroke-width: 1.5;
 }
 
-.openbot-chart-scatter-skeleton {
+.brewbot-chart-scatter-skeleton {
   position: absolute;
   inset: 0;
-  animation: openbot-chart-pulse 1.6s var(--brewbot-ease-in-out) infinite;
+  animation: brewbot-chart-pulse 1.6s var(--brewbot-ease-in-out) infinite;
 }
 
-.openbot-chart-scatter-skeleton circle {
+.brewbot-chart-scatter-skeleton circle {
   fill: var(--chart-skeleton);
 }
 
-@keyframes openbot-chart-heatmap-enter {
+@keyframes brewbot-chart-heatmap-enter {
   from {
     opacity: 0;
     transform: translateY(3px) scale(0.86);
   }
 }
 
-@keyframes openbot-chart-heatmap-shimmer {
+@keyframes brewbot-chart-heatmap-shimmer {
   0%,
   100% {
     opacity: 0.2;
@@ -246,7 +246,7 @@
   }
 }
 
-@keyframes openbot-chart-scatter-enter {
+@keyframes brewbot-chart-scatter-enter {
   from {
     opacity: 0;
     filter: blur(2px);
@@ -254,27 +254,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .openbot-chart
+  .brewbot-chart
     :is(
-      .openbot-chart-heatmap-enter,
-      .openbot-chart-heatmap-shimmer,
-      .openbot-chart-scatter-enter,
-      .openbot-chart-radar-skeleton,
-      .openbot-chart-scatter-skeleton
+      .brewbot-chart-heatmap-enter,
+      .brewbot-chart-heatmap-shimmer,
+      .brewbot-chart-scatter-enter,
+      .brewbot-chart-radar-skeleton,
+      .brewbot-chart-scatter-skeleton
     ) {
     animation: none;
   }
 
-  .openbot-chart
+  .brewbot-chart
     :is(
-      .openbot-chart-heatmap-cell,
-      .openbot-chart-heatmap-step,
-      .openbot-chart-scatter-points,
-      .openbot-chart-scatter-point,
-      .openbot-chart-radar-series,
-      .openbot-chart-radar-area,
-      .openbot-chart-radar-point,
-      .openbot-chart-radar-metric
+      .brewbot-chart-heatmap-cell,
+      .brewbot-chart-heatmap-step,
+      .brewbot-chart-scatter-points,
+      .brewbot-chart-scatter-point,
+      .brewbot-chart-radar-series,
+      .brewbot-chart-radar-area,
+      .brewbot-chart-radar-point,
+      .brewbot-chart-radar-metric
     ) {
     transition: none;
   }

@@ -412,7 +412,7 @@ export const messages = defineMessages("provider", {
   "provider.settings.compactWindow": "Compact chats at",
   "provider.settings.compactWindowDescription":
     "Claude Code sums up the older turns of a chat when the chat reaches this size. Lower keeps turns fast and cheap. Higher keeps more detail. A model with a smaller window compacts at its own limit.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot sums up the older turns of a chat when the chat reaches this size. Lower keeps turns fast and cheap. Higher keeps more detail. A model with a smaller window compacts at its own limit.",
   "provider.settings.compactWindowDefault": "Claude Code default",
   "provider.settings.compactWindowModelLimit": "Model limit",

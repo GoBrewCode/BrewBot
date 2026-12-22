@@ -8,25 +8,25 @@ import { Effect } from "effect";
 import { AgentMemoryStore } from "../src/backend/agent-memory-store";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
+import { migrateBrewBotDatabase } from "../src/backend/brewbot-database-schema";
 import { checkDatabaseIntegrityInWorker } from "../src/backend/database/database-check-worker";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { openHarnessDatabase, seedEveryTable } from "../src/backend/migration-harness";
 import { BASELINE_V8_SCHEMA_SQL } from "../src/backend/migrations/0008-baseline";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
-import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 import { automation } from "./sqlite-automation";
 import { communications } from "./sqlite-communications";
 import { conversations, message } from "./sqlite-conversations";
 import { distribution, installSqliteProfile } from "./sqlite-profile";
 import { settings } from "./sqlite-settings";
 
-const out = resolve(".openbot-build/sqlite");
+const out = resolve(".brewbot-build/sqlite");
 mkdirSync(out, { recursive: true });
 const run = mkdtempSync(join(out, "run-"));
 const benchmark = process.argv.includes("--benchmark");
 const profile = benchmark ? null : installSqliteProfile();
-if (profile) process.env.OPENBOT_SQLITE_PROFILE_ROOT = run;
+if (profile) process.env.BREWBOT_SQLITE_PROFILE_ROOT = run;
 const actions = new Map<string, ReturnType<typeof distribution>>();
 
 function measure(name: string, operation: (index: number) => void) {
@@ -232,7 +232,7 @@ async function maintenance() {
     const id = "bot-11111111-2222-4333-8444-555555555555";
     previous
       .prepare("INSERT INTO projection_agents VALUES (?,NULL,'model',?,0,?,1)")
-      .run(id, date, JSON.stringify({ id, workspacePath: `/test/OpenBot/Bots/${id}` }));
+      .run(id, date, JSON.stringify({ id, workspacePath: `/test/BrewBot/Bots/${id}` }));
     migrateBrewBotDatabase(previous, { throughVersion: 20 });
     previous
       .prepare(`INSERT INTO projection_mcp_servers VALUES

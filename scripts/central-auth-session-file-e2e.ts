@@ -8,7 +8,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "central-auth-session-file-e2e");
+const OUT = join(ROOT, ".brewbot-build", "central-auth-session-file-e2e");
 const SESSION_TOKEN = "s".repeat(48);
 const NEW_SESSION_TOKEN = "n".repeat(48);
 const HOST_ID = "00000000-0000-4000-8000-000000000001";

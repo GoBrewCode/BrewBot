@@ -9,7 +9,7 @@ export function browserRequestUserAgent(url: string, userAgent: string, appVersi
   const cleanAgent = sessionBrowserUserAgent(userAgent);
   const hostname = URL.parse(url)?.hostname.replace(/\.+$/u, "");
   if (hostname !== "accounts.google.com") return cleanAgent;
-  return cleanAgent.replace(/(Chrome\/[^\s]+)/u, `$1 OpenBot/${appVersion}`);
+  return cleanAgent.replace(/(Chrome\/[^\s]+)/u, `$1 BrewBot/${appVersion}`);
 }
 
 const GREASE_CHARACTERS = [" ", "(", ":", "-", ".", "/", ")", ";", "=", "?", "_"] as const;

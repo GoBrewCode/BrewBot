@@ -1,12 +1,12 @@
-:where(svg.openbot-icon, svg.ui-glyph-20, svg.ui-glyph-16) {
+:where(svg.brewbot-icon, svg.ui-glyph-20, svg.ui-glyph-16) {
   stroke-width: var(--brewbot-icon-stroke);
 }
 
 :where(
-  svg.openbot-icon > *,
+  svg.brewbot-icon > *,
   svg.ui-glyph-20 > *,
   svg.ui-glyph-16 > *,
-  svg.openbot-icon:is(:not(.rail-icon), .openbot-icon-activity) > g > :not([stroke-width])
+  svg.brewbot-icon:is(:not(.rail-icon), .brewbot-icon-activity) > g > :not([stroke-width])
 ) {
   vector-effect: non-scaling-stroke;
 }
@@ -16,7 +16,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(:root:not([data-openbot-still-icons])) [data-icon-motion^="hover-"] {
+  :where(:root:not([data-brewbot-still-icons])) [data-icon-motion^="hover-"] {
     transform-box: var(--icon-box, fill-box);
     transform-origin: var(--icon-pivot);
     transition:
@@ -30,7 +30,7 @@
     }
   }
 
-  :where(:root:not([data-openbot-still-icons]))
+  :where(:root:not([data-brewbot-still-icons]))
     :where(
       button,
       a[href],
@@ -45,7 +45,7 @@
       [data-open-tag] .composer-mention-token:is([data-tab-id], [data-thread-id]),
       [data-open-quote] .composer-mention-token[data-quote-message-id]
     ):where(:hover)
-    :where(svg.openbot-icon, svg.ui-glyph-20, svg.ui-glyph-16):where(
+    :where(svg.brewbot-icon, svg.ui-glyph-20, svg.ui-glyph-16):where(
       :not(
         :disabled *,
         [data-disabled] *,
@@ -54,16 +54,16 @@
         :is(button, a[href], [role="button"]):not(:hover) *,
         [role="status"] *,
         [role="status"],
-        .openbot-icon-loader-circle,
+        .brewbot-icon-loader-circle,
         .animate-spin,
-        .openbot-icon-stop,
-        .openbot-icon-circle-alert,
-        .openbot-icon-triangle-alert,
-        .openbot-icon-circle-check,
-        .openbot-icon-octagon-x
+        .brewbot-icon-stop,
+        .brewbot-icon-circle-alert,
+        .brewbot-icon-triangle-alert,
+        .brewbot-icon-circle-check,
+        .brewbot-icon-octagon-x
       )
     ),
-  :where(:root:not([data-openbot-still-icons]) svg[data-jiggling]) {
+  :where(:root:not([data-brewbot-still-icons]) svg[data-jiggling]) {
     --icon-beat: calc(var(--brewbot-duration-fast) / 2);
     --icon-spring: linear(
       0,
@@ -114,7 +114,7 @@
     --icon-lift: 0px;
     overflow: visible;
 
-    &:where(:not(:has(> [data-icon-motion^="hover-"]), .openbot-icon-shuffle)) {
+    &:where(:not(:has(> [data-icon-motion^="hover-"]), .brewbot-icon-shuffle)) {
       animation: icon-pop var(--icon-duration) cubic-bezier(0.36, 0, 0.64, 1) var(--icon-delay);
       animation-composition: add;
     }
@@ -293,24 +293,24 @@
     --icon-angle: 90deg;
   }
 
-  :is(.openbot-icon-refresh-cw, .openbot-icon-hourglass) [data-icon-motion="turn"] {
+  :is(.brewbot-icon-refresh-cw, .brewbot-icon-hourglass) [data-icon-motion="turn"] {
     --icon-angle: 180deg;
   }
 
-  .openbot-icon-reload [data-icon-motion="turn"] {
+  .brewbot-icon-reload [data-icon-motion="turn"] {
     --icon-angle: 360deg;
   }
 
-  :is(.openbot-icon-panel-left, .openbot-icon-panel-right, .openbot-icon-panel-top) {
+  :is(.brewbot-icon-panel-left, .brewbot-icon-panel-right, .brewbot-icon-panel-top) {
     --icon-travel: 3px;
   }
 
-  [aria-expanded="true"] :is(.openbot-icon-panel-left, .openbot-icon-panel-right, .openbot-icon-panel-top),
+  [aria-expanded="true"] :is(.brewbot-icon-panel-left, .brewbot-icon-panel-right, .brewbot-icon-panel-top),
   .sidebar-section-toggle[aria-expanded="true"] .sidebar-section-chevron {
     --icon-direction: -1;
   }
 
-  .openbot-icon-sliders-horizontal {
+  .brewbot-icon-sliders-horizontal {
     --icon-travel: 4px;
   }
 
@@ -347,11 +347,11 @@
     --icon-kick: translate(-2px, 2px);
   }
 
-  :is(.openbot-icon-pause, .openbot-icon-chevrons-down-up) {
+  :is(.brewbot-icon-pause, .brewbot-icon-chevrons-down-up) {
     --icon-travel: 1px;
   }
 
-  :is(.openbot-icon-maximize-2, .openbot-icon-layers) > [data-icon-motion] {
+  :is(.brewbot-icon-maximize-2, .brewbot-icon-layers) > [data-icon-motion] {
     --icon-animation: icon-hold ease-in-out;
   }
 
@@ -429,11 +429,11 @@
     --icon-offset: calc(var(--icon-duration) * 0.16);
   }
 
-  .openbot-icon-shuffle [data-icon-motion="route"] {
+  .brewbot-icon-shuffle [data-icon-motion="route"] {
     --icon-offset: 0ms;
   }
 
-  .openbot-icon-shuffle [data-icon-motion="route"] + [data-icon-motion="route"] {
+  .brewbot-icon-shuffle [data-icon-motion="route"] + [data-icon-motion="route"] {
     --icon-offset: calc(var(--icon-beat) * 2);
   }
 
@@ -503,12 +503,12 @@
     --icon-pivot: left center;
   }
 
-  .openbot-icon-text-align-center [data-icon-motion="message"] {
+  .brewbot-icon-text-align-center [data-icon-motion="message"] {
     --icon-pivot: center;
   }
 
-  :is(.openbot-icon-text-align-end, .openbot-icon-eraser) [data-icon-motion="message"],
-  .openbot-icon-text-align-justify [data-icon-motion="message"]:nth-child(even) {
+  :is(.brewbot-icon-text-align-end, .brewbot-icon-eraser) [data-icon-motion="message"],
+  .brewbot-icon-text-align-justify [data-icon-motion="message"]:nth-child(even) {
     --icon-pivot: right center;
   }
 
@@ -735,7 +735,7 @@
     --icon-kick: scaleY(1.45);
   }
 
-  .openbot-icon-activity [data-icon-motion="pulse"] {
+  .brewbot-icon-activity [data-icon-motion="pulse"] {
     --icon-box: view-box;
     --icon-dip: scaleY(0.58);
   }
@@ -787,11 +787,11 @@
     --icon-animation: icon-bulb ease-in-out;
   }
 
-  .openbot-icon-circle-question-mark [data-icon-motion="question"] {
+  .brewbot-icon-circle-question-mark [data-icon-motion="question"] {
     --icon-animation: icon-ask ease-in-out;
   }
 
-  .openbot-icon-circle-question-mark [data-icon-motion="point"] {
+  .brewbot-icon-circle-question-mark [data-icon-motion="point"] {
     --icon-animation: icon-base ease-in-out;
   }
 
@@ -803,7 +803,7 @@
     --icon-animation: icon-rays ease-in-out;
   }
 
-  .openbot-icon-message-circle-question-mark [data-icon-motion="point"] {
+  .brewbot-icon-message-circle-question-mark [data-icon-motion="point"] {
     --icon-animation: icon-build ease-in-out;
     --icon-kick: translateY(1.25px) scale(0.35);
     --icon-offset: var(--icon-beat);
@@ -819,7 +819,7 @@
     --icon-kick: translateY(1.25px) scale(0.92, 0.8);
   }
 
-  :is(.openbot-icon-mouse-pointer-2, .openbot-icon-mouse-pointer-click) [data-icon-motion="tap"] {
+  :is(.brewbot-icon-mouse-pointer-2, .brewbot-icon-mouse-pointer-click) [data-icon-motion="tap"] {
     --icon-kick: translate(-2px, -2px) scale(0.8);
     --icon-pivot: left top;
   }
@@ -841,46 +841,46 @@
     --icon-pivot: right center;
   }
 
-  .openbot-icon-redo-2 [data-icon-motion="return"] {
+  .brewbot-icon-redo-2 [data-icon-motion="return"] {
     --icon-kick: translate(2px, 1px) rotate(17deg);
     --icon-pivot: left center;
   }
 
-  .openbot-icon-plus [data-icon-motion="grow"] {
+  .brewbot-icon-plus [data-icon-motion="grow"] {
     --icon-kick: scaleX(0.78);
   }
 
-  .openbot-icon-plus [data-icon-motion="grow"] + [data-icon-motion="grow"] {
+  .brewbot-icon-plus [data-icon-motion="grow"] + [data-icon-motion="grow"] {
     --icon-offset: var(--icon-beat);
     --icon-kick: scaleY(0.35);
   }
 
-  .openbot-icon-minus [data-icon-motion="shrink"] {
+  .brewbot-icon-minus [data-icon-motion="shrink"] {
     --icon-kick: scaleX(0.36);
   }
 
-  .openbot-icon-x [data-icon-motion="shrink"] {
+  .brewbot-icon-x [data-icon-motion="shrink"] {
     --icon-kick: rotate(21deg) scale(0.78);
   }
 
-  .openbot-icon-x [data-icon-motion="shrink"]:last-child {
+  .brewbot-icon-x [data-icon-motion="shrink"]:last-child {
     --icon-kick: rotate(-21deg) scale(0.78);
   }
 
-  .openbot-icon-hash [data-icon-motion]:nth-child(n + 3),
-  .openbot-icon-chevrons-right [data-icon-motion]:last-child {
+  .brewbot-icon-hash [data-icon-motion]:nth-child(n + 3),
+  .brewbot-icon-chevrons-right [data-icon-motion]:last-child {
     --icon-offset: var(--icon-beat);
   }
 
-  .openbot-icon-link-2 [data-icon-motion="land"] {
+  .brewbot-icon-link-2 [data-icon-motion="land"] {
     --icon-kick: translate(1.7px, -1.7px) rotate(12deg);
   }
 
-  .openbot-icon-link-2 [data-icon-motion="launch"] {
+  .brewbot-icon-link-2 [data-icon-motion="launch"] {
     --icon-kick: translate(-1.7px, 1.7px) rotate(12deg);
   }
 
-  .openbot-icon-funnel [data-icon-motion="lean"] {
+  .brewbot-icon-funnel [data-icon-motion="lean"] {
     --icon-kick: scaleX(1.16) scaleY(0.92);
   }
 
@@ -888,12 +888,12 @@
     --icon-animation: icon-sift ease-in-out;
   }
 
-  .openbot-icon-tag [data-icon-motion="ring"] {
+  .brewbot-icon-tag [data-icon-motion="ring"] {
     --icon-box: view-box;
     --icon-pivot: 33.75% 33.75%;
   }
 
-  .openbot-icon-hand [data-icon-motion="ring"] {
+  .brewbot-icon-hand [data-icon-motion="ring"] {
     --icon-pivot: center 85%;
   }
 
@@ -906,7 +906,7 @@
     --icon-animation: icon-bold ease-in-out;
   }
 
-  :is(.openbot-icon-group, .openbot-icon-ungroup) [data-icon-motion] {
+  :is(.brewbot-icon-group, .brewbot-icon-ungroup) [data-icon-motion] {
     --icon-box: view-box;
   }
 
@@ -932,7 +932,7 @@
     --icon-animation: icon-vibrate ease-in-out;
   }
 
-  .openbot-icon-smartphone [data-icon-motion="vibrate"] {
+  .brewbot-icon-smartphone [data-icon-motion="vibrate"] {
     --icon-box: view-box;
   }
 
@@ -946,7 +946,7 @@
     --icon-pivot: 50% 81%;
   }
 
-  .openbot-icon-rss [data-icon-motion="signal"] {
+  .brewbot-icon-rss [data-icon-motion="signal"] {
     --icon-pivot: 21% 79%;
   }
 
@@ -963,7 +963,7 @@
     --icon-animation: icon-glint ease-in-out;
   }
 
-  .openbot-icon-star [data-icon-motion="spark"] {
+  .brewbot-icon-star [data-icon-motion="spark"] {
     --icon-kick: rotate(72deg) scale(1.15);
   }
 

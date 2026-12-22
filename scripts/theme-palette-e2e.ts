@@ -12,11 +12,11 @@ import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/theme-palette");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/theme-palette");
 const PALETTE_ID = "e2e-omarchy";
 const PALETTE_NAME = "E2E Omarchy";
 const DARK_CANVAS = "#141414";
@@ -115,7 +115,7 @@ async function chooseTheme(page: Page, label: string) {
 async function waitForListed(page: Page, listed: boolean) {
   await page.waitForFunction(
     async ([id, expected]) =>
-      (await window.openbot.getAppAppearancePreference()).palettes.some((palette) => palette.id === id) === expected,
+      (await window.brewbot.getAppAppearancePreference()).palettes.some((palette) => palette.id === id) === expected,
     [PALETTE_ID, listed] as const,
   );
 }
@@ -145,18 +145,18 @@ async function waitForCanvas(page: Page, canvas: string) {
 
 mkdirSync(OUT, { recursive: true });
 const page = session.page;
-const original = await page.evaluate(() => window.openbot.getAppAppearancePreference());
+const original = await page.evaluate(() => window.brewbot.getAppAppearancePreference());
 type ShownColors = Awaited<ReturnType<typeof shownColors>>;
 const steps: Partial<Record<"chosen" | "rewritten" | "refused" | "restored" | "cleared", ShownColors>> = {};
 try {
-  await page.evaluate(() => window.openbot.setAppAppearancePreference({ appearance: "dark", palette: null }));
+  await page.evaluate(() => window.brewbot.setAppAppearancePreference({ appearance: "dark", palette: null }));
 
   publishPalette("dark", TOKYO_NIGHT);
   await waitForListed(page, true);
 
   await chooseTheme(page, PALETTE_NAME);
   await page.waitForFunction(
-    async (id) => (await window.openbot.getAppAppearancePreference()).palette === id,
+    async (id) => (await window.brewbot.getAppAppearancePreference()).palette === id,
     PALETTE_ID,
   );
   let shown = await waitForCanvas(page, TOKYO_NIGHT.canvas);
@@ -191,7 +191,7 @@ try {
   await chooseTheme(page, en["settings.appearance.theme.dark"]);
   shown = await waitForCanvas(page, DARK_CANVAS);
   assert.equal(shown.inlineCanvas, "", "Dark left the palette colors on the window.");
-  assert.equal((await page.evaluate(() => window.openbot.getAppAppearancePreference())).palette, null);
+  assert.equal((await page.evaluate(() => window.brewbot.getAppAppearancePreference())).palette, null);
   await closeSettings(page);
   await page.screenshot({ path: resolve(OUT, "workspace-dark.png") });
   steps.cleared = shown;
@@ -199,7 +199,7 @@ try {
   rmSync(paletteFile, { force: true });
   rmSync(`${paletteFile}.tmp`, { force: true });
   const { appearance, transparentWindow, palette } = original;
-  await page.evaluate((preference) => window.openbot.setAppAppearancePreference(preference), {
+  await page.evaluate((preference) => window.brewbot.setAppAppearancePreference(preference), {
     appearance,
     transparentWindow,
     palette,

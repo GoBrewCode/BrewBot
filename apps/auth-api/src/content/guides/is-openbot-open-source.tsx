@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/solid-router";
-import { EXTERNAL_LINK_REL, OPENBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_LINKS, EXTERNAL_LINK_REL } from "../../lib/landing-links";
 
-export function IsOpenBotOpenSource() {
+export function IsBrewBotOpenSource() {
   return (
     <>
       <p>
-        Yes, the source code of OpenBot is public. The full code of the desktop app, the server and the mobile app is on{" "}
-        <a href={OPENBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
+        Yes, the source code of BrewBot is public. The full code of the desktop app, the server and the mobile app is on{" "}
+        <a href={BREWBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
           GitHub
         </a>
         . You can read it, build it, change it and run it for free for noncommercial use.
@@ -14,7 +14,7 @@ export function IsOpenBotOpenSource() {
 
       <p>
         The license is the{" "}
-        <a href={OPENBOT_LINKS.license} target="_blank" rel={EXTERNAL_LINK_REL}>
+        <a href={BREWBOT_LINKS.license} target="_blank" rel={EXTERNAL_LINK_REL}>
           PolyForm Noncommercial License 1.0.0
         </a>
         . It is not an OSI-approved open source license, because commercial use needs a separate license. Many people
@@ -22,7 +22,7 @@ export function IsOpenBotOpenSource() {
         commercial license.
       </p>
 
-      <h2>OpenBot license at a glance</h2>
+      <h2>BrewBot license at a glance</h2>
 
       <table>
         <thead>
@@ -65,7 +65,7 @@ export function IsOpenBotOpenSource() {
 
       <h2>What you can do for free</h2>
 
-      <p>The PolyForm Noncommercial License lets you use OpenBot for any noncommercial purpose. Examples are:</p>
+      <p>The PolyForm Noncommercial License lets you use BrewBot for any noncommercial purpose. Examples are:</p>
 
       <ul>
         <li>Personal projects, hobby work and private use at home.</li>
@@ -83,39 +83,39 @@ export function IsOpenBotOpenSource() {
 
       <p>
         Commercial use is use by a company or another legal entity, or by a person in the course of a business. This
-        includes employees who use OpenBot for work, internal business operations, work for clients, and hosting OpenBot
+        includes employees who use BrewBot for work, internal business operations, work for clients, and hosting BrewBot
         for other people.
       </p>
 
       <p>
         For this use, you buy seats. One seat is for one person, and AI agents do not count as seats. The full terms are
-        in the <Link to="/commercial-license">OpenBot Commercial License Agreement</Link>, and the current prices are on
+        in the <Link to="/commercial-license">BrewBot Commercial License Agreement</Link>, and the current prices are on
         the <Link to="/pricing">Pricing</Link> page.
       </p>
 
       <h2>Why the code is public</h2>
 
       <p>
-        OpenBot runs AI agents that can open files, use a browser and run commands on your computer or server. With the
+        BrewBot runs AI agents that can open files, use a browser and run commands on your computer or server. With the
         source code, you can check what the app does with your data and what it sends to the network. Your workspaces,
-        conversations and files stay on the computer that runs OpenBot. The AI provider that you connect gets the
+        conversations and files stay on the computer that runs BrewBot. The AI provider that you connect gets the
         prompts it needs to do the work.
       </p>
 
-      <h2>Where to find OpenBot on GitHub</h2>
+      <h2>Where to find BrewBot on GitHub</h2>
 
       <p>
         The repository is{" "}
-        <a href={OPENBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
+        <a href={BREWBOT_LINKS.repository} target="_blank" rel={EXTERNAL_LINK_REL}>
           github.com/openbot-hub/openbot
         </a>
         . The ready-to-use builds for macOS, Windows and Linux are on the{" "}
-        <a href={OPENBOT_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>
+        <a href={BREWBOT_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>
           Releases
         </a>{" "}
-        page and on the <Link to="/download">Download</Link> page. To run OpenBot on a server, read{" "}
+        page and on the <Link to="/download">Download</Link> page. To run BrewBot on a server, read{" "}
         <Link to="/guides/$slug" params={{ slug: "install-openbot-vps" }}>
-          How to install OpenBot on a VPS
+          How to install BrewBot on a VPS
         </Link>
         .
       </p>
@@ -124,13 +124,13 @@ export function IsOpenBotOpenSource() {
 
       <p>
         Yes. Open an issue or a pull request on GitHub. Before your first pull request is merged, you sign the{" "}
-        <Link to="/cla">OpenBot Contributor License Agreement</Link> one time. You keep the copyright in your work, and
+        <Link to="/cla">BrewBot Contributor License Agreement</Link> one time. You keep the copyright in your work, and
         you give the licensor the right to use it.
       </p>
 
       <h2>Frequently asked questions</h2>
 
-      <h3>Is OpenBot an open source bot?</h3>
+      <h3>Is BrewBot an open source bot?</h3>
       <p>
         Its code is open to read and change, and it is free for noncommercial use. It is not open source in the strict
         OSI meaning, because the license does not let you use it commercially without a commercial license.
@@ -142,13 +142,13 @@ export function IsOpenBotOpenSource() {
         software for any purpose that is not commercial. It also gives a patent license for the same use.
       </p>
 
-      <h3>Can I self-host OpenBot?</h3>
+      <h3>Can I self-host BrewBot?</h3>
       <p>
         Yes. You can run it on your own computer or on your own server. Hosting it for a business, or as a service for
         other people, is commercial use.
       </p>
 
-      <h3>Can I fork OpenBot and sell it?</h3>
+      <h3>Can I fork BrewBot and sell it?</h3>
       <p>
         No. Selling a fork, or offering it as a paid service, is commercial use and the free license does not allow it.
       </p>

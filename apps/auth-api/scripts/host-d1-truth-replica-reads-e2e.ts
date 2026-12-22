@@ -6,7 +6,7 @@ import { type HostD1Mode, hostD1WriteTruth, resolveHostD1Truth, withHostD1Truth 
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-truth-replica-reads");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-truth-replica-reads");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
 const NOW = 1_800_000_000_000;
 

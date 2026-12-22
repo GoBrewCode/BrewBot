@@ -467,7 +467,7 @@ export const messages = {
   "connector.onePassword.description":
     "透過服務帳戶與 BrewBot 共享一個專用的 1Password 保管庫，讓助手可以在 BrewBot 瀏覽器中登入網站。",
   "connector.onePassword.howItWorks":
-    "連線後，會在你的 1Password 帳戶中建立一個「Shared with OpenBot」保管庫，以及一個只能讀取該保管庫的服務帳戶。BrewBot 會在這台電腦上的瀏覽器中填寫已儲存的登入資訊，因此只有你移入該保管庫的項目才會被共享。助手永遠看不到密碼。",
+    "連線後，會在你的 1Password 帳戶中建立一個「Shared with BrewBot」保管庫，以及一個只能讀取該保管庫的服務帳戶。BrewBot 會在這台電腦上的瀏覽器中填寫已儲存的登入資訊，因此只有你移入該保管庫的項目才會被共享。助手永遠看不到密碼。",
   "connector.onePassword.connect": "接入 1Password",
   "connector.onePassword.setupTitle": "開始設定",
   "connector.onePassword.stepCliTitle": "安裝 1Password 命令列工具",
@@ -486,7 +486,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "再檢查一次",
   "connector.onePassword.stepVaultTitle": "建立共享保管庫",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot 會建立「Shared with OpenBot」保管庫和一個只能讀取它的服務帳戶。1Password 會請你批准。",
+    "BrewBot 會建立「Shared with BrewBot」保管庫和一個只能讀取它的服務帳戶。1Password 會請你批准。",
   "connector.onePassword.useTokenDescription": "不走這些步驟，改為貼上 1Password.com 上的服務帳號令牌。",
   "connector.onePassword.useTokenAction": "使用令牌",
   "connector.onePassword.tokenLabel": "服務帳戶令牌",
@@ -520,9 +520,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "使用 Bitwarden 填寫瀏覽器登入資訊。",
   "connector.bitwarden.setup":
-    "安裝 Bitwarden CLI 並使用 bw login 登入。建立一個名為 Shared with OpenBot 的資料夾，只把允許助手使用的登入資訊放進去。執行 bw unlock --raw，並將會話金鑰貼上到下方。不要貼上你的主密碼。",
+    "安裝 Bitwarden CLI 並使用 bw login 登入。建立一個名為 Shared with BrewBot 的資料夾，只把允許助手使用的登入資訊放進去。執行 bw unlock --raw，並將會話金鑰貼上到下方。不要貼上你的主密碼。",
   "connector.bitwarden.scope":
-    "這台電腦上的所有助手都可以使用 Shared with OpenBot 中匹配的登入資訊。BrewBot 使用精確的 HTTPS 來源。它不會使用需要主密碼提示或自定義 URI 匹配規則的項目。",
+    "這台電腦上的所有助手都可以使用 Shared with BrewBot 中匹配的登入資訊。BrewBot 使用精確的 HTTPS 來源。它不會使用需要主密碼提示或自定義 URI 匹配規則的項目。",
   "connector.bitwarden.session":
     "會話金鑰僅儲存在記憶體中。保管庫 8 小時未使用或 BrewBot 退出後，請重新連線。斷開連線會停止 BrewBot 的訪問；不會鎖定其他 Bitwarden 用戶端。",
   "connector.bitwarden.sessionKey": "Bitwarden 的會話金鑰",
@@ -537,15 +537,15 @@ export const messages = {
   "connector.bitwarden.actionFailed": "BrewBot 未能更改 Bitwarden 連線。",
   "connector.bitwarden.descriptionHost": "使用 Bitwarden 或 Vaultwarden 填寫 {host} 上的瀏覽器登入資訊。",
   "connector.bitwarden.setupHost":
-    "{host} 使用自己的 Bitwarden CLI 登入。請在你的保管庫中建立一個名為 Shared with OpenBot 的資料夾，只把允許助手使用的登入資訊放進去。在網頁保管庫中，開啟「設定」›「安全」›「金鑰」，檢視你的 API 金鑰。然後在下方輸入伺服器地址、client_id、client_secret 和你的主密碼。",
+    "{host} 使用自己的 Bitwarden CLI 登入。請在你的保管庫中建立一個名為 Shared with BrewBot 的資料夾，只把允許助手使用的登入資訊放進去。在網頁保管庫中，開啟「設定」›「安全」›「金鑰」，檢視你的 API 金鑰。然後在下方輸入伺服器地址、client_id、client_secret 和你的主密碼。",
   "connector.bitwarden.scopeHost":
-    "{host} 上的所有助手都可以使用 Shared with OpenBot 中匹配的登入資訊。BrewBot 使用精確的 HTTPS 來源。它不會使用需要主密碼提示或自定義 URI 匹配規則的項目。",
+    "{host} 上的所有助手都可以使用 Shared with BrewBot 中匹配的登入資訊。BrewBot 使用精確的 HTTPS 來源。它不會使用需要主密碼提示或自定義 URI 匹配規則的項目。",
   "connector.bitwarden.sessionHost":
     "{host} 會加密儲存 API 金鑰和主密碼，因此重新啟動後可以再次解鎖。這台電腦不會儲存它們。斷開連線會將它們從 {host} 上移除。{host} 必須能透過 HTTPS 訪問該伺服器地址。",
   "connector.bitwarden.serverUrl": "伺服器網址",
   "connector.bitwarden.folderTitle": "共享資料夾",
   "connector.bitwarden.folderDescription": "在 Bitwarden 中把登入資訊移入該資料夾，助手即可用它登入。移出後即停止。",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "Bitwarden 中的資料夾",
   "connector.bitwarden.clientId": "API 金鑰的 client_id",
   "connector.bitwarden.clientSecret": "API 金鑰的 client_secret",
@@ -564,7 +564,7 @@ export const messages = {
     "「連線」會在瀏覽器中開啟 Proton 登入。然後 BrewBot 建立共享保管庫，並只保留它的只讀金鑰。",
   "connector.protonPass.setupDescriptionHost":
     "「連線」會在瀏覽器中開啟 Proton 登入。然後 {host} 建立共享保管庫，並只保留它的只讀金鑰。",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup": "連線時 BrewBot 會建立此保管庫。將登入資訊移入其中即可共享。",
   "connector.protonPass.showSteps": "顯示步驟",
   "connector.protonPass.stepsLabel": "連線步驟",

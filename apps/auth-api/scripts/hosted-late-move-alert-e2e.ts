@@ -9,7 +9,7 @@ import { HostedServerService } from "../src/server/hosted-server-service";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "hosted-late-move-alert-e2e");
+const OUT = join(ROOT, ".brewbot-build", "hosted-late-move-alert-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const WEBHOOK = "https://discord.com/api/webhooks/1/test";
 const MINUTE = 60_000;

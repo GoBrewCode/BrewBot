@@ -45,7 +45,7 @@ import {
 import { useReducedMotion } from "@/shared/lib/motion";
 import { useText } from "@/shared/lib/text";
 import { SPLASH_HANDOFF_DEADLINE_MS, SplashContentReadyContext } from "@/shared/lib/use-splash-gate";
-import { type OpenBotIcon, X } from "@/shared/ui/icons";
+import { type BrewBotIcon, X } from "@/shared/ui/icons";
 
 const COLUMN_MAX_WIDTH = 420;
 const SIDE_MARGIN = 24;
@@ -62,7 +62,7 @@ const DONE_HOLD_MS = 900;
 const SCANNER_RELEASE_MS = 400;
 
 export interface SignInNotice {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   title: string;
   description: string;
   cancelLabel: string;

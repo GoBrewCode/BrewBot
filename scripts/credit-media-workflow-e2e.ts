@@ -24,7 +24,7 @@ import {
   CreditMediaWorkflows,
 } from "../src/backend/workflows/credit-media";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/credit-media-workflow-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/credit-media-workflow-e2e");
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4]);
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];

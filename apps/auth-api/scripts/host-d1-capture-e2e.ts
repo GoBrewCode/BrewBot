@@ -26,7 +26,7 @@ import { checkHostD1 } from "./host-d1-check";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "host-d1-capture");
+const OUT_DIR = join(ROOT, ".brewbot-build", "host-d1-capture");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const MAIN_NAME = "openbot-auth-host-capture";
 const HOST_NAME = "openbot-hosts-host-capture";

@@ -25,7 +25,7 @@ import { PluginCatalogService } from "../src/main/plugin-catalog-service";
 import { buildPluginCatalog, defaultPluginCatalogPaths } from "./build-plugin-catalog";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "plugin-catalog-e2e");
+const OUT = join(ROOT, ".brewbot-build", "plugin-catalog-e2e");
 const BUNDLED_SNAPSHOT = join(ROOT, "resources", "plugin-catalog");
 const HTTP_SLUG = "e2e-remote-http";
 const STDIO_SLUG = "e2e-remote-stdio";
@@ -70,7 +70,7 @@ function pluginSource(slug: string, server: PluginSourceServer): PluginSourceFil
     tagline: "Added after the release",
     description: "A plugin that the catalog adds after the client release.",
     category: "productivity",
-    creatorName: "OpenBot",
+    creatorName: "BrewBot",
     iconUrl: null,
     version: "1.0.0",
     prompts: [{ id: "prompt-try", text: "Try the new app." }],

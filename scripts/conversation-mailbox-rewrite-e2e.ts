@@ -12,12 +12,12 @@ import {
 } from "../src/backend/agent/conversation-runtime";
 import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT, MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/conversation-mailbox-rewrite-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/conversation-mailbox-rewrite-e2e");
 const SEEDED_TURNS = 120;
 const ROUNDS = 12;
 const TIMED_QUEUE_CHANGES = 50;

@@ -72,7 +72,7 @@ async function writeSkill(workspace: string, folder: string, text: string): Prom
 }
 
 async function installed(workspace: string): Promise<{ version: number; texts: string[] } | null> {
-  const lock = decodeLock(await readFile(join(workspace, ".openbot/skills-lock.json"), "utf8"));
+  const lock = decodeLock(await readFile(join(workspace, ".brewbot/skills-lock.json"), "utf8"));
   const entry = Object.values(lock.skills)[0];
   if (!entry) return null;
   const texts = await Promise.all(ROOTS.map((root) => readFile(join(workspace, root, SLUG, "SKILL.md"), "utf8")));
@@ -280,7 +280,7 @@ async function main(): Promise<void> {
 await main().catch(() => {
   report.status = "fail";
 });
-await mkdir(".openbot-build", { recursive: true });
-await writeFile(".openbot-build/skill-revision-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
+await mkdir(".brewbot-build", { recursive: true });
+await writeFile(".brewbot-build/skill-revision-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify({ status: report.status, cases: report.cases })}\n`);
 process.exitCode = report.status === "pass" ? 0 : 1;

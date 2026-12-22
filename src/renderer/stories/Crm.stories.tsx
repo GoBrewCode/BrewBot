@@ -7,7 +7,7 @@ import { PlatformProvider } from "../src/platform";
 import type { MockCrmSeed } from "../src/preview/mock-crm";
 import { crmDemoSeed } from "./crm-fixtures";
 import { requireFixture, STORY_AGENTS } from "./fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 const CRM_AGENTS: AgentProfile[] = ["chief", "research", "sales"].map((id) =>
   requireFixture(
@@ -18,12 +18,12 @@ const CRM_AGENTS: AgentProfile[] = ["chief", "research", "sales"].map((id) =>
 
 function CrmStory(props: { seed: MockCrmSeed; connectors?: boolean }) {
   const [connectors, setConnectors] = createSignal(props.connectors === true);
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot({ crm: props.seed });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   return (
     <PlatformProvider>

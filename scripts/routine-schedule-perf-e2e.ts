@@ -38,7 +38,7 @@ const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
 const label = argument("label") ?? "current";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a file name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME);
+const OUT = resolve(ROOT, ".brewbot-build", NAME);
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const clients = new Set((argument("clients") ?? "web,desktop").split(","));
 for (const client of clients) assert.ok(client === "web" || client === "desktop", `Unknown client: ${client}.`);
@@ -47,7 +47,7 @@ assert.ok(Number.isInteger(webLatencyMs) && webLatencyMs >= 0, "--latency takes 
 const browserExecutable = argument("browser-executable");
 const allowMutations = process.argv.includes("--allow-mutations");
 const comparePath = argument("compare");
-const hostName = argument("host-name") ?? "OpenBot Local Dev Host";
+const hostName = argument("host-name") ?? "BrewBot Local Dev Host";
 
 interface Sample {
   shownMs: number;
@@ -270,7 +270,7 @@ function testClient(): DevInstanceRecord {
   const instances = readDevInstanceRecords().filter(
     (record) => record.service === "test-client" && resolve(record.projectRoot) === ROOT,
   );
-  assert.equal(instances.length, 1, "Start `OPENBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree.");
+  assert.equal(instances.length, 1, "Start `BREWBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree.");
   const [instance] = instances;
   assert.ok(instance);
   return instance;
@@ -279,7 +279,7 @@ function testClient(): DevInstanceRecord {
 function clientEnvironment(pid: number): Record<string, string> {
   const text = execFileSync("ps", ["eww", "-o", "command=", "-p", String(pid)], { encoding: "utf8" });
   const found: Record<string, string> = {};
-  for (const name of ["OPENBOT_DEV_RTT_MS", "OPENBOT_DEV_DOWNLINK_KBPS"]) {
+  for (const name of ["BREWBOT_DEV_RTT_MS", "BREWBOT_DEV_DOWNLINK_KBPS"]) {
     const match = new RegExp(`${name}=(\\d+)`).exec(text);
     if (match?.[1]) found[name] = match[1];
   }
@@ -306,7 +306,7 @@ async function desktopReport(): Promise<ClientReport> {
     target: instance.instanceId,
   });
   const syncPath = join(resolveDevelopmentAppDataRoot(), instance.profile, SYNC_FILE);
-  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with OPENBOT_DEV_SYNC_PROFILE=1.`);
+  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with BREWBOT_DEV_SYNC_PROFILE=1.`);
   const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
@@ -324,7 +324,7 @@ async function desktopReport(): Promise<ClientReport> {
     return {
       client: "desktop",
       latencyMs: readSyncFile(syncPath).roundTripMs,
-      downlinkKbps: environment.OPENBOT_DEV_DOWNLINK_KBPS ? Number(environment.OPENBOT_DEV_DOWNLINK_KBPS) : null,
+      downlinkKbps: environment.BREWBOT_DEV_DOWNLINK_KBPS ? Number(environment.BREWBOT_DEV_DOWNLINK_KBPS) : null,
       samples,
       median: medianSample(samples),
     };

@@ -5,7 +5,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/marketplace-page-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/marketplace-page-e2e");
 const instances = readDevInstanceRecords().filter(
   (record) => record.service === "app" && resolve(record.projectRoot) === resolve(process.cwd()),
 );

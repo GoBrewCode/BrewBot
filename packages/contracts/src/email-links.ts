@@ -1,6 +1,6 @@
-import { agentTemplateShareOrigin, OPENBOT_AGENT_TEMPLATE_ORIGIN } from "./agent-template-links";
+import { agentTemplateShareOrigin, BREWBOT_AGENT_TEMPLATE_ORIGIN } from "./agent-template-links";
 
-export const OPENBOT_EMAIL_LINK_HOST = "email";
+export const BREWBOT_EMAIL_LINK_HOST = "email";
 export const WEB_APP_EMAIL_SERVER_PARAM = "email";
 export const WEB_APP_EMAIL_ACCOUNT_PARAM = "emailAccount";
 export const WEB_APP_EMAIL_MESSAGE_PARAM = "emailMessage";
@@ -45,7 +45,7 @@ export function emailLinkWebOrigin(apiOrigin: string): string {
   return agentTemplateShareOrigin(apiOrigin);
 }
 
-export function createWebAppEmailUrl(link: EmailLink, origin: string = OPENBOT_AGENT_TEMPLATE_ORIGIN): string {
+export function createWebAppEmailUrl(link: EmailLink, origin: string = BREWBOT_AGENT_TEMPLATE_ORIGIN): string {
   const params = new URLSearchParams({
     [WEB_APP_EMAIL_SERVER_PARAM]: link.serverId,
     [WEB_APP_EMAIL_ACCOUNT_PARAM]: link.accountId,
@@ -56,7 +56,7 @@ export function createWebAppEmailUrl(link: EmailLink, origin: string = OPENBOT_A
 
 export function createBrewBotEmailUrl(link: EmailLink): string {
   const params = new URLSearchParams({ [APP_MESSAGE_PARAM]: assertedBare(link) });
-  return `openbot://${OPENBOT_EMAIL_LINK_HOST}/${link.serverId}/${link.accountId}?${params.toString()}`;
+  return `openbot://${BREWBOT_EMAIL_LINK_HOST}/${link.serverId}/${link.accountId}?${params.toString()}`;
 }
 
 export function emailLinkFromWebAppSearch(search: string): EmailLink | null {
@@ -77,7 +77,7 @@ export function withoutEmailLinkParams(url: URL): URL {
 }
 
 function isWebAppOrigin(url: URL): boolean {
-  if (url.protocol === "https:") return url.origin === OPENBOT_AGENT_TEMPLATE_ORIGIN;
+  if (url.protocol === "https:") return url.origin === BREWBOT_AGENT_TEMPLATE_ORIGIN;
   return url.protocol === "http:" && (url.hostname === "127.0.0.1" || url.hostname === "localhost");
 }
 
@@ -99,7 +99,7 @@ export function parseBrewBotEmailUrl(value: string): EmailLink | null {
   } catch {
     return null;
   }
-  if (url.protocol !== "openbot:" || url.hostname !== OPENBOT_EMAIL_LINK_HOST || url.hash !== "") return null;
+  if (url.protocol !== "openbot:" || url.hostname !== BREWBOT_EMAIL_LINK_HOST || url.hash !== "") return null;
   const [serverId, accountId, ...extra] = url.pathname.replace(/^\//u, "").split("/");
   if (serverId === undefined || accountId === undefined || extra.length > 0) return null;
   return emailLinkOf(serverId, accountId, url.searchParams.get(APP_MESSAGE_PARAM));

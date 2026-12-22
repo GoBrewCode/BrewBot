@@ -146,7 +146,7 @@ export function installSqliteProfile() {
   };
 }
 
-const directory = process.env.OPENBOT_SQLITE_PROFILE_ROOT;
+const directory = process.env.BREWBOT_SQLITE_PROFILE_ROOT;
 if (!isMainThread && directory) {
   const profiler = installSqliteProfile();
   profiler.phase("worker");

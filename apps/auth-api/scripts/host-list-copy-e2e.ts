@@ -14,7 +14,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "host-list-copy-worker.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "host-list-copy-e2e");
+const OUT = join(ROOT, ".brewbot-build", "host-list-copy-e2e");
 const FAR_FUTURE = 4_102_444_800_000;
 const REVOKE_LIMIT_MS = 130_000;
 const COPY_KEPT_MS = 100_000;

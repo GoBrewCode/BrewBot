@@ -256,8 +256,8 @@ Build them.
 ### File
 
 Make one self-contained file:
-`.openbot-build/prototypes/<feature>/prototype.html` (git ignores
-`.openbot-build/`). Put the CSS and the JavaScript inline. Do not load fonts,
+`.brewbot-build/prototypes/<feature>/prototype.html` (git ignores
+`.brewbot-build/`). Put the CSS and the JavaScript inline. Do not load fonts,
 scripts, images or styles from the network, and do not import repository
 code. Put pictures in the file as data URIs, or draw them with CSS on iOS
 only.

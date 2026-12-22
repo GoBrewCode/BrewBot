@@ -11,7 +11,7 @@ import {
   CreditMediaWorkflows,
 } from "../src/backend/workflows/credit-media";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/credit-media-hold-recovery-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/credit-media-hold-recovery-e2e");
 const MINUTE = 60_000;
 const LEASE_MS = 3 * MINUTE;
 const PRICE = 22;

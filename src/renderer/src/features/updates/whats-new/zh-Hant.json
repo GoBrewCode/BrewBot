@@ -838,7 +838,7 @@
     "date": "2026-11-19",
     "notices": [
       "請把已加入的每台伺服器也更新到此版本。在伺服器上，工作流畫布圖片的小副本、自定義影片時長，以及無需「繼續」即可完成請求的助手，只有伺服器為此版本時才能使用。",
-      "在 Linux 上，如果升級後 BrewBot 仍然很慢，請刪除檔案 `~/.config/OpenBot/gpu-crash.json`，然後重新啟動 BrewBot。",
+      "在 Linux 上，如果升級後 BrewBot 仍然很慢，請刪除檔案 `~/.config/BrewBot/gpu-crash.json`，然後重新啟動 BrewBot。",
       "如果你在 Mistral 助手的供應商設定中設定了「思考」，請在「強度」選單中重新選擇強度，並重置舊的「思考」行。"
     ],
     "groups": [

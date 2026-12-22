@@ -15,7 +15,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-empty-answer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-empty-answer-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-pi-empty-answer-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -29,7 +29,7 @@ const NO_ANSWER = sourceText("error.provider.acpNoAnswer", { provider: DISPLAY_N
 const NO_ANSWER_AFTER_STEPS = sourceText("error.provider.stepsWithoutAnswer", { provider: DISPLAY_NAME });
 
 process.env.HOME = home;
-process.env.OPENBOT_PI_PATH = executable;
+process.env.BREWBOT_PI_PATH = executable;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
 mkdirSync(home, { recursive: true });
 mkdirSync(piDirectory, { recursive: true });
@@ -42,7 +42,7 @@ const { isNoUpdateToolCall } = await import("../src/backend/agent/routine-quiet-
 const { piMcpServerName } = await import("../src/backend/pi-mcp-names");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -266,14 +266,14 @@ try {
   };
 
   expect("an answer", await runCase("PLAIN"), "completed", [], "Done.");
-  const piOpenBot = `mcp__${piMcpServerName("local", "openbot")}`;
+  const piBrewBot = `mcp__${piMcpServerName("local", "openbot")}`;
   const userServer = `mcp__${piMcpServerName("external", "chat")}`;
   const reactionTool = "react_to_user_message";
-  expect("only a reaction", await runCase(`REACT-WITH ${piOpenBot}__${reactionTool}`), "completed", []);
-  expect("only a reaction through tool_call", await runCase(`REACT-WITH ${piOpenBot}__tool_call`), "completed", []);
+  expect("only a reaction", await runCase(`REACT-WITH ${piBrewBot}__${reactionTool}`), "completed", []);
+  expect("only a reaction through tool_call", await runCase(`REACT-WITH ${piBrewBot}__tool_call`), "completed", []);
   expect(
     "a note and then a reaction",
-    await runCase(`REACT-WITH ${piOpenBot}__${reactionTool} NOTE-FIRST`),
+    await runCase(`REACT-WITH ${piBrewBot}__${reactionTool} NOTE-FIRST`),
     "completed",
     [],
     "Enjoy your day.",
@@ -281,12 +281,12 @@ try {
   expect("a tool of a user's server", await runCase(`REACT-WITH ${userServer}__${reactionTool}`), "completed", [
     NO_ANSWER_AFTER_STEPS,
   ]);
-  const memorySearch = await runCase(`ANSWER-AFTER ${piOpenBot}__search_memories`);
+  const memorySearch = await runCase(`ANSWER-AFTER ${piBrewBot}__search_memories`);
   expect("an answer after a memory search", memorySearch, "completed", [], "Done.");
   if (!memorySearch.steps.includes(sourceText("status.agent.memoriesSearching")))
     report.failures.push(`a memory search: the steps are ${JSON.stringify(memorySearch.steps)}.`);
   for (const [tool, recognized] of [
-    [`${piOpenBot}__routine_no_update`, true],
+    [`${piBrewBot}__routine_no_update`, true],
     [`${userServer}__routine_no_update`, false],
   ] as const) {
     const stored = isNoUpdateToolCall({ id: "stored", type: "dynamicToolCall", tool });

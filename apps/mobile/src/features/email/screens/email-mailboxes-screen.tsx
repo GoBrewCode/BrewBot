@@ -46,6 +46,7 @@ import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
   Archive,
+  type BrewBotIcon,
   Check,
   ChevronDown,
   ChevronRight,
@@ -55,7 +56,6 @@ import {
   Inbox,
   Mail,
   MailOpen,
-  type OpenBotIcon,
   Send,
   Star,
 } from "@/shared/ui/icons";
@@ -63,7 +63,7 @@ import {
 const DEPTH_INDENT = 20;
 const ACCOUNT_PICTURE_SIZE = 32;
 
-const PLACE_ICONS: Record<EmailSystemPlace, OpenBotIcon> = {
+const PLACE_ICONS: Record<EmailSystemPlace, BrewBotIcon> = {
   inbox: Inbox,
   unread: MailOpen,
   starred: Star,

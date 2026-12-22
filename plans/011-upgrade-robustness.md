@@ -232,7 +232,7 @@ Done in #12185 (`af09bea47a`, stacked on protocol 10):
   and a time.
 - Optional protocol 10 capability `server-safe-mode-v1`. Desktop, web client and mobile (the
   mobile workspace now speaks 10 and keeps 9) show a translated reason.
-- `/run/openbot/server-safe-mode` marker. The hourly `check` of `openbot-hosted-update` stops the
+- `/run/brewbot/server-safe-mode` marker. The hourly `check` of `openbot-hosted-update` stops the
   safe mode, stages, applies and starts. Without the marker directory (Docker), the safe mode ends
   after 1 h with exit 78.
 - `scripts/server-safe-mode-e2e.ts`.
@@ -331,7 +331,7 @@ Measured on 2026-11-18 on a read-only copy of one real desktop profile (the deve
   clean. 2 of 22 `thread-message` attachment rows have no message. These rows have an empty `path`
   by design (`conversation-writer.ts`).
 - **A transfers sweep is not safe.** The desktop app and every dev profile use the same
-  `~/OpenBot/Shared/Transfers` (`openbotRoot` in `agent-store.ts`). On the measured computer, 391
+  `~/BrewBot/Shared/Transfers` (`openbotRoot` in `agent-store.ts`). On the measured computer, 391
   profile databases use it and 330 name entries in it. The production profile names none of the
   11,462 `generated/` entries; dev profiles name 4,280 of them. A sweep that deletes the entries one
   database does not name deletes files that another profile uses. No `.tmp-*` folder was left.
@@ -404,7 +404,7 @@ servers after v0.73.0 were not measured.
 
 `bun scripts/thread-event-compaction-large-e2e.ts` (default 1.5 GB, 2026-11-18, Apple silicon) now
 also runs one `VACUUM` after the compaction and checks the rows and the replays again. Report:
-`.openbot-build/thread-event-compaction-large/report.json`. All acceptance checks pass.
+`.brewbot-build/thread-event-compaction-large/report.json`. All acceptance checks pass.
 
 | Measure | Result |
 |---|---|

@@ -43,7 +43,7 @@ Messages use `AgentService.sendMessage` and its persisted retry keys. The attent
 each pending object an opaque local handle. Responses match that handle and agent together; an
 expired handle cannot answer a later provider request. Pending details are not trimmed to the UI
 snapshot budget. The HTTP boundary redacts outgoing values. Browser takeovers and secret questions
-are notices only and direct the person to OpenBot. Messages and routine runs share the rate limit.
+are notices only and direct the person to BrewBot. Messages and routine runs share the rate limit.
 
 ## Changes to a routine before it starts
 
@@ -77,7 +77,7 @@ preview, and only a Team API client with `routine-quiet-answers-v1` gets it; the
 client show it under its run, which starts closed. `history_read` marks it `quiet`, so the agent does not
 say that the user saw it.
 The task replaces the agent preview when the run starts. A quiet turn restores the previous
-preview from memory. If OpenBot restarts first, the task stays in the preview.
+preview from memory. If BrewBot restarts first, the task stays in the preview.
 The `turn-completed` event sets `quiet: true`. The desktop app then suppresses both the notification
 and the completion sound. The run marker and history remain visible. A longer answer that contains
 a marker is a report and stays visible. A Test run is never quiet.
@@ -105,7 +105,7 @@ one short line (#36018). It also tells the agent to ask the user with `ask_user`
 the user does not miss (#11012). The prompt does not name `routine_no_update`: Claude often does not
 load the tool, which waits behind its tool search. The tool still accepts a
 request: before the reply it answers that the agent must send the result first, but only when the
-missing reply is all that keeps the turn from a quiet end. When the agent sends no reply, OpenBot
+missing reply is all that keeps the turn from a quiet end. When the agent sends no reply, BrewBot
 sends the turn's answer to the teammate as its result when the turn ends (`#relayAgentResult`), and
 the answer stays in the chat. The turn completion makes this
 decision with the same check as the relay (`#sendsResult`), and reads the answer before the quiet end
@@ -196,11 +196,11 @@ a new count. The last run event holds `providerFailures` so a restart keeps the 
 without this field count as zero. The third failure adds one `turn-failure-notice` to the chat with
 the routine card in the same database transaction. A routine that runs in the main chat gets the
 same notice there. A retry of the same turn does not add another warning. If the user deleted
-the source thread, OpenBot keeps the warning in the existing routine thread without a new card.
+the source thread, BrewBot keeps the warning in the existing routine thread without a new card.
 The notice includes the routine name after redaction. It does not go to the result destination.
 The trigger, next run time and active state stay the same.
 
-If a routine returns only the marker, OpenBot omits it from the conversation and the preview.
+If a routine returns only the marker, BrewBot omits it from the conversation and the preview.
 This rule also applies to a Test run. During a history import,
 `src/backend/provider-history-import.ts` checks the staged items and the deliveries that started
 the turn. It omits answers that contain only the marker. When all answers in a quiet routine
@@ -219,7 +219,7 @@ line. `runRoutineCheckScript` (`src/backend/agent/routine-check-script.ts`) reso
 `execFile` and no shell, in the workspace, with a 60 second limit, 64 KB of output, and a small
 environment: `PATH`, `HOME`, `LANG` and a few others, the standard Windows system, user and folder
 variables (`SystemRoot`, `SystemDrive`, `ProgramData`, `HOMEPATH` and others, which Windows tools such
-as `ssh.exe` need), with `OPENBOT_AGENT_ID`, `OPENBOT_ROUTINE_ID` and `OPENBOT_ROUTINE_SCHEDULED_FOR`. On Windows, `routineCheckScriptLaunch` starts a `.cmd` or `.bat` file through
+as `ssh.exe` need), with `BREWBOT_AGENT_ID`, `BREWBOT_ROUTINE_ID` and `BREWBOT_ROUTINE_SCHEDULED_FOR`. On Windows, `routineCheckScriptLaunch` starts a `.cmd` or `.bat` file through
 `cmd.exe` (`cliSpawnTarget`) and a `.ps1` file through the Windows PowerShell of `SystemRoot`
 (`-NoProfile -NonInteractive -ExecutionPolicy Bypass -File`); an execution policy that Group Policy
 sets still applies. Windows cannot start other files that are not programs, such as `.py`, so they
@@ -228,7 +228,7 @@ provider (`confineSpawnTarget`), so the script has the agent's access, not the h
 non-empty output line is the JSON object `{"wakeAgent": false}`, `RoutineScheduler` marks the run
 `succeeded` with no delivery, no model turn and no chat message. Any other output, an exit code other
 than 0, a time-out, a missing file, or an agent that cannot be confined wakes the agent as before.
-Manual, Test, script and webhook runs never run the check script. OpenBot does not put the script output
+Manual, Test, script and webhook runs never run the check script. BrewBot does not put the script output
 in the prompt. The due pass does not wait for a script: `RoutineScheduler` gives the run to the
 `forkRun` hook, which `AgentService` forks into its scope, so a slow script does not delay other
 routines, and stop interrupts the script. While the script runs, the routine counts as live, so the next
@@ -700,7 +700,7 @@ An older client can still pause checks and remove sources. An older host has no 
 
 Run `bun scripts/proactive-assistance-e2e.ts` for the host cases. The script uses a test clock,
 a temporary database and a recording model. It writes the results to
-`.openbot-build/proactive-assistance/report.json`. To check the shared controls, start this
+`.brewbot-build/proactive-assistance/report.json`. To check the shared controls, start this
 worktree's Storybook. Run `bun scripts/proactive-assistance-ui-e2e.ts --storybook=<url>`
 with its local URL. The screenshots and `ui.json` go to the same directory.
 
@@ -934,7 +934,7 @@ changed, on this computer and on a joined host.
   the document, catalogs, run state and callbacks as props. Edits stay local for fast drags and
   undo, and the canvas gives the new document after each history step.
   `src/renderer/src/features/workflows/` holds `WorkflowsPage.tsx`, `workflows-port.ts` (the port
-  over `window.openbot.workflows`) and `workflows-controller.ts`. The controller is the same for the
+  over `window.brewbot.workflows`) and `workflows-controller.ts`. The controller is the same for the
   page and the stories. It saves the graph 400 ms after the last edit, one save at a time on its
   base revision. A failed save keeps the edit for the next save. A change from another device, a
   conflict or a restore loads the graph again, and undo on the canvas gets the edits back.
@@ -992,7 +992,7 @@ changed, on this computer and on a joined host.
   `Precedence: auto_reply`) and other automatic mail from a mailbox of the same server, so two
   workflows cannot answer each other without end. The folder choice shows only the inbox and the
   folders that a sender rule of the Email page moves mail to, because the watcher sees only these.
-  Mail that arrives while OpenBot is off is not given. A workflow
+  Mail that arrives while BrewBot is off is not given. A workflow
   keeps one open run: another email is skipped, and the same email (its `Message-ID`, or folder and
   UID) starts no second run. The run payload is the email as data, not instructions, with at most
   `WORKFLOW_EMAIL_BODY_LIMIT` characters of text. An email output replies in the thread of the
@@ -1048,7 +1048,7 @@ changed, on this computer and on a joined host.
   failed or were stopped, or skipped after a failure (`stepAnswerGap`). A field that a skipped
   branch did not give stays empty. In a check, a missing value makes every test false except
   `not name`. In a model or agent text, a text value comes in JSON quotes and a list comes as a JSON array,
-  because they can hold text from outside OpenBot, also when a model or an agent copies webhook text
+  because they can hold text from outside BrewBot, also when a model or an agent copies webhook text
   into its answer. An approval question is for a person, so it gets plain text. In a check, a quote
   starts only at the start of a value, so `it's` is a word. A step reads the answers of the connected steps before it, through conditions and
   approvals, in run order (`workflowAnswerSources`); an output shows them as `name: value` lines.
@@ -1087,7 +1087,7 @@ changed, on this computer and on a joined host.
   channel ids become keys and then new ids, connections and file ids are cleared, and a value that
   follows the trigger stays. Each workflow in the file has its graph `format`. Import keeps a step of
   an unknown kind as a locked note with its fields, drops the edges that this version cannot read, and
-  warns that the workflow needs a newer OpenBot. Each workflow goes through `parseCreateWorkflow` (the
+  warns that the workflow needs a newer BrewBot. Each workflow goes through `parseCreateWorkflow` (the
   1 MB limit) and is created paused.
 - Agents use workflows with six `openbot` tools (`workflow-tools.ts`): `list_workflows`,
   `read_workflow`, `edit_workflow`, `delete_workflow`, `run_workflow` and `read_workflow_runs`. They
@@ -1427,7 +1427,7 @@ threads, and gives each match from another conversation its `taskId` (`searchAll
 continues only the current conversation. With `query` or with `history_read`, a `taskId` names one
 conversation; a `taskId` without `query` reads that conversation's newest messages. Models often skip the tool
 description, so the search of all conversations makes their first call work. Each conversation is
-readable only after its latest context reset. The router (`openbot-tool-router.ts`) allows a
+readable only after its latest context reset. The router (`brewbot-tool-router.ts`) allows a
 `taskId`, the list and the search of all conversations only from the own chat or a side thread of the
 same agent: a messaging chat, where other people write, searches only itself, and a channel gets no
 history.
@@ -1448,14 +1448,14 @@ each branch under its source. The branch has no provider session, so its first t
 its own transcript, with a note that workspace files were not rolled back. A branch counts toward the
 open-thread limit.
 
-The agent starts a side thread with the `start_task` OpenBot tool, up to 8 open tasks. On desktop and
+The agent starts a side thread with the `start_task` BrewBot tool, up to 8 open tasks. On desktop and
 the web, it opens as a tab of the agent and does not take focus. An agent has at most 50
 open tasks (`INPUT_LIMITS.agentTasks`, the size of the task list), so each open task stays visible. Below that
 limit, `start_task` archives nothing. When a new task would leave no free place, it archives the oldest
 idle tasks that the agent started, that hold no teammate request and that have no message from a person,
 to keep one place free for a new thread of the user, a branch or a routine (#20815). When no task
 qualifies, the new task can take the last place, and at the limit `start_task` fails. When the user starts a
-new thread or a branch, or restores a thread, at the limit, OpenBot archives the oldest open thread that is finished, holds no
+new thread or a branch, or restores a thread, at the limit, BrewBot archives the oldest open thread that is finished, holds no
 teammate request, has no live side session and waits for no answer, approval or browser takeover of
 the user (`AgentTasks.#archiveOldestToFreeAPlace`, `AgentTasks.restore`, `waitsForUser` hook). Only when no thread qualifies
 does the start or restore fail. At start and then each hour, the host also archives each such thread with no activity for 14 days
@@ -1577,9 +1577,9 @@ instead, as on desktop: a finished task stays with its result until the person c
 opens the task.
 
 Shared writes: each task thread owns its own browser tabs and tab queue. Computer Use is an MCP
-server that the provider starts, so OpenBot cannot queue its calls; each task session gets it as the
+server that the provider starts, so BrewBot cannot queue its calls; each task session gets it as the
 agent's chat does, and they can drive the screen at the same time (see above). Tasks share the
-workspace, and OpenBot does not lock files; the `start_task` guidance warns the agent about this.
+workspace, and BrewBot does not lock files; the `start_task` guidance warns the agent about this.
 
 A provider, account or custom-agent change that a user or an agent asks for while a turn, a task or
 a queued message waits is stored on the agent as `pendingRuntime`. The running work keeps its
@@ -1653,7 +1653,7 @@ the tools. Full access answers it, as for other built-in tool approvals. `save_m
 before it saves (`inspectMcpServer`, the silent Test): a server that does not answer is not saved; a
 server that needs an OAuth sign-in or a key is saved. `save_mcp_server` takes the headers of an http
 server that the user gave in the conversation, such as `Authorization: Bearer <token>`: each one sets or
-replaces the header of that name, and an empty value removes it. OpenBot registers the value of each
+replaces the header of that name, and an empty value removes it. BrewBot registers the value of each
 header with a secret name before it parses the call, so logs mask it, and a failure masks every new
 value. A key value needs the same source as `save_api_key`: never an external chat, in a channel only a
 key that the local user wrote in the request of the task, and elsewhere only a person's message. The
@@ -1680,12 +1680,12 @@ A report of a block alone cannot authorize an action or start a retry.
 A wide search has no natural end, because each new source counts as new work. When a turn of the
 request used a web search, a web page fetch or a search tool of an app (`isSearchTool`), the check
 gets a rule for this: the search is done when the agent names its sources and the last ones gave
-nothing new. When the check still asks only for more sources, it sets `onlyMoreSources`, and OpenBot
+nothing new. When the check still asks only for more sources, it sets `onlyMoreSources`, and BrewBot
 ends the request with no notice. Other requests do not get this text, because it made the check
 continue finished work that had no search (#35829).
 The check also answers two yes/no questions apart from its verdict: whether the answer asks the user to
 approve or choose a plan that the agent made (`asksApproval`), and whether the user already approved it
-(`alreadyApproved`). When only the first is true, OpenBot waits for the user, also on a "continue"
+(`alreadyApproved`). When only the first is true, BrewBot waits for the user, also on a "continue"
 verdict. A rule in the verdict text alone did not hold on the small check models (#19945).
 
 When its own tools fail, the agent checks its teammates. When a teammate reports that it is blocked
@@ -1709,7 +1709,7 @@ a person's approval, answer or browser takeover stays open, so its agent stays `
 turn of the agent, such as a channel turn, can still work. A detached question holds no turn, so it
 does not count. `turnStartedAt` and `lastActivityAt` come from the provider
 notifications that `TurnLifecycle` sees; they are in memory only, so after a restart
-`lastActivityAt` falls back to the newest message for the agent. OpenBot does not record which
+`lastActivityAt` falls back to the newest message for the agent. BrewBot does not record which
 files a turn changed. `openbot.interrupt_agent` (`src/backend/agent/agent-interrupt-tool.ts`)
 refuses the caller itself, a channel turn, and a turn that any delivery other than the caller's
 started, so an agent cannot stop work from the user, a routine, or another agent. It cancels the
@@ -1748,7 +1748,7 @@ for a sub-agent result. The later answer stays in the chat. A turn whose results
 (`restartedResult`, #12039) ends quietly too (#14330) when each result was `running` in a provider turn
 before the restart (`restartedTurnId`): the requester can have taken them in that turn, and the turn note tells it
 to check its earlier work. A result that was only `starting`, also a steer that the provider did not confirm, keeps the retry and
-the error. An OpenBot note for a failed request does
+the error. An BrewBot note for a failed request does
 not count as an earlier answer, so the first real result after it still fails as above. The error waits for the end
 of the turn, also with no backup model. A backup model then runs the turn again, as for a provider
 error. With no backup, a turn that only teammate results started runs once more on the same model.
@@ -1836,7 +1836,7 @@ reads the host's default from `agent-host-settings-v1`, so a host on an older ve
 "queue" default. A provider that cannot steer natively (an ACP agent with no steer request of its
 own) queues the message in both modes. OpenCode steers through its `_session/steering` ACP extension
 (`steerAcpSession` in `src/backend/acp-session-steering.ts`). Only OpenCode 2.3.0 and later have it,
-and the copy that OpenBot installs can be older (2.3.0-2.3.2 are blocked, #13640). So the `opencode`
+and the copy that BrewBot installs can be older (2.3.0-2.3.2 are blocked, #13640). So the `opencode`
 descriptor has `steer: "reported"`: the catalog keeps the `steersTurns` of the `model/list` answer on
 each OpenCode model, and `agentSteersTurns` reads it for the whole OpenCode process. An OpenCode
 without the extension shows the agent settings warning and "Send now", and its messages wait in the
@@ -1848,7 +1848,7 @@ the prompt ended, is listed in `unreadSteers` of `turn/completed` (not after a s
 puts those deliveries back in the queue with `restoreUnsteered`, so they run in the next turn and
 the sender gets no "blocked" note (#15062). A channel steer sends a channel message id, not a
 delivery id, so this does not cover it. OpenCode can still give its kept copy to a later prompt, as
-it does after a manual resend; over ACP, OpenBot cannot take that copy back. `scripts/opencode-late-steer-e2e.ts` checks both orders
+it does after a manual resend; over ACP, BrewBot cannot take that copy back. `scripts/opencode-late-steer-e2e.ts` checks both orders
 of the race and that a read steer does not run again. Antigravity and Devin steer with
 a second `session/prompt` (`AcpFlavor.steerByPromptSince` for Antigravity 1.5.0 and later,
 `steerByPromptCapability` for a Devin CLI that reports `cognition.ai/midTurnPrompts`, because Devin
@@ -1861,13 +1861,13 @@ the limit, the message waits in the queue. Before, it failed at once and the mes
 of the whole turn. `scripts/antigravity-steer-e2e.ts` and
 `scripts/devin-steer-e2e.ts` check these paths.
 
-For Gemini with Antigravity CLI 1.6.0 or later, the host loads the OpenBot command hook with
+For Gemini with Antigravity CLI 1.6.0 or later, the host loads the BrewBot command hook with
 `--add-dir` from `resources/agent-runtime/antigravity`. The `PreToolUse` hook for `run_command` sets
 only `WaitMsBeforeAsync` to 1000. This lets Antigravity return control after one second while the
 command runs. The command, approval policy, daemon flag and user settings stay the same. An older
 CLI or a host without the hook uses the normal CLI wait.
 
-When a person sends a message, OpenBot tells Gemini how many commands still run.
+When a person sends a message, BrewBot tells Gemini how many commands still run.
 Gemini can answer before the commands end. If a command still runs, a `usage_update` can end
 the reply to that message. Other progress notes stay in the work steps. This shows a short reply
 as a separate message without exposing partial text.
@@ -1884,7 +1884,7 @@ of a response counts as an answer only when background work ran during it, and n
 response starts with the same text. Background work is a tool that is still open at the `usage_update`, or
 that ended during the response. The CLI gives no sign when a response starts, so a tool that ended before
 the first text counts when it wakes the agent by itself (`schedule`, a subagent), or when it is a command
-that ran at least as long as its background wait: 1000 ms with the OpenBot hook, else its
+that ran at least as long as its background wait: 1000 ms with the BrewBot hook, else its
 `WaitMsBeforeAsync` (`AcpFlavor.commandBackgroundWaitMs`).
 
 The ACP client only marks such a text (`beforeWake`). `TurnLifecycle` decides: when each message of the
@@ -1898,12 +1898,12 @@ answer, that note becomes the last answer, so a short text before the wake canno
 paths.
 
 Antigravity can end its prompt while a command that it moved to the background still runs
-(`AcpFlavor.wakesAfterPromptEnds`), and OpenBot keeps the turn open. When the command ends, a current
+(`AcpFlavor.wakesAfterPromptEnds`), and BrewBot keeps the turn open. When the command ends, a current
 CLI reports it and replies by itself, with no prompt open. That reply is the rest of the turn: it ends
 `ACP_OWN_REPLY_SETTLE_MS` (3 s) after its `usage_update`, or after `ACP_OWN_REPLY_QUIET_MS` (2 minutes)
 with no update. Only a command step can stay open: when the reply starts a new background command,
 the turn waits for that command in the same way.
-OpenBot sends the background wake prompt only when the session changed and no update came within
+BrewBot sends the background wake prompt only when the session changed and no update came within
 `ACP_OWN_REPLY_WAIT_MS` (30 s), as an older CLI needs, or when the CLI reported the command end but did
 not reply within `ACP_OWN_REPLY_QUIET_MS`. Before, it always sent the prompt, and the CLI answered it
 again, so the chat showed the same answer twice in one message (#16149).
@@ -1919,7 +1919,7 @@ that fails or that does not stop the turn records the turn in `#failedStops`. Th
 then join the running turn. The stop mark stays, so a late interrupted end still counts as a stop.
 `scripts/steer-before-turn-id-e2e.ts` checks both.
 
-The provider can finish a turn while OpenBot still saves the start of that turn. In this case,
+The provider can finish a turn while BrewBot still saves the start of that turn. In this case,
 the turn completion handler sets the delivery status. The queue marks a delivery as interrupted
 only if that handler has finished and the delivery is still running on the same turn.
 
@@ -1965,75 +1965,75 @@ in the same terminal. This sends the input once and needs no model request betwe
 
 Outside code mode, Codex can call `openbot.wait_for_command` through `openbot.tool_call` in the
 same response as one or more `exec_command` calls. It sets `new_commands` to the number of commands
-in that response. The CLI can return the terminal IDs after its native wait ends. The OpenBot tool
+in that response. The CLI can return the terminal IDs after its native wait ends. The BrewBot tool
 stays open, so the CLI does not need another model request to wait for the results. After a
 message, Codex can resume with one `session_id` or up to 64 `session_ids`. This tool is in the
 Codex catalog only. It needs no change to the tools of a saved session.
 
-On Codex CLI 0.178.0 or later, OpenBot matches the count to new terminal sessions in the same
+On Codex CLI 0.178.0 or later, BrewBot matches the count to new terminal sessions in the same
 thread, turn and model response. It excludes earlier background jobs. The tool can arrive before
-the command start events. OpenBot allows three seconds for those events. If it cannot match the
+the command start events. BrewBot allows three seconds for those events. If it cannot match the
 count, it returns `check_output`. This also lets Codex see a command that failed to start.
 
 `CodexAppServerClient` tracks `commandExecution` items by thread, turn and process ID. A wait returns
 `message` when Codex accepts a steer, including one that it has yet to read when the wait starts.
-Codex can answer and wait again. OpenBot keeps the results of commands that finish first.
+Codex can answer and wait again. BrewBot keeps the results of commands that finish first.
 When all selected commands finish, the tool returns the exit code and redacted output of each
 command in the requested order. Each result in a set has a session ID and its original call ID.
 If a result is missing, `check_output` tells Codex to use `write_stdin` for that session only.
 The commands share a limit of 32,000 output characters.
 For long output, the tool returns the start and end and sets `truncated`.
 
-After the commands start, the OpenBot wait has no timer. It makes no periodic model requests and
+After the commands start, the BrewBot wait has no timer. It makes no periodic model requests and
 adds no step to the command trace. Stop, the end of the turn, or a provider disconnect cancels
 the pending tool request.
 
 Codex CLI 0.178.0 and 0.179.0 limit the initial `exec_command` wait and a `write_stdin` call
 [with input](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/unified_exec/process_manager.rs#L1134-L1143)
 to [30 seconds](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/unified_exec/mod.rs#L63-L70).
-Codex handles command execution, permissions and input. For OpenBot threads
+Codex handles command execution, permissions and input. For BrewBot threads
 on Codex CLI 0.178.0 or later, the maximum empty `write_stdin` wait and the default code mode `exec` wait
 are 2,147,483,647 ms. An explicit shorter wait still works. The settings specify when a tool
 returns control to the model. They do not limit how long the shell process can run. A model
 that calls a native tool alone can still get a session ID and make another request.
 
-After an hour without activity in a tool, OpenBot checks with Codex before it ends a quiet
+After an hour without activity in a tool, BrewBot checks with Codex before it ends a quiet
 command. The limit for a persistent turn is 25 hours. For a command that still has its initial
 wait, the live terminal must match the item and process IDs. If Codex already got a session ID,
-OpenBot also checks for an active terminal or code cell wait in this turn. A match starts a new
+BrewBot also checks for an active terminal or code cell wait in this turn. A match starts a new
 inactivity period. A background command alone does not keep a stalled turn open. These checks
 make no model request.
 
-Codex code mode can read the message and return a running cell to the model. OpenBot lets the CLI
+Codex code mode can read the message and return a running cell to the model. BrewBot lets the CLI
 do this first. If a person's message stays unread for one second during a native `exec_command`
-or `write_stdin` wait, OpenBot checks the terminals with `thread/backgroundTerminals/list`. On Codex
+or `write_stdin` wait, BrewBot checks the terminals with `thread/backgroundTerminals/list`. On Codex
 CLI 0.178.0 or later, the item ID and process ID must match for each active command in the wait.
-If all commands have returned control to Codex, OpenBot also checks for a pending
+If all commands have returned control to Codex, BrewBot also checks for a pending
 `write_stdin` call. An independent terminal alone does not cause an interruption.
 Other tools, an open request, a running subagent, a reply in progress or a missing match keep
 the normal delivery path.
 
-When the checks pass, OpenBot interrupts the provider wait and starts a turn on the same Codex thread
-with the unread messages and the original terminal IDs. The processes keep running. OpenBot keeps
+When the checks pass, BrewBot interrupts the provider wait and starts a turn on the same Codex thread
+with the unread messages and the original terminal IDs. The processes keep running. BrewBot keeps
 output from before the interruption. If several terminals already returned control to Codex, only
-Codex knows which ones it selected with `write_stdin`. OpenBot asks it to wait for those IDs only.
-The client maps provider events to the same OpenBot turn and sends later messages and Stop to the
-new provider turn. It sets `rootTurnId` to the first turn ID. After a restart, OpenBot uses the
+Codex knows which ones it selected with `write_stdin`. BrewBot asks it to wait for those IDs only.
+The client maps provider events to the same BrewBot turn and sends later messages and Stop to the
+new provider turn. It sets `rootTurnId` to the first turn ID. After a restart, BrewBot uses the
 latest result for that ID and puts the replies in the original turn. It uses the time of the
 last saved message in each page to keep new replies in order. If Codex read the update during
-the interrupt, OpenBot keeps its delivery ID and sends only the command note. A provider
+the interrupt, BrewBot keeps its delivery ID and sends only the command note. A provider
 change counts the whole sequence as one turn and keeps the work steps in order.
 Stop targets the foreground commands and the sessions selected for a wait.
 It leaves independent background terminals alone.
 
 In code mode, one cell can return control while it still waits for a shell command. A later cell
 can then start another command. The terminal list alone does not identify a cell that still waits.
-For an unread message, Stop or the inactivity check, OpenBot can read the last 512 KiB of the local
+For an unread message, Stop or the inactivity check, BrewBot can read the last 512 KiB of the local
 Codex session file. It uses the path from `thread/read` only for the same thread under the Codex
 sessions folder. It skips incomplete JSON lines and invalid wait arguments. It checks the turn ID
 in the start event or, for a long turn, the last usage record.
 The item and process IDs must match `thread/backgroundTerminals/list`. For a direct `write_stdin`
-wait, OpenBot checks the session ID of a pending call in the current turn. It does not send the
+wait, BrewBot checks the session ID of a pending call in the current turn. It does not send the
 input again. For a running cell, it reads the JavaScript syntax without running the code.
 It matches a unique literal command or a literal session ID in `tools.write_stdin`. At the inactivity limit,
 the cell must also have a pending `wait` call. Stop skips a terminal if it cannot confirm
@@ -2087,14 +2087,14 @@ first, the client sends the message and marks that tool call with `moveOnStart`.
 is still active and no request waits for the person. A short command can finish before registration.
 If the SDK refuses the move or does not respond in time, the client still sends the steer.
 Claude reads it when the tool call returns. If the turn ended during the wait, the steer fails as a steer to a changed
-turn, and the queue runs it as a turn of its own. While a tool call runs, OpenBot never sends a steer
+turn, and the queue runs it as a turn of its own. While a tool call runs, BrewBot never sends a steer
 with `priority: "now"`: Claude Code then stops the running tools and gives each one its refusal text
 ("The user doesn't want to take this action right now. STOP what you are doing..."), and the agent read
 that as an order from the person to drop its task (#25605). While no tool call runs and Claude thinks
 or writes a tool call (`modelStep`, from the stream events), the steer goes with `priority: "now"`:
 Claude Code stops only the model step (`aborted_streaming`), gives no refusal text, and starts the
 request again with the steer. The aborted result does not list the steer's uuid (`untakenSteerIds`),
-so the client keeps the OpenBot turn open, and the result of the steer's turn completes it. Before,
+so the client keeps the BrewBot turn open, and the result of the steer's turn completes it. Before,
 the steer waited until the step and the tool that it started were done (#23815). While Claude writes a
 visible reply, the client holds the steer (`heldSteers`), so the reply is not cut. It sends the steer
 with `priority: "now"` when Claude starts a thinking block or a tool call after the text, and with no
@@ -2132,7 +2132,7 @@ stop, clears the list. When the thread closes with a steer that is still unread,
 the message back in the queue: through `unreadSteers` of `turn/completed` when the closing turn holds the
 steer, so the failed turn does not mark it failed, otherwise through `openbot/unread-steers`.
 `scripts/claude-steer-idle-release-e2e.ts` checks both paths. When the turn ends as interrupted before a reply (a
-stop, or an exit of the provider process), the sender gets an OpenBot note (`MailboxStore.answerFailedRequest`), and does not wait for a result that
+stop, or an exit of the provider process), the sender gets an BrewBot note (`MailboxStore.answerFailedRequest`), and does not wait for a result that
 never comes. Routine runs, channel work and messages from Slack, Telegram or
 WhatsApp do not steer automatically: each starts a turn of its own. A question back (a reply that
 expects a reply) asks for no `send_message` reply, so it stays queued and its own turn's answer goes
@@ -2188,7 +2188,7 @@ conversation. `openbot.create_agent` creates a persistent teammate with instruct
 task; `openbot.update_profile` changes an existing agent's name, title, instructions, generated
 or custom avatar, provider, model, reasoning effort, account, backup models, access, Computer Use, or notifications. `avatarPath` accepts a local PNG, JPEG, or WebP file up to 512 KB, with relative
 paths resolved from the calling agent’s workspace. The agent uses its available tools to resize or
-compress a copy when needed. OpenBot validates the prepared file before profile changes and copies
+compress a copy when needed. BrewBot validates the prepared file before profile changes and copies
 it into managed avatar storage. Generated avatar settings remove the custom image. Both run through
 the existing agent service and validate arguments before changing state.
 `openbot.create_agent` also accepts an optional `provider`, `model` and `reasoningEffort`. The
@@ -2203,16 +2203,16 @@ that can hold more than one account also lists its accounts, with the provider's
 (`default`) first: the id, the name the user gave it (or null), and the state. It never lists the
 account email, credentials or account folders. `update_profile` takes the
 agent's `providerAccountId` and its `backupModels` (`automatic` and an `order` of provider, model,
-account and an optional reasoning effort), the same choices that the settings page offers. OpenBot checks each backup model and
+account and an optional reasoning effort), the same choices that the settings page offers. BrewBot checks each backup model and
 account against the lists before it writes, and the agent service checks the primary account; an
 account change, like a provider change, waits until the agent is idle. These changes apply at once,
 as the other profile fields do. `read_agent` and the `update_profile` result return the account,
 the backup models and `usageLimitReturn`, the model that the agent left for a usage limit or a provider error (`cause: "provider-error"`). A spent credit balance
 that names no reset sets no `usageLimitReturn`, so the agent does not go back to it by itself. An unknown
-model or an unsupported effort is an error that names the valid values; OpenBot checks them before
+model or an unsupported effort is an error that names the valid values; BrewBot checks them before
 it creates the agent. Without a provider and a model, the new agent starts on the calling agent's
 provider, model, reasoning effort and account, so a team that one agent creates runs where that agent
-runs. OpenBot finds the caller's model in the models of the caller's account, so a model that only a
+runs. BrewBot finds the caller's model in the models of the caller's account, so a model that only a
 second account serves is inherited too (#31175). A request that names the caller's own model, with
 no provider or with the caller's provider, also gets the caller's account. For every other named model, the account choice is the
 same as before: the provider's own sign-in, or an account of its pool.
@@ -2246,7 +2246,7 @@ the sidebar or Library cleanup fails after an agent is deleted, the tool logs it
 agent as deleted; the next start removes the places of agents that are gone. `scripts/agent-delete-tool-e2e.ts`
 checks these rules.
 `openbot.set_commit_co_author` turns off, or on again, the `commitCoAuthor` agent default: the
-OpenBot co-author trailer that the developer instructions tell each agent to add to its git commits.
+BrewBot co-author trailer that the developer instructions tell each agent to add to its git commits.
 It writes through the same `AgentDefaultsSettings.update` as Server settings › Agent defaults and the
 `agent-defaults-v1` host route, so every agent gets the change. The setting applies to every agent,
 so the tool asks the owner on one owner-only card, also when the agent has Full access. Only a
@@ -2261,7 +2261,7 @@ the access and Computer Use limits of the agent that creates it, so a Workspace-
 get around its sandbox through a teammate. There is no creation step for skills or routines in
 the UI.
 The other providers receive the dynamic tool definitions; Claude exposes the same operations through
-its SDK MCP bridge. `src/backend/openbot-tools.ts` owns the tool names, descriptions, and Zod
+its SDK MCP bridge. `src/backend/brewbot-tools.ts` owns the tool names, descriptions, and Zod
 argument shapes used by both declarations. It reuses the profile, section, and routine schemas.
 Claude uses the SDK’s `AskUserQuestion` flow instead of the `ask_user` MCP tool.
 There is no separate prompt-generation button or review dialog.
@@ -2361,7 +2361,7 @@ Unchanged fingerprints resume the existing session. Pending history handoffs are
 the replacement is bound, reloaded after restart, and removed after a turn accepts the handoff.
 
 The same handoff carries a chat to another provider after a provider switch. It holds the user and
-assistant messages after the last context-reset marker, with attachment names only. OpenBot stores
+assistant messages after the last context-reset marker, with attachment names only. BrewBot stores
 no tool steps, so the work log comes from the providers. At the switch, before the old sessions are
 retired, `ThreadLifecycle.readWorkSteps` reads each active session with the provider history read
 through the client that holds it, with a 10-second limit. The switch then checks again that no turn started.
@@ -2480,7 +2480,7 @@ memory step fails is deleted. Step 1 offers two ways to add the export agent: it
 
 ## Instance transfer
 
-Server settings > Transfer moves a server's agents and server settings to another OpenBot server with
+Server settings > Transfer moves a server's agents and server settings to another BrewBot server with
 one `.zip` file. It is a separate format from the Grok Bot agent import. The first screen offers "Export
 from this server" and "Import into this server". The section shows for this computer's server, and for a
 joined server with `instance-transfer-v1` when the user is an owner or admin (see
@@ -2489,7 +2489,7 @@ client does not show it; the phone shows it for a joined server. App preferences
 the providers that are off belong to the app, not to a server, so they are not in the file.
 
 The file has `openbot-transfer.json` at its root, `agents/<key>/` folders (`avatar.<ext>`,
-`skills/<slug>/` and `workspace/`), and `shared/` for `~/OpenBot/Shared`. The manifest is
+`skills/<slug>/` and `workspace/`), and `shared/` for `~/BrewBot/Shared`. The manifest is
 `{ format: "openbot-instance-transfer", version: 1, source, agents, settings, shared, signedIn }`.
 `src/main/instance-transfer-manifest.ts` writes and reads it with Effect `Schema`; it is a contract
 between app versions, so add only optional fields and raise `version` for a change of meaning. A file
@@ -2501,8 +2501,8 @@ colour is in the optional `avatarColor` field, and an older app draws the neares
 and reasoning effort, notifications and busy-message mode, its routines (schedule, limit and missed
 policies; one-time routines are in the optional `oneTimeRoutines` field, so an older app skips them and
 keeps the agent), its memories (with the essential or searchable choice the user made) and the skill folders
-in `.agents/skills` and `.claude/skills` that OpenBot does not manage. Workspace files are optional
-and leave out `.openbot/`, the skill folders, links, and every path `isUnsafeArchivePath` refuses
+in `.agents/skills` and `.claude/skills` that BrewBot does not manage. Workspace files are optional
+and leave out `.brewbot/`, the skill folders, links, and every path `isUnsafeArchivePath` refuses
 (`.git`, `node_modules`, `.env*`, private keys, nested archives). Server settings are optional: MCP servers,
 custom model providers, custom ACP agents (as a warning, see below), sidebar sections and routine flows
 between exported agents. A custom provider model keeps its optional `contextWindow`, `maxOutput`,
@@ -2574,7 +2574,7 @@ and the user adds it again after checking it. The models of an added provider ar
 model discovery, and the provider has no key until the user enters it. So an agent on such a model starts
 on the default model, and a warning asks the user to choose it again when the provider is ready. Then it creates each selected agent through
 `AgentService` and the local skill library. Files go to the workspace root, and a name that is already
-there is saved beside it. Like the export, the import never writes `.openbot/` or the skill folders. An agent whose step fails is deleted with the skill revisions it published,
+there is saved beside it. Like the export, the import never writes `.brewbot/` or the skill folders. An agent whose step fails is deleted with the skill revisions it published,
 and the others continue. A model that this computer does not offer, or whose provider is off, leaves
 the agent on the default model with a warning. Last, it adds MCP servers whose name is new, turned off, because a file can name any command, creates
 missing sidebar sections by name and assigns the new agents, connects routine flows with the new

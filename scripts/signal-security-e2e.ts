@@ -76,7 +76,7 @@ import { TeamRelay } from "@brewbot/team-client/team-relay";
 import { decodeJwt, exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-security-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/signal-security-e2e");
 const WAIT_MS = 10_000;
 
 const logger = createBrewBotLogger("signal-security-e2e");
@@ -1464,7 +1464,7 @@ try {
     return "the next socket got the kept link with linked=true, and the next update of the chat";
   });
 
-  await check("Only a Telegram update that can address OpenBot asks to start a hosted server", async () => {
+  await check("Only a Telegram update that can address BrewBot asks to start a hosted server", async () => {
     const message = <Fields extends object>(fields: Fields) => ({ message_id: 1, from: { id: 5 }, ...fields });
     const cases: Array<{ chatId: string; wake: boolean; body: object }> = [
       { chatId: "-600", wake: false, body: { message: message({ chat: { id: -600, type: "group" }, text: "hi" }) } },
@@ -3501,5 +3501,5 @@ const report = {
   ],
 };
 writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-logger.info(`Wrote .openbot-build/signal-security-e2e/report.json: ${report.passed} passed, ${report.failed} failed.`);
+logger.info(`Wrote .brewbot-build/signal-security-e2e/report.json: ${report.passed} passed, ${report.failed} failed.`);
 process.exit(failed.length === 0 ? 0 : 1);

@@ -242,7 +242,7 @@ async function exerciseTransfers() {
     }
   } finally {
     await rm(directory, { force: true, recursive: true });
-    const out = join(import.meta.dirname, "..", ".openbot-build");
+    const out = join(import.meta.dirname, "..", ".brewbot-build");
     await mkdir(out, { recursive: true });
     const summary = { checks, error, status: error === undefined ? "passed" : "failed" };
     await writeFile(join(out, "transfer-upload-cleanup-e2e.json"), JSON.stringify(summary, null, 2));

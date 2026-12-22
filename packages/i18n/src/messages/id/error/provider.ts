@@ -376,7 +376,7 @@ export const messages = {
   "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di BrewBot untuk melanjutkan.",
   "error.provider.antigravityNotStarted": "Server Gemini ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.antigravityOverrideInvalid":
-    "Server Gemini di OPENBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang BrewBot.",
+    "Server Gemini di BREWBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang BrewBot.",
   "error.provider.antigravityVersionUnreadable": "Gagal membaca versi server Gemini.",
   "error.provider.antigravitySignIn": "Masuk dengan Google untuk menggunakan Gemini.",
   "error.provider.antigravityModelAtCapacity":

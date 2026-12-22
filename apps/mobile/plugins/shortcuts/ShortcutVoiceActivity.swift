@@ -13,7 +13,7 @@ struct LiveActivityAttributes: ActivityAttributes {
   }
 }
 
-private let voiceActivityLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+private let voiceActivityLog = Logger(subsystem: "run.brewbot.mobile", category: "VoiceIntent")
 
 enum ShortcutVoiceActivity {
   private static let activityName = "VoiceCall"
@@ -135,7 +135,7 @@ enum ShortcutVoiceActivity {
   @MainActor
   static func keepAppRunning() {
     var task = UIBackgroundTaskIdentifier.invalid
-    task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot voice launch") {
+    task = UIApplication.shared.beginBackgroundTask(withName: "BrewBot voice launch") {
       UIApplication.shared.endBackgroundTask(task)
       task = .invalid
     }
@@ -169,7 +169,7 @@ enum ShortcutVoiceActivity {
 @available(iOS 26.0, *)
 final class ShortcutMicrophoneHold: @unchecked Sendable {
   static let shared = ShortcutMicrophoneHold()
-  static let captureWillOpen = Notification.Name("run.openbot.voice.captureWillOpen")
+  static let captureWillOpen = Notification.Name("run.brewbot.voice.captureWillOpen")
   private static let holdLimit: TimeInterval = 45
 
   private let lock = NSLock()

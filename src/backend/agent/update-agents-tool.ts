@@ -10,6 +10,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import type { DynamicToolCallParams } from "../protocol";
+import type { BrewBotToolRouterHooks } from "./brewbot-tool-router";
 import {
   agentReasoningEffort,
   type HiddenModels,
@@ -17,7 +18,6 @@ import {
   requestedToolModel,
   requireRunnableChange,
 } from "./model-tools";
-import type { BrewBotToolRouterHooks } from "./openbot-tool-router";
 import {
   profileToolErrorMessage,
   restrictionInput,

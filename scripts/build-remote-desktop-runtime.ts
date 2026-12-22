@@ -60,8 +60,8 @@ try {
   );
   await preparePinnedCheckout(sunshineSource, lock.remoteDesktop.sunshine, requiredSunshineSubmodules(platform));
   await preparePinnedCheckout(moonlightSource, lock.remoteDesktop.moonlightWeb);
-  await prepareOpenBotSource(sunshineSource, lock.remoteDesktop.sunshine);
-  await prepareOpenBotSource(moonlightSource, lock.remoteDesktop.moonlightWeb);
+  await prepareBrewBotSource(sunshineSource, lock.remoteDesktop.sunshine);
+  await prepareBrewBotSource(moonlightSource, lock.remoteDesktop.moonlightWeb);
   auditNpmDependencies(sunshineSource);
   auditNpmDependencies(moonlightSource);
 
@@ -186,7 +186,7 @@ async function packageCorrespondingSource(
   }
   await writeFile(
     join(sourceOutput, "README.txt"),
-    "These archives are the corresponding source used to build the bundled GPL-3.0 Sunshine and Moonlight Web programs. All archives already contain the OpenBot changes. Moonlight Web builds with the webrtc-rs archive: extract it next to the Moonlight Web source, in a directory named webrtc-rs. The separate patches show the OpenBot changes against the pinned upstream versions.\n",
+    "These archives are the corresponding source used to build the bundled GPL-3.0 Sunshine and Moonlight Web programs. All archives already contain the BrewBot changes. Moonlight Web builds with the webrtc-rs archive: extract it next to the Moonlight Web source, in a directory named webrtc-rs. The separate patches show the BrewBot changes against the pinned upstream versions.\n",
   );
 }
 
@@ -277,7 +277,7 @@ function buildSunshine(source: string, version: string, commit: string): void {
       "-DCMAKE_BUILD_TYPE=Release",
       "-DBUILD_DOCS=OFF",
       "-DBUILD_TESTS=ON",
-      "-DOPENBOT_SECURITY_TESTS=ON",
+      "-DBREWBOT_SECURITY_TESTS=ON",
       "-DBUILD_WERROR=OFF",
       ...(platform === "linux" ? LINUX_SUNSHINE_OPTIONS : []),
     ],
@@ -331,7 +331,7 @@ function moonlightCargoEnvironment(): NodeJS.ProcessEnv {
   return { ...process.env, [variable]: flags };
 }
 
-async function applyOpenBotPatch(source: string, entry: { path: string; sha256: string }): Promise<void> {
+async function applyBrewBotPatch(source: string, entry: { path: string; sha256: string }): Promise<void> {
   const patch = resolve(entry.path);
   if (sha256(await readFile(patch)) !== entry.sha256) {
     throw new Error(`Runtime patch checksum failed for ${entry.path}.`);
@@ -340,15 +340,15 @@ async function applyOpenBotPatch(source: string, entry: { path: string; sha256: 
   execFileSync("git", ["apply", patch], { cwd: source, stdio: "inherit" });
 }
 
-async function prepareOpenBotSource(
+async function prepareBrewBotSource(
   source: string,
   runtime: Awaited<ReturnType<typeof loadNativeRuntimeLock>>["remoteDesktop"]["sunshine"],
 ): Promise<void> {
   if (runtime.sourceMode === "upstream-with-patch") {
-    await applyOpenBotPatch(source, runtime.patch);
+    await applyBrewBotPatch(source, runtime.patch);
     await applyRuntimeOverrides(source, runtime.overrides);
   } else if (runtime.overrides.length > 0) {
-    throw new Error(`The OpenBot fork must include its overrides: ${runtime.repository}.`);
+    throw new Error(`The BrewBot fork must include its overrides: ${runtime.repository}.`);
   }
   await prepareVendoredSources(source, runtime.vendoredSources ?? []);
 }
@@ -364,7 +364,7 @@ async function prepareVendoredSources(source: string, entries: VendoredSource[])
       entry.sourceSha256,
       join(dirname(source), entry.name),
     );
-    await applyOpenBotPatch(destination, entry.patch);
+    await applyBrewBotPatch(destination, entry.patch);
   }
 }
 

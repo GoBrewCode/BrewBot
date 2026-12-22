@@ -31,7 +31,7 @@ export function ServerMemoryReviewSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostMemoryReviewCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostMemoryReviewCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostMemoryReview | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

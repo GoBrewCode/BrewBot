@@ -9,7 +9,7 @@ import { buildDesktopProbe, electronPath } from "./desktop-probe";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "main-loop-profile-e2e");
+const OUT = join(ROOT, ".brewbot-build", "main-loop-profile-e2e");
 const TRIGGER = process.argv.includes("--trigger");
 const TIMEOUT_MS = TRIGGER ? 8 * 60_000 : 60_000;
 const BLOCKER = "blockMainLoopForTest app:main-loop-profile-electron.mjs:";

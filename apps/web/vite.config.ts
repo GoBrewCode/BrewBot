@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from "vite";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
 import { WEB_APPEARANCE_BOOT_SCRIPT } from "../../src/renderer/src/features/web-client/web-appearance-boot";
 import { rendererWebAlias } from "../auth-api/renderer-preview-alias";
-import { OPENBOT_SECURITY_HEADERS } from "../auth-api/src/lib/site-metadata";
+import { BREWBOT_SECURITY_HEADERS } from "../auth-api/src/lib/site-metadata";
 import { WEB_HEADERS, WEB_TITLE } from "./metadata";
 
 function webShell(): Plugin {
@@ -20,7 +20,7 @@ function webShell(): Plugin {
       ];
     },
     generateBundle() {
-      const headers = Object.entries({ ...OPENBOT_SECURITY_HEADERS, ...WEB_HEADERS })
+      const headers = Object.entries({ ...BREWBOT_SECURITY_HEADERS, ...WEB_HEADERS })
         .map(([name, value]) => `  ${name}: ${value}`)
         .join("\n");
       this.emitFile({

@@ -30,14 +30,14 @@
       "environment": "production",
       "env": {
         "EXPO_PUBLIC_APP_ENV": "production",
-        "OPENBOT_ANDROID_AUTO": "0"
+        "BREWBOT_ANDROID_AUTO": "0"
       }
     },
     "production-android-auto": {
       "extends": "production",
       "env": {
         "EXPO_PUBLIC_APP_ENV": "production",
-        "OPENBOT_ANDROID_AUTO": "1"
+        "BREWBOT_ANDROID_AUTO": "1"
       }
     },
     "wear-production": {

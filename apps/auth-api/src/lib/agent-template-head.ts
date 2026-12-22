@@ -3,7 +3,7 @@ import { agentTemplatePath } from "./agent-template-path";
 import { pageSocialImageMeta } from "./site-metadata";
 import { MARKETPLACE_AGENT_SOCIAL_IMAGE } from "./social-cards";
 
-const FALLBACK_DESCRIPTION = "An OpenBot agent that you can add to your own team.";
+const FALLBACK_DESCRIPTION = "An BrewBot agent that you can add to your own team.";
 
 function agentTemplateImageMeta(
   template: AgentTemplateDetail,
@@ -12,7 +12,7 @@ function agentTemplateImageMeta(
 ) {
   if (!template.cardUrl) return pageSocialImageMeta(MARKETPLACE_AGENT_SOCIAL_IMAGE, siteUrl);
   const url = new URL(template.cardUrl, siteUrl).toString();
-  const alt = `${template.name}, an OpenBot agent`;
+  const alt = `${template.name}, an BrewBot agent`;
   return {
     openGraph: [
       { property: "og:image", content: url },
@@ -31,7 +31,7 @@ function agentTemplateImageMeta(
 export async function agentTemplateHead(template: AgentTemplateDetail, siteUrl: string) {
   const { AGENT_TEMPLATE_CARD } = await import("@brewbot/contracts/ipc");
   const url = new URL(agentTemplatePath(template.id), siteUrl).toString();
-  const title = `${template.name} — OpenBot agent`;
+  const title = `${template.name} — BrewBot agent`;
   const description = template.title || FALLBACK_DESCRIPTION;
   const image = agentTemplateImageMeta(template, siteUrl, AGENT_TEMPLATE_CARD);
   return {
@@ -40,7 +40,7 @@ export async function agentTemplateHead(template: AgentTemplateDetail, siteUrl: 
       { name: "description", content: description },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "BrewBot" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
       { property: "og:description", content: description },

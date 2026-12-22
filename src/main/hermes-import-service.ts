@@ -33,7 +33,7 @@ import {
   routineSchedule,
 } from "./hermes-import-reader";
 
-const SKILL_STAGING = ".openbot/import-skills";
+const SKILL_STAGING = ".brewbot/import-skills";
 const SOUL_COPY = ["imported", "hermes", "SOUL.md"] as const;
 const SOUL_POINTER = "\n\nThe full persona is in imported/hermes/SOUL.md. Read it before your first task.";
 const LINKS_VERSION = 1;

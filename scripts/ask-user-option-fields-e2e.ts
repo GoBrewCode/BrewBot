@@ -8,13 +8,13 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { BREWBOT_DYNAMIC_TOOLS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/local-mcp-bridge";
-import { OPENBOT_DYNAMIC_TOOLS } from "../src/backend/openbot-tools";
 import { PendingServerRequests } from "../src/backend/pending-server-requests";
 import { type DynamicToolResult, isRecord, type RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/ask-user-option-fields-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/ask-user-option-fields-e2e");
 const THREAD = "thread-1";
 
 interface ToolAnswer {
@@ -152,12 +152,12 @@ try {
             ? schema.properties[key]
             : undefined
         : undefined,
-    OPENBOT_DYNAMIC_TOOLS.tools.find((tool) => tool.name === "ask_user")?.inputSchema,
+    BREWBOT_DYNAMIC_TOOLS.tools.find((tool) => tool.name === "ask_user")?.inputSchema,
   );
   report.optionSchemaKeepsUnknownFields = isRecord(optionSchema) && optionSchema.additionalProperties !== false;
   assert.ok(
     report.optionSchemaKeepsUnknownFields,
-    "The advertised option schema lets unknown fields through, so a client that drops unknown fields keeps them for OpenBot's check.",
+    "The advertised option schema lets unknown fields through, so a client that drops unknown fields keeps them for BrewBot's check.",
   );
   const server = session.servers[0];
   assert.ok(server);

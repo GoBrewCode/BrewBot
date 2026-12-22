@@ -16,7 +16,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/kimi-tools-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/kimi-tools-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-kimi-tools-"));
 const log = join(root, "apps.jsonl");
 const fixture = join(root, "app.cjs");

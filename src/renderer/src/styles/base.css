@@ -3,7 +3,7 @@
 }
 
 @media (min-width: 721px) {
-  :root[data-openbot-color-scheme="dark"] {
+  :root[data-brewbot-color-scheme="dark"] {
     --brewbot-bg-canvas: var(--brewbot-bg-sheet);
     --brewbot-bg-canvas-clear: color-mix(in srgb, var(--brewbot-bg-canvas) 0%, transparent);
     --brewbot-bg-sidebar: var(--brewbot-bg-canvas);
@@ -11,7 +11,7 @@
   }
 }
 
-:root[data-openbot-color-scheme="dark"]:has(.app-frame-edge-layout) {
+:root[data-brewbot-color-scheme="dark"]:has(.app-frame-edge-layout) {
   --brewbot-bg-canvas: var(--brewbot-bg-sheet);
   --brewbot-bg-canvas-clear: color-mix(in srgb, var(--brewbot-bg-canvas) 0%, transparent);
   --brewbot-bg-sidebar: var(--brewbot-bg-canvas);
@@ -26,50 +26,50 @@
   --brewbot-weight-whole: 400;
 }
 
-:root[data-openbot-text-weight="light"] {
+:root[data-brewbot-text-weight="light"] {
   --brewbot-weight-regular: 380;
   --brewbot-weight-whole: 300;
 }
 
-:root[data-openbot-text-weight="medium"] {
+:root[data-brewbot-text-weight="medium"] {
   --brewbot-weight-regular: 480;
   --brewbot-weight-whole: 500;
 }
 
-:root[data-openbot-custom-font] {
+:root[data-brewbot-custom-font] {
   --brewbot-weight-regular: var(--brewbot-weight-whole);
 }
 
-:where(:root[data-openbot-custom-code-font])
+:where(:root[data-brewbot-custom-code-font])
   :where(code, pre, kbd, samp, .xterm):not(:where(strong, b, th, h1, h2, h3, h4, h5, h6, .message-markdown-heading) *) {
   font-weight: var(--brewbot-weight-whole);
 }
 
-:root[data-openbot-letter-spacing="tight"] {
+:root[data-brewbot-letter-spacing="tight"] {
   --brewbot-tracking-text: 0;
 }
 
-:root[data-openbot-letter-spacing="wide"] {
+:root[data-brewbot-letter-spacing="wide"] {
   --brewbot-tracking-text: 0.025em;
 }
 
-:root[data-openbot-chat-text-size="small"] {
+:root[data-brewbot-chat-text-size="small"] {
   --brewbot-chat-text-scale: calc(14 / 15);
 }
 
-:root[data-openbot-chat-text-size="large"] {
+:root[data-brewbot-chat-text-size="large"] {
   --brewbot-chat-text-scale: calc(16 / 15);
 }
 
-:root[data-openbot-chat-text-size="larger"] {
+:root[data-brewbot-chat-text-size="larger"] {
   --brewbot-chat-text-scale: calc(18 / 15);
 }
 
-:root[data-openbot-chat-line-spacing="compact"] {
+:root[data-brewbot-chat-line-spacing="compact"] {
   --brewbot-chat-line-spacing: calc(20 / 22);
 }
 
-:root[data-openbot-chat-line-spacing="relaxed"] {
+:root[data-brewbot-chat-line-spacing="relaxed"] {
   --brewbot-chat-line-spacing: calc(25 / 22);
 }
 

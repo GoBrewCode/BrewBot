@@ -34,7 +34,7 @@ const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
 const label = argument("label") ?? "baseline";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
+const OUT = resolve(ROOT, ".brewbot-build", NAME, label);
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const latencyMs = Number(argument("latency") ?? "200");
 assert.ok(Number.isInteger(latencyMs) && latencyMs >= 0, "--latency takes a whole number of milliseconds.");
@@ -172,7 +172,7 @@ const routineToggle = (state: { before: boolean | null }): Step => ({
 });
 
 const HOST_RENAME = `async ({ from, to }) => {
-  const agent = window.openbot.agent;
+  const agent = window.brewbot.agent;
   const channel = (await agent.listChannels()).find((item) => item.name === from);
   if (!channel) throw new Error("The host has no channel with this name.");
   const { title, instructions, members, leadAgentId, isolated, browser, icon } = channel;
@@ -196,14 +196,14 @@ async function hostRenderer(): Promise<Page> {
   for (const context of host.contexts())
     for (const candidate of context.pages()) {
       const bridged = await candidate
-        .evaluate("typeof window.openbot?.agent?.channelCommand === 'function'")
+        .evaluate("typeof window.brewbot?.agent?.channelCommand === 'function'")
         .catch(() => false);
       if (bridged === true) {
         hostPage = candidate;
         return candidate;
       }
     }
-  throw new Error("The host app has no window with the OpenBot bridge.");
+  throw new Error("The host app has no window with the BrewBot bridge.");
 }
 
 function renameOnHost(from: string, to: string): HostAction {

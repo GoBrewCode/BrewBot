@@ -7,7 +7,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-stored-sign-in-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-stored-sign-in-e2e");
 const REPORT = join(OUT, "report.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-stored-sign-in-"));
 const executable = join(root, "claude.cjs");

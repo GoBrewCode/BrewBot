@@ -10,7 +10,7 @@ import { readDevStackRecords } from "./dev-automation/stack-registry";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const EXTENSION = resolve(ROOT, "apps/browser-extension");
-const PROFILE = resolve(ROOT, ".openbot-build/dev-extension-chrome");
+const PROFILE = resolve(ROOT, ".brewbot-build/dev-extension-chrome");
 const WAIT_MS = 60_000;
 const english = translateFor("en");
 const email = argument("email") ?? "openbot-dev-host@example.com";
@@ -23,7 +23,7 @@ const authApi = `http://localhost:${apiPort}`;
 
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: authApi },
+  env: { ...process.env, VITE_BREWBOT_API_URL: authApi },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
@@ -185,9 +185,9 @@ try {
     [
       "",
       signedOut
-        ? `Chrome is open with OpenBot (Dev) for ${authApi}. The side panel is not signed in.`
-        : `Chrome is open with OpenBot (Dev), signed in as ${email} to ${authApi}.`,
-      `The side panel page is open in a tab. Click the OpenBot icon to open it in the side panel.`,
+        ? `Chrome is open with BrewBot (Dev) for ${authApi}. The side panel is not signed in.`
+        : `Chrome is open with BrewBot (Dev), signed in as ${email} to ${authApi}.`,
+      `The side panel page is open in a tab. Click the BrewBot icon to open it in the side panel.`,
       `Profile: ${PROFILE} (--fresh starts over). Downloads go to ${downloads}.`,
       "After an extension change, run this again: it rebuilds and reloads the extension in this Chrome.",
     ].join("\n") + "\n",

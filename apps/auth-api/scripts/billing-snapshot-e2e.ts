@@ -7,7 +7,7 @@ import { Effect, Exit, Schema } from "effect";
 import { captureBillingSnapshot } from "../src/server/billing-snapshots";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-snapshot-e2e");
+const OUT = join(ROOT, ".brewbot-build", "billing-snapshot-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const NOW = Date.UTC(2026, 9, 16, 12);
 const DAY = "2026-10-16";

@@ -18,8 +18,8 @@ import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
@@ -41,7 +41,7 @@ plugin({
 });
 const { TeamApiServer } = await import("../src/main/team-api-server");
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/desktop-host-stability-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/desktop-host-stability-e2e");
 const root = mkdtempSync(join(tmpdir(), "openbot-desktop-host-stability-e2e-"));
 
 const unused = () => Effect.die(new Error("Not used by this check."));
@@ -296,25 +296,25 @@ try {
   checks.push({ name: "TeamApiServer rate limits, lockout preservation, and overflow", status: "pass" });
 
   const zipDir = join(root, "zip");
-  const source = join(zipDir, "OpenBot Backup");
+  const source = join(zipDir, "BrewBot Backup");
   mkdirSync(join(source, "attachments"), { recursive: true });
-  writeFileSync(join(source, "openbot-data.json"), '{"schemaVersion":4}\n', "utf8");
+  writeFileSync(join(source, "brewbot-data.json"), '{"schemaVersion":4}\n', "utf8");
   writeFileSync(join(source, "attachments", "note.txt"), "hello backup", "utf8");
   const archivePath = join(zipDir, "backup.zip");
-  await writeDirectoryZip(source, archivePath, "OpenBot Backup");
+  await writeDirectoryZip(source, archivePath, "BrewBot Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
   assert.deepEqual(Object.keys(entries).sort(), [
-    "OpenBot Backup/attachments/note.txt",
-    "OpenBot Backup/openbot-data.json",
+    "BrewBot Backup/attachments/note.txt",
+    "BrewBot Backup/brewbot-data.json",
   ]);
-  assert.equal(strFromU8(entries["OpenBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
+  assert.equal(strFromU8(entries["BrewBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));
   }
   const limitPath = join(zipDir, "limit.zip");
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "BrewBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
   assert.equal(existsSync(limitPath), false);
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "BrewBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
   assert.equal(existsSync(limitPath), false);
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 

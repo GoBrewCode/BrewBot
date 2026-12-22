@@ -10,9 +10,9 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { isRecord } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-slash-command-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-slash-command-e2e");
 const CLAUDE =
-  process.env.OPENBOT_E2E_CLAUDE_PATH ??
+  process.env.BREWBOT_E2E_CLAUDE_PATH ??
   resolve(
     import.meta.dirname,
     `../node_modules/@anthropic-ai/claude-agent-sdk-${process.platform}-${process.arch}/claude`,
@@ -100,7 +100,7 @@ assert.ok(address && typeof address === "object");
 for (const name of ["ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"]) delete process.env[name];
 process.env.HOME = home;
 process.env.CLAUDE_CONFIG_DIR = config;
-process.env.OPENBOT_CLAUDE_PATH = CLAUDE;
+process.env.BREWBOT_CLAUDE_PATH = CLAUDE;
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${address.port}`;
 process.env.ANTHROPIC_API_KEY = "sk-ant-fake";
 process.env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
@@ -110,7 +110,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { claudeHistoryReader } = await import("../src/backend/claude-history");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { importProviderHistory } = await import("../src/backend/provider-history-import");
 
 const unused = () => Effect.die(new Error("The browser is not part of this check."));

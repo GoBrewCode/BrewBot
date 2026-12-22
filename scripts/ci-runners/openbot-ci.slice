@@ -1,5 +1,5 @@
 [Unit]
-Description=OpenBot CI runner VMs
+Description=BrewBot CI runner VMs
 
 [Slice]
 CPUWeight=50

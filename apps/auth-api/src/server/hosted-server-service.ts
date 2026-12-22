@@ -3803,7 +3803,7 @@ export class HostedServerService {
     const sandboxId = row.provider_sandbox_id;
     if (!boat || !sandboxId) return;
     if (row.observed_state !== "running" && !(stopFailing && row.observed_state === "stopping")) return;
-    dependencies.schedule(startOpenBot(boat, row.server_id, sandboxId, "failed stop"));
+    dependencies.schedule(startBrewBot(boat, row.server_id, sandboxId, "failed stop"));
   });
 
   readonly #wakeForClient = Effect.fn("HostedServerService.wakeForClient")(function* (
@@ -3998,7 +3998,7 @@ export class HostedServerService {
       );
       this.#track(row, { name: "hosted_server_action", action: "resized", plan: row.plan, size });
     }
-    if (operationResult2.success) dependencies.schedule(startOpenBot(boat, row.server_id, sandboxId, "held resume"));
+    if (operationResult2.success) dependencies.schedule(startBrewBot(boat, row.server_id, sandboxId, "held resume"));
   });
 
   readonly #observe = Effect.fn("HostedServerService.observe")(function* (
@@ -4408,7 +4408,7 @@ function createRequest(row: HostedServerRow, from: string, claim: string) {
   return {
     type: row.size,
     from,
-    env: { OPENBOT_HOSTED_CLAIM: claim, OPENBOT_HOSTED_HOST_ID: row.server_id },
+    env: { BREWBOT_HOSTED_CLAIM: claim, BREWBOT_HOSTED_HOST_ID: row.server_id },
     ttlSeconds: LEASE_TTL_SECONDS,
     idempotencyKey: row.server_id,
   };
@@ -4506,7 +4506,7 @@ function rateLimitRetryAt(row: HostedServerRow): number {
   return row.updated_at + Math.min(RATE_LIMIT_RETRY_MAX_MS, Math.max(RATE_LIMIT_RETRY_MIN_MS, waited));
 }
 
-const startOpenBot = Effect.fn("HostedServerService.startOpenBot")(function* (
+const startBrewBot = Effect.fn("HostedServerService.startBrewBot")(function* (
   boat: BoatClient,
   serverId: string,
   sandboxId: string,

@@ -10,6 +10,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "./brewbot-database";
 import {
   databaseRow,
   databaseRows,
@@ -18,7 +19,6 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "./database/database-rows";
-import type { BrewBotDatabase } from "./openbot-database";
 
 export class TeamChatStore {
   constructor(readonly database: BrewBotDatabase) {}

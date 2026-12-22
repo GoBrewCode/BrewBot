@@ -5,5 +5,5 @@ export interface VoicePort {
 }
 
 export function voicePort(): VoicePort {
-  return window.openbot;
+  return window.brewbot;
 }

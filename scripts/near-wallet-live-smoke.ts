@@ -22,7 +22,7 @@ import { NearWalletStore } from "../src/main/near-wallet-store";
 import type { SecretCipher } from "../src/main/provider-credential-store";
 import { KeyedNearGateway } from "./near-wallet-fake-api";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/near-wallet-live");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/near-wallet-live");
 const PAGE_ORIGIN = "https://api.openbot.run";
 const BASE_URL = process.env.NEAR_LIVE_API_URL || undefined;
 const AGENT_ID = "live-smoke-agent";

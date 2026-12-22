@@ -16,13 +16,13 @@ const fakeGrok = join(root, "grok");
 await mkdir(home);
 await writeFile(controlPath, JSON.stringify({ partial: 0 }));
 await installFakeAgent(fakeGrok, "grok-partial-list", { FAKE_CONTROL: controlPath, FAKE_LOG: logPath });
-Object.assign(process.env, { HOME: home, OPENBOT_GROK_PATH: fakeGrok });
+Object.assign(process.env, { HOME: home, BREWBOT_GROK_PATH: fakeGrok });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type SetupLine = { event: string; models: string[]; cwd: string; pid: number };
 type RestartLog = () => Promise<SetupLine[]>;
@@ -144,7 +144,7 @@ try {
 
   const once = await restartGrok(agent.workspacePath, Number.MAX_SAFE_INTEGER, { markLists: true });
   const startMark = await waitFor("the first list of the start", async () => listMark());
-  await waitFor("OpenBot to read the list again", async () => {
+  await waitFor("BrewBot to read the list again", async () => {
     const mark = listMark();
     return mark !== undefined && mark !== startMark;
   });
@@ -162,7 +162,7 @@ try {
 } finally {
   await runCauseEffect(agents.stop()).catch(() => {});
   database.close();
-  const output = resolve(import.meta.dirname, "../.openbot-build/grok-partial-model-list-e2e");
+  const output = resolve(import.meta.dirname, "../.brewbot-build/grok-partial-model-list-e2e");
   process.stdout.write(await writeProviderReport(output, report));
   await rm(root, { force: true, recursive: true });
   if (!report.passed) process.exitCode = 1;

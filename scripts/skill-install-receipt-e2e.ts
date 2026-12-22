@@ -19,7 +19,7 @@ const fixture = {
 const sum = (body: Uint8Array) => createHash("sha256").update(body).digest("hex");
 const request = { agentId: "editor", skillId: "weekly-brief" };
 const locations = [".claude", ".agents"];
-const lock = ".openbot/skills-lock.json";
+const lock = ".brewbot/skills-lock.json";
 
 function editor(workspacePath: string): AgentSummary {
   return {
@@ -227,7 +227,7 @@ for (const [scenario, name] of Object.entries(scenarios)) {
 }
 const status = cases.some((item) => item.reason) ? "fail" : "pass";
 const output = JSON.stringify({ status, cases }, null, 2);
-await mkdir(".openbot-build", { recursive: true });
-await writeFile(".openbot-build/skill-install-receipt-e2e.json", `${output}\n`);
+await mkdir(".brewbot-build", { recursive: true });
+await writeFile(".brewbot-build/skill-install-receipt-e2e.json", `${output}\n`);
 process.stdout.write(`${output}\n`);
 if (status === "fail") process.exitCode = 1;

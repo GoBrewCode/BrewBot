@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { ThreadFileHistory } from "../src/backend/agent/thread-file-history";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { THREAD_FILE_HISTORY_THREAD_LIMIT } from "../src/backend/database/thread-file-history";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { resolveWorkspaceFile } from "../src/backend/workspace-paths";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-file-history-restart-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-file-history-restart-e2e");
 const root = await realpath(await mkdtemp(join(tmpdir(), "openbot-thread-file-history-")));
 const userData = join(root, "user-data");
 const workspacePath = join(root, "agents", "chief");

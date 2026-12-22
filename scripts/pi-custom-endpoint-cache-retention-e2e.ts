@@ -9,9 +9,9 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-custom-endpoint-cache-retention-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-custom-endpoint-cache-retention-e2e");
 const PI =
-  process.env.OPENBOT_REAL_PI_PATH ?? join(homedir(), ".config/OpenBot/provider-runtimes/pi/linux-x64/1.6.0/bin/pi");
+  process.env.BREWBOT_REAL_PI_PATH ?? join(homedir(), ".config/BrewBot/provider-runtimes/pi/linux-x64/1.6.0/bin/pi");
 const MODEL = "lab-model";
 
 interface CaseReport {
@@ -124,7 +124,7 @@ async function runCase(ttl: PromptCacheTtl, baseUrl: string): Promise<void> {
 }
 
 try {
-  if (!existsSync(PI)) throw new Error(`No Pi binary at ${PI}. Set OPENBOT_REAL_PI_PATH.`);
+  if (!existsSync(PI)) throw new Error(`No Pi binary at ${PI}. Set BREWBOT_REAL_PI_PATH.`);
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("The test endpoint has no port.");

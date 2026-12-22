@@ -6,12 +6,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { AGENT_REASONING_EFFORTS, type AgentSummary } from "@brewbot/contracts/ipc";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { AgentModelChange } from "../src/backend/database/agent-roster";
 import { databaseRows, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/roster-event-prune-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/roster-event-prune-e2e");
 const LEGACY_WRITES = 50;
 const root = await mkdtemp(join(tmpdir(), "openbot-roster-event-prune-"));
 const userData = join(root, "user-data");

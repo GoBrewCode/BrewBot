@@ -21,7 +21,7 @@ export interface HostDefaultProviderSetting extends HostDefaultProvider {
 export function createHostDefaultProvider(
   source: () => HostDefaultProviderSource | undefined,
 ): () => HostDefaultProviderSetting | undefined {
-  const calls = (): HostDefaultProviderCalls => source()?.calls ?? window.openbot.providerAdmin;
+  const calls = (): HostDefaultProviderCalls => source()?.calls ?? window.brewbot.providerAdmin;
   const [value, setValue] = createSignal<HostDefaultProvider | null>(null);
   let generation = 0;
 

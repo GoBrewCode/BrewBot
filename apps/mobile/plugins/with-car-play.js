@@ -7,11 +7,11 @@ const CAR_PLAY_ROLE = "CPTemplateApplicationSceneSessionRoleApplication";
 const CAR_PLAY_SCENE = {
   UISceneClassName: "CPTemplateApplicationScene",
   UISceneConfigurationName: "CarPlay",
-  UISceneDelegateClassName: "OpenBotCarPlaySceneDelegate",
+  UISceneDelegateClassName: "BrewBotCarPlaySceneDelegate",
 };
-const MARKER = "OpenBotHeadlessReact";
+const MARKER = "BrewBotHeadlessReact";
 const ANDROID_AUTO_ENTRIES = {
-  service: ["run.openbot.car.OpenBotCarAppService"],
+  service: ["run.brewbot.car.BrewBotCarAppService"],
   "meta-data": ["com.google.android.gms.car.application", "androidx.car.app.minCarApiLevel"],
 };
 const CLASS_LINE = "class SceneDelegate: ExpoAppSceneDelegate {";
@@ -22,8 +22,8 @@ const ADOPTING_OVERRIDE = `
     willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
   ) {
-    guard let windowScene = scene as? UIWindowScene, let rootView = OpenBotHeadlessReact.adopt() else {
-      OpenBotHeadlessReact.phoneStarted = true
+    guard let windowScene = scene as? UIWindowScene, let rootView = BrewBotHeadlessReact.adopt() else {
+      BrewBotHeadlessReact.phoneStarted = true
       super.scene(scene, willConnectTo: session, options: connectionOptions)
       return
     }
@@ -53,8 +53,8 @@ const ADOPTING_OVERRIDE = `
 
 const HEADLESS_REACT = `
 @MainActor
-@objc(OpenBotHeadlessReact)
-final class OpenBotHeadlessReact: NSObject {
+@objc(BrewBotHeadlessReact)
+final class BrewBotHeadlessReact: NSObject {
   static var phoneStarted = false
   private static var rootView: UIView?
 
@@ -148,7 +148,7 @@ function removeAndroidAuto(manifest) {
 
 /** @type {import('expo/config-plugins').ConfigPlugin} */
 const withoutAndroidAuto = (config) =>
-  process.env.OPENBOT_ANDROID_AUTO === "0"
+  process.env.BREWBOT_ANDROID_AUTO === "0"
     ? withAndroidManifest(config, (mod) => {
         mod.modResults = removeAndroidAuto(mod.modResults);
         return mod;

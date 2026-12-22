@@ -20,7 +20,7 @@ import {
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-account-revoke-sweep");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-account-revoke-sweep");
 const UNSET_FIXTURE = join(import.meta.dirname, "host-d1-account-revoke-sweep.unset.json");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");

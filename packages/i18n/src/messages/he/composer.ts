@@ -73,7 +73,7 @@ export const messages = {
   "composer.voice.requesting": "מבקש גישה למיקרופון",
   "composer.voice.transcribing": "מתמלל הנחיה קולית",
   "composer.voice.start": "יצירת הנחיה בקול",
-  "composer.voice.blocked": "הגישה למיקרופון חסומה. יש לאפשר ל-OpenBot להשתמש במיקרופון בהגדרות המערכת.",
+  "composer.voice.blocked": "הגישה למיקרופון חסומה. יש לאפשר ל-BrewBot להשתמש במיקרופון בהגדרות המערכת.",
   "composer.voice.noMicrophone": "אין מיקרופון זמין.",
   "composer.voice.startFailed": "BrewBot לא הצליח להתחיל הקלטת קול.",
   "composer.voice.microphoneUnavailable":

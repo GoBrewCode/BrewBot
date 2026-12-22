@@ -10,7 +10,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-downgraded-session-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-downgraded-session-e2e");
 
 interface LogEntry {
   event: "session/resume" | "session/load" | "session/list";

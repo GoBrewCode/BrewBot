@@ -15,7 +15,7 @@ import {
   sendPrivateEmail,
 } from "../src/server/smtp-email-delivery";
 
-const OUT = resolve(import.meta.dirname, "../../../.openbot-build/smtp-stall-e2e.json");
+const OUT = resolve(import.meta.dirname, "../../../.brewbot-build/smtp-stall-e2e.json");
 const CONFIG = {
   host: "relay.example.com",
   port: 465,
@@ -345,7 +345,7 @@ try {
   assert.deepEqual(fellBack.events, ["email_sent:rate_limited:primary", "email_fallback_sent:accepted:smtp_refused"]);
   const [fallbackMessage] = fallbackMessages;
   assert(fallbackMessage);
-  assert.deepEqual(fallbackMessage.from, { name: "OpenBot", email: CONFIG.from });
+  assert.deepEqual(fallbackMessage.from, { name: "BrewBot", email: CONFIG.from });
   assert.equal(fallbackMessage.to, "user@example.com");
   assert(fallbackMessage.text?.includes("ABCD-EFGH"), "the fallback must carry the sign-in code");
   assert(fallbackMessage.html?.includes("ABCD-EFGH"), "the fallback must carry the sign-in code");
@@ -420,7 +420,7 @@ try {
   assert.equal(overflowLimited.result, "sent");
   assert.equal(overflowLimited.connections, 2);
   assert.equal(overflowLimited.fallbackSends, 1);
-  assert.deepEqual(overflowFallbackMessages[0]?.from, { name: "OpenBot", email: CONFIG.from });
+  assert.deepEqual(overflowFallbackMessages[0]?.from, { name: "BrewBot", email: CONFIG.from });
   assert.deepEqual(overflowLimited.events, [
     "email_sent:rate_limited:primary",
     "email_sent:rate_limited:overflow",

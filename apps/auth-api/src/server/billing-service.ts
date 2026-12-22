@@ -683,7 +683,7 @@ export class BillingService {
       const line = configured
         ? {
             inlinePrice: {
-              productName: `OpenBot · ${configured.location.code} · ${configured.machine.cpu} vCPU · ${configured.machine.ram} GB RAM · ${configured.storageGb} GB NVMe`,
+              productName: `BrewBot · ${configured.location.code} · ${configured.machine.cpu} vCPU · ${configured.machine.ram} GB RAM · ${configured.storageGb} GB NVMe`,
               amount,
               interval: request.interval,
             },
@@ -827,7 +827,7 @@ export class BillingService {
         dependencies.stripe.createCheckoutSession({
           customerId,
           inlinePrice: {
-            productName: `OpenBot ${request.plan.name}`,
+            productName: `BrewBot ${request.plan.name}`,
             amount: request.plan.amount,
             interval: request.plan.interval,
           },
@@ -1640,7 +1640,7 @@ export class BillingService {
           ? planLookupKey(price)
           : null;
     if (!key || !isBillingCurrency(currency) || !isOneOf(BILLING_SUBSCRIPTION_STATUSES, subscription.status)) {
-      console.warn("billing: subscription is not an OpenBot plan", { subscriptionId });
+      console.warn("billing: subscription is not an BrewBot plan", { subscriptionId });
       return null;
     }
     const ownerId = yield* this.#subscriptionOwner(subscription, customerId);
@@ -1971,7 +1971,7 @@ export class BillingService {
         )
       : null;
     if (!user) {
-      console.warn("billing: subscription names no OpenBot account", { subscriptionId: subscription.id });
+      console.warn("billing: subscription names no BrewBot account", { subscriptionId: subscription.id });
       return null;
     }
     const now = dependencies.now();

@@ -24,13 +24,13 @@ import { McpHostSignIns } from "../src/main/mcp-host-sign-ins";
 import { SignInRelayHost } from "../src/main/sign-in-relay-host";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/mcp-sign-in-hosted-return-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/mcp-sign-in-hosted-return-e2e");
 const MEMBER = "member-1";
 const LOOPBACK = "http://127.0.0.1:28417/mcp-auth";
 const TOOLS = ["search_profiles", "read_posts"];
 const POLL_MS = 50;
 const PAGE_TIMEOUT_MS = 60_000;
-const browserExecutable = process.env.OPENBOT_E2E_BROWSER;
+const browserExecutable = process.env.BREWBOT_E2E_BROWSER;
 
 interface FakeServer {
   url: string;
@@ -414,7 +414,7 @@ async function chatPasteCase(): Promise<CaseResult> {
 async function browserCase(origin: string): Promise<CaseResult> {
   const t = translateFor("en");
   const entry: CaseResult = {
-    name: "browser: the web return page gives the sign-in to an open OpenBot tab, or shows the address to copy",
+    name: "browser: the web return page gives the sign-in to an open BrewBot tab, or shows the address to copy",
     registrations: [],
     pageRedirect: null,
     tokenRedirects: [],
@@ -456,7 +456,7 @@ async function browserCase(origin: string): Promise<CaseResult> {
     await noSignIn.goto(`${origin}${MCP_SIGN_IN_RETURN_PATHS.web}?state=nothing`, { timeout: PAGE_TIMEOUT_MS });
     await noSignIn.getByText(t("error.mcp.redirectNotSignIn")).waitFor({ timeout: PAGE_TIMEOUT_MS });
     entry.detail = { received, shownAddress, fallbackShowsAddress: fallbackText.includes("state=alone-state") };
-    check(entry, received === JSON.stringify([{ state: "browser-state", query }]), `the OpenBot tab got ${received}`);
+    check(entry, received === JSON.stringify([{ state: "browser-state", query }]), `the BrewBot tab got ${received}`);
     check(entry, !shownAddress.includes("code="), "the page kept the code in its address bar");
     check(entry, entry.detail.fallbackShowsAddress === true, "the fallback does not show the address to copy");
     return entry;

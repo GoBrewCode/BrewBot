@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/subagent-progress-emit-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/subagent-progress-emit-e2e");
 const SEEDED_MESSAGES = 150;
 const PROGRESS_UPDATES = 200;
 const STEADY_UPDATES = 6;

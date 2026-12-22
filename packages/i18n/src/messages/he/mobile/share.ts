@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/share";
 export const messages = {
   "mobile.share.signInTitle": "התחברות לצורך שיתוף",
   "mobile.share.signInDescription":
-    "יש לסרוק את קוד ה-QR ב-OpenBot במחשב. לאחר מכן אפשר לבחור את הסוכן או הערוץ שיקבלו את מה ששיתפת.",
+    "יש לסרוק את קוד ה-QR ב-BrewBot במחשב. לאחר מכן אפשר לבחור את הסוכן או הערוץ שיקבלו את מה ששיתפת.",
   "mobile.share.reading": "קורא את מה ששיתפת…",
   "mobile.share.readFailedTitle": "לא ניתן לקרוא את התוכן ששותף",
   "mobile.share.readFailed": "BrewBot לא הצליח לקרוא את מה ששיתפת. יש לשתף שוב.",

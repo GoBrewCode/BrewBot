@@ -21,7 +21,7 @@ export function createProviderPromptSuggestions(
   status: () => unknown,
 ): () => ProviderSwitchSetting | undefined {
   const { t } = useText();
-  const calls = (): HostPromptSuggestionsCalls => source()?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostPromptSuggestionsCalls => source()?.calls ?? window.brewbot.hostAdmin;
   const setting = createHostSetting<boolean, boolean>({
     serverId: () => source()?.serverId,
     status,

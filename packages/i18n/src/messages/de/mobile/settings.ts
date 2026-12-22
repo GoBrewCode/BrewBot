@@ -571,7 +571,7 @@ export const messages = {
   "mobile.settings.voice.models.noMatches": "Kein Modell passt zur Suche.",
   "mobile.settings.voice.models.noSuggested": "Kein Modell hier kann alle deine Sprachen gut.",
   "mobile.settings.voice.models.gradeHelp":
-    "Die Noten sind OpenBots Einschätzung, wie gut ein Modell jede deiner Sprachen kann, von A (am besten) bis C. Bei 3 oder mehr Sprachen zeigt die Zeile die schwächste Note. Ein Strich bedeutet, dass das Modell die Sprache nicht unterstützt.",
+    "Die Noten sind BrewBots Einschätzung, wie gut ein Modell jede deiner Sprachen kann, von A (am besten) bis C. Bei 3 oder mehr Sprachen zeigt die Zeile die schwächste Note. Ein Strich bedeutet, dass das Modell die Sprache nicht unterstützt.",
   "mobile.settings.voice.models.gradeUnknown": "hängt vom Server ab",
   "mobile.settings.voice.models.notSupported": "nicht unterstützt",
   "mobile.settings.voice.models.allLanguages": "Alle",

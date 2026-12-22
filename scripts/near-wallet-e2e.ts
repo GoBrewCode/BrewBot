@@ -39,7 +39,7 @@ import {
   withDeadline,
 } from "./near-wallet-fake-api";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/near-wallet-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/near-wallet-e2e");
 const AGENT_A = "agent-a";
 const AGENT_B = "agent-b";
 const DOMAIN = "api.example.com";

@@ -14,7 +14,7 @@ import { createRemoteFileSender } from "../packages/team-client/src/file-upload"
 
 const UPLOAD_IDLE_MS = 60_000;
 const FILE_BYTES = 3 * 1024 * 1024;
-const reportDirectory = join(process.cwd(), ".openbot-build", "upload-background-stall");
+const reportDirectory = join(process.cwd(), ".brewbot-build", "upload-background-stall");
 
 const realSetTimeout = globalThis.setTimeout;
 const realClearTimeout = globalThis.clearTimeout;

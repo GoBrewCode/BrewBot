@@ -58,7 +58,7 @@ export function ServerUpdatePanel(
   props: ServerUpdateOptions & { serverId: string; hostName: string; actionsAvailable: boolean },
 ) {
   const { t, format, errorMessage } = useText();
-  const calls = (): HostUpdateCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostUpdateCalls => props.calls ?? window.brewbot.hostAdmin;
   const [release, setRelease] = createSignal<HostReleaseStatus | null>(null);
   const [status, setStatus] = createSignal<HostUpdateStatus | null>(null);
   const [earlyAccess, setEarlyAccess] = createSignal<HostUpdateEarlyAccess | null>(null);

@@ -6,7 +6,7 @@ import { ImapFlow } from "imapflow";
 import { createEmailService } from "../src/main/email/email-service";
 import { createGitHubRest } from "../src/main/github-rest";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/follow-up-sources-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/follow-up-sources-e2e");
 mkdirSync(output, { recursive: true });
 const checks: string[] = [];
 function pass(name: string) {

@@ -19,7 +19,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-missing-session-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-missing-session-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-missing-session-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -30,7 +30,7 @@ const CLAUDE_MODEL = defaultProviderModel("claude");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -38,7 +38,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -306,7 +306,7 @@ async function checkRecovery(label: string, agentId: string, lost: string) {
   const replacement = activeSession(agentId);
   check(`${label}: the message after the lost session completes`, first.status === "completed", first);
   check(
-    `${label}: OpenBot tried to resume the lost session once`,
+    `${label}: BrewBot tried to resume the lost session once`,
     firstSpawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns: firstSpawns },
   );

@@ -283,7 +283,7 @@ async function send(request: ShareSendRequest): Promise<void> {
           );
           const { minimum, maximum } = compatibility.protocol;
           if (minimum > TEAM_PROTOCOL_V3 || maximum < TEAM_PROTOCOL_V3) {
-            throw new ShareStageError("compatibility", "The server needs another OpenBot version.");
+            throw new ShareStageError("compatibility", "The server needs another BrewBot version.");
           }
           if (request.channelId && !compatibility.capabilities.includes(CHANNEL_CHATS_CAPABILITY)) {
             throw new ShareStageError("compatibility", "The server does not have channels.");

@@ -4,38 +4,38 @@ export function WhatsAppAIAgent() {
   return (
     <>
       <p>
-        OpenBot can link a WhatsApp number to the computer or server that runs your agents. You then send a task from
+        BrewBot can link a WhatsApp number to the computer or server that runs your agents. You then send a task from
         WhatsApp on your phone, and an agent answers in the same chat. You can also let selected contacts and groups
         give work to your agents, and send the results of routines to a WhatsApp chat.
       </p>
       <p>
-        The messages go directly between OpenBot and WhatsApp. No OpenBot service sees them. The AI provider of the
+        The messages go directly between BrewBot and WhatsApp. No BrewBot service sees them. The AI provider of the
         agent gets the messages that it needs for the task.
       </p>
 
       <h2>Before you start: personal number or a separate number</h2>
       <p>
-        OpenBot links to WhatsApp as a linked device, as WhatsApp Web does. WhatsApp does not officially support this
-        kind of client, and it can block numbers that it sees as automated. A number that you use only for OpenBot is
+        BrewBot links to WhatsApp as a linked device, as WhatsApp Web does. WhatsApp does not officially support this
+        kind of client, and it can block numbers that it sees as automated. A number that you use only for BrewBot is
         safer than your personal number.
       </p>
       <p>When you link a number, you choose its kind:</p>
       <ul>
         <li>
           <strong>My personal number.</strong> Only your “Message yourself” chat and the contacts and groups that you
-          allow reach OpenBot. Other people get no reply, and your normal chats stay as they are.
+          allow reach BrewBot. Other people get no reply, and your normal chats stay as they are.
         </li>
         <li>
-          <strong>A number only for OpenBot.</strong> Your “Message yourself” chat and the people that you allow reach
-          OpenBot. When an unknown person writes, OpenBot replies with a code. The person gives you the code, and you
-          approve them in OpenBot.
+          <strong>A number only for BrewBot.</strong> Your “Message yourself” chat and the people that you allow reach
+          BrewBot. When an unknown person writes, BrewBot replies with a code. The person gives you the code, and you
+          approve them in BrewBot.
         </li>
       </ul>
 
-      <h2>Link WhatsApp to OpenBot</h2>
+      <h2>Link WhatsApp to BrewBot</h2>
       <ol>
         <li>
-          In OpenBot, open <strong>Marketplace</strong>, then <strong>Apps</strong>, then <strong>WhatsApp</strong>, and
+          In BrewBot, open <strong>Marketplace</strong>, then <strong>Apps</strong>, then <strong>WhatsApp</strong>, and
           select <strong>Link WhatsApp</strong>.
         </li>
         <li>Select the kind of number.</li>
@@ -67,8 +67,8 @@ export function WhatsAppAIAgent() {
         for example a research agent or a coding agent, and then answers in WhatsApp with the result.
       </p>
       <p>
-        While the agent works, OpenBot reacts with 👀 to the message, and with ✅ when the answer is ready. In your
-        “Message yourself” chat and on a number only for OpenBot, a “Working on it…” message shows and changes to the
+        While the agent works, BrewBot reacts with 👀 to the message, and with ✅ when the answer is ready. In your
+        “Message yourself” chat and on a number only for BrewBot, a “Working on it…” message shows and changes to the
         answer. You can turn off the reactions and this message in the WhatsApp settings.
       </p>
       <p>
@@ -85,7 +85,7 @@ export function WhatsAppAIAgent() {
       <p>
         In a group, the agents answer only when someone mentions the linked number or replies to one of its messages. To
         let your agents read a chat but never write in it, set the contact or group to <strong>Read only</strong>.
-        OpenBot then saves the messages of that chat, with their authors and files, so that your agents can read them.
+        BrewBot then saves the messages of that chat, with their authors and files, so that your agents can read them.
         It sends no replies, no reactions and no “Working on it…” messages there.
       </p>
 
@@ -100,7 +100,7 @@ export function WhatsAppAIAgent() {
       <p>
         WhatsApp also works when your agents run on a server, such as an{" "}
         <Link to="/guides/$slug" params={{ slug: "openbot-hosted-servers" }}>
-          OpenBot hosted server
+          BrewBot hosted server
         </Link>{" "}
         or your own VPS. An owner or an admin links the number from their own computer or from the web app. The server
         makes the QR code or the pairing code, and your screen shows it. The server then answers in WhatsApp while your
@@ -109,12 +109,12 @@ export function WhatsAppAIAgent() {
 
       <h2>When WhatsApp needs attention</h2>
       <p>
-        When OpenBot cannot reach WhatsApp on a number, the number shows <strong>Needs attention</strong> in
-        Marketplace. Select <strong>Reconnect</strong>. If WhatsApp removed OpenBot from the linked devices, select{" "}
+        When BrewBot cannot reach WhatsApp on a number, the number shows <strong>Needs attention</strong> in
+        Marketplace. Select <strong>Reconnect</strong>. If WhatsApp removed BrewBot from the linked devices, select{" "}
         <strong>Link again</strong>. Use <strong>Pause</strong> to stop the answers for a time, and{" "}
         <strong>Disconnect</strong> to remove the number.
       </p>
-      <p>OpenBot can also answer in Slack, Discord and Telegram. The same team of agents works in each app.</p>
+      <p>BrewBot can also answer in Slack, Discord and Telegram. The same team of agents works in each app.</p>
     </>
   );
 }

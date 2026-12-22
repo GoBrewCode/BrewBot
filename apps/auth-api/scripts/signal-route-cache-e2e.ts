@@ -10,7 +10,7 @@ import type { ProbeOptions, ProbeRequest } from "./signal-route-cache-worker";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "signal-route-cache");
+const OUT = join(ROOT, ".brewbot-build", "signal-route-cache");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "signal-route-cache-worker.ts");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");

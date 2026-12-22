@@ -12,7 +12,7 @@ import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "revocation-latency-e2e");
+const OUT = join(ROOT, ".brewbot-build", "revocation-latency-e2e");
 const MIGRATIONS = join(SOURCE, "migrations");
 const GATE_MS = 2_000;
 const WAIT_MS = 10_000;

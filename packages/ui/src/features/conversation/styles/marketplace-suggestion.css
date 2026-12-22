@@ -72,7 +72,7 @@
   cursor: default;
 }
 
-:root[data-openbot-color-scheme="light"]
+:root[data-brewbot-color-scheme="light"]
   .marketplace-suggestion
   .marketplace-suggestion-button.ui-button[data-state="connected"] {
   background: var(--brewbot-success-text);

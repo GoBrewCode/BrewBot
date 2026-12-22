@@ -8,7 +8,7 @@ import { CONTABO_SELF_PREPARE_STALE_MS, refillContaboPool } from "../src/server/
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "hosted-pool-refill-e2e");
+const OUT = join(ROOT, ".brewbot-build", "hosted-pool-refill-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const MINUTE = 60_000;
 const OPERATOR_KEYS = ["ssh-ed25519 AAAAoperatorOne one", "ssh-ed25519 AAAAoperatorTwo two"];

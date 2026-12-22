@@ -1,6 +1,6 @@
 import type { BloubAvatarProfile } from "@brewbot/ui/bloub-avatar";
 import { tintRamp } from "@norbert_bodziony/bloub/plush";
-import brewBotMark from "../../assets/felt-card/openbot-mark.svg?url";
+import brewBotMark from "../../assets/felt-card/brewbot-mark.svg?url";
 import { CARD_PLACEMENTS, type CardArt, cardShadowColor, loadCardImage } from "./card-art";
 
 const WORLDS = import.meta.glob<string>("../../assets/felt-card/world/*.webp", {

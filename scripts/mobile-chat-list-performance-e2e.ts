@@ -12,7 +12,7 @@ import {
   withQuestionContext,
 } from "../apps/mobile/src/features/chat/model/chat-messages";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mobile-chat-list-performance");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mobile-chat-list-performance");
 const REPORT = resolve(OUT, "report.json");
 const MESSAGE_COUNT = 2000;
 const CHUNK_COUNT = 200;

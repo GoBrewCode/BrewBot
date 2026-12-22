@@ -27,7 +27,7 @@ const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
 const label = argument("label") ?? "baseline";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
+const OUT = resolve(ROOT, ".brewbot-build", NAME, label);
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const clients = new Set((argument("clients") ?? "web,desktop").split(","));
 for (const client of clients)
@@ -483,7 +483,7 @@ function testClientInstance(): DevInstanceRecord {
   assert.equal(
     instances.length,
     1,
-    "Start `OPENBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.",
+    "Start `BREWBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.",
   );
   const [instance] = instances;
   assert.ok(instance);
@@ -583,7 +583,7 @@ async function desktopRuns(): Promise<Run[]> {
   const instance = testClientInstance();
   const userData = join(resolveDevelopmentAppDataRoot(), instance.profile);
   const syncPath = join(userData, SYNC_FILE);
-  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with OPENBOT_DEV_SYNC_PROFILE=1.`);
+  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with BREWBOT_DEV_SYNC_PROFILE=1.`);
   const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
@@ -751,7 +751,7 @@ if (clients.has("desktop-start")) all.push(...(await desktopStartRuns()));
 for (const run of all) assertNoIds(run);
 for (const roundTrip of desktopRoundTrips)
   if (roundTrip !== latencyMs)
-    logger.warn(`The test client runs with OPENBOT_DEV_RTT_MS=${roundTrip}, not --latency=${latencyMs}.`);
+    logger.warn(`The test client runs with BREWBOT_DEV_RTT_MS=${roundTrip}, not --latency=${latencyMs}.`);
 
 const byClient = new Map<Client, Run[]>();
 for (const run of all) byClient.set(run.client, [...(byClient.get(run.client) ?? []), run]);

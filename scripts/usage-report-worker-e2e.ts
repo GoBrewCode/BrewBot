@@ -6,13 +6,13 @@ import { join, resolve } from "node:path";
 import type { HostAnalyticsInput } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { build } from "esbuild";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { memberMessageStats } from "../src/backend/database/usage-report";
 import { readMemberMessageStatsInWorker, readUsageReportInWorker } from "../src/backend/database/usage-report-reader";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/usage-report-worker-e2e");
+const OUT = join(ROOT, ".brewbot-build/usage-report-worker-e2e");
 const DAY_MS = 86_400_000;
 const RECORDS = 60_000;
 const ACTIVITY = 30_000;

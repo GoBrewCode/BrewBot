@@ -32,7 +32,7 @@ function loadXlibOnce(): Xlib | null {
   try {
     const koffi: typeof Koffi = requireModule("koffi");
     const library = koffi.load("libX11.so.6");
-    const clientMessage = koffi.struct("OpenBotXClientMessageEvent", {
+    const clientMessage = koffi.struct("BrewBotXClientMessageEvent", {
       type: "int",
       serial: "unsigned long",
       send_event: "int",
@@ -42,7 +42,7 @@ function loadXlibOnce(): Xlib | null {
       format: "int",
       data: koffi.array("long", 5),
     });
-    const event = koffi.union("OpenBotXEvent", {
+    const event = koffi.union("BrewBotXEvent", {
       xclient: clientMessage,
       pad: koffi.array("long", X_EVENT_SIZE_IN_LONGS),
     });

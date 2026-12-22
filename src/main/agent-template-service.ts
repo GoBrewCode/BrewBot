@@ -70,7 +70,7 @@ function snapshotProblemText(problem: AgentTemplateSnapshotProblem): string {
   }
 }
 
-const SKILL_STAGING = ".openbot/template-skills";
+const SKILL_STAGING = ".brewbot/template-skills";
 
 interface AgentTemplateAuth {
   requestAuthorized<T>(

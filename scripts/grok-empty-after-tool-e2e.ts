@@ -7,7 +7,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-empty-after-tool-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-empty-after-tool-e2e");
 
 interface Report {
   passed: boolean;

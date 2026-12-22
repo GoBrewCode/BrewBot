@@ -30,5 +30,5 @@ export interface TurnsPort {
 }
 
 export function turnsPort(): TurnsPort {
-  return window.openbot;
+  return window.brewbot;
 }

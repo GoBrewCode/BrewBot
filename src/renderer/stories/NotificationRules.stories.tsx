@@ -9,7 +9,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_SERVERS } from "../src/preview/fixtures";
 import type { MockChannelSeed } from "../src/preview/mock-channels";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 import { SettingsPageStory } from "./settings-page-story";
 
 const storyLocalServer = requireFixture(STORY_SERVERS[0], "local server");
@@ -66,11 +66,11 @@ function NotificationRulesStory(props: {
   focusServerId?: string;
   load?: RulesLoad;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot({ channels: storyChannels });
   const load = props.load ?? "ready";
   const getRules = mock.api.agent.getNotificationRules;
-  window.openbot = {
+  window.brewbot = {
     ...mock.api,
     agent: {
       ...mock.api.agent,
@@ -84,7 +84,7 @@ function NotificationRulesStory(props: {
   onCleanup(() => {
     mock.dispose();
     toast.dismiss();
-    if (window.openbot !== previousApi) window.openbot = previousApi;
+    if (window.brewbot !== previousApi) window.brewbot = previousApi;
   });
   const [value, setValue] = createSignal<GeneralSettingsValue>({ ...DEFAULT_GENERAL_SETTINGS });
   return (
@@ -98,7 +98,7 @@ function NotificationRulesStory(props: {
               open
               value={value()}
               onValueChange={setValue}
-              appInfo={{ name: "OpenBot", version: "0.2.1", platform: "darwin", variant: "dev" }}
+              appInfo={{ name: "BrewBot", version: "0.2.1", platform: "darwin", variant: "dev" }}
               servers={props.servers}
               onSetServerNotificationLevel={async () => undefined}
               onSetServerMuted={async () => undefined}

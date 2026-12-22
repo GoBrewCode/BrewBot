@@ -25,12 +25,12 @@ const { LOCAL_SERVERS_FILE } = await import("../src/main/local-servers/local-ser
 const { LocalServers } = await import("../src/main/local-servers/local-servers");
 const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/local-server-feedback-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/local-server-feedback-e2e");
 const API_ORIGIN = "https://api.openbot.run";
 const DEADLINE_MS = 60_000;
 const SIGNED_IN_FILE = "signed-in.json";
 const SIGNED_OUT_FILE = "signed-out.json";
-const EXCHANGE_DIRECTORY = "OPENBOT_FEEDBACK_E2E_EXCHANGE";
+const EXCHANGE_DIRECTORY = "BREWBOT_FEEDBACK_E2E_EXCHANGE";
 
 interface AccountCall {
   path: string;

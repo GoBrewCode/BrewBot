@@ -30,7 +30,7 @@ export function safeStorageCipher(
 
 export function centralAuthApiUrl(): string {
   return readCentralAuthApiUrl(
-    process.env.OPENBOT_AUTH_API_URL,
+    process.env.BREWBOT_AUTH_API_URL,
     app.isPackaged ? "https://api.openbot.run" : "http://127.0.0.1:3100",
   );
 }
@@ -42,7 +42,7 @@ export function createCentralAuthManager(options: {
   const apiUrl = centralAuthApiUrl();
   return new CentralAuthManager({
     apiUrl,
-    mobileConnectApiUrl: readMobileConnectApiUrl(process.env.OPENBOT_MOBILE_AUTH_API_URL, apiUrl),
+    mobileConnectApiUrl: readMobileConnectApiUrl(process.env.BREWBOT_MOBILE_AUTH_API_URL, apiUrl),
     storagePath: join(app.getPath("userData"), CENTRAL_AUTH_FILE),
     fetch: sessionFetch,
     ...safeStorageCipher("error.app.macSecureStorageUnavailable"),

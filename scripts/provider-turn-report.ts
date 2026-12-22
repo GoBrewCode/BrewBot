@@ -86,6 +86,6 @@ export async function providerTurnReport(paths: string[]) {
 
 if (import.meta.main) {
   const paths = process.argv.slice(2);
-  if (!paths.length) throw new Error("Specify one or more OpenBot provider log files.");
+  if (!paths.length) throw new Error("Specify one or more BrewBot provider log files.");
   process.stdout.write(`${JSON.stringify(await providerTurnReport(paths), null, 2)}\n`);
 }

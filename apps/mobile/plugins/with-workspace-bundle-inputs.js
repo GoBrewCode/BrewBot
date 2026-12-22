@@ -11,7 +11,7 @@ const MARKER = "// @generated with-workspace-bundle-inputs";
 const SOURCE_INPUT = '    task.inputs.files(workspaceBundleSources).withPropertyName("workspaceBundleSources")';
 const BUNDLE_INPUTS = `${SOURCE_INPUT}
     task.inputs.property("appEnvironment", providers.environmentVariable("EXPO_PUBLIC_APP_ENV").orElse(""))
-    task.inputs.property("androidTestBrowser", providers.environmentVariable("EXPO_PUBLIC_OPENBOT_ANDROID_TEST_BROWSER").orElse(""))`;
+    task.inputs.property("androidTestBrowser", providers.environmentVariable("EXPO_PUBLIC_BREWBOT_ANDROID_TEST_BROWSER").orElse(""))`;
 
 /** The real directory of the installed package `name`, from the closest `node_modules` link. */
 function packageDirectory(name, from) {

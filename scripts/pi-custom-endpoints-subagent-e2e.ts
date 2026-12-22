@@ -7,7 +7,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import { createPiCustomEndpointExtension } from "../src/backend/pi-custom-endpoints";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-custom-endpoints-subagent");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-custom-endpoints-subagent");
 const KEY = "sk-e2e-subagent-key";
 const REGISTRY_KEY = "pi-subagents.required-child-extensions.v1";
 
@@ -97,7 +97,7 @@ try {
   const stateDirectory = join(root, "state");
   const runner = join(root, "child-runner.mjs");
   await writeFile(runner, CHILD_RUNNER);
-  const asyncEnvironment = environmentWithout(["OPENBOT_PI_CUSTOM_ENDPOINTS"], {});
+  const asyncEnvironment = environmentWithout(["BREWBOT_PI_CUSTOM_ENDPOINTS"], {});
 
   const crashLeftover = join(stateDirectory, "openbot-pi-endpoints-old123");
   const samePidLeftover = join(stateDirectory, `openbot-pi-endpoints-${process.pid}-old456`);
@@ -140,11 +140,11 @@ try {
     ["hades"],
     "An unknown registry must not stop Pi.",
   );
-  assert.equal(foreign.snapshot, null, "OpenBot must not write into a registry version it does not know.");
+  assert.equal(foreign.snapshot, null, "BrewBot must not write into a registry version it does not know.");
 
   const taken = await runChild(runner, extension.path, "taken-session", asyncEnvironment);
-  assert.deepEqual(taken.snapshot, [], "OpenBot must not replace a registration of another host.");
-  assert.equal(taken.afterShutdown, true, "OpenBot must not remove a registration of another host.");
+  assert.deepEqual(taken.snapshot, [], "BrewBot must not replace a registration of another host.");
+  assert.equal(taken.afterShutdown, true, "BrewBot must not remove a registration of another host.");
 
   const parallel = await Promise.all(
     Array.from({ length: 6 }, () => runCauseEffect(createPiCustomEndpointExtension([endpoint], stateDirectory))),

@@ -5,10 +5,10 @@ import { join, resolve } from "node:path";
 import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const directory = resolve(import.meta.dirname, "../.openbot-build/agent-pending-runtime-e2e");
+const directory = resolve(import.meta.dirname, "../.brewbot-build/agent-pending-runtime-e2e");
 const sandbox = await mkdtemp(join(tmpdir(), "openbot-pending-runtime-"));
 const statePath = join(sandbox, "state");
 const homePath = join(sandbox, "home");

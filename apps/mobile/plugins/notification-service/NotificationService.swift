@@ -4,8 +4,8 @@ import Intents
 import os
 import UserNotifications
 
-/// Opens a notification that an OpenBot host sealed, before iOS shows it. The host sends the agent
-/// name and the text through the OpenBot relay and Apple, sealed with keys that only this phone and
+/// Opens a notification that an BrewBot host sealed, before iOS shows it. The host sends the agent
+/// name and the text through the BrewBot relay and Apple, sealed with keys that only this phone and
 /// the host know, so the relay and Apple see the app name only. The app writes the keys of each
 /// server into the App Group (`push-notification-keys.ts`).
 ///
@@ -116,7 +116,7 @@ enum AgentSender {
 
   private static func picture(serverId: String, agentId: String) -> INImage? {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
+      let group = Bundle.main.object(forInfoDictionaryKey: "BrewBotAppGroup") as? String,
       let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group),
       let data = try? Data(contentsOf: container.appendingPathComponent(directoryFile)),
       let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -265,7 +265,7 @@ struct NotificationKeys {
 
   static func appGroupFile(_ name: String) -> URL? {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
+      let group = Bundle.main.object(forInfoDictionaryKey: "BrewBotAppGroup") as? String,
       let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
     else { return nil }
     return container.appendingPathComponent(name)
@@ -352,7 +352,7 @@ enum UnopenedNotifications {
   static let threadIdentifier = "openbot.unopened"
   private static let file = "push-notification-failures.json"
   private static let limit = 50
-  private static let logger = Logger(subsystem: "run.openbot.mobile.NotificationService", category: "notifications")
+  private static let logger = Logger(subsystem: "run.brewbot.mobile.NotificationService", category: "notifications")
 
   static func record(_ reason: UnopenedReason, servers: Int) {
     logger.warning("Notification not opened: \(reason.rawValue, privacy: .public), servers \(servers, privacy: .public)")

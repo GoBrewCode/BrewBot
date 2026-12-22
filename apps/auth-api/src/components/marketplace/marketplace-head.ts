@@ -1,5 +1,5 @@
 import { isNotFound } from "@tanstack/solid-router";
-import { OPENBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "../../lib/site-metadata";
+import { BREWBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "../../lib/site-metadata";
 import { MARKETPLACE_AGENT_SOCIAL_IMAGE, MARKETPLACE_SKILL_SOCIAL_IMAGE } from "../../lib/social-cards";
 import { isMarketplaceMissingData } from "./MarketplaceMissingPage";
 import type { MarketplaceHeadText, MarketplaceListingHeadText } from "./marketplace-page-text";
@@ -11,12 +11,12 @@ function pageMeta(url: string, text: MarketplaceHeadText) {
     { title: text.title },
     { name: "description", content: text.description },
     { property: "og:type", content: "website" },
-    { property: "og:site_name", content: "OpenBot" },
+    { property: "og:site_name", content: "BrewBot" },
     { property: "og:url", content: url },
     { property: "og:title", content: text.title },
     { property: "og:description", content: text.description },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: OPENBOT_X_HANDLE },
+    { name: "twitter:site", content: BREWBOT_X_HANDLE },
     { name: "twitter:title", content: text.title },
     { name: "twitter:description", content: text.description },
   ];
@@ -24,7 +24,7 @@ function pageMeta(url: string, text: MarketplaceHeadText) {
 
 const MARKETPLACE_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/marketplace.jpg",
-  alt: "Your kind of team. Four OpenBot agents in front of a rainbow",
+  alt: "Your kind of team. Four BrewBot agents in front of a rainbow",
 };
 
 export function marketplaceIndexHead(route: string, siteUrl: string, text: MarketplaceHeadText | undefined) {

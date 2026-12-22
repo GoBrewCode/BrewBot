@@ -5,7 +5,7 @@ import { readCreditsCatalog } from "../lib/credits-catalog";
 import { CREDITS_ROUTE } from "../lib/credits-page";
 import { loadPageText } from "../lib/page-text";
 import { loadSiteChrome, siteLocale } from "../lib/site-locale";
-import { OPENBOT_X_HANDLE, pageSocialImageMeta } from "../lib/site-metadata";
+import { BREWBOT_X_HANDLE, pageSocialImageMeta } from "../lib/site-metadata";
 import { CREDITS_SOCIAL_IMAGE } from "../lib/social-cards";
 
 export const Route = createFileRoute("/credits")({
@@ -28,13 +28,13 @@ export const Route = createFileRoute("/credits")({
         { title },
         { name: "description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "OpenBot" },
+        { property: "og:site_name", content: "BrewBot" },
         { property: "og:url", content: url },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         ...image.openGraph,
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:site", content: OPENBOT_X_HANDLE },
+        { name: "twitter:site", content: BREWBOT_X_HANDLE },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
         ...image.twitter,

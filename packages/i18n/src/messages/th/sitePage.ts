@@ -282,7 +282,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "ไม่มีสกิลที่ตรงกับ “{query}”",
   "sitePage.marketplace.emptyApps": "ไม่มีแอปที่ตรงกัน",
   "sitePage.marketplace.breadcrumb": "เส้นทางนำทาง",
-  "sitePage.marketplace.addToOpenBot": "เพิ่มลงใน BrewBot",
+  "sitePage.marketplace.addToBrewBot": "เพิ่มลงใน BrewBot",
   "sitePage.marketplace.addFromApp": "เพิ่ม {name} ได้จากภายใน BrewBot ดาวน์โหลดแอปแล้วเปิดลิงก์นี้อีกครั้ง",
   "sitePage.marketplace.downloadFor": "ดาวน์โหลดสำหรับ {platform}",
   "sitePage.marketplace.copyLink": "คัดลอกลิงก์",
@@ -525,7 +525,7 @@ export const messages = {
   "sitePage.site.cta.title": "พบกับเพื่อนร่วมทีมคนแรกของคุณ",
   "sitePage.site.cta.description":
     "ใช้ Codex, Claude, Gemini, Grok หรือโมเดลของคุณเองด้วยแพ็กเกจที่คุณจ่ายอยู่แล้ว แต่ละตัวมีเวิร์กสเปซและบริบทของตัวเอง งานของคุณอยู่บนคอมพิวเตอร์ของคุณ",
-  "sitePage.site.downloadOpenBot": "ดาวน์โหลด BrewBot",
+  "sitePage.site.downloadBrewBot": "ดาวน์โหลด BrewBot",
   "sitePage.site.contact": "ติดต่อ",
   "sitePage.site.footer.description":
     "เพื่อนร่วมทีม AI ที่อยู่กับคุณตลอดบนคอมพิวเตอร์ของคุณเอง ใช้ Codex, Claude, Gemini, Grok, Muse Code, Pi หรือโมเดลของคุณเองด้วยแพ็กเกจที่คุณจ่ายอยู่แล้ว",

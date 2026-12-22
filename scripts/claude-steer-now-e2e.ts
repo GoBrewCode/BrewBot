@@ -25,7 +25,7 @@ const HELD_WRITE = HELD === "write";
 const HELD_STREAM = HELD === "thinking" || HELD === "reply" || HELD_WRITE;
 const HELD_API_KEY = HELD === "api-key";
 const WAITS_FOR_PERSON = HELD_TAKEOVER || HELD_API_KEY;
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-steer-now-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-steer-now-e2e");
 const REPORT = join(OUT, HELD ? `report-${HELD}.json` : "report.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-steer-now-"));
 const userData = join(root, "user-data");
@@ -81,7 +81,7 @@ function recordHeldTool(notification: AppServerNotification): void {
 }
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -91,7 +91,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -554,7 +554,7 @@ try {
   );
   assert.ok(
     report.turns.every((turn) => turn.status === "completed"),
-    "No OpenBot turn ends as interrupted for a steer.",
+    "No BrewBot turn ends as interrupted for a steer.",
   );
   assert.ok(
     report.deliveries.every((delivery) => delivery.status === "completed"),

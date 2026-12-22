@@ -7,21 +7,21 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-json-tool-call-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-json-tool-call-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-json-tool-call-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeOpenCode = join(root, "opencode");
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const JSON_CALL = '{"function":"websearch","arguments":{"query":"Any work updates today?"}}';
 const JSON_DATA = '{"name":"Alice","age":3}';

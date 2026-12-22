@@ -24,7 +24,7 @@ import { ProtonPassDriver, protonPassRecordSchema } from "../src/main/password-m
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-takeover-deadline-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-takeover-deadline-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const TAB = "tab-1";
@@ -345,7 +345,7 @@ try {
     return answer;
   });
 
-  await step("a code on a page that stayed tells the agent that OpenBot entered and removed it", async () => {
+  await step("a code on a page that stayed tells the agent that BrewBot entered and removed it", async () => {
     submitOutcome = "page-stayed";
     try {
       const shown = count("browser-takeover-requested");
@@ -1294,14 +1294,14 @@ try {
     );
     assert.equal(
       answer.secureInput,
-      "OpenBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
+      "BrewBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
     );
     return answer;
   });
 
   await step("a failed fill with another error tells the agent no page text", async () => {
     const answer = await failedFill("turn-10", new Error(`ERR_ABORTED loading https://example.test/?code=${SECRET}`));
-    assert.equal(answer.secureInput, "OpenBot could not finish entering the value. The page went to the user.");
+    assert.equal(answer.secureInput, "BrewBot could not finish entering the value. The page went to the user.");
     return answer;
   });
 
@@ -1322,7 +1322,7 @@ try {
       cliInstall: null,
       openExternal: async () => {},
       createClient: async () => ({
-        vaults: { list: async () => [{ id: "test", title: "Shared with OpenBot" }] },
+        vaults: { list: async () => [{ id: "test", title: "Shared with BrewBot" }] },
         items: {
           list: async () => [login],
           get: async () => {
@@ -1481,7 +1481,7 @@ try {
             token: "fixture-token",
             encryptionKey: "fixture-key",
             agentName: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with BrewBot"],
             method: "key",
             expiresAt: 1,
             connectedAt: 0,
@@ -1501,7 +1501,7 @@ try {
         },
       });
       await runCauseEffect(protonPass.load());
-      const openBotVault: PasswordVault = {
+      const brewBotVault: PasswordVault = {
         connected: () => true,
         loginsFor: () => Effect.succeed([]),
         secretFor: () => Effect.succeed(null),
@@ -1510,7 +1510,7 @@ try {
         ...registryOptions,
         passwordVault: passwordVaultRouter([
           { prefix: "protonpass:", name: "Proton Pass", vault: protonPass },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: openBotVault },
+          { prefix: "openbot:", name: "the BrewBot Vault", vault: brewBotVault },
         ]),
       });
       try {
@@ -1807,7 +1807,7 @@ try {
   );
 
   await step(
-    "a routine's saved login that OpenBot cannot fill goes back to the agent, with no card (#16283)",
+    "a routine's saved login that BrewBot cannot fill goes back to the agent, with no card (#16283)",
     async () => {
       const vaultEvents: AgentEvent[] = [];
       const attention: string[] = [];
@@ -1838,7 +1838,7 @@ try {
               vaultFillable: true,
               submit: () =>
                 routineFillFails
-                  ? Effect.fail(browserFailure("The secure field changed before OpenBot could enter the value."))
+                  ? Effect.fail(browserFailure("The secure field changed before BrewBot could enter the value."))
                   : Effect.succeed("submitted" as const),
             })),
           beginTakeover: () => Effect.succeed(false),
@@ -2100,7 +2100,7 @@ try {
     return "accept";
   });
 
-  await step("a Bitwarden login that OpenBot skips on the page gets its reason in list_logins (#22427)", async () => {
+  await step("a Bitwarden login that BrewBot skips on the page gets its reason in list_logins (#22427)", async () => {
     const site = "https://accounts.example.test";
     const username = "skipped-user@example.test";
     let sequence = 0;
@@ -2126,7 +2126,7 @@ try {
       findCli: () => Effect.succeed({ executable: "/fixture/bw" }),
       runCli: async (_executable, args) => {
         if (args[0] === "sync") return "Sync complete.";
-        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with BrewBot" }]);
         if (args[1] === "items") return JSON.stringify(items);
         if (args[1] === "item") return JSON.stringify(items.find((entry) => entry.id === args[2]));
         throw new Error(`Unexpected bw call: ${args.join(" ")}`);

@@ -11,13 +11,13 @@ MANIFEST=$KEYRING_HOME/move-manifest
 IMPORT_STATE=/var/lib/openbot-move-import
 OFFER=/etc/openbot-pool
 OFFER_INSTALL=/usr/local/lib/openbot-pool
-UPDATER=/opt/OpenBot/hosted/openbot-hosted-update
+UPDATER=/opt/BrewBot/hosted/openbot-hosted-update
 UPDATER_LOCK=/run/openbot-update.lock
 MACHINE_FAULT_STATUS=3
-DATABASE=$USER_HOME/.config/OpenBot/openbot.db
+DATABASE=$USER_HOME/.config/BrewBot/openbot.db
 CHECKED=(
   "$DATABASE"
-  "$USER_HOME/OpenBot/Shared/Data/agent-data.db"
+  "$USER_HOME/BrewBot/Shared/Data/agent-data.db"
   "$USER_HOME/.config/openbot-hosted/keyring-password"
   "$KEYRING_HOME/keyrings/login.keyring"
 )
@@ -39,13 +39,13 @@ for browser in $BROWSER_HOMES; do
   done
 done
 for cache in "${BROWSER_CACHES[@]}"; do
-  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/$cache"
-    "--exclude=./home/$SERVICE_USER/.config/OpenBot/Partitions/*/$cache")
+  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/BrewBot/$cache"
+    "--exclude=./home/$SERVICE_USER/.config/BrewBot/Partitions/*/$cache")
 done
 MANAGED_PROVIDERS="codex claude grok opencode antigravity cursor cline kimi devin copilot mistral pi muse"
-EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/provider-runtimes/.downloads")
+EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/BrewBot/provider-runtimes/.downloads")
 for provider in $MANAGED_PROVIDERS; do
-  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/provider-runtimes/$provider")
+  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/BrewBot/provider-runtimes/$provider")
 done
 unset browser cache provider
 BASE_IMAGES=" c4ed68db-513f-4b6d-a61a-64b99b0c2a2c 5f37c910-7706-423d-b524-5c66b09885d2
@@ -57,7 +57,7 @@ BASE_IMAGES=" c4ed68db-513f-4b6d-a61a-64b99b0c2a2c 5f37c910-7706-423d-b524-5c66b
   f27f3eeb-e2f4-4d96-9619-d72f13e35dd7 f48f0fb0-3c59-43b4-b447-f69aa4080ea9 f7702e0a-1a08-481c-b8d1-54c52cc43712
   fba0e34a-35a6-453a-b95d-ba4a2eda10db "
 BASE_OPT=" actions-runner ascii ascii-agent ascii-baremetal-setup cmake-3.31.3-linux-x86_64 containerd cursor-agent
-  google gradle-8.12 kimi-code kotlinc moonlight-web OpenBot prime-agent sbt scala3 scala3-3.3.8
+  google gradle-8.12 kimi-code kotlinc moonlight-web BrewBot prime-agent sbt scala3 scala3-3.3.8
   scrcpy-linux-x86_64-v3.1 "
 BASE_LOCAL=" bin cargo etc games go include lib lib64 libexec man rustup sbin share src "
 BASE_LIB=" ascii ascii-harnesses hermes-agent node_modules pkgconfig python3.12 R ruby "
@@ -111,11 +111,11 @@ openbot_runs() {
 }
 
 installed_version() {
-  sed -n 's/^X-AppImage-Version=//p' /opt/OpenBot/app/*.desktop 2>/dev/null | head -n 1
+  sed -n 's/^X-AppImage-Version=//p' /opt/BrewBot/app/*.desktop 2>/dev/null | head -n 1
 }
 
 is_hosted_install() {
-  [ "$(cat /opt/OpenBot/hosted/service-user 2>/dev/null)" = "$SERVICE_USER" ] && [ ! -e /opt/OpenBot/hosted/mode ]
+  [ "$(cat /opt/BrewBot/hosted/service-user 2>/dev/null)" = "$SERVICE_USER" ] && [ ! -e /opt/BrewBot/hosted/mode ]
 }
 
 system_clis() {
@@ -351,7 +351,7 @@ stop_programs() {
   if systemctl is-active --quiet "$service"; then
     if lingers; then
       USER_UNITS=$(home_user_units) ||
-        fail "The systemd units of $SERVICE_USER could not be listed. OpenBot stays stopped. Nothing was archived."
+        fail "The systemd units of $SERVICE_USER could not be listed. BrewBot stays stopped. Nothing was archived."
     fi
     sed '/^$/d; s/^/user_unit=/' <<<"$USER_UNITS" >>"$STOPPED_PROGRAMS"
     echo "service=$service" >>"$STOPPED_PROGRAMS"
@@ -363,7 +363,7 @@ stop_programs() {
   mapfile -t pids < <(user_programs)
   if [ "${#pids[@]}" -gt 0 ]; then
     echo programs >>"$STOPPED_PROGRAMS"
-    echo "Stopping ${#pids[@]} programs of $SERVICE_USER that run outside OpenBot." >&2
+    echo "Stopping ${#pids[@]} programs of $SERVICE_USER that run outside BrewBot." >&2
     kill -TERM "${pids[@]}" 2>/dev/null || true
     while [ -n "$(user_programs)" ] && [ "$waited" -lt "$STOP_SECONDS" ]; do
       sleep 1
@@ -375,13 +375,13 @@ stop_programs() {
       kill -KILL "${pids[@]}" 2>/dev/null || true
       sleep 2
     fi
-    [ -z "$(user_programs)" ] || fail "Programs of $SERVICE_USER still run. OpenBot stays stopped. Nothing was archived."
+    [ -z "$(user_programs)" ] || fail "Programs of $SERVICE_USER still run. BrewBot stays stopped. Nothing was archived."
   fi
   while read -r kind fstype target; do
     [ "$kind" = remote ] || continue
     echo programs >>"$STOPPED_PROGRAMS"
     umount --lazy -- "$target" 2>/dev/null || ! mountpoint -q -- "$target" ||
-      fail "The $fstype mount $target was not unmounted. OpenBot stays stopped. Nothing was archived."
+      fail "The $fstype mount $target was not unmounted. BrewBot stays stopped. Nothing was archived."
     echo "Unmounted $target ($fstype). Its data is not on this machine." >&2
   done < <(home_mounts)
 }
@@ -579,7 +579,7 @@ database_is_unchanged() {
 
 stop_offer() {
   rm -f "$OFFER/token"
-  if [ -z "${OPENBOT_POOL_RESTORE:-}" ] && [ -e /etc/systemd/system/openbot-pool-wait.service ]; then
+  if [ -z "${BREWBOT_POOL_RESTORE:-}" ] && [ -e /etc/systemd/system/openbot-pool-wait.service ]; then
     systemctl disable --quiet --now openbot-pool-wait.service
   fi
 }
@@ -601,11 +601,11 @@ offer() {
   [[ $token =~ ^[A-Za-z0-9_-]{32,128}$ ]] || fail "Standard input has no token."
   stop_offer
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
-  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$USER_HOME/.config/openbot-hosted" ] &&
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine. It is not a prepared pool server."
+  [ ! -e "$USER_HOME/.config/BrewBot" ] && [ ! -e "$USER_HOME/.config/openbot-hosted" ] &&
     [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] && [ ! -e "$IMPORT_STATE" ] ||
     fail "This machine has the data of a server. It cannot take a new one."
-  grep -q '^OPENBOT_AUTH_API_URL=https://' /opt/OpenBot/hosted/openbot.env ||
+  grep -q '^BREWBOT_AUTH_API_URL=https://' /opt/BrewBot/hosted/openbot.env ||
     fail "This machine names no account service."
   install -d -m 0755 "$OFFER_INSTALL"
   install -m 0755 "$source/openbot-pool-wait" "$OFFER_INSTALL/openbot-pool-wait"
@@ -629,7 +629,7 @@ prepare() {
     fail "The user and group IDs must be numbers above 0."
   source=$(cd "$(dirname "$0")" && pwd)
   [ -f "$source/provision.sh" ] || fail "Run this file from a copy of scripts/hosting."
-  [ ! -e /opt/OpenBot ] || fail "OpenBot is installed on this machine. Use a free pool server."
+  [ ! -e /opt/BrewBot ] || fail "BrewBot is installed on this machine. Use a free pool server."
   [ ! -e "$USER_HOME" ] && [ ! -e "$KEYRING_HOME" ] && [ ! -e "$KEYRING_BACKUP" ] ||
     fail "This machine has data in $USER_HOME, $KEYRING_HOME or $KEYRING_BACKUP."
   ! id "$SERVICE_USER" >/dev/null 2>&1 || fail "This machine has a user $SERVICE_USER."
@@ -650,8 +650,8 @@ prepare() {
   bash "$copy/provision.sh" "$SERVICE_USER" "$appimage_url" "$appimage_sha256" "$auth_api_url"
   is_hosted_install || fail "The install is not a hosted server of the user $SERVICE_USER."
   systemctl disable --quiet openbot.service
-  if openbot_runs; then fail "OpenBot runs. Stop it."; fi
-  echo "Installed OpenBot $(installed_version) on $hostname for the user $SERVICE_USER ($uid:$gid). It is disabled."
+  if openbot_runs; then fail "BrewBot runs. Stop it."; fi
+  echo "Installed BrewBot $(installed_version) on $hostname for the user $SERVICE_USER ($uid:$gid). It is disabled."
   echo "Next: run leaseweb-bootstrap.sh, restart this machine one time, and then export the sandbox."
 }
 
@@ -662,9 +662,9 @@ upgrade() {
   [ -f "$source/provision.sh" ] || fail "Run this file from a copy of scripts/hosting."
   stop_offer
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
-  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
+  [ ! -e "$USER_HOME/.config/BrewBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
     [ ! -e "$IMPORT_STATE" ] || fail "This machine has the data of a server. Do not upgrade it here."
-  if openbot_runs; then fail "OpenBot runs. Stop it."; fi
+  if openbot_runs; then fail "BrewBot runs. Stop it."; fi
   copy=$(mktemp -d /run/openbot-move.XXXXXX)
   # shellcheck disable=SC2064
   trap "rm -rf '$copy'" EXIT
@@ -672,8 +672,8 @@ upgrade() {
   chmod -R u=rwX,go=rX "$copy"
   bash "$copy/provision.sh" "$SERVICE_USER" "$1" "$2" "$3"
   systemctl disable --quiet openbot.service
-  if openbot_runs; then fail "OpenBot runs. Stop it."; fi
-  echo "Installed OpenBot $(installed_version). It is disabled."
+  if openbot_runs; then fail "BrewBot runs. Stop it."; fi
+  echo "Installed BrewBot $(installed_version). It is disabled."
 }
 
 packages() {
@@ -719,7 +719,7 @@ export_data() {
   fi
   id "$SERVICE_USER" >/dev/null 2>&1 || fail "This machine has no user $SERVICE_USER. It is not a boat sandbox."
   is_hosted_install || fail "This machine is not a hosted server of the user $SERVICE_USER."
-  [ -s "$USER_HOME/.config/OpenBot/openbot.db" ] || fail "The home of $SERVICE_USER has no OpenBot database."
+  [ -s "$USER_HOME/.config/BrewBot/openbot.db" ] || fail "The home of $SERVICE_USER has no BrewBot database."
   keyring_files_present || [ -s "$KEYRING_BACKUP/login.keyring" ] ||
     fail "The server keyring or its password file is missing. The server could not sign in after the move."
   local waited=0
@@ -731,17 +731,17 @@ export_data() {
   done
   [ "$waited" -eq 0 ] || find "$USER_HOME" -xdev -printf '' 2>/dev/null || true
   version=$(installed_version)
-  [ -n "$version" ] || fail "The version of the installed OpenBot is not known."
+  [ -n "$version" ] || fail "The version of the installed BrewBot is not known."
 
   touch /run/openbot-pre-stop
   systemctl stop openbot-pre-stop-restart.timer 2>/dev/null || true
   systemctl stop openbot.service
-  if openbot_runs; then fail "OpenBot still runs. Nothing was archived."; fi
+  if openbot_runs; then fail "BrewBot still runs. Nothing was archived."; fi
   stop_programs
-  [ ! -x /opt/OpenBot/hosted/openbot-hosted-keyring ] || /opt/OpenBot/hosted/openbot-hosted-keyring start ||
+  [ ! -x /opt/BrewBot/hosted/openbot-hosted-keyring ] || /opt/BrewBot/hosted/openbot-hosted-keyring start ||
     echo "The keyring check did not complete. The archive has the keyring as it is." >&2
   keyring_files_present ||
-    fail "The server keyring or its password file is missing, and its copy did not restore it. OpenBot stays stopped. Nothing was archived."
+    fail "The server keyring or its password file is missing, and its copy did not restore it. BrewBot stays stopped. Nothing was archived."
 
   local tree trees="" members=() commands name notes
   while read -r tree; do
@@ -808,12 +808,12 @@ export_data() {
       "${excluded[@]}" "./${MANIFEST#/}" "./${USER_HOME#/}" "./${KEYRING_HOME#/}" "${members[@]}" || created=$?
   fi
   [ "$created" -eq 0 ] ||
-    fail "The archive is not complete. OpenBot stays stopped. Delete $copy and run the export again."
-  if openbot_runs; then fail "OpenBot started during the archive. Delete $copy and run the export again."; fi
+    fail "The archive is not complete. BrewBot stays stopped. Delete $copy and run the export again."
+  if openbot_runs; then fail "BrewBot started during the archive. Delete $copy and run the export again."; fi
   if [ "$archive" = - ]; then
-    echo "Archived OpenBot $version to standard output."
+    echo "Archived BrewBot $version to standard output."
   else
-    echo "Archived OpenBot $version to $archive ($(du -h "$archive" | cut -f1))."
+    echo "Archived BrewBot $version to $archive ($(du -h "$archive" | cut -f1))."
   fi
   if [ -n "$trees" ]; then
     echo "The archive has these directories that the customer added outside the home:"
@@ -823,7 +823,7 @@ export_data() {
   if [ ! -e "$OFFER/host" ] && ! listed "$(cat "$USER_HOME/.base-image-version" 2>/dev/null)" "$BASE_IMAGES"; then
     echo "This sandbox has a boat image that the lists of this script do not know. Make sure that the directories above are not from the image."
   fi
-  echo "OpenBot stays stopped until this sandbox stops. Do not start it here after the VPS runs."
+  echo "BrewBot stays stopped until this sandbox stops. Do not start it here after the VPS runs."
 }
 
 restore_commands() {
@@ -942,16 +942,16 @@ add_node_command() {
   # shellcheck disable=SC2016
   runuser -u "$SERVICE_USER" -- bash -c 'umask 022 && cat >"$1" && chmod 0755 "$1"' _ "$node" <<'EOF'
 #!/bin/bash
-# The move from boat added this command. It starts the Bun of OpenBot as Node.
-bun=$(printf '%s\n' "$HOME"/.config/OpenBot/provider-runtimes/bun/*/*/bin/bun | sort -V | tail -n 1)
+# The move from boat added this command. It starts the Bun of BrewBot as Node.
+bun=$(printf '%s\n' "$HOME"/.config/BrewBot/provider-runtimes/bun/*/*/bin/bun | sort -V | tail -n 1)
 if [ ! -x "$bun" ]; then
-  echo "node: OpenBot has not downloaded Bun. OpenBot downloads it when an MCP server is on." >&2
+  echo "node: BrewBot has not downloaded Bun. BrewBot downloads it when an MCP server is on." >&2
   exit 127
 fi
 exec -a node "$bun" "$@"
 EOF
-  if ! compgen -G "$USER_HOME/.config/OpenBot/provider-runtimes/bun/*/*/bin/bun" >/dev/null; then
-    echo "The moved npm commands need Bun, and OpenBot did not download Bun in the sandbox. OpenBot downloads it when an MCP server is on."
+  if ! compgen -G "$USER_HOME/.config/BrewBot/provider-runtimes/bun/*/*/bin/bun" >/dev/null; then
+    echo "The moved npm commands need Bun, and BrewBot did not download Bun in the sandbox. BrewBot downloads it when an MCP server is on."
   fi
 }
 
@@ -1035,10 +1035,10 @@ import_data() {
   local tmp_paths="" tmp_listed=0 tmp_present=0 extracted
   stop_offer
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine. It is not a prepared pool server."
   [ ! -e "$IMPORT_STATE" ] ||
     fail "An import did not get to its start on this machine. Run \"$0 discard $(hostname)\", then run the import again."
-  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] ||
+  [ ! -e "$USER_HOME/.config/BrewBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] ||
     fail "This machine has the data of a server."
   shift
   for folder in "$@"; do
@@ -1061,7 +1061,7 @@ import_data() {
   installed=$(installed_version)
   if [ "$installed" != "$version" ] &&
     [ "$(printf '%s\n%s\n' "$installed" "$version" | sort -V | tail -n 1)" = "$version" ]; then
-    fail "This machine has OpenBot ${installed:-of no known version}, and the sandbox had $version. Install $version or newer."
+    fail "This machine has BrewBot ${installed:-of no known version}, and the sandbox had $version. Install $version or newer."
   fi
 
   trees="" present=""
@@ -1107,13 +1107,13 @@ import_data() {
     fail "The archive was not restored. Run \"$0 discard $(hostname)\", then run the import again."
   rm -f "$MANIFEST"
   sha256sum --check --quiet <<<"$sums" ||
-    fail "A restored file is not the file of the sandbox. Do not start OpenBot. Run \"$0 discard $(hostname)\"."
-  if openbot_runs; then fail "OpenBot runs, and the import is not complete. Stop it."; fi
+    fail "A restored file is not the file of the sandbox. Do not start BrewBot. Run \"$0 discard $(hostname)\"."
+  if openbot_runs; then fail "BrewBot runs, and the import is not complete. Stop it."; fi
   restore_commands "$manifest"
   remove_boat_config || echo "The boat configuration was not removed from the home."
   install_packages_of "$manifest"
   if grep -q '^/usr/local/lib/node_modules/' <<<"$trees" && ! command -v node >/dev/null; then add_node_command; fi
-  if openbot_runs; then fail "OpenBot runs, and the import is not complete. Stop it."; fi
+  if openbot_runs; then fail "BrewBot runs, and the import is not complete. Stop it."; fi
   {
     echo imported
     printf 'database=%s\n' "$(sha256sum "$DATABASE" | cut -d' ' -f1)"
@@ -1128,7 +1128,7 @@ import_data() {
     grep -x linger=1 <<<"$manifest" || true
     sed -n 's/^user_unit=//p' <<<"$manifest" | grep -E "$UNIT_NAME" | sed 's/^/user_unit=/' || true
   } >"$IMPORT_STATE"
-  echo "Restored the server of OpenBot $version. This machine has OpenBot $installed, and it does not run."
+  echo "Restored the server of BrewBot $version. This machine has BrewBot $installed, and it does not run."
   echo "Next: when the row of the server names this machine and the sandbox is stopped, run: $0 start"
   echo "Delete $archive on each machine that has a copy."
   if [ -n "$present" ]; then
@@ -1153,7 +1153,7 @@ import_data() {
   done <<<"$clis"
   if [ -n "$missing" ]; then
     printf 'The sandbox had these commands from npm, and this machine does not have them:\n%s' "$missing"
-    echo "At start, OpenBot downloads the CLI of each provider that an agent uses. The customer downloads the CLI of another provider in OpenBot."
+    echo "At start, BrewBot downloads the CLI of each provider that an agent uses. The customer downloads the CLI of another provider in BrewBot."
   fi
   groups=$(sed -n 's/^group=//p' <<<"$manifest" | grep -E '^[a-z_][a-z0-9_-]*$' || true)
   missing=""
@@ -1171,8 +1171,8 @@ start() {
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
   [ "$(import_state)" = imported ] ||
     fail "This machine has no complete import that waits for its start."
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine."
-  database_is_unchanged || fail "The database is not the file that the import checked. Do not start OpenBot."
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine."
+  database_is_unchanged || fail "The database is not the file that the import checked. Do not start BrewBot."
   local report linger units
   report=$(sed -n 's/^report_//p' "$IMPORT_STATE")
   linger=$(grep -x linger=1 "$IMPORT_STATE" || true)
@@ -1180,7 +1180,7 @@ start() {
   sync
   rm -f "$IMPORT_STATE"
   systemctl enable --now openbot.service
-  echo "OpenBot $(installed_version) is enabled and started. The host is online when its first sign-in ends."
+  echo "BrewBot $(installed_version) is enabled and started. The host is online when its first sign-in ends."
   run_reboot_jobs
   if [ "$((REBOOT_STARTED + REBOOT_FAILED))" -gt 0 ]; then
     echo "Started $REBOOT_STARTED @reboot jobs of the crontab of $SERVICE_USER. $REBOOT_FAILED did not start."
@@ -1236,7 +1236,7 @@ discard() {
   state=$(import_state)
   [ "$state" = importing ] || [ "$state" = imported ] ||
     fail "This machine has no import that waits for its start. To erase a server that ran here, reinstall the machine."
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine. Nothing was removed."
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine. Nothing was removed."
   if [ "$state" = imported ] && ! database_is_unchanged; then
     fail "The database changed after the import. Nothing was removed. To erase this server, reinstall the machine."
   fi
@@ -1262,30 +1262,30 @@ discard() {
 
 install_staged_release() {
   local before
-  [ -x "$UPDATER" ] || fail "This machine has no OpenBot updater."
+  [ -x "$UPDATER" ] || fail "This machine has no BrewBot updater."
   before=$(installed_version)
   if ! "$UPDATER" apply; then
     systemctl disable --quiet openbot.service || true
-    fail "The staged OpenBot release was not installed."
+    fail "The staged BrewBot release was not installed."
   fi
   systemctl disable --quiet openbot.service
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine after its update."
-  if [ "$(installed_version)" != "$before" ]; then echo "Installed OpenBot $(installed_version) over $before."; fi
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine after its update."
+  if [ "$(installed_version)" != "$before" ]; then echo "Installed BrewBot $(installed_version) over $before."; fi
 }
 
 install_newest_release() {
-  [ -x "$UPDATER" ] || fail "This machine has no OpenBot updater. Nothing was restored."
-  "$UPDATER" stage || echo "The newest OpenBot release was not staged. The restore uses OpenBot $(installed_version)." >&2
+  [ -x "$UPDATER" ] || fail "This machine has no BrewBot updater. Nothing was restored."
+  "$UPDATER" stage || echo "The newest BrewBot release was not staged. The restore uses BrewBot $(installed_version)." >&2
   install_staged_release
 }
 
 update() {
   [ "$#" -eq 0 ] || fail "usage: $0 update"
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
-  openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a free pool machine."
-  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
+  openbot_is_off || fail "BrewBot is enabled or runs on this machine. It is not a free pool machine."
+  [ ! -e "$USER_HOME/.config/BrewBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
     [ ! -e "$IMPORT_STATE" ] || fail "This machine has the data of a server. Do not update it here."
-  flock -n "$UPDATER_LOCK" true || fail "The OpenBot updater runs. Try again later."
+  flock -n "$UPDATER_LOCK" true || fail "The BrewBot updater runs. Try again later."
   install_staged_release
 }
 
@@ -1299,7 +1299,7 @@ restore() {
   [[ $url =~ ^https://[A-Za-z0-9.-]+/[^[:space:]]+$ ]] || fail "Standard input has no archive URL."
   command -v age >/dev/null || fail_on_machine "This machine has no age. Run leaseweb-bootstrap.sh again."
   is_hosted_install || fail_on_machine "This machine is not prepared. Run \"$0 prepare\" first."
-  openbot_is_off || fail_on_machine "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
+  openbot_is_off || fail_on_machine "BrewBot is enabled or runs on this machine. It is not a prepared pool server."
   (install_newest_release) || exit "$MACHINE_FAULT_STATUS"
   dir=$(mktemp -d /var/tmp/openbot-restore.XXXXXX)
   key=$(mktemp /run/openbot-restore-key.XXXXXX)

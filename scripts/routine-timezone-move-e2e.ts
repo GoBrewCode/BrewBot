@@ -8,15 +8,15 @@ import type { Routine, RoutineSchedule } from "@brewbot/contracts/ipc";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { parseSaveEventRoutine } from "../src/main/host-events-inputs";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "routine-timezone-move-e2e");
+const OUT = join(ROOT, ".brewbot-build", "routine-timezone-move-e2e");
 const STEP_DEADLINE_MS = 15_000;
 const FROM = "Africa/Cairo";
 const TO = "Europe/Istanbul";

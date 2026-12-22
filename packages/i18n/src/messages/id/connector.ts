@@ -16,11 +16,11 @@ export const messages = {
   "connector.github.connectedAs": "Terhubung sebagai @{login}",
   "connector.github.repositoriesTitle": "Repositori",
   "connector.github.repositoriesDescription":
-    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub OpenBot.",
+    "Agen hanya dapat menggunakan repositori yang sudah dipasangi aplikasi GitHub BrewBot.",
   "connector.github.chooseRepositories": "Pilih repositori",
   "connector.github.repositoriesLoading": "Membaca repositori dari GitHub",
   "connector.github.repositoriesFailed": "BrewBot tidak dapat membaca repositori dari GitHub.",
-  "connector.github.noRepositories": "Aplikasi GitHub OpenBot belum diinstal di repositori mana pun.",
+  "connector.github.noRepositories": "Aplikasi GitHub BrewBot belum diinstal di repositori mana pun.",
   "connector.github.moreRepositories": { other: "Dan {count} repositori lainnya" },
   "connector.github.private": "Pribadi",
   "connector.github.disconnect": "Putuskan koneksi",
@@ -500,7 +500,7 @@ export const messages = {
   "connector.onePassword.description":
     "Bagikan brankas khusus 1Password dengan BrewBot melalui akun layanan agar agen dapat masuk ke situs di browser BrewBot.",
   "connector.onePassword.howItWorks":
-    "Saat terhubung, BrewBot membuat brankas “Shared with OpenBot” di akun 1Password Anda dan akun layanan yang hanya dapat membaca brankas itu. BrewBot mengisi data masuk tersimpan di browsernya pada komputer ini. Hanya item yang Anda pindahkan ke brankas itu yang dibagikan. Agen tidak pernah melihat kata sandi.",
+    "Saat terhubung, BrewBot membuat brankas “Shared with BrewBot” di akun 1Password Anda dan akun layanan yang hanya dapat membaca brankas itu. BrewBot mengisi data masuk tersimpan di browsernya pada komputer ini. Hanya item yang Anda pindahkan ke brankas itu yang dibagikan. Agen tidak pernah melihat kata sandi.",
   "connector.onePassword.connect": "Hubungkan 1Password",
   "connector.onePassword.setupTitle": "Siapkan",
   "connector.onePassword.stepCliTitle": "Instal CLI 1Password",
@@ -521,7 +521,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "Periksa lagi",
   "connector.onePassword.stepVaultTitle": "Buat brankas bersama",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot membuat brankas “Shared with OpenBot” dan akun layanan yang hanya dapat membacanya. 1Password meminta persetujuan Anda.",
+    "BrewBot membuat brankas “Shared with BrewBot” dan akun layanan yang hanya dapat membacanya. 1Password meminta persetujuan Anda.",
   "connector.onePassword.useTokenDescription":
     "Anda juga dapat melewati langkah ini dengan menempelkan token akun layanan dari 1Password.com.",
   "connector.onePassword.useTokenAction": "Gunakan token",
@@ -554,9 +554,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Isi data masuk browser dari Bitwarden.",
   "connector.bitwarden.setup":
-    "Instal CLI Bitwarden dan masuk dengan bw login. Buat folder bernama Shared with OpenBot dan masukkan hanya data masuk yang boleh digunakan agen. Jalankan bw unlock --raw dan tempel kunci sesi di bawah. Jangan tempel kata sandi utama Anda.",
+    "Instal CLI Bitwarden dan masuk dengan bw login. Buat folder bernama Shared with BrewBot dan masukkan hanya data masuk yang boleh digunakan agen. Jalankan bw unlock --raw dan tempel kunci sesi di bawah. Jangan tempel kata sandi utama Anda.",
   "connector.bitwarden.scope":
-    "Semua agen di komputer ini dapat menggunakan data masuk yang cocok di Shared with OpenBot. BrewBot hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
+    "Semua agen di komputer ini dapat menggunakan data masuk yang cocok di Shared with BrewBot. BrewBot hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
   "connector.bitwarden.session":
     "Kunci sesi tetap ada di memori. Hubungkan kembali setelah brankas tidak digunakan selama 8 jam atau setelah BrewBot ditutup. Memutuskan koneksi menghentikan akses BrewBot tanpa mengunci klien Bitwarden lain.",
   "connector.bitwarden.sessionKey": "Kunci sesi Bitwarden",
@@ -571,16 +571,16 @@ export const messages = {
   "connector.bitwarden.actionFailed": "BrewBot tidak dapat mengubah koneksi Bitwarden.",
   "connector.bitwarden.descriptionHost": "Isi data masuk browser di {host} dari Bitwarden atau Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "{host} masuk dengan CLI Bitwarden sendiri. Di brankas Anda, buat folder bernama Shared with OpenBot dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda. Masukkan alamat server, client_id, client_secret, dan kata sandi utama Anda di bawah.",
+    "{host} masuk dengan CLI Bitwarden sendiri. Di brankas Anda, buat folder bernama Shared with BrewBot dan masukkan hanya data masuk yang boleh digunakan agen. Di brankas web, buka Settings › Security › Keys dan lihat kunci API Anda. Masukkan alamat server, client_id, client_secret, dan kata sandi utama Anda di bawah.",
   "connector.bitwarden.scopeHost":
-    "Semua agen di {host} dapat menggunakan data masuk yang cocok di Shared with OpenBot. BrewBot hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
+    "Semua agen di {host} dapat menggunakan data masuk yang cocok di Shared with BrewBot. BrewBot hanya menggunakan asal HTTPS yang sama persis. Item yang memerlukan kata sandi utama atau aturan pencocokan URI khusus tidak digunakan.",
   "connector.bitwarden.sessionHost":
     "{host} menyimpan kunci API dan kata sandi utama dalam bentuk terenkripsi agar dapat membuka kunci lagi setelah dimulai ulang. Komputer ini tidak menyimpannya. Memutuskan koneksi menghapus keduanya dari {host}. {host} harus dapat mengakses alamat server melalui HTTPS.",
   "connector.bitwarden.serverUrl": "Alamat server",
   "connector.bitwarden.folderTitle": "Folder bersama",
   "connector.bitwarden.folderDescription":
     "Pindahkan data masuk ke folder ini di Bitwarden agar agen dapat menggunakannya untuk masuk. Keluarkan data untuk menghentikan akses.",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "Folder di Bitwarden",
   "connector.bitwarden.clientId": "client_id kunci API",
   "connector.bitwarden.clientSecret": "client_secret kunci API",
@@ -600,7 +600,7 @@ export const messages = {
     "Hubungkan membuka halaman masuk Proton di browser Anda. Lalu BrewBot membuat brankas bersama dan hanya menyimpan kunci baca untuk brankas itu.",
   "connector.protonPass.setupDescriptionHost":
     "Hubungkan membuka halaman masuk Proton di browser Anda. Lalu {host} membuat brankas bersama dan hanya menyimpan kunci baca untuk brankas itu.",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup":
     "BrewBot membuat brankas ini saat Anda terhubung. Pindahkan data masuk ke dalamnya untuk membagikannya.",
   "connector.protonPass.showSteps": "Tampilkan langkah",

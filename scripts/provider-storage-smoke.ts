@@ -5,11 +5,11 @@ import { join } from "node:path";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
 import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GrokAgentClient } from "../src/backend/grok-client";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   decodeAccountReadResult,
   decodeModelListResponse,
@@ -20,7 +20,7 @@ import {
   getString,
 } from "../src/backend/protocol";
 
-const EXPECTED = "OPENBOT_SQLITE_SMOKE_OK";
+const EXPECTED = "BREWBOT_SQLITE_SMOKE_OK";
 const root = await mkdtemp(join(tmpdir(), "openbot-provider-storage-smoke-"));
 
 try {

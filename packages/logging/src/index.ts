@@ -674,7 +674,7 @@ function writeTees(prefix: string, line: string): void {
 }
 
 export function createBrewBotLogger(prefix: string, sink?: (line: string) => void, level?: LogLevel): Logger {
-  const threshold = LEVEL_RANK[level ?? resolveLogLevel(process.env.OPENBOT_LOG_LEVEL)];
+  const threshold = LEVEL_RANK[level ?? resolveLogLevel(process.env.BREWBOT_LOG_LEVEL)];
   const out = sink ?? ((line: string) => process.stdout.write(`${line}\n`));
   const err = sink ?? ((line: string) => process.stderr.write(`${line}\n`));
   const write = (

@@ -7,7 +7,7 @@ import type { AgentCliInfo } from "../src/backend/cli";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/cursor-model-set-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/cursor-model-set-e2e");
 const MEDIUM = "gpt-5.6-sol[context=272k,reasoning=medium,fast=false]";
 const HIGH = "gpt-5.6-sol[context=272k,reasoning=high,fast=false]";
 

@@ -18,7 +18,7 @@ import {
 } from "../src/main/update-service";
 
 const logger = createBrewBotLogger("mac-staged-update-quit-e2e");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mac-staged-update-quit-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mac-staged-update-quit-e2e");
 const CURRENT = "1.0.0";
 const RELEASE = "1.1.0";
 const ZIP = "zip";
@@ -189,7 +189,7 @@ async function runMissingDownloadScenario(
 ): Promise<MissingDownloadResult> {
   const events: string[] = [];
   const directory = await mkdtemp(join(tmpdir(), "openbot-missing-update-"));
-  const downloadedFile = join(directory, `OpenBot-${RELEASE}-arm64-mac.zip`);
+  const downloadedFile = join(directory, `BrewBot-${RELEASE}-arm64-mac.zip`);
   const updater = new ProbeUpdater(events, downloadedFile);
   const phases: string[] = [];
   const service = new UpdateService(updater, {

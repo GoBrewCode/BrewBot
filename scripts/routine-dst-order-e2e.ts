@@ -4,8 +4,8 @@ import { join, resolve } from "node:path";
 import type { RoutineSchedule } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const interval: RoutineSchedule = {
   kind: "interval",
@@ -115,7 +115,7 @@ try {
   await rm(sandbox, { force: true, recursive: true });
 }
 
-const out = resolve(import.meta.dirname, "../.openbot-build");
+const out = resolve(import.meta.dirname, "../.brewbot-build");
 await mkdir(out, { recursive: true });
 const path = join(out, "routine-dst-order-e2e.json");
 await writeFile(path, `${JSON.stringify({ passed: failure === null, failure, results }, null, 2)}\n`);

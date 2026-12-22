@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 
 const NAME = "hosted-watchdog-e2e";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", NAME);
+const OUT = join(ROOT, ".brewbot-build", NAME);
 const LAUNCHER = join(ROOT, "scripts", "hosting", "openbot-hosted-server");
 const RUN_MARKER = "openbot-run-marker-v1.json";
 const START_ATTEMPTS = "openbot-start-attempts-v1.json";

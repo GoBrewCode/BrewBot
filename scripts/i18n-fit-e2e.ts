@@ -24,7 +24,7 @@ function option(name: string): string | undefined {
 
 const outName = option("out") ?? "i18n-fit";
 assert.match(outName, /^\w[\w.-]*$/, "--out takes a folder name, not a path.");
-const OUT = resolve(import.meta.dirname, "../.openbot-build", outName);
+const OUT = resolve(import.meta.dirname, "../.brewbot-build", outName);
 const SHOTS = resolve(OUT, "screenshots");
 
 const storybook = option("storybook")?.replace(/\/$/, "");

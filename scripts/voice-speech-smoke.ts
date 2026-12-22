@@ -20,9 +20,9 @@ import { SUPERTONIC_MODEL_DIRECTORY } from "../src/main/voice-model-service";
 import type { VoiceSpeechHostProcess, VoiceSpeechResponse } from "../src/main/voice-speech-protocol";
 import { VoiceSpeechService } from "../src/main/voice-speech-service";
 
-const RESOURCES_ROOT = resolve(".openbot-build/voice");
+const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const NO_CIPHER = { canPersist: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
-const OUTPUT = resolve(".openbot-build/voice-speech-smoke");
+const OUTPUT = resolve(".brewbot-build/voice-speech-smoke");
 const HOST = resolve("src/main/voice-speech-host.ts");
 const ELECTRON = resolve("node_modules/electron/dist/Electron.app/Contents/MacOS/Electron");
 

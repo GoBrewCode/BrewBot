@@ -9,7 +9,7 @@ import type { ProbeRequest, StateRead } from "./d1-split-state-cache-worker";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "d1-split-state-cache");
+const OUT = join(ROOT, ".brewbot-build", "d1-split-state-cache");
 const ENTRY = join(APP, "scripts", "d1-split-state-cache-worker.ts");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const MEASURE_SECONDS = 120;

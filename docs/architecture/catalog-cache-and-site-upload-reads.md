@@ -5,7 +5,7 @@ Two mode vars of the account Worker decrease D1 reads. Production uses `on` for 
 before.
 
 E2E: `bun run test:catalog-site-reads` (`apps/auth-api/scripts/catalog-site-reads-e2e.ts`). It runs
-the local Worker with a counted D1 and writes `.openbot-build/catalog-site-reads/report.json`.
+the local Worker with a counted D1 and writes `.brewbot-build/catalog-site-reads/report.json`.
 
 ## Catalog cache (`CATALOG_CACHE`)
 

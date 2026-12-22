@@ -10,7 +10,7 @@ import { MuseAgentClient } from "../src/backend/muse-client";
 import { getRecord, getString } from "../src/backend/protocol";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-chat-drop-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-chat-drop-e2e");
 
 const fixture = `#!${process.execPath}
 const fs = require("node:fs");
@@ -225,7 +225,7 @@ try {
   assert.equal((await turn(first, "after-compaction")).status, "completed", "The chat answers after it.");
 
   const waiting = await turn(second, "bad-approval");
-  assert.equal(waiting.status, "failed", "An approval that OpenBot cannot read ends that chat's turn.");
+  assert.equal(waiting.status, "failed", "An approval that BrewBot cannot read ends that chat's turn.");
   assert.deepEqual(report.archived, ["second", "second"], "Only that chat is unloaded again.");
   assert.equal((await turn(first, "five")).status, "completed", "The other chat keeps working.");
   await runCauseEffect(client.request("thread/resume", { threadId: second, ...params }, (value) => value));
@@ -238,8 +238,8 @@ try {
     "A review update that comes after the approval decision does not stop the chat.",
   );
   report.approvalDecisions = (await readFile(join(home, "decisions.jsonl"), "utf8")).trim().split("\n");
-  assert.equal(report.approvalRequests, 1, "OpenBot asks once for one approval.");
-  assert.equal(report.approvalDecisions.length, 1, "OpenBot decides the approval once.");
+  assert.equal(report.approvalRequests, 1, "BrewBot asks once for one approval.");
+  assert.equal(report.approvalDecisions.length, 1, "BrewBot decides the approval once.");
   assert.equal(report.archived.length, archivedBefore, "The chat stays loaded.");
   assert.equal(report.clientExits, 0, "The Muse client never exits.");
   report.passed = true;

@@ -10,11 +10,11 @@ import { toolProgressText, toolTraceDetail } from "../src/backend/agent/thread-i
 import { claudeBridgedToolName } from "../src/backend/agent/tool-catalog";
 import { TurnTraces } from "../src/backend/agent/turn-traces";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const root = await mkdtemp(join(tmpdir(), "openbot-tool-history-"));
-const out = resolve(import.meta.dirname, "../.openbot-build/history-tool-steps-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/history-tool-steps-e2e");
 const threadId = "openbot-thread-artist";
 type ToolFixture = string | { name: string; toolKind: string; arguments?: Record<string, string> };
 const agent = {

@@ -13,7 +13,7 @@ import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecode
 import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-stop-queued-steer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-stop-queued-steer-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-stop-queued-steer-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -23,8 +23,8 @@ const holdMarker = join(root, "holding");
 const claudeExecutable = join(root, "claude");
 const CLAUDE_MODEL = defaultProviderModel("claude");
 const OLD_CLI = process.argv.includes("--old-cli");
-const OPENBOT_STOP = process.argv.includes("--brewbot-stop");
-const MODE = OPENBOT_STOP ? "openbot-stop" : OLD_CLI ? "old-cli" : "cancel-queued";
+const BREWBOT_STOP = process.argv.includes("--brewbot-stop");
+const MODE = BREWBOT_STOP ? "openbot-stop" : OLD_CLI ? "old-cli" : "cancel-queued";
 const cliLog = join(root, "cli-events.jsonl");
 const STEERED_MESSAGE = "Use the new picture instead.";
 const STEER_ANSWER = "Rendering again with the new picture.";
@@ -32,7 +32,7 @@ const AFTER_STOP_MESSAGE = "after-stop";
 const AFTER_STOP_ANSWER = "Done.";
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -41,7 +41,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -351,7 +351,7 @@ try {
   const receipt = await runCauseEffect(agents.sendMessage({ agentId: agent.id, text: STEERED_MESSAGE }));
   report.steerDeliveryId = receipt.deliveries[0]?.id;
   await waitFor("the message to wait in the Claude queue", () => cliEvents().some((entry) => entry.event === "queued"));
-  if (OPENBOT_STOP) {
+  if (BREWBOT_STOP) {
     const session = store.database.activeProviderSession(threadId, "claude")?.externalSessionId;
     const standIn = standIns.at(-1);
     assert.ok(standIn && session, "The Claude session runs.");
@@ -365,11 +365,11 @@ try {
   await waitFor("the agent to be idle after Stop", () => idle(agent.id));
   report.cliEvents = cliEvents();
   report.steerAnswers = shownTexts(agent.id, threadId).filter((text) => text === STEER_ANSWER).length;
-  if (OPENBOT_STOP) {
-    assert.equal(drained.ran, 1, "A stop that OpenBot sends by itself keeps the queued message.");
+  if (BREWBOT_STOP) {
+    assert.equal(drained.ran, 1, "A stop that BrewBot sends by itself keeps the queued message.");
     assert.ok(
       cliEvents().some((entry) => entry.event === "interrupt" && !entry.cancelQueued),
-      "A stop that OpenBot sends by itself does not cancel queued messages.",
+      "A stop that BrewBot sends by itself does not cancel queued messages.",
     );
     report.passed = true;
   } else {

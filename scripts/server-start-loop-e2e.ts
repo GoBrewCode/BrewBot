@@ -25,7 +25,7 @@ import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 const NAME = "server-start-loop-e2e";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", NAME);
+const OUT = join(ROOT, ".brewbot-build", NAME);
 const POLL_MS = 250;
 const RUN_TIMEOUT_MS = 5 * 60_000;
 const NEWER_DATABASE_VERSION = 999_999;
@@ -105,12 +105,12 @@ function startStack(run: number, mode: Mode): { child: ChildProcess; exit: Promi
   const logFile = openSync(join(OUT, `run-${run}.log`), "w");
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    OPENBOT_DEV_INSTANCE_ID: instanceId,
-    OPENBOT_E2E_SERVER_START_GUARD: "1",
+    BREWBOT_DEV_INSTANCE_ID: instanceId,
+    BREWBOT_E2E_SERVER_START_GUARD: "1",
   };
   delete env.ELECTRON_RUN_AS_NODE;
-  if (mode === "crash") env.OPENBOT_E2E_FORCE_START_FAILURE = mode;
-  else delete env.OPENBOT_E2E_FORCE_START_FAILURE;
+  if (mode === "crash") env.BREWBOT_E2E_FORCE_START_FAILURE = mode;
+  else delete env.BREWBOT_E2E_FORCE_START_FAILURE;
   const child = spawn("bun", ["run", "dev"], { cwd: ROOT, env, stdio: ["ignore", logFile, logFile] });
   logPath = join(OUT, `run-${run}.log`);
   const exit = new Promise<number | null>((done) => child.once("exit", (code) => done(code)));
@@ -337,7 +337,7 @@ function checkTimerUnits(): { timer: string; service: string } {
   const service = readFileSync(join(HOSTING, "openbot-update.service"), "utf8");
   const interval = timer.match(/^OnUnitActiveSec=(.+)$/mu)?.[1];
   assert.equal(interval, "1h", "openbot-update.timer runs each hour");
-  assert.match(service, /^ExecStart=\/opt\/OpenBot\/hosted\/openbot-hosted-update check$/mu);
+  assert.match(service, /^ExecStart=\/opt\/BrewBot\/hosted\/openbot-hosted-update check$/mu);
   return { timer: interval, service: "check" };
 }
 

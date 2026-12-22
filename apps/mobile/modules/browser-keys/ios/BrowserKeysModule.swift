@@ -100,7 +100,7 @@ private enum BrowserKey {
 
 public class BrowserKeysModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotBrowserKeys")
+    Name("BrewBotBrowserKeys")
 
     View(BrowserKeysView.self) {
       Events("onKey")

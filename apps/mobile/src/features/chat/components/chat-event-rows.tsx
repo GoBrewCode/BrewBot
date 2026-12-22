@@ -8,6 +8,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import {
   ArrowLeftRight,
+  type BrewBotIcon,
   CircleCheck,
   CirclePause,
   CircleX,
@@ -19,7 +20,6 @@ import {
   LogIn,
   MessageCircle,
   MessageCircleX,
-  type OpenBotIcon,
   Puzzle,
   TriangleAlert,
 } from "@/shared/ui/icons";
@@ -181,7 +181,7 @@ const NOTICE_ICONS = {
   "feedback-request": MessageCircle,
   "feedback-sent": MessageCircle,
   "feedback-withdrawn": MessageCircleX,
-} as const satisfies Record<ChatNoticeKind, OpenBotIcon>;
+} as const satisfies Record<ChatNoticeKind, BrewBotIcon>;
 
 function noticeAction(message: NoticeRow, actions: ChatEventActions): (() => void) | null {
   if (message.notice === "instructions-change") return actions.openInstructions;

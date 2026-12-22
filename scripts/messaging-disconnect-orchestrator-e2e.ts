@@ -9,14 +9,14 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentLifecycleFailed, AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import type { MessagingIngress } from "../src/backend/messaging/messaging-types";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-disconnect-orchestrator-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/messaging-disconnect-orchestrator-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-messaging-disconnect-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -228,7 +228,7 @@ try {
           channelId: "group-1",
           draft: { name: "Group", title: "", instructions: "", members: [{ agentId: user.id }], leadAgentId: null },
         },
-        { id: "openbot", name: "OpenBot" },
+        { id: "openbot", name: "BrewBot" },
       ),
     );
     await runCauseEffect(

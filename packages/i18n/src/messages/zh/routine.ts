@@ -349,7 +349,7 @@ export const messages = {
   "routine.webhook.stepSecret": "在发送方配置签名密钥",
   "routine.webhook.stepSecretHint": "发送方用此密钥为每个请求签名。BrewBot 会拒绝没有有效签名的请求。",
   "routine.webhook.howToSign": "请求签名方法",
-  "routine.webhook.howToSignHint": "请把密钥保存在发送方的 OPENBOT_WEBHOOK_SECRET 中，不要写进代码。",
+  "routine.webhook.howToSignHint": "请把密钥保存在发送方的 BREWBOT_WEBHOOK_SECRET 中，不要写进代码。",
   "routine.webhook.stepTest": "发出一个测试事件",
   "routine.webhook.stepTestHint":
     "BrewBot 会为匹配此自动化任务的事件签名，并像真实请求一样接收它。自动化任务会运行一次。",

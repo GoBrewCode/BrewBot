@@ -6,16 +6,16 @@ import { join, resolve } from "node:path";
 import type { WorkflowGraph, WorkflowNode, WorkflowStep } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingPostFailure } from "../src/backend/messaging/messaging-threads";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-output-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-output-e2e");
 const CONNECTION = "messaging-e2e";
 const PLACE = "C0123";
 const WAIT_MS = 5_000;

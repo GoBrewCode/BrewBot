@@ -6,7 +6,7 @@ function userAssignedSkills(skills: InstalledSkill[]): InstalledSkill[] {
   return skills
     .filter(
       (skill) =>
-        skill.origin !== "managed" && skill.slug !== "openbot-site-hosting" && skill.skillId !== "openbot-site-hosting",
+        skill.origin !== "managed" && skill.slug !== "brewbot-site-hosting" && skill.skillId !== "brewbot-site-hosting",
     )
     .sort((left, right) => left.name.localeCompare(right.name));
 }

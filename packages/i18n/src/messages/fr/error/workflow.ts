@@ -134,9 +134,9 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Le modèle n’a choisi aucune étiquette ni personne de ce dépôt.",
   "error.workflow.githubNotConnected": "Connectez GitHub sur l’ordinateur qui exécute ce workflow.",
   "error.workflow.githubNoAccess":
-    "L’application GitHub de OpenBot ne peut pas voir ce dépôt ou cet élément. Ouvrez GitHub et donnez-lui l’accès.",
+    "L’application GitHub de BrewBot ne peut pas voir ce dépôt ou cet élément. Ouvrez GitHub et donnez-lui l’accès.",
   "error.workflow.githubNoWrite":
-    "L’application GitHub de OpenBot ne peut pas modifier ce dépôt. Ouvrez GitHub et donnez-lui l’accès.",
+    "L’application GitHub de BrewBot ne peut pas modifier ce dépôt. Ouvrez GitHub et donnez-lui l’accès.",
   "error.workflow.githubLocked": "Cette conversation est verrouillée sur GitHub.",
   "error.workflow.githubRefused": "GitHub a refusé la modification : {detail}",
   "error.workflow.githubUnreachable": "BrewBot n’a pas pu joindre GitHub. Relancez l’étape.",

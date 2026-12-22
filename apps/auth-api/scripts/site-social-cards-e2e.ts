@@ -26,7 +26,7 @@ import {
 
 const appRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const publicDirectory = path.join(appRoot, "public");
-const reportPath = path.join(appRoot, "../../.openbot-build/site-social-cards-e2e/report.json");
+const reportPath = path.join(appRoot, "../../.brewbot-build/site-social-cards-e2e/report.json");
 const SITE_URL = "https://openbot.run/";
 
 interface Meta {

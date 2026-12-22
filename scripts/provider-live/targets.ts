@@ -12,11 +12,11 @@ export function isLiveProvider(value: unknown): value is LiveProvider {
   return [...LIVE_PROVIDERS, ...BENCH_PROVIDERS].some((provider) => provider === value);
 }
 
-export const BENCH_ENV = "OPENBOT_PROVIDER_LIVE_BENCH";
+export const BENCH_ENV = "BREWBOT_PROVIDER_LIVE_BENCH";
 export const BENCH_TAG = "bench";
 
 export function profilePath(provider: LiveProvider): string {
-  const base = process.env.OPENBOT_PROVIDER_LIVE_DIR || join(PROJECT_ROOT, ".openbot-build", "provider-live");
+  const base = process.env.BREWBOT_PROVIDER_LIVE_DIR || join(PROJECT_ROOT, ".brewbot-build", "provider-live");
   return join(base, provider, "profile");
 }
 

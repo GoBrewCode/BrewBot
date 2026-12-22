@@ -9,13 +9,13 @@ import { type Browser, chromium, type FrameLocator, type Page } from "playwright
 const logger = createBrewBotLogger("landing-demo-e2e");
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/landing-demo");
+const OUT = resolve(ROOT, ".brewbot-build/landing-demo");
 const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const browserExecutable = option("browser-executable");
 const givenOrigin = option("origin");
 
 const TIME_ZONE = "Europe/Warsaw";
-const IFRAME = 'iframe[title="Interactive OpenBot application preview"]';
+const IFRAME = 'iframe[title="Interactive BrewBot application preview"]';
 const AGENTS = ["Atlas", "Scout", "Forge", "Pulse"] as const;
 const QUESTION = "Which channels should the launch use?";
 const AUTO_ANSWER = "Blog and changelog";

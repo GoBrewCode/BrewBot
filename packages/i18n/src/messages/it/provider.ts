@@ -371,7 +371,7 @@ export const messages = {
   "provider.settings.compactWindow": "Compatta le chat a",
   "provider.settings.compactWindowDescription":
     "Claude Code riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot riassume i turni più vecchi di una chat quando la chat raggiunge questa dimensione. Più basso mantiene i turni rapidi ed economici. Più alto conserva più dettagli. Un modello con una finestra più piccola compatta al proprio limite.",
   "provider.settings.compactWindowDefault": "Predefinito di Claude Code",
   "provider.settings.compactWindowModelLimit": "Limite del modello",

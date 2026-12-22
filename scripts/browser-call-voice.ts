@@ -75,9 +75,9 @@ export async function checkMeetSpeech(root: string) {
   let unclear = false;
   const voice = new VoiceTranscriptionService({
     preferences: new VoicePreferenceStore(join(root, "dictation.json")),
-    resourcesRoot: resolve(".openbot-build/voice"),
+    resourcesRoot: resolve(".brewbot-build/voice"),
     modelDirectories: {
-      "parakeet-tdt-0.6b-v3": resolve(".openbot-build/voice/model"),
+      "parakeet-tdt-0.6b-v3": resolve(".brewbot-build/voice/model"),
       "parakeet-unified-en-0.6b": join(root, "unified"),
       "bark-3.0-plus": join(root, "bark"),
       "whisper-turbo": join(root, "whisper"),

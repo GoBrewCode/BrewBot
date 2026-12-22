@@ -17,7 +17,7 @@ import { BACKEND_TEAM_ROLE_ID } from "../apps/auth-api/src/server/hosted-pool-al
 import { operatorEnvironment } from "./pool-operator/environment";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "pool-operator-e2e");
+const OUT = join(ROOT, ".brewbot-build", "pool-operator-e2e");
 const RUNNER = join(ROOT, "scripts", "pool-operator", "run-moves.sh");
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];

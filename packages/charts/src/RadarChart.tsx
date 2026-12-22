@@ -255,11 +255,11 @@ export function RadarChart(props: RadarChartProps) {
   const centerStyle = () => ({ "--chart-radar-center": `${layout().cx}px ${layout().cy}px` });
 
   return (
-    <figure class="openbot-chart openbot-chart-radar" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart brewbot-chart-radar" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={showLegend(props)} series={series} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle({ height: props.height, aspectRatio: props.aspectRatio ?? DEFAULT_ASPECT })}
         role="img"
         aria-label={props.title}
@@ -279,7 +279,7 @@ export function RadarChart(props: RadarChartProps) {
           when={props.loading !== true}
           fallback={
             <svg
-              class="openbot-chart-radar-skeleton"
+              class="brewbot-chart-radar-skeleton"
               viewBox="-50 -50 100 100"
               width="100%"
               height="100%"
@@ -293,19 +293,19 @@ export function RadarChart(props: RadarChartProps) {
         >
           <Show when={ready()}>
             <svg
-              class="openbot-chart-svg"
+              class="brewbot-chart-svg"
               width={layout().width}
               height={layout().height}
               style={centerStyle()}
               aria-hidden="true"
             >
               <For each={rings()} keyed={false}>
-                {(ring) => <path class="openbot-chart-radar-ring" d={ring().d} opacity={ring().opacity} />}
+                {(ring) => <path class="brewbot-chart-radar-ring" d={ring().d} opacity={ring().opacity} />}
               </For>
               <For each={spokes()} keyed={false}>
                 {(spoke) => (
                   <line
-                    class={["openbot-chart-radar-spoke", { "is-active": activeMetric() === spoke().index }]}
+                    class={["brewbot-chart-radar-spoke", { "is-active": activeMetric() === spoke().index }]}
                     x1={layout().cx}
                     y1={layout().cy}
                     x2={spoke().x}
@@ -317,7 +317,7 @@ export function RadarChart(props: RadarChartProps) {
                 {(polygon) => (
                   <g
                     class={[
-                      "openbot-chart-radar-series",
+                      "brewbot-chart-radar-series",
                       {
                         "is-active": isSeriesActive(polygon().key),
                         "is-dimmed": isSeriesDimmed(polygon().key),
@@ -327,7 +327,7 @@ export function RadarChart(props: RadarChartProps) {
                     onPointerLeave={() => focusSeries(null)}
                   >
                     <path
-                      class="openbot-chart-radar-area"
+                      class="brewbot-chart-radar-area"
                       d={polygon().d}
                       fill={polygon().color}
                       stroke={polygon().color}
@@ -336,7 +336,7 @@ export function RadarChart(props: RadarChartProps) {
                       <For each={polygon().points} keyed={false}>
                         {(point, index) => (
                           <circle
-                            class="openbot-chart-radar-point"
+                            class="brewbot-chart-radar-point"
                             cx={point().x}
                             cy={point().y}
                             r={pointRadius(polygon().key, index)}
@@ -349,11 +349,11 @@ export function RadarChart(props: RadarChartProps) {
                 )}
               </For>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <For each={levelLabels()} keyed={false}>
                 {(label) => (
                   <span
-                    class="openbot-chart-radar-level"
+                    class="brewbot-chart-radar-level"
                     style={{ left: `${label().x}px`, top: `${label().y}px`, opacity: label().opacity }}
                   >
                     {label().text}
@@ -363,7 +363,7 @@ export function RadarChart(props: RadarChartProps) {
               <For each={metricLabels()} keyed={false}>
                 {(label) => (
                   <span
-                    class={["openbot-chart-radar-metric", { "is-active": activeMetric() === label().index }]}
+                    class={["brewbot-chart-radar-metric", { "is-active": activeMetric() === label().index }]}
                     style={{ left: `${label().x}px`, top: `${label().y}px`, opacity: label().opacity }}
                   >
                     {label().text}

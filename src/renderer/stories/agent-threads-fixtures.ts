@@ -8,7 +8,7 @@ import {
   routineRunConversationEventItemType,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
-import type { MockBrewBotOptions } from "../src/preview/mock-openbot";
+import type { MockBrewBotOptions } from "../src/preview/mock-brewbot";
 
 export const AGENT_ID = "chief";
 export const TABS_KEY = "openbot:thread-tabs:v1";

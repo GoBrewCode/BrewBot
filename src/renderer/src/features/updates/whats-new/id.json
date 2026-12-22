@@ -849,7 +849,7 @@
     "date": "2026-11-19",
     "notices": [
       "Perbarui juga setiap server yang Anda ikuti ke versi ini. Salinan kecil gambar di kanvas Alur kerja, durasi video Khusus, serta agen yang menyelesaikan permintaan tanpa pesan “lanjutkan” memerlukan server dengan versi ini.",
-      "Di Linux, jika BrewBot masih lambat setelah peningkatan versi, hapus file `~/.config/OpenBot/gpu-crash.json` dan mulai ulang BrewBot.",
+      "Di Linux, jika BrewBot masih lambat setelah peningkatan versi, hapus file `~/.config/BrewBot/gpu-crash.json` dan mulai ulang BrewBot.",
       "Jika Anda mengatur Berpikir di Pengaturan penyedia untuk agen Mistral, pilih kembali tingkatnya di menu Upaya dan reset baris Berpikir yang lama."
     ],
     "groups": [

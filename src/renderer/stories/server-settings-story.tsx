@@ -4,7 +4,7 @@ import { createSignal, onSettled, snapshot } from "solid-js";
 import { fn } from "storybook/test";
 import { ServerSettingsModal, type ServerSettingsModalProps } from "../src/features/servers/ServerSettingsModal";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 import { SettingsPageStory } from "./settings-page-story";
 
 function storyServer(kind: (typeof STORY_SERVERS)[number]["kind"]) {
@@ -53,7 +53,7 @@ export function ServerSettingsStory(props: {
   hostRelease?: HostReleaseStatus;
   googleAppsUsage?: GoogleAppsUsage;
 }) {
-  const previous = window.openbot;
+  const previous = window.brewbot;
   const hostStatus = props.settings.hostStatus;
   const mock = createMockBrewBot({
     ...(hostStatus ? { hostStatus: snapshot(hostStatus) } : {}),
@@ -61,10 +61,10 @@ export function ServerSettingsStory(props: {
     ...(props.hostRelease ? { hostRelease: props.hostRelease } : {}),
     ...(props.googleAppsUsage ? { googleAppsUsage: props.googleAppsUsage } : {}),
   });
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   onSettled(() => () => {
     mock.dispose();
-    window.openbot = previous;
+    window.brewbot = previous;
   });
   const [appearance, setAppearance] = createSignal<ServerAppearance | null | undefined>(undefined);
   const server = () => {

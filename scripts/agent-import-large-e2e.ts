@@ -13,7 +13,7 @@ import { LocalSkillLibrary } from "../src/main/local-skill-library";
 
 const run = Effect.runPromise;
 const root = await mkdtemp(join(tmpdir(), "openbot-import-large-"));
-const reportPath = join(dirname(fileURLToPath(import.meta.url)), "..", ".openbot-build", "agent-import-large-e2e.json");
+const reportPath = join(dirname(fileURLToPath(import.meta.url)), "..", ".brewbot-build", "agent-import-large-e2e.json");
 const GiB = 1024 ** 3;
 const MiB = 1024 ** 2;
 const MANY_FILES = 70_000;
@@ -372,7 +372,7 @@ open(sys.argv[1], "wb").write(data)
     `import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("openbot-import.json", sys.argv[2])
-    z.writestr("agents/broken/files/text.txt", "OpenBot " * 10000)
+    z.writestr("agents/broken/files/text.txt", "BrewBot " * 10000)
     z.writestr("agents/broken/files/ok.txt", "ok\\n")
 info = zipfile.ZipFile(sys.argv[1]).getinfo("agents/broken/files/text.txt")
 with open(sys.argv[1], "r+b") as f:

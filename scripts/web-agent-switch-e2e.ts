@@ -16,7 +16,7 @@ import {
 } from "./remote-perf-support";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/web-agent-switch-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/web-agent-switch-e2e");
 const english = translateFor("en");
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const browserExecutable = argument("browser-executable");
@@ -104,11 +104,11 @@ async function checkHostDeletion(page: Page) {
     await openAgent(page, "Chief");
     await host.page.evaluate(
       async ({ server, message, text }) => {
-        const read = () => window.openbot.agent.readConversation(message.agentId, server);
+        const read = () => window.brewbot.agent.readConversation(message.agentId, server);
         const before = await read();
         if (!before.messages.some((item) => item.id === message.messageId && item.text === text))
           throw new Error("The test message is missing. Use a fresh development profile.");
-        await window.openbot.agent.deleteConversationMessage(message, server);
+        await window.brewbot.agent.deleteConversationMessage(message, server);
         const after = await read();
         if (after.messages.some((item) => item.id === message.messageId)) throw new Error("The host kept the message.");
       },

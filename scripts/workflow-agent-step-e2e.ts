@@ -7,15 +7,15 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { WorkflowGraph, WorkflowRunDetail } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-agent-step-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-agent-step-e2e");
 const WAIT_MS = 5_000;
 const STEP_NAME = "Research competitors";
 

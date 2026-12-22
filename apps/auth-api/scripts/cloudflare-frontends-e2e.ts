@@ -12,7 +12,7 @@ import { CONTENT_COLLECTIONS } from "../src/lib/content";
 import { articlePath } from "../src/lib/content-collection";
 
 const root = resolve(import.meta.dirname, "../../..");
-const report = join(root, ".openbot-build/cloudflare-frontends");
+const report = join(root, ".brewbot-build/cloudflare-frontends");
 const checks: { path: string; status: number }[] = [];
 
 async function check(response: Pick<Response, "status" | "text">, path: string, expected: number) {

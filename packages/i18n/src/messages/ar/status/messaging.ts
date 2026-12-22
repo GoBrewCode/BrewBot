@@ -68,7 +68,7 @@ export const messages = {
     "👋 *BrewBot متصل*\n\nاكتب هنا لتسأل وكلاءك. يجيب WhatsApp Orchestrator، أو يسند العمل إلى الوكيل المناسب.\n\nأرسل *stop* لإيقاف طلب.",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot متصل*\n\nيستطيع الأشخاص الذين تسمح لهم في BrewBot الكتابة الآن إلى هذا الرقم. يحصل الشخص الجديد على رمز: وافق عليه في BrewBot ضمن الطلبات.\n\nأرسل *stop* لإيقاف طلب.",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "يوجد BrewBot آخر مرتبط برقم واتساب هذا، لذلك قد تصلك إجابتان. لإصلاح ذلك، افتح الأجهزة المرتبطة في واتساب على هاتفك وسجّل الخروج من BrewBot الذي لا تستخدمه.",
   "status.messaging.whatsappPaused":
     "توقّف BrewBot عن الرد هنا لمدة 10 دقائق: وصلت رسائل كثيرة جدًا في وقت قصير. إذا كان BrewBot آخر مرتبطًا بهذا الرقم، فافتح الأجهزة المرتبطة في واتساب على هاتفك وسجّل الخروج من BrewBot الذي لا تستخدمه.",

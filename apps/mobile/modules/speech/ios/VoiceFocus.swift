@@ -6,7 +6,7 @@ private let focusSampleRate = 16_000
 private func sileroModelPath() -> String? {
   for bundle in [Bundle.main, Bundle(for: SpeechDetector.self)] {
     guard
-      let url = bundle.url(forResource: "OpenBotSpeechVad", withExtension: "bundle"),
+      let url = bundle.url(forResource: "BrewBotSpeechVad", withExtension: "bundle"),
       let resources = Bundle(url: url),
       let path = resources.path(forResource: "silero_vad", ofType: "onnx")
     else { continue }

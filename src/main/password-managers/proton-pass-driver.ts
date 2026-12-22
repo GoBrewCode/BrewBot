@@ -29,7 +29,7 @@ import { allowedSignInPage } from "./password-managers-service";
 const logger = createBrewBotLogger("proton-pass");
 const { io } = causeHelpers(PasswordManagerError);
 
-const PROTON_PASS_SHARED_VAULT = "Shared with OpenBot";
+const PROTON_PASS_SHARED_VAULT = "Shared with BrewBot";
 const PROTON_PASS_SIGN_IN_HOSTS = ["account.proton.me"] as const;
 const TOKEN_VARIABLE = "PROTON_PASS_PERSONAL_ACCESS_TOKEN";
 const READ_REASON = "BrewBot fills this login in its browser.";

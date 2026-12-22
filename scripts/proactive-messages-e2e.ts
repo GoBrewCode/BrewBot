@@ -9,14 +9,14 @@ import {
   isFollowUpSnapshot,
 } from "@brewbot/contracts/team-protocol/follow-ups-v1";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import type { ComposeInput, ReviewResult } from "../src/backend/follow-ups/review";
 import { type FollowUpPost, FollowUps, type FollowUpsOptions } from "../src/backend/follow-ups/service";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/proactive-messages-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-messages-e2e");
 mkdirSync(output, { recursive: true });
 const stateDir = mkdtempSync(join(output, "state-"));
 const database = new BrewBotDatabase(stateDir);
@@ -281,7 +281,7 @@ try {
         const receipt = yield* mailbox.enqueue({
           sender: { kind: "user" },
           recipientAgentIds: [agentId],
-          text: "OpenBot",
+          text: "BrewBot",
           reminder: { ref, current },
         });
         const deliveryId = receipt.deliveries[0]?.id;
@@ -352,7 +352,7 @@ try {
   assert.equal(trigger.itemType, AGENT_WELCOME_ITEM_TYPE);
   const context = mailbox.getDelivery(turn.deliveryId);
   assert.ok(context);
-  assert.equal(context.delivery.text, "OpenBot");
+  assert.equal(context.delivery.text, "BrewBot");
   const reopened = new MailboxStore(stateDir, join(stateDir, "shared"), database);
   await runCauseEffect(reopened.initialize());
   assert.ok(reopened.isReminderDelivery(turn.deliveryId));

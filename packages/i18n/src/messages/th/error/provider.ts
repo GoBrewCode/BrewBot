@@ -335,7 +335,7 @@ export const messages = {
   "error.provider.antigravityMissing": "ยังไม่ได้ดาวน์โหลด Gemini ดาวน์โหลดใน BrewBot เพื่อดำเนินการต่อ",
   "error.provider.antigravityNotStarted": "พบเซิร์ฟเวอร์ Gemini แต่อ่านเวอร์ชันไม่ได้",
   "error.provider.antigravityOverrideInvalid":
-    "เซิร์ฟเวอร์ Gemini ใน OPENBOT_ANTIGRAVITY_PATH หายไปหรือเรียกใช้ไม่ได้ แก้ไขพาธหรือนำตัวแปรออก แล้วรีสตาร์ต BrewBot",
+    "เซิร์ฟเวอร์ Gemini ใน BREWBOT_ANTIGRAVITY_PATH หายไปหรือเรียกใช้ไม่ได้ แก้ไขพาธหรือนำตัวแปรออก แล้วรีสตาร์ต BrewBot",
   "error.provider.antigravityVersionUnreadable": "อ่านเวอร์ชันของเซิร์ฟเวอร์ Gemini ไม่ได้",
   "error.provider.antigravitySignIn": "ลงชื่อเข้าใช้ด้วย Google เพื่อใช้ Gemini",
   "error.provider.antigravityModelAtCapacity":

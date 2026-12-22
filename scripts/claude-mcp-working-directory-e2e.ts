@@ -11,7 +11,7 @@ import { testMcpServer } from "../src/backend/mcp-probe";
 import { getRecord, getString } from "../src/backend/protocol";
 import { makeGitWorkspace, observedQuery, removeRun } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-mcp-working-directory-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-mcp-working-directory-e2e");
 const SERVER_NAME = "workdir";
 const STATUS_DEADLINE_MS = 60_000;
 const SETTLED = new Set(["connected", "failed", "needs-auth", "disabled"]);

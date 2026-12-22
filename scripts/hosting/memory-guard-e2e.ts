@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 const NAME = "memory-guard-e2e";
 const logger = createBrewBotLogger(NAME);
 const HOSTING = import.meta.dirname;
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", NAME);
+const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", NAME);
 const REMOTE = `/tmp/openbot-${NAME}`;
 const LEAK_DIRECTORY = `/usr/local/lib/openbot-${NAME}`;
 const LEAK_PROGRAM = `${LEAK_DIRECTORY}/leak.py`;
@@ -122,9 +122,9 @@ async function runSteps(
   guardConfig: string,
   guardedSettings: readonly string[],
 ): Promise<LeakResult | undefined> {
-  const installed = await ssh(options.host, "test -e /opt/OpenBot && echo yes || echo no");
+  const installed = await ssh(options.host, "test -e /opt/BrewBot && echo yes || echo no");
   if (installed.stdout.trim() !== "no") {
-    throw new Error("The host has OpenBot installed. Run this test only on a test machine.");
+    throw new Error("The host has BrewBot installed. Run this test only on a test machine.");
   }
   await upload(options.host, "openbot-hosted-update", await readFile(join(HOSTING, "openbot-hosted-update"), "utf8"));
   await upload(options.host, "openbot-oomd.conf", guardConfig);

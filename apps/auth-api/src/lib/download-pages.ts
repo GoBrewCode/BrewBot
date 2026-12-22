@@ -2,14 +2,14 @@ import { ANDROID_APK_AVAILABLE } from "./android-apk";
 import { DOWNLOAD_PLATFORM_ORDER, type DownloadPlatform } from "./download-platforms";
 import { faqStructuredData, type LandingQuestion } from "./landing-faq";
 import {
-  OPENBOT_ALTERNATE_DOWNLOAD_LINKS,
-  OPENBOT_ANDROID_APK_LINK,
-  OPENBOT_DOWNLOAD_LINKS,
-  OPENBOT_DOWNLOAD_PAGE_LINKS,
+  BREWBOT_ALTERNATE_DOWNLOAD_LINKS,
+  BREWBOT_ANDROID_APK_LINK,
+  BREWBOT_DOWNLOAD_LINKS,
+  BREWBOT_DOWNLOAD_PAGE_LINKS,
 } from "./landing-links";
 import { MOBILE_APP_ORDER, MOBILE_APPS, type MobilePlatform } from "./mobile-apps";
-import { OPENBOT_SITE_URL, OPENBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "./site-metadata";
-import { OPENBOT_SOFTWARE_APPLICATION } from "./software-application";
+import { BREWBOT_SITE_URL, BREWBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "./site-metadata";
+import { BREWBOT_SOFTWARE_APPLICATION } from "./software-application";
 
 export const DOWNLOAD_PAGES_UPDATED_AT = "2026-10-15";
 
@@ -63,27 +63,27 @@ const FREE_ANSWER =
 const CONNECT_STEP: DownloadStep = {
   text: "Connect a provider, such as Codex with your ChatGPT plan or Claude Code with your Claude plan. Then describe the agent you want in one prompt and save it.",
 };
-const UPDATES_NOTE = "OpenBot checks for new versions and updates itself.";
+const UPDATES_NOTE = "BrewBot checks for new versions and updates itself.";
 const NETWORK_NOTE = "The AI provider you choose needs an internet connection. A local model needs none.";
 const UPDATES_SPEC: DownloadSpec = { label: "Updates", value: "Automatic" };
 
 const COMPUTER_STEP: DownloadStep = {
-  text: "Install OpenBot on the Mac, Windows or Linux computer that runs your agents, and sign in to your OpenBot account.",
+  text: "Install BrewBot on the Mac, Windows or Linux computer that runs your agents, and sign in to your BrewBot account.",
 };
 const GENERATE_CODE_STEP: DownloadStep = {
   text: "On the computer, open Settings, then Mobile Connect, and select Add phone, then Yes, sign in. The code expires after two minutes and works for one sign-in.",
 };
 const PHONE_NOTES = [
   "Your chats and files stay on the computer that runs your agents. The phone connects to it over an encrypted connection, directly between your devices when it can, and no cloud stores your chats or files.",
-  "You set up no VPN or tunnel. Remote access needs an OpenBot account.",
-  "The computer must be on and running OpenBot for the phone to reach your agents.",
-  "If you use OpenBot in a browser or on a server, choose Continue with email in the phone app and use the email of your OpenBot account. The phone then shows the servers of your account.",
+  "You set up no VPN or tunnel. Remote access needs an BrewBot account.",
+  "The computer must be on and running BrewBot for the phone to reach your agents.",
+  "If you use BrewBot in a browser or on a server, choose Continue with email in the phone app and use the email of your BrewBot account. The phone then shows the servers of your account.",
   "To remove a phone, open Settings, then Mobile Connect, on the computer and disconnect it. Its access stops at once.",
 ];
 const PHONE_COMPUTER_QUESTION: LandingQuestion = {
   question: "Do I need a computer to use the mobile app?",
   answer:
-    "Yes. The app controls the agents that run in OpenBot on your Mac, Windows or Linux computer, or on a server that runs OpenBot. Your chats and files stay there.",
+    "Yes. The app controls the agents that run in BrewBot on your Mac, Windows or Linux computer, or on a server that runs BrewBot. Your chats and files stay there.",
 };
 const PHONE_FREE_ANSWER =
   "Yes. The app costs $0. You pay only your AI provider, through the plan or API key you already have.";
@@ -93,7 +93,7 @@ const ANDROID_APK = {
     label: "Download the APK",
     shortLabel: "APK",
     detail: "For a phone with no Google Play",
-    href: OPENBOT_ANDROID_APK_LINK,
+    href: BREWBOT_ANDROID_APK_LINK,
   },
   section: {
     title: "Install from the APK",
@@ -104,7 +104,7 @@ const ANDROID_APK = {
       {
         text: "Open the downloaded file. Android asks you to let the browser install apps: allow it, then select Install.",
       },
-      { text: "Open OpenBot and connect it to your computer with the QR code, as the steps above show." },
+      { text: "Open BrewBot and connect it to your computer with the QR code, as the steps above show." },
     ],
   },
   notes: [
@@ -113,7 +113,7 @@ const ANDROID_APK = {
     "Notifications come through Google's push service. A phone with no Google Play services gets none.",
   ],
   question: {
-    question: "Can I install OpenBot for Android without Google Play?",
+    question: "Can I install BrewBot for Android without Google Play?",
     answer:
       "Yes. Download the APK from this page and open it on your phone. It is the build that Google Play has, and it is free.",
   },
@@ -135,10 +135,10 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
   macos: {
     platform: "macos",
     name: "macOS",
-    title: "Download OpenBot for Mac: AI agent app for macOS",
+    title: "Download BrewBot for Mac: AI agent app for macOS",
     description:
-      "Download OpenBot for macOS 13 or later on Apple silicon or Intel. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your Mac.",
-    heading: "OpenBot for Mac",
+      "Download BrewBot for macOS 13 or later on Apple silicon or Intel. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your Mac.",
+    heading: "BrewBot for Mac",
     intro:
       "Run a team of AI agents on your Mac with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or with your own model. Your chats and files stay on your Mac.",
     installers: [
@@ -146,13 +146,13 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         label: "Download for Apple silicon",
         shortLabel: "Apple silicon",
         detail: "For a Mac with M1 or newer",
-        href: OPENBOT_DOWNLOAD_LINKS.macos,
+        href: BREWBOT_DOWNLOAD_LINKS.macos,
       },
       {
         label: "Download for Intel Mac",
         shortLabel: "Intel",
         detail: "For a Mac with an Intel processor",
-        href: OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos,
+        href: BREWBOT_ALTERNATE_DOWNLOAD_LINKS.macos,
       },
     ],
     specs: [
@@ -165,9 +165,9 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       {
         text: "Download the DMG for your Mac. To find which one you need, open the Apple menu and choose About This Mac: a “Chip” line means Apple silicon, a “Processor” line means Intel.",
       },
-      { text: "Open the DMG and drag OpenBot to the Applications folder." },
+      { text: "Open the DMG and drag BrewBot to the Applications folder." },
       {
-        text: "Open OpenBot from Applications. The app is signed by its developer and notarized by Apple, so macOS only asks you once to confirm that you want to open an app from the internet.",
+        text: "Open BrewBot from Applications. The app is signed by its developer and notarized by Apple, so macOS only asks you once to confirm that you want to open an app from the internet.",
       },
       CONNECT_STEP,
     ],
@@ -175,12 +175,12 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
     notes: [
       UPDATES_NOTE,
       NETWORK_NOTE,
-      "Computer Use needs the Screen Recording and Accessibility permissions. macOS asks for them, and OpenBot does not go around the prompts.",
+      "Computer Use needs the Screen Recording and Accessibility permissions. macOS asks for them, and BrewBot does not go around the prompts.",
     ],
     faq: [
-      { question: "Is OpenBot free on Mac?", answer: FREE_ANSWER },
+      { question: "Is BrewBot free on Mac?", answer: FREE_ANSWER },
       {
-        question: "Does OpenBot run on an Intel Mac?",
+        question: "Does BrewBot run on an Intel Mac?",
         answer: "Yes. Download the Intel installer. It needs macOS 13 or later, like the Apple silicon one.",
       },
       providersQuestion("a Mac"),
@@ -190,10 +190,10 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
   windows: {
     platform: "windows",
     name: "Windows",
-    title: "Download OpenBot for Windows: AI agent app for Windows 10 and 11",
+    title: "Download BrewBot for Windows: AI agent app for Windows 10 and 11",
     description:
-      "Download OpenBot for Windows 10 or 11 on x64. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your PC.",
-    heading: "OpenBot for Windows",
+      "Download BrewBot for Windows 10 or 11 on x64. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your PC.",
+    heading: "BrewBot for Windows",
     intro:
       "Run a team of AI agents on your PC with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or with your own model. Your chats and files stay on your PC.",
     installers: [
@@ -201,7 +201,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         label: "Download for Windows",
         shortLabel: "Windows x64",
         detail: "For a PC with a 64-bit Intel or AMD processor",
-        href: OPENBOT_DOWNLOAD_LINKS.windows,
+        href: BREWBOT_DOWNLOAD_LINKS.windows,
       },
     ],
     specs: [
@@ -215,7 +215,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       {
         text: "Run the installer. For a new release, Windows can show “Windows protected your PC”. Select More info, make sure that the publisher is SYNTHETIFY LABS, then select Run anyway.",
       },
-      { text: "The installer installs OpenBot for your user and opens it. Later, open it from the Start menu." },
+      { text: "The installer installs BrewBot for your user and opens it. Later, open it from the Start menu." },
       CONNECT_STEP,
     ],
     extraSections: [],
@@ -226,7 +226,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       "To check the installer before you run it, compare its checksum with the one on the GitHub release, or check the GitHub build attestation.",
     ],
     faq: [
-      { question: "Is OpenBot free on Windows?", answer: FREE_ANSWER },
+      { question: "Is BrewBot free on Windows?", answer: FREE_ANSWER },
       {
         question: "Why does Windows warn about the installer?",
         answer:
@@ -239,10 +239,10 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
   linux: {
     platform: "linux",
     name: "Linux",
-    title: "Download OpenBot for Linux: AI agent app as an AppImage",
+    title: "Download BrewBot for Linux: AI agent app as an AppImage",
     description:
-      "Download OpenBot for Linux as an AppImage for x64 or arm64. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your computer.",
-    heading: "OpenBot for Linux",
+      "Download BrewBot for Linux as an AppImage for x64 or arm64. A free app that runs Codex, Claude Code, Gemini and Grok agents as a team on your computer.",
+    heading: "BrewBot for Linux",
     intro:
       "Run a team of AI agents on your Linux computer with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or with your own model. Your chats and files stay on your computer.",
     installers: [
@@ -250,13 +250,13 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         label: "Download for Linux x64",
         shortLabel: "x64",
         detail: "When uname -m shows x86_64",
-        href: OPENBOT_DOWNLOAD_LINKS.linux,
+        href: BREWBOT_DOWNLOAD_LINKS.linux,
       },
       {
         label: "Download for Linux arm64",
         shortLabel: "arm64",
         detail: "When uname -m shows aarch64",
-        href: OPENBOT_ALTERNATE_DOWNLOAD_LINKS.linux,
+        href: BREWBOT_ALTERNATE_DOWNLOAD_LINKS.linux,
       },
     ],
     specs: [
@@ -270,10 +270,10 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         text: "Download the AppImage for your processor. To find which one you need, run this command: x86_64 means x64, and aarch64 means arm64.",
         code: "uname -m",
       },
-      { text: "Make the AppImage executable.", code: "chmod +x OpenBot-*.AppImage" },
+      { text: "Make the AppImage executable.", code: "chmod +x BrewBot-*.AppImage" },
       {
-        text: "Run it. On the first start, OpenBot adds itself to your app launcher, so that openbot:// links open it.",
-        code: "./OpenBot-*.AppImage",
+        text: "Run it. On the first start, BrewBot adds itself to your app launcher, so that openbot:// links open it.",
+        code: "./BrewBot-*.AppImage",
       },
       CONNECT_STEP,
     ],
@@ -282,15 +282,15 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         title: "Ubuntu 23.10 or newer, and Debian 13",
         steps: [
           {
-            text: "These distributions restrict the user namespaces that the Electron sandbox needs, so OpenBot exits during launch until you install its AppArmor profile. Take the profile out of the AppImage:",
-            code: "./OpenBot-*.AppImage --appimage-extract resources/linux/openbot.apparmor",
+            text: "These distributions restrict the user namespaces that the Electron sandbox needs, so BrewBot exits during launch until you install its AppArmor profile. Take the profile out of the AppImage:",
+            code: "./BrewBot-*.AppImage --appimage-extract resources/linux/openbot.apparmor",
           },
           {
             text: "Install the profile, then reload AppArmor:",
             code: "sudo install -m 0644 squashfs-root/resources/linux/openbot.apparmor /etc/apparmor.d/openbot\nsudo systemctl reload apparmor",
           },
           {
-            text: "The profile applies to an AppImage in ~/Applications, ~/Desktop, ~/Downloads, ~/.local/bin or /opt/OpenBot. Keep it in one of these, or edit the path in the profile before you install it. Do not start OpenBot with --no-sandbox: the sandbox is the boundary between a web page and the rest of your computer.",
+            text: "The profile applies to an AppImage in ~/Applications, ~/Desktop, ~/Downloads, ~/.local/bin or /opt/BrewBot. Keep it in one of these, or edit the path in the profile before you install it. Do not start BrewBot with --no-sandbox: the sandbox is the boundary between a web page and the rest of your computer.",
           },
         ],
       },
@@ -298,7 +298,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
         title: "A server with no screen",
         steps: [
           {
-            text: "On Ubuntu 24.04 or 26.04 with systemd, install OpenBot as an always-on server of your account, then sign in with an email code:",
+            text: "On Ubuntu 24.04 or 26.04 with systemd, install BrewBot as an always-on server of your account, then sign in with an email code:",
             code: "curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh | sudo bash\nsudo openbot login",
           },
           { text: "Then use it from the desktop app, the mobile app or openbot.run/app." },
@@ -306,7 +306,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       },
     ],
     notes: [
-      "Each release is tested on Ubuntu 24.04 on x64. OpenBot also runs on Ubuntu 26.04.",
+      "Each release is tested on Ubuntu 24.04 on x64. BrewBot also runs on Ubuntu 26.04.",
       UPDATES_NOTE,
       NETWORK_NOTE,
       "Remote desktop works with the x64 AppImage in an X11 session, such as Xorg or Xvfb. It does not work under Wayland, and the arm64 AppImage does not include it.",
@@ -315,15 +315,15 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       {
         question: "Is there an AI agent app for Linux?",
         answer:
-          "Yes. OpenBot runs on Linux as an AppImage for x64 and arm64. It runs Codex, Claude Code, Gemini, Grok and OpenCode agents as a team, with the plans you already pay for or a local model.",
+          "Yes. BrewBot runs on Linux as an AppImage for x64 and arm64. It runs Codex, Claude Code, Gemini, Grok and OpenCode agents as a team, with the plans you already pay for or a local model.",
       },
       {
-        question: "Why does OpenBot exit at once on Ubuntu?",
+        question: "Why does BrewBot exit at once on Ubuntu?",
         answer:
           "Ubuntu 23.10 and newer, and Debian 13, restrict the user namespaces that the Electron sandbox needs. Install the AppArmor profile that ships in the AppImage, as the steps on this page show.",
       },
       {
-        question: "Does OpenBot run on arm64 Linux?",
+        question: "Does BrewBot run on arm64 Linux?",
         answer: "Yes. Download the arm64 AppImage. It has the features of the x64 AppImage except remote desktop.",
       },
     ],
@@ -332,10 +332,10 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
   ios: {
     platform: "ios",
     name: "iPhone",
-    title: "Download OpenBot for iPhone: your AI agents on your phone",
+    title: "Download BrewBot for iPhone: your AI agents on your phone",
     description:
-      "Get OpenBot for iPhone on the App Store. Chat with the AI agents on your computer, follow their work and send files from anywhere.",
-    heading: "OpenBot for iPhone",
+      "Get BrewBot for iPhone on the App Store. Chat with the AI agents on your computer, follow their work and send files from anywhere.",
+    heading: "BrewBot for iPhone",
     intro:
       "Chat with the agents on your computer from anywhere, follow their progress and send them files. Get the app on the App Store.",
     installers: [
@@ -350,28 +350,28 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
     specs: [
       { label: "System", value: "iOS 16.4 or later" },
       { label: "Store", value: "App Store" },
-      { label: "Needs", value: "OpenBot on a computer" },
+      { label: "Needs", value: "BrewBot on a computer" },
       { label: "Updates", value: "Through the App Store" },
     ],
     installSteps: [
       COMPUTER_STEP,
-      { text: "On your iPhone, install OpenBot from the App Store." },
+      { text: "On your iPhone, install BrewBot from the App Store." },
       GENERATE_CODE_STEP,
-      { text: "Open OpenBot on your iPhone, choose Scan QR code and point the camera at the code." },
+      { text: "Open BrewBot on your iPhone, choose Scan QR code and point the camera at the code." },
     ],
     extraSections: [],
     notes: PHONE_NOTES,
-    faq: [{ question: "Is OpenBot for iPhone free?", answer: PHONE_FREE_ANSWER }, PHONE_COMPUTER_QUESTION],
+    faq: [{ question: "Is BrewBot for iPhone free?", answer: PHONE_FREE_ANSWER }, PHONE_COMPUTER_QUESTION],
     operatingSystem: "iOS 16.4 or later",
   },
   android: {
     platform: "android",
     name: "Android",
-    title: "Download OpenBot for Android: your AI agents on your phone",
+    title: "Download BrewBot for Android: your AI agents on your phone",
     description: ANDROID_APK_AVAILABLE
-      ? "Get OpenBot for Android on Google Play or as an APK. Chat with the AI agents on your computer, follow their work and send files from anywhere."
-      : "Get OpenBot for Android on Google Play. Chat with the AI agents on your computer, follow their work and send files from anywhere.",
-    heading: "OpenBot for Android",
+      ? "Get BrewBot for Android on Google Play or as an APK. Chat with the AI agents on your computer, follow their work and send files from anywhere."
+      : "Get BrewBot for Android on Google Play. Chat with the AI agents on your computer, follow their work and send files from anywhere.",
+    heading: "BrewBot for Android",
     intro: ANDROID_APK_AVAILABLE
       ? "Chat with the agents on your computer from anywhere, follow their progress and send them files. Get the app on Google Play, or download the APK."
       : "Chat with the agents on your computer from anywhere, follow their progress and send them files. Get the app on Google Play.",
@@ -388,14 +388,14 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
     specs: [
       { label: "System", value: "Android 7.0 or later" },
       { label: "Store", value: ANDROID_APK_AVAILABLE ? "Google Play, or an APK" : "Google Play" },
-      { label: "Needs", value: "OpenBot on a computer" },
+      { label: "Needs", value: "BrewBot on a computer" },
       { label: "Updates", value: ANDROID_APK_AVAILABLE ? "Google Play, or a new APK" : "Through Google Play" },
     ],
     installSteps: [
       COMPUTER_STEP,
-      { text: "On your phone, install OpenBot from Google Play." },
+      { text: "On your phone, install BrewBot from Google Play." },
       GENERATE_CODE_STEP,
-      { text: "Open OpenBot on your phone, choose Scan QR code and point the camera at the code." },
+      { text: "Open BrewBot on your phone, choose Scan QR code and point the camera at the code." },
     ],
     extraSections: ANDROID_APK_AVAILABLE ? [ANDROID_APK.section] : [],
     notes: [
@@ -404,7 +404,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
       ...(ANDROID_APK_AVAILABLE ? ANDROID_APK.notes : []),
     ],
     faq: [
-      { question: "Is OpenBot for Android free?", answer: PHONE_FREE_ANSWER },
+      { question: "Is BrewBot for Android free?", answer: PHONE_FREE_ANSWER },
       PHONE_COMPUTER_QUESTION,
       ...(ANDROID_APK_AVAILABLE ? [ANDROID_APK.question] : []),
     ],
@@ -413,30 +413,30 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
 };
 
 export const DOWNLOAD_HUB = {
-  title: "Download OpenBot for Mac, Windows and Linux",
+  title: "Download BrewBot for Mac, Windows and Linux",
   description:
-    "Download OpenBot, the free app that runs AI agents as a team on your computer. For macOS 13 or later, Windows 10 or later, and Linux on x64 or arm64.",
-  heading: "Download OpenBot",
+    "Download BrewBot, the free app that runs AI agents as a team on your computer. For macOS 13 or later, Windows 10 or later, and Linux on x64 or arm64.",
+  heading: "Download BrewBot",
   intro:
     "Free for Mac, Windows and Linux, with apps for iPhone and Android. Get the installer for this computer, or choose a system below for its requirements and install steps.",
 } as const;
 
 const DOWNLOAD_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/download.jpg",
-  alt: "Teamwork. Now installing. OpenBot agents around a glass ring",
+  alt: "Teamwork. Now installing. BrewBot agents around a glass ring",
 };
 
 export function downloadPagePath(platform: DownloadPagePlatform | "hub"): string {
-  return OPENBOT_DOWNLOAD_PAGE_LINKS[platform];
+  return BREWBOT_DOWNLOAD_PAGE_LINKS[platform];
 }
 
-export function downloadPageUrl(platform: DownloadPagePlatform | "hub", siteUrl: string = OPENBOT_SITE_URL): string {
+export function downloadPageUrl(platform: DownloadPagePlatform | "hub", siteUrl: string = BREWBOT_SITE_URL): string {
   return new URL(downloadPagePath(platform), siteUrl).toString();
 }
 
 function breadcrumbData(platform: DownloadPagePlatform | "hub", siteUrl: string) {
   const trail = [
-    { name: "OpenBot", url: siteUrl },
+    { name: "BrewBot", url: siteUrl },
     { name: "Download", url: downloadPageUrl("hub", siteUrl) },
     ...(platform === "hub" ? [] : [{ name: DOWNLOAD_PAGES[platform].name, url: downloadPageUrl(platform, siteUrl) }]),
   ];
@@ -459,11 +459,11 @@ export function downloadPageHead(platform: DownloadPagePlatform | "hub", siteUrl
   const url = downloadPageUrl(platform, siteUrl);
   const application = page
     ? {
-        ...OPENBOT_SOFTWARE_APPLICATION,
+        ...BREWBOT_SOFTWARE_APPLICATION,
         operatingSystem: page.operatingSystem,
         downloadUrl: page.installers.map((installer) => new URL(installer.href, siteUrl).toString()),
       }
-    : OPENBOT_SOFTWARE_APPLICATION;
+    : BREWBOT_SOFTWARE_APPLICATION;
   const image = pageSocialImageMeta(DOWNLOAD_SOCIAL_IMAGE, siteUrl);
 
   return {
@@ -471,14 +471,14 @@ export function downloadPageHead(platform: DownloadPagePlatform | "hub", siteUrl
       { title },
       { name: "description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "BrewBot" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       ...image.openGraph,
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: OPENBOT_X_HANDLE },
+      { name: "twitter:site", content: BREWBOT_X_HANDLE },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       ...image.twitter,

@@ -35,7 +35,7 @@ function loadXShapeOnce(): XShape | null {
     const koffi: typeof Koffi = requireModule("koffi");
     const x11 = koffi.load("libX11.so.6");
     const xext = koffi.load("libXext.so.6");
-    const rectangle = koffi.struct("OpenBotXShapeRectangle", {
+    const rectangle = koffi.struct("BrewBotXShapeRectangle", {
       x: "short",
       y: "short",
       width: "unsigned short",

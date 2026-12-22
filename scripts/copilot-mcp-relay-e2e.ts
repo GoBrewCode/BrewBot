@@ -7,7 +7,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/copilot-mcp-relay-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/copilot-mcp-relay-e2e");
 
 interface ServerEntry {
   method: string;

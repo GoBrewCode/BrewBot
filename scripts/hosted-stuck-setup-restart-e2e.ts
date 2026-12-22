@@ -11,7 +11,7 @@ import {
 } from "../src/main/stuck-setup-restart";
 
 const logger = createBrewBotLogger("hosted-stuck-setup-restart-e2e");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/hosted-stuck-setup-restart-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/hosted-stuck-setup-restart-e2e");
 const SERVICE_UNIT = resolve(import.meta.dirname, "hosting/openbot.service");
 const BOOT_ID_PATH = resolve(OUT, "boot_id");
 const DELAY_MS = 50;
@@ -69,7 +69,7 @@ const recordedBootId = (userDataPath: string) =>
   decodeRestartRecord(JSON.parse(readFileSync(resolve(userDataPath, STUCK_SETUP_RESTART_FILE), "utf8"))).bootId;
 
 const unit = readFileSync(SERVICE_UNIT, "utf8");
-assert.match(unit, /^Restart=always$/m, "The hosted service does not start OpenBot again after it stops.");
+assert.match(unit, /^Restart=always$/m, "The hosted service does not start BrewBot again after it stops.");
 
 const agentServiceWork = [
   "agent-turn",
@@ -194,7 +194,7 @@ const report = {
   ok: true,
   checkedAt: new Date().toISOString(),
   delayMs: DELAY_MS,
-  serviceRestartsOpenBot: true,
+  serviceRestartsBrewBot: true,
   blockingWork,
   finished,
   busy,

@@ -45,7 +45,7 @@ while ($null -ne [Console]::ReadLine()) {
 const READ_SELECTION = `${UI_AUTOMATION}
 $selection = Get-Selection
 if (!$selection) { exit 0 }
-if ($env:OPENBOT_SELECTION_ANCHOR -and (Get-Anchor $selection) -ne $env:OPENBOT_SELECTION_ANCHOR) { exit 0 }
+if ($env:BREWBOT_SELECTION_ANCHOR -and (Get-Anchor $selection) -ne $env:BREWBOT_SELECTION_ANCHOR) { exit 0 }
 $remaining = ${SELECTION_SPEECH_LIMIT + 1}
 $separator = ''
 foreach ($range in $selection.Ranges) {
@@ -82,7 +82,7 @@ export async function windowsSelectedText(signal: AbortSignal, expected?: string
     signal,
     windowsHide: true,
     encoding: "utf8",
-    env: { ...process.env, OPENBOT_SELECTION_ANCHOR: expected?.split(":")[1] ?? "" },
+    env: { ...process.env, BREWBOT_SELECTION_ANCHOR: expected?.split(":")[1] ?? "" },
     maxBuffer: 4 * (SELECTION_SPEECH_LIMIT + 1),
   });
   return foreground() === window ? stdout : "";

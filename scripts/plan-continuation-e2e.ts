@@ -24,20 +24,20 @@ import { deliverSnapshot } from "../src/backend/browser-snapshot-delivery";
 import type { VaultItems } from "../src/backend/vault-items";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/plan-continuation-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/plan-continuation-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-plan-continuation-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
-const CHECK_MARKER = "OpenBot finish check";
+const NOTE_MARKER = "BrewBot note, not a message from the user";
+const CHECK_MARKER = "BrewBot finish check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 const STREAM_DROPPED = "stream disconnected before completion: Connection reset by peer (os error 54)";
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
@@ -49,7 +49,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { VaultService } = await import("../src/main/vault-service");
 const { VaultStore } = await import("../src/main/vault-store");
 
@@ -2271,7 +2271,7 @@ try {
     assert.equal(prompts.length, 2);
     assert.ok(prompts.every((prompt) => prompt.includes(prefix) && !prompt.includes(rule)));
     assert.deepEqual(
-      prompts.map((prompt) => prompt.includes("</agent_instructions>\nOpenBot shortened")),
+      prompts.map((prompt) => prompt.includes("</agent_instructions>\nBrewBot shortened")),
       [false, true],
     );
     await runCauseEffect(current.service.deleteAgent(agent.id));

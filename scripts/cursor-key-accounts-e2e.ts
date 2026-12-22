@@ -10,13 +10,13 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderAccountStore } from "../src/backend/agent/provider-account-store";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { ProviderCredentialStore } from "../src/main/provider-credential-store";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/cursor-key-accounts-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/cursor-key-accounts-e2e");
 const GOOD_KEY = "key_e2e_good_5d1c0a97";
 const SECOND_GOOD_KEY = "key_e2e_good_second_77aa";
 const BAD_KEY = "key_e2e_refused_0b44";
@@ -34,7 +34,7 @@ const executable = join(root, "cursor", "cursor-agent");
 const credentialPath = join(root, "profile", "provider-credentials.json");
 delete process.env.CURSOR_API_KEY;
 delete process.env.CURSOR_AUTH_TOKEN;
-process.env.OPENBOT_CURSOR_PATH = executable;
+process.env.BREWBOT_CURSOR_PATH = executable;
 
 const accepted = new Set([GOOD_KEY, SECOND_GOOD_KEY]);
 let serverError = false;

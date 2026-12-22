@@ -1,4 +1,4 @@
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
+import { BREWBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
 import { normalizeEmailAddress, normalizeOneTimeCode } from "@brewbot/contracts/validation";
 import { type App, Notice, setIcon } from "obsidian";
 import { accountOrigin, requestCode, revokeSession, type Session, verifyCode } from "./account";
@@ -23,8 +23,8 @@ export function showSignIn(app: App, root: HTMLElement, signedIn: (session: Sess
   const address = settings.createEl("input", {
     attr: { type: "url", "aria-label": t("extension.obsidian.service"), spellcheck: "false" },
   });
-  address.value = service ?? OPENBOT_CONTROL_PLANE_ORIGIN;
-  settings.open = address.value !== OPENBOT_CONTROL_PLANE_ORIGIN;
+  address.value = service ?? BREWBOT_CONTROL_PLANE_ORIGIN;
+  settings.open = address.value !== BREWBOT_CONTROL_PLANE_ORIGIN;
   settings.createDiv({ cls: "openbot-muted", text: t("extension.obsidian.serviceHint") });
   const code = form.createEl("input", {
     attr: {

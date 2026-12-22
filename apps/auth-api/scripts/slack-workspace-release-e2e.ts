@@ -6,7 +6,7 @@ import { RemoteControlPlane } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "slack-workspace-release-e2e");
+const OUT = join(ROOT, ".brewbot-build", "slack-workspace-release-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const NOW = Date.parse("2026-11-30T12:00:00Z");
 const APP_ID = "A0RELEASE";

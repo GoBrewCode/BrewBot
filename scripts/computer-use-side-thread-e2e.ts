@@ -13,7 +13,7 @@ import {
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-side-thread-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-side-thread-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-computer-use-side-thread-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -22,7 +22,7 @@ const fakeLog = join(root, "codex.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -30,7 +30,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { mcpTaskSenderId } = await import("../src/backend/agent/mcp-task-access");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const CALL_MARK = "CU-CALL";
@@ -355,7 +355,7 @@ try {
 
   const linked = await startLinkedTask(agent.id, "linked");
   pass(
-    "A task from a linked server gets no Computer Use server and no OpenBot tools",
+    "A task from a linked server gets no Computer Use server and no BrewBot tools",
     linked.servers?.length === 0 && linked.body === null,
     JSON.stringify(linked),
   );

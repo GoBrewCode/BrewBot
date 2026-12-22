@@ -5,7 +5,7 @@ private let stateEvent = "onWatchState"
 
 public class WatchModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotWatch")
+    Name("BrewBotWatch")
 
     Events(commandEvent, stateEvent)
 

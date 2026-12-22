@@ -45,8 +45,8 @@ const runs = [
 
 function Overview() {
   return (
-    <div class="openbot-chart-story">
-      <div class="openbot-chart-story-grid">
+    <div class="brewbot-chart-story">
+      <div class="brewbot-chart-story-grid">
         <ChartCard title="Tokens per day">
           <LineChart title="Tokens per day by provider" data={dailyUsage} x="day" series={providers} />
         </ChartCard>
@@ -188,7 +188,7 @@ function Overview() {
           <RadarChart title="Agent scores" data={agentScores} x="metric" xLabel="Metric" series={scoreSeries} />
         </ChartCard>
         <ChartCard title="Tokens per day for Research Scout">
-          <div class="openbot-chart-story-spark">
+          <div class="brewbot-chart-story-spark">
             <Sparkline
               title="Tokens per day for Research Scout"
               label="Tokens"

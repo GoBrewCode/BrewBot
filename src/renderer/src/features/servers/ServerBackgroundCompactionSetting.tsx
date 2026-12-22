@@ -17,7 +17,7 @@ export function ServerBackgroundCompactionSetting(
   props: ServerBackgroundCompactionOptions & { serverId: string; disabled: boolean },
 ) {
   const { t } = useText();
-  const calls = (): HostBackgroundCompactionCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostBackgroundCompactionCalls => props.calls ?? window.brewbot.hostAdmin;
   const setting = createHostSetting<boolean, boolean>({
     serverId: () => props.serverId,
     status: () => null,

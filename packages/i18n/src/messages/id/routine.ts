@@ -330,7 +330,7 @@ export const messages = {
     "Pengirim menandatangani setiap permintaan dengan rahasia ini. BrewBot menolak permintaan tanpa tanda tangan yang valid.",
   "routine.webhook.howToSign": "Cara menandatangani permintaan",
   "routine.webhook.howToSignHint":
-    "Simpan rahasia dalam OPENBOT_WEBHOOK_SECRET di layanan pengirim. Jangan masukkan ke dalam kode.",
+    "Simpan rahasia dalam BREWBOT_WEBHOOK_SECRET di layanan pengirim. Jangan masukkan ke dalam kode.",
   "routine.webhook.stepTest": "Kirim peristiwa uji",
   "routine.webhook.stepTestHint":
     "BrewBot menandatangani peristiwa yang cocok dengan rutinitas ini dan menerimanya sebagai permintaan sungguhan. Rutinitas dijalankan satu kali.",

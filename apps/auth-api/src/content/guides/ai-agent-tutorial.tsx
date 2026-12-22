@@ -6,14 +6,14 @@ export function AIAgentTutorial() {
       <p>
         Your team needs to choose where to track documentation work. GitHub and GitLab both have issues, but you need to
         know how each handles templates, labels and access for your team. In this AI agent tutorial, you’ll set up one
-        OpenBot agent to check the official docs and save a short comparison you can review before you decide.
+        BrewBot agent to check the official docs and save a short comparison you can review before you decide.
       </p>
 
       <h2>1. Create your research agent</h2>
 
       <p>
-        In the OpenBot desktop app, open <strong>Settings → Providers</strong> and connect a provider. Follow its
-        sign-in steps and select <strong>Download</strong> if OpenBot needs to install its tool. Then select{" "}
+        In the BrewBot desktop app, open <strong>Settings → Providers</strong> and connect a provider. Follow its
+        sign-in steps and select <strong>Download</strong> if BrewBot needs to install its tool. Then select{" "}
         <strong>+ → New agent</strong> in the sidebar. Name it <strong>Researcher</strong> and choose a connected
         provider and model from the model menu in its chat.
       </p>
@@ -86,7 +86,7 @@ export function AIAgentTutorial() {
       <p>
         For a walkthrough of agent settings, see{" "}
         <Link to="/guides/$slug" params={{ slug: "openbot-101" }}>
-          How to Use OpenBot
+          How to Use BrewBot
         </Link>
         .
       </p>

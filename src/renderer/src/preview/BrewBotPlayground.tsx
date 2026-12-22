@@ -9,7 +9,7 @@ import { App } from "../App";
 import { syncColorScheme } from "../color-scheme";
 import { syncLogoColor } from "../logo-color";
 import { createLandingPreviewOptions } from "./landing-fixtures";
-import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "./mock-openbot";
+import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "./mock-brewbot";
 
 const LANDING_PREVIEW_READY_RETRY_MS = 250;
 
@@ -32,10 +32,10 @@ export function BrewBotPlayground(props: BrewBotPlaygroundProps) {
     createMock: createMockBrewBot,
     renderApp: () => <App landingPreview={landingPreview} />,
   };
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const landingOptions = landingPreview ? createLandingPreviewOptions(new Date()) : undefined;
   const mock = dependencies.createMock(landingOptions ?? props.options);
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   let landingController: { activate: () => void; dispose: () => void } | null = null;
   let controllerLoading: Promise<void> | null = null;
   let disposed = false;
@@ -100,7 +100,7 @@ export function BrewBotPlayground(props: BrewBotPlaygroundProps) {
     disposed = true;
     landingController?.dispose();
     mock.dispose();
-    if (window.openbot === mock.api) window.openbot = previousApi;
+    if (window.brewbot === mock.api) window.brewbot = previousApi;
   });
 
   return dependencies.renderApp();

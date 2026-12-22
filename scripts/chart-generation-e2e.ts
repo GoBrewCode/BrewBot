@@ -42,8 +42,8 @@ import { requestCapabilities, requestProtocol } from "../src/main/team-api/reque
 import { routeDashboard } from "../src/main/team-api/route-dashboard";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "chart-generation-e2e");
-const SKILL = "openbot-charts";
+const OUT = join(ROOT, ".brewbot-build", "chart-generation-e2e");
+const SKILL = "brewbot-charts";
 const DATE = "2026-04-04T00:00:00.000Z";
 
 async function installSkill(workspacePath: string) {

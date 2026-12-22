@@ -6,7 +6,7 @@ import { Effect } from "effect";
 import { type ServerUsageDay, ServerUsageReporter } from "../src/main/server-usage-reporter";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "server-usage-reporter-e2e");
+const OUT = join(ROOT, ".brewbot-build", "server-usage-reporter-e2e");
 const NOON_23RD = Date.parse("2026-11-23T11:00:00Z");
 const LATE_23RD = Date.parse("2026-11-23T22:58:00Z");
 const EARLY_24TH = Date.parse("2026-11-23T23:01:00Z");

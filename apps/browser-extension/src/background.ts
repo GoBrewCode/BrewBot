@@ -49,7 +49,7 @@ async function remoteRules(): Promise<XPageRules | null> {
   if (Date.now() - checkedAt < RULES_CHECK_MS) return stored;
   try {
     const have = await xPageRulesHash(stored ?? X_PAGE_RULES_DEFAULT);
-    const url = new URL(import.meta.env.VITE_OPENBOT_X_RULES_URL);
+    const url = new URL(import.meta.env.VITE_BREWBOT_X_RULES_URL);
     url.searchParams.set("hash", have);
     const response = await fetch(url, { cache: "no-store" });
     const body = await response.json();
@@ -79,7 +79,7 @@ async function ensureOffscreen(): Promise<void> {
     .createDocument({
       url: OFFSCREEN_PAGE,
       reasons: ["WEB_RTC"],
-      justification: "Keeps the connection to the user's OpenBot server for the posts that the user sends from X.",
+      justification: "Keeps the connection to the user's BrewBot server for the posts that the user sends from X.",
     })
     .finally(() => {
       creating = null;

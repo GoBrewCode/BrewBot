@@ -144,7 +144,7 @@ the mode `on`, an older Signal does not answer `Stored`, so the Worker writes th
 
 `bun run test:auth-event-push` (`apps/auth-api/scripts/auth-event-push-e2e.ts`) runs the Worker
 code on SQLite and starts real Signal processes. It counts the writes to `remote_auth_events` with
-temporary triggers. The report is in `.openbot-build/auth-event-push/report.json`. It checks:
+temporary triggers. The report is in `.brewbot-build/auth-event-push/report.json`. It checks:
 
 - Mode `on` with a capable Signal: a host session end, an end of all sessions, an account session
   revoke and a sign-out make 0 writes. Each event is in the journal. The running Signal refuses the

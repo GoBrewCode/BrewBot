@@ -7,14 +7,14 @@
       to it.
     -->
     <service
-      android:name="run.openbot.mobile.notifications.OpenBotMessagingService"
+      android:name="run.brewbot.mobile.notifications.BrewBotMessagingService"
       android:exported="false">
       <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
       </intent-filter>
     </service>
     <receiver
-      android:name="run.openbot.mobile.notifications.LiveUpdateReceiver"
+      android:name="run.brewbot.mobile.notifications.LiveUpdateReceiver"
       android:exported="false" />
   </application>
 </manifest>

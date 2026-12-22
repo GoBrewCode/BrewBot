@@ -124,7 +124,7 @@ export class DiscordGateway extends Context.Service<
           unlinking.add(guildId);
           run(
             links.removed(guildId).pipe(
-              Effect.catch(() => Effect.sync(() => console.error("OpenBot Discord could not unlink a removed guild."))),
+              Effect.catch(() => Effect.sync(() => console.error("BrewBot Discord could not unlink a removed guild."))),
               Effect.ensuring(Effect.sync(() => unlinking.delete(guildId))),
             ),
           );
@@ -140,7 +140,7 @@ export class DiscordGateway extends Context.Service<
                 .reconcile(guildIds, Date.now() - DISCORD_RECONCILE_GRACE_MILLISECONDS)
                 .pipe(
                   Effect.catch(() =>
-                    Effect.sync(() => console.error("OpenBot Discord could not reconcile the guild links.")),
+                    Effect.sync(() => console.error("BrewBot Discord could not reconcile the guild links.")),
                   ),
                 );
         });
@@ -172,7 +172,7 @@ export class DiscordGateway extends Context.Service<
           run(
             call.pipe(
               Effect.catch((error) =>
-                Effect.sync(() => console.error(`OpenBot Discord ${action.type} failed with status ${error.status}.`)),
+                Effect.sync(() => console.error(`BrewBot Discord ${action.type} failed with status ${error.status}.`)),
               ),
             ),
           );
@@ -195,7 +195,7 @@ export class DiscordGateway extends Context.Service<
                   })
                 : Effect.void,
             ).pipe(
-              Effect.tapError(() => Effect.sync(() => console.error("OpenBot Discord Gateway could not connect."))),
+              Effect.tapError(() => Effect.sync(() => console.error("BrewBot Discord Gateway could not connect."))),
               Effect.retry(DISCORD_CONNECT_RETRY),
               Effect.ignore,
             ),
@@ -223,27 +223,27 @@ export class DiscordGateway extends Context.Service<
             try {
               actions = state.handle(payload);
             } catch {
-              console.error(`OpenBot Discord could not read a ${payload.t} event.`);
+              console.error(`BrewBot Discord could not read a ${payload.t} event.`);
               return;
             }
             for (const action of actions) act(action);
           });
-          gateway.on(WebSocketShardEvents.Ready, () => console.log("OpenBot Discord Gateway is ready."));
+          gateway.on(WebSocketShardEvents.Ready, () => console.log("BrewBot Discord Gateway is ready."));
           gateway.on(WebSocketShardEvents.Resumed, (shardId) => {
             if (current !== gateway) return;
-            console.log("OpenBot Discord Gateway resumed.");
+            console.log("BrewBot Discord Gateway resumed.");
             for (const action of state.shardResumed(shardId)) act(action);
           });
           gateway.on(WebSocketShardEvents.Closed, (code, shardId) => {
             if (current !== gateway) return;
             state.shardClosed(shardId);
-            console.log(`OpenBot Discord Gateway closed with code ${code}.`);
+            console.log(`BrewBot Discord Gateway closed with code ${code}.`);
             if (code === GatewayCloseCodes.DisallowedIntents && intents !== DISCORD_GATEWAY_INTENTS) {
-              console.error("OpenBot Discord Gateway refused the Message Content intent. It connects without it.");
+              console.error("BrewBot Discord Gateway refused the Message Content intent. It connects without it.");
               replace(DISCORD_GATEWAY_INTENTS);
             }
           });
-          gateway.on(WebSocketShardEvents.Error, () => console.error("OpenBot Discord Gateway failed."));
+          gateway.on(WebSocketShardEvents.Error, () => console.error("BrewBot Discord Gateway failed."));
           return gateway;
         };
 
@@ -282,7 +282,7 @@ export class DiscordGateway extends Context.Service<
                 stopped += 1;
                 if (stopped < stoppedLimit) return;
                 stoppedLimit = Math.min(stoppedLimit * 2, DISCORD_STOPPED_CHECKS_LIMIT);
-                console.error("OpenBot Discord Gateway stopped. It connects again.");
+                console.error("BrewBot Discord Gateway stopped. It connects again.");
                 replace(currentIntents);
               }),
             ),

@@ -9,7 +9,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "workflow-duplicate-references";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "BrewBot Local Dev Host";
 const PICTURE_SIDE = 64;
 const REFERENCES = 2;
 const SOURCE = "image-original";
@@ -18,7 +18,7 @@ const logger = createBrewBotLogger(NAME);
 
 const clients = (argument("clients") ?? "local").split(",").filter(Boolean);
 const allowMutations = process.argv.includes("--allow-mutations");
-const outDir = join(ROOT, ".openbot-build", NAME);
+const outDir = join(ROOT, ".brewbot-build", NAME);
 
 interface SavedEdge {
   from: string;
@@ -70,9 +70,9 @@ async function makePicture(host: Page, name: string): Promise<string> {
       context.fillRect(0, 0, side, side);
       const blob = await canvas.convertToBlob({ type: "image/png" });
       const bytes = new Uint8Array(await blob.arrayBuffer());
-      const [draft] = await window.openbot.agent.importAttachmentData([{ name, mimeType: "image/png", bytes }]);
+      const [draft] = await window.brewbot.agent.importAttachmentData([{ name, mimeType: "image/png", bytes }]);
       if (!draft) throw new Error("The host kept no draft.");
-      return window.openbot.workflows.keepPicture(draft.id);
+      return window.brewbot.workflows.keepPicture(draft.id);
     },
     { name, side: PICTURE_SIDE },
   );
@@ -101,7 +101,7 @@ async function seedWorkflow(host: Page, title: string) {
     to: SOURCE,
     type: "image" as const,
   }));
-  const created = await host.evaluate((input) => window.openbot.workflows.create(input), {
+  const created = await host.evaluate((input) => window.brewbot.workflows.create(input), {
     title,
     graph: { nodes: [...assets, image], edges, strokes: [] },
   });
@@ -139,7 +139,7 @@ async function savedEdges(host: Page, workflowId: string) {
     async ({ workflowId, source, wait }) => {
       const deadline = Date.now() + wait;
       while (Date.now() < deadline) {
-        const detail = await window.openbot.workflows.get(workflowId);
+        const detail = await window.brewbot.workflows.get(workflowId);
         const copy = detail.graph.nodes.find((node) => node.kind === "image" && node.id !== source);
         if (copy) {
           const edges: SavedEdge[] = detail.graph.edges.map((edge) => ({

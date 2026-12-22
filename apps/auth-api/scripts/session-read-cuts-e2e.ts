@@ -14,7 +14,7 @@ const PROBE_WORKER = join(APP, "scripts", "session-read-cuts-worker.ts");
 const FILE_ROUTE_SHIM = join(APP, "scripts", "file-route-shim.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "session-read-cuts");
+const OUT = join(ROOT, ".brewbot-build", "session-read-cuts");
 const FAR_FUTURE = 4_102_444_800_000;
 const REVOKE_LIMIT_MS = 60_000;
 const POLL_MS = 1_000;

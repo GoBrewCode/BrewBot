@@ -2,8 +2,8 @@
 import { DatabaseSync } from "node:sqlite";
 import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES, essentialMemoryBytes } from "@brewbot/contracts/agent-memory-context";
 import { afterEach, describe, expect, it } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./brewbot-database-schema";
 import { databaseRows, requiredStringColumn } from "./database/database-rows";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {

@@ -27,7 +27,7 @@ import {
   PushNotificationService,
 } from "../src/main/push-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/push-notification-away-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/push-notification-away-e2e");
 const STEP_DEADLINE_MS = 20_000;
 const MEMBER = "fixture-member";
 const ANDROID = "android-session";
@@ -645,7 +645,7 @@ try {
       .map(openedContent)
       .find((item) => item.kind === "failed");
     assert.equal(content?.title, "ChatGPT account reached its limit");
-    assert.equal(content?.body, "2 agents wait. OpenBot will try again later.");
+    assert.equal(content?.body, "2 agents wait. BrewBot will try again later.");
     assert.equal(content?.threadId, AGENT_B);
     return { said, iphone, content };
   });

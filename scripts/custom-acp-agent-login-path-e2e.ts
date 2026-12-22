@@ -105,7 +105,7 @@ try {
 } finally {
   await rm(sandbox, { recursive: true, force: true });
 }
-const directory = resolve(import.meta.dirname, "../.openbot-build/custom-acp-agent-login-path-e2e");
+const directory = resolve(import.meta.dirname, "../.brewbot-build/custom-acp-agent-login-path-e2e");
 await mkdir(directory, { recursive: true });
 const json = JSON.stringify(result, null, 2).concat("\n");
 await writeFile(join(directory, "report.json"), json);

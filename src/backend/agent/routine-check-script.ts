@@ -135,9 +135,9 @@ function scriptEnvironment(run: RoutineCheckScriptRun): NodeJS.ProcessEnv {
   return {
     ...environment,
     ...windowsPowerShellPathEnv(environment),
-    OPENBOT_AGENT_ID: run.agent.id,
-    OPENBOT_ROUTINE_ID: run.routineId,
-    OPENBOT_ROUTINE_SCHEDULED_FOR: run.scheduledFor,
+    BREWBOT_AGENT_ID: run.agent.id,
+    BREWBOT_ROUTINE_ID: run.routineId,
+    BREWBOT_ROUTINE_SCHEDULED_FOR: run.scheduledFor,
   };
 }
 

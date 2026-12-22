@@ -36,7 +36,7 @@ export const BULKPUBLISH_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "How do I connect BulkPublish?",
       answer:
-        "Sign in to your BulkPublish account through the browser. OpenBot keeps the token in encrypted storage. The plugin catalog holds no secret.",
+        "Sign in to your BulkPublish account through the browser. BrewBot keeps the token in encrypted storage. The plugin catalog holds no secret.",
     },
     {
       question: "Does BulkPublish cost anything?",
@@ -46,12 +46,12 @@ export const BULKPUBLISH_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Can an agent publish without asking?",
       answer:
-        "The publish_post tool publishes a post immediately, and reply_to_conversation sends a reply at once. Whether the agent asks first depends on its permission mode in OpenBot, so review each post and reply before you approve it.",
+        "The publish_post tool publishes a post immediately, and reply_to_conversation sends a reply at once. Whether the agent asks first depends on its permission mode in BrewBot, so review each post and reply before you approve it.",
     },
     {
       question: "What data does BulkPublish get?",
       answer:
-        "BulkPublish gets the requests that the agent sends: the text and media of your posts, your replies, and the questions about your channels. BulkPublish stores your posts and media. Your workspaces, conversations and files stay on the computer that runs OpenBot.",
+        "BulkPublish gets the requests that the agent sends: the text and media of your posts, your replies, and the questions about your channels. BulkPublish stores your posts and media. Your workspaces, conversations and files stay on the computer that runs BrewBot.",
     },
   ],
   sources: [

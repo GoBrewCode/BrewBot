@@ -46,9 +46,9 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { Deferred, Effect, Exit, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import { z } from "zod";
 import { advertisedZodShape } from "./agent/advertised-json-schema";
+import { backgroundTaskLanguageReminder, USER_LANGUAGE_LINE } from "./agent/brewbot-personality";
 import { BASH_STEER_NOTE, isTurnContextBlock } from "./agent/developer-instructions";
 import { fileChangeTarget } from "./agent/file-change-targets";
-import { backgroundTaskLanguageReminder, USER_LANGUAGE_LINE } from "./agent/openbot-personality";
 import {
   PLAN_APPROVE,
   PLAN_MODE_OFF,
@@ -102,7 +102,7 @@ import {
   RequestTimeoutError,
   reportsMissingClaudeSession,
 } from "./agent-client";
-import { OPENBOT_BROWSER_NAMESPACE } from "./browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "./browser-tools";
 import { CHANNEL_TOOL_DEFINITIONS } from "./channel-tools";
 import { claudeContextCategories } from "./claude-context-categories";
 import {
@@ -4514,11 +4514,11 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
         version: "0.1.0",
         tools: claudeBrewBotTools((name, args) => call("openbot", name, args), channelTools),
       }),
-      [OPENBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
-        name: OPENBOT_BROWSER_NAMESPACE,
+      [BREWBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
+        name: BREWBOT_BROWSER_NAMESPACE,
         version: "0.1.0",
         alwaysLoad: true,
-        tools: claudeBrowserTools((name, args) => call(OPENBOT_BROWSER_NAMESPACE, name, args)),
+        tools: claudeBrowserTools((name, args) => call(BREWBOT_BROWSER_NAMESPACE, name, args)),
       }),
     };
   }
@@ -4760,7 +4760,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 type ClaudeSdkLaunch = Pick<Options, "pathToClaudeCodeExecutable" | "spawnClaudeCodeProcess">;
 
 const BROWSER_PERSON_TOOLS: ReadonlySet<string> = new Set(
-  ["request_takeover", "submit_secret"].map((tool) => `mcp__${OPENBOT_BROWSER_NAMESPACE}__${tool}`),
+  ["request_takeover", "submit_secret"].map((tool) => `mcp__${BREWBOT_BROWSER_NAMESPACE}__${tool}`),
 );
 
 function suggestsPrompts(config: ThreadConfig): boolean {
@@ -4846,7 +4846,7 @@ const writeClaudeFlagSettings = Effect.fn("ClaudeAgentClient.writeFlagSettings")
   return file;
 });
 
-const CLAUDE_ALWAYS_LOADED_OPENBOT_TOOLS: ReadonlySet<string> = new Set([
+const CLAUDE_ALWAYS_LOADED_BREWBOT_TOOLS: ReadonlySet<string> = new Set([
   ROUTINE_NO_UPDATE_TOOL,
   "start_task",
   "message_task",
@@ -4878,7 +4878,7 @@ export function claudeBrewBotTools(
       .map((definition) =>
         claudeTool(
           definition,
-          CLAUDE_ALWAYS_LOADED_OPENBOT_TOOLS.has(definition.name) ? { alwaysLoad: true } : undefined,
+          CLAUDE_ALWAYS_LOADED_BREWBOT_TOOLS.has(definition.name) ? { alwaysLoad: true } : undefined,
         ),
       ),
     ...channel.map((definition) => claudeTool(definition, { alwaysLoad: true })),

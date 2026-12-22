@@ -213,7 +213,7 @@ async function start(): Promise<void> {
   );
   mainWindow.showInactive();
   controller = new AgentDockWindowController({
-    windowKind: aboveAppsWindowKind(process.env.OPENBOT_E2E_SERVER === "1"),
+    windowKind: aboveAppsWindowKind(process.env.BREWBOT_E2E_SERVER === "1"),
     createWindow: (bounds) => {
       const window = createAgentDockWindow(bounds);
       window.webContents.on("console-message", (details) => {

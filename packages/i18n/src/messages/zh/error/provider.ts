@@ -329,7 +329,7 @@ export const messages = {
   "error.provider.antigravityMissing": "尚未下载 Gemini。请在 BrewBot 中下载后继续。",
   "error.provider.antigravityNotStarted": "找到了 Gemini 服务器，但无法读取它的版本。",
   "error.provider.antigravityOverrideInvalid":
-    "OPENBOT_ANTIGRAVITY_PATH 中的 Gemini 服务器不存在或不可执行。请更正路径或删除该变量，然后重启 BrewBot。",
+    "BREWBOT_ANTIGRAVITY_PATH 中的 Gemini 服务器不存在或不可执行。请更正路径或删除该变量，然后重启 BrewBot。",
   "error.provider.antigravityVersionUnreadable": "无法读取 Gemini 服务器的版本。",
   "error.provider.antigravitySignIn": "请用 Google 登录以使用 Gemini。",
   "error.provider.antigravityModelAtCapacity":

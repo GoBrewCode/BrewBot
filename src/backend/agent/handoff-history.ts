@@ -1,8 +1,8 @@
 import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { redactSecrets, redactText } from "@brewbot/logging";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { splitsSurrogatePair } from "../model-text-limit";
-import type { BrewBotDatabase } from "../openbot-database";
 import { HANDOFF_END, HANDOFF_START, renderHandoffMessage } from "./delivery-content";
 
 const HANDOFF_CHARACTERS = 32_000;

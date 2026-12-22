@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-let shortcutLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+let shortcutLog = Logger(subsystem: "run.brewbot.mobile", category: "VoiceIntent")
 
 /// Gives JavaScript the screen that a button of a shortcut card opens: the chat of an agent, or
 /// Settings > Shortcuts. The App Intents are in the app target (`plugins/shortcuts`), and the router

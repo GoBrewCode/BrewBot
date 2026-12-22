@@ -3,10 +3,10 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const REPORT_DIRECTORY = resolve(import.meta.dirname, "../.openbot-build/conversation-ownership-e2e");
+const REPORT_DIRECTORY = resolve(import.meta.dirname, "../.brewbot-build/conversation-ownership-e2e");
 const steps: { name: string; passed: boolean; error?: string }[] = [];
 
 function step(name: string, run: () => void): void {

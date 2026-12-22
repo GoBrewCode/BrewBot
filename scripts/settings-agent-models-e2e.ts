@@ -10,16 +10,16 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/settings-agent-models");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/settings-agent-models");
 const STEP_DEADLINE_MS = 15_000;
 
 const portArgument = process.argv.find((argument) => argument.startsWith("--port="));
 const port = Number(portArgument?.slice("--port=".length));
-assert.ok(Number.isInteger(port), "Name the app with --port=<OPENBOT_DEV_REMOTE_DEBUGGING_PORT>.");
+assert.ok(Number.isInteger(port), "Name the app with --port=<BREWBOT_DEV_REMOTE_DEBUGGING_PORT>.");
 const instance = readDevInstanceRecords().find((record) => record.remoteDebuggingPort === port);
 assert.ok(instance, `No dev app of the registry uses the debugging port ${port}.`);
 assertMutationAllowed({
@@ -46,14 +46,14 @@ type SavedModel = Pick<ClientAgentSummary, "id" | "name" | "provider" | "model" 
   providerAccountId?: string | undefined;
 };
 
-const activeServer = (await page.evaluate(() => window.openbot.servers.list())).find((server) => server.active);
+const activeServer = (await page.evaluate(() => window.brewbot.servers.list())).find((server) => server.active);
 assert.ok(activeServer, "Select a server, then run the script again.");
 const serverId = activeServer.id;
 
 function savedModels(): Promise<SavedModel[]> {
   return page.evaluate(
     async (id) =>
-      (await window.openbot.agent.listAgents(id)).map((agent) => {
+      (await window.brewbot.agent.listAgents(id)).map((agent) => {
         const next = agent.pendingRuntime ?? agent;
         return {
           id: agent.id,
@@ -75,7 +75,7 @@ function runtimeKeys(models: readonly SavedModel[]): string[] {
 async function waitForModels(expected: readonly string[]): Promise<void> {
   await page.waitForFunction(
     async ([id, keys]) => {
-      const agents = await window.openbot.agent.listAgents(id);
+      const agents = await window.brewbot.agent.listAgents(id);
       const saved = agents.map((agent) => {
         const next = agent.pendingRuntime ?? agent;
         return `${agent.id} ${next.provider} ${next.model} ${next.reasoningEffort}`;
@@ -153,7 +153,7 @@ async function changeFromAnotherClient(
   assert.ok(isKnownAgentProvider(provider));
   await page.evaluate(
     async ([input, id]) => {
-      await window.openbot.agent.updateAgent(input, id);
+      await window.brewbot.agent.updateAgent(input, id);
     },
     [{ agentId: agent.id, provider, model, reasoningEffort }, serverId] as const,
   );
@@ -165,7 +165,7 @@ async function chooseInRow(agent: SavedModel, option: string): Promise<void> {
   await openPicker().getByRole("option", { name: option, exact: true }).click();
   await page.waitForFunction(
     async ([id, agentId, model]) => {
-      const saved = (await window.openbot.agent.listAgents(id)).find((item) => item.id === agentId);
+      const saved = (await window.brewbot.agent.listAgents(id)).find((item) => item.id === agentId);
       return saved !== undefined && (saved.pendingRuntime ?? saved).model !== model;
     },
     [serverId, agent.id, before] as const,
@@ -279,7 +279,7 @@ try {
   await page.evaluate(
     async ([agents, id]) => {
       for (const { id: agentId, provider, model, reasoningEffort, providerAccountId } of agents)
-        await window.openbot.agent.updateAgent(
+        await window.brewbot.agent.updateAgent(
           { agentId, provider, model, reasoningEffort, ...(providerAccountId ? { providerAccountId } : {}) },
           id,
         );

@@ -384,7 +384,7 @@ async function main(): Promise<void> {
             };
             document.body.appendChild(frame);
           });
-          return { sync, syncLoadTimes, loaded, openbot: typeof window.openbot + typeof window.require };
+          return { sync, syncLoadTimes, loaded, openbot: typeof window.brewbot + typeof window.require };
         })()`,
         framesSchema,
       );
@@ -393,7 +393,7 @@ async function main(): Promise<void> {
       assert.equal(frames.syncLoadTimes, "function");
       assert.equal(frames.loaded, "function", "The preload did not run in a loaded frame.");
       recordCase("frame-window-chrome-matches-chrome");
-      assert.equal(frames.openbot, "undefinedundefined", "The tab page can reach window.openbot or require.");
+      assert.equal(frames.openbot, "undefinedundefined", "The tab page can reach window.brewbot or require.");
       recordCase("page-has-no-openbot-bridge");
 
       const crossFrame = await page(

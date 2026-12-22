@@ -7,10 +7,10 @@ export function piMcpServerName(kind: "external" | "local", name: string): strin
   return `openbot_${createHash("sha256").update(`${kind}:${name}`).digest("hex").slice(0, 8)}`;
 }
 
-const PI_OPENBOT_TOOL_PREFIX = `mcp__${piMcpServerName("local", "openbot")}__`;
+const PI_BREWBOT_TOOL_PREFIX = `mcp__${piMcpServerName("local", "openbot")}__`;
 
 export function piBrewBotToolName(tool: string | null): string | null {
-  return tool?.startsWith(PI_OPENBOT_TOOL_PREFIX) ? tool.slice(PI_OPENBOT_TOOL_PREFIX.length) : null;
+  return tool?.startsWith(PI_BREWBOT_TOOL_PREFIX) ? tool.slice(PI_BREWBOT_TOOL_PREFIX.length) : null;
 }
 
 export function piComputerUseGuideStep(): string {

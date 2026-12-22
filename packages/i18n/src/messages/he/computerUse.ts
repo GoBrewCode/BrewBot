@@ -3,12 +3,12 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "הקלטת מסך",
-  "computerUse.permission.screenRecording.description": "מאפשרת ל-OpenBot לראות חלונות של אפליקציות.",
+  "computerUse.permission.screenRecording.description": "מאפשרת ל-BrewBot לראות חלונות של אפליקציות.",
   "computerUse.permission.screenRecording.stillMissing":
     "אם המתג כבר פועל, יש להסיר את BrewBot מ״Screen & System Audio Recording״ עם − ולהוסיף אותו שוב. אחר כך יש להפעיל מחדש את BrewBot.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "נגישות",
-  "computerUse.permission.accessibility.description": "מאפשרת ל-OpenBot ללחוץ ולהקליד.",
+  "computerUse.permission.accessibility.description": "מאפשרת ל-BrewBot ללחוץ ולהקליד.",
   "computerUse.permission.accessibility.stillMissing":
     "אם המתג כבר פועל, יש להסיר את BrewBot מ״נגישות״ עם − ולהוסיף אותו שוב.",
   "computerUse.permission.accessibility.pane": "Accessibility",
@@ -33,7 +33,7 @@ export const messages = {
     "macOS עדיין חוסם לחיצות והקלדה. אם זה חוזר אחרי הפעלה מחדש, יש להסיר את BrewBot מ״נגישות״ ולהוסיף אותו שוב.",
   "computerUse.restartRequired.action": "הפעלה מחדש של BrewBot",
   "computerUse.compact.title": "הפעלת שליטה במחשב",
-  "computerUse.compact.description": "מאפשר ל-OpenBot לראות אפליקציות במחשב הזה ולפעול בהן.",
+  "computerUse.compact.description": "מאפשר ל-BrewBot לראות אפליקציות במחשב הזה ולפעול בהן.",
   "computerUse.granted": "ניתנה",
   "computerUse.opening": "פותח…",
   "computerUse.manage": "ניהול",

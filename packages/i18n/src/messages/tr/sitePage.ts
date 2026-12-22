@@ -295,7 +295,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "“{query}” ile eşleşen beceri yok.",
   "sitePage.marketplace.emptyApps": "Eşleşen uygulama yok.",
   "sitePage.marketplace.breadcrumb": "İçerik haritası",
-  "sitePage.marketplace.addToOpenBot": "BrewBot'a ekle",
+  "sitePage.marketplace.addToBrewBot": "BrewBot'a ekle",
   "sitePage.marketplace.addFromApp":
     "{name} BrewBot'un içinden eklenir. Uygulamayı indir, sonra bu bağlantıyı yeniden aç.",
   "sitePage.marketplace.downloadFor": "{platform} için indir",
@@ -550,7 +550,7 @@ export const messages = {
   "sitePage.site.cta.title": "İlk ekip arkadaşınızla tanışın",
   "sitePage.site.cta.description":
     "Codex, Claude, Gemini, Grok veya kendi modelinizi zaten ödediğiniz planlarla çalıştırın; her birinin kendi çalışma alanı ve bağlamı olsun. İşiniz bilgisayarınızda kalır.",
-  "sitePage.site.downloadOpenBot": "BrewBot'u indir",
+  "sitePage.site.downloadBrewBot": "BrewBot'u indir",
   "sitePage.site.contact": "İletişim",
   "sitePage.site.footer.description":
     "Kendi bilgisayarınızda kalıcı yapay zekâ ekip arkadaşları. Codex, Claude, Gemini, Grok, Muse Code, Pi veya kendi modelinizi zaten ödediğiniz planlarla çalıştırın.",

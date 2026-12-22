@@ -12,7 +12,7 @@ import { D1AuthRepository } from "../src/server/d1-auth-repository";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "sign-in-code-format");
+const OUT_DIR = join(ROOT, ".brewbot-build", "sign-in-code-format");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const CODES = 300;
 const ALPHABET = `[${ONE_TIME_CODE_ALPHABET}]`;

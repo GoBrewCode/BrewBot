@@ -3,10 +3,10 @@ import { mcpConfigErrors } from "./ipc-mcp-servers";
 import { parseJsonObject } from "./json-value";
 import { isDynamicRecord } from "./runtime-values";
 
-export const OPENBOT_MCP_INSTALL_ORIGIN = "https://openbot.run";
-export const OPENBOT_MCP_INSTALL_PATH = "/mcp/install";
-export const OPENBOT_MCP_INSTALL_HOST = "mcp";
-export const OPENBOT_MCP_INSTALL_CUSTOM_PATH = "/install";
+export const BREWBOT_MCP_INSTALL_ORIGIN = "https://openbot.run";
+export const BREWBOT_MCP_INSTALL_PATH = "/mcp/install";
+export const BREWBOT_MCP_INSTALL_HOST = "mcp";
+export const BREWBOT_MCP_INSTALL_CUSTOM_PATH = "/install";
 export const MCP_INSTALL_NAME_PARAM = "name";
 export const MCP_INSTALL_CONFIG_PARAM = "config";
 export const WEB_APP_MCP_INSTALL_NAME_PARAM = "mcpInstallName";
@@ -37,11 +37,11 @@ export function parseMcpInstallUrl(value: string): McpInstallRequest | null {
     return null;
   }
   const canonical =
-    url.protocol === "https:" && url.origin === OPENBOT_MCP_INSTALL_ORIGIN && url.pathname === OPENBOT_MCP_INSTALL_PATH;
+    url.protocol === "https:" && url.origin === BREWBOT_MCP_INSTALL_ORIGIN && url.pathname === BREWBOT_MCP_INSTALL_PATH;
   const customScheme =
     url.protocol === "openbot:" &&
-    url.hostname === OPENBOT_MCP_INSTALL_HOST &&
-    url.pathname === OPENBOT_MCP_INSTALL_CUSTOM_PATH;
+    url.hostname === BREWBOT_MCP_INSTALL_HOST &&
+    url.pathname === BREWBOT_MCP_INSTALL_CUSTOM_PATH;
   if (!canonical && !customScheme) return null;
   if (url.username !== "" || url.password !== "" || url.port !== "" || url.hash !== "")
     return { status: "refused", reason: "config", name: null };
@@ -55,11 +55,11 @@ export function mcpInstallFromWebAppSearch(search: string): McpInstallRequest | 
 }
 
 export function createMcpInstallShareUrl(server: McpInstallServer): string {
-  return `${OPENBOT_MCP_INSTALL_ORIGIN}${OPENBOT_MCP_INSTALL_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
+  return `${BREWBOT_MCP_INSTALL_ORIGIN}${BREWBOT_MCP_INSTALL_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
 }
 
 export function createOpenBotMcpInstallUrl(server: McpInstallServer): string {
-  return `openbot://${OPENBOT_MCP_INSTALL_HOST}${OPENBOT_MCP_INSTALL_CUSTOM_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
+  return `openbot://${BREWBOT_MCP_INSTALL_HOST}${BREWBOT_MCP_INSTALL_CUSTOM_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
 }
 
 export function createWebAppMcpInstallPath(server: McpInstallServer): string {

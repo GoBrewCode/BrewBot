@@ -33,7 +33,7 @@ import { type WebSocket, WebSocketServer } from "ws";
 import { createAccountLiveConnection } from "../src/main/account-live-connection";
 import { HostLiveConnection, type HostLiveTarget } from "../src/main/host-live-connection";
 
-const output = join(import.meta.dirname, "..", ".openbot-build", "live-connection-recovery");
+const output = join(import.meta.dirname, "..", ".brewbot-build", "live-connection-recovery");
 const checks: { name: string; passed: boolean }[] = [];
 const tunnels = new Set<Duplex>();
 let proxyStatus = 403;

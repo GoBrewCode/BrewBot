@@ -46,10 +46,10 @@ const { page } = session;
 const checks: string[] = [];
 try {
   const { key, accountId, previous, kind, serverId } = await page.evaluate(async () => {
-    const auth = await window.openbot.auth.getState();
-    const server = (await window.openbot.servers.list()).find((item) => item.active);
+    const auth = await window.brewbot.auth.getState();
+    const server = (await window.brewbot.servers.list()).find((item) => item.active);
     if (auth.status !== "signed_in" || !server) throw new Error("Sign in to a dev server first.");
-    const license = await window.openbot.license.getState();
+    const license = await window.brewbot.license.getState();
     if (!license.available || license.license || license.coveredBy.length)
       throw new Error("Use a free dev account with billing enabled.");
     const key = `openbot:license-reminder:v1:${auth.user.id}`;
@@ -62,7 +62,7 @@ try {
     };
   });
   const originalFlag = devAccountFlag(accountId);
-  const reminderOn = (client: Page) => client.getByRole("dialog", { name: "Using OpenBot for work?" });
+  const reminderOn = (client: Page) => client.getByRole("dialog", { name: "Using BrewBot for work?" });
   const reminder = reminderOn(page);
   const buy = page.getByRole("alertdialog", { name: "Buy a license" });
   const focus = await page.context().newCDPSession(page);
@@ -102,7 +102,7 @@ try {
       devAccountFlag(accountId, 0);
       const anonymous = await web.request.post(`${api}/v1/me/license/reminder`, { data: { accountId } });
       assert.equal(anonymous.status(), 401);
-      await signInDevHost(web, api, resolve(import.meta.dirname, "../.openbot-build/license-reminder-web"));
+      await signInDevHost(web, api, resolve(import.meta.dirname, "../.brewbot-build/license-reminder-web"));
       await web.waitForFunction((key) => localStorage.getItem(key)?.includes("included"), key);
       const headers = { Origin: api, "X-OpenBot-Browser": "1" };
       assert.equal((await web.request.post(url, { data: { accountId } })).status(), 403);
@@ -180,10 +180,10 @@ try {
   }
   try {
     devAccountFlag(accountId, 0);
-    await assert.rejects(page.evaluate(() => window.openbot.license.claimReminder("")));
-    await assert.rejects(page.evaluate(() => window.openbot.license.claimReminder("another-account")));
+    await assert.rejects(page.evaluate(() => window.brewbot.license.claimReminder("")));
+    await assert.rejects(page.evaluate(() => window.brewbot.license.claimReminder("another-account")));
     const claims = await page.evaluate(
-      (id) => Promise.all([window.openbot.license.claimReminder(id), window.openbot.license.claimReminder(id)]),
+      (id) => Promise.all([window.brewbot.license.claimReminder(id), window.brewbot.license.claimReminder(id)]),
       accountId,
     );
     assert.deepEqual(claims.sort(), [false, true]);

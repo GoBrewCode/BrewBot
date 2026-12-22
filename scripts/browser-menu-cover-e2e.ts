@@ -22,7 +22,7 @@ const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBo
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
 });
-const out = resolve(".openbot-build/browser-menu-cover-e2e");
+const out = resolve(".brewbot-build/browser-menu-cover-e2e");
 mkdirSync(out, { recursive: true });
 const results: string[] = [];
 

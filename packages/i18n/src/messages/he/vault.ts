@@ -162,7 +162,7 @@ export const messages = {
   "vault.near.name": "ארנק קריפטו",
   "vault.near.open": "פתיחת ארנק הקריפטו",
   "vault.near.connect": "חיבור",
-  "vault.near.signedOut": "יש להתחבר ל-OpenBot כדי להגדיר את ארנק הקריפטו.",
+  "vault.near.signedOut": "יש להתחבר ל-BrewBot כדי להגדיר את ארנק הקריפטו.",
   "vault.near.paused": "מושהה",
   "vault.near.failed": "לא ניתן לשנות את ארנק הקריפטו.",
   "vault.near.waiting": "ממתין לחתימה שלך בדפדפן…",
@@ -274,7 +274,7 @@ export const messages = {
   "vault.near.disconnect": "ניתוק",
   "vault.near.disconnectTitle": "לנתק את ארנק הקריפטו?",
   "vault.near.disconnectDescription":
-    "הסוכנים לא יוכלו עוד לשלם מהארנק הזה, ו-OpenBot ישכח אותו. הכספים נשארים בארנק ב-NEAR Intents.",
+    "הסוכנים לא יוכלו עוד לשלם מהארנק הזה, ו-BrewBot ישכח אותו. הכספים נשארים בארנק ב-NEAR Intents.",
   "vault.near.payment": "{amount} {symbol}",
   "vault.near.overLimit": "מעל המגבלה היומית",
   "vault.near.approve": "אישור",

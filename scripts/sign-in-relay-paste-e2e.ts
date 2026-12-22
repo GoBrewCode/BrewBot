@@ -6,7 +6,7 @@ import { sourceText, translateFor } from "@brewbot/i18n";
 import { Deferred, Effect } from "effect";
 import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in-relay-client";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/sign-in-relay-paste-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/sign-in-relay-paste-e2e");
 
 const KEY = "server-1:codex";
 const STATE = "relay-state";

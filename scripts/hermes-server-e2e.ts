@@ -7,11 +7,11 @@ import { join, resolve } from "node:path";
 import { getString, isRecord } from "../src/backend/protocol";
 
 const REPO = resolve(import.meta.dirname, "..");
-const OUT = join(REPO, ".openbot-build/hermes-server-e2e");
+const OUT = join(REPO, ".brewbot-build/hermes-server-e2e");
 const REPLY = "HERMES_SERVER_E2E_OK";
 const MODEL = "mock-model";
 const BUN_VERSION = "1.4.2";
-const PROVIDERS_LOG = "/data/.config/OpenBot/logs/providers/providers.log";
+const PROVIDERS_LOG = "/data/.config/BrewBot/logs/providers/providers.log";
 
 if (process.argv.includes("--install")) {
   await install();
@@ -249,7 +249,7 @@ async function host(): Promise<void> {
   await mkdir(OUT, { recursive: true });
 
   const oneShot = `${server}-shell`;
-  const asOpenBot = (script: string, extra: string[] = [], timeoutMs?: number) =>
+  const asBrewBot = (script: string, extra: string[] = [], timeoutMs?: number) =>
     run(
       "docker",
       [
@@ -290,9 +290,9 @@ async function host(): Promise<void> {
     );
     await must("docker", ["build", "--quiet", "--tag", testImage, build]);
     version = (await must("docker", ["run", "--rm", "--entrypoint", "openbot", testImage, "version"])).trim();
-    check("image", true, `${image}, OpenBot ${version}`);
+    check("image", true, `${image}, BrewBot ${version}`);
 
-    const installed = await asOpenBot(
+    const installed = await asBrewBot(
       `curl -fsSL https://bun.sh/install | bash -s bun-v${BUN_VERSION} >/dev/null 2>&1
       cd /src && ~/.bun/bin/bun scripts/hermes-server-e2e.ts --install
       ~/.local/bin/hermes --version
@@ -369,7 +369,7 @@ async function host(): Promise<void> {
     );
     await must("docker", ["stop", "--timeout", "60", server]);
 
-    const driven = await asOpenBot(
+    const driven = await asBrewBot(
       "cd /src && ~/.bun/bin/bun scripts/hermes-server-e2e.ts --inside",
       ["-v", `${REPO}:/src:ro`],
       600_000,

@@ -26,13 +26,13 @@ declare class CarPlayModule extends NativeModule<{
   available?(): boolean;
 }
 
-const CAR_SESSION_TASK = "OpenBotCarSession";
+const CAR_SESSION_TASK = "BrewBotCarSession";
 
 export const CAR_NAME_KEY = isAndroid
   ? "mobile.settings.voice.carPlay.androidTitle"
   : "mobile.settings.voice.carPlay.title";
 
-const native = requireOptionalNativeModule<CarPlayModule>(isAndroid ? "OpenBotAndroidAuto" : "OpenBotCarPlay");
+const native = requireOptionalNativeModule<CarPlayModule>(isAndroid ? "BrewBotAndroidAuto" : "BrewBotCarPlay");
 
 export const carPlaySupported = native !== null && (native.available?.() ?? true);
 

@@ -5,11 +5,11 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRows, requiredNumberColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/conversation-update-supersede-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/conversation-update-supersede-e2e");
 const UPDATED = "conversation.snapshot-updated";
 
 interface CaseReport {

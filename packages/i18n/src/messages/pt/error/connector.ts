@@ -80,15 +80,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "O arquivo de conexão com o 1Password não pode ser lido.",
   "error.connector.onePasswordFileTooLarge": "O arquivo de conexão com o 1Password é muito grande.",
   "error.connector.bitwardenFailed":
-    "Não foi possível ler o Bitwarden. Instale a CLI bw, entre, desbloqueie e crie uma pasta chamada Shared with OpenBot. Conecte com uma nova chave de sessão.",
+    "Não foi possível ler o Bitwarden. Instale a CLI bw, entre, desbloqueie e crie uma pasta chamada Shared with BrewBot. Conecte com uma nova chave de sessão.",
   "error.connector.bitwardenCliMissing":
     "O BrewBot não encontra a CLI do Bitwarden. Instale o bw, confirme que ele funciona em um novo terminal e conecte novamente.",
   "error.connector.bitwardenFolderMissing":
-    "O Bitwarden precisa ter exatamente uma pasta chamada Shared with OpenBot. Crie a pasta ou remova a pasta extra e conecte novamente.",
+    "O Bitwarden precisa ter exatamente uma pasta chamada Shared with BrewBot. Crie a pasta ou remova a pasta extra e conecte novamente.",
   "error.connector.bitwardenHostInput":
     "Informe um endereço de servidor HTTPS, o client_id e o client_secret da chave de API e a senha mestra.",
   "error.connector.bitwardenHostFailed":
-    "Não foi possível abrir o Bitwarden neste servidor. Verifique o endereço do servidor, a chave de API e a senha mestra, e confirme que uma pasta se chama Shared with OpenBot. Depois, conecte de novo.",
+    "Não foi possível abrir o Bitwarden neste servidor. Verifique o endereço do servidor, a chave de API e a senha mestra, e confirme que uma pasta se chama Shared with BrewBot. Depois, conecte de novo.",
   "error.connector.bitwardenHostSignInFailed":
     "Não foi possível entrar no Bitwarden neste servidor. Verifique o endereço do servidor e a chave de API e conecte de novo.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -117,5 +117,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "O arquivo de conexão do Proton Pass não pode ser lido.",
   "error.connector.protonPassSignInTimeout": "O login no Proton demorou demais. Conecte novamente.",
   "error.connector.protonPassSetupFailed":
-    "Não foi possível criar o cofre Shared with OpenBot ou a chave de acesso dele no Proton Pass. Conecte novamente.",
+    "Não foi possível criar o cofre Shared with BrewBot ou a chave de acesso dele no Proton Pass. Conecte novamente.",
 } as const satisfies PartialTranslation<typeof source>;

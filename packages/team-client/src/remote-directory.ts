@@ -1,12 +1,12 @@
 import { type CustomServerPlan, optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
 import { type HostKeyHandover, optionalHostKeyHandovers } from "@brewbot/contracts/host-key-handover";
 import {
+  BREWBOT_CONTROL_PLANE_ORIGIN,
+  BREWBOT_INVITE_ORIGIN,
   createInviteUrl,
   type InviteLinkOptions,
   inviteUseCount,
   isPermanentInvite,
-  OPENBOT_CONTROL_PLANE_ORIGIN,
-  OPENBOT_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
 } from "@brewbot/contracts/invite-links";
@@ -549,8 +549,8 @@ export class RemoteTeamDirectoryClient {
 
   #inviteApiUrl(): string {
     const url = new URL(this.#apiUrl);
-    return this.#authentication.kind === "browser" && url.origin === OPENBOT_INVITE_ORIGIN
-      ? new URL(OPENBOT_CONTROL_PLANE_ORIGIN).toString()
+    return this.#authentication.kind === "browser" && url.origin === BREWBOT_INVITE_ORIGIN
+      ? new URL(BREWBOT_CONTROL_PLANE_ORIGIN).toString()
       : url.toString();
   }
 

@@ -11,13 +11,13 @@ import { ProviderAccountStore } from "../src/backend/agent/provider-account-stor
 import { ProviderAccounts } from "../src/backend/agent/provider-accounts";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { ProviderCredentialStore } from "../src/main/provider-credential-store";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-key-accounts-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-key-accounts-e2e");
 const USAGE_URL = "https://opencode.ai/zen/go/v1/usage";
 const MODEL = "opencode-go/glm-5.3";
 const GOOD_KEY = "sk-e2e-go-good-5d1c0a97";
@@ -38,7 +38,7 @@ const executable = join(root, "opencode", "bin", "opencode");
 const credentialPath = join(root, "profile", "provider-credentials.json");
 process.env.XDG_DATA_HOME = join(root, "data");
 process.env.XDG_CONFIG_HOME = join(root, "config");
-process.env.OPENBOT_OPENCODE_PATH = executable;
+process.env.BREWBOT_OPENCODE_PATH = executable;
 for (const name of ["OPENCODE_CONFIG", "OPENCODE_CONFIG_DIR", "OPENCODE_AUTH_CONTENT", "OPENCODE_DB"])
   delete process.env[name];
 for (const name of Object.keys(process.env)) if (name.endsWith("_API_KEY")) delete process.env[name];

@@ -24,7 +24,7 @@ import {
 import { LiveActivityPushService, LiveActivitySendFailure } from "../src/main/live-activity-push";
 
 const HARNESS = resolve(import.meta.dirname, "../apps/auth-api/scripts/live-activity-relay-harness.ts");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-activity-send-window-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-send-window-e2e");
 const CHANGE_WINDOW_MS = 30_000;
 const STEP_DEADLINE_MS = CHANGE_WINDOW_MS + 15_000;
 const RETRY_DEADLINE_MS = 30_000;

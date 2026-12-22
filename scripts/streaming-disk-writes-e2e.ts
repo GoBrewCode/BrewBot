@@ -9,13 +9,13 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { DeltaBuffer } from "../src/backend/agent/delta-buffer";
 import { ReplyMask } from "../src/backend/agent/reply-mask";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { modelTextMask } from "../src/backend/mcp-redaction";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "streaming-disk-writes-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const OLDER_MESSAGES = 200;
 const STREAM_MS = Number(process.env.STREAMING_DISK_WRITES_MS ?? 10_000);
 const CHUNK_EVERY_MS = 20;

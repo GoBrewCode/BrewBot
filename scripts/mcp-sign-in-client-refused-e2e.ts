@@ -10,7 +10,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
 import { inspectMcpServer, testMcpServer } from "../src/backend/mcp-probe";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/mcp-sign-in-client-refused-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/mcp-sign-in-client-refused-e2e");
 const ACCESS_TOKEN = "e2e-access-token";
 const CLIENT_SECRET = "e2e-client-secret";
 
@@ -66,7 +66,7 @@ const REGISTRATION_REFUSALS = {
     error: "invalid_client",
     error_description: "The client is not registered. Contact support if you need to register a new client.",
   },
-  omnisend: { error: "invalid_client_metadata", error_description: "unknown application: OpenBot" },
+  omnisend: { error: "invalid_client_metadata", error_description: "unknown application: BrewBot" },
   tessie: {
     error: "invalid_client_metadata",
     error_description: "No dynamic client registration template matched this request.",

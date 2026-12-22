@@ -2,6 +2,7 @@
 
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
+import { migrateBrewBotDatabase } from "./brewbot-database-schema";
 import {
   actualRows,
   buildDatabaseAtVersion,
@@ -20,7 +21,6 @@ import {
   seedEveryTable,
   sortedRows,
 } from "./migration-harness";
-import { migrateBrewBotDatabase } from "./openbot-database-schema";
 
 const connections: DatabaseSync[] = [];
 afterEach(() => {

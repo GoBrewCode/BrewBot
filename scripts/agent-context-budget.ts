@@ -9,7 +9,7 @@ import { toolGuidance } from "../src/backend/agent/tool-guidance";
 import { runDebtRatchet } from "./debt-ratchet";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/agent-context-budget");
+const OUT = resolve(ROOT, ".brewbot-build/agent-context-budget");
 
 const agent: AgentSummary = {
   id: "agent-1",

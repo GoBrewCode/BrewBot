@@ -18,7 +18,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
 import { observedQuery } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/background-call-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/background-call-bench");
 const TIMEOUT_MS = 120_000;
 const CHAT = [
   "[m1] Ana: We ship the garden planner on Friday. The tomato bed stays by the south wall.",

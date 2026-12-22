@@ -23,6 +23,7 @@ import { queryKeys } from "@/features/workspace/model/query-keys";
 import { loadNewestTaskConversation } from "@/features/workspace/model/task-cache";
 import { useText } from "@/shared/lib/text";
 import {
+  type BrewBotIcon,
   CalendarCheck,
   CalendarClock,
   CalendarPlus,
@@ -31,7 +32,6 @@ import {
   CircleX,
   Clock3,
   LoaderCircle,
-  type OpenBotIcon,
   TriangleAlert,
 } from "@/shared/ui/icons";
 import {
@@ -44,7 +44,7 @@ import {
 import { ChatMarkdown } from "./chat-markdown";
 import { Spinner } from "./chat-subagents";
 
-const ROUTINE_MARKER_ICONS: Record<RoutineMarkerEvent, OpenBotIcon> = {
+const ROUTINE_MARKER_ICONS: Record<RoutineMarkerEvent, BrewBotIcon> = {
   created: CalendarPlus,
   updated: CalendarClock,
   deleted: CalendarX2,

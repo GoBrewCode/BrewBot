@@ -4,6 +4,7 @@ import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reani
 import Svg, { Path } from "react-native-svg";
 import {
   Ban,
+  type BrewBotIcon,
   CircleQuestionMark as CircleHelp,
   Crosshair,
   Grab,
@@ -14,7 +15,6 @@ import {
   MoveDiagonal2,
   MoveHorizontal,
   MoveVertical,
-  type OpenBotIcon,
   Plus,
   Pointer,
   TextCursor,
@@ -33,7 +33,7 @@ const EDGE = "#ffffff";
 
 const GLYPHS: Record<
   Exclude<BrowserViewCursor, "default" | "none" | "progress">,
-  { icon: OpenBotIcon; hotspot: Point }
+  { icon: BrewBotIcon; hotspot: Point }
 > = {
   pointer: { icon: Pointer, hotspot: { x: 8.5, y: 2 } },
   text: { icon: TextCursor, hotspot: CENTER },
@@ -115,7 +115,7 @@ function Arrow() {
   );
 }
 
-function OutlinedIcon({ icon: Icon }: { icon: OpenBotIcon }) {
+function OutlinedIcon({ icon: Icon }: { icon: BrewBotIcon }) {
   return (
     <View style={{ width: CURSOR_SIZE, height: CURSOR_SIZE }}>
       <View style={{ position: "absolute", inset: 0 }}>

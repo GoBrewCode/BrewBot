@@ -48,8 +48,8 @@ interface SharedHostedServerList {
 export type HostedServerAuthClient = AccountRequestClient;
 
 export function takeHostingDeveloperKey(environment: NodeJS.ProcessEnv, isPackaged: boolean): string | null {
-  const key = environment.OPENBOT_HOSTING_DEVELOPER_KEY?.trim() || null;
-  delete environment.OPENBOT_HOSTING_DEVELOPER_KEY;
+  const key = environment.BREWBOT_HOSTING_DEVELOPER_KEY?.trim() || null;
+  delete environment.BREWBOT_HOSTING_DEVELOPER_KEY;
   return isPackaged ? null : key;
 }
 

@@ -7,7 +7,7 @@ export const messages = {
   "error.update.restartFailed": "BrewBot לא הצליח להפעיל את עצמו מחדש כדי להתקין את העדכון.",
   "error.update.downloadStalled": "הורדת העדכון הפסיקה להגיב. יש לנסות שוב.",
   "error.update.downloadStopped": "הורדת העדכון נעצרה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
-  "error.update.installFailed": "לא ניתן להתקין את העדכון. יש לצאת מ-OpenBot, לפתוח אותו מחדש ולנסות שוב.",
+  "error.update.installFailed": "לא ניתן להתקין את העדכון. יש לצאת מ-BrewBot, לפתוח אותו מחדש ולנסות שוב.",
   "error.update.notInstalled": "ההפעלה מחדש האחרונה לא התקינה את העדכון. יש להפעיל מחדש כדי לנסות שוב.",
   "error.update.notInstalledAgain":
     "העדכון שוב לא הותקן. יש להפעיל מחדש כדי לפתוח את דף ההורדה ולהתקין ממנו את BrewBot.",
@@ -31,11 +31,11 @@ export const messages = {
     "תהליך אחר של BrewBot עדיין פועל בחשבון המשתמש הזה. יש לסגור אותו ואז להתקין את העדכון שוב.",
   "error.update.siblingCheckFailed": "לא ניתן לאמת סשנים אחרים של BrewBot. יש לנסות שוב לפני ההתקנה.",
   "error.update.readOnlyLocation":
-    "BrewBot לא יכול להתקין עדכונים מהמיקום הזה. צא מ-OpenBot. ב-Finder, גרור את BrewBot לתיקייה 'יישומים' (אם הוא כבר שם, גרור אותו החוצה ובחזרה פנימה). לאחר מכן פתח את BrewBot והתקן את העדכון שוב.",
+    "BrewBot לא יכול להתקין עדכונים מהמיקום הזה. צא מ-BrewBot. ב-Finder, גרור את BrewBot לתיקייה 'יישומים' (אם הוא כבר שם, גרור אותו החוצה ובחזרה פנימה). לאחר מכן פתח את BrewBot והתקן את העדכון שוב.",
   "error.update.appImageMissing":
-    "BrewBot לא יכול להתקין את העדכון כי קובץ ה-AppImage שלו הועבר, שונה שמו או הוחלף. יש לצאת מ-OpenBot ואז לפתוח שוב את קובץ ה-AppImage.",
+    "BrewBot לא יכול להתקין את העדכון כי קובץ ה-AppImage שלו הועבר, שונה שמו או הוחלף. יש לצאת מ-BrewBot ואז לפתוח שוב את קובץ ה-AppImage.",
   "error.update.appImageReadOnly":
-    "BrewBot לא יכול להתקין עדכונים בתיקייה של קובץ ה-AppImage שלו. יש לצאת מ-OpenBot, להעביר את קובץ ה-AppImage לתיקייה בתוך תיקיית הבית, ואז לפתוח אותו ולהתקין שוב את העדכון.",
+    "BrewBot לא יכול להתקין עדכונים בתיקייה של קובץ ה-AppImage שלו. יש לצאת מ-BrewBot, להעביר את קובץ ה-AppImage לתיקייה בתוך תיקיית הבית, ואז לפתוח אותו ולהתקין שוב את העדכון.",
   "error.update.remoteDisabled": "עדכונים ממנהלי שרת כבויים במחשב הזה.",
   "error.update.restartStarted": "BrewBot כבר מופעל מחדש כדי להתקין את העדכון.",
   "error.update.alreadyRestarting": "BrewBot כבר מופעל מחדש.",

@@ -9,8 +9,8 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-login-path-e2e");
-const ROOT_VARIABLE = "OPENBOT_ANTIGRAVITY_LOGIN_PATH_E2E_ROOT";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-login-path-e2e");
+const ROOT_VARIABLE = "BREWBOT_ANTIGRAVITY_LOGIN_PATH_E2E_ROOT";
 const MCP_COMMAND = "openbot-e2e-mcp-server";
 
 if (process.env[ROOT_VARIABLE] === undefined) {

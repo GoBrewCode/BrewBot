@@ -17,7 +17,7 @@ import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 import { readTurnMetric } from "./provider-turn-report";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-usage-resume-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-usage-resume-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-usage-resume-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -36,7 +36,7 @@ const HELPER_SHOWN = { input_tokens: UNCACHED, cache_read_input_tokens: 700, out
 const HELPER_HIDDEN = { input_tokens: UNCACHED, cache_read_input_tokens: 900, output_tokens: 400 };
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 mkdirSync(home, { recursive: true });
 mkdirSync(sessionsDir, { recursive: true });
 
@@ -45,7 +45,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { estimateUsageCost } = await import("../src/backend/agent/usage-pricing");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}

@@ -11,7 +11,7 @@ import { Effect } from "effect";
 import { pointerOnDesktop } from "../src/main/computer-use-target-window";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-shared-app-typing");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-shared-app-typing");
 const DRIVER = resolve(import.meta.dirname, `../build/cua-driver/${process.platform}/${process.arch}/cua-driver`);
 const WAIT_LIMIT_MS = 15_000;
 const ROUNDS = 3;
@@ -190,7 +190,7 @@ async function main(): Promise<void> {
     endpoint: { kind: "unix-socket", directory: join(directory, "e") },
     stateDirectory: join(directory, "home"),
     supported: true,
-    hostBundleId: "run.openbot.computer-use-shared-app-typing-e2e",
+    hostBundleId: "run.brewbot.computer-use-shared-app-typing-e2e",
     platform: process.platform,
     drawsCursor: false,
   });

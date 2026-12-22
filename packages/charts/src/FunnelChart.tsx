@@ -233,10 +233,10 @@ export function FunnelChart(props: FunnelChartProps) {
   const grows = () => props.animate !== false;
 
   return (
-    <figure class="openbot-chart openbot-chart-funnel" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart brewbot-chart-funnel" aria-busy={ariaFlag(props.loading === true)}>
       <div
         ref={measure}
-        class={["openbot-chart-plot openbot-chart-funnel-plot", { "is-vertical": vertical() }]}
+        class={["brewbot-chart-plot brewbot-chart-funnel-plot", { "is-vertical": vertical() }]}
         style={plotStyle({
           height: props.height,
           aspectRatio: props.aspectRatio ?? (vertical() ? VERTICAL_ASPECT : HORIZONTAL_ASPECT),
@@ -261,11 +261,11 @@ export function FunnelChart(props: FunnelChartProps) {
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="bars-vertical" />}>
           <Show when={ready()}>
             <Show when={props.grid === true}>
-              <svg class="openbot-chart-svg" width={size().width} height={size().height} aria-hidden="true">
+              <svg class="brewbot-chart-svg" width={size().width} height={size().height} aria-hidden="true">
                 <For each={bands()} keyed={false}>
                   {(band) => (
                     <rect
-                      class="openbot-chart-funnel-band"
+                      class="brewbot-chart-funnel-band"
                       x={band().x}
                       y={band().y}
                       width={band().width}
@@ -279,17 +279,17 @@ export function FunnelChart(props: FunnelChartProps) {
               {(segment) => (
                 <div
                   class={[
-                    "openbot-chart-funnel-segment",
+                    "brewbot-chart-funnel-segment",
                     { "is-dimmed": isDimmed(segment().index), "is-active": activeIndex() === segment().index },
                   ]}
                   style={segment().box}
                 >
                   <div
-                    class={["openbot-chart-funnel-shape", { "openbot-chart-funnel-enter": grows() }]}
+                    class={["brewbot-chart-funnel-shape", { "brewbot-chart-funnel-enter": grows() }]}
                     style={segment().enterStyle}
                   >
                     <svg
-                      class="openbot-chart-funnel-svg"
+                      class="brewbot-chart-funnel-svg"
                       width={segment().width}
                       height={segment().height}
                       aria-hidden="true"
@@ -320,10 +320,10 @@ export function FunnelChart(props: FunnelChartProps) {
               )}
             </For>
             <Show when={props.grid === true}>
-              <svg class="openbot-chart-svg" width={size().width} height={size().height} aria-hidden="true">
+              <svg class="brewbot-chart-svg" width={size().width} height={size().height} aria-hidden="true">
                 <For each={gridLines()} keyed={false}>
                   {(line) => (
-                    <line class="openbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
+                    <line class="brewbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
                   )}
                 </For>
               </svg>
@@ -331,7 +331,7 @@ export function FunnelChart(props: FunnelChartProps) {
             <For each={segments()} keyed={false}>
               {(segment) => (
                 <div
-                  class={["openbot-chart-funnel-cell", { "is-dimmed": isDimmed(segment().index) }]}
+                  class={["brewbot-chart-funnel-cell", { "is-dimmed": isDimmed(segment().index) }]}
                   style={segment().box}
                   aria-hidden="true"
                   onPointerEnter={() => hover.select(segment().index, null)}
@@ -339,25 +339,25 @@ export function FunnelChart(props: FunnelChartProps) {
                 >
                   <div
                     class={[
-                      "openbot-chart-funnel-label",
+                      "brewbot-chart-funnel-label",
                       props.labelLayout === "grouped" ? "is-grouped" : "is-spread",
-                      { "openbot-chart-funnel-label-intro": grows() },
+                      { "brewbot-chart-funnel-label-intro": grows() },
                     ]}
                     style={segment().labelStyle}
                   >
-                    <span class="openbot-chart-funnel-slot is-value">
+                    <span class="brewbot-chart-funnel-slot is-value">
                       <Show when={showValues()}>
-                        <span class="openbot-chart-funnel-value">{segment().value}</span>
+                        <span class="brewbot-chart-funnel-value">{segment().value}</span>
                       </Show>
                     </span>
-                    <span class="openbot-chart-funnel-slot is-percent">
+                    <span class="brewbot-chart-funnel-slot is-percent">
                       <Show when={showPercentage()}>
-                        <span class="openbot-chart-funnel-percent">{segment().percent}</span>
+                        <span class="brewbot-chart-funnel-percent">{segment().percent}</span>
                       </Show>
                     </span>
-                    <span class="openbot-chart-funnel-slot is-name">
+                    <span class="brewbot-chart-funnel-slot is-name">
                       <Show when={showLabels()}>
-                        <span class="openbot-chart-funnel-name">{segment().label}</span>
+                        <span class="brewbot-chart-funnel-name">{segment().label}</span>
                       </Show>
                     </span>
                   </div>
@@ -379,7 +379,7 @@ function FunnelDataTable(props: FunnelChartProps) {
   const { t } = useText();
   const formatValue = (value: number) => (props.formatValue ?? defaultFormatValue)(value);
   return (
-    <div class="openbot-chart-sr-only">
+    <div class="brewbot-chart-sr-only">
       <table>
         <caption>{props.title}</caption>
         <thead>

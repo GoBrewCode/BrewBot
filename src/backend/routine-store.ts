@@ -40,6 +40,7 @@ import {
   validateRoutineSchedule,
   validateStoredRoutineSchedule,
 } from "@brewbot/team-client/routine-schedule";
+import type { BrewBotDatabase } from "./brewbot-database";
 import {
   databaseRow,
   databaseRows,
@@ -49,7 +50,6 @@ import {
 } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
 import { cachedStatement } from "./database/statement-cache";
-import type { BrewBotDatabase } from "./openbot-database";
 import { ROUTINE_TABLES } from "./routine-tables";
 import { hasWebhookReceipt, insertWebhookReceipt, revokeRoutineWebhooks } from "./webhook-route-store";
 import {

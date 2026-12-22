@@ -15,7 +15,7 @@ import { CentralAuthManager } from "../src/main/central-auth-manager";
 process.env.TZ = "America/New_York";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "server-analytics-linking-e2e");
+const OUT = join(ROOT, ".brewbot-build", "server-analytics-linking-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const SERVER = join(ROOT, "apps", "auth-api", "scripts", "server-analytics-linking-server.ts");
 const START_LIMIT_MS = 20_000;

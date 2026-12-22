@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { z } from "zod";
 import { buildDesktopProbe, reportDesktopProbe, startDesktopProbe, until } from "./desktop-probe";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/update-status-loading-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/update-status-loading-e2e");
 const probeResult = z.object({ steps: z.array(z.string()), error: z.string().optional() });
 
 await mkdir(OUT, { recursive: true });

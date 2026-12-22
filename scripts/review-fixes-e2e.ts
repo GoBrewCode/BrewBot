@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/review-fixes-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/review-fixes-e2e");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(storybook, "Pass --storybook=<url> with the URL that `bun run storybook` reports.");
 const cases: string[] = [];
@@ -64,7 +64,7 @@ async function ambientPause(page: Page, id: string, selector: string) {
       selectorPseudo(selector),
     );
   assert.equal(await playState(), "running");
-  await page.evaluate(() => document.documentElement.setAttribute("data-openbot-ambient-motion-paused", ""));
+  await page.evaluate(() => document.documentElement.setAttribute("data-brewbot-ambient-motion-paused", ""));
   assert.equal(await playState(), "paused");
 }
 

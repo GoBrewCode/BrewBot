@@ -18,7 +18,7 @@ import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-empty-lead-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-empty-lead-turn-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-codex-empty-lead-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -41,14 +41,14 @@ const TEAMMATE_NO_ANSWER = sourceText("error.provider.teammateResultsNoAnswer", 
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type FakeCall =
   | {
@@ -165,7 +165,7 @@ const callNext = (turn) => {
 const EMPTY_NOTE = "ended with no text and no step";
 const decide = (text, model) => {
   if (text.includes(${JSON.stringify(THREAD_TITLE_MARKER)})) return { kind: "title", calls: [], empty: false, reply: '{"title":"Work"}' };
-  const taskReport = /Task report from OpenBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
+  const taskReport = /Task report from BrewBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
   if (taskReport) {
     const mode = taskReport[1];
     const skips = mode.startsWith("skip-");
@@ -1650,8 +1650,8 @@ try {
     );
     assert.ok(outcome.errors.includes(NO_ANSWER), `The error still shows: ${JSON.stringify(outcome)}`);
     assert.ok(
-      outcome.rows.some((row) => row.author === "system" && row.text.includes("OpenBot note")),
-      `The waiting teammate gets the OpenBot note: ${JSON.stringify(outcome)}`,
+      outcome.rows.some((row) => row.author === "system" && row.text.includes("BrewBot note")),
+      `The waiting teammate gets the BrewBot note: ${JSON.stringify(outcome)}`,
     );
     return outcome;
   });

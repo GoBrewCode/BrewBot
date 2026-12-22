@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-disconnect-own-account-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-disconnect-own-account-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-codex-disconnect-own-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,7 +21,7 @@ const startLog = join(root, "codex-starts.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = codexHome;
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(codexHome, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -29,7 +29,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const { appendFileSync, existsSync, rmSync } = require("node:fs");

@@ -6,7 +6,7 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/session-truth-load");
+const OUT = resolve(ROOT, ".brewbot-build/session-truth-load");
 const STATE = resolve(OUT, "state.json");
 const REPORT = resolve(OUT, "report.json");
 const TEST_WORKER = "openbot-auth-api-test";
@@ -184,7 +184,7 @@ function assertTestWorker(bindings: DynamicRecord[], database: string): void {
   const db = bindings.find((binding) => binding.name === "DB");
   if (text(db?.id) !== database)
     throw new Error(`${TEST_WORKER} does not bind ${TEST_DATABASE}. Refusing to continue.`);
-  const environment = bindings.find((binding) => binding.name === "OPENBOT_ENVIRONMENT");
+  const environment = bindings.find((binding) => binding.name === "BREWBOT_ENVIRONMENT");
   if (environment && text(environment.text) === "production") throw new Error("The Worker is production. Refusing.");
 }
 

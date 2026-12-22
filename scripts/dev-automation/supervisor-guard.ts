@@ -4,10 +4,10 @@ const SUPERVISOR_GUARD_POLL_MS = 2_000;
 const SUPERVISOR_GUARD_KILL_GRACE_MS = 5_000;
 
 const guardSource = `
-const supervisor = Number(process.env.OPENBOT_GUARD_SUPERVISOR_PID);
-const group = Number(process.env.OPENBOT_GUARD_PROCESS_GROUP);
-const pollMs = Number(process.env.OPENBOT_GUARD_POLL_MS);
-const graceMs = Number(process.env.OPENBOT_GUARD_GRACE_MS);
+const supervisor = Number(process.env.BREWBOT_GUARD_SUPERVISOR_PID);
+const group = Number(process.env.BREWBOT_GUARD_PROCESS_GROUP);
+const pollMs = Number(process.env.BREWBOT_GUARD_POLL_MS);
+const graceMs = Number(process.env.BREWBOT_GUARD_GRACE_MS);
 const alive = (pid) => {
   try {
     process.kill(pid, 0);
@@ -43,10 +43,10 @@ export function stopGroupWhenSupervisorExits(
     stdio: "ignore",
     env: {
       ...process.env,
-      OPENBOT_GUARD_SUPERVISOR_PID: String(process.pid),
-      OPENBOT_GUARD_PROCESS_GROUP: String(groupLeaderPid),
-      OPENBOT_GUARD_POLL_MS: String(SUPERVISOR_GUARD_POLL_MS),
-      OPENBOT_GUARD_GRACE_MS: String(SUPERVISOR_GUARD_KILL_GRACE_MS),
+      BREWBOT_GUARD_SUPERVISOR_PID: String(process.pid),
+      BREWBOT_GUARD_PROCESS_GROUP: String(groupLeaderPid),
+      BREWBOT_GUARD_POLL_MS: String(SUPERVISOR_GUARD_POLL_MS),
+      BREWBOT_GUARD_GRACE_MS: String(SUPERVISOR_GUARD_KILL_GRACE_MS),
     },
   });
   guard.once("error", onError);

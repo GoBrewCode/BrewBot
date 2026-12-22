@@ -8,13 +8,13 @@ import { FeltCount, FeltSurface } from "@/features/agents/components/felt-surfac
 import type { MobileAgentWaitReason } from "@/features/workspace/model/agent-activity";
 import { useText } from "@/shared/lib/text";
 import { typeScale } from "@/shared/lib/type-scale";
-import { MessageCircleQuestionMark, MousePointer2, type OpenBotIcon, ShieldCheck } from "@/shared/ui/icons";
+import { type BrewBotIcon, MessageCircleQuestionMark, MousePointer2, ShieldCheck } from "@/shared/ui/icons";
 
 const WAIT_ICON = {
   question: MessageCircleQuestionMark,
   approval: ShieldCheck,
   takeover: MousePointer2,
-} as const satisfies Record<MobileAgentWaitReason, OpenBotIcon>;
+} as const satisfies Record<MobileAgentWaitReason, BrewBotIcon>;
 
 const WAIT_RING = 3;
 

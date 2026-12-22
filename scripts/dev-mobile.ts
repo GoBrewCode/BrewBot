@@ -11,7 +11,7 @@ import { type DevInstanceRecord, readDevInstanceRecords, selectDevInstance } fro
 import { isSameWorktree } from "./dev-automation/stack-registry";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const MOBILE_BUNDLE_ID = "run.openbot.mobile";
+const MOBILE_BUNDLE_ID = "run.brewbot.mobile";
 const DEFAULT_METRO_PORT = 8081;
 const DESKTOP_TIMEOUT_MS = 5 * 60_000;
 const METRO_TIMEOUT_MS = 20 * 60_000;
@@ -188,7 +188,7 @@ function readPairingLink(ticket: unknown): string {
 
 async function createPairingLink(desktop: DevInstanceRecord): Promise<string> {
   return waitFor("a Mobile Connect ticket from the desktop", TICKET_TIMEOUT_MS, async () => {
-    return evaluateInDesktop(desktop, "window.openbot.auth.createMobileConnect()", readPairingLink);
+    return evaluateInDesktop(desktop, "window.brewbot.auth.createMobileConnect()", readPairingLink);
   });
 }
 
@@ -203,9 +203,9 @@ async function selectSimulator(requested: string | null): Promise<string> {
     } catch {}
   }
   const [udid, ...extra] = withApp;
-  if (!udid) throw new Error("No booted simulator has OpenBot installed. Run without --pair-only to build it.");
+  if (!udid) throw new Error("No booted simulator has BrewBot installed. Run without --pair-only to build it.");
   if (extra.length > 0) {
-    throw new Error(`Several booted simulators have OpenBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
+    throw new Error(`Several booted simulators have BrewBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
   }
   return udid;
 }
@@ -226,7 +226,7 @@ async function pairSimulator(desktop: DevInstanceRecord, simulator: string, plan
     }
     try {
       await waitFor("the simulator to redeem the ticket", plan.confirmMs, async () =>
-        (await evaluateInDesktop(desktop, "window.openbot.auth.listMobileConnectedDevices('local')", (devices) =>
+        (await evaluateInDesktop(desktop, "window.brewbot.auth.listMobileConnectedDevices('local')", (devices) =>
           hasNewIosDevice(devices, sentAt),
         ))
           ? true

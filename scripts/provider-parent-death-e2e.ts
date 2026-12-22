@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { Schema } from "effect";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-parent-death-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-parent-death-e2e");
 const HELPER = resolve(import.meta.dirname, "../src/backend/provider-process-group.ts");
 const GONE_DEADLINE_MS = 10_000;
 const MISSING_COMMAND = "openbot-parent-death-missing-command";

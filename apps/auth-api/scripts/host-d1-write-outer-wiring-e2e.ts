@@ -11,7 +11,7 @@ import { SIGNAL_ENTRY_CRON } from "../src/server/signal-entry-failover";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-write-outer-wiring");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-write-outer-wiring");
 const BASELINE = join(ROOT, "apps", "auth-api", "scripts", "host-d1-write-outer-wiring.unset.json");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");

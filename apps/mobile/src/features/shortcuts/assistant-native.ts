@@ -27,7 +27,7 @@ declare class AssistantModule extends NativeModule<{
   closePanel(id: string, open: boolean): Promise<void>;
 }
 
-const native = requireOptionalNativeModule<AssistantModule>("OpenBotAssistant");
+const native = requireOptionalNativeModule<AssistantModule>("BrewBotAssistant");
 export const assistant = native?.supported ? native : null;
 export const assistantNavigation = pendingNavigation<AssistantRequest>();
 

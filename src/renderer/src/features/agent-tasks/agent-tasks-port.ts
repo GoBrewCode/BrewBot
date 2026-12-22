@@ -34,7 +34,7 @@ export interface AgentTasksPort
 }
 
 export function agentTasksPort(server: string): AgentTasksPort {
-  const { agent } = window.openbot;
+  const { agent } = window.brewbot;
   return {
     listTasks: (agentId) => agent.listTasks(agentId, server),
     listArchivedTasks: (input) => agent.listArchivedTasks(input, server),

@@ -7,15 +7,15 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
   requireProviderDriver,
 } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-launch-order-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-launch-order-e2e");
 
 const FAKE_PI = `#!${process.execPath}
 const fs = require("node:fs");
@@ -78,10 +78,10 @@ const pi = join(root, "bin", "pi");
 const codex = join(root, "bin", "codex");
 const piDirectory = join(root, "pi-agent");
 const report: Report = { passed: false };
-const names = ["OPENBOT_PI_PATH", "OPENBOT_CODEX_PATH", "PI_CODING_AGENT_DIR", "FAKE_LAUNCH_LOG"] as const;
+const names = ["BREWBOT_PI_PATH", "BREWBOT_CODEX_PATH", "PI_CODING_AGENT_DIR", "FAKE_LAUNCH_LOG"] as const;
 const saved = names.map((name) => [name, process.env[name]] as const);
-process.env.OPENBOT_PI_PATH = pi;
-process.env.OPENBOT_CODEX_PATH = codex;
+process.env.BREWBOT_PI_PATH = pi;
+process.env.BREWBOT_CODEX_PATH = codex;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
 process.env.FAKE_LAUNCH_LOG = log;
 

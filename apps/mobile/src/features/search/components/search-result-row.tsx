@@ -21,6 +21,7 @@ import { useText } from "@/shared/lib/text";
 import { typeScale } from "@/shared/lib/type-scale";
 import {
   Bell,
+  type BrewBotIcon,
   CalendarClock,
   ChartArea,
   EyeOff,
@@ -33,7 +34,6 @@ import {
   LifeBuoy,
   MessagesSquare,
   MonitorSmartphone,
-  type OpenBotIcon,
   Palette,
   Radio,
   Server,
@@ -112,7 +112,7 @@ function SearchRow({
   );
 }
 
-function RowIcon({ icon: Icon }: { icon: OpenBotIcon }) {
+function RowIcon({ icon: Icon }: { icon: BrewBotIcon }) {
   const muted = useThemeColor("muted");
   return (
     <View className="size-11 items-center justify-center">
@@ -155,7 +155,7 @@ const SETTING_ICON = {
   serverMembers: UsersRound,
   serverRoutines: CalendarClock,
   serverUsage: ChartArea,
-} as const satisfies Record<MobileSearchSettingId, OpenBotIcon>;
+} as const satisfies Record<MobileSearchSettingId, BrewBotIcon>;
 
 function openSetting(id: MobileSearchSettingId, serverId: string, pushFromAgentList: typeof router.push) {
   switch (id) {
@@ -199,7 +199,7 @@ function openSetting(id: MobileSearchSettingId, serverId: string, pushFromAgentL
   }
 }
 
-function fileIcon(file: Extract<MobileSearchResult, { kind: "file" }>["file"]): OpenBotIcon {
+function fileIcon(file: Extract<MobileSearchResult, { kind: "file" }>["file"]): BrewBotIcon {
   if (showsAsImage(file.attachment)) return FileImage;
   return file.attachment.previewKind === "pdf" || file.attachment.previewKind === "text" ? FileText : FileIcon;
 }

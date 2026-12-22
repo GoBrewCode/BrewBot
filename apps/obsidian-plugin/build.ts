@@ -56,8 +56,8 @@ ${licenses.join("\n\n")}
   },
   alias: { "@brewbot/i18n/source": "@brewbot/i18n/source-english" },
   define: {
-    OPENBOT_CATALOGS: JSON.stringify(catalogs),
-    OPENBOT_REACTION_PATTERN: JSON.stringify(reactionPattern),
+    BREWBOT_CATALOGS: JSON.stringify(catalogs),
+    BREWBOT_REACTION_PATTERN: JSON.stringify(reactionPattern),
   },
   plugins: [
     {

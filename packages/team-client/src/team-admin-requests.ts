@@ -3,6 +3,11 @@ import {
   type DownloadableProviderId,
   isAgentProviderRef,
 } from "@brewbot/contracts/agent-providers";
+import {
+  decodeMcpManagementState,
+  type McpManagementInput,
+  type McpManagementState,
+} from "@brewbot/contracts/brewbot-mcp";
 import type { GoogleAppsLimitUpdate, GoogleAppsUsage } from "@brewbot/contracts/google-apps-usage";
 import { parseHostedSiteList } from "@brewbot/contracts/hosted-sites";
 import {
@@ -360,11 +365,6 @@ import {
   type WebhookTestResult,
 } from "@brewbot/contracts/ipc-events";
 import type { McpSignInReturnClient } from "@brewbot/contracts/mcp-sign-in-return";
-import {
-  decodeMcpManagementState,
-  type McpManagementInput,
-  type McpManagementState,
-} from "@brewbot/contracts/openbot-mcp";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { AGENT_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/agent-access-v1";
 import { AGENT_ADMIN_ROUTES } from "@brewbot/contracts/team-protocol/agent-admin-v1";
@@ -455,7 +455,7 @@ import { MESSAGING_STATUS_ROUTE } from "@brewbot/contracts/team-protocol/messagi
 import { MODEL_VISIBILITY_ROUTES } from "@brewbot/contracts/team-protocol/model-visibility-v1";
 import { NOTIFICATION_RULES_ROUTES } from "@brewbot/contracts/team-protocol/notification-rules-v1";
 import { ONEPASSWORD_CONNECTOR_ROUTES } from "@brewbot/contracts/team-protocol/onepassword-connector-v1";
-import { OPENBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { PASSWORD_MANAGERS_ROUTES } from "@brewbot/contracts/team-protocol/password-managers-v1";
 import { PROMPT_CACHE_TTL_ROUTES } from "@brewbot/contracts/team-protocol/prompt-cache-ttl-v1";
 import {
@@ -1532,7 +1532,7 @@ export function manageOpenBotMcp(
   request: TeamApiRequest,
   input: McpManagementInput,
 ): Effect.Effect<McpManagementState, TeamAdminRequestError> {
-  return adminCall(() => request("POST", OPENBOT_MCP_ROUTE, decodeMcpManagementState, input));
+  return adminCall(() => request("POST", BREWBOT_MCP_ROUTE, decodeMcpManagementState, input));
 }
 
 export function getHostMcpAccess(request: TeamApiRequest): Effect.Effect<McpAccessSnapshot, TeamAdminRequestError> {

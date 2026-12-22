@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/web-offline-server-switch-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/web-offline-server-switch-e2e");
 const PAGE_LOAD_MS = 60_000;
 const STEP_MS = 15_000;
 

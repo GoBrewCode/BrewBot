@@ -8,11 +8,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-reconcile-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-reconcile-e2e");
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const agentArgument = argument("agent");
 assert.ok(agentArgument, "Pass --agent=<agent id>.");
@@ -52,12 +52,12 @@ const session = await connectToDevApp(instance.remoteDebuggingPort, createBrewBo
 const page = session.page;
 
 function readPage(): Promise<ConversationPage> {
-  return page.evaluate((id) => window.openbot.agent.readConversationPage({ agentId: id, limit: 100 }), agentId);
+  return page.evaluate((id) => window.brewbot.agent.readConversationPage({ agentId: id, limit: 100 }), agentId);
 }
 
 try {
   const receipt = await page.evaluate(
-    ({ id, text }) => window.openbot.agent.sendMessage({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
+    ({ id, text }) => window.brewbot.agent.sendMessage({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
     { id: agentId, text: PROMPT },
   );
   const deliveryId = receipt.deliveries.find((delivery) => delivery.recipientAgentId === agentId)?.id;

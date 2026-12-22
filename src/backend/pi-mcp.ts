@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_NAME } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
+import { BREWBOT_DYNAMIC_TOOLS } from "./brewbot-tools";
 import type { LocalMcpSession } from "./local-mcp-bridge";
 import type { ClaudeMcpServer } from "./mcp-provider-shapes";
 import { isInheritedProfileValue } from "./mcp-redaction";
 import { type StdioMcpRelay, startStdioMcpRelay } from "./mcp-stdio-relay";
-import { OPENBOT_DYNAMIC_TOOLS } from "./openbot-tools";
 import { COMPUTER_USE_GUIDE_URI, piMcpServerName } from "./pi-mcp-names";
 import { providerCall } from "./provider-client-effects";
 
@@ -29,8 +29,8 @@ const EXTENSION = String.raw`export default function (pi) {
     return { block: true, reason: path.replace(/^@/u, "") + ${JSON.stringify(piSkillReadNote())} };
   });
   const slot = Symbol.for("openbot.pi.mcpServers");
-  globalThis[slot] ??= JSON.parse(process.env.OPENBOT_PI_MCP_SERVERS || "[]");
-  delete process.env.OPENBOT_PI_MCP_SERVERS;
+  globalThis[slot] ??= JSON.parse(process.env.BREWBOT_PI_MCP_SERVERS || "[]");
+  delete process.env.BREWBOT_PI_MCP_SERVERS;
   for (const server of globalThis[slot]) pi.registerMcpServer(server.name, server.config);
   const workspace = Symbol.for("openbot.pi.workspace");
   pi.on("project_trust", (event) => {
@@ -92,10 +92,10 @@ const EXTENSION = String.raw`export default function (pi) {
 }
 `;
 
-const PI_SEARCH_ONLY_OPENBOT_TOOLS = ["request_api_key", "suggest_marketplace_app", "show_setting"] as const;
+const PI_SEARCH_ONLY_BREWBOT_TOOLS = ["request_api_key", "suggest_marketplace_app", "show_setting"] as const;
 
 function piToolSearchNote(): string {
-  const openbot = `mcp__${piMcpServerName("local", OPENBOT_DYNAMIC_TOOLS.name)}`;
+  const openbot = `mcp__${piMcpServerName("local", BREWBOT_DYNAMIC_TOOLS.name)}`;
   return `This search loads only the tools of the servers in <mcp_servers>. It never finds BrewBot or browser tools: find them with ${openbot}__tool_search, and run them with ${openbot}__tool_call.`;
 }
 
@@ -157,7 +157,7 @@ export const createPiMcpExtension = Effect.fn("PiMcp.createExtension")(function*
     Object.fromEntries(
       Object.entries(pairs).map(([key, value]) => {
         if (value === "") return [key, ""];
-        const variable = `OPENBOT_PI_MCP_VALUE_${count++}`;
+        const variable = `BREWBOT_PI_MCP_VALUE_${count++}`;
         if (!isInheritedProfileValue(key, value)) secrets.push(value);
         environment[variable] = value;
         return [key, `\${${variable}}`];
@@ -202,12 +202,12 @@ export const createPiMcpExtension = Effect.fn("PiMcp.createExtension")(function*
       url: server.url,
       headers: values(Object.fromEntries(server.headers.map(({ name, value }) => [name, value]))),
       exposure: "direct",
-      ...(server.name === OPENBOT_DYNAMIC_TOOLS.name
-        ? { toolExposure: Object.fromEntries(PI_SEARCH_ONLY_OPENBOT_TOOLS.map((tool) => [tool, "hidden"])) }
+      ...(server.name === BREWBOT_DYNAMIC_TOOLS.name
+        ? { toolExposure: Object.fromEntries(PI_SEARCH_ONLY_BREWBOT_TOOLS.map((tool) => [tool, "hidden"])) }
         : {}),
     },
   }));
-  environment.OPENBOT_PI_MCP_SERVERS = JSON.stringify([...entries, ...bridge]);
+  environment.BREWBOT_PI_MCP_SERVERS = JSON.stringify([...entries, ...bridge]);
   yield* providerCall(() => writeFile(path, EXTENSION, { mode: 0o600 })).pipe(
     Effect.onError(() =>
       Effect.andThen(

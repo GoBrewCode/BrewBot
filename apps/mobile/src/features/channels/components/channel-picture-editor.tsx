@@ -18,7 +18,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { pickAvatarPhoto } from "@/shared/lib/pick-avatar-photo";
 import { useSaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
-import { ImagePlus, type OpenBotIcon, RotateCcw, Trash2 } from "@/shared/ui/icons";
+import { type BrewBotIcon, ImagePlus, RotateCcw, Trash2 } from "@/shared/ui/icons";
 import { CHANNEL_ICONS, DEFAULT_CHANNEL_ICON_HUE, knownChannelIcon } from "../model/channel-icons";
 import type { MobileChannelStore } from "../model/channel-store";
 import { ChannelAvatar, ChannelIconTile } from "./channel-avatar";
@@ -205,7 +205,7 @@ function IconAction({
   small = false,
 }: {
   label: string;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   disabled: boolean;
   onPress: () => void;
   small?: boolean;

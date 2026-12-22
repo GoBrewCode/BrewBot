@@ -63,7 +63,7 @@ export default defineConfig({
       ...configDefaults.exclude,
       "apps/auth-api/**",
       "tests/visual/**",
-      ".openbot-build/**",
+      ".brewbot-build/**",
       "**/.worktrees/**",
       "**/.claude/worktrees/**",
       "**/.codex/**",

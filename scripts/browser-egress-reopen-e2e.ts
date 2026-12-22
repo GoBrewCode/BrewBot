@@ -8,7 +8,7 @@ import { openBrowserProxyRelay } from "../src/backend/browser-profiles/browser-p
 import { BrowserEgressClient } from "../src/main/browser-egress-client";
 import { BrowserEgressHost } from "../src/main/browser-egress-host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-egress-reopen-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-egress-reopen-e2e");
 const SERVER_ID = "server-1";
 const HOST_PEER_ID = "peer-1";
 const MEMBER_ID = "member-1";

@@ -9,7 +9,7 @@ import { emptyStoredRemoteServers } from "../src/main/remote-server-stored-shape
 import { TeamStore } from "../src/main/team-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "zero-filled-settings-e2e");
+const OUT = join(ROOT, ".brewbot-build", "zero-filled-settings-e2e");
 const ZEROS = "\0".repeat(4_096);
 const cipher = { encrypt: (value: string) => Buffer.from(value), decrypt: (value: Buffer) => value.toString() };
 
@@ -83,7 +83,7 @@ try {
     const path = join(directory, "openbot-remote-servers-v1.json");
     await writeFile(path, '{"version":3,"servers":[{"encryptedToken":"SECRET-TOKEN-VALUE"');
     const message = await startError(() => runCauseEffect(new RemoteServerStore({ path, cipher }).load()));
-    assert.equal(message, `OpenBot cannot read ${path}. The file is damaged.`);
+    assert.equal(message, `BrewBot cannot read ${path}. The file is damaged.`);
     assert.ok(!message.includes("SECRET"));
     assert.deepEqual(await setAsideCopies(directory, "openbot-remote-servers-v1.json"), []);
     return message;

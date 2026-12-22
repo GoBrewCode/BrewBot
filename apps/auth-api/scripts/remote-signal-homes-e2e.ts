@@ -11,7 +11,7 @@ import { RemoteControlPlane, type SignalLocation } from "../src/server/remote-co
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "remote-signal-homes-e2e");
+const OUT = join(ROOT, ".brewbot-build", "remote-signal-homes-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const ENTRY_URL = "wss://signal.test/v1/signal";
 const HOME_URLS = { a: "wss://signal-a.test/v1/signal", b: "wss://signal-b.test/v1/signal" } as const;

@@ -5,5 +5,5 @@ export interface WrappedPort {
 }
 
 export function wrappedPort(): WrappedPort {
-  return window.openbot;
+  return window.brewbot;
 }

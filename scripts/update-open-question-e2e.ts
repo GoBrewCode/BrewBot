@@ -33,7 +33,7 @@ import type { TeamApiRequestContext } from "../src/main/team-api/request-context
 import { routeHostUpdate } from "../src/main/team-api/route-host-update";
 import { checkRestartReadiness, withoutOpenQuestions } from "../src/main/update-readiness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/update-open-question-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/update-open-question-e2e");
 const THREAD = "thread-1";
 const CLIENT_TOOL_LIMIT_MS = 1_000;
 const POLL_MS = 20;

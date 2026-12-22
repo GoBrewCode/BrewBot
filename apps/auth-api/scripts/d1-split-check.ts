@@ -167,7 +167,7 @@ export async function runD1SplitCheck<
     persistTo: values["persist-to"] ? resolve(values["persist-to"]) : null,
   };
   const report = await check(target);
-  const out = values.out ? resolve(values.out) : join(ROOT, ".openbot-build", name, "report.json");
+  const out = values.out ? resolve(values.out) : join(ROOT, ".brewbot-build", name, "report.json");
   await mkdir(resolve(out, ".."), { recursive: true });
   await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
   console.log(

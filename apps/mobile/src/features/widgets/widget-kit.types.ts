@@ -2,12 +2,12 @@ import type { CustomWidgetProps } from "./model/custom-widget-props";
 import type { WidgetPropsSet } from "./model/widget-props";
 
 export const WIDGET_NAMES = {
-  needsYou: "OpenBotNeedsYou",
-  favoriteAgents: "OpenBotFavoriteAgents",
-  recentChats: "OpenBotRecentChats",
-  routines: "OpenBotRoutines",
-  agentActions: "OpenBotAgentActions",
-  customWidget: "OpenBotCustomWidget",
+  needsYou: "BrewBotNeedsYou",
+  favoriteAgents: "BrewBotFavoriteAgents",
+  recentChats: "BrewBotRecentChats",
+  routines: "BrewBotRoutines",
+  agentActions: "BrewBotAgentActions",
+  customWidget: "BrewBotCustomWidget",
 } as const;
 
 export interface WidgetKitConfiguration {

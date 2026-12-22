@@ -13,9 +13,9 @@ import {
 } from "../src/backend/opencode-config";
 import { getArray, getString, isRecord } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-mistral-reasoning-e2e");
-const binaryArgument = process.argv[2] ?? process.env.OPENBOT_OPENCODE_PATH;
-if (!binaryArgument) throw new Error("Give the OpenCode binary as the first argument or in OPENBOT_OPENCODE_PATH.");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-mistral-reasoning-e2e");
+const binaryArgument = process.argv[2] ?? process.env.BREWBOT_OPENCODE_PATH;
+if (!binaryArgument) throw new Error("Give the OpenCode binary as the first argument or in BREWBOT_OPENCODE_PATH.");
 const binary: string = binaryArgument;
 
 const ENDPOINT = "mistral-direct";

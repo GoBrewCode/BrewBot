@@ -124,7 +124,7 @@ try {
   process.exitCode = 1;
 }
 const report = { status: error ? "failed" : "passed", scenarios, error };
-const directory = join(import.meta.dirname, "..", ".openbot-build");
+const directory = join(import.meta.dirname, "..", ".brewbot-build");
 await mkdir(directory, { recursive: true });
 await writeFile(join(directory, "stream-restart-e2e.json"), `${JSON.stringify(report, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(report)}\n`);

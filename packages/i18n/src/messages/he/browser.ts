@@ -185,7 +185,7 @@ export const messages = {
   "browser.signIn.local": "התחברות במחשב הזה",
   "browser.signIn.title": "התחברות אל {site}",
   "browser.signIn.description":
-    "אתרים מסוימים דוחים התחברות משרת. יש להתחבר במחשב הזה, ו-OpenBot ישלח את ההתחברות אל {site} ב-{server}. כל הסוכנים והחברים ב-{server} יוכלו אז להשתמש בה בדפדפן.",
+    "אתרים מסוימים דוחים התחברות משרת. יש להתחבר במחשב הזה, ו-BrewBot ישלח את ההתחברות אל {site} ב-{server}. כל הסוכנים והחברים ב-{server} יוכלו אז להשתמש בה בדפדפן.",
   "browser.signIn.windowOpen": "יש להתחבר בחלון שנפתח ולהשלים את כל השלבים, כמו קוד אימות. לאחר מכן יש לבחור ב״סיום״.",
   "browser.signIn.windowClosed": "חלון ההתחברות סגור. יש לבחור ב״סיום״ כדי לשלוח את ההתחברות, או לפתוח את החלון שוב.",
   "browser.signIn.reopen": "פתיחת חלון ההתחברות",
@@ -257,7 +257,7 @@ export const messages = {
   "browser.proxies.offlineBadge": "{name} לא מחובר",
   "browser.proxies.shareTitle": "לשתף את החיבור של המחשב הזה?",
   "browser.proxies.shareDescription":
-    "הפרופילים שמשתמשים במחשב שלך פותחים אתרים ציבוריים דרך חיבור האינטרנט של המחשב הזה. זה פועל רק כש-OpenBot פתוח כאן. השרת לא יכול לפתוח כתובות ברשת המקומית שלך.",
+    "הפרופילים שמשתמשים במחשב שלך פותחים אתרים ציבוריים דרך חיבור האינטרנט של המחשב הזה. זה פועל רק כש-BrewBot פתוח כאן. השרת לא יכול לפתוח כתובות ברשת המקומית שלך.",
   "browser.proxies.share": "שיתוף",
   "browser.proxies.stopSharing": "הפסקת השיתוף",
   "browser.proxies.closesTabs": {

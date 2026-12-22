@@ -58,7 +58,7 @@ services:
       context: ..
       dockerfile: remote/api/Dockerfile
       args:
-        OPENBOT_SOURCE_COMMIT: ${OPENBOT_SOURCE_COMMIT:-unknown}
+        BREWBOT_SOURCE_COMMIT: ${BREWBOT_SOURCE_COMMIT:-unknown}
     restart: unless-stopped
     depends_on: &remote-api-depends-on
       acme:
@@ -183,7 +183,7 @@ services:
       context: ..
       dockerfile: remote/api/Dockerfile
       args:
-        OPENBOT_SOURCE_COMMIT: ${OPENBOT_SOURCE_COMMIT:-unknown}
+        BREWBOT_SOURCE_COMMIT: ${BREWBOT_SOURCE_COMMIT:-unknown}
     restart: on-failure
     network_mode: host
     entrypoint: ["bun", "src/capacity-report.ts"]

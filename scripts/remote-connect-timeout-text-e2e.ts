@@ -9,7 +9,7 @@ import { plugin } from "bun";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-connect-timeout-text");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-connect-timeout-text");
 const APP_VERSION = "0.0.0-e2e";
 const VIRTUAL_DELAY_MS = 1_000;
 const CONNECT_LIMIT_MS = 30_000;

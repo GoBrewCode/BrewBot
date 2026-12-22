@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 const origin = process.argv.find((arg) => arg.startsWith("--origin="))?.slice("--origin=".length);
 if (!origin) throw new Error("Pass --origin with the URL from bun run dev:api");
-const output = resolve(import.meta.dirname, "../.openbot-build/landing-machine");
+const output = resolve(import.meta.dirname, "../.brewbot-build/landing-machine");
 mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const errors: string[] = [];
@@ -166,10 +166,10 @@ try {
   await machine.getByText("Ada is writing the docs with Gemini.").waitFor();
   await button("Play animation").click();
   await button("Pause animation").waitFor();
-  const demo = page.getByRole("region", { name: "Interactive OpenBot application preview" });
+  const demo = page.getByRole("region", { name: "Interactive BrewBot application preview" });
   await demo.scrollIntoViewIfNeeded();
   await page
-    .frameLocator('iframe[title="Interactive OpenBot application preview"]')
+    .frameLocator('iframe[title="Interactive BrewBot application preview"]')
     .getByRole("navigation", { name: "Chat list" })
     .waitFor();
   await machine.scrollIntoViewIfNeeded();

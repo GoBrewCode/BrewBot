@@ -731,7 +731,7 @@ export function ConversationTimeline() {
       return {
         agentId,
         serverId: server.id,
-        listRuns: (input) => window.openbot.agent.listRoutineRuns(input, server.id),
+        listRuns: (input) => window.brewbot.agent.listRoutineRuns(input, server.id),
       };
     },
     { equals: (left, right) => left?.agentId === right?.agentId && left?.serverId === right?.serverId },

@@ -32,5 +32,5 @@ export interface AccountPort {
 }
 
 export function accountPort(): AccountPort {
-  return window.openbot;
+  return window.brewbot;
 }

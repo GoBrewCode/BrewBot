@@ -37,7 +37,7 @@ fi'
 
 describe_image='
 content="$(docker image inspect '"$image"' --format "{{json .RootFS.Layers}} {{json .Config}}" | sha256sum | cut -d" " -f1)"
-source_commit="$(docker image inspect '"$image"' --format "{{range .Config.Env}}{{println .}}{{end}}" | sed -n "s/^OPENBOT_SOURCE_COMMIT=//p")"
+source_commit="$(docker image inspect '"$image"' --format "{{range .Config.Env}}{{println .}}{{end}}" | sed -n "s/^BREWBOT_SOURCE_COMMIT=//p")"
 printf "%s %s\n" "$content" "$source_commit"'
 
 architecture="$(ssh "$build_home" uname -m)"
@@ -54,10 +54,10 @@ done
 
 printf 'Build on %s\n' "$build_home"
 ssh "$build_home" "cd '$release' && remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
-  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg OPENBOT_SOURCE_COMMIT=$commit remote-api"
+  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg BREWBOT_SOURCE_COMMIT=$commit remote-api"
 
 expected="$(ssh "$build_home" "$describe_image")"
-[ "${expected#* }" = "$commit" ] || fail "The image on $build_home has OPENBOT_SOURCE_COMMIT ${expected#* }, not $commit."
+[ "${expected#* }" = "$commit" ] || fail "The image on $build_home has BREWBOT_SOURCE_COMMIT ${expected#* }, not $commit."
 ssh "$build_home" "docker image tag $image $report_image"
 printf '%s: content %s commit %s\n' "$build_home" "${expected% *}" "$commit"
 

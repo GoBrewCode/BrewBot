@@ -10,7 +10,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-wake-restart-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-wake-restart-e2e");
 const PROVIDER = "antigravity";
 const REQUEST = "WAIT-TEXT-WAKE-HANG";
 const REPLY = "The report is ready: 3 files changed.";
@@ -23,7 +23,7 @@ const logPath = join(root, "agent.jsonl");
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = executable;
+process.env.BREWBOT_ANTIGRAVITY_PATH = executable;
 mkdirSync(home, { recursive: true });
 if (hostRoot === undefined) await installFakeAgent(executable, "antigravity-reply-before-step", { FAKE_LOG: logPath });
 
@@ -31,7 +31,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const unused = () => Effect.die(new Error("Not used by this check."));
 const browser: AgentBrowserHost = {

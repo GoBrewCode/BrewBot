@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { chromium } from "playwright-core";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-share-sender-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-share-sender-e2e");
 const PAGE = join(OUT, "share-sender.html");
 const API_URL = "https://api.openbot.test/";
 const SESSION_TOKEN = "share-e2e-session-token";

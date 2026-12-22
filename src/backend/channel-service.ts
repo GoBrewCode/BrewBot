@@ -47,9 +47,10 @@ import { isFixedSourceText, matchingSourceKeys, type SourceMessages, sourceText 
 import { createBrewBotLogger } from "@brewbot/logging";
 import type { CauseCode } from "@brewbot/telemetry";
 import { Deferred, Effect, Exit, Fiber, Result, Schema, Scope } from "effect";
-import { CHANNEL_LANGUAGE_RULE } from "./agent/openbot-personality";
+import { CHANNEL_LANGUAGE_RULE } from "./agent/brewbot-personality";
 import { isNoUpdateMarkerText, isTextAnswer } from "./agent/routine-quiet-runs";
 import { setChannelFolderSource } from "./agent/workspace-sandbox";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { type ChannelOperationError, channelFailure, channelResult, channelSync } from "./channel-effects";
 import {
   assignmentText,
@@ -91,7 +92,6 @@ import { CHANNEL_REPLY_ID_PREFIX, channelReplyExpectedResult, checkChannelReply,
 import { type ChannelAssignment, type ChannelContext, ChannelStore } from "./channel-store";
 import type { CommittedChannelAttachments, DeliveryContext, MailboxStore } from "./mailbox-store";
 import { type MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
-import type { BrewBotDatabase } from "./openbot-database";
 import { extractJsonObject, StructuredOutputError } from "./structured-output";
 
 const logger = createBrewBotLogger("channel-service");

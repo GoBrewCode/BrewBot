@@ -35,7 +35,7 @@ import { GITHUB_PAGE_TOOL } from "../src/main/github-mcp-results";
 import { CODE_MODE_MODEL, MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-model";
 import { modelStreamServer } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-code-mode-mcp-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-code-mode-mcp-e2e");
 const NL = String.fromCharCode(10);
 const DEADLINE_MS = 60_000;
 const MODEL = CODE_MODE_MODEL.slug;
@@ -266,7 +266,7 @@ async function open(home: string) {
       client.request(
         "initialize",
         {
-          clientInfo: { name: "openbot_e2e", title: "OpenBot E2E", version: "0.0.0" },
+          clientInfo: { name: "openbot_e2e", title: "BrewBot E2E", version: "0.0.0" },
           capabilities: { experimentalApi: true },
         },
         decodeRecordResponse,

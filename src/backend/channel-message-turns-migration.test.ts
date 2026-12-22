@@ -2,6 +2,7 @@
 
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
+import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./brewbot-database-schema";
 import { CHANNEL_MESSAGES_OF_TURNS_SQL } from "./channel-store";
 import {
   buildDatabaseAtVersion,
@@ -13,7 +14,6 @@ import {
   releasedDatabaseCases,
   seedEveryTable,
 } from "./migration-harness";
-import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase, NewerDatabaseError } from "./openbot-database-schema";
 
 const VERSION = 83;
 const INDEX = "channel_messages_turn";

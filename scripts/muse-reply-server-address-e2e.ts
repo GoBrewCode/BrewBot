@@ -9,7 +9,7 @@ import { MuseAgentClient } from "../src/backend/muse-client";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-reply-server-address-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-reply-server-address-e2e");
 const ORIGIN = "https://n8n.example.org";
 const ROOM = "red7blue42";
 const SAID = `Form: ${ORIGIN}/webhook/a1 Room: ${ROOM}`;

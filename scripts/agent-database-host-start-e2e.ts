@@ -19,9 +19,9 @@ import {
 } from "../src/backend/agent-data/agent-database-supervisor";
 import { AgentTables } from "../src/backend/agent-data/agent-tables";
 import { AgentStore } from "../src/backend/agent-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-database-host-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-database-host-start-e2e");
 const HOST = resolve(import.meta.dirname, "../src/backend/agent-data/agent-database-host.ts");
 const STATEMENT_DEADLINE_MS = 1_000;
 const WRITE_DEADLINE_MS = 4_000;
@@ -560,7 +560,7 @@ try {
     const listed = await Effect.runPromise(tables.list());
     assert.ok(listed.ok, "the tables could not be listed");
     const owner = listed.value.find((table) => table.name === "b_table")?.ownerAgentId;
-    assert.equal(owner, "B", "a trigger in OpenBot's own DROP TABLE reassigned the owner of another agent's table");
+    assert.equal(owner, "B", "a trigger in BrewBot's own DROP TABLE reassigned the owner of another agent's table");
     report.pages = await checkQueryPages(tables);
     const listDuring = async (change: () => Promise<string>) => {
       const started = Promise.withResolvers<void>();

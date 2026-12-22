@@ -11,7 +11,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getString, isRecord } from "../src/backend/protocol";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-unreadable-audio-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-unreadable-audio-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-unreadable-audio-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -31,16 +31,16 @@ const REWORDED = [
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_CONTROL = controlPath;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_FAKE_CODEX_CONTROL = controlPath;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -48,8 +48,8 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.177.4\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
-const control = () => JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_CONTROL, "utf8"));
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
+const control = () => JSON.parse(fs.readFileSync(process.env.BREWBOT_FAKE_CODEX_CONTROL, "utf8"));
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 let buffer = "";
 let threads = 0;
@@ -305,7 +305,7 @@ try {
     );
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again after a step`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: BrewBot ran the message again after a step`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(!JSON.stringify(result).includes("couldn't read"), `${result.name}: the Codex text reached the user`);
     result.passed = true;
@@ -342,7 +342,7 @@ try {
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 2, `${result.name}: OpenBot did not stop after one retry`);
+    assert.equal(result.turnStarts.length, 2, `${result.name}: BrewBot did not stop after one retry`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(result.turnStarts[1]?.carriesHistory, `${result.name}: the chat history lost earlier messages`);
     result.passed = true;
@@ -388,7 +388,7 @@ try {
       every: OTHER,
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: BrewBot ran the message again`);
     assert.notEqual(result.turnStarts[0]?.threadId, undefined, `${result.name}: no turn started`);
     assert.notEqual(result.deliveryError, unreadableText, `${result.name}: the audio text showed`);
     assert.ok(!result.shownErrors.includes(unreadableText), `${result.name}: the audio text showed`);
@@ -396,7 +396,7 @@ try {
     assert.notEqual(kept, previous, `${result.name}: the session of the audio refusal was kept`);
     const next = await step("the next message uses the same session", "Last message.", () => ({}));
     assert.equal(next.result.deliveryStatus, "completed", `${next.result.name}: ${next.result.deliveryError}`);
-    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: OpenBot dropped the session`);
+    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: BrewBot dropped the session`);
     next.result.passed = true;
     result.passed = true;
   }

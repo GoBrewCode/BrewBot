@@ -1,4 +1,4 @@
-.openbot-chart-story {
+.brewbot-chart-story {
   box-sizing: border-box;
   min-height: 100vh;
   padding: var(--brewbot-space-8);
@@ -8,18 +8,18 @@
   color: var(--brewbot-text-primary);
 }
 
-.openbot-chart-story-single {
+.brewbot-chart-story-single {
   max-width: 880px;
 }
 
-.openbot-chart-story-grid {
+.brewbot-chart-story-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--brewbot-space-8);
 }
 
-.openbot-chart-story-card {
+.brewbot-chart-story-card {
   --chart-surface: var(--brewbot-bg-grouped);
 
   display: flex;
@@ -32,23 +32,23 @@
   background: var(--brewbot-bg-grouped);
 }
 
-.openbot-chart-story-card.is-wide {
+.brewbot-chart-story-card.is-wide {
   grid-column: 1 / -1;
 }
 
-.openbot-chart-story-title {
+.brewbot-chart-story-title {
   margin: 0;
   font-size: var(--brewbot-text-md);
   line-height: var(--brewbot-leading-md);
   font-weight: var(--brewbot-weight-medium);
 }
 
-.openbot-chart-story-stack {
+.brewbot-chart-story-stack {
   display: flex;
   flex-direction: column;
   gap: var(--brewbot-space-8);
 }
 
-.openbot-chart-story-spark {
+.brewbot-chart-story-spark {
   padding-top: calc(var(--brewbot-space-8) * 2);
 }

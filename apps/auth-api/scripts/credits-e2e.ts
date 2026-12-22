@@ -48,7 +48,7 @@ import { EARLY_START_METADATA } from "../src/server/stripe-client";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "credits-e2e");
+const OUT = join(ROOT, ".brewbot-build", "credits-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const WEBHOOK_SECRET = "whsec_test";
 const ORIGIN = "https://openbot.test";
@@ -1412,7 +1412,7 @@ async function creditActivity(database: DatabaseSync, credits: CreditService) {
   setActor.run(MEMBER.id);
   const refund = kinds(owner.entries, "refund")[0];
   check(
-    "a generation of a deleted account shows a member, and only OpenBot entries show OpenBot",
+    "a generation of a deleted account shows a member, and only BrewBot entries show BrewBot",
     afterDelete?.actor === "member" &&
       afterDelete.actorName === undefined &&
       refund?.actor === "openbot" &&

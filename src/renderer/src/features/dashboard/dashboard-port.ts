@@ -22,7 +22,7 @@ export interface DashboardHtmlPages {
 }
 
 export function dashboardPort(): DashboardPort {
-  const api = window.openbot;
+  const api = window.brewbot;
   return {
     storage: api.storage,
     onDashboardChanged: (serverId, listener) =>

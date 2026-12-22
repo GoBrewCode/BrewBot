@@ -14,7 +14,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { haptics } from "@/shared/lib/haptics";
-import type { OpenBotIcon } from "@/shared/ui/icons";
+import type { BrewBotIcon } from "@/shared/ui/icons";
 
 const TICK_EDGE = 82;
 const LABEL_RADIUS = 62;
@@ -179,7 +179,7 @@ export function CameraDial({
   disabled: boolean;
   formatLabel: (value: number) => string;
   formatValue: (value: number) => string;
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
   onChange: (value: number) => void;
   onPillPress?: () => void;
   scale: DialScale;

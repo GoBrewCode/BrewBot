@@ -16,7 +16,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/queue-edit-hold-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/queue-edit-hold-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-queue-edit-hold-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -25,7 +25,7 @@ const claudeExecutable = join(root, "claude");
 const CLAUDE_MODEL = defaultProviderModel("claude");
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 mkdirSync(home, { recursive: true });
 
 let clockOffset = 0;
@@ -56,7 +56,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore, QUEUE_EDIT_HOLD_MS } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 holdWakeDelay = QUEUE_EDIT_HOLD_MS + 1_000;
 
 const STAND_IN_CLAUDE = `#!${process.execPath}

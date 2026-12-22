@@ -256,13 +256,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(:root:not([data-openbot-still-icons])) .credit-rail-icon .credit-icon {
+  :where(:root:not([data-brewbot-still-icons])) .credit-rail-icon .credit-icon {
     transition:
       rotate var(--brewbot-duration-overlay) var(--brewbot-ease-out),
       scale var(--brewbot-duration-overlay) var(--brewbot-ease-out);
   }
 
-  :where(:root:not([data-openbot-still-icons])) .credit-rail-icon:hover .credit-icon {
+  :where(:root:not([data-brewbot-still-icons])) .credit-rail-icon:hover .credit-icon {
     rotate: 90deg;
     scale: 1.12;
   }

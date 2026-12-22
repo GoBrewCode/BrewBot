@@ -83,8 +83,8 @@ export const CODEX_VS_CLAUDE_CODE: MatchupComparison = {
   ],
   intro:
     "Codex is OpenAI's coding agent: a command line, IDE extensions, and Codex in the ChatGPT desktop app for Mac and Windows. Claude Code is Anthropic's, with a command line, IDE extensions and its own desktop app. They do the same job: read your code, edit files and run commands, on your computer or in their maker's cloud. Both read rules from your repo, use MCP servers, skills and hooks, and review pull requests on GitHub. The real differences are whose models you get, what each task costs, and which subscription you already have.",
-  bothInOpenBot:
-    "OpenBot runs both on your computer, each signed in with your own plan: Codex with ChatGPT, Claude Code with Claude. Give each one a job. They pass work to each other in a shared channel, and you can follow along from your phone. Move an agent from one to the other and it keeps its role, workspace and conversation. When one plan hits its limit, the agent can move to a backup model on the other.",
+  bothInBrewBot:
+    "BrewBot runs both on your computer, each signed in with your own plan: Codex with ChatGPT, Claude Code with Claude. Give each one a job. They pass work to each other in a shared channel, and you can follow along from your phone. Move an agent from one to the other and it keeps its role, workspace and conversation. When one plan hits its limit, the agent can move to a backup model on the other.",
   benchmark: {
     takeaway:
       "Claude Code scores higher: 58 with Fable 5.2 at xhigh or high, and with Opus 5.5 at max. Fable 5.2 at high is the cheapest of those runs, $7.51 and 31 minutes a task. Codex reaches 53 with GPT-6.2 Astra, for $3.20 and 17 minutes at xhigh. Its default, GPT-6.2 Sol at xhigh, scores 50 for $0.90 a task. These results are from the November 2026 version 2.1 snapshot. It uses different tests and a different cost method from the October index.",
@@ -138,7 +138,7 @@ export const CODEX_VS_CLAUDE_CODE: MatchupComparison = {
     {
       question: "Can I use Codex and Claude Code together?",
       answer:
-        "Yes. In OpenBot, each one is an agent with its own job, signed in with your own ChatGPT or Claude plan. They hand work to each other in a shared channel on your computer, and you follow them from the OpenBot app on your phone.",
+        "Yes. In BrewBot, each one is an agent with its own job, signed in with your own ChatGPT or Claude plan. They hand work to each other in a shared channel on your computer, and you follow them from the BrewBot app on your phone.",
     },
     {
       question: "How much do Codex and Claude Code cost?",

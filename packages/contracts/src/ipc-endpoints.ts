@@ -13,6 +13,7 @@ import type {
   BillingStorageRequest,
 } from "./billing";
 import type { BillingDetails, BillingDetailsRequest } from "./billing-details";
+import type { McpManagementInput, McpManagementState } from "./brewbot-mcp";
 import type { CreditMediaCatalog } from "./credit-media";
 import type {
   CreditActivity,
@@ -887,7 +888,6 @@ import type {
 import type { MarketplaceListingLink } from "./marketplace-links";
 import type { McpInstallRequest } from "./mcp-install-links";
 import type { AccountSession, MobileConnectedDevice, MobileConnectLink, MobileConnectTicket } from "./mobile-connect";
-import type { McpManagementInput, McpManagementState } from "./openbot-mcp";
 import type { AcceptedOwnerTransfer, OwnerTransfer } from "./owner-transfer";
 import type { PluginCatalog } from "./plugin-catalog";
 import type { ReferralPageRequest, ReferralState } from "./referral";

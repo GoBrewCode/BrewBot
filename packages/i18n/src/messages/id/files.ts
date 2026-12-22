@@ -115,7 +115,7 @@ export const messages = {
   "files.storage.allFiles": "Semua file",
   "files.storage.allFilesOn": "Semua file di {host}",
   "files.storage.allFilesDescription": "File semua agen dan obrolan",
-  "files.storage.openBotOn": "BrewBot di {host}",
+  "files.storage.brewBotOn": "BrewBot di {host}",
   "files.storage.measuring": "Mengukur…",
   "files.storage.measureAgain": "Ukur lagi",
   "files.storage.measuringStorage": "Mengukur penyimpanan",

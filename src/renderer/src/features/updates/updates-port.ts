@@ -16,7 +16,7 @@ export interface UpdatesPort {
 }
 
 export function updatesPort(): UpdatesPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export function idleRestartTarget(status: UpdateStatus): IdleRestartTarget {

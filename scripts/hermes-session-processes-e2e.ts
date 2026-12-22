@@ -10,7 +10,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { completeProviderTurn, providerExited } from "./provider-fakes/host";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/hermes-session-processes-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/hermes-session-processes-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-hermes-processes-"));
 
 const fixtureSource = String.raw`

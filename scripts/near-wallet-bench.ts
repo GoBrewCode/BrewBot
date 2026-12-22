@@ -20,7 +20,7 @@ import {
   withDeadline,
 } from "./near-wallet-fake-api";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/near-wallet-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/near-wallet-bench");
 const AGENT = "bench-agent";
 const DOMAIN = "api.example.com";
 const MERCHANT = "merchant.near";

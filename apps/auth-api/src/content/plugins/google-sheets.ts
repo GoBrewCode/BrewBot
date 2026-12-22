@@ -28,12 +28,12 @@ export const GOOGLE_SHEETS_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Does the Google Sheets plugin need an API key or Google Cloud setup?",
       answer:
-        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through OpenBot's Signal service, which adds the sign-in app's secret and stores nothing. Your spreadsheets do not go through OpenBot's servers: they go directly between your computer and Google.",
+        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. BrewBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. BrewBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through BrewBot's Signal service, which adds the sign-in app's secret and stores nothing. Your spreadsheets do not go through BrewBot's servers: they go directly between your computer and Google.",
     },
     {
       question: "What can the agent see and change in Google Sheets?",
       answer:
-        "The agent can read all the spreadsheets and files that your Google account can open (drive.readonly and spreadsheets.readonly). It can change all the spreadsheets that your account can edit (spreadsheets), and create files (drive.file). A change goes into the real spreadsheet; use the version history in Google Sheets to go back. To remove the access, disconnect Google Sheets in OpenBot.",
+        "The agent can read all the spreadsheets and files that your Google account can open (drive.readonly and spreadsheets.readonly). It can change all the spreadsheets that your account can edit (spreadsheets), and create files (drive.file). A change goes into the real spreadsheet; use the version history in Google Sheets to go back. To remove the access, disconnect Google Sheets in BrewBot.",
     },
     {
       question: "Is the Sheets MCP server finished?",

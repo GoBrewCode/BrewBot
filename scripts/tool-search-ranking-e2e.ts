@@ -5,7 +5,7 @@ import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
 import { discoverTools } from "../src/backend/agent/tool-catalog";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/tool-search-ranking-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/tool-search-ranking-e2e");
 const PROVIDERS: readonly AgentProviderId[] = ["claude", "pi"];
 
 const SEND_TO_CHAT_APP_QUERIES = [

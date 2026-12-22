@@ -2,12 +2,12 @@ import { createHash, randomBytes, verify } from "node:crypto";
 import { openAsBlob } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { type McpLinkResult, parseMcpLinkRequest } from "@brewbot/contracts/brewbot-mcp";
 import {
   BROWSER_SECRET_RESPONSE_PATH,
   CHANNEL_PARALLEL_LIMIT_CAPABILITY,
   CHANNEL_TASK_RETRY_CAPABILITY,
 } from "@brewbot/contracts/ipc";
-import { type McpLinkResult, parseMcpLinkRequest } from "@brewbot/contracts/openbot-mcp";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { AGENT_BACKGROUND_WORK_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-background-work-v1";
@@ -82,7 +82,7 @@ import {
   TEAM_NEAR_PAYMENT_CAPABILITY,
   withNearPayments,
 } from "@brewbot/contracts/team-protocol/near-payment-v1";
-import { OPENBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_LINK_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { optionalTeamEvent } from "@brewbot/contracts/team-protocol/optional-events";
 import {
   addPromptQuestionDetails,
@@ -1019,7 +1019,7 @@ export class TeamWebRtcHostPeer {
     input: HttpRequestPayload,
   ): Effect.fn.Return<TeamProtocolV2Json, RemoteWorkflowError> {
     const link = this.#link;
-    if (!link || input.method !== "POST" || input.path !== OPENBOT_MCP_LINK_ROUTE || input.bodyTransferId)
+    if (!link || input.method !== "POST" || input.path !== BREWBOT_MCP_LINK_ROUTE || input.bodyTransferId)
       return yield* new RemoteWorkflowError({
         cause: new GatewayError(403, "link_route_refused", "A linked server can only call MCP tools."),
       });

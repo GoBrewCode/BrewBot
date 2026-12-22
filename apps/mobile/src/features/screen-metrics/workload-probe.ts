@@ -3,8 +3,8 @@ import type { RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 
 const PROBE_GLOBAL = "__openbotWorkload";
-const CONTROL_URL = process.env.EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL ?? "";
-const CONTROL_AT_BOOT = process.env.EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL_AT_BOOT === "1";
+const CONTROL_URL = process.env.EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL ?? "";
+const CONTROL_AT_BOOT = process.env.EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL_AT_BOOT === "1";
 const CONTROL_RETRY_MS = 1_000;
 const SETTLE_FRAMES = 2;
 const FRAME_BUDGET_MS = 1000 / 60;
@@ -350,6 +350,6 @@ async function followControl(url: string, probe: WorkloadProbe, info: () => stri
   }
 }
 
-const workloadMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_OPENBOT_SCREEN_METRICS === "1";
+const workloadMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_BREWBOT_SCREEN_METRICS === "1";
 
 export const workloadProbe = workloadMetricsEnabled ? createWorkloadProbe() : null;

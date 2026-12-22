@@ -5,6 +5,7 @@ import type {
   RoutineRunStatus,
   UpdateRoutineInput,
 } from "@brewbot/contracts/ipc";
+import type { BrewBotDatabase } from "./brewbot-database";
 import {
   databaseRow,
   databaseRows,
@@ -13,7 +14,6 @@ import {
   requiredStringColumn,
 } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
-import type { BrewBotDatabase } from "./openbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,

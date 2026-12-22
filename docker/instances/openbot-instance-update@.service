@@ -1,5 +1,5 @@
 [Unit]
-Description=Update OpenBot instance %i
+Description=Update BrewBot instance %i
 After=docker.service
 
 [Service]

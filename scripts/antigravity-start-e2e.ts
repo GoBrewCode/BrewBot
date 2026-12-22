@@ -9,9 +9,9 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
@@ -20,7 +20,7 @@ import {
 import { sweepProviderTemp } from "../src/backend/provider-temp";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-start-e2e");
 const WAIT_MS = 15_000;
 const SLOW_UNPACK_MS = 7_000;
 const FIRST_INSTALL_START_TIMEOUT_MS = 4_000;
@@ -61,7 +61,7 @@ function handle(message) {
     const opener = path.join((process.env.PATH || "").split(path.delimiter)[0] || "", process.platform === "darwin" ? "open" : "xdg-open");
     if (path.basename(path.dirname(opener)).startsWith("openbot-sign-in-") && fs.existsSync(opener)) {
       require("node:child_process").spawn(opener, ["https://accounts.google.com/o/oauth2/auth?state=fake"], { stdio: "ignore" });
-    } else process.stderr.write("OpenBot's opener is not first on PATH." + NL);
+    } else process.stderr.write("BrewBot's opener is not first on PATH." + NL);
     return;
   }
   if (message.method === "session/new" && process.env.FAKE_AGY_AUTH_REQUIRED && fs.existsSync(process.env.FAKE_AGY_AUTH_REQUIRED)) {
@@ -303,7 +303,7 @@ try {
     unpackedWhileRunning,
     leftAfterStop: await entries(tempRoot),
   };
-  assert.ok(envInRoot, "TMP, TEMP and TMPDIR point into OpenBot's temporary root");
+  assert.ok(envInRoot, "TMP, TEMP and TMPDIR point into BrewBot's temporary root");
   assert.ok(unpackedWhileRunning, "the fake server unpacked while it ran");
 
   process.env.FAKE_AGY_MODE = "crash";

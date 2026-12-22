@@ -321,7 +321,7 @@
   flex: 0 0 auto;
 }
 
-:where(.ui-icon-button) svg:where(:not(.openbot-icon, .ui-glyph-20, .ui-glyph-16)) {
+:where(.ui-icon-button) svg:where(:not(.brewbot-icon, .ui-glyph-20, .ui-glyph-16)) {
   stroke-width: 2;
 }
 
@@ -2329,21 +2329,21 @@ html.ui-textarea-resizing {
 
 :where(
   svg:is(
-    [class~="openbot-icon-chevron-left"],
-    [class~="openbot-icon-chevron-right"],
-    [class~="openbot-icon-chevrons-right"],
-    [class~="openbot-icon-arrow-left"],
-    [class~="openbot-icon-arrow-right"],
-    [class~="openbot-icon-arrow-left-to-line"],
-    [class~="openbot-icon-arrow-right-to-line"],
-    [class~="openbot-icon-panel-left"],
-    [class~="openbot-icon-panel-right"],
-    [class~="openbot-icon-undo-2"],
-    [class~="openbot-icon-redo-2"],
-    [class~="openbot-icon-log-in"],
-    [class~="openbot-icon-log-out"],
-    [class~="openbot-icon-corner-down-left"],
-    [class~="openbot-icon-message-square-reply"],
+    [class~="brewbot-icon-chevron-left"],
+    [class~="brewbot-icon-chevron-right"],
+    [class~="brewbot-icon-chevrons-right"],
+    [class~="brewbot-icon-arrow-left"],
+    [class~="brewbot-icon-arrow-right"],
+    [class~="brewbot-icon-arrow-left-to-line"],
+    [class~="brewbot-icon-arrow-right-to-line"],
+    [class~="brewbot-icon-panel-left"],
+    [class~="brewbot-icon-panel-right"],
+    [class~="brewbot-icon-undo-2"],
+    [class~="brewbot-icon-redo-2"],
+    [class~="brewbot-icon-log-in"],
+    [class~="brewbot-icon-log-out"],
+    [class~="brewbot-icon-corner-down-left"],
+    [class~="brewbot-icon-message-square-reply"],
     .ui-rtl-mirror
   ):dir(rtl):not(.ui-kbd *)
 ) {
@@ -2474,9 +2474,9 @@ html.ui-textarea-resizing {
   }
 }
 
-:root[data-openbot-no-blur] *,
-:root[data-openbot-no-blur] *::before,
-:root[data-openbot-no-blur] *::after {
+:root[data-brewbot-no-blur] *,
+:root[data-brewbot-no-blur] *::before,
+:root[data-brewbot-no-blur] *::after {
   backdrop-filter: none !important;
 }
 

@@ -619,7 +619,7 @@ checks that the older decoders accept them. `test:fast-sync-connect` connects a 
 through a 60 ms loopback link with and without the sign-in fields. It checks that a reconnect is at
 least 50% faster from the open channel to the synced agents, that the first retry is fast, that a
 down host gets no tight retry loop, and that the host refuses the fields without a valid sign-in.
-The report is `.openbot-build/fast-sync-connect-e2e/report.json`.
+The report is `.brewbot-build/fast-sync-connect-e2e/report.json`.
 The `event` frame decoder accepts any JSON payload: only `decodeSyncServerMessage` refuses an
 invalid host message.
 
@@ -632,7 +632,7 @@ client.
 `bun run test:sync` (`scripts/sync-e2e.ts`) starts a host and checks the subscribe diff, the push
 before each reload event, an update, a visibility change, the barrier, a reconnect with `have` and
 with a log cursor, older log pages, the team-client store with `mutate`, `sync-unavailable`, and
-the refusals. The report is `.openbot-build/sync/report.json`.
+the refusals. The report is `.brewbot-build/sync/report.json`.
 
 For each collection, the check also compares the subscribe rows with the HTTP route, pushes a
 change through a Team API route, and sends a change that must reach only the right viewer or scope.
@@ -660,7 +660,7 @@ page client uses `sync-log-meta-v1` and makes the same pages from the logs only.
 sends the meta once in the first window, sends only the new meta for a turn start and end and for a
 channel wait refresh, and sends a read mark only to the reader. A second member with the same role,
 capabilities and hidden agents (the same `teamSyncSharedKey`) keeps its own `readState` after a read
-mark and after a shared row change. A client without the capability gets no meta. The report is `.openbot-build/sync/log-report.json`.
+mark and after a shared row change. A client without the capability gets no meta. The report is `.brewbot-build/sync/log-report.json`.
 
 `bun run test:remote-sync` also checks that the desktop with a `sync-log-meta-v1` host gets no
 meta collection messages, and that with a host that does not advertise it, the desktop subscribes
@@ -673,7 +673,7 @@ counts the sync `event-control` and `event` frames and the host HTTP calls. It c
 channel sync, a live change, a drop and a reconnect that gets only the diff, a lost sync event frame
 that causes `event-reset` and a resubscribe, and the `agent-messages.v1` log before and after a
 reconnect. It does not run ICE, DTLS or Signal. The report is
-`.openbot-build/remote-server-sync-webrtc-e2e/report.json`.
+`.brewbot-build/remote-server-sync-webrtc-e2e/report.json`.
 
 `bun scripts/web-multi-host-sync-e2e.ts` runs the real web runtime and host pool against scripted
 host peers. Each host serves `agents.v1` from a real `SyncHub`. It checks that a switch to a
@@ -681,4 +681,4 @@ background server and back makes no dial and no compatibility read, that a backg
 a `sync-v1` diff and not `GET /v1/agents`, that a host without `sync-v1` keeps HTTP, that a stale peer
 dials again, and that sign-out closes all peers. With `--baseline=<git ref>` it also runs the web
 client files of that ref and compares the switch time, HTTP calls and bytes. It does not run
-WebRTC, Signal or a real host. The report is `.openbot-build/web-multi-host-sync-e2e/report.json`.
+WebRTC, Signal or a real host. The report is `.brewbot-build/web-multi-host-sync-e2e/report.json`.

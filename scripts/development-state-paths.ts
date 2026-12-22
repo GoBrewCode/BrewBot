@@ -10,7 +10,7 @@ export function resolveDevelopmentAppDataRoot(
     case "win32": {
       const configured = environment.APPDATA?.trim();
       if (configured) return configured;
-      throw new Error("APPDATA is not set. OpenBot dev state was not changed.");
+      throw new Error("APPDATA is not set. BrewBot dev state was not changed.");
     }
     case "darwin":
       return posix.join(homeDirectory, "Library/Application Support");

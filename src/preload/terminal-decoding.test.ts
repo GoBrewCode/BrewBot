@@ -6,7 +6,7 @@ import { decodeTerminalExit, decodeTerminalOutput, decodeTerminalSnapshot } from
 
 describe("terminal decoding", () => {
   it("keeps only the known snapshot fields and rejects one out of bounds", () => {
-    const snapshot = { agentId: "agent-1", cwd: "~/OpenBot", data: "$ ", seq: 3, running: true };
+    const snapshot = { agentId: "agent-1", cwd: "~/BrewBot", data: "$ ", seq: 3, running: true };
     expect(decodeTerminalSnapshot({ ...snapshot, extra: "x" })).toEqual(snapshot);
     for (const invalid of [
       { ...snapshot, data: "x".repeat(TERMINAL_SCROLLBACK_LIMIT + 1) },

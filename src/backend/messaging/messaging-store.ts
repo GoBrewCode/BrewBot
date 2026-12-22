@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { MESSAGING_PLATFORMS, type MessagingPlatform } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { deleteAggregateHistory, deleteThreadAttachments } from "../database/database-core";
 import {
   databaseRow,
@@ -11,7 +12,6 @@ import {
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export interface MessagingConnectionRecord {
   connectionId: string;

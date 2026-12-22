@@ -7,7 +7,7 @@ import { AGENT_PROVIDERS, type WorkflowGraph, type WorkflowNode } from "@brewbot
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-webhook-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-webhook-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-workflow-webhook-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -19,7 +19,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { WorkflowGitHubStore } = await import("../src/backend/workflows/workflow-github-store");
 const { WorkflowRunStore } = await import("../src/backend/workflows/workflow-run-store");
 const { WorkflowStore } = await import("../src/backend/workflows/workflow-store");

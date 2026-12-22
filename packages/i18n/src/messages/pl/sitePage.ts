@@ -295,7 +295,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "Żadna umiejętność nie pasuje do „{query}”.",
   "sitePage.marketplace.emptyApps": "Żadna aplikacja nie pasuje.",
   "sitePage.marketplace.breadcrumb": "Ścieżka nawigacji",
-  "sitePage.marketplace.addToOpenBot": "Dodaj do BrewBot",
+  "sitePage.marketplace.addToBrewBot": "Dodaj do BrewBot",
   "sitePage.marketplace.addFromApp":
     "{name} dodajesz w BrewBot. Pobierz aplikację, a potem otwórz ten link jeszcze raz.",
   "sitePage.marketplace.downloadFor": "Pobierz na {platform}",
@@ -531,7 +531,7 @@ export const messages = {
   "sitePage.site.plugins.summary": "Aplikacje i umiejętności, których może używać agent.",
   "sitePage.site.plugins.index": "Przeglądaj wtyczki",
   "sitePage.site.resources": "Zasoby",
-  "sitePage.site.resources.summary": "Kod źródłowy OpenBota jest dostępny na GitHubie.",
+  "sitePage.site.resources.summary": "Kod źródłowy BrewBota jest dostępny na GitHubie.",
   "sitePage.site.sourceCode": "Kod źródłowy",
   "sitePage.site.download.description": "macOS, Windows i Linux",
   "sitePage.site.changelog": "Lista zmian",
@@ -549,7 +549,7 @@ export const messages = {
   "sitePage.site.cta.title": "Poznaj swojego pierwszego współpracownika",
   "sitePage.site.cta.description":
     "Uruchamiaj Codex, Claude, Gemini, Grok albo własny model w planach, za które już płacisz, każdy z własnym obszarem roboczym i kontekstem. Twoja praca zostaje na twoim komputerze.",
-  "sitePage.site.downloadOpenBot": "Pobierz BrewBot",
+  "sitePage.site.downloadBrewBot": "Pobierz BrewBot",
   "sitePage.site.contact": "Kontakt",
   "sitePage.site.footer.description":
     "Stali współpracownicy AI na twoim własnym komputerze. Uruchamiaj Codex, Claude, Gemini, Grok, Muse Code, Pi albo własny model w planach, za które już płacisz.",

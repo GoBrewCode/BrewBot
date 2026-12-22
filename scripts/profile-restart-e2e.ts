@@ -3,12 +3,12 @@ import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { readSetupState, startupDatabaseState, writeSetupState } from "../src/main/setup-store";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/profile-restart-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/profile-restart-e2e");
 await mkdir(output, { recursive: true });
 const root = await mkdtemp(join(output, "run-"));
 const profile = join(root, "profile");

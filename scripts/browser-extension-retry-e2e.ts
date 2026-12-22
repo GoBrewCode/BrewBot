@@ -115,7 +115,7 @@ const apiUrl = `http://127.0.0.1:${mock.port}`;
 
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: apiUrl, VITE_OPENBOT_X_RULES_URL: `${apiUrl}/x-rules` },
+  env: { ...process.env, VITE_BREWBOT_API_URL: apiUrl, VITE_BREWBOT_X_RULES_URL: `${apiUrl}/x-rules` },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
@@ -187,7 +187,7 @@ const SEND_PAYLOAD = {
   pageUrl: "https://x.com/openbot/status/123456789012345678",
   posts: [
     {
-      authorName: "OpenBot",
+      authorName: "BrewBot",
       handle: "@openbot",
       time: "2026-11-27T00:00:00.000Z",
       url: "https://x.com/openbot/status/123456789012345678",

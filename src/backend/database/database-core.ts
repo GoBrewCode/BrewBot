@@ -10,7 +10,7 @@ import {
   assertQuickCheckResult,
   brewBotDatabaseHasSchema,
   brewBotDatabaseNeedsMigration,
-} from "../openbot-database-schema";
+} from "../brewbot-database-schema";
 import { storedIO, storedSync } from "../stored-state-effects";
 import { databaseRow, databaseRows, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { MessageSearchIndexer } from "./message-search-indexer";

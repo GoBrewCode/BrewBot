@@ -62,7 +62,7 @@ button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thr
   color: inherit;
 }
 
-.reference-chip .reference-chip-icon:has(> svg.openbot-icon) {
+.reference-chip .reference-chip-icon:has(> svg.brewbot-icon) {
   overflow: visible;
 }
 
@@ -73,7 +73,7 @@ button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thr
   object-fit: contain;
 }
 
-:is(.message-reference-chip, .composer-mention-token) .reference-chip-icon > svg.openbot-icon {
+:is(.message-reference-chip, .composer-mention-token) .reference-chip-icon > svg.brewbot-icon {
   width: var(--brewbot-icon-xs);
   height: var(--brewbot-icon-xs);
 }

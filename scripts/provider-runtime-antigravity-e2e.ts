@@ -25,7 +25,7 @@ import {
   pinAntigravityRuntime,
 } from "./pin-antigravity-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-runtime-antigravity-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-antigravity-e2e");
 const GITHUB_LATEST_URL = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest";
 const BLOCKLIST_URL = "https://raw.githubusercontent.com/openbot-hub/openbot/main/provider-runtime-blocklist.json";
 const TARGETS: readonly RuntimeTarget[] = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64"];

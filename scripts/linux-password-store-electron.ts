@@ -6,5 +6,5 @@ void app.whenReady().then(() => {
   const backend = safeStorage.getSelectedStorageBackend();
   const available = safeStorage.isEncryptionAvailable();
   const report = JSON.stringify({ backend, available, configured });
-  process.stdout.write(`OPENBOT_PROBE ${report}\n`, () => app.quit());
+  process.stdout.write(`BREWBOT_PROBE ${report}\n`, () => app.quit());
 });

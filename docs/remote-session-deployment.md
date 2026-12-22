@@ -59,7 +59,7 @@ docker image tag "$signal_previous_image" openbot-remote-api:before-325
 source_commit=$(basename "$PWD")
 printf '%s\n' "$source_commit" | grep -Eqx '[0-9a-f]{40}' || { echo "Not in a release directory." >&2; exit 1; }
 remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
-  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg "OPENBOT_SOURCE_COMMIT=$source_commit" remote-api
+  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg "BREWBOT_SOURCE_COMMIT=$source_commit" remote-api
 remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
   docker compose -p openbot-remote -f remote/compose.yaml up -d --no-build --no-deps remote-api
 docker inspect openbot-remote-remote-api-1 --format '{{.Image}} {{.State.Health.Status}}'
@@ -81,7 +81,7 @@ configuration and commit. On the other homes, run only the `up` commands with `-
 minute. The status page probes it for "Connections".
 
 `/health/live` must show the release commit. Builds made before this field existed show no `commit`;
-builds made without `OPENBOT_SOURCE_COMMIT` show `unknown`.
+builds made without `BREWBOT_SOURCE_COMMIT` show `unknown`.
 
 Wait for Docker health to become `healthy`. Check the running source for `multiplex` and record its
 checksum. Keep the previous image until the device checks below pass. Do not print container environment
@@ -97,7 +97,7 @@ run only the `up` command:
 
 ```sh
 remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
-  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg "OPENBOT_SOURCE_COMMIT=$source_commit" capacity-report
+  docker compose -p openbot-remote -f remote/compose.yaml build --build-arg "BREWBOT_SOURCE_COMMIT=$source_commit" capacity-report
 remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
   docker compose -p openbot-remote -f remote/compose.yaml up -d --no-build --no-deps capacity-report
 docker logs openbot-remote-capacity-report-1 2>&1 | tail -5
@@ -117,7 +117,7 @@ restart ICE. Do it in a quiet hour, one machine at a time, and only with approva
    gets ports before the firewall allows them, the firewall drops the first packets of the peers:
 
    ```sh
-   ufw allow 16384:65535/udp comment 'OpenBot TURN relay UDP'
+   ufw allow 16384:65535/udp comment 'BrewBot TURN relay UDP'
    ```
 
    A narrower older rule, such as `49152:65535/udp`, is then not necessary. Remove it after both
@@ -470,7 +470,7 @@ change; an old Signal ignores `home`.
 ## Public MCP address of Cloud servers
 
 `POST /v1/mcp/<route ID>` passes requests to the MCP server of a Cloud server
-([Cloud servers](openbot-mcp-remote.md#cloud-servers)). It needs no new DNS name, D1 table or secret.
+([Cloud servers](brewbot-mcp-remote.md#cloud-servers)). It needs no new DNS name, D1 table or secret.
 Deploy it before the app release that uses it, each step with approval:
 
 1. Nginx on each home: install the changed vhosts, run `nginx -t`, and reload. On `signal2`, change

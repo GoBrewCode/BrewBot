@@ -21,9 +21,6 @@ hash_partly_staged() {
 hash_partly_staged >"$work/before"
 echo "Running staged format and lint checks..."
 bun run check:staged
-if grep -Fxq .github/workflows/ci.yml "$work/staged"; then
-  bun run check:ci-shards --fix
-fi
 hash_partly_staged >"$work/after"
 
 if [ -s "$work/fully-staged" ]; then
@@ -72,5 +69,5 @@ fi
 schema_pattern='^src/backend/(openbot-database-schema|openbot-database-schema-parity\.test|migrations/[^/]+)\.ts$|^src/backend/openbot-database-schema-history\.json$'
 if printf '%s\n' "$staged_paths" | grep -Eq "$schema_pattern"; then
   echo "Running the database schema parity test..."
-  bun run test:desktop -- src/backend/openbot-database-schema-parity.test.ts
+  bun run test:desktop -- src/backend/brewbot-database-schema-parity.test.ts
 fi

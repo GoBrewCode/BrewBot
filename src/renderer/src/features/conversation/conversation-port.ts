@@ -58,7 +58,7 @@ export interface ConversationPort {
 }
 
 export function conversationPort(): ConversationPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export function releaseFilePreviewPage(pageUrl: string | undefined): void {

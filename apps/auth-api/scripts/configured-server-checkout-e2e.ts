@@ -393,7 +393,7 @@ assert.equal(messages.length, 1);
 const [message] = messages;
 assert(message);
 assert.equal(message.email, owner.email);
-assert.equal(message.content.subject, "Your OpenBot server is ready");
+assert.equal(message.content.subject, "Your BrewBot server is ready");
 assert(message.content.text.includes(name));
 assert(message.content.html.includes("Design &amp; &lt;Research&gt;"));
 for (const part of [message.content.text, message.content.html]) {
@@ -414,7 +414,7 @@ assert.deepEqual(cancellationAlert.allowed_mentions, { parse: [] });
 const delivery = notice();
 db.prepare("UPDATE users SET deleted_at = ? WHERE id = ?").run(Date.now(), owner.id);
 assert.equal(notice(), undefined);
-const output = resolve(import.meta.dirname, "../../../.openbot-build/custom-server-checkout");
+const output = resolve(import.meta.dirname, "../../../.brewbot-build/custom-server-checkout");
 await mkdir(output, { recursive: true });
 await writeFile(
   join(output, "billing.json"),

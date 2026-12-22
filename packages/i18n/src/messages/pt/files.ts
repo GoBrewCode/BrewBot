@@ -132,7 +132,7 @@ export const messages = {
   "files.storage.allFiles": "Todos os arquivos",
   "files.storage.allFilesOn": "Todos os arquivos de {host}",
   "files.storage.allFilesDescription": "Os arquivos de todos os agentes e chats",
-  "files.storage.openBotOn": "BrewBot de {host}",
+  "files.storage.brewBotOn": "BrewBot de {host}",
   "files.storage.measuring": "Calculando…",
   "files.storage.measureAgain": "Medir de novo",
   "files.storage.measuringStorage": "Medindo o armazenamento",

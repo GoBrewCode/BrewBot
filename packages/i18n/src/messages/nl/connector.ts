@@ -512,7 +512,7 @@ export const messages = {
   "connector.onePassword.description":
     "Deel een aparte 1Password-kluis met BrewBot via een serviceaccount, zodat agents kunnen inloggen op sites in de BrewBot-browser.",
   "connector.onePassword.howItWorks":
-    "Bij het verbinden worden in je 1Password-account een kluis “Shared with OpenBot” en een serviceaccount gemaakt dat alleen die kluis kan lezen. BrewBot vult opgeslagen logins in zijn browser op deze computer in, dus alleen de items die je naar die kluis verplaatst, worden ooit gedeeld. Agents zien nooit een wachtwoord.",
+    "Bij het verbinden worden in je 1Password-account een kluis “Shared with BrewBot” en een serviceaccount gemaakt dat alleen die kluis kan lezen. BrewBot vult opgeslagen logins in zijn browser op deze computer in, dus alleen de items die je naar die kluis verplaatst, worden ooit gedeeld. Agents zien nooit een wachtwoord.",
   "connector.onePassword.connect": "Verbind 1Password",
   "connector.onePassword.setupTitle": "Instellen",
   "connector.onePassword.stepCliTitle": "Installeer de 1Password CLI",
@@ -533,7 +533,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "Opnieuw controleren",
   "connector.onePassword.stepVaultTitle": "Maak de gedeelde kluis",
   "connector.onePassword.stepVaultDescription":
-    "BrewBot maakt de kluis “Shared with OpenBot” en een serviceaccount dat hem alleen kan lezen. 1Password vraagt je om goedkeuring.",
+    "BrewBot maakt de kluis “Shared with BrewBot” en een serviceaccount dat hem alleen kan lezen. 1Password vraagt je om goedkeuring.",
   "connector.onePassword.useTokenDescription":
     "Plak in plaats van deze stappen een serviceaccounttoken van 1Password.com.",
   "connector.onePassword.useTokenAction": "Gebruik token",
@@ -566,9 +566,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "Vul browserlogins in vanuit Bitwarden.",
   "connector.bitwarden.setup":
-    "Installeer de Bitwarden CLI en log in met bw login. Maak een map met de naam Shared with OpenBot en zet daar alleen de logins in die agents mogen gebruiken. Voer bw unlock --raw uit en plak de sessiesleutel hieronder. Plak niet je hoofdwachtwoord.",
+    "Installeer de Bitwarden CLI en log in met bw login. Maak een map met de naam Shared with BrewBot en zet daar alleen de logins in die agents mogen gebruiken. Voer bw unlock --raw uit en plak de sessiesleutel hieronder. Plak niet je hoofdwachtwoord.",
   "connector.bitwarden.scope":
-    "Alle agents op deze computer kunnen passende logins in Shared with OpenBot gebruiken. BrewBot gebruikt exacte HTTPS-origins. Het gebruikt geen items die om het hoofdwachtwoord vragen of een aangepaste URI-matchregel hebben.",
+    "Alle agents op deze computer kunnen passende logins in Shared with BrewBot gebruiken. BrewBot gebruikt exacte HTTPS-origins. Het gebruikt geen items die om het hoofdwachtwoord vragen of een aangepaste URI-matchregel hebben.",
   "connector.bitwarden.session":
     "De sessiesleutel blijft in het geheugen. Verbind opnieuw na 8 uur zonder kluisgebruik of nadat BrewBot is afgesloten. Loskoppelen stopt de toegang van BrewBot; andere Bitwarden-clients worden niet vergrendeld.",
   "connector.bitwarden.sessionKey": "Bitwarden-sessiesleutel",
@@ -583,16 +583,16 @@ export const messages = {
   "connector.bitwarden.actionFailed": "BrewBot kan de Bitwarden-verbinding niet wijzigen.",
   "connector.bitwarden.descriptionHost": "Vul browserlogins op {host} in vanuit Bitwarden of Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "{host} logt in met een eigen Bitwarden CLI. Maak in je kluis een map met de naam Shared with OpenBot en zet daar alleen de logins in die agents mogen gebruiken. Open in de webkluis Instellingen › Beveiliging › Sleutels en bekijk je API-sleutel. Voer hieronder het serveradres, client_id, client_secret en je hoofdwachtwoord in.",
+    "{host} logt in met een eigen Bitwarden CLI. Maak in je kluis een map met de naam Shared with BrewBot en zet daar alleen de logins in die agents mogen gebruiken. Open in de webkluis Instellingen › Beveiliging › Sleutels en bekijk je API-sleutel. Voer hieronder het serveradres, client_id, client_secret en je hoofdwachtwoord in.",
   "connector.bitwarden.scopeHost":
-    "Alle agents op {host} kunnen passende logins in Shared with OpenBot gebruiken. BrewBot gebruikt exacte HTTPS-origins. Het gebruikt geen items die om het hoofdwachtwoord vragen of een aangepaste URI-matchregel hebben.",
+    "Alle agents op {host} kunnen passende logins in Shared with BrewBot gebruiken. BrewBot gebruikt exacte HTTPS-origins. Het gebruikt geen items die om het hoofdwachtwoord vragen of een aangepaste URI-matchregel hebben.",
   "connector.bitwarden.sessionHost":
     "{host} bewaart de API-sleutel en het hoofdwachtwoord versleuteld, zodat hij na een herstart weer kan ontgrendelen. Deze computer bewaart ze niet. Loskoppelen verwijdert ze van {host}. {host} moet het serveradres via HTTPS kunnen bereiken.",
   "connector.bitwarden.serverUrl": "Serveradres",
   "connector.bitwarden.folderTitle": "Gedeelde map",
   "connector.bitwarden.folderDescription":
     "Verplaats in Bitwarden een login naar deze map om agents ermee te laten inloggen. Verwijder hem om te stoppen.",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "Map in Bitwarden",
   "connector.bitwarden.clientId": "client_id van API-sleutel",
   "connector.bitwarden.clientSecret": "client_secret van API-sleutel",
@@ -612,7 +612,7 @@ export const messages = {
     "Verbinden opent de Proton-aanmelding in je browser. Daarna maakt BrewBot de gedeelde kluis en bewaart het alleen een sleutel met leestoegang.",
   "connector.protonPass.setupDescriptionHost":
     "Verbinden opent de Proton-aanmelding in je browser. Daarna maakt {host} de gedeelde kluis en bewaart het alleen een sleutel met leestoegang.",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup":
     "BrewBot maakt deze kluis wanneer je verbindt. Verplaats logins erheen om ze te delen.",
   "connector.protonPass.showSteps": "Stappen tonen",

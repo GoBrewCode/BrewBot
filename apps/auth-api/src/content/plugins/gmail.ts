@@ -12,7 +12,7 @@ export const GMAIL_PLUGIN_GUIDE: PluginGuide = {
     },
     {
       title: "Write and send email",
-      text: "The agent writes a reply or a new email as a draft in your Drafts folder. To send it, the agent asks you in the conversation: OpenBot shows the recipients, the subject and the body, and sends the email only when you press Send. You can also change the draft and send it from Gmail.",
+      text: "The agent writes a reply or a new email as a draft in your Drafts folder. To send it, the agent asks you in the conversation: BrewBot shows the recipients, the subject and the body, and sends the email only when you press Send. You can also change the draft and send it from Gmail.",
     },
     {
       title: "Organize email",
@@ -28,12 +28,12 @@ export const GMAIL_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Does the Gmail plugin need an API key or Google Cloud setup?",
       answer:
-        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through OpenBot's Signal service, which adds the sign-in app's secret and stores nothing. Your email messages do not go through OpenBot's servers: they go directly between your computer and Google.",
+        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. BrewBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. BrewBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through BrewBot's Signal service, which adds the sign-in app's secret and stores nothing. Your email messages do not go through BrewBot's servers: they go directly between your computer and Google.",
     },
     {
       question: "What can the agent see and change in Gmail?",
       answer:
-        "The agent can read all the email in your account (gmail.readonly) and write drafts (gmail.compose). It can also add and remove labels, create labels, move email to the trash and back, and mark email as spam (gmail.modify). OpenBot sends a draft only after you press Send on the card that shows it, also when the agent has full access. The server has no tool that deletes email permanently, so the agent cannot do this. To remove the access, disconnect Gmail in OpenBot.",
+        "The agent can read all the email in your account (gmail.readonly) and write drafts (gmail.compose). It can also add and remove labels, create labels, move email to the trash and back, and mark email as spam (gmail.modify). BrewBot sends a draft only after you press Send on the card that shows it, also when the agent has full access. The server has no tool that deletes email permanently, so the agent cannot do this. To remove the access, disconnect Gmail in BrewBot.",
     },
     {
       question: "Is the Gmail MCP server finished?",

@@ -847,7 +847,7 @@
     "date": "2026-11-19",
     "notices": [
       "Zaktualizuj także do tej wersji każdy serwer, do którego dołączyłeś. Na serwerze małe kopie obrazów na kanwie przepływu pracy, własne długości wideo oraz agenci, którzy kończą żądanie bez twojego „kontynuuj”, działają tylko wtedy, gdy serwer ma tę wersję.",
-      "W systemie Linux, jeśli BrewBot nadal działa wolno po aktualizacji, usuń plik `~/.config/OpenBot/gpu-crash.json` i uruchom BrewBot ponownie.",
+      "W systemie Linux, jeśli BrewBot nadal działa wolno po aktualizacji, usuń plik `~/.config/BrewBot/gpu-crash.json` i uruchom BrewBot ponownie.",
       "Jeśli w ustawieniach dostawcy ustawiłeś Myślenie dla agenta Mistral, wybierz poziom ponownie w menu Wysiłek i zresetuj stary wiersz Myślenie."
     ],
     "groups": [

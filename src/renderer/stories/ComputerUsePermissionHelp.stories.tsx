@@ -1,10 +1,10 @@
 import type { ComputerUseState, MacPermissionId } from "@brewbot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import logo from "../src/assets/openbot-logo-production.png?inline";
+import logo from "../src/assets/brewbot-logo-production.png?inline";
 import { ComputerUsePermissionGuide } from "../src/features/computer-use/ComputerUsePermissionGuide";
 import { ComputerUsePermissionHelp } from "../src/features/computer-use/ComputerUsePermissionHelp";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 
 function state(granted: readonly MacPermissionId[]): ComputerUseState {
   return {
@@ -23,17 +23,17 @@ function MockedHelp(props: {
   screenAsk?: boolean;
   guide?: boolean;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const mock = createMockBrewBot();
   mock.api.computerUse.getState = async () => state(props.granted ?? []);
   mock.api.computerUse.hasScreenRecordingAccess = async () => props.granted?.includes("screen-recording") ?? false;
-  const name = props.app === undefined ? "OpenBot" : props.app;
+  const name = props.app === undefined ? "BrewBot" : props.app;
   mock.api.computerUse.getPermissionApp = async () =>
-    name ? { name, iconDataUrl: name === "OpenBot" ? logo : null } : null;
-  window.openbot = mock.api;
+    name ? { name, iconDataUrl: name === "BrewBot" ? logo : null } : null;
+  window.brewbot = mock.api;
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.brewbot = previousApi;
   });
   if (props.guide) return <ComputerUsePermissionGuide />;
   return (

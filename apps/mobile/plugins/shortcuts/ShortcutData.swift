@@ -94,7 +94,7 @@ struct ShortcutSession: Decodable {
 
   /// Nil when there is no session, or it is for another account than the directory.
   static func read(for directory: ShortcutDirectory) -> ShortcutSession? {
-    guard let accessGroup = Bundle.main.object(forInfoDictionaryKey: "OpenBotShareKeychainGroup") as? String else {
+    guard let accessGroup = Bundle.main.object(forInfoDictionaryKey: "BrewBotShareKeychainGroup") as? String else {
       return nil
     }
     let query: [String: Any] = [
@@ -120,18 +120,18 @@ enum ShortcutText {
   static let fallback: [String: String] = [
     "mobile.settings.shortcuts.card.agents": "Agents",
     "mobile.settings.shortcuts.card.noAgents": "No agents yet",
-    "mobile.settings.shortcuts.card.setUp.title": "Open OpenBot to set up shortcuts",
-    "mobile.settings.shortcuts.card.setUp.action": "Open OpenBot",
+    "mobile.settings.shortcuts.card.setUp.title": "Open BrewBot to set up shortcuts",
+    "mobile.settings.shortcuts.card.setUp.action": "Open BrewBot",
     "mobile.settings.shortcuts.card.noAgent.title": "Choose an agent for shortcuts",
     "mobile.settings.shortcuts.card.noAgent.detail": "Shortcuts send to one agent.",
     "mobile.settings.shortcuts.card.noAgent.action": "Choose agent",
-    "mobile.settings.shortcuts.card.locked.title": "OpenBot is locked",
-    "mobile.settings.shortcuts.card.locked.action": "Open OpenBot",
+    "mobile.settings.shortcuts.card.locked.title": "BrewBot is locked",
+    "mobile.settings.shortcuts.card.locked.action": "Open BrewBot",
     "mobile.settings.shortcuts.card.message": "Message {name}",
     "mobile.settings.shortcuts.card.messagePrompt": "Message to {name}",
     "mobile.settings.shortcuts.card.talk": "Talk to {name}",
-    "mobile.settings.shortcuts.voice.failed": "OpenBot could not start the voice conversation.",
-    "mobile.settings.shortcuts.voice.noVoice": "Set up the voice conversation in OpenBot Settings > Voice.",
+    "mobile.settings.shortcuts.voice.failed": "BrewBot could not start the voice conversation.",
+    "mobile.settings.shortcuts.voice.noVoice": "Set up the voice conversation in BrewBot Settings > Voice.",
     "mobile.chat.liveVoice.phase.starting": "Starting",
     "mobile.chat.liveVoice.ended": "Voice conversation ended",
   ]

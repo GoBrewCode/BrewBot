@@ -278,7 +278,7 @@ export function ConversationThread() {
               multiple
               hidden
               tabindex={-1}
-              data-openbot-attachment-picker={props.runtime ? undefined : "true"}
+              data-brewbot-attachment-picker={props.runtime ? undefined : "true"}
               onChange={(event) => {
                 if (props.runtime) attachPickedFiles(Array.from(event.currentTarget.files ?? []));
               }}

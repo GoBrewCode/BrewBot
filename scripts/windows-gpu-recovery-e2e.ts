@@ -9,7 +9,7 @@ import { buildDesktopProbe, reportDesktopProbe, startDesktopProbe, until } from 
 import { type LinuxProcess, linuxProcessTree, readLinuxProcess } from "./linux-process-tree";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "windows-gpu-recovery-e2e");
+const OUT = join(ROOT, ".brewbot-build", "windows-gpu-recovery-e2e");
 const SOFTWARE_SESSION_ARGUMENT = "--brewbot-software-rendering-session";
 
 if (process.platform !== "linux") {

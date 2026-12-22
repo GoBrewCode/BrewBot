@@ -216,12 +216,12 @@ export function trendKeys(option: boolean | readonly string[] | undefined, keys:
 
 export function ReferenceMarks(props: { shapes: ReferenceShapes }) {
   return (
-    <g class="openbot-chart-references">
+    <g class="brewbot-chart-references">
       <For each={props.shapes.areas} keyed={false}>
         {(area) => (
           <>
             <rect
-              class="openbot-chart-reference-area"
+              class="brewbot-chart-reference-area"
               x={area().x}
               y={area().y}
               width={area().width}
@@ -230,7 +230,7 @@ export function ReferenceMarks(props: { shapes: ReferenceShapes }) {
             <For each={area().edges} keyed={false}>
               {(edge) => (
                 <line
-                  class="openbot-chart-reference-edge"
+                  class="brewbot-chart-reference-edge"
                   x1={edge().x1}
                   x2={edge().x2}
                   y1={edge().y1}
@@ -243,7 +243,7 @@ export function ReferenceMarks(props: { shapes: ReferenceShapes }) {
       </For>
       <For each={props.shapes.lines} keyed={false}>
         {(line) => (
-          <line class="openbot-chart-reference-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
+          <line class="brewbot-chart-reference-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
         )}
       </For>
     </g>
@@ -256,7 +256,7 @@ export function ReferenceLabels(props: { shapes: ReferenceShapes }) {
       <For each={props.shapes.areas} keyed={false}>
         {(area) => (
           <Show when={area().label !== ""}>
-            <span class="openbot-chart-reference-label" style={area().style}>
+            <span class="brewbot-chart-reference-label" style={area().style}>
               {area().label}
             </span>
           </Show>
@@ -265,7 +265,7 @@ export function ReferenceLabels(props: { shapes: ReferenceShapes }) {
       <For each={props.shapes.lines} keyed={false}>
         {(line) => (
           <Show when={line().label !== ""}>
-            <span class="openbot-chart-reference-label" style={line().style}>
+            <span class="brewbot-chart-reference-label" style={line().style}>
               {line().label}
             </span>
           </Show>
@@ -282,20 +282,20 @@ export function MarkerMarks(props: {
   activeRow: number | null;
 }) {
   return (
-    <g class="openbot-chart-markers">
+    <g class="brewbot-chart-markers">
       <For each={props.glyphs} keyed={false}>
         {(glyph) => (
-          <g class={["openbot-chart-marker", { "is-active": glyph().row !== null && glyph().row === props.activeRow }]}>
+          <g class={["brewbot-chart-marker", { "is-active": glyph().row !== null && glyph().row === props.activeRow }]}>
             <line
-              class="openbot-chart-marker-guide"
+              class="brewbot-chart-marker-guide"
               x1={glyph().x}
               x2={glyph().x}
               y1={props.y + markerRadius(glyph().count)}
               y2={props.bottom}
             />
-            <circle class="openbot-chart-marker-dot" cx={glyph().x} cy={props.y} r={markerRadius(glyph().count)} />
+            <circle class="brewbot-chart-marker-dot" cx={glyph().x} cy={props.y} r={markerRadius(glyph().count)} />
             <Show when={glyph().count > 1}>
-              <text class="openbot-chart-marker-count" x={glyph().x} y={props.y}>
+              <text class="brewbot-chart-marker-count" x={glyph().x} y={props.y}>
                 {glyph().count}
               </text>
             </Show>
@@ -313,7 +313,7 @@ export function MarkerLabels(props: { glyphs: readonly MarkerGlyph[]; y: number;
         <Show when={glyph().showLabel}>
           <span
             class={[
-              "openbot-chart-marker-label",
+              "brewbot-chart-marker-label",
               { "is-active": glyph().row !== null && glyph().row === props.activeRow },
             ]}
             style={{ left: `${glyph().x + markerRadius(glyph().count) + MARKER_LABEL_GAP}px`, top: `${props.y}px` }}
@@ -333,12 +333,12 @@ export function TrendMarks(props: {
   contrast?: boolean;
 }) {
   return (
-    <g class={["openbot-chart-trends", { "openbot-chart-end-intro": props.intro }]}>
+    <g class={["brewbot-chart-trends", { "brewbot-chart-end-intro": props.intro }]}>
       <For each={props.segments} keyed={false}>
         {(segment) => (
           <line
             class={[
-              "openbot-chart-trend",
+              "brewbot-chart-trend",
               { "is-dimmed": props.isDimmed(segment().key), "is-contrast": props.contrast === true },
             ]}
             x1={segment().x1}
@@ -370,7 +370,7 @@ export function OverlayList(props: {
     (items ?? []).filter((item) => (item.label ?? "") !== "");
   return (
     <Show when={(props.markers?.length ?? 0) + labelled(props.lines).length + labelled(props.areas).length > 0}>
-      <ul class="openbot-chart-sr-only">
+      <ul class="brewbot-chart-sr-only">
         <For each={props.markers ?? []} keyed={false}>
           {(marker) => (
             <li>

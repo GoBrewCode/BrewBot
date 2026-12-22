@@ -10,7 +10,7 @@ import { completeLines } from "./complete-lines";
 const COMPUTER_USE = process.argv.includes("--computer-use");
 const OUT = resolve(
   import.meta.dirname,
-  `../.openbot-build/opencode-server-lost-e2e${COMPUTER_USE ? "-computer-use" : ""}`,
+  `../.brewbot-build/opencode-server-lost-e2e${COMPUTER_USE ? "-computer-use" : ""}`,
 );
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-server-lost-"));
 const userData = join(root, "user-data");
@@ -19,23 +19,23 @@ const logPath = join(root, "protocol.jsonl");
 const fakeOpenCode = join(root, "opencode");
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
-process.env.OPENBOT_FAKE_OPENCODE_LOG = logPath;
-process.env.OPENBOT_FAKE_OPENCODE_LOST = join(root, "server-lost");
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_FAKE_OPENCODE_LOG = logPath;
+process.env.BREWBOT_FAKE_OPENCODE_LOST = join(root, "server-lost");
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const FAKE_OPENCODE = `#!/usr/bin/env node
 const fs = require("node:fs");
 const NL = String.fromCharCode(10);
 if (process.argv.includes("--version")) { process.stdout.write("2.3.0" + NL); process.exit(0); }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_OPENCODE_LOG, JSON.stringify({ pid: process.pid, ...entry }) + NL);
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_OPENCODE_LOG, JSON.stringify({ pid: process.pid, ...entry }) + NL);
 log({ start: true });
 const write = (message) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", ...message }) + NL);
 const MODEL = "opencode/big-pickle";
@@ -53,7 +53,7 @@ function handle(message) {
   if (message.method === "session/list") return write({ id: message.id, result: { sessions: [] } });
   if (message.method === "session/prompt") {
     const lost = text.includes("Second message") ? "exit" : text.includes("Third message") ? "stay" : null;
-    const marker = process.env.OPENBOT_FAKE_OPENCODE_LOST + "-" + lost;
+    const marker = process.env.BREWBOT_FAKE_OPENCODE_LOST + "-" + lost;
     if (lost && !fs.existsSync(marker)) {
       fs.writeFileSync(marker, "");
       chunk(params.sessionId, "Here is the first part");

@@ -54,7 +54,7 @@
 
 Build a realistic fixture with many channels, messages, tasks, members, and read markers. Record `ChannelStore.list` output and timing. Use `EXPLAIN QUERY PLAN` for the current latest-message, task, and unread queries.
 
-**Verify**: the benchmark writes a repeatable JSON artifact under `.openbot-build/` containing row counts, elapsed time, and query-plan text.
+**Verify**: the benchmark writes a repeatable JSON artifact under `.brewbot-build/` containing row counts, elapsed time, and query-plan text.
 
 ### Step 2: Replace per-channel aggregates with batched queries
 

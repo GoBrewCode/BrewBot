@@ -18,7 +18,7 @@ import type { Locator, Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp, withNarrowDevWindow } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/chat-chart-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/chat-chart-e2e");
 const SEED_FILE = join(OUT, "seed.json");
 const WAIT_MS = 30_000;
 const HEADING = "Chart block check.";
@@ -170,7 +170,7 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
   const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());

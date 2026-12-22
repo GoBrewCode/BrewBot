@@ -6,14 +6,14 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { collectProviderUsage } from "../src/backend/agent/usage-collection";
 import type { AgentClient } from "../src/backend/agent-client";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { resolvePiCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { type AppServerNotification, getString, isRecord } from "../src/backend/protocol";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-usage-cost-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-usage-cost-e2e");
 const PROVIDER = "cost-e2e";
 const RATES = { input: 2, output: 10, cacheRead: 0.5, cacheWrite: 0 };
 

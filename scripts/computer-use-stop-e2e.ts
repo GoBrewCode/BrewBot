@@ -13,7 +13,7 @@ import { computerUseTrayItems } from "../src/main/computer-use-tray-menu";
 import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-stop");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-stop");
 const DRIVER = resolve(import.meta.dirname, `../build/cua-driver/${process.platform}/${process.arch}/cua-driver`);
 const ELECTRON = resolve(import.meta.dirname, "../node_modules/electron/dist/electron");
 const WINDOW_TITLE = "Computer Use stop E2E window";
@@ -425,7 +425,7 @@ async function main(): Promise<void> {
     endpoint: { kind: "unix-socket", directory: join(directory, "e") },
     stateDirectory: join(directory, "home"),
     supported: true,
-    hostBundleId: "run.openbot.computer-use-stop-e2e",
+    hostBundleId: "run.brewbot.computer-use-stop-e2e",
     platform: process.platform,
     drawsCursor: false,
   });

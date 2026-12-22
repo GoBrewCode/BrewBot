@@ -812,7 +812,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "Bitwarden 또는 Vaultwarden에서 {host}의 브라우저 로그인 정보를 입력해요.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host}은(는) 자체 Bitwarden CLI로 로그인해요. 보관함에 Shared with OpenBot이라는 폴더를 만들고 에이전트가 사용해도 되는 로그인 정보만 넣으세요. 웹 보관함에서 설정 › 보안 › 키를 열어 API 키를 확인하세요.",
+    "{host}은(는) 자체 Bitwarden CLI로 로그인해요. 보관함에 Shared with BrewBot이라는 폴더를 만들고 에이전트가 사용해도 되는 로그인 정보만 넣으세요. 웹 보관함에서 설정 › 보안 › 키를 열어 API 키를 확인하세요.",
   "mobile.server.connectors.bitwarden.serverUrl": "서버 주소",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden 또는 Vaultwarden 서버의 주소예요. {host}이(가) 이 주소에 HTTPS로 접근할 수 있어야 해요.",
@@ -826,7 +826,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host}이(가) Bitwarden에 로그인하고 있어요. 처음 로그인할 때는 몇 분 걸릴 수 있어요.",
   "mobile.server.connectors.bitwarden.folderTitle": "공유 폴더",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "Bitwarden 폴더",
   "mobile.server.connectors.bitwarden.folderFooter":
     "에이전트가 로그인 정보를 사용하게 하려면 Bitwarden에서 이 폴더로 옮기세요. 사용을 멈추려면 폴더에서 제거하세요.",
@@ -847,11 +847,11 @@ export const messages = {
   "mobile.server.connectors.github.connectedAs": "@{login}(으)로 연결됨",
   "mobile.server.connectors.github.chooseRepositories": "저장소 선택",
   "mobile.server.connectors.github.repositoriesFooter":
-    "에이전트는 OpenBot GitHub 앱이 설치된 저장소만 사용할 수 있어요.",
+    "에이전트는 BrewBot GitHub 앱이 설치된 저장소만 사용할 수 있어요.",
   "mobile.server.connectors.github.repositoriesTitle": "저장소",
   "mobile.server.connectors.github.repositoriesLoading": "GitHub에서 저장소를 읽는 중",
   "mobile.server.connectors.github.repositoriesFailed": "BrewBot에서 GitHub의 저장소를 읽지 못했어요.",
-  "mobile.server.connectors.github.noRepositories": "OpenBot GitHub 앱이 설치된 저장소가 아직 없어요.",
+  "mobile.server.connectors.github.noRepositories": "BrewBot GitHub 앱이 설치된 저장소가 아직 없어요.",
   "mobile.server.connectors.github.moreRepositories": {
     other: "저장소 {count}개 더 있음",
   },
@@ -1362,7 +1362,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "채팅 압축 크기",
   "mobile.server.providers.compactWindowHint":
     "채팅이 이 크기에 도달하면 Claude Code가 이전 턴을 요약해요. 낮으면 턴이 빠르고 저렴해요. 높으면 더 많은 세부 정보가 남아요. 창이 더 작은 모델은 자체 한도에서 압축해요.",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "채팅이 이 크기에 도달하면 BrewBot가 이전 턴을 요약해요. 낮으면 턴이 빠르고 저렴해요. 높으면 더 많은 세부 정보가 남아요. 창이 더 작은 모델은 자체 한도에서 압축해요.",
   "mobile.server.providers.compactWindowDefault": "Claude Code 기본값",
   "mobile.server.providers.compactWindowModelLimit": "모델 한도",

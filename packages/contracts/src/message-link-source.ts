@@ -1,4 +1,4 @@
-const OPENBOT_SOURCE_QUERY = "utm_source=openbot";
+const BREWBOT_SOURCE_QUERY = "utm_source=openbot";
 const SECRET_QUERY_PARAMETER =
   /signature|sign|token|hmac|hash|^auth|^session|^sig$|^s$|^h$|^md5$|^expires$|^state$|^code$|^ticket$|^otp$|^key$|^sid$|^x-(amz|goog)-/i;
 const PRIVATE_HOST_SUFFIXES = [
@@ -24,7 +24,7 @@ export function withBrewBotSource(address: string): string {
     names.some((name) => name.toLowerCase() === "utm_source" || SECRET_QUERY_PARAMETER.test(name))
   )
     return address;
-  url.search = url.search ? `${url.search}&${OPENBOT_SOURCE_QUERY}` : `?${OPENBOT_SOURCE_QUERY}`;
+  url.search = url.search ? `${url.search}&${BREWBOT_SOURCE_QUERY}` : `?${BREWBOT_SOURCE_QUERY}`;
   return url.toString();
 }
 

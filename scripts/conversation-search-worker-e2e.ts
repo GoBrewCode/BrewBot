@@ -14,7 +14,7 @@ import { Effect, Exit } from "effect";
 import { build } from "esbuild";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/conversation-search-worker-e2e");
+const OUT = join(ROOT, ".brewbot-build/conversation-search-worker-e2e");
 const AGENTS = 8;
 const MAIN_MESSAGES = 10_000;
 const TASK_MESSAGES = 600;
@@ -30,7 +30,7 @@ const WORDS = ["kalo", "miren", "tusa", "vebor", "lanit", "quorra", "sefi", "dal
 const { AgentStore } = await import("../src/backend/agent-store");
 const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-thread-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { createConversationSearch, mainThreadConversationSearch } = await import("../src/backend/conversation-search");
 const { runMessageSearch, SEARCH_LIVE_FUNCTION } = await import("../src/backend/database/conversation-message-search");
 const { registerTextFunctions } = await import("../src/backend/database/text-functions");

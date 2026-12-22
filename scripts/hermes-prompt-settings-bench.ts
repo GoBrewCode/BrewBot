@@ -24,7 +24,7 @@ import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/p
 import { median } from "./dev-automation/bench-stats";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/hermes-prompt-settings-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/hermes-prompt-settings-bench");
 const DEFAULT_MODEL = "nous:meituan/longcat-2.5:free";
 const REPLY_PROMPT = "Reply with the single word OK. Do not use any tool.";
 const TASK_PROMPT =

@@ -158,7 +158,7 @@ function ListingActions(props: { link: MarketplaceListingLink; name: string }) {
       <PluginOpenButtons
         href={createBrewBotMarketplaceUrl(props.link)}
         browserHref={createWebAppMarketplacePath(props.link)}
-        label={t("sitePage.marketplace.addToOpenBot")}
+        label={t("sitePage.marketplace.addToBrewBot")}
         downloadCopy={t("sitePage.marketplace.addFromApp", { name: props.name })}
         text={buttonText()}
       />

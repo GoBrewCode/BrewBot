@@ -15,7 +15,7 @@ const EVENTS_CHANNEL = "oai-events";
 export type CodexLivePort = Pick<BrewBotDesktopApi["voice"], "startLive" | "stopLive" | "onLiveEvent">;
 
 function codexLivePort(): CodexLivePort {
-  return window.openbot.voice;
+  return window.brewbot.voice;
 }
 
 type LiveStep = "starting" | "listening" | "thinking" | "speaking";

@@ -8,11 +8,11 @@ import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/p
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-instructions-once-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-instructions-once-e2e");
 const MODES = ["context", "silent", "memory"] as const;
 type Mode = (typeof MODES)[number];
 
-const INSTRUCTIONS = "You are a teammate in OpenBot. Memory: the user likes short answers.";
+const INSTRUCTIONS = "You are a teammate in BrewBot. Memory: the user likes short answers.";
 const CHANGED = `${INSTRUCTIONS} Memory: the user works in Kraków.`;
 
 interface Prompt {

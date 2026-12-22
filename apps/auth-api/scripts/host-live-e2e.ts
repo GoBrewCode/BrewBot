@@ -15,7 +15,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "host-live-worker.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "host-live");
+const OUT = join(ROOT, ".brewbot-build", "host-live");
 const FAR_FUTURE = 4_102_444_800_000;
 const MESSAGE_LIMIT_MS = 10_000;
 const OFFLINE_LIMIT_MS = 5_000;
@@ -172,7 +172,7 @@ async function apnsVars(): Promise<Record<string, string>> {
     APNS_PRIVATE_KEY: await exportPKCS8(privateKey),
     APNS_KEY_ID: "HOSTLIVE01",
     APNS_TEAM_ID: "HOSTLIVETM",
-    APNS_TOPIC: "run.openbot.test",
+    APNS_TOPIC: "run.brewbot.test",
     APNS_ORIGIN: `http://127.0.0.1:${apnsPort}/__dev/apns`,
   };
 }

@@ -159,7 +159,7 @@ async function copyMessageWithAttachments(
 
 function fragmentId(markup: string): string | undefined {
   if (markup.length > 12 * INPUT_LIMITS.messageText) return;
-  const marker = markup.match(/data-openbot-composer-fragment=["']([^"']+)["']/u)?.[1];
+  const marker = markup.match(/data-brewbot-composer-fragment=["']([^"']+)["']/u)?.[1];
   if (!marker) return;
   try {
     const json = decodeURIComponent(marker);

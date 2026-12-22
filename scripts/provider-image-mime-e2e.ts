@@ -15,7 +15,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { completeProviderTurn, providerExited, startThread, writeProviderReport } from "./provider-fakes/host";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/provider-image-mime-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/provider-image-mime-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-image-mime-"));
 const consumers = ["acp", "muse", "pi"] as const;
 type Consumer = (typeof consumers)[number];

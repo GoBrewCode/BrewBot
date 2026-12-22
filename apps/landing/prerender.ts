@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { createTestHarness } from "wrangler";
 import { CONTENT_COLLECTIONS } from "../auth-api/src/lib/content";
 import { articlePath } from "../auth-api/src/lib/content-collection";
-import { OPENBOT_SECURITY_HEADERS, OPENBOT_SITE_URL } from "../auth-api/src/lib/site-metadata";
+import { BREWBOT_SECURITY_HEADERS, BREWBOT_SITE_URL } from "../auth-api/src/lib/site-metadata";
 
 const client = join(import.meta.dirname, "dist/client");
 const paths = CONTENT_COLLECTIONS.flatMap((collection) => [
@@ -21,7 +21,7 @@ const site = createTestHarness({
 try {
   await site.listen();
   for (const path of paths) {
-    const response = await site.getWorker().fetch(new URL(path, OPENBOT_SITE_URL).href, { redirect: "manual" });
+    const response = await site.getWorker().fetch(new URL(path, BREWBOT_SITE_URL).href, { redirect: "manual" });
     if (
       response.status !== 200 ||
       !response.headers.get("content-type")?.includes("text/html") ||
@@ -37,7 +37,7 @@ try {
 } finally {
   await site.close();
 }
-const headers = Object.entries(OPENBOT_SECURITY_HEADERS)
+const headers = Object.entries(BREWBOT_SECURITY_HEADERS)
   .map(([name, value]) => `  ${name}: ${value}\n`)
   .join("");
 const rules = CONTENT_COLLECTIONS.map(({ indexRoute }) => `${indexRoute}\n${headers}${indexRoute}/*\n${headers}`).join(

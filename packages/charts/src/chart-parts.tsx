@@ -116,14 +116,14 @@ export function ChartHeader(props: {
   const { t } = useText();
   return (
     <Show when={props.legend || props.zoomed}>
-      <div class="openbot-chart-header">
+      <div class="brewbot-chart-header">
         <Show when={props.legend}>
           <Show when={props.keys} fallback={<ChartLegend series={props.series} />}>
             {(keys) => <ChartKeyLegend keys={keys()} />}
           </Show>
         </Show>
         <Show when={props.zoomed}>
-          <Button class="openbot-chart-reset" variant="ghost" size="xs" onClick={() => props.onResetZoom?.()}>
+          <Button class="brewbot-chart-reset" variant="ghost" size="xs" onClick={() => props.onResetZoom?.()}>
             {t("chart.range.reset")}
           </Button>
         </Show>
@@ -134,14 +134,14 @@ export function ChartHeader(props: {
 
 function ChartLegend(props: { series: SeriesState }) {
   return (
-    <ul class="openbot-chart-legend">
+    <ul class="brewbot-chart-legend">
       <For each={props.series.all()} keyed={false}>
         {(entry) => (
           <li>
             <button
               type="button"
               class={[
-                "openbot-chart-legend-item",
+                "brewbot-chart-legend-item",
                 {
                   "is-hidden": props.series.isHidden(entry().key),
                   "is-faded": props.series.isDimmed(entry().key),
@@ -154,7 +154,7 @@ function ChartLegend(props: { series: SeriesState }) {
               onFocus={() => props.series.focus(entry().key)}
               onBlur={() => props.series.focus(null)}
             >
-              <span class="openbot-chart-swatch" style={{ "--chart-swatch": entry().color }} />
+              <span class="brewbot-chart-swatch" style={{ "--chart-swatch": entry().color }} />
               {entry().label}
             </button>
           </li>
@@ -166,19 +166,19 @@ function ChartLegend(props: { series: SeriesState }) {
 
 function ChartKeyLegend(props: { keys: LegendKeys }) {
   return (
-    <ul class="openbot-chart-legend">
+    <ul class="brewbot-chart-legend">
       <For each={props.keys.items} keyed={false}>
         {(entry) => (
           <li>
             <button
               type="button"
-              class={["openbot-chart-legend-item", { "is-faded": props.keys.isDimmed(entry().key) }]}
+              class={["brewbot-chart-legend-item", { "is-faded": props.keys.isDimmed(entry().key) }]}
               onPointerEnter={() => props.keys.focus(entry().key)}
               onPointerLeave={() => props.keys.focus(null)}
               onFocus={() => props.keys.focus(entry().key)}
               onBlur={() => props.keys.focus(null)}
             >
-              <span class="openbot-chart-swatch" style={{ "--chart-swatch": entry().color }} />
+              <span class="brewbot-chart-swatch" style={{ "--chart-swatch": entry().color }} />
               {entry().label}
             </button>
           </li>
@@ -193,17 +193,17 @@ export type ChartSkeletonKind = "trend" | "bars-vertical" | "bars-horizontal" | 
 export function ChartSkeleton(props: { kind: ChartSkeletonKind }) {
   const radial = () => props.kind === "ring" || props.kind === "arc";
   return (
-    <div class={["openbot-chart-skeleton", { "is-radial": radial() }]} aria-hidden="true">
+    <div class={["brewbot-chart-skeleton", { "is-radial": radial() }]} aria-hidden="true">
       <Switch>
         <Match when={radial()}>
-          <span class={["openbot-chart-skeleton-ring", { "is-arc": props.kind === "arc" }]} />
+          <span class={["brewbot-chart-skeleton-ring", { "is-arc": props.kind === "arc" }]} />
         </Match>
         <Match when={props.kind === "trend"}>
-          <svg class="openbot-chart-skeleton-trend" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="brewbot-chart-skeleton-trend" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
             <For each={SKELETON_GRID}>
               {(y) => (
                 <line
-                  class="openbot-chart-skeleton-grid"
+                  class="brewbot-chart-skeleton-grid"
                   x1="0"
                   x2="100"
                   y1={y}
@@ -217,12 +217,12 @@ export function ChartSkeleton(props: { kind: ChartSkeletonKind }) {
           </svg>
         </Match>
         <Match when={props.kind === "bars-horizontal"}>
-          <div class="openbot-chart-skeleton-rows">
+          <div class="brewbot-chart-skeleton-rows">
             <For each={SKELETON_BARS}>{(share) => <span style={{ width: `${share * 100}%` }} />}</For>
           </div>
         </Match>
         <Match when={props.kind === "bars-vertical"}>
-          <div class="openbot-chart-skeleton-columns">
+          <div class="brewbot-chart-skeleton-columns">
             <For each={SKELETON_COLUMNS}>{(share) => <span style={{ height: `${share * 100}%` }} />}</For>
           </div>
         </Match>
@@ -234,32 +234,32 @@ export function ChartSkeleton(props: { kind: ChartSkeletonKind }) {
 export function ChartTooltip(props: { state: TooltipState }) {
   return (
     <div
-      class={["openbot-chart-tooltip", { "is-visible": props.state.visible }]}
+      class={["brewbot-chart-tooltip", { "is-visible": props.state.visible }]}
       style={{ transform: tooltipTransform(props.state) }}
       aria-hidden="true"
     >
-      <div class="openbot-chart-tooltip-title">{props.state.title}</div>
-      <div class="openbot-chart-tooltip-rows">
+      <div class="brewbot-chart-tooltip-title">{props.state.title}</div>
+      <div class="brewbot-chart-tooltip-rows">
         <For each={props.state.rows} keyed={false}>
           {(row) => (
             <>
               <Show when={row().color} fallback={<span />}>
-                {(color) => <span class="openbot-chart-swatch" style={{ background: color() }} />}
+                {(color) => <span class="brewbot-chart-swatch" style={{ background: color() }} />}
               </Show>
-              <span class="openbot-chart-tooltip-label">{row().label}</span>
-              <span class="openbot-chart-tooltip-value">{row().value}</span>
+              <span class="brewbot-chart-tooltip-label">{row().label}</span>
+              <span class="brewbot-chart-tooltip-value">{row().value}</span>
             </>
           )}
         </For>
       </div>
       <Show when={(props.state.notes?.length ?? 0) > 0}>
-        <ul class="openbot-chart-tooltip-notes">
+        <ul class="brewbot-chart-tooltip-notes">
           <For each={props.state.notes ?? []} keyed={false}>
             {(note) => (
               <li>
-                <span class="openbot-chart-tooltip-note">{note().label}</span>
+                <span class="brewbot-chart-tooltip-note">{note().label}</span>
                 <Show when={note().detail}>
-                  {(detail) => <span class="openbot-chart-tooltip-detail">{detail()}</span>}
+                  {(detail) => <span class="brewbot-chart-tooltip-detail">{detail()}</span>}
                 </Show>
               </li>
             )}
@@ -296,7 +296,7 @@ export function ChartDataTable(props: ChartDataTableProps) {
   };
   return (
     <ChartTableFallback>
-      <div class="openbot-chart-sr-only">
+      <div class="brewbot-chart-sr-only">
         <table>
           <caption>{props.title}</caption>
           <thead>

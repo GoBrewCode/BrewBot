@@ -1,6 +1,6 @@
 ---
 name: hill-climb
-description: Improve a measurable OpenBot result through repeated experiments. Use for hill climbing or iterative optimization of latency, memory, CPU, network traffic, tool output, or provider cost and quality. For a single measurement or a review, leave the code unchanged.
+description: Improve a measurable BrewBot result through repeated experiments. Use for hill climbing or iterative optimization of latency, memory, CPU, network traffic, tool output, or provider cost and quality. For a single measurement or a review, leave the code unchanged.
 ---
 
 # Hill Climb
@@ -19,7 +19,7 @@ code or starting new runs. State what the reports cannot prove.
    workload. Use the user's target. If only the symptom is clear, select the closest direct
    measure and state the assumption. Ask only if you cannot identify the intended outcome.
 3. Choose a focused benchmark and a separate check for correct behavior.
-   See [OpenBot benchmarks](references/benchmarks.md) for commands, report fields and limits.
+   See [BrewBot benchmarks](references/benchmarks.md) for commands, report fields and limits.
    If no benchmark covers the action, use a small repeatable probe of the real path.
    Verify that it runs the edited code. If you cannot measure the result, report the gap.
 4. Set limits before you edit. Include the minimum useful gain, what must stay correct,
@@ -35,7 +35,7 @@ use production data or change an external service as part of the default loop.
 
 ## Measure the starting state
 
-Create a unique directory under `.openbot-build/hill-climb/`. Record the commit, initial
+Create a unique directory under `.brewbot-build/hill-climb/`. Record the commit, initial
 edits by path, exact commands, workload, limits and results in `results.md`. Link each
 number to its report. Save a separate copy before a command overwrites a report.
 Keep secrets, private data and raw prompts out of the record.

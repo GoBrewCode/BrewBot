@@ -9,7 +9,7 @@ import { HOST_D1_KEPT_STATEMENTS, HOST_D1_PENDING_STATEMENTS } from "./host-d1-s
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const AUTH_API = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "host-d1-statements");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-statements");
 const RESOLVE_DEPTH = 6;
 const SNIPPET_CHARS = 240;
 

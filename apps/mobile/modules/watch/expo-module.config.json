@@ -5,6 +5,6 @@
     "appDelegateSubscribers": ["WatchAppDelegateSubscriber"]
   },
   "android": {
-    "modules": ["run.openbot.watch.WatchModule"]
+    "modules": ["run.brewbot.watch.WatchModule"]
   }
 }

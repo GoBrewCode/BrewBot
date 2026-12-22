@@ -374,7 +374,7 @@ label.agent-import-row:has(input:disabled) {
   height: var(--brewbot-icon-sm);
 }
 
-.agent-import-back.ui-button > svg[class~="openbot-icon-arrow-left"]:dir(rtl) {
+.agent-import-back.ui-button > svg[class~="brewbot-icon-arrow-left"]:dir(rtl) {
   transform: scaleX(-1);
 }
 

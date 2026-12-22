@@ -16,7 +16,7 @@ import { secureOAuthFetch } from "../src/backend/mcp-oauth-provider";
 import { hostAddresses, isPublicAddress, systemAddressLookup } from "../src/backend/network-address";
 import { defaultPluginCatalogPaths, loadPluginCatalog, type PluginApp } from "./build-plugin-catalog";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-catalog-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-catalog-smoke");
 const TIMEOUT_MS = 20_000;
 const logger = createBrewBotLogger("mcp-catalog-smoke");
 
@@ -57,7 +57,7 @@ interface Skipped {
 function scope(app: PluginApp): { kind: Kind; url: string } | { reason: string } {
   const server = app.server;
   if (server.transport !== "http") return { reason: "stdio server" };
-  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "OpenBot's own Google sign-in app" };
+  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "BrewBot's own Google sign-in app" };
   const kinds = new Set((server.auth ?? []).map((flow) => flow.kind));
   if (kinds.has("link")) return { kind: "link", url: server.url };
   if (kinds.size === 0) return { kind: "open", url: server.url };
@@ -234,7 +234,7 @@ async function main(): Promise<void> {
   await mkdir(OUT, { recursive: true });
   await writeFile(join(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
   logger.info("Wrote the catalog report.", {
-    path: ".openbot-build/mcp-catalog-smoke/report.json",
+    path: ".brewbot-build/mcp-catalog-smoke/report.json",
     checked: checked.length,
     skipped: skipped.length,
     failed,

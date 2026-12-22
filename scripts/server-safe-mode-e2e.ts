@@ -50,11 +50,11 @@ import { decodeTeamProtocolV10WebRtcHttpResponse } from "@brewbot/contracts/team
 import { sourceText } from "@brewbot/i18n/source";
 import { gc, plugin } from "bun";
 import { Effect, Exit } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/server-safe-mode-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-safe-mode-e2e");
 const HOST_VERSION = "0.0.0-e2e";
 const CLIENT_VERSION = "0.74.0";
 const STEP_DEADLINE_MS = 30_000;
@@ -814,7 +814,7 @@ try {
     return { files: Object.keys(after).sort() };
   });
 
-  await step("openbot-hosted-update check: the marker of the safe mode starts OpenBot again", async () => {
+  await step("openbot-hosted-update check: the marker of the safe mode starts BrewBot again", async () => {
     const results: { name: string; calls: string[]; exitCode: number }[] = [];
     for (const entry of CHECK_CASES) {
       const result = runCheck(entry);

@@ -169,7 +169,7 @@ async function start(): Promise<void> {
   );
   mainWindow.showInactive();
   controller = new DynamicIslandWindowController({
-    windowKind: aboveAppsWindowKind(process.env.OPENBOT_E2E_SERVER === "1"),
+    windowKind: aboveAppsWindowKind(process.env.BREWBOT_E2E_SERVER === "1"),
     preferencePath: join(app.getPath("userData"), "dynamic-island-preference.json"),
     defaultPreference: DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
     createWindow: (bounds, display) => {

@@ -95,7 +95,7 @@ export const messages = {
   "error.import.transferFilesGone": "{number} קבצים נמחקו בזמן הייצוא, ולכן הם אינם בקובץ.",
   "error.import.transferFileBusy":
     "תוכנה אחרת משתמשת ב-״{item}״, ולכן הייצוא לא יכול לקרוא אותו. יש לסגור את התוכנה ולנסות שוב.",
-  "error.import.transferFileNoAccess": "ל-OpenBot אין הרשאה לקרוא את ״{item}״. יש לשנות את ההרשאות ולנסות שוב.",
+  "error.import.transferFileNoAccess": "ל-BrewBot אין הרשאה לקרוא את ״{item}״. יש לשנות את ההרשאות ולנסות שוב.",
   "error.import.transferFilePathLong":
     "הנתיב של ״{item}״ ארוך מדי, ולכן הייצוא לא יכול לקרוא אותו. יש להעביר או לשנות את השם כדי לקצר את הנתיב, ולנסות שוב.",
   "error.import.transferFileUnreadable":

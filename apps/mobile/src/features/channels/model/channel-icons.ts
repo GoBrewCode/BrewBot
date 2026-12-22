@@ -9,6 +9,7 @@ import type { MobileTextKey } from "@brewbot/i18n/mobile";
 import {
   BookOpen,
   Brain,
+  type BrewBotIcon,
   BriefcaseBusiness,
   CalendarClock,
   ChartArea,
@@ -19,7 +20,6 @@ import {
   LifeBuoy,
   Mail,
   Megaphone,
-  type OpenBotIcon,
   Palette,
   Search,
   ShieldCheck,
@@ -51,7 +51,7 @@ export const CHANNEL_ICONS = {
   store: { glyph: Store, label: "mobile.channel.picture.icon.store" },
   workflow: { glyph: Workflow, label: "mobile.channel.picture.icon.workflow" },
   card: { glyph: CreditCard, label: "mobile.channel.picture.icon.card" },
-} as const satisfies Record<ChannelIconName, { glyph: OpenBotIcon; label: MobileTextKey }>;
+} as const satisfies Record<ChannelIconName, { glyph: BrewBotIcon; label: MobileTextKey }>;
 
 export const DEFAULT_CHANNEL_ICON_HUE: AvatarHue = 215;
 

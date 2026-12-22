@@ -55,7 +55,7 @@ const RUNTIME_PACKAGES: Readonly<Record<string, RuntimePackage>> = {
   },
 };
 
-const buildRoot = resolve(".openbot-build/voice");
+const buildRoot = resolve(".brewbot-build/voice");
 const runtimeRoot = join(buildRoot, "runtime");
 const modelRoot = join(buildRoot, "model");
 const runtimeMarker = join(buildRoot, "runtime-package.txt");

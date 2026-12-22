@@ -28,7 +28,7 @@ export function ServerPersonalitySetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostPersonalityCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostPersonalityCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostPersonality | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

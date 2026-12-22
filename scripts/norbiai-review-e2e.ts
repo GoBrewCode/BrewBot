@@ -112,9 +112,9 @@ export function git(cwd: string, args: string[]): string {
     encoding: "utf8",
     env: {
       ...process.env,
-      GIT_AUTHOR_NAME: "OpenBot Test",
+      GIT_AUTHOR_NAME: "BrewBot Test",
       GIT_AUTHOR_EMAIL: "test@openbot.run",
-      GIT_COMMITTER_NAME: "OpenBot Test",
+      GIT_COMMITTER_NAME: "BrewBot Test",
       GIT_COMMITTER_EMAIL: "test@openbot.run",
     },
   }).trim();
@@ -1225,7 +1225,7 @@ function main(): void {
     }
     check("invalid-source", "Stopped before loading a reviewer from an empty or symbolic revision.");
 
-    const reportDir = join(REPO_ROOT, ".openbot-build");
+    const reportDir = join(REPO_ROOT, ".brewbot-build");
     mkdirSync(reportDir, { recursive: true });
     const reportPath = join(reportDir, "norbiai-review-e2e.json");
     writeFileSync(

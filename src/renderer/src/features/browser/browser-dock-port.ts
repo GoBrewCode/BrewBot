@@ -9,5 +9,5 @@ export interface BrowserDockPort {
 }
 
 export function browserDockPort(): BrowserDockPort {
-  return window.openbot;
+  return window.brewbot;
 }

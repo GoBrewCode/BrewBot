@@ -1,5 +1,5 @@
 [Unit]
-Description=Rebuild the OpenBot CI base image
+Description=Rebuild the BrewBot CI base image
 
 [Service]
 Type=oneshot

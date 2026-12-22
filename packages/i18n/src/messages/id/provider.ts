@@ -406,7 +406,7 @@ export const messages = {
   "provider.settings.compactWindow": "Padatkan obrolan saat mencapai",
   "provider.settings.compactWindowDescription":
     "Claude Code merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "BrewBot merangkum giliran lama saat obrolan mencapai ukuran ini. Nilai lebih rendah membuat giliran cepat dan murah. Nilai lebih tinggi mempertahankan lebih banyak detail. Model dengan jendela konteks lebih kecil memadatkan obrolan saat mencapai batasnya sendiri.",
   "provider.settings.compactWindowDefault": "Bawaan Claude Code",
   "provider.settings.compactWindowModelLimit": "Batas model",

@@ -11,7 +11,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-load");
+const OUT = resolve(ROOT, ".brewbot-build/signal-load");
 const DEFAULT_SIZES = [1_000, 10_000];
 const MAXIMUM_SIZE = 14_000;
 const WAVE_SOCKETS = 1_000;

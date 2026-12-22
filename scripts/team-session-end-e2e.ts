@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { routeTeam, type TeamRouteDependencies } from "../src/main/team-api/route-team";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-session-end-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-session-end-e2e");
 const ORIGIN = "https://host.test";
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];

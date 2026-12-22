@@ -7,7 +7,7 @@ import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-update-automatic-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-update-automatic-e2e");
 const WAIT_MS = 15_000;
 const OLD_VERSION = "0.0.1";
 const MANAGED: ManagedProviderId = "opencode";

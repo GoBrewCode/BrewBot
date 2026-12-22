@@ -7,8 +7,8 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-screen-open");
-const APP_ID = "run.openbot.mobile";
+const OUT = join(ROOT, ".brewbot-build", "mobile-screen-open");
+const APP_ID = "run.brewbot.mobile";
 const PROBE = "__openbotScreenOpen";
 const DEFAULT_RUNS = 10;
 const PROBE_TIMEOUT_MS = 120_000;
@@ -263,7 +263,7 @@ async function waitForProbe(inspector: Inspector): Promise<ProbeInfo> {
     await new Promise((done) => setTimeout(done, POLL_INTERVAL_MS));
   }
   throw new Error(
-    "The app has no ready screen-open probe. Sign in, open the agent list, and use a development bundle or EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1.",
+    "The app has no ready screen-open probe. Sign in, open the agent list, and use a development bundle or EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1.",
   );
 }
 

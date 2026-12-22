@@ -5,7 +5,7 @@ import type { SpreadsheetCellValue } from "@brewbot/contracts/ipc";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { editSpreadsheetCell, readSpreadsheetCell } from "../src/main/spreadsheet-cell-editor";
 
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", "spreadsheet-cell-edit-e2e");
+const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", "spreadsheet-cell-edit-e2e");
 
 const NAMESPACE = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 const RELATIONSHIPS = "http://schemas.openxmlformats.org/package/2006/relationships";

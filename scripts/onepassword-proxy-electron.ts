@@ -42,7 +42,7 @@ async function main(): Promise<void> {
   const signIn = (signInAddress: string) =>
     sdk.createClient({
       auth: unusableServiceAccountToken(signInAddress),
-      integrationName: "OpenBot",
+      integrationName: "BrewBot",
       integrationVersion: "0.0.0",
     });
 

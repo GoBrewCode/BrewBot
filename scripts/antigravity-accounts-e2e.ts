@@ -9,12 +9,12 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderAccountStore } from "../src/backend/agent/provider-account-store";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-accounts-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-accounts-e2e");
 const SAVED_KEY = "fake-gemini-key-for-the-first-account";
 const GOOGLE_PAGE = "https://accounts.google.com/o/oauth2/auth?client_id=fake&state=fake&prompt=consent";
 const GOOGLE_PAGE_WITH_CHOOSER =
@@ -85,7 +85,7 @@ function openPage(id) {
   const first = (process.env.PATH || "").split(path.delimiter)[0] || "";
   const program = path.join(first, process.platform === "darwin" ? "open" : "xdg-open");
   if (!path.basename(first).startsWith("openbot-sign-in-") || !fs.existsSync(program)) {
-    write({ id, error: { code: -32603, message: "OpenBot's open command is not first on PATH." } });
+    write({ id, error: { code: -32603, message: "BrewBot's open command is not first on PATH." } });
     return false;
   }
   require("node:child_process").execFileSync(program, ["${GOOGLE_PAGE}"]);
@@ -244,7 +244,7 @@ process.env.FAKE_AGY_VERIFY = verifyFlag;
 process.env.FAKE_AGY_OFFLINE = offlineFlag;
 process.env.FAKE_AGY_FREE_HOME = defaultHome;
 process.env.GEMINI_HOME = defaultHome;
-delete process.env.OPENBOT_ANTIGRAVITY_PATH;
+delete process.env.BREWBOT_ANTIGRAVITY_PATH;
 
 const googleRequests: string[] = [];
 const keyChecks: string[] = [];
@@ -376,7 +376,7 @@ function startedIn(entry: LogEntry, home: string): boolean {
     geminiDir !== undefined &&
     geminiDir === home &&
     entry.argv.includes("--app-data-dir=antigravity-acp") &&
-    entry.wsl === "OpenBot"
+    entry.wsl === "BrewBot"
   );
 }
 

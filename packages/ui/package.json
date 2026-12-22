@@ -270,7 +270,7 @@
     "./features/custom-providers/custom-acp-agent-form": "./src/features/custom-providers/custom-acp-agent-form.ts",
     "./features/custom-providers/custom-provider-presets": "./src/features/custom-providers/custom-provider-presets.ts",
     "./features/dynamic-island/BrewBotDynamicIsland": "./src/features/dynamic-island/BrewBotDynamicIsland.tsx",
-    "./features/dynamic-island/openbot-dynamic-island-motion": "./src/features/dynamic-island/openbot-dynamic-island-motion.ts",
+    "./features/dynamic-island/brewbot-dynamic-island-motion": "./src/features/dynamic-island/brewbot-dynamic-island-motion.ts",
     "./features/remote-desktop/RemoteCompatibilityScreen": "./src/features/remote-desktop/RemoteCompatibilityScreen.tsx",
     "./features/servers/AddServerDialog": "./src/features/servers/AddServerDialog.tsx",
     "./features/servers/ServerLinks": "./src/features/servers/ServerLinks.tsx",

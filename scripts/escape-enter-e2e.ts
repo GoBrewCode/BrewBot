@@ -6,11 +6,11 @@ import { chromium, type Page } from "playwright-core";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const out = resolve(import.meta.dirname, "../.openbot-build/escape-enter-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/escape-enter-e2e");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 const executablePath = process.argv
   .find((arg) => arg.startsWith("--browser-executable="))
@@ -29,7 +29,7 @@ async function thread(page: Page) {
   const field = page.getByRole("textbox", { name: /Message Chief in this thread/ });
   await task.click();
   const sent = await page.evaluateHandle(() => {
-    const agent = window.openbot.agent;
+    const agent = window.brewbot.agent;
     const messages: string[] = [];
     const send = agent.sendMessage;
     agent.sendMessage = (...args) => {
@@ -58,7 +58,7 @@ async function email(page: Page) {
   await describe.click();
   await field.fill("Shorter please");
   const requested = await page.evaluateHandle(() => {
-    const mail = window.openbot.email;
+    const mail = window.brewbot.email;
     const instructions: string[] = [];
     const suggest = mail.suggest;
     mail.suggest = (...args) => {

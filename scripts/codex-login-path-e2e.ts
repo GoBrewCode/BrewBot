@@ -12,8 +12,8 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-login-path-e2e");
-const ROOT_VARIABLE = "OPENBOT_CODEX_LOGIN_PATH_E2E_ROOT";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-login-path-e2e");
+const ROOT_VARIABLE = "BREWBOT_CODEX_LOGIN_PATH_E2E_ROOT";
 
 if (process.env[ROOT_VARIABLE] === undefined) {
   const root = await mkdtemp(join(tmpdir(), "openbot-codex-login-path-e2e-"));
@@ -29,7 +29,7 @@ if (process.env[ROOT_VARIABLE] === undefined) {
     PATH: "/usr/bin:/bin:/usr/sbin:/sbin",
   };
   delete env.ZDOTDIR;
-  delete env.OPENBOT_CODEX_PATH;
+  delete env.BREWBOT_CODEX_PATH;
   const child = spawnSync(process.execPath, [import.meta.filename], { stdio: "inherit", env });
   await rm(root, { recursive: true, force: true });
   process.exit(child.status ?? 1);

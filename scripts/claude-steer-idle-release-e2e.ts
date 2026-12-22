@@ -16,7 +16,7 @@ import { completeLines } from "./complete-lines";
 
 const EXIT_MID = process.argv.includes("--exit-mid");
 const DROP = EXIT_MID || process.argv.includes("--drop");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-late-steer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-late-steer-e2e");
 const REPORT = join(
   OUT,
   EXIT_MID ? "report-idle-release-exit-mid.json" : DROP ? "report-idle-release-exit.json" : "report-idle-release.json",
@@ -37,7 +37,7 @@ const STEERED_MESSAGE = "Please also answer this.";
 const LATE_ANSWER = "Answer of the late steer.";
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -46,7 +46,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -395,7 +395,7 @@ try {
     const lateAnswer = report.events.findIndex((event) => event.event === "late-answer" && event.pid === workerPid);
     const closed = report.events.findIndex((event) => event.event === "stdin-end" && event.pid === workerPid);
     assert.ok(lateAnswer >= 0, "The worker's Claude answers the late steer.");
-    assert.ok(closed < 0 || closed > lateAnswer, "OpenBot keeps the worker's Claude open until it answers the steer.");
+    assert.ok(closed < 0 || closed > lateAnswer, "BrewBot keeps the worker's Claude open until it answers the steer.");
   }
   report.passed = true;
 } catch (error) {

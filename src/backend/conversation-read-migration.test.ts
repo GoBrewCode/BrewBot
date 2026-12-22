@@ -6,10 +6,10 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { afterEach, describe, expect, it } from "vitest";
+import { BrewBotDatabase } from "./brewbot-database";
+import { migrateBrewBotDatabase } from "./brewbot-database-schema";
 import { ConversationReadStore } from "./conversation-read-store";
 import { runCauseEffect } from "./effect-boundary";
-import { BrewBotDatabase } from "./openbot-database";
-import { migrateBrewBotDatabase } from "./openbot-database-schema";
 import { directThreadId, TeamChatStore } from "./team-chat-store";
 
 const roots: string[] = [];

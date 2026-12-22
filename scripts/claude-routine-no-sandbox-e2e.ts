@@ -8,7 +8,7 @@ import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-routine-no-sandbox-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-routine-no-sandbox-e2e");
 const SANDBOX_ERROR =
   "Sandbox required but unavailable: feature gate off. Set sandbox.failIfUnavailable=false to run without it.";
 const SANDBOX_LOG = "Claude cannot start its sandbox for a Workspace only thread.";

@@ -10,7 +10,7 @@ import {
 import { checkReaderScript } from "./build-mobile-email-reader";
 
 const root = resolve(import.meta.dirname, "..");
-const out = resolve(root, ".openbot-build/mobile-email-reader");
+const out = resolve(root, ".brewbot-build/mobile-email-reader");
 const pixel = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 const site = "https://example.invalid";
 const link = `${site}/survey/${"ab".repeat(300)}`;

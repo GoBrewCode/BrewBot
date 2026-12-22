@@ -36,7 +36,7 @@ import { sqliteD1 } from "./sqlite-d1";
 const execFileAsync = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "auth-event-push");
+const OUT = join(ROOT, ".brewbot-build", "auth-event-push");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const FAR_FUTURE = 4_102_444_800_000;

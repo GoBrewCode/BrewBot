@@ -3,7 +3,7 @@ const path = require("node:path");
 const { withDangerousMod, withXcodeProject } = require("expo/config-plugins");
 
 const TARGET = "ExpoWidgetsTarget";
-const SOURCE = path.join(__dirname, "widget-intents", "OpenBotWidgetIntentButtons.swift");
+const SOURCE = path.join(__dirname, "widget-intents", "BrewBotWidgetIntentButtons.swift");
 const FILE = path.basename(SOURCE);
 
 /** @type {import('expo/config-plugins').ConfigPlugin} */

@@ -7,11 +7,11 @@ import type { ProbeRequest } from "./apns-provider-token-worker";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "apns-provider-token-e2e");
+const OUT = join(ROOT, ".brewbot-build", "apns-provider-token-e2e");
 const ENTRY = join(APP, "scripts", "apns-provider-token-worker.ts");
 const KEY_ID = "APNSTOKEN1";
 const TEAM_ID = "TEAMTOKEN1";
-const TOPIC = "run.openbot.test";
+const TOPIC = "run.brewbot.test";
 const TOKEN_UPDATE_SECONDS = 20 * 60;
 const TOKEN_LIFETIME_SECONDS = 60 * 60;
 const SENDERS = Array.from({ length: 20 }, (_, index) => `isolate-${index}`);

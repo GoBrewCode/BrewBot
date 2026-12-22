@@ -9,7 +9,7 @@ import { hostingCopy, MACHINE_HOSTING } from "./pool-machine";
 
 const logger = createBrewBotLogger("pool-move-e2e");
 const ROOT = resolve(import.meta.dirname, "../..");
-const OUT = join(ROOT, ".openbot-build", "pool-move-e2e");
+const OUT = join(ROOT, ".brewbot-build", "pool-move-e2e");
 const STATE = join(OUT, "state.json");
 const REPORT = join(OUT, "report.json");
 const API = "https://openbot-auth-api-test.internal9671.workers.dev";
@@ -249,7 +249,7 @@ async function start() {
   const before = secrets(address);
   record(
     "start",
-    "OpenBot keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
+    "BrewBot keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
     lineOf(before, "record-decrypts") !== "record-decrypts -" &&
       !/ (no|failed)$/u.test(lineOf(before, "record-decrypts")) &&
       before.filter((line) => /\/(auth|\.credentials|oauth_creds)\.json [0-9a-f]{64}$/u.test(line)).length === 3,
@@ -454,7 +454,7 @@ async function verify() {
   const marker = ssh(address, `cat ${MARKER}`);
   const active = ssh(address, "systemctl is-active openbot.service || true");
   record("verify", "the marker file moved with the server", marker === state.marker, { file: MARKER });
-  record("verify", "OpenBot runs on the new machine", active === "active", { active });
+  record("verify", "BrewBot runs on the new machine", active === "active", { active });
   const after = secrets(address);
   const files = (lines: string[]) => lines.filter((line) => line.startsWith("file "));
   const signIns = (lines: string[]) =>
@@ -467,13 +467,13 @@ async function verify() {
   );
   record(
     "verify",
-    "the encrypted stores of OpenBot (vault, keys, credentials) moved byte for byte",
+    "the encrypted stores of BrewBot (vault, keys, credentials) moved byte for byte",
     files(after).join("\n") === files(state.secrets).join("\n"),
     { before: files(state.secrets), after: files(after) },
   );
   record(
     "verify",
-    "the moved keyring decrypts the secret that OpenBot encrypted before the move",
+    "the moved keyring decrypts the secret that BrewBot encrypted before the move",
     lineOf(after, "record-decrypts") === lineOf(state.secrets, "record-decrypts") &&
       /^record-decrypts [0-9a-f]{64}$/u.test(lineOf(after, "record-decrypts")),
     { before: lineOf(state.secrets, "record-decrypts"), after: lineOf(after, "record-decrypts") },

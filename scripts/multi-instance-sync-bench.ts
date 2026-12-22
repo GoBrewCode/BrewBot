@@ -18,7 +18,7 @@ import type { RemoteServerDirectory, StoredRemoteServerView } from "../src/main/
 
 const SERVERS = 5;
 const CHANNEL_MESSAGES = 20;
-const OUTPUT_DIR = resolve(".openbot-build/multi-instance-sync-bench");
+const OUTPUT_DIR = resolve(".brewbot-build/multi-instance-sync-bench");
 const SELECTED_SERVER = "server-0";
 const CHAT_WINDOW_TARGET: ChatWindowTarget = { serverId: "server-1", agentId: "agent-1" };
 const SELECTED_SERVER_EVENTS = new Set<AgentEvent["type"]>([

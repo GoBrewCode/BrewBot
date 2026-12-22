@@ -9,8 +9,8 @@ import WebSocket from "ws";
 import { ControlChannel } from "./mobile-probe-control";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-agent-load-perf");
-const APP_IDS = new Set(["run.openbot.mobile", "run.openbot.mobile.dev"]);
+const OUT = join(ROOT, ".brewbot-build", "mobile-agent-load-perf");
+const APP_IDS = new Set(["run.brewbot.mobile", "run.brewbot.mobile.dev"]);
 const PROBE = "__openbotWorkload";
 const READY_TIMEOUT_MS = 180_000;
 const CALL_TIMEOUT_MS = 300_000;
@@ -313,7 +313,7 @@ async function commit(): Promise<string | null> {
 
 async function controlMain(port: number, label: string, relaunch: string | null, startups: number, storms: boolean) {
   const channel = await ControlChannel.listen(port);
-  logger.info(`Control channel on port ${port}. Start the app with EXPO_PUBLIC_OPENBOT_WORKLOAD_CONTROL set.`);
+  logger.info(`Control channel on port ${port}. Start the app with EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL set.`);
   const startupSamples: DynamicRecord[] = [];
   for (let index = 0; index < startups && relaunch; index += 1) {
     const previousBoot = channel.bootAt;

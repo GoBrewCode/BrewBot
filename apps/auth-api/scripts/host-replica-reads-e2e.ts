@@ -15,7 +15,7 @@ const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const OUT_ARGUMENT = process.argv.find((argument) => argument.startsWith("--out="));
 const REPORT = OUT_ARGUMENT
   ? resolve(OUT_ARGUMENT.slice("--out=".length))
-  : join(ROOT, ".openbot-build", "host-replica-reads-e2e", "report.json");
+  : join(ROOT, ".brewbot-build", "host-replica-reads-e2e", "report.json");
 const REQUESTS = 100;
 const REPLICA_LAG_MS = 20_000;
 const POOL_SEEN_WRITE_AFTER_MS = 60_000;

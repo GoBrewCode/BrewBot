@@ -59,13 +59,13 @@ export const messages = {
     "Google לא קיבל את מפתח Gemini API של השרת הזה. הבעלים או מנהל יכולים לשנות אותו בהגדרות השרת ← ברירות מחדל של סוכנים.",
   "error.voice.geminiLive.unavailable": "מפתח Gemini API הזה לא יכול להשתמש ב-Gemini 4 Live.",
   "error.voice.geminiLive.failed": "לא ניתן היה להפעיל את הקול החי של Gemini: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google שלחה תשובה ש-OpenBot לא יכול לקרוא. אפשר לנסות שוב.",
+  "error.voice.geminiLive.badAnswer": "Google שלחה תשובה ש-BrewBot לא יכול לקרוא. אפשר לנסות שוב.",
   "error.voice.geminiLive.connectionLost":
     "הקול החי של Gemini איבד את החיבור. יש לבטל את השתקת המיקרופון כדי להפעיל אותו שוב.",
   "error.voice.server.routeOff": "שרת הקול לא הוגדר לכך. יש לבדוק את הגדרות ← קול.",
   "error.voice.server.keyRefused": "{host} דחה את מפתח ה-API.",
   "error.voice.server.invalidAnswer": "{host} לא שלח תשובה תואמת OpenAI.",
-  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-OpenBot לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
+  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-BrewBot לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
   "error.voice.server.tooLarge": "התשובה מ-{host} גדולה מדי.",
   "error.voice.server.modelUnsupported":
     "{host} לא יכול לתמלל עם {model}. יש לבחור מודל הכתבה אחר לשרת הקול בהגדרות ← קול.",

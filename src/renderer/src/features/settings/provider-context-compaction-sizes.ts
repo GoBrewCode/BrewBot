@@ -29,7 +29,7 @@ export function createProviderContextCompactionSizes(
   status: () => unknown,
 ): () => ((provider: AgentProviderId) => ProviderCompactionSize | undefined) | undefined {
   const { t } = useText();
-  const calls = (): HostContextCompactionSizesCalls => source()?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostContextCompactionSizesCalls => source()?.calls ?? window.brewbot.hostAdmin;
   const setting = createHostSetting<ContextCompactionSizes, ContextCompactionSizeUpdate>({
     serverId: () => source()?.serverId,
     status,

@@ -7,7 +7,7 @@ final class PushKeysWriteException: Exception, @unchecked Sendable {
 
 public class PushKeysModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotPushKeys")
+    Name("BrewBotPushKeys")
 
     Function("writeAtomically") { (uri: String, text: String) throws in
       guard let url = URL(string: uri), url.isFileURL else { throw PushKeysWriteException() }

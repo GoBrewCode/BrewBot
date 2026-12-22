@@ -23,7 +23,7 @@ import {
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const MODEL = argument("model") ?? "gpt-6-luna";
 const RUNS = Number(argument("runs") ?? 2);
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-web-search-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-web-search-bench");
 const VARIANTS = ["inline", "openbot"] as const;
 type Variant = (typeof VARIANTS)[number];
 

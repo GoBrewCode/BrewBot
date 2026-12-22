@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "远程操控",
   "remoteDesktop.displayLabel": "远端显示器",
   "remoteDesktop.selectDisplay": "挑选显示器",
-  "remoteDesktop.backToOpenBot": "回到 BrewBot",
+  "remoteDesktop.backToBrewBot": "回到 BrewBot",
   "remoteDesktop.disconnect": "断开",
   "remoteDesktop.viewerTitle": "Sunshine 远程桌面",
   "remoteDesktop.viewerLoadFailed": "无法加载 Moonlight 查看器。",

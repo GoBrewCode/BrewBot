@@ -37,7 +37,7 @@ import {
   emailSentRecipient,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
-import demoCardLogoUrl from "../assets/openbot-logo-production.png?inline";
+import demoCardLogoUrl from "../assets/brewbot-logo-production.png?inline";
 import { buildPdf } from "./mock-pdf";
 
 export interface MockEmailMessage extends EmailMessage {

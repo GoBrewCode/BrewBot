@@ -7,7 +7,7 @@ import type { AgentDatabaseHostMessage } from "../src/backend/agent-data/agent-d
 import { isDamagedDatabaseCode } from "../src/backend/database/database-check-worker";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/database-check-read-ahead-e2e");
+const OUT = join(ROOT, ".brewbot-build/database-check-read-ahead-e2e");
 const HOST = join(ROOT, "src/backend/agent-data/agent-database-host.ts");
 const PAGE_BYTES = 4_096;
 const ROWS = 40_000;

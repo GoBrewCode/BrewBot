@@ -204,29 +204,29 @@ function classify(record: StartAttemptsRecord, options: StartAttemptsOptions): E
 type ForcedStartFailure = "crash" | "hang";
 
 export function takeForcedStartFailure(environment: NodeJS.ProcessEnv, isPackaged: boolean): ForcedStartFailure | null {
-  const value = environment.OPENBOT_E2E_FORCE_START_FAILURE;
-  delete environment.OPENBOT_E2E_FORCE_START_FAILURE;
+  const value = environment.BREWBOT_E2E_FORCE_START_FAILURE;
+  delete environment.BREWBOT_E2E_FORCE_START_FAILURE;
   if (isPackaged) return null;
   return value === "crash" || value === "hang" ? value : null;
 }
 
 export function takeSkippedDatabaseHostCheck(environment: NodeJS.ProcessEnv, isPackaged: boolean): boolean {
-  const value = environment.OPENBOT_E2E_SKIP_DATABASE_HOST_CHECK;
-  delete environment.OPENBOT_E2E_SKIP_DATABASE_HOST_CHECK;
+  const value = environment.BREWBOT_E2E_SKIP_DATABASE_HOST_CHECK;
+  delete environment.BREWBOT_E2E_SKIP_DATABASE_HOST_CHECK;
   return !isPackaged && value === "1";
 }
 
 export function takeForcedShutdownHang(environment: NodeJS.ProcessEnv, isPackaged: boolean): boolean {
-  const value = environment.OPENBOT_E2E_HANG_SHUTDOWN;
-  delete environment.OPENBOT_E2E_HANG_SHUTDOWN;
+  const value = environment.BREWBOT_E2E_HANG_SHUTDOWN;
+  delete environment.BREWBOT_E2E_HANG_SHUTDOWN;
   return !isPackaged && value === "1";
 }
 
 type ForcedRendererStop = "first-load" | "recovery";
 
 export function takeForcedRendererStop(environment: NodeJS.ProcessEnv, isPackaged: boolean): ForcedRendererStop | null {
-  const value = environment.OPENBOT_E2E_STOP_RENDERER;
-  delete environment.OPENBOT_E2E_STOP_RENDERER;
+  const value = environment.BREWBOT_E2E_STOP_RENDERER;
+  delete environment.BREWBOT_E2E_STOP_RENDERER;
   if (isPackaged) return null;
   return value === "first-load" || value === "recovery" ? value : null;
 }

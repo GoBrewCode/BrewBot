@@ -2,7 +2,7 @@ import { type AvatarMimeType, isValidAvatarImage } from "@brewbot/contracts/avat
 import { companySignInErrorKey, MOBILE_COMPANY_SIGN_IN_RETURN } from "@brewbot/contracts/company-sign-in";
 import { decodeFollowUpPreferences, type FollowUpPreferences } from "@brewbot/contracts/follow-up-preferences";
 import { AVATAR_IMAGE_LIMITS } from "@brewbot/contracts/input-limits";
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
+import { BREWBOT_CONTROL_PLANE_ORIGIN } from "@brewbot/contracts/invite-links";
 import { type AvatarColor, type CentralAuthUser, isAvatarColor } from "@brewbot/contracts/ipc";
 import {
   isMobileConnectDevelopmentHost,
@@ -129,8 +129,8 @@ async function redeemMobileConnectSession(value: string): Promise<MobileSession>
 }
 
 function mobileAccountApiUrl(): string {
-  const override = process.env.EXPO_PUBLIC_OPENBOT_API_URL;
-  return (override && __DEV__ && normalizeAccountApiUrl(override)) || OPENBOT_CONTROL_PLANE_ORIGIN;
+  const override = process.env.EXPO_PUBLIC_BREWBOT_API_URL;
+  return (override && __DEV__ && normalizeAccountApiUrl(override)) || BREWBOT_CONTROL_PLANE_ORIGIN;
 }
 
 export interface MobileEmailChallenge {

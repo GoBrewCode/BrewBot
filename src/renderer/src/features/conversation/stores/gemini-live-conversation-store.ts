@@ -29,7 +29,7 @@ export type GeminiLivePort = Pick<
 >;
 
 function geminiLivePort(): GeminiLivePort {
-  return window.openbot.voice;
+  return window.brewbot.voice;
 }
 
 type LiveStep = "starting" | "listening" | "thinking" | "speaking";

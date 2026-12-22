@@ -8,7 +8,7 @@ import { Schema } from "effect";
 import { freePort } from "./local-ports";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-d1-split");
+const OUT = join(ROOT, ".brewbot-build", "billing-d1-split");
 const KEY_ID = "billing-split-1";
 const HOST_ID = "billing-split-host";
 const OWNER_EMAIL = "billing-split-owner@example.test";

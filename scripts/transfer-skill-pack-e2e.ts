@@ -19,7 +19,7 @@ const root = await mkdtemp(join(tmpdir(), "openbot-transfer-pack-"));
 const reportPath = join(
   dirname(fileURLToPath(import.meta.url)),
   "..",
-  ".openbot-build",
+  ".brewbot-build",
   "transfer-skill-pack-e2e.json",
 );
 interface Report {
@@ -125,7 +125,7 @@ const decodeLock = Schema.decodeUnknownSync(
 );
 
 async function lockedFolders(workspace: string): Promise<Array<{ slug: string; folders: number }>> {
-  const lock = decodeLock(await readFile(join(workspace, ".openbot", "skills-lock.json"), "utf8"));
+  const lock = decodeLock(await readFile(join(workspace, ".brewbot", "skills-lock.json"), "utf8"));
   return Object.values(lock.skills)
     .map((entry) => ({ slug: entry.slug, folders: entry.folders?.length ?? 0 }))
     .sort((left, right) => left.slug.localeCompare(right.slug));

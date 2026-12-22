@@ -478,17 +478,17 @@ export function BarChart(props: BarChartProps) {
 
   const intro = createIntro(() => layout().right > layout().left && props.loading !== true, INTRO_MS);
   const grows = () => props.animate !== false && intro();
-  const growClass = () => (horizontal() ? "openbot-chart-grow-x" : "openbot-chart-grow-y");
-  const riseClass = () => (horizontal() ? "openbot-chart-rise-x" : "openbot-chart-rise-y");
+  const growClass = () => (horizontal() ? "brewbot-chart-grow-x" : "brewbot-chart-grow-y");
+  const riseClass = () => (horizontal() ? "brewbot-chart-rise-x" : "brewbot-chart-rise-y");
   const dotRadius = (band: number) => (band === activeBand() ? LOLLIPOP_ACTIVE_RADIUS : LOLLIPOP_RADIUS);
   const skeletonKind = () => (horizontal() ? "bars-horizontal" : "bars-vertical");
 
   return (
-    <figure class="openbot-chart" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={!props.intervals && showLegend(props)} series={series} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -509,9 +509,9 @@ export function BarChart(props: BarChartProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind={skeletonKind()} />}>
           <Show when={layout().right > layout().left && layout().bottom > layout().top}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <rect
-                class={["openbot-chart-band", { "is-visible": isActive() }]}
+                class={["brewbot-chart-band", { "is-visible": isActive() }]}
                 x={bandHighlight().x}
                 y={bandHighlight().y}
                 width={bandHighlight().width}
@@ -520,7 +520,7 @@ export function BarChart(props: BarChartProps) {
               />
               <For each={gridLines()} keyed={false}>
                 {(line) => (
-                  <line class="openbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
+                  <line class="brewbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
                 )}
               </For>
               <ReferenceMarks shapes={referenceAreas()} />
@@ -540,7 +540,7 @@ export function BarChart(props: BarChartProps) {
                   {(bar) => (
                     <path
                       class={[
-                        "openbot-chart-bar",
+                        "brewbot-chart-bar",
                         { [growClass()]: grows(), "is-dimmed": isDimmed(bar().band, bar().key) },
                       ]}
                       d={bar().d}
@@ -552,7 +552,7 @@ export function BarChart(props: BarChartProps) {
               </Show>
               <Show when={includeZero()}>
                 <line
-                  class="openbot-chart-baseline"
+                  class="brewbot-chart-baseline"
                   x1={baselineLine().x1}
                   x2={baselineLine().x2}
                   y1={baselineLine().y1}
@@ -563,7 +563,7 @@ export function BarChart(props: BarChartProps) {
                 {(item) => (
                   <g
                     class={[
-                      "openbot-chart-lollipop",
+                      "brewbot-chart-lollipop",
                       {
                         "is-dimmed": isDimmed(item().band, item().key),
                         "is-active": activeBand() === item().band,
@@ -573,7 +573,7 @@ export function BarChart(props: BarChartProps) {
                     <Show when={item().stem}>
                       {(stem) => (
                         <line
-                          class={["openbot-chart-lollipop-stem", { [growClass()]: grows() }]}
+                          class={["brewbot-chart-lollipop-stem", { [growClass()]: grows() }]}
                           x1={stem().x1}
                           x2={stem().x2}
                           y1={stem().y1}
@@ -585,14 +585,14 @@ export function BarChart(props: BarChartProps) {
                     </Show>
                     <g class={{ [riseClass()]: grows() }} style={item().dotStyle}>
                       <circle
-                        class="openbot-chart-lollipop-halo"
+                        class="brewbot-chart-lollipop-halo"
                         cx={item().x}
                         cy={item().y}
                         r={LOLLIPOP_HALO}
                         fill={item().color}
                       />
                       <circle
-                        class="openbot-chart-lollipop-dot"
+                        class="brewbot-chart-lollipop-dot"
                         cx={item().x}
                         cy={item().y}
                         r={dotRadius(item().band)}
@@ -605,11 +605,11 @@ export function BarChart(props: BarChartProps) {
               <ReferenceMarks shapes={referenceLines()} />
               <TrendMarks segments={trends()} isDimmed={series.isDimmed} intro={grows()} contrast />
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <ReferenceLabels shapes={references()} />
               <For each={valueLabels()} keyed={false}>
                 {(label) => (
-                  <span class="openbot-chart-tick" style={label().style}>
+                  <span class="brewbot-chart-tick" style={label().style}>
                     {label().text}
                   </span>
                 )}
@@ -618,7 +618,7 @@ export function BarChart(props: BarChartProps) {
                 {(label) => (
                   <span
                     class={[
-                      "openbot-chart-tick openbot-chart-category",
+                      "brewbot-chart-tick brewbot-chart-category",
                       { "is-active": activeBand() === label().band },
                     ]}
                     style={label().style}
@@ -631,9 +631,9 @@ export function BarChart(props: BarChartProps) {
                 {(label) => (
                   <span
                     class={[
-                      "openbot-chart-bar-value",
+                      "brewbot-chart-bar-value",
                       {
-                        "openbot-chart-end-intro": grows(),
+                        "brewbot-chart-end-intro": grows(),
                         "is-dimmed": isDimmed(label().band, label().key),
                       },
                     ]}

@@ -32,7 +32,7 @@ const expired = () =>
   new HumanCheckError({
     status: 400,
     code: "human_check_expired",
-    message: "This check link has expired. Request a new code in OpenBot.",
+    message: "This check link has expired. Request a new code in BrewBot.",
   });
 
 const unavailable = () =>

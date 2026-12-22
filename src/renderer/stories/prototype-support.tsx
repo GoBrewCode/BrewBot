@@ -3,7 +3,7 @@ import { createStore, onSettled, Show, untrack } from "solid-js";
 import { App } from "../src/App";
 import { skipStartupSplash } from "../src/AppView";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
-import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "../src/preview/mock-openbot";
+import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "../src/preview/mock-brewbot";
 
 export function PrototypeApp(props: { options?: MockBrewBotOptions; setup?: (mock: MockBrewBotControls) => void }) {
   skipStartupSplash();

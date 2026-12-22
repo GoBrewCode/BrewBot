@@ -15,13 +15,13 @@ import {
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
+import { LATEST_SCHEMA_VERSION } from "../src/backend/brewbot-database-schema";
 import { buildDatabaseAtVersion, openHarnessDatabase } from "../src/backend/migration-harness";
-import { LATEST_SCHEMA_VERSION } from "../src/backend/openbot-database-schema";
 import { completeLines } from "./complete-lines";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/database-check-start-e2e");
+const OUT = join(ROOT, ".brewbot-build/database-check-start-e2e");
 const PROFILE = join(OUT, "profile");
 const MIGRATION_PROFILE = join(OUT, "profile-migration");
 const DATABASE = join(PROFILE, "openbot.db");
@@ -69,9 +69,9 @@ print("[" + rows.joined(separator: ",") + "]")
 `;
 
 const LOOP_PROBE_SOURCE = `
-if (process.type === "browser" && process.env.OPENBOT_E2E_LOOP_PROBE_FILE) {
+if (process.type === "browser" && process.env.BREWBOT_E2E_LOOP_PROBE_FILE) {
   const { appendFileSync } = require("node:fs");
-  const path = process.env.OPENBOT_E2E_LOOP_PROBE_FILE;
+  const path = process.env.BREWBOT_E2E_LOOP_PROBE_FILE;
   let last = Date.now();
   setInterval(() => {
     const now = Date.now();
@@ -171,7 +171,7 @@ async function runApp({ name, profile, env = {} }: AppRunOptions): Promise<AppRu
       ...withoutElectronRuntimeFlags(process.env),
       ...env,
       NODE_OPTIONS: `--require=${LOOP_PROBE}`,
-      OPENBOT_E2E_LOOP_PROBE_FILE: probeFile,
+      BREWBOT_E2E_LOOP_PROBE_FILE: probeFile,
     },
     stdio: ["ignore", "ignore", "ignore"],
   });
@@ -343,7 +343,7 @@ try {
   report.uncleanStartWithoutHost = await runApp({
     name: "unclean-without-host",
     profile: PROFILE,
-    env: { OPENBOT_E2E_SKIP_DATABASE_HOST_CHECK: "1" },
+    env: { BREWBOT_E2E_SKIP_DATABASE_HOST_CHECK: "1" },
   });
   save();
   rmSync(MIGRATION_PROFILE, { recursive: true, force: true });
@@ -357,7 +357,7 @@ try {
   report.forcedExit = await runApp({
     name: "forced-exit",
     profile: PROFILE,
-    env: { OPENBOT_E2E_HANG_SHUTDOWN: "1" },
+    env: { BREWBOT_E2E_HANG_SHUTDOWN: "1" },
   });
   const forcedExit = report.forcedExit;
   report.checks = {

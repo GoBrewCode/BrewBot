@@ -855,7 +855,7 @@
     "date": "2026-11-19",
     "notices": [
       "Aggiorna a questa versione anche ogni server a cui ti sei unito. Su un server, le copie piccole delle immagini della tela del flusso di lavoro, le durate video personalizzate e gli agenti che completano una richiesta senza un «continua» funzionano solo se il server ha questa versione.",
-      "Su Linux, se BrewBot è ancora lento dopo l’aggiornamento, elimina il file `~/.config/OpenBot/gpu-crash.json` e avvia di nuovo BrewBot.",
+      "Su Linux, se BrewBot è ancora lento dopo l’aggiornamento, elimina il file `~/.config/BrewBot/gpu-crash.json` e avvia di nuovo BrewBot.",
       "Se hai impostato Ragionamento in Impostazioni del provider per un agente Mistral, seleziona di nuovo il livello nel menu Impegno e reimposta la vecchia riga Ragionamento."
     ],
     "groups": [

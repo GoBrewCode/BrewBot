@@ -12,7 +12,7 @@ import { SESSION_IDLE_TIMEOUT_MS } from "../src/server/session-policy";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "session-idle-expiry");
+const OUT_DIR = join(ROOT, ".brewbot-build", "session-idle-expiry");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;

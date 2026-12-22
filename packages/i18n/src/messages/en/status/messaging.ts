@@ -71,7 +71,7 @@ export const messages = defineMessages("status.messaging", {
     "👋 *BrewBot is connected*\n\nWrite here to ask your agents. The WhatsApp Orchestrator answers, or gives the work to the right agent.\n\nSend *stop* to stop a request.",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot is connected*\n\nThe people you allow in BrewBot can now write to this number. A new person gets a code: approve it in BrewBot under Requests.\n\nSend *stop* to stop a request.",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "Another BrewBot is linked to this WhatsApp number, so you can get two answers. To fix this, open Linked devices in WhatsApp on your phone and log out the BrewBot that you do not use.",
   "status.messaging.whatsappPaused":
     "BrewBot stopped answering here for 10 minutes: too many messages came in a short time. If another BrewBot is linked to this number, open Linked devices in WhatsApp on your phone and log out the BrewBot that you do not use.",

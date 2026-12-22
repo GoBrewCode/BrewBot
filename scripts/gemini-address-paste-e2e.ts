@@ -8,7 +8,7 @@ import { startAcpAuthentication } from "../src/backend/acp-sign-in";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { LocalSignInPages } from "../src/main/local-sign-in-pages";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/gemini-address-paste-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/gemini-address-paste-e2e");
 const STATE = "gemini-state";
 
 const FAKE_AGENT = `

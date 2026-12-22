@@ -8,7 +8,7 @@ import { plugin } from "bun";
 import { Effect } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "owner-transfer-host-drop-e2e");
+const OUT = join(ROOT, ".brewbot-build", "owner-transfer-host-drop-e2e");
 const SESSION_TOKEN = "s".repeat(48);
 const HOST_ID = "00000000-0000-4000-8000-0000000000d1";
 const OLD_DROP_RECHECK_MAX_MS = 30_000;

@@ -13,19 +13,19 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import type { AgentClient } from "../src/backend/agent-client";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { resolveOpencodeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import { toMcpOperationError } from "../src/backend/mcp-effects";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import { getArray, getRecord, getString, isRecord, type RequestId } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-mcp-approval-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-mcp-approval-e2e");
 const ENDPOINT = "spark";
 const MODEL = "agent-model";
 const SERVER = "google-calendar";
@@ -441,7 +441,7 @@ try {
   await mkdir(OUT, { recursive: true });
   await writeFile(join(OUT, "report.json"), `${JSON.stringify({ ...report, serverCalls }, null, 2)}\n`);
   process.stdout.write(
-    `${report.passed ? "PASS" : "FAIL"} OpenCode ${String(report.openCodeVersion)}: approval forms ${report.formsForwarded ? "reach OpenBot" : "do not reach OpenBot, keep the filter"}. Report: ${join(OUT, "report.json")}\n`,
+    `${report.passed ? "PASS" : "FAIL"} OpenCode ${String(report.openCodeVersion)}: approval forms ${report.formsForwarded ? "reach BrewBot" : "do not reach BrewBot, keep the filter"}. Report: ${join(OUT, "report.json")}\n`,
   );
   process.exit();
 }

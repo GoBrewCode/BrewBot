@@ -18,7 +18,7 @@ export async function storybookCheck<T extends object>(
   assert(["https:", "http:"].includes(origin.protocol));
   const phase = values.phase;
   if (phased) assert(phase === "after" || phase === "before", "Specify --phase=before or --phase=after.");
-  const output = join(import.meta.dirname, "..", ".openbot-build", name, phased && phase ? phase : "");
+  const output = join(import.meta.dirname, "..", ".brewbot-build", name, phased && phase ? phase : "");
   await mkdir(output, { recursive: true });
   const story = (id: string) => {
     const url = new URL("iframe.html", origin);

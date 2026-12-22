@@ -32,7 +32,7 @@ html:active-view-transition-type(theme-sweep)::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
-html[data-openbot-window-glass]:active-view-transition-type(theme-sweep)::view-transition-new(root) {
+html[data-brewbot-window-glass]:active-view-transition-type(theme-sweep)::view-transition-new(root) {
   mix-blend-mode: plus-lighter;
 }
 

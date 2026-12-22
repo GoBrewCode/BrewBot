@@ -55,12 +55,12 @@ export function IntervalBars(props: {
   });
   return (
     <g transform={props.frame.horizontal ? "matrix(0 1 1 0 0 0)" : undefined}>
-      <g class={{ "openbot-chart-reveal": props.reveal }}>
+      <g class={{ "brewbot-chart-reveal": props.reveal }}>
         <For each={marks()} keyed={false}>
           {(mark, index) => (
-            <g class={["openbot-chart-bar", { "is-dimmed": props.active >= 0 && props.active !== index }]}>
+            <g class={["brewbot-chart-bar", { "is-dimmed": props.active >= 0 && props.active !== index }]}>
               <Show when={mark().join}>
-                <path d={mark().join} class="openbot-chart-reference-line" />
+                <path d={mark().join} class="brewbot-chart-reference-line" />
               </Show>
               <Show when={mark().stems}>
                 <path d={mark().stems} stroke={mark().color} stroke-width="1.5" />

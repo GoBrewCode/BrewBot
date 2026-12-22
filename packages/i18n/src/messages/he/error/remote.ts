@@ -22,11 +22,11 @@ export const messages = {
     "סביבת הריצה של Sunshine ו-Moonlight Web חסרה או שאינה נתמכת במארח הזה. יש להתקין את גרסת BrewBot המלאה ב-Mac, במארח Windows x64 או במארח Linux x64, ואז להפעיל מחדש את BrewBot.",
   "error.remote.testActive": "בדיקת שולחן עבודה מרוחק פעילה. יש לנסות שוב כשהיא תסתיים.",
   "error.remote.screenRecordingDenied":
-    "המארח לא אישר ל-OpenBot להקליט את המסך שלו. יש לאשר הקלטת מסך במארח ולנסות שוב.",
+    "המארח לא אישר ל-BrewBot להקליט את המסך שלו. יש לאשר הקלטת מסך במארח ולנסות שוב.",
   "error.remote.windowsSessionDisconnected":
     "הסשן של Windows במארח מנותק, ולכן אין מסך לשיתוף. יש להיכנס ל-Windows במסך של המארח ולנסות שוב.",
   "error.remote.windowsCaptureDenied":
-    "Windows במארח לא מאפשר ל-OpenBot להקליט את המסך שלו. יש לבטל את נעילת Windows במסך של המארח, לסגור כל בקשת הרשאת מנהל ולנסות שוב. אם הבעיה נמשכת, יש להפעיל מחדש את המארח.",
+    "Windows במארח לא מאפשר ל-BrewBot להקליט את המסך שלו. יש לבטל את נעילת Windows במסך של המארח, לסגור כל בקשת הרשאת מנהל ולנסות שוב. אם הבעיה נמשכת, יש להפעיל מחדש את המארח.",
   "error.remote.macScreenLocked":
     "ה-Mac נעול, ולכן אינו יכול לשתף את המסך שלו. יש לבטל את נעילת ה-Mac במסך שלו ולנסות שוב.",
   "error.remote.streamTooSlowLowerQuality":
@@ -93,7 +93,7 @@ export const messages = {
   "error.remote.hostKeyMissing":
     "BrewBot לא יכול לאמת את השרת הזה, כי מפתח האבטחה שלו חסר או השתנה. בקשו מבעל השרת לבדוק את השרת.",
   "error.remote.connectionNotStarted":
-    "BrewBot לא הצליח להתחיל את החיבור לשרת הזה. אם הבעיה נמשכת, צאו מ-OpenBot ופתחו אותו שוב.",
+    "BrewBot לא הצליח להתחיל את החיבור לשרת הזה. אם הבעיה נמשכת, צאו מ-BrewBot ופתחו אותו שוב.",
   "error.remote.connectionServiceUnreachable":
     "המחשב הזה לא מצליח להגיע לשירות החיבור של BrewBot. יש לבדוק את החיבור שלו לאינטרנט. BrewBot יתחבר שוב אוטומטית.",
   "error.remote.deviceConnectionServiceUnreachable":
@@ -200,7 +200,7 @@ export const messages = {
     "המארח הציע רק כתובות של רשת פרטית (Tailscale או אותה רשת Wi-Fi), והמכשיר הזה לא יכול להגיע אליהן. חברו את המכשיר הזה לרשת הזו. אם המארח משתמש ב-רשת פרטית, במארח הגדירו את Mobile Connect > אופן החיבור של מכשירים ל-דרך BrewBot.",
   "error.remote.iceDisconnected": "החיבור הישיר למארח אבד.",
   "error.remote.webrtcBlocked":
-    "המכשיר הזה חוסם את החיבור ש-OpenBot צריך. אם מצב נעילה מופעל, כבה אותו עבור BrewBot בהגדרות > פרטיות ואבטחה > מצב נעילה.",
+    "המכשיר הזה חוסם את החיבור ש-BrewBot צריך. אם מצב נעילה מופעל, כבה אותו עבור BrewBot בהגדרות > פרטיות ואבטחה > מצב נעילה.",
   "error.remote.directoryUnreachable": "BrewBot לא הצליח להגיע לשירות BrewBot. יש לבדוק את החיבור.",
   "error.remote.directoryTimeout": "שירות BrewBot לא ענה בזמן. יש לנסות שוב.",
   "error.remote.inviteAlreadyUsed": "ההזמנה הזו כבר נוצלה. יש לבקש הזמנה חדשה.",
@@ -218,7 +218,7 @@ export const messages = {
   "error.remote.hostedServerRemoval": "יש להשתמש בחיוב כדי למחוק שרת מתארח.",
   "error.remote.hostRemoved": "הבעלים הסיר את השרת הזה מהחשבון.",
   "error.remote.ownerTransferSelf": "השרת הזה כבר בבעלותך. הזן את כתובת האימייל של הבעלים החדש.",
-  "error.remote.ownerTransferHosted": "שרת ש-OpenBot מארחת לא יכול להחליף בעלים.",
+  "error.remote.ownerTransferHosted": "שרת ש-BrewBot מארחת לא יכול להחליף בעלים.",
   "error.remote.ownerTransferInvalid": "העברת הבעלות הזו כבר לא זמינה. בקש מהבעלים לשלוח אותה שוב.",
   "error.remote.channelsUnsupported": "יש לעדכן את שרת שולחן העבודה הזה כדי להשתמש בערוצים.",
   "error.remote.channelDeleteUnsupported": "יש לעדכן את שרת שולחן העבודה הזה כדי למחוק ערוצים.",

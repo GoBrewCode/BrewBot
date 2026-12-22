@@ -260,7 +260,7 @@
   color: var(--brewbot-text-on-light);
 }
 
-:root[data-openbot-color-scheme="light"] .ui-block-card[data-status="answered"] .ui-block-header > .ui-block-status {
+:root[data-brewbot-color-scheme="light"] .ui-block-card[data-status="answered"] .ui-block-header > .ui-block-status {
   background: var(--brewbot-success-text);
 }
 

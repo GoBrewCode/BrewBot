@@ -8,9 +8,9 @@ if (!command || !serial.startsWith("emulator-")) {
   throw new Error("Pass the agent-device command for the test emulator and its adb serial, such as emulator-5554.");
 }
 
-const APP = "run.openbot.mobile";
+const APP = "run.brewbot.mobile";
 const CALL_HOLD_MS = 4_000;
-const output = resolve(import.meta.dirname, "../.openbot-build/mobile-assistant-voice-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/mobile-assistant-voice-e2e");
 const checks: string[] = [];
 const startVoice = 'role=button label="Start a voice conversation"';
 const endVoice = 'role=button label="End voice conversation"';

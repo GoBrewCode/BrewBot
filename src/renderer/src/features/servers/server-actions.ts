@@ -1,3 +1,4 @@
+import { INSTALL_SERVER_SCRIPT_URL } from "@brewbot/contracts/hosted-servers";
 import type { ServerSummary } from "@brewbot/contracts/ipc";
 import { classifyFailure } from "@brewbot/telemetry";
 import type { ServerActionCallbacks } from "@brewbot/ui/features/servers/ServerActionItems";
@@ -97,7 +98,11 @@ export function useServerActions() {
     return hostedServersAvailable() ? undefined : createLocal;
   }
 
-  const installServer = platform.landingPreview ? undefined : () => setInstallServerOpen(true);
+  // The upstream script installs BrewBot, so the entry stays hidden until the URL names a BrewBot script.
+  const installServer =
+    platform.landingPreview || INSTALL_SERVER_SCRIPT_URL.includes("/openbot-hub/")
+      ? undefined
+      : () => setInstallServerOpen(true);
 
   function addMenuInstallServer(): (() => void) | undefined {
     return hostedServersAvailable() ? undefined : installServer;

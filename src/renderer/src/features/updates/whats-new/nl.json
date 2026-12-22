@@ -851,7 +851,7 @@
     "date": "2026-11-19",
     "notices": [
       "Werk ook elke server waarbij je bent aangesloten bij naar deze versie. Op een server werken kleine kopieën van de afbeeldingen op het workflowcanvas, aangepaste videolengtes en agents die een verzoek afronden zonder dat je «doorgaan» typt, alleen als de server deze versie heeft.",
-      "Als BrewBot op Linux na de update nog steeds traag is, verwijder dan het bestand `~/.config/OpenBot/gpu-crash.json` en start BrewBot opnieuw.",
+      "Als BrewBot op Linux na de update nog steeds traag is, verwijder dan het bestand `~/.config/BrewBot/gpu-crash.json` en start BrewBot opnieuw.",
       "Als je bij Instellingen van aanbieder Nadenken voor een Mistral-agent hebt ingesteld, selecteer dan het niveau opnieuw in het menu Denkniveau en reset de oude rij Nadenken."
     ],
     "groups": [

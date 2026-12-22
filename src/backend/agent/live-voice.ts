@@ -26,8 +26,8 @@ import {
   getRecord,
   getString,
 } from "../protocol";
+import { brewBotVoicePersonality } from "./brewbot-personality";
 import { readCodexVoiceChatgptRoute } from "./codex-model-source";
-import { brewBotVoicePersonality } from "./openbot-personality";
 import {
   makeToollessDirectory,
   removeToollessDirectory,

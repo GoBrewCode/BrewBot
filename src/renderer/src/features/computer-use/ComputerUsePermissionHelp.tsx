@@ -20,7 +20,7 @@ const PERMISSION_HELP: Record<MacPermissionId, { title: AppTextKey; pane: AppTex
 };
 
 const SUNSHINE_APP_NAME = "Sunshine";
-const OPENBOT_APP_NAME = "BrewBot";
+const BREWBOT_APP_NAME = "BrewBot";
 
 const POLL_INTERVAL_MS = 1_000;
 
@@ -40,7 +40,7 @@ export function ComputerUsePermissionHelp(props: {
   const [granted, setGranted] = createSignal<boolean | null>(null);
   const [app, setApp] = createSignal<ComputerUsePermissionApp | null>(null);
   const [opening, setOpening] = createSignal(false);
-  const name = () => app()?.name ?? (props.sunshine ? SUNSHINE_APP_NAME : OPENBOT_APP_NAME);
+  const name = () => app()?.name ?? (props.sunshine ? SUNSHINE_APP_NAME : BREWBOT_APP_NAME);
   const [error, setError] = createSignal<string | null>(null);
   let disposed = false;
   let reading = false;

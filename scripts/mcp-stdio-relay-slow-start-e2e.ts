@@ -6,7 +6,7 @@ import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-stdio-relay-slow-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-stdio-relay-slow-start-e2e");
 
 const SERVER = `
 const { existsSync, writeFileSync } = require("node:fs");

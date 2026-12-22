@@ -26,14 +26,14 @@ import {
 } from "../src/backend/agent/prompts";
 import { AgentApiKeys } from "../src/backend/agent-api-keys";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { requestApiKeyToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { requestApiKeyToolSchema } from "../src/backend/openbot-tools";
 import type { RequestId } from "../src/backend/protocol";
 import { decodeVaultSaveInput } from "../src/main/vault-inputs";
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-api-keys-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-api-keys-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const KEY = "e2e-key-value-4be1c0d7";
@@ -92,7 +92,7 @@ interface AgentAnswer {
 }
 
 function agentAnswer(raw: string | undefined): AgentAnswer {
-  assert.ok(raw, "OpenBot did not answer the agent");
+  assert.ok(raw, "BrewBot did not answer the agent");
   const parsed: { contentItems?: Array<{ text?: string }> } = JSON.parse(raw);
   const text = parsed.contentItems?.[0]?.text;
   assert.ok(text, "the answer has no text");
@@ -279,7 +279,7 @@ try {
     assert.deepEqual(names, ["OPENAI_API_KEY"]);
   });
 
-  await step("a key saved before a restart is masked once OpenBot registers the saved keys", async () => {
+  await step("a key saved before a restart is masked once BrewBot registers the saved keys", async () => {
     const earlier = "e2e-key-saved-before-restart-91d2";
     await mkdir(join(root, "agent-api-keys", "agent-2"), { recursive: true, mode: 0o700 });
     await writeFile(join(root, "agent-api-keys", "agent-2", "ANTHROPIC_API_KEY"), earlier, { mode: 0o600 });
@@ -455,7 +455,7 @@ try {
       const handPlaced = join(vaultFolder, AGENT, "AuthKey_E2E.p8");
       const handPlacedAgentKey = join(vaultFolder, AGENT, "APP_STORE_E2E_KEY");
       const stoppedWrite = join(vaultFolder, AGENT, "GITHUB_TOKEN.0f8e6a52-3c1d-4b7e-9a20-5d6c7b8e9f10.tmp");
-      const stoppedRecord = join(vaultFolder, AGENT, ".openbot-keys.0f8e6a52-3c1d-4b7e-9a20-5d6c7b8e9f10.tmp");
+      const stoppedRecord = join(vaultFolder, AGENT, ".brewbot-keys.0f8e6a52-3c1d-4b7e-9a20-5d6c7b8e9f10.tmp");
       await writeFile(handPlaced, "e2e-hand-placed-private-key");
       await writeFile(handPlacedAgentKey, "e2e-hand-placed-agent-key");
       await mkdir(join(vaultFolder, AGENT, "notes"));
@@ -540,7 +540,7 @@ try {
     await Effect.runPromise(keys.syncVault());
     assert.equal(vault.items.apiKeys("agent-5").find((key) => key.name === "OPENAI_API_KEY")?.value, NEW_KEY);
     await rm(oldPath);
-    await rm(join(folder, ".openbot-keys"));
+    await rm(join(folder, ".brewbot-keys"));
     const stoppedCopy = `${oldPath}.0f8e6a52-3c1d-4b7e-9a20-5d6c7b8e9f10.tmp`;
     await writeFile(stoppedCopy, "e2e-partial");
     await Effect.runPromise(keys.syncVault());
@@ -1037,7 +1037,7 @@ try {
     );
     const respond = (answers: Record<string, string[]>, responder?: PromptResponder) =>
       runCauseEffect(unreadRegistry.respondToPrompt({ requestId: id, answers }, responder));
-    const unreadable = /OpenBot could not read the API key/;
+    const unreadable = /BrewBot could not read the API key/;
     await assert.rejects(
       respond({ [API_KEY_FIELD_ID]: [KEY], [API_KEY_SCOPE_FIELD_ID]: ["Todos os agentes"] }, MEMBER),
       unreadable,

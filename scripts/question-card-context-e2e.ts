@@ -28,7 +28,7 @@ const {
   ) => AgentMessage[];
 } = await import(DESKTOP_STORE);
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/question-card-context");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/question-card-context");
 const REPORT = resolve(OUT, "report.json");
 const TURN = "turn-1";
 const START = Date.UTC(2026, 11, 19, 3, 0, 0);

@@ -31,7 +31,7 @@ export function BrandPage() {
             <div class="brand-hero-text">
               <h1 class="post-article-title brand-hero-title">Brand</h1>
               <p class="post-article-standfirst brand-hero-intro">
-                The OpenBot logo in each shape and color. Right-click a logo to save or copy it.
+                The BrewBot logo in each shape and color. Right-click a logo to save or copy it.
               </p>
             </div>
             <DownloadAllButton />
@@ -134,7 +134,7 @@ function BrandAssetCard(props: { asset: BrandAsset }) {
         <img
           class="brand-card-image"
           src={brandAssetPath(props.asset)}
-          alt={`OpenBot ${props.asset.label}`}
+          alt={`BrewBot ${props.asset.label}`}
           width={props.asset.width}
           height={props.asset.height}
         />

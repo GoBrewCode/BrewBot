@@ -11,14 +11,14 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { conversationContentSignature } from "../src/backend/agent/delivery-content";
 import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { withoutQueuePositions } from "../src/backend/database/conversation-writer";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-page-read-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-page-read-e2e");
 const AGENTS = Number(process.env.PAGE_READ_AGENTS ?? 85);
 const MESSAGES = Number(process.env.PAGE_READ_MESSAGES ?? 70_000);
 const ANSWERS_PER_AGENT = 150;

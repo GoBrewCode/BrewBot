@@ -46,7 +46,7 @@ function brewBotPosts() {
       "status.messaging.delegated",
       "status.messaging.delegatedBehindOtherWork",
       "status.messaging.whatsappNoAgent",
-      "status.messaging.whatsappOtherOpenBot",
+      "status.messaging.whatsappOtherBrewBot",
       "status.messaging.whatsappPaused",
     ] as const)
       posts.add(whatsAppText(t(key)));

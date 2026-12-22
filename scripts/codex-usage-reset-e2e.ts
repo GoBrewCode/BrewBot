@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-usage-reset-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-usage-reset-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-usage-reset-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -22,14 +22,14 @@ const switchedFlag = join(root, "switched");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const { appendFileSync, existsSync, readFileSync, rmSync } = require("node:fs");
@@ -393,10 +393,10 @@ try {
   writeFileSync(switchedFlag, "");
   await runCauseEffect(agents.updateAgent({ agentId: backup.id, model: "gpt-6-luna" }));
   const returnFrom = turnModels().length;
-  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside OpenBot." }));
+  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside BrewBot." }));
   await waitFor("the message to run on the model that the limit held", done);
   const returned = turnModels().slice(returnFrom);
-  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside OpenBot, the message runs on the held model.");
+  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside BrewBot, the message runs on the held model.");
   assert.equal(modelOf(), "gpt-6-luna", "The agent stays on the model that it tried.");
   assert.ok(
     !agents.getRuntimeSnapshot().usageLimitedModels?.some((limit) => limit.model === "gpt-6-luna"),
@@ -422,9 +422,9 @@ try {
   });
   assert.equal(blind.status, 0, `A hold that the reading cannot see is read again: ${blind.stdout}${blind.stderr}`);
   report.cases.push({
-    name: "a hold that the reading cannot see is read again, and a reset outside OpenBot ends it",
+    name: "a hold that the reading cannot see is read again, and a reset outside BrewBot ends it",
     details: JSON.parse(
-      readFileSync(resolve(import.meta.dirname, "../.openbot-build/usage-limit-blind-recheck-e2e/report.json"), "utf8"),
+      readFileSync(resolve(import.meta.dirname, "../.brewbot-build/usage-limit-blind-recheck-e2e/report.json"), "utf8"),
     ).cases,
     passed: true,
   });

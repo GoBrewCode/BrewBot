@@ -8,7 +8,7 @@ import type { RemoteRequestFn } from "../src/main/remote-server-client";
 import { RemoteEventRefresh } from "../src/main/remote-server-event-refresh";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-chat-refresh-retry-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-chat-refresh-retry-e2e");
 const SERVER_ID = "joined-server";
 const AGENT_ID = "agent-1";
 const PAGE_PATH = TEAM_API_ROUTES.agent.conversationPage(AGENT_ID);

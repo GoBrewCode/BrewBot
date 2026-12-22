@@ -7,7 +7,7 @@ import { Schema } from "effect";
 import { freePort } from "./local-ports";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "signin-d1");
+const OUT = join(ROOT, ".brewbot-build", "signin-d1");
 const KEY_ID = "signin-d1-1";
 const HOST_ID = "signin-d1-host";
 const COMPANY_DOMAIN = "corp.signin-d1.example.test";

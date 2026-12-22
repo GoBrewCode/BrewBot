@@ -867,7 +867,7 @@
     "date": "2026-11-19",
     "notices": [
       "Mettez aussi à jour vers cette version chaque serveur que vous avez rejoint. Sur un serveur, les petites copies des images du canevas de workflow, les durées de vidéo personnalisées et les agents qui terminent une demande sans « Continuer » ne fonctionnent que si le serveur a cette version.",
-      "Sous Linux, si BrewBot reste lent après la mise à jour, supprimez le fichier `~/.config/OpenBot/gpu-crash.json`, puis relancez BrewBot.",
+      "Sous Linux, si BrewBot reste lent après la mise à jour, supprimez le fichier `~/.config/BrewBot/gpu-crash.json`, puis relancez BrewBot.",
       "Si vous avez réglé Réflexion dans Réglages du fournisseur pour un agent Mistral, sélectionnez de nouveau le niveau dans le menu Effort, et réinitialisez l’ancienne ligne Réflexion."
     ],
     "groups": [

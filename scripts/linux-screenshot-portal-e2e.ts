@@ -12,7 +12,7 @@ import { Effect, Schema } from "effect";
 import type { ScreenCaptureRectangle } from "../src/backend/agent/screen-capture";
 import { type CaptureImage, ScreenCapturer } from "../src/main/screen-capture";
 
-const OUT = join(process.cwd(), ".openbot-build", "linux-screenshot-portal-e2e");
+const OUT = join(process.cwd(), ".brewbot-build", "linux-screenshot-portal-e2e");
 const PORTAL = "org.freedesktop.portal.Desktop";
 const PORTAL_PATH = "/org/freedesktop/portal/desktop";
 

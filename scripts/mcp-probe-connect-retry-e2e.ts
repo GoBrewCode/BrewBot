@@ -7,7 +7,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { inspectMcpServer } from "../src/backend/mcp-probe";
 
-const REPORT_DIR = resolve(import.meta.dirname, "..", ".openbot-build", "mcp-probe-connect-retry");
+const REPORT_DIR = resolve(import.meta.dirname, "..", ".brewbot-build", "mcp-probe-connect-retry");
 
 type Injected = "connect" | "reset";
 

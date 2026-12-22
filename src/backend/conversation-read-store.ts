@@ -7,6 +7,7 @@ import {
 import type { AgentSummary, ConversationReadState, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "./brewbot-database";
 import {
   type ConversationMarkerExclusions,
   conversationMarkerSqlFilter,
@@ -16,7 +17,6 @@ import {
 } from "./database/conversation-queries";
 import { supersedeAggregateEvents } from "./database/database-core";
 import { cachedStatement } from "./database/statement-cache";
-import type { BrewBotDatabase } from "./openbot-database";
 
 export type { ConversationMarkerExclusions } from "./database/conversation-queries";
 

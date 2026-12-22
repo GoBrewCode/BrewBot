@@ -69,9 +69,9 @@ export interface ServerImportOptions {
 }
 
 const desktopCalls = (): AgentImportCalls => ({
-  ...window.openbot.agentImport,
-  openExportAgent: () => void window.openbot.openExternal("grok-bot-export"),
-  hermes: window.openbot.agentImport,
+  ...window.brewbot.agentImport,
+  openExportAgent: () => void window.brewbot.openExternal("grok-bot-export"),
+  hermes: window.brewbot.agentImport,
 });
 
 interface ImportState {

@@ -720,7 +720,7 @@ function SkillMoreMenu(props: {
 
 function hostSkillPaths(skill: InstalledSkill, provider: AgentProviderRef): string[] {
   if (isFolderSkill(skill)) return [`${skill.location}/SKILL.md`];
-  if (!isSkillEnabled(skill)) return [`.openbot/skills-disabled/${skill.slug}/SKILL.md`];
+  if (!isSkillEnabled(skill)) return [`.brewbot/skills-disabled/${skill.slug}/SKILL.md`];
   return installedSkillFolders(provider).map((folder) => `${folder}/${skill.slug}/SKILL.md`);
 }
 

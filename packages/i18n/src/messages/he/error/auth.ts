@@ -6,7 +6,7 @@ export const messages = {
   "error.auth.sessionTimeout": "BrewBot לא ענה בזמן. בדקו את החיבור לאינטרנט, ואז נסו שוב.",
   "error.auth.networkBlocked":
     "חומת אש או שרת proxy ברשת הזו חסמו את הגישה של BrewBot אל {host}. יש לבקש ממנהל הרשת לאפשר את {host} ולנסות שוב.",
-  "error.auth.signInFirst": "יש להתחבר תחילה ל-OpenBot.",
+  "error.auth.signInFirst": "יש להתחבר תחילה ל-BrewBot.",
   "error.auth.signInRequired": "נדרשת התחברות.",
   "error.auth.chatColorUnavailable": "שירות החשבון עדיין אינו תומך בצבעי צ'אט. יש לנסות שוב מאוחר יותר.",
   "error.auth.accountChangedDuringRegister": "החשבון המחובר השתנה בזמן רישום השרת הזה.",
@@ -25,7 +25,7 @@ export const messages = {
   "error.auth.deliveryTimeout":
     "BrewBot לא הצליח לאשר את המשלוח בזמן. ייתכן שהקוד עדיין יגיע. יש לבדוק את המשלוח לפני שליחה חוזרת.",
   "error.auth.deliveryInterrupted":
-    "החיבור הסתיים לפני ש-OpenBot אישר את המשלוח. יש לבדוק את המשלוח כדי לא לשלוח קוד נוסף.",
+    "החיבור הסתיים לפני ש-BrewBot אישר את המשלוח. יש לבדוק את המשלוח כדי לא לשלוח קוד נוסף.",
   "error.auth.deliveryUnknown": "BrewBot לא הצליח לאשר אם קוד ההתחברות נשלח. יש לבדוק את המשלוח לפני שליחה חוזרת.",
   "error.auth.companySignInFailed": "ההתחברות דרך החברה לא הסתיימה. יש לנסות שוב.",
   "error.auth.companySignInCancelled": "ההתחברות דרך החברה בוטלה.",
@@ -37,7 +37,7 @@ export const messages = {
   "error.auth.companySignInEmailMissing": "חשבון החברה שלך לא סיפק כתובת אימייל מאומתת.",
   "error.auth.companySignInUnavailable": "BrewBot הזה לא יכול לפתוח דפדפן להתחברות דרך החברה.",
   "error.auth.companySignInProviderRejected": "הספק לא קיבל את מזהה הלקוח או את הסוד.",
-  "error.auth.companySignInTokenInvalid": "הספק החזיר התחברות ש-OpenBot לא יכול לבדוק.",
+  "error.auth.companySignInTokenInvalid": "הספק החזיר התחברות ש-BrewBot לא יכול לבדוק.",
   "error.auth.companySignInProviderUnreachable": "ספק ההתחברות של החברה לא הגיב.",
   "error.auth.companySignInDomainTaken": "אחד מהדומיינים האלה כבר מתחבר דרך שרת אחר.",
   "error.auth.companySignInNoServer": "יש להפעיל את השרת הזה לפני הגדרת התחברות דרך החברה.",

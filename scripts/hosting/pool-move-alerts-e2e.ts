@@ -6,7 +6,7 @@ import { isDeepStrictEqual } from "node:util";
 import { BACKEND_TEAM_ROLE_ID } from "../../apps/auth-api/src/server/hosted-pool-alert";
 
 const root = resolve(import.meta.dirname, "../..");
-const out = join(root, ".openbot-build", "pool-move-alerts-e2e");
+const out = join(root, ".brewbot-build", "pool-move-alerts-e2e");
 const migrations = join(root, "apps/auth-api/migrations");
 const WEBHOOK = "https://discord.example.test/hook-secret";
 const SERVER = "11111111-2222-4333-8444-555555555555";
@@ -110,11 +110,11 @@ const scenarios: Scenario[] = [
     alerts: [["⚠️ **Move failed**", `${OLD} runs it again`]],
   },
   {
-    name: "a copy that fails and OpenBot that does not start again",
+    name: "a copy that fails and BrewBot that does not start again",
     faults: ["export-fails", "restart-fails"],
     exit: 1,
     host: OLD,
-    alerts: [["⚠️ **Move failed**", `OpenBot did not start again on ${OLD}`]],
+    alerts: [["⚠️ **Move failed**", `BrewBot did not start again on ${OLD}`]],
   },
   {
     name: "an error before the server stops, in two runs",
@@ -122,7 +122,7 @@ const scenarios: Scenario[] = [
     runs: 2,
     exit: 1,
     host: OLD,
-    alerts: [["⚠️ **Move failed**", `the server stays on ${OLD}`, "did not give the OpenBot version"]],
+    alerts: [["⚠️ **Move failed**", `the server stays on ${OLD}`, "did not give the BrewBot version"]],
   },
   {
     name: "two different errors before the server stops",
@@ -133,7 +133,7 @@ const scenarios: Scenario[] = [
     host: OLD,
     alerts: [
       ["⚠️ **Move failed**", `the server stays on ${OLD}`, "403"],
-      ["⚠️ **Move failed**", `the server stays on ${OLD}`, "did not give the OpenBot version"],
+      ["⚠️ **Move failed**", `the server stays on ${OLD}`, "did not give the BrewBot version"],
     ],
   },
   {

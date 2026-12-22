@@ -18,7 +18,7 @@ import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-s
 import { SignalIngress } from "../src/main/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "signal-home-stop-gate");
+const OUT = join(ROOT, ".brewbot-build", "signal-home-stop-gate");
 const ENTRY_HOST = "signal.entry.test";
 const ENTRY_IPV4 = "192.0.2.1";
 const OTHER_IPV4 = "192.0.2.2";

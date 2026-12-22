@@ -19,7 +19,7 @@ import { PlatformProvider } from "../src/platform";
 import { STORY_AGENTS, STORY_SERVERS } from "../src/preview/fixtures";
 import { createMockBilling } from "../src/preview/mock-billing";
 import type { MockVoiceOptions } from "../src/preview/mock-voice";
-import { createMockBrewBot } from "./mock-openbot";
+import { createMockBrewBot } from "./mock-brewbot";
 import { SettingsPageStory } from "./settings-page-story";
 import { previewStorySoundSettings } from "./sound-feedback-fixture";
 
@@ -33,7 +33,7 @@ const storyGeneralSettings: GeneralSettingsValue = {
   quitGuard: "working",
 };
 
-const storyAppInfo = { name: "OpenBot", version: "0.2.1", platform: "darwin", variant: "dev" } as const;
+const storyAppInfo = { name: "BrewBot", version: "0.2.1", platform: "darwin", variant: "dev" } as const;
 const storyAccount: CentralAuthUser = {
   id: "user-1",
   email: "person@example.com",
@@ -100,14 +100,14 @@ function SettingsModalStory(props: {
   agentDock?: boolean;
   telemetryOff?: boolean;
 }) {
-  const previousApi = window.openbot;
+  const previousApi = window.brewbot;
   const billingApi = createMockBilling();
   const mock = createMockBrewBot(props.voice);
-  window.openbot = mock.api;
+  window.brewbot = mock.api;
   onCleanup(() => {
     mock.dispose();
     toast.dismiss();
-    if (window.openbot === mock.api) window.openbot = previousApi;
+    if (window.brewbot === mock.api) window.brewbot = previousApi;
   });
   const hostedServersApi = {
     ...mock.api.hostedServers,

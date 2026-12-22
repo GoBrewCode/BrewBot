@@ -8,7 +8,7 @@ const origin = process.env.APNS_ORIGIN;
 if (!origin) throw new Error("APNS_ORIGIN is required.");
 
 const relay = new ApnsRelaySender(
-  { topic: "run.openbot.test", origin },
+  { topic: "run.brewbot.test", origin },
   { read: () => Effect.succeed({ value: "provider-token", issuedAt: Math.floor(Date.now() / 1000) }) },
   (input, init) => fetch(input, init),
 );

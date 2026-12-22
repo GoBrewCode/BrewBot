@@ -152,14 +152,14 @@ export const Speaking: Story = { args: { phase: "speaking", levels: SPEECH } };
 export const LiveVoice: Story = { args: { onCycleSpeed: undefined } };
 
 export const MicrophoneBlocked: Story = {
-  args: { muted: true, error: "OpenBot cannot use the microphone. Allow it in System Settings." },
+  args: { muted: true, error: "BrewBot cannot use the microphone. Allow it in System Settings." },
 };
 
 export const NotUnderstood: Story = {
   args: {
     talkMode: "open",
     error:
-      "OpenBot could not understand this recording. Speak again, or check the language and the speech recognition model in Settings → Voice.",
+      "BrewBot could not understand this recording. Speak again, or check the language and the speech recognition model in Settings → Voice.",
     onOpenVoiceSettings: fn(),
   },
 };

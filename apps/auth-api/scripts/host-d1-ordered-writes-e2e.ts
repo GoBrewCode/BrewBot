@@ -9,7 +9,7 @@ import { D1AuthRepository } from "../src/server/d1-auth-repository";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "host-d1-ordered-writes");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-ordered-writes");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
 const NOW = 1_800_000_000_000;

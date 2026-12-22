@@ -24,7 +24,7 @@ describe("chatFailureReason for a stalled turn", () => {
   });
 
   it("never posts the step of a stalled turn", () => {
-    expect(chatFailureReason(stepStalled("Read /Users/ana/OpenBot/Agents/agent-1/AGENTS.md"))).toBe(stalled);
+    expect(chatFailureReason(stepStalled("Read /Users/ana/BrewBot/Agents/agent-1/AGENTS.md"))).toBe(stalled);
   });
 
   it("keeps the provider's own text out of the chat", () => {

@@ -133,7 +133,7 @@ export const messages = {
   "files.storage.allFiles": "כל הקבצים",
   "files.storage.allFilesOn": "כל הקבצים ב-{host}",
   "files.storage.allFilesDescription": "קבצים של כל הסוכנים והצ'אטים",
-  "files.storage.openBotOn": "BrewBot ב-{host}",
+  "files.storage.brewBotOn": "BrewBot ב-{host}",
   "files.storage.measuring": "מודד…",
   "files.storage.measureAgain": "מדידה מחדש",
   "files.storage.measuringStorage": "מודד אחסון",
@@ -142,7 +142,7 @@ export const messages = {
   "files.storage.byType": "אחסון לפי סוג",
   "files.storage.emptyTitle": "עדיין לא נשמר דבר",
   "files.storage.emptyDescription":
-    "סביבות עבודה של סוכנים, קבצי צ'אט והיסטוריית צ'אטים יופיעו כאן כשתתחיל להשתמש ב-OpenBot.",
+    "סביבות עבודה של סוכנים, קבצי צ'אט והיסטוריית צ'אטים יופיעו כאן כשתתחיל להשתמש ב-BrewBot.",
   "files.storage.agents": "סוכנים",
   "files.storage.largestChats": "הצ'אטים הגדולים ביותר",
   "files.storage.files": "קבצים",

@@ -38,7 +38,7 @@ type RunResult =
 
 const outputIndex = process.argv.indexOf("--output");
 const outputRoot = resolve(
-  (outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined) ?? ".openbot-build/workspace-symlink-roots",
+  (outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined) ?? ".brewbot-build/workspace-symlink-roots",
 );
 await mkdir(outputRoot, { recursive: true });
 const runRoot = await mkdtemp(join(outputRoot, "run-"));
@@ -276,7 +276,7 @@ async function runClaude() {
     await runCauseEffect(
       client.request(
         "initialize",
-        { clientInfo: { name: "openbot_symlink_e2e", title: "OpenBot Symlink E2E", version: "0.1.0" } },
+        { clientInfo: { name: "openbot_symlink_e2e", title: "BrewBot Symlink E2E", version: "0.1.0" } },
         decodeRecordResponse,
       ),
     );

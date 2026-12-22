@@ -4,7 +4,7 @@ import "./router";
 import "./server/worker-runtime";
 import { accountRoute } from "./account-routes";
 import { passkeyWalletHostResponse } from "./lib/near-sign-csp";
-import { OPENBOT_SITE_URL } from "./lib/site-metadata";
+import { BREWBOT_SITE_URL } from "./lib/site-metadata";
 import { canonicalHostRedirect } from "./server/canonical-redirect";
 import { withD1ReplicaReads } from "./server/d1-request-session";
 import { siteData } from "./server/site-data";
@@ -26,7 +26,7 @@ export default class AccountWorker extends WorkerEntrypoint<WorkerBindings & { L
     if (accountRoute(url.pathname)) return handler.fetch(request, this.env, this.ctx);
     const redirect =
       canonicalHostRedirect(request) ??
-      (url.pathname.startsWith("/assets/") ? null : passkeyWalletHostResponse(request, OPENBOT_SITE_URL));
+      (url.pathname.startsWith("/assets/") ? null : passkeyWalletHostResponse(request, BREWBOT_SITE_URL));
     if (redirect) return withStrictTransportSecurity(redirect);
     return this.env.LANDING.fetch(request);
   }

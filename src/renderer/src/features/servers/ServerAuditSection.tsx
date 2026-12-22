@@ -31,7 +31,7 @@ export interface ServerAuditSection {
 export function createServerAuditSection(host: ServerSettingsSectionHost, visible: () => boolean): ServerAuditSection {
   const { t, errorMessage } = useText();
   const { props, configured, actionsAvailable } = host;
-  const calls = (): HostServerAuditCalls => props.serverAudit?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostServerAuditCalls => props.serverAudit?.calls ?? window.brewbot.hostAdmin;
   const [state, setState] = createStore<AuditState>({ entries: null, agents: [], loadError: null });
   let generation = 0;
 

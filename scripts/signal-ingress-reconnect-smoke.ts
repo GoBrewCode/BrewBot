@@ -13,7 +13,7 @@ const ONLINE_MIN_MS = 900;
 const ONLINE_MAX_MS = 16_500;
 const FAILED_MAX_MS = 2_500;
 const READY_HOLD_MS = 150;
-const outputDir = join(process.cwd(), ".openbot-build", "signal-ingress-reconnect-smoke");
+const outputDir = join(process.cwd(), ".brewbot-build", "signal-ingress-reconnect-smoke");
 
 interface HostTrace {
   ticketAt: number[];

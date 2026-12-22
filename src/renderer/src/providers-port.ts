@@ -26,5 +26,5 @@ export interface ProvidersPort {
 }
 
 export function providersPort(): ProvidersPort {
-  return window.openbot;
+  return window.brewbot;
 }

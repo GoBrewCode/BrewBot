@@ -418,7 +418,7 @@ export const messages = {
     "Serwer MCP potrzebuje do tego żądania większego dostępu, niż może dać logowanie Google w BrewBot. Logowanie zostaje zachowane dla innych narzędzi, a nowe logowanie nie może dać tego dostępu. Użytkownik może wykonać tę czynność w samej aplikacji, na przykład na jej stronie internetowej, albo zapisać w BrewBot własną aplikację logowania dla tego serwera.",
   "error.backend.mcpServerUnreachable": "BrewBot nie mógł połączyć się z serwerem. Sprawdź URL i sieć.",
   "error.backend.mcpServerCertificateUntrusted":
-    "BrewBot nie ufa certyfikatowi bezpieczeństwa tego serwera. Upewnij się, że komputer, na którym działa BrewBot, mu ufa. Jeśli oznaczono go jako zaufany po uruchomieniu OpenBota, zamknij OpenBota na tym komputerze i otwórz go ponownie.",
+    "BrewBot nie ufa certyfikatowi bezpieczeństwa tego serwera. Upewnij się, że komputer, na którym działa BrewBot, mu ufa. Jeśli oznaczono go jako zaufany po uruchomieniu BrewBota, zamknij BrewBota na tym komputerze i otwórz go ponownie.",
   "error.backend.mcpLocalServerOff":
     "Żaden serwer nie odpowiada pod adresem {address} na tym komputerze. Uruchom serwer lub włącz go w aplikacji, która go obsługuje, i spróbuj ponownie.",
   "error.backend.mcpServerBlocked":

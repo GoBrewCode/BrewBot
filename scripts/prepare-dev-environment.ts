@@ -17,9 +17,9 @@ export type DevelopmentCommandRunner = (
 
 export const supportedBunVersion = "1.4.2";
 
-const INSTALL_STAMP = join("node_modules", ".openbot-install-stamp");
+const INSTALL_STAMP = join("node_modules", ".brewbot-install-stamp");
 const LOCAL_D1_STATE = join("apps", "auth-api", ".wrangler", "state", "v3", "d1");
-const MIGRATION_STAMP = join(LOCAL_D1_STATE, ".openbot-migrate-local-stamp");
+const MIGRATION_STAMP = join(LOCAL_D1_STATE, ".brewbot-migrate-local-stamp");
 const MIGRATIONS_DIRECTORIES = [
   "migrations",
   "migrations-billing",
@@ -150,7 +150,7 @@ export function prepareDevelopmentWorktree(input: DevelopmentPreparationInput = 
 
   run(executable, ["run", "dev:seed", "--if-missing"], {
     ...options,
-    env: { ...process.env, OPENBOT_DEV_INSTANCE_ID: instanceId },
+    env: { ...process.env, BREWBOT_DEV_INSTANCE_ID: instanceId },
   });
   run(executable, ["run", "marketplace:seed:local"], options);
   return stateOutcome;
@@ -196,7 +196,7 @@ export function assertSupportedBunVersion(version: string): void {
   if (version === supportedBunVersion) return;
 
   throw new Error(
-    `Unsupported Bun ${version}. OpenBot development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/openbot-hub/openbot#development, then retry.`,
+    `Unsupported Bun ${version}. BrewBot development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/openbot-hub/openbot#development, then retry.`,
   );
 }
 

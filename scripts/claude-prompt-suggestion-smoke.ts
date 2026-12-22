@@ -9,7 +9,7 @@ import { observedQuery, removeRun, startClaudeAgent } from "./claude-agent-harne
 
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const MODEL = argument("model") ?? "claude-haiku-5-5";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-prompt-suggestion-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-prompt-suggestion-smoke");
 const SUGGESTION_WAIT_MS = 120_000;
 const PROMPTS = [
   "I want to make a Python virtual environment. Reply in one short sentence: what is step 1 of 4? Do not use tools.",

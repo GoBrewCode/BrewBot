@@ -262,6 +262,14 @@ import {
 import type { AvatarImageDecoder } from "./agent/avatar-file";
 import { backgroundModel, withBackgroundEffort } from "./agent/background-model";
 import { BootRecovery } from "./agent/boot-recovery";
+import {
+  type AgentFeedback,
+  type AgentMessageSteer,
+  type AgentServerClaims,
+  BrewBotToolRouter,
+  type McpServerOwnerHooks,
+  type OwnTurnReason,
+} from "./agent/brewbot-tool-router";
 import type { AgentBrowserProfiles } from "./agent/browser-profile-tool";
 import { BrowserUploads } from "./agent/browser-uploads";
 import type { ChatVisualPreviewHost } from "./agent/chat-visual-preview";
@@ -337,14 +345,6 @@ import {
   workflowProvider,
 } from "./agent/model-choice";
 import { providerCanRun } from "./agent/model-tools";
-import {
-  type AgentFeedback,
-  type AgentMessageSteer,
-  type AgentServerClaims,
-  BrewBotToolRouter,
-  type McpServerOwnerHooks,
-  type OwnTurnReason,
-} from "./agent/openbot-tool-router";
 import { PlanContinuation } from "./agent/plan-continuation";
 import { ProfileClients } from "./agent/profile-clients";
 import {

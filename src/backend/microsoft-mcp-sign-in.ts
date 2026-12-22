@@ -17,7 +17,7 @@ export interface MicrosoftSignIn {
 }
 
 export function microsoftSignIn(env: NodeJS.ProcessEnv = process.env): MicrosoftSignIn | null {
-  const clientId = env.OPENBOT_MICROSOFT_CLIENT_ID?.trim() || MICROSOFT_CLIENT_ID;
+  const clientId = env.BREWBOT_MICROSOFT_CLIENT_ID?.trim() || MICROSOFT_CLIENT_ID;
   if (!UUID_PATTERN.test(clientId)) return null;
   return { clientId };
 }

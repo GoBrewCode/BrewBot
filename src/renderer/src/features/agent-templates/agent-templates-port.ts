@@ -16,7 +16,7 @@ export interface AgentTemplateInstallCalls {
 }
 
 export function agentTemplatesPort(): AgentTemplatesPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export function serverAgentTemplatePublishCalls(

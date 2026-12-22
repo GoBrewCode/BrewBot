@@ -20,7 +20,7 @@ import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-s
 import { SignalIngress } from "../src/main/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "ingress-combined-tickets-e2e");
+const OUT = join(ROOT, ".brewbot-build", "ingress-combined-tickets-e2e");
 const BOT_ID = "777000222";
 const SLACK_APP_ID = "A0INGRESS1";
 const SLACK_SIGNING_SECRET = randomBytes(24).toString("base64url");

@@ -7,9 +7,9 @@ export function installOrganizer(origin: string, play: typeof playRoomAudio) {
     deviceId: "default",
     groupId: "openbot-call",
     kind: "audioinput",
-    label: "OpenBot test microphone",
+    label: "BrewBot test microphone",
   } as const;
-  const output = { ...descriptor, kind: "audiooutput", label: "OpenBot test speaker" };
+  const output = { ...descriptor, kind: "audiooutput", label: "BrewBot test speaker" };
   const query = navigator.permissions.query.bind(navigator.permissions);
   const microphonePermission = Object.assign(new EventTarget(), {
     name: "microphone",

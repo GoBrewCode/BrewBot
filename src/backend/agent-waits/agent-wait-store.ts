@@ -2,6 +2,7 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { AgentWait } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   databaseRow,
   databaseRows,
@@ -10,7 +11,6 @@ import {
   requiredStringColumn,
 } from "../database/database-rows";
 import { cachedStatement } from "../database/statement-cache";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export class AgentWaitError extends Error {}
 

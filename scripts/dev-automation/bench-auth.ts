@@ -103,7 +103,7 @@ interface SignInResult {
 }
 
 const SIGN_IN_EXPRESSION = `(async () => {
-  const auth = window.openbot.auth;
+  const auth = window.brewbot.auth;
   const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let state = await auth.getState();
   for (let tries = 0; tries < 240 && (state.status === "loading" || state.status === "signing_in"); tries += 1) {

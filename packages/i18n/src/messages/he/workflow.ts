@@ -777,6 +777,6 @@ export const messages = {
   "workflow.builder.change.removed": "הוסר",
   "workflow.builder.change.linked": "חובר",
   "workflow.page.failed": "BrewBot לא הצליח לבצע את הפעולה. יש לנסות שוב.",
-  "workflow.page.needsNewerApp": "בתהליך העבודה הזה יש שלבים מ-OpenBot חדש יותר. יש לעדכן את BrewBot כדי לשנות אותו.",
+  "workflow.page.needsNewerApp": "בתהליך העבודה הזה יש שלבים מ-BrewBot חדש יותר. יש לעדכן את BrewBot כדי לשנות אותו.",
   "workflow.page.manageOnly": "כדי לשנות את תהליך העבודה הזה, נדרשת ההרשאה ״Can manage״ בכל אחד מהסוכנים שלו.",
 } as const satisfies PartialTranslation<typeof source>;

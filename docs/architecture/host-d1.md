@@ -164,7 +164,7 @@ table. So the capture records these writes too:
 
 `bun run test:host-d1-capture` (`apps/auth-api/scripts/host-d1-capture-e2e.ts`) applies the real
 migrations to a local main D1 and a local `openbot-hosts`, and writes
-`.openbot-build/host-d1-capture/report.json`. It checks that:
+`.brewbot-build/host-d1-capture/report.json`. It checks that:
 
 - The migration makes the gate off, and the main D1 has the 69 triggers and no other `host_d1_`
   trigger.
@@ -271,7 +271,7 @@ The E2E tests use the test D1 adapter `apps/auth-api/scripts/sqlite-d1.ts`. With
 `HOST_D1_CAPTURE=on`, it turns the capture on in each database that it wraps. `bun run
 test:host-d1-capture-writes` (`apps/auth-api/scripts/host-d1-capture-writes-e2e.ts`) runs the E2E
 scripts that write host tables with this switch on, and writes
-`.openbot-build/host-d1-capture-writes/report.json`. It also runs `session-idle-expiry-e2e.ts` and
+`.brewbot-build/host-d1-capture-writes/report.json`. It also runs `session-idle-expiry-e2e.ts` and
 `host-list-copy-e2e.ts` (Node) with the capture on in their local D1, and a company sign-in check.
 The changed checks that no E2E path reaches are in [Not confirmed](#not-confirmed).
 
@@ -455,7 +455,7 @@ membership is still on `HOST_DB` is refused at once. The control plane reads no 
 ### Check
 
 `bun run api:host-d1:check` (`apps/auth-api/scripts/host-d1-check.ts`; add `--env test` for the test
-Worker) writes `.openbot-build/host-d1-check/report.json`. It runs only read-only SQL through
+Worker) writes `.brewbot-build/host-d1-check/report.json`. It runs only read-only SQL through
 `wrangler d1 execute`:
 
 - On the main D1: the `host_d1_capture` row (by its key), and `max` and `min` of `change_id` in
@@ -580,7 +580,7 @@ main bookmarks and the `HOST_DB` session gets only `HOST_DB` bookmarks.
 `bun run test:host-d1-bookmarks` (`apps/auth-api/scripts/host-d1-bookmarks-e2e.ts`) runs the real
 Worker handler with a local main D1 and a local `openbot-hosts`, each with a primary and a replica
 that lags. The two databases give bookmarks in different ranges. It writes
-`.openbot-build/host-d1-bookmarks/report.json` and checks that:
+`.brewbot-build/host-d1-bookmarks/report.json` and checks that:
 
 - A write on the main D1 returns only the main header. A client that sends only the main bookmark
   reads its write while the main replica lags, and makes no `HOST_DB` call.
@@ -626,7 +626,7 @@ The scan fails when a crossing is not listed, when an entry does not match a sta
 is kept, when a `writeModeTest` has no E2E script or no package script, or when `HostD1Mode` has a
 `write` mode while a kept entry without `writeModeTest` or a pending entry remains. This last check
 is the guard for the host writes, as the mixed-batch check (`routedBatch`) is for Apps D1. It writes
-`.openbot-build/host-d1-statements/report.json` with each crossing, its tables, its lines and its
+`.brewbot-build/host-d1-statements/report.json` with each crossing, its tables, its lines and its
 state.
 
 ### Moved reads
@@ -771,7 +771,7 @@ one main D1. A trigger on the local `HOST_DB` makes the second write fail. It ch
 - A failed company user write keeps the user without a company user, and a retry completes the
   company user with the same user and no second user.
 
-It writes `.openbot-build/host-d1-ordered-writes/report.json`.
+It writes `.brewbot-build/host-d1-ordered-writes/report.json`.
 
 #### Company sign-in in `write` mode
 
@@ -859,7 +859,7 @@ that file again. With the option, the host rows are only on `HOST_DB`, and the t
   completes it with no second user.
 - A failed connection test batch on `HOST_DB` changes no connection or domain row.
 
-It writes `.openbot-build/host-d1-write-company-sign-in/report.json`.
+It writes `.brewbot-build/host-d1-write-company-sign-in/report.json`.
 
 #### Mobile link writes in `write` mode
 
@@ -935,7 +935,7 @@ stops the Worker before a step or runs a revoke between two steps. It checks tha
 - A failed main step of `closeAccount` keeps the links revoked and the user not deleted, and puts
   the job back in the queue. The next lease deletes the user and leaves no live session.
 
-It writes `.openbot-build/host-d1-mobile-revoke-order/report.json`.
+It writes `.brewbot-build/host-d1-mobile-revoke-order/report.json`.
 
 #### Main guard writes in `write` mode
 
@@ -1153,7 +1153,7 @@ Worker before a step, or changes a row between the main read and the host write.
 - A revoke between the two main reads of `startSession` ends the new row and gives 401. A stop
   after the host batch and a retry give the same live session.
 
-It writes `.openbot-build/host-d1-main-guard/report.json`.
+It writes `.brewbot-build/host-d1-main-guard/report.json`.
 
 #### Auth event outbox in `write` mode
 
@@ -1329,7 +1329,7 @@ With the gate on, each host row statement runs on the `HOST_DB` primary and not 
 the flows give the same results as with the gate off, and the Signal cron sends the host outbox
 event. The only host table statements on the main D1 are the main prunes of `remote_sessions`.
 Both crons delete the expired remote session on the `HOST_DB` primary with a bounded `LIMIT`, and
-the credit sweeps read the server owner on the `HOST_DB` primary. The report is `.openbot-build/host-d1-write-outer-wiring/report.json`.
+the credit sweeps read the server owner on the `HOST_DB` primary. The report is `.brewbot-build/host-d1-write-outer-wiring/report.json`.
 
 `bun run test:host-d1-auth-event-outbox` runs the two crons with the local D1 adapter. With the gate
 off (no `HOST_DB`; `HOST_DB` with no host member; `HOST_DB` with the production
@@ -1432,7 +1432,7 @@ check fails when the read uses the main D1. Without the option, the test runs th
 sees no statement and no session on the host database, and compares the main SQL with
 `host-d1-write-stale-reads.unset.json`. `--write-baseline` writes that file again. The test also
 checks that no write path opens a `first-unconstrained` session on `HOST_DB`. The report is
-`.openbot-build/host-d1-write-stale-reads/report.json`.
+`.brewbot-build/host-d1-write-stale-reads/report.json`.
 
 `bun run test:host-d1-write-host-writes` (`apps/auth-api/scripts/host-d1-write-host-writes-e2e.ts`)
 runs the 11 functions with two databases. The host rows are only on `HOST_DB`, and the main D1
@@ -1442,7 +1442,7 @@ checks write a parallel change on `HOST_DB` before the batch of `handOverHostKey
 `UPDATE` of `#storeSignalHome`. Without the option, the test runs the same functions, sees no
 statement on the host database, and compares the main SQL with
 `host-d1-write-host-writes.unset.json`. `--write-baseline` writes that file again. The report is
-`.openbot-build/host-d1-write-host-writes/report.json`.
+`.brewbot-build/host-d1-write-host-writes/report.json`.
 
 These read-only reads of `RemoteControlPlane` read `HOST_DB` in `write` mode:
 
@@ -1509,7 +1509,7 @@ session and fails when the read goes to the main D1 or to a `HOST_DB` replica se
 `licenseChanged` check fails when a database gets an owner hosts read or a host state is
 invalidated. Without the option, the test runs the same functions, sees no statement
 on the host database, and compares the main SQL with `host-d1-write-host-reads.unset.json`.
-`--write-baseline` writes that file again. The report is `.openbot-build/host-d1-write-host-reads/report.json`.
+`--write-baseline` writes that file again. The report is `.brewbot-build/host-d1-write-host-reads/report.json`.
 
 Still blocked:
 
@@ -1582,7 +1582,7 @@ batch path on the same split databases. It checks that:
 - `pruneDeliveredHostAuthEvents` deletes the delivered events at and after the age limit, keeps
   pending and newer events, and a second run deletes no row.
 
-It writes `.openbot-build/host-d1-auth-event-outbox/report.json`.
+It writes `.brewbot-build/host-d1-auth-event-outbox/report.json`.
 
 #### Account session revoke in `write` mode
 
@@ -1681,7 +1681,7 @@ on. It checks that:
 - The sweep reads and the scope reads use indexes (`EXPLAIN QUERY PLAN` has no table scan of
   `remote_sessions` or `auth_sessions`).
 
-It writes `.openbot-build/host-d1-account-revoke-sweep/report.json`.
+It writes `.brewbot-build/host-d1-account-revoke-sweep/report.json`.
 
 #### All kept writes
 
@@ -1743,7 +1743,7 @@ one main D1. It checks that:
 - After a stop between step 3 and step 4, a later retry ends each session at the time of the first
   copy, and a second retry adds no event for a session that the copy ended.
 
-It writes `.openbot-build/host-d1-truth-copy-order/report.json`.
+It writes `.brewbot-build/host-d1-truth-copy-order/report.json`.
 
 #### RemoteControlPlane in `write` mode
 
@@ -1814,7 +1814,7 @@ With the gate on, each host statement runs on the `HOST_DB` primary, the events 
 `host_auth_events`, no session of one database gets a bookmark of the other database, the object
 stores the source, an older `HOST_DB` snapshot after the switch is refused, and a main snapshot after
 a `HOST_DB` copy keeps the session. The report is
-`.openbot-build/host-d1-write-rcp-wiring/report.json`.
+`.brewbot-build/host-d1-write-rcp-wiring/report.json`.
 
 #### Host removal and owner change
 

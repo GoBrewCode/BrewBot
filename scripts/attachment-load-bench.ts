@@ -10,7 +10,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const label = process.argv.find((argument) => argument.startsWith("--label="))?.slice("--label=".length) ?? "run";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/attachment-load-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/attachment-load-bench");
 const APP_VERSION = "0.0.0-bench";
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const ROUND_TRIP_MS = Number(process.env.BENCH_ROUND_TRIP_MS ?? 100);
@@ -70,7 +70,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");

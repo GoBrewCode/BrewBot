@@ -9,7 +9,7 @@ import { AttachmentFiles, type StoredAttachment } from "../src/backend/attachmen
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
 const repository = resolve(import.meta.dirname, "..");
-const directory = join(repository, ".openbot-build");
+const directory = join(repository, ".brewbot-build");
 const artifact = join(directory, "attachment-collision-e2e.json");
 const names = ["plain.txt", "File.txt", "file.txt", "File.txt", "ς.txt", "σ.txt", "ς.txt", "σ.txt"];
 const digest = (data: Uint8Array) => createHash("sha256").update(data).digest("hex");

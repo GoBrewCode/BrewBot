@@ -7,7 +7,7 @@ import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-sandbox-blocked-warning-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-sandbox-blocked-warning-e2e");
 const MODEL = defaultProviderModel("claude");
 const VERSION = "2.1.348";
 const BWRAP_FAILURE = "bwrap: Failed to make / slave: Operation not permitted";

@@ -8,7 +8,7 @@ private let messageEvent = "onShortcutSend"
 /// while the app is open.
 public class ShortcutsModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("OpenBotShortcuts")
+    Name("BrewBotShortcuts")
 
     Events(openEvent, messageEvent)
 
@@ -39,7 +39,7 @@ public class ShortcutsModule: Module {
     }.runOnQueue(.main)
 
     Function("releaseMicrophoneHold") {
-      NotificationCenter.default.post(name: Notification.Name("run.openbot.voice.captureWillOpen"), object: nil)
+      NotificationCenter.default.post(name: Notification.Name("run.brewbot.voice.captureWillOpen"), object: nil)
     }
 
     OnStartObserving { [weak self] in

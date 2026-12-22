@@ -15,7 +15,7 @@ const run = promisify(execFile);
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SITE = resolve(ROOT, "apps/auth-api");
-const OUT = resolve(ROOT, ".openbot-build/agent-template-page-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/agent-template-page-e2e");
 const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const browserExecutable = option("browser-executable");
 

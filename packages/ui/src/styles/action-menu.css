@@ -56,7 +56,7 @@
   animation: ui-menu-in var(--ui-menu-duration) var(--ui-menu-ease) both;
 }
 
-:root[data-openbot-no-blur] {
+:root[data-brewbot-no-blur] {
   --ui-popover-frost: 100%;
 }
 
@@ -153,7 +153,7 @@
 
 .ui-action-menu:not([data-menu-layout="grid"])
   :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])
-  > svg:not(.openbot-icon, .ui-glyph-20, .ui-glyph-16) {
+  > svg:not(.brewbot-icon, .ui-glyph-20, .ui-glyph-16) {
   stroke-width: 2;
 }
 

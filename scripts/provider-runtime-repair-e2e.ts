@@ -11,7 +11,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-runtime-repair-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-repair-e2e");
 const WAIT_MS = 30_000;
 const VERSION = "999.0.0";
 const HOST = "codex-code-mode-host";

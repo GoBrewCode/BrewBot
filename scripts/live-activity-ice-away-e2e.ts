@@ -16,7 +16,7 @@ import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-activity-ice-away-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-ice-away-e2e");
 const STEP_DEADLINE_MS = 10_000;
 const SESSION = "fixture-session";
 const AGENT = "fixture-agent";

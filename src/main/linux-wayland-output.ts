@@ -14,8 +14,8 @@ import { x11CompositorRunning } from "./linux-x11-activation";
 
 const logger = createBrewBotLogger("main");
 
-const RESTART_MARKER = "OPENBOT_XWAYLAND_RESTART";
-const LAUNCHER_PLATFORM_MARKER = "OPENBOT_XWAYLAND_LAUNCHER_PLATFORM";
+const RESTART_MARKER = "BREWBOT_XWAYLAND_RESTART";
+const LAUNCHER_PLATFORM_MARKER = "BREWBOT_XWAYLAND_LAUNCHER_PLATFORM";
 const ABOVE_APPS_OVER_LAUNCHER_FILE = "above-apps-xwayland-over-launcher";
 export type XWaylandRestartReason = "monitor" | "above-apps" | "software-rendering";
 export type AboveAppsFeature = "agent-dock" | "dynamic-island";

@@ -50,7 +50,7 @@ write_files:
   - path: /etc/systemd/system/openbot-ci-runner.service
     content: |
       [Unit]
-      Description=OpenBot CI ephemeral runner
+      Description=BrewBot CI ephemeral runner
       Requires=dev-vdb.device
       After=dev-vdb.device
       [Service]
@@ -62,7 +62,7 @@ write_files:
     permissions: "0440"
     content: "runner ALL=(ALL) NOPASSWD:ALL\n"
 runcmd:
-  - [bash, -euxc, '/root/openbot-ci-provision $RUNNER_VERSION $RUNNER_SHA256 && rm /root/openbot-ci-provision && echo OPENBOT_CI_IMAGE_READY > /dev/ttyS0']
+  - [bash, -euxc, '/root/openbot-ci-provision $RUNNER_VERSION $RUNNER_SHA256 && rm /root/openbot-ci-provision && echo BREWBOT_CI_IMAGE_READY > /dev/ttyS0']
 power_state:
   mode: poweroff
   condition: true
@@ -89,7 +89,7 @@ timeout 30m qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 8 -m 8192 \
   -netdev tap,id=n0,ifname=ocitap0,script=no,downscript=no -device virtio-net-pci,netdev=n0,mac=52:54:00:88:00:fa \
   -serial "file:$WORK/console.log" -monitor none -display none || true
 
-if ! grep -q OPENBOT_CI_IMAGE_READY "$WORK/console.log"; then
+if ! grep -q BREWBOT_CI_IMAGE_READY "$WORK/console.log"; then
   cp "$WORK/console.log" "$STATE/last-failed-build.console.log"
   tail -50 "$WORK/console.log"
   exit 1

@@ -10,7 +10,7 @@ import { For, Show } from "solid-js";
 import { ANDROID_APK_AVAILABLE } from "../../lib/android-apk";
 import { CHROME_EXTENSION } from "../../lib/browser-extension";
 import { DOWNLOAD_PLATFORM_ORDER, DOWNLOAD_PLATFORMS } from "../../lib/download-platforms";
-import { EXTERNAL_LINK_REL, OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_ANDROID_APK_LINK } from "../../lib/landing-links";
+import { BREWBOT_ALTERNATE_DOWNLOAD_LINKS, BREWBOT_ANDROID_APK_LINK, EXTERNAL_LINK_REL } from "../../lib/landing-links";
 import { MOBILE_APP_ORDER, MOBILE_APPS } from "../../lib/mobile-apps";
 import { createLandingReveal } from "./createLandingReveal";
 import { LandingIcon } from "./LandingIcon";
@@ -91,7 +91,7 @@ export function DownloadSection() {
                   </a>
                   <a
                     class="landing-download-action landing-download-action-alternate"
-                    href={OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos}
+                    href={BREWBOT_ALTERNATE_DOWNLOAD_LINKS.macos}
                   >
                     {text().intelMac}
                     <LandingIcon name="download" class="landing-download-action-icon" />
@@ -164,7 +164,7 @@ export function DownloadSection() {
                           </a>
                           <a
                             class="landing-download-action landing-download-action-alternate"
-                            href={OPENBOT_ANDROID_APK_LINK}
+                            href={BREWBOT_ANDROID_APK_LINK}
                           >
                             {text().apk}
                             <LandingIcon name="download" class="landing-download-action-icon" />

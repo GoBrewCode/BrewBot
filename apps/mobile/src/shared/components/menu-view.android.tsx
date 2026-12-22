@@ -23,6 +23,7 @@ import {
   AtSign,
   Bell,
   BellOff,
+  type BrewBotIcon,
   Calendar,
   ChartColumn,
   Check,
@@ -63,7 +64,6 @@ import {
   Minimize2,
   Monitor,
   MousePointerClick,
-  type OpenBotIcon,
   Palette,
   Pause,
   Pencil,
@@ -95,7 +95,7 @@ import {
 
 export type { MenuAction, MenuComponentRef } from "@expo/ui/community/menu";
 
-const ICONS: Partial<Record<string, OpenBotIcon>> = {
+const ICONS: Partial<Record<string, BrewBotIcon>> = {
   archivebox: Archive,
   "arrow.clockwise": RotateCw,
   bolt: Zap,

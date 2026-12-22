@@ -138,7 +138,7 @@ try {
   process.exitCode = 1;
 } finally {
   await stopClients(clients);
-  const output = resolve(import.meta.dirname, "../.openbot-build/pi-long-instructions-e2e");
+  const output = resolve(import.meta.dirname, "../.brewbot-build/pi-long-instructions-e2e");
   process.stdout.write(await writeProviderReport(output, report));
   await rm(root, { force: true, recursive: true });
 }

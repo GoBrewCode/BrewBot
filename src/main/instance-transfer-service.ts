@@ -199,8 +199,8 @@ export interface MemberPreferences<Id> {
   folderPins: { kind: SidebarPinKind; id: Id }[];
 }
 const UPLOAD_TTL_MS = 30 * 60_000;
-const SKILL_STAGING = ".openbot/import-skills";
-const WORKSPACE_SKIPPED = [".openbot", ...MANAGED_SKILL_FOLDERS];
+const SKILL_STAGING = ".brewbot/import-skills";
+const WORKSPACE_SKIPPED = [".brewbot", ...MANAGED_SKILL_FOLDERS];
 const AVATAR_EXTENSIONS: Record<AvatarImageInput["mimeType"], string> = {
   "image/png": "png",
   "image/jpeg": "jpg",

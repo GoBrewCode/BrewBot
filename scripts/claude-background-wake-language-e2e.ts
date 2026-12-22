@@ -21,7 +21,7 @@ import {
 import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-background-wake-language-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-background-wake-language-e2e");
 const REMINDER = "A background task notification woke you.";
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-background-wake-language-"));
 const userData = join(root, "user-data");
@@ -152,8 +152,8 @@ await new Promise<void>((done) => api.listen(0, "127.0.0.1", done));
 
 process.env.HOME = home;
 process.env.CLAUDE_CONFIG_DIR = join(home, ".claude");
-process.env.OPENBOT_CLAUDE_PATH =
-  process.env.OPENBOT_E2E_CLAUDE_CLI ??
+process.env.BREWBOT_CLAUDE_PATH =
+  process.env.BREWBOT_E2E_CLAUDE_CLI ??
   (existsSync(BUNDLED_CLI) ? BUNDLED_CLI : join(homedir(), ".local", "bin", "claude"));
 const address = api.address();
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`;
@@ -167,7 +167,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -302,7 +302,7 @@ const report: {
   passed: boolean;
   failures: string[];
   error?: string;
-} = { cli: process.env.OPENBOT_CLAUDE_PATH, requests: sent, shownTexts: [], passed: false, failures: [] };
+} = { cli: process.env.BREWBOT_CLAUDE_PATH, requests: sent, shownTexts: [], passed: false, failures: [] };
 
 const database = new BrewBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
@@ -343,7 +343,7 @@ try {
   for (const [index, wake] of wakes().entries())
     if (!wake.reminder) report.failures.push(`wake ${index + 1}: the request had no reply-language reminder.`);
   for (const item of sent.filter((request) => request.kind !== "wake" && request.reminder))
-    report.failures.push(`${item.kind}: an OpenBot prompt or tool result got the background wake reminder.`);
+    report.failures.push(`${item.kind}: an BrewBot prompt or tool result got the background wake reminder.`);
   if (report.shownTexts.some((text) => text.includes(REMINDER)))
     report.failures.push("the chat shows the reminder text to the user.");
   report.passed = report.failures.length === 0;

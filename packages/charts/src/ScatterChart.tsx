@@ -308,11 +308,11 @@ export function ScatterChart(props: ScatterChartProps) {
   const tableFormats = (): Record<string, ChartValueFormat> => (props.formatX ? { [props.x]: props.formatX } : {});
 
   return (
-    <figure class="openbot-chart openbot-chart-scatter" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart brewbot-chart-scatter" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={showLegend(props)} series={series} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -328,21 +328,21 @@ export function ScatterChart(props: ScatterChartProps) {
         <Show
           when={props.loading !== true}
           fallback={
-            <svg class="openbot-chart-scatter-skeleton" width="100%" height="100%" aria-hidden="true">
+            <svg class="brewbot-chart-scatter-skeleton" width="100%" height="100%" aria-hidden="true">
               <For each={SKELETON_DOTS}>{(dot) => <circle cx={dot.cx} cy={dot.cy} r={dot.r} />}</For>
             </svg>
           }
         >
           <Show when={layout().right > layout().left && layout().bottom > layout().top}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <For each={gridLines()} keyed={false}>
                 {(line) => (
-                  <line class="openbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
+                  <line class="brewbot-chart-grid-line" x1={line().x1} x2={line().x2} y1={line().y1} y2={line().y2} />
                 )}
               </For>
               <g
                 class={[
-                  "openbot-chart-scatter-points",
+                  "brewbot-chart-scatter-points",
                   { "is-hovering": isActive(), "is-blurred": isActive() && blurred() },
                 ]}
               >
@@ -350,9 +350,9 @@ export function ScatterChart(props: ScatterChartProps) {
                   {(entry) => (
                     <circle
                       class={[
-                        "openbot-chart-scatter-point",
+                        "brewbot-chart-scatter-point",
                         {
-                          "openbot-chart-scatter-enter": enters(),
+                          "brewbot-chart-scatter-enter": enters(),
                           "is-dimmed": series.isDimmed(entry().point.key),
                         },
                       ]}
@@ -368,7 +368,7 @@ export function ScatterChart(props: ScatterChartProps) {
               <Show when={active()}>
                 {(entry) => (
                   <circle
-                    class="openbot-chart-scatter-active"
+                    class="brewbot-chart-scatter-active"
                     cx={entry().cx}
                     cy={entry().cy}
                     r={entry().r * ACTIVE_SCALE}
@@ -377,17 +377,17 @@ export function ScatterChart(props: ScatterChartProps) {
                 )}
               </Show>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <For each={tickLabels()} keyed={false}>
                 {(label) => (
-                  <span class="openbot-chart-tick" style={label().style}>
+                  <span class="brewbot-chart-tick" style={label().style}>
                     {label().text}
                   </span>
                 )}
               </For>
               <For each={axisTitles()} keyed={false}>
                 {(label) => (
-                  <span class="openbot-chart-scatter-axis-title" style={label().style}>
+                  <span class="brewbot-chart-scatter-axis-title" style={label().style}>
                     {label().text}
                   </span>
                 )}

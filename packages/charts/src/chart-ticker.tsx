@@ -41,14 +41,14 @@ function TickerSlot(props: { segments: readonly TickerSegment[]; index: number }
   );
 
   return (
-    <span class="openbot-chart-ticker-slot" style={{ width: slotWidth(width()) }}>
+    <span class="brewbot-chart-ticker-slot" style={{ width: slotWidth(width()) }}>
       <span
         ref={stack}
-        class="openbot-chart-ticker-stack"
+        class="brewbot-chart-ticker-stack"
         style={{ transform: stackTransform(active(), props.segments.length) }}
       >
         <For each={props.segments} keyed={false}>
-          {(segment) => <span class="openbot-chart-ticker-item">{segment().value}</span>}
+          {(segment) => <span class="brewbot-chart-ticker-item">{segment().value}</span>}
         </For>
       </span>
     </span>
@@ -65,7 +65,7 @@ export function DateTicker(props: { labels: readonly string[]; index: number }) 
 
   return (
     <Show when={rolls()} fallback={props.labels[props.index] ?? ""}>
-      <span class="openbot-chart-ticker">
+      <span class="brewbot-chart-ticker">
         <For each={columns()} keyed={false}>
           {(segments) => <TickerSlot segments={segments()} index={props.index} />}
         </For>

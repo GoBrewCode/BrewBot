@@ -27,7 +27,7 @@ below.
   loading windows. Its endpoint argument must be a direct `IPC_ENDPOINTS.group.name` reference;
   do not use a string literal or an intermediate variable. Handlers do not name channels; groups do.
 - Add a channel in one change across `ipc-endpoints.ts`, `src/main/ipc/`, `src/preload/index.ts`
-  and `src/renderer/src/preview/mock-openbot.ts`. See
+  and `src/renderer/src/preview/mock-brewbot.ts`. See
   [contract rules](../../packages/contracts/AGENTS.md) for coverage, including the untyped preload.
 
 A Unix socket path holds at most 103 characters on macOS, and a worktree dev profile path can be
@@ -81,7 +81,7 @@ Keep `index.ts` as the dispatcher and lifecycle module. Do not move these respon
 | `main-window.ts` | Every `BrowserWindow`, renderer URLs, menu, bounds recorder |
 | `main-window-state.ts` | Reading, resolving and debounce-writing saved window position |
 | `teardown-registry.ts` | Shutdown sequence |
-| `development-remote-bootstrap.ts` | Dev-only `OPENBOT_DEV_REMOTE_ROLE` account and connection |
+| `development-remote-bootstrap.ts` | Dev-only `BREWBOT_DEV_REMOTE_ROLE` account and connection |
 | `session-configuration.ts` | Renderer CSP, bundle protocol, permissions, attachment/avatar/logo protocols |
 | `renderer-forwarders.ts` | Service events sent to the renderer |
 | `ipc/*-handlers.ts` | IPC endpoints by domain |

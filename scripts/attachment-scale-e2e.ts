@@ -10,15 +10,15 @@ import {
 import { base64ToBytes, bytesToBase64 } from "@brewbot/team-client/base64";
 import { Effect } from "effect";
 import { createRemoteFileSender } from "../packages/team-client/src/file-upload";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { StorageUsageScanner } from "../src/backend/storage-usage";
 import { fileResponse } from "../src/main/file-response";
 import { RemoteAttachmentCache } from "../src/main/remote-attachment-cache";
 
-const output = resolve(".openbot-build/attachment-scale");
+const output = resolve(".brewbot-build/attachment-scale");
 const messages = 25_000;
 const placements = 50_000;
 const createdAt = "2026-10-01T00:00:00.000Z";

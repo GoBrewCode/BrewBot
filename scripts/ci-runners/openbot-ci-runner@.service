@@ -1,5 +1,5 @@
 [Unit]
-Description=OpenBot CI runner slot %i
+Description=BrewBot CI runner slot %i
 Requires=openbot-ci-net.service
 After=openbot-ci-net.service
 StartLimitIntervalSec=0

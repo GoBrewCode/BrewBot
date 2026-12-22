@@ -3,7 +3,7 @@ import { sourceText, sourceTextValues } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { meetLine } from "@brewbot/team-client/meet-transcript";
 import { Schema } from "effect";
-import type { BrewBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { type MeetEntry, meetingContext } from "./meet-chat";
 
 const Detail = Schema.Trim.check(Schema.isNonEmpty(), Schema.isMaxLength(500));

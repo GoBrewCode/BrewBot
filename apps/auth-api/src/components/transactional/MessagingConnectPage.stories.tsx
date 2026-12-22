@@ -35,7 +35,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SlackReturnToOpenBot: Story = {
+export const SlackReturnToBrewBot: Story = {
   args: { openUrl: "openbot://slack-workspace?nonce=example&grant=example" },
 };
 
@@ -59,7 +59,7 @@ export const SlackUnknownError: Story = {
   args: { failure: "slack_something_new" },
 };
 
-export const DiscordReturnToOpenBot: Story = {
+export const DiscordReturnToBrewBot: Story = {
   args: { provider: "discord", text: DISCORD_TEXT, openUrl: "openbot://discord-guild?nonce=example&grant=example" },
 };
 

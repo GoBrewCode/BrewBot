@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient } from "../src/backend/agent-client";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-routine-session-open-retry-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-routine-session-open-retry-e2e");
 const FAKE = resolve(import.meta.dirname, "provider-fakes/agents/opencode-background-turn.ts");
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-routine-open-"));
 const userData = join(root, "user-data");
@@ -18,7 +18,7 @@ const fakeOpenCode = join(root, "opencode");
 const fakeLog = join(root, "opencode.jsonl");
 const holdNew = join(root, "hold-new");
 const failureMode = join(root, "failure-mode");
-const agentsRoot = join(home, "OpenBot", "Agents");
+const agentsRoot = join(home, "BrewBot", "Agents");
 
 const ROUTINE_WAITS_MS = new Set([5 * 60_000, 15 * 60_000, 30 * 60_000]);
 const SPEED = 300;
@@ -31,7 +31,7 @@ function fasterSetTimeout(...args: Parameters<typeof setTimeout>) {
 Object.defineProperty(globalThis, "setTimeout", { value: fasterSetTimeout, configurable: true, writable: true });
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 mkdirSync(home, { recursive: true });
 
 const { AcpAgentClient } = await import("../src/backend/acp-client");
@@ -42,7 +42,7 @@ const { providerFailure } = await import("../src/backend/provider-client-effects
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const loader = process.versions.bun ? "" : `--import ${JSON.stringify(import.meta.resolve("tsx"))}`;
 const WRAPPER = `#!/bin/sh

@@ -16,7 +16,7 @@ import { WATCH_SESSIONS_PER_USER, WatchSessions } from "../src/server/watch-sess
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "watch-sessions-e2e");
+const OUT = join(ROOT, ".brewbot-build", "watch-sessions-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const SIGNAL_URL = "wss://signal.example.test";
 const SIGNAL_HOMES = "a=wss://signal1.example.test/v1/signal,b=wss://signal2.example.test/v1/signal";

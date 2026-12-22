@@ -19,7 +19,7 @@ import { HttpMediaGateway, mediaGatewayFromBinding } from "../src/server/media-g
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "credit-media-e2e");
+const OUT = join(ROOT, ".brewbot-build", "credit-media-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const GATEWAY = "https://openbot-media-gateway.internal";
 const ACCOUNT = "https://account.test";

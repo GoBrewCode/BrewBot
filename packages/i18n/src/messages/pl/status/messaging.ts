@@ -74,7 +74,7 @@ export const messages = {
     "👋 *BrewBot jest połączony*\n\nNapisz tutaj, aby poprosić swoich agentów. WhatsApp Orchestrator odpowiada albo przekazuje pracę właściwemu agentowi.\n\nWyślij *stop*, aby zatrzymać prośbę.",
   "status.messaging.whatsappWelcomeDedicated":
     "👋 *BrewBot jest połączony*\n\nOsoby, na które pozwolisz w BrewBot, mogą już pisać na ten numer. Nowa osoba dostaje kod: zatwierdź go w BrewBot w sekcji Prośby.\n\nWyślij *stop*, aby zatrzymać prośbę.",
-  "status.messaging.whatsappOtherOpenBot":
+  "status.messaging.whatsappOtherBrewBot":
     "Z tym numerem WhatsApp jest połączony inny BrewBot, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj BrewBot, którego nie używasz.",
   "status.messaging.whatsappPaused":
     "BrewBot przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny BrewBot, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj BrewBot, którego nie używasz.",

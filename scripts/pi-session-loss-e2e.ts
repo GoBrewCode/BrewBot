@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-session-loss-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-session-loss-e2e");
 const MODEL = "fake/model";
 
 interface LogEntry {

@@ -92,7 +92,7 @@ export function desktopEventRoutinesApi(
   agentSecret = false,
   domain = false,
 ): EventRoutinesApi {
-  const events = window.openbot.events;
+  const events = window.brewbot.events;
   return {
     ...(recovery ? { listRuns: (input: ListEventRoutineRunsInput) => events.listRoutineRuns(input, serverId) } : {}),
     ...(tests ? { sendTestEvent: (input: EventRoutineRef) => events.sendTestEvent(input, serverId) } : {}),

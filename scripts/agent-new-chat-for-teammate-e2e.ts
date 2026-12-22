@@ -34,14 +34,14 @@ const { page } = session;
 page.on("pageerror", (error) => report.pageErrors.push(error.stack ?? error.message));
 
 const main = (agentId: string): Promise<ConversationSnapshot> =>
-  page.evaluate((id) => window.openbot.agent.readConversation(id), agentId);
+  page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId);
 const send = (agentId: string, text: string) =>
-  page.evaluate((input) => window.openbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
+  page.evaluate((input) => window.brewbot.agent.sendMessage({ ...input, clientMessageId: crypto.randomUUID() }), {
     agentId,
     text,
   });
 const allowNewChat = (agentId: string, allow: boolean) =>
-  page.evaluate((input) => window.openbot.agent.updateAgentNewChat(input), { agentId, allowNewChat: allow });
+  page.evaluate((input) => window.brewbot.agent.updateAgentNewChat(input), { agentId, allowNewChat: allow });
 const idle = (snapshot: ConversationSnapshot) => snapshot.activeTurnId === null;
 const markers = (snapshot: ConversationSnapshot) => snapshot.messages.filter(isContextResetMarker).length;
 const endsWithMarker = (snapshot: ConversationSnapshot) => {
@@ -83,8 +83,8 @@ async function step(name: string, body: (details: Details) => Promise<void>): Pr
   process.stdout.write(`${entry.passed ? "pass" : "FAIL"} ${name}${entry.error ? `: ${entry.error}` : ""}\n`);
 }
 
-const allowedBefore = (await page.evaluate((id) => window.openbot.agent.getAgentNewChat(id), to)).allowNewChat;
-const fromAllowedBefore = (await page.evaluate((id) => window.openbot.agent.getAgentNewChat(id), from)).allowNewChat;
+const allowedBefore = (await page.evaluate((id) => window.brewbot.agent.getAgentNewChat(id), to)).allowNewChat;
+const fromAllowedBefore = (await page.evaluate((id) => window.brewbot.agent.getAgentNewChat(id), from)).allowNewChat;
 
 try {
   await step("refused while the switch of the target is off", async (details) => {

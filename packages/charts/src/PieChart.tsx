@@ -169,11 +169,11 @@ export function PieChart(props: PieChartProps) {
   });
 
   return (
-    <figure class="openbot-chart openbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
-      <div class="openbot-chart-radial-body">
+    <figure class="brewbot-chart brewbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
+      <div class="brewbot-chart-radial-body">
         <div
           ref={measure}
-          class="openbot-chart-plot"
+          class="brewbot-chart-plot"
           style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
           role="img"
           aria-label={props.title}
@@ -190,7 +190,7 @@ export function PieChart(props: PieChartProps) {
         >
           <Show when={props.loading !== true} fallback={<ChartSkeleton kind="ring" />}>
             <Show when={frame().outer > 0}>
-              <svg class="openbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
+              <svg class="brewbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
                 <g transform={`translate(${frame().cx},${frame().cy})`}>
                   <For each={slices()} keyed={false}>
                     {(slice, index) => (
@@ -210,7 +210,7 @@ export function PieChart(props: PieChartProps) {
                 </g>
               </svg>
               <Show when={frame().inner > 0 && centerSize() >= MIN_CENTER}>
-                <div class="openbot-chart-labels" aria-hidden="true">
+                <div class="brewbot-chart-labels" aria-hidden="true">
                   <RadialCenter
                     x={frame().cx}
                     y={frame().cy}
@@ -281,7 +281,7 @@ function PieSliceMark(props: {
   };
   return (
     <path
-      class={["openbot-chart-pie-slice", { "is-faded": props.faded }]}
+      class={["brewbot-chart-pie-slice", { "is-faded": props.faded }]}
       d={path()}
       fill={props.slice.color}
       transform={shift()}

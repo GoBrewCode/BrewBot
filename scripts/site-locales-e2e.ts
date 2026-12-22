@@ -9,7 +9,7 @@ import { type Browser, chromium } from "playwright-core";
 const logger = createBrewBotLogger("site-locales-e2e");
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/site-locales");
+const OUT = resolve(ROOT, ".brewbot-build/site-locales");
 const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const browserExecutable = option("browser-executable");
 const givenOrigin = option("origin");

@@ -5,7 +5,7 @@ import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const pageCount = 5;
 const project = resolve(import.meta.dirname, "..");
-const output = join(project, ".openbot-build/meet-slow-page");
+const output = join(project, ".brewbot-build/meet-slow-page");
 const electron = join(project, "node_modules/.bin/electron");
 await mkdir(output, { recursive: true });
 

@@ -152,9 +152,9 @@ async function checkWelcome() {
   await closeSettings.click();
   const target = await page.evaluate(async (key) => {
     localStorage.removeItem(key);
-    const server = (await window.openbot.servers.list()).find((item) => item.active);
+    const server = (await window.brewbot.servers.list()).find((item) => item.active);
     if (!server) throw new Error("Select the development server.");
-    const [agent] = await window.openbot.agent.listAgents(server.id);
+    const [agent] = await window.brewbot.agent.listAgents(server.id);
     if (!agent) throw new Error("Create a development agent.");
     return { serverId: server.id, agentId: agent.id };
   }, welcomeKey);
@@ -162,7 +162,7 @@ async function checkWelcome() {
   const key = initial.shortcut?.code === "KeyJ" ? "u" : "j";
   const code = `Key${key.toUpperCase()}`;
   for (const first of [true, false]) {
-    await page.evaluate((target) => window.openbot.screenAsk.open(target), target);
+    await page.evaluate((target) => window.brewbot.screenAsk.open(target), target);
     const picker = await shownPicker();
     try {
       const change = picker.getByRole("button", { name: t("settings.shortcuts.change", { command: title }) });

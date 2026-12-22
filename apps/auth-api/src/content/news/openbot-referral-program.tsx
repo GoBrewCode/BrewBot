@@ -1,9 +1,9 @@
-export function OpenBotReferralProgram() {
+export function BrewBotReferralProgram() {
   return (
     <>
       <p>
-        Know someone who wants to run their own team of agents? Send them your OpenBot invite link. If they use it to
-        create a new account, they get 10% off the first payment on their first purchase of an OpenBot Hosted Server or
+        Know someone who wants to run their own team of agents? Send them your BrewBot invite link. If they use it to
+        create a new account, they get 10% off the first payment on their first purchase of an BrewBot Hosted Server or
         Commercial License. You earn billing credit equal to 10% of what they pay on eligible invoices, before tax.
       </p>
 
@@ -40,8 +40,8 @@ export function OpenBotReferralProgram() {
       </p>
 
       <p>
-        Eligible credit adds up across your referrals. When it reaches the threshold in your billing currency, OpenBot
-        adds it to your Stripe billing balance. You can use that balance only toward future OpenBot invoices. The
+        Eligible credit adds up across your referrals. When it reaches the threshold in your billing currency, BrewBot
+        adds it to your Stripe billing balance. You can use that balance only toward future BrewBot invoices. The
         threshold is $20 in USD, €17 in EUR, 67 zł in PLN, or R$100 in BRL.
       </p>
 
@@ -55,7 +55,7 @@ export function OpenBotReferralProgram() {
 
       <p>
         On desktop or web, go back to <strong>Invite friends</strong> to see who joined, who has a paid plan and how
-        much credit is waiting. If a payment is refunded or a dispute is lost, OpenBot reverses the corresponding credit
+        much credit is waiting. If a payment is refunded or a dispute is lost, BrewBot reverses the corresponding credit
         up to the amount that remains. If your friend pays with a card you have also used, the referral ends. They lose
         the discount, and any credit from that referral still waiting to be added is forfeited.
       </p>

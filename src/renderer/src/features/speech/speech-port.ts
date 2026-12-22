@@ -22,5 +22,5 @@ export interface SpeechPort {
 }
 
 export function speechPort(): SpeechPort {
-  return window.openbot;
+  return window.brewbot;
 }

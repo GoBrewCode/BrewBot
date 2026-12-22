@@ -1875,7 +1875,7 @@
     transform 480ms var(--brewbot-ease-out);
 }
 
-:root[data-openbot-color-scheme="light"] .email-dictation-glow {
+:root[data-brewbot-color-scheme="light"] .email-dictation-glow {
   mix-blend-mode: multiply;
 }
 

@@ -21,7 +21,7 @@ import { WorkflowTriggers, workflowScheduleDueAt } from "../src/backend/workflow
 import { fixtureText, openFixture } from "./routine-scheduler-fixture";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "routine-due-revalidation-e2e");
+const OUT = join(ROOT, ".brewbot-build", "routine-due-revalidation-e2e");
 const DEADLINE_MS = 10_000;
 const OUTPUT_BYTES = 256 * 1024;
 const CRASH_EXIT = 86;

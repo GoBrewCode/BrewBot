@@ -13,7 +13,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent, writeProviderReport } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-prompt-suggestion-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-prompt-suggestion-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-pi-prompt-suggestion-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -24,7 +24,7 @@ const PROVIDER = "openrouter";
 const MODEL = "fake/suggest";
 
 process.env.HOME = home;
-process.env.OPENBOT_PI_PATH = executable;
+process.env.BREWBOT_PI_PATH = executable;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
 mkdirSync(home, { recursive: true });
 mkdirSync(piDirectory, { recursive: true });
@@ -34,7 +34,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {

@@ -7,7 +7,7 @@ import { Schema } from "effect";
 import { freePort } from "./local-ports";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "activity-truth");
+const OUT = join(ROOT, ".brewbot-build", "activity-truth");
 const KEY_ID = "activity-truth-1";
 const PROBE_MODULE = "activity-truth-probe.js";
 const PROBE_PREFIX = "/__activity-truth";

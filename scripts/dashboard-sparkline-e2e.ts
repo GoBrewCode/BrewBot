@@ -5,7 +5,7 @@ import { translateFor } from "@brewbot/i18n";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { argument, writeReport } from "./channel-e2e-support";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/dashboard-sparkline-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/dashboard-sparkline-e2e");
 const storybook = argument("storybook");
 assert.ok(storybook, "Pass --storybook=<url> with the URL that `bun run storybook` reports.");
 const t = translateFor("en");
@@ -157,7 +157,7 @@ async function inspect(page: Page) {
     await reading(other, index + 1, amount);
     if (bar)
       assert.ok(
-        await other.locator(".openbot-chart-sparkline-focus.is-visible").getAttribute("d"),
+        await other.locator(".brewbot-chart-sparkline-focus.is-visible").getAttribute("d"),
         "Mark the selected bar, including zero.",
       );
     await reading(tile, 14, "$7,800");
@@ -336,7 +336,7 @@ async function originalTrends(page: Page) {
 
 async function grid(page: Page) {
   await openStory(page, "charts-sparkline--dense-grid");
-  const plots = page.locator(".openbot-chart-sparkline-plot");
+  const plots = page.locator(".brewbot-chart-sparkline-plot");
   await plots.nth(199).locator("svg").waitFor({ timeout: 155000 });
   assert.equal(await plots.count(), 200);
   assert.equal(await page.locator(".compact-story-tiles table").count(), 0);

@@ -1,13 +1,13 @@
 import {
+  BREWBOT_AGENT_TEMPLATE_PATH_PREFIX,
   createAgentTemplateShareUrl,
-  OPENBOT_AGENT_TEMPLATE_PATH_PREFIX,
   parseAgentTemplateUrl,
 } from "@brewbot/contracts/agent-template-links";
 import { createWebAppEmailUrl, parseBrewBotEmailUrl } from "@brewbot/contracts/email-links";
 import { parseInviteUrl, selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
 import {
+  BREWBOT_MCP_INSTALL_PATH,
   type McpInstallRequest,
-  OPENBOT_MCP_INSTALL_PATH,
   parseMcpInstallUrl,
 } from "@brewbot/contracts/mcp-install-links";
 import { parseMobileConnectUrl } from "@brewbot/contracts/mobile-connect";
@@ -102,9 +102,9 @@ export function redirectIncomingLink(path: string, initial: boolean): string | n
     const url = new URL(path, "https://openbot.run");
     if (
       url.pathname !== "/join" &&
-      url.pathname !== OPENBOT_MCP_INSTALL_PATH &&
+      url.pathname !== BREWBOT_MCP_INSTALL_PATH &&
       !url.pathname.startsWith("/plugins/") &&
-      !url.pathname.startsWith(OPENBOT_AGENT_TEMPLATE_PATH_PREFIX)
+      !url.pathname.startsWith(BREWBOT_AGENT_TEMPLATE_PATH_PREFIX)
     )
       return path;
     path = url.toString();

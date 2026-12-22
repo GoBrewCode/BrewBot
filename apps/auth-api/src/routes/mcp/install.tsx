@@ -1,7 +1,7 @@
 import {
+  BREWBOT_MCP_INSTALL_ORIGIN,
+  BREWBOT_MCP_INSTALL_PATH,
   type McpInstallRequest,
-  OPENBOT_MCP_INSTALL_ORIGIN,
-  OPENBOT_MCP_INSTALL_PATH,
   parseMcpInstallUrl,
 } from "@brewbot/contracts/mcp-install-links";
 import { createFileRoute } from "@tanstack/solid-router";
@@ -17,7 +17,7 @@ const requestSearch = createIsomorphicFn()
 
 function readInstallRequest(search: string): McpInstallRequest {
   return (
-    parseMcpInstallUrl(`${OPENBOT_MCP_INSTALL_ORIGIN}${OPENBOT_MCP_INSTALL_PATH}${search}`) ?? {
+    parseMcpInstallUrl(`${BREWBOT_MCP_INSTALL_ORIGIN}${BREWBOT_MCP_INSTALL_PATH}${search}`) ?? {
       status: "refused",
       reason: "config",
       name: null,

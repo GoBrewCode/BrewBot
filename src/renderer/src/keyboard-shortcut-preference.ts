@@ -55,7 +55,7 @@ const { mode: overrides, modify: changeOverrides } = createShortcutPreference(
 export function shortcutEnvironment(): ShortcutEnvironment {
   return {
     platform: currentDevicePlatform(),
-    browser: typeof window === "undefined" || !("openbot" in window),
+    browser: typeof window === "undefined" || !("brewbot" in window),
     development: import.meta.env.DEV,
   };
 }

@@ -9,7 +9,7 @@ import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "
 import type { TranscriptLine } from "./provider-fakes/transcript-proxy";
 import { REDACTED } from "./provider-fakes/transcript-redaction";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-transcript-replay-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-transcript-replay-e2e");
 const TRANSCRIPTS = resolve(import.meta.dirname, "provider-fakes/transcripts");
 
 interface Header {

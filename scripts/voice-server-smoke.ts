@@ -17,11 +17,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/voice-server-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/voice-server-smoke");
 const t = translateFor("en");
 const KEY = "smoke-voice-key-7f3a";
 const TRANSCRIPTION_MODEL = "Systran/faster-whisper-small";
@@ -138,7 +138,7 @@ const check = (name: string, passed: boolean, detail: unknown = null) => {
   logger.info(`${passed ? "Passed" : "Failed"}: ${name}.`);
 };
 const lastRequest = (path: string) => requests.findLast((entry) => entry.path === path);
-const server = (page: Page) => page.evaluate(() => window.openbot.voice.getServer());
+const server = (page: Page) => page.evaluate(() => window.brewbot.voice.getServer());
 
 async function waitFor<T>(read: () => Promise<T>, done: (value: T) => boolean, timeoutMs = 15_000): Promise<T> {
   const deadline = Date.now() + timeoutMs;
@@ -150,7 +150,7 @@ async function waitFor<T>(read: () => Promise<T>, done: (value: T) => boolean, t
 }
 
 function readReplies(page: Page): Promise<boolean> {
-  return page.evaluate(() => window.openbot.voice.getSpeechSettings().then((settings) => settings.readReplies));
+  return page.evaluate(() => window.brewbot.voice.getSpeechSettings().then((settings) => settings.readReplies));
 }
 
 function voiceNote(page: Page, key: "settings.voice.speech.serverSpeaks" | "settings.voice.speech.serverVoice") {
@@ -324,9 +324,9 @@ try {
   check("the Supertonic voice row is hidden", voiceRows === 0, voiceRows);
   await page.getByRole("tabpanel").screenshot({ path: resolve(OUT, "voice-tab.png") });
 
-  const prepared = await page.evaluate(() => window.openbot.voice.prepareModel());
+  const prepared = await page.evaluate(() => window.brewbot.voice.prepareModel());
   check("the dictation model is ready at once", prepared.phase === "ready", prepared);
-  const probe = await page.evaluate((target) => window.openbot.voice.probeServer(target), {
+  const probe = await page.evaluate((target) => window.brewbot.voice.probeServer(target), {
     address,
     apiKey: null,
   });
@@ -334,7 +334,7 @@ try {
   check("a test result does not hold the key", !JSON.stringify(probe).includes(KEY));
   const recording = Array.from(wav(tone(8_000, 16_000), 16_000));
   const transcript = await page.evaluate(
-    (audio) => window.openbot.voice.transcribe({ audio: new Uint8Array(audio) }),
+    (audio) => window.brewbot.voice.transcribe({ audio: new Uint8Array(audio) }),
     recording,
   );
   const transcription = lastRequest("/v1/audio/transcriptions");
@@ -346,11 +346,11 @@ try {
       JSON.stringify(transcription.body).includes('"riff":"RIFF"'),
     transcription,
   );
-  const savedVoice = await page.evaluate(() => window.openbot.voice.getSettings());
+  const savedVoice = await page.evaluate(() => window.brewbot.voice.getSettings());
   const transcribeAs = async (language: VoiceLanguage) => {
-    await page.evaluate((settings) => window.openbot.voice.setSettings(settings), { ...savedVoice, language });
+    await page.evaluate((settings) => window.brewbot.voice.setSettings(settings), { ...savedVoice, language });
     const result = await page.evaluate(
-      (audio) => window.openbot.voice.transcribe({ audio: new Uint8Array(audio) }),
+      (audio) => window.brewbot.voice.transcribe({ audio: new Uint8Array(audio) }),
       recording,
     );
     const form = lastRequest("/v1/audio/transcriptions")?.body;
@@ -377,12 +377,12 @@ try {
     check("a transcript that only repeats the prompt is dropped", echoed.text === "", echoed);
   } finally {
     echoPrompt = false;
-    await page.evaluate((settings) => window.openbot.voice.setSettings(settings), savedVoice);
+    await page.evaluate((settings) => window.brewbot.voice.setSettings(settings), savedVoice);
   }
   const beforePreparation = requests.length;
   const refused = await page.evaluate(async () => {
     try {
-      await window.openbot.voice.speak({
+      await window.brewbot.voice.speak({
         text: "Prepare this locally.",
         language: "en",
         localOnly: true,
@@ -397,7 +397,7 @@ try {
     refused,
   });
   const speech = await page.evaluate(async () => {
-    const audio = await window.openbot.voice.speak({ text: "Hello from the voice server.", language: "en" });
+    const audio = await window.brewbot.voice.speak({ text: "Hello from the voice server.", language: "en" });
     return { sampleRate: audio.sampleRate, bytes: audio.pcm.byteLength };
   });
   const speechRequest = lastRequest("/v1/audio/speech");
@@ -515,13 +515,13 @@ try {
   );
 
   const model = VOICE_MODELS.find((entry) => entry.id === savedVoice.modelId);
-  const statuses = await page.evaluate(() => window.openbot.voice.getModelStatuses());
+  const statuses = await page.evaluate(() => window.brewbot.voice.getModelStatuses());
   if (
     afterEdit &&
     model?.kind === "local" &&
     statuses.some((status) => status.modelId === model.id && status.phase === "ready")
   ) {
-    await page.evaluate((current) => window.openbot.voice.setServer({ server: { ...current, apiKey: null } }), {
+    await page.evaluate((current) => window.brewbot.voice.setServer({ server: { ...current, apiKey: null } }), {
       address: afterEdit.address,
       routes: { ...afterEdit.routes, dictation: true },
     });
@@ -553,12 +553,12 @@ try {
   const open = page.getByRole("dialog").getByRole("button", { name: t("common.close"), exact: true });
   if (await open.isVisible().catch(() => false)) await open.click().catch(() => undefined);
   if (saved !== null)
-    await page.evaluate(() => window.openbot.voice.setServer({ server: null })).catch(() => undefined);
+    await page.evaluate(() => window.brewbot.voice.setServer({ server: null })).catch(() => undefined);
   if (readRepliesBefore === false)
     await page
       .evaluate(async () => {
-        const settings = await window.openbot.voice.getSpeechSettings();
-        if (settings.readReplies) await window.openbot.voice.setSpeechSettings({ ...settings, readReplies: false });
+        const settings = await window.brewbot.voice.getSpeechSettings();
+        if (settings.readReplies) await window.brewbot.voice.setSpeechSettings({ ...settings, readReplies: false });
       })
       .catch(() => undefined);
   await session.close();

@@ -3,7 +3,7 @@ import { MESSAGE_DELETE_CAPABILITY } from "@brewbot/contracts/team-protocol/mess
 import { MESSAGE_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/message-pins-v1";
 import type { WebRuntimeFactory } from "../features/web-client/web-client-context";
 import type { WebRuntimeEvents, WebWorkspaceRuntime } from "../features/web-client/web-runtime";
-import { createMockBrewBot, type MockBrewBotControls } from "./mock-openbot";
+import { createMockBrewBot, type MockBrewBotControls } from "./mock-brewbot";
 
 export const createMockWebRuntime: WebRuntimeFactory = (_accountId, events) =>
   mockWebRuntimeFor(createMockBrewBot(), events);

@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { OPENBOT_COMMIT_TRAILER } from "@brewbot/contracts/ipc";
+import { BREWBOT_COMMIT_TRAILER } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
@@ -15,15 +15,15 @@ import { brewBotToolFailure } from "../src/backend/agent/routine-tools";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
+import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
-import { OPENBOT_TOOL_DEFINITIONS } from "../src/backend/openbot-tools";
 import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
 import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
 import { BusyMessageModePreferenceStore } from "../src/main/busy-message-mode-preference-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-commit-co-author-tool-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-commit-co-author-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-commit-co-author-tool-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -134,13 +134,13 @@ try {
   };
 
   await step("Agents get the tool, and the prompt names it while the trailer is on", async () => {
-    assert.ok(OPENBOT_TOOL_DEFINITIONS.some((tool) => tool.name === "set_commit_co_author"));
+    assert.ok(BREWBOT_TOOL_DEFINITIONS.some((tool) => tool.name === "set_commit_co_author"));
     assert.ok(PROFILE_TOOL_NAMES.has("set_commit_co_author"), "A failure goes back to the agent to correct.");
     assert.equal(store.agentDefaults().commitCoAuthor, true, "The trailer is on by default.");
     const text = prompt();
-    assert.ok(text.includes(OPENBOT_COMMIT_TRAILER));
+    assert.ok(text.includes(BREWBOT_COMMIT_TRAILER));
     assert.ok(text.includes("openbot.set_commit_co_author"));
-    assert.ok(text.includes(`trailer once: ${OPENBOT_COMMIT_TRAILER}\n`), "No period follows the trailer.");
+    assert.ok(text.includes(`trailer once: ${BREWBOT_COMMIT_TRAILER}\n`), "No period follows the trailer.");
     return { commitCoAuthor: true };
   });
 
@@ -175,7 +175,7 @@ try {
     assert.equal(value.enabled, false);
     assert.equal(store.agentDefaults().commitCoAuthor, false);
     assert.equal(saved(), false, "The preference file keeps the change.");
-    assert.ok(!prompt().includes(OPENBOT_COMMIT_TRAILER), "The prompt no longer asks for the trailer.");
+    assert.ok(!prompt().includes(BREWBOT_COMMIT_TRAILER), "The prompt no longer asks for the trailer.");
     return value;
   });
 
@@ -201,7 +201,7 @@ try {
     assert.equal(value.status, "changed");
     assert.equal(cards.at(-1), sourceText("status.agent.commitCoAuthorOn"));
     assert.equal(saved(), true);
-    assert.ok(prompt().includes(OPENBOT_COMMIT_TRAILER));
+    assert.ok(prompt().includes(BREWBOT_COMMIT_TRAILER));
     return value;
   });
 

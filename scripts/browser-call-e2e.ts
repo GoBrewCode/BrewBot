@@ -20,7 +20,7 @@ if (desktop !== undefined) {
 }
 if (meetChat && !live) throw new Error("--meet-chat requires --live.");
 const output = resolve(
-  ".openbot-build/browser-call",
+  ".brewbot-build/browser-call",
   live ? "meet" : "local",
   speech
     ? "models"
@@ -61,7 +61,7 @@ try {
       `--outfile=${path}`,
     ]);
     await chmod(path, 0o755);
-    env.OPENBOT_CODEX_PATH = path;
+    env.BREWBOT_CODEX_PATH = path;
     env.CODEX_HOME = join(root, "codex-home");
     await mkdir(env.CODEX_HOME);
   }

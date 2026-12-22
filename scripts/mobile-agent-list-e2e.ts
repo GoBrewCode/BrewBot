@@ -18,7 +18,7 @@ import { agentThreadWait, reduceThreadWaits } from "../apps/mobile/src/features/
 import { appendTurnStepLine } from "../apps/mobile/src/features/workspace/model/turn-step-lines";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-agent-list-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-agent-list-e2e");
 const SERVER_ID = "server-1";
 const AGENT_COUNT = 200;
 const SECTION_COUNT = 8;

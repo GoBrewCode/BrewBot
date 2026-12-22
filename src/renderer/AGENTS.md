@@ -27,7 +27,7 @@ skills for the component patterns, not the imports.
   together. `bun run dev:api` is for API-only debugging.
 - `bun run storybook` verifies isolated components. CI builds it; do not run `build-storybook`.
 - `bun run check:ui` is the design-system guard for this directory: shared primitives over native
-  controls, OpenBot icons, Kobalte only inside `@brewbot/ui`, and palette tokens instead of colour,
+  controls, BrewBot icons, Kobalte only inside `@brewbot/ui`, and palette tokens instead of colour,
   size, radius and transition literals. The pre-commit hook runs it on each commit that stages
   code, so do not run it by hand — its budgets only ever go down. All of them sit at zero.
 - Nothing here imports `src/main`, `src/backend` or `src/preload`. `biome.json` rejects it by path,
@@ -86,7 +86,7 @@ wiring (`App.tsx`, `AppView.tsx`, `app-providers.tsx`, `app-bootstrap.tsx`, `Wor
 `WorkspaceOverlays.tsx`, `WorkspaceOverlayViews.tsx`, `lazy-views.ts`), the cross-domain modules every feature reads and none
 owns (`navigation.tsx`, `layout.tsx`, `turns.tsx`, `providers.tsx`,
 `simple-context.tsx`, `scope-lifetime.ts`), `preview/` — whose mocks are the second implementation
-of the IPC surface and belong beside `mock-openbot.ts` — and the base stylesheets in `styles/`
+of the IPC surface and belong beside `mock-brewbot.ts` — and the base stylesheets in `styles/`
 (`base.css`, `transitions.css`; `action-menu.css` and `sliding-tabs.css` are now in
 `packages/ui/src/styles/`, and `otp-input.css` is in `packages/ui/src/features/account/`) —
 plus `styles/app-shell.css`, which ends in a theme layer that assigns the palette across every domain
@@ -137,7 +137,7 @@ design when the app changes. Delete a concept or prototype story when its decisi
 
 ## Design system
 
-Use OpenBot icons from `@brewbot/ui` or `@brewbot/ui/icons`. Reuse an existing icon if possible.
+Use BrewBot icons from `@brewbot/ui` or `@brewbot/ui/icons`. Reuse an existing icon if possible.
 Explain the need for a new icon in the PR. The `:root` properties in
 `packages/brand/src/tokens.css` are the palette, shared with the web and mobile apps: use the
 closest semantic `--brewbot-*` token, including opacity variants, instead of a colour literal, and
@@ -151,7 +151,7 @@ their boundaries.
   `.ui-dialog-content`. Only a panel that slides over content can cast a shadow onto that content.
 - Focus is neutral: `--brewbot-border-focus` and `--brewbot-focus-ring`, never an accent colour or a
   3px halo. A focused text field changes only its border colour. An invalid field keeps its danger ring.
-- Do not size an OpenBot icon in a text `Button` with feature CSS or a `size` prop. The default
+- Do not size an BrewBot icon in a text `Button` with feature CSS or a `size` prop. The default
   `.ui-button > svg[width="24"]` rule in `packages/ui/src/styles/primitives.css` makes it 16px
   (14px for `xs` and `sm`).
 - When a primitive looks wrong in one feature, fix its base rule in `packages/ui/src/styles/` and

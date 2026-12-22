@@ -8,7 +8,7 @@ import { getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/kimi-turn-failure-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/kimi-turn-failure-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-kimi-turn-failure-"));
 const clients: AgentClient[] = [];
 const checks: { version: string; text: string; cause: string | null; status: string | null }[] = [];

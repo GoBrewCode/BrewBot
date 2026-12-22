@@ -45,31 +45,31 @@ const WIDTH = 600;
 const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   en: {
     signoff: "Best,",
-    role: "Customer Success · OpenBot",
+    role: "Customer Success · BrewBot",
     messages: {
       welcome: {
-        subject: "How do you like OpenBot so far?",
+        subject: "How do you like BrewBot so far?",
         from: CUSTOMERS,
         greeting: "Hello,",
         paragraphs: [
-          ["Thank you for choosing OpenBot!"],
+          ["Thank you for choosing BrewBot!"],
           ["I just wanted to ask: what's your first impression?", "And did you face any problems or issues?"],
           ["If you hit a bug, reply to this email."],
         ],
       },
       company: {
-        subject: "Welcome to OpenBot for Companies",
+        subject: "Welcome to BrewBot for Companies",
         from: LICENSES,
         greeting: "Hey,",
         paragraphs: [
-          ["Thanks for choosing OpenBot for your company. I'm Kamil, and I wanted to personally welcome you."],
+          ["Thanks for choosing BrewBot for your company. I'm Kamil, and I wanted to personally welcome you."],
           [
             "If you have any questions as you get started, run into a problem, or have feedback, just reply to this email. I'll be happy to help.",
           ],
         ],
       },
       feedback: {
-        subject: "How is your OpenBot server working out?",
+        subject: "How is your BrewBot server working out?",
         from: CUSTOMERS,
         greeting: "Hi,",
         paragraphs: [
@@ -80,7 +80,7 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
         ],
       },
       upgraded: {
-        subject: "OpenBot's servers have been upgraded",
+        subject: "BrewBot's servers have been upgraded",
         from: CUSTOMERS,
         greeting: "Hi,",
         paragraphs: [
@@ -94,31 +94,31 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   },
   pl: {
     signoff: "Pozdrawiam,",
-    role: "Obsługa klienta · OpenBot",
+    role: "Obsługa klienta · BrewBot",
     messages: {
       welcome: {
-        subject: "Jak Ci się podoba OpenBot?",
+        subject: "Jak Ci się podoba BrewBot?",
         from: CUSTOMERS,
         greeting: "Cześć,",
         paragraphs: [
-          ["Dziękuję za wybranie OpenBota!"],
+          ["Dziękuję za wybranie BrewBota!"],
           ["Chciałem zapytać, jakie są Twoje pierwsze wrażenia?", "Czy pojawiły się jakieś problemy lub trudności?"],
           ["Jeśli trafisz na błąd, odpisz proszę na tego maila."],
         ],
       },
       company: {
-        subject: "Witamy w OpenBot dla firm",
+        subject: "Witamy w BrewBot dla firm",
         from: LICENSES,
         greeting: "Cześć,",
         paragraphs: [
-          ["Dziękuję, że Twoja firma wybrała OpenBota. Jestem Kamil i chciałem przywitać Cię osobiście."],
+          ["Dziękuję, że Twoja firma wybrała BrewBota. Jestem Kamil i chciałem przywitać Cię osobiście."],
           [
             "Jeśli na starcie pojawią się pytania, trafisz na problem albo chcesz podzielić się opinią, po prostu odpisz na tego maila. Chętnie pomogę.",
           ],
         ],
       },
       feedback: {
-        subject: "Jak sprawdza się Twój serwer OpenBot?",
+        subject: "Jak sprawdza się Twój serwer BrewBot?",
         from: CUSTOMERS,
         greeting: "Cześć,",
         paragraphs: [
@@ -129,7 +129,7 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
         ],
       },
       upgraded: {
-        subject: "Serwery OpenBota zostały ulepszone",
+        subject: "Serwery BrewBota zostały ulepszone",
         from: CUSTOMERS,
         greeting: "Cześć,",
         paragraphs: [
@@ -228,7 +228,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#fffefd",
         body: [
-          fullImage(context, "banner-felt-world.jpg", 164, "OpenBot", "#08060a"),
+          fullImage(context, "banner-felt-world.jpg", 164, "BrewBot", "#08060a"),
           section(
             "#fffefd",
             "41px 48px 46px",
@@ -240,7 +240,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#ffffff",
         body: [
-          fullImage(context, "banner-space-letter.jpg", 180, "OpenBot", "#08060a"),
+          fullImage(context, "banner-space-letter.jpg", 180, "BrewBot", "#08060a"),
           section("#ffffff", "39px 48px 42px", letterText(context, BANNER_TEXT, { greeting: BANNER_GREETING })),
         ].join(""),
       };
@@ -264,7 +264,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#fffcf8",
         body: [
-          fullImage(context, "banner-paper-world.jpg", 180, "OpenBot", "#f5e4d4"),
+          fullImage(context, "banner-paper-world.jpg", 180, "BrewBot", "#f5e4d4"),
           section("#fffcf8", "39px 48px 42px", letterText(context, BANNER_TEXT, { greeting: BANNER_GREETING })),
         ].join(""),
       };
@@ -519,7 +519,7 @@ function fullImage(context: Context, file: string, height: number, alt: string, 
 
 function logo(context: Context, tone: "dark" | "light", width = 142): string {
   const height = Math.round((width * 66) / 284);
-  return `<img class="k-logo" src="${context.assets}/logo-felt-${tone}.png" width="${width}" height="${height}" alt="OpenBot" style="display:block;width:${width}px;height:auto;border:0;outline:none;text-decoration:none;">`;
+  return `<img class="k-logo" src="${context.assets}/logo-felt-${tone}.png" width="${width}" height="${height}" alt="BrewBot" style="display:block;width:${width}px;height:auto;border:0;outline:none;text-decoration:none;">`;
 }
 
 function art(context: Context, name: ArtName, boxWidth: number, boxHeight: number): string {

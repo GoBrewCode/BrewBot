@@ -14,7 +14,7 @@ import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-process-crash-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-process-crash-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-claude-process-crash-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -28,7 +28,7 @@ const PANIC = "panic: Segmentation fault at address 0x40";
 const COMPLETE_ANSWER = "Complete answer.";
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.BREWBOT_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(projectsDir, { recursive: true });
 
@@ -37,7 +37,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -88,7 +88,7 @@ const crash = () => {
 const turn = (message) => {
   const text = JSON.stringify(message.message);
   log({ prompt: text });
-  if (text.includes("OpenBot note")) {
+  if (text.includes("BrewBot note")) {
     if (fs.existsSync(${JSON.stringify(crashAgainMarker)})) {
       fs.rmSync(${JSON.stringify(crashAgainMarker)});
       begin(message, "Second part of the answer.");
@@ -299,7 +299,7 @@ try {
   const continuationText = sourceText("status.agent.providerExitContinues");
 
   const runCase = async (text: string): Promise<CaseResult> => {
-    const notesBefore = standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length;
+    const notesBefore = standInLog().filter((line) => line.prompt?.includes("BrewBot note")).length;
     const errorsBefore = errors.length;
     await runCauseEffect(agents.sendMessage({ agentId: agent.id, text }));
     await waitFor(`the message "${text}" to reach the stand-in`, () =>
@@ -317,7 +317,7 @@ try {
     return {
       status: delivery.status,
       deliveryError: delivery.error ?? null,
-      notes: standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length - notesBefore,
+      notes: standInLog().filter((line) => line.prompt?.includes("BrewBot note")).length - notesBefore,
       continuationLine: after.some((message) => message.text === continuationText),
       completeAnswer: after.some((message) => message.author === "assistant" && message.text === COMPLETE_ANSWER),
       shownErrors: errors

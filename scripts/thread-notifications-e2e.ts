@@ -59,7 +59,7 @@ import { LiveActivityPushService } from "../src/main/live-activity-push";
 import { PushNotificationStore } from "../src/main/push-notification-store";
 import { type NotificationRelayRequest, PushNotificationService } from "../src/main/push-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-notifications-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-notifications-e2e");
 const STEP_DEADLINE_MS = 20_000;
 const LIVE_ACTIVITY_CHANGE_INTERVAL_MS = 30_000;
 const MEMBER = "fixture-member";

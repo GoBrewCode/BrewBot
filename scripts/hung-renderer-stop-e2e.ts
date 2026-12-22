@@ -7,7 +7,7 @@ import electronPath from "electron";
 const NAME = "hung-renderer-stop-e2e";
 const logger = createBrewBotLogger(NAME);
 const ROOT = join(import.meta.dirname, "..");
-const BUILD_DIRECTORY = join(ROOT, ".openbot-build", NAME);
+const BUILD_DIRECTORY = join(ROOT, ".brewbot-build", NAME);
 const MAX_KILL_CALL_MS = 50;
 
 interface MethodResult {

@@ -9,7 +9,7 @@ import { readAppsD1Truth, requireAppsD1TruthOnMain } from "./apps-d1-truth";
 import { developmentChildEnvironment } from "./development-environment";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REPORT = join(ROOT, ".openbot-build", "hosted-site-limits-e2e.json");
+const REPORT = join(ROOT, ".brewbot-build", "hosted-site-limits-e2e.json");
 const DAY = 86_400_000;
 const SCENARIOS = [
   "free-pool",

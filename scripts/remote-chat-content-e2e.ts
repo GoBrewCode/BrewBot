@@ -9,7 +9,7 @@ import type { Locator, Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-chat-content-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-chat-content-e2e");
 const SEED_FILE = join(OUT, "seed.json");
 const CONTENT_PORT = 47821;
 const LINK_PORTS = { off: 47822, on: 47823 } as const;
@@ -87,7 +87,7 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+  const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
   const database = new BrewBotDatabase(profile);
   await runCauseEffect(database.initialize());
@@ -225,7 +225,7 @@ async function run(): Promise<void> {
     screenshots.push(path);
   };
   const setRemote = (enabled: boolean) =>
-    page.evaluate((value) => window.openbot.hostAdmin.setRemoteChatContent(value, "local"), enabled);
+    page.evaluate((value) => window.brewbot.hostAdmin.setRemoteChatContent(value, "local"), enabled);
   const article = (phase: Phase) =>
     page
       .getByRole("main", { name: "Conversation" })
@@ -248,7 +248,7 @@ async function run(): Promise<void> {
   };
   const contentRequests = (phase: Phase) => log.requests.filter((entry) => entry.path.endsWith(`tag=${phase}`));
   const linkIcons = (phase: Phase) => log.matching(LINK_PORTS[phase], "/favicon.ico");
-  const first = await page.evaluate(() => window.openbot.hostAdmin.getRemoteChatContent("local"));
+  const first = await page.evaluate(() => window.brewbot.hostAdmin.getRemoteChatContent("local"));
 
   try {
     const initial = await setRemote(false);

@@ -99,7 +99,7 @@ export const exportBrewBotData = Effect.fn("Archive.exportBrewBotData")(function
           queues,
         };
         yield* archiveCall(() =>
-          writeFile(join(exportRoot, "openbot-data.json"), `${JSON.stringify(manifest, null, 2)}\n`, {
+          writeFile(join(exportRoot, "brewbot-data.json"), `${JSON.stringify(manifest, null, 2)}\n`, {
             encoding: "utf8",
             mode: 0o600,
           }),

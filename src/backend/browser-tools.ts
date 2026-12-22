@@ -26,7 +26,7 @@ import {
 } from "./browser-tool-input";
 import { PASSWORD_MANAGER_BRAND_NAMES } from "./password-vault";
 
-export const OPENBOT_BROWSER_NAMESPACE = "openbot_browser";
+export const BREWBOT_BROWSER_NAMESPACE = "openbot_browser";
 
 export const browserRefusesPasskeys = (platform: NodeJS.Platform = process.platform): boolean =>
   platform === "darwin" || platform === "linux";
@@ -629,7 +629,7 @@ export const BROWSER_TOOL_DEFINITIONS = [
 export const BROWSER_DYNAMIC_TOOLS = [
   {
     type: "namespace" as const,
-    name: OPENBOT_BROWSER_NAMESPACE,
+    name: BREWBOT_BROWSER_NAMESPACE,
     description: "Operate BrewBot's private, persistent native Electron/CDP browser.",
     tools: BROWSER_TOOL_DEFINITIONS.map((definition) => ({
       type: "function" as const,

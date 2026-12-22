@@ -1,13 +1,13 @@
-import { OPENBOT_LINKS } from "../../lib/landing-links";
-import { type Comparison, OPENBOT_TEXT } from "./comparison";
+import { BREWBOT_LINKS } from "../../lib/landing-links";
+import { BREWBOT_TEXT, type Comparison } from "./comparison";
 
 const GROK_BOT_DOCS = "https://docs.x.ai/grok-bot";
 
 export const GROK_BOT_COMPARISON: Comparison = {
   rival: { name: "Grok Bot", mark: "grok-bot" },
   answer:
-    "Choose OpenBot to run agents on a computer or server you choose and connect providers such as ChatGPT, Claude, Gemini or Grok. Choose Grok Bot if you want managed cloud computers for Bots and the usage included in an eligible X Subscription.",
-  chooseOpenBot: [
+    "Choose BrewBot to run agents on a computer or server you choose and connect providers such as ChatGPT, Claude, Gemini or Grok. Choose Grok Bot if you want managed cloud computers for Bots and the usage included in an eligible X Subscription.",
+  chooseBrewBot: [
     "You already pay for ChatGPT, Claude, Gemini, Grok, Cursor, Cline or Muse Code, or you run your own model.",
     "Your files and chats must stay on your own computer.",
     "You want to reach your agents from your phone while they work on your own computer or server.",
@@ -25,14 +25,14 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "cpu",
       topic: "Models and plans",
-      openbot: OPENBOT_TEXT.models,
+      openbot: BREWBOT_TEXT.models,
       rival: "Grok Bot picks a model for each task.",
       better: "openbot",
     },
     {
       icon: "laptop",
       topic: "Where agents work",
-      openbot: "On the computer that runs OpenBot.",
+      openbot: "On the computer that runs BrewBot.",
       rival:
         "On a cloud computer that Cursor hosts, in the United States. With approval, it can also run tasks on your own computer.",
       better: "openbot",
@@ -40,20 +40,20 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "cloud",
       topic: "When your computer is off",
-      openbot: OPENBOT_TEXT.offline,
+      openbot: BREWBOT_TEXT.offline,
       rival: "Cloud work continues when you close the app or your laptop. You keep no computer on.",
     },
     {
       icon: "phone",
       topic: "Remote access",
-      openbot: OPENBOT_TEXT.remote,
+      openbot: BREWBOT_TEXT.remote,
       rival: "The apps connect to the cloud computer that Cursor hosts, where your Bots and their files are.",
       better: "openbot",
     },
     {
       icon: "refresh",
       topic: "Backup models",
-      openbot: OPENBOT_TEXT.backupModels,
+      openbot: BREWBOT_TEXT.backupModels,
       rival:
         "Grok Bot picks the model. Usage draws from the plan's shared allowance. The X Subscription offers additional usage credits.",
       better: "openbot",
@@ -61,7 +61,7 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "key",
       topic: "Logins and payments",
-      openbot: OPENBOT_TEXT.logins,
+      openbot: BREWBOT_TEXT.logins,
       rival:
         "Grok Bot can use saved logins and cards from Vault, supported password managers such as 1Password, and Secure Forms. Personal Vault entries are not available to Team Bots.",
       better: "openbot",
@@ -69,14 +69,14 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "mic",
       topic: "Voice",
-      openbot: OPENBOT_TEXT.voice,
+      openbot: BREWBOT_TEXT.voice,
       rival:
         "Dictate messages, or start a live voice chat on desktop and mobile. A Bot can reply with a voice memo. xAI does not say where it processes speech.",
     },
     {
       icon: "contact",
       topic: "Chat apps",
-      openbot: OPENBOT_TEXT.chatApps,
+      openbot: BREWBOT_TEXT.chatApps,
       rival:
         "Team Bots work in Slack and Microsoft Teams. You can also talk to your Bots in X Chat or tag @bot on X. WhatsApp Business is listed as a connector.",
     },
@@ -91,7 +91,7 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "lock",
       topic: "Your data",
-      openbot: OPENBOT_TEXT.privacy,
+      openbot: BREWBOT_TEXT.privacy,
       rival: "Needs cloud data storage. With Privacy Mode on, customer data is not used for training.",
       better: "openbot",
     },
@@ -107,14 +107,14 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "globe",
       topic: "Where you can use it",
-      openbot: OPENBOT_TEXT.regions,
+      openbot: BREWBOT_TEXT.regions,
       rival:
         "xAI publishes no list of countries for Grok Bot. Its cloud computers run in the United States. The desktop app is in more than 20 languages.",
     },
     {
       icon: "devices",
       topic: "Apps",
-      openbot: OPENBOT_TEXT.apps,
+      openbot: BREWBOT_TEXT.apps,
       rival: "macOS, Windows and Linux, and mobile apps for iPhone, iPad and Android.",
     },
     {
@@ -130,21 +130,21 @@ export const GROK_BOT_COMPARISON: Comparison = {
   sections: [
     {
       title: "Models and the plans you pay for",
-      openbot: OPENBOT_TEXT.plansSection,
+      openbot: BREWBOT_TEXT.plansSection,
       rival:
         "Grok Bot picks the model. New subscribers can get it with X Subscription Premium, Super or Ultra. Bot activity uses the plan's shared weekly usage allowance. Existing eligible Cursor and SuperGrok plans can continue.",
       better: "openbot",
     },
     {
       title: "Where the work happens",
-      openbot: OPENBOT_TEXT.workSection,
+      openbot: BREWBOT_TEXT.workSection,
       rival:
         "Grok Bot works from a persistent cloud computer that Cursor hosts. One computer belongs to each account, and all of its Bots share it: files, browser sessions and signed-in accounts. Closing the app or your laptop does not stop cloud work.",
       better: "openbot",
     },
     {
       title: "Phones and remote access",
-      openbot: OPENBOT_TEXT.phonesSection,
+      openbot: BREWBOT_TEXT.phonesSection,
       rival:
         "Grok Bot has apps for iPhone, iPad and Android. Your Bots work on the cloud computer that Cursor hosts, so there is no computer of your own to keep on. Their files, browser sessions and signed-in accounts are on that cloud computer.",
       better: "openbot",
@@ -152,13 +152,13 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       title: "How agents work as a team",
       openbot:
-        "In OpenBot, a lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+        "In BrewBot, a lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Grok Bot puts two to six Bots in a group chat, and one Bot can send a message to another that it answers later. Because the Bots of an account share one computer, a login or file there is available to every Bot. On the Teams plan, every member has Bots of their own.",
     },
     {
       title: "Data and privacy",
-      openbot: OPENBOT_TEXT.privacySection,
+      openbot: BREWBOT_TEXT.privacySection,
       rival:
         "Grok Bot stores data on cloud computers in the United States. xAI says customer data is not used for training when Privacy Mode is on. Connector tokens are stored separately from the Bot computer.",
       better: "openbot",
@@ -166,28 +166,28 @@ export const GROK_BOT_COMPARISON: Comparison = {
   ],
   faq: [
     {
-      question: "Is OpenBot an alternative to Grok Bot?",
+      question: "Is BrewBot an alternative to Grok Bot?",
       answer:
-        "Yes, if you want your agents on your own computer. Both give you persistent AI agents that work as a team. OpenBot runs them on your computer with the provider tools you choose. Grok Bot runs them on a cloud computer that Cursor hosts.",
+        "Yes, if you want your agents on your own computer. Both give you persistent AI agents that work as a team. BrewBot runs them on your computer with the provider tools you choose. Grok Bot runs them on a cloud computer that Cursor hosts.",
     },
     {
-      question: "Why choose OpenBot over Grok Bot?",
+      question: "Why choose BrewBot over Grok Bot?",
       answer:
-        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. OpenBot keeps your workspaces, chats and files on your own computer. The app is free for noncommercial use, and its source code is on GitHub. You can reach your agents from your phone too. Grok Bot is the better fit only when you do not want to keep any computer on for your agents.",
+        "Your agents use the AI plans you already pay for, such as ChatGPT, Claude, Gemini or Grok, or your own model. BrewBot keeps your workspaces, chats and files on your own computer. The app is free for noncommercial use, and its source code is on GitHub. You can reach your agents from your phone too. Grok Bot is the better fit only when you do not want to keep any computer on for your agents.",
     },
     {
-      question: "Can I use my ChatGPT, Claude or Gemini subscription with OpenBot?",
-      answer: OPENBOT_TEXT.plansFaq,
+      question: "Can I use my ChatGPT, Claude or Gemini subscription with BrewBot?",
+      answer: BREWBOT_TEXT.plansFaq,
     },
     {
-      question: "Can I use my own model with OpenBot?",
+      question: "Can I use my own model with BrewBot?",
       answer:
         "Yes. Through OpenCode, an agent can use any OpenAI-compatible server, also a model that runs on your own computer. You add the address of the server, and an API key if it needs one.",
     },
     {
-      question: "Can OpenBot use Grok models?",
+      question: "Can BrewBot use Grok models?",
       answer:
-        "Yes. OpenBot can run Grok CLI as the provider of an agent, next to Codex, Claude Code, Gemini, Cursor CLI, Cline, OpenCode, Pi and Muse Code. Grok CLI then sends that agent's requests to xAI.",
+        "Yes. BrewBot can run Grok CLI as the provider of an agent, next to Codex, Claude Code, Gemini, Cursor CLI, Cline, OpenCode, Pi and Muse Code. Grok CLI then sends that agent's requests to xAI.",
     },
     {
       question: "Does Grok Bot run on my computer?",
@@ -195,27 +195,27 @@ export const GROK_BOT_COMPARISON: Comparison = {
         "Grok Bot works from a persistent cloud computer. Through the desktop app, it can also open files and run tasks on your own computer when the settings allow it. By default, it asks before each task.",
     },
     {
-      question: "Do my chats leave my computer with OpenBot?",
-      answer: OPENBOT_TEXT.privacySection,
+      question: "Do my chats leave my computer with BrewBot?",
+      answer: BREWBOT_TEXT.privacySection,
     },
     {
       question: "Do agents keep working when my laptop is closed?",
       answer:
-        "Yes, with both. With OpenBot, run it on a desktop or a server that stays on, or on a hosted OpenBot server, and connect from your laptop or phone. Only that computer must stay on. With Grok Bot, closing the app or your laptop does not stop cloud work.",
+        "Yes, with both. With BrewBot, run it on a desktop or a server that stays on, or on a hosted BrewBot server, and connect from your laptop or phone. Only that computer must stay on. With Grok Bot, closing the app or your laptop does not stop cloud work.",
     },
     {
-      question: "Does OpenBot have a mobile app?",
+      question: "Does BrewBot have a mobile app?",
       answer:
-        "Yes. The OpenBot apps for iPhone and Android connect to the computer that runs your agents, over an encrypted connection. That computer must stay on, and remote access needs an OpenBot account. Your chats and files stay on that computer.",
+        "Yes. The BrewBot apps for iPhone and Android connect to the computer that runs your agents, over an encrypted connection. That computer must stay on, and remote access needs an BrewBot account. Your chats and files stay on that computer.",
     },
     {
-      question: "How much do OpenBot and Grok Bot cost?",
+      question: "How much do BrewBot and Grok Bot cost?",
       answer:
-        "OpenBot is free for noncommercial use, and commercial use needs a separate license. Each provider tool uses its own plan or API key. Grok Bot is included with X Subscription Premium, Super and Ultra, or with eligible existing paid Cursor and SuperGrok plans.",
+        "BrewBot is free for noncommercial use, and commercial use needs a separate license. Each provider tool uses its own plan or API key. Grok Bot is included with X Subscription Premium, Super and Ultra, or with eligible existing paid Cursor and SuperGrok plans.",
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
+    { label: "BrewBot hosted servers", url: BREWBOT_LINKS.hostedServers },
     { label: "Grok Bot overview", url: `${GROK_BOT_DOCS}/overview` },
     { label: "Get started with Grok Bot", url: `${GROK_BOT_DOCS}/get-started` },
     { label: "Grok Bot computer and apps", url: `${GROK_BOT_DOCS}/computer-and-apps` },
@@ -229,8 +229,8 @@ export const GROK_BOT_COMPARISON: Comparison = {
     { label: "Grok Bot tag on X", url: "https://docs.x.ai/grok-bot/tag-on-x" },
     { label: "Grok Bot Vault", url: "https://docs.x.ai/grok-bot/vault" },
     { label: "Grok Bot in Microsoft Teams", url: "https://docs.x.ai/grok-bot/microsoft-teams" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "BrewBot privacy notes", url: BREWBOT_LINKS.privacy },
+    { label: "BrewBot source code", url: BREWBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

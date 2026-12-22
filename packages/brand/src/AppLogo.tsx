@@ -1,5 +1,5 @@
-import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "./app-logo-shape";
+import { createEffect, createSignal, For, flush, onCleanup } from "solid-js";
+import { APP_LOGO_BODY, APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_HAIR, APP_LOGO_SIZE } from "./app-logo-shape";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around" | "surprised";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -176,12 +176,14 @@ export function AppLogo(props: AppLogoProps) {
         rx={APP_LOGO_CORNER}
         ry={APP_LOGO_CORNER}
       />
+      <For each={APP_LOGO_BODY}>{(layer) => <path d={layer.path} fill={layer.fill} />}</For>
       <g class="app-logo-eye-motion">
         <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.left} />
       </g>
       <g class="app-logo-eye-motion">
         <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.right} />
       </g>
+      <path d={APP_LOGO_HAIR.path} fill={APP_LOGO_HAIR.fill} />
     </svg>
   );
 }

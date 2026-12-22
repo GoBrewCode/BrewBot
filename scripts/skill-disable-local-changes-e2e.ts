@@ -207,7 +207,7 @@ await scenario(
 await scenario("I A failed lock write puts the changed copy back and keeps the skill on", async (context) => {
   const edited = skillMarkdown("Edited by Claude.");
   await writeFile(copyPath(context, CLAUDE_COPY), edited);
-  const openbotFolder = join(context.workspace, ".openbot");
+  const openbotFolder = join(context.workspace, ".brewbot");
   await mkdir(join(openbotFolder, "skills-disabled"), { recursive: true });
   await mkdir(join(openbotFolder, "skills-removing"), { recursive: true });
   await chmod(openbotFolder, 0o500);
@@ -242,7 +242,7 @@ await scenario("K A linked set-aside folder refuses before any file moves", asyn
   await writeFile(copyPath(context, CLAUDE_COPY), edited);
   const outside = join(dirname(context.workspace), "outside");
   await mkdir(outside, { recursive: true });
-  await symlink(outside, join(context.workspace, ".openbot", "skills-removing"));
+  await symlink(outside, join(context.workspace, ".brewbot", "skills-removing"));
   const disable = await setEnabled(context, false);
   assert.equal(disable, sourceText("error.skill.installPathSymlink"));
   const state = await skillState(context);
@@ -252,6 +252,6 @@ await scenario("K A linked set-aside folder refuses before any file moves", asyn
   return { disable, state };
 });
 
-await mkdir(".openbot-build", { recursive: true });
-await writeFile(".openbot-build/skill-disable-local-changes-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
+await mkdir(".brewbot-build", { recursive: true });
+await writeFile(".brewbot-build/skill-disable-local-changes-e2e.json", `${JSON.stringify(report, null, 2)}\n`);
 if (report.some((entry) => !entry.passed)) process.exitCode = 1;

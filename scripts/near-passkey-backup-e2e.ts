@@ -27,7 +27,7 @@ import {
   withDeadline,
 } from "./near-wallet-fake-api";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/near-passkey-backup-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/near-passkey-backup-e2e");
 const RP_ID = new URL(PAGE_ORIGIN).hostname;
 const AGENT = "agent-a";
 const UP = 0x01;

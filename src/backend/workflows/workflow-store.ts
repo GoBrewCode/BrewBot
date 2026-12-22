@@ -32,6 +32,7 @@ import {
 import { type DynamicRecord, isDynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Schema } from "effect";
+import type { BrewBotDatabase } from "../brewbot-database";
 import {
   checkedColumn,
   databaseRow,
@@ -41,7 +42,6 @@ import {
   requiredStringColumn,
 } from "../database/database-rows";
 import { cachedStatement } from "../database/statement-cache";
-import type { BrewBotDatabase } from "../openbot-database";
 import { nodeTimezone } from "./workflow-graph";
 import { workflowTransaction } from "./workflow-transaction";
 

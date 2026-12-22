@@ -89,7 +89,7 @@ function agentRoutineResults(agentId: string, serverId?: string | RoutineResults
       destination: (routineId) => serverId.destination({ agentId, routineId }),
       setDestination: (routineId, destination) => serverId.setDestination({ agentId, routineId, destination }),
     };
-  const api = window.openbot.routineResults;
+  const api = window.brewbot.routineResults;
   const server = serverId ?? LOCAL_SERVER_ID;
   const destinations: RoutineResultsPort = {
     options: () => api.options(server),
@@ -123,7 +123,7 @@ interface AgentRoutinesOptions {
 }
 
 export function agentRoutinesPort(agentId: string, options: AgentRoutinesOptions = {}): RoutinesPort {
-  const { localHost = false, api = window.openbot.agent, runCommand, resultsServerId } = options;
+  const { localHost = false, api = window.brewbot.agent, runCommand, resultsServerId } = options;
   const runPlace = localHost || options.runPlace === true;
   const checkScripts = localHost || options.checkScripts === true;
   const endTimes = localHost || options.endTimes === true;
@@ -220,7 +220,7 @@ export type ChannelRoutinesApi = Pick<
 
 export function channelRoutinesPort(
   channelId: string,
-  api: ChannelRoutinesApi = window.openbot.agent,
+  api: ChannelRoutinesApi = window.brewbot.agent,
   localHost = false,
   onceSchedule = localHost,
 ): RoutinesPort {

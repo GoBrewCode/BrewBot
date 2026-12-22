@@ -7,8 +7,8 @@ import { lastJsonObject, type WorkflowGraph, type WorkflowNode, type WorkflowRun
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
@@ -16,7 +16,7 @@ import { handleWorkflowAnswerTool, handleWorkflowTool } from "../src/backend/wor
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-answers-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-answers-e2e");
 const WAIT_MS = 5_000;
 const AGENT = "agent-support";
 const TRIAGE = "priority: high|normal|low\ncount: number";

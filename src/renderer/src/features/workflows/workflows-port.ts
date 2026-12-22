@@ -181,31 +181,31 @@ export function keptPicture(fileId: string, file: File, mimeType: string, previe
 }
 
 export function desktopMediaCredits(serverId: string) {
-  return window.openbot.workflows.mediaCredits(serverId);
+  return window.brewbot.workflows.mediaCredits(serverId);
 }
 
 export function desktopWorkflowList(serverId: string) {
-  return window.openbot.workflows.list(serverId);
+  return window.brewbot.workflows.list(serverId);
 }
 
 export function onDesktopWorkflowsChanged(
   changed: (serverId: string, workflowId: string, agentId: string | undefined) => void,
 ): () => void {
-  return window.openbot.agent.onScopedEvent((scoped) => {
+  return window.brewbot.agent.onScopedEvent((scoped) => {
     if (scoped.event.type === "workflows-changed")
       changed(scoped.serverId, scoped.event.workflowId, scoped.event.agentId);
   });
 }
 
 export function desktopWorkflowHost(serverId: string, server: () => ServerSummary | undefined): WorkflowHost {
-  const api = () => window.openbot.workflows;
+  const api = () => window.brewbot.workflows;
   const local = () => server()?.kind !== "remote";
   const placesSupported = () => local() || serverCanAdminister(server(), "routine-results-v1");
   const chatsSupported = () => local() || (placesSupported() && serverCanAdminister(server(), "workflows-chats-v1"));
   const channelsSupported = () => local() || serverCanAdminister(server(), "workflows-channels-v1");
   let optionsCall: ReturnType<BrewBotDesktopApi["routineResults"]["options"]> | undefined;
   const options = () => {
-    optionsCall ??= window.openbot.routineResults.options(serverId).finally(() => {
+    optionsCall ??= window.brewbot.routineResults.options(serverId).finally(() => {
       optionsCall = undefined;
     });
     return optionsCall;
@@ -279,14 +279,14 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     builderSupported: () => local() || serverSupportsCapability(server(), WORKFLOW_BUILDER_CAPABILITY),
     builder: {
-      read: (input) => window.openbot.agent.readTask(input, serverId),
-      stop: (input) => window.openbot.agent.stopTask(input, serverId),
+      read: (input) => window.brewbot.agent.readTask(input, serverId),
+      stop: (input) => window.brewbot.agent.stopTask(input, serverId),
       onEvent(apply, reload) {
-        const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+        const unsubscribe = window.brewbot.agent.onScopedEvent((scoped) => {
           if (scoped.serverId === serverId && isTaskEvent(scoped.event)) apply(scoped.event);
         });
         let online = true;
-        const reconnect = window.openbot.servers.onEvent((servers) => {
+        const reconnect = window.brewbot.servers.onEvent((servers) => {
           const now = servers.some((entry) => entry.id === serverId && entry.state === "online");
           if (now && !online) reload();
           online = now;
@@ -304,21 +304,21 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
             bytes: new Uint8Array(await file.arrayBuffer()),
           })),
         );
-        return window.openbot.agent.importAttachmentData(data, serverId);
+        return window.brewbot.agent.importAttachmentData(data, serverId);
       },
-      discardFile: (attachmentId) => window.openbot.agent.discardDraftAttachment(attachmentId, serverId),
+      discardFile: (attachmentId) => window.brewbot.agent.discardDraftAttachment(attachmentId, serverId),
     },
     onChanged(changed) {
-      const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+      const unsubscribe = window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId !== serverId) return;
         if (scoped.event.type === "workflows-changed") changed(scoped.event.workflowId, scoped.event.agentId);
         else if (scoped.event.type === "agent-access-changed") changed(null);
       });
-      const synced = window.openbot.agent.onSyncChanged((change) => {
+      const synced = window.brewbot.agent.onSyncChanged((change) => {
         if (change.serverId === serverId && change.name === WORKFLOWS_SYNC_COLLECTION.name) changed(null);
       });
       let online = true;
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.brewbot.servers.onEvent((servers) => {
         const now = servers.some((server) => server.id === serverId && server.state === "online");
         if (now && !online) changed(null);
         online = now;
@@ -333,7 +333,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     folders: () => api().folders(serverId),
     folderAction: (action) => api().folderAction(action, serverId),
     onFoldersChanged: (changed) =>
-      window.openbot.agent.onScopedEvent((scoped) => {
+      window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "workflow-folders-changed") changed();
       }),
     presenceSupported,
@@ -344,7 +344,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
           .catch(() => undefined);
     },
     onSpot: (changed) =>
-      window.openbot.agent.onScopedEvent((scoped) => {
+      window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === WORKFLOW_SPOT_EVENT) changed(scoped.event);
       }),
     async places() {
@@ -363,12 +363,12 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     async channels() {
       if (!channelsSupported()) return [];
-      const channels = await window.openbot.agent.listChannels(serverId);
+      const channels = await window.brewbot.agent.listChannels(serverId);
       return channels.filter((channel) => !channel.archived).map((channel) => ({ id: channel.id, name: channel.name }));
     },
     async discordServers() {
       if (!local()) return [];
-      const [connections, overview] = await Promise.all([options(), window.openbot.messaging.getDiscordOverview()]);
+      const [connections, overview] = await Promise.all([options(), window.brewbot.messaging.getDiscordOverview()]);
       const discord = connections.filter((option) => option.platform === "discord");
       return Promise.all(
         discord.map(async (option) => {
@@ -377,7 +377,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
           );
           const guild = guilds.length === 1 ? guilds[0] : undefined;
           const roles = guild
-            ? await window.openbot.messaging.listDiscordRoles({ workspaceId: guild.workspaceId }).then(
+            ? await window.brewbot.messaging.listDiscordRoles({ workspaceId: guild.workspaceId }).then(
                 (list) => list.roles,
                 () => [],
               )
@@ -414,36 +414,36 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     async emailMailboxes() {
       if (!serverCanAdminister(server(), WORKFLOWS_EMAIL_CAPABILITY)) return [];
       return workflowEmailMailboxes(
-        () => window.openbot.email.settings(serverId),
-        () => window.openbot.email.overview(serverId),
+        () => window.brewbot.email.settings(serverId),
+        () => window.brewbot.email.overview(serverId),
       ).catch(() => []);
     },
     async agentLevels() {
       if (local() || serverRoleCanAdminister(server())) return null;
-      return (await window.openbot.hostAdmin.getAgentAccess(serverId)).mine;
+      return (await window.brewbot.hostAdmin.getAgentAccess(serverId)).mine;
     },
     async pictures() {
       if (!mediaSupported() || !(local() || serverSupportsCapability(server(), STORAGE_CAPABILITY))) return [];
       return libraryPictures(
-        await window.openbot.storage.getUsage({ scope: "host", filesOnly: true }, serverId),
+        await window.brewbot.storage.getUsage({ scope: "host", filesOnly: true }, serverId),
         clipsSupported(),
       );
     },
     async uploadPicture(file) {
       const mimeType = checkPicture(file, ATTACHMENT_LIMITS.fileBytes, clipsSupported());
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const [draft] = await window.openbot.agent.importAttachmentData([{ name: file.name, mimeType, bytes }], serverId);
+      const [draft] = await window.brewbot.agent.importAttachmentData([{ name: file.name, mimeType, bytes }], serverId);
       if (!draft) throw new Error(currentText().t("error.workflow.pictureMissing"));
       const fileId = await api()
         .keepPicture(draft.id, serverId)
         .catch(async (error: unknown) => {
-          await window.openbot.agent.discardDraftAttachment(draft.id, serverId).catch(() => undefined);
+          await window.brewbot.agent.discardDraftAttachment(draft.id, serverId).catch(() => undefined);
           throw error;
         });
       return keptPicture(fileId, file, mimeType, mediaUrl(fileId));
     },
     downloadMedia: (attachmentId) =>
-      window.openbot.agent.openAttachment({ attachmentId, action: "download" }, serverId),
+      window.brewbot.agent.openAttachment({ attachmentId, action: "download" }, serverId),
     githubSupported,
     githubManageSupported: () => githubSupported() && serverCanAdminister(server()),
     mediaSupported,
@@ -465,6 +465,6 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     hostName: () => (local() ? undefined : server()?.name),
     remote: () => !local(),
-    openUrl: (url) => window.openbot.openUrl(url),
+    openUrl: (url) => window.brewbot.openUrl(url),
   };
 }

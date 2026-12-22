@@ -10,7 +10,7 @@ import { exportJWK } from "jose";
 
 const logger = createBrewBotLogger("signal-capacity-report-smoke");
 const root = resolve(import.meta.dirname, "..");
-const outputDirectory = resolve(root, ".openbot-build/signal-capacity-report");
+const outputDirectory = resolve(root, ".brewbot-build/signal-capacity-report");
 const reporterPath = resolve(root, "remote/api/src/capacity-report.ts");
 const metricsToken = randomBytes(24).toString("hex");
 const clientSecret = `sec_${randomBytes(16).toString("hex")}`;

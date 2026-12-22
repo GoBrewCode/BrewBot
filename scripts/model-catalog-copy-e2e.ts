@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { ModelCatalog } from "../src/backend/agent/model-catalog";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/model-catalog-copy-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/model-catalog-copy-e2e");
 const READS = 2_000;
 
 const catalog = new ModelCatalog({

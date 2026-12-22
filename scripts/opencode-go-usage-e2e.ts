@@ -7,7 +7,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { readOpenCodeGoUsage } from "../src/backend/opencode-usage";
 import type { AccountRateLimitsReadResult } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-go-usage-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-go-usage-e2e");
 const USAGE_URL = "https://opencode.ai/zen/go/v1/usage";
 const RESETS_AT = "2026-11-01T10:00:00.000Z";
 
@@ -294,7 +294,7 @@ try {
 
   const signedInSaved = await readUsage("fake-saved", ["fake-saved", "fake-access"]);
   report.signInAfterSavedKey = signedInSaved;
-  assert.deepEqual(signedInSaved.sent, ["fake-saved"], "the key saved in OpenBot still comes first");
+  assert.deepEqual(signedInSaved.sent, ["fake-saved"], "the key saved in BrewBot still comes first");
 
   writeDatabase([{ id: "console", value: { type: "key", key: "fake-console", ...workspace }, active: 1, created: 2 }]);
   const keyWithoutWorkspaceHeader = await readUsage(null, ["fake-console"]);

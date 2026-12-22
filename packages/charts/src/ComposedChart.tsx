@@ -375,11 +375,11 @@ export function ComposedChart(props: ComposedChartProps) {
   const grows = () => props.animate !== false && intro();
 
   return (
-    <figure class="openbot-chart" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={showLegend(props)} series={series} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -394,19 +394,19 @@ export function ComposedChart(props: ComposedChartProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="bars-vertical" />}>
           <Show when={layout().right > layout().left && layout().bottom > layout().top}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <defs>
                 <For each={areaPaths()} keyed={false}>
                   {(path) => (
                     <linearGradient id={path().gradient} x1="0" x2="0" y1="0" y2="1">
-                      <stop class="openbot-chart-area-top" offset="0" stop-color={path().color} />
+                      <stop class="brewbot-chart-area-top" offset="0" stop-color={path().color} />
                       <stop offset="1" stop-color={path().color} stop-opacity="0" />
                     </linearGradient>
                   )}
                 </For>
               </defs>
               <rect
-                class={["openbot-chart-band", { "is-visible": isActive() }]}
+                class={["brewbot-chart-band", { "is-visible": isActive() }]}
                 x={bandStart()}
                 y={layout().top}
                 width={layout().step}
@@ -416,7 +416,7 @@ export function ComposedChart(props: ComposedChartProps) {
               <For each={layout().valueTicks} keyed={false}>
                 {(tick) => (
                   <line
-                    class="openbot-chart-grid-line"
+                    class="brewbot-chart-grid-line"
                     x1={layout().left}
                     x2={layout().right}
                     y1={tick().position}
@@ -425,11 +425,11 @@ export function ComposedChart(props: ComposedChartProps) {
                 )}
               </For>
               <ReferenceMarks shapes={referenceAreas()} />
-              <g class={["openbot-chart-marks", { "openbot-chart-reveal": grows() }]}>
+              <g class={["brewbot-chart-marks", { "brewbot-chart-reveal": grows() }]}>
                 <For each={areaPaths()} keyed={false}>
                   {(path) => (
                     <path
-                      class={["openbot-chart-area", { "is-dimmed": series.isDimmed(path().key) }]}
+                      class={["brewbot-chart-area", { "is-dimmed": series.isDimmed(path().key) }]}
                       d={path().area}
                       fill={path().fill}
                     />
@@ -440,8 +440,8 @@ export function ComposedChart(props: ComposedChartProps) {
                 {(bar) => (
                   <path
                     class={[
-                      "openbot-chart-bar",
-                      { "openbot-chart-grow-y": grows(), "is-dimmed": isDimmed(bar().band, bar().key) },
+                      "brewbot-chart-bar",
+                      { "brewbot-chart-grow-y": grows(), "is-dimmed": isDimmed(bar().band, bar().key) },
                     ]}
                     d={bar().d}
                     fill={bar().color}
@@ -450,24 +450,24 @@ export function ComposedChart(props: ComposedChartProps) {
                 )}
               </For>
               <line
-                class="openbot-chart-baseline"
+                class="brewbot-chart-baseline"
                 x1={layout().left}
                 x2={layout().right}
                 y1={layout().baseline}
                 y2={layout().baseline}
               />
-              <g class={["openbot-chart-marks", { "openbot-chart-reveal": grows() }]}>
+              <g class={["brewbot-chart-marks", { "brewbot-chart-reveal": grows() }]}>
                 <For each={paths()} keyed={false}>
                   {(path) => (
                     <>
                       <Show when={barSeries().length > 0}>
                         <path
-                          class={["openbot-chart-line is-outline", { "is-dimmed": series.isDimmed(path().key) }]}
+                          class={["brewbot-chart-line is-outline", { "is-dimmed": series.isDimmed(path().key) }]}
                           d={path().line}
                         />
                       </Show>
                       <path
-                        class={["openbot-chart-line", { "is-dimmed": series.isDimmed(path().key) }]}
+                        class={["brewbot-chart-line", { "is-dimmed": series.isDimmed(path().key) }]}
                         d={path().line}
                         stroke={path().color}
                       />
@@ -477,21 +477,21 @@ export function ComposedChart(props: ComposedChartProps) {
               </g>
               <ReferenceMarks shapes={referenceLines()} />
               <TrendMarks segments={trends()} isDimmed={series.isDimmed} intro={grows()} contrast />
-              <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+              <g class={["brewbot-chart-hover", { "is-visible": isActive() }]}>
                 <For each={activePoints()} keyed={false}>
                   {(point) => {
                     const dotY = createSpring(() => point().y, isActive);
                     return (
                       <>
                         <circle
-                          class="openbot-chart-dot-halo"
+                          class="brewbot-chart-dot-halo"
                           cx={tooltipX()}
                           cy={dotY()}
                           r={HALO_RADIUS}
                           fill={point().color}
                         />
                         <circle
-                          class="openbot-chart-dot"
+                          class="brewbot-chart-dot"
                           cx={tooltipX()}
                           cy={dotY()}
                           r={DOT_RADIUS}
@@ -503,11 +503,11 @@ export function ComposedChart(props: ComposedChartProps) {
                 </For>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <ReferenceLabels shapes={references()} />
               <For each={valueLabels()} keyed={false}>
                 {(label) => (
-                  <span class="openbot-chart-tick" style={label().style}>
+                  <span class="brewbot-chart-tick" style={label().style}>
                     {label().text}
                   </span>
                 )}
@@ -516,7 +516,7 @@ export function ComposedChart(props: ComposedChartProps) {
                 {(label) => (
                   <span
                     class={[
-                      "openbot-chart-tick openbot-chart-category",
+                      "brewbot-chart-tick brewbot-chart-category",
                       { "is-active": activeBand() === label().band },
                     ]}
                     style={label().style}

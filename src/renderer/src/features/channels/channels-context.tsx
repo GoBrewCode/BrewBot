@@ -128,7 +128,7 @@ export function ChannelsProvider(props: ParentProps) {
     },
   });
   onSettled(() =>
-    window.openbot.agent.onSyncChanged((change) => {
+    window.brewbot.agent.onSyncChanged((change) => {
       if (change.serverId !== selectionServerId) return;
       if (change.name === CHANNELS_SYNC_COLLECTION.name) {
         void controller.refresh(undefined, false);

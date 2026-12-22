@@ -32,7 +32,7 @@ const report = {
   localVoiceStarted: native ? false : null,
   stoppedByShortcut: native ? false : null,
   completedAfterSourceClosed: native ? false : null,
-  stoppedLongPassageFromOpenBot: native ? false : null,
+  stoppedLongPassageFromBrewBot: native ? false : null,
   longestSelection: 0,
   overLimitRejected: native ? false : null,
   stoppedBeforePlayback: native ? false : null,
@@ -198,7 +198,7 @@ async function withMacSelection(
 }
 
 async function testMacSelection() {
-  const access = await page.evaluate(async () => (await window.openbot.computerUse.getState()).permissions);
+  const access = await page.evaluate(async () => (await window.brewbot.computerUse.getState()).permissions);
   assert.ok(
     access.some((entry) => entry.id === "accessibility" && entry.granted),
     "The dev app needs Accessibility access.",
@@ -218,7 +218,7 @@ async function testMacSelection() {
   const passage = `${phrase.repeat(Math.ceil(SELECTION_SPEECH_LIMIT / phrase.length)).slice(0, SELECTION_SPEECH_LIMIT - 1)}.`;
   const stop = page.getByRole("button", { name: t("chat.actions.stopReading"), exact: true });
   assert.equal(
-    await page.evaluate((key) => window.openbot.selectionSpeech.configure({ shortcut: key, controls: null }), binding),
+    await page.evaluate((key) => window.brewbot.selectionSpeech.configure({ shortcut: key, controls: null }), binding),
     "on",
   );
   const events = await page.evaluateHandle(
@@ -240,10 +240,10 @@ async function testMacSelection() {
         changedVoice: "",
         speed: 0,
       };
-      window.openbot.selectionSpeech.onControls(({ id, voice }) => {
+      window.brewbot.selectionSpeech.onControls(({ id, voice }) => {
         if (id !== state.id) state.changedVoice = voice;
       });
-      window.openbot.selectionSpeech.onReading((event) => {
+      window.brewbot.selectionSpeech.onReading((event) => {
         if (event === null) {
           state.stopped = true;
           return;
@@ -324,11 +324,11 @@ async function testMacSelection() {
   );
   const checkStopped = async () => {
     const audio = await events.evaluate((state) =>
-      window.openbot.selectionSpeech.speak({ id: state.id, text: "Stopped" }),
+      window.brewbot.selectionSpeech.speak({ id: state.id, text: "Stopped" }),
     );
     assert.equal(audio, null);
     assert.equal(
-      await events.evaluate((state) => window.openbot.selectionSpeech.publishLevel({ id: state.id, level: 0.1 })),
+      await events.evaluate((state) => window.brewbot.selectionSpeech.publishLevel({ id: state.id, level: 0.1 })),
       false,
     );
   };
@@ -366,7 +366,7 @@ async function testMacSelection() {
     await page.waitForFunction((state) => state.cancelled === 2, events);
     await stop.waitFor({ state: "hidden" });
     await checkStopped();
-    report.stoppedLongPassageFromOpenBot = true;
+    report.stoppedLongPassageFromBrewBot = true;
     await withMacSelection(text, async (send, waitForPopup) => {
       await waitForPopup(true);
       const popup = popupPage();
@@ -383,7 +383,7 @@ async function testMacSelection() {
       report.silentUntilClick = true;
       const meter = await popup.evaluateHandle(() => {
         const values = new Set<number>();
-        const off = window.openbot.selectionSpeech.onPopup((state) => {
+        const off = window.brewbot.selectionSpeech.onPopup((state) => {
           if (state.reading && state.level !== undefined && state.level > 0) values.add(state.level);
         });
         return { values, off };
@@ -442,7 +442,7 @@ async function testMacSelection() {
       assert.ok(await toggle.isChecked());
       report.settingsOpenedFromPopup = true;
       assert.equal(
-        await events.evaluate((state) => window.openbot.selectionSpeech.publishLevel({ id: state.id, level: 0.2 })),
+        await events.evaluate((state) => window.brewbot.selectionSpeech.publishLevel({ id: state.id, level: 0.2 })),
         false,
       );
       report.meterStoppedAfterClose = true;
@@ -475,7 +475,7 @@ async function testMacSelection() {
       assert.ok(popup);
       const panel = await popup.evaluateHandle(() => {
         const state = { id: 0 };
-        const off = window.openbot.selectionSpeech.onPopup(({ id }) => {
+        const off = window.brewbot.selectionSpeech.onPopup(({ id }) => {
           state.id = id;
         });
         return { state, off };
@@ -492,7 +492,7 @@ async function testMacSelection() {
       await waitForPopup(false);
       await panel.evaluate(({ state, off }) => {
         off();
-        return window.openbot.selectionSpeech.popupAction({ id: state.id, action: "stop" });
+        return window.brewbot.selectionSpeech.popupAction({ id: state.id, action: "stop" });
       });
       await panel.dispose();
       await page.waitForFunction((state) => state.started === 7, events);
@@ -644,7 +644,7 @@ try {
       "joined server",
       () =>
         page.evaluate(async () =>
-          (await window.openbot.servers.list()).some(
+          (await window.brewbot.servers.list()).some(
             (server) => server.active && server.kind === "remote" && server.state === "online",
           ),
         ),
@@ -655,31 +655,31 @@ try {
   if (swapShortcuts) await checkExchangedShortcuts();
   await installShortcut();
   if (native) {
-    const savedVoice = await page.evaluate(() => window.openbot.voice.getSpeechSettings());
+    const savedVoice = await page.evaluate(() => window.brewbot.voice.getSpeechSettings());
     try {
       if (cloudReplies) {
         await page.evaluate(
           (settings) =>
-            window.openbot.voice.setSpeechSettings({
+            window.brewbot.voice.setSpeechSettings({
               ...settings,
               readReplies: false,
               modelId: "elevenlabs-flash-v2.5",
             }),
           savedVoice,
         );
-        const status = await page.evaluate(() => window.openbot.voice.getSpeechModelStatus());
+        const status = await page.evaluate(() => window.brewbot.voice.getSpeechModelStatus());
         assert.equal(status.phase, "missing", "Use a development profile without an ElevenLabs API key.");
       }
-      const before = await page.evaluate(() => window.openbot.voice.getSpeechSettings());
+      const before = await page.evaluate(() => window.brewbot.voice.getSpeechSettings());
       report.replyModel = before.modelId;
       if (cloudReplies) assert.equal(before.modelId, "elevenlabs-flash-v2.5");
       await testMacSelection();
-      assert.deepEqual(await page.evaluate(() => window.openbot.voice.getSpeechSettings()), before);
+      assert.deepEqual(await page.evaluate(() => window.brewbot.voice.getSpeechSettings()), before);
       report.chatSettingsUnchanged = true;
     } finally {
       if (cloudReplies) {
         const restored = await page.evaluate(
-          (settings) => window.openbot.voice.setSpeechSettings(settings),
+          (settings) => window.brewbot.voice.setSpeechSettings(settings),
           savedVoice,
         );
         assert.deepEqual(restored, savedVoice);

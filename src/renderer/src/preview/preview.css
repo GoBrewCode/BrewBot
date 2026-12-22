@@ -1,40 +1,40 @@
 @import "../styles.css";
 @source "../";
 
-.openbot-playground-root {
+.brewbot-playground-root {
   width: 100%;
   height: 100%;
   overflow: hidden;
   background: var(--brewbot-bg-canvas);
 }
 
-.openbot-playground-loading {
+.brewbot-playground-loading {
   width: 100%;
   height: 100%;
   background: var(--brewbot-bg-canvas);
 }
 
-.openbot-playground-root .unread-messages-banner {
+.brewbot-playground-root .unread-messages-banner {
   display: none;
 }
 
 @media (max-width: 640px) {
-  .openbot-playground-root .app-frame,
-  .openbot-playground-root .app-frame-with-server-rail {
+  .brewbot-playground-root .app-frame,
+  .brewbot-playground-root .app-frame-with-server-rail {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 68px minmax(0, 1fr);
   }
 
-  .openbot-playground-root .server-rail,
-  .openbot-playground-root .left-panel-resizer,
-  .openbot-playground-root .sidebar-topbar,
-  .openbot-playground-root .sidebar-search-wrap,
-  .openbot-playground-root .sidebar-list-context-trigger,
-  .openbot-playground-root .sidebar-chat-group > header {
+  .brewbot-playground-root .server-rail,
+  .brewbot-playground-root .left-panel-resizer,
+  .brewbot-playground-root .sidebar-topbar,
+  .brewbot-playground-root .sidebar-search-wrap,
+  .brewbot-playground-root .sidebar-list-context-trigger,
+  .brewbot-playground-root .sidebar-chat-group > header {
     display: none;
   }
 
-  .openbot-playground-root .sidebar {
+  .brewbot-playground-root .sidebar {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
@@ -42,8 +42,8 @@
     border-bottom: 1px solid var(--brewbot-border);
   }
 
-  .openbot-playground-root .agent-list,
-  .openbot-playground-root .sidebar-compact .agent-list {
+  .brewbot-playground-root .agent-list,
+  .brewbot-playground-root .sidebar-compact .agent-list {
     display: flex;
     overflow-x: auto;
     overflow-y: hidden;
@@ -53,18 +53,18 @@
     padding: var(--brewbot-space-2) var(--brewbot-space-3);
   }
 
-  .openbot-playground-root .agent-list-content,
-  .openbot-playground-root .sidebar-chat-group,
-  .openbot-playground-root .sidebar-section-collapse,
-  .openbot-playground-root .sidebar-section-body {
+  .brewbot-playground-root .agent-list-content,
+  .brewbot-playground-root .sidebar-chat-group,
+  .brewbot-playground-root .sidebar-section-collapse,
+  .brewbot-playground-root .sidebar-section-body {
     display: flex;
     align-items: center;
     gap: var(--brewbot-space-1-5);
     margin: 0;
   }
 
-  .openbot-playground-root .agent-row,
-  .openbot-playground-root .sidebar-compact .agent-row {
+  .brewbot-playground-root .agent-row,
+  .brewbot-playground-root .sidebar-compact .agent-row {
     --agent-row-avatar-size: 36px;
     --sidebar-pinned-avatar-size: 36px;
 
@@ -75,17 +75,17 @@
     padding: 6px;
   }
 
-  .openbot-playground-root .sidebar-compact .agent-row-avatar {
+  .brewbot-playground-root .sidebar-compact .agent-row-avatar {
     transform: none;
   }
 
-  .openbot-playground-root .agent-row-copy {
+  .brewbot-playground-root .agent-row-copy {
     display: none;
   }
 
-  .openbot-playground-root .app-frame-panes,
-  .openbot-playground-root .conversation-panel,
-  .openbot-playground-root .app-frame-with-server-rail .conversation-panel {
+  .brewbot-playground-root .app-frame-panes,
+  .brewbot-playground-root .conversation-panel,
+  .brewbot-playground-root .app-frame-with-server-rail .conversation-panel {
     grid-column: 1;
     grid-row: 2;
   }

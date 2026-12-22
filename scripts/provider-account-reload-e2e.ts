@@ -11,14 +11,14 @@ import { ProviderAccountStore } from "../src/backend/agent/provider-account-stor
 import { type AgentClientFactory, ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 import { claudeUsageQuery, writeProviderReport } from "./provider-fakes/host";
 
-const executableVars = { codex: "OPENBOT_CODEX_PATH", claude: "OPENBOT_CLAUDE_PATH" };
+const executableVars = { codex: "BREWBOT_CODEX_PATH", claude: "BREWBOT_CLAUDE_PATH" };
 type Provider = keyof typeof executableVars;
 const homeVars = { codex: "CODEX_HOME", claude: "CLAUDE_CONFIG_DIR" };
 const providersToCheck = ["codex", "claude"] as const;
@@ -80,7 +80,7 @@ async function saveAccount(home: string, email: string | null) {
 
 export async function checkProviderAccountReload(): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "openbot-account-reload-"));
-  const out = resolve(import.meta.dirname, "../.openbot-build/provider-update-busy-e2e");
+  const out = resolve(import.meta.dirname, "../.brewbot-build/provider-update-busy-e2e");
   const defaultHome = (id: Provider) => join(root, `default-${id}`);
   const changes = new EventEmitter();
   const results: Array<{ name: string; passed: boolean }> = [];

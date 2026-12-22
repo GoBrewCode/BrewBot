@@ -7,7 +7,7 @@ import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-verification-link-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-verification-link-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-verification-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -38,7 +38,7 @@ const STOPPED_MESSAGE = "Gemini stopped because of an error.";
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 
 const FAKE_AGY = `#!/usr/bin/env node
 const NL = String.fromCharCode(10);
@@ -124,7 +124,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const unused = () => Effect.die(new Error("Not used by this check."));
 const browser: AgentBrowserHost = {
@@ -224,7 +224,7 @@ async function runCase(name: string, text: string, expectedMessage = VERIFY_MESS
   report.cases.push(result);
   assert.equal(status, "failed", `${name}: the message fails`);
   assert.ok(result.error?.message.includes(expectedMessage), `${name}: the error says "${expectedMessage}"`);
-  assert.equal(result.googleRequests, 0, `${name}: OpenBot sends nothing to Google`);
+  assert.equal(result.googleRequests, 0, `${name}: BrewBot sends nothing to Google`);
   return result;
 }
 

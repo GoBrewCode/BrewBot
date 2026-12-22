@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { type AvatarHue, isAvatarHue } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
-import type { BrewBotDatabase } from "../openbot-database";
 
 export interface BrowserProfileRecord {
   id: string;

@@ -41,9 +41,9 @@ import type {
 } from "../src/main/voice-transcription-protocol";
 import { MODEL_ENGINES, VoiceTranscriptionService } from "../src/main/voice-transcription-service";
 
-const RESOURCES_ROOT = resolve(".openbot-build/voice");
+const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const RUNTIME = join(RESOURCES_ROOT, "runtime");
-const OUTPUT = resolve(".openbot-build/voice-host-bench");
+const OUTPUT = resolve(".brewbot-build/voice-host-bench");
 const TRANSCRIPTION_HOST = resolve("src/main/voice-transcription-host.ts");
 const SPEECH_HOST = resolve("src/main/voice-speech-host.ts");
 const ELECTRON = resolve("node_modules/electron/dist/Electron.app/Contents/MacOS/Electron");

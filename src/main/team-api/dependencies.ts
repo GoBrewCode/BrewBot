@@ -1,3 +1,4 @@
+import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/brewbot-mcp";
 import type {
   AgentEvent,
   AgentModelId,
@@ -27,7 +28,6 @@ import type {
   VoiceLiveEvent,
   VoiceTranscriptionResult,
 } from "@brewbot/contracts/ipc";
-import type { McpManagementInput, McpManagementState } from "@brewbot/contracts/openbot-mcp";
 import type { TeamClientUseKind } from "@brewbot/contracts/team-protocol/client-kind-v1";
 import type { WatchRelaySetup } from "@brewbot/contracts/team-protocol/watch-relay-v1";
 import type { WorkflowSpotEvent } from "@brewbot/contracts/team-protocol/workflow-presence-v1";

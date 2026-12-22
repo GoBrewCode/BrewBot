@@ -990,7 +990,7 @@ The cron flushes them with the other truth counters.
 `bun run test:membership-truth` (`apps/auth-api/scripts/membership-truth-e2e.ts`) counts the D1
 queries in each mode and checks the purge after a role change, a removal, an invite accept and a
 host delete, the 60 s cache with the object down, and the 503. The report is in
-`.openbot-build/membership-truth/report.json`.
+`.brewbot-build/membership-truth/report.json`.
 
 ### Rollback
 

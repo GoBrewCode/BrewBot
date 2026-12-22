@@ -14,6 +14,7 @@ import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/error
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { z } from "zod";
+import { MARKETPLACE_APP_IDS } from "../src/backend/brewbot-tools";
 import { McpOAuth, type McpOAuthRecord, type McpOAuthStorage } from "../src/backend/mcp-oauth-provider";
 import { McpOAuthProxy, mcpOAuthProxyRoute } from "../src/backend/mcp-oauth-proxy";
 import { handleMicrosoftGraphMcpRequest } from "../src/backend/microsoft-graph-mcp";
@@ -26,11 +27,10 @@ import {
   microsoftSignIn,
   withMicrosoftProtectedResourceMetadata,
 } from "../src/backend/microsoft-mcp-sign-in";
-import { MARKETPLACE_APP_IDS } from "../src/backend/openbot-tools";
 import { findOutlookDraft, outlookSendCardSpec, sendOutlookDraft } from "../src/backend/outlook-drafts";
 import { catalogPluginServersOf } from "../src/main/analytics-plugin-catalog";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/outlook-mcp-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/outlook-mcp-e2e");
 
 const toolsListResponseSchema = z.object({
   result: z.object({ tools: z.array(z.object({ name: z.string() })) }),
@@ -431,8 +431,8 @@ async function runCalendarMcpChecks() {
 async function runSignInChecks() {
   await check("microsoft-sign-in-client-id-and-issuers", async () => {
     assert.deepEqual(microsoftSignIn({}), { clientId: MICROSOFT_CLIENT_ID });
-    assert.equal(microsoftSignIn({ OPENBOT_MICROSOFT_CLIENT_ID: "not-a-uuid" }), null);
-    assert.deepEqual(microsoftSignIn({ OPENBOT_MICROSOFT_CLIENT_ID: "11111111-2222-3333-4444-555555555555" }), {
+    assert.equal(microsoftSignIn({ BREWBOT_MICROSOFT_CLIENT_ID: "not-a-uuid" }), null);
+    assert.deepEqual(microsoftSignIn({ BREWBOT_MICROSOFT_CLIENT_ID: "11111111-2222-3333-4444-555555555555" }), {
       clientId: "11111111-2222-3333-4444-555555555555",
     });
 

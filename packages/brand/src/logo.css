@@ -48,11 +48,11 @@
 }
 
 .app-logo-eye-left {
-  transform-origin: 28.7% 48.7%;
+  transform-origin: 40% 53.75%;
 }
 
 .app-logo-eye-right {
-  transform-origin: 71.2% 48.8%;
+  transform-origin: 60% 53.75%;
 }
 
 .app-logo[data-animation="blink"]:where([data-blink]) .app-logo-eye {

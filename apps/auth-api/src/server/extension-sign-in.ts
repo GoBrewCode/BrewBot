@@ -262,7 +262,7 @@ export class ExtensionSignInService {
       return yield* new ExtensionSignInError({
         status: 403,
         code: "browser_extension_not_allowed",
-        message: "This browser extension cannot sign in to OpenBot.",
+        message: "This browser extension cannot sign in to BrewBot.",
       });
     }
     if (!TOKEN_PATTERN.test(input.clientChallenge)) return yield* invalid("The sign-in request is invalid.");

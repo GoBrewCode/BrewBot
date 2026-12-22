@@ -6,7 +6,7 @@ export const messages = {
   "startup.failedBody":
     "{message}\n\n로컬 데이터는 초기화되거나 덮어쓰이지 않았어요. 복구 방법은 문제 해결 가이드를 확인해 주세요.",
   "startup.damagedDataBody":
-    "이 컴퓨터의 BrewBot 데이터가 손상되어 BrewBot이 데이터를 열 수 없습니다. 로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.\n\nOpenBot 데이터 폴더를 삭제하지 마세요. 다시 시도하기 전에 폴더를 복사해 두세요. 여러 번 시도해도 BrewBot이 열리지 않으면 복구 창이 표시됩니다. 그곳에서 진단 정보를 내보내고 보고서와 함께 파일을 보낼 수 있습니다.",
+    "이 컴퓨터의 BrewBot 데이터가 손상되어 BrewBot이 데이터를 열 수 없습니다. 로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.\n\nBrewBot 데이터 폴더를 삭제하지 마세요. 다시 시도하기 전에 폴더를 복사해 두세요. 여러 번 시도해도 BrewBot이 열리지 않으면 복구 창이 표시됩니다. 그곳에서 진단 정보를 내보내고 보고서와 함께 파일을 보낼 수 있습니다.",
   "startup.archiveChangedTitle": "BrewBot 파일이 변경됨",
   "startup.archiveChangedBody":
     "다른 프로그램이 BrewBot 파일 app.asar를 변경했습니다. BrewBot은 지금 실행 중이지만 종료하면 다시 열리지 않습니다.\n\n복구하려면 BrewBot을 다시 설치하세요. 로컬 데이터는 그대로 유지됩니다.",

@@ -13,7 +13,7 @@ import { argument, writeReport } from "./channel-e2e-support";
 const name = "obsidian-plugin-e2e";
 const root = resolve(import.meta.dirname, "..");
 const plugin = join(root, "apps/obsidian-plugin");
-const out = join(root, ".openbot-build", name);
+const out = join(root, ".brewbot-build", name);
 const english = translateFor("en");
 const executable = argument("obsidian");
 const service = new URL(argument("auth-api") ?? "about:blank");

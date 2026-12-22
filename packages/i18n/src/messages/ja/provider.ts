@@ -361,7 +361,7 @@ export const messages = {
   "provider.settings.compactWindow": "チャットを圧縮するサイズ",
   "provider.settings.compactWindowDescription":
     "チャットがこのサイズに達すると、Claude Code は古いターンを要約します。小さくするとターンが速く安くなります。大きくすると詳細が多く残ります。ウィンドウが小さいモデルは、その上限で圧縮します。",
-  "provider.settings.compactWindowOpenBotDescription":
+  "provider.settings.compactWindowBrewBotDescription":
     "チャットがこのサイズに達すると、BrewBot は古いターンを要約します。小さくするとターンが速く安くなります。大きくすると詳細が多く残ります。ウィンドウが小さいモデルは、その上限で圧縮します。",
   "provider.settings.compactWindowDefault": "Claude Code の既定",
   "provider.settings.compactWindowModelLimit": "モデルの上限",

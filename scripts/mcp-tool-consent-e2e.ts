@@ -170,7 +170,7 @@ class ConsentClient extends CodexAppServerClient {
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-tool-consent-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-tool-consent-e2e");
 const homeFor = (name: string) => join(OUT, `codex-${name}`);
 const script = join(OUT, "mcp-server.cjs");
 const cli = await runCauseEffect(resolveCodexCli());
@@ -241,7 +241,7 @@ async function open(home: string) {
   client.start();
   await client.invoke("initialize", {
     capabilities: { mcpServerOpenaiFormElicitation: true, experimentalApi: true },
-    clientInfo: { title: "OpenBot E2E", version: "0.0.0", name: "openbot_e2e" },
+    clientInfo: { title: "BrewBot E2E", version: "0.0.0", name: "openbot_e2e" },
   });
   client.notify("initialized");
   async function threadFor(agentId: string) {

@@ -22,7 +22,7 @@ import {
 } from "../src/backend/protocol";
 import { ProviderClientOperationError } from "../src/backend/provider-client-effects";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-voice-context-request-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-voice-context-request-e2e");
 const THREAD = "voice";
 const decodeQuotedAnswer = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.String));
 

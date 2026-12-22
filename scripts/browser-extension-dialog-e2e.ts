@@ -7,7 +7,7 @@ import type { ClientBrowserCommand } from "@brewbot/contracts/team-protocol/clie
 import { chromium, type Dialog, type Worker } from "playwright-core";
 
 const NAME = "browser-extension-dialog-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const EXTENSION = resolve(OUT, "extension");
 const EXECUTOR = resolve(import.meta.dirname, "../apps/browser-extension/src/client-browser-executor.ts");
 const FAST_MS = 8_000;
@@ -42,7 +42,7 @@ writeFileSync(
   resolve(EXTENSION, "manifest.json"),
   JSON.stringify({
     manifest_version: 3,
-    name: "OpenBot dialog test",
+    name: "BrewBot dialog test",
     version: "1.0.0",
     permissions: ["debugger", "tabs", "tabGroups"],
     background: { service_worker: "background.js", type: "module" },

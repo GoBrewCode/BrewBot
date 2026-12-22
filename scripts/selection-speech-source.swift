@@ -3,7 +3,7 @@ import AppKit
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
 let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 540, height: 130), styleMask: [.titled], backing: .buffered, defer: false)
-window.title = "OpenBot selection test"
+window.title = "BrewBot selection test"
 let scrollView = NSTextView.scrollableTextView()
 scrollView.frame = window.contentView!.bounds
 guard let editor = scrollView.documentView as? NSTextView else { exit(1) }

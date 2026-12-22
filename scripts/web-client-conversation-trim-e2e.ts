@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { chromium, type Page } from "playwright-core";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/web-client-conversation-trim-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/web-client-conversation-trim-e2e");
 const STORY = "web-workspace--long-conversation";
 const SCROLL_ROUNDS = 40;
 
@@ -75,7 +75,7 @@ async function openAgent(page: Page, name: string): Promise<void> {
 
 async function searchWhileReceiving(page: Page) {
   const modifier = (await page.evaluate(() => navigator.platform.includes("Mac"))) ? "Meta" : "Control";
-  const dialog = page.getByRole("dialog", { name: "Search OpenBot" });
+  const dialog = page.getByRole("dialog", { name: "Search BrewBot" });
   await page.keyboard.down(modifier);
   await page.keyboard.down("k");
   await dialog.waitFor();

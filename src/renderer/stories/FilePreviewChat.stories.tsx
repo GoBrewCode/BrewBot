@@ -8,7 +8,7 @@ import FilePreviewPanel from "../src/features/conversation/FilePreviewPanel";
 import { createSignupsPage, filePreviewForPath, SIGNUPS_PREVIEW, WORKSPACE_FILE_PREVIEWS } from "./file-previews";
 import { STORY_AGENTS } from "./fixtures";
 
-const WORKSPACE = "/Users/test/OpenBot/Agents/agent-4f2c";
+const WORKSPACE = "/Users/test/BrewBot/Agents/agent-4f2c";
 
 const MESSAGES: AgentMessage[] = [
   {

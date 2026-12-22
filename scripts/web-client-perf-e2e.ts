@@ -24,7 +24,7 @@ const runs = Number(option("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
 const outName = option("out") ?? "web-client-perf";
 assert.match(outName, /^\w[\w.-]*$/, "--out takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", outName);
+const OUT = resolve(ROOT, ".brewbot-build", outName);
 const phases = new Set((option("phases") ?? "bundle,load,runtime").split(","));
 const throttle = option("throttle") ?? "mobile";
 assert.ok(throttle === "mobile" || throttle === "none", "--throttle takes mobile or none.");

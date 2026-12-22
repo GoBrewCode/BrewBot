@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { decodeSaveAgentProfileResult } from "@brewbot/contracts/ipc";
 import { isGeneratedAgentId, isUuidV4 } from "@brewbot/contracts/validation";
 import { Effect } from "effect";
-import type { BrewBotDatabase } from "../openbot-database";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { StoredStateFailure, storedIO, storedSync } from "../stored-state-effects";
 
 export class ProfileCreationRecovery {

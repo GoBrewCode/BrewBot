@@ -8,7 +8,7 @@ import { type AppServerNotification, getRecord, getString } from "../src/backend
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-cache-expiry-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-cache-expiry-compaction-e2e");
 const HOUR_MS = 60 * 60_000;
 const COMPACTED_TOKENS = 19_400;
 

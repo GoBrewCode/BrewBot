@@ -72,7 +72,7 @@ export function ServerTurnLimitsSetting(
   },
 ) {
   const { t, errorMessage, format } = useText();
-  const calls = (): HostTurnLimitsCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostTurnLimitsCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostTurnLimits | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   const [loaded, setLoaded] = createSignal(false);
@@ -116,7 +116,7 @@ export function ServerTurnLimitsSetting(
       if (serverId === untrack(() => props.serverId)) load(serverId);
     };
     if (props.onChanged) return props.onChanged(listener);
-    return window.openbot.agent.onScopedEvent(({ serverId, event }) => {
+    return window.brewbot.agent.onScopedEvent(({ serverId, event }) => {
       if (event.type === "host-turn-limits-changed") listener(serverId);
     });
   });

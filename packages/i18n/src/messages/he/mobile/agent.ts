@@ -149,7 +149,7 @@ export const messages = {
   "mobile.agent.info.noSkills": "אין מיומנויות עדיין.",
   "mobile.agent.info.skillsManaged": "המיומנויות של הסוכן הזה מנוהלות במארח.",
   "mobile.agent.info.skillsAddOnComputer":
-    "אפשר ללחוץ על + כדי ליצור מיומנות עם הסוכן הזה. מיומנויות מהחנות מוסיפים ב-OpenBot במחשב או באפליקציית האינטרנט.",
+    "אפשר ללחוץ על + כדי ליצור מיומנות עם הסוכן הזה. מיומנויות מהחנות מוסיפים ב-BrewBot במחשב או באפליקציית האינטרנט.",
   "mobile.agent.info.filesUnsupported": "המארח הזה לא תומך בניהול קבצים. יש לעדכן את BrewBot במארח.",
   "mobile.agent.info.memoryGone": "הזיכרון הזה כבר לא זמין.",
   "mobile.agent.info.routineGone": "השגרה הזאת כבר לא זמינה.",
@@ -470,10 +470,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "שימוש בענן",
   "mobile.agent.memorySource.signInTitle": "התחברות אל {name} עבור {agent}",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} שומר ומוצא את הזיכרונות שלו בחשבון {name} שלך. כל סוכן משתמש בהתחברות משלו. הזיכרונות ש-OpenBot שמר נשארים.",
+    "{agent} שומר ומוצא את הזיכרונות שלו בחשבון {name} שלך. כל סוכן משתמש בהתחברות משלו. הזיכרונות ש-BrewBot שמר נשארים.",
   "mobile.agent.memorySource.connectTitle": "חיבור {name} עבור {agent}",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} שומר ומוצא את הזיכרונות שלו ב-{name}. אפשר לבחור ענן או שרת מקומי. הזיכרונות ש-OpenBot שמר נשארים.",
+    "{agent} שומר ומוצא את הזיכרונות שלו ב-{name}. אפשר לבחור ענן או שרת מקומי. הזיכרונות ש-BrewBot שמר נשארים.",
   "mobile.agent.memorySource.serverAddress": "כתובת השרת",
   "mobile.agent.memorySource.apiKey": "מפתח API (אופציונלי)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "אפשר להשאיר ריק אם לא נדרש",
@@ -527,7 +527,7 @@ export const messages = {
   "mobile.agent.tables.empty":
     "אין טבלאות עדיין. סוכן יוצר טבלה בעצמו כשמשימה צריכה רשומות בין תורות, וכל סוכן יכול להשתמש בה.",
   "mobile.agent.tables.note": "כל הסוכנים במארח הזה חולקים את הטבלאות האלה. טבלה שנמחקת נעלמת עבור כל סוכן.",
-  "mobile.agent.tables.madeOutside": "נוצר מחוץ ל-OpenBot · כל סוכן יכול למחוק אותו",
+  "mobile.agent.tables.madeOutside": "נוצר מחוץ ל-BrewBot · כל סוכן יכול למחוק אותו",
   "mobile.agent.tables.keptBy": "נשמר על ידי {name}",
   "mobile.agent.tables.keptByDeleted": "נשמר על ידי סוכן שכבר לא קיים",
   "mobile.agent.tables.notCounted": "לא נספר",
@@ -835,7 +835,7 @@ export const messages = {
   "mobile.agent.deleteHistory.footer": "ההודעות בצ'אט הזה נמחקות והסוכן שוכח אותן. ההגדרות שלו נשארות.",
   "mobile.agent.deleteHistory.confirmTitle": "למחוק את היסטוריית הצ'אט עם {name}?",
   "mobile.agent.deleteHistory.confirmBody":
-    "כל ההודעות והקבצים של הצ'אט הזה יימחקו מ-OpenBot, והסוכן ישכח אותם. אי אפשר לבטל את הפעולה. שרשורים צדדיים, הוראות, מודל, כלים, זיכרונות, סביבת עבודה ודפדפן לא משתנים.",
+    "כל ההודעות והקבצים של הצ'אט הזה יימחקו מ-BrewBot, והסוכן ישכח אותם. אי אפשר לבטל את הפעולה. שרשורים צדדיים, הוראות, מודל, כלים, זיכרונות, סביבת עבודה ודפדפן לא משתנים.",
   "mobile.agent.deleteHistory.confirm": "מחיקת היסטוריה",
   "mobile.agent.deleteHistory.failed": "לא ניתן למחוק את ההיסטוריה",
   "mobile.agent.deleteHistory.failedBody": "המארח לא הצליח למחוק את ההיסטוריה.",

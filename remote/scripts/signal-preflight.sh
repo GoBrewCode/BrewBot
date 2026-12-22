@@ -50,7 +50,7 @@ signal_containers() {
 }
 
 image_commit() {
-  docker image inspect "$1" --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^OPENBOT_SOURCE_COMMIT=//p'
+  docker image inspect "$1" --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^BREWBOT_SOURCE_COMMIT=//p'
 }
 
 printf '== Release %s\n' "$release_commit"

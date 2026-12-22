@@ -12,7 +12,7 @@ import { type AppServerNotification, getRecord, getString, isRecord } from "../s
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-background-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-background-turn-e2e");
 const WAIT_MS = 60_000;
 const HELD_READ_MS = 1_000;
 const HELD_STALL_MS = 3_000;
@@ -372,7 +372,7 @@ try {
     (await readJsonl<{ event: string; session: string }>(held.log)).some(
       (entry) => entry.event === "resume" && entry.session === held.thread,
     ),
-    "OpenBot opens the chat again before it sends the message.",
+    "BrewBot opens the chat again before it sends the message.",
   );
 
   const stuck = await heldReadThread("held-reopen", workspace, { FAKE_HANG_RESUME: "1" });

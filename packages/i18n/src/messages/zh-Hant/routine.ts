@@ -350,7 +350,7 @@ export const messages = {
   "routine.webhook.stepSecret": "在傳送方配置簽名金鑰",
   "routine.webhook.stepSecretHint": "傳送方用此金鑰為每個請求籤名。BrewBot 會拒絕沒有有效簽名的請求。",
   "routine.webhook.howToSign": "請求籤名方法",
-  "routine.webhook.howToSignHint": "請把金鑰儲存在傳送方的 OPENBOT_WEBHOOK_SECRET 中，不要寫進程式碼。",
+  "routine.webhook.howToSignHint": "請把金鑰儲存在傳送方的 BREWBOT_WEBHOOK_SECRET 中，不要寫進程式碼。",
   "routine.webhook.stepTest": "發出一個測試事件",
   "routine.webhook.stepTestHint":
     "BrewBot 會為匹配此自動化任務的事件簽名，並像真實請求一樣接收它。自動化任務會執行一次。",

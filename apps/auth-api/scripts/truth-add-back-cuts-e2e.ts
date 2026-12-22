@@ -24,7 +24,7 @@ import type {
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "truth-add-back-cuts");
+const OUT = join(ROOT, ".brewbot-build", "truth-add-back-cuts");
 const MIGRATIONS = join(APP, "migrations");
 const BILLING_MIGRATIONS = join(APP, "migrations-billing");
 const ENTRY = join(APP, "scripts", "host-truth-source-worker.ts");

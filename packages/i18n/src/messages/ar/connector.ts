@@ -558,7 +558,7 @@ export const messages = {
   "connector.onePassword.description":
     "شارك خزنة 1Password مخصّصة مع BrewBot عبر حساب خدمة، ليتمكن الوكلاء من تسجيل الدخول إلى المواقع في متصفح BrewBot.",
   "connector.onePassword.howItWorks":
-    "ينشئ الربط خزنة «Shared with OpenBot» في حساب 1Password لديك وحساب خدمة لا يستطيع قراءة سوى تلك الخزنة. يملأ BrewBot بيانات الدخول المحفوظة في متصفحه على هذا الحاسوب، لذلك لا يُشارَك إلا العناصر التي تنقلها إلى تلك الخزنة. لا يرى الوكلاء أي كلمة مرور.",
+    "ينشئ الربط خزنة «Shared with BrewBot» في حساب 1Password لديك وحساب خدمة لا يستطيع قراءة سوى تلك الخزنة. يملأ BrewBot بيانات الدخول المحفوظة في متصفحه على هذا الحاسوب، لذلك لا يُشارَك إلا العناصر التي تنقلها إلى تلك الخزنة. لا يرى الوكلاء أي كلمة مرور.",
   "connector.onePassword.connect": "ربط 1Password",
   "connector.onePassword.setupTitle": "الإعداد",
   "connector.onePassword.stepCliTitle": "تثبيت 1Password CLI",
@@ -578,7 +578,7 @@ export const messages = {
   "connector.onePassword.checkAgain": "التحقق مرة أخرى",
   "connector.onePassword.stepVaultTitle": "إنشاء الخزنة المشتركة",
   "connector.onePassword.stepVaultDescription":
-    "ينشئ BrewBot الخزنة «Shared with OpenBot» وحساب خدمة لا يستطيع سوى قراءتها. يطلب منك 1Password الموافقة.",
+    "ينشئ BrewBot الخزنة «Shared with BrewBot» وحساب خدمة لا يستطيع سوى قراءتها. يطلب منك 1Password الموافقة.",
   "connector.onePassword.useTokenDescription": "بدلًا من هذه الخطوات، الصق رمز حساب خدمة من 1Password.com.",
   "connector.onePassword.useTokenAction": "استخدام رمز",
   "connector.onePassword.tokenLabel": "رمز حساب الخدمة",
@@ -617,9 +617,9 @@ export const messages = {
   "connector.bitwarden.title": "Bitwarden",
   "connector.bitwarden.description": "ملء بيانات الدخول في المتصفح من Bitwarden.",
   "connector.bitwarden.setup":
-    "ثبّت Bitwarden CLI وسجّل الدخول باستخدام bw login. أنشئ مجلدًا باسم Shared with OpenBot وضع فيه فقط بيانات الدخول التي يجوز للوكلاء استخدامها. شغّل bw unlock --raw والصق مفتاح الجلسة أدناه. لا تلصق كلمة المرور الرئيسية.",
+    "ثبّت Bitwarden CLI وسجّل الدخول باستخدام bw login. أنشئ مجلدًا باسم Shared with BrewBot وضع فيه فقط بيانات الدخول التي يجوز للوكلاء استخدامها. شغّل bw unlock --raw والصق مفتاح الجلسة أدناه. لا تلصق كلمة المرور الرئيسية.",
   "connector.bitwarden.scope":
-    "يمكن لكل الوكلاء على هذا الحاسوب استخدام بيانات الدخول المطابقة في Shared with OpenBot. يستخدم BrewBot أصول HTTPS المطابقة تمامًا. لا يستخدم العناصر التي تتطلب إدخال كلمة المرور الرئيسية أو قاعدة مطابقة URI مخصّصة.",
+    "يمكن لكل الوكلاء على هذا الحاسوب استخدام بيانات الدخول المطابقة في Shared with BrewBot. يستخدم BrewBot أصول HTTPS المطابقة تمامًا. لا يستخدم العناصر التي تتطلب إدخال كلمة المرور الرئيسية أو قاعدة مطابقة URI مخصّصة.",
   "connector.bitwarden.session":
     "يبقى مفتاح الجلسة في الذاكرة. اربط مرة أخرى بعد 8 ساعات دون استخدام الخزنة أو بعد إغلاق BrewBot. يوقف قطع الاتصال وصول BrewBot؛ ولا يقفل عملاء Bitwarden الآخرين.",
   "connector.bitwarden.sessionKey": "مفتاح جلسة Bitwarden",
@@ -634,16 +634,16 @@ export const messages = {
   "connector.bitwarden.actionFailed": "تعذّر على BrewBot تغيير اتصال Bitwarden.",
   "connector.bitwarden.descriptionHost": "ملء بيانات الدخول في المتصفح على {host} من Bitwarden أو Vaultwarden.",
   "connector.bitwarden.setupHost":
-    "يسجّل {host} الدخول باستخدام Bitwarden CLI الخاص به. في خزنتك، أنشئ مجلدًا باسم Shared with OpenBot وضع فيه فقط بيانات الدخول التي يجوز للوكلاء استخدامها. في خزنة الويب، افتح Settings › Security › Keys واعرض مفتاح API. أدخل عنوان الخادم وclient_id وclient_secret وكلمة المرور الرئيسية أدناه.",
+    "يسجّل {host} الدخول باستخدام Bitwarden CLI الخاص به. في خزنتك، أنشئ مجلدًا باسم Shared with BrewBot وضع فيه فقط بيانات الدخول التي يجوز للوكلاء استخدامها. في خزنة الويب، افتح Settings › Security › Keys واعرض مفتاح API. أدخل عنوان الخادم وclient_id وclient_secret وكلمة المرور الرئيسية أدناه.",
   "connector.bitwarden.scopeHost":
-    "يمكن لكل الوكلاء على {host} استخدام بيانات الدخول المطابقة في Shared with OpenBot. يستخدم BrewBot أصول HTTPS المطابقة تمامًا. لا يستخدم العناصر التي تتطلب إدخال كلمة المرور الرئيسية أو قاعدة مطابقة URI مخصّصة.",
+    "يمكن لكل الوكلاء على {host} استخدام بيانات الدخول المطابقة في Shared with BrewBot. يستخدم BrewBot أصول HTTPS المطابقة تمامًا. لا يستخدم العناصر التي تتطلب إدخال كلمة المرور الرئيسية أو قاعدة مطابقة URI مخصّصة.",
   "connector.bitwarden.sessionHost":
     "يحتفظ {host} بمفتاح API وكلمة المرور الرئيسية مشفّرين، ليتمكن من فك القفل مرة أخرى بعد إعادة التشغيل. لا يحتفظ بهما هذا الحاسوب. يزيلهما قطع الاتصال من {host}. يجب أن يصل {host} إلى عنوان الخادم عبر HTTPS.",
   "connector.bitwarden.serverUrl": "عنوان الخادم",
   "connector.bitwarden.folderTitle": "المجلد المشترك",
   "connector.bitwarden.folderDescription":
     "انقل بيانات دخول إلى هذا المجلد في Bitwarden ليتمكن الوكلاء من تسجيل الدخول بها. أزِلها لإيقاف ذلك.",
-  "connector.bitwarden.folderName": "Shared with OpenBot",
+  "connector.bitwarden.folderName": "Shared with BrewBot",
   "connector.bitwarden.folderKind": "مجلد في Bitwarden",
   "connector.bitwarden.clientId": "client_id لمفتاح API",
   "connector.bitwarden.clientSecret": "client_secret لمفتاح API",
@@ -663,7 +663,7 @@ export const messages = {
     "يفتح «اتصال» تسجيل الدخول إلى Proton في متصفحك. ثم ينشئ BrewBot الخزنة المشتركة ويحتفظ بمفتاح للقراءة فقط.",
   "connector.protonPass.setupDescriptionHost":
     "يفتح «اتصال» تسجيل الدخول إلى Proton في متصفحك. ثم ينشئ {host} الخزنة المشتركة ويحتفظ بمفتاح للقراءة فقط.",
-  "connector.protonPass.vaultName": "Shared with OpenBot",
+  "connector.protonPass.vaultName": "Shared with BrewBot",
   "connector.protonPass.vaultSetup": "ينشئ BrewBot هذه الخزنة عند الاتصال. انقل بيانات الدخول إليها لمشاركتها.",
   "connector.protonPass.showSteps": "عرض الخطوات",
   "connector.protonPass.stepsLabel": "خطوات الاتصال",

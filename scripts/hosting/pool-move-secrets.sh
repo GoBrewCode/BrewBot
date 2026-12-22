@@ -4,7 +4,7 @@ umask 077
 
 USER_NAME=user
 USER_HOME=/home/$USER_NAME
-APP=$USER_HOME/.config/OpenBot
+APP=$USER_HOME/.config/BrewBot
 KEYRING=/srv/openbot-hosted/keyrings/login.keyring
 PASSWORD=$USER_HOME/.config/openbot-hosted/keyring-password
 RECORD=$APP/openbot-watch-relay-key-v1.json

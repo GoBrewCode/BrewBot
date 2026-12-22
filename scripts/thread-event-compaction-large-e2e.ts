@@ -8,11 +8,11 @@ import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/openbot-database";
 import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-large");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-event-compaction-large");
 const GIB = 1024 ** 3;
 const KILL_AFTER_BATCHES = 30;
 const BASE = Date.UTC(2026, 3, 1);

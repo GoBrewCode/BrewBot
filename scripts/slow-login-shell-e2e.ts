@@ -10,8 +10,8 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/slow-login-shell-e2e");
-const ROOT_VARIABLE = "OPENBOT_SLOW_LOGIN_SHELL_E2E_ROOT";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/slow-login-shell-e2e");
+const ROOT_VARIABLE = "BREWBOT_SLOW_LOGIN_SHELL_E2E_ROOT";
 const SYSTEM_FOLDERS = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"];
 const SCENARIOS = {
   "slow-while-running": ["running"],
@@ -71,9 +71,9 @@ async function runScenario(name: string, steps: readonly Step[]): Promise<StepRe
       CODEX_HOME: join(home, ".codex"),
       SHELL: "/bin/bash",
       PATH: "/usr/bin:/bin",
-      OPENBOT_SLOW_LOGIN_SHELL_E2E_NODE: execFileSync("node", ["-p", "process.execPath"], { encoding: "utf8" }).trim(),
+      BREWBOT_SLOW_LOGIN_SHELL_E2E_NODE: execFileSync("node", ["-p", "process.execPath"], { encoding: "utf8" }).trim(),
     };
-    delete env.OPENBOT_CODEX_PATH;
+    delete env.BREWBOT_CODEX_PATH;
     const child = spawn(process.execPath, [import.meta.filename, step], { stdio: "inherit", env });
     await new Promise((done) => child.once("exit", done));
     const path = join(scenarioRoot, `${step}.json`);
@@ -96,7 +96,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const slowShell = join(root, "slow-shell");
 const fakeLog = join(root, "codex.jsonl");
-const NODE = process.env.OPENBOT_SLOW_LOGIN_SHELL_E2E_NODE;
+const NODE = process.env.BREWBOT_SLOW_LOGIN_SHELL_E2E_NODE;
 
 const RECOVERY_DELAY_MS = 30_000;
 const nativeSetTimeout = globalThis.setTimeout;
@@ -111,7 +111,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { loginSearchPath } = await import("../src/backend/cli");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!${NODE}
 const { appendFileSync } = require("node:fs");

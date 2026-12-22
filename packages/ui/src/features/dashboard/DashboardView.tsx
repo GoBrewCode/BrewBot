@@ -514,7 +514,7 @@ function StatTrend(props: {
   const select = props.selection.select;
   onCleanup(() => select(null));
   return (
-    <div class="dashboard-trend openbot-chart-fit">
+    <div class="dashboard-trend brewbot-chart-fit">
       <Sparkline
         data={rows()}
         title={`${props.title} · ${t("dashboard.stat.trend")}`}

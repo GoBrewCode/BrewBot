@@ -17,7 +17,7 @@ import { plugin, type ServerWebSocket } from "bun";
 import { Effect } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "account-live-presence-client");
+const OUT = join(ROOT, ".brewbot-build", "account-live-presence-client");
 const SESSION_TOKEN = "s".repeat(48);
 const LIVE_BEARER = "account-live-presence-client-bearer";
 const HOST_ID = "00000000-0000-4000-8000-0000000000e1";

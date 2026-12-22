@@ -3,15 +3,15 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import { COMPACTION_LANGUAGE_REMINDER } from "../src/backend/agent/openbot-personality";
+import { COMPACTION_LANGUAGE_REMINDER } from "../src/backend/agent/brewbot-personality";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MuseAgentClient } from "../src/backend/muse-client";
 import { referenceRequest } from "./provider-fakes/api-reference";
 import { readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-instructions-once-e2e");
-const INSTRUCTIONS = "You are a teammate in OpenBot. Memory: the user likes short answers.";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-instructions-once-e2e");
+const INSTRUCTIONS = "You are a teammate in BrewBot. Memory: the user likes short answers.";
 const CHANGED = `${INSTRUCTIONS} Memory: the user works in Kraków.`;
 
 const fixture = `#!${process.execPath}

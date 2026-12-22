@@ -26,14 +26,14 @@ import {
   mcpServersFromGateway,
   mcpToolCallResponse,
 } from "../src/backend/agent/mcp-tools";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CATALOG_PIN_MOVES, McpServerStore } from "../src/backend/mcp-server-store";
 import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analytics-plugin-catalog";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-mcp-tools-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-mcp-tools-e2e");
 const URL_SECRET = "url-secret-7f3a91";
 const HEADER_SECRET = "header-secret-2c8d40";
 
@@ -347,7 +347,7 @@ try {
   );
   assert.equal(taskSignIn.result.status, "ask_requester");
   assert.deepEqual(taskSignIn.signInCards, [row("calendar")?.id]);
-  assert.match(taskSignIn.result.next ?? "", /OpenBot put the Sign in card in your main chat/u);
+  assert.match(taskSignIn.result.next ?? "", /BrewBot put the Sign in card in your main chat/u);
   assert.doesNotMatch(taskSignIn.result.next ?? "", /A Sign in card is in this conversation/u);
 
   const key = await call("add a server that needs a key", "save_mcp_server", { name: "crm", url: servers.key.url });
@@ -570,7 +570,7 @@ try {
     githubTools,
   );
   assert.equal(githubTested.success, false);
-  assert.match(githubTested.result.error ?? "", /part of OpenBot/u);
+  assert.match(githubTested.result.error ?? "", /part of BrewBot/u);
   const githubRemoved = await call(
     "the GitHub connection is not removed",
     "remove_mcp_server",

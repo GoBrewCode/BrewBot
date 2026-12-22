@@ -12,7 +12,7 @@ import { getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-mcp-unavailable-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-mcp-unavailable-e2e");
 const NL = String.fromCharCode(10);
 const STATUS_TIMEOUT_MS = 90_000;
 
@@ -91,7 +91,7 @@ try {
     client.request(
       "initialize",
       {
-        clientInfo: { name: "openbot_e2e", title: "OpenBot E2E", version: "0.0.0" },
+        clientInfo: { name: "openbot_e2e", title: "BrewBot E2E", version: "0.0.0" },
         capabilities: { experimentalApi: true },
       },
       (value) => value,

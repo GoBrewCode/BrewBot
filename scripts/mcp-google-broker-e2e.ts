@@ -24,7 +24,7 @@ import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider
 import { type GoogleHost, googleSignIn } from "../src/main/google-token-broker";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/mcp-google-broker-e2e");
+const OUT = resolve(ROOT, ".brewbot-build/mcp-google-broker-e2e");
 const SERVER_URL = "https://calendarmcp.googleapis.com/mcp/v1";
 const REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
 const CLIENT_ID = "123456789012-e2ebroker.apps.googleusercontent.com";
@@ -192,7 +192,7 @@ function oauthWith(
   opened: string[],
   clientId = CLIENT_ID,
 ): McpOAuth {
-  const google = googleSignIn(host, { OPENBOT_GOOGLE_CLIENT_ID: clientId });
+  const google = googleSignIn(host, { BREWBOT_GOOGLE_CLIENT_ID: clientId });
   if (!google) throw new Error("The test client ID was refused.");
   return new McpOAuth({
     storage: {
@@ -260,7 +260,7 @@ try {
   const oauth = oauthWith(records, withTicket, opened);
   let challenge = "";
   try {
-    await check("A Google server with no sign-in app opens Google's page for the OpenBot app", async () => {
+    await check("A Google server with no sign-in app opens Google's page for the BrewBot app", async () => {
       const { attempt, page } = await openPage(oauth, opened);
       const query = Object.fromEntries(page.searchParams);
       challenge = query.code_challenge ?? "";
@@ -530,9 +530,9 @@ try {
       }
     });
 
-    await check("Removing the sign-in app keeps a sign-in that uses the OpenBot app", async () => {
+    await check("Removing the sign-in app keeps a sign-in that uses the BrewBot app", async () => {
       const removed = await runCauseEffect(oauth.removeSignInApp(SERVER_URL));
-      expect(!removed, "removeSignInApp removed the OpenBot app.");
+      expect(!removed, "removeSignInApp removed the BrewBot app.");
       expect(oauth.signedIn(SERVER_URL), "The sign-in was dropped.");
       return "removeSignInApp answered false and the tokens stayed";
     });
@@ -548,7 +548,7 @@ try {
     await runCauseEffect(oauth.close());
   }
 
-  await check("An older scope on file for the OpenBot app is replaced with the current scope", async () => {
+  await check("An older scope on file for the BrewBot app is replaced with the current scope", async () => {
     const older = new Map<string, McpOAuthRecord>([
       [SERVER_URL, { app: { clientId: CLIENT_ID, scope: "https://www.googleapis.com/auth/calendar.events.readonly" } }],
     ]);
@@ -566,7 +566,7 @@ try {
     }
   });
 
-  await check("An OpenBot app of an earlier client on file gets the current client", async () => {
+  await check("An BrewBot app of an earlier client on file gets the current client", async () => {
     const stale = new Map<string, McpOAuthRecord>([
       [SERVER_URL, { app: { clientId: "111111111111-earlier.apps.googleusercontent.com", scope: "x" } }],
     ]);
@@ -576,14 +576,14 @@ try {
       const { attempt, page } = await openPage(oauth, pages);
       attempt.abandon();
       expect(page.searchParams.get("client_id") === CLIENT_ID, `client_id: ${page.searchParams.get("client_id")}`);
-      expect(oauth.signInApp(SERVER_URL) === null, "The earlier OpenBot app shows as a sign-in app of the user.");
+      expect(oauth.signInApp(SERVER_URL) === null, "The earlier BrewBot app shows as a sign-in app of the user.");
       return "the page names the current client";
     } finally {
       await runCauseEffect(oauth.close());
     }
   });
 
-  await check("A second account of a Google server signs in with the OpenBot app, on its own entry", async () => {
+  await check("A second account of a Google server signs in with the BrewBot app, on its own entry", async () => {
     const second = `${SERVER_URL}#account-e2e-second`;
     const accounts = new Map<string, McpOAuthRecord>();
     const pages: string[] = [];
@@ -599,13 +599,13 @@ try {
       expect(oauth.signedIn(second), "The second account is not signed in.");
       expect(!oauth.signedIn(SERVER_URL), "The sign-in of the second account signed in the first one.");
       expect(accounts.get(second)?.tokens?.refresh_token === REFRESH_TOKEN, "The second account has no tokens.");
-      return "the OpenBot client and scope for the #account- row; tokens on its own entry only";
+      return "the BrewBot client and scope for the #account- row; tokens on its own entry only";
     } finally {
       await runCauseEffect(oauth.close());
     }
   });
 
-  await check("A host with no OpenBot account gets the account sentence before any page opens", async () => {
+  await check("A host with no BrewBot account gets the account sentence before any page opens", async () => {
     const pages: string[] = [];
     const needsAccount = sourceText("error.backend.googleSignInNeedsAccount");
     const oauth = oauthWith(
@@ -655,8 +655,8 @@ try {
       const { attempt, page } = await openPage(oauth, pages);
       attempt.abandon();
       expect(setUp, "The page opened before the host was set up.");
-      expect(page.searchParams.get("client_id") === CLIENT_ID, "The page does not name the OpenBot app.");
-      return "the setup ran, then the OpenBot app page opened";
+      expect(page.searchParams.get("client_id") === CLIENT_ID, "The page does not name the BrewBot app.");
+      return "the setup ran, then the BrewBot app page opened";
     } finally {
       await runCauseEffect(oauth.close());
     }
@@ -681,7 +681,7 @@ try {
     }
   });
 
-  await check("A sign-in app that the user saved wins over the OpenBot app", async () => {
+  await check("A sign-in app that the user saved wins over the BrewBot app", async () => {
     const saved = new Map<string, McpOAuthRecord>([
       [SERVER_URL, { app: { clientId: "999999999999-own.apps.googleusercontent.com", clientSecret: "own-secret" } }],
     ]);

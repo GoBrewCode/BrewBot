@@ -408,7 +408,7 @@ export class AttachmentGateway {
       ),
     );
     const normalized = value.replaceAll("\\", "/");
-    const sharedReference = ["~/OpenBot/Shared/", "OpenBot/Shared/", "Shared/"].some((prefix) =>
+    const sharedReference = ["~/BrewBot/Shared/", "BrewBot/Shared/", "Shared/"].some((prefix) =>
       normalized.startsWith(prefix),
     );
     const candidates = isAbsolute(value)

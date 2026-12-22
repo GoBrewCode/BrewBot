@@ -6,7 +6,7 @@ import { createInterface } from "node:readline";
 import { Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "signal-worker-spread");
+const OUT = join(ROOT, ".brewbot-build", "signal-worker-spread");
 const HOSTS_EACH_ROUND = 48;
 const WORKER_IDS = ["us", "us2", "us3"] as const;
 type WorkerId = (typeof WORKER_IDS)[number];

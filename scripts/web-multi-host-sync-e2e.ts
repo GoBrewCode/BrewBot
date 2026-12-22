@@ -38,7 +38,7 @@ import type {
 import { SyncHub } from "../src/main/team-api/sync-hub";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "web-multi-host-sync-e2e");
+const OUT = join(ROOT, ".brewbot-build", "web-multi-host-sync-e2e");
 const WEB_RUNTIME = join(ROOT, "src/renderer/src/features/web-client/web-runtime.ts");
 const ACCOUNT_ID = "account-e2e";
 const ROUND_TRIP_MS = 20;

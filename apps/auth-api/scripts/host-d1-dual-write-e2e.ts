@@ -21,7 +21,7 @@ import { sqliteD1 } from "./sqlite-d1";
 const ROOT = resolve(import.meta.dirname, "../../..");
 const MAIN_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations-hosts");
-const OUT = join(ROOT, ".openbot-build", "host-d1-dual-write");
+const OUT = join(ROOT, ".brewbot-build", "host-d1-dual-write");
 const NOW = Date.UTC(2026, 11, 18, 12, 0, 0);
 
 interface Check {

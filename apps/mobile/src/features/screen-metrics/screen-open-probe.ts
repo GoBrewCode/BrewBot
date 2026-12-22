@@ -123,6 +123,6 @@ function createScreenOpenProbe() {
   };
 }
 
-const screenMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_OPENBOT_SCREEN_METRICS === "1";
+const screenMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_BREWBOT_SCREEN_METRICS === "1";
 
 export const screenOpenProbe = screenMetricsEnabled ? createScreenOpenProbe() : null;

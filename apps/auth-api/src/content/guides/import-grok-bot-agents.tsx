@@ -7,8 +7,8 @@ export function ImportGrokBotAgents() {
   return (
     <>
       <p>
-        You can copy your Grok Bot agents into OpenBot with a ZIP file. An export agent prepares the file in Grok Bot.
-        Then OpenBot shows you what it found so you can choose which agents and channels to import.
+        You can copy your Grok Bot agents into BrewBot with a ZIP file. An export agent prepares the file in Grok Bot.
+        Then BrewBot shows you what it found so you can choose which agents and channels to import.
       </p>
 
       <p>
@@ -20,37 +20,37 @@ export function ImportGrokBotAgents() {
       <h2>1. Open Import on the destination server</h2>
 
       <p>
-        In the OpenBot desktop app, select the computer or server where you want the copied agents to live. Open{" "}
+        In the BrewBot desktop app, select the computer or server where you want the copied agents to live. Open{" "}
         <strong>Server settings → Import → Grok Bot</strong>. You can also select the finished ZIP in the browser or
         mobile app if the connected server supports import.
       </p>
       <ArticleImage
         src={importSource}
-        alt="OpenBot Import settings showing Grok Bot as an import source."
+        alt="BrewBot Import settings showing Grok Bot as an import source."
         width={1184}
         height={737}
-        caption="Choose Grok Bot as the import source in OpenBot."
+        caption="Choose Grok Bot as the import source in BrewBot."
       />
 
       <h2>2. Add the export agent in Grok Bot</h2>
 
       <p>
         Leave <strong>Install the agent</strong> selected and choose <strong>Open the export agent</strong>. On the{" "}
-        <strong>Migrator by OpenBot</strong> page, choose <strong>Add to Grok Bot</strong>. In the app, select{" "}
+        <strong>Migrator by BrewBot</strong> page, choose <strong>Add to Grok Bot</strong>. In the app, select{" "}
         <strong>Add Bot</strong> if Grok Bot shows that button.
       </p>
       <ArticleImage
         src={addMigrator}
-        alt="Migrator by OpenBot in Grok Bot, with the Add Bot button."
+        alt="Migrator by BrewBot in Grok Bot, with the Add Bot button."
         width={880}
         height={962}
-        caption="Add Migrator by OpenBot to Grok Bot."
+        caption="Add Migrator by BrewBot to Grok Bot."
       />
 
       <h3>Set up the export agent yourself</h3>
 
       <p>
-        If you prefer to set it up yourself, choose <strong>Set it up yourself</strong> in OpenBot. Copy or save the
+        If you prefer to set it up yourself, choose <strong>Set it up yourself</strong> in BrewBot. Copy or save the
         supplied <code>SKILL.md</code> and add it as a skill to a new Grok Bot agent used for this export. The export
         leaves out the export agent and its skill.
       </p>
@@ -60,14 +60,14 @@ export function ImportGrokBotAgents() {
       <p>Send this message to the export agent in Grok Bot.</p>
 
       <blockquote>
-        <p>Export my agents for OpenBot</p>
+        <p>Export my agents for BrewBot</p>
       </blockquote>
       <ArticleImage
         src={exportInstructions}
-        alt="OpenBot instructions for adding the Grok Bot export agent, requesting an export and choosing the ZIP file."
+        alt="BrewBot instructions for adding the Grok Bot export agent, requesting an export and choosing the ZIP file."
         width={1184}
         height={1127}
-        caption="Use the export message shown in OpenBot, then return with the completed ZIP file."
+        caption="Use the export message shown in BrewBot, then return with the completed ZIP file."
       />
 
       <p>
@@ -78,7 +78,7 @@ export function ImportGrokBotAgents() {
 
       <p>
         In <strong>Downloads</strong>, look for the completed ZIP whose name starts with <code>openbot-export-</code>.
-        Keep it zipped so you can select the file in OpenBot. If you see a temporary <code>.zip.part</code> file, wait
+        Keep it zipped so you can select the file in BrewBot. If you see a temporary <code>.zip.part</code> file, wait
         for the export to finish.
       </p>
 
@@ -86,7 +86,7 @@ export function ImportGrokBotAgents() {
 
       <p>
         Return to <strong>Server settings → Import → Grok Bot</strong> and select <strong>Choose export file</strong>.
-        OpenBot shows counts for skills, routines, memories and files. Select the agents you want. To import a channel,
+        BrewBot shows counts for skills, routines, memories and files. Select the agents you want. To import a channel,
         select the channel and at least one of its members.
       </p>
 
@@ -105,13 +105,13 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        Choose a provider and model in OpenBot and connect the provider if it needs sign-in. Your Grok Bot sign-in and
+        Choose a provider and model in BrewBot and connect the provider if it needs sign-in. Your Grok Bot sign-in and
         subscription stay with the original service.
       </p>
 
       <p>
         Review which routines are enabled and confirm their times and time zones. Tasks that start from an event, such
-        as an incoming email or webhook, need to be set up again in OpenBot. Check the export summary and{" "}
+        as an incoming email or webhook, need to be set up again in BrewBot. Check the export summary and{" "}
         <code>imported/EVENT-TASKS.md</code> if the export included that file.
       </p>
 
@@ -124,7 +124,7 @@ export function ImportGrokBotAgents() {
 
       <p>
         If you cannot find <strong>Import</strong>, check that the destination server is online and up to date. If
-        OpenBot rejects the ZIP, ask the export agent to rebuild it with the OpenBot export skill.
+        BrewBot rejects the ZIP, ask the export agent to rebuild it with the BrewBot export skill.
       </p>
 
       <p>

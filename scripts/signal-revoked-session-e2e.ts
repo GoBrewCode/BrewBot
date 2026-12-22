@@ -7,7 +7,7 @@ import { z } from "zod";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const outputRoot = join(projectRoot, ".openbot-build/signal-revoked-session-e2e");
+const outputRoot = join(projectRoot, ".brewbot-build/signal-revoked-session-e2e");
 const reportPath = join(outputRoot, "report.json");
 const pageRoot = join(outputRoot, "page");
 const entry = join(outputRoot, "signal-revoked-session-electron.mjs");

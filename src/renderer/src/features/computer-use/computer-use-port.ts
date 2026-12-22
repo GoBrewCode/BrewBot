@@ -7,5 +7,5 @@ export interface ComputerUsePort {
 }
 
 export function computerUsePort(): ComputerUsePort {
-  return window.openbot;
+  return window.brewbot;
 }

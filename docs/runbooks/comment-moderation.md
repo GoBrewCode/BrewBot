@@ -39,7 +39,7 @@ with the organization permission **Blocking users: Read and write** and no other
 - Repository variable `MODERATION_APP_CLIENT_ID`: the client ID of the app.
 - Repository secret `MODERATION_APP_PRIVATE_KEY`: a private key of the app.
 
-Do not add the permission to the public `OpenBotGit` app: each user who installs it would have to
+Do not add the permission to the public `BrewBotGit` app: each user who installs it would have to
 accept it.
 
 Without the variable, the workflow still deletes the comment, and the run shows a warning that the

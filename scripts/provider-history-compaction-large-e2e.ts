@@ -6,12 +6,12 @@ import { DatabaseSync } from "node:sqlite";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/brewbot-database";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/openbot-database";
 import { compactImportedProviderHistory } from "../src/backend/provider-history-import";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-history-compaction-large");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-history-compaction-large");
 const GIB = 1024 ** 3;
 const MIB = 1024 ** 2;
 const BIG_ITEM_BYTES = 11 * MIB;

@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Controllo da remoto",
   "remoteDesktop.displayLabel": "Schermo da remoto",
   "remoteDesktop.selectDisplay": "Seleziona lo schermo",
-  "remoteDesktop.backToOpenBot": "Indietro a BrewBot",
+  "remoteDesktop.backToBrewBot": "Indietro a BrewBot",
   "remoteDesktop.disconnect": "Scollega",
   "remoteDesktop.viewerTitle": "Desktop remoto con Sunshine",
   "remoteDesktop.viewerLoadFailed": "Non è stato possibile caricare il visualizzatore Moonlight.",

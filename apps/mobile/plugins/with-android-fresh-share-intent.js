@@ -6,7 +6,7 @@ import expo.modules.sharing.SharingSingleton`;
 
 const dropBeforeCreate = "    dropReplayedShareIntent(savedInstanceState)";
 
-const freshShareMembers = `  private val shareUnreadState = "run.openbot.mobile.SHARE_UNREAD"
+const freshShareMembers = `  private val shareUnreadState = "run.brewbot.mobile.SHARE_UNREAD"
   private var launchShareReplaced = false
 
   override fun onNewIntent(intent: Intent) {

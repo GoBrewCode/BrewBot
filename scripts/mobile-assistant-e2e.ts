@@ -9,7 +9,7 @@ if (!command || !Number.isInteger(height) || height < 600) {
   throw new Error("Pass the agent-device command for the test emulator and its screen height in pixels.");
 }
 
-const output = resolve(import.meta.dirname, "../.openbot-build/mobile-assistant-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/mobile-assistant-e2e");
 const checks: string[] = [];
 const voice = 'role=switch label="Start voice automatically"';
 const panel = 'role=switch label="Show over other apps"';
@@ -44,7 +44,7 @@ function invokeAssistant() {
 
 try {
   expectVisible(none);
-  expectVisible('label="Open Android settings, OpenBot is your default assistant."');
+  expectVisible('label="Open Android settings, BrewBot is your default assistant."');
   expectVisible(`${voice} enabled=false checked=false`);
   checks.push("The default assistant needs an agent before voice can start.");
 
@@ -56,7 +56,7 @@ try {
   expectVisible(`${panel} checked=false`);
   device("press", panel);
   expectVisible(`${screenshot} checked=false`);
-  checks.push("Turning off the panel revokes screenshot access in OpenBot.");
+  checks.push("Turning off the panel revokes screenshot access in BrewBot.");
 
   const first = choose(none, "Agent 1");
   expectVisible(`${voice} enabled=true checked=false`);

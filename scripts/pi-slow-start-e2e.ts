@@ -10,8 +10,8 @@ import { ModelCatalog } from "../src/backend/agent/model-catalog";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { getRecord, getString } from "../src/backend/protocol";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
@@ -20,7 +20,7 @@ import {
 } from "../src/backend/provider-drivers";
 import { installFakeAgent, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-slow-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-slow-start-e2e");
 
 interface CatalogCase {
   timedOut: boolean;
@@ -91,7 +91,7 @@ async function readOverlappingPasses(requestTimeoutMs: number): Promise<NonNulla
   const gate = join(root, "runtime", "gate");
   const model = join(root, "runtime", "model");
   const piDirectory = join(root, "runtime", "pi-agent");
-  const names = ["OPENBOT_PI_PATH", "PI_CODING_AGENT_DIR"] as const;
+  const names = ["BREWBOT_PI_PATH", "PI_CODING_AGENT_DIR"] as const;
   const saved = names.map((name) => [name, process.env[name]] as const);
   const listeners = new Set<() => void>();
   const shownErrors: string[] = [];
@@ -103,7 +103,7 @@ async function readOverlappingPasses(requestTimeoutMs: number): Promise<NonNulla
     await writeFile(join(piDirectory, "auth.json"), JSON.stringify({ openrouter: { type: "api_key", key: "fake" } }));
     await writeFile(model, "fake/before");
     await writeFile(gate, "");
-    process.env.OPENBOT_PI_PATH = pi;
+    process.env.BREWBOT_PI_PATH = pi;
     process.env.PI_CODING_AGENT_DIR = piDirectory;
     const profile = join(root, "runtime", "profile");
     database = new BrewBotDatabase(profile);

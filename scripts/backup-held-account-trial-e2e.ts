@@ -9,7 +9,7 @@ import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/backup-held-account-trial-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/backup-held-account-trial-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-backup-held-account-trial-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -29,7 +29,7 @@ const CONTINUATION = "The previous provider stopped after starting this task";
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 mkdirSync(home, { recursive: true });
 mkdirSync(install, { recursive: true });
 
@@ -41,7 +41,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 
 const FAKE_AGY = `#!/usr/bin/env node

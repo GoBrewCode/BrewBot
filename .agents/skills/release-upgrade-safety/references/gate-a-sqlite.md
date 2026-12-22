@@ -1,12 +1,12 @@
 # Gate A — SQLite schema — `src/backend/migrations/`
 
-Triggered by a change to `src/backend/migrations/`, `src/backend/openbot-database-schema.ts`,
+Triggered by a change to `src/backend/migrations/`, `src/backend/brewbot-database-schema.ts`,
 `src/backend/openbot-database-schema-history.json`, `src/backend/database/`, or to one of the files
 that enforce this gate: `scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts` and the
 `check:migrations` step in `.github/workflows/ci.yml`.
 
 Each migration is one frozen file `src/backend/migrations/<4-digit version>-<name>.ts`.
-`migrations/registry.ts` lists them in order, and `openbot-database-schema.ts` imports `MIGRATIONS`
+`migrations/registry.ts` lists them in order, and `brewbot-database-schema.ts` imports `MIGRATIONS`
 from it. [src/backend/AGENTS.md](../../../../src/backend/AGENTS.md#frozen-migrations) has the rules.
 
 ## The mechanical half: `check:migrations`
@@ -55,11 +55,11 @@ stays green, and after the tag every later audit starts from the weakened versio
   Read its body for a `DELETE`, a table rebuild or a `VACUUM` (`vacuumAfterCommit`). An empty test
   database does not show the effect.
 - Make sure that the downgrade guard still names the new `LATEST_SCHEMA_VERSION`. The test is
-  "rejects a database created by a newer application" in `src/backend/openbot-database.test.ts`.
+  "rejects a database created by a newer application" in `src/backend/brewbot-database.test.ts`.
 
 ```bash
-bun run test:desktop -- src/backend/openbot-database-schema-parity.test.ts
-bun run test:desktop -- src/backend/openbot-database.test.ts
+bun run test:desktop -- src/backend/brewbot-database-schema-parity.test.ts
+bun run test:desktop -- src/backend/brewbot-database.test.ts
 ```
 
 The parity test makes a new database from an empty file, compares its normalised `sqlite_master`

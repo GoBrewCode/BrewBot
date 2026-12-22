@@ -60,7 +60,7 @@ curl -fsS https://signal-br.openbot.run/health/live
 ```
 
 If `commit` is missing (a build from before this field) or `unknown` (built without
-`OPENBOT_SOURCE_COMMIT`), find the commit by checksum:
+`BREWBOT_SOURCE_COMMIT`), find the commit by checksum:
 
 ```sh
 ssh sui-alexandria 'docker inspect openbot-remote-remote-api-1 --format "{{.Image}} {{.Created}} {{.State.Health.Status}}"'
@@ -249,7 +249,7 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
 
   The script refuses a home with another CPU architecture. It tags the image of the running Signal
   of each home as `openbot-remote-api:before-<tag>` (it keeps a tag that exists), builds
-  `remote-api` with `--build-arg OPENBOT_SOURCE_COMMIT=<tag commit>`, and sends the image through
+  `remote-api` with `--build-arg BREWBOT_SOURCE_COMMIT=<tag commit>`, and sends the image through
   this computer to the other homes (`docker save | docker load`). It then compares a hash of the
   image layers and configuration on each home with the build home, and the commit in the image. It
   stops at the first home that is different: do not deploy that home. It also tags the image as
@@ -300,7 +300,7 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
   (`openbot-remote-remote-api-blue-1` or `openbot-remote-remote-api-green-1`), and check that the
   other slot is stopped.
 - On a slots home, the script output shows `Handoff complete.`, the `After` sockets are near the
-  `Before` sockets, and the new slot log shows `OpenBot Signal joined the running process and took
+  `Before` sockets, and the new slot log shows `BrewBot Signal joined the running process and took
   its state.` A log line `refused the state` or `could not read the recent auth events` means that
   each peer was checked again in the account service; check `openbot_remote_auth_unavailable_total`.
 - `curl --fail https://signal1.openbot.run/health/ready` succeeds (not `signal.openbot.run`: the entry name can point to `signal2`).

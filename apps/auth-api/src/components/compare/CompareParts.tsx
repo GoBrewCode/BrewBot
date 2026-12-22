@@ -1,7 +1,7 @@
 import { AppLogo, ProviderLogo } from "@brewbot/brand";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import type { ComparePage, OpenBotPlan, RoundupApp } from "../../content/compare/comparison";
+import type { BrewBotPlan, ComparePage, RoundupApp } from "../../content/compare/comparison";
 import { formatArticleDate } from "../../lib/content-collection";
 import { EXTERNAL_LINK_REL } from "../../lib/landing-links";
 import { createLandingReveal } from "../landing/createLandingReveal";
@@ -86,7 +86,7 @@ function CompareMarkSide(props: SideProps & { small?: boolean | undefined }) {
   );
 }
 
-export function PlanCard(props: { plan: OpenBotPlan; index: number; highlighted?: boolean }) {
+export function PlanCard(props: { plan: BrewBotPlan; index: number; highlighted?: boolean }) {
   return (
     <li
       class="compare-plan"

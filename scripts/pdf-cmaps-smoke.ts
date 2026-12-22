@@ -6,7 +6,7 @@ import { BundledPdfBinaryData } from "../apps/mobile/src/features/chat/model/pdf
 import { PDFJS_CMAPS_VERSION } from "../apps/mobile/src/features/chat/model/pdf-cmaps.generated";
 
 const root = join(import.meta.dirname, "..");
-const reportDirectory = join(root, ".openbot-build", "pdf-cmaps");
+const reportDirectory = join(root, ".brewbot-build", "pdf-cmaps");
 const requireFromMobile = createRequire(join(root, "apps", "mobile", "package.json"));
 const pdfjsPackage = join(dirname(requireFromMobile.resolve("pdfjs-dist/package.json")), "package.json");
 const installedVersion: string = JSON.parse(readFileSync(pdfjsPackage, "utf8")).version;

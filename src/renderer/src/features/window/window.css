@@ -376,7 +376,7 @@
   content: none;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .dashboard-header
@@ -386,7 +386,7 @@
   display: block;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .dashboard-tab-row:has(> .tab-shape:not([data-hidden]))
@@ -394,7 +394,7 @@
   background: transparent;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .dashboard-tab-row:has(> .tab-shape:not([data-hidden]))
@@ -402,7 +402,7 @@
   display: none;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   :is(.conversation-panel > .conversation-header, .side-panel-docked > .side-panel-header)
@@ -416,7 +416,7 @@
     height var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   :is(.conversation-panel > .conversation-header, .side-panel-docked > .side-panel-header)
@@ -424,7 +424,7 @@
   transition: none;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .conversation-panel
@@ -437,7 +437,7 @@
   background: transparent;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .conversation-panel
@@ -446,7 +446,7 @@
   display: none;
 }
 
-:root:not([data-openbot-window-glass])
+:root:not([data-brewbot-window-glass])
   .app-window
   > .app-frame-edge-layout
   .side-panel-docked
@@ -1602,7 +1602,7 @@
     animation: none;
   }
 
-  :root:not([data-openbot-window-glass])
+  :root:not([data-brewbot-window-glass])
     .app-window
     > .app-frame-edge
     :is(.conversation-panel > .conversation-header, .side-panel-docked > .side-panel-header)

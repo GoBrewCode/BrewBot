@@ -17,7 +17,7 @@ import { getArray, getRecord, getString, isRecord } from "../src/backend/protoco
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-mcp-failed-reconnect");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-mcp-failed-reconnect");
 const ENDPOINT = "spark";
 const MODEL = "agent-model";
 const SERVER = "savantlook";

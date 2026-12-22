@@ -37,25 +37,25 @@ export interface TasksSource {
 
 export function desktopTasksSource(): TasksSource {
   return {
-    list: (agentId, serverId) => window.openbot.agent.listTasks(agentId, serverId),
-    read: (input, serverId) => window.openbot.agent.readTask(input, serverId),
+    list: (agentId, serverId) => window.brewbot.agent.listTasks(agentId, serverId),
+    read: (input, serverId) => window.brewbot.agent.readTask(input, serverId),
     start: (input, serverId) => {
       noteAgentRequest(serverId, input.agentId);
-      return window.openbot.agent.startTask(input, serverId);
+      return window.brewbot.agent.startTask(input, serverId);
     },
     send: (input, serverId) => {
       noteAgentRequest(serverId, input.agentId);
-      return window.openbot.agent.sendMessage(input, serverId);
+      return window.brewbot.agent.sendMessage(input, serverId);
     },
-    stop: (input, serverId) => window.openbot.agent.stopTask(input, serverId),
-    close: (input, serverId) => window.openbot.agent.closeTask(input, serverId),
-    reopen: (input, serverId) => window.openbot.agent.reopenTask(input, serverId),
+    stop: (input, serverId) => window.brewbot.agent.stopTask(input, serverId),
+    close: (input, serverId) => window.brewbot.agent.closeTask(input, serverId),
+    reopen: (input, serverId) => window.brewbot.agent.reopenTask(input, serverId),
     onEvent(serverId, apply, reload) {
-      const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+      const unsubscribe = window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && isTaskEvent(scoped.event)) apply(scoped.event);
       });
       let online = true;
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.brewbot.servers.onEvent((servers) => {
         const now = servers.some((server) => server.id === serverId && server.state === "online");
         if (now && !online) reload();
         online = now;

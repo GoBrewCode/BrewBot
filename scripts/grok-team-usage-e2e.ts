@@ -9,7 +9,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GrokAgentClient } from "../src/backend/grok-client";
 import { decodeAccountRateLimitsReadResult, decodeRecordResponse } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-team-usage-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-team-usage-e2e");
 const PERIOD = { type: "USAGE_PERIOD_TYPE_WEEKLY", start: "2026-12-05T16:58:00Z", end: "2026-12-12T16:58:00Z" };
 const READ_AT = Date.parse("2026-12-07T15:00:00Z");
 

@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { readJsonl, waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-instructions-undo");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-instructions-undo");
 const START_TEXT = "# Rules\n- Docs: see docs/old-place.md\n";
 const OUTSIDE_EDIT = "# Rules\n- Docs: see docs/new-place.md\n- Routines: the user's sentence\n";
 const AGENT_FIRST = "# Rules\n- Docs: see docs/old-place.md\n- Agent rule\n";
@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type Approvals = "ask-first" | "automatic";
 
@@ -134,7 +134,7 @@ async function run(scenario: Scenario, index: number): Promise<ScenarioResult> {
     ].join("\n"),
   );
   await chmod(executable, 0o755);
-  process.env.OPENBOT_OPENCODE_PATH = executable;
+  process.env.BREWBOT_OPENCODE_PATH = executable;
 
   const database = new BrewBotDatabase(join(folder, "user-data"));
   const store = new AgentStore(join(folder, "user-data"), home, database);
@@ -217,7 +217,7 @@ try {
   for (const [index, scenario] of SCENARIOS.entries()) {
     const result = await run(scenario, index + 1);
     report.scenarios.push(result);
-    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: OpenBot accepts both writes.`);
+    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: BrewBot accepts both writes.`);
     assert.equal(
       result.approvalCards,
       scenario.approvals === "ask-first" ? 2 : 0,

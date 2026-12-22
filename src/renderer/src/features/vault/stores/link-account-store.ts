@@ -1,7 +1,7 @@
 import { DISCONNECTED_LINK_ACCOUNT, type LinkAccountDesktopApi, type LinkAccountStatus } from "@brewbot/contracts/ipc";
 import { createStore } from "solid-js";
 
-export function createLinkAccountStore(api: () => LinkAccountDesktopApi = () => window.openbot.linkAccount) {
+export function createLinkAccountStore(api: () => LinkAccountDesktopApi = () => window.brewbot.linkAccount) {
   const [state, setState] = createStore<{ status: LinkAccountStatus }>({ status: { ...DISCONNECTED_LINK_ACCOUNT } });
   let request = 0;
 

@@ -76,7 +76,7 @@ export interface ServersPort {
 }
 
 export function serversPort(): ServersPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export type ServerAdminPort = Pick<
@@ -85,20 +85,20 @@ export type ServerAdminPort = Pick<
 >;
 
 export function serverAdminPort(server: Pick<ServerSummary, "id" | "kind">): ServerAdminPort {
-  if (server.kind === "local") return window.openbot.host;
+  if (server.kind === "local") return window.brewbot.host;
   const serverId = server.id;
   return {
-    getPresence: () => window.openbot.servers.getPresenceFor(serverId),
-    listMembers: () => window.openbot.servers.listMembers(serverId),
-    listInvites: () => window.openbot.servers.listInvites(serverId),
-    createInvite: (input) => window.openbot.servers.createInvite(input, serverId),
-    updateMember: (input) => window.openbot.servers.updateMember(input, serverId),
-    removeMember: (memberId) => window.openbot.servers.removeMember(memberId, serverId),
-    revokeInvite: (inviteId) => window.openbot.servers.revokeInvite(inviteId, serverId),
+    getPresence: () => window.brewbot.servers.getPresenceFor(serverId),
+    listMembers: () => window.brewbot.servers.listMembers(serverId),
+    listInvites: () => window.brewbot.servers.listInvites(serverId),
+    createInvite: (input) => window.brewbot.servers.createInvite(input, serverId),
+    updateMember: (input) => window.brewbot.servers.updateMember(input, serverId),
+    removeMember: (memberId) => window.brewbot.servers.removeMember(memberId, serverId),
+    revokeInvite: (inviteId) => window.brewbot.servers.revokeInvite(inviteId, serverId),
   };
 }
 
 export async function activeServerId(): Promise<string> {
-  if (!window.openbot) return "local";
-  return (await window.openbot.servers.list()).find((item) => item.active)?.id ?? "local";
+  if (!window.brewbot) return "local";
+  return (await window.brewbot.servers.list()).find((item) => item.active)?.id ?? "local";
 }

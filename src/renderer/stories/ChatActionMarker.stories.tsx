@@ -11,7 +11,7 @@ import { groupRoutineRunMarkers } from "../src/features/conversation/routine-run
 const agents: AgentProfile[] = [
   agent("research", "Research"),
   agent("sales", "Sales"),
-  agent("social", "OpenBot SM manager for very long names"),
+  agent("social", "BrewBot SM manager for very long names"),
 ];
 const onSelectAgent = fn();
 const onOpenRoutine = fn();

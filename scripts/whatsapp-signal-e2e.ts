@@ -62,8 +62,8 @@ import pkmsgVectors from "../packages/whatsapp/test-vectors/session-pkmsg.json";
 import signatureVectors from "../packages/whatsapp/test-vectors/signatures.json";
 import x25519Vectors from "../packages/whatsapp/test-vectors/x25519.json";
 
-const REPORT = resolve(import.meta.dirname, "../.openbot-build/whatsapp-signal-e2e.json");
-const ORACLE = process.env.OPENBOT_WA_ORACLE ?? "";
+const REPORT = resolve(import.meta.dirname, "../.brewbot-build/whatsapp-signal-e2e.json");
+const ORACLE = process.env.BREWBOT_WA_ORACLE ?? "";
 const log = createBrewBotLogger("whatsapp-signal-e2e");
 
 type BaileysLogger = SocketConfig["logger"];
@@ -747,7 +747,7 @@ function oracle(command: string, input: { [key: string]: OracleValue }, state?: 
 
 async function checkOracleDifferential(): Promise<"ran" | "skipped"> {
   if (!ORACLE || !existsSync(ORACLE)) {
-    log.info(`SKIP differential: ${ORACLE ? `${ORACLE} does not exist` : "OPENBOT_WA_ORACLE is not set"}`);
+    log.info(`SKIP differential: ${ORACLE ? `${ORACLE} does not exist` : "BREWBOT_WA_ORACLE is not set"}`);
     return "skipped";
   }
   const dir = await mkdtemp(join(tmpdir(), "openbot-wa-oracle-"));
@@ -772,7 +772,7 @@ async function checkOracleDifferential(): Promise<"ran" | "skipped"> {
     const oracleJid = "100000000000010:4@lid";
     const oracleAddress = addressToString(jidToAddress(oracleJid));
 
-    await check("oracle/pairwise: OpenBot initiates", async () => {
+    await check("oracle/pairwise: BrewBot initiates", async () => {
       const state = join(dir, "peer-a.json");
       const bundle = oracle(
         "init",

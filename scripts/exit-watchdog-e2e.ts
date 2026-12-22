@@ -9,7 +9,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { buildDesktopProbe, reportDesktopProbe, startDesktopProbe, until } from "./desktop-probe";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "exit-watchdog-e2e");
+const OUT = join(ROOT, ".brewbot-build", "exit-watchdog-e2e");
 const STUCK_EXIT_LIMIT_MS = 15_000;
 const CLEAN_EXIT_LIMIT_MS = 5_000;
 const WATCHDOG_LINE = "did not exit within";

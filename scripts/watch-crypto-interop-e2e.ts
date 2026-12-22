@@ -14,7 +14,7 @@ import {
 import type { WatchCommand } from "@brewbot/contracts/watch-protocol";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "watch-crypto-interop-e2e");
+const OUT = join(ROOT, ".brewbot-build", "watch-crypto-interop-e2e");
 const BINARY = join(OUT, "watch-crypto-interop");
 const SOURCES = [
   join(ROOT, "apps/mobile/targets/watch/WatchCrypto.swift"),

@@ -157,7 +157,7 @@ export const LiveData: Story = {
 
 export const Synced: Story = {
   render: (args) => (
-    <div class="openbot-chart-story-stack">
+    <div class="brewbot-chart-story-stack">
       <LineChart {...args} syncId="usage" />
       <LineChart
         title="Claude tokens per day"

@@ -13,11 +13,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/marketplace-suggestion-task-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/marketplace-suggestion-task-e2e");
 const WAIT_MS = 240_000;
 const TASK_APP = "notion";
 const SIDE_THREAD_APP = "zapier";
@@ -62,13 +62,13 @@ const cardsIn = (messages: readonly ConversationMessage[], after: ReadonlySet<st
       : [],
   );
 
-const readMainChat = () => page.evaluate((id) => window.openbot.agent.readConversation(id), agentId);
+const readMainChat = () => page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId);
 const readTaskThread = (taskId: string) =>
-  page.evaluate(({ id, task }) => window.openbot.agent.readTask({ agentId: id, taskId: task }), {
+  page.evaluate(({ id, task }) => window.brewbot.agent.readTask({ agentId: id, taskId: task }), {
     id: agentId,
     task: taskId,
   });
-const listTasks = () => page.evaluate((id) => window.openbot.agent.listTasks(id), agentId);
+const listTasks = () => page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId);
 
 async function waitFor<T>(label: string, read: () => Promise<T | undefined>): Promise<T> {
   const deadline = Date.now() + WAIT_MS;
@@ -87,7 +87,7 @@ try {
   const shownBefore = new Set(before.messages.map((message) => message.id));
   const tasksBefore = new Set((await listTasks()).tasks.map((task) => task.id));
   await page.evaluate(
-    ({ id, text }) => window.openbot.agent.sendMessage({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
+    ({ id, text }) => window.brewbot.agent.sendMessage({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
     {
       id: agentId,
       text: `Call openbot.start_task with the title "Connect ${TASK_APP}" and this brief: call openbot.suggest_marketplace_app with app ${TASK_APP} and follow the next field of its result. Do not call suggest_marketplace_app yourself before the task reports. When the task reports, do what the report says.`,
@@ -115,7 +115,7 @@ try {
   );
 
   const sideThread = await page.evaluate(
-    ({ id, text }) => window.openbot.agent.startTask({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
+    ({ id, text }) => window.brewbot.agent.startTask({ agentId: id, text, clientMessageId: crypto.randomUUID() }),
     {
       id: agentId,
       text: `Call openbot.suggest_marketplace_app with app ${SIDE_THREAD_APP}. Do nothing else.`,
@@ -139,7 +139,7 @@ try {
 } finally {
   for (const taskId of started) {
     await page
-      .evaluate(({ id, task }) => window.openbot.agent.closeTask({ agentId: id, taskId: task }), {
+      .evaluate(({ id, task }) => window.brewbot.agent.closeTask({ agentId: id, taskId: task }), {
         id: agentId,
         task: taskId,
       })

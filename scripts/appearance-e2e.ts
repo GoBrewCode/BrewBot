@@ -11,11 +11,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/appearance");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/appearance");
 const CANVAS = { dark: "#141414", light: "#f5f5f6" } as const;
 const LABEL = {
   system: en["settings.appearance.theme.system"],
@@ -42,7 +42,7 @@ const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
 });
 
 async function savedPreference(page: Page): Promise<AppAppearancePreference> {
-  const preference = await page.evaluate(() => window.openbot.getAppAppearancePreference());
+  const preference = await page.evaluate(() => window.brewbot.getAppAppearancePreference());
   assert.ok(isAppAppearance(preference.appearance));
   return preference;
 }
@@ -75,7 +75,7 @@ async function chooseAppearance(page: Page, next: AppAppearance) {
   await themeButton(page).click();
   await page.getByRole("option", { name: LABEL[next], exact: true }).click();
   await page.waitForFunction(
-    async (expected) => (await window.openbot.getAppAppearancePreference()).appearance === expected,
+    async (expected) => (await window.brewbot.getAppAppearancePreference()).appearance === expected,
     next,
   );
 }
@@ -99,7 +99,7 @@ async function chooseTransparentWindow(page: Page, next: boolean) {
   if ((await toggle.isChecked()) !== next)
     await page.getByText(en["settings.appearance.transparentWindow.title"], { exact: true }).click();
   await page.waitForFunction(
-    async (expected) => (await window.openbot.getAppAppearancePreference()).transparentWindow === expected,
+    async (expected) => (await window.brewbot.getAppAppearancePreference()).transparentWindow === expected,
     next,
   );
   await page.waitForFunction(
@@ -128,7 +128,7 @@ async function changeWhileLoading(page: Page, next: boolean) {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: en["app.rail.settings"], exact: true }).waitFor();
     assert.equal(await page.evaluate(() => document.readyState), "interactive");
-    await page.evaluate((transparentWindow) => window.openbot.setAppAppearancePreference({ transparentWindow }), next);
+    await page.evaluate((transparentWindow) => window.brewbot.setAppAppearancePreference({ transparentWindow }), next);
   } finally {
     release.resolve();
     await script.dispose();
@@ -180,7 +180,7 @@ const glass = [];
 try {
   if (originalBackdrop !== null) await chooseBackdrop(page, en["settings.chatBackdrop.none"]);
   if (original.transparentWindow)
-    await page.evaluate(() => window.openbot.setAppAppearancePreference({ transparentWindow: false }));
+    await page.evaluate(() => window.brewbot.setAppAppearancePreference({ transparentWindow: false }));
   for (const appearance of ["light", "dark"] as const) {
     await chooseAppearance(page, appearance);
     const shown = await waitForScheme(page, appearance);
@@ -190,7 +190,7 @@ try {
     results.push({ appearance, system: null, shown });
   }
   const [light, dark] = results;
-  const { platform } = await page.evaluate(() => window.openbot.getAppInfo());
+  const { platform } = await page.evaluate(() => window.brewbot.getAppInfo());
   if (platform === "win32") {
     assert.deepEqual(
       [light?.shown.systemLight, dark?.shown.systemLight],
@@ -273,7 +273,7 @@ try {
   }
 } finally {
   await page.emulateMedia({ colorScheme: null });
-  await page.evaluate((preference) => window.openbot.setAppAppearancePreference(preference), original);
+  await page.evaluate((preference) => window.brewbot.setAppAppearancePreference(preference), original);
   const restoreBackdrop = await page.evaluate((saved) => {
     const key = "openbot:chat-backdrop";
     if (localStorage.getItem(key) === saved) return false;

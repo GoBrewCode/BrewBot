@@ -11,19 +11,19 @@ import { developerInstructions } from "../src/backend/agent/developer-instructio
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { OPENBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
 import { claudeBrewBotTools, claudeBrowserTools } from "../src/backend/claude-client";
 import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
 import { modelStreamServer } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-tool-tokens-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-tool-tokens-bench");
 const NL = String.fromCharCode(10);
 const DEADLINE_MS = 60_000;
 
 type Encode = (text: string) => number[];
-const tokenizerPath = process.env.OPENBOT_O200K_TOKENIZER;
+const tokenizerPath = process.env.BREWBOT_O200K_TOKENIZER;
 const encode: Encode | null = tokenizerPath ? (await import(tokenizerPath)).encode : null;
 
 const text = (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value));
@@ -126,7 +126,7 @@ function deadline(what: string): Promise<never> {
   });
 }
 
-const OPENBOT_NAMES = new Set(visibleDynamicTools("codex").flatMap((namespace) => [namespace.name]));
+const BREWBOT_NAMES = new Set(visibleDynamicTools("codex").flatMap((namespace) => [namespace.name]));
 
 async function codexRequest(root: string) {
   const cli = await runCauseEffect(resolveCodexCli());
@@ -159,7 +159,7 @@ async function codexRequest(root: string) {
         client.request(
           "initialize",
           {
-            clientInfo: { name: "openbot_bench", title: "OpenBot Bench", version: "0.0.0" },
+            clientInfo: { name: "openbot_bench", title: "BrewBot Bench", version: "0.0.0" },
             capabilities: { experimentalApi: true },
           },
           decodeRecordResponse,
@@ -193,10 +193,10 @@ async function codexRequest(root: string) {
     }
     const request = model.requests.sort((a, b) => b.body.length - a.body.length)[0];
     assert(request, "Codex sent no model request.");
-    const openbotTools = request.tools.filter((tool) => OPENBOT_NAMES.has(tool.name ?? ""));
+    const openbotTools = request.tools.filter((tool) => BREWBOT_NAMES.has(tool.name ?? ""));
     assert(openbotTools.length > 0, "Codex sent no openbot tools.");
-    const ownInstructions = request.developer.filter((part) => part.includes("persistent local OpenBot teammate"));
-    assert(ownInstructions.length > 0, "Codex sent no OpenBot instructions.");
+    const ownInstructions = request.developer.filter((part) => part.includes("persistent local BrewBot teammate"));
+    assert(ownInstructions.length > 0, "Codex sent no BrewBot instructions.");
     await writeFile(join(OUT, "codex-openbot-tools.json"), `${JSON.stringify(openbotTools, null, 2)}${NL}`);
     return {
       codexVersion: cli.version,
@@ -214,7 +214,7 @@ async function claudeTools() {
   const listed = [];
   for (const [name, tools] of [
     ["openbot", claudeBrewBotTools(empty)],
-    [OPENBOT_BROWSER_NAMESPACE, claudeBrowserTools(empty)],
+    [BREWBOT_BROWSER_NAMESPACE, claudeBrowserTools(empty)],
   ] as const) {
     const server = createSdkMcpServer({ name, version: "0.1.0", tools: [...tools] });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();

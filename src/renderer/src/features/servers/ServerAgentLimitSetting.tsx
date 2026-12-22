@@ -53,7 +53,7 @@ export function ServerAgentLimitSetting(
   },
 ) {
   const { t, errorMessage, format } = useText();
-  const calls = (): HostAgentLimitCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostAgentLimitCalls => props.calls ?? window.brewbot.hostAdmin;
   const [settings, setSettings] = createSignal<HostAgentLimit | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   const [loaded, setLoaded] = createSignal(false);

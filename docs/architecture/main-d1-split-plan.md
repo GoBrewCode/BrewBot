@@ -325,7 +325,7 @@ Local E2E only, under `apps/auth-api/scripts/`, as `billing-d1-dual-write-e2e.ts
 Worker, run local workerd with local D1 databases (`DB`, `APPS_DB`, `SIGNIN_DB`), and count
 statements per database with a probe module.
 
-`apps-d1-dual-write-e2e.ts` (report `.openbot-build/apps-d1-dual-write/report.json`):
+`apps-d1-dual-write-e2e.ts` (report `.brewbot-build/apps-d1-dual-write/report.json`):
 
 1. In each mode: create a site, upload files, activate, list, report and block; publish a skill and
    an agent, install them, list the catalog; create and open a template.
@@ -341,7 +341,7 @@ statements per database with a probe module.
    answer `503`, and sign-in, session tickets and host lists still work.
 8. No main batch contains an apps statement (`apps_d1_mixed_batch` never fires).
 
-`signin-d1-e2e.ts` (report `.openbot-build/signin-d1/report.json`):
+`signin-d1-e2e.ts` (report `.brewbot-build/signin-d1/report.json`):
 
 1. A code sent in `compare` and verified in `write`, and the reverse.
 2. Two Workers, one in `compare` and one in `write`, try to consume one code: only one gets a

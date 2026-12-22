@@ -140,11 +140,11 @@ async function open(host: BrowserHost, origin: string, listener?: TestChat) {
 let speechHost: Electron.UtilityProcess | undefined;
 async function transcribe(raw: unknown) {
   assert(raw instanceof ArrayBuffer && raw.byteLength > 0 && raw.byteLength < 400000);
-  const runtime = "/Applications/OpenBot.app/Contents/Resources/voice/runtime";
+  const runtime = "/Applications/BrewBot.app/Contents/Resources/voice/runtime";
   const request: VoiceTranscriptionRequest = {
     id: 1,
     engine: "nemo-transducer",
-    modelDirectory: join(homedir(), "Library/Application Support/OpenBot/runtimes/parakeet-tdt-0.6b-v3-int8"),
+    modelDirectory: join(homedir(), "Library/Application Support/BrewBot/runtimes/parakeet-tdt-0.6b-v3-int8"),
     addonPath: join(runtime, "sherpa-onnx.node"),
     speechDetector: join(runtime, "silero_vad_v5.onnx"),
     sessionConfig: "no-arena.cfg",
@@ -1394,7 +1394,7 @@ async function main() {
     pagePreload: join(root, "browser.cjs"),
   });
   try {
-    phase("open the OpenBot organizer tab");
+    phase("open the BrewBot organizer tab");
     const a = await open(host, origin);
     const instance = process.argv
       .find((arg) => arg.startsWith("--desktop-instance="))
@@ -1417,7 +1417,7 @@ async function main() {
       return;
     }
     if (corrections) {
-      assert(!live && process.env.OPENBOT_CODEX_PATH === join(root, "codex"));
+      assert(!live && process.env.BREWBOT_CODEX_PATH === join(root, "codex"));
       phase("send regular messages with Meet off and check transcript access after restart");
       await checkMeetDelivery(root, host, waitFor);
       report.plainDeliveryVerified = true;

@@ -9,7 +9,7 @@ import type { ProbeOptions, ProbeRequest } from "./host-truth-shadow-worker";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "host-truth-shadow");
+const OUT = join(ROOT, ".brewbot-build", "host-truth-shadow");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "host-truth-shadow-worker.ts");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");

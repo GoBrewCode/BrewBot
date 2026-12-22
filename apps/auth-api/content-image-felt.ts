@@ -115,7 +115,7 @@ function drawFeltMark(
   y: number,
   size: number,
 ): void {
-  if (mark === "openbot") drawFeltOpenBotMark(context, job, felt, x, y, size);
+  if (mark === "openbot") drawFeltBrewBotMark(context, job, felt, x, y, size);
   else drawMark(context, mark, x, y, size);
 }
 
@@ -314,7 +314,7 @@ function drawStitch(
   context.restore();
 }
 
-function drawFeltOpenBotMark(
+function drawFeltBrewBotMark(
   context: CanvasRenderingContext2D,
   job: ContentImageJob,
   felt: HTMLCanvasElement,

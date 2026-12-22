@@ -48,7 +48,7 @@ async function mcpRequest(
   return response.text();
 }
 
-async function listOpenBotTools(sessionId: string): Promise<void> {
+async function listBrewBotTools(sessionId: string): Promise<void> {
   for (const server of servers.get(sessionId) ?? []) {
     if (server.type !== "http" || !server.name.startsWith("openbot")) continue;
     await mcpRequest(server, "initialize", 1);
@@ -74,7 +74,7 @@ function wokeBefore(): boolean {
 
 function open(sessionId: string, request: AcpRequest, peer: Parameters<AcpHandler>[1]): void {
   servers.set(sessionId, request.params.mcpServers ?? []);
-  void listOpenBotTools(sessionId).then(() =>
+  void listBrewBotTools(sessionId).then(() =>
     peer.reply(request, { ...(request.method === "session/new" ? { sessionId } : {}), models: MODELS }),
   );
 }
@@ -315,7 +315,7 @@ serveFakeAcpAgent({
     const text = promptText(request);
     const shape = text.split("--- collaborator message ---").at(-1)?.trim() ?? text;
     logEntry({ event: "prompt", sessionId, text });
-    void listOpenBotTools(sessionId).then(async () => {
+    void listBrewBotTools(sessionId).then(async () => {
       await playShape(peer, sessionId, shape);
       peer.reply(request, { stopReason: "end_turn", usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } });
     });

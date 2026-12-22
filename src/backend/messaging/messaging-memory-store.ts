@@ -1,8 +1,8 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { MemoryEntry } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { MemoryStore, type MemoryTables } from "../memory-store";
-import type { BrewBotDatabase } from "../openbot-database";
 
 const MESSAGING_MEMORY_TABLES: MemoryTables = {
   table: "projection_messaging_memories",

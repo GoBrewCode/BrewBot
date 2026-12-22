@@ -321,7 +321,7 @@
   --message-bubble-tint-amount: 30%;
 }
 
-:root[data-openbot-color-scheme="light"] .ui-bubble.message-bubble-colored {
+:root[data-brewbot-color-scheme="light"] .ui-bubble.message-bubble-colored {
   --message-bubble-tint-amount: 22%;
 }
 

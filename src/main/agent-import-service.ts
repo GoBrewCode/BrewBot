@@ -51,7 +51,7 @@ import type { LocalSkillLibrary } from "./local-skill-library";
 import type { SkillMarketplaceFailure } from "./skill-marketplace-service";
 import { inspectArchive, SKILL_FRONTMATTER } from "./skill-package";
 
-const SKILL_STAGING = ".openbot/import-skills";
+const SKILL_STAGING = ".brewbot/import-skills";
 const IMPORTED_FILES = "imported";
 const IMPORT_ARCHIVE: ArchiveLimits = {
   files: AGENT_IMPORT_LIMITS.files,

@@ -14,7 +14,7 @@ export const messages = {
   "status.host.readyEmailOpen": "Przejdź do BrewBot",
   "status.host.readyEmailHelp": "Potrzebujesz pomocy? Odpowiedz na tę wiadomość.",
   "status.host.readyEmailFooter": "Otrzymujesz tę wiadomość w związku z zamówieniem serwera o własnej konfiguracji.",
-  "status.host.signalLost": "Inne urządzenia nie mogą teraz połączyć się z tym OpenBotem. Łączy się ponownie.",
+  "status.host.signalLost": "Inne urządzenia nie mogą teraz połączyć się z tym BrewBotem. Łączy się ponownie.",
   "status.host.stopping": "Ustawianie tego serwera BrewBot jako prywatnego…",
   "status.host.private": "Ten BrewBot jest prywatny.",
   "status.host.removed": "Ten BrewBot został usunięty z Twojego konta. Opublikuj go ponownie, aby go udostępnić.",

@@ -148,7 +148,7 @@ function caller(worker: Unstable_DevWorker, clock: { now: number }) {
   };
 }
 
-const OUT = join(ROOT, ".openbot-build", "host-state-sessions-e2e");
+const OUT = join(ROOT, ".brewbot-build", "host-state-sessions-e2e");
 const MINUTE = 60_000;
 const SIGN_IN_LIMIT_MS = MINUTE;
 const FAR_FUTURE = 4_102_444_800_000;

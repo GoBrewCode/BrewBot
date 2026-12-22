@@ -15,7 +15,7 @@ logEntry({
   argv: process.argv.slice(2),
   configKey,
   envKey: process.env.OPENCODE_API_KEY ?? null,
-  accountVariable: process.env.OPENBOT_OPENCODE_GO_KEY ?? null,
+  accountVariable: process.env.BREWBOT_OPENCODE_GO_KEY ?? null,
 });
 
 const setup = (sessionId: string | undefined) => ({

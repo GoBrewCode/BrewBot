@@ -4,6 +4,6 @@
     "modules": ["ShortcutsModule"]
   },
   "android": {
-    "modules": ["run.openbot.shortcuts.AssistantModule"]
+    "modules": ["run.brewbot.shortcuts.AssistantModule"]
   }
 }

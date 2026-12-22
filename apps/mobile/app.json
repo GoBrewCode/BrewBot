@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "OpenBot",
+    "name": "BrewBot",
     "slug": "openbot",
     "platforms": ["ios", "android"],
     "version": "1.4.18",
@@ -9,20 +9,20 @@
     "scheme": "openbot",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "run.openbot.mobile",
+      "bundleIdentifier": "run.brewbot.mobile",
       "appleTeamId": "8A47NKRZSJ",
       "supportsTablet": true,
       "associatedDomains": ["applinks:openbot.run"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Allow OpenBot to connect to your desktop during local development.",
+        "NSLocalNetworkUsageDescription": "Allow BrewBot to connect to your desktop during local development.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
-        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
-        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
+        "BGTaskSchedulerPermittedIdentifiers": ["run.brewbot.mobile.refresh"],
+        "NSHealthShareUsageDescription": "Allow BrewBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
+        "NSHealthUpdateUsageDescription": "Allow BrewBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true
@@ -30,7 +30,7 @@
       "icon": "./assets/icons/app-icon.icon"
     },
     "android": {
-      "package": "run.openbot.mobile",
+      "package": "run.brewbot.mobile",
       "icon": "./assets/icons/app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/android-adaptive-eyes.png",
@@ -81,8 +81,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
+          "cameraPermission": "Allow BrewBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow BrewBot to use the microphone to dictate messages.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -90,16 +90,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "cameraPermission": "Allow OpenBot to use your camera to add photos.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "photosPermission": "Allow BrewBot to access the photos you choose to share.",
+          "cameraPermission": "Allow BrewBot to use your camera to add photos.",
+          "microphonePermission": "Allow BrewBot to use the microphone to dictate messages."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "savePhotosPermission": "Allow OpenBot to save images and videos you download from a chat to your photo library.",
+          "photosPermission": "Allow BrewBot to access the photos you choose to share.",
+          "savePhotosPermission": "Allow BrewBot to save images and videos you download from a chat to your photo library.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -126,13 +126,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow OpenBot to use Face ID to unlock the app."
+          "faceIDPermission": "Allow BrewBot to use Face ID to unlock the app."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
+          "locationWhenInUsePermission": "Allow BrewBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -159,7 +159,7 @@
           "ios": {
             "enabled": true,
             "appGroupId": "group.run.openbot.mobile",
-            "extensionBundleIdentifier": "run.openbot.mobile.ShareExtension",
+            "extensionBundleIdentifier": "run.brewbot.mobile.ShareExtension",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -235,29 +235,29 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
-          "speechRecognitionPermission": "Allow OpenBot to turn your speech into message text."
+          "microphonePermission": "Allow BrewBot to use the microphone to dictate messages.",
+          "speechRecognitionPermission": "Allow BrewBot to turn your speech into message text."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "cameraPermission": "Allow BrewBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow BrewBot to use the microphone to dictate messages."
         }
       ],
       "./plugins/with-widget-intents",
       [
         "expo-widgets",
         {
-          "bundleIdentifier": "run.openbot.mobile.ExpoWidgetsTarget",
+          "bundleIdentifier": "run.brewbot.mobile.ExpoWidgetsTarget",
           "groupIdentifier": "group.run.openbot.mobile",
           "enablePushNotifications": true,
           "frequentUpdates": true,
           "enableAndroid": true,
           "widgets": [
             {
-              "name": "OpenBotNeedsYou",
+              "name": "BrewBotNeedsYou",
               "displayName": "Needs you",
               "description": "See the agents that wait for your approval or answer.",
               "ios": {
@@ -281,7 +281,7 @@
               }
             },
             {
-              "name": "OpenBotFavoriteAgents",
+              "name": "BrewBotFavoriteAgents",
               "displayName": "Agents",
               "description": "Open the chat of a pinned agent and see its state.",
               "ios": {
@@ -311,7 +311,7 @@
               }
             },
             {
-              "name": "OpenBotRecentChats",
+              "name": "BrewBotRecentChats",
               "displayName": "Recent chats",
               "description": "Read the newest replies of your agents.",
               "ios": {
@@ -328,7 +328,7 @@
               }
             },
             {
-              "name": "OpenBotRoutines",
+              "name": "BrewBotRoutines",
               "displayName": "Routines",
               "description": "See the next routine runs and the last run that failed.",
               "ios": {
@@ -345,7 +345,7 @@
               }
             },
             {
-              "name": "OpenBotCustomWidget",
+              "name": "BrewBotCustomWidget",
               "displayName": "Custom widget",
               "description": "Show a widget that an agent made for you. Ask an agent in a chat to make one.",
               "ios": {
@@ -376,7 +376,7 @@
               }
             },
             {
-              "name": "OpenBotAgentActions",
+              "name": "BrewBotAgentActions",
               "displayName": "Ask your agent",
               "description": "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.",
               "ios": {
@@ -391,8 +391,8 @@
       [
         "./plugins/with-notification-service",
         {
-          "targetName": "OpenBotNotificationService",
-          "bundleIdentifier": "run.openbot.mobile.NotificationService",
+          "targetName": "BrewBotNotificationService",
+          "bundleIdentifier": "run.brewbot.mobile.NotificationService",
           "groupIdentifier": "group.run.openbot.mobile"
         }
       ],

@@ -1,4 +1,4 @@
-:root[data-openbot-window-glass] {
+:root[data-brewbot-window-glass] {
   --window-glass-frame: color-mix(in srgb, var(--window-solid-frame) 78%, transparent);
   --window-glass-card: color-mix(in srgb, var(--window-solid-canvas) 30%, transparent);
   --window-glass-muted: color-mix(in srgb, var(--brewbot-text-muted), var(--brewbot-text-primary) 36%);
@@ -34,7 +34,7 @@
   --ui-popover-frost-filter: none;
 }
 
-:root[data-openbot-window-glass] .app-window {
+:root[data-brewbot-window-glass] .app-window {
   --brewbot-text-muted: var(--window-glass-muted);
   --brewbot-text-readable: var(--window-glass-muted);
   --brewbot-settings-text-muted: var(--window-glass-muted);
@@ -57,7 +57,7 @@
   --surface: var(--brewbot-bg-surface);
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   :is(
     [data-popper-positioner],
@@ -110,23 +110,23 @@
   --surface: var(--brewbot-bg-surface);
 }
 
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-top] .crm-sheet thead :is(th, td),
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-bottom] .crm-sheet tfoot td,
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-top] .crm-sheet thead :is(th, td),
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-bottom] .crm-sheet tfoot td,
+:root[data-brewbot-window-glass]
   .app-window
   .crm-sheet-scroll[data-fade-left]
   .crm-sheet
   :is(.crm-sheet-index, :is(th, td):nth-child(2)),
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-right] .crm-sheet .crm-sheet-action {
+:root[data-brewbot-window-glass] .app-window .crm-sheet-scroll[data-fade-right] .crm-sheet .crm-sheet-action {
   --crm-sheet-bg: var(--window-solid-canvas);
 }
 
 @supports (animation-timeline: view()) {
-  :root[data-openbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+  :root[data-brewbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
     --brewbot-bg-sidebar: transparent;
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-brewbot-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level]
@@ -139,7 +139,7 @@
     animation-range: exit-crossing;
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-brewbot-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level="1"]
@@ -148,7 +148,7 @@
     animation-timeline: view(block 64px 0px);
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-brewbot-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level="2"]
@@ -159,7 +159,7 @@
 }
 
 @supports not (animation-timeline: view()) {
-  :root[data-openbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+  :root[data-brewbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
     --brewbot-bg-sidebar: var(--window-solid-sidebar);
   }
 }
@@ -174,40 +174,40 @@
   }
 }
 
-:root[data-openbot-window-glass] .app-window :is(.agent-row-agent-status, .ui-bubble-reactions) {
+:root[data-brewbot-window-glass] .app-window :is(.agent-row-agent-status, .ui-bubble-reactions) {
   --brewbot-bg-surface: var(--window-solid-surface);
 }
 
-:root[data-openbot-window-glass] body {
+:root[data-brewbot-window-glass] body {
   background: transparent;
 }
 
-:root[data-openbot-window-glass] .app-window {
+:root[data-brewbot-window-glass] .app-window {
   --window-frame: var(--window-glass-frame);
 }
 
-:root[data-openbot-window-glass] .chat-backdrop + .app-window {
+:root[data-brewbot-window-glass] .chat-backdrop + .app-window {
   --window-frame: color-mix(in srgb, var(--window-solid-frame) 50%, transparent);
 }
 
-:root[data-openbot-window-glass] .sidebar .agent-row-active {
+:root[data-brewbot-window-glass] .sidebar .agent-row-active {
   --sidebar-row-selected: color-mix(in srgb, var(--brewbot-text-primary) 10%, transparent);
   --brewbot-text-muted: var(--brewbot-text-secondary);
   --brewbot-text-readable: var(--brewbot-text-secondary);
   background: var(--sidebar-row-selected);
 }
 
-:root[data-openbot-window-glass] .app-window .composer:not(:focus-within) {
+:root[data-brewbot-window-glass] .app-window .composer:not(:focus-within) {
   border-color: color-mix(in srgb, var(--brewbot-text-primary) 14%, transparent);
 }
 
 @media (max-width: 720px) {
-  :root[data-openbot-window-glass] .app-window > .app-frame-edge:not(.app-frame-edge-layout) {
+  :root[data-brewbot-window-glass] .app-window > .app-frame-edge:not(.app-frame-edge-layout) {
     background: var(--window-glass-card);
   }
 }
 
-:root[data-openbot-window-glass] .chat-backdrop + .app-window > .app-frame-edge-layout > .sidebar::after {
+:root[data-brewbot-window-glass] .chat-backdrop + .app-window > .app-frame-edge-layout > .sidebar::after {
   position: absolute;
   z-index: -1;
   inset: var(--left-header-height) 0 0;
@@ -218,13 +218,13 @@
   pointer-events: none;
 }
 
-:root[data-openbot-window-glass] .app-window > .app-frame-edge-layout,
-:root[data-openbot-window-glass] .app-window > .app-frame-edge-layout > .server-rail {
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout,
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout > .server-rail {
   background: transparent;
 }
 
-:root[data-openbot-window-glass] .app-window > .app-frame-edge-layout::before,
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge-layout::before,
+:root[data-brewbot-window-glass]
   .app-window
   > .app-frame-edge-layout
   .side-panel-maximized
@@ -232,16 +232,16 @@
   background: var(--window-glass-card);
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .chat-backdrop
   + .app-window
   > .app-frame-edge-layout[data-window-page-kind="settings"]::before {
   background: var(--window-glass-surface-raised);
 }
 
-:root[data-openbot-window-glass] .app-window > .app-frame-edge > .sidebar,
-:root[data-openbot-window-glass] .app-window > .app-frame-edge :is(.channel-empty, .channel-title),
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge > .sidebar,
+:root[data-brewbot-window-glass] .app-window > .app-frame-edge :is(.channel-empty, .channel-title),
+:root[data-brewbot-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
@@ -250,14 +250,14 @@
   --agent-avatar-outline: transparent;
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
   .agent-row:not(:hover, .agent-row-active)
   .channel-avatar-cluster
   .agent-avatar:has(> .bloub-avatar-svg image),
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
@@ -268,7 +268,7 @@
   filter: none;
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   > .app-frame-edge
   :is(.channel-empty, .channel-title)
@@ -278,17 +278,17 @@
   margin-inline-start: 0;
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   :is(.schedule-pane, .agent-usage, .tasks-page, .workflows-notice, .settings-page-content .agent-files-view) {
   background: transparent;
 }
 
-:root[data-openbot-window-glass] .app-window .tasks-page-composer.composer-wrap {
+:root[data-brewbot-window-glass] .app-window .tasks-page-composer.composer-wrap {
   background: transparent;
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .tasks-page:not([data-empty])
   > .tasks-page-scroll[data-composer-stuck]
@@ -296,7 +296,7 @@
   background: var(--window-glass-card);
 }
 
-:root[data-openbot-window-glass][data-openbot-no-blur]
+:root[data-brewbot-window-glass][data-brewbot-no-blur]
   .app-window
   :is(
     .marketplace-skill-group-bar,
@@ -306,23 +306,23 @@
   background: var(--window-solid-canvas);
 }
 
-:root[data-openbot-window-glass][data-openbot-no-blur] .app-window :is(.trace-row[data-parent], .trace-axis-row) {
+:root[data-brewbot-window-glass][data-brewbot-no-blur] .app-window :is(.trace-row[data-parent], .trace-axis-row) {
   --trace-surface: var(--window-solid-surface);
 }
 
-:root[data-openbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::before {
+:root[data-brewbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::before {
   background: linear-gradient(to bottom, var(--window-glass-card) 28%, transparent 100%);
 }
 
-:root[data-openbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::after {
+:root[data-brewbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::after {
   background: linear-gradient(to top, var(--window-glass-card) 28%, transparent 100%);
 }
 
-:root[data-openbot-window-glass] .app-window .settings-panel-content.scroll-fade-top .agent-instructions-bar {
+:root[data-brewbot-window-glass] .app-window .settings-panel-content.scroll-fade-top .agent-instructions-bar {
   background: var(--window-solid-canvas);
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   :is(
     .marketplace-skill-group-bar,
@@ -334,36 +334,36 @@
   backdrop-filter: blur(var(--brewbot-space-4));
 }
 
-:root[data-openbot-window-glass] .app-window .composer-stack {
+:root[data-brewbot-window-glass] .app-window .composer-stack {
   clip-path: inset(0 0 var(--composer-stack-overlap) 0);
 }
 
-:root[data-openbot-window-glass] .app-window .wfn-stage {
+:root[data-brewbot-window-glass] .app-window .wfn-stage {
   --wfn-glass: color-mix(in srgb, var(--window-solid-surface-raised) 75%, transparent);
   --wfn-card: var(--window-solid-canvas);
   --wfn-field: var(--window-solid-surface-raised);
   --wfn-port: color-mix(in srgb, var(--brewbot-text-primary) 10%, var(--window-solid-canvas));
 }
 
-:root[data-openbot-window-glass][data-openbot-no-blur] :is(.wfn-stage, .wfn-menu, .wfn-popover) {
+:root[data-brewbot-window-glass][data-brewbot-no-blur] :is(.wfn-stage, .wfn-menu, .wfn-popover) {
   --wfn-glass: var(--window-solid-surface-raised);
 }
 
-:root[data-openbot-window-glass][data-openbot-no-blur] .wfn-strip :is(button, .wfn-strip-item) {
+:root[data-brewbot-window-glass][data-brewbot-no-blur] .wfn-strip :is(button, .wfn-strip-item) {
   background-color: var(--wfn-glass);
 }
 
-:root[data-openbot-window-glass] .app-window .wfn-composer {
+:root[data-brewbot-window-glass] .app-window .wfn-composer {
   --wfn-composer-surface: var(--wfn-glass);
   backdrop-filter: var(--wfn-glass-blur);
 }
 
-:root[data-openbot-window-glass][data-openbot-color-scheme="light"] .app-window .wfn-stage {
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="light"] .app-window .wfn-stage {
   --wfn-card: var(--window-solid-surface);
   --wfn-field: var(--window-solid-control-hover);
 }
 
-:root[data-openbot-window-glass] .app-window .ui-bubble.message-bubble-colored > .ui-bubble-content {
+:root[data-brewbot-window-glass] .app-window .ui-bubble.message-bubble-colored > .ui-bubble-content {
   --brewbot-bg-canvas: var(--window-glass-canvas);
   --brewbot-bg-sidebar: var(--window-glass-sidebar);
   --brewbot-bg-surface: var(--window-glass-surface);
@@ -373,7 +373,7 @@
   --brewbot-bg-control-active: var(--window-glass-control-active);
 }
 
-:root[data-openbot-window-glass] .app-window .ui-bubble.message-bubble-member > .ui-bubble-content {
+:root[data-brewbot-window-glass] .app-window .ui-bubble.message-bubble-member > .ui-bubble-content {
   background: color-mix(
     in srgb,
     color-mix(in srgb, var(--message-author-color, var(--brewbot-accent)) 22%, var(--window-solid-surface-raised)) 60%,
@@ -381,12 +381,12 @@
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .message-entry-agent
   .ui-bubble-variant-muted.message-bubble-colored
   > .ui-bubble-content,
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .agent-dock-bubble.ui-bubble-variant-muted.message-bubble-colored
   > .ui-bubble-content {
@@ -397,7 +397,7 @@
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored
@@ -410,7 +410,7 @@
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid
@@ -431,7 +431,7 @@
   background: oklch(from var(--message-chat-color) min(l, 0.51) c h / var(--message-glass-solid-opacity, 65%));
 }
 
-:root[data-openbot-window-glass][data-openbot-color-scheme="light"]
+:root[data-brewbot-window-glass][data-brewbot-color-scheme="light"]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid
@@ -439,7 +439,7 @@
   --message-glass-solid-opacity: 90%;
 }
 
-:root[data-openbot-window-glass]
+:root[data-brewbot-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid.message-bubble-solid-dark-text

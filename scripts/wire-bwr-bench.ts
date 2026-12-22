@@ -16,7 +16,7 @@ import {
 import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@brewbot/team-client/webrtc-framing";
 import { TEAM_API_WEBSOCKET_COMPRESSION } from "../src/main/team-api/websocket-compression";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/wire-bwr-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/wire-bwr-bench");
 const WEBSOCKET_HELPER = resolve(import.meta.dirname, "wire-bwr-websocket.mjs");
 const REQUIRED_REDUCTION = 0.5;
 const SESSION_REQUESTS = 40;

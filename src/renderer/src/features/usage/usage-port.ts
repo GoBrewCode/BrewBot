@@ -6,5 +6,5 @@ export interface UsagePort {
 }
 
 export function usagePort(): UsagePort {
-  return window.openbot;
+  return window.brewbot;
 }

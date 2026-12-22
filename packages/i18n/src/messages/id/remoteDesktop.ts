@@ -9,7 +9,7 @@ export const messages = {
   "remoteDesktop.workspaceLabel": "Kendali jarak jauh",
   "remoteDesktop.displayLabel": "Layar jarak jauh",
   "remoteDesktop.selectDisplay": "Pilih layar",
-  "remoteDesktop.backToOpenBot": "Kembali ke BrewBot",
+  "remoteDesktop.backToBrewBot": "Kembali ke BrewBot",
   "remoteDesktop.disconnect": "Putuskan koneksi",
   "remoteDesktop.viewerTitle": "Desktop jarak jauh Sunshine",
   "remoteDesktop.viewerLoadFailed": "Gagal memuat penampil Moonlight.",

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/solid-router";
 import { For } from "solid-js";
-import { type Comparison, comparisonScore, OPENBOT_PLANS } from "../../content/compare/comparison";
+import { BREWBOT_PLANS, type Comparison, comparisonScore } from "../../content/compare/comparison";
 import { type CollectionArticle, type ContentCollection, formatArticleDate } from "../../lib/content-collection";
 import { ArticleGradient } from "../content/ArticleGradient";
 import { DataArticleFrame } from "../content/DataArticleFrame";
@@ -29,7 +29,7 @@ export interface ComparisonPageProps {
 
 export function ComparisonPage(props: ComparisonPageProps) {
   const rival = () => props.comparison.rival;
-  const openbot: SideProps = { side: "openbot", name: "OpenBot" };
+  const openbot: SideProps = { side: "openbot", name: "BrewBot" };
   const rivalSide = (): SideProps => ({ side: "rival", name: rival().name, mark: rival().mark });
   const score = () => comparisonScore(props.comparison.rows, ["openbot", "rival"]);
   const topics = () => props.comparison.rows.length;
@@ -63,18 +63,18 @@ export function ComparisonPage(props: ComparisonPageProps) {
       <RevealSection class="compare-answer" titleId="compare-answer-title" title="The short answer">
         <p class="compare-answer-text">{props.comparison.answer}</p>
         <div class="compare-pair">
-          <ChoiceCard {...openbot} points={props.comparison.chooseOpenBot} recommended />
+          <ChoiceCard {...openbot} points={props.comparison.chooseBrewBot} recommended />
           <ChoiceCard {...rivalSide()} points={props.comparison.chooseRival} />
         </div>
       </RevealSection>
 
       <RevealSection class="compare-plans" titleId="compare-plans-title" title="Use the plans you already pay for">
         <p class="compare-plans-lead">
-          OpenBot sells you no model. Sign in to the AI plans you already have, or connect your own model, and give each
+          BrewBot sells you no model. Sign in to the AI plans you already have, or connect your own model, and give each
           agent the one that fits its job.
         </p>
         <ul class="compare-plans-grid">
-          <For each={OPENBOT_PLANS}>{(plan, index) => <PlanCard plan={plan} index={index()} />}</For>
+          <For each={BREWBOT_PLANS}>{(plan, index) => <PlanCard plan={plan} index={index()} />}</For>
         </ul>
         <p class="compare-plans-rival">
           <RivalMark name={rival().mark} class="compare-plans-rival-logo compare-mark-rival" />
@@ -86,12 +86,12 @@ export function ComparisonPage(props: ComparisonPageProps) {
 
       <RevealSection class="compare-glance" titleId="compare-glance-title" title="At a glance">
         <p class="compare-glance-summary">
-          OpenBot is better on {score()[0]} of {topics()} topics, and {rival().name} on {score()[1]}.
+          BrewBot is better on {score()[0]} of {topics()} topics, and {rival().name} on {score()[1]}.
         </p>
         <div class="compare-table-frame">
           <table class="compare-table">
             <caption class="landing-visually-hidden">
-              OpenBot and {rival().name} compared, as checked on {formatArticleDate(props.comparison.checkedAt)}
+              BrewBot and {rival().name} compared, as checked on {formatArticleDate(props.comparison.checkedAt)}
             </caption>
             <thead>
               <tr>

@@ -21,7 +21,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { calendarDayOf } from "@brewbot/team-client/routine-calendar-dates";
 
 const log = createBrewBotLogger("routine-calendar-pages-e2e");
-const out = resolve(import.meta.dirname, "../.openbot-build/routine-calendar-pages");
+const out = resolve(import.meta.dirname, "../.brewbot-build/routine-calendar-pages");
 const [file, from, to, timeZone = "UTC"] = process.argv.slice(2);
 assert.ok(
   file && from && to,

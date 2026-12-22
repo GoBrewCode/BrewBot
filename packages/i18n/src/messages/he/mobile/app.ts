@@ -74,7 +74,7 @@ export const messages = {
   "mobile.app.update.showAll": { one: "הצגת הכול", two: "הצגת שניהם", other: "הצגת כל {count}" },
   "mobile.app.update.showMore": "הצגת עוד",
   "mobile.app.update.showLess": "הצגת פחות",
-  "mobile.app.rate.title": "נהנים מ-OpenBot?",
+  "mobile.app.rate.title": "נהנים מ-BrewBot?",
   "mobile.app.rate.body": "דירוג עוזר לצוותים אחרים למצוא את BrewBot.",
   "mobile.app.rate.ratingLabel": "דירוג",
   "mobile.app.rate.star": { one: "כוכב אחד", two: "שני כוכבים", other: "{count} כוכבים" },

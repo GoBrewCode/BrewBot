@@ -16,7 +16,7 @@ export function serverNearWalletApi(serverId: string): NearWalletDesktopApi {
 }
 
 function serverApiFor(serverId: string): NearWalletDesktopApi {
-  const near = () => window.openbot.nearWallet;
+  const near = () => window.brewbot.nearWallet;
   const listeners = new Set<(status: NearWalletStatus) => void>();
   let stop: (() => void) | null = null;
   return {
@@ -62,19 +62,19 @@ function serverApiFor(serverId: string): NearWalletDesktopApi {
           () => undefined,
         );
     };
-    const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+    const unsubscribe = window.brewbot.agent.onScopedEvent((scoped) => {
       if (scoped.serverId === serverId && scoped.event.type === "near-wallet-changed") read();
     });
     const isOnline = (servers: readonly ServerSummary[]) =>
       servers.some((server) => server.id === serverId && server.state === "online");
     let online: boolean | null = null;
-    void window.openbot.servers.list().then(
+    void window.brewbot.servers.list().then(
       (servers) => {
         online ??= isOnline(servers);
       },
       () => undefined,
     );
-    const reconnect = window.openbot.servers.onEvent((servers) => {
+    const reconnect = window.brewbot.servers.onEvent((servers) => {
       const now = isOnline(servers);
       if (now && online === false) read();
       online = now;

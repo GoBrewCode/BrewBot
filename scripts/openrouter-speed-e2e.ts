@@ -9,7 +9,7 @@ import { OPENROUTER_TIER_ENDPOINTS_URL } from "../src/backend/openrouter-service
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/openrouter-speed-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/openrouter-speed-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-openrouter-speed-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,7 +21,7 @@ const TIER_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 const PLAIN_MODEL = "fake/plain";
 
 process.env.HOME = home;
-process.env.OPENBOT_PI_PATH = executable;
+process.env.BREWBOT_PI_PATH = executable;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
 mkdirSync(home, { recursive: true });
 mkdirSync(piDirectory, { recursive: true });
@@ -50,7 +50,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 const unused = () => Effect.die(new Error("Not used by this check."));

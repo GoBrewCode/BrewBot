@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-model-scoped-hold-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-model-scoped-hold-e2e");
 const HOUR = 3_600_000;
 const MINUTE = 60_000;
 const LONG_TIMER_MS = MINUTE;
@@ -61,7 +61,7 @@ const { decodeAccountRateLimitsReadResult } = await import("../src/backend/proto
 const { normalizeAccountUsage } = await import("../src/backend/agent/account-usage");
 const { UsageLimitGate } = await import("../src/backend/agent/usage-limit-gate");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { ProviderAccounts } = await import("../src/backend/agent/provider-accounts");
 
 interface FakeWindow {

@@ -929,7 +929,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "กรอกข้อมูลเข้าสู่ระบบในเบราว์เซอร์บน {host} จาก Bitwarden หรือ Vaultwarden",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} ลงชื่อเข้าใช้ด้วย Bitwarden CLI ของตัวเอง ในห้องนิรภัยของคุณ ให้สร้างโฟลเดอร์ชื่อ Shared with OpenBot และใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ไว้ในนั้น ในเว็บห้องนิรภัย ให้เปิด Settings › Security › Keys แล้วดูคีย์ API ของคุณ",
+    "{host} ลงชื่อเข้าใช้ด้วย Bitwarden CLI ของตัวเอง ในห้องนิรภัยของคุณ ให้สร้างโฟลเดอร์ชื่อ Shared with BrewBot และใส่เฉพาะข้อมูลเข้าสู่ระบบที่เอเจนต์ใช้ได้ไว้ในนั้น ในเว็บห้องนิรภัย ให้เปิด Settings › Security › Keys แล้วดูคีย์ API ของคุณ",
   "mobile.server.connectors.bitwarden.serverUrl": "ที่อยู่เซิร์ฟเวอร์",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden หรือที่อยู่ของเซิร์ฟเวอร์ Vaultwarden ของคุณ {host} ต้องเข้าถึงได้ผ่าน HTTPS",
@@ -943,7 +943,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} กำลังลงชื่อเข้าใช้ Bitwarden การลงชื่อเข้าใช้ครั้งแรกอาจใช้เวลาสองสามนาที",
   "mobile.server.connectors.bitwarden.folderTitle": "โฟลเดอร์ที่แชร์",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "โฟลเดอร์ใน Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "ย้ายข้อมูลเข้าสู่ระบบไปไว้ในโฟลเดอร์นี้ใน Bitwarden เพื่อให้เอเจนต์ลงชื่อเข้าใช้ด้วยข้อมูลนั้นได้ นำออกเพื่อหยุด",
@@ -1445,7 +1445,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "บีบอัดแชทที่",
   "mobile.server.providers.compactWindowHint":
     "Claude Code จะสรุปรอบเก่าของแชทเมื่อแชทถึงขนาดนี้ ค่าต่ำทำให้รอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างเล็กกว่าจะบีบอัดตามขีดจำกัดของตัวเอง",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "BrewBot จะสรุปรอบเก่าของแชทเมื่อแชทถึงขนาดนี้ ค่าต่ำทำให้รอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างเล็กกว่าจะบีบอัดตามขีดจำกัดของตัวเอง",
   "mobile.server.providers.compactWindowDefault": "ค่าเริ่มต้นของ Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "ขีดจำกัดของโมเดล",

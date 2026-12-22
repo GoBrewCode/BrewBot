@@ -14,7 +14,7 @@ import { BACKGROUND_COMPACTION_CAPABILITY } from "@brewbot/contracts/team-protoc
 import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
 import { EMAIL_CAPABILITY } from "@brewbot/contracts/team-protocol/email-v1";
 import { GOOGLE_APPS_USAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/google-apps-usage-v1";
-import { OPENBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { BREWBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import type { AppTextKey } from "@brewbot/i18n";
 import { classifyFailure } from "@brewbot/telemetry";
 import {
@@ -90,7 +90,7 @@ import type {
 } from "../settings/provider-prompt-suggestions";
 import type { HostVoiceAudioOptions, ProviderVoiceAudioSource } from "../settings/provider-voice-audio";
 import { type ServerVaultOptions, ServerVaultPanel } from "../vault/ServerVaultPanel";
-import { type LinkServer, type OpenBotMcpCalls, OpenBotMcpPanel } from "./OpenBotMcpPanel";
+import { type LinkServer, type OpenBotMcpCalls, OpenBotMcpPanel } from "./BrewBotMcpPanel";
 import type { ServerAgentLimitOptions } from "./ServerAgentLimitSetting";
 import { createServerAgentsSection, type ServerAgentDefaultsOptions } from "./ServerAgentsSection";
 import { createServerAuditSection, type ServerAuditOptions } from "./ServerAuditSection";
@@ -482,7 +482,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     Boolean(props.openbotMcp) &&
     actionsAvailable() &&
     (local() ||
-      (canAdministerServer(props.server.role) && serverSupportsCapability(props.server, OPENBOT_MCP_CAPABILITY)));
+      (canAdministerServer(props.server.role) && serverSupportsCapability(props.server, BREWBOT_MCP_CAPABILITY)));
   const availableInitialSection = (): Section | null =>
     props.initialSection === "updates" && !props.hostUpdate ? null : (props.initialSection ?? null);
   const published = () => (local() ? props.hostStatus?.phase === "online" : props.server.state === "online");

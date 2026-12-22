@@ -9,7 +9,7 @@ declare global {
   }
 
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 
   interface ExtensionSignInMessage {

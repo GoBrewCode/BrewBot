@@ -9,7 +9,7 @@ import { LIVE_ACTIVITY_PUSH_ROUTES } from "@brewbot/contracts/team-protocol/live
 import { createBrewBotLogger } from "@brewbot/logging";
 import { plugin } from "bun";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-activity-server-mute-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-server-mute-e2e");
 const MOBILE_SRC = resolve(import.meta.dirname, "../apps/mobile/src");
 const WAIT_TIMEOUT_MS = 10_000;
 const TIMED_MUTE_MS = 1_500;

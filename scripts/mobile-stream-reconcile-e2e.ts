@@ -10,7 +10,7 @@ import { MobileConversationStore } from "../apps/mobile/src/features/workspace/m
 type Delta = Extract<AgentEvent, { type: "conversation-delta" }>;
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-stream-reconcile-e2e");
+const OUT = join(ROOT, ".brewbot-build", "mobile-stream-reconcile-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const NEW_THREAD = "thread-2";

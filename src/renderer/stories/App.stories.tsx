@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY, SERVER_VIEW_STORAGE_KEY } from "../src/layout-constants";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
-import { createMockBrewBot, type MockBrewBotOptions } from "../src/preview/mock-openbot";
+import { createMockBrewBot, type MockBrewBotOptions } from "../src/preview/mock-brewbot";
 import { STORY_AGENT_STATUS, STORY_AGENT_SUMMARIES, STORY_APP_INFO, STORY_SERVERS } from "./fixtures";
 
 const [storyLocalServer, storyRemoteServer] = STORY_SERVERS;
@@ -258,7 +258,7 @@ export const IncompatibleRemoteHost: Story = {
             },
             issue: {
               code: "host_update_required",
-              message: "Update OpenBot on the host.",
+              message: "Update BrewBot on the host.",
               retryable: true,
             },
           },

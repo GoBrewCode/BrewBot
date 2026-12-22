@@ -21,26 +21,26 @@ export default function ServerSettingsLayout() {
       <Stack.Screen name="role" options={{ title: t("mobile.server.route.role") }} />
       <Stack.Screen name="role-agents" options={{ title: t("mobile.server.roles.addAgents") }} />
       <Stack.Screen name="role-name" options={{ title: t("mobile.server.roles.create") }} />
-      <Stack.Screen name="openbot-mcp" options={{ title: t("mobile.server.incomingMcp.title") }} />
-      <Stack.Screen name="openbot-mcp-link" options={{ title: t("mobile.server.incomingMcp.linkServer") }} />
+      <Stack.Screen name="brewbot-mcp" options={{ title: t("mobile.server.incomingMcp.title") }} />
+      <Stack.Screen name="brewbot-mcp-link" options={{ title: t("mobile.server.incomingMcp.linkServer") }} />
       <Stack.Screen
-        name="openbot-mcp-link-confirm"
+        name="brewbot-mcp-link-confirm"
         options={{ title: t("mobile.server.incomingMcp.linkConfirmTitle") }}
       />
-      <Stack.Screen name="openbot-mcp-new" options={{ title: t("mobile.server.incomingMcp.newConnection") }} />
-      <Stack.Screen name="openbot-mcp-agents" options={{ title: t("mobile.server.incomingMcp.agents") }} />
-      <Stack.Screen name="openbot-mcp-permissions" options={{ title: t("mobile.server.incomingMcp.permissions") }} />
+      <Stack.Screen name="brewbot-mcp-new" options={{ title: t("mobile.server.incomingMcp.newConnection") }} />
+      <Stack.Screen name="brewbot-mcp-agents" options={{ title: t("mobile.server.incomingMcp.agents") }} />
+      <Stack.Screen name="brewbot-mcp-permissions" options={{ title: t("mobile.server.incomingMcp.permissions") }} />
       <Stack.Screen
-        name="openbot-mcp-created"
+        name="brewbot-mcp-created"
         options={{
           title: t("mobile.server.incomingMcp.createdTitle"),
           headerBackVisible: false,
           gestureEnabled: false,
         }}
       />
-      <Stack.Screen name="openbot-mcp-connection" options={{ title: t("mobile.server.incomingMcp.title") }} />
-      <Stack.Screen name="openbot-mcp-connect" options={{ title: t("mobile.server.incomingMcp.connectServer") }} />
-      <Stack.Screen name="openbot-mcp-activity" options={{ title: t("mobile.server.incomingMcp.activityTitle") }} />
+      <Stack.Screen name="brewbot-mcp-connection" options={{ title: t("mobile.server.incomingMcp.title") }} />
+      <Stack.Screen name="brewbot-mcp-connect" options={{ title: t("mobile.server.incomingMcp.connectServer") }} />
+      <Stack.Screen name="brewbot-mcp-activity" options={{ title: t("mobile.server.incomingMcp.activityTitle") }} />
       <Stack.Screen name="audit" options={{ title: t("mobile.server.route.audit") }} />
       <Stack.Screen name="timezone" options={{ title: t("mobile.server.route.timezone") }} />
       <Stack.Screen name="signal-home" options={{ title: t("mobile.server.route.signalHome") }} />

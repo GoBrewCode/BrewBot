@@ -9,7 +9,7 @@ import { build } from "vite";
 import type { AddressAction, AddressScene } from "../src/renderer/stories/browser-address-profiles-e2e-scene";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
-const outputDirectory = path.join(projectRoot, ".openbot-build/browser-address-profiles-e2e");
+const outputDirectory = path.join(projectRoot, ".brewbot-build/browser-address-profiles-e2e");
 const browserExecutable = process.argv
   .find((argument) => argument.startsWith("--browser-executable="))
   ?.slice("--browser-executable=".length);

@@ -27,7 +27,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getRecord, getString } from "../src/backend/protocol";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/routine-fresh-session-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/routine-fresh-session-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-routine-session-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -43,7 +43,7 @@ const fakeHistory = join(root, "history.json");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -52,7 +52,7 @@ const { CURRENT_MESSAGE_SEPARATOR, HANDOFF_START } = await import("../src/backen
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const BASE_TOKENS = 3_000;
 const HISTORY_CHARACTERS = 45_000;

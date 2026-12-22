@@ -13,11 +13,11 @@ import {
 import type { VoiceTranscriptionRequest, VoiceTranscriptionResponse } from "../src/main/voice-transcription-protocol";
 import { MODEL_ENGINES } from "../src/main/voice-transcription-service";
 
-const RESOURCES_ROOT = resolve(".openbot-build/voice");
+const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const RUNTIME = join(RESOURCES_ROOT, "runtime");
 const MODEL_DIRECTORY = join(RESOURCES_ROOT, "model");
 const MODEL_ID = "parakeet-tdt-0.6b-v3";
-const OUTPUT = resolve(".openbot-build/voice-dictation-preview-bench");
+const OUTPUT = resolve(".brewbot-build/voice-dictation-preview-bench");
 const TRANSCRIPTION_HOST = resolve("src/main/voice-transcription-host.ts");
 const ELECTRON = resolve("node_modules/electron/dist/Electron.app/Contents/MacOS/Electron");
 const PCM_FROM_JSON = `data:text/javascript,process.prependListener("message",(m)=>{if(m&&typeof m==="object"&&Array.isArray(m.pcm))m.pcm=Uint8Array.from(m.pcm)});`;

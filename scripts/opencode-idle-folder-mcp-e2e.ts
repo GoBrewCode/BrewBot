@@ -12,16 +12,16 @@ import {
 } from "./opencode-agent-harness";
 import { runTurn, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-idle-folder-mcp");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-idle-folder-mcp");
 const PROBE_TOOL = "idle_probe";
-const OPENBOT_TOOL = "idle_folder_whoami";
+const BREWBOT_TOOL = "idle_folder_whoami";
 const MINUTE = 60_000;
 const UNLOAD_WAIT_MS = 14 * MINUTE;
 const BUSY_TURN_EVERY_MS = 3 * MINUTE;
 const POLL_MS = 10_000;
 const USER_TIMEOUT = "60 minutes";
 const UNLOAD_SINCE = "2.4.3";
-const OPENBOT_TIMEOUT = '"location_idle_timeout":"10 minutes"';
+const BREWBOT_TIMEOUT = '"location_idle_timeout":"10 minutes"';
 
 type CaseName = "openbot-default" | "user-timeout";
 
@@ -37,8 +37,8 @@ interface Report {
   busyTurns: number;
   nextTurnHasProbeTool: boolean | null;
   nextTurnStartedMcp: boolean | null;
-  firstTurnHasOpenBotTool: boolean | null;
-  nextTurnHasOpenBotTool: boolean | null;
+  firstTurnHasBrewBotTool: boolean | null;
+  nextTurnHasBrewBotTool: boolean | null;
   nextTurnError: string | null;
   failures: string[];
   error?: string;
@@ -121,7 +121,7 @@ async function startThread(client: AgentClient, cwd: string): Promise<string> {
             tools: [
               {
                 type: "function",
-                name: OPENBOT_TOOL,
+                name: BREWBOT_TOOL,
                 description: "Return the thread id.",
                 inputSchema: { type: "object", properties: {} },
               },
@@ -149,8 +149,8 @@ const report: Report = {
   busyTurns: 0,
   nextTurnHasProbeTool: null,
   nextTurnStartedMcp: null,
-  firstTurnHasOpenBotTool: null,
-  nextTurnHasOpenBotTool: null,
+  firstTurnHasBrewBotTool: null,
+  nextTurnHasBrewBotTool: null,
   nextTurnError: null,
   failures: [],
 };
@@ -179,8 +179,8 @@ try {
     isVersion(harness.cli.version) &&
     compareReleases(harness.cli.version, UNLOAD_SINCE) >= 0;
   if (caseName === "openbot-default" && !unloads) {
-    if (defaults.includes(OPENBOT_TIMEOUT))
-      report.failures.push(`OpenBot set location_idle_timeout for OpenCode older than ${UNLOAD_SINCE}.`);
+    if (defaults.includes(BREWBOT_TIMEOUT))
+      report.failures.push(`BrewBot set location_idle_timeout for OpenCode older than ${UNLOAD_SINCE}.`);
   } else {
     let idleThread = "";
     let busyThread = "";
@@ -188,10 +188,10 @@ try {
       idleThread = await startThread(client, idleFolder);
       await runTurn(client, idleThread, { text: "idle folder first turn", timeoutMs: 180_000 });
     });
-    report.firstTurnHasOpenBotTool = offersTool(
+    report.firstTurnHasBrewBotTool = offersTool(
       harness.requests.findLast((entry) => entry.lastUser.includes("idle folder first turn")),
       "openbot",
-      OPENBOT_TOOL,
+      BREWBOT_TOOL,
     );
     report.busyFolderMcp = await startedDuring(mcpLog, async () => {
       busyThread = await startThread(client, busyFolder);
@@ -217,8 +217,8 @@ try {
     report.busyFolderMcpAliveAtEnd = report.busyFolderMcp.length > 0 && report.busyFolderMcp.some(alive);
 
     if (unloads) {
-      if (!defaults.includes(OPENBOT_TIMEOUT))
-        report.failures.push("The OpenBot OpenCode defaults file has no 10-minute location_idle_timeout.");
+      if (!defaults.includes(BREWBOT_TIMEOUT))
+        report.failures.push("The BrewBot OpenCode defaults file has no 10-minute location_idle_timeout.");
       if (report.idleFolderMcpExitedAfterMs === null)
         report.failures.push("The MCP server of the idle folder still runs after the wait.");
       if (!report.busyFolderMcpAliveAtEnd) report.failures.push("The MCP server of the busy folder stopped.");
@@ -231,17 +231,17 @@ try {
       report.nextTurnStartedMcp = restarted.length > 0;
       const request = harness.requests.findLast((entry) => entry.lastUser.includes(marker));
       report.nextTurnHasProbeTool = offersTool(request, "probe", PROBE_TOOL);
-      report.nextTurnHasOpenBotTool = offersTool(request, "openbot", OPENBOT_TOOL);
+      report.nextTurnHasBrewBotTool = offersTool(request, "openbot", BREWBOT_TOOL);
       if (!report.nextTurnStartedMcp) report.failures.push("The next turn in the idle folder started no MCP server.");
       if (!report.nextTurnHasProbeTool) report.failures.push("The next turn in the idle folder has no probe tool.");
-      if (!report.firstTurnHasOpenBotTool)
-        report.failures.push("The first turn in the idle folder has no OpenBot tool.");
-      if (!report.nextTurnHasOpenBotTool) report.failures.push("The next turn in the idle folder has no OpenBot tool.");
+      if (!report.firstTurnHasBrewBotTool)
+        report.failures.push("The first turn in the idle folder has no BrewBot tool.");
+      if (!report.nextTurnHasBrewBotTool) report.failures.push("The next turn in the idle folder has no BrewBot tool.");
       if (report.nextTurnError !== null)
         report.failures.push(`The next turn in the idle folder failed: ${report.nextTurnError}`);
     } else {
-      if (defaults.includes(OPENBOT_TIMEOUT))
-        report.failures.push("OpenBot set location_idle_timeout although the user config sets it.");
+      if (defaults.includes(BREWBOT_TIMEOUT))
+        report.failures.push("BrewBot set location_idle_timeout although the user config sets it.");
       if (report.idleFolderMcpExitedAfterMs !== null)
         report.failures.push("The idle folder unloaded although the user config keeps it for 60 minutes.");
     }

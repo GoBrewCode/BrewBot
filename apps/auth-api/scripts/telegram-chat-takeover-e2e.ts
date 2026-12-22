@@ -9,7 +9,7 @@ import { RemoteControlPlane, RemoteControlPlaneError } from "../src/server/remot
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = resolve(ROOT, ".openbot-build/telegram-chat-takeover");
+const OUT = resolve(ROOT, ".brewbot-build/telegram-chat-takeover");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const BOT_ID = "7000000002";
 const DIRECT_CHAT_ID = "880101";

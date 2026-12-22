@@ -157,7 +157,7 @@ await checkWorktreeApp("composer-attachments-e2e", { results }, async (page, out
   const textCopy = await copy(source);
   assert.equal(textCopy["text/plain"], "Before  after");
   assert.ok(textCopy["text/html"]?.includes("Before"));
-  assert.ok(!/style=|class=|data-openbot-composer-fragment/u.test(textCopy["text/html"] ?? ""));
+  assert.ok(!/style=|class=|data-brewbot-composer-fragment/u.test(textCopy["text/html"] ?? ""));
   results.push("A selection without attachments copies its text without the app styles.");
 
   await source.evaluate((editor) => {
@@ -203,7 +203,7 @@ await checkWorktreeApp("composer-attachments-e2e", { results }, async (page, out
   assert.equal(await layout(source), expected);
   const payload = await copy(source);
   assert.equal(payload["text/plain"], expected.replaceAll("[image.png]", "image.png"));
-  assert.match(payload["text/html"] ?? "", /data-openbot-composer-fragment/u);
+  assert.match(payload["text/html"] ?? "", /data-brewbot-composer-fragment/u);
   results.push("Files with the same name have different contents and IDs.");
   await capture("source");
   await clearTestDraft(source);
@@ -225,7 +225,7 @@ await checkWorktreeApp("composer-attachments-e2e", { results }, async (page, out
   const invalid = [{ paths: [file], data: [] }, [{ path: file, name: "path-only.txt", mimeType: "text/plain" }]];
   for (const payload of invalid) {
     const message = await page.evaluate(
-      `window.openbot.agent.importAttachmentData(${JSON.stringify(payload)}, "local").then(() => null, (failure) => failure.message)`,
+      `window.brewbot.agent.importAttachmentData(${JSON.stringify(payload)}, "local").then(() => null, (failure) => failure.message)`,
     );
     assert(typeof message === "string" && message.includes("Invalid attachment data."));
   }
@@ -238,7 +238,7 @@ await checkWorktreeApp("composer-attachments-e2e", { results }, async (page, out
   writeFileSync(pickedPath, new Uint8Array(picked));
   await freshDraft("Chief");
   await source.fill("See the file");
-  await page.locator("input[data-openbot-attachment-picker]").setInputFiles(pickedPath);
+  await page.locator("input[data-brewbot-attachment-picker]").setInputFiles(pickedPath);
   const removePicked = page.getByRole("button", { name: "Remove picked.png", exact: true });
   await page.getByRole("button", { name: "Preview picked.png", exact: true }).waitFor();
   const pickedCopy = await copy(source);

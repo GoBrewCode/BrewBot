@@ -10,7 +10,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { desktopAgentEventLevel } from "../src/main/desktop-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/subagent-status-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/subagent-status-e2e");
 const BACKGROUND_MS = 1_500;
 const root = await mkdtemp(join(tmpdir(), "openbot-subagent-status-"));
 const userData = join(root, "user-data");
@@ -22,7 +22,7 @@ process.env.XDG_CONFIG_HOME = join(home, ".config");
 process.env.XDG_DATA_HOME = join(home, ".local/share");
 process.env.XDG_CACHE_HOME = join(home, ".cache");
 process.env.XDG_STATE_HOME = join(home, ".local/state");
-process.env.OPENBOT_OPENCODE_PATH = fakeOpenCode;
+process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 mkdirSync(join(root, "bin"), { recursive: true });
 mkdirSync(home, { recursive: true });
 
@@ -30,7 +30,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface Report {
   passed: boolean;

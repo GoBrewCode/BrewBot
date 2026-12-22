@@ -37,9 +37,9 @@
     </activity>
 
     <service
-      android:name=".tile.OpenBotTileService"
+      android:name=".tile.BrewBotTileService"
       android:exported="true"
-      android:icon="@drawable/ic_openbot_eyes"
+      android:icon="@drawable/ic_brewbot_eyes"
       android:label="@string/app_name"
       android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
       <intent-filter>
@@ -51,9 +51,9 @@
     </service>
 
     <service
-      android:name=".complication.OpenBotComplicationService"
+      android:name=".complication.BrewBotComplicationService"
       android:exported="true"
-      android:icon="@drawable/ic_openbot_eyes"
+      android:icon="@drawable/ic_brewbot_eyes"
       android:label="@string/app_name"
       android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
       <intent-filter>
@@ -67,7 +67,7 @@
         android:value="900" />
       <meta-data
         android:name="android.support.wearable.complications.PROVIDER_CONFIG_ACTION"
-        android:value="run.openbot.mobile.wear.COMPLICATION_SERVER" />
+        android:value="run.brewbot.mobile.wear.COMPLICATION_SERVER" />
       <meta-data
         android:name="androidx.watchface.complications.datasource.DEFAULT_CONFIG_SUPPORTED"
         android:value="true" />
@@ -79,7 +79,7 @@
       android:taskAffinity=""
       android:theme="@android:style/Theme.DeviceDefault">
       <intent-filter>
-        <action android:name="run.openbot.mobile.wear.COMPLICATION_SERVER" />
+        <action android:name="run.brewbot.mobile.wear.COMPLICATION_SERVER" />
         <category android:name="android.support.wearable.complications.category.PROVIDER_CONFIG" />
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>

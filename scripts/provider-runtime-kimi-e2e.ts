@@ -17,10 +17,10 @@ import { ProviderRuntimeManager, runtimeTarget } from "../src/main/provider-runt
 import { latestRelease } from "../src/main/provider-runtime-releases";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/provider-runtime-kimi-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-kimi-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-kimi-download-"));
-const packages = process.env.OPENBOT_KIMI_PACKAGES;
-const configuredPath = process.env.OPENBOT_KIMI_PATH;
+const packages = process.env.BREWBOT_KIMI_PACKAGES;
+const configuredPath = process.env.BREWBOT_KIMI_PATH;
 const host = runtimeTarget(process.platform, process.arch);
 const registry = "https://registry.npmjs.org/@moonshot-ai/kimi-code/latest";
 const repository = "https://github.com/MoonshotAI/kimi-code";
@@ -43,14 +43,14 @@ async function checkExternalCli(manager: ProviderRuntimeManager, current: string
     assert.equal(system.phase, "ready");
     assert.equal(system.version, current);
     assert.equal(system.availableVersion, next);
-    process.env.OPENBOT_KIMI_PATH = join(root, "own", "kimi");
+    process.env.BREWBOT_KIMI_PATH = join(root, "own", "kimi");
     manager.setSystemVersion("kimi", null);
     const configured = (await runCauseEffect(manager.checkForUpdates())).providers.kimi;
     assert.equal(configured.phase, "ready");
     assert.equal(configured.version, current);
     assert.equal(configured.availableVersion, null);
   } finally {
-    delete process.env.OPENBOT_KIMI_PATH;
+    delete process.env.BREWBOT_KIMI_PATH;
     await runCauseEffect(manager.stop());
   }
 }
@@ -242,14 +242,14 @@ async function releaseChecks() {
 }
 
 try {
-  delete process.env.OPENBOT_KIMI_PATH;
+  delete process.env.BREWBOT_KIMI_PATH;
   await releaseChecks();
   for (const target of ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64"] as const)
     await install(target);
   report.passed = true;
   process.stdout.write("Kimi Code download and update checks passed.\n");
 } finally {
-  if (configuredPath !== undefined) process.env.OPENBOT_KIMI_PATH = configuredPath;
+  if (configuredPath !== undefined) process.env.BREWBOT_KIMI_PATH = configuredPath;
   await mkdir(out, { recursive: true });
   await writeFile(join(out, packages ? "packages.json" : "report.json"), `${JSON.stringify(report, null, 2)}\n`);
   await rm(root, { force: true, recursive: true });

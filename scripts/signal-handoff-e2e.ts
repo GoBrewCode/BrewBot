@@ -23,7 +23,7 @@ import { exportJWK, type JWTPayload, SignJWT } from "jose";
 import { WebSocketServer } from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-handoff");
+const OUT = resolve(ROOT, ".brewbot-build/signal-handoff");
 const WAIT_MS = 20_000;
 const DRAIN_SECONDS = 2;
 const SNAPSHOT_SECONDS = 1;

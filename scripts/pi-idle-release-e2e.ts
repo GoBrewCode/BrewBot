@@ -6,7 +6,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-idle-release-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-idle-release-e2e");
 
 interface LogEntry {
   event: "start" | "switch_session" | "prompt" | "exit";

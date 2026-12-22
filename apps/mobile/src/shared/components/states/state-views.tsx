@@ -8,6 +8,7 @@ import type { StatePermission } from "@/shared/components/states/state-layer-sto
 import { useText } from "@/shared/lib/text";
 import {
   BellOff,
+  type BrewBotIcon,
   Camera,
   CircleAlert,
   CircleArrowUp,
@@ -15,11 +16,10 @@ import {
   Lock,
   MapPinOff,
   MicOff,
-  type OpenBotIcon,
   WifiOff,
 } from "@/shared/ui/icons";
 
-export const PERMISSION_ICON: Record<StatePermission, OpenBotIcon> = {
+export const PERMISSION_ICON: Record<StatePermission, BrewBotIcon> = {
   camera: Camera,
   microphone: MicOff,
   photos: ImageOff,
@@ -37,7 +37,7 @@ const PERMISSION_TITLE = {
 
 export type UnavailableCause = "permission" | "update" | "offline";
 
-const CAUSE_ICON: Record<UnavailableCause, OpenBotIcon> = {
+const CAUSE_ICON: Record<UnavailableCause, BrewBotIcon> = {
   permission: Lock,
   update: CircleArrowUp,
   offline: WifiOff,
@@ -74,7 +74,7 @@ export function InlineAction({
   );
 }
 
-function StateTile({ icon: Icon }: { icon: OpenBotIcon }) {
+function StateTile({ icon: Icon }: { icon: BrewBotIcon }) {
   const muted = String(useCSSVariable("--brewbot-text-muted") ?? "#979797");
   return (
     <View className="size-16 items-center justify-center rounded-3xl bg-control">
@@ -90,7 +90,7 @@ function CenteredState({
   footer,
   action,
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   title: string;
   message?: string | null;
   footer?: ReactNode;
@@ -128,7 +128,7 @@ export function LoadFailedView({
   error?: unknown;
   onRetry?: () => void;
   retrying?: boolean;
-  icon?: OpenBotIcon;
+  icon?: BrewBotIcon;
 }) {
   const { t } = useText();
   return (

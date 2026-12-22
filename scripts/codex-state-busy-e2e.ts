@@ -6,7 +6,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-state-busy-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-state-busy-e2e");
 const REQUEST_TIMEOUT_MS = 1_000;
 const SLOW_INITIALIZE_MS = 2_500;
 const LONG_START_TIMEOUT_MS = 8_000;
@@ -17,17 +17,17 @@ const modePath = join(root, "mode.json");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_MODE = modePath;
-delete process.env.OPENBOT_CODEX_PATH;
-process.env.OPENBOT_OPENCODE_PATH = join(root, "no-opencode");
+process.env.BREWBOT_FAKE_CODEX_LOG = logPath;
+process.env.BREWBOT_FAKE_CODEX_MODE = modePath;
+delete process.env.BREWBOT_CODEX_PATH;
+process.env.BREWBOT_OPENCODE_PATH = join(root, "no-opencode");
 mkdirSync(home, { recursive: true });
 
 const { ConversationRuntime } = await import("../src/backend/agent/conversation-runtime");
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 
 const FAKE_CODEX = `#!/usr/bin/env node
@@ -36,8 +36,8 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 99.0.0\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + "\\n");
-const mode = JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_MODE, "utf8")).mode;
+const log = (entry) => fs.appendFileSync(process.env.BREWBOT_FAKE_CODEX_LOG, JSON.stringify({ pid: process.pid, ...entry }) + "\\n");
+const mode = JSON.parse(fs.readFileSync(process.env.BREWBOT_FAKE_CODEX_MODE, "utf8")).mode;
 log({ start: true, mode });
 if (mode === "busy") {
   process.stderr.write("Error: failed to initialize sqlite state runtime at /home/user/.codex: timed out waiting for state db backfill at /home/user/.codex (status: running)\\n");

@@ -21,7 +21,7 @@ export function createProviderModelVisibility(
   status: () => unknown,
 ): () => ((provider: AgentProviderId) => ProviderModelVisibilityControl) | undefined {
   const { t, errorMessage } = useText();
-  const calls = (): HostModelVisibilityCalls => source()?.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostModelVisibilityCalls => source()?.calls ?? window.brewbot.hostAdmin;
 
   function open(provider: AgentProviderId): ProviderModelVisibilityControl {
     const [state, setState] = createStore<{ list: ProviderModelVisibility | null; error: string | null }>({

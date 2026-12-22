@@ -4,14 +4,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
 const NAME = "mailbox-text-limit-e2e";
-const ROOT = process.env.OPENBOT_E2E_ROOT ?? resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", NAME);
+const ROOT = process.env.BREWBOT_E2E_ROOT ?? resolve(import.meta.dirname, "..");
+const OUT = join(ROOT, ".brewbot-build", NAME);
 const MESSAGES = 140_000;
 const TEXT_CHARS = 4_000;
 const CHANNEL = "channel-1";
@@ -174,7 +174,7 @@ async function runInElectron(): Promise<void> {
   const electronRoot = join(ROOT, "node_modules", "electron");
   const electron = join(electronRoot, "dist", readFileSync(join(electronRoot, "path.txt"), "utf8").trim());
   const result = spawnSync(electron, [join(OUT, "bundle", `${NAME}.mjs`)], {
-    env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", OPENBOT_E2E_ROOT: ROOT },
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", BREWBOT_E2E_ROOT: ROOT },
     stdio: "inherit",
   });
   process.exitCode = result.status ?? 1;

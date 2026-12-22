@@ -50,7 +50,7 @@ export const startCliCodeLogin = Effect.fnUntraced(function* (options: {
           : cliSpawnTarget(options.executable, options.argv, platform);
         return spawn(target.command, target.args, {
           cwd: process.cwd(),
-          env: { ...process.env, ...options.env, ...(command ? { OPENBOT_LOGIN_EXECUTABLE: options.executable } : {}) },
+          env: { ...process.env, ...options.env, ...(command ? { BREWBOT_LOGIN_EXECUTABLE: options.executable } : {}) },
           windowsVerbatimArguments: target.windowsVerbatimArguments,
           stdio: ["pipe", "pipe", "pipe"],
           shell: false,
@@ -174,7 +174,7 @@ export function pasteCodeLoginSupported(platform: NodeJS.Platform = process.plat
 
 function terminalCommand(platform: NodeJS.Platform, argv: readonly string[]): { file: string; args: string[] } {
   if (pasteCodeLoginSupported(platform)) {
-    const line = ['exec "$OPENBOT_LOGIN_EXECUTABLE"', ...argv.map(shellQuote)].join(" ");
+    const line = ['exec "$BREWBOT_LOGIN_EXECUTABLE"', ...argv.map(shellQuote)].join(" ");
     return { file: "script", args: ["-q", "-e", "-f", "-c", line, "/dev/null"] };
   }
   throw new Error(sourceText("error.provider.codeLoginUnsupported"));

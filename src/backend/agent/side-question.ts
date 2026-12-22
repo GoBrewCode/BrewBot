@@ -11,8 +11,8 @@ import {
   type HostSharedInstructions,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
 } from "@brewbot/contracts/ipc";
+import { brewBotSideQuestionPersonality } from "./brewbot-personality";
 import { instructionsFileSection, sharedInstructionsSection, tagSafe } from "./developer-instructions";
-import { brewBotSideQuestionPersonality } from "./openbot-personality";
 import type { PromptInstructionsFile } from "./workspace-instructions";
 
 export const SIDE_QUESTION_CHAT_MESSAGES = 60;

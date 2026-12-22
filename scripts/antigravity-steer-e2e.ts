@@ -9,7 +9,7 @@ import { type AppServerNotification, getRecord, getString, isRecord } from "../s
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-steer-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-steer-e2e");
 const TURN_TIMEOUT_MS = 60_000;
 const EXPLANATION = "Here is the full plan for the release.";
 const COMMAND_ANSWER = "The build finished: 42 files.";
@@ -504,7 +504,7 @@ try {
     secondPrompt: await notedPrompt(stoppedThread, "once more on the same process"),
     heldSession: await notedPrompt(daemonThread, "again on the held session"),
   };
-  assert.ok(report.reloadNote.afterIdleStop, "A session that OpenBot stopped as idle must get the reload note.");
+  assert.ok(report.reloadNote.afterIdleStop, "A session that BrewBot stopped as idle must get the reload note.");
   assert.ok(!report.reloadNote.secondPrompt, "The reload note must come only once.");
   assert.ok(!report.reloadNote.heldSession, "A session whose work held its process must not get the reload note.");
 

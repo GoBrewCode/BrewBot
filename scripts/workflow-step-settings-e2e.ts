@@ -5,15 +5,15 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { WORKFLOW_MEDIA_MODELS, type WorkflowGraph, type WorkflowStep } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { type StoredWorkflowStep, WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-step-settings-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-step-settings-e2e");
 const WAIT_MS = 5_000;
 const PHOTO = "0123456789abcdef0123456789abcdef";
 const PICTURE = "fedcba9876543210fedcba9876543210";

@@ -189,7 +189,7 @@ capture gate, the outbox, the triggers, the view and `apps_host_changes`. With t
 `bun run test:apps-d1-dual-write` runs one set of routes in each mode on local workerd: the 4
 public catalog reads, a template read, the unlinked site list, the owner skill list, a template
 publish, and a site deploy (create, upload, activate). It counts the main D1 statements of the set
-(`.openbot-build/apps-d1-dual-write/report.json`, `measurements.mainPrimarySaved`):
+(`.brewbot-build/apps-d1-dual-write/report.json`, `measurements.mainPrimarySaved`):
 
 | Mode | Main statements | Saved |
 | --- | --- | --- |

@@ -114,7 +114,7 @@ export async function runProxyFixture(name: "github" | "onepassword", title: str
     timeoutSignal: "SIGKILL",
     failure: (code, signal) => `${title} proxy fixture process failed (${code ?? signal}).`,
   });
-  const out = join(cwd, ".openbot-build", `${task}-e2e`);
+  const out = join(cwd, ".brewbot-build", `${task}-e2e`);
   const report = join(out, "report.json");
   const runId = randomUUID();
   const work = await mkdtemp(join(tmpdir(), `openbot-${task}-`));
@@ -163,7 +163,7 @@ async function recordFailure(path: string, id: string, revision: string | undefi
 
 export async function runBrowserFixture(config: BrowserCheck) {
   const name = `browser-${config.name}`;
-  const output = join(cwd, ".openbot-build", `${name}-${config.smoke ? "smoke" : "e2e"}`);
+  const output = join(cwd, ".brewbot-build", `${name}-${config.smoke ? "smoke" : "e2e"}`);
   const report = join(output, "report.json");
   const title = `Browser ${config.title} fixture`;
   const runner = browserLauncher({

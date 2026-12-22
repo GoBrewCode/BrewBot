@@ -10,26 +10,26 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-midturn-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-midturn-compaction-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-midturn-compaction-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
+const NOTE_MARKER = "BrewBot note, not a message from the user";
 const CODEX_ERROR = "Error running remote compact task: Connection failed: error sending request";
 const COMPACTION_TIMEOUT_MS = 200;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type FakeTurn = "ok" | "fail" | "stall" | "loop";
 const turns = (...list: FakeTurn[]) => `<<TURNS${JSON.stringify(list)}TURNS>>`;
@@ -329,7 +329,7 @@ try {
   await check("a compaction that sends nothing is stopped at the deadline, then continues", async () => {
     const result = await request("Stalled", ["stall", "ok"]);
     assert.equal(result.status, "completed", "The request did not complete.");
-    assert.deepEqual(result.interrupts, [{ stalled: true }], "OpenBot did not stop the stalled turn.");
+    assert.deepEqual(result.interrupts, [{ stalled: true }], "BrewBot did not stop the stalled turn.");
     assert.deepEqual(result.turns, [
       { kind: "stall", note: false },
       { kind: "ok", note: true },
@@ -357,8 +357,8 @@ try {
     async () => {
       const result = await request("Looping", ["loop", "ok"]);
       assert.equal(result.status, "failed", "The request did not fail.");
-      assert.equal(result.compactions, 3, "OpenBot did not stop the loop at its third compaction.");
-      assert.equal(result.interrupts.length, 1, "OpenBot did not stop the turn once.");
+      assert.equal(result.compactions, 3, "BrewBot did not stop the loop at its third compaction.");
+      assert.equal(result.interrupts.length, 1, "BrewBot did not stop the turn once.");
       assert.deepEqual(result.turns, [{ kind: "loop", note: false }], "The stopped turn continued.");
       assert.deepEqual(result.errors, [freshSessionError], "The error does not say that a fresh session starts.");
       assert.equal(result.deliveryError, freshSessionError);
@@ -380,7 +380,7 @@ try {
     assert.deepEqual(second.errors, [loopError], "The second error promises another fresh session.");
     const third = await request("Again", ["ok"], first.agent);
     assert.equal(third.status, "completed", "The third message did not complete.");
-    assert.equal(third.threadIds[0], second.threadIds[0], "OpenBot started another fresh session.");
+    assert.equal(third.threadIds[0], second.threadIds[0], "BrewBot started another fresh session.");
     return { first, second, third };
   });
 

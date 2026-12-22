@@ -8,12 +8,12 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { providerLabel } from "../src/backend/agent/thread-items";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-installed-fallback-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-installed-fallback-e2e");
 const WAIT_MS = 60_000;
 const COPY = "2.3.0";
 const INSTALLED_SAME_MAJOR = "2.2.5";
@@ -144,7 +144,7 @@ try {
     report.fallback = { row: row(), starts: await starts(), savedChoices: savedChoices() };
     assert.equal(row().version, INSTALLED_SAME_MAJOR, "the user's CLI runs");
     assert.equal(row().cliSource, "system");
-    assert.equal(row().otherCliVersion, COPY, "the row offers OpenBot's version back");
+    assert.equal(row().otherCliVersion, COPY, "the row offers BrewBot's version back");
     assert.deepEqual(
       report.fallback.starts,
       [COPY, COPY, COPY, INSTALLED_SAME_MAJOR],
@@ -161,12 +161,12 @@ try {
   await withOpenCode(INSTALLED_OPENCODE_1, async ({ providers, row, starts }) => {
     await runCauseEffect(providers.ensureProvider("opencode").pipe(Effect.ignore));
     const stopped = sourceText("error.provider.startPaused", { provider: providerLabel("opencode") });
-    await waitFor("OpenBot to stop starting OpenCode", () => row().message === stopped);
+    await waitFor("BrewBot to stop starting OpenCode", () => row().message === stopped);
     report.olderMajor = { row: row(), starts: await starts() };
     assert.deepEqual(report.olderMajor.starts, [COPY, COPY, COPY], "an installed OpenCode 1 does not start");
-    assert.equal(row().cliSource, "managed", "OpenBot keeps its own copy");
+    assert.equal(row().cliSource, "managed", "BrewBot keeps its own copy");
     assert.equal(row().version, COPY);
-    assert.equal(row().lastError, COPY_FAILURE, "Diagnostics keeps the start failure of OpenBot's copy");
+    assert.equal(row().lastError, COPY_FAILURE, "Diagnostics keeps the start failure of BrewBot's copy");
   });
   report.passed = true;
 } finally {

@@ -50,7 +50,7 @@ interface ToolCallOutcome {
 
 const NO_CALL: ToolCallOutcome = { called: null, callContentType: null };
 
-async function callOpenBotTool(sessionId: string): Promise<ToolCallOutcome> {
+async function callBrewBotTool(sessionId: string): Promise<ToolCallOutcome> {
   const server = (servers.get(sessionId) ?? []).find((entry) => entry.type === "http" && entry.name === "openbot");
   if (!server) return NO_CALL;
   await mcpRequest(server, "initialize", 1);
@@ -65,7 +65,7 @@ async function callOpenBotTool(sessionId: string): Promise<ToolCallOutcome> {
   return { called: answer.result?.isError === false, callContentType: contentType };
 }
 
-async function listOpenBotTools(sessionId: string): Promise<number> {
+async function listBrewBotTools(sessionId: string): Promise<number> {
   let count = 0;
   for (const server of servers.get(sessionId) ?? []) {
     if (server.type !== "http" || !server.name.startsWith("openbot")) continue;
@@ -83,7 +83,7 @@ const open = (sessionId: string, request: AcpRequest, peer: Parameters<AcpHandle
     peer.reply(request, request.method === "session/new" ? { sessionId, models: MODELS } : { models: MODELS });
   };
   if (mode === "never") return answer(null);
-  void listOpenBotTools(sessionId).then(answer);
+  void listBrewBotTools(sessionId).then(answer);
 };
 
 serveFakeAcpAgent({
@@ -108,8 +108,8 @@ serveFakeAcpAgent({
       peer.say(sessionId, "OK");
       peer.reply(request, { stopReason: "end_turn" });
     };
-    if (/\bcall\b/u.test(text)) void callOpenBotTool(sessionId).then((outcome) => finish(null, outcome));
-    else if (/\blist\b/u.test(text)) void listOpenBotTools(sessionId).then((listed) => finish(listed));
+    if (/\bcall\b/u.test(text)) void callBrewBotTool(sessionId).then((outcome) => finish(null, outcome));
+    else if (/\blist\b/u.test(text)) void listBrewBotTools(sessionId).then((listed) => finish(listed));
     else finish(null);
   },
 });

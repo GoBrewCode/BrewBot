@@ -26,7 +26,7 @@ let loaded: LiveUpdatesModule | null | undefined;
 
 export function liveUpdatesModule(): LiveUpdatesModule | null {
   if (loaded !== undefined) return loaded;
-  loaded = requireOptionalNativeModule<LiveUpdatesModule>("OpenBotLiveUpdates");
+  loaded = requireOptionalNativeModule<LiveUpdatesModule>("BrewBotLiveUpdates");
   try {
     loaded?.setChannelName(currentText().t("mobile.liveActivity.androidChannel"));
   } catch {}

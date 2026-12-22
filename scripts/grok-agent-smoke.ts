@@ -12,7 +12,7 @@ import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/p
 import { type GrokRequest, grokEnvironment, makeGitWorkspace, makeGrokHome, startGrokProxy } from "./grok-live-harness";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-agent-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-agent-smoke");
 const MODEL = process.argv.find((arg) => arg.startsWith("--model="))?.slice("--model=".length) ?? "grok-4.7-build-fast";
 const WORD = "MARIGOLD-7";
 const SKILL = `---

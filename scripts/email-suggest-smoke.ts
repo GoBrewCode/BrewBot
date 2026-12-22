@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ImapFlow } from "imapflow";
 import { chromium, type Page } from "playwright-core";
 
-const REPORT_DIRECTORY = join(".openbot-build", "email-suggest-smoke");
+const REPORT_DIRECTORY = join(".brewbot-build", "email-suggest-smoke");
 const INSTANT_MS = 400;
 const ARRIVAL_MS = 90_000;
 const MODEL_MS = 120_000;
@@ -46,7 +46,7 @@ async function main(): Promise<void> {
   const address = required("EMAIL_SMOKE_ADDRESS");
   const password = required("EMAIL_SMOKE_PASSWORD");
   const page = await appPage();
-  const overview = await page.evaluate(() => window.openbot.email.overview());
+  const overview = await page.evaluate(() => window.brewbot.email.overview());
   const account = overview.accounts.find((entry) => entry.address === address);
   if (!account) throw new Error("the app has no account for the smoke address");
   const roleFolders = overview.folders.filter(
@@ -54,7 +54,7 @@ async function main(): Promise<void> {
   );
   const inbox = roleFolders.find((folder) => folder.role === "inbox");
   if (!inbox) throw new Error("the account has no inbox");
-  const marker = `OpenBot suggest smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `BrewBot suggest smoke ${randomBytes(4).toString("hex")}`;
   const body = `${marker}\n\nHi,\n\nCan we meet on Thursday at 10:00 to review the launch plan? Please tell me if another time is better.\n\nThanks`;
   const steps: Step[] = [];
 
@@ -100,7 +100,7 @@ async function main(): Promise<void> {
 
   try {
     (await step("smoke-mail-arrives", async () => {
-      const sent = await page.evaluate((input) => window.openbot.email.send(input), {
+      const sent = await page.evaluate((input) => window.brewbot.email.send(input), {
         accountId: account.id,
         from: address,
         to: [address],

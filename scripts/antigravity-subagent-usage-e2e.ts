@@ -9,7 +9,7 @@ import { AGENT_PROVIDERS, decodeUsageTokens, type UsageTokens } from "@brewbot/c
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-subagent-usage-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-subagent-usage-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-subagents-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -20,7 +20,7 @@ const appData = join(geminiHome, "antigravity-acp");
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = geminiHome;
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 process.env.FAKE_AGY_PIDS = join(root, "agy-pids.txt");
 mkdirSync(home, { recursive: true });
 
@@ -39,7 +39,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { estimateUsageCost } = await import("../src/backend/agent/usage-pricing");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const MAIN = { input: 1_000, cached: 500, output: 100 };
 

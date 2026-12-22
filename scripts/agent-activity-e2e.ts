@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { chromium } from "playwright-core";
 import { updateStoryArgs } from "./storybook-args";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/agent-activity-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/agent-activity-e2e");
 const storybook = process.argv.find((arg) => arg.startsWith("--storybook="))?.slice("--storybook=".length);
 assert.ok(storybook, "Pass --storybook=<url> with the URL that bun run storybook reports.");
 const story = "conversation-conversation--thinking";

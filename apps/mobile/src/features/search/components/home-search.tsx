@@ -69,6 +69,7 @@ import { typeScale } from "@/shared/lib/type-scale";
 import { useLiquidGlass } from "@/shared/lib/use-liquid-glass";
 import {
   ArrowUp,
+  type BrewBotIcon,
   CalendarClock,
   ChartArea,
   Check,
@@ -78,7 +79,6 @@ import {
   LayoutDashboard,
   ListChecks,
   ListRestart,
-  type OpenBotIcon,
   Plus,
   Search,
   Settings,
@@ -889,7 +889,7 @@ function TargetChip({ agent, onPress }: { agent: MobileAgent; onPress: () => voi
 interface Shortcut {
   id: string;
   label: string;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   href: Href;
 }
 

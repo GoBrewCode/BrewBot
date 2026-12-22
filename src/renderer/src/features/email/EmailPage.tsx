@@ -1,4 +1,4 @@
-import { OPENBOT_AGENT_TEMPLATE_ORIGIN } from "@brewbot/contracts/agent-template-links";
+import { BREWBOT_AGENT_TEMPLATE_ORIGIN } from "@brewbot/contracts/agent-template-links";
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { Show } from "solid-js";
 import { appPort } from "../../app-port";
@@ -43,7 +43,7 @@ export function EmailPage(props: { serverId: string }) {
   const opensWindow = () => platform.appInfo() !== null && !platform.secondaryWindow;
   const linkTarget = (serverId: string): EmailLinkTarget | null => {
     const globalId = serverId === LOCAL_SERVER_ID ? hostStatus().serverId : serverId;
-    return globalId ? { serverId: globalId, webOrigin: OPENBOT_AGENT_TEMPLATE_ORIGIN, copy: writeClipboardText } : null;
+    return globalId ? { serverId: globalId, webOrigin: BREWBOT_AGENT_TEMPLATE_ORIGIN, copy: writeClipboardText } : null;
   };
   return (
     <Show when={allowed() ? props.serverId : null} keyed>

@@ -366,7 +366,7 @@ export const messages = {
   "routine.webhook.hostRemoved":
     "Ten BrewBot został usunięty z Twojego konta, więc ten endpoint przestał działać. Połącz go ponownie, aby dostać nowy endpoint, i przekaż go nadawcy.",
   "routine.webhook.connectAgain": "Połącz ponownie",
-  "routine.webhook.connectAgainFailed": "Nie udało się ponownie połączyć tego OpenBota. Spróbuj jeszcze raz.",
+  "routine.webhook.connectAgainFailed": "Nie udało się ponownie połączyć tego BrewBota. Spróbuj jeszcze raz.",
   "routine.webhook.events": "Zdarzenia",
   "routine.webhook.filterEvents": "Filtruj zdarzenia",
   "routine.webhook.eventsAll": "Wszystkie zdarzenia",

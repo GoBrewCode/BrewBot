@@ -6,7 +6,7 @@ export const messages = {
   "startup.failedBody":
     "{message}\n\nYerel verilerinize dokunulmadı, silinmedi ya da üzerine yazılmadı. Kurtarma adımları için sorun giderme rehberine göz atın.",
   "startup.damagedDataBody":
-    "Bu bilgisayardaki BrewBot verileri hasarlı ve BrewBot bu verileri açamıyor. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.\n\nOpenBot veri klasörünü silmeyin. Yeniden denemeden önce klasörün bir kopyasını alın. BrewBot birkaç denemeden sonra da açılmazsa bir kurtarma penceresi gösterir. Orada tanılamayı dışa aktarabilir ve dosyayı raporunuzla gönderebilirsiniz.",
+    "Bu bilgisayardaki BrewBot verileri hasarlı ve BrewBot bu verileri açamıyor. Yerel verileriniz sıfırlanmadı veya üzerine yazılmadı.\n\nBrewBot veri klasörünü silmeyin. Yeniden denemeden önce klasörün bir kopyasını alın. BrewBot birkaç denemeden sonra da açılmazsa bir kurtarma penceresi gösterir. Orada tanılamayı dışa aktarabilir ve dosyayı raporunuzla gönderebilirsiniz.",
   "startup.archiveChangedTitle": "BrewBot dosyaları değiştirildi",
   "startup.archiveChangedBody":
     "Başka bir program BrewBot’un app.asar dosyasını değiştirdi. BrewBot şu an çalışıyor, ancak kapattıktan sonra açılmayacak.\n\nOnarmak için BrewBot’u yeniden yükleyin. Yerel verileriniz korunur.",

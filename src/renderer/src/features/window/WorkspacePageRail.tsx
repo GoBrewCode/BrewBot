@@ -103,13 +103,13 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         : null;
     },
     title: () => activeServer()?.name ?? text.t("sidebar.topbar.localServer"),
-    read: (serverId) => window.openbot.storage.getMachineMetrics(serverId),
+    read: (serverId) => window.brewbot.storage.getMachineMetrics(serverId),
     storageGb: () => hostedPlanStorageGb(activeServer()),
     countsUserFiles: () => {
       const server = activeServer();
       return server !== undefined && serverSupportsCapability(server, STORAGE_USER_FILES_CAPABILITY);
     },
-    getDisk: (serverId) => window.openbot.storage.getDisk(serverId),
+    getDisk: (serverId) => window.brewbot.storage.getDisk(serverId),
     onOpenStorage: (serverId) => openServerSettings(serverId, null, "storage"),
   });
   const { customAgentUsage } = useCustomAgents();
@@ -172,10 +172,10 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const creditAgents = createCreditAgentsRail({
     server: activeServer,
     shown: () => windowPage.creditsAvailable(),
-    calls: window.openbot.hostAdmin,
+    calls: window.brewbot.hostAdmin,
     asks: {
-      readMuted: (serverId) => window.openbot.agent.readCreditsAskMuted(serverId),
-      setMuted: (muted, serverId) => window.openbot.agent.setCreditsAskMuted({ muted }, serverId),
+      readMuted: (serverId) => window.brewbot.agent.readCreditsAskMuted(serverId),
+      setMuted: (muted, serverId) => window.brewbot.agent.setCreditsAskMuted({ muted }, serverId),
     },
   });
   function crmConnectorsAction(): ((button: HTMLElement) => void) | undefined {

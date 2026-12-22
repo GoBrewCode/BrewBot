@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { ApnsRelaySender, readNotificationRelayPush } from "../src/server/live-activity-relay";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "notification-fallback-e2e");
+const OUT = join(ROOT, ".brewbot-build", "notification-fallback-e2e");
 const APNS_PAYLOAD_BYTE_LIMIT = 4_096;
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];
@@ -31,7 +31,7 @@ for (const level of ["log", "warn", "error", "info"] as const) {
 }
 
 const relay = new ApnsRelaySender(
-  { topic: "run.openbot.test", origin: "https://apns.example.test" },
+  { topic: "run.brewbot.test", origin: "https://apns.example.test" },
   { read: () => Effect.succeed({ value: "provider-token", issuedAt: Math.floor(Date.now() / 1000) }) },
   fakeFetch,
 );
@@ -66,7 +66,7 @@ async function relayed(extra: HostExtra) {
 }
 
 const titleOnly = {
-  aps: { alert: { title: "OpenBot" }, "mutable-content": 1, sound: longestSoundFile },
+  aps: { alert: { title: "BrewBot" }, "mutable-content": 1, sound: longestSoundFile },
   sealed: largestSealed,
 };
 
@@ -96,14 +96,14 @@ try {
     sentences,
   );
 
-  const withBody = await relayed({ fallbackBody: "You have a new notification. Open OpenBot to see it." });
+  const withBody = await relayed({ fallbackBody: "You have a new notification. Open BrewBot to see it." });
   check(
     "The alert keeps its title, mutable-content, sound and sealed bytes",
     isDeepStrictEqual(withBody.payload, {
       ...titleOnly,
       aps: {
         ...titleOnly.aps,
-        alert: { title: "OpenBot", body: "You have a new notification. Open OpenBot to see it." },
+        alert: { title: "BrewBot", body: "You have a new notification. Open BrewBot to see it." },
       },
     }),
     withBody.payload?.aps,

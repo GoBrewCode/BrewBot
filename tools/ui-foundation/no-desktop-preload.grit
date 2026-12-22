@@ -1,12 +1,12 @@
 language js(typescript)
 
 or {
-  `window.openbot`,
-  `window?.openbot`,
+  `window.brewbot`,
+  `window?.brewbot`,
   `window["openbot"]`,
   `window?.["openbot"]`,
-  `globalThis.openbot`,
-  `globalThis?.openbot`,
+  `globalThis.brewbot`,
+  `globalThis?.brewbot`,
   `globalThis["openbot"]`,
   `globalThis?.["openbot"]`
 } as $access where {

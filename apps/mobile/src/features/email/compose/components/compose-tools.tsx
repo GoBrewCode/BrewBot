@@ -15,9 +15,9 @@ import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import { useLiquidGlass } from "@/shared/lib/use-liquid-glass";
 import {
+  type BrewBotIcon,
   Ellipsis,
   Mic,
-  type OpenBotIcon,
   Palette,
   Paperclip,
   Signature,
@@ -68,7 +68,7 @@ function useMenuScheme(): "dark" | "light" {
   return theme === "dark" ? "dark" : "light";
 }
 
-function ToolIcon({ icon: Icon, label }: { icon: OpenBotIcon; label: string }) {
+function ToolIcon({ icon: Icon, label }: { icon: BrewBotIcon; label: string }) {
   const foreground = String(useThemeColor("foreground"));
   return (
     <View
@@ -89,7 +89,7 @@ function ToolMenu({
   actions,
   onAction,
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   disabled: boolean;
   actions: MenuAction[];
@@ -124,7 +124,7 @@ function ToolButton({
   busy = false,
   onPress,
 }: {
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   label: string;
   disabled: boolean;
   busy?: boolean;

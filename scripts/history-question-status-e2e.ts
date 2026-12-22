@@ -7,10 +7,10 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { HistoryTools } from "../src/backend/agent/history-tools";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/history-question-status-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/history-question-status-e2e");
 const AGENT_ID = "asker";
 const THREAD_ID = `openbot-thread-${AGENT_ID}`;
 

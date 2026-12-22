@@ -6,7 +6,7 @@ import { type AttachmentSummary, parseGetStorageUsageInput, STORAGE_LIMITS } fro
 import type { MailboxStoredFile } from "../src/backend/mailbox-store";
 import { readScriptArguments } from "./script-arguments";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/library-load-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/library-load-e2e");
 const FIXTURE = join(OUT, "fixture");
 const READY = join(FIXTURE, "ready.json");
 
@@ -30,7 +30,7 @@ const args = readScriptArguments({
 if (!args) process.exit(0);
 const label = args.values.label ?? "current";
 
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 

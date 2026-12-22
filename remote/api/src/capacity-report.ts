@@ -225,7 +225,7 @@ function readConfig(environment: Record<string, string | undefined>): ReporterCo
   const turnHost = environment.TURN_DOMAIN?.trim();
   if (!clientId || !clientSecret || !signalMetricsToken || !turnHost) return null;
   return {
-    trackUrl: environment.OPENPANEL_TRACK_URL ?? "https://analytics.openbot.run/api/track",
+    trackUrl: environment.OPENPANEL_TRACK_URL ?? "https://analytics.brewbot.invalid/api/track",
     clientId,
     clientSecret,
     turnMetricsUrl: environment.TURN_METRICS_URL ?? "http://127.0.0.1:9641/metrics",

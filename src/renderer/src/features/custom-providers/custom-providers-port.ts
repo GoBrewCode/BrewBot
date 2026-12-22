@@ -8,7 +8,7 @@ export interface CustomProvidersPort {
 export type CustomProvidersEndpointApi = CustomProvidersDesktopApi;
 
 export function customProvidersPort(): CustomProvidersPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export function hostCustomProvidersApi(
@@ -28,7 +28,7 @@ interface ProviderDetectionPort {
 }
 
 function providerDetectionPort(): ProviderDetectionPort {
-  return window.openbot;
+  return window.brewbot;
 }
 
 export function desktopProviderDetectionCalls(serverId: string): ProviderDetectionCalls {

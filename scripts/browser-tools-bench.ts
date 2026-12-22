@@ -22,7 +22,7 @@ import { seedDevelopmentState } from "./seed-dev-state";
 const logger = createBrewBotLogger("browser-tools-bench", (line) => process.stderr.write(`${line}\n`), "info");
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const OUTPUT_ROOT = join(PROJECT_ROOT, ".openbot-build", "browser-tools-bench");
+const OUTPUT_ROOT = join(PROJECT_ROOT, ".brewbot-build", "browser-tools-bench");
 const INSTANCE_ID = developmentInstanceIdForWorktree(`${PROJECT_ROOT}#browser-tools-bench`);
 const CENTRAL_AUTH_FILE = "openbot-central-auth-v1.bin";
 const MODEL = "claude-haiku-5-5";
@@ -30,7 +30,7 @@ const SECOND = 1_000;
 const MINUTE = 60 * SECOND;
 const READY_TIMEOUT_MS = 90 * SECOND;
 const TURN_TIMEOUT_MS = 10 * MINUTE;
-const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) OpenBotBench/1.0";
+const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) BrewBotBench/1.0";
 const PLAYWRIGHT_MCP_NAME = "bench_playwright";
 const DEVTOOLS_MCP_NAME = "bench_devtools";
 const HARNESS_DIR = `/tmp/openbot-bench-harness-${process.pid}`;
@@ -622,7 +622,7 @@ const EXTERNAL_TAB = (tab: { url: string } | null) =>
   (tab
     ? `The page is already open in a tab whose URL is ${tab.url}. Select that tab first. `
     : "Open the page in a new tab. ") +
-  "Never use or change a page whose URL starts with openbot-app://: it is the OpenBot app window.";
+  "Never use or change a page whose URL starts with openbot-app://: it is the BrewBot app window.";
 const OWN_TAB = (tab: { id: string; url: string } | null) =>
   tab ? `The page is already open in tab ${tab.id} at ${tab.url}; use that tab.` : "No browser tab is open.";
 
@@ -870,12 +870,12 @@ async function connect(app: BenchApp): Promise<{ browser: Browser; page: Page }>
   const page = await waitFor("the app window", READY_TIMEOUT_MS, async () => {
     for (const candidate of browser.contexts().flatMap((context) => context.pages())) {
       if (!isAppWindowUrl(candidate.url())) continue;
-      if ((await candidate.evaluate("typeof window.openbot").catch(() => "")) === "object") return candidate;
+      if ((await candidate.evaluate("typeof window.brewbot").catch(() => "")) === "object") return candidate;
     }
     return null;
   });
   await waitFor("the agent list", READY_TIMEOUT_MS, () =>
-    page.evaluate<number>("window.openbot.agent.listAgents().then((agents) => agents.length)"),
+    page.evaluate<number>("window.brewbot.agent.listAgents().then((agents) => agents.length)"),
   );
   await signInBenchAccount(page, logger);
   return { browser, page };
@@ -892,7 +892,7 @@ interface Usage {
 
 async function readUsage(page: Page, agentId: string): Promise<Usage> {
   const analytics = await page.evaluate<AgentAnalytics | null>(
-    `window.openbot.agent.getAnalytics(${json(analyticsRange(agentId, 2))}, "local")`,
+    `window.brewbot.agent.getAnalytics(${json(analyticsRange(agentId, 2))}, "local")`,
   );
   const totals = analytics?.totals;
   return {
@@ -907,10 +907,10 @@ async function readUsage(page: Page, agentId: string): Promise<Usage> {
 
 async function agentIdle(page: Page, agentId: string): Promise<boolean> {
   return page.evaluate<boolean>(`(async (agentId) => {
-    const queue = await window.openbot.agent.listQueue(agentId);
+    const queue = await window.brewbot.agent.listQueue(agentId);
     if (queue.welcome) return false;
     if (queue.deliveries.some((one) => ["queued", "starting", "running"].includes(one.status))) return false;
-    const page = await window.openbot.agent.readConversationPage({ agentId, limit: 1 });
+    const page = await window.brewbot.agent.readConversationPage({ agentId, limit: 1 });
     const last = page.messages[page.messages.length - 1];
     return Boolean(last && last.source !== "user" && last.status !== "streaming");
   })(${json(agentId)})`);
@@ -922,7 +922,7 @@ interface Reply {
 }
 
 async function readReply(page: Page, agentId: string): Promise<Reply> {
-  return page.evaluate<Reply>(`window.openbot.agent
+  return page.evaluate<Reply>(`window.brewbot.agent
     .readConversationPage({ agentId: ${json(agentId)}, limit: 20 })
     .then((page) => {
       const messages = page.messages;
@@ -971,7 +971,7 @@ async function saveMcpServers(page: Page, cdpUrl: string): Promise<Map<string, s
   const ids = new Map<string, string>();
   for (const config of configs) {
     const saved = await page.evaluate<{ id: string; name: string }[]>(
-      `window.openbot.agent.saveMcpServer(${json({ config })}, "local")`,
+      `window.brewbot.agent.saveMcpServer(${json({ config })}, "local")`,
     );
     const id = saved.find((server) => server.name === config.name)?.id;
     if (!id) throw new Error(`The ${config.name} MCP server was not saved.`);
@@ -983,7 +983,7 @@ async function saveMcpServers(page: Page, cdpUrl: string): Promise<Map<string, s
 async function enableOnly(page: Page, servers: Map<string, string>, name: string | undefined): Promise<void> {
   for (const [serverName, mcpServerId] of servers) {
     await page.evaluate(
-      `window.openbot.agent.setMcpServerEnabled(${json({ mcpServerId, enabled: serverName === name })}, "local").then(() => null)`,
+      `window.brewbot.agent.setMcpServerEnabled(${json({ mcpServerId, enabled: serverName === name })}, "local").then(() => null)`,
     );
   }
 }
@@ -1047,7 +1047,7 @@ async function runOnce(
     durationMs: 0,
   };
   const agent = await page.evaluate<{ id: string }>(
-    `window.openbot.agent.createAgent(${json({
+    `window.brewbot.agent.createAgent(${json({
       name: `Bench ${variant.id} ${task.id} ${repeat}`,
       description: "Browser tools benchmark agent.",
       avatarSeed: `bench-${variant.id.toLowerCase()}-${repeat}`,
@@ -1066,25 +1066,25 @@ async function runOnce(
       SECOND,
     );
     const threadId = await page.evaluate<string | null>(
-      `window.openbot.agent.listAgents().then((agents) => agents.find((one) => one.id === ${json(agent.id)})?.threadId ?? null)`,
+      `window.brewbot.agent.listAgents().then((agents) => agents.find((one) => one.id === ${json(agent.id)})?.threadId ?? null)`,
     );
     if (threadId === null) throw new Error("The bench agent has no thread after its warm-up turn.");
     let tab: { id: string; url: string } | null = null;
     if (!task.noTab) {
       const opened = await page.evaluate<{ id: string }>(
-        `window.openbot.browser.open(${json({ url: task.startUrl, ownerThreadId: threadId, ownerAgentId: agent.id, focus: false })})`,
+        `window.brewbot.browser.open(${json({ url: task.startUrl, ownerThreadId: threadId, ownerAgentId: agent.id, focus: false })})`,
       );
       tab = { id: opened.id, url: task.startUrl };
       for (const url of task.extraTabs?.() ?? [])
         await page.evaluate(
-          `window.openbot.browser.open(${json({ url, ownerThreadId: threadId, ownerAgentId: agent.id, focus: false })})`,
+          `window.brewbot.browser.open(${json({ url, ownerThreadId: threadId, ownerAgentId: agent.id, focus: false })})`,
         );
       await waitFor(
         "the start page",
         60 * SECOND,
         () =>
           page.evaluate<boolean | null>(
-            `window.openbot.browser.listTabs().then((tabs) => tabs.find((one) => one.id === ${json(opened.id)})?.loading === false || null)`,
+            `window.brewbot.browser.listTabs().then((tabs) => tabs.find((one) => one.id === ${json(opened.id)})?.loading === false || null)`,
           ),
         500,
       );
@@ -1092,7 +1092,7 @@ async function runOnce(
     const before = await readUsage(page, agent.id);
     const started = Date.now();
     await page.evaluate(
-      `window.openbot.agent.sendMessage(${json({ agentId: agent.id, text: taskPrompt(variant, task, tab, cdpUrl, marker) })}).then(() => null)`,
+      `window.brewbot.agent.sendMessage(${json({ agentId: agent.id, text: taskPrompt(variant, task, tab, cdpUrl, marker) })}).then(() => null)`,
     );
     await waitFor(
       "the task turn to finish",
@@ -1143,10 +1143,10 @@ async function runOnce(
   } finally {
     await page
       .evaluate(
-        `window.openbot.browser.listTabs().then((tabs) => Promise.all(tabs.filter((one) => one.ownerAgentId === ${json(agent.id)}).map((one) => window.openbot.browser.close(one.id))))`,
+        `window.brewbot.browser.listTabs().then((tabs) => Promise.all(tabs.filter((one) => one.ownerAgentId === ${json(agent.id)}).map((one) => window.brewbot.browser.close(one.id))))`,
       )
       .catch(() => undefined);
-    await page.evaluate(`window.openbot.agent.deleteAgent(${json(agent.id)}, "local")`).catch(() => undefined);
+    await page.evaluate(`window.brewbot.agent.deleteAgent(${json(agent.id)}, "local")`).catch(() => undefined);
   }
   return row;
 }
@@ -1291,7 +1291,7 @@ async function main(): Promise<void> {
     projectRoot: PROJECT_ROOT,
     instanceId: INSTANCE_ID,
     logger,
-    environment: { OPENBOT_AUTH_API_URL: authApi.url },
+    environment: { BREWBOT_AUTH_API_URL: authApi.url },
     logPath: join(OUTPUT_ROOT, "app.log"),
   });
   const rows: RunRow[] = [];

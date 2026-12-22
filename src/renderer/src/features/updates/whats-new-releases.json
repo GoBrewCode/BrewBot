@@ -847,7 +847,7 @@
     "date": "2026-11-19",
     "notices": [
       "Update each joined server to this version too. On a server, small copies of the pictures on the Workflows canvas, Custom video lengths and agents that finish a request without a \"continue\" work only when the server has this version.",
-      "On Linux, if BrewBot is still slow after the upgrade, delete the file `~/.config/OpenBot/gpu-crash.json` and start BrewBot again.",
+      "On Linux, if BrewBot is still slow after the upgrade, delete the file `~/.config/BrewBot/gpu-crash.json` and start BrewBot again.",
       "If you set Thinking under Provider settings for a Mistral agent, select the level again in the Effort menu and reset the old Thinking row."
     ],
     "groups": [
@@ -1345,7 +1345,7 @@
         "items": [
           "BrewBot uses less energy when it is open with no task.",
           "Long chats scroll without stops and open faster.",
-          "BrewBot no longer stays on \"Connecting to OpenBot\" or on the server loading screen at start.",
+          "BrewBot no longer stays on \"Connecting to BrewBot\" or on the server loading screen at start.",
           "Routine runs have Computer Use again when it is on for the agent."
         ]
       }

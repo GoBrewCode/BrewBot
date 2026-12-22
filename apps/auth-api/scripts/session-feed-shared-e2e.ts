@@ -10,7 +10,7 @@ import type { ProbeRequest } from "./session-feed-shared-worker";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "session-feed-shared");
+const OUT = join(ROOT, ".brewbot-build", "session-feed-shared");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "session-feed-shared-worker.ts");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");

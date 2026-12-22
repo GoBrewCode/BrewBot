@@ -13,7 +13,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/model-reread-while-running-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/model-reread-while-running-e2e");
 const PI_BEFORE = "fake/first-model";
 const PI_ADDED = "fake/added-model";
 const OPENCODE_ENDPOINT = "local";

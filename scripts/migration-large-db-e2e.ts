@@ -4,6 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
+import { migrateBrewBotDatabase } from "../src/backend/brewbot-database-schema";
 import {
   buildDatabaseAtVersion,
   HARNESS_APPLIED_AT,
@@ -13,10 +15,8 @@ import {
   quote,
   seedEveryTable,
 } from "../src/backend/migration-harness";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
-import { migrateBrewBotDatabase } from "../src/backend/openbot-database-schema";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/migration-large-db");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;
 const GIB = 1024 ** 3;
 

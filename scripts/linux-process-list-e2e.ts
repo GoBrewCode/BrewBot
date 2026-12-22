@@ -5,7 +5,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseLinuxProcStat, parsePsOutput } from "../src/main/resource-summary";
 
-const reportDirectory = join(process.cwd(), ".openbot-build", "linux-process-list");
+const reportDirectory = join(process.cwd(), ".brewbot-build", "linux-process-list");
 mkdirSync(reportDirectory, { recursive: true });
 const reportPath = join(reportDirectory, "report.json");
 

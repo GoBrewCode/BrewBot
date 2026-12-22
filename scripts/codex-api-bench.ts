@@ -9,7 +9,7 @@ import { estimateUsageCost } from "../src/backend/agent/usage-pricing";
 import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { makeCodexHome, type RequestUsage, removeRun } from "./codex-agent-harness";
-import { apiBenchConfig, openbotAttempt } from "./codex-api-openbot";
+import { apiBenchConfig, openbotAttempt } from "./codex-api-brewbot";
 import { holdoutTasks, tasks as originalTasks, unseenTasks } from "./codex-api-tasks";
 import { LIVE_MODELS } from "./provider-live/targets";
 
@@ -20,7 +20,7 @@ const providerSchema = z.enum(["codex", "claude", "grok", "antigravity"]);
 const models = { ...LIVE_MODELS, antigravity: "gemini-4-neon" };
 const selectedProvider = process.argv.find((arg) => arg.startsWith("--provider="))?.slice("--provider=".length);
 const provider = providerSchema.parse(selectedProvider ?? "codex");
-const out = resolve(import.meta.dirname, "../.openbot-build/codex-api-bench");
+const out = resolve(import.meta.dirname, "../.brewbot-build/codex-api-bench");
 const engine = await newQuickJSWASMModuleFromVariant(variant);
 type Task = (typeof tasks)[number];
 const usage = z.array(z.object({ input: z.number(), cachedInput: z.number(), output: z.number() }));
@@ -190,7 +190,7 @@ function verifyReport(report: Report) {
   return replay;
 }
 
-async function runOpenBot(report: Report) {
+async function runBrewBot(report: Report) {
   const cli = report.provider === "codex" ? await runCauseEffect(resolveCodexCli()) : null;
   const temp = await mkdtemp(join(out, "run-"));
   const path = join(out, `report-${Date.now()}.json`);
@@ -200,7 +200,7 @@ async function runOpenBot(report: Report) {
     if (cli && home) {
       process.env.CODEX_HOME = home;
       process.env.HOME = temp;
-      process.env.OPENBOT_CODEX_PATH = cli.executable;
+      process.env.BREWBOT_CODEX_PATH = cli.executable;
     }
     for (const task of tasks.slice(report.rows.length)) {
       const direct = report.mode === "openbot-direct";
@@ -254,6 +254,6 @@ process.stdout.write(`Verified ${tasks.length} task fixtures.\n`);
 const live = process.argv.includes("--live");
 if (live && report.rows.length < tasks.length) {
   verifyReport(report);
-  await runOpenBot(report);
+  await runBrewBot(report);
 }
 if (input || live) summarize(report, verifyReport(report));

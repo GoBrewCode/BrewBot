@@ -34,6 +34,7 @@ import {
   withFollowUpTopic,
 } from "@brewbot/team-client/follow-ups";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { DAY, HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import type { ReviewInput, ReviewResult } from "../src/backend/follow-ups/review";
@@ -41,9 +42,8 @@ import { FollowUps } from "../src/backend/follow-ups/service";
 import type { MailCheck, PullCheck } from "../src/backend/follow-ups/sources";
 import { FollowUpStore } from "../src/backend/follow-ups/store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const output = resolve(import.meta.dirname, "../.openbot-build/proactive-follow-ups-e2e");
+const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-follow-ups-e2e");
 mkdirSync(output, { recursive: true });
 const home = mkdtempSync(join(output, "state-"));
 const database = new BrewBotDatabase(home);
@@ -1369,7 +1369,7 @@ try {
     assert.ok(first);
     assert.equal(first.dueAt, `${thursday}:00.000Z`);
     const planGuidance = (...input: Parameters<typeof south.chatGuidance>) => south.chatGuidance(...input);
-    assert.ok(planGuidance("ada", "main-ada", owner, quote)?.startsWith("OpenBot Proactivity is on"));
+    assert.ok(planGuidance("ada", "main-ada", owner, quote)?.startsWith("BrewBot Proactivity is on"));
     assert.equal(planGuidance("ada", "main-ada", owner, "ok"), null);
     assert.equal(planGuidance("ada", "main-ada", other, "Book the crew."), null);
     assert.ok(!planGuidance("ada", "main-ada", owner, "Book the crew."));

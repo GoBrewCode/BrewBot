@@ -6,5 +6,5 @@ export interface AgentDockPort {
 }
 
 export function agentDockPort(): AgentDockPort {
-  return window.openbot;
+  return window.brewbot;
 }

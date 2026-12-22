@@ -7,12 +7,12 @@ import type { Plugin } from "vite";
 import { lazyLanguageCatalogs } from "./packages/i18n/src/vite-plugin";
 import { devWorktree } from "./scripts/dev-worktree-vite-plugin";
 
-const rendererPort = readRendererPort(process.env.OPENBOT_DEV_RENDERER_PORT);
+const rendererPort = readRendererPort(process.env.BREWBOT_DEV_RENDERER_PORT);
 
 const devWatch = { exclude: ["**/node_modules/**"] };
 
-const benchBuild = process.env.OPENBOT_BENCH_BUILD === "1";
-const perfProbesDefine = { __OPENBOT_PERF_PROBES__: JSON.stringify(benchBuild) };
+const benchBuild = process.env.BREWBOT_BENCH_BUILD === "1";
+const perfProbesDefine = { __BREWBOT_PERF_PROBES__: JSON.stringify(benchBuild) };
 
 const SIGNALS_CHUNK = "signals";
 
@@ -133,7 +133,7 @@ function readRendererPort(value: string | undefined): number | undefined {
   if (value === undefined) return undefined;
   const port = Number(value);
   if (!Number.isInteger(port) || port < 1_024 || port > 65_535) {
-    throw new Error("OPENBOT_DEV_RENDERER_PORT must be an integer from 1024 to 65535.");
+    throw new Error("BREWBOT_DEV_RENDERER_PORT must be an integer from 1024 to 65535.");
   }
   return port;
 }

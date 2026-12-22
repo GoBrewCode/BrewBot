@@ -3,7 +3,7 @@ import { createPluginShareUrl } from "@brewbot/contracts/plugin-links";
 import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { MARKETPLACE_APPS_ROUTE } from "./marketplace-routes";
 import { PLUGIN_CATALOG_DETAILS, PLUGIN_CATALOG_INDEX, type PluginCatalogDetail } from "./plugin-catalog.generated";
-import { OPENBOT_SITE_URL } from "./site-metadata";
+import { BREWBOT_SITE_URL } from "./site-metadata";
 
 export interface SitePlugin extends PluginCatalogDetail {
   featured: boolean;
@@ -19,7 +19,7 @@ const PLUGIN_INDEX_ROUTE = "/plugins";
 export const PLUGIN_DETAIL_ROUTE = "/plugins/$slug";
 
 export const PLUGINS_DESCRIPTION =
-  "Apps and skills an OpenBot agent can use. Open a plugin in the app, and decide there what it connects to.";
+  "Apps and skills an BrewBot agent can use. Open a plugin in the app, and decide there what it connects to.";
 
 export const SITE_PLUGINS: readonly SitePlugin[] = PLUGIN_CATALOG_INDEX.plugins.flatMap((entry) => {
   const detail = PLUGIN_CATALOG_DETAILS[entry.slug];
@@ -120,13 +120,13 @@ export function pluginMcpServers(plugin: SitePlugin): SitePluginMcpServer[] {
       ? {
           app: app.name,
           where: isLoopbackUrl(app.server.url)
-            ? "local MCP server on the computer that runs OpenBot, at"
+            ? "local MCP server on the computer that runs BrewBot, at"
             : "remote MCP server at",
           address: app.server.url,
         }
       : {
           app: app.name,
-          where: "local MCP server that starts on the computer that runs OpenBot with",
+          where: "local MCP server that starts on the computer that runs BrewBot with",
           address: [app.server.command, ...app.server.args].join(" "),
         },
   );
@@ -134,7 +134,7 @@ export function pluginMcpServers(plugin: SitePlugin): SitePluginMcpServer[] {
 
 export function pluginMcpIntro(plugin: SitePlugin): string {
   const servers = plugin.apps.length === 1 ? "this MCP server" : `these ${plugin.apps.length} MCP servers`;
-  return `The ${plugin.name} plugin is the OpenBot connector for ${plugin.name}. It gives your agents the tools of ${servers}:`;
+  return `The ${plugin.name} plugin is the BrewBot connector for ${plugin.name}. It gives your agents the tools of ${servers}:`;
 }
 
 export function pluginConnectSteps(plugin: SitePlugin): SitePluginConnectStep[] {
@@ -153,11 +153,11 @@ export function pluginIconPath(slug: string, appId?: string): string {
   return appId ? `${path}?app=${encodeURIComponent(appId)}` : path;
 }
 
-export function pluginUrl(slug: string, siteUrl: string = OPENBOT_SITE_URL): string {
+export function pluginUrl(slug: string, siteUrl: string = BREWBOT_SITE_URL): string {
   return new URL(pluginPath(slug), siteUrl).toString();
 }
 
-export function pluginIndexUrl(siteUrl: string = OPENBOT_SITE_URL): string {
+export function pluginIndexUrl(siteUrl: string = BREWBOT_SITE_URL): string {
   return new URL(MARKETPLACE_APPS_ROUTE, siteUrl).toString();
 }
 

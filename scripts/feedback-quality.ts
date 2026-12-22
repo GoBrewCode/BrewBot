@@ -88,7 +88,7 @@ do {
   cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   if (!cursor && page.issueCount !== seen.size) throw new Error("GitHub returned an incomplete issue list.");
 } while (cursor);
-const out = resolve(".openbot-build/feedback-quality");
+const out = resolve(".brewbot-build/feedback-quality");
 mkdirSync(out, { recursive: true });
 const summary = JSON.stringify({ week, end, checkedAt: new Date().toISOString(), stats }, null, 2);
 writeFileSync(resolve(out, `${week}.json`), summary);

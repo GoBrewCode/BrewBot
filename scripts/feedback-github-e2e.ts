@@ -111,7 +111,7 @@ issue.locked = false;
 issue.state = "closed";
 await checkRefusal();
 assert.equal(await check(), null);
-const out = resolve(".openbot-build/feedback-github-e2e");
+const out = resolve(".brewbot-build/feedback-github-e2e");
 mkdirSync(out, { recursive: true });
 writeFileSync(
   resolve(out, "report.json"),

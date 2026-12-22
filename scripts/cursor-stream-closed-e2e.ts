@@ -9,7 +9,7 @@ import { type AppServerNotification, getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/cursor-stream-closed-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/cursor-stream-closed-e2e");
 const QUOTED_ANSWER = "Cursor said: Error: RetriableError: WritableIterable is closed";
 const INTERNAL_FAILURE = "Error: RetriableError: [internal] The agent loop failed.";
 const QUOTED_STALL = "Cursor said: Error: RetriableError: Connection stalled";

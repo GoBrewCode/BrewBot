@@ -9,7 +9,7 @@ import type { UploadedContentCheck } from "./uploaded-content-worker";
 const run = promisify(execFile);
 const APP = resolve(import.meta.dirname, "..");
 const ROOT = resolve(APP, "../..");
-const OUT = join(ROOT, ".openbot-build", "uploaded-content");
+const OUT = join(ROOT, ".brewbot-build", "uploaded-content");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const PROBE_WORKER = join(APP, "scripts", "uploaded-content-worker.ts");
 

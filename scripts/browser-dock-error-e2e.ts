@@ -5,7 +5,7 @@ import { chromium, type Page } from "playwright-core";
 
 import { dockStoryOptions } from "./browser-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-dock-error-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-dock-error-e2e");
 const { storybook, browserExecutable } = dockStoryOptions();
 
 const STORY_ID = "conversation-browserdock--notes-not-sent";

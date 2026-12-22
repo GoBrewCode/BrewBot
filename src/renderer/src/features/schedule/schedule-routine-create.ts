@@ -17,7 +17,7 @@ import { hostedUpsellRoutineCreated } from "../servers/hosted-server-upsell-cont
 import { serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 
 function desktopAgentRoutinesApi(serverId: string): AgentRoutinesApi {
-  const agent = window.openbot.agent;
+  const agent = window.brewbot.agent;
   return {
     listRoutines: (agentId) => agent.listRoutines(agentId, serverId),
     listRoutineRuns: (input) => agent.listRoutineRuns(input, serverId),

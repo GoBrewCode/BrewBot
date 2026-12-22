@@ -10,5 +10,5 @@ export interface OnboardingPort {
 }
 
 export function onboardingPort(): OnboardingPort {
-  return window.openbot;
+  return window.brewbot;
 }

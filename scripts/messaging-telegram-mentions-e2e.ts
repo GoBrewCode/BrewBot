@@ -15,7 +15,7 @@ import {
 } from "../src/backend/messaging/messaging-types";
 import { telegramDriver } from "../src/backend/messaging/telegram/telegram-driver";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-telegram-mentions-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/messaging-telegram-mentions-e2e");
 const BOT = "7000000001";
 const CHAT = "-1001234567890";
 const WORD_JOINER = "⁠";

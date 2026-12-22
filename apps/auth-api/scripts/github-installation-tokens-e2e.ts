@@ -9,7 +9,7 @@ import type { ProbeAnswer, ProbeRequest } from "./github-installation-tokens-wor
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "github-installation-tokens-e2e");
+const OUT = join(ROOT, ".brewbot-build", "github-installation-tokens-e2e");
 const ENTRY = join(APP, "scripts", "github-installation-tokens-worker.ts");
 const APP_ID = 7;
 const OTHER_APP_ID = 8;

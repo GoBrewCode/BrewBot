@@ -15,13 +15,13 @@ import {
 import type { WatchCommand } from "@brewbot/contracts/watch-protocol";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "wear-crypto-interop-e2e");
+const OUT = join(ROOT, ".brewbot-build", "wear-crypto-interop-e2e");
 const CLASSES = join(OUT, "classes");
 const SOURCES = [
-  join(ROOT, "apps/mobile/wear/src/main/java/run/openbot/mobile/wear/core/WatchCrypto.kt"),
+  join(ROOT, "apps/mobile/wear/src/main/java/run/brewbot/mobile/wear/core/WatchCrypto.kt"),
   join(ROOT, "scripts/wear-crypto-interop/Main.kt"),
 ];
-const KOTLIN_VERSION = process.env.OPENBOT_WEAR_KOTLIN_VERSION ?? "2.2.10";
+const KOTLIN_VERSION = process.env.BREWBOT_WEAR_KOTLIN_VERSION ?? "2.2.10";
 const GRADLE_CACHE = join(homedir(), ".gradle", "caches", "modules-2", "files-2.1");
 const COMPILER_ARTIFACTS = [
   ["org.jetbrains.kotlin", "kotlin-compiler-embeddable", KOTLIN_VERSION],
@@ -108,7 +108,7 @@ function compile(): string {
 }
 
 function kotlin<T>(classpath: string, mode: string, values: string[], decode: (value: unknown) => T): T {
-  const result = spawnSync("java", ["-cp", classpath, "run.openbot.mobile.wear.interop.MainKt", mode, ...values], {
+  const result = spawnSync("java", ["-cp", classpath, "run.brewbot.mobile.wear.interop.MainKt", mode, ...values], {
     encoding: "utf8",
   });
   if (result.status !== 0) throw new Error(`Kotlin ${mode} failed: ${result.stderr}`);

@@ -86,6 +86,6 @@ const cases = [
   await probe("sign-in app with no scope"),
 ];
 const passed = !cases.some((item) => item.failures.length);
-const directory = resolve(import.meta.dirname, "../.openbot-build/mcp-google-offline-access-e2e");
+const directory = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-offline-access-e2e");
 process.stdout.write(await writeProviderReport(directory, { passed, cases }));
 if (!passed) process.exitCode = 1;

@@ -7,7 +7,7 @@ import { Effect } from "effect";
 import { AttachmentFiles } from "../src/backend/attachment-files";
 
 const workspace = dirname(dirname(import.meta.filename));
-const artifactPath = join(workspace, ".openbot-build", "attachment-resolve-speed-e2e.json");
+const artifactPath = join(workspace, ".brewbot-build", "attachment-resolve-speed-e2e.json");
 const FILE_BYTES = 100 * 1024 * 1024;
 const VIDEO_PIECE_BYTES = 512 * 1024;
 const REPEATED_RESOLVES = 200;

@@ -1,7 +1,7 @@
 import type { WorkflowQueuedEvent } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
+import type { BrewBotDatabase } from "../brewbot-database";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
-import type { BrewBotDatabase } from "../openbot-database";
 
 const QUEUED_TRIGGER_SOURCES = ["webhook", "discord", "telegram", "slack", "email", "schedule"] as const;
 export type QueuedTriggerSource = (typeof QUEUED_TRIGGER_SOURCES)[number];

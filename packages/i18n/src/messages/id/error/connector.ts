@@ -86,15 +86,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "File koneksi 1Password tidak dapat dibaca.",
   "error.connector.onePasswordFileTooLarge": "File koneksi 1Password terlalu besar.",
   "error.connector.bitwardenFailed":
-    "Gagal membaca Bitwarden. Instal CLI bw, masuk, buka kuncinya, lalu buat satu folder bernama Shared with OpenBot. Hubungkan dengan kunci sesi baru.",
+    "Gagal membaca Bitwarden. Instal CLI bw, masuk, buka kuncinya, lalu buat satu folder bernama Shared with BrewBot. Hubungkan dengan kunci sesi baru.",
   "error.connector.bitwardenCliMissing":
     "BrewBot tidak dapat menemukan CLI Bitwarden. Instal bw, pastikan bw berfungsi di terminal baru, lalu hubungkan kembali.",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden harus memiliki tepat satu folder bernama Shared with OpenBot. Buat folder itu atau hapus duplikatnya, lalu hubungkan kembali.",
+    "Bitwarden harus memiliki tepat satu folder bernama Shared with BrewBot. Buat folder itu atau hapus duplikatnya, lalu hubungkan kembali.",
   "error.connector.bitwardenHostInput":
     "Masukkan alamat server HTTPS, client_id dan client_secret dari kunci API, serta kata sandi utama.",
   "error.connector.bitwardenHostFailed":
-    "Gagal membuka Bitwarden di server ini. Periksa alamat server, kunci API, dan kata sandi utama. Pastikan ada satu folder bernama Shared with OpenBot. Lalu hubungkan kembali.",
+    "Gagal membuka Bitwarden di server ini. Periksa alamat server, kunci API, dan kata sandi utama. Pastikan ada satu folder bernama Shared with BrewBot. Lalu hubungkan kembali.",
   "error.connector.bitwardenHostSignInFailed":
     "Gagal masuk ke Bitwarden di server ini. Periksa alamat server dan kunci API, lalu hubungkan kembali.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -123,5 +123,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "File koneksi Proton Pass tidak dapat dibaca.",
   "error.connector.protonPassSignInTimeout": "Proses masuk ke Proton terlalu lama. Hubungkan kembali.",
   "error.connector.protonPassSetupFailed":
-    "Gagal membuat brankas Shared with OpenBot atau kunci aksesnya di Proton Pass. Hubungkan kembali.",
+    "Gagal membuat brankas Shared with BrewBot atau kunci aksesnya di Proton Pass. Hubungkan kembali.",
 } as const satisfies PartialTranslation<typeof source>;

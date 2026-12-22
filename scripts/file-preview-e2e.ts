@@ -28,7 +28,7 @@ await checkWorktreeApp("file-preview-e2e", { results }, async (page, out) => {
   }
   const first = await show();
   const body = frame.locator("body");
-  const sandbox = await body.evaluate(() => [window.origin, typeof window.openbot, typeof require]);
+  const sandbox = await body.evaluate(() => [window.origin, typeof window.brewbot, typeof require]);
   assert.deepEqual(sandbox, ["null", "undefined", "undefined"]);
   results.push("The preview has an opaque origin. It has no application or Node access.");
   const storage = await body.evaluate(() => {

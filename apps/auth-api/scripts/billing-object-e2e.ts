@@ -6,7 +6,7 @@ import { Option, Schema } from "effect";
 import { freePort } from "./local-ports";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-object");
+const OUT = join(ROOT, ".brewbot-build", "billing-object");
 const PROBE_MODULE = "billing-object-probe.js";
 const PROBE_PREFIX = "/__billing-object";
 const HOST_ID = "billing-object-host";

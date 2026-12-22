@@ -143,11 +143,11 @@ const ACTIVITY_SQL = `
 const GOOGLE_APPS_ACTIVITY_NAME = "Google apps";
 const GOOGLE_APPS_ACTIVITY_MAKER = "Google";
 
-const OPENBOT_KINDS: readonly CreditActivityKind[] = ["free", "expired", "refund"];
+const BREWBOT_KINDS: readonly CreditActivityKind[] = ["free", "expired", "refund"];
 
 function activityActor(row: ActivityRow, kind: CreditActivityKind, userId: string): CreditActivityEntry["actor"] {
   if (row.actor_id === userId) return "you";
-  if (row.actor_id === null && OPENBOT_KINDS.includes(kind)) return "openbot";
+  if (row.actor_id === null && BREWBOT_KINDS.includes(kind)) return "openbot";
   return "member";
 }
 

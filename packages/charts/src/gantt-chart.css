@@ -4,7 +4,7 @@
   initial-value: 100%;
 }
 
-.openbot-chart-gantt {
+.brewbot-chart-gantt {
   --gantt-edge: color-mix(in srgb, var(--chart-foreground) 9%, transparent);
   --gantt-surface: var(--chart-surface, var(--brewbot-bg-canvas));
   --gantt-link: color-mix(in srgb, var(--chart-foreground) 38%, transparent);
@@ -13,36 +13,36 @@
   --gantt-intro-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.openbot-chart-gantt-toolbar {
+.brewbot-chart-gantt-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--brewbot-space-3);
 }
 
-.openbot-chart-gantt-toolbar:empty {
+.brewbot-chart-gantt-toolbar:empty {
   display: none;
 }
 
-.openbot-chart-gantt-scale {
+.brewbot-chart-gantt-scale {
   position: relative;
 }
 
-.openbot-chart-gantt-scale .ui-sliding-tabs-trigger {
+.brewbot-chart-gantt-scale .ui-sliding-tabs-trigger {
   display: flex;
   align-items: center;
 }
 
-.openbot-chart-gantt-scale[data-checked] .ui-sliding-tabs-trigger {
+.brewbot-chart-gantt-scale[data-checked] .ui-sliding-tabs-trigger {
   background: var(--brewbot-tabs-pill-bg);
   color: var(--brewbot-text-primary);
 }
 
-.openbot-chart-gantt-scale:has(input:focus-visible) .ui-sliding-tabs-trigger {
+.brewbot-chart-gantt-scale:has(input:focus-visible) .ui-sliding-tabs-trigger {
   box-shadow: var(--brewbot-focus-ring);
 }
 
-.openbot-chart-gantt-frame {
+.brewbot-chart-gantt-frame {
   display: grid;
   position: relative;
   grid-template-rows: var(--gantt-header) auto var(--gantt-footer);
@@ -52,13 +52,13 @@
   border-radius: var(--brewbot-radius-lg);
 }
 
-.openbot-chart-gantt-loading {
+.brewbot-chart-gantt-loading {
   position: relative;
   grid-row: 1 / -1;
   grid-column: 1 / -1;
 }
 
-.openbot-chart-gantt-corner {
+.brewbot-chart-gantt-corner {
   display: flex;
   grid-row: 1;
   grid-column: 1;
@@ -71,7 +71,7 @@
   line-height: var(--brewbot-leading-sm);
 }
 
-.openbot-chart-gantt-header {
+.brewbot-chart-gantt-header {
   position: relative;
   z-index: 2;
   grid-row: 1;
@@ -79,14 +79,14 @@
   border-bottom: 1px solid var(--gantt-edge);
 }
 
-.openbot-chart-gantt-axis-top {
+.brewbot-chart-gantt-axis-top {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.openbot-chart-gantt-month {
+.brewbot-chart-gantt-month {
   position: absolute;
   top: var(--brewbot-space-2);
   padding-left: var(--brewbot-space-2);
@@ -96,7 +96,7 @@
   white-space: nowrap;
 }
 
-.openbot-chart-gantt-today {
+.brewbot-chart-gantt-today {
   display: inline-flex;
   position: absolute;
   bottom: var(--brewbot-space-2);
@@ -118,22 +118,22 @@
   cursor: pointer;
 }
 
-.openbot-chart-gantt-today:focus-visible {
+.brewbot-chart-gantt-today:focus-visible {
   outline: 1px solid var(--brewbot-border-focus);
   outline-offset: 2px;
 }
 
-.openbot-chart-gantt-today-chevron {
+.brewbot-chart-gantt-today-chevron {
   display: inline-flex;
   transition: rotate var(--brewbot-duration-overlay) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-today-chevron svg {
+.brewbot-chart-gantt-today-chevron svg {
   width: 14px;
   height: 14px;
 }
 
-.openbot-chart-gantt-today-date {
+.brewbot-chart-gantt-today-date {
   max-width: calc((1 - var(--gantt-p)) * 64px);
   overflow: hidden;
   color: inherit;
@@ -141,14 +141,14 @@
   opacity: calc((1 - var(--gantt-p)) * 0.7);
 }
 
-.openbot-chart-gantt-labels {
+.brewbot-chart-gantt-labels {
   grid-row: 2;
   grid-column: 1;
   min-width: 0;
   border-right: 1px solid var(--gantt-edge);
 }
 
-.openbot-chart-gantt-label {
+.brewbot-chart-gantt-label {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -158,30 +158,30 @@
   transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
-.openbot-chart-gantt-label.is-dimmed {
+.brewbot-chart-gantt-label.is-dimmed {
   opacity: 0.4;
 }
 
-.openbot-chart-gantt-label-name,
-.openbot-chart-gantt-label-detail {
+.brewbot-chart-gantt-label-name,
+.brewbot-chart-gantt-label-detail {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.openbot-chart-gantt-label-name {
+.brewbot-chart-gantt-label-name {
   color: var(--chart-foreground);
   font-size: var(--brewbot-text-sm);
   line-height: var(--brewbot-leading-sm);
 }
 
-.openbot-chart-gantt-label-detail {
+.brewbot-chart-gantt-label-detail {
   color: var(--chart-label);
   font-size: var(--brewbot-text-xs);
   line-height: var(--brewbot-leading-xs);
 }
 
-.openbot-chart-gantt-body {
+.brewbot-chart-gantt-body {
   position: relative;
   grid-row: 2;
   grid-column: 2;
@@ -193,16 +193,16 @@
   user-select: none;
 }
 
-.openbot-chart-gantt-body:focus-visible {
+.brewbot-chart-gantt-body:focus-visible {
   outline: 1px solid var(--brewbot-border-focus);
   outline-offset: -1px;
 }
 
-.openbot-chart-gantt.is-panning .openbot-chart-gantt-body {
+.brewbot-chart-gantt.is-panning .brewbot-chart-gantt-body {
   cursor: grabbing;
 }
 
-.openbot-chart-gantt-band {
+.brewbot-chart-gantt-band {
   position: absolute;
   top: 0;
   right: 0;
@@ -214,45 +214,45 @@
   transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-band.is-visible {
+.brewbot-chart-gantt-band.is-visible {
   opacity: 1;
 }
 
-.openbot-chart-gantt-weekends,
-.openbot-chart-gantt-grid,
-.openbot-chart-gantt-deadline {
+.brewbot-chart-gantt-weekends,
+.brewbot-chart-gantt-grid,
+.brewbot-chart-gantt-deadline {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.openbot-chart-gantt-weekend {
+.brewbot-chart-gantt-weekend {
   position: absolute;
   top: 0;
   bottom: 0;
   background: color-mix(in srgb, var(--chart-foreground) 4%, transparent);
 }
 
-.openbot-chart-gantt-line {
+.brewbot-chart-gantt-line {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 1px;
 }
 
-.openbot-chart-gantt-line.is-month {
+.brewbot-chart-gantt-line.is-month {
   background: color-mix(in srgb, var(--chart-foreground) 13%, transparent);
 }
 
-.openbot-chart-gantt-line.is-week {
+.brewbot-chart-gantt-line.is-week {
   background: color-mix(in srgb, var(--chart-foreground) 8%, transparent);
 }
 
-.openbot-chart-gantt-line.is-day {
+.brewbot-chart-gantt-line.is-day {
   background: color-mix(in srgb, var(--chart-foreground) 4%, transparent);
 }
 
-.openbot-chart-gantt-deadline-region {
+.brewbot-chart-gantt-deadline-region {
   position: absolute;
   top: 0;
   right: 0;
@@ -260,7 +260,7 @@
   background: color-mix(in srgb, var(--gantt-deadline) 5%, transparent);
 }
 
-.openbot-chart-gantt-deadline-line {
+.brewbot-chart-gantt-deadline-line {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -269,7 +269,7 @@
   opacity: 0.5;
 }
 
-.openbot-chart-gantt-deadline-label {
+.brewbot-chart-gantt-deadline-label {
   position: absolute;
   top: var(--brewbot-space-1);
   translate: var(--brewbot-space-2) 0;
@@ -280,11 +280,11 @@
   white-space: nowrap;
 }
 
-.openbot-chart-gantt-deadline-label.is-flipped {
+.brewbot-chart-gantt-deadline-label.is-flipped {
   translate: calc(-100% - var(--brewbot-space-2)) 0;
 }
 
-.openbot-chart-gantt-row {
+.brewbot-chart-gantt-row {
   position: absolute;
   right: 0;
   left: 0;
@@ -292,16 +292,16 @@
   transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
-.openbot-chart-gantt-row.is-dimmed {
+.brewbot-chart-gantt-row.is-dimmed {
   opacity: 0.4;
 }
 
-.openbot-chart-gantt-row-content {
+.brewbot-chart-gantt-row-content {
   position: absolute;
   inset: 0;
 }
 
-.openbot-chart-gantt-track {
+.brewbot-chart-gantt-track {
   position: absolute;
   top: 50%;
   height: calc(var(--gantt-bar) + var(--gantt-track-pad) * 2);
@@ -310,7 +310,7 @@
   background: color-mix(in srgb, var(--chart-foreground) 4%, transparent);
 }
 
-.openbot-chart-gantt-bar {
+.brewbot-chart-gantt-bar {
   position: absolute;
   top: 50%;
   height: var(--gantt-bar);
@@ -322,7 +322,7 @@
     box-shadow var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-bar.is-partial {
+.brewbot-chart-gantt-bar.is-partial {
   mask-image: linear-gradient(
     to right,
     #000 var(--brewbot-chart-gantt-progress),
@@ -330,15 +330,15 @@
   );
 }
 
-.openbot-chart-gantt-bar.is-hovered {
+.brewbot-chart-gantt-bar.is-hovered {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chart-foreground) 25%, transparent);
 }
 
-.openbot-chart-gantt-bar.is-faded {
+.brewbot-chart-gantt-bar.is-faded {
   opacity: 0.25;
 }
 
-.openbot-chart-gantt-progress-edge {
+.brewbot-chart-gantt-progress-edge {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -347,8 +347,8 @@
   background: color-mix(in srgb, var(--gantt-surface) 45%, transparent);
 }
 
-.openbot-chart-gantt-start,
-.openbot-chart-gantt-progress-label {
+.brewbot-chart-gantt-start,
+.brewbot-chart-gantt-progress-label {
   display: inline-flex;
   position: absolute;
   top: 50%;
@@ -361,20 +361,20 @@
   pointer-events: none;
 }
 
-.openbot-chart-gantt-start {
+.brewbot-chart-gantt-start {
   translate: calc(-100% - var(--brewbot-space-2)) -50%;
 }
 
-.openbot-chart-gantt-progress-label {
+.brewbot-chart-gantt-progress-label {
   translate: var(--brewbot-space-2) -50%;
 }
 
-.openbot-chart-gantt-progress-label svg {
+.brewbot-chart-gantt-progress-label svg {
   width: 14px;
   height: 14px;
 }
 
-.openbot-chart-gantt-offview {
+.brewbot-chart-gantt-offview {
   display: inline-flex;
   position: absolute;
   top: 50%;
@@ -393,20 +393,20 @@
   pointer-events: none;
 }
 
-.openbot-chart-gantt-offview svg {
+.brewbot-chart-gantt-offview svg {
   width: 12px;
   height: 12px;
 }
 
-.openbot-chart-gantt-offview.is-before {
+.brewbot-chart-gantt-offview.is-before {
   left: var(--brewbot-space-2);
 }
 
-.openbot-chart-gantt-offview.is-after {
+.brewbot-chart-gantt-offview.is-after {
   right: var(--brewbot-space-2);
 }
 
-.openbot-chart-gantt-links {
+.brewbot-chart-gantt-links {
   position: absolute;
   top: 0;
   left: 0;
@@ -414,15 +414,15 @@
   pointer-events: none;
 }
 
-.openbot-chart-gantt-link {
+.brewbot-chart-gantt-link {
   transition: opacity var(--chart-dim-duration) var(--brewbot-ease-in-out);
 }
 
-.openbot-chart-gantt-link.is-muted {
+.brewbot-chart-gantt-link.is-muted {
   opacity: 0.175;
 }
 
-.openbot-chart-gantt-link-path {
+.brewbot-chart-gantt-link-path {
   fill: none;
   stroke: var(--gantt-link);
   stroke-width: 1.25;
@@ -431,24 +431,24 @@
   transition: stroke var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-links.is-dashed .openbot-chart-gantt-link-path {
+.brewbot-chart-gantt-links.is-dashed .brewbot-chart-gantt-link-path {
   stroke-dasharray: 4 4;
 }
 
-.openbot-chart-gantt-link-arrow {
+.brewbot-chart-gantt-link-arrow {
   fill: var(--gantt-link);
   transition: fill var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-link.is-active .openbot-chart-gantt-link-path {
+.brewbot-chart-gantt-link.is-active .brewbot-chart-gantt-link-path {
   stroke: var(--gantt-link-active);
 }
 
-.openbot-chart-gantt-link.is-active .openbot-chart-gantt-link-arrow {
+.brewbot-chart-gantt-link.is-active .brewbot-chart-gantt-link-arrow {
   fill: var(--gantt-link-active);
 }
 
-.openbot-chart-gantt-crosshair {
+.brewbot-chart-gantt-crosshair {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -459,32 +459,32 @@
   transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-crosshair.is-visible {
+.brewbot-chart-gantt-crosshair.is-visible {
   opacity: 1;
 }
 
-.openbot-chart-gantt-footer-corner {
+.brewbot-chart-gantt-footer-corner {
   grid-row: 3;
   grid-column: 1;
   border-top: 1px solid var(--gantt-edge);
   border-right: 1px solid var(--gantt-edge);
 }
 
-.openbot-chart-gantt-footer {
+.brewbot-chart-gantt-footer {
   position: relative;
   grid-row: 3;
   grid-column: 2;
   border-top: 1px solid var(--gantt-edge);
 }
 
-.openbot-chart-gantt-axis-bottom {
+.brewbot-chart-gantt-axis-bottom {
   position: absolute;
   inset: 0;
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
 
-.openbot-chart-gantt-tick {
+.brewbot-chart-gantt-tick {
   position: absolute;
   top: 50%;
   translate: -50% -50%;
@@ -495,20 +495,20 @@
   white-space: nowrap;
 }
 
-.openbot-chart-gantt-tick.is-week {
+.brewbot-chart-gantt-tick.is-week {
   color: var(--chart-foreground);
   font-weight: var(--brewbot-weight-medium);
 }
 
-.openbot-chart-gantt-tick-label {
+.brewbot-chart-gantt-tick-label {
   transition: opacity var(--brewbot-duration-normal) var(--brewbot-ease-out);
 }
 
-.openbot-chart-gantt-tick-label.is-hidden {
+.brewbot-chart-gantt-tick-label.is-hidden {
   opacity: 0;
 }
 
-.openbot-chart-gantt-pill {
+.brewbot-chart-gantt-pill {
   z-index: 1;
   top: 50%;
   margin-top: 0;
@@ -516,7 +516,7 @@
   pointer-events: none;
 }
 
-.openbot-chart-gantt-overlay {
+.brewbot-chart-gantt-overlay {
   position: relative;
   z-index: 1;
   grid-row: 1 / 3;
@@ -525,7 +525,7 @@
   pointer-events: none;
 }
 
-.openbot-chart-gantt-today-line {
+.brewbot-chart-gantt-today-line {
   position: absolute;
   top: calc(var(--gantt-header) - 12px);
   bottom: 0;
@@ -534,80 +534,80 @@
   opacity: var(--gantt-p);
 }
 
-.openbot-chart-gantt.is-entering :is(.openbot-chart-gantt-month) {
-  animation: openbot-chart-gantt-rise 500ms var(--brewbot-ease-out) var(--gantt-delay) both;
+.brewbot-chart-gantt.is-entering :is(.brewbot-chart-gantt-month) {
+  animation: brewbot-chart-gantt-rise 500ms var(--brewbot-ease-out) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-axis-bottom {
-  animation: openbot-chart-gantt-fade 600ms var(--brewbot-ease-out) 600ms both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-axis-bottom {
+  animation: brewbot-chart-gantt-fade 600ms var(--brewbot-ease-out) 600ms both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-label {
-  animation: openbot-chart-gantt-slide 600ms var(--brewbot-ease-out) var(--gantt-delay) both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-label {
+  animation: brewbot-chart-gantt-slide 600ms var(--brewbot-ease-out) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-track {
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-track {
   transform-origin: left center;
-  animation: openbot-chart-gantt-track 600ms var(--brewbot-ease-out) var(--gantt-delay) both;
+  animation: brewbot-chart-gantt-track 600ms var(--brewbot-ease-out) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-row-content {
-  animation: openbot-chart-gantt-wipe 1100ms var(--gantt-intro-ease) var(--gantt-delay) both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-row-content {
+  animation: brewbot-chart-gantt-wipe 1100ms var(--gantt-intro-ease) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-bar.is-partial {
-  animation: openbot-chart-gantt-progress 900ms var(--gantt-intro-ease) calc(var(--gantt-delay) + 550ms) both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-bar.is-partial {
+  animation: brewbot-chart-gantt-progress 900ms var(--gantt-intro-ease) calc(var(--gantt-delay) + 550ms) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-deadline {
-  animation: openbot-chart-gantt-fade 420ms var(--brewbot-ease-out) 300ms both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-deadline {
+  animation: brewbot-chart-gantt-fade 420ms var(--brewbot-ease-out) 300ms both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-today {
-  animation: openbot-chart-gantt-fade 400ms var(--brewbot-ease-out) 500ms both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-today {
+  animation: brewbot-chart-gantt-fade 400ms var(--brewbot-ease-out) 500ms both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-links.is-solid .openbot-chart-gantt-link-path {
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-links.is-solid .brewbot-chart-gantt-link-path {
   stroke-dasharray: 1;
-  animation: openbot-chart-gantt-draw 700ms var(--brewbot-ease-out) var(--gantt-delay) both;
+  animation: brewbot-chart-gantt-draw 700ms var(--brewbot-ease-out) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-links.is-dashed .openbot-chart-gantt-link-path {
-  animation: openbot-chart-gantt-fade 500ms var(--brewbot-ease-out) var(--gantt-delay) both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-links.is-dashed .brewbot-chart-gantt-link-path {
+  animation: brewbot-chart-gantt-fade 500ms var(--brewbot-ease-out) var(--gantt-delay) both;
 }
 
-.openbot-chart-gantt.is-entering .openbot-chart-gantt-link-arrow {
-  animation: openbot-chart-gantt-fade 300ms var(--brewbot-ease-out) calc(var(--gantt-delay) + 550ms) both;
+.brewbot-chart-gantt.is-entering .brewbot-chart-gantt-link-arrow {
+  animation: brewbot-chart-gantt-fade 300ms var(--brewbot-ease-out) calc(var(--gantt-delay) + 550ms) both;
 }
 
-@keyframes openbot-chart-gantt-fade {
+@keyframes brewbot-chart-gantt-fade {
   from {
     opacity: 0;
   }
 }
 
-@keyframes openbot-chart-gantt-rise {
+@keyframes brewbot-chart-gantt-rise {
   from {
     opacity: 0;
     translate: 0 4px;
   }
 }
 
-@keyframes openbot-chart-gantt-slide {
+@keyframes brewbot-chart-gantt-slide {
   from {
     opacity: 0;
     translate: -4px 0;
   }
 }
 
-@keyframes openbot-chart-gantt-track {
+@keyframes brewbot-chart-gantt-track {
   from {
     opacity: 0;
     transform: scaleX(0.96);
   }
 }
 
-@keyframes openbot-chart-gantt-wipe {
+@keyframes brewbot-chart-gantt-wipe {
   from {
     clip-path: inset(-30% 100% -30% 0);
   }
@@ -617,13 +617,13 @@
   }
 }
 
-@keyframes openbot-chart-gantt-progress {
+@keyframes brewbot-chart-gantt-progress {
   from {
     --brewbot-chart-gantt-progress: 0%;
   }
 }
 
-@keyframes openbot-chart-gantt-draw {
+@keyframes brewbot-chart-gantt-draw {
   from {
     stroke-dashoffset: 1;
   }
@@ -634,32 +634,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .openbot-chart-gantt.is-entering
+  .brewbot-chart-gantt.is-entering
     :is(
-      .openbot-chart-gantt-month,
-      .openbot-chart-gantt-axis-bottom,
-      .openbot-chart-gantt-label,
-      .openbot-chart-gantt-track,
-      .openbot-chart-gantt-row-content,
-      .openbot-chart-gantt-bar,
-      .openbot-chart-gantt-deadline,
-      .openbot-chart-gantt-today,
-      .openbot-chart-gantt-link-path,
-      .openbot-chart-gantt-link-arrow
+      .brewbot-chart-gantt-month,
+      .brewbot-chart-gantt-axis-bottom,
+      .brewbot-chart-gantt-label,
+      .brewbot-chart-gantt-track,
+      .brewbot-chart-gantt-row-content,
+      .brewbot-chart-gantt-bar,
+      .brewbot-chart-gantt-deadline,
+      .brewbot-chart-gantt-today,
+      .brewbot-chart-gantt-link-path,
+      .brewbot-chart-gantt-link-arrow
     ) {
     animation: none;
   }
 
-  .openbot-chart-gantt
+  .brewbot-chart-gantt
     :is(
-      .openbot-chart-gantt-today-chevron,
-      .openbot-chart-gantt-label,
-      .openbot-chart-gantt-row,
-      .openbot-chart-gantt-bar,
-      .openbot-chart-gantt-band,
-      .openbot-chart-gantt-crosshair,
-      .openbot-chart-gantt-link,
-      .openbot-chart-gantt-tick-label
+      .brewbot-chart-gantt-today-chevron,
+      .brewbot-chart-gantt-label,
+      .brewbot-chart-gantt-row,
+      .brewbot-chart-gantt-bar,
+      .brewbot-chart-gantt-band,
+      .brewbot-chart-gantt-crosshair,
+      .brewbot-chart-gantt-link,
+      .brewbot-chart-gantt-tick-label
     ) {
     transition: none;
   }

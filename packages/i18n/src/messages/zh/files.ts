@@ -123,7 +123,7 @@ export const messages = {
   "files.storage.allFiles": "所有文件",
   "files.storage.allFilesOn": "{host} 上的所有文件",
   "files.storage.allFilesDescription": "所有智能体和聊天的文件",
-  "files.storage.openBotOn": "位于 {host} 的 BrewBot",
+  "files.storage.brewBotOn": "位于 {host} 的 BrewBot",
   "files.storage.measuring": "计算占用中…",
   "files.storage.measureAgain": "再次计算",
   "files.storage.measuringStorage": "正在统计存储空间",

@@ -209,7 +209,7 @@ try {
       {
         cwd: workspace,
         model: MODEL,
-        developerInstructions: "You are Ada, a careful assistant in an end-to-end test. Use your OpenBot tools.",
+        developerInstructions: "You are Ada, a careful assistant in an end-to-end test. Use your BrewBot tools.",
         dynamicTools: visibleDynamicTools("pi"),
       },
       (value) => getString(getRecord(value, "thread"), "id"),

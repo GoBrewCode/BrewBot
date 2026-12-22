@@ -11,11 +11,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/ipc-input-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/ipc-input-e2e");
 const TOO_LONG_ID = "x".repeat(INPUT_LIMITS.identifier + 1);
 
 interface Check {
@@ -101,7 +101,7 @@ const CHECKS: readonly Check[] = [
 ];
 
 async function refusal(page: Page, check: Check): Promise<string | null> {
-  const call = `window.openbot.${check.method.join(".")}(${check.args.map((arg) => JSON.stringify(arg)).join(", ")})`;
+  const call = `window.brewbot.${check.method.join(".")}(${check.args.map((arg) => JSON.stringify(arg)).join(", ")})`;
   const result = await page.evaluate(`(async () => {
     try {
       await ${call};
@@ -133,14 +133,14 @@ const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
 
 mkdirSync(OUT, { recursive: true });
 const page = session.page;
-const languageBefore = await page.evaluate(() => window.openbot.getAppLanguagePreference());
+const languageBefore = await page.evaluate(() => window.brewbot.getAppLanguagePreference());
 const results: { name: string; refusal: string | null; passed: boolean }[] = [];
 try {
   for (const check of CHECKS) {
     const message = await refusal(page, check);
     results.push({ name: check.name, refusal: message, passed: message?.includes(check.refusal) ?? false });
   }
-  const languageAfter = await page.evaluate(() => window.openbot.getAppLanguagePreference());
+  const languageAfter = await page.evaluate(() => window.brewbot.getAppLanguagePreference());
   results.push({
     name: "a refused language request leaves the saved language unchanged",
     refusal: null,

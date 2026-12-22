@@ -9,7 +9,7 @@ import { decodeModelListResponse } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { installFakeAgent, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-same-name-models-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-same-name-models-e2e");
 const GLM = "GLM 5.3 Flash (Mistral Hosted)";
 
 interface Report {

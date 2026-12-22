@@ -19,7 +19,7 @@ import {
 } from "../src/backend/provider-drivers";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-usage-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-usage-e2e");
 const TOKEN_FILE = "antigravity-oauth-token";
 const UNIFIED_TOKEN_FILE = "antigravity-oauth-token-unified";
 const UNIFIED_SESSION_FILE = "antigravity-oauth-token-unified-session";
@@ -316,7 +316,7 @@ const savedEnvironment = { GEMINI_HOME: process.env.GEMINI_HOME, GEMINI_API_KEY:
 process.env.FAKE_AGY_LOG = log;
 process.env.FAKE_AGY_ANSWERS = answers;
 process.env.GEMINI_API_KEY = "a-key-in-the-app-environment";
-delete process.env.OPENBOT_ANTIGRAVITY_PATH;
+delete process.env.BREWBOT_ANTIGRAVITY_PATH;
 await writeFile(
   answers,
   JSON.stringify({
@@ -462,7 +462,7 @@ try {
   assert.equal(basename(run.cwd ?? ""), basename(run.home ?? "-"), "it runs in the private home");
   assert.equal(run.email, FIRST, "the command reads the account's own token");
   assert.equal(run.target, await realpath(first.token), "through a link to the account's token file");
-  if (process.platform !== "win32") assert.equal(run.symlinked, true, "OpenBot links the token and does not copy it");
+  if (process.platform !== "win32") assert.equal(run.symlinked, true, "BrewBot links the token and does not copy it");
   assert.deepEqual(run.env, {
     force: "1",
     update: "true",

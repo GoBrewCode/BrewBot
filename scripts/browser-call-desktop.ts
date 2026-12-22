@@ -60,12 +60,12 @@ export async function checkDesktopMeeting(options: DesktopMeeting) {
   }
   phase("check the local dev profile and idle Chief chat");
   const initial = await app();
-  assert(initial.includes('button "Open server menu for OpenBot Local Dev Host"'));
+  assert(initial.includes('button "Open server menu for BrewBot Local Dev Host"'));
   assert(initial.split("\n").some((line) => line.trim() === '- textbox "Message Chief"'));
   assert(!cards(initial).some((name) => name && / (?:Live|Joining|Leaving)$/u.test(name)));
   const currentCard = (snapshot: string) => (snapshot.includes(url) ? cards(snapshot).at(-1) : undefined);
   phase("invite Chief from the desktop composer to the private test Meet");
-  assert(!initial.includes('region "Like OpenBot so far?"'));
+  assert(!initial.includes('region "Like BrewBot so far?"'));
   await app("type", "--role=textbox", "--name=Message Chief", `--text=${url}`, "--submit");
   try {
     phase("admit the desktop guest");

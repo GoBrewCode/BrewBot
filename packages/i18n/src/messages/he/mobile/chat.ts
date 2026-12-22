@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "הגישה למיקרופון כבויה",
   "mobile.chat.dictation.microphoneOffMessage":
-    "כדי להכתיב הודעה, יש לאפשר ל-OpenBot להשתמש במיקרופון ובזיהוי דיבור בהגדרות.",
+    "כדי להכתיב הודעה, יש לאפשר ל-BrewBot להשתמש במיקרופון ובזיהוי דיבור בהגדרות.",
   "mobile.chat.dictation.stopped": "ההכתבה נעצרה",
   "mobile.chat.dictation.tryAgain": "יש לנסות שוב.",
   "mobile.chat.dictation.unavailable": "ההכתבה אינה זמינה",
@@ -286,7 +286,7 @@ export const messages = {
   "mobile.chat.liveVoice.gptFailedTitle": "לא ניתן היה להפעיל את GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice נעצר",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "אפשרו ל-OpenBot להשתמש במיקרופון בהגדרות. אחר כך בטלו את ההשתקה כדי לנסות שוב.",
+    "אפשרו ל-BrewBot להשתמש במיקרופון בהגדרות. אחר כך בטלו את ההשתקה כדי לנסות שוב.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "קול GPT חי לא זמין בשרת הזה",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT לא הורד במחשב שמריץ את השרת הזה, לכן קול GPT חי לא יכול להתחיל. הצ׳אט הזה משתמש בקול של הטלפון הזה.",
@@ -779,7 +779,7 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "המיקום שותף",
   "mobile.chat.locationRequest.declined": "לא שותף",
   "mobile.chat.locationRequest.unavailable": "הטלפון לא הצליח למצוא את המיקום שלך. יש לנסות שוב.",
-  "mobile.chat.locationRequest.denied": "כדי לשתף את המיקום, יש לאפשר ל-OpenBot להשתמש בו בהגדרות.",
+  "mobile.chat.locationRequest.denied": "כדי לשתף את המיקום, יש לאפשר ל-BrewBot להשתמש בו בהגדרות.",
   "mobile.chat.healthRequest.appName": "בריאות",
   "mobile.chat.healthRequest.share": "שיתוף פעם אחת",
   "mobile.chat.healthRequest.save": "שמירה פעם אחת",

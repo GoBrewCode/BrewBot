@@ -12,7 +12,7 @@ import { readAnswer, workflowAnswerJsonSchema } from "../src/backend/workflows/w
 import { modelStepPrompt } from "../src/backend/workflows/workflow-walk";
 import { observedQuery } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-structured-output-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-structured-output-e2e");
 const TIMEOUT_MS = 120_000;
 const report: { model: string; checks: { name: string; passed: boolean }[]; answers: string[] } = {
   model: "",

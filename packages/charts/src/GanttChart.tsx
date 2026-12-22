@@ -635,11 +635,11 @@ export function GanttChart(props: GanttChartProps) {
 
   return (
     <figure
-      class={["openbot-chart openbot-chart-gantt", { "is-entering": entering(), "is-panning": panning() }]}
+      class={["brewbot-chart brewbot-chart-gantt", { "is-entering": entering(), "is-panning": panning() }]}
       style={rootStyle()}
       aria-busy={ariaFlag(props.loading === true)}
     >
-      <div class="openbot-chart-gantt-toolbar">
+      <div class="brewbot-chart-gantt-toolbar">
         <Show when={showToggle()}>
           <RadioGroup.Root
             class="ui-sliding-tabs"
@@ -650,7 +650,7 @@ export function GanttChart(props: GanttChartProps) {
           >
             <For each={scales()}>
               {(item) => (
-                <RadioGroup.Item class="openbot-chart-gantt-scale" value={item}>
+                <RadioGroup.Item class="brewbot-chart-gantt-scale" value={item}>
                   <RadioGroup.ItemInput aria-label={scaleLabel(item)} />
                   <RadioGroup.ItemControl class="ui-sliding-tabs-trigger" aria-hidden="true">
                     {scaleLabel(item)}
@@ -667,25 +667,25 @@ export function GanttChart(props: GanttChartProps) {
           measureFrame(element);
           element.addEventListener("wheel", onWheel, { passive: false });
         }}
-        class="openbot-chart-gantt-frame"
+        class="brewbot-chart-gantt-frame"
       >
         <Show
           when={props.loading !== true}
           fallback={
-            <div class="openbot-chart-gantt-loading" style={{ height: loadingHeight() }}>
+            <div class="brewbot-chart-gantt-loading" style={{ height: loadingHeight() }}>
               <ChartSkeleton kind="bars-horizontal" />
             </div>
           }
         >
-          <div class="openbot-chart-gantt-corner" aria-hidden="true">
+          <div class="brewbot-chart-gantt-corner" aria-hidden="true">
             {props.labelTitle ?? t("chart.gantt.task")}
           </div>
-          <div class="openbot-chart-gantt-header">
-            <div class="openbot-chart-gantt-axis-top" aria-hidden="true">
+          <div class="brewbot-chart-gantt-header">
+            <div class="brewbot-chart-gantt-axis-top" aria-hidden="true">
               <For each={monthLabels()} keyed={false}>
                 {(tick, index) => (
                   <span
-                    class="openbot-chart-gantt-month"
+                    class="brewbot-chart-gantt-month"
                     style={{
                       left: `min(max(${ganttX(tick().day)}, 0px), calc(${ganttX(tick().next)} - ${MONTH_LABEL_ROOM}px))`,
                       "--gantt-delay": `${300 + index * 80}ms`,
@@ -696,31 +696,31 @@ export function GanttChart(props: GanttChartProps) {
                 )}
               </For>
             </div>
-            <button type="button" class="openbot-chart-gantt-today" aria-label={todayLabel()} onClick={onTodayClick}>
-              <span class="openbot-chart-gantt-today-chevron" style={{ rotate: chevronRotate(panDirection()) }}>
+            <button type="button" class="brewbot-chart-gantt-today" aria-label={todayLabel()} onClick={onTodayClick}>
+              <span class="brewbot-chart-gantt-today-chevron" style={{ rotate: chevronRotate(panDirection()) }}>
                 <ChevronRight aria-hidden="true" />
               </span>
               <span>{t("chart.gantt.today")}</span>
-              <span class="openbot-chart-gantt-today-date">{weekFormat.format(today())}</span>
+              <span class="brewbot-chart-gantt-today-date">{weekFormat.format(today())}</span>
             </button>
           </div>
-          <div class="openbot-chart-gantt-labels" aria-hidden="true">
+          <div class="brewbot-chart-gantt-labels" aria-hidden="true">
             <For each={rows()} keyed={false}>
               {(row) => (
                 <div
-                  class={["openbot-chart-gantt-label", { "is-dimmed": rowDimmed(row().index) }]}
+                  class={["brewbot-chart-gantt-label", { "is-dimmed": rowDimmed(row().index) }]}
                   style={{ "--gantt-delay": `${100 + Math.min(row().index, ROW_STAGGER_LIMIT) * ROW_STAGGER}ms` }}
                 >
-                  <span class="openbot-chart-gantt-label-name">{row().name}</span>
+                  <span class="brewbot-chart-gantt-label-name">{row().name}</span>
                   <Show when={row().description}>
-                    {(description) => <span class="openbot-chart-gantt-label-detail">{description()}</span>}
+                    {(description) => <span class="brewbot-chart-gantt-label-detail">{description()}</span>}
                   </Show>
                 </div>
               )}
             </For>
           </div>
           <div
-            class="openbot-chart-gantt-body"
+            class="brewbot-chart-gantt-body"
             style={{ height: `${rows().length * rowHeight()}px` }}
             role="img"
             aria-label={props.title}
@@ -736,24 +736,24 @@ export function GanttChart(props: GanttChartProps) {
             onKeyDown={onKeyDown}
           >
             <div
-              class={["openbot-chart-gantt-band", { "is-visible": isHovering() }]}
+              class={["brewbot-chart-gantt-band", { "is-visible": isHovering() }]}
               style={{ transform: `translateY(${bandY()}px)` }}
             />
-            <div class="openbot-chart-gantt-weekends" style={{ opacity: ganttTierOpacityCss("day", WEEKEND_MIN_PX) }}>
+            <div class="brewbot-chart-gantt-weekends" style={{ opacity: ganttTierOpacityCss("day", WEEKEND_MIN_PX) }}>
               <For each={weekendBands()} keyed={false}>
                 {(band) => (
                   <span
-                    class="openbot-chart-gantt-weekend"
+                    class="brewbot-chart-gantt-weekend"
                     style={{ left: ganttX(band().day), width: ganttWidth(band().length) }}
                   />
                 )}
               </For>
             </div>
-            <div class="openbot-chart-gantt-grid">
+            <div class="brewbot-chart-gantt-grid">
               <For each={gridLines()} keyed={false}>
                 {(line) => (
                   <span
-                    class={["openbot-chart-gantt-line", `is-${line().tier}`]}
+                    class={["brewbot-chart-gantt-line", `is-${line().tier}`]}
                     style={{
                       left: ganttX(line().day),
                       opacity: ganttTierOpacityCss(line().tier, GRID_MIN_PX[line().tier]),
@@ -763,13 +763,13 @@ export function GanttChart(props: GanttChartProps) {
               </For>
             </div>
             <Show when={deadlineDay() !== null}>
-              <div class="openbot-chart-gantt-deadline">
-                <span class="openbot-chart-gantt-deadline-region" style={{ left: ganttX(deadlineDay() ?? 0) }} />
-                <span class="openbot-chart-gantt-deadline-line" style={{ left: ganttX(deadlineDay() ?? 0) }} />
+              <div class="brewbot-chart-gantt-deadline">
+                <span class="brewbot-chart-gantt-deadline-region" style={{ left: ganttX(deadlineDay() ?? 0) }} />
+                <span class="brewbot-chart-gantt-deadline-line" style={{ left: ganttX(deadlineDay() ?? 0) }} />
                 <Show when={props.deadline?.label}>
                   {(label) => (
                     <span
-                      class={["openbot-chart-gantt-deadline-label", { "is-flipped": deadlineFlipped() }]}
+                      class={["brewbot-chart-gantt-deadline-label", { "is-flipped": deadlineFlipped() }]}
                       style={{ left: ganttX(deadlineDay() ?? 0) }}
                     >
                       {label()}
@@ -781,7 +781,7 @@ export function GanttChart(props: GanttChartProps) {
             <For each={rows()} keyed={false}>
               {(row) => (
                 <div
-                  class={["openbot-chart-gantt-row", { "is-dimmed": rowDimmed(row().index) }]}
+                  class={["brewbot-chart-gantt-row", { "is-dimmed": rowDimmed(row().index) }]}
                   style={{
                     top: `${row().index * rowHeight()}px`,
                     "--gantt-delay": `${150 + Math.min(row().index, ROW_STAGGER_LIMIT) * ROW_STAGGER}ms`,
@@ -789,18 +789,18 @@ export function GanttChart(props: GanttChartProps) {
                 >
                   <Show when={props.track !== false && row().from !== null && row().to !== null}>
                     <span
-                      class="openbot-chart-gantt-track"
+                      class="brewbot-chart-gantt-track"
                       style={{
                         left: `calc(${ganttX(row().from ?? 0)} + ${BAR_GAP / 2 - TRACK_PAD}px)`,
                         width: ganttWidth((row().to ?? 0) - (row().from ?? 0), TRACK_PAD * 2 - BAR_GAP),
                       }}
                     />
                   </Show>
-                  <div class="openbot-chart-gantt-row-content">
+                  <div class="brewbot-chart-gantt-row-content">
                     <Show when={props.startLabels && row().segments[0]}>
                       {(first) => (
                         <span
-                          class="openbot-chart-gantt-start"
+                          class="brewbot-chart-gantt-start"
                           style={{
                             left: ganttX(first().from),
                             opacity: `clamp(0, calc((var(--gantt-t1) - ${first().from}) * 2), 1)`,
@@ -814,7 +814,7 @@ export function GanttChart(props: GanttChartProps) {
                       {(segment) => (
                         <span
                           class={[
-                            "openbot-chart-gantt-bar",
+                            "brewbot-chart-gantt-bar",
                             {
                               "is-partial": segment().progress !== undefined && (segment().progress ?? 0) < 1,
                               "is-hovered": activeSegment() === segment().key,
@@ -829,14 +829,14 @@ export function GanttChart(props: GanttChartProps) {
                           }}
                         >
                           <Show when={(segment().progress ?? 0) > 0 && (segment().progress ?? 1) < 1}>
-                            <span class="openbot-chart-gantt-progress-edge" />
+                            <span class="brewbot-chart-gantt-progress-edge" />
                           </Show>
                         </span>
                       )}
                     </For>
                     <Show when={props.progressLabels && row().progress !== undefined && row().to !== null}>
                       <span
-                        class="openbot-chart-gantt-progress-label"
+                        class="brewbot-chart-gantt-progress-label"
                         style={{
                           left: ganttX(row().to ?? 0),
                           opacity: `clamp(0, calc((${row().to ?? 0} - var(--gantt-t0)) * 2), 1)`,
@@ -850,14 +850,14 @@ export function GanttChart(props: GanttChartProps) {
                   </div>
                   <Show when={row().from !== null && row().to !== null}>
                     <span
-                      class="openbot-chart-gantt-offview is-before"
+                      class="brewbot-chart-gantt-offview is-before"
                       style={{ opacity: `clamp(0, calc((var(--gantt-t0) - ${row().to ?? 0}) * 2 + 1), 1)` }}
                     >
                       <ChevronLeft aria-hidden="true" />
                       {rowRange(row())}
                     </span>
                     <span
-                      class="openbot-chart-gantt-offview is-after"
+                      class="brewbot-chart-gantt-offview is-after"
                       style={{ opacity: `clamp(0, calc((${row().from ?? 0} - var(--gantt-t1)) * 2 + 1), 1)` }}
                     >
                       {rowRange(row())}
@@ -869,7 +869,7 @@ export function GanttChart(props: GanttChartProps) {
             </For>
             <Show when={links().length > 0}>
               <svg
-                class={["openbot-chart-gantt-links", `is-${linkStyle()}`]}
+                class={["brewbot-chart-gantt-links", `is-${linkStyle()}`]}
                 width={bodyWidth()}
                 height={rows().length * rowHeight()}
                 aria-hidden="true"
@@ -878,38 +878,38 @@ export function GanttChart(props: GanttChartProps) {
                   {(link, index) => (
                     <g
                       class={[
-                        "openbot-chart-gantt-link",
+                        "brewbot-chart-gantt-link",
                         { "is-active": linkActive(link()), "is-muted": linkMuted(link()) },
                       ]}
                       style={{ "--gantt-delay": `${900 + Math.min(index, LINK_STAGGER_LIMIT) * 50}ms` }}
                     >
                       <Show
                         when={linkStyle() === "solid"}
-                        fallback={<path class="openbot-chart-gantt-link-path" d={link().d} />}
+                        fallback={<path class="brewbot-chart-gantt-link-path" d={link().d} />}
                       >
-                        <path class="openbot-chart-gantt-link-path" d={link().d} pathLength="1" />
+                        <path class="brewbot-chart-gantt-link-path" d={link().d} pathLength="1" />
                       </Show>
-                      <path class="openbot-chart-gantt-link-arrow" d={link().arrow} />
+                      <path class="brewbot-chart-gantt-link-arrow" d={link().arrow} />
                     </g>
                   )}
                 </For>
               </svg>
             </Show>
             <span
-              class={["openbot-chart-gantt-crosshair", { "is-visible": isHovering() && !panning() }]}
+              class={["brewbot-chart-gantt-crosshair", { "is-visible": isHovering() && !panning() }]}
               style={{ left: ganttX(hoverDay() + 0.5) }}
             />
           </div>
-          <div class="openbot-chart-gantt-footer-corner" aria-hidden="true" />
-          <div class="openbot-chart-gantt-footer" aria-hidden="true">
-            <div class="openbot-chart-gantt-axis-bottom">
+          <div class="brewbot-chart-gantt-footer-corner" aria-hidden="true" />
+          <div class="brewbot-chart-gantt-footer" aria-hidden="true">
+            <div class="brewbot-chart-gantt-axis-bottom">
               <For each={bottomTicks()} keyed={false}>
                 {(tick) => (
                   <span
-                    class={["openbot-chart-gantt-tick", `is-${tick().tier}`]}
+                    class={["brewbot-chart-gantt-tick", `is-${tick().tier}`]}
                     style={{ left: ganttX(tick().day + 0.5), opacity: ganttTierOpacityCss(tick().tier) }}
                   >
-                    <span class={["openbot-chart-gantt-tick-label", { "is-hidden": nearPill(tick().day) }]}>
+                    <span class={["brewbot-chart-gantt-tick-label", { "is-hidden": nearPill(tick().day) }]}>
                       {tick().label}
                     </span>
                   </span>
@@ -917,20 +917,20 @@ export function GanttChart(props: GanttChartProps) {
               </For>
             </div>
             <span
-              class={["openbot-chart-x-pill openbot-chart-gantt-pill", { "is-visible": isHovering() && !panning() }]}
+              class={["brewbot-chart-x-pill brewbot-chart-gantt-pill", { "is-visible": isHovering() && !panning() }]}
               style={{ left: ganttX(hoverDay() + 0.5) }}
             >
               {pillFormat.format(ganttDayDate(today(), hoverDay()))}
             </span>
           </div>
-          <div class="openbot-chart-gantt-overlay" aria-hidden="true">
-            <span class="openbot-chart-gantt-today-line" style={{ left: ganttX(0) }} />
+          <div class="brewbot-chart-gantt-overlay" aria-hidden="true">
+            <span class="brewbot-chart-gantt-today-line" style={{ left: ganttX(0) }} />
           </div>
           <ChartTooltip state={tooltip()} />
         </Show>
       </div>
       <ChartTableFallback>
-        <table class="openbot-chart-sr-only">
+        <table class="brewbot-chart-sr-only">
           <caption>{props.title}</caption>
           <thead>
             <tr>

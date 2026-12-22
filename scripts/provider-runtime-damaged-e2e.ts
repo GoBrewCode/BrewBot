@@ -13,7 +13,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-runtime-damaged-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-damaged-e2e");
 const WAIT_MS = 20_000;
 const VERSION = "999.0.0";
 const OLD_SYSTEM_VERSION = "0.160.0";

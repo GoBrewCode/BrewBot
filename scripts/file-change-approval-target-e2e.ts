@@ -7,7 +7,7 @@ import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import type { RequestId } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/file-change-approval-target-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/file-change-approval-target-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const TURN = "turn-1";

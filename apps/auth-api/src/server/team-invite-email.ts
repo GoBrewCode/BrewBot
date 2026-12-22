@@ -70,7 +70,7 @@ export const sendTeamInviteEmail = Effect.fn("TeamInviteEmail.send")(function* (
       Effect.tapError(() => services.auth.releaseInviteRecipient(email).pipe(Effect.ignore)),
       Effect.mapError((error) =>
         isEmailDeliveryFailure(error)
-          ? emailDeliveryFailure(error.message, "OpenBot could not send the invitation.")
+          ? emailDeliveryFailure(error.message, "BrewBot could not send the invitation.")
           : new AuthOperationError({ message: "Account operation failed." }),
       ),
     );

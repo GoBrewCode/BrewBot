@@ -12,10 +12,10 @@ import { SKILL_OWNERSHIP_MARKER } from "../backend/home-skills";
 import { isPathInside } from "../backend/path-containment";
 
 export const MANAGED_SKILL_SLUGS: ReadonlySet<string> = new Set([
-  "openbot-site-hosting",
-  "openbot-skill-creator",
-  "openbot-data",
-  "openbot-charts",
+  "brewbot-site-hosting",
+  "brewbot-skill-creator",
+  "brewbot-data",
+  "brewbot-charts",
 ]);
 
 export function managedSkillsAt(root: string) {

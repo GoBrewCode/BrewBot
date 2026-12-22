@@ -35,7 +35,7 @@ import {
 
 const NAME = "web-sync";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build", `${NAME}-e2e`);
+const OUT = resolve(ROOT, ".brewbot-build", `${NAME}-e2e`);
 const english = translateFor("en");
 const logger = createBrewBotLogger(NAME);
 
@@ -123,19 +123,19 @@ async function hostRenderer(): Promise<Page> {
   for (const context of host.contexts())
     for (const candidate of context.pages()) {
       const bridged = await candidate
-        .evaluate(() => typeof window.openbot?.agent?.channelCommand === "function")
+        .evaluate(() => typeof window.brewbot?.agent?.channelCommand === "function")
         .catch(() => false);
       if (bridged) {
         hostPage = candidate;
         return candidate;
       }
     }
-  throw new Error("The host app has no window with the OpenBot bridge.");
+  throw new Error("The host app has no window with the BrewBot bridge.");
 }
 
 async function hostAgentId(host: Page, name: string): Promise<string> {
   const id = await host.evaluate(
-    async (wanted) => (await window.openbot.agent.listAgents()).find((agent) => agent.name === wanted)?.id ?? null,
+    async (wanted) => (await window.brewbot.agent.listAgents()).find((agent) => agent.name === wanted)?.id ?? null,
     name,
   );
   assert.ok(id, `The host has no agent with the name "${name}".`);
@@ -148,7 +148,7 @@ function renameChannel(from: string, to: string): Change {
     run: async (host) => {
       await host.evaluate(
         async ({ from, to }) => {
-          const agent = window.openbot.agent;
+          const agent = window.brewbot.agent;
           const channel = (await agent.listChannels()).find((item) => item.name === from);
           if (!channel) throw new Error("The host has no channel with this name.");
           const { title, instructions, members, leadAgentId, isolated, browser, icon } = channel;
@@ -180,7 +180,7 @@ function renameAgent(agentId: string, to: string): Change {
   return {
     label: `rename agent to "${to}"`,
     run: async (host) => {
-      await host.evaluate(({ agentId, to }) => window.openbot.agent.updateAgent({ agentId, name: to }), {
+      await host.evaluate(({ agentId, to }) => window.brewbot.agent.updateAgent({ agentId, name: to }), {
         agentId,
         to,
       });
@@ -195,7 +195,7 @@ function setPinned(agentId: string, pinned: boolean): Change {
     run: async (host) => {
       await host.evaluate(
         async ({ agentId, pinned }) => {
-          const agent = window.openbot.agent;
+          const agent = window.brewbot.agent;
           const others = (await agent.getSidebarPins()).items.filter(
             (item) => item.kind !== "agent" || item.id !== agentId,
           );
@@ -215,7 +215,7 @@ function renameWorkflow(workflowId: string, to: string): Change {
   return {
     label: `rename workflow to "${to}"`,
     run: async (host) => {
-      await host.evaluate(({ workflowId, to }) => window.openbot.workflows.rename({ workflowId, title: to }), {
+      await host.evaluate(({ workflowId, to }) => window.brewbot.workflows.rename({ workflowId, title: to }), {
         workflowId,
         to,
       });
@@ -234,7 +234,7 @@ function postChannelMessage(name: string, text: string): Change {
     run: async (host) => {
       await host.evaluate(
         async ({ name, text }) => {
-          const agent = window.openbot.agent;
+          const agent = window.brewbot.agent;
           const channel = (await agent.listChannels()).find((item) => item.name === name);
           if (!channel) throw new Error("The host has no channel with this name.");
           await agent.channelCommand({
@@ -257,7 +257,7 @@ function postChannelMessage(name: string, text: string): Change {
 async function addHostChannel(host: Page, name: string): Promise<string> {
   return host.evaluate(async (name) => {
     const channelId = crypto.randomUUID();
-    await window.openbot.agent.channelCommand({
+    await window.brewbot.agent.channelCommand({
       type: "save",
       operationId: crypto.randomUUID(),
       channelId,
@@ -268,7 +268,7 @@ async function addHostChannel(host: Page, name: string): Promise<string> {
 }
 
 async function deleteHostChannel(host: Page, channelId: string): Promise<void> {
-  await host.evaluate((channelId) => window.openbot.agent.deleteChannel(channelId), channelId);
+  await host.evaluate((channelId) => window.brewbot.agent.deleteChannel(channelId), channelId);
 }
 
 async function showAgents(page: Page): Promise<void> {
@@ -294,7 +294,7 @@ const REACTION = "👍";
 
 async function shownUserMessageId(host: Page, page: Page, agentId: string): Promise<string> {
   const ids = await host.evaluate(async (agentId) => {
-    const conversation = await window.openbot.agent.readConversationPage({ agentId });
+    const conversation = await window.brewbot.agent.readConversationPage({ agentId });
     return conversation.messages
       .filter((message) => message.author === "user" && message.source !== "routine")
       .map((message) => message.id);
@@ -304,7 +304,7 @@ async function shownUserMessageId(host: Page, page: Page, agentId: string): Prom
 }
 
 async function setHostReaction(host: Page, agentId: string, messageId: string, emoji: "👍" | null): Promise<void> {
-  await host.evaluate((input) => window.openbot.agent.setMessageReaction(input), { agentId, messageId, emoji });
+  await host.evaluate((input) => window.brewbot.agent.setMessageReaction(input), { agentId, messageId, emoji });
 }
 
 function reactionOn(page: Page, messageId: string): Locator {
@@ -364,7 +364,7 @@ function steps(): Step[] {
         const id = await hostAgentId(host, agentName);
         const pinned = await host.evaluate(
           async (agentId) =>
-            (await window.openbot.agent.getSidebarPins()).items.some(
+            (await window.brewbot.agent.getSidebarPins()).items.some(
               (item) => item.kind === "agent" && item.id === agentId,
             ),
           id,
@@ -390,7 +390,7 @@ function steps(): Step[] {
       },
       changes: async (host) => {
         const first = await host.evaluate(async () => {
-          const [workflow] = await window.openbot.workflows.list();
+          const [workflow] = await window.brewbot.workflows.list();
           return workflow ? { id: workflow.id, title: workflow.title } : null;
         });
         assert.ok(first, "The host has no workflow. Make one on the dev host first.");
@@ -437,7 +437,7 @@ function steps(): Step[] {
           {
             label: "send one message from the host",
             run: async () => {
-              await host.evaluate(({ agentId, text }) => window.openbot.agent.sendMessage({ agentId, text }), {
+              await host.evaluate(({ agentId, text }) => window.brewbot.agent.sendMessage({ agentId, text }), {
                 agentId: id,
                 text: queueText,
               });

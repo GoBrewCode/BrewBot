@@ -17,7 +17,7 @@ import { chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "browser-extension-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 mkdirSync(OUT, { recursive: true });
 const UI_WAIT_MS = 30_000;
@@ -220,7 +220,7 @@ interface Report {
     switchOnByDefault: boolean;
     turnedOff: boolean;
     ungroupedBeforeUse: boolean;
-    inOpenBotGroup: boolean;
+    inBrewBotGroup: boolean;
     presenceAccepted: boolean;
     askShown: boolean;
     buttonClicked: boolean;
@@ -250,9 +250,9 @@ const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], 
   cwd: EXTENSION,
   env: {
     ...process.env,
-    VITE_OPENBOT_API_URL: authApi,
-    VITE_OPENBOT_X_RULES_URL: `${xBase}/x-rules`,
-    OPENBOT_ANALYTICS_CAPTURE_URL: `http://127.0.0.1:${captureServer.port}`,
+    VITE_BREWBOT_API_URL: authApi,
+    VITE_BREWBOT_X_RULES_URL: `${xBase}/x-rules`,
+    BREWBOT_ANALYTICS_CAPTURE_URL: `http://127.0.0.1:${captureServer.port}`,
   },
   stdio: "inherit",
 });
@@ -334,25 +334,25 @@ async function removeMade(): Promise<boolean> {
   made.folderId = null;
   made.channelId = null;
   made.agentId = null;
-  if (value.channelId) await host.page.evaluate((id) => window.openbot.agent.deleteChannel(id), value.channelId);
+  if (value.channelId) await host.page.evaluate((id) => window.brewbot.agent.deleteChannel(id), value.channelId);
   if (value.agentId) {
     const agentId = value.agentId;
     await host.page.evaluate(async (id) => {
-      const turnId = (await window.openbot.agent.readConversation(id)).activeTurnId;
-      if (turnId) await window.openbot.agent.interrupt({ agentId: id, turnId });
+      const turnId = (await window.brewbot.agent.readConversation(id)).activeTurnId;
+      if (turnId) await window.brewbot.agent.interrupt({ agentId: id, turnId });
     }, agentId);
     await waitFor(
       host.page,
       "the new agent is idle",
       (): Promise<ConversationSnapshot> =>
-        host.page.evaluate((id) => window.openbot.agent.readConversation(id), agentId),
+        host.page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId),
       (snapshot) => snapshot.activeTurnId === null,
     );
-    await host.page.evaluate((id) => window.openbot.agent.deleteAgent(id), value.agentId);
+    await host.page.evaluate((id) => window.brewbot.agent.deleteAgent(id), value.agentId);
   }
   if (value.folderId)
     await host.page.evaluate(
-      (sectionId) => window.openbot.agent.mutateSidebarLayout({ type: "delete", sectionId }),
+      (sectionId) => window.brewbot.agent.mutateSidebarLayout({ type: "delete", sectionId }),
       value.folderId,
     );
   return true;
@@ -363,7 +363,7 @@ try {
   report.extensionId = extensionId;
   await capturedEvent((event) => event.name === "extension_installed", "extension_installed");
   const agentName = await host.page.evaluate(async (id) => {
-    const found = (await window.openbot.agent.listAgents()).find((candidate) => candidate.id === id);
+    const found = (await window.brewbot.agent.listAgents()).find((candidate) => candidate.id === id);
     if (!found) throw new Error(`Unknown agent: ${id}`);
     return found.name;
   }, agentId);
@@ -455,7 +455,7 @@ try {
   const hostChat = await waitFor(
     host.page,
     "the host has the extension message and its answer",
-    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.openbot.agent.readConversation(id), agentId),
+    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId),
     (snapshot) => {
       const index = snapshot.messages.findIndex((message) => message.text.includes(chatText));
       return (
@@ -475,7 +475,7 @@ try {
 
   const agentTitle = () =>
     host.page.evaluate(
-      async (id) => (await window.openbot.agent.listAgents()).find((entry) => entry.id === id)?.title ?? "",
+      async (id) => (await window.brewbot.agent.listAgents()).find((entry) => entry.id === id)?.title ?? "",
       agentId,
     );
   const oldTitle = await agentTitle();
@@ -501,7 +501,7 @@ try {
   assert.ok(settingsShowName, "The settings panel does not show the agent's name.");
 
   const before = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), agentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId)).tasks.map((entry) => entry.id),
   );
   await page.getByRole("button", { name: english("extension.chat.threadsMenu", { name: agentName }) }).click();
   await page.getByRole("menuitem", { name: english("extension.chat.newThread") }).click();
@@ -510,7 +510,7 @@ try {
   const tasks = await waitFor(
     host.page,
     "the host lists the extension thread",
-    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.openbot.agent.listTasks(id), agentId),
+    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.brewbot.agent.listTasks(id), agentId),
     (snapshot) => snapshot.tasks.some((task) => !before.has(task.id)),
     90_000,
   );
@@ -520,7 +520,7 @@ try {
   await waitFor(
     host.page,
     "the thread has the message",
-    (): Promise<ConversationSnapshot> => host.page.evaluate((value) => window.openbot.agent.readTask(value), taskInput),
+    (): Promise<ConversationSnapshot> => host.page.evaluate((value) => window.brewbot.agent.readTask(value), taskInput),
     (snapshot) => snapshot.messages.some((message) => message.text.includes(threadText)),
   );
   const header = page.getByRole("button", { name: english("extension.chat.threadsMenu", { name: agentName }) });
@@ -560,7 +560,7 @@ try {
   const layout = await waitFor(
     host.page,
     "the host has the folder",
-    () => host.page.evaluate(() => window.openbot.agent.getSidebarLayout()),
+    () => host.page.evaluate(() => window.brewbot.agent.getSidebarLayout()),
     (value) => value.sections.some((section) => section.name === folderName),
   );
   made.folderId = layout.sections.find((section) => section.name === folderName)?.id ?? null;
@@ -577,7 +577,7 @@ try {
   const channels = await waitFor(
     host.page,
     "the host has the channel",
-    () => host.page.evaluate(() => window.openbot.agent.listChannels()),
+    () => host.page.evaluate(() => window.brewbot.agent.listChannels()),
     (value) => value.some((channel) => channel.name === channelName),
   );
   const channel = channels.find((entry) => entry.name === channelName);
@@ -589,7 +589,7 @@ try {
   const channelPage = await waitFor(
     host.page,
     "the channel has the message and an answer",
-    () => host.page.evaluate((channelId) => window.openbot.agent.readChannel({ channelId }), channel.id),
+    () => host.page.evaluate((channelId) => window.brewbot.agent.readChannel({ channelId }), channel.id),
     (value) => {
       const index = value.messages.findIndex((entry) => entry.message.text.includes(channelText));
       return (
@@ -621,7 +621,7 @@ try {
     host.page,
     "the host has the new agent",
     async () =>
-      (await host.page.evaluate(() => window.openbot.agent.listAgents())).find((entry) => entry.name === newAgentName),
+      (await host.page.evaluate(() => window.brewbot.agent.listAgents())).find((entry) => entry.name === newAgentName),
     (value) => value !== undefined,
   );
   made.agentId = newAgent?.id ?? null;
@@ -706,14 +706,14 @@ try {
   await shot(page, "6b-approval-card");
   await always.click();
   await shareFixture.waitForFunction(() => document.body.dataset.clicked !== undefined, null, { timeout: 180_000 });
-  const group = await waitFor(host.page, "the page is in the OpenBot group", fixtureGroup, (value) => value !== "null");
-  const inOpenBotGroup = JSON.parse(group).title === "OpenBot";
+  const group = await waitFor(host.page, "the page is in the BrewBot group", fixtureGroup, (value) => value !== "null");
+  const inBrewBotGroup = JSON.parse(group).title === "BrewBot";
   const site = new URL(xBase).origin;
   const siteStored = JSON.parse(await readStored(sitesKey))?.[site] === "always";
   await waitFor(
     host.page,
     "the agent ended the shared tabs turn",
-    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.openbot.agent.readConversation(id), agentId),
+    (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.brewbot.agent.readConversation(id), agentId),
     (snapshot) =>
       snapshot.activeTurnId === null && snapshot.messages.some((message) => message.text.includes(shareText)),
   );
@@ -735,7 +735,7 @@ try {
     switchOnByDefault,
     turnedOff,
     ungroupedBeforeUse,
-    inOpenBotGroup,
+    inBrewBotGroup,
     presenceAccepted,
     askShown: true,
     buttonClicked: true,
@@ -746,8 +746,8 @@ try {
   assert.ok(switchOnByDefault, "The sharing switch is off before any choice was saved.");
   assert.ok(turnedOff, "The sharing switch did not save off.");
   assert.ok(presenceAccepted, "The server did not accept the presence.");
-  assert.ok(ungroupedBeforeUse, "The page joined the OpenBot group before an agent used it.");
-  assert.ok(inOpenBotGroup, "The page that the agent used is not in the OpenBot group.");
+  assert.ok(ungroupedBeforeUse, "The page joined the BrewBot group before an agent used it.");
+  assert.ok(inBrewBotGroup, "The page that the agent used is not in the BrewBot group.");
   assert.ok(siteStored, "Always for this site did not store the site.");
   assert.ok(siteRevoked, "Remove did not forget the site.");
   await shareFixture.close();
@@ -764,7 +764,7 @@ try {
   const xAgent = () =>
     host.page.evaluate(
       async (listingId) =>
-        (await window.openbot.agent.listAgents()).find((entry) => entry.marketplaceSource?.listingId === listingId)
+        (await window.brewbot.agent.listAgents()).find((entry) => entry.marketplaceSource?.listingId === listingId)
           ?.id ?? null,
       X_AGENT_LISTING_ID,
     );
@@ -787,7 +787,7 @@ try {
       (answer) => answer !== null && typeof answer === "object",
     );
     const ready = status?.ready === true;
-    const blocked = xPage.locator('[data-testid="replyComposerSubmit"][data-openbot-x-reply="blocked"]');
+    const blocked = xPage.locator('[data-testid="replyComposerSubmit"][data-brewbot-x-reply="blocked"]');
     await blocked.waitFor({ timeout: 60_000 });
     notReadyWithoutAgent = ready !== true && ((await blocked.getAttribute("title")) ?? "").includes("has no X agent");
     await shot(xPage, "6-x-without-agent");
@@ -799,18 +799,18 @@ try {
     assert.equal(seeded.status, 0, "The local Marketplace seed failed.");
     await host.page.evaluate(
       (listingId) =>
-        window.openbot.marketplaceAgents.install({ listingId, timezone: "UTC", receiptId: crypto.randomUUID() }),
+        window.brewbot.marketplaceAgents.install({ listingId, timezone: "UTC", receiptId: crypto.randomUUID() }),
       X_AGENT_LISTING_ID,
     );
   }
   const xAgentId = await xAgent();
   assert.ok(xAgentId, "The X agent is not on the host.");
   const tasksBefore = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
   );
   await writeReply();
   await xPage
-    .locator('[data-testid="replyComposerSubmit"][data-openbot-x-reply="armed"]')
+    .locator('[data-testid="replyComposerSubmit"][data-brewbot-x-reply="armed"]')
     .waitFor({ timeout: 60_000 })
     .catch(async (error: unknown) => {
       const known = await worker.evaluate<string>(
@@ -831,7 +831,7 @@ try {
   const xTasks = await waitFor(
     host.page,
     "The X agent has a new thread",
-    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId),
+    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId),
     (snapshot) => snapshot.tasks.some((entry) => !tasksBefore.has(entry.id)),
   );
   const xTask = xTasks.tasks.find((entry) => !tasksBefore.has(entry.id));
@@ -840,7 +840,7 @@ try {
     host.page,
     "the X agent thread has the post",
     (): Promise<ConversationSnapshot> =>
-      host.page.evaluate((value) => window.openbot.agent.readTask(value), { agentId: xAgentId, taskId: xTask.id }),
+      host.page.evaluate((value) => window.brewbot.agent.readTask(value), { agentId: xAgentId, taskId: xTask.id }),
     (snapshot) => snapshot.messages.some((entry) => entry.author === "user" && entry.text.includes(xQuestion)),
   );
   const sent = xThread.messages.find((entry) => entry.author === "user" && entry.text.includes(xQuestion));
@@ -882,12 +882,12 @@ try {
 
   const redesignQuestion = `Is the redesign claim true? ${run}`;
   const redesignTasksBefore = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
   );
   await xPage.goto(`${xBase}${X_REDESIGN_PATH}`);
   await xPage.locator("textarea").click();
   await xPage.keyboard.type(`@OpenBot_ ${redesignQuestion}`);
-  const redesignReply = xPage.locator('button.bg-btn-primary[data-openbot-x-reply="armed"]');
+  const redesignReply = xPage.locator('button.bg-btn-primary[data-brewbot-x-reply="armed"]');
   await redesignReply.waitFor({ timeout: 60_000 });
   await shot(xPage, "8a-x-redesign-armed");
   await redesignReply.click();
@@ -897,7 +897,7 @@ try {
   const redesignTasks = await waitFor(
     host.page,
     "The X agent has a thread for the redesigned page",
-    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId),
+    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId),
     (snapshot) => snapshot.tasks.some((entry) => !redesignTasksBefore.has(entry.id)),
   );
   const redesignTask = redesignTasks.tasks.find((entry) => !redesignTasksBefore.has(entry.id));
@@ -906,7 +906,7 @@ try {
     host.page,
     "the redesigned page thread has the post",
     (): Promise<ConversationSnapshot> =>
-      host.page.evaluate((value) => window.openbot.agent.readTask(value), {
+      host.page.evaluate((value) => window.brewbot.agent.readTask(value), {
         agentId: xAgentId,
         taskId: redesignTask.id,
       }),
@@ -988,14 +988,14 @@ try {
   await waitingLine.waitFor({ timeout: UI_WAIT_MS });
   await shot(page, "9-x-waiting");
   const queuedBefore = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
   );
   await page.getByRole("button", { name: english("extension.x.sendNow") }).click();
   await waitingLine.waitFor({ state: "hidden", timeout: 60_000 });
   const queuedTasks = await waitFor(
     host.page,
     "The X agent has a thread for the queued post",
-    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId),
+    (): Promise<AgentTasksSnapshot> => host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId),
     (snapshot) => snapshot.tasks.some((entry) => !queuedBefore.has(entry.id)),
   );
   const queuedTask = queuedTasks.tasks.find((entry) => !queuedBefore.has(entry.id));
@@ -1004,7 +1004,7 @@ try {
     host.page,
     "the queued thread has the post",
     (): Promise<ConversationSnapshot> =>
-      host.page.evaluate((value) => window.openbot.agent.readTask(value), { agentId: xAgentId, taskId: queuedTask.id }),
+      host.page.evaluate((value) => window.brewbot.agent.readTask(value), { agentId: xAgentId, taskId: queuedTask.id }),
     (snapshot) => snapshot.messages.some((entry) => entry.author === "user" && entry.text.includes(queuedText)),
   );
   report.xQueue = { waitingShown: true, sentByRetry: true, queueEmpty: (await outbox()) === 0 };
@@ -1059,12 +1059,12 @@ try {
   };
   await page.evaluate(`chrome.storage.local.set({ "${outboxKey}": [${JSON.stringify(restartPost)}] })`);
   const restartBefore = new Set(
-    (await host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
+    (await host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId)).tasks.map((entry) => entry.id),
   );
   await context.close();
   context = await chromium.launchPersistentContext(profile, launchOptions);
   const listXTasks = (): Promise<AgentTasksSnapshot> =>
-    host.page.evaluate((id) => window.openbot.agent.listTasks(id), xAgentId);
+    host.page.evaluate((id) => window.brewbot.agent.listTasks(id), xAgentId);
   const restartArrived = (snapshot: AgentTasksSnapshot) => snapshot.tasks.some((entry) => !restartBefore.has(entry.id));
   let deliveredBy: "start" | "panel" = "start";
   let restartTasks = await waitFor(
@@ -1102,7 +1102,7 @@ try {
     host.page,
     "the thread after the restart has the post",
     (): Promise<ConversationSnapshot> =>
-      host.page.evaluate((value) => window.openbot.agent.readTask(value), {
+      host.page.evaluate((value) => window.brewbot.agent.readTask(value), {
         agentId: xAgentId,
         taskId: restartTask.id,
       }),

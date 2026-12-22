@@ -17,7 +17,7 @@ import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
 const APP_VERSION = "0.43.0";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-broadcast-bench");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-api-broadcast-bench");
 const AGENT_ID = "agent-bench";
 const THREAD_ID = "thread-bench";
 const TURN_ID = "turn-bench";

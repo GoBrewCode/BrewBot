@@ -456,7 +456,7 @@ export function sweepTheme(apply: () => void): void {
         });
       };
       const clock = startClip(false);
-      const old = root.hasAttribute("data-openbot-window-glass") ? startClip(true) : undefined;
+      const old = root.hasAttribute("data-brewbot-window-glass") ? startClip(true) : undefined;
       const tick = () => {
         if (stopped) return;
         const elapsed = Number(clock.currentTime ?? 0);
@@ -637,7 +637,7 @@ export function beam(element: Element, direction: RingDirection): Promise<void> 
   const endRadius = (corner / height + 2 * BEHIND * BEAM_SPREAD) / 0.86;
   band.setCircle(x, y, BEAM_SPREAD);
   const ripple = createRingRipple(direction, x, y);
-  const glass = document.documentElement.hasAttribute("data-openbot-window-glass");
+  const glass = document.documentElement.hasAttribute("data-brewbot-window-glass");
   const body = document.body.style;
   const previousFilter = [body.getPropertyValue("filter"), body.getPropertyPriority("filter")] as const;
 

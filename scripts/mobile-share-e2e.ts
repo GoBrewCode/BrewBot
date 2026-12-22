@@ -6,11 +6,11 @@ import { promisify } from "node:util";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { bootedSimulatorIds, hasMobileRuntime } from "./dev-mobile";
 
-const BUNDLE_ID = "run.openbot.mobile";
+const BUNDLE_ID = "run.brewbot.mobile";
 const APP_GROUP = "group.run.openbot.mobile";
 const PAYLOAD_KEY = "expo-sharing";
 const SHARE_LINK = "openbot://expo-sharing";
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mobile-share-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mobile-share-e2e");
 const RUNTIME_TIMEOUT_MS = 5 * 60_000;
 const TAKE_TIMEOUT_MS = 2 * 60_000;
 const POLL_INTERVAL_MS = 500;
@@ -72,8 +72,8 @@ async function selectSimulator(): Promise<string> {
     } catch {}
   }
   const [udid, ...extra] = withApp;
-  if (!udid) throw new Error("No booted simulator has OpenBot installed. Run `bun run dev:mobile` first.");
-  if (extra.length > 0) throw new Error(`Several booted simulators have OpenBot. Pass --simulator=<udid>.`);
+  if (!udid) throw new Error("No booted simulator has BrewBot installed. Run `bun run dev:mobile` first.");
+  if (extra.length > 0) throw new Error(`Several booted simulators have BrewBot. Pass --simulator=<udid>.`);
   return udid;
 }
 
@@ -135,7 +135,7 @@ async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
 
   const cases: ShareCase[] = [
-    { name: "text", coldStart: false, text: [{ type: "text", value: "OpenBot share E2E text" }] },
+    { name: "text", coldStart: false, text: [{ type: "text", value: "BrewBot share E2E text" }] },
     { name: "link", coldStart: false, text: [{ type: "url", value: "https://openbot.run/" }] },
     {
       name: "image",
@@ -176,7 +176,7 @@ async function main(): Promise<void> {
     {
       name: "cold-start",
       coldStart: true,
-      text: [{ type: "text", value: "OpenBot share E2E cold start" }],
+      text: [{ type: "text", value: "BrewBot share E2E cold start" }],
       file: {
         source: fixtures.png,
         name: "share-e2e-cold.png",

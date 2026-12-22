@@ -4,14 +4,14 @@ export const GEMINI_PROVIDER: ProviderPage = {
   provider: "antigravity",
   name: "Gemini",
   answer:
-    "Run Gemini in OpenBot on macOS, Windows or Linux through Google's Antigravity CLI. Sign in with Google for one-on-one chat. Connect a Gemini API key to let Gemini pick up tasks from other agents or run scheduled routines.",
+    "Run Gemini in BrewBot on macOS, Windows or Linux through Google's Antigravity CLI. Sign in with Google for one-on-one chat. Connect a Gemini API key to let Gemini pick up tasks from other agents or run scheduled routines.",
   connect:
-    "Choose Gemini in Providers settings. OpenBot downloads Google's Antigravity CLI. For a one-on-one, interactive session, follow Antigravity's Google sign-in in your browser. For agent handoffs or scheduled routines, save a Gemini API key from Google AI Studio on the computer or server running OpenBot.",
+    "Choose Gemini in Providers settings. BrewBot downloads Google's Antigravity CLI. For a one-on-one, interactive session, follow Antigravity's Google sign-in in your browser. For agent handoffs or scheduled routines, save a Gemini API key from Google AI Studio on the computer or server running BrewBot.",
   adds: [
     {
       icon: "puzzle",
       title: "Send tasks as messages",
-      text: "A Claude Code agent can ask Gemini to review a draft by sending it a message in OpenBot. OpenBot queues the message and delivers it to Gemini's own session. Claude Code uses Anthropic, and Gemini uses Google's Antigravity CLI. Set up a Gemini API key before using automatic handoffs to Gemini.",
+      text: "A Claude Code agent can ask Gemini to review a draft by sending it a message in BrewBot. BrewBot queues the message and delivers it to Gemini's own session. Claude Code uses Anthropic, and Gemini uses Google's Antigravity CLI. Set up a Gemini API key before using automatic handoffs to Gemini.",
     },
   ],
   sharedAddOverrides: {
@@ -25,7 +25,7 @@ export const GEMINI_PROVIDER: ProviderPage = {
     },
     tag: {
       title: "Choose how Gemini connects",
-      text: "OpenBot is free for noncommercial use. Use your Google sign-in for interactive sessions. A Gemini API key has its own limits and billing, separate from a Google AI subscription.",
+      text: "BrewBot is free for noncommercial use. Use your Google sign-in for interactive sessions. A Gemini API key has its own limits and billing, separate from a Google AI subscription.",
     },
   },
   vendor: "Google",
@@ -56,22 +56,22 @@ export const GEMINI_PROVIDER: ProviderPage = {
     {
       question: "Is there a Gemini agent desktop app?",
       answer:
-        "Yes. Google's Antigravity 2.0 is a desktop app for coding agents on macOS, Windows and Linux. OpenBot runs Google's Antigravity CLI in its workspace, where you can chat with Gemini and reach it from the OpenBot phone app.",
+        "Yes. Google's Antigravity 2.0 is a desktop app for coding agents on macOS, Windows and Linux. BrewBot runs Google's Antigravity CLI in its workspace, where you can chat with Gemini and reach it from the BrewBot phone app.",
     },
     {
-      question: "Can I use a Google AI Pro or Ultra plan in OpenBot?",
+      question: "Can I use a Google AI Pro or Ultra plan in BrewBot?",
       answer:
         "Yes, for individual, interactive sessions through Antigravity's Google sign-in. Use a Gemini API key for scheduled routines or when another agent starts Gemini automatically.",
     },
     {
-      question: "Does OpenBot use Gemini CLI?",
+      question: "Does BrewBot use Gemini CLI?",
       answer:
-        "No. On 18 June 2026, Gemini CLI stopped serving Google AI Pro, Ultra and free accounts. OpenBot runs Google's Antigravity CLI in ACP mode.",
+        "No. On 18 June 2026, Gemini CLI stopped serving Google AI Pro, Ultra and free accounts. BrewBot runs Google's Antigravity CLI in ACP mode.",
     },
     {
-      question: "Can Gemini and Claude Code work together in OpenBot?",
+      question: "Can Gemini and Claude Code work together in BrewBot?",
       answer:
-        "Yes. OpenBot passes task messages between the agents. When a Claude Code agent asks Gemini to do something, OpenBot delivers the message to Gemini's separate session. Each agent uses its own provider and credentials. Use a Gemini API key for automatic handoffs to Gemini.",
+        "Yes. BrewBot passes task messages between the agents. When a Claude Code agent asks Gemini to do something, BrewBot delivers the message to Gemini's separate session. Each agent uses its own provider and credentials. Use a Gemini API key for automatic handoffs to Gemini.",
     },
   ],
   sources: [
@@ -85,7 +85,7 @@ export const GEMINI_PROVIDER: ProviderPage = {
     { label: "Antigravity: Terms of Service", url: "https://antigravity.google/terms" },
     { label: "Antigravity: ACP and sign-in options", url: "https://antigravity.google/docs/ide/extensions/acp/" },
     {
-      label: "Google AI Developers Forum: Antigravity use in OpenBot",
+      label: "Google AI Developers Forum: Antigravity use in BrewBot",
       url: "https://discuss.ai.google.dev/t/tos-clarification-is-openbot-official-antigravity-acp-server-permitted-under-the-antigravity-terms-of-service/197826/2",
     },
     {

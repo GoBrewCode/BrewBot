@@ -14,7 +14,7 @@ import { McpHostSignIns } from "../src/main/mcp-host-sign-ins";
 import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in-relay-client";
 import { SignInRelayHost } from "../src/main/sign-in-relay-host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-sign-in-two-pages-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-sign-in-two-pages-e2e");
 const MEMBER = "member-1";
 const TOOLS = ["search_profiles", "read_posts"];
 const CANCELLED = "The sign-in was cancelled.";

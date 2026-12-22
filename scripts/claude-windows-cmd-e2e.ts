@@ -129,6 +129,6 @@ async function check(name: Wrapper) {
 
 const variants = [await check("npm"), await check("other-wrapper")];
 const passed = variants.every((row) => row.passed);
-const out = resolve(import.meta.dirname, "../.openbot-build/claude-windows-cmd-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/claude-windows-cmd-e2e");
 process.stdout.write(await writeProviderReport(out, { variants, passed }));
 process.exit(passed ? 0 : 1);

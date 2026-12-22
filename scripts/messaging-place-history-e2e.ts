@@ -16,6 +16,7 @@ import { DiscordState } from "../remote/api/src/discord-events";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { discordDriver } from "../src/backend/messaging/discord/discord-driver";
@@ -26,10 +27,9 @@ import {
   MessagingAdapterError,
   type MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-place-history-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/messaging-place-history-e2e");
 const REPORT = join(OUT, "report.json");
 const root = await mkdtemp(join(tmpdir(), "openbot-messaging-place-history-"));
 const userData = join(root, "user-data");
@@ -167,7 +167,7 @@ const gateway = (t: string, d: unknown): Parameters<DiscordState["handle"]>[0] =
 signal.handle(
   gateway("READY", {
     v: 10,
-    user: { id: APP, username: "OpenBot", bot: true },
+    user: { id: APP, username: "BrewBot", bot: true },
     application: { id: APP, flags: 0 },
     guilds: [{ id: GUILD, unavailable: true }],
     session_id: "session",
@@ -311,7 +311,7 @@ try {
     const connection = threads.store.connections()[0]?.connectionId ?? "";
     assert.ok(connection, "The Discord connection is missing.");
 
-    await step("the place list shows the channel that OpenBot can view, and not the hidden one", async () => {
+    await step("the place list shows the channel that BrewBot can view, and not the hidden one", async () => {
       const listed = await call(threads, "messaging_list_places", { connection });
       assert.ok(listed.success, JSON.stringify(listed.result));
       assert.deepEqual(listed.result.places, [
@@ -581,8 +581,8 @@ try {
         { connection, place: CHANNEL, text: "Done.", replyTo: ` "${answer.messageId}" ` },
         { threadId: "thread-own-chat-e2e", turnId: "turn-own-chat-e2e" },
       );
-      assert.equal(post.success, false, "A post with an OpenBot message ID as replyTo was sent.");
-      assert.match(String(post.result.error), /OpenBot message ID/u);
+      assert.equal(post.success, false, "A post with an BrewBot message ID as replyTo was sent.");
+      assert.match(String(post.result.error), /BrewBot message ID/u);
       assert.deepEqual(post.requests, [], "The refused post reached Discord.");
       return { followUp: originOf(followUp), refusedPost: post.result };
     });

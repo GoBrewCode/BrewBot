@@ -323,7 +323,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "Tidak ada keahlian yang cocok dengan “{query}”.",
   "sitePage.marketplace.emptyApps": "Tidak ada aplikasi yang cocok.",
   "sitePage.marketplace.breadcrumb": "Jalur navigasi",
-  "sitePage.marketplace.addToOpenBot": "Tambahkan ke BrewBot",
+  "sitePage.marketplace.addToBrewBot": "Tambahkan ke BrewBot",
   "sitePage.marketplace.addFromApp":
     "{name} ditambahkan dari dalam BrewBot. Unduh aplikasinya, lalu buka kembali tautan ini.",
   "sitePage.marketplace.downloadFor": "Unduh untuk {platform}",
@@ -574,7 +574,7 @@ export const messages = {
   "sitePage.site.cta.title": "Kenali rekan tim pertama Anda",
   "sitePage.site.cta.description":
     "Jalankan Codex, Claude, Gemini, Grok, atau model Anda sendiri dengan paket yang sudah Anda bayar. Masing-masing memiliki ruang kerja dan konteks sendiri. Pekerjaan Anda tetap di komputer Anda.",
-  "sitePage.site.downloadOpenBot": "Unduh BrewBot",
+  "sitePage.site.downloadBrewBot": "Unduh BrewBot",
   "sitePage.site.contact": "Kontak",
   "sitePage.site.footer.description":
     "Rekan tim AI yang selalu siap di komputer Anda sendiri. Jalankan Codex, Claude, Gemini, Grok, Muse Code, Pi, atau model Anda sendiri dengan paket yang sudah Anda bayar.",

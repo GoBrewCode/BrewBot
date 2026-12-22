@@ -7,25 +7,25 @@ import { AGENT_PROVIDERS, latestTurnAnswer } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-repeated-step-stop-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-repeated-step-stop-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-acp-repeat-stop-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeAgy = join(root, "antigravity", "1.5.15", "bin", "antigravity");
 const noUpdateLog = join(root, "no-update.jsonl");
-const REPEAT_STOP = "repeated the same step many times, so OpenBot stopped this turn";
-const FAILURE_STOP = "repeated a failed step many times, so OpenBot stopped this turn";
+const REPEAT_STOP = "repeated the same step many times, so BrewBot stopped this turn";
+const FAILURE_STOP = "repeated a failed step many times, so BrewBot stopped this turn";
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_AGY = `#!/usr/bin/env node
 const NL = String.fromCharCode(10);

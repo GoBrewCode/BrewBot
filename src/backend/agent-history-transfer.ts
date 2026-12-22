@@ -3,9 +3,9 @@ import { parseRoutineRunConversationEventItemType, routineRunConversationEventIt
 import { Effect, Schema } from "effect";
 import type { AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { copyBranchMessages } from "./agent-threads/agent-thread-store";
+import type { BrewBotDatabase } from "./brewbot-database";
 import { databaseRows, decodeConversationMessageJson, requiredStringColumn } from "./database/database-rows";
 import type { MailboxStore } from "./mailbox-store";
-import type { BrewBotDatabase } from "./openbot-database";
 
 export const HISTORY_IMPORTED_EVENT = "thread.history-imported";
 const IMPORT_BATCH = 200;

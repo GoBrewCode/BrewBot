@@ -25,7 +25,7 @@ export type AppUpdate =
 
 const IOS_STORE_URL = "itms-apps://apps.apple.com/app/id6807024266";
 const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
-const ANDROID_STORE_URL = "market://details?id=run.openbot.mobile";
+const ANDROID_STORE_URL = "market://details?id=run.brewbot.mobile";
 const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
 
 export const MOBILE_CHANGELOG_URL = "https://openbot.run/changelog?platform=mobile";

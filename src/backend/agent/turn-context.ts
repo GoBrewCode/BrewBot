@@ -1,5 +1,6 @@
 import { AGENT_INSTRUCTION_FILE_NAMES } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
+import { compactionLanguageReminder, NATURAL_TURN_REMINDER } from "./brewbot-personality";
 import {
   agentContextUpdate,
   type InstructionsFileText,
@@ -11,7 +12,6 @@ import {
   savedLoginsUpdate,
   sectionTeammatesUpdate,
 } from "./developer-instructions";
-import { compactionLanguageReminder, NATURAL_TURN_REMINDER } from "./openbot-personality";
 
 export class TurnContext {
   readonly #memories = new Map<string, { current: MemoryContext; delivered: MemoryContext | null }>();

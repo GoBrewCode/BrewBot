@@ -10,7 +10,7 @@ import type { EmailService } from "../src/main/email/email-operations";
 import { createEmailService } from "../src/main/email/email-service";
 import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-open-speed");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-open-speed");
 const OPEN_COUNT = Number(process.env.EMAIL_SPEED_THREADS ?? 10);
 const SKIPPED_THREADS = Number(process.env.EMAIL_SPEED_SKIP ?? 20);
 const IMAP_QUIET_MS = 3_000;

@@ -13,7 +13,7 @@ import { OfferDivider, useOfferHighlightColor } from "@/features/settings/compon
 import { hexColor, withAlpha } from "@/features/settings/model/credit-pack-look";
 import { useMobileWorkspaceSelector } from "@/features/workspace/context/mobile-workspace-context";
 import { useText } from "@/shared/lib/text";
-import { Cloud, Gauge, HardDrive, type OpenBotIcon, Users } from "@/shared/ui/icons";
+import { type BrewBotIcon, Cloud, Gauge, HardDrive, Users } from "@/shared/ui/icons";
 
 const CARD_RADIUS = 16;
 const CLOUD_SIZE = 150;
@@ -22,7 +22,7 @@ const CLOUD_PLUSH_ID = "current-plan-cloud";
 const AVATAR_SIZE = 18;
 const FACT_ICON = 13;
 
-function FactPill({ icon: Icon, label }: { icon: OpenBotIcon; label: string }) {
+function FactPill({ icon: Icon, label }: { icon: BrewBotIcon; label: string }) {
   const muted = String(useCSSVariable("--brewbot-text-grouped-secondary"));
   return (
     <View className="flex-row items-center gap-1.5 rounded-full bg-control px-2.5 py-1">

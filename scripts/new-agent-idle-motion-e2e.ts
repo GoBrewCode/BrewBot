@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 import { INPUT_REST_MS } from "../packages/ui/src/recent-input";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/new-agent-idle-motion-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/new-agent-idle-motion-e2e");
 const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const storybook = option("storybook");
 const browserExecutable = option("browser-executable");

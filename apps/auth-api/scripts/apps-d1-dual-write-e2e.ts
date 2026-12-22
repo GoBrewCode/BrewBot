@@ -10,7 +10,7 @@ import { freePort } from "./local-ports";
 import { holdLongTimers, PROBE_CLOCK_SOURCE, passHeldTimers } from "./probe-clock";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "apps-d1-dual-write");
+const OUT = join(ROOT, ".brewbot-build", "apps-d1-dual-write");
 const KEY_ID = "apps-dual-1";
 const HOST_ID = "apps-dual-host";
 const OWNER_EMAIL = "apps-dual-owner@example.test";

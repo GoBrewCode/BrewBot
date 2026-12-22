@@ -855,7 +855,7 @@
     "date": "2026-11-19",
     "notices": [
       "Aktualisiere auch jeden verbundenen Server auf diese Version. Auf einem Server funktionieren kleine Kopien der Bilder auf dem Workflow-Canvas, benutzerdefinierte Videolängen und Agenten, die eine Anfrage ohne „Weiter“ abschließen, nur, wenn der Server diese Version hat.",
-      "Unter Linux: Wenn BrewBot nach dem Update immer noch langsam ist, lösche die Datei `~/.config/OpenBot/gpu-crash.json` und starte BrewBot neu.",
+      "Unter Linux: Wenn BrewBot nach dem Update immer noch langsam ist, lösche die Datei `~/.config/BrewBot/gpu-crash.json` und starte BrewBot neu.",
       "Wenn du für einen Mistral-Agenten unter Anbietereinstellungen Denken festgelegt hast, wähle die Stufe im Menü Aufwand erneut aus und setze die alte Zeile Denken zurück."
     ],
     "groups": [

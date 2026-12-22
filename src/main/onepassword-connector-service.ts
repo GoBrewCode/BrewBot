@@ -28,7 +28,7 @@ import type { RuntimeTarget } from "./provider-runtime-descriptors";
 
 const logger = createBrewBotLogger("onepassword-connector");
 
-const ONEPASSWORD_SHARED_VAULT = "Shared with OpenBot";
+const ONEPASSWORD_SHARED_VAULT = "Shared with BrewBot";
 const MIN_CLI_VERSION = [2, 18] as const;
 const CLI_TIMEOUT_MS = 2 * 60_000;
 const SETUP_CHECK_TIMEOUT_MS = 15_000;
@@ -199,7 +199,7 @@ const runOnePasswordCli: OnePasswordCliRunner = async (executable, args, signal)
 
 async function createSdkClient(token: string, appVersion: string): Promise<OnePasswordClient> {
   const sdk = await import("@1password/sdk");
-  const client = await sdk.createClient({ auth: token, integrationName: "OpenBot", integrationVersion: appVersion });
+  const client = await sdk.createClient({ auth: token, integrationName: "BrewBot", integrationVersion: appVersion });
   return {
     vaults: { list: () => client.vaults.list() },
     items: {

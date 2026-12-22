@@ -33,10 +33,10 @@
   opacity: 1;
 }
 
-.openbot-icon-defined-glyph > * {
+.brewbot-icon-defined-glyph > * {
   fill: none;
 }
 
-.openbot-icon-undefined-glyph > * {
+.brewbot-icon-undefined-glyph > * {
   fill: none;
 }

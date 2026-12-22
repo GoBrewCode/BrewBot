@@ -62,7 +62,7 @@ never accepts a token: each path also reads the auth session.
 
 `bun run test:access-token-revoke` runs these paths on a local Worker with a 60 min lifetime. It
 revokes one sign-in by logout and one by a direct D1 write, and records how long each path took to
-refuse the old token. The report is in `.openbot-build/access-token-revoke/report.json`. A local run
+refuse the old token. The report is in `.brewbot-build/access-token-revoke/report.json`. A local run
 on 2026-12-05 measured: after a sign-out, all paths refused in less than 60 ms, and the sockets
 closed in 40 ms (access token) and 1 s (session token). After a direct D1 write, `/v1/me` refused
 after 29 s, the upgrade at once after that, and the socket closed 41 ms after the cron run.

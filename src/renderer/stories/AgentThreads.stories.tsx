@@ -1,7 +1,7 @@
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import type { MockBrewBotOptions } from "../src/preview/mock-openbot";
+import type { MockBrewBotOptions } from "../src/preview/mock-brewbot";
 import {
   AGENT_ID,
   ARCHIVED_MEETING_OPTIONS,

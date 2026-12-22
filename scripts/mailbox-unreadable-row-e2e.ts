@@ -2,12 +2,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRow, requiredNumberColumn, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mailbox-unreadable-row-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-unreadable-row-e2e");
 const AGENT_ID = "agent-unreadable-row";
 const RETRY_KEY = "retry-key-unreadable-row";
 const root = await mkdtemp(join(tmpdir(), "openbot-mailbox-unreadable-row-"));

@@ -5,17 +5,17 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { isPluginAppConfig, type MarketplacePluginApp } from "@brewbot/ui/features/settings/marketplace-plugins";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { testMcpServer } from "../src/backend/mcp-probe";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import {
   createPluginAppConfig,
   MARKETPLACE_PLUGINS,
 } from "../src/renderer/src/features/settings/marketplace-plugin-catalog";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/paper-apps-e2e.json");
-const HOME_MARK = "OPENBOT_PAPER_E2E_HOME";
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/paper-apps-e2e.json");
+const HOME_MARK = "BREWBOT_PAPER_E2E_HOME";
 
 const FAKE_PAPER = `#!${process.execPath}
 let buffer = "";

@@ -280,7 +280,7 @@ export const messages = {
   "sitePage.marketplace.emptySkillsQuery": "沒有與「{query}」匹配的技能。",
   "sitePage.marketplace.emptyApps": "沒有匹配的應用。",
   "sitePage.marketplace.breadcrumb": "導航路徑",
-  "sitePage.marketplace.addToOpenBot": "新增到 BrewBot",
+  "sitePage.marketplace.addToBrewBot": "新增到 BrewBot",
   "sitePage.marketplace.addFromApp": "{name} 需要在 BrewBot 中新增。取得應用後，再次開啟此連結。",
   "sitePage.marketplace.downloadFor": "下載 {platform} 版",
   "sitePage.marketplace.copyLink": "複製連結",
@@ -524,7 +524,7 @@ export const messages = {
   "sitePage.site.cta.title": "認識你的第一位隊友",
   "sitePage.site.cta.description":
     "用你已付費的方案執行 Codex、Claude、Gemini、Grok 或你自己的模型，每個助手都有獨立的工作區和上下文。你的工作始終留在你的電腦上。",
-  "sitePage.site.downloadOpenBot": "下載 BrewBot",
+  "sitePage.site.downloadBrewBot": "下載 BrewBot",
   "sitePage.site.contact": "聯絡我們",
   "sitePage.site.footer.description":
     "在你自己的電腦上擁有持久的 AI 隊友。用你已付費的方案執行 Codex、Claude、Gemini、Grok、Muse Code、Pi 或你自己的模型。",

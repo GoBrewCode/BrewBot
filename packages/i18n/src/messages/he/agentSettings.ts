@@ -214,11 +214,11 @@ export const messages = {
   "agentSettings.deleteHistory.button": "מחיקה",
   "agentSettings.deleteHistory.confirmTitle": "למחוק את היסטוריית הצ'אט עם {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "כל ההודעות והקבצים של הצ'אט הזה יימחקו מ-OpenBot, והסוכן ישכח אותם. אי אפשר לבטל את הפעולה. שרשורים צדדיים, הוראות, מודל, כלים, זיכרונות, סביבת עבודה ודפדפן לא משתנים.",
+    "כל ההודעות והקבצים של הצ'אט הזה יימחקו מ-BrewBot, והסוכן ישכח אותם. אי אפשר לבטל את הפעולה. שרשורים צדדיים, הוראות, מודל, כלים, זיכרונות, סביבת עבודה ודפדפן לא משתנים.",
   "agentSettings.deleteHistory.confirm": "מחיקת היסטוריה",
   "agentSettings.deleteHistory.failed": "לא ניתן למחוק את ההיסטוריה.",
   "agentSettings.deleteAgent.title": "מחיקת הסוכן",
-  "agentSettings.deleteAgent.description": "הסוכן, השיחה שלו, הזיכרונות, השגרות וסביבת העבודה שלו נמחקים מ-OpenBot.",
+  "agentSettings.deleteAgent.description": "הסוכן, השיחה שלו, הזיכרונות, השגרות וסביבת העבודה שלו נמחקים מ-BrewBot.",
   "agentSettings.deleteAgent.button": "מחיקה",
 
   "agentSettings.fullAccess.title": "לתת לסוכן הזה גישה מלאה?",
@@ -283,10 +283,10 @@ export const messages = {
   "agentSettings.memorySource.localServer": "שרת מקומי",
   "agentSettings.memorySource.signInTitle": "התחברות אל {name} עבור {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} שומר ומוצא את הזיכרונות שלו בחשבון {name} שלך. כל סוכן משתמש בהתחברות משלו. הזיכרונות ש-OpenBot שמר נשארים.",
+    "{agent} שומר ומוצא את הזיכרונות שלו בחשבון {name} שלך. כל סוכן משתמש בהתחברות משלו. הזיכרונות ש-BrewBot שמר נשארים.",
   "agentSettings.memorySource.localTitle": "חיבור {name} עבור {agent}",
   "agentSettings.memorySource.localDescription":
-    "{agent} שומר ומוצא את הזיכרונות שלו בשרת {name} שלך. הזיכרונות ש-OpenBot שמר נשארים.",
+    "{agent} שומר ומוצא את הזיכרונות שלו בשרת {name} שלך. הזיכרונות ש-BrewBot שמר נשארים.",
   "agentSettings.memorySource.serverAddress": "כתובת השרת",
   "agentSettings.memorySource.apiKey": "מפתח API (אופציונלי)",
   "agentSettings.memorySource.apiKeyPlaceholder": "אפשר להשאיר ריק אם לא נדרש",

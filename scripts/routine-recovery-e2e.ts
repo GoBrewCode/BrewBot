@@ -11,11 +11,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/routine-recovery-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/routine-recovery-e2e");
 
 interface Check {
   name: string;
@@ -42,7 +42,7 @@ const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
 });
 
 function save(page: Page, input: SaveEventRoutineInput, serverId: string): Promise<EventRoutine> {
-  return page.evaluate(async ([value, id]) => (await window.openbot.events.saveRoutine(value, id)).routine, [
+  return page.evaluate(async ([value, id]) => (await window.brewbot.events.saveRoutine(value, id)).routine, [
     input,
     serverId,
   ] as const);
@@ -52,7 +52,7 @@ function refusal(page: Page, routineId: string, owner: SaveEventRoutineInput["ow
   return page.evaluate(
     async ([id, routineOwner, server]) => {
       try {
-        await window.openbot.events.listRoutineRuns({ owner: routineOwner, routineId: id }, server);
+        await window.brewbot.events.listRoutineRuns({ owner: routineOwner, routineId: id }, server);
         return null;
       } catch (error) {
         return error instanceof Error ? error.message : String(error);
@@ -68,7 +68,7 @@ const checks: Check[] = [];
 const check = (name: string, passed: boolean, detail: unknown = null) => checks.push({ name, passed, detail });
 let cleanup: (() => Promise<void>) | null = null;
 try {
-  const servers = await page.evaluate(() => window.openbot.servers.list());
+  const servers = await page.evaluate(() => window.brewbot.servers.list());
   const server = servers.find(
     (item) => item.kind === "remote" && item.compatibility?.capabilities.includes(ROUTINE_RECOVERY_CAPABILITY) === true,
   );
@@ -79,7 +79,7 @@ try {
   );
   assert.ok(server, "No joined server advertises routine-recovery-v1. Start the host from this worktree.");
   const serverId = server.id;
-  const agents = await page.evaluate((id) => window.openbot.agent.listAgents(id), serverId);
+  const agents = await page.evaluate((id) => window.brewbot.agent.listAgents(id), serverId);
   const agent = agents[0];
   assert.ok(agent, "The joined host has no agent. Add one on the host first.");
   const owner = { kind: "agent", id: agent.id } as const;
@@ -94,7 +94,7 @@ try {
 
   const created = await save(page, { ...base, limitPolicy: "skip", missedPolicy: "run-once" }, serverId);
   cleanup = () =>
-    page.evaluate(([id, routineOwner, s]) => window.openbot.events.deleteRoutine({ id, owner: routineOwner }, s), [
+    page.evaluate(([id, routineOwner, s]) => window.brewbot.events.deleteRoutine({ id, owner: routineOwner }, s), [
       created.id,
       owner,
       serverId,
@@ -104,7 +104,7 @@ try {
     missedPolicy: created.missedPolicy,
   });
 
-  const listed = await page.evaluate(([o, s]) => window.openbot.events.listRoutines({ owner: o }, s), [
+  const listed = await page.evaluate(([o, s]) => window.brewbot.events.listRoutines({ owner: o }, s), [
     owner,
     serverId,
   ] as const);
@@ -129,7 +129,7 @@ try {
   );
 
   const runs: EventRoutineRun[] = await page.evaluate(
-    ([o, id, s]) => window.openbot.events.listRoutineRuns({ owner: o, routineId: id, limit: 5 }, s),
+    ([o, id, s]) => window.brewbot.events.listRoutineRuns({ owner: o, routineId: id, limit: 5 }, s),
     [owner, created.id, serverId] as const,
   );
   check("the run history of a routine that never ran is empty", runs.length === 0, runs);

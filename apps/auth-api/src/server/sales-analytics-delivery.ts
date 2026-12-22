@@ -20,7 +20,7 @@ import {
   STRIPE_TRANSACTION_ID_PATTERN,
 } from "./billing-history";
 
-const OPENPANEL_API_URL = "https://analytics.openbot.run/api";
+const OPENPANEL_API_URL = "https://analytics.brewbot.invalid/api";
 const SEND_TIMEOUT_MS = 5_000;
 const CLAIM_TIMEOUT_MS = 5 * 60_000;
 const MAX_BATCH_SIZE = 50;

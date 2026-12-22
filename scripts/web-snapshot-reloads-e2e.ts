@@ -19,8 +19,8 @@ assert.ok(Number.isInteger(snapshots) && snapshots >= 1, "--snapshots takes a wh
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const browserExecutable = argument("browser-executable");
 const SNAPSHOT_REQUEST_GAP_MS = 1_500;
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
-const SESSION = resolve(ROOT, ".openbot-build", NAME, "dev-host-session.json");
+const OUT = resolve(ROOT, ".brewbot-build", NAME, label);
+const SESSION = resolve(ROOT, ".brewbot-build", NAME, "dev-host-session.json");
 
 declare global {
   interface Window {

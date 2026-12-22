@@ -22,8 +22,8 @@ import {
 import { ASSISTANCE_CAPABILITY, type AssistanceChange } from "@brewbot/contracts/team-protocol/proactive-assistance-v1";
 import { followUpInstant, followUpLocalDate } from "@brewbot/team-client/follow-ups";
 import { Effect, Option, Result, Schema } from "effect";
+import type { BrewBotDatabase } from "../brewbot-database";
 import type { ReminderReference } from "../mailbox-store";
-import type { BrewBotDatabase } from "../openbot-database";
 import type { ForkRoutineRun, RoutineDueSource } from "../routine-timer";
 import { Assistance, acceptsSuggestion } from "./assistance";
 import { discoverAssistance } from "./assistance-discovery";

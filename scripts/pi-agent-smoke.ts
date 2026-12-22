@@ -17,7 +17,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { measuredPiCli, takeInceptionKey, usageTokens } from "./pi-measured-cli";
 import { stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-agent-smoke");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-agent-smoke");
 const SEARCH_ONLY = ["request_api_key", "suggest_marketplace_app"];
 const TURN_DEADLINE_MS = 10 * 60_000;
 
@@ -46,15 +46,15 @@ const TURNS: Turn[] = [
   {
     step: "search-only-tool",
     prompt:
-      "Use your OpenBot tool_search tool to find the OpenBot tool that suggests a marketplace app. Then run that " +
-      "tool through the OpenBot tool_call tool, for the app `github`, with a short reason. Reply with one line: done.",
+      "Use your BrewBot tool_search tool to find the BrewBot tool that suggests a marketplace app. Then run that " +
+      "tool through the BrewBot tool_call tool, for the app `github`, with a short reason. Reply with one line: done.",
     tools: [],
     hostTools: ["tool_search", "suggest_marketplace_app"],
   },
 ];
 
 const git = (cwd: string, ...args: string[]) =>
-  execFileSync("git", ["-c", "user.name=OpenBot", "-c", "user.email=e2e@openbot.invalid", ...args], {
+  execFileSync("git", ["-c", "user.name=BrewBot", "-c", "user.email=e2e@openbot.invalid", ...args], {
     cwd,
     encoding: "utf8",
   });

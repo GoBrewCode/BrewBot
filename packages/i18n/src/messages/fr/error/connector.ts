@@ -80,15 +80,15 @@ export const messages = {
   "error.connector.onePasswordFileUnreadable": "Le fichier de connexion 1Password est illisible.",
   "error.connector.onePasswordFileTooLarge": "Le fichier de connexion 1Password est trop volumineux.",
   "error.connector.bitwardenFailed":
-    "Impossible de lire Bitwarden. Installez la CLI bw, connectez-vous, déverrouillez-la et créez un dossier nommé « Shared with OpenBot ». Connectez-vous avec une nouvelle clé de session.",
+    "Impossible de lire Bitwarden. Installez la CLI bw, connectez-vous, déverrouillez-la et créez un dossier nommé « Shared with BrewBot ». Connectez-vous avec une nouvelle clé de session.",
   "error.connector.bitwardenCliMissing":
     "BrewBot ne trouve pas la CLI Bitwarden. Installez bw, vérifiez qu’il fonctionne dans un nouveau terminal, puis reconnectez-vous.",
   "error.connector.bitwardenFolderMissing":
-    "Bitwarden doit avoir exactement un dossier nommé Shared with OpenBot. Créez-le ou supprimez le dossier en trop, puis reconnectez-vous.",
+    "Bitwarden doit avoir exactement un dossier nommé Shared with BrewBot. Créez-le ou supprimez le dossier en trop, puis reconnectez-vous.",
   "error.connector.bitwardenHostInput":
     "Saisissez une adresse de serveur HTTPS, le client_id et le client_secret de la clé d’API et le mot de passe principal.",
   "error.connector.bitwardenHostFailed":
-    "Impossible d’ouvrir Bitwarden sur ce serveur. Vérifiez l’adresse du serveur, la clé d’API et le mot de passe principal, et assurez-vous qu’un dossier se nomme « Shared with OpenBot ». Puis connectez-vous à nouveau.",
+    "Impossible d’ouvrir Bitwarden sur ce serveur. Vérifiez l’adresse du serveur, la clé d’API et le mot de passe principal, et assurez-vous qu’un dossier se nomme « Shared with BrewBot ». Puis connectez-vous à nouveau.",
   "error.connector.bitwardenHostSignInFailed":
     "Impossible de se connecter à Bitwarden sur ce serveur. Vérifiez l’adresse du serveur et la clé d’API, puis connectez-vous à nouveau.",
   "error.connector.bitwardenHostUnlockFailed":
@@ -117,5 +117,5 @@ export const messages = {
   "error.connector.protonPassFileUnreadable": "Le fichier de connexion Proton Pass est illisible.",
   "error.connector.protonPassSignInTimeout": "La connexion à Proton a pris trop de temps. Connectez-vous à nouveau.",
   "error.connector.protonPassSetupFailed":
-    "Impossible de créer le coffre Shared with OpenBot ou sa clé d’accès dans Proton Pass. Connectez-vous à nouveau.",
+    "Impossible de créer le coffre Shared with BrewBot ou sa clé d’accès dans Proton Pass. Connectez-vous à nouveau.",
 } as const satisfies PartialTranslation<typeof source>;

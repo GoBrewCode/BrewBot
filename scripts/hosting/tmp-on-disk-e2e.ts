@@ -7,7 +7,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 const NAME = "tmp-on-disk-e2e";
 const logger = createBrewBotLogger(NAME);
 const HOSTING = import.meta.dirname;
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", NAME);
+const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", NAME);
 const REMOTE = `/var/tmp/openbot-${NAME}`;
 const MARKER = `/tmp/openbot-${NAME}-marker`;
 const LARGE_FILE = `/tmp/openbot-${NAME}-large`;
@@ -80,7 +80,7 @@ async function main(): Promise<void> {
 }
 
 async function runSteps(expect: Expect): Promise<void> {
-  await sshOk("test -x /opt/OpenBot/app/openbot && test -f /usr/lib/systemd/system/tmp.mount");
+  await sshOk("test -x /opt/BrewBot/app/openbot && test -f /usr/lib/systemd/system/tmp.mount");
   if ((await tmpFileSystem()) !== "tmpfs") {
     await sshOk("systemctl unmask --quiet tmp.mount");
     await reboot();
@@ -103,18 +103,18 @@ async function runSteps(expect: Expect): Promise<void> {
   const serviceUnit = await readFile(join(HOSTING, "openbot.service"), "utf8");
   await upload("openbot.service", serviceUnit);
   await sshOk(
-    `sed "s/@SERVICE_USER@/$(cat /opt/OpenBot/hosted/service-user)/g" ${REMOTE}/openbot.service >${UNIT} && systemctl daemon-reload && systemctl restart openbot.service`,
+    `sed "s/@SERVICE_USER@/$(cat /opt/BrewBot/hosted/service-user)/g" ${REMOTE}/openbot.service >${UNIT} && systemctl daemon-reload && systemctl restart openbot.service`,
   );
-  await waitForOpenBot();
-  expect("restart: OpenBot uses the disk for its temporary files", await openBotTemporaryFolder(), "/var/tmp");
+  await waitForBrewBot();
+  expect("restart: BrewBot uses the disk for its temporary files", await brewBotTemporaryFolder(), "/var/tmp");
   expect("restart: the display works", await displayWorks(), "true");
 
   await reboot();
-  await waitForOpenBot();
+  await waitForBrewBot();
   expect("boot: /tmp is on the disk of the system", await tmpFileSystem(), await rootFileSystem());
   expect("boot: the mode of /tmp", (await sshOk("stat -c '%a %U' /tmp")).trim(), "1777 root");
   expect("boot: a file in /tmp does not use the memory", await largeFileUsesMemory(), "false");
-  expect("boot: OpenBot uses the disk for its temporary files", await openBotTemporaryFolder(), "/var/tmp");
+  expect("boot: BrewBot uses the disk for its temporary files", await brewBotTemporaryFolder(), "/var/tmp");
   expect("boot: the display works", await displayWorks(), "true");
   const failedAfter = (await failedUnits()).filter((unit) => !failedBefore.includes(unit));
   expect("boot: no new unit fails", failedAfter.join(","), "");
@@ -153,34 +153,34 @@ async function failedUnits(): Promise<string[]> {
   return output.trim().split("\n").filter(Boolean);
 }
 
-async function openBotChildValues(name: string): Promise<string[]> {
+async function brewBotChildValues(name: string): Promise<string[]> {
   const output = await sshOk(
     `group=/sys/fs/cgroup$(systemctl show --property=ControlGroup --value openbot.service); for pid in $(find "$group" -name cgroup.procs -exec cat {} +); do [ "$(cat /proc/$pid/comm 2>/dev/null)" != openbot ] || continue; tr '\\0' '\\n' </proc/$pid/environ 2>/dev/null | sed -n 's/^${name}=//p'; done | sort -u`,
   );
   return output.trim().split("\n").filter(Boolean);
 }
 
-async function openBotTemporaryFolder(): Promise<string> {
-  return (await openBotChildValues("TMPDIR")).join(",");
+async function brewBotTemporaryFolder(): Promise<string> {
+  return (await brewBotChildValues("TMPDIR")).join(",");
 }
 
 async function displayWorks(): Promise<string> {
-  const displays = await openBotChildValues("DISPLAY");
+  const displays = await brewBotChildValues("DISPLAY");
   if (displays.length === 0) return "no display";
   const sockets = displays.map((display) => `test -S /tmp/.X11-unix/X${Number.parseInt(display.slice(1), 10)}`);
   return String((await ssh(sockets.join(" && "))).code === 0);
 }
 
-async function waitForOpenBot(): Promise<void> {
+async function waitForBrewBot(): Promise<void> {
   const deadline = Date.now() + START_DEADLINE_MS;
   while (Date.now() < deadline) {
     const state = await ssh(
-      "systemctl is-active --quiet openbot.service && pgrep -x openbot >/dev/null && test -s /run/openbot/openbot.pid",
+      "systemctl is-active --quiet openbot.service && pgrep -x openbot >/dev/null && test -s /run/brewbot/openbot.pid",
     );
     if (state.code === 0) return;
     await delay(POLL_MS);
   }
-  throw new Error("OpenBot did not start.");
+  throw new Error("BrewBot did not start.");
 }
 
 async function reboot(): Promise<void> {

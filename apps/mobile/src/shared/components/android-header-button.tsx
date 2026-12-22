@@ -8,7 +8,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { isAndroid } from "@/shared/lib/platform";
 import { useText } from "@/shared/lib/text";
 import { MIRROR_IN_RTL } from "@/shared/lib/text-direction";
-import { ArrowLeft, type OpenBotIcon } from "@/shared/ui/icons";
+import { ArrowLeft, type BrewBotIcon } from "@/shared/ui/icons";
 
 const ICON_RIPPLE = { borderless: true, radius: 20 } as const;
 const TEXT_RIPPLE = { borderless: false } as const;
@@ -29,7 +29,7 @@ export function AndroidHeaderButton({
   hidden?: boolean;
   disabled?: boolean;
   onPress: () => void;
-} & ({ icon: OpenBotIcon; text?: undefined } | { icon?: undefined; text: string })) {
+} & ({ icon: BrewBotIcon; text?: undefined } | { icon?: undefined; text: string })) {
   const foreground = String(useThemeColor("foreground"));
   const glass = useChromeGlass({ shadow: false });
   const press = useRef(onPress);
@@ -88,7 +88,7 @@ export function AndroidStackNavigationButton({
   onPress,
 }: {
   glass: boolean;
-  icon: OpenBotIcon;
+  icon: BrewBotIcon;
   accessibilityLabel: string;
   onPress: () => void;
 }) {

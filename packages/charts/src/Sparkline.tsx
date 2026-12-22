@@ -279,10 +279,10 @@ export function Sparkline(props: SparklineProps) {
   } satisfies JSX.HTMLAttributes<HTMLDivElement>;
 
   return (
-    <figure class={["openbot-chart", "openbot-chart-sparkline", { "is-bar": isBar() }]}>
+    <figure class={["brewbot-chart", "brewbot-chart-sparkline", { "is-bar": isBar() }]}>
       <div
         ref={measure}
-        class={["openbot-chart-plot", "openbot-chart-sparkline-plot", { "is-static": !interactive() }]}
+        class={["brewbot-chart-plot", "brewbot-chart-sparkline-plot", { "is-static": !interactive() }]}
         style={{
           width: props.width === undefined ? "100%" : `${props.width}px`,
           height: `${props.height ?? DEFAULT_HEIGHT}px`,
@@ -292,7 +292,7 @@ export function Sparkline(props: SparklineProps) {
         {...(interactive() ? slider : { role: "img", "aria-label": props.title })}
       >
         <Show when={ready()}>
-          <svg class="openbot-chart-svg" width={size().width} height={height()} aria-hidden="true">
+          <svg class="brewbot-chart-svg" width={size().width} height={height()} aria-hidden="true">
             <defs>
               <Show when={variant() === "area"}>
                 <linearGradient id={`${id}-fill`} x1="0" x2="0" y1="0" y2="1">
@@ -321,17 +321,17 @@ export function Sparkline(props: SparklineProps) {
             <Show when={!isBar()}>
               <g
                 class={[
-                  "openbot-chart-sparkline-marks",
-                  { "openbot-chart-sparkline-wipe": entering() && variant() === "area" },
+                  "brewbot-chart-sparkline-marks",
+                  { "brewbot-chart-sparkline-wipe": entering() && variant() === "area" },
                 ]}
               >
                 <Show when={variant() === "area"}>
-                  <path class="openbot-chart-sparkline-area" d={paths().area} fill={`url(#${id}-fill)`} />
+                  <path class="brewbot-chart-sparkline-area" d={paths().area} fill={`url(#${id}-fill)`} />
                 </Show>
                 <path
                   class={[
-                    "openbot-chart-sparkline-line",
-                    { "openbot-chart-sparkline-draw": entering() && variant() === "line" },
+                    "brewbot-chart-sparkline-line",
+                    { "brewbot-chart-sparkline-draw": entering() && variant() === "line" },
                   ]}
                   d={paths().line}
                   pathLength={1}
@@ -342,8 +342,8 @@ export function Sparkline(props: SparklineProps) {
               <Show when={highlights() && shown()}>
                 <path
                   class={[
-                    "openbot-chart-sparkline-line",
-                    "openbot-chart-sparkline-highlight",
+                    "brewbot-chart-sparkline-line",
+                    "brewbot-chart-sparkline-highlight",
                     { "is-visible": isActive() },
                   ]}
                   d={paths().line}
@@ -355,13 +355,13 @@ export function Sparkline(props: SparklineProps) {
             </Show>
             <Show when={isBar()}>
               <g
-                class={["openbot-chart-sparkline-bars", { "openbot-chart-sparkline-grow": entering() }]}
+                class={["brewbot-chart-sparkline-bars", { "brewbot-chart-sparkline-grow": entering() }]}
                 style={{ "transform-origin": `0 ${layout().baselineY}px` }}
               >
-                <path class="openbot-chart-sparkline-marks" d={paths().bars} fill={color()} />
+                <path class="brewbot-chart-sparkline-marks" d={paths().bars} fill={color()} />
                 <Show when={shown()}>
                   <path
-                    class={["openbot-chart-sparkline-focus", { "is-visible": isActive() }]}
+                    class={["brewbot-chart-sparkline-focus", { "is-visible": isActive() }]}
                     d={focusBar()}
                     fill={color()}
                   />
@@ -371,7 +371,7 @@ export function Sparkline(props: SparklineProps) {
             <Show when={endPoint()}>
               {(point) => (
                 <circle
-                  class={["openbot-chart-sparkline-dot", { "openbot-chart-end-intro": entering() }]}
+                  class={["brewbot-chart-sparkline-dot", { "brewbot-chart-end-intro": entering() }]}
                   cx={point().x}
                   cy={point().y ?? 0}
                   r={DOT_RADIUS}
@@ -380,13 +380,13 @@ export function Sparkline(props: SparklineProps) {
               )}
             </Show>
             <Show when={shown()}>
-              <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+              <g class={["brewbot-chart-hover", { "is-visible": isActive() }]}>
                 <Show when={crosshair() === "gradient"}>
                   <rect x={hoverX() - 0.5} y="0" width="1" height={height()} fill={`url(#${id}-crosshair)`} />
                 </Show>
                 <Show when={crosshair() === "dashed" || crosshair() === "solid"}>
                   <line
-                    class={["openbot-chart-sparkline-crosshair", { "is-dashed": crosshair() === "dashed" }]}
+                    class={["brewbot-chart-sparkline-crosshair", { "is-dashed": crosshair() === "dashed" }]}
                     x1={hoverX()}
                     x2={hoverX()}
                     y1={padding().top / 2}
@@ -395,7 +395,7 @@ export function Sparkline(props: SparklineProps) {
                 </Show>
                 <Show when={hasDot()}>
                   <circle
-                    class="openbot-chart-sparkline-dot"
+                    class="brewbot-chart-sparkline-dot"
                     cx={hoverX()}
                     cy={hoverY()}
                     r={DOT_RADIUS}

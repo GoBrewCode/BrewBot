@@ -14,7 +14,7 @@ import { HttpError } from "../src/main/team-api/http-error";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { installFakeAgent, readJsonl, waitForProvider } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-background-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-background-turn-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-idle-wake-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -25,7 +25,7 @@ const IDLE_MS = 1_500;
 const SEND_WAIT_MS = 5_000;
 
 process.env.HOME = home;
-process.env.OPENBOT_OPENCODE_PATH = executable;
+process.env.BREWBOT_OPENCODE_PATH = executable;
 mkdirSync(home, { recursive: true });
 mkdirSync(control, { recursive: true });
 
@@ -33,7 +33,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { routeAgentConversation } = await import("../src/main/team-api/route-agent-conversation");
 
 interface FakeLine {

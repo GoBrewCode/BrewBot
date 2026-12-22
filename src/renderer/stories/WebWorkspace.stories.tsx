@@ -54,9 +54,9 @@ import {
 import { writeWebServerSelection } from "../src/features/web-client/web-server-selection";
 import { createBenchWebRuntime } from "../src/preview/bench-web-runtime";
 import { mockAccountCatalogFetch } from "../src/preview/mock-account-catalog";
+import { createMockBrewBot } from "../src/preview/mock-brewbot";
 import { MOCK_DASHBOARD_ALL_CHARTS, MOCK_DASHBOARD_SPARKLINES } from "../src/preview/mock-dashboard";
 import { MOCK_HOSTED_SERVER_CATALOG } from "../src/preview/mock-hosted-servers";
-import { createMockBrewBot } from "../src/preview/mock-openbot";
 import { createMockWebRuntime, mockWebRuntimeFor } from "../src/preview/mock-web-runtime";
 import { AGENT_ID, routineThreadOptions, TABS_KEY, THREAD_OPTIONS } from "./agent-threads-fixtures";
 import { forecastSnapshots } from "./chart-fixtures";

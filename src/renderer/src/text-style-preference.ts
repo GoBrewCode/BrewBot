@@ -14,10 +14,10 @@ const TEXT_STYLE_STORAGE_KEY = "openbot:text-style";
 const storedTextStyleSchema = z.record(z.string(), z.unknown());
 
 const ROOT_ATTRIBUTE = {
-  textWeight: "data-openbot-text-weight",
-  letterSpacing: "data-openbot-letter-spacing",
-  chatTextSize: "data-openbot-chat-text-size",
-  chatLineSpacing: "data-openbot-chat-line-spacing",
+  textWeight: "data-brewbot-text-weight",
+  letterSpacing: "data-brewbot-letter-spacing",
+  chatTextSize: "data-brewbot-chat-text-size",
+  chatLineSpacing: "data-brewbot-chat-line-spacing",
 } as const satisfies Record<TextStyleSetting, string>;
 
 let unsavedPreference: TextStyle | undefined;

@@ -6,7 +6,7 @@ import { Deferred, Effect } from "effect";
 import type { BrowserScreencastFrame, BrowserViewportInput } from "../src/backend/browser-cdp";
 import { BrowserViewGateway } from "../src/main/browser-view-gateway";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-view-slow-input-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-view-slow-input-e2e");
 const FRAME_SPACING_MS = 2;
 const FRAMES_WHILE_INPUT_WAITS = 300;
 const FRAMES_WHILE_INPUT_HANGS = 5_000;

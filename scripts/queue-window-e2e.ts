@@ -35,9 +35,9 @@ import {
   encodeTeamProtocolV7WebRtcHttpResponse,
 } from "@brewbot/contracts/team-protocol/v7-webrtc-adapter";
 import { Effect } from "effect";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { HttpError } from "../src/main/team-api/http-error";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { requestCapabilities, requestProtocol } from "../src/main/team-api/request-helpers";
@@ -50,7 +50,7 @@ import {
 } from "../src/main/team-api/sync-collections";
 import { SyncHub } from "../src/main/team-api/sync-hub";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/queue-window-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/queue-window-e2e");
 const HISTORY_AGENT = "agent-history";
 const MIXED_AGENT = "agent-mixed";
 const HISTORY = 700;

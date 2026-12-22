@@ -12,7 +12,7 @@ import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecode
 import { providerSync } from "../src/backend/provider-client-effects";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-background-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-background-compaction-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-pi-background-compaction-"));
 const home = join(root, "home");
 const piDirectory = join(root, "pi-agent");
@@ -23,7 +23,7 @@ const COPY_FLAGS = ["--offline", "--no-extensions", "--no-tools", "--fork", "--s
 
 process.env.HOME = home;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
-process.env.OPENBOT_PI_PATH = executable;
+process.env.BREWBOT_PI_PATH = executable;
 mkdirSync(home, { recursive: true });
 mkdirSync(piDirectory, { recursive: true });
 writeFileSync(join(piDirectory, "auth.json"), JSON.stringify({ openrouter: { type: "api_key", key: "fake" } }));
@@ -32,7 +32,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -265,7 +265,7 @@ async function runCase(enabled: boolean): Promise<CaseReport> {
   if (!result.liveCompaction) failures.push("The live Pi got no compact command.");
   if (enabled) {
     if (result.prepareCalls.length !== 1)
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`BrewBot asked ${result.prepareCalls.length} times to prepare.`);
     if (result.prepareCalls[0] !== 700_000)
       failures.push(`The prepared compaction limit is ${result.prepareCalls[0]}, not 700000.`);
     if (result.copyCompactions !== 1) failures.push(`The copy got ${result.copyCompactions} compact commands, not 1.`);
@@ -278,7 +278,7 @@ async function runCase(enabled: boolean): Promise<CaseReport> {
       failures.push("The live compaction did not use the prepared summary.");
   } else {
     if (result.prepareCalls.length !== 0)
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`BrewBot asked ${result.prepareCalls.length} times to prepare.`);
     if (result.copyCompactions !== 0) failures.push(`A copy compacted ${result.copyCompactions} times.`);
     if (result.liveCompaction?.prepared !== false || !result.liveCompaction.modelCall)
       failures.push("The live compaction did not make its own model call.");

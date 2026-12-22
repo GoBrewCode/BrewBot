@@ -29,6 +29,6 @@ USER bun
 WORKDIR /app/remote/api
 EXPOSE 8443
 HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD bun -e 'const r=await fetch("http://127.0.0.1:"+(process.env.REMOTE_HEALTH_PORT||"8080")+"/health/ready");process.exit(r.ok?0:1)'
-ARG OPENBOT_SOURCE_COMMIT=unknown
-ENV OPENBOT_SOURCE_COMMIT=$OPENBOT_SOURCE_COMMIT
+ARG BREWBOT_SOURCE_COMMIT=unknown
+ENV BREWBOT_SOURCE_COMMIT=$BREWBOT_SOURCE_COMMIT
 ENTRYPOINT ["bun", "src/index.ts"]

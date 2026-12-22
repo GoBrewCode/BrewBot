@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/conversation";
 
 export const messages = {
-  "conversation.globalSearch.title": "חיפוש ב-OpenBot",
+  "conversation.globalSearch.title": "חיפוש ב-BrewBot",
   "conversation.globalSearch.filter": "סינון תוצאות",
   "conversation.globalSearch.tab.all": "הכול",
   "conversation.globalSearch.tab.messages": "הודעות",

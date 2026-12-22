@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 
 const origin = new URL(process.argv[2] ?? "");
 assert(["localhost", "127.0.0.1"].includes(origin.hostname), "Pass the local account service URL.");
-const output = resolve(import.meta.dirname, "../.openbot-build/custom-server-checkout");
+const output = resolve(import.meta.dirname, "../.brewbot-build/custom-server-checkout");
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ locale: "en-US", reducedMotion: "reduce" });

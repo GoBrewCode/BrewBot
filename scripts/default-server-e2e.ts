@@ -6,8 +6,8 @@ import { basename, join, resolve } from "node:path";
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 import { routeToServer, setLocalServerAvailable } from "../src/main/ipc/route-to-server";
 import { DefaultServer } from "../src/main/local-servers/default-server";
 import { LOCAL_SERVERS_FILE } from "../src/main/local-servers/local-server-registry";
@@ -18,7 +18,7 @@ import { RemoteServerStore } from "../src/main/remote-server-store";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { fingerprint, TEAM_STORE_FILE, TeamStore } from "../src/main/team-store";
 
-const out = resolve(import.meta.dirname, "../.openbot-build/default-server-e2e");
+const out = resolve(import.meta.dirname, "../.brewbot-build/default-server-e2e");
 await mkdir(out, { recursive: true });
 if (process.argv[2] === "verify") {
   const directory = process.argv[3];
@@ -114,7 +114,7 @@ function localService(state: DefaultServer) {
     },
     registryPath: join(userData, LOCAL_SERVERS_FILE),
     userDataRoot: join(userData, "local-servers"),
-    agentRoot: join(home, "OpenBot", "Servers"),
+    agentRoot: join(home, "BrewBot", "Servers"),
     runtimeRoot: join(userData, "provider-runtimes"),
     cipher,
     remoteServers: original,
@@ -360,7 +360,7 @@ const fresh = () =>
 const blockedArchive = fresh();
 await runCauseEffect(blockedArchive.request(standaloneActions, () => false));
 const marker = JSON.parse(await readFile(join(standalone, "openbot-default-server-deleted-v1.json"), "utf8"));
-const obstruction = join(standalone, `.openbot-recovery-${marker.recovery.id}`);
+const obstruction = join(standalone, `.brewbot-recovery-${marker.recovery.id}`);
 await writeFile(obstruction, "occupied");
 const partial = fresh();
 await runCauseEffect(partial.load());

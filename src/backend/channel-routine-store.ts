@@ -6,7 +6,7 @@ import type {
   CreateChannelRoutineInput,
   UpdateChannelRoutineInput,
 } from "@brewbot/contracts/ipc";
-import type { BrewBotDatabase } from "./openbot-database";
+import type { BrewBotDatabase } from "./brewbot-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,

@@ -8,7 +8,7 @@ import { type Browser, chromium, type Page } from "playwright-core";
 import { argument, connectChannelE2e, WAIT_MS, waitFor, writeReport } from "./channel-e2e-support";
 
 const NAME = "remote-network-route-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);
 const UI_WAIT_MS = 30_000;
 const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
 const english = translateFor("en");
@@ -84,7 +84,7 @@ async function selectRoute(route: RemoteNetworkRoute): Promise<void> {
   await waitFor(
     desktop,
     `main saves the ${route} route`,
-    () => desktop.evaluate(() => window.openbot.getRemoteNetworkRoute()),
+    () => desktop.evaluate(() => window.brewbot.getRemoteNetworkRoute()),
     (state) => state.route === route,
     UI_WAIT_MS,
   );
@@ -138,7 +138,7 @@ async function connectedPeer(page: Page, fromIndex: number): Promise<PeerState> 
 }
 
 try {
-  report.routeBefore = (await desktop.evaluate(() => window.openbot.getRemoteNetworkRoute())).route;
+  report.routeBefore = (await desktop.evaluate(() => window.brewbot.getRemoteNetworkRoute())).route;
   await openRoutes();
   await selectRoute("openbot");
 
@@ -171,7 +171,7 @@ try {
     (at) => window.__routeE2ePeers?.[at]?.connectionState ?? "closed",
     report.openbot.index,
   );
-  assert.equal(report.firstPeerAfterChange, "closed", "The host kept the peer that connected through OpenBot.");
+  assert.equal(report.firstPeerAfterChange, "closed", "The host kept the peer that connected through BrewBot.");
   assert.ok(report.private.hostCandidates.length > 0, "The host sent no candidates on the private route.");
   for (const candidate of report.private.hostCandidates) {
     const [type, address = ""] = candidate.split(" ");
@@ -202,7 +202,7 @@ try {
   await browser?.close().catch(() => undefined);
   const before = report.routeBefore;
   if (before)
-    await desktop.evaluate((route) => window.openbot.setRemoteNetworkRoute({ route }), before).catch(() => undefined);
+    await desktop.evaluate((route) => window.brewbot.setRemoteNetworkRoute({ route }), before).catch(() => undefined);
   writeReport(NAME, report);
   await session.close();
 }

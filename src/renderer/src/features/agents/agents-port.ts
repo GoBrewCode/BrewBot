@@ -40,5 +40,5 @@ export interface AgentsPort {
 }
 
 export function agentsPort(): AgentsPort {
-  return window.openbot;
+  return window.brewbot;
 }

@@ -9,7 +9,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-app-auto-review-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-app-auto-review-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-app-auto-review-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -18,14 +18,14 @@ const fakeLog = join(root, "codex.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 
@@ -259,7 +259,7 @@ try {
 
   const fromResult = await runCase("refusal-result", agent.id, "full");
   pass(
-    "The refusal in the tool result gives one notice with the OpenBot text",
+    "The refusal in the tool result gives one notice with the BrewBot text",
     fromResult.length === 1 && fromResult[0]?.message === NOTICE,
     JSON.stringify(fromResult),
   );

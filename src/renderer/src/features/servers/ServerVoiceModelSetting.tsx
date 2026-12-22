@@ -37,7 +37,7 @@ export function ServerVoiceModelSetting(
   },
 ) {
   const { t, errorMessage } = useText();
-  const calls = (): HostVoiceModelCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostVoiceModelCalls => props.calls ?? window.brewbot.hostAdmin;
   const [snapshot, setSnapshot] = createSignal<HostVoiceModel | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   let generation = 0;

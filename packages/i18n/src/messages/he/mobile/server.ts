@@ -9,7 +9,7 @@ export const messages = {
   "mobile.server.remoteDesktop.connecting": "מתחבר למחשב…",
   "mobile.server.remoteDesktop.unsupported": "השרת הזה לא יכול לשתף את המסך שלו. יש לעדכן את BrewBot במחשב.",
   "mobile.server.remoteDesktop.notReady":
-    "שולחן עבודה מרוחק לא הוגדר במחשב הזה. יש להגדיר אותו ב-OpenBot במחשב, בהגדרות.",
+    "שולחן עבודה מרוחק לא הוגדר במחשב הזה. יש להגדיר אותו ב-BrewBot במחשב, בהגדרות.",
   "mobile.server.remoteDesktop.offline": "השרת לא מחובר. אפשר לנסות שוב כשהוא יהיה מקוון.",
   "mobile.server.remoteDesktop.appUpdate": "יש לעדכן את האפליקציה כדי לשלוט במחשב.",
   "mobile.server.remoteDesktop.streamNotReady": "המחשב לא שלח את המסך שלו. אפשר לנסות שוב.",
@@ -210,7 +210,7 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} רץ באותו מחשב כמו {computer}.",
   "mobile.server.local.waiting": "ממתין ש-{name} יתחבר…",
   "mobile.server.local.notPublished":
-    "{name} רץ, אבל הטלפון הזה עדיין לא יכול לפתוח אותו. יש לוודא ש-OpenBot במחשב שמריץ את {computer} מחובר לחשבון ומקוון.",
+    "{name} רץ, אבל הטלפון הזה עדיין לא יכול לפתוח אותו. יש לוודא ש-BrewBot במחשב שמריץ את {computer} מחובר לחשבון ומקוון.",
   "mobile.server.local.open": "פתיחת השרת",
   "mobile.server.local.ownerOnly": "רק הבעלים יכול ליצור שרת במחשב הזה.",
   "mobile.server.local.unsupported": "יש לעדכן את BrewBot במחשב הזה כדי ליצור בו שרת.",
@@ -257,7 +257,7 @@ export const messages = {
   "mobile.server.hosted.detail.key": "מוסיף מפתח התחברות חד-פעמי",
   "mobile.server.hosted.detail.boot": "מפעיל את המכונה",
   "mobile.server.hosted.detail.app": "מפעיל את BrewBot",
-  "mobile.server.hosted.detail.wait": "ממתין ש-OpenBot יענה",
+  "mobile.server.hosted.detail.wait": "ממתין ש-BrewBot יענה",
   "mobile.server.hosted.detail.signIn": "מתחבר בשמך",
   "mobile.server.hosted.detail.publish": "מוסיף את השרת לחשבון שלך",
   "mobile.server.hosted.detail.check": "בודק את החיבור",
@@ -827,7 +827,7 @@ export const messages = {
   "mobile.server.vault.loading": "טוען את הכספת…",
   "mobile.server.vault.loadFailed": "לא ניתן לקרוא את הכספת של השרת הזה.",
   "mobile.server.vault.statusUnavailable": "ל-{host} אין אחסון לסודות, ולכן הכספת שלו לא יכולה לשמור פריטים.",
-  "mobile.server.vault.statusUnreadable": "קובץ הכספת ב-{host} אינו קריא. יש לאפס את הכספת ב-OpenBot ב-{host}.",
+  "mobile.server.vault.statusUnreadable": "קובץ הכספת ב-{host} אינו קריא. יש לאפס את הכספת ב-BrewBot ב-{host}.",
   "mobile.server.vault.description":
     "סוכנים ב-{host} משתמשים בפריטים האלה כדי להתחבר, לשלם ולמלא טפסים. סיסמאות, מספרי כרטיס וקודי אבטחה נשארים ב-{host}. הטלפון הזה לא יכול להציג אותם.",
   "mobile.server.vault.logins": "התחברויות",
@@ -850,7 +850,7 @@ export const messages = {
   "mobile.server.vault.importFooter":
     "יש להשתמש בייצוא סיסמאות מדפדפן או ממנהל סיסמאות. {host} מוסיף את ההתחברויות. הוא מדלג על שורה עם כתובת לא נתמכת, שאין בה סיסמה או שכבר נשמרה. הטלפון הזה מוחק את העותק שלו של הקובץ אחרי הקריאה.",
   "mobile.server.vault.importResult": "נוספו: {imported}. דולגו: {skipped}.",
-  "mobile.server.vault.importTooLarge": "הקובץ הזה גדול מדי לשליחה מטלפון. יש לייבא אותו ב-OpenBot ב-{host}.",
+  "mobile.server.vault.importTooLarge": "הקובץ הזה גדול מדי לשליחה מטלפון. יש לייבא אותו ב-BrewBot ב-{host}.",
   "mobile.server.vault.importReadFailed": "לא ניתן לקרוא את הקובץ.",
   "mobile.server.vault.importFailed": "לא ניתן לייבא את הקובץ. אפשר לנסות שוב.",
   "mobile.server.vault.importFailedTitle": "לא ניתן לייבא סיסמאות",
@@ -1003,7 +1003,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.title": "Bitwarden",
   "mobile.server.connectors.bitwarden.description": "מילוי התחברויות דפדפן ב-{host} מתוך Bitwarden או Vaultwarden.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} מתחבר באמצעות Bitwarden CLI משלו. בכספת שלך יש ליצור תיקייה בשם Shared with OpenBot ולהכניס אליה רק את ההתחברויות שסוכנים רשאים להשתמש בהן. בכספת באינטרנט יש לפתוח הגדרות › אבטחה › מפתחות ולהציג את מפתח ה-API שלך.",
+    "{host} מתחבר באמצעות Bitwarden CLI משלו. בכספת שלך יש ליצור תיקייה בשם Shared with BrewBot ולהכניס אליה רק את ההתחברויות שסוכנים רשאים להשתמש בהן. בכספת באינטרנט יש לפתוח הגדרות › אבטחה › מפתחות ולהציג את מפתח ה-API שלך.",
   "mobile.server.connectors.bitwarden.serverUrl": "כתובת השרת",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden, או הכתובת של שרת Vaultwarden שלך. {host} חייב להגיע אליו דרך HTTPS.",
@@ -1017,7 +1017,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} מתחבר ל-Bitwarden. ההתחברות הראשונה יכולה להימשך כמה דקות.",
   "mobile.server.connectors.bitwarden.folderTitle": "תיקייה משותפת",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with BrewBot",
   "mobile.server.connectors.bitwarden.folderKind": "תיקייה ב-Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "כדי לאפשר לסוכנים להתחבר עם התחברות מסוימת, יש להעביר אותה לתיקייה הזו ב-Bitwarden. כדי להפסיק, יש להסיר אותה.",
@@ -1157,8 +1157,8 @@ export const messages = {
   "mobile.server.connectors.slack.workspaceTitle": "סביבת עבודה",
   "mobile.server.connectors.slack.workspaceDescription": "אנשים מזכירים את @OpenBot או שולחים לו הודעה ישירה.",
   "mobile.server.connectors.slack.missingScopes":
-    "ל-OpenBot אין את ההרשאות האלה ב-Slack: {scopes}. יש לנתק את סביבת העבודה ולחבר אותה שוב.",
-  "mobile.server.connectors.slack.retryAt": "Slack ביקש מ-OpenBot להמתין. הוא ינסה שוב בשעה {time}.",
+    "ל-BrewBot אין את ההרשאות האלה ב-Slack: {scopes}. יש לנתק את סביבת העבודה ולחבר אותה שוב.",
+  "mobile.server.connectors.slack.retryAt": "Slack ביקש מ-BrewBot להמתין. הוא ינסה שוב בשעה {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
     "Slack כבר לא מקבל את BrewBot בסביבת העבודה הזו. ייתכן שהוא הוסר. יש לחבר את סביבת העבודה שוב.",
   "mobile.server.connectors.slack.helpSecretStorage":
@@ -1177,8 +1177,8 @@ export const messages = {
   "mobile.server.connectors.slack.disconnectTitle": "לנתק את {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
     "BrewBot מפסיק לענות ב-{workspace} ומסיר את אסימון Slack שלו מ-{host}.",
-  "mobile.server.connectors.slack.disconnectKept": "השיחות ו-Slack Orchestrator נשארים ב-OpenBot.",
-  "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator והשיחות שלו נמחקים מ-OpenBot.",
+  "mobile.server.connectors.slack.disconnectKept": "השיחות ו-Slack Orchestrator נשארים ב-BrewBot.",
+  "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator והשיחות שלו נמחקים מ-BrewBot.",
   "mobile.server.connectors.slack.agentPromptTitle": "להוסיף את Slack Orchestrator?",
   "mobile.server.connectors.slack.agentPromptBody":
     "הסוכן החדש הזה עונה על כל מה שאנשים שולחים אל @OpenBot ב-{workspace}.",
@@ -1201,10 +1201,10 @@ export const messages = {
     other: "אפשר לחבר לכל היותר {count} שרתי Discord.",
   },
   "mobile.server.connectors.discord.workspaceTitle": "שרת Discord",
-  "mobile.server.connectors.discord.workspaceDescription": "יש להזכיר את @OpenBot בערוץ. כדי להמשיך, משיבים ל-OpenBot.",
+  "mobile.server.connectors.discord.workspaceDescription": "יש להזכיר את @OpenBot בערוץ. כדי להמשיך, משיבים ל-BrewBot.",
   "mobile.server.connectors.discord.missingScopes":
-    "ל-OpenBot אין את ההרשאות האלה ב-Discord: {scopes}. יש לנתק את שרת Discord ולחבר אותו שוב.",
-  "mobile.server.connectors.discord.retryAt": "Discord ביקש מ-OpenBot להמתין. הוא ינסה שוב בשעה {time}.",
+    "ל-BrewBot אין את ההרשאות האלה ב-Discord: {scopes}. יש לנתק את שרת Discord ולחבר אותו שוב.",
+  "mobile.server.connectors.discord.retryAt": "Discord ביקש מ-BrewBot להמתין. הוא ינסה שוב בשעה {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
     "Discord כבר לא מקבל את BrewBot בשרת Discord הזה. ייתכן שהוא הוסר. יש לחבר את שרת Discord שוב.",
   "mobile.server.connectors.discord.helpSecretStorage":
@@ -1222,8 +1222,8 @@ export const messages = {
   "mobile.server.connectors.discord.disconnectTitle": "לנתק את {workspace}?",
   "mobile.server.connectors.discord.disconnectBody":
     "BrewBot מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מ-{host}.",
-  "mobile.server.connectors.discord.disconnectKept": "השיחות ו-Discord Orchestrator נשארים ב-OpenBot.",
-  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator והשיחות שלו נמחקים מ-OpenBot.",
+  "mobile.server.connectors.discord.disconnectKept": "השיחות ו-Discord Orchestrator נשארים ב-BrewBot.",
+  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator והשיחות שלו נמחקים מ-BrewBot.",
   "mobile.server.connectors.discord.agentPromptTitle": "להוסיף את Discord Orchestrator?",
   "mobile.server.connectors.discord.agentPromptBody":
     "הסוכן החדש הזה עונה על כל מה שאנשים שולחים אל @OpenBot ב-{workspace}.",
@@ -1246,7 +1246,7 @@ export const messages = {
     "BrewBot ב-{host} לא יכול לקבל הודעות מ-Telegram. ב-{host} יש להתחבר, לתת לשרת שם בהגדרות השרת, ולהשאיר את BrewBot פתוח.",
   "mobile.server.connectors.telegram.helpError": "BrewBot לא מצליח להגיע לצ'אט הזה. אפשר לחבר מחדש, או לנתק את הצ'אט.",
   "mobile.server.connectors.telegram.helpNotLinked": 'הצ\'אט הזה לא מקושר ל-{host}. הקישו "חיבור מחדש" כדי לקשר אותו.',
-  "mobile.server.connectors.telegram.retryAt": "Telegram ביקש מ-OpenBot להמתין. הוא ינסה שוב בשעה {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram ביקש מ-BrewBot להמתין. הוא ינסה שוב בשעה {time}.",
   "mobile.server.connectors.telegram.linkTitle": "קישור צ'אט",
   "mobile.server.connectors.telegram.linkAnother": "קישור צ'אט נוסף",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1260,15 +1260,15 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "פתיחת צ'אט ישיר",
   "mobile.server.connectors.telegram.orchestratorTitle": "Telegram Orchestrator",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "הסוכן הזה מקבל את ההודעות ל-OpenBot מכל צ'אטי Telegram שלך. הוא עונה בעצמו על הודעות קצרות, מעביר עבודה אחרת לסוכן המתאים, ומפרסם את התשובה בצ'אט.",
+    "הסוכן הזה מקבל את ההודעות ל-BrewBot מכל צ'אטי Telegram שלך. הוא עונה בעצמו על הודעות קצרות, מעביר עבודה אחרת לסוכן המתאים, ומפרסם את התשובה בצ'אט.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "יש להוסיף את Telegram Orchestrator, אחרת Telegram לא יקבל תשובה.",
   "mobile.server.connectors.telegram.addAgent": "הוספת Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "לנתק את {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody": "הבוט של BrewBot עוזב את {chat}, ו-OpenBot מפסיק לענות שם.",
-  "mobile.server.connectors.telegram.disconnectKept": "השיחות ו-Telegram Orchestrator נשארים ב-OpenBot.",
+  "mobile.server.connectors.telegram.disconnectBody": "הבוט של BrewBot עוזב את {chat}, ו-BrewBot מפסיק לענות שם.",
+  "mobile.server.connectors.telegram.disconnectKept": "השיחות ו-Telegram Orchestrator נשארים ב-BrewBot.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "זה הצ'אט האחרון, ולכן Telegram Orchestrator והשיחות שלו נמחקים מ-OpenBot.",
+    "זה הצ'אט האחרון, ולכן Telegram Orchestrator והשיחות שלו נמחקים מ-BrewBot.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
   "mobile.server.connectors.whatsapp.description":
     "קישור מספר WhatsApp לשרת הזה. WhatsApp Orchestrator פונה לסוכן המתאים ועונה.",
@@ -1279,9 +1279,9 @@ export const messages = {
   },
   "mobile.server.connectors.whatsapp.numbersTitle": "מספרים",
   "mobile.server.connectors.whatsapp.linkNumber": "קישור מספר",
-  "mobile.server.connectors.whatsapp.ownNumberNote": "הצ'אט ״הודעה לעצמך״ שלך והאנשים שאישרת יכולים לפנות ל-OpenBot.",
+  "mobile.server.connectors.whatsapp.ownNumberNote": "הצ'אט ״הודעה לעצמך״ שלך והאנשים שאישרת יכולים לפנות ל-BrewBot.",
   "mobile.server.connectors.whatsapp.dedicatedNote":
-    "הצ'אט ״הודעה לעצמך״ שלך והאנשים שאישרת יכולים לפנות ל-OpenBot. אנשים אחרים מקבלים קוד למסור לך.",
+    "הצ'אט ״הודעה לעצמך״ שלך והאנשים שאישרת יכולים לפנות ל-BrewBot. אנשים אחרים מקבלים קוד למסור לך.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp הסיר את השרת הזה ממכשירים מקושרים. יש לקשר את המספר שוב.",
   "mobile.server.connectors.whatsapp.helpError":
@@ -1290,7 +1290,7 @@ export const messages = {
     "BrewBot איבד את החיבור ל-WhatsApp ומתחבר מחדש לבד. פרסומים של סוכנים ממתינים כמה דקות.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
     "BrewBot לא מצליח לקרוא את המפתחות השמורים של המספר הזה. יש לקשר את המספר שוב.",
-  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp ביקש מ-OpenBot להמתין. הוא ינסה שוב בשעה {time}.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp ביקש מ-BrewBot להמתין. הוא ינסה שוב בשעה {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "קישור מחדש",
   "mobile.server.connectors.whatsapp.ownNumber": "מספר אישי",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
@@ -1307,7 +1307,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failureLanguage": "שפת ההודעה",
   "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "הסוכן הזה מקבל את ההודעות ל-OpenBot מכל המספרים המקושרים שלך. הוא עונה בעצמו על הודעות קצרות, מעביר עבודה אחרת לסוכן המתאים, ועונה ב-WhatsApp.",
+    "הסוכן הזה מקבל את ההודעות ל-BrewBot מכל המספרים המקושרים שלך. הוא עונה בעצמו על הודעות קצרות, מעביר עבודה אחרת לסוכן המתאים, ועונה ב-WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "יש להוסיף את WhatsApp Orchestrator, אחרת WhatsApp לא יקבל תשובה.",
   "mobile.server.connectors.whatsapp.addAgent": "הוספת WhatsApp Orchestrator",
@@ -1315,12 +1315,12 @@ export const messages = {
   "mobile.server.connectors.whatsapp.linkTitle": "קישור WhatsApp",
   "mobile.server.connectors.whatsapp.linkDescription": "יש לבחור את המספר, ואז לקשר את השרת הזה מ-WhatsApp בטלפון.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "בטלפון מקשרים באמצעות קוד התאמה. כדי לסרוק קוד QR, יש להשתמש ב-OpenBot במחשב.",
+    "בטלפון מקשרים באמצעות קוד התאמה. כדי לסרוק קוד QR, יש להשתמש ב-BrewBot במחשב.",
   "mobile.server.connectors.whatsapp.kindLabel": "מספר",
   "mobile.server.connectors.whatsapp.kindPersonal": "המספר האישי שלי",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
     "BrewBot עונה רק בצ'אט ״הודעה לעצמך״ שלך ולאנשים שאישרת. אנשים אחרים לא מקבלים תשובה.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "מספר ששייך רק ל-OpenBot",
+  "mobile.server.connectors.whatsapp.kindDedicated": "מספר ששייך רק ל-BrewBot",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
     "BrewBot משיב מהמספר הזה לכל אדם לא מוכר עם קוד שיש למסור לך. את האישור נותנים כאן.",
   "mobile.server.connectors.whatsapp.phoneLabel": "מספר טלפון",
@@ -1342,16 +1342,16 @@ export const messages = {
     "BrewBot לא מצליח להגיע ל-WhatsApp. יש לבדוק את חיבור האינטרנט.",
   "mobile.server.connectors.whatsapp.tryAgain": "ניסיון חוזר",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "הסוכן החדש הזה עונה על ההודעות ל-OpenBot ב-{number} ובכל מספר שיקושר בהמשך.",
+    "הסוכן החדש הזה עונה על ההודעות ל-BrewBot ב-{number} ובכל מספר שיקושר בהמשך.",
   "mobile.server.connectors.whatsapp.doneTitle": "BrewBot מקושר ל-{number}",
   "mobile.server.connectors.whatsapp.done": "סיום",
   "mobile.server.connectors.whatsapp.disconnectTitle": "לנתק את {number}?",
   "mobile.server.connectors.whatsapp.disconnectBody":
     "BrewBot מתנתק מ-WhatsApp ב-{number}. אם BrewBot היה כבוי, יש גם להסיר את המכשיר ב-WhatsApp > Linked devices.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "אנשים לא יוכלו עוד לפנות לסוכנים שלך דרך {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept": "השיחות ו-WhatsApp Orchestrator נשארים ב-OpenBot.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "השיחות ו-WhatsApp Orchestrator נשארים ב-BrewBot.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "זה המספר האחרון, ולכן WhatsApp Orchestrator והשיחות שלו נמחקים מ-OpenBot.",
+    "זה המספר האחרון, ולכן WhatsApp Orchestrator והשיחות שלו נמחקים מ-BrewBot.",
   "mobile.server.connectors.whatsapp.keep": "השארה כמקושר",
   "mobile.server.connectors.whatsapp.sendersTitle": "מי יכול לכתוב ל-{number}",
   "mobile.server.connectors.whatsapp.sendersDescription": "אנשי הקשר והקבוצות האלה יכולים לתת עבודה לסוכנים שלך.",
@@ -1363,7 +1363,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.makeReadOnly": "הגדר לקריאה בלבד",
   "mobile.server.connectors.whatsapp.allowWork": "אפשר לתת משימות",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "קריאה בלבד: סוכנים יכולים לקרוא את הצ'אט הזה, ו-OpenBot אף פעם לא כותב בו.",
+    "קריאה בלבד: סוכנים יכולים לקרוא את הצ'אט הזה, ו-BrewBot אף פעם לא כותב בו.",
   "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · כל הודעה",
   "mobile.server.connectors.whatsapp.answerEveryMessage": "לענות לכל הודעה",
   "mobile.server.connectors.whatsapp.answerMentionsOnly": "לענות לאזכורים בלבד",
@@ -1420,8 +1420,8 @@ export const messages = {
     "השרת מתחיל את ההתחברות. אחר כך BrewBot מציג את השלבים, ואותם משלימים בטלפון הזה.",
   "mobile.server.providers.relayHint":
     "BrewBot פותח את דף ההתחברות של הספק בטלפון הזה. אם צריך להעתיק משהו בחזרה, BrewBot מציג קודם את השלבים.",
-  "mobile.server.providers.connectOnComputer": "יש לחבר את הספק הזה ב-OpenBot במחשב.",
-  "mobile.server.providers.turnOnOnComputer": "יש להפעיל את הספק הזה ב-OpenBot במחשב.",
+  "mobile.server.providers.connectOnComputer": "יש לחבר את הספק הזה ב-BrewBot במחשב.",
+  "mobile.server.providers.turnOnOnComputer": "יש להפעיל את הספק הזה ב-BrewBot במחשב.",
   "mobile.server.providers.signInTo": "התחברות ל-{name}",
   "mobile.server.providers.starting": "מתחיל את ההתחברות בשרת…",
   "mobile.server.providers.openPage": "פתיחת דף ההתחברות",
@@ -1432,14 +1432,14 @@ export const messages = {
     "ב-ChatGPT במחשב, יש לפתוח את הגדרות האבטחה ולהפעיל התחברות באמצעות קוד מכשיר עבור Codex. בחשבון עבודה, מנהל סביבת העבודה מפעיל זאת.",
   "mobile.server.providers.codeStepCopy": "יש להעתיק את הקוד.",
   "mobile.server.providers.codeStepEnter": "יש לפתוח את דף ההתחברות ולהזין את הקוד.",
-  "mobile.server.providers.codeStepReturn": "יש לחזור ל-OpenBot. ההתחברות מסתיימת מעצמה.",
+  "mobile.server.providers.codeStepReturn": "יש לחזור ל-BrewBot. ההתחברות מסתיימת מעצמה.",
   "mobile.server.providers.pasteStepSignIn": "יש לפתוח את דף ההתחברות ולהתחבר.",
   "mobile.server.providers.pasteStepCopy": "יש להעתיק את הקוד שהדף מציג.",
-  "mobile.server.providers.pasteStepReturn": "יש לחזור ל-OpenBot ולהדביק את הקוד למטה.",
+  "mobile.server.providers.pasteStepReturn": "יש לחזור ל-BrewBot ולהדביק את הקוד למטה.",
   "mobile.server.providers.relayStepSignIn": "יש לפתוח את דף ההתחברות ולהתחבר.",
   "mobile.server.providers.relayStepBlank": "הדף האחרון לא נטען. זה תקין.",
   "mobile.server.providers.relayStepCopy": "יש ללחוץ על שורת הכתובת ולהעתיק את הכתובת המלאה.",
-  "mobile.server.providers.relayStepReturn": "יש לחזור ל-OpenBot ולהדביק את הכתובת למטה.",
+  "mobile.server.providers.relayStepReturn": "יש לחזור ל-BrewBot ולהדביק את הכתובת למטה.",
   "mobile.server.providers.linkHint": "יש להתחבר בדף. BrewBot ממשיך מעצמו.",
   "mobile.server.providers.relayWaiting": "ממתין לדף ההתחברות מהשרת…",
   "mobile.server.providers.code": "הקוד מהדף",
@@ -1496,7 +1496,7 @@ export const messages = {
   "mobile.server.providers.accountsHint":
     "כל סוכן משתמש בחשבון אחד. את החשבון בוחרים בהגדרות הסוכן. חשבון חדש מתחבר בדף שלו בטלפון הזה.",
   "mobile.server.providers.accountsOnComputer":
-    "כל סוכן משתמש בחשבון אחד. את החשבון בוחרים בהגדרות הסוכן. חשבון מוסיפים ב-OpenBot במחשב.",
+    "כל סוכן משתמש בחשבון אחד. את החשבון בוחרים בהגדרות הסוכן. חשבון מוסיפים ב-BrewBot במחשב.",
   "mobile.server.providers.addAccount": "הוספת חשבון",
   "mobile.server.providers.addAccountWithCode": "הוספת חשבון עם קוד",
   "mobile.server.providers.addAccountWithKey": "הוספת חשבון עם מפתח API",
@@ -1532,7 +1532,7 @@ export const messages = {
   "mobile.server.providers.poolSpreadHint":
     "הסוכנים מתפזרים בין החשבונות שנשאר בהם הכי הרבה שימוש. סוכן מחליף חשבון רק כשלחשבון אחר יש הרבה יותר מקום.",
   "mobile.server.providers.accountsPooledHint": "הסוכנים חולקים את החשבונות האלה. חשבון חדש מתחבר בדף שלו בטלפון הזה.",
-  "mobile.server.providers.accountsPooledOnComputer": "הסוכנים חולקים את החשבונות האלה. חשבון מוסיפים ב-OpenBot במחשב.",
+  "mobile.server.providers.accountsPooledOnComputer": "הסוכנים חולקים את החשבונות האלה. חשבון מוסיפים ב-BrewBot במחשב.",
   "mobile.server.providers.inUse": "בשימוש",
   "mobile.server.providers.notInPool": "מחוץ למאגר",
   "mobile.server.providers.leaveOutOfPool": "הוצאה מהמאגר",
@@ -1576,7 +1576,7 @@ export const messages = {
   "mobile.server.providers.compactWindow": "כיווץ צ׳אטים ב־",
   "mobile.server.providers.compactWindowHint":
     "Claude Code מסכם את התורות הישנים של צ׳אט כשהצ׳אט מגיע לגודל הזה. נמוך יותר שומר על תורות מהירים וזולים. גבוה יותר שומר יותר פרטים. מודל עם חלון קטן יותר מכווץ במגבלה שלו.",
-  "mobile.server.providers.compactWindowOpenBotHint":
+  "mobile.server.providers.compactWindowBrewBotHint":
     "BrewBot מסכם את התורות הישנים של צ׳אט כשהצ׳אט מגיע לגודל הזה. נמוך יותר שומר על תורות מהירים וזולים. גבוה יותר שומר יותר פרטים. מודל עם חלון קטן יותר מכווץ במגבלה שלו.",
   "mobile.server.providers.compactWindowDefault": "ברירת המחדל של Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "מגבלת המודל",
@@ -1666,7 +1666,7 @@ export const messages = {
   "mobile.server.customAgents.id": "מזהה סוכן",
   "mobile.server.customAgents.idHint": "אותיות קטנות באנגלית, מספרים או מקפים. אי אפשר לשנות אחר כך.",
   "mobile.server.customAgents.idPattern": "יש להשתמש באותיות קטנות באנגלית, במספרים או במקפים, ולהתחיל באות או במספר.",
-  "mobile.server.customAgents.idBuiltIn": "ב-OpenBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
+  "mobile.server.customAgents.idBuiltIn": "ב-BrewBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
   "mobile.server.customAgents.idTaken": "כבר קיים סוכן בשם {id}. יש לבחור מזהה אחר.",
   "mobile.server.customAgents.command": "פקודה",
   "mobile.server.customAgents.commandHint": "התוכנית להפעלה במחשב של השרת הזה. שם בלי נתיב נמצא ב-PATH שלו.",
@@ -1748,11 +1748,11 @@ export const messages = {
   "mobile.server.customProviders.preset.acp": "סוכן ACP מותאם",
   "mobile.server.customProviders.preset.acpDescription": "Cursor, Copilot CLI, Qwen Code, Goose ואחרים.",
   "mobile.server.customProviders.desktopOnly": "בשולחן העבודה בלבד",
-  "mobile.server.customProviders.agentsHint": "הוספה וניהול של סוכני ACP מתבצעים ב-OpenBot במחשב שמריץ את השרת הזה.",
+  "mobile.server.customProviders.agentsHint": "הוספה וניהול של סוכני ACP מתבצעים ב-BrewBot במחשב שמריץ את השרת הזה.",
   "mobile.server.customProviders.agentsCustomHint":
     "השרת מפעיל כל סוכן במחשב שלו, עם חשבון המשתמש שלו. יש להוסיף רק סוכן שנותנים בו אמון.",
   "mobile.server.customProviders.agentsRegistryHint":
-    "כאן אפשר להתקין סוכנים מרישום ACP. סוכן ACP מותאם מוסיפים ב-OpenBot במחשב שמריץ את השרת הזה.",
+    "כאן אפשר להתקין סוכנים מרישום ACP. סוכן ACP מותאם מוסיפים ב-BrewBot במחשב שמריץ את השרת הזה.",
   "mobile.server.customProviders.adding": "מוסיף",
   "mobile.server.customProviders.loading": "טוען ספקים מותאמים…",
   "mobile.server.customProviders.loadFailed": "לא ניתן לטעון את הספקים המותאמים של השרת הזה.",
@@ -1765,7 +1765,7 @@ export const messages = {
   "mobile.server.customProviders.idSavedHint": "אי אפשר לשנות את המזהה של נקודת קצה שמורה.",
   "mobile.server.customProviders.idPattern":
     "יש להשתמש באותיות קטנות באנגלית, במספרים, במקפים או בקווים תחתונים, ולהתחיל באות או במספר.",
-  "mobile.server.customProviders.idBuiltIn": "ב-OpenBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
+  "mobile.server.customProviders.idBuiltIn": "ב-BrewBot כבר יש ספק בשם {id}. יש לבחור מזהה אחר.",
   "mobile.server.customProviders.idTaken": "בשרת הזה כבר יש נקודת קצה בשם {id}. יש לבחור מזהה אחר.",
   "mobile.server.customProviders.baseUrl": "Base URL",
   "mobile.server.customProviders.baseUrlHint": "השרת פונה לכתובת הזו. 127.0.0.1 הוא המחשב של השרת, לא הטלפון הזה.",
@@ -1867,11 +1867,11 @@ export const messages = {
   "mobile.server.mcp.connected": { one: "מחובר · כלי אחד", two: "מחובר · שני כלים", other: "מחובר · {count} כלים" },
   "mobile.server.mcp.noTools":
     "מחובר, אבל השרת לא מציג כלים. יש לבדוק אילו כלים מופעלים בהגדרות של השירות עצמו ואז לבדוק שוב.",
-  "mobile.server.mcp.signInOnComputer": "שרת ה-MCP הזה דורש התחברות. יש להתחבר מ-OpenBot במחשב ואז לבדוק שוב.",
+  "mobile.server.mcp.signInOnComputer": "שרת ה-MCP הזה דורש התחברות. יש להתחבר מ-BrewBot במחשב ואז לבדוק שוב.",
   "mobile.server.mcp.signIn": "התחברות",
   "mobile.server.mcp.signInHere": "שרת MCP זה מבקש ממך להתחבר. הקש על התחברות ואז בדוק שוב.",
   "mobile.server.mcp.signInNotOffered":
-    "השרת הזה לא מאפשר ל-OpenBot להתחבר. שרת שמקבל מפתח בכתובת שלו או בכותרות לא צריך התחברות: הקש על בדיקת חיבור כדי לראות אם הוא מוצא את הכלים. אם הוא לא מוצא כלים, התחבר בדרך אחרת, למשל דרך שרת MCP מקומי.",
+    "השרת הזה לא מאפשר ל-BrewBot להתחבר. שרת שמקבל מפתח בכתובת שלו או בכותרות לא צריך התחברות: הקש על בדיקת חיבור כדי לראות אם הוא מוצא את הכלים. אם הוא לא מוצא כלים, התחבר בדרך אחרת, למשל דרך שרת MCP מקומי.",
   "mobile.server.mcp.signedInDescription": "{server} מחובר לשרת ה-MCP הזה.",
   "mobile.server.mcp.signOut": "התנתקות",
   "mobile.server.mcp.saveFailed": "לא ניתן לשמור את השינוי. אפשר לנסות שוב.",
@@ -1987,11 +1987,11 @@ export const messages = {
     "לבנייה הזו של BrewBot אין מנגנון עדכון. יש להתקין גרסה חדשה ב-{name}.",
   "mobile.server.update.restarting": "מופעל מחדש…",
   "mobile.server.update.loadFailed": "סטטוס העדכון של {name} לא נטען.",
-  "mobile.server.update.dialog.offerTitle": "עדכון {name} ל-OpenBot {version}",
+  "mobile.server.update.dialog.offerTitle": "עדכון {name} ל-BrewBot {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} משתמש ב-OpenBot {current}. הוא מוריד קודם את העדכון, ואז מופעל מחדש.",
+    "{name} משתמש ב-BrewBot {current}. הוא מוריד קודם את העדכון, ואז מופעל מחדש.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} משתמש ב-OpenBot {current}. העדכון הורד. {name} מופעל מחדש כדי להתקין אותו.",
+    "{name} משתמש ב-BrewBot {current}. העדכון הורד. {name} מופעל מחדש כדי להתקין אותו.",
   "mobile.server.update.dialog.waitIdleDescription": "ההפעלה מחדש ממתינה לסיום תורות של סוכנים והרצות של שגרות.",
   "mobile.server.update.dialog.updateNow": "עדכון עכשיו",
   "mobile.server.update.dialog.restartWhenIdle": "הפעלה מחדש כשאין פעילות",

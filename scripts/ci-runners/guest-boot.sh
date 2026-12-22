@@ -21,12 +21,12 @@ output_time() {
 report_job() {
   stage end
   if compgen -G "$RUNNER_DIR/_diag/Worker_*.log" > /dev/null; then
-    echo OPENBOT_CI_JOB_RAN
+    echo BREWBOT_CI_JOB_RAN
   else
-    echo OPENBOT_CI_NO_JOB
-    tail -n 8 "$RUNNER_OUT" 2>/dev/null | tr -cd '[:print:]\n' | sed 's/^/OPENBOT_CI_RUNNER_OUT /'
+    echo BREWBOT_CI_NO_JOB
+    tail -n 8 "$RUNNER_OUT" 2>/dev/null | tr -cd '[:print:]\n' | sed 's/^/BREWBOT_CI_RUNNER_OUT /'
   fi
-  echo "OPENBOT_CI_STAGES $STAGES$(job_start)$(output_time "Listening for Jobs" listen)"
+  echo "BREWBOT_CI_STAGES $STAGES$(job_start)$(output_time "Listening for Jobs" listen)"
 }
 trap 'report_job > /dev/ttyS1 2>&1 || true; sync; systemctl poweroff --force --force' EXIT
 

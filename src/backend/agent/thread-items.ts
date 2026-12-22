@@ -22,7 +22,7 @@ import {
   reportsMissingClaudeSession,
 } from "../agent-client";
 import { AppServerError } from "../app-server-client";
-import { OPENBOT_BROWSER_NAMESPACE } from "../browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "../browser-tools";
 import { piBrewBotToolName } from "../pi-mcp-names";
 import {
   bridgedToolName,
@@ -615,11 +615,11 @@ function isToolLoading(item: ThreadItem, brewBot: string | null): boolean {
 
 function browserTool(item: ThreadItem): string | null {
   const bridged = bridgedTool(item);
-  if (bridged) return bridged.namespace === OPENBOT_BROWSER_NAMESPACE ? bridged.tool : null;
+  if (bridged) return bridged.namespace === BREWBOT_BROWSER_NAMESPACE ? bridged.tool : null;
   if (item.type === "toolCall") {
     return /^mcp__openbot_browser__(.+)$/u.exec(getString(item, "name") ?? "")?.[1] ?? null;
   }
-  if (item.type !== "dynamicToolCall" || getString(item, "namespace") !== OPENBOT_BROWSER_NAMESPACE) return null;
+  if (item.type !== "dynamicToolCall" || getString(item, "namespace") !== BREWBOT_BROWSER_NAMESPACE) return null;
   return getString(item, "tool");
 }
 
@@ -775,7 +775,7 @@ export function toolEvidence(item: ThreadItem): string | null {
   );
   if (call.length === 0) return null;
   const tool = toolCallName(item);
-  const result = tool === `${OPENBOT_BROWSER_NAMESPACE}.snapshot` ? snapshotResultEvidence(item) : item;
+  const result = tool === `${BREWBOT_BROWSER_NAMESPACE}.snapshot` ? snapshotResultEvidence(item) : item;
   const evidence = RESULT_TEXT_KEYS.map((key) => result[key] ?? null);
   return createHash("sha256")
     .update(JSON.stringify([item.type, tool, call, evidence, toolFailed(item)]))
@@ -900,7 +900,7 @@ const TOOL_USAGE_ACTIVITIES: Readonly<Record<ToolUsageKind, AgentStepActivity>> 
   other: "working",
 };
 
-const READING_OPENBOT_TOOLS = new Set([
+const READING_BREWBOT_TOOLS = new Set([
   "search_memories",
   "list_memories",
   "read_local_skill",
@@ -915,7 +915,7 @@ export function toolActivity(item: ThreadItem, completed: boolean): AgentStepAct
   const brewBot = brewBotTool(item);
   if (brewBot === "send_message") return "delegating";
   if (brewBot === "web_search") return "searching";
-  if (READING_OPENBOT_TOOLS.has(brewBot ?? "")) return "reading";
+  if (READING_BREWBOT_TOOLS.has(brewBot ?? "")) return "reading";
   return TOOL_USAGE_ACTIVITIES[toolUsage(item)?.kind ?? "other"];
 }
 

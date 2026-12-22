@@ -7,7 +7,7 @@ import { z } from "zod";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const outputRoot = join(projectRoot, ".openbot-build/renderer-profile-e2e");
+const outputRoot = join(projectRoot, ".brewbot-build/renderer-profile-e2e");
 const reportPath = join(outputRoot, "report.json");
 const entry = join(outputRoot, "renderer-profile.mjs");
 const runId = randomUUID();

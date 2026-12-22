@@ -7,9 +7,9 @@ import type { AccountUsage, AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { UsageLimitGate } from "../src/backend/agent/usage-limit-gate";
 import { AgentStore } from "../src/backend/agent-store";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/usage-limit-blind-recheck-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/usage-limit-blind-recheck-e2e");
 const MINUTE = 60_000;
 
 interface CaseReport {
@@ -163,11 +163,11 @@ try {
   usage = weekly(0);
   start = now;
   await advanceUntil(() => !held(), 2 * 24 * 60 * MINUTE);
-  assert.equal(held(), false, "A reset outside OpenBot ends the hold.");
+  assert.equal(held(), false, "A reset outside BrewBot ends the hold.");
   const afterReset = minutesSince(start);
-  assert.ok(afterReset <= 60, `A reset outside OpenBot ends the hold within an hour: ${afterReset} minutes.`);
+  assert.ok(afterReset <= 60, `A reset outside BrewBot ends the hold within an hour: ${afterReset} minutes.`);
   report.cases.push({
-    name: "a reset outside OpenBot ends a read-blind hold within an hour",
+    name: "a reset outside BrewBot ends a read-blind hold within an hour",
     details: { reads: readTimes.length - readsBefore, minutesAfterReset: afterReset },
     passed: true,
   });

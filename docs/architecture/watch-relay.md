@@ -235,13 +235,13 @@ Decided by the developer on 2026-11-30: the Wear OS app has the same functions a
 app, and it works when the phone app is closed.
 
 - Build: the Gradle module `:wear` (`apps/mobile/wear`). `plugins/with-wear-app.js` adds it to the
-  generated `android/settings.gradle`. The package name is `run.openbot.mobile`, the same as the phone
+  generated `android/settings.gradle`. The package name is `run.brewbot.mobile`, the same as the phone
   app, and the release build uses the signing of the phone app, because the Data Layer connects only
   apps with the same package and signature. The version code is `100_000_000` plus the version code
   of the phone app ([versionCode ranges](../../apps/mobile/README.md#github-actions-google-play-release)). The EAS profile `wear-production` builds the AAB, and the Fastlane lane `wear`
   uploads it to `wear:internal` (internal) or `wear:alpha`. `com.google.android.wearable.standalone` is
   `false`, because the watch pairs only through the Android app.
-- Phone side: the Android part of the native module `OpenBotWatch`
+- Phone side: the Android part of the native module `BrewBotWatch`
   (`apps/mobile/modules/watch/android`) has the same JavaScript API as the iOS part.
   - Capabilities: the phone app declares `openbot_phone_app`, the watch app `openbot_wear_app`.
   - Command: the watch calls `MessageClient.sendRequest(node, "/openbot/watch/command", command)`.

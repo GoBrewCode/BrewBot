@@ -11,7 +11,7 @@ import PostalMime from "postal-mime";
 import type { StoredEmailAccount } from "../src/main/email/email-account-store";
 import { type ComposeInput, composeMessage, noTemplatePictures, SmtpPool } from "../src/main/email/email-send";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-bcc-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-bcc-e2e");
 const FROM = "anna@northwind.test";
 const TO = "jonas@fieldnotes.test";
 const CC = "lea@buildingsmall.test";

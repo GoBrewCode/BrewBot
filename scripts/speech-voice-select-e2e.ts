@@ -10,11 +10,11 @@ import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 declare global {
   interface Window {
-    openbot: BrewBotDesktopApi;
+    brewbot: BrewBotDesktopApi;
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/speech-voice-select-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/speech-voice-select-e2e");
 const t = translateFor("en");
 
 const instances = readDevInstanceRecords().filter(
@@ -42,7 +42,7 @@ function voiceName(voice: SpeechVoice): string {
 }
 
 async function savedVoice(page: Page): Promise<SpeechVoice> {
-  return (await page.evaluate(() => window.openbot.voice.getSpeechSettings())).voice;
+  return (await page.evaluate(() => window.brewbot.voice.getSpeechSettings())).voice;
 }
 
 function settingsTitle(page: Page) {
@@ -103,8 +103,8 @@ try {
   }
 } finally {
   await page.evaluate(async (voice) => {
-    const settings = await window.openbot.voice.getSpeechSettings();
-    await window.openbot.voice.setSpeechSettings({ ...settings, voice });
+    const settings = await window.brewbot.voice.getSpeechSettings();
+    await window.brewbot.voice.setSpeechSettings({ ...settings, voice });
   }, original);
   await session.close();
 }

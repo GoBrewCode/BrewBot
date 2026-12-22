@@ -8,10 +8,10 @@ import type { AgentEvent, ConversationMessage, ConversationSnapshot } from "@bre
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { turnStoppedNotice } from "../src/backend/agent/turn-lifecycle";
 import { AgentStore } from "../src/backend/agent-store";
+import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrewBotDatabase } from "../src/backend/openbot-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/stopped-notice-order-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/stopped-notice-order-e2e");
 const STOPPED = "turn-stopped";
 const NEXT = "turn-next";
 

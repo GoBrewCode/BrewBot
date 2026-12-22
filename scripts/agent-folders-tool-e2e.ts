@@ -12,7 +12,7 @@ import type { createAgentToolSchema } from "../src/backend/agent/profile-tools";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { completeLines } from "./complete-lines";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-folders-tool-e2e");
+const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-folders-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-folders-tool-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
@@ -21,14 +21,14 @@ const fakeLog = join(root, "codex.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { BrewBotDatabase } = await import("../src/backend/openbot-database");
+const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 const { createAgentFolders } = await import("../src/main/agent-folders");
@@ -343,8 +343,8 @@ try {
     folders: [root],
   });
   pass(
-    "A folder that holds OpenBot data is refused",
-    !withProtected.success && withProtected.text.includes("OpenBot data"),
+    "A folder that holds BrewBot data is refused",
+    !withProtected.success && withProtected.text.includes("BrewBot data"),
     withProtected.text,
   );
   const covered = await callFromChat("add a shared folder", chief.id, {

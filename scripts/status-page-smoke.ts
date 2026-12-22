@@ -13,7 +13,7 @@ const run = promisify(execFile);
 
 const ROOT = resolve(import.meta.dirname, "..");
 const APP = resolve(ROOT, "apps/status");
-const OUT = resolve(ROOT, ".openbot-build/status-page");
+const OUT = resolve(ROOT, ".brewbot-build/status-page");
 const WORK = resolve(OUT, "work");
 const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const browserExecutable = option("browser-executable");

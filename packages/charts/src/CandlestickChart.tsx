@@ -303,11 +303,11 @@ export function CandlestickChart(props: CandlestickChartProps) {
   );
 
   return (
-    <figure class="openbot-chart openbot-chart-candlestick" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="brewbot-chart brewbot-chart-candlestick" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader legend={props.legend === true} series={directions} />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="brewbot-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -327,7 +327,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="bars-vertical" />}>
           <Show when={layout().plotWidth > 0}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="brewbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <defs>
                 <FadeMask
                   id={`${id}-grid`}
@@ -341,7 +341,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
                 <For each={layout().yTicks} keyed={false}>
                   {(tick) => (
                     <line
-                      class="openbot-chart-grid-line"
+                      class="brewbot-chart-grid-line"
                       x1={layout().left}
                       x2={layout().left + layout().plotWidth}
                       y1={tick().position}
@@ -350,29 +350,29 @@ export function CandlestickChart(props: CandlestickChartProps) {
                   )}
                 </For>
               </g>
-              <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+              <g class={["brewbot-chart-hover", { "is-visible": isActive() }]}>
                 <line
-                  class="openbot-chart-crosshair"
+                  class="brewbot-chart-crosshair"
                   x1={hoverX()}
                   x2={hoverX()}
                   y1={MARGIN_TOP}
                   y2={layout().bottom}
                 />
               </g>
-              <g class="openbot-chart-candles">
+              <g class="brewbot-chart-candles">
                 <For each={shownCandles()} keyed={false}>
                   {(candle, index) => (
                     <g
-                      class={["openbot-chart-candle", { "is-dimmed": isDimmed(candle()) }]}
+                      class={["brewbot-chart-candle", { "is-dimmed": isDimmed(candle()) }]}
                       fill={colorOf(candle().up)}
                     >
                       <g
-                        class={{ "openbot-chart-candle-enter": entering() }}
+                        class={{ "brewbot-chart-candle-enter": entering() }}
                         style={{ "--chart-candle-delay": `${Math.round(index * stagger())}ms` }}
                       >
                         <Show when={candle().volumeTop !== null}>
                           <rect
-                            class="openbot-chart-candle-volume"
+                            class="brewbot-chart-candle-volume"
                             x={candle().x - candleWidth() / 2}
                             y={candle().volumeTop ?? layout().bottom}
                             width={candleWidth()}
@@ -381,7 +381,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
                           />
                         </Show>
                         <rect
-                          class="openbot-chart-candle-wick"
+                          class="brewbot-chart-candle-wick"
                           x={candle().x - WICK_WIDTH / 2}
                           y={candle().wickTop}
                           width={WICK_WIDTH}
@@ -391,7 +391,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
                           }}
                         />
                         <rect
-                          class="openbot-chart-candle-body"
+                          class="brewbot-chart-candle-body"
                           x={candle().x - candleWidth() / 2}
                           y={candle().bodyTop}
                           width={candleWidth()}
@@ -409,11 +409,11 @@ export function CandlestickChart(props: CandlestickChartProps) {
                 </For>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="brewbot-chart-labels" aria-hidden="true">
               <For each={layout().yTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class="openbot-chart-tick openbot-chart-tick-y"
+                    class="brewbot-chart-tick brewbot-chart-tick-y"
                     style={{ left: `${layout().left - LABEL_GAP}px`, top: `${tick().position}px` }}
                   >
                     {tick().label}
@@ -423,7 +423,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
               <For each={layout().xTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class={["openbot-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
+                    class={["brewbot-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
                     style={{
                       left: `${tick().position}px`,
                       top: `${layout().bottom + X_LABEL_OFFSET}px`,
@@ -435,7 +435,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
                 )}
               </For>
               <span
-                class={["openbot-chart-x-pill", { "is-visible": isActive() }]}
+                class={["brewbot-chart-x-pill", { "is-visible": isActive() }]}
                 style={{
                   left: `${hoverX()}px`,
                   top: `${layout().bottom + X_LABEL_OFFSET}px`,

@@ -147,7 +147,7 @@ function pendingText(customerId: string, vatId: string): string {
 }
 
 function invalidLaterText(customerId: string, vatId: string, source: string): string {
-  return `VAT check: ${source} says that VAT ID ${vatId} of customer ${customerId} is not valid, so OpenBot removed it and the customer now pays Polish VAT. Check the invoices that had reverse charge, and ask the customer to save a valid VAT ID.`;
+  return `VAT check: ${source} says that VAT ID ${vatId} of customer ${customerId} is not valid, so BrewBot removed it and the customer now pays Polish VAT. Check the invoices that had reverse charge, and ask the customer to save a valid VAT ID.`;
 }
 
 const standardRate = Effect.fn("BillingTax.standardRate")(function* (

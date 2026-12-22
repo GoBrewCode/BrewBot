@@ -1,13 +1,13 @@
 import { X_EXTENSION_URL } from "@brewbot/contracts/browser-extension-x";
-import { OPENBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta, siteUrlForPage } from "../lib/site-metadata";
+import { BREWBOT_X_HANDLE, type PageSocialImage, pageSocialImageMeta, siteUrlForPage } from "../lib/site-metadata";
 
-const EXTENSION_TITLE = "OpenBot for Chrome";
+const EXTENSION_TITLE = "BrewBot for Chrome";
 const EXTENSION_DESCRIPTION =
-  "Chat with your OpenBot agents beside any page. Add the OpenBot extension to Chrome from the Chrome Web Store.";
+  "Chat with your BrewBot agents beside any page. Add the BrewBot extension to Chrome from the Chrome Web Store.";
 
 const EXTENSION_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/chrome-extension.jpg",
-  alt: "One click away. OpenBot agents around a paper browser window",
+  alt: "One click away. BrewBot agents around a paper browser window",
 };
 
 function escapeAttribute(value: string): string {
@@ -43,14 +43,14 @@ export function extensionLinkResponse(request: Request): Response {
     `<link rel="canonical" href="${escapeAttribute(pageUrl)}">`,
     '<link rel="icon" href="/favicon.ico" sizes="any">',
     metaTag("property", "og:type", "website"),
-    metaTag("property", "og:site_name", "OpenBot"),
+    metaTag("property", "og:site_name", "BrewBot"),
     metaTag("property", "og:locale", "en_US"),
     metaTag("property", "og:url", pageUrl),
     metaTag("property", "og:title", EXTENSION_TITLE),
     metaTag("property", "og:description", EXTENSION_DESCRIPTION),
     ...imageTags.openGraph,
     metaTag("name", "twitter:card", "summary_large_image"),
-    metaTag("name", "twitter:site", OPENBOT_X_HANDLE),
+    metaTag("name", "twitter:site", BREWBOT_X_HANDLE),
     metaTag("name", "twitter:title", EXTENSION_TITLE),
     metaTag("name", "twitter:description", EXTENSION_DESCRIPTION),
     ...imageTags.twitter,
