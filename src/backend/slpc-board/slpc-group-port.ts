@@ -35,6 +35,7 @@ export interface SlpcGroupPort {
   group(channelId: string): SlpcGroup | null;
   taskForRequest(channelId: string, requestMessageId: string): SlpcGroupTask | null;
   task(channelId: string, taskId: string): SlpcGroupTask | null;
+  tasks(channelId: string): ReadonlyMap<string, SlpcGroupTask>;
   answer(channelId: string, taskId: string): string | null;
   open(channelId: string, request: SlpcGroupRequest): Effect.Effect<void, unknown>;
   stop(channelId: string, taskId: string, operationId: string): Effect.Effect<void, unknown>;
@@ -81,6 +82,9 @@ export function slpcGroupPort(channels: ChannelService, person: () => ChannelAct
     task(channelId, taskId) {
       const task = tasksOf(channelId).find((item) => item.id === taskId);
       return task ? toTask(task) : null;
+    },
+    tasks(channelId) {
+      return new Map(tasksOf(channelId).map((task) => [task.id, toTask(task)]));
     },
     answer(channelId, taskId) {
       const [latest] = channels.store

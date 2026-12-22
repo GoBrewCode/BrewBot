@@ -3353,7 +3353,15 @@ export class BrewBotToolRouter {
       return yield* handleSlpcBoardTool(
         params.tool,
         params.arguments,
-        { agentId: senderAgentId, name, channelId },
+        {
+          agentId: senderAgentId,
+          name,
+          channelId,
+          fromRemoteMember: this.#fromRemoteMember(senderAgentId, params.turnId),
+          externalChat:
+            Boolean(this.#messaging.store.linkForThread(executionThreadId)) ||
+            this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId),
+        },
         this.#slpcBoard(),
       );
     }

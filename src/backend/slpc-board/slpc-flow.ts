@@ -28,6 +28,10 @@ export interface SlpcFlowDependencies {
   readonly onError: (error: unknown) => void;
 }
 
+export interface SlpcApprovalRequest extends Omit<SlpcApproveInput, "channelId"> {
+  readonly channelId: string | null;
+}
+
 export interface SlpcApprovalOutcome {
   readonly itemId: number;
   readonly approved: boolean;
@@ -36,7 +40,7 @@ export interface SlpcApprovalOutcome {
 }
 
 export interface SlpcFlow {
-  approveItems(input: SlpcApproveInput, actor: string): Effect.Effect<SlpcApprovalOutcome[], SlpcBoardError>;
+  approveItems(input: SlpcApprovalRequest, actor: string): Effect.Effect<SlpcApprovalOutcome[], SlpcBoardError>;
   newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   askForChanges(
@@ -86,7 +90,7 @@ function goalInstruction(
 function qcInstruction(item: SlpcWorkItem, latest: string | null): string {
   return [
     itemInstruction(item, null),
-    latest === null ? null : `Latest activity: ${latest}`,
+    latest === null ? null : `Result: ${latest.slice("completed: ".length)}`,
     `Check the result against the acceptance criteria. Record your verdict with slpc_intervention on item #${item.id}.`,
   ]
     .filter((line): line is string => line !== null)
@@ -112,10 +116,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
   const failDispatch = (itemId: number, reason: string): Effect.Effect<void> =>
     Effect.gen(function* () {
       const detail = `dispatch failed: ${reason}`;
-      yield* attempt(() => {
-        if (store.lastActivityDetail(itemId) !== detail) store.note(itemId, SYSTEM_ACTOR, "updated", detail);
-      }).pipe(Effect.catch(() => Effect.void));
-      deps.changed();
+      const noted = yield* attempt(() => {
+        if (store.lastActivityDetail(itemId) === detail) return false;
+        store.note(itemId, SYSTEM_ACTOR, "updated", detail);
+        return true;
+      }).pipe(Effect.catch(() => Effect.succeed(false)));
+      if (noted) deps.changed();
     });
 
   const dispatch = (itemId: number): Effect.Effect<void> =>
@@ -162,13 +168,17 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           yield* failDispatch(item.id, "the group did not open a task");
           return;
         }
-        yield* attempt(() =>
+        const linked = yield* attempt(() =>
           withTransaction(deps.db, () => {
+            const latest = read(item.id);
+            if (latest === null || latest.approvedAt !== item.approvedAt || latest.state !== item.state) return false;
             store.setDispatch(item.id, task.id, null);
             for (const step of steps) store.transition(item.id, step, SYSTEM_ACTOR);
             store.note(item.id, SYSTEM_ACTOR, "assigned", `dispatched to agent ${assignee} as task ${task.id}`);
+            return true;
           }),
-        ).pipe(Effect.catch((error) => failDispatch(item.id, error.message)));
+        );
+        if (!linked) yield* cancelTask(item.channelId, task.id);
         deps.changed();
       } finally {
         inFlight.delete(itemId);
@@ -221,33 +231,40 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
   const reviewResults = (channelId: string) =>
     Effect.gen(function* () {
       if (port === null) return;
-      const items = yield* attempt(() => store.groupItems(channelId));
+      const items = (yield* attempt(() => store.groupItems(channelId))).filter((item) => item.rootTaskId !== null);
+      if (items.length === 0) return;
+      const tasks = port.tasks(channelId);
       for (const item of items) {
-        if (item.rootTaskId === null || CLOSED_OR_REMOVED.includes(item.state)) continue;
-        const task = port.task(channelId, item.rootTaskId);
-        if (task === null) continue;
+        const task = tasks.get(item.rootTaskId ?? "");
+        if (task === undefined) continue;
         if (OPEN_TASK_STATES.includes(task.state)) {
-          yield* attempt(() => {
-            if (item.taskOutcome !== null) store.setDispatch(item.id, item.rootTaskId, null);
-            if (item.state === "Blocked" || item.state === "Resolved") moveIfAllowed(item.id, "Active");
-          }).pipe(Effect.catch(() => Effect.void));
+          if (item.taskOutcome === null) continue;
+          yield* attempt(() =>
+            withTransaction(deps.db, () => {
+              store.setDispatch(item.id, item.rootTaskId, null);
+              if (item.state === "Blocked" || item.state === "Resolved") moveIfAllowed(item.id, "Active");
+              if (read(item.id)?.state !== "Resolved") store.setQcTask(item.id, null);
+            }),
+          );
+          deps.changed();
           continue;
         }
         if (!finished(task.state) || item.taskOutcome === task.state) continue;
         const outcome = { ...task, state: task.state };
-        yield* attempt(() => withTransaction(deps.db, () => applyTaskResult(channelId, item, outcome))).pipe(
-          Effect.catch(() => Effect.void),
-        );
+        yield* attempt(() => withTransaction(deps.db, () => applyTaskResult(channelId, item, outcome)));
+        deps.changed();
       }
     });
 
   const openQcTasks = (channelId: string) =>
     Effect.gen(function* () {
       if (port === null) return;
+      const items = (yield* attempt(() => store.groupItems(channelId))).filter(
+        (item) => item.state === "Resolved" && item.approvedAt !== null && !item.goal && item.qcTaskId === null,
+      );
+      if (items.length === 0 || port.group(channelId)?.archived !== false) return;
       const roles = yield* attempt(() => store.roles(channelId));
-      const items = yield* attempt(() => store.groupItems(channelId));
       for (const item of items) {
-        if (item.state !== "Resolved" || item.approvedAt === null || item.goal || item.qcTaskId !== null) continue;
         const reviewer = roles.find((entry) => entry.role === "qc" && entry.agentId !== item.assigneeAgentId);
         if (reviewer === undefined) continue;
         const resolvedBy = yield* attempt(() => store.resolvedActivityId(item.id));
@@ -256,7 +273,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           .open(channelId, {
             operationId,
             requestMessageId: operationId,
-            text: qcInstruction(item, yield* attempt(() => store.lastActivityDetail(item.id))),
+            text: qcInstruction(item, yield* attempt(() => store.lastActivityDetail(item.id, "completed: "))),
             recipientAgentId: reviewer.agentId,
           })
           .pipe(
@@ -264,14 +281,19 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             Effect.catch((cause) => Effect.succeed(cause instanceof Error ? cause.message : String(cause))),
           );
         if (failure !== null) {
-          yield* attempt(() => store.note(item.id, SYSTEM_ACTOR, "updated", `QC not opened: ${failure}`)).pipe(
-            Effect.catch(() => Effect.void),
-          );
+          const detail = `QC not opened: ${failure}`;
+          const noted = yield* attempt(() => {
+            if (store.lastActivityDetail(item.id) === detail) return false;
+            store.note(item.id, SYSTEM_ACTOR, "updated", detail);
+            return true;
+          });
+          if (noted) deps.changed();
           continue;
         }
         const task = port.taskForRequest(channelId, operationId);
-        if (task !== null)
-          yield* attempt(() => store.setQcTask(item.id, task.id)).pipe(Effect.catch(() => Effect.void));
+        if (task === null) continue;
+        yield* attempt(() => store.setQcTask(item.id, task.id));
+        deps.changed();
       }
     });
 
@@ -284,7 +306,6 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
       yield* reviewResults(channelId);
       yield* openQcTasks(channelId);
-      deps.changed();
     }).pipe(report);
 
   const approveOne = (
@@ -295,7 +316,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     const current = read(entry.itemId);
     if (current === null) throw new SlpcStoreError("error.slpc.missing", `Work item ${entry.itemId} does not exist.`);
     if (current.approvedAt !== null) return current;
-    if (channelId !== null && current.channelId !== channelId) {
+    if (current.channelId !== channelId) {
       throw new SlpcStoreError("error.slpc.invalid", "The work item is not in this group.");
     }
     if (current.updatedAt !== entry.updatedAt) {
@@ -351,7 +372,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const group = port?.group(input.channelId) ?? null;
       if (group === null || group.archived) return yield* Effect.fail(boardError("error.slpc.invalid"));
       const leadRole = yield* attempt(() => store.roles(input.channelId).find((entry) => entry.role === "lead"));
-      if (group.leadAgentId === null || leadRole === undefined)
+      if (leadRole === undefined || !group.members.some((member) => member.agentId === leadRole.agentId))
         return yield* Effect.fail(boardError("error.slpc.role"));
       const goalId = yield* attempt(() =>
         withTransaction(deps.db, () => {
@@ -418,7 +439,10 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const group = port?.group(input.channelId) ?? null;
       if (port === null || group === null || group.archived)
         return yield* Effect.fail(boardError("error.slpc.invalid"));
-      if (group.leadAgentId === null) return yield* Effect.fail(boardError("error.slpc.role"));
+      const leadAgentId = yield* attempt(
+        () => store.roles(input.channelId).find((entry) => entry.role === "lead")?.agentId ?? group.leadAgentId,
+      );
+      if (leadAgentId === null) return yield* Effect.fail(boardError("error.slpc.role"));
       const goal = yield* attempt(
         () =>
           store
@@ -427,7 +451,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             .at(-1) ?? null,
       );
       yield* port
-        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), group.leadAgentId)
+        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), leadAgentId)
         .pipe(Effect.catch(() => Effect.fail(boardError("error.slpc.invalid"))));
       yield* attempt(() =>
         store.addIntervention(
@@ -446,7 +470,6 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
       if (before.approvedAt !== null && after.approvedAt === null && before.rootTaskId !== null) {
         yield* attempt(() => {
-          store.setDispatch(after.id, null, null);
           store.note(after.id, actor, "updated", "approval cleared: the task that ran on the old text is cancelled");
         }).pipe(Effect.catch(() => Effect.void));
         if (after.channelId !== null) yield* cancelTask(after.channelId, before.rootTaskId);

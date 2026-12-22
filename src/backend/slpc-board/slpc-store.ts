@@ -464,7 +464,7 @@ export class SlpcStore {
     return databaseRows(
       this.#db
         .prepare(
-          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state <> 'Removed' ORDER BY id ASC`,
+          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state NOT IN ('Closed', 'Removed') ORDER BY id ASC`,
         )
         .all(channelId),
     ).map(itemFromRow);
@@ -496,11 +496,14 @@ export class SlpcStore {
     return row ? requiredNumberColumn(row, "id") : null;
   }
 
-  lastActivityDetail(id: number): string | null {
+  lastActivityDetail(id: number, prefix = ""): string | null {
     const row = databaseRow(
       this.#db
-        .prepare("SELECT detail FROM slpc_work_item_activity WHERE work_item_id = ? ORDER BY id DESC LIMIT 1")
-        .get(id),
+        .prepare(
+          `SELECT detail FROM slpc_work_item_activity WHERE work_item_id = ? AND substr(detail, 1, length(?)) = ?
+           ORDER BY id DESC LIMIT 1`,
+        )
+        .get(id, prefix, prefix),
     );
     return row ? requiredStringColumn(row, "detail") : null;
   }
@@ -629,7 +632,11 @@ export class SlpcStore {
 
   #clearApproval(current: SlpcWorkItem, actorName: string, at: string): void {
     if (current.approvedAt === null || current.goal) return;
-    this.#db.prepare("UPDATE slpc_work_items SET approved_at = NULL, approved_by = NULL WHERE id = ?").run(current.id);
+    this.#db
+      .prepare(
+        "UPDATE slpc_work_items SET approved_at = NULL, approved_by = NULL, root_task_id = NULL, task_outcome = NULL WHERE id = ?",
+      )
+      .run(current.id);
     this.#activity(current.id, actorName, "updated", at, "approval cleared");
   }
 

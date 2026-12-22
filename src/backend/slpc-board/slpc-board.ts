@@ -100,7 +100,7 @@ class SlpcBoard extends Context.Service<
               const item = yield* attempt(() => store.getItem(change.itemId ?? 0)?.item ?? null);
               if (item === null) return yield* Effect.fail(boardError("error.slpc.missing"));
               const [outcome] = yield* flow.approveItems(
-                { channelId: item.channelId ?? "", items: [{ itemId: item.id, updatedAt: item.updatedAt }] },
+                { channelId: item.channelId, items: [{ itemId: item.id, updatedAt: item.updatedAt }] },
                 actor,
               );
               if (outcome === undefined || !outcome.approved) {
@@ -133,6 +133,7 @@ class SlpcBoard extends Context.Service<
             const before = settings.get().enabled;
             const next = yield* settings.set({ enabled: input.enabled });
             if (before !== next.enabled) yield* changed;
+            if (!before && next.enabled) yield* flow.reconcileAll();
             return next;
           }),
           newGoal: Effect.fn("SlpcBoard.newGoal")(function* (input: SlpcNewGoalInput, actor: string) {
@@ -220,7 +221,8 @@ function applyChange(
       return { itemId: change.itemId, item };
     }
     case "intervention": {
-      if (change.type === "approval") throw new SlpcStoreError("error.slpc.approval", "error.slpc.approval");
+      if (change.type === "approval" && change.itemId !== null)
+        throw new SlpcStoreError("error.slpc.approval", "error.slpc.approval");
       store.addIntervention(
         {
           workItemId: change.itemId,

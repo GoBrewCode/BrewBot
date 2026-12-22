@@ -22,7 +22,7 @@ interface FakeTask {
 }
 
 class FakeGroups implements SlpcGroupPort {
-  readonly tasks = new Map<string, FakeTask>();
+  readonly known = new Map<string, FakeTask>();
   readonly opened = new Map<string, string>();
   readonly says: { channelId: string; text: string; recipientAgentId: string }[] = [];
   readonly stopped: string[] = [];
@@ -36,19 +36,25 @@ class FakeGroups implements SlpcGroupPort {
   }
 
   taskForRequest(channelId: string, requestMessageId: string): SlpcGroupTask | null {
-    const task = [...this.tasks.values()].find(
+    const task = [...this.known.values()].find(
       (candidate) => candidate.channelId === channelId && candidate.requestMessageId === requestMessageId,
     );
     return task ? view(task) : null;
   }
 
   task(channelId: string, taskId: string): SlpcGroupTask | null {
-    const task = this.tasks.get(taskId);
+    const task = this.known.get(taskId);
     return task && task.channelId === channelId ? view(task) : null;
   }
 
+  tasks(channelId: string): ReadonlyMap<string, SlpcGroupTask> {
+    return new Map(
+      [...this.known.values()].filter((item) => item.channelId === channelId).map((item) => [item.id, view(item)]),
+    );
+  }
+
   answer(_channelId: string, taskId: string): string | null {
-    return this.tasks.get(taskId)?.answer ?? null;
+    return this.known.get(taskId)?.answer ?? null;
   }
 
   open(channelId: string, request: SlpcGroupRequest): Effect.Effect<void, unknown> {
@@ -56,7 +62,7 @@ class FakeGroups implements SlpcGroupPort {
     if (!this.opened.has(request.operationId)) {
       const id = `task-${this.#next++}`;
       this.opened.set(request.operationId, id);
-      this.tasks.set(id, {
+      this.known.set(id, {
         id,
         channelId,
         state: "queued",
@@ -71,7 +77,7 @@ class FakeGroups implements SlpcGroupPort {
   }
 
   stop(channelId: string, taskId: string): Effect.Effect<void, unknown> {
-    const task = this.tasks.get(taskId);
+    const task = this.known.get(taskId);
     if (task && task.channelId === channelId && (task.state === "queued" || task.state === "running")) {
       task.state = "paused";
       this.stopped.push(taskId);
@@ -80,7 +86,7 @@ class FakeGroups implements SlpcGroupPort {
   }
 
   cancel(channelId: string, taskId: string): Effect.Effect<void, unknown> {
-    const task = this.tasks.get(taskId);
+    const task = this.known.get(taskId);
     if (task && task.channelId === channelId && (task.state === "paused" || task.state === "failed")) {
       task.state = "cancelled";
       this.cancelled.push(taskId);
@@ -94,7 +100,7 @@ class FakeGroups implements SlpcGroupPort {
   }
 
   finish(taskId: string, state: "completed" | "failed" | "cancelled", detail: string): void {
-    const task = this.tasks.get(taskId);
+    const task = this.known.get(taskId);
     if (!task) throw new Error(`no task ${taskId}`);
     task.state = state;
     if (state === "completed") task.answer = detail;
@@ -102,13 +108,13 @@ class FakeGroups implements SlpcGroupPort {
   }
 
   setState(taskId: string, state: FakeState): void {
-    const task = this.tasks.get(taskId);
+    const task = this.known.get(taskId);
     if (!task) throw new Error(`no task ${taskId}`);
     task.state = state;
   }
 
   tasksFor(recipient: string): FakeTask[] {
-    return [...this.tasks.values()].filter((task) => task.recipient === recipient);
+    return [...this.known.values()].filter((task) => task.recipient === recipient);
   }
 }
 
@@ -158,11 +164,15 @@ function group(id: string, lead: string | null, members: readonly string[]): Slp
   };
 }
 
-async function openBoard(port: SlpcGroupPort | null = groups, connection: DatabaseSync = db): Promise<SlpcBoardHandle> {
+async function openBoard(
+  port: SlpcGroupPort | null = groups,
+  connection: DatabaseSync = db,
+  changed: () => void = () => {},
+): Promise<SlpcBoardHandle> {
   const board = await Effect.runPromise(
     createSlpcBoard({
       database: { connection },
-      changed: () => {},
+      changed,
       now: () => new Date(Date.UTC(2026, 11, 23, 12, 0, tick++)),
       group: port,
       onError: (error) => {
@@ -288,7 +298,7 @@ describe("R-SW-12 goals and the split into child items", () => {
     await Effect.runPromise(board.setSettings({ enabled: false }));
 
     expect(await codeOf(board.newGoal({ channelId: GROUP, title: "Off" }, "you"))).toBe("error.slpc.off");
-    expect(groups.tasks.size).toBe(0);
+    expect(groups.known.size).toBe(0);
   });
 
   it("R-SW-12 a goal is refused for a group that does not exist and for a group without a lead", async () => {
@@ -471,7 +481,7 @@ describe("R-SW-13 approval by a person", () => {
     expect(
       await codeOf(board.approve({ channelId: GROUP, items: [{ itemId: item.id, updatedAt: item.updatedAt }] }, "you")),
     ).toBe("error.slpc.off");
-    expect(groups.tasks.size).toBe(0);
+    expect(groups.known.size).toBe(0);
   });
 
   it("R-SW-13 an approval with no member holding the item role is refused with error.slpc.assignee", async () => {
@@ -536,7 +546,7 @@ describe("R-SW-14 dispatch of approved items", () => {
     await approveOne(board, item.id);
     await approveOne(board, item.id);
 
-    expect(groups.tasks.size).toBe(1);
+    expect(groups.known.size).toBe(1);
   });
 
   it("R-SW-14 a crash after the task opened but before root_task_id was written opens no second task", async () => {
@@ -549,7 +559,7 @@ describe("R-SW-14 dispatch of approved items", () => {
     const restarted = await openBoard(groups);
     await Effect.runPromise(restarted.reconcileAll());
 
-    expect(groups.tasks.size).toBe(1);
+    expect(groups.known.size).toBe(1);
     expect(rootOf(item.id)).toBe(root);
   });
 
@@ -576,7 +586,7 @@ describe("R-SW-14 dispatch of approved items", () => {
     const restarted = await openBoard(groups);
     await Effect.runPromise(restarted.reconcileAll());
 
-    expect(groups.tasks.size).toBe(0);
+    expect(groups.known.size).toBe(0);
     expect(rootOf(item.id)).toBeNull();
   });
 
@@ -731,6 +741,88 @@ describe("R-SW-15 results return to the item", () => {
     expect(qc).toHaveLength(1);
     expect(qc[0]?.instruction).toContain("slpc_intervention");
     expect(detail.qcTaskId).toBe(qc[0]?.id ?? null);
+  });
+
+  it("R-SW-15 the QC task carries the written result, and a rerun that resolves again opens a new QC task", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Reworked twice");
+    await approveOne(board, item.id);
+    const root = rootOf(item.id) ?? "";
+    groups.finish(root, "completed", "first result");
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect(groups.tasksFor("bot-qc").map((entry) => entry.instruction)[0]).toContain("first result");
+
+    groups.setState(root, "running");
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect(await itemOf(board, item.id)).toMatchObject({ state: "Active", qcTaskId: null });
+    groups.finish(root, "completed", "second result");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    const reviews = groups.tasksFor("bot-qc");
+    expect(reviews).toHaveLength(2);
+    expect(reviews[1]?.instruction).toContain("second result");
+  });
+
+  it("R-SW-15 a reconcile with nothing new sends no change event", async () => {
+    let changes = 0;
+    const board = await openBoard(groups, db, () => {
+      changes += 1;
+    });
+    await withRoles(board);
+    const item = task("Task", "Quiet");
+    await approveOne(board, item.id);
+    groups.setState(rootOf(item.id) ?? "", "running");
+    await Effect.runPromise(board.reconcile(GROUP));
+    changes = 0;
+
+    await Effect.runPromise(board.reconcile(GROUP));
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect(changes).toBe(0);
+  });
+
+  it("R-SW-14 an edit removes the link to the old task in the same write, so a new approval opens a new task", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Edited");
+    await approveOne(board, item.id);
+    const first = rootOf(item.id);
+
+    store().update(item.id, { title: "Edited again" }, "you");
+    expect(rootOf(item.id)).toBeNull();
+    await approveOne(board, item.id);
+
+    expect(rootOf(item.id)).not.toBeNull();
+    expect(rootOf(item.id)).not.toBe(first);
+  });
+
+  it("R-SW-13 a person can still record an approval on an item without a group, and it opens no task", async () => {
+    const board = await openBoard();
+    const item = store().create({ type: "Task", title: "No group" }, "you");
+
+    const result = await Effect.runPromise(
+      board.apply(
+        { kind: "intervention", itemId: item.id, type: "approval", source: "human", description: "Fine" },
+        "you",
+      ),
+    );
+
+    expect(result.item?.approvedBy).toBe("you");
+    expect(groups.known.size).toBe(0);
+  });
+
+  it("R-SW-14 turning Harness on dispatches what waited", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Waited");
+    groups.refuseOpen = true;
+    await approveOne(board, item.id);
+    await Effect.runPromise(board.setSettings({ enabled: false }));
+    groups.refuseOpen = false;
+    await Effect.runPromise(board.setSettings({ enabled: true }));
+
+    expect(rootOf(item.id)).not.toBeNull();
   });
 
   it("R-SW-15 without a QC member in the group, a Resolved item gets no QC task", async () => {

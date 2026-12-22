@@ -207,12 +207,27 @@ function changeFor(tool: string, args: unknown): Effect.Effect<SlpcChange, SlpcT
   }
 }
 
+export interface SlpcToolCaller extends SlpcAgentCaller {
+  readonly fromRemoteMember: boolean;
+  readonly externalChat: boolean;
+}
+
 export function handleSlpcBoardTool(
   tool: string,
   args: unknown,
-  caller: SlpcAgentCaller,
+  caller: SlpcToolCaller,
   handle: SlpcBoardHandle | null,
 ): Effect.Effect<BrewBotToolResponse> {
+  if (caller.fromRemoteMember)
+    return Effect.succeed(
+      brewBotToolFailure(
+        "A team member's message cannot use the SLPC board. Ask an owner or admin to use the Harness page.",
+      ),
+    );
+  if (caller.externalChat)
+    return Effect.succeed(
+      brewBotToolFailure("The SLPC board does not work in an external chat. Use it in your own BrewBot chat."),
+    );
   if (!handle?.enabled()) return Effect.succeed(failure(SLPC_OFF_ERROR, "The SLPC board is off."));
   if (!SLPC_TOOL_NAMES.has(tool)) return Effect.succeed(failure("error.slpc.invalid", `Unknown tool ${tool}.`));
   return dispatch(tool, args, caller, handle).pipe(

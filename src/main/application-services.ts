@@ -3557,7 +3557,6 @@ export async function createApplicationServices({
   service.setSlpcResultsListener((channelId) => {
     void Effect.runPromise(slpcBoard.reconcile(channelId));
   });
-  void Effect.runPromise(slpcBoard.reconcileAll());
   slpcBoardHandle = slpcBoard;
   teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => {
     slpcBoardHandle = null;
@@ -5768,6 +5767,7 @@ export async function createApplicationServices({
         rosterLoaded: rosterLoaded.pipe(Effect.andThen(host.limitEarlierMemberMcpServers())),
         beforeProviderStart: Fiber.join(computerUseWarmUp).pipe(Effect.asVoid),
       });
+      Effect.runFork(slpcBoard.reconcileAll());
       if (quitting()) return;
       yield* eventsRuntime.start();
       yield* automation.sync();
