@@ -1,12 +1,19 @@
+import { Button } from "@brewbot/ui";
 import { SlpcBoardView } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
+import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import type { SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-model";
-import { onCleanup } from "solid-js";
+import { useText } from "@brewbot/ui/text";
+import { createSignal, onCleanup, Show } from "solid-js";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
 export function SlpcBoardScreen(props: { host: SlpcBoardHost; agents: readonly SlpcBoardAgent[] }) {
+  const { t } = useText();
   const board = createSlpcBoardController(props.host);
+  const [intakeOpen, setIntakeOpen] = createSignal(false);
   onCleanup(board.dispose);
+  const parents = () => board.items().map(({ id, title, type }) => ({ id, title, type }));
   return (
     <div class="slpc-board-window-page">
       <SlpcBoardView
@@ -22,7 +29,39 @@ export function SlpcBoardScreen(props: { host: SlpcBoardHost; agents: readonly S
         onFilterChange={board.setFilter}
         onPage={board.setPage}
         onSelectItem={(id) => board.select(id)}
+        actions={
+          <Button variant="outline" size="sm" onClick={() => setIntakeOpen(true)}>
+            {t("slpcBoard.intake.title")}
+          </Button>
+        }
+        detail={
+          <Show when={board.detail()}>
+            {(detail) => (
+              <SlpcSheet
+                detail={detail()}
+                agents={props.agents}
+                parents={parents()}
+                busy={board.busy()}
+                error={board.actionError()}
+                onClose={() => board.select(null)}
+                onApply={(change) => void board.apply(change)}
+              />
+            )}
+          </Show>
+        }
       />
+      <Show when={intakeOpen()}>
+        <SlpcIntakeDialog
+          parents={parents()}
+          busy={board.busy()}
+          error={board.actionError()}
+          onClose={() => setIntakeOpen(false)}
+          onSubmit={async (change) => {
+            const result = await board.apply(change);
+            if (result !== null) setIntakeOpen(false);
+          }}
+        />
+      </Show>
     </div>
   );
 }

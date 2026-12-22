@@ -179,6 +179,41 @@ describe("R-SB-13 slpc board page controller", () => {
     expect(board.busy()).toBe(false);
     board.dispose();
   });
+
+  it("R-SB-13 apply intake selects the new item and loads its detail", async () => {
+    const loaded: number[] = [];
+    const { port } = fakePort({
+      item: async (itemId) => {
+        loaded.push(itemId);
+        return detailOf(demoItem(itemId));
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    await board.apply({ kind: "intake", workType: "Task", summary: "Demo request", lane: "normal", createItem: true });
+    await flush();
+    expect(board.selected()).toBe(7);
+    expect(loaded).toContain(7);
+    expect(board.detail()?.item.id).toBe(7);
+    board.dispose();
+  });
+
+  it("R-SB-13 apply transition reloads list and detail", async () => {
+    const { port, calls } = fakePort();
+    const board = createSlpcBoardController(port);
+    board.select(1);
+    await flush();
+    const overviewBefore = calls.overview;
+    const itemsBefore = calls.items.length;
+    await board.apply({ kind: "transition", itemId: 1, state: "Closed" });
+    await flush();
+    expect(calls.apply).toEqual([{ kind: "transition", itemId: 1, state: "Closed" }]);
+    expect(calls.overview).toBeGreaterThan(overviewBefore);
+    expect(calls.items.length).toBeGreaterThan(itemsBefore);
+    expect(board.selected()).toBe(1);
+    expect(board.detail()?.item.id).toBe(1);
+    board.dispose();
+  });
 });
 
 describe("R-SB-13 slpc board rail button", () => {
