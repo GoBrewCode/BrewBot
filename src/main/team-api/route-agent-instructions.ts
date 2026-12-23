@@ -4,7 +4,7 @@ import {
   AGENT_INSTRUCTIONS_ROUTES,
 } from "@brewbot/contracts/team-protocol/agent-instructions-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { AgentInstructionsRefusedError } from "../agent-instructions-files";
+import { AgentInstructionsRefusedError } from "../agents/agent-instructions-files";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

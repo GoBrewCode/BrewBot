@@ -55,9 +55,9 @@ in `released-schemas/releases.json`, and the migration harness upgrades them.
 
 ### The migration harness
 
-`released-schema-upgrade-migration.test.ts` upgrades the database of every shipped release to the
+`migration-tests/released-schema-upgrade-migration.test.ts` upgrades the database of every shipped release to the
 latest version: the new-install schema and the upgraded schema of each release, and each shipped
-version that this build's migrations make. The harness (`migration-harness.ts`) puts rows in every
+version that this build's migrations make. The harness (`migration-tests/migration-harness.ts`) puts rows in every
 table, and the test checks that each row is kept or changed as the migration says. It also checks that
 `integrity_check`, `foreign_key_check` and the full-text index are clean, that the schema is the same as
 a new install's, and that a second start changes nothing.
@@ -67,7 +67,7 @@ a new install's, and that a second start changes nothing.
   file. After a release that does, the `Released database schemas` job of CI fails (`--check`) until you run
   `bun scripts/released-schema-fixtures.ts`. Do not edit the file by hand.
 - A migration that changes, moves or deletes rows adds a function for its version to `ROW_CHANGES` in
-  `migration-harness.ts`. The function makes the same change on the rows that the test read before the
+  `migration-tests/migration-harness.ts`. The function makes the same change on the rows that the test read before the
   upgrade. A row that only a new value can trigger (an active session, a repeated event) goes in
   `ROW_VALUES`. Without these, the test fails on the changed rows; do not loosen the comparison.
 - A new table gets generic rows from its columns and CHECK rules. Add a `ROW_VALUES` entry only when a
@@ -126,7 +126,7 @@ directory touches `apps/auth-api/migrations/`.
 
 ## Size
 
-`mailbox-store.ts` owns mailbox state and database writes. `attachment-files.ts` owns draft and
+`mailbox/mailbox-store.ts` owns mailbox state and database writes. `mailbox/attachment-files.ts` owns draft and
 transfer file operations; it must not import `MailboxStore` or write database state. Keep the staged
 generated-attachment map in the store. Apply it to mailbox state only after the atomic conversation
 and mailbox commit succeeds. Keep deletion-outbox completion in the store, after file removal.

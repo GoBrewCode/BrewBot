@@ -27,9 +27,9 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
+const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/providers/provider-drivers");
 
 const FAKE_OPENCODE = `#!/usr/bin/env node
 const fs = require("node:fs");

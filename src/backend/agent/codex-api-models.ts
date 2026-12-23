@@ -5,10 +5,10 @@ import { join } from "node:path";
 import { isAgentModel } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
-import { CodexAppServerClient } from "../app-server-client";
-import { isMissingFileError } from "../file-errors";
 import { decodeCodexAccountReadResult, decodeRecordResponse, getArray, getRecord, getString } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
+import { CodexAppServerClient } from "../providers/codex/app-server-client";
+import { isMissingFileError } from "../storage/file-errors";
 import { codexOpenaiModelsUrl } from "./codex-model-source";
 
 const logger = createBrewBotLogger("codex-api-models");

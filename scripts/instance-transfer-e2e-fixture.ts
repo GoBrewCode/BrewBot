@@ -8,9 +8,9 @@ import {
   type HostTurnLimitsInput,
 } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import { type InstanceTransferOptions, InstanceTransferService } from "../src/main/instance-transfer-service";
-import { LocalSkillFailure } from "../src/main/local-skill-library";
-import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-service";
+import { LocalSkillFailure } from "../src/main/skills/local-skill-library";
+import { SkillMarketplaceFailure } from "../src/main/skills/skill-marketplace-service";
+import { type InstanceTransferOptions, InstanceTransferService } from "../src/main/transfer/instance-transfer-service";
 
 function unexpected(operation: string): Error {
   return new Error(`Unexpected boundary call: ${operation}`);

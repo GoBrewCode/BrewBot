@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { TeamStore } from "../src/main/team-store";
-import { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
-import { TeamWebRtcHostGateway } from "../src/main/team-webrtc-host-gateway";
+import { TeamStore } from "../src/main/host/team-store";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import { TeamWebRtcBridge } from "../src/main/team-webrtc/team-webrtc-bridge";
+import { TeamWebRtcHostGateway } from "../src/main/team-webrtc/team-webrtc-host-gateway";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/host-signal-home-follow-e2e");
 const HOST_ID = "host-signal-home-follow-e2e";

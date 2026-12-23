@@ -3,7 +3,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { PiAgentClient } from "../src/backend/pi-client";
+import { PiAgentClient } from "../src/backend/providers/pi/pi-client";
 
 const fakePiSource = String.raw`
 const fs = require("node:fs");

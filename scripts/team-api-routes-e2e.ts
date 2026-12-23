@@ -904,133 +904,133 @@ import { GeminiLiveVoice } from "../src/backend/agent/gemini-live-voice";
 import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../src/backend/agent/inactive-attention-request";
 import type { LiveVoiceRelayed, LiveVoiceReply } from "../src/backend/agent/live-voice";
 import { SteerUnsupportedError } from "../src/backend/agent/queue-controls";
-import { fixedContextCompaction } from "../src/backend/agent-client";
-import { AgentMemorySelectionError } from "../src/backend/agent-memory-store";
+import { fixedContextCompaction } from "../src/backend/providers/agent-client";
+import { AgentMemorySelectionError } from "../src/backend/memory/agent-memory-store";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { AgentThreadLimitError } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentWaitError } from "../src/backend/agent-waits/agent-wait-store";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
-import type { BrowserTabSession } from "../src/backend/browser-state";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
-import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversation-search";
-import { CustomWidgetRefresher } from "../src/backend/custom-widget-refresher";
-import { CUSTOM_WIDGETS_FILE, CustomWidgetStore } from "../src/backend/custom-widget-store";
-import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboard-pages-store";
-import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
+import type { BrowserTabSession } from "../src/backend/browser/browser-state";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
+import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversations/conversation-search";
+import { CustomWidgetRefresher } from "../src/backend/dashboards/custom-widget-refresher";
+import { CUSTOM_WIDGETS_FILE, CustomWidgetStore } from "../src/backend/dashboards/custom-widget-store";
+import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboards/dashboard-pages-store";
+import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { FollowUps } from "../src/backend/follow-ups/service";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/library-folders-store";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import { MessageDeleteRefused } from "../src/backend/message-delete";
-import { MessagePinRefused } from "../src/backend/message-pins";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { MessageDeleteRefused } from "../src/backend/conversations/message-delete";
+import { MessagePinRefused } from "../src/backend/conversations/message-pins";
 import { MessagingOperationFailed } from "../src/backend/messaging/messaging-service";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { canConfineProcesses } from "../src/backend/process-confinement";
+import { canConfineProcesses } from "../src/backend/processes/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
-import type { OwnedRoutineRecord } from "../src/backend/routine-store";
-import { TeamChatStore } from "../src/backend/team-chat-store";
+import type { OwnedRoutineRecord } from "../src/backend/routines/routine-store";
+import { TeamChatStore } from "../src/backend/conversations/team-chat-store";
 import {
   resolveSharedFile as resolveSharedFileOnDisk,
   resolveWorkspaceFile as resolveWorkspaceFileOnDisk,
 } from "../src/backend/workspace-paths";
-import { HostAccountActivity } from "../src/main/account-activity-reporter";
-import { type AgentAccessState, otherMembersAgentIds } from "../src/main/agent-access-store";
-import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
-import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
-import { createAgentFolders } from "../src/main/agent-folders";
+import { HostAccountActivity } from "../src/main/account/account-activity-reporter";
+import { type AgentAccessState, otherMembersAgentIds } from "../src/main/agents/agent-access-store";
+import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
+import { createAgentDefaultsSettings } from "../src/main/agents/agent-defaults-settings";
+import { createAgentFolders } from "../src/main/agents/agent-folders";
 import { handleExternalMemoryTool } from "../src/backend/agent/external-memory";
-import { createAgentHostSettings } from "../src/main/agent-host-settings";
-import { AgentImportService } from "../src/main/agent-import-service";
-import { createAgentInstructionsFiles } from "../src/main/agent-instructions-files";
-import { AgentNotificationLevelStore } from "../src/main/agent-notification-level-store";
+import { createAgentHostSettings } from "../src/main/agents/agent-host-settings";
+import { AgentImportService } from "../src/main/transfer/agent-import-service";
+import { createAgentInstructionsFiles } from "../src/main/agents/agent-instructions-files";
+import { AgentNotificationLevelStore } from "../src/main/agents/agent-notification-level-store";
 import {
   type BitwardenCliRunner,
   BitwardenConnectorService,
   BitwardenKeyIdBackfillError,
-} from "../src/main/bitwarden-connector-service";
-import { BitwardenConnectorStore } from "../src/main/bitwarden-connector-store";
-import { createBrowserProfileService } from "../src/main/browser-profile-service";
-import { BrowsingMemoryPreferenceStore } from "../src/main/browsing-memory-preference-store";
-import { BusyMessageModePreferenceStore } from "../src/main/busy-message-mode-preference-store";
+} from "../src/main/password-managers/bitwarden-connector-service";
+import { BitwardenConnectorStore } from "../src/main/password-managers/bitwarden-connector-store";
+import { createBrowserProfileService } from "../src/main/browser/browser-profile-service";
+import { BrowsingMemoryPreferenceStore } from "../src/main/preferences/browsing-memory-preference-store";
+import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 import {
   backgroundCompactionControl,
   createBackgroundCompactionPreferenceStore,
-} from "../src/main/background-compaction-preference-store";
+} from "../src/main/preferences/background-compaction-preference-store";
 import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
-} from "../src/main/cache-expiry-compaction-preference-store";
-import { createChannelFolders } from "../src/main/channel-folders";
+} from "../src/main/preferences/cache-expiry-compaction-preference-store";
+import { createChannelFolders } from "../src/main/agents/channel-folders";
 import {
   claudeCompactWindowControl,
   createClaudeCompactWindowPreferenceStore,
-} from "../src/main/claude-compact-window-preference-store";
+} from "../src/main/preferences/claude-compact-window-preference-store";
 import {
   claudeUserSetupControl,
   createClaudeUserSetupPreferenceStore,
-} from "../src/main/claude-user-setup-preference-store";
-import { ClientBrowserHub } from "../src/main/client-browser-hub";
-import { ClientComputerHub } from "../src/main/client-computer-hub";
+} from "../src/main/preferences/claude-user-setup-preference-store";
+import { ClientBrowserHub } from "../src/main/browser/client-browser-hub";
+import { ClientComputerHub } from "../src/main/computer-use/client-computer-hub";
 import {
   contextCompactionSizesControl,
   createContextCompactionSizesPreferenceStore,
-} from "../src/main/context-compaction-sizes-preference-store";
-import { createCustomProviderChanges } from "../src/main/custom-provider-changes";
-import { CustomProviderStore } from "../src/main/custom-provider-store";
-import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboard-page-publisher";
-import { withPageTheme } from "../src/main/dashboard-page-static";
-import { DashboardPagesService } from "../src/main/dashboard-pages-service";
-import { DashboardService } from "../src/main/dashboard-service";
+} from "../src/main/preferences/context-compaction-sizes-preference-store";
+import { createCustomProviderChanges } from "../src/main/providers/custom-provider-changes";
+import { CustomProviderStore } from "../src/main/providers/custom-provider-store";
+import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboards/dashboard-page-publisher";
+import { withPageTheme } from "../src/main/dashboards/dashboard-page-static";
+import { DashboardPagesService } from "../src/main/dashboards/dashboard-pages-service";
+import { DashboardService } from "../src/main/dashboards/dashboard-service";
 import { createEmailService } from "../src/main/email/email-service";
-import { githubSkillSource } from "../src/main/github-skill-source";
-import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/google-apps-allowance";
-import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/host-agent-limit-preference-store";
-import type { HostEventsApi } from "../src/main/host-events-api";
-import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "../src/main/host-signal-home";
-import { HostTurnLimitsPreferenceStore } from "../src/main/host-turn-limits-preference-store";
-import { HostVoiceModelService, type VoiceModels } from "../src/main/host-voice-model";
-import { HostedSiteFailure } from "../src/main/hosted-site-service";
+import { githubSkillSource } from "../src/main/skills/github-skill-source";
+import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/mcp/google-apps-allowance";
+import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/preferences/host-agent-limit-preference-store";
+import type { HostEventsApi } from "../src/main/host-events/host-events-api";
+import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "../src/main/signal/host-signal-home";
+import { HostTurnLimitsPreferenceStore } from "../src/main/preferences/host-turn-limits-preference-store";
+import { HostVoiceModelService, type VoiceModels } from "../src/main/voice/host-voice-model";
+import { HostedSiteFailure } from "../src/main/dashboards/hosted-site-service";
 import {
   INSTANCE_TRANSFER_FORMAT,
   INSTANCE_TRANSFER_MANIFEST,
   INSTANCE_TRANSFER_VERSION,
-} from "../src/main/instance-transfer-manifest";
-import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/library-folders-service";
-import { LocalSkillLibrary } from "../src/main/local-skill-library";
-import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/machine-alerts";
+} from "../src/main/transfer/instance-transfer-manifest";
+import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/files/library-folders-service";
+import { LocalSkillLibrary } from "../src/main/skills/local-skill-library";
+import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/diagnostics/machine-alerts";
 import {
   createMediaApprovalCreditsPreferenceStore,
   mediaApprovalCreditsControl,
-} from "../src/main/media-approval-credits-preference-store";
-import { MemoryReviewPreferenceStore } from "../src/main/memory-review-preference-store";
-import { ModelReleaseCatalog, ModelVisibility } from "../src/main/model-visibility";
-import { NearOperationError } from "../src/main/near-wallet-effects";
-import { NearMemberSigning } from "../src/main/near-wallet-service";
-import { NotificationRulesStore } from "../src/main/notification-rules-store";
+} from "../src/main/preferences/media-approval-credits-preference-store";
+import { MemoryReviewPreferenceStore } from "../src/main/preferences/memory-review-preference-store";
+import { ModelReleaseCatalog, ModelVisibility } from "../src/main/providers/model-visibility";
+import { NearOperationError } from "../src/main/wallets/near-wallet-effects";
+import { NearMemberSigning } from "../src/main/wallets/near-wallet-service";
+import { NotificationRulesStore } from "../src/main/notifications/notification-rules-store";
 import type { PasswordManagerDriver } from "../src/main/password-managers/driver";
 import { PasswordManagersService } from "../src/main/password-managers/password-managers-service";
 import {
   createPromptSuggestionsPreferenceStore,
   promptSuggestionsControl,
-} from "../src/main/prompt-suggestions-preference-store";
-import { ProviderAccountsHost } from "../src/main/provider-accounts-host";
-import { ProviderCredentialStore } from "../src/main/provider-credential-store";
+} from "../src/main/preferences/prompt-suggestions-preference-store";
+import { ProviderAccountsHost } from "../src/main/providers/provider-accounts-host";
+import { ProviderCredentialStore } from "../src/main/credentials/provider-credential-store";
 import {
   createProviderEnvironmentPreferenceStore,
   providerEnvironmentControl,
   providerEnvironmentSecret,
-} from "../src/main/provider-environment-store";
-import { RemoteChatContentPreferenceStore } from "../src/main/remote-chat-content-preference-store";
-import { downloadTransferInParts, uploadTransferInParts } from "../src/main/remote-instance-transfer-chunks";
-import { RemoteRequestError } from "../src/main/remote-server-errors";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { ServerSharedInstructionsPreferenceStore } from "../src/main/server-shared-instructions-preference-store";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
-import { SkillLearningPreferenceStore } from "../src/main/skill-learning-preference-store";
-import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skill-marketplace-service";
+} from "../src/main/providers/provider-environment-store";
+import { RemoteChatContentPreferenceStore } from "../src/main/preferences/remote-chat-content-preference-store";
+import { downloadTransferInParts, uploadTransferInParts } from "../src/main/remote-servers/remote-instance-transfer-chunks";
+import { RemoteRequestError } from "../src/main/remote-servers/remote-server-errors";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import { ServerSharedInstructionsPreferenceStore } from "../src/main/preferences/server-shared-instructions-preference-store";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
+import { SkillLearningPreferenceStore } from "../src/main/preferences/skill-learning-preference-store";
+import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skills/skill-marketplace-service";
 import type {
   TeamApiAgentAccess,
   TeamApiAgents,
@@ -1049,14 +1049,14 @@ import { WEBRTC_FRAME_BODY_BUDGET } from "../src/main/team-api/request-helpers";
 import { visiblePeerChannelsByIds } from "../src/main/team-api/route-channels";
 import type { TeamApiGeminiLiveVoice } from "../src/main/team-api/route-gemini-live-voice";
 import { peerSidebarPins } from "../src/main/team-api/route-sidebar-pins";
-import { TeamApiServer } from "../src/main/team-api-server";
-import { TeamStore } from "../src/main/team-store";
-import { VaultInputError } from "../src/main/vault-inputs";
-import { VaultService } from "../src/main/vault-service";
-import { VaultStore } from "../src/main/vault-store";
-import { createVoiceAudioPreferenceStore, voiceAudioControl } from "../src/main/voice-audio-preference-store";
-import { VoiceOperationError } from "../src/main/voice-model-service";
-import { visibleWatchChannels } from "../src/main/watch-relay-commands";
+import { TeamApiServer } from "../src/main/team-api/team-api-server";
+import { TeamStore } from "../src/main/host/team-store";
+import { VaultInputError } from "../src/main/vault/vault-inputs";
+import { VaultService } from "../src/main/vault/vault-service";
+import { VaultStore } from "../src/main/vault/vault-store";
+import { createVoiceAudioPreferenceStore, voiceAudioControl } from "../src/main/voice/voice-audio-preference-store";
+import { VoiceOperationError } from "../src/main/voice/voice-model-service";
+import { visibleWatchChannels } from "../src/main/watch/watch-relay-commands";
 import { CODEX_FILE_CHANGE_PATH, codexFileChangeApproval } from "./file-change-approval-target-e2e";
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 

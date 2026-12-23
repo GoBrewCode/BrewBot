@@ -16,7 +16,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/finish-check-live-bench");
 const REQUEST_TIMEOUT_MS = 15 * 60_000;

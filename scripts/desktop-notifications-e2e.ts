@@ -28,9 +28,9 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import type { NotificationRelayRequest } from "../src/main/push-notifications";
+import type { NotificationRelayRequest } from "../src/main/notifications/push-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/desktop-notifications-e2e");
 const APP_VERSION = "0.0.0-e2e";
@@ -132,11 +132,13 @@ plugin({
     }));
   },
 });
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
-const { desktopRulesAgentEventLevel, desktopShowsAgentEvent } = await import("../src/main/desktop-notifications");
-const { PushNotificationService } = await import("../src/main/push-notifications");
-const { notificationRulesQuietAgents } = await import("../src/main/notification-rule-filters");
+const { desktopRulesAgentEventLevel, desktopShowsAgentEvent } = await import(
+  "../src/main/notifications/desktop-notifications"
+);
+const { PushNotificationService } = await import("../src/main/notifications/push-notifications");
+const { notificationRulesQuietAgents } = await import("../src/main/notifications/notification-rule-filters");
 const { BrowserWindow } = await import("electron");
 const mainWindow = new BrowserWindow();
 

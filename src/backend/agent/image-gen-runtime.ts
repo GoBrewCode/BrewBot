@@ -8,10 +8,10 @@ import {
 import { isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit, Fiber, Result, Schema, Scope, Semaphore } from "effect";
-import { newAssistantMessage } from "../conversation-snapshots";
+import { newAssistantMessage } from "../conversations/conversation-snapshots";
 import { causeHelpers } from "../effect-boundary";
-import { type ImageSize, imageSize, imageSizeOfBytes } from "../image-size";
-import type { MailboxStore } from "../mailbox-store";
+import { type ImageSize, imageSize, imageSizeOfBytes } from "../mailbox/image-size";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import { getString, type ThreadItem } from "../protocol";
 import type { ConversationRuntime } from "./conversation-runtime";
 import {

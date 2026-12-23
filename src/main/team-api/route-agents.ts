@@ -45,8 +45,8 @@ import type { AgentDuplicationFailed } from "../../backend/agent/duplication-gat
 import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../../backend/agent/inactive-attention-request";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseSidebarLayoutAction } from "../ipc/agent-inputs";
-import type { ModelVisibility } from "../model-visibility";
-import { VaultInputError } from "../vault-inputs";
+import type { ModelVisibility } from "../providers/model-visibility";
+import { VaultInputError } from "../vault/vault-inputs";
 import type {
   TeamApiAgents,
   TeamApiDashboard,

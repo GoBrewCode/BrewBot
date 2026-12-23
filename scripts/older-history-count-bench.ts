@@ -5,12 +5,12 @@ import { join, resolve } from "node:path";
 import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { refreshThreadOrder } from "../src/backend/database/thread-message-order";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 function option(name: string): string | undefined {
   return process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);

@@ -9,8 +9,11 @@ import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import lockValue from "../native-runtime.lock.json";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ProviderRuntimeFailure } from "../src/main/provider-runtime-effects";
-import { ProviderRuntimeManager, type ProviderRuntimeManagerOptions } from "../src/main/provider-runtime-manager";
+import { ProviderRuntimeFailure } from "../src/main/providers/provider-runtime-effects";
+import {
+  ProviderRuntimeManager,
+  type ProviderRuntimeManagerOptions,
+} from "../src/main/providers/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-update-retry-e2e");

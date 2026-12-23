@@ -23,10 +23,9 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets, redactText } from "@brewbot/logging";
 import { Effect, Result } from "effect";
 import { wokenWaitsPromptText } from "../agent-waits/agent-waits";
-import { attachmentCall } from "../attachment-effects";
 import type { FollowUps } from "../follow-ups/service";
-import { homeSkillRoot, homeSkillTagSlug } from "../home-skills";
-import type { DeliveryContext } from "../mailbox-store";
+import { attachmentCall } from "../mailbox/attachment-effects";
+import type { DeliveryContext } from "../mailbox/mailbox-store";
 import { QUIET_ANSWER } from "../messaging/messaging-prompt";
 import { isCompactCommand, isSlashCommand } from "../slash-command";
 import {
@@ -39,6 +38,7 @@ import {
 } from "./brewbot-personality";
 import { userComputerTurnNote } from "./client-computer-tools";
 import { deliveryObservations } from "./feedback-observations";
+import { homeSkillRoot, homeSkillTagSlug } from "./home-skills";
 import type { LiveVoiceRelayed } from "./live-voice";
 import { closedQuestionsNote } from "./prompts";
 import { quietRoutineRun, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";

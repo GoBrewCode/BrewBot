@@ -56,8 +56,8 @@ import {
 import { MODEL_STEERING_CAPABILITY, MODEL_STEERING_ROUTES } from "@brewbot/contracts/team-protocol/model-steering-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { AgentNotFoundError } from "../agent-admin-settings";
-import { MemorySourceAccountError } from "../agent-host-settings";
+import { AgentNotFoundError } from "../agents/agent-admin-settings";
+import { MemorySourceAccountError } from "../agents/agent-host-settings";
 import { EmailError } from "../email/email-operations";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

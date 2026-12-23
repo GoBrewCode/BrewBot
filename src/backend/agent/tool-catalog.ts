@@ -2,12 +2,12 @@ import type { AgentProviderId } from "@brewbot/contracts/agent-providers";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { z } from "zod";
-import { BREWBOT_DYNAMIC_TOOLS, BREWBOT_TOOL_DEFINITIONS } from "../brewbot-tools";
-import { BREWBOT_BROWSER_NAMESPACE, BROWSER_DYNAMIC_TOOLS, BROWSER_TOOL_DEFINITIONS } from "../browser-tools";
-import { CHANNEL_TOOL_DEFINITIONS } from "../channel-tools";
-import type { DynamicToolNamespace } from "../local-mcp-bridge";
+import { BREWBOT_BROWSER_NAMESPACE, BROWSER_DYNAMIC_TOOLS, BROWSER_TOOL_DEFINITIONS } from "../browser/browser-tools";
+import { CHANNEL_TOOL_DEFINITIONS } from "../channels/channel-tools";
+import type { DynamicToolNamespace } from "../mcp/local-mcp-bridge";
 import { type DynamicToolCallParams, isRecord, qualifiedToolName } from "../protocol";
 import { advertisedJsonSchema } from "./advertised-json-schema";
+import { BREWBOT_DYNAMIC_TOOLS, BREWBOT_TOOL_DEFINITIONS } from "./brewbot-tools";
 import { nullStructuredItemPaths, withSchemaTypes } from "./schema-typed-arguments";
 import { toolGuidance } from "./tool-guidance";
 

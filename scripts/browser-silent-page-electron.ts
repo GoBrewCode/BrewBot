@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, BrowserWindow, type WebContents, webContents } from "electron";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   argument,

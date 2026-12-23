@@ -9,7 +9,7 @@ import {
   LIVE_ACTIVITY_PUSH_ROUTES,
 } from "@brewbot/contracts/team-protocol/live-activity-push-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import type { LiveActivityPushService } from "../live-activity-push";
+import type { LiveActivityPushService } from "../notifications/live-activity-push";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { markerExclusionsForCapabilities, readJson } from "./request-helpers";

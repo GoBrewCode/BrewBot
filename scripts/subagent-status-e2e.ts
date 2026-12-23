@@ -8,7 +8,7 @@ import { redactText } from "@brewbot/logging";
 import { notificationForAgentEvent } from "@brewbot/team-client/agent-notifications";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { desktopAgentEventLevel } from "../src/main/desktop-notifications";
+import { desktopAgentEventLevel } from "../src/main/notifications/desktop-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/subagent-status-e2e");
 const BACKGROUND_MS = 1_500;
@@ -29,7 +29,7 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface Report {

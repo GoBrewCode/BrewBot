@@ -11,7 +11,7 @@ import { AgentTasks, AgentThreadLimitError, IDLE_THREAD_ARCHIVE_MS } from "../sr
 import { type AgentThreadRecord, AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "idle-thread-archive-e2e");

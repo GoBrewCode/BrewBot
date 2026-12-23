@@ -6,16 +6,16 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
-import { type AgentClient, ProviderModelNotOfferedError } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { type AgentClient, ProviderModelNotOfferedError } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
   requireProviderDriver,
-} from "../src/backend/provider-drivers";
+} from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-service-failure-e2e");

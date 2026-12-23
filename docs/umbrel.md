@@ -38,7 +38,7 @@ account, open a terminal of the app in Umbrel (Settings â€º Advanced settings â€
 ## The setup page
 
 `BREWBOT_SETUP_PAGE_PORT` starts the page in the container. The page is part of BrewBot:
-`src/main/server-setup-page.ts` serves the `server-setup` entry of the renderer build
+`src/main/host/server-setup-page.ts` serves the `server-setup` entry of the renderer build
 (`out/renderer/server-setup.html` and its `assets/`). The entry,
 `src/renderer/src/features/server-setup/`, shows the shared `AccountLogin` screen of the app. It starts only in the BrewBot image, where `/opt/BrewBot/hosted/mode`
 is `container`. A self-hosted server that systemd runs writes a warning and does not start it.

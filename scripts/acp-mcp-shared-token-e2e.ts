@@ -12,7 +12,7 @@ import {
   LocalMcpBridge,
   type LocalMcpSession,
   type LocalMcpTrace,
-} from "../src/backend/local-mcp-bridge";
+} from "../src/backend/mcp/local-mcp-bridge";
 import { isRecord, PROVIDER_STOPPED_WAITING } from "../src/backend/protocol";
 import { writeProviderReport } from "./provider-fakes/host";
 

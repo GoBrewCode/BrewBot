@@ -7,7 +7,7 @@ import {
 } from "@brewbot/contracts/license";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { LicenseDesktopService } from "../license-service";
+import type { LicenseDesktopService } from "../account/license-service";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { stringPayload } from "./validation";
 

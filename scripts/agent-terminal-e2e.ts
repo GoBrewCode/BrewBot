@@ -11,7 +11,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { AgentTerminals, type TerminalAgent } from "../src/main/agent-terminals";
+import { AgentTerminals, type TerminalAgent } from "../src/main/agents/agent-terminals";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-terminal-e2e");
 const WAIT_MS = 20_000;

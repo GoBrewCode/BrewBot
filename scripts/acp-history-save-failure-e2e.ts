@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AcpAgentClient } from "../src/backend/acp-client";
-import { customAgentFlavor } from "../src/backend/acp-flavor";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { providerSync } from "../src/backend/provider-client-effects";
+import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
+import { customAgentFlavor } from "../src/backend/providers/acp/acp-flavor";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-history-save-failure-e2e");

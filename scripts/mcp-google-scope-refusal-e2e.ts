@@ -15,10 +15,10 @@ import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpOAuth, type McpOAuthRecord, mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
-import { McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
-import { googleSignIn } from "../src/main/google-token-broker";
+import { McpOAuth, type McpOAuthRecord, mcpOAuthAccountKey } from "../src/backend/mcp/mcp-oauth-provider";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
+import { googleSignIn } from "../src/main/mcp/google-token-broker";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-scope-refusal-e2e");
 const GMAIL = "https://gmailmcp.googleapis.com/mcp/v1";

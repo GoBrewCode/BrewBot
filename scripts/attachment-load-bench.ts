@@ -65,18 +65,18 @@ plugin({
   },
 });
 
-const { AttachmentFiles } = await import("../src/backend/attachment-files");
+const { AttachmentFiles } = await import("../src/backend/mailbox/attachment-files");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
 const WEB_MEDIA_MODULE = "../src/renderer/src/features/web-client/web-attachment-media";
 
 interface WebSummary {

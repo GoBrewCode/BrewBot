@@ -534,7 +534,7 @@ or more, level 3, 10 parallel jobs). `scripts/wire-bwr-bench.ts` measures the sa
 ### Server safe mode
 
 A server that stopped its start loop (see [hosted servers](../hosted-servers.md#start-loop)) keeps a
-minimal Team API up: `src/main/server-safe-mode.ts`, with the routes in
+minimal Team API up: `src/main/host/server-safe-mode.ts`, with the routes in
 `src/main/team-api/server-safe-mode-api.ts`. It opens no `openbot.db` and starts no service. It reads
 the team file without a write, so members sign in with their sessions and the WebRTC peer
 (`TeamWebRtcHostGateway`) works as before. It answers:
@@ -720,7 +720,7 @@ The optional `background-processes-v1` capability (protocol 9 only) adds
 `POST /v1/admin/background-processes/list` and `POST /v1/admin/background-processes/stop` (`id`).
 They show, in Server Settings > Storage, the programs that agents left running on the host, such as a
 dev server, with Stop. Only owners and admins can use them (else 403). The host redacts each command
-line before it leaves `src/main/background-processes.ts`, cuts it to 500 characters, sends at most
+line before it leaves `src/main/agents/background-processes.ts`, cuts it to 500 characters, sends at most
 200 programs and 64 ports each, and never sends the environment of a program. `processes` is null on a
 Windows host, which cannot find these programs. Stop signals only a program that is in the list at
 that time; an unknown id does nothing. This computer shows its own programs in the same place.

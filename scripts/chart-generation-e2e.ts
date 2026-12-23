@@ -30,13 +30,17 @@ import { z } from "zod";
 import { dashboardPageToolSchema, runDashboardPageTool } from "../src/backend/agent/dashboard-page-tools";
 import { dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
-import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboard-pages-store";
-import { DashboardRefresher, dashboardCommandEnvironment, runShellCommand } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
-import { publishedDashboardPage } from "../src/main/dashboard-page-static";
-import { DashboardPagesService } from "../src/main/dashboard-pages-service";
-import { DashboardService } from "../src/main/dashboard-service";
-import { listManagedSkillsForChat, managedSkillsAt } from "../src/main/managed-skill-service";
+import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboards/dashboard-pages-store";
+import {
+  DashboardRefresher,
+  dashboardCommandEnvironment,
+  runShellCommand,
+} from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
+import { publishedDashboardPage } from "../src/main/dashboards/dashboard-page-static";
+import { DashboardPagesService } from "../src/main/dashboards/dashboard-pages-service";
+import { DashboardService } from "../src/main/dashboards/dashboard-service";
+import { listManagedSkillsForChat, managedSkillsAt } from "../src/main/skills/managed-skill-service";
 import { HttpError } from "../src/main/team-api/http-error";
 import { requestCapabilities, requestProtocol } from "../src/main/team-api/request-helpers";
 import { routeDashboard } from "../src/main/team-api/route-dashboard";

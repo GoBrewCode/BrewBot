@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { isMissingFileError } from "../src/backend/file-errors";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
 import {
   hostStateSchema,
   HOST_MANAGER_DIRECTORY as ROOT,
@@ -14,7 +14,7 @@ import {
   tenantStatusSchema,
   verifyHostDirectory,
   verifyTenantDirectory,
-} from "../src/main/host-update-files";
+} from "../src/main/updates/host-update-files";
 import { type HostAdminOperations, type HostTenant, validateHostNames } from "./brewbot-host-service";
 import {
   HOST_AGENT_PLIST,

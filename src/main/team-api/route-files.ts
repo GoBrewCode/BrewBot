@@ -9,7 +9,7 @@ import { readAttachmentRange } from "@brewbot/contracts/team-protocol/attachment
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { remoteCall } from "../remote-service-effects";
+import { remoteCall } from "../remote-servers/remote-service-effects";
 import type { TeamApiAgents, TeamApiAttachmentPreviews, TeamApiMailbox } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { createBrewBotLogger } from "@brewbot/logging";
 import type { Page } from "playwright-core";
-import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
+import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development/development-profile";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 

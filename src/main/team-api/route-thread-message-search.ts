@@ -11,7 +11,7 @@ import {
   type ConversationSearchBudget,
   type ConversationSearchError,
   conversationSearchBudget,
-} from "../../backend/conversation-search";
+} from "../../backend/conversations/conversation-search";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

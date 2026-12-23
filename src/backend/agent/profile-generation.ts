@@ -11,7 +11,6 @@ import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Fiber, Result, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
 import { causeHelpers } from "../effect-boundary";
 import {
   type AppServerNotification,
@@ -21,6 +20,7 @@ import {
   getString,
   isRecord,
 } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 import { extractJsonObject, StructuredOutputError } from "../structured-output";
 import { isBalanceDiagnostic, isPlanLimitDiagnostic } from "./provider-diagnostics";
 import { USAGE_LIMIT_METHOD } from "./usage-limit-gate";

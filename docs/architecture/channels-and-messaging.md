@@ -613,7 +613,7 @@ channel turn; `channel_history` gives the channel history.
 
 The channel also copies the MCP Sign in card, the setting card and the Marketplace app card
 (`suggest_marketplace_app`) from the agent's thread for the channel (`channelCandidate` in
-`src/backend/channel-service.ts`). These cards stay out of the unread count, the channel preview of
+`src/backend/channels/channel-service.ts`). These cards stay out of the unread count, the channel preview of
 the app card and the history that the other members get. The Team API sends the app card in a
 channel only to a client with `channel-app-suggestions-v1`, and the setting card only to a client
 with `setting-link-markers-v1` (`shownChannelMessage`). In a channel the tool result tells the agent
@@ -648,7 +648,7 @@ the person asks for another member or for help, or when a part clearly needs ano
 
 ### How a channel keeps context
 
-`ChannelHistory.prepare` (`src/backend/channel-history.ts`) makes the packet of each turn.
+`ChannelHistory.prepare` (`src/backend/channels/channel-history.ts`) makes the packet of each turn.
 
 | Step | Value | Where |
 | --- | --- | --- |
@@ -704,7 +704,7 @@ the person asks for another member or for help, or when a part clearly needs ano
   agent memory. Agent memories still reach the channel. The packet gives `isolated: true` in the
   channel facts with a rule line, and a line when a person turns it off. A save without the field
   keeps the stored value, so a client from before it does not turn it off. The agent import archive
-  (`src/main/agent-import-manifest.ts`) has no field for it, so an imported channel starts with it off.
+  (`src/main/transfer/agent-import-manifest.ts`) has no field for it, so an imported channel starts with it off.
 - The folders of a channel (`Channel.folders`, at most 8 host paths, in `channel_json`, so no
   migration) let each member agent change files and run commands there (#3711). `setChannelFolderSource`
   in `src/backend/agent/workspace-sandbox.ts` feeds `effectiveAgentFolders`, which adds the folders of
@@ -714,7 +714,7 @@ the person asks for another member or for help, or when a part clearly needs ano
   when the folders, the member list or the archived state of a channel change, and then the member
   agents unload their loaded threads, as for an agent folder change. A row that does not decode gives
   no folders. The packet gives the folders in the channel facts with a rule line, and a line when the
-  last folder is removed. `src/main/channel-folders.ts` checks a folder as the
+  last folder is removed. `src/main/agents/channel-folders.ts` checks a folder as the
   agent folder picker does: it refuses the app data, the BrewBot folder, a disk root, and a folder that
   holds the shared folder or a member workspace. A save of the channel draft keeps the folders. The
   Team API channel records do not send the paths. The instance transfer and the agent import archive

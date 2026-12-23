@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { z } from "zod";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
 import { waitForProvider, writeProviderReport } from "./provider-fakes/host";
 
 if (process.platform !== "win32") {

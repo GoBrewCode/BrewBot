@@ -7,10 +7,10 @@ import { isProgressBubbleItemId } from "@brewbot/contracts/conversation-narratio
 import { AGENT_PROVIDERS, type ConversationMessage } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
 import { installFakeAgent } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-notes-switch-e2e");
@@ -31,9 +31,9 @@ await installFakeAgent(executable, "acp-live-feed", { FAKE_LOG: join(root, "agen
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 
 const DESKTOP_PROJECTION_MODULE = "../src/renderer/src/app-message-projection";

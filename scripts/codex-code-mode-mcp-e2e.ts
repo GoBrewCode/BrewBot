@@ -16,8 +16,6 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 import { Effect } from "effect";
 import { readCodexMcpConfig } from "../src/backend/agent/codex-mcp-config";
 import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type CodexOwnTransports,
@@ -28,10 +26,12 @@ import {
   GITHUB_TEXT_PAGES_HEADER,
   toMcpShapeFailed,
   usableMcpServers,
-} from "../src/backend/mcp-provider-shapes";
+} from "../src/backend/mcp/mcp-provider-shapes";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
-import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
-import { GITHUB_PAGE_TOOL } from "../src/main/github-mcp-results";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { GitHubMcpProxy } from "../src/main/github/github-mcp-proxy";
+import { GITHUB_PAGE_TOOL } from "../src/main/github/github-mcp-results";
 import { CODE_MODE_MODEL, MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-model";
 import { modelStreamServer } from "./provider-fakes/host";
 

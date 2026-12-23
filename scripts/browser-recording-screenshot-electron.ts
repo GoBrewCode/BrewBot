@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, nativeImage, type WebContents, webContents } from "electron";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   argument,

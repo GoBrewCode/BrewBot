@@ -5,9 +5,14 @@ import type { AgentSummary, CentralAuthUser } from "@brewbot/contracts/ipc";
 import { legacyAgentId } from "@brewbot/contracts/validation";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
-import { parseStoredJson, writeJsonFileAtomically } from "../../backend/atomic-json-file";
-import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "../remote-service-effects";
-import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, type TeamStore } from "../team-store";
+import { parseStoredJson, writeJsonFileAtomically } from "../../backend/storage/atomic-json-file";
+import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, type TeamStore } from "../host/team-store";
+import {
+  RemoteWorkflowError,
+  remoteCall,
+  remoteDecode,
+  toRemoteWorkflowError,
+} from "../remote-servers/remote-service-effects";
 
 const deletedFile = "openbot-default-server-deleted-v1.json";
 const agentId = Schema.String.check(Schema.isPattern(/^[a-z0-9][a-z0-9-]{0,63}$/u));

@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { type DynamicRecord, isDynamicRecord, isValueArray } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { RemoteComputerUse } from "../src/main/client-computer-use";
-import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
-import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
+import { RemoteComputerUse } from "../src/main/computer-use/client-computer-use";
+import { CuaDriverDaemonClient } from "../src/main/computer-use/cua-driver-daemon-client";
+import { CuaDriverRuntime } from "../src/main/computer-use/cua-driver-runtime";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-browser-setup");
 const AGENT_ID = "agent-ada";

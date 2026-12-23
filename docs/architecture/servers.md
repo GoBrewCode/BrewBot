@@ -7,7 +7,7 @@ settings > Files (scope `agent`) and the chat Files panel (scope `conversation`)
 `src/renderer/src/features/files/storage-usage.ts`, which names the server explicitly, because Server
 Settings can be open for a server that is not the selected one.
 
-`src/backend/storage-usage.ts` owns the scan and has no Electron imports. Sent and generated files
+`src/backend/storage/storage-usage.ts` owns the scan and has no Electron imports. Sent and generated files
 come from the mailbox state in memory, with their chat from paged read-only queries in
 `database/storage-usage-queries.ts`; a file's status comes from `lstat`, not from
 `resolveAttachment`, which hashes the file. Workspaces, shared files, downloads, caches, logs and
@@ -55,7 +55,7 @@ The optional `storage-user-files-v1` capability (`team-protocol/storage-user-fil
 only) adds `POST /v1/storage/user-files`. It answers the same free and total bytes, plus `userBytes`:
 the bytes that the home folder and the temporary folders of the server's user use on that disk. The
 frozen `storage-disk-v1` reply cannot get a new field, so this is a new route. Only a hosted server
-measures it (`src/backend/user-files-bytes.ts`, `nice -n 19 du -s -x -c`), at most each 10 minutes,
+measures it (`src/backend/storage/user-files-bytes.ts`, `nice -n 19 du -s -x -c`), at most each 10 minutes,
 in the background after the first value. It is null on another host, and on a machine with Docker,
 because `du` cannot read the Docker folder. The clients count the plan storage that is left
 (`hostedPlanDisk` in `@brewbot/contracts/hosted-servers`) from `userBytes`. When it is null or the
@@ -68,7 +68,7 @@ adds `POST /v1/library-folders` and `POST /v1/library-folders/actions` for the f
 page. Each agent has folders for its files, five levels in all, and a file is in one folder of its
 agent or in none. The folders are a layout over the stored files: a change moves, copies and deletes
 no file. The host keeps them in `openbot-library-folders-v1.json` in its user data
-(`src/backend/library-folders-store.ts`), and `src/main/library-folders-service.ts` applies each change
+(`src/backend/library-folders-store.ts`), and `src/main/files/library-folders-service.ts` applies each change
 for the `storage:getLibraryFolders` and `storage:changeLibraryFolders` IPC of this computer and for the
 route, so a joined server uses the same rules. The service reads the agent of a file from the `host`
 scan, and scans one more time when the kept scan result does not have the file. Every member reads
@@ -86,7 +86,7 @@ The optional `dashboard-v1` capability (`team-protocol/dashboard-v1.ts`, protoco
 `POST /v1/dashboard` and `POST /v1/dashboard/actions` for the Dashboard, one grid of cards for each
 host. Only agents add cards and change their content, with the deferred `openbot.dashboard` tool. Users
 move, resize and remove cards. The host keeps the cards in `openbot-dashboard-v1.json` in its user
-data (`src/backend/dashboard-store.ts`), and `src/main/dashboard-service.ts` applies each change for
+data (`src/backend/dashboards/dashboard-store.ts`), and `src/main/dashboards/dashboard-service.ts` applies each change for
 the `storage:getDashboard` and `storage:changeDashboard` IPC of this computer and for the route.
 Every member reads the cards of each agent that they can see. A member changes a card only with `chat`
 access to its agent. A card of an agent that they cannot see, or that the host does not have, gets
@@ -125,13 +125,13 @@ The host keeps the pictures in `custom-widgets/<widgetId>/` in its user data; `P
 /v1/custom-widgets/picture` sends one, with its hash, so the phone downloads it only when it changes. An agent makes a
 widget only in its own chat, and the people who sent the messages of that turn own it. A routine of
 the agent can change its values. The host keeps the widgets in `openbot-custom-widgets-v1.json` in its
-user data (`src/backend/custom-widget-store.ts`). A member reads and changes only the widgets that
+user data (`src/backend/dashboards/custom-widget-store.ts`). A member reads and changes only the widgets that
 they own, of agents that they can see; other widgets get 404. Users rename and remove widgets. The
 same capability sends the `custom-widgets-changed` event, with no data. A deleted agent loses its
 widgets. The instance transfer does not carry the widgets.
 
 A design widget can also have a `refresh` that keeps its values current with no model turn
-(`src/backend/custom-widget-refresher.ts`). A `command` refresh is a shell command that the agent
+(`src/backend/dashboards/custom-widget-refresher.ts`). A `command` refresh is a shell command that the agent
 writes, such as a script in its workspace. The host runs it in the agent's workspace folder, like a
 Dashboard refresh command, every `everyMinutes` (15 minutes to 1 day) while it is on, and when the
 owner or the agent asks for an update. The last output line is `{"values": {...}}`; the host checks
@@ -167,8 +167,8 @@ adds Dashboard pages: Markdown or HTML reports that agents keep. `POST /v1/dashb
 without their Markdown, `POST /v1/dashboard/pages/read` gives one page (`{ page: null }` when the member
 cannot see it), and `POST /v1/dashboard/pages/actions` removes a page, makes it the main page, or publishes it. Only agents write pages, with the
 `openbot.dashboard_page` tool, and an agent changes or removes only its own pages. The host keeps the
-pages in `openbot-dashboard-pages-v1.json` in its user data (`src/backend/dashboard-pages-store.ts`);
-`src/main/dashboard-pages-service.ts` serves the `storage:list-dashboard-pages`,
+pages in `openbot-dashboard-pages-v1.json` in its user data (`src/backend/dashboards/dashboard-pages-store.ts`);
+`src/main/dashboards/dashboard-pages-service.ts` serves the `storage:list-dashboard-pages`,
 `storage:get-dashboard-page` and `storage:change-dashboard-pages` IPC and the routes. A page can link one
 routine of its agent; `nextRefreshAt` is the next run of that routine while it is active. Buttons,
 questions and block edits on a page are normal chat messages to its agent, so they need no route. The
@@ -179,10 +179,10 @@ The instance transfer does not carry the pages. An agent names a page in a reply
 opens the page; it is not a chat tag, so the protocol adapters do not change it, and an older client or
 the phone shows only the title.
 
-The `publish` action makes a page public as a hosted site (`src/main/dashboard-page-publisher.ts`). Only
+The `publish` action makes a page public as a hosted site (`src/main/dashboards/dashboard-page-publisher.ts`). Only
 an owner or admin can publish, and only when the host is signed in to BrewBot; otherwise the route
 answers 403 or 409. The list sets `canPublish` for such a member. A Markdown page becomes one static
-HTML file with no scripts (`src/main/dashboard-page-static.ts`); an HTML page goes as it is. Both pass
+HTML file with no scripts (`src/main/dashboards/dashboard-page-static.ts`); an HTML page goes as it is. Both pass
 through `redactSecrets`. The host uploads the file with `HostedSiteDesktopService` and keeps the site ID
 and content hash in the page. The public link is `https://openbot.run/artifacts/<label>`, where `<label>`
 is the first label of the site hostname. The account route
@@ -219,7 +219,7 @@ password in chat stays in the tool trace. The host excludes it from logs and app
 A `publish` action can have a `password` (8 to 128 characters after NFC): a text sets a new password,
 `null` removes it, and no field keeps the current one. A password on another action gets 400. The host
 derives a key with PBKDF2-SHA256 (600,000 iterations, 16-byte salt) and encrypts the page with
-AES-256-GCM (`src/main/dashboard-page-protection.ts`). It uploads an unlock page with the encrypted
+AES-256-GCM (`src/main/dashboards/dashboard-page-protection.ts`). It uploads an unlock page with the encrypted
 page, the salt, the IV and its texts in all translated languages; the visitor's browser derives the
 same key with WebCrypto and writes the decrypted page into the document. The site title is "Protected
 page". The page keeps `published.access` (`salt`, `key`) on the host only; the list and the read routes
@@ -274,7 +274,7 @@ use the chat Markdown, shows as its title and a table.
 The optional `machine-resources-v1` capability (`team-protocol/machine-resources-v1.ts`) adds the
 machine part at the top of Server settings › Storage, for an owner or admin only. `POST
 /v1/admin/host/machine/metrics` answers the disk, memory and CPU use of the machine that runs the
-host (`src/main/machine-metrics.ts`), as the server can use it. The disk is the one that holds the
+host (`src/main/diagnostics/machine-metrics.ts`), as the server can use it. The disk is the one that holds the
 data folder, counted as `df` counts it: space that ext4 keeps for root is neither used nor free. In
 a Docker container that is the disk of the Docker host, which all its containers share; Docker sets
 no disk limit per container. Memory counts what programs can still use: `MemAvailable` and the
@@ -284,7 +284,7 @@ such as `docker run --cpus`), it is the cgroup's `usage_usec` against that limit
 is the limit; otherwise it is the use of all cores of the machine. The panel reads it each minute
 while it is open; the read routes are passive. `.../machine/alerts` and `.../alerts/update` read and
 set one level per metric (50–99%) and the owner or admin who gets the alert, in
-`openbot-machine-alerts-v1.json` (`src/main/machine-alerts.ts`). With no member set, or when that
+`openbot-machine-alerts-v1.json` (`src/main/diagnostics/machine-alerts.ts`). With no member set, or when that
 member is no longer an admin, the owner gets it. The host checks the machine once a minute. A metric
 at or above its level alerts once, and again each day while it stays there; CPU must stay above for
 five readings. The alert ends when the use goes 5 points below the level. The host sends the
@@ -629,7 +629,7 @@ connection fails; it does not send a part again when the host refuses it. A down
 when it is complete.
 
 When the WebRTC connection is replaced, the host keeps each upload that it has only in part
-(`src/main/team-webrtc-held-uploads.ts`). The next connection of the same session gets it back when it
+(`src/main/team-webrtc/team-webrtc-held-uploads.ts`). The next connection of the same session gets it back when it
 opens the same transfer id with the same size and SHA-256: the first `file-ack` gives the bytes that the
 host has, and the client sends the rest. The host removes the file after 10 minutes, when the session is
 revoked and when the server stops. It keeps at most one file set (`TEAM_PROTOCOL_V2_MAX_FILE_SET_BYTES`)
@@ -1024,8 +1024,8 @@ The optional `workflow-folders-v1` capability (`team-protocol/workflow-folders-v
 adds `POST /v1/workflow-folders` and `POST /v1/workflow-folders/actions` for the folders of the
 Workflows page. The folders are one flat list for the server, and a workflow is in one folder or in
 none. The folders are a layout only: a change moves, copies and deletes no workflow. The host keeps
-them in `openbot-workflow-folders-v1.json` in its user data (`src/backend/workflow-folders-store.ts`,
-a versioned JSON file), and `src/main/workflow-folders-service.ts` applies each action (create,
+them in `openbot-workflow-folders-v1.json` in its user data (`src/backend/workflows/workflow-folders-store.ts`,
+a versioned JSON file), and `src/main/workflows/workflow-folders-service.ts` applies each action (create,
 rename, delete, place) for the `workflows:folders` and `workflows:folder-action` IPC of this computer
 and for the route, so a joined server uses the same rules (`applyWorkflowFolderAction` in
 `@brewbot/contracts/ipc-workflow-folders`). The placement shows only the workflows that the member
@@ -1342,7 +1342,7 @@ before.
 `browser-sign-in-v1` adds `POST /v1/browser/sign-in` with `{ tabId, cookies }`, up to 150 cookies,
 and answers with `{ cookies }`, the count that the host set. Some sites refuse a sign-in from a
 data-center address, but accept the session that the member's own computer made. The desktop opens a
-window on this computer (`src/main/local-sign-in-window.ts`) with its own session in memory, the
+window on this computer (`src/main/sign-in/local-sign-in-window.ts`) with its own session in memory, the
 sandbox of the embedded browser, and no downloads or permissions other than a clipboard write. When
 the member selects Done, it sends only the cookies of the tab's site: the tab's host, a parent domain
 that is not a top-level one, or a subdomain (`browserSignInCookieFitsHost`, which both sides apply).
@@ -1359,7 +1359,7 @@ that tab.
 The window does not send by itself. A site can show more steps after it sets its session cookie, for
 example a verification code on a page with no sign-in word in its address, so only Done sends
 (#17404). After a send that set cookies, when the window shows a page of the site that is not a
-sign-in step (`src/main/browser-sign-in-page.ts`) and the server tab still shows a sign-in step, the
+sign-in step (`src/main/sign-in/browser-sign-in-page.ts`) and the server tab still shows a sign-in step, the
 desktop opens the window's page in the tab (with `browser-navigation`). For the pages only, the site
 also includes the other subdomains of the same registrable domain (`tldts`, private suffixes kept
 apart), because some sites sign in on one subdomain and then show the page on another (#11219). The
@@ -1382,7 +1382,7 @@ cookies only for an older server. The host never sends the values back or record
 `browser-http-sign-in` (protocol 10) is for a site that asks for its sign-in in its own prompt (HTTP
 Basic or Digest), not in a page field (#8462). Before it, Electron cancelled such a prompt, and the
 tab and the takeover showed only the empty 401 page. The host records a prompt only for a page load
-over HTTPS that is not for a proxy (`#siteSignIn` in `src/backend/browser-host.ts`). Electron still
+over HTTPS that is not for a proxy (`#siteSignIn` in `src/backend/browser/browser-host.ts`). Electron still
 cancels it, so the page load and the agent do not wait. The tab shows the prompt as
 `httpSignIn: { origin, refused? }`, and a snapshot gives the agent a `needs-user` challenge that tells
 it to call `request_takeover`. `POST /v1/browser/http-sign-in` (empty body) and
@@ -1512,8 +1512,8 @@ host advertises a capability only when its `TeamApiAdmin` member exists.
 | `agent-defaults-v1` | Server Settings › Agents of the host: the defaults of local scripts, the agent's own new chats and the plan card, the plan start time, the local script limit for each hour, the commit co-author line and "Steer agents while they work", and the own value of each visible agent. An update changes only the fields it sends; a choice sets `default`, `on` or `off` for a list of agents. Owners and admins only. Before it, these defaults were a local choice of the host. Protocol 9 only | `agentAdmin` |
 | `agent-fast-mode-v1` | Whether the agent asks for the fast service tier, and the host models that have one with the tier id (the released model list drops it). A member reads it with view access to the agent and changes it with manage access, as the model and effort. Protocol 9 only | `agentAdmin` |
 | `agent-speed-v1` | The speed of the agent: standard, fast or ultrafast. Its model list adds the Ultrafast tier ids and the Claude models, which `agent-fast-mode-v1` leaves out. A client that advertises it asks the user to confirm the price before it turns on a faster speed for a Claude agent. The access is that of `agent-fast-mode-v1`. A client uses it in place of `agent-fast-mode-v1` when the host has both. Protocol 9 only | `agentAdmin` |
-| `agent-folders-v1` | The folders that an agent can change besides its workspace, and the folders in them that it must not change: read, add, remove, exclude, include. Lists the folders in one host folder (no files, no hidden folders, at most 500), with the home folder and at most 32 disks, so that a phone or the desktop app of a member can pick one. The host checks each folder as the desktop folder picker does (`src/main/agent-folders.ts`). Protocol 9 only | `agentFolders` |
-| `channel-folders-v1` | The folders of a group chat, which all its member agents can change: read, add, remove, and a list of the folders in one host folder, as `agent-folders-v1` gives. The host checks each folder as the desktop folder picker does (`src/main/channel-folders.ts`). Owner and admin only. Protocol 10 only | `channelFolders` |
+| `agent-folders-v1` | The folders that an agent can change besides its workspace, and the folders in them that it must not change: read, add, remove, exclude, include. Lists the folders in one host folder (no files, no hidden folders, at most 500), with the home folder and at most 32 disks, so that a phone or the desktop app of a member can pick one. The host checks each folder as the desktop folder picker does (`src/main/agents/agent-folders.ts`). Protocol 9 only | `agentFolders` |
+| `channel-folders-v1` | The folders of a group chat, which all its member agents can change: read, add, remove, and a list of the folders in one host folder, as `agent-folders-v1` gives. The host checks each folder as the desktop folder picker does (`src/main/agents/channel-folders.ts`). Owner and admin only. Protocol 10 only | `channelFolders` |
 | `agent-instructions-v1` | Read and save the instruction file at the root of an agent's workspace (`AGENTS.md`, or `CLAUDE.md` in an older workspace). A save sends the text that the edit started from; the host refuses it with 409 when the file changed. The workspace path does not cross the wire, and a client cannot show the file in its file manager. Protocol 9 only | `agentInstructions` |
 | `browser-profiles-v1` | Named browser profiles of the host: list, create, rename, recolor, clear, delete, and the profile of each agent. One route, `/v1/browser/tab-profiles`, also answers a member: the profile label of each tab that the member can see. Cookies and site data stay on the host. Advertised when the host has `browserProfiles` | `agentAdmin` |
 | `browser-proxies-v1` | Saved proxies of the host's named browser profiles: list, save, delete, and the proxy of each named profile (`/v1/admin/browser-proxies`, `/save`, `/delete`, `/v1/admin/browser-profiles/proxy`). The list also has the computers of members, and `/computer` adds the computer of the member who sends it; no member can add the computer of another. A password goes to the host only in a save request and never comes back. Advertised when the host has `browserProfiles` | `agentAdmin` |
@@ -1638,7 +1638,7 @@ setup file of this computer. A member, the local server, and a host without `pro
 form directly.
 
 `host-voice-model-v1` gives the dictation model of the host to a remote admin
-(`HostVoiceModelService`, `src/main/host-voice-model.ts`). `read_video` transcribes the sound of a
+(`HostVoiceModelService`, `src/main/voice/host-voice-model.ts`). `read_video` transcribes the sound of a
 video without captions with this model, and it never starts a download. Only the models that the host
 downloads can be selected; a cloud model gets 400. The download route answers when the first status
 of the download arrives, and the download continues on the host; a client reads the route again each
@@ -1646,7 +1646,7 @@ second while a model downloads. The desktop and web clients show it in Server se
 defaults for a joined server; mobile shows it in Server settings > Agents.
 
 `host-signal-home-v1` gives the Signal server (Signal home) of the host to an owner or an admin
-(`HostSignalHomeService`, `src/main/host-signal-home.ts`). The host asks the account service for the
+(`HostSignalHomeService`, `src/main/signal/host-signal-home.ts`). The host asks the account service for the
 homes (`POST /v2/remote/hosts/:hostId/signal-homes`, machine token) and measures the latency of each
 one: one `GET /health/ready` to open the connection, then the median of three more. A home that does
 not answer in 3 seconds has no latency. The host uses a measurement again for 60 seconds, because any
@@ -2073,7 +2073,7 @@ replace the key.
 An older host saved the key but did not use it, so a client shows the Codex key for a joined server
 only when the host advertises the capability.
 
-`host-update-v1` runs the same update as the host's own Settings. `src/main/requested-update.ts`
+`host-update-v1` runs the same update as the host's own Settings. `src/main/updates/requested-update.ts`
 keeps the schedule in memory: who asked, and whether the restart waits until
 `describeRestartReadiness` reports no running work or happens as soon as the update is ready. The
 host user can turn the routes off with "Allow updates from server members" (`openbot-update-preference-v1.json`,
@@ -2178,7 +2178,7 @@ older build ignores it. This is a routing rule for the BrewBot tools, not a wall
 agent with Full access can still read the files of other agents on the host.
 `scripts/agent-message-access-e2e.ts` checks these rules.
 
-The host keeps the roles in `openbot-agent-access-v1.json`, by server ID (`src/main/agent-access-store.ts`).
+The host keeps the roles in `openbot-agent-access-v1.json`, by server ID (`src/main/agents/agent-access-store.ts`).
 It is a preference file, not the database: there is no migration, and an older build ignores it, so a
 downgrade keeps the roles. A file that does not decode closes every agent to members until the next
 save. Nothing goes to the account service. An owner or admin reads the whole set; a member reads only
@@ -2221,7 +2221,7 @@ for a join. A member update or removal gives the actor only to the changes of th
 changes that the same directory sync finds have a null actor. A client leaves out an entry whose
 `kind` it does not know, so a later kind needs no new capability.
 
-The host keeps the log in `openbot-server-audit-v1.json`, by server ID (`src/main/server-audit-store.ts`),
+The host keeps the log in `openbot-server-audit-v1.json`, by server ID (`src/main/host/server-audit-store.ts`),
 with the newest 500 entries of each server. Like the roles file it is a preference file: no migration,
 and an older build ignores it. A file that does not decode reads as an empty log, and an entry that
 does not decode is left out. The next write removes those entries, so a downgrade loses the entries
@@ -2277,7 +2277,7 @@ starts a test sign-in at the provider. Only a test that passes saves the values.
 Sign-in routes are `/v1/auth/company/start`, `/callback` and `/exchange`. The flow uses PKCE twice:
 once between the account service and the provider, and once between the app and the account service.
 
-- Desktop (`src/main/company-sign-in-browser.ts`): the main process opens a loopback listener on
+- Desktop (`src/main/account/company-sign-in-browser.ts`): the main process opens a loopback listener on
   `127.0.0.1`, opens the provider page in the user's browser, and gets a one-time code (2 minutes)
   at the listener. It exchanges the code and its verifier for an account session.
 - Web `/app`: `POST /api/browser/company/start` keeps the state and the verifier in the HttpOnly
@@ -2607,7 +2607,7 @@ Cancellation uses the server that issued the ticket.
 
 ### Additional servers
 
-Each extra server is a headless child process of the same binary (`src/main/local-server-child.ts`).
+Each extra server is a headless child process of the same binary (`src/main/local-servers/local-server-child.ts`).
 `LocalServers` (`src/main/local-servers/local-servers.ts`) starts it with its own `--user-data-dir`
 (`<userData>/local-servers/<id>`) and its own agent root (`~/BrewBot/Servers/<id>`). The child
 sets up a password host whose one member is the owner, starts the Team API on loopback only, and
@@ -2733,10 +2733,10 @@ payload manifest. Package installation preserves host registration and state; on
 is automatically updated. A Host Manager upgrade requires an administrator-installed signed PKG.
 
 The optional standalone root helper (`scripts/host-manager.ts`) uses the lifecycle in
-`src/main/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
-`src/main/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
+`src/main/host/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
+`src/main/updates/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
 The local protocol types live in `packages/contracts/src/host-manager.ts`; bounded file parsing
-and owner checks live in `src/main/host-update-files.ts`. Only the helper publishes host control
+and owner checks live in `src/main/updates/host-update-files.ts`. Only the helper publishes host control
 state or replaces the shared application. It has no dependency on tenant storage services.
 The tenant process owns an in-memory activity generation in `src/backend/restart-activity.ts`.
 Backend work and main-process sessions advance it, so work between status polls resets the idle
@@ -2760,7 +2760,7 @@ turns while it is low and limits the turns that run at the same time. See
 
 A self-hosted server uses the same Linux build, scripts and units on the owner's own computer, with
 `/opt/BrewBot/hosted/mode` set to `self`. It has no claim: main starts in server mode
-(`src/main/server-mode.ts`, `BREWBOT_SERVER=1`), and the `openbot` terminal command signs it in over
+(`src/main/host/server-mode.ts`, `BREWBOT_SERVER=1`), and the `openbot` terminal command signs it in over
 a Unix socket in the 0700 runtime directory of the service user. Main publishes the host after each
 sign-in. See [self-hosted servers](../self-hosted-server.md).
 
@@ -2916,7 +2916,7 @@ and replaces it when the host answers (`src/renderer/src/features/servers/remote
 - The frame names each picture by a host URL, which only the host can answer. Each client thus keeps
   a copy of the pictures that it loaded, and shows the agent pictures while the host is offline. The
   frame keeps no channel picture URL, so a channel copy only saves a download while the host is online. Desktop keeps agent
-  and channel pictures on disk in the main process (`src/main/remote-picture-cache.ts`, folder
+  and channel pictures on disk in the main process (`src/main/remote-servers/remote-picture-cache.ts`, folder
   `remote-pictures` in `userData`, one account, 400 pictures for each server). Web keeps agent
   pictures in the browser's Cache storage
   (`src/renderer/src/features/web-client/web-agent-pictures.ts`). A picture URL names a version, so

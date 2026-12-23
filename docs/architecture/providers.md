@@ -536,7 +536,7 @@ A loaded provider session holds processes: the CLI, its MCP servers and its back
 BrewBot unloads a session that has no turn, keeps its identity, and resumes it at the next turn.
 
 - Claude closes the `claude` process of an idle thread, and each ACP client closes an idle session
-  (`IdleThreadPool` in `src/backend/idle-thread-pool.ts`). The client opens it again from the session.
+  (`IdleThreadPool` in `src/backend/providers/idle-thread-pool.ts`). The client opens it again from the session.
   No idle release closes a session while a resume or a turn start uses it (`keepOpen`). An ACP
   client that shares one process between sessions waits for a `session/close` that still runs, at
   most 10 seconds, before it opens the same session again. Without this, Grok refuses the message
@@ -589,7 +589,7 @@ BrewBot unloads a session that has no turn, keeps its identity, and resumes it a
 - When the memory of a server is critical, `MemoryHold` releases every idle session of each kind at once.
 - A routine session is ephemeral and is not released.
 - Outside Windows, the Claude, Codex and Pi CLIs start as the leaders of their own process groups
-  (`src/backend/provider-process-group.ts`). When the CLI exits, BrewBot sends SIGTERM to what is
+  (`src/backend/processes/provider-process-group.ts`). When the CLI exits, BrewBot sends SIGTERM to what is
   left of the group, then SIGKILL after 2 seconds. A child of an MCP server outlived the Claude CLI
   without this. Shell commands run in groups of their own, so a server that the agent started keeps
   running. Windows stops the tree with `taskkill /T`.
@@ -686,7 +686,7 @@ history recall as references. BrewBot retains each native provider's session and
 
 `ModelCatalog.refresh` (`src/backend/agent/model-catalog.ts`) reads `model/list` from each running
 CLI the same way. It has no provider branch. A provider whose list differs sets `catalog` on its
-driver in `src/backend/provider-drivers.ts`: Codex pages its list and reports a Fast tier, Claude
+driver in `src/backend/providers/provider-drivers.ts`: Codex pages its list and reports a Fast tier, Claude
 Code names its models itself, OpenCode drops models that the stored key cannot use and keeps its
 free tier when discovery fails, and a custom agent gets the full request timeout. A new provider
 adds its rule there, not in the catalog.
@@ -743,13 +743,13 @@ in use. Download status stays `finishing` until activation succeeds.
 
 CLI resolution prefers an explicit `BREWBOT_*_PATH`, then the installed managed copy, then an
 automatically discovered system CLI. When the managed copy wins, `resolveInstalledFirst` in
-`src/backend/cli.ts` also resolves with no managed copy, at the same time, and a system CLI of the same or a newer
+`src/backend/providers/cli.ts` also resolves with no managed copy, at the same time, and a system CLI of the same or a newer
 version runs instead: the user's CLI on `PATH` replaces a copy that is not newer. A version that
 cannot be compared, such as two Cursor builds of one date, keeps the managed copy. Antigravity has
 no `PATH` discovery, so it always runs the managed copy. Updates never run the system CLI's updater. An explicit path
 suppresses managed update offers. Startup uses the same selection and reads the executable's version.
 On macOS and Linux, discovery looks in the folders of the login-shell `PATH` (`loginSearchPath` in
-`src/backend/cli.ts`, shared with ACP and custom agents and cached for 60 s), then in fixed user
+`src/backend/providers/cli.ts`, shared with ACP and custom agents and cached for 60 s), then in fixed user
 folders: `~/.local/bin`, `~/.npm-global/bin`, `~/.volta/bin`, `~/.bun/bin`, the pnpm home, Homebrew
 and the system folders. nvm folders are not searched, because only nvm's shell setup selects a
 version. The login shell is `$SHELL` when it is a known POSIX shell or fish; otherwise macOS uses
@@ -775,7 +775,7 @@ package's `vendor/<target>/bin/codex`, a Scoop `.shim` to its `path`, and a shel
 that cannot be followed this way, such as volta, mise or aqua, counts as complete. It runs only when no
 complete Codex starts, and Settings > Providers offers the managed copy. A desktop window waits for
 the user to click Download. A server (hosted, server mode, or a local server child) runs agents in
-the background, often for routines that nobody watches, so `createSystemCliTracker` in `src/main/system-cli-tracker.ts`
+the background, often for routines that nobody watches, so `createSystemCliTracker` in `src/main/providers/system-cli-tracker.ts`
 downloads the managed copy once per process when an agent uses ChatGPT, the provider is on, the
 managed copy is not downloaded, and the user did not choose "Use installed version". It checks
 again at each provider status and each change to the agent list, so a server's first ChatGPT agent
@@ -1013,8 +1013,8 @@ failure as well as after a success.
 
 ## OpenCode and ACP
 
-`src/backend/acp-connection.ts` owns ACP process transport. `acp-configuration.ts` owns
-configuration and model discovery. `src/backend/acp-client.ts` owns session start/load,
+`src/backend/providers/acp/acp-connection.ts` owns ACP process transport. `acp-configuration.ts` owns
+configuration and model discovery. `src/backend/providers/acp/acp-client.ts` owns session start/load,
 streamed messages, permissions, tool bridging, and cancellation. `grok-client.ts` supplies xAI
 login and billing hooks. The OpenCode driver starts `opencode acp` on the runtime BrewBot pins and
 downloads, or on a CLI the user installed. Profile clients deny tool permissions.
@@ -1119,7 +1119,7 @@ only while that provider has no key, so a refused key there failed every free mo
 `session/new` returns, not from a credential, and a keyless OpenCode reports `available`.
 `AcpProviderOptions.extraEnv` is read at every spawn, which is what lets a key saved in Settings
 reach the next process with no other plumbing, and what carries `OPENCODE_DISABLE_AUTOUPDATE` to a
-managed install so the CLI cannot update past the pin. `src/main/provider-credential-store.ts` holds
+managed install so the CLI cannot update past the pin. `src/main/credentials/provider-credential-store.ts` holds
 that optional key, encrypted by `safeStorage` in a `0o600` envelope under `userData`.
 
 OpenCode uses its own key before that config key: the newest active `credential` row (OpenCode 2.4
@@ -1206,7 +1206,7 @@ at least 4 s, `applyConfig` asks for the model again, for up to 30 s (`MODEL_LOA
 refusal, or a refusal at the end of that time, fails the turn as before. When OpenCode answers only
 after it finished its load (anomalyco/opencode#68905), this wait can go.
 
-The CLI reports no Go quota over ACP. `readOpenCodeGoUsage` (`src/backend/opencode-usage.ts`)
+The CLI reports no Go quota over ACP. `readOpenCodeGoUsage` (`src/backend/providers/opencode/opencode-usage.ts`)
 sends `opencode.ai/zen/go/v1/usage` the key the CLI uses. A saved key is the only key: the CLI
 applies config `options.apiKey` last. With no saved key, it reads the CLI's own keys in the order
 T3 Code uses: the active OpenCode Console row (`integration_id = 'opencode'`, `type: "key"`, no
@@ -1439,7 +1439,7 @@ sign in again. Only the usage command below gets it, and an account with no toke
 1.5.4). `SSH_CONNECTION` also selects the file, but then the CLI refuses a browser sign-in. A confined process also cannot write the Keychain (#2988).
 
 1.4 kept the token in `acp_token.json`, which 1.5 does not read. Before each start,
-`importAntigravityToken` (`src/backend/antigravity-token-import.ts`) copies the old refresh token into
+`importAntigravityToken` (`src/backend/providers/antigravity/antigravity-token-import.ts`) copies the old refresh token into
 a new `antigravity-oauth-token` once, with an expired access token that the CLI refreshes, and writes
 the marker `openbot-token-imported`. An account whose `settings.json` names another sign-in method gets
 no copy. The old file stays, and after a sign-out the marker stops a second copy.
@@ -1452,7 +1452,7 @@ sign-in, quit the other apps that use Gemini and open BrewBot again. The row is 
 and keeps that message after the start limit, because a refresh cannot repair it (`#startStoppedMessage`).
 
 Sign in is an ACP `authenticate` call with `oauth-personal`, in a separate process
-(`src/backend/acp-sign-in.ts`). The CLI writes no sign-in link; it runs `open` (macOS) or `xdg-open`
+(`src/backend/providers/acp/acp-sign-in.ts`). The CLI writes no sign-in link; it runs `open` (macOS) or `xdg-open`
 (Linux) from `PATH`. So the sign-in process gets a private folder first on `PATH` with an `open` and an
 `xdg-open` script that write the link to a file. BrewBot accepts only an `accounts.google.com` OAuth
 page, registers it as a secret, and opens it in the desktop browser or in the host's private tab. A
@@ -1578,7 +1578,7 @@ The ACP server reports no plan usage. The CLI's headless `/usage` command does, 
 terms (clause 6, rewritten about 2026-11-30) permit the unmodified CLI in headless mode. So for CLI
 1.5.16 and later (`antigravityReportsUsage`; T3 Code testers confirmed the command on 1.5.16, 1.5.18
 and 1.5.20, and an older CLI may run it as a billed prompt) the driver's `readRateLimits`
-(`src/backend/antigravity-usage.ts`) runs the CLI's read-only `agy usage --json` on CLI 1.5.22 and
+(`src/backend/providers/antigravity/antigravity-usage.ts`) runs the CLI's read-only `agy usage --json` on CLI 1.5.22 and
 later (`antigravityHasUsageCommand`). CLI 1.5.16 to 1.5.21 run
 `agy -p /usage --output-format json --print-timeout 20s --log-file <private home>/agy-usage.log`. The
 log file is not the null device: on Windows the CLI cannot make a folder for `\\.\nul`, so the read
@@ -1637,7 +1637,7 @@ key gives back the plan (`savedKeyLimitMessage`, `geminiSavedKeyLimitFailure`). 
 model, such as a free-tier key on Gemini 4 Argon (`limit: 0`), does not say to wait (#9517).
 
 A limit failure stays a turn error, because Gemini has no usage reading to explain it. `GEMINI_REQUEST_FAILURES` in
-`src/backend/acp-flavor-antigravity.ts` names a rate limit or quota, an unavailable model, and a
+`src/backend/providers/acp/acp-flavor-antigravity.ts` names a rate limit or quota, an unavailable model, and a
 service failure from Google's status text. Antigravity does not document these texts.
 
 Antigravity reports a spent per-user quota as answer text, `Usage Limit Reached` and Google's
@@ -1688,7 +1688,7 @@ routes let an owner or admin start that sign-in and see the page through the liv
 
 The Cursor provider (id `cursor`) starts the Cursor CLI with `cursor-agent acp`. Cursor's terms do
 not allow redistribution, so the runtime manager downloads the archive on the user's computer.
-`extractZipTree` in `src/main/provider-runtime-archive.ts` extracts the Windows zip and accepts only
+`extractZipTree` in `src/main/providers/provider-runtime-archive.ts` extracts the Windows zip and accepts only
 entries in its `dist-package` folder; staging renames that folder to `bin`. The CLI's `--version`
 is not usable on Windows, where the launcher is a `.cmd` file, so staging writes
 `cursor-package.json` and `verifyInstalledRuntime` reads the version from it. A lock install also
@@ -1733,7 +1733,7 @@ after the first (`supports` of the driver). A Cursor key account has no browser 
 sign-out and no usage reading, and it is not in an account pool. A joined server adds one through
 `provider-account-keys-v1`; the released sign-in routes of `provider-accounts-v1` refuse it.
 
-The CLI reports no usage over ACP. The driver's `readRateLimits` (`src/backend/cursor-usage.ts`)
+The CLI reports no usage over ACP. The driver's `readRateLimits` (`src/backend/providers/cursor-usage.ts`)
 sends the request that the CLI sends itself, `aiserver.v1.DashboardService/GetCurrentPeriodUsage`
 as Connect JSON to `https://api2.cursor.sh` or `CURSOR_API_ENDPOINT`, with the CLI's access token.
 The token comes from where the CLI keeps it: on macOS the login Keychain item `cursor-access-token`
@@ -2010,7 +2010,7 @@ and the path in `data.details`. `AcpFlavor.modelSetUnsaved` reads that failure a
 that applied. A Full access Kimi agent saves the model, so it becomes the default model of each new
 Kimi session, also in a terminal.
 
-The CLI reports no usage over ACP. The driver's `readRateLimits` (`src/backend/kimi-usage.ts`)
+The CLI reports no usage over ACP. The driver's `readRateLimits` (`src/backend/providers/kimi/kimi-usage.ts`)
 sends the request of the CLI's `/usage` command, `GET <base_url>/usages`, with the CLI's access
 token. The CLI's version selects the folder: `KIMI_SHARE_DIR` or `~/.kimi` for the Python CLI 1.x,
 `KIMI_CODE_HOME` or `~/.kimi-code` for Kimi Code 2.x. Both write `base_url` and the token key into
@@ -2087,7 +2087,7 @@ holds now, after the `PATH` that BrewBot got at start, so a check finds a CLI th
 repaired while BrewBot was open.
 
 A missing CLI is `not-installed`. On macOS and Linux, with no `BREWBOT_HERMES_PATH`, its row has a
-Download: `HermesInstaller` (`src/main/hermes-installer.ts`) runs the official installer as the
+Download: `HermesInstaller` (`src/main/providers/hermes-installer.ts`) runs the official installer as the
 BrewBot user. The script is pinned to the commit of one release (`HERMES_INSTALLER`), and BrewBot
 checks its SHA-256 before it runs. It runs one `--stage <name> --json` at a time, with no browser,
 computer-use or setup stage, so each stage moves the progress bar and Cancel stops its process
@@ -2144,7 +2144,7 @@ display. An unknown failure keeps the general Hermes error. Team API protocols b
 Protocol 8 and newer carry it as any other provider ID.
 
 BrewBot gives its Hermes agents two `agent` settings, `HERMES_AGENT_SETTINGS` in
-`src/backend/hermes-settings.ts`: `coding_context: focus` shows the skills of non-coding categories
+`src/backend/providers/hermes-settings.ts`: `coding_context: focus` shows the skills of non-coding categories
 by name only, and `disabled_toolsets: [browser]` removes the Hermes browser tools, because each agent
 has `openbot_browser`. `hermesSettingsEnvironment` writes them to a `config.yaml` in
 `<provider state>/hermes-settings/<hash>/` and sets `HERMES_MANAGED_DIR` to that folder. Hermes
@@ -2184,7 +2184,7 @@ checkout and writes `.brewbot-build/hermes-catalog-tools-e2e/report.json`.
 The provider `acp` runs ACP programs that the user saves. The model id names the agent:
 `<agentId>/<model>`, or `<agentId>/default` for an agent that lists no models. So `agent_json` does
 not change, and the agent id pattern (`CUSTOM_AGENT_ID_PATTERN`) has no `_`, which `isAgentModel`
-refuses. `src/backend/custom-acp-agents-client.ts` is one `AgentClient` over one `AcpAgentClient`
+refuses. `src/backend/providers/acp/custom-acp-agents-client.ts` is one `AgentClient` over one `AcpAgentClient`
 for each agent and working folder, which it starts when a thread first needs it: an agent can serve
 one folder for each process (Command Code refuses a session in a second folder). `model/list` uses
 one more process for each agent, in a private temporary folder, so the probe session never opens on
@@ -2197,12 +2197,12 @@ runtime hands the conversation over as for a provider switch. When a process tha
 exits, the router exits, and every custom agent restarts. When a model list process exits, the
 next list starts another.
 
-`src/main/custom-agent-store.ts` keeps `custom-agents.json`: env names in plain text and all env
+`src/main/custom-agents/custom-agent-store.ts` keeps `custom-agents.json`: env names in plain text and all env
 values in one `safeStorage` ciphertext. `list()` returns summaries; only the backend gets the
 values. `customAgents.check` starts the program in a temporary folder, sends `initialize`, opens one
 `session/new` there with no MCP servers to read the model names, and stops its process group. A
 failed `session/new` (an agent that needs sign-in first) gives no models and does not fail the
-check. The registry install check (`acp-registry-install.ts`) sends `initialize` only. The scan (`src/backend/acp-agent-scan.ts`) looks up the preset names on the
+check. The registry install check (`acp-registry-install.ts`) sends `initialize` only. The scan (`src/backend/providers/acp/acp-agent-scan.ts`) looks up the preset names on the
 login-shell `PATH` and in the user's folders, and never starts a file. An agent and its check start
 with the `PATH` that its command was looked up in (`agentLaunchPath`): the absolute folders of the
 login-shell `PATH`, then those of BrewBot's own, so an app that Finder starts can still run a
@@ -2231,7 +2231,7 @@ saves a custom agent.
 
 The `providerDetection` IPC group scans local model servers and custom agents, loads the models of
 an address, and reads and writes the Local detection settings
-(`src/main/provider-detection-settings-store.ts`). `customProviders.update` edits a saved endpoint:
+(`src/main/providers/provider-detection-settings-store.ts`). `customProviders.update` edits a saved endpoint:
 a key or headers that the renderer does not send stay as stored, and a new origin with a kept key is
 refused. Both are local only: `providerAdmin` and the Team API take `PeerCustomProviderChanges`
 (`list`, `save` and `remove`), so a peer cannot reach them. The renderer
@@ -2257,7 +2257,7 @@ clients receive the host's filtered model list.
 
 Each provider page in Settings → Providers has an Environment section: variables that each process of
 the provider starts with, such as API keys and base URLs (`provider-environment-v1`,
-`src/main/provider-environment-store.ts`). Claude, Codex and Gemini take them. Names and plain values
+`src/main/providers/provider-environment-store.ts`). Claude, Codex and Gemini take them. Names and plain values
 are in `openbot-provider-environment-v1.json`. A sensitive value is in the encrypted provider key file
 under `openbot:provider-env:<provider>:<NAME>`; a read gives `stored: true` and never the value. The
 host refuses an invalid or repeated name, and a name that BrewBot sets for each process
@@ -2409,7 +2409,7 @@ poll reads. These reads, and the reads of a usage reset, are not paced. A creden
 login, a sign-out, turning the provider off or a new key resets the gate and forgets the kept reading and
 reset credits, so the next poll reads at once and no view shows the old login's reading; a read that
 started before the reset does not set the next read time. For Gemini (`retriesUsageAfterRecovery` in
-`src/backend/provider-drivers.ts`), a start of its own CLI and a wake of the computer, after the network
+`src/backend/providers/provider-drivers.ts`), a start of its own CLI and a wake of the computer, after the network
 check, also end the wait after a failed read, so the next poll reads again; the kept reading stays, and a
 read that started before does not set the wait again. Claude and Codex keep the wait, which protects their
 per-login usage endpoint. An account check or a usage reset of an

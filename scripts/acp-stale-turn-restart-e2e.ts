@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
 import { waitForProvider } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-stale-turn-restart-e2e");
@@ -27,9 +27,9 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { NO_PROVIDER_CREDENTIALS, requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 
 const FAKE_AGY = `#!/usr/bin/env node
 const NL = String.fromCharCode(10);

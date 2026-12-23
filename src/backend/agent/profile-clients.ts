@@ -1,6 +1,6 @@
 import { isCustomProviderHarness } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import type { AgentClient } from "../agent-client";
+import type { AgentClient } from "../providers/agent-client";
 
 const PROFILE_CLIENT_LIMIT = 3;
 

@@ -36,16 +36,16 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
+import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflows/workflow-folders-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import { WorkflowFoldersService } from "../src/main/workflow-folders-service";
+import { WorkflowFoldersService } from "../src/main/workflows/workflow-folders-service";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-folders-e2e");
 const HOST_VERSION = "0.0.0-e2e";
@@ -81,9 +81,9 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 interface Step {
   name: string;

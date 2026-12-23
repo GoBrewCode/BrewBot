@@ -8,11 +8,11 @@ import { translateFor } from "@brewbot/i18n";
 import { Effect, Fiber } from "effect";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
-import { testMcpServer } from "../src/backend/mcp-probe";
-import { McpHostSignIns } from "../src/main/mcp-host-sign-ins";
-import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in-relay-client";
-import { SignInRelayHost } from "../src/main/sign-in-relay-host";
+import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp/mcp-oauth-provider";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
+import { McpHostSignIns } from "../src/main/sign-in/mcp-host-sign-ins";
+import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in/sign-in-relay-client";
+import { SignInRelayHost } from "../src/main/sign-in/sign-in-relay-host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-sign-in-two-pages-e2e");
 const MEMBER = "member-1";

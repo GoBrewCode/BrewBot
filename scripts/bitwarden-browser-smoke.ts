@@ -3,11 +3,11 @@ import { join } from "node:path";
 import { parseTwoStepKey, twoStepCode } from "@brewbot/contracts/two-step-code";
 import { Effect, Result } from "effect";
 import { webContents } from "electron";
-import type { BrowserHost } from "../src/backend/browser-host";
+import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { VaultLogin } from "../src/backend/password-vault";
-import { passwordVaultRouter } from "../src/backend/password-vault-router";
-import { BitwardenConnectorService } from "../src/main/bitwarden-connector-service";
+import type { VaultLogin } from "../src/backend/vault/password-vault";
+import { passwordVaultRouter } from "../src/backend/vault/password-vault-router";
+import { BitwardenConnectorService } from "../src/main/password-managers/bitwarden-connector-service";
 import { waitForPresentedFrame } from "./browser-smoke-frames";
 
 const ORIGIN = "https://authentication.openbot.test";

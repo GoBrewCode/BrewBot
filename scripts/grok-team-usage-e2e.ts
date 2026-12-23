@@ -6,8 +6,8 @@ import { DEFAULT_PROVIDER_ACCOUNT_ID } from "@brewbot/contracts/ipc";
 import { spentUsageWindow } from "@brewbot/team-client/plan-limits";
 import { normalizeAccountUsage } from "../src/backend/agent/account-usage";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { GrokAgentClient } from "../src/backend/grok-client";
 import { decodeAccountRateLimitsReadResult, decodeRecordResponse } from "../src/backend/protocol";
+import { GrokAgentClient } from "../src/backend/providers/grok-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-team-usage-e2e");
 const PERIOD = { type: "USAGE_PERIOD_TYPE_WEEKLY", start: "2026-12-05T16:58:00Z", end: "2026-12-12T16:58:00Z" };

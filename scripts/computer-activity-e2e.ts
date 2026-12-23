@@ -34,9 +34,9 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import type { NotificationRelayRequest } from "../src/main/push-notifications";
+import type { NotificationRelayRequest } from "../src/main/notifications/push-notifications";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-activity-e2e");
@@ -95,11 +95,11 @@ plugin({
     }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { PushNotificationService } = await import("../src/main/push-notifications");
-const { ComputerActivityReport } = await import("../src/main/computer-activity-report");
-const { decodeComputerActivityReply } = await import("../src/main/remote-host-decoding");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { PushNotificationService } = await import("../src/main/notifications/push-notifications");
+const { ComputerActivityReport } = await import("../src/main/computer-use/computer-activity-report");
+const { decodeComputerActivityReply } = await import("../src/main/remote-servers/remote-host-decoding");
 
 interface Step {
   name: string;

@@ -1,4 +1,4 @@
-import type { AgentProvider } from "../agent-client";
+import type { AgentProvider } from "../providers/agent-client";
 
 const DELAYS_MS: readonly number[] = [5 * 60_000, 15 * 60_000, 30 * 60_000];
 

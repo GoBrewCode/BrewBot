@@ -3,9 +3,9 @@ import { mkdtemp, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { Options } from "@anthropic-ai/claude-agent-sdk";
-import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getString } from "../src/backend/protocol";
+import { resolveClaudeCli } from "../src/backend/providers/cli";
 import { makeGitWorkspace, observedQuery, removeRun, startClaudeAgent } from "./claude-agent-harness";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-mcp-cache-bench");

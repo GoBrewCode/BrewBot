@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { CustomProviderConfig } from "../src/backend/opencode-config";
-import { createPiCustomEndpointExtension } from "../src/backend/pi-custom-endpoints";
+import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
+import { createPiCustomEndpointExtension } from "../src/backend/providers/pi/pi-custom-endpoints";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-custom-endpoints-subagent");
 const KEY = "sk-e2e-subagent-key";

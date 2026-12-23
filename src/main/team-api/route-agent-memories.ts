@@ -15,7 +15,7 @@ import {
   AGENT_MEMORY_RESTORE_ROUTE,
 } from "@brewbot/contracts/team-protocol/agent-memory-archive-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { AgentMemorySelectionError } from "../../backend/agent-memory-store";
+import { AgentMemorySelectionError } from "../../backend/memory/agent-memory-store";
 import { parseSetAgentMemoryInclusion } from "../ipc/agent-inputs";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

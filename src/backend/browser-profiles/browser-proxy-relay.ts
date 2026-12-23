@@ -4,7 +4,7 @@ import type { Duplex } from "node:stream";
 import type { BrowserProxyFailure } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { type BrowserOperationError, browserFailure } from "../browser-effects";
+import { type BrowserOperationError, browserFailure } from "../browser/browser-effects";
 
 export interface SocksUpstream {
   host: string;

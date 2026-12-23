@@ -6,12 +6,12 @@ import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { automaticApiReference } from "../src/backend/agent/api-reference";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient } from "../src/backend/agent-client";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { ProcessLaunch } from "../src/backend/process-launch";
+import type { ProcessLaunch } from "../src/backend/processes/process-launch";
 import { getRecord, getString } from "../src/backend/protocol";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import type { RequestUsage } from "./codex-agent-harness";
 import type { LiveProvider } from "./provider-live/targets";
 
@@ -76,7 +76,7 @@ export async function openbotAttempt(
 ) {
   const { AgentService } = await import("../src/backend/agent-service");
   const { AgentStore } = await import("../src/backend/agent-store");
-  const { MailboxStore } = await import("../src/backend/mailbox-store");
+  const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
   const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
   const temp = await mkdtemp(join(root, "case-"));
   const home = join(temp, "home");

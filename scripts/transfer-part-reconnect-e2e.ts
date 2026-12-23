@@ -9,7 +9,7 @@ import { INSTANCE_TRANSFER_CHUNKS_ROUTES } from "@brewbot/contracts/team-protoco
 import { decodeTeamProtocolV2FileControlFrame, encodeTeamProtocolV2Frame } from "@brewbot/contracts/team-protocol/v2";
 import { plugin } from "bun";
 import { Effect } from "effect";
-import type { TeamWebRtcBridge as Bridge } from "../src/main/team-webrtc-bridge";
+import type { TeamWebRtcBridge as Bridge } from "../src/main/team-webrtc/team-webrtc-bridge";
 
 const FILE_BYTES = 8 * 1024 * 1024;
 const DROP_AFTER_BYTES = 3 * 1024 * 1024;
@@ -39,13 +39,13 @@ plugin({
 });
 
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { TeamWebRtcFileTransfer } = await import("../src/main/team-webrtc-file-transfer");
-const { TeamWebRtcHeldUploads } = await import("../src/main/team-webrtc-held-uploads");
-const { TeamWebRtcHostGateway } = await import("../src/main/team-webrtc-host-gateway");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
+const { TeamWebRtcFileTransfer } = await import("../src/main/team-webrtc/team-webrtc-file-transfer");
+const { TeamWebRtcHeldUploads } = await import("../src/main/team-webrtc/team-webrtc-held-uploads");
+const { TeamWebRtcHostGateway } = await import("../src/main/team-webrtc/team-webrtc-host-gateway");
 
 const unused = () => Effect.die(new Error("Not used by this test."));
 

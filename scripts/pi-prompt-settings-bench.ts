@@ -4,10 +4,10 @@ import { chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { resolvePiCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import { resolvePiCli } from "../src/backend/providers/cli";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { stopClients } from "./provider-fakes/host";
 

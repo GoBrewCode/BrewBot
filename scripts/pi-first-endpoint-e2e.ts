@@ -10,9 +10,9 @@ import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
-import { createCustomProviderChanges } from "../src/main/custom-provider-changes";
-import { CustomProviderStore } from "../src/main/custom-provider-store";
+import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
+import { createCustomProviderChanges } from "../src/main/providers/custom-provider-changes";
+import { CustomProviderStore } from "../src/main/providers/custom-provider-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-first-endpoint-e2e");
 const WAIT_MS = 15_000;

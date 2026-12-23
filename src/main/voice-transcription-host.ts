@@ -7,7 +7,7 @@ import type {
   VoiceTranscriptionFailure,
   VoiceTranscriptionRequest,
   VoiceTranscriptionResponse,
-} from "./voice-transcription-protocol";
+} from "./voice/voice-transcription-protocol";
 
 const SAMPLE_RATE = 16_000;
 const KNOWN_ENGINES: Record<VoiceTranscriptionEngine, true> = {

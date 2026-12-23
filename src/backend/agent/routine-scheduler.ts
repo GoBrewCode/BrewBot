@@ -34,23 +34,23 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect, Schema } from "effect";
-import { AgentRoutineStore } from "../agent-routine-store";
 import type { AgentStore } from "../agent-store";
 import type { ShownTaskReport } from "../agent-tasks/agent-tasks";
 import type { AgentWaits } from "../agent-waits/agent-waits";
 import { causeHelpers } from "../effect-boundary";
 import { conflictLocale, languageOf } from "../follow-ups/assistance-language";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
 import { recordRestartActivity } from "../restart-activity";
+import { AgentRoutineStore } from "../routines/agent-routine-store";
 import type {
   ImportedRoutineRun,
   OwnedRoutineRecord,
   ReceivedWebhookEvent,
   RoutineHoldWindow,
   RoutineRecordInput,
-} from "../routine-store";
-import type { ForkRoutineRun, RoutineDueSource, RoutineTimer } from "../routine-timer";
+} from "../routines/routine-store";
+import type { ForkRoutineRun, RoutineDueSource, RoutineTimer } from "../routines/routine-timer";
 import { WorkflowRunStore } from "../workflows/workflow-run-store";
 import { feedsWorkingStep } from "../workflows/workflow-walk";
 import {

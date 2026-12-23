@@ -5,8 +5,8 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { redactText } from "@brewbot/logging";
-import { AttachmentFiles, type StoredAttachment } from "../src/backend/attachment-files";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { AttachmentFiles, type StoredAttachment } from "../src/backend/mailbox/attachment-files";
 
 const repository = resolve(import.meta.dirname, "..");
 const directory = join(repository, ".brewbot-build");
@@ -136,7 +136,7 @@ const root = await mkdtemp(join(tmpdir(), "openbot-attachment-collision-"));
 try {
   const report = await transfer(root);
   const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", cwd: repository }).trim();
-  const implementationSha256 = digest(await readFile(join(repository, "src/backend/attachment-files.ts")));
+  const implementationSha256 = digest(await readFile(join(repository, "src/backend/mailbox/attachment-files.ts")));
   await writeFile(artifact, `${JSON.stringify({ ...report, head, implementationSha256 }, null, 2)}\n`);
   process.stdout.write(`Attachment collision E2E passed. Report: ${artifact}\n`);
 } catch (cause) {

@@ -45,10 +45,10 @@ import {
   uiBlockFallbackQuestions,
 } from "@brewbot/contracts/ui-blocks";
 import { sourceText } from "@brewbot/i18n/source";
-import type { SavedApiKey } from "../agent-api-keys";
-import type { BrowserToolArguments } from "../browser-tools";
-import { isWebProtocol, websiteUrl } from "../password-vault";
+import type { BrowserToolArguments } from "../browser/browser-tools";
 import { type DynamicToolResult, getArray, getRecord, getString, isRecord } from "../protocol";
+import { isWebProtocol, websiteUrl } from "../vault/password-vault";
+import type { SavedApiKey } from "./agent-api-keys";
 
 const MCP_ELICITATION_ALLOW_ONCE = sourceText("status.agent.mcpConsentAllowOnce");
 const MCP_ELICITATION_ALLOW_ALWAYS = sourceText("status.agent.mcpConsentAllowAlways");

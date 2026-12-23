@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
-import { AcpAgentClient } from "../src/backend/acp-client";
-import { OPENCODE_ACP_FLAVOR } from "../src/backend/acp-flavor-opencode";
-import { type AgentClient, ProviderTurnActiveError } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
+import { OPENCODE_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor-opencode";
+import { type AgentClient, ProviderTurnActiveError } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-background-turn-e2e");

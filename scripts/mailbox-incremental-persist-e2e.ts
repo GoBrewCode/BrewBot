@@ -8,7 +8,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRows } from "../src/backend/database/database-rows";
 import type { MailboxProjectionChanges, MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-incremental-persist-e2e");
 const AGENT = "agent-a";

@@ -15,7 +15,7 @@ import { type DynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtim
 import { sourceText } from "@brewbot/i18n/source";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { isRecord } from "../protocol";
-import { routineScheduleZodSchema } from "../routine-tool-schema";
+import { routineScheduleZodSchema } from "../routines/routine-tool-schema";
 import { ROUTINE_CHECK_SCRIPT_FOLDER } from "./routine-check-script";
 
 export function routineToolArguments(value: unknown, allowedKeys: readonly string[]): DynamicRecord {

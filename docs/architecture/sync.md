@@ -394,7 +394,7 @@ does not subscribe to `conversation-meta.v1` or `channel-meta.v1`.
 | Client | Owner of the sync client | Exposure |
 | --- | --- | --- |
 | Web client | `src/renderer/src/features/web-client/web-runtime.ts` | The runtime reads a handle when it is `synced`, and uses HTTP for each other status. |
-| Desktop with a joined server | `src/main/remote-server-sync.ts`, one per server, next to `RemoteServerManager` | The `remote` branch of each IPC read returns the synced copy. The event `agent:sync-changed {serverId, name}` tells the renderer to read again. |
+| Desktop with a joined server | `src/main/remote-servers/remote-server-sync.ts`, one per server, next to `RemoteServerManager` | The `remote` branch of each IPC read returns the synced copy. The event `agent:sync-changed {serverId, name}` tells the renderer to read again. |
 | Mobile | `apps/mobile/src/features/workspace/sync/`, one per server in `MobileWorkspaceProvider` | The stores read a handle when it is `synced`. The encrypted workspace cache shows the old copy until the handle is `synced`. |
 | Browser extension | `apps/browser-extension/src/workspace.ts`, one per open server | The side panel reads a handle when it is `synced`, and uses HTTP for each other status. The X agent lookup uses the synced agents. |
 

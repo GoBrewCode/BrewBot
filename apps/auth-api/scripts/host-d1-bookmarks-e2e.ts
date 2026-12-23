@@ -10,7 +10,7 @@ import {
   rememberAccountBookmark,
 } from "@brewbot/team-client/account-bookmark";
 import { Effect, Schema } from "effect";
-import { CentralAuthTransport } from "../../../src/main/central-auth-effects";
+import { CentralAuthTransport } from "../../../src/main/account/central-auth-effects";
 import { observedD1, primaryD1 } from "../src/server/observed-d1";
 import { createWorkerHandler } from "../src/server/worker-handler";
 import { sqliteD1 } from "./sqlite-d1";

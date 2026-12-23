@@ -127,7 +127,7 @@ starts in about 50 ms. A deploy of the main Worker does not close the live socke
   The limit is D1 concurrency for each database, not query time or Worker CPU. When 7429 starts,
   look first at a release and a Signal restart in the same minutes.
 - **Overload answer.** Keep the overload answer at 500 with `Retry-After` (`withOverloadRetryAfter`).
-  A 503 clears the GitHub token cache of the desktop (`src/main/github-bot-tokens.ts`).
+  A 503 clears the GitHub token cache of the desktop (`src/main/github/github-bot-tokens.ts`).
 - **Fewer queries.** Measure the D1 writes of a client change for each installed client: a client
   that retries must keep its session (`HostConnection.abandon()` in the extension), not end it and
   start a new one. A cache in one isolate gets almost no hits, and `batch()` does not lower the

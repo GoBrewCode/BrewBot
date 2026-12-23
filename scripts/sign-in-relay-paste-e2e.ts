@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import type { McpTestResult, SignInRelayStatus } from "@brewbot/contracts/ipc";
 import { sourceText, translateFor } from "@brewbot/i18n";
 import { Deferred, Effect } from "effect";
-import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in-relay-client";
+import { SignInRelayClient, type SignInRelayRemote } from "../src/main/sign-in/sign-in-relay-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/sign-in-relay-paste-e2e");
 

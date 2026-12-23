@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
-import { GitHubConnectorService } from "../src/main/github-connector-service";
-import { type GitHubConnectorRecord, GitHubConnectorStore } from "../src/main/github-connector-store";
+import { GitHubConnectorService } from "../src/main/github/github-connector-service";
+import { type GitHubConnectorRecord, GitHubConnectorStore } from "../src/main/github/github-connector-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-multiple-accounts-e2e");
 const API_URL = "http://openbot.invalid";

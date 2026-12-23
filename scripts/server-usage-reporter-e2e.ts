@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { Effect } from "effect";
-import { type ServerUsageDay, ServerUsageReporter } from "../src/main/server-usage-reporter";
+import { type ServerUsageDay, ServerUsageReporter } from "../src/main/host/server-usage-reporter";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "server-usage-reporter-e2e");

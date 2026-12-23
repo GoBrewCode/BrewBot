@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { VoiceSpeechFailure, VoiceSpeechRequest, VoiceSpeechResponse } from "./voice-speech-protocol";
+import type { VoiceSpeechFailure, VoiceSpeechRequest, VoiceSpeechResponse } from "./voice/voice-speech-protocol";
 
 const DENOISING_STEPS = 8;
 const FAST_DENOISING_STEPS = 5;

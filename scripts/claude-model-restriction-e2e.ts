@@ -8,11 +8,11 @@ import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { ClaudeCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
-import type { ReadProviderHistory } from "../src/backend/provider-history";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { ClaudeCliInfo } from "../src/backend/providers/cli";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
+import type { ReadProviderHistory } from "../src/backend/providers/provider-history";
 import { writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-model-restriction-e2e");
@@ -100,9 +100,9 @@ mkdirSync(process.env.CLAUDE_CONFIG_DIR, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { ClaudeAgentClient } = await import("../src/backend/claude-client");
+const { ClaudeAgentClient } = await import("../src/backend/providers/claude/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ClientEvents {

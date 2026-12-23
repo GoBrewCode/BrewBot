@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { OPENROUTER_TIER_ENDPOINTS_URL } from "../src/backend/openrouter-service-tiers";
+import { OPENROUTER_TIER_ENDPOINTS_URL } from "../src/backend/providers/pi/openrouter-service-tiers";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
@@ -49,9 +49,9 @@ globalThis.fetch = Object.assign(fakeFetch, { preconnect: realFetch.preconnect }
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 
 const unused = () => Effect.die(new Error("Not used by this check."));
 const browser: AgentBrowserHost = {

@@ -17,9 +17,9 @@ import {
   attachmentFailure,
   attachmentResult,
   attachmentSync,
-} from "../attachment-effects";
-import { fsPromisesWithoutAsarArchives } from "../fs-without-asar-archives";
-import type { GeneratedAttachmentSource, MailboxStore } from "../mailbox-store";
+} from "../mailbox/attachment-effects";
+import type { GeneratedAttachmentSource, MailboxStore } from "../mailbox/mailbox-store";
+import { fsPromisesWithoutAsarArchives } from "../storage/fs-without-asar-archives";
 import { isWithin, rebaseLegacyWorkspacePath, sharedPathFromInput, workspacePathFromInput } from "../workspace-paths";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { type AgentLibraryFolders, placeInLibraryFolder } from "./library-folder-tools";

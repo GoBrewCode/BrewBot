@@ -15,11 +15,11 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { deliveryPromptInput } from "../src/backend/agent/delivery-content";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelRequestReturns } from "../src/backend/channel-request-returns";
-import { ChannelService } from "../src/backend/channel-service";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelRequestReturns } from "../src/backend/channels/channel-request-returns";
+import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-request-self-return-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };

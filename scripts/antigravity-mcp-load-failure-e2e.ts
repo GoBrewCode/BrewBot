@@ -7,12 +7,12 @@ import { sourceText } from "@brewbot/i18n/source";
 import { isCauseCode } from "@brewbot/telemetry";
 import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { FAILOVER_CAUSES } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
 import { type AppServerRequest, getRecord, getString } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-mcp-load-failure-e2e");

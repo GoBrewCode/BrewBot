@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 import { isLocalVoiceModelId, type LocalVoiceModelId } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
-import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
-import { openScribeSocket } from "../src/main/voice-cloud-stream";
+import { VoiceApiKeyStore } from "../src/main/voice/voice-api-key-store";
+import { openScribeSocket } from "../src/main/voice/voice-cloud-stream";
 import {
   BARK_PLUS_MODEL_DIRECTORY,
   COHERE_TRANSCRIBE_MODEL_DIRECTORY,
@@ -19,13 +19,13 @@ import {
   VOICE_RUNTIME_ADDON,
   WHISPER_TURBO_MODEL_DIRECTORY,
   ZIPFORMER_THAI_MODEL_DIRECTORY,
-} from "../src/main/voice-model-service";
-import { VoicePreferenceStore } from "../src/main/voice-preference-store";
+} from "../src/main/voice/voice-model-service";
+import { VoicePreferenceStore } from "../src/main/voice/voice-preference-store";
 import type {
   VoiceTranscriptionHostProcess,
   VoiceTranscriptionResponse,
-} from "../src/main/voice-transcription-protocol";
-import { VoiceTranscriptionService } from "../src/main/voice-transcription-service";
+} from "../src/main/voice/voice-transcription-protocol";
+import { VoiceTranscriptionService } from "../src/main/voice/voice-transcription-service";
 
 const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const OUTPUT = resolve(".brewbot-build/voice-dictation-preload-e2e");

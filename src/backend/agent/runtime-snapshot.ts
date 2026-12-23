@@ -15,7 +15,7 @@ import {
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
 } from "@brewbot/contracts/ipc";
 import type { BrewBotDatabase } from "../brewbot-database";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import { perfTimed } from "../perf-probe-hooks";
 import type { AttentionRegistry } from "./attention-registry";
 import type { ConversationRuntime } from "./conversation-runtime";

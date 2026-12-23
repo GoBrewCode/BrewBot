@@ -7,12 +7,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
-import type { AgentClient } from "../src/backend/agent-client";
-import { resolveOpencodeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import { getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { resolveOpencodeCli } from "../src/backend/providers/cli";
+import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-mcp-tool-cache");

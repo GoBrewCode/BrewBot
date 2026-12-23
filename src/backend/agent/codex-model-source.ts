@@ -7,8 +7,8 @@ import {
   type ProviderModelSource,
 } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import type { AgentClient } from "../agent-client";
 import { decodeRecordResponse, getRecord, getString, isRecord } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 
 const OPENAI_PROVIDER_ID = "openai";
 

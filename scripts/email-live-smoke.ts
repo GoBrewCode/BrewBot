@@ -18,8 +18,8 @@ import {
 } from "@brewbot/contracts/ipc";
 import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
+import type { SecretStorageCipher } from "../src/main/credentials/secret-storage-cipher";
 import { createEmailService } from "../src/main/email/email-service";
-import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-live-smoke");
 const ARRIVAL_TIMEOUT_MS = 120_000;

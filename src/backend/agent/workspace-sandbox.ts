@@ -4,8 +4,8 @@ import { dirname, isAbsolute, join, parse, resolve } from "node:path";
 import { type AgentProviderId, type AgentSummary, workspaceAccessEnforced } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
-import { isMissingFileError } from "../file-errors";
-import { isPathInside } from "../path-containment";
+import { isMissingFileError } from "../storage/file-errors";
+import { isPathInside } from "../storage/path-containment";
 
 type SandboxedAgent = Pick<AgentSummary, "id" | "access" | "additionalFolders" | "provider" | "workspacePath">;
 

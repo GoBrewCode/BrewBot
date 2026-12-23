@@ -7,7 +7,7 @@ import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient } from "../src/backend/agent-client";
+import type { AgentClient } from "../src/backend/providers/agent-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-routine-session-open-retry-e2e");
 const FAKE = resolve(import.meta.dirname, "provider-fakes/agents/opencode-background-turn.ts");
@@ -34,14 +34,14 @@ process.env.HOME = home;
 process.env.BREWBOT_OPENCODE_PATH = fakeOpenCode;
 mkdirSync(home, { recursive: true });
 
-const { AcpAgentClient } = await import("../src/backend/acp-client");
-const { OPENCODE_ACP_FLAVOR } = await import("../src/backend/acp-flavor-opencode");
+const { AcpAgentClient } = await import("../src/backend/providers/acp/acp-client");
+const { OPENCODE_ACP_FLAVOR } = await import("../src/backend/providers/acp/acp-flavor-opencode");
 const { AgentService } = await import("../src/backend/agent-service");
-const { RequestTimeoutError } = await import("../src/backend/agent-client");
-const { providerFailure } = await import("../src/backend/provider-client-effects");
+const { RequestTimeoutError } = await import("../src/backend/providers/agent-client");
+const { providerFailure } = await import("../src/backend/providers/provider-client-effects");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const loader = process.versions.bun ? "" : `--import ${JSON.stringify(import.meta.resolve("tsx"))}`;

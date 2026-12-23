@@ -11,7 +11,7 @@ import {
   type WAMessageKey,
 } from "@brewbot/whatsapp/baileys";
 import { Effect, Result } from "effect";
-import { imageSize } from "../../image-size";
+import { imageSize } from "../../mailbox/image-size";
 import type { AuthoredEntry } from "../messaging-history-store";
 import type { MessagingAnswerFile } from "../messaging-threads";
 import {

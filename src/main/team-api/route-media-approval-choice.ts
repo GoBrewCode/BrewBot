@@ -17,7 +17,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../../backend/agent/inactive-attention-request";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CreditAsksControl } from "../media-approval-credits-preference-store";
+import type { CreditAsksControl } from "../preferences/media-approval-credits-preference-store";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

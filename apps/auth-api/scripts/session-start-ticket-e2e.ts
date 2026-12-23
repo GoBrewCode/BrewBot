@@ -229,7 +229,7 @@ const me: LoadedRoute = await import(join(SRC, "routes/v1/me.ts"));
 const accessTokenRoute: LoadedRoute = await import(join(SRC, "routes/v1/auth/access-token.ts"));
 const { createWorkerHandler } = await import(join(SRC, "server/worker-handler.ts"));
 const directoryModule: DirectoryModule = await import(join(ROOT, "packages/team-client/src/remote-directory.ts"));
-const desktopModule: DesktopModule = await import(join(ROOT, "src/main/central-auth-manager.ts"));
+const desktopModule: DesktopModule = await import(join(ROOT, "src/main/account/central-auth-manager.ts"));
 
 function handlerOf(route: LoadedRoute, method: string): Handler {
   const handler = route.Route.options.server.handlers[method];

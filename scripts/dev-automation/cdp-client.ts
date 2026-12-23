@@ -3,7 +3,7 @@ import { promisify } from "node:util";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import type { Logger } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
-import { NARROWEST_LAYOUT_WIDTH } from "../../src/main/linux-tiling-desktop";
+import { NARROWEST_LAYOUT_WIDTH } from "../../src/main/platform/linux/linux-tiling-desktop";
 import { PROCESS_TABLE_PS_ARGS, parseProcessTable } from "./cpu-sampling";
 import { describeTarget, findMainPages } from "./page-url";
 

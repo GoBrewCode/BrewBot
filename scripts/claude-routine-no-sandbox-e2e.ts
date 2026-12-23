@@ -4,9 +4,9 @@ import { join, resolve } from "node:path";
 import { defaultProviderModel } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n";
 import { teeLogLines } from "@brewbot/logging";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-routine-no-sandbox-e2e");
 const SANDBOX_ERROR =

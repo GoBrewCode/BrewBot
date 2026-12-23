@@ -3,9 +3,9 @@ import { mkdtemp, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { Options, Settings } from "@anthropic-ai/claude-agent-sdk";
-import { CLAUDE_UNFIT_SKILLS } from "../src/backend/claude-client";
-import { type ClaudeCliInfo, resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { CLAUDE_UNFIT_SKILLS } from "../src/backend/providers/claude/claude-client";
+import { type ClaudeCliInfo, resolveClaudeCli } from "../src/backend/providers/cli";
 import { makeGitWorkspace, messageNames, observedQuery, removeRun, startClaudeAgent } from "./claude-agent-harness";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-prompt-settings-bench");

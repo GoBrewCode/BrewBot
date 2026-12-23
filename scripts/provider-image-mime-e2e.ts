@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { AgentClient } from "../src/backend/agent-client";
-import { shellQuote } from "../src/backend/automation-command";
+import { shellQuote } from "../src/backend/agent/automation-command";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
-import { PiAgentClient } from "../src/backend/pi-client";
 import { getArray, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
+import { PiAgentClient } from "../src/backend/providers/pi/pi-client";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { completeProviderTurn, providerExited, startThread, writeProviderReport } from "./provider-fakes/host";
 
@@ -281,15 +281,15 @@ try {
   const sources = {
     scripts: ["provider-image-mime-e2e.ts", "provider-fakes/host.ts"],
     "src/backend": [
-      "acp-client.ts",
-      "acp-connection.ts",
-      "automation-command.ts",
-      "custom-acp-agents-client.ts",
-      "provider-drivers.ts",
-      "muse-client.ts",
-      "pi-client.ts",
-      "pi-messages.ts",
-      "pi-rpc.ts",
+      "providers/acp/acp-client.ts",
+      "providers/acp/acp-connection.ts",
+      "agent/automation-command.ts",
+      "providers/acp/custom-acp-agents-client.ts",
+      "providers/provider-drivers.ts",
+      "providers/muse-client.ts",
+      "providers/pi/pi-client.ts",
+      "providers/pi/pi-messages.ts",
+      "providers/pi/pi-rpc.ts",
     ],
     "node_modules/@agentclientprotocol/sdk/dist": ["acp.js", "stream.js"],
     "node_modules/@muse-code/sdk/dist/src/connection": ["spawn.js", "connection.js"],

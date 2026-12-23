@@ -2,8 +2,8 @@ import { open, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { app } from "electron";
-import { stopStuckExitAfterLimit } from "../src/main/exit-watchdog";
-import { startMainLog } from "../src/main/provider-log";
+import { stopStuckExitAfterLimit } from "../src/main/diagnostics/exit-watchdog";
+import { startMainLog } from "../src/main/diagnostics/provider-log";
 import { configureProbeProfile } from "./electron-probe-profile";
 
 const LIBUV_THREADS = 4;

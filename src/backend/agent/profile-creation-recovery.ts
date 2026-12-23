@@ -4,7 +4,7 @@ import { decodeSaveAgentProfileResult } from "@brewbot/contracts/ipc";
 import { isGeneratedAgentId, isUuidV4 } from "@brewbot/contracts/validation";
 import { Effect } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
-import { StoredStateFailure, storedIO, storedSync } from "../stored-state-effects";
+import { StoredStateFailure, storedIO, storedSync } from "../storage/stored-state-effects";
 
 export class ProfileCreationRecovery {
   constructor(

@@ -6,7 +6,7 @@ import {
 } from "@brewbot/contracts/team-protocol/routine-run-place-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
-import type { OwnedRoutineRecord } from "../../backend/routine-store";
+import type { OwnedRoutineRecord } from "../../backend/routines/routine-store";
 import type { TeamApiAgents, TeamApiRoutineRunPlaces } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

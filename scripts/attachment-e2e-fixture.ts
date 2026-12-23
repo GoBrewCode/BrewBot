@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
-import { AttachmentFiles } from "../src/backend/attachment-files";
+import { AttachmentFiles } from "../src/backend/mailbox/attachment-files";
 
 const labels = {
   "any-file": "Any file",

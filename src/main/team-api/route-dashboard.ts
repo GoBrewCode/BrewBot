@@ -17,9 +17,9 @@ import {
   DASHBOARD_SPARKLINE_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/dashboard-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { DashboardChangeRefused } from "../../backend/dashboard-store";
+import { DashboardChangeRefused } from "../../backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { DashboardActionCards } from "../dashboard-service";
+import type { DashboardActionCards } from "../dashboards/dashboard-service";
 import type { TeamApiDashboard } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

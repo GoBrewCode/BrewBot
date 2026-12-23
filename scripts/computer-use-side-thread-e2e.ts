@@ -29,9 +29,9 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { mcpTaskSenderId } = await import("../src/backend/agent/mcp-task-access");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
+const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/providers/provider-drivers");
 
 const CALL_MARK = "CU-CALL";
 const MODEL = "gpt-6-luna";

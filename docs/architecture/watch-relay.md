@@ -30,7 +30,7 @@ Decided by the developer on 2026-11-25:
 | Key | Owner | Algorithm | Use |
 | --- | --- | --- | --- |
 | Watch signing key | Watch Keychain (Secure Enclave when available) | ECDSA P-256 | Proof on each ticket request and each relay request. The public key is bound into the watch session and into each watch ticket (`clientPublicKey`). |
-| Host watch key | Host, stored encrypted like the ingress queue key (`src/main/ingress-queue-key.ts`) | ECDH P-256 | Opens sealed watch requests. The phone reads the public key from `GET /v1/watch/setup` over its authenticated WebRTC link and gives it to the watch. Signal never receives it. |
+| Host watch key | Host, stored encrypted like the ingress queue key (`src/main/credentials/ingress-queue-key.ts`) | ECDH P-256 | Opens sealed watch requests. The phone reads the public key from `GET /v1/watch/setup` over its authenticated WebRTC link and gives it to the watch. Signal never receives it. |
 | Response key | New for each request, inside the sealed request | AES-256-GCM, 32 random bytes | Encrypts the reply to the watch. |
 | Ticket signing key | Account service (the same signer as remote tickets) | ES256 | Signs watch tickets. Signal and hosts check them with the existing key set. |
 
@@ -128,7 +128,7 @@ reloads a widget when it gets a widget push. A widget push has no data.
 - After a widget push, the widget fetches the new state over the direct link when its saved data is
   more than 5 seconds old, and saves it without a reload. The 5 seconds skip a fetch just after the
   watch app saved data and reloaded the widget itself.
-- `WatchWidgetPushService` (`src/main/watch-widget-push.ts`) keeps the tokens in memory only, for
+- `WatchWidgetPushService` (`src/main/watch/watch-widget-push.ts`) keeps the tokens in memory only, for
   each member, at most 5 APNs tokens for each member. It forgets a token 12 hours after the last registration,
   when the account service answers `410`, when the member is removed or disabled (checked before each
   push and at each expiry), and when the host stops.

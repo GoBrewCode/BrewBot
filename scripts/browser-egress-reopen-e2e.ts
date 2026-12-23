@@ -5,8 +5,8 @@ import { connect } from "node:net";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { openBrowserProxyRelay } from "../src/backend/browser-profiles/browser-proxy-relay";
-import { BrowserEgressClient } from "../src/main/browser-egress-client";
-import { BrowserEgressHost } from "../src/main/browser-egress-host";
+import { BrowserEgressClient } from "../src/main/browser/browser-egress-client";
+import { BrowserEgressHost } from "../src/main/browser/browser-egress-host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-egress-reopen-e2e");
 const SERVER_ID = "server-1";

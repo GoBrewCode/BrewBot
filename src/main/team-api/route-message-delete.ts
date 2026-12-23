@@ -1,8 +1,8 @@
 import { agentAccessRank, CHANNEL_CHATS_CAPABILITY, canAdministerServer } from "@brewbot/contracts/ipc";
 import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@brewbot/contracts/team-protocol/message-delete-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import type { ChannelService } from "../../backend/channel-service";
-import { MessageDeleteRefusedError, runMessageDelete } from "../message-delete-refusal";
+import type { ChannelService } from "../../backend/channels/channel-service";
+import { MessageDeleteRefusedError, runMessageDelete } from "../agents/message-delete-refusal";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

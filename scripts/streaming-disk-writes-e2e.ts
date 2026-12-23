@@ -12,7 +12,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { modelTextMask } from "../src/backend/mcp-redaction";
+import { modelTextMask } from "../src/backend/mcp/mcp-redaction";
 
 const NAME = "streaming-disk-writes-e2e";
 const OUT = resolve(import.meta.dirname, `../.brewbot-build/${NAME}`);

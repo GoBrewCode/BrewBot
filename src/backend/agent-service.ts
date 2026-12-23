@@ -244,8 +244,15 @@ import { meetCommand } from "@brewbot/team-client/meet-transcript";
 import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@brewbot/team-client/workflow-decoding";
 import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
 import { Cause, Deferred, Effect, Exit, Fiber, Option, Result, Schedule, Schema, Scope, Semaphore } from "effect";
-import { PARTIAL_LIST_RECHECK_MS } from "./acp-flavor";
+import type { AgentApiKeys } from "./agent/agent-api-keys";
 import type { AgentFolderGrants } from "./agent/agent-folders-tool";
+import {
+  AgentHistoryTransfer,
+  AgentHistoryTransferFailed,
+  HISTORY_IMPORTED_EVENT,
+  type HistoryThread,
+  type ImportHistoryThreadInput,
+} from "./agent/agent-history-transfer";
 import { AgentMemories } from "./agent/agent-memories";
 import { AgentRemoval, AgentRemovalFailed } from "./agent/agent-removal";
 import { AgentSettingsRefused } from "./agent/agent-settings-refused";
@@ -259,6 +266,7 @@ import {
   type LocalAttentionResponse,
   type PromptResponder,
 } from "./agent/attention-registry";
+import { automationRunCommand } from "./agent/automation-command";
 import type { AvatarImageDecoder } from "./agent/avatar-file";
 import { backgroundModel, withBackgroundEffort } from "./agent/background-model";
 import { BootRecovery } from "./agent/boot-recovery";
@@ -431,36 +439,27 @@ import {
   saveAgentInstructionsFile,
 } from "./agent/workspace-instructions";
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
-import type { AgentApiKeys } from "./agent-api-keys";
-import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./agent-client";
 import type { AgentTables } from "./agent-data/agent-tables";
-import {
-  AgentHistoryTransfer,
-  AgentHistoryTransferFailed,
-  HISTORY_IMPORTED_EVENT,
-  type HistoryThread,
-  type ImportHistoryThreadInput,
-} from "./agent-history-transfer";
 import type { AgentStore } from "./agent-store";
 import { type AgentTaskBranchFailed, AgentTasks, publicHold, type ShownTaskReport } from "./agent-tasks/agent-tasks";
 import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
 import { AgentWaits } from "./agent-waits/agent-waits";
-import { automationRunCommand } from "./automation-command";
-import { channelSync, toChannelOperationError } from "./channel-effects";
-import { type ChannelImageFile, ChannelImages } from "./channel-images";
+import type { UserBrowsingLog } from "./browser/user-browsing-log";
 import { ChannelPluginStore } from "./channel-plugins/channel-plugins-store";
-import { ChannelRequestReturns } from "./channel-request-returns";
-import { ChannelRoutineScheduler } from "./channel-routine-scheduler";
-import { ChannelService, channelLeadFailureText } from "./channel-service";
-import type { BundledProviderExecutables } from "./cli";
+import { channelSync, toChannelOperationError } from "./channels/channel-effects";
+import { type ChannelImageFile, ChannelImages } from "./channels/channel-images";
+import { ChannelRequestReturns } from "./channels/channel-request-returns";
+import { ChannelService, channelLeadFailureText } from "./channels/channel-service";
 import { coalescedPasses } from "./coalesced-passes";
-import type { ConversationMarkerExclusions } from "./conversation-read-store";
+import type { ConversationMarkerExclusions } from "./conversations/conversation-read-store";
 import {
   type ConversationSearchBudget,
   type ConversationSearchHandle,
   mainThreadConversationSearch,
-} from "./conversation-search";
+} from "./conversations/conversation-search";
+import type { MessageDeleteAccess, MessageDeleteRefused } from "./conversations/message-delete";
+import type { MessagePinRefused } from "./conversations/message-pins";
 import type { CrmHandle } from "./crm/crm";
 import { crmChangedEvent } from "./crm/crm-changed-event";
 import type { ConversationPageOptions } from "./database/conversation-queries";
@@ -473,14 +472,12 @@ import {
   readUsageReportInWorker,
 } from "./database/usage-report-reader";
 import { reportOriginalFailure } from "./effect-boundary";
+import { GMAIL_MCP_URL } from "./email-drafts/gmail-drafts";
 import { assistanceModel } from "./follow-ups/assistance-review";
 import { type FollowUpModel, followUpComposer, followUpReviewer } from "./follow-ups/review";
 import { FollowUps } from "./follow-ups/service";
 import type { FollowUpSources } from "./follow-ups/sources";
-import { GMAIL_MCP_URL } from "./gmail-drafts";
 import { type HostMemory, lowMemoryStopText } from "./host-memory";
-import type { SignInRegion } from "./kimi-region";
-import type { LinkWallet } from "./link-wallet";
 import {
   channelLane,
   KEPT_DRAFT_SWEEP_INTERVAL_MS,
@@ -488,17 +485,13 @@ import {
   MESSAGING_LANE,
   type ReminderReference,
   type TeammateRequestSender,
-} from "./mailbox-store";
-import { toMcpOperationError } from "./mcp-effects";
-import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp-oauth-provider";
-import { McpServerStore } from "./mcp-server-store";
-import type { MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
-import type { MessagePinRefused } from "./message-pins";
+} from "./mailbox/mailbox-store";
+import { toMcpOperationError } from "./mcp/mcp-effects";
+import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp/mcp-oauth-provider";
+import { McpServerStore } from "./mcp/mcp-server-store";
 import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging/messaging-threads";
-import type { NearWallet } from "./near-wallet";
-import type { CustomProviderConfig } from "./opencode-config";
-import type { PasswordVault } from "./password-vault";
-import { workspaceOnlyUnavailable } from "./process-confinement";
+import { workspaceOnlyUnavailable } from "./processes/process-confinement";
+import { shortenDiagnostic } from "./processes/stderr-diagnostics";
 import {
   type AppServerNotification,
   decodeRecordResponse,
@@ -507,26 +500,37 @@ import {
   isRecord,
   type ThreadItem,
 } from "./protocol";
-import { NO_PROVIDER_CREDENTIALS, type ProviderClientContext, requireProviderDriver } from "./provider-drivers";
-import { providerHistoryPersistence } from "./provider-history-persistence";
+import { PARTIAL_LIST_RECHECK_MS } from "./providers/acp/acp-flavor";
+import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./providers/agent-client";
+import type { BundledProviderExecutables } from "./providers/cli";
+import type { SignInRegion } from "./providers/kimi/kimi-region";
+import type { CustomProviderConfig } from "./providers/opencode/opencode-config";
+import {
+  NO_PROVIDER_CREDENTIALS,
+  type ProviderClientContext,
+  requireProviderDriver,
+} from "./providers/provider-drivers";
+import { providerHistoryPersistence } from "./providers/provider-history-persistence";
 import { recordAgentRestartActivity } from "./restart-activity";
 import type { RoutineFlowTools } from "./routine-flows/routine-flow-tools";
-import { RoutineRecords } from "./routine-records";
+import { ChannelRoutineScheduler } from "./routines/channel-routine-scheduler";
+import { RoutineRecords } from "./routines/routine-records";
 import {
   type ImportedRoutineRun,
   type RoutineHoldWindow,
   readRoutineCalendarRows,
   routineHoldUntilStart,
-} from "./routine-store";
-import { type RoutineDueSource, RoutineTimer } from "./routine-timer";
+} from "./routines/routine-store";
+import { type RoutineDueSource, RoutineTimer } from "./routines/routine-timer";
 import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
 import type { SlpcBoardHandle } from "./slpc-board/slpc-board";
 import { slpcBoardChangedEvent } from "./slpc-board/slpc-board-changed-event";
-import { shortenDiagnostic } from "./stderr-diagnostics";
 import { extractJsonObject } from "./structured-output";
-import type { UserBrowsingLog } from "./user-browsing-log";
-import type { VaultItems } from "./vault-items";
+import type { LinkWallet } from "./vault/link-wallet";
+import type { NearWallet } from "./vault/near-wallet";
+import type { PasswordVault } from "./vault/password-vault";
+import type { VaultItems } from "./vault/vault-items";
 import { type CreditMediaGateway, CreditMediaWorkflows } from "./workflows/credit-media";
 import { generateHiggsfieldMedia, HIGGSFIELD_MCP_HOST, readHiggsfieldCredits } from "./workflows/higgsfield-media";
 import { WorkflowMediaCatalogCache } from "./workflows/media-catalog";

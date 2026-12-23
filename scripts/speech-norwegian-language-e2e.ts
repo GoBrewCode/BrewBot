@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { CLOUD_SPEECH_MODELS, type SpeechLanguage } from "@brewbot/contracts/ipc";
 import { speechLanguageOf, writtenInNorwegian } from "@brewbot/contracts/speech-language";
 import { Effect, Schema } from "effect";
-import { type SpeechFetch, speakInCloud } from "../src/main/voice-cloud-speech";
+import { type SpeechFetch, speakInCloud } from "../src/main/voice/voice-cloud-speech";
 
 const decodeSentBody = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ language_code: Schema.optionalKey(Schema.String) })),

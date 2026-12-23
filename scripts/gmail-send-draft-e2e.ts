@@ -7,8 +7,7 @@ import { type UiBlockSpec, uiBlockActionIsPrivileged, uiBlockAnswersFromResponse
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { sendGmailDraftToolSchema } from "../src/backend/brewbot-tools";
+import { sendGmailDraftToolSchema } from "../src/backend/agent/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   findGmailDraft,
@@ -20,8 +19,9 @@ import {
   gmailSendCardSpec,
   gmailSentOutput,
   sendGmailDraft,
-} from "../src/backend/gmail-drafts";
+} from "../src/backend/email-drafts/gmail-drafts";
 import type { RequestId } from "../src/backend/protocol";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/gmail-send-draft-e2e");
 const AGENT = "agent-1";

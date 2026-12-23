@@ -9,16 +9,16 @@ import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { ChannelFolders } from "../channel-folders";
-import { pickFolder } from "../folder-dialog";
+import type { ChannelFolders } from "../agents/channel-folders";
+import { pickFolder } from "../files/folder-dialog";
 import {
   decodeRemoteAgentFolderBrowse,
   decodeRemoteChannelFolderChange,
   decodeRemoteChannelFolderList,
-} from "../remote-agent-decoding";
-import type { ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+} from "../remote-servers/remote-agent-decoding";
+import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { parseChannelId } from "./agent-inputs";
 import { type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";

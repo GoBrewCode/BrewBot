@@ -7,7 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { FuseV1Options, getCurrentFuseWire } from "@electron/fuses";
-import { isMissingFileError } from "../src/backend/file-errors";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
 
 const logger = createBrewBotLogger("verify-macos-package");
 

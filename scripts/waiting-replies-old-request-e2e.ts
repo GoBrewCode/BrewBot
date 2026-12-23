@@ -11,7 +11,7 @@ import { MailboxSync } from "../src/backend/agent/mailbox-sync";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/waiting-replies-old-request-e2e");

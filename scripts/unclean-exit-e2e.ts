@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { z } from "zod";
-import { RUN_MARKER_FILE } from "../src/main/run-marker";
+import { RUN_MARKER_FILE } from "../src/main/startup/run-marker";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 const ROOT = resolve(import.meta.dirname, "..");

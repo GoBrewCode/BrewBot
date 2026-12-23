@@ -5,7 +5,7 @@ import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentStore } from "../agent-store";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
 import { permitsMcpTasks, readMcpTaskGrant } from "./mcp-task-access";
 import type { AgentMcpServers } from "./mcp-tools";

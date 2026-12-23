@@ -9,12 +9,12 @@ import { Effect } from "effect";
 import { zipSync } from "fflate";
 import lockValue from "../native-runtime.lock.json";
 import { startCliCodeLogin } from "../src/backend/agent/cli-code-login";
-import { kimiLoginArgs } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { tarExecutable } from "../src/main/provider-runtime-archive";
-import { providerRuntimeDescriptor, type RuntimeTarget } from "../src/main/provider-runtime-descriptors";
-import { ProviderRuntimeManager, runtimeTarget } from "../src/main/provider-runtime-manager";
-import { latestRelease } from "../src/main/provider-runtime-releases";
+import { kimiLoginArgs } from "../src/backend/providers/cli";
+import { tarExecutable } from "../src/main/providers/provider-runtime-archive";
+import { providerRuntimeDescriptor, type RuntimeTarget } from "../src/main/providers/provider-runtime-descriptors";
+import { ProviderRuntimeManager, runtimeTarget } from "../src/main/providers/provider-runtime-manager";
+import { latestRelease } from "../src/main/providers/provider-runtime-releases";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-kimi-e2e");

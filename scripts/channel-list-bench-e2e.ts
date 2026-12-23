@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelStore } from "../src/backend/channel-store";
+import { ChannelStore } from "../src/backend/channels/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
 const CHANNEL_COUNT = 64;

@@ -8,7 +8,7 @@ import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contract
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { FuseV1Options, getCurrentFuseWire } from "@electron/fuses";
 import { parse as parseYaml } from "yaml";
-import { isMissingFileError } from "../src/backend/file-errors";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
 
 const logger = createBrewBotLogger("verify-windows-package");
 

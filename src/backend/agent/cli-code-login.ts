@@ -3,10 +3,10 @@ import { pasteCodeSignInSupported } from "@brewbot/contracts/agent-providers";
 import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Option, Schema } from "effect";
-import { googleSignInPageWithChooser } from "../acp-sign-in";
-import { shellQuote } from "../automation-command";
-import { cliSpawnTarget } from "../cli";
-import { stopProcessTree } from "../windows-process-tree";
+import { stopProcessTree } from "../processes/windows-process-tree";
+import { googleSignInPageWithChooser } from "../providers/acp/acp-sign-in";
+import { cliSpawnTarget } from "../providers/cli";
+import { shellQuote } from "./automation-command";
 import { orNewSavedSignIn, waitForSuccessfulProcess, watchSavedSignIn } from "./provider-status";
 
 export type CliCodePrompt =

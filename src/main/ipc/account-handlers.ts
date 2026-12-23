@@ -12,10 +12,10 @@ import type { MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect
 import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CentralAuthManager } from "../central-auth-manager";
-import type { HostService } from "../host-service";
-import type { HumanCheckWindow } from "../human-check-window";
-import { createHostedMobileConnect, createHostedMobileConnectLink } from "../mobile-connect-host";
+import type { CentralAuthManager } from "../account/central-auth-manager";
+import type { HumanCheckWindow } from "../browser/human-check-window";
+import type { HostService } from "../host/host-service";
+import { createHostedMobileConnect, createHostedMobileConnectLink } from "../host/mobile-connect-host";
 import { parseChatColor, parseEmailCodeVerification, parseProfileName } from "./app-inputs";
 import { parseAvatarImage } from "./avatar-inputs";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";

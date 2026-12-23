@@ -9,8 +9,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { type DynamicRecord, isDynamicRecord, isValueArray } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
-import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
+import { CuaDriverDaemonClient } from "../src/main/computer-use/cua-driver-daemon-client";
+import { CuaDriverRuntime } from "../src/main/computer-use/cua-driver-runtime";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build/computer-use-chrome");

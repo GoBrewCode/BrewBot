@@ -5,7 +5,7 @@ import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
-import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
+import { CuaDriverRuntime } from "../src/main/computer-use/cua-driver-runtime";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-wayland-input-restart");
 const LOSS_DIAGNOSTIC = "Wayland input of the Computer Use driver stopped";

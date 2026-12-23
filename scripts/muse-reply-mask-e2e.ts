@@ -3,9 +3,9 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { AgentClient } from "../src/backend/agent-client";
-import { MuseAgentClient } from "../src/backend/muse-client";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-reply-mask-e2e");

@@ -4,10 +4,10 @@ import { join, resolve } from "node:path";
 import { createSdkMcpServer, query } from "@anthropic-ai/claude-agent-sdk";
 import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@brewbot/contracts/ipc";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { CLAUDE_HOST_TOOLS, claudeBrewBotTools } from "../src/backend/claude-client";
-import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
+import { CLAUDE_HOST_TOOLS, claudeBrewBotTools } from "../src/backend/providers/claude/claude-client";
+import { resolveClaudeCli } from "../src/backend/providers/cli";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-guidance-bench");
 const argument = (name: string) => process.argv.find((entry) => entry.startsWith(`--${name}=`))?.slice(name.length + 3);

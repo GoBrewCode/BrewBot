@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-model";
 
 if (process.platform !== "linux") throw new Error("This check needs the Codex Linux sandbox.");
@@ -24,7 +24,7 @@ await mkdir(codexHome, { recursive: true });
 Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, BREWBOT_CODEX_PATH: cli.executable });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const JOB = "echo started > job.start; while [ ! -e job.release ]; do sleep 0.1; done; echo done > job.finish";

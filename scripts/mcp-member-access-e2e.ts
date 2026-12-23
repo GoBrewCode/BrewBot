@@ -46,8 +46,8 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import { McpServerStore } from "../src/backend/mcp-server-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser, TeamApiMcpSignIns, TeamApiSignInRelay } from "../src/main/team-api/dependencies";
 
@@ -87,11 +87,11 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } = await import("../src/main/mcp-server-owners-store");
-const { TeamStore } = await import("../src/main/team-store");
-const { MCP_ACCESS_FILE, McpAccessStore } = await import("../src/main/mcp-access-store");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } = await import("../src/main/mcp/mcp-server-owners-store");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { MCP_ACCESS_FILE, McpAccessStore } = await import("../src/main/mcp/mcp-access-store");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
 
 interface Step {
   name: string;

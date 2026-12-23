@@ -3,13 +3,8 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AgentSummary, ConversationMessage } from "@brewbot/contracts/ipc";
-import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
-import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { GrokAgentClient } from "../src/backend/grok-client";
 import {
   decodeAccountReadResult,
   decodeModelListResponse,
@@ -19,6 +14,11 @@ import {
   getRecord,
   getString,
 } from "../src/backend/protocol";
+import type { AgentClient, AgentProvider } from "../src/backend/providers/agent-client";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { GrokAgentClient } from "../src/backend/providers/grok-client";
 
 const EXPECTED = "BREWBOT_SQLITE_SMOKE_OK";
 const root = await mkdtemp(join(tmpdir(), "openbot-provider-storage-smoke-"));

@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { inspectMcpServer } from "../src/backend/mcp-probe";
+import { inspectMcpServer } from "../src/backend/mcp/mcp-probe";
 
 const NEWER_VERSION = "2026-07-28";
 const AUTHORIZATION = "Bearer local-test-key";

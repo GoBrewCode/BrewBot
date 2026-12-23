@@ -3,7 +3,7 @@ import { createServer } from "node:net";
 import { join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, BrowserWindow, session, webContents } from "electron";
-import { type AgentScriptTab, BrowserHost } from "../src/backend/browser-host";
+import { type AgentScriptTab, BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { argument, destroyFixture, fixturePaths, launchFixture, writeFixtureReport } from "./browser-electron-fixture";

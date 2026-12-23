@@ -4,18 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
-import { AcpAgentClient } from "../src/backend/acp-client";
-import {
-  type AcpFlavor,
-  CURSOR_ACP_FLAVOR,
-  customAgentFlavor,
-  DEFAULT_ACP_FLAVOR,
-  KIMI_CLI_ACP_FLAVOR,
-  MISTRAL_ACP_FLAVOR,
-} from "../src/backend/acp-flavor";
-import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/acp-flavor-antigravity";
 import { brewBotTool, toolActivity, toolUsage, toThreadItem } from "../src/backend/agent/thread-items";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type AppServerNotification,
@@ -24,6 +13,17 @@ import {
   getString,
   type ThreadItem,
 } from "../src/backend/protocol";
+import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
+import {
+  type AcpFlavor,
+  CURSOR_ACP_FLAVOR,
+  customAgentFlavor,
+  DEFAULT_ACP_FLAVOR,
+  KIMI_CLI_ACP_FLAVOR,
+  MISTRAL_ACP_FLAVOR,
+} from "../src/backend/providers/acp/acp-flavor";
+import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor-antigravity";
+import type { AgentClient } from "../src/backend/providers/agent-client";
 import { installFakeAgent, readJsonl, runTurn, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-workspace-bridge-tools-e2e");

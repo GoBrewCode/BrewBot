@@ -17,13 +17,13 @@ import {
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { afterEach, assert, describe, expect, it } from "vitest";
-import { AgentRoutineStore } from "./agent-routine-store";
 import { BrewBotDatabase } from "./brewbot-database";
 import { LATEST_SCHEMA_VERSION } from "./brewbot-database-schema";
-import { ChannelRoutineStore } from "./channel-routine-store";
-import { ChannelStore } from "./channel-store";
-import { ConversationReadStore } from "./conversation-read-store";
+import { ChannelStore } from "./channels/channel-store";
+import { ConversationReadStore } from "./conversations/conversation-read-store";
 import { runCauseEffect } from "./effect-boundary";
+import { AgentRoutineStore } from "./routines/agent-routine-store";
+import { ChannelRoutineStore } from "./routines/channel-routine-store";
 
 const roots: string[] = [];
 

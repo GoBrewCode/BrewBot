@@ -1,7 +1,6 @@
 import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Effect } from "effect";
-import type { AgentClient } from "../agent-client";
 import {
   type AccountLoginCompletedResult,
   type AppServerNotification,
@@ -9,7 +8,8 @@ import {
   decodeAccountLoginStartResult,
   decodeRecordResponse,
 } from "../protocol";
-import { ProviderSignInError, signInReason } from "../provider-client-effects";
+import type { AgentClient } from "../providers/agent-client";
+import { ProviderSignInError, signInReason } from "../providers/provider-client-effects";
 import { CHATGPT_BROWSER_LOGIN, CodexLoginFailed, initializeLoginClient, toCodexLoginFailed } from "./codex-login";
 
 function signInEnded(): CodexLoginFailed {

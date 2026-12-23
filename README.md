@@ -92,6 +92,9 @@ The [command reference](docs/reference.md#commands) lists the rest.
 | `resources/` | Files that ship in the app, with the built-in SLPC plugin |
 | `apps/`, `remote/`, `docker/` | Account API, mobile app, extensions and self-hosting |
 
+`src/main` and `src/backend` have one folder for each feature: see the
+[folder tables](docs/architecture/structure.md#main-process-and-backend-folders).
+
 To publish a release, set the version in `package.json` and push the tag `v<version>`. GitHub Actions builds
 the installers and publishes them.
 

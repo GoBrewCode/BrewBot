@@ -98,7 +98,7 @@ adding a module or moving ownership between workspaces.
   Signal. Its signing key and the key that encrypts its watch session token are in the Android
   Keystore. Sign-out deletes all of it. Decided by the developer on 2026-11-30.
   A desktop or browser client also keeps a copy of the agent and channel pictures that it loaded from a
-  joined server (`src/main/remote-picture-cache.ts`,
+  joined server (`src/main/remote-servers/remote-picture-cache.ts`,
   `src/renderer/src/features/web-client/web-agent-pictures.ts`), so the saved workspace shows the agent
   pictures while the host is offline. Sign-out, server removal and the end of access delete it.
   The Home Screen and Lock Screen widgets of the phone (`apps/mobile/src/features/widgets/`) keep a
@@ -212,12 +212,12 @@ are designed for a computer screen only.
 
 - Do not design for a phone and do not list phone gaps in reports. A narrow window stays in scope.
   The narrowest main window and chat window are 380 px wide (`NARROWEST_LAYOUT_WIDTH` in
-  `src/main/linux-tiling-desktop.ts`). Below 721 px the main window of the desktop app and the web
+  `src/main/platform/linux/linux-tiling-desktop.ts`). Below 721 px the main window of the desktop app and the web
   client show one pane at a time: the agent list or the chat (`narrow-window.ts` and the
   `data-narrow-pane` rules in `features/window/window.css`). Keep it working on both. The desktop
   main window and the web client keep their window frame and their page rail at every width
   (`app-frame-edge-layout`); the rail's Agents button changes the pane. The chat windows drop the
-  frame below 721 px. On a tiling Linux desktop (`src/main/linux-tiling-desktop.ts`) the
+  frame below 721 px. On a tiling Linux desktop (`src/main/platform/linux/linux-tiling-desktop.ts`) the
   compositor sets the size and the windows have no minimum. Below 380 px the main window zooms
   out, so its layout stays at least 380 CSS px wide.
 - On a phone (narrow screen and touch pointer), the web client opens on `WebPhoneAppScreen`, which

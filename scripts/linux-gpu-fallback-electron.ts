@@ -1,6 +1,6 @@
 import { createInterface } from "node:readline";
 import { app, BrowserWindow, crashReporter } from "electron";
-import { configureLinuxGpu } from "../src/main/linux-gpu-mode";
+import { configureLinuxGpu } from "../src/main/platform/linux/linux-gpu-mode";
 
 const flags = app.commandLine;
 const profile = flags.getSwitchValue("user-data-dir");

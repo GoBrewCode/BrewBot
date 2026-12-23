@@ -12,9 +12,9 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { setPerfProbeSink } from "../src/backend/perf-probe-hooks";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiAgents, TeamApiBrowser, TeamApiMailbox } from "../src/main/team-api/dependencies";
-import { TeamApiServer } from "../src/main/team-api-server";
-import { TeamStore } from "../src/main/team-store";
+import { TeamApiServer } from "../src/main/team-api/team-api-server";
 
 const APP_VERSION = "0.43.0";
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-api-broadcast-bench");

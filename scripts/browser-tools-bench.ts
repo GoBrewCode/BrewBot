@@ -9,7 +9,7 @@ import { type AgentAnalytics, analyticsRange } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
-import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
+import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development/development-profile";
 import { LessonCalendar, TARGET_LESSON } from "./browser-lesson-calendar-fixture";
 import { ensureBenchAuthApi, signInBenchAccount } from "./dev-automation/bench-auth";
 import { type BenchApp, launchBenchApp } from "./dev-automation/bench-launch";

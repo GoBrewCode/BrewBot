@@ -9,11 +9,11 @@ import { ProfileClients } from "../src/backend/agent/profile-clients";
 import { workflowUsageObserver } from "../src/backend/agent/usage-collection";
 import { WarmGenerations } from "../src/backend/agent/warm-generations";
 import { workflowGenerationError } from "../src/backend/agent/workflow-generation-error";
-import type { AgentClient } from "../src/backend/agent-client";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-model-steps-e2e");

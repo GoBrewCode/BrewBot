@@ -121,21 +121,21 @@ import { Cause, Effect, Exit, Fiber } from "effect";
 import { normalizePastedCode } from "../../backend/agent/cli-code-login";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CustomProviderChanges, PeerCustomProviderChanges } from "../custom-provider-changes";
-import type { LocalSignInPages } from "../local-sign-in-pages";
-import type { ProviderCredentialStore } from "../provider-credential-store";
-import type { ProviderRuntimeManager } from "../provider-runtime-manager";
+import type { ProviderCredentialStore } from "../credentials/provider-credential-store";
+import type { CustomProviderChanges, PeerCustomProviderChanges } from "../providers/custom-provider-changes";
+import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import {
   decodeHostDefaultProviderFromHost,
   decodeHostProviderAccountsFromHost,
   decodeProviderUsageResetOutcomeFromHost,
   decodeProviderUsageResetsFromHost,
   decodeProviderUseFromHost,
-} from "../remote-agent-decoding";
-import { acceptEmpty, type ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
-import { type SignInRelayClient, signInRelayRemote } from "../sign-in-relay-client";
+} from "../remote-servers/remote-agent-decoding";
+import { acceptEmpty, type ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
+import type { LocalSignInPages } from "../sign-in/local-sign-in-pages";
+import { type SignInRelayClient, signInRelayRemote } from "../sign-in/sign-in-relay-client";
 import { parseProviderId, parseSetup } from "./app-inputs";
 import {
   parseDeleteCustomProvider,

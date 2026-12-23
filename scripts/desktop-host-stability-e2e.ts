@@ -19,19 +19,19 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
   PROVIDER_PROCESS_GROUP,
-} from "../src/backend/provider-process-group";
+} from "../src/backend/processes/provider-process-group";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { BrowserViewGateway } from "../src/main/browser-view-gateway";
-import { writeDirectoryZip } from "../src/main/directory-zip";
+import { BrowserViewGateway } from "../src/main/browser/browser-view-gateway";
+import { writeDirectoryZip } from "../src/main/diagnostics/directory-zip";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { HttpError } from "../src/main/team-api/http-error";
 import { readBinary } from "../src/main/team-api/request-helpers";
-import { TeamStore } from "../src/main/team-store";
 
 plugin({
   name: "desktop-host-ipc",
@@ -39,7 +39,7 @@ plugin({
     build.module("electron", () => ({ loader: "object", exports: { ipcMain: {} } }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/desktop-host-stability-e2e");
 const root = mkdtempSync(join(tmpdir(), "openbot-desktop-host-stability-e2e-"));

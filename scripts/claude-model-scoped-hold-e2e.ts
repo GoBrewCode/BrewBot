@@ -55,7 +55,7 @@ async function waitFor(label: string, check: () => boolean): Promise<void> {
 }
 
 const { claudeUsageQuery } = await import("./provider-fakes/host");
-const { ClaudeAgentClient } = await import("../src/backend/claude-client");
+const { ClaudeAgentClient } = await import("../src/backend/providers/claude/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { decodeAccountRateLimitsReadResult } = await import("../src/backend/protocol");
 const { normalizeAccountUsage } = await import("../src/backend/agent/account-usage");

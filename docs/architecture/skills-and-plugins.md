@@ -22,7 +22,7 @@ A skill follows the [Agent Skills specification](https://agentskills.io/specific
 | `~/.codex/skills/`, `~/.config/opencode/skills/` | the user | Codex, OpenCode |
 
 A confined agent (Grok, OpenCode, Gemini, Cursor, Cline, Pi, Muse or a custom agent, not in Full access) cannot write the workspace
-skill folders: `src/backend/process-confinement.ts` protects them as project settings.
+skill folders: `src/backend/processes/process-confinement.ts` protects them as project settings.
 
 BrewBot writes each skill that it installs to both `.agents/skills/<slug>` and
 `.claude/skills/<slug>`, because Claude Code does not read `.agents/skills`. It copies the files and
@@ -30,7 +30,7 @@ does not make links. `.brewbot/skills-lock.json` in the workspace records the fi
 `.brewbot/skills-disabled/` holds disabled skills. A bundled skill has an `.brewbot-managed.json`
 marker.
 
-`src/main/skill-folder-discovery.ts` lists all other skills in the seven workspace folders as
+`src/main/skills/skill-folder-discovery.ts` lists all other skills in the seven workspace folders as
 `workspace` skills. The list is read-only: BrewBot never writes, moves or deletes these folders, and
 they do not count toward the agent's skill limit. A folder without `SKILL.md` is not a skill. A
 skill gets a `problem` when its `SKILL.md` does not follow the specification, or when it is in a
@@ -41,12 +41,12 @@ problem is not offered as a chat tag.
 BrewBot does not show the home-directory folders in the Skills panel. They hold the host user's
 skills, which are the same for every agent, and each provider CLI changes its home-folder rules
 without notice. `~/.agents/skills` is the one exception, because it is the folder that the Agent
-Skills tools share, so every provider gets it. `src/backend/home-skills.ts` reads it and never writes
+Skills tools share, so every provider gets it. `src/backend/agent/home-skills.ts` reads it and never writes
 to it; it lists each folder with a valid `SKILL.md`, at most 200. `homeSkills` in the provider
 descriptor says how each CLI gets these skills:
 
 - `native`: the CLI reads the folder by itself. BrewBot gives it nothing.
-- `plugin` (Claude Code): `claudeHomeSkillPlugin` (`src/backend/claude-workspace-sandbox.ts`) makes a
+- `plugin` (Claude Code): `claudeHomeSkillPlugin` (`src/backend/providers/claude/claude-workspace-sandbox.ts`) makes a
   plugin named `agents` in the provider state folder, with one link for each skill, and each session
   gets it. A skill whose folder name is also in `$CLAUDE_CONFIG_DIR/skills` (else `~/.claude/skills`)
   or in `.claude/skills` of the workspace is left out, because `npx skills` links a skill into both
@@ -76,18 +76,18 @@ whole computer. No shared MCP file format exists: Claude Code reads `.mcp.json` 
 Gemini CLI read their own folders. BrewBot writes none of these files. It gives the servers to each
 provider when the session starts. Claude starts with `strictMcpConfig`, so it ignores `.mcp.json`
 and its user settings (see `plans/003-mcp-works-on-a-clean-machine.md`). The panel masks header and
-environment values, `src/backend/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
+environment values, `src/backend/mcp/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
 `safeStorage`.
 
-The 1Password connector is built in and has no SQLite row. `src/main/onepassword-connector-service.ts`
+The 1Password connector is built in and has no SQLite row. `src/main/password-managers/onepassword-connector-service.ts`
 runs the user's `op` CLI once to create the vault "Shared with BrewBot" and a `read_items` service
 account, or takes a pasted service account token. Before Connect, the page shows three setup steps
 that `checkSetup()` reads: a CLI of 2.18 or later (the user's own on `PATH`, else the copy that
-`src/main/onepassword-cli-installer.ts` downloads, with a SHA-256 pinned per target, into
+`src/main/password-managers/onepassword-cli-installer.ts` downloads, with a SHA-256 pinned per target, into
 `<userData>/provider-state/1password-cli`), the 1Password app's CLI integration (`op account list`
 answers at least one account), and Connect. The service keeps only the token in
 `openbot-onepassword-connector-v1.json`, encrypted with `safeStorage`. It reads the vault with
-`@1password/sdk` and implements `PasswordVault` (`src/backend/password-vault.ts`). The developer
+`@1password/sdk` and implements `PasswordVault` (`src/backend/vault/password-vault.ts`). The developer
 instructions tell agents about the vault only while `PasswordVault.connected()` is true, read at
 each session start and resume, because most users have no vault. The agent service
 uses it in two places: `openbot_browser.list_logins` returns the logins saved for the tab's HTTPS
@@ -150,7 +150,7 @@ before 0.70.0, because scripts, MCP servers and provider configs read it (#8983)
 agents never does. "Only this agent" saves a Vault key for the asking agent. All agents run as
 the same system user, so an agent can read the key files of other agents: the scope controls which
 agents BrewBot gives a key to, not which agents can read it. The Vault text says this. Otherwise, `AttentionRegistry` saves the value with
-`AgentApiKeys` (`src/backend/agent-api-keys.ts`) before the prompt resolves, as
+`AgentApiKeys` (`src/backend/agent/agent-api-keys.ts`) before the prompt resolves, as
 `<userData>/agent-api-keys/<agentId>/<NAME>`: a 0600 file in a 0700 folder, outside every workspace,
 and not encrypted. A failed save leaves the form open. The agent gets only the name and the path, and
 reads the file in its own command. Only the server owner or an admin can answer. The
@@ -192,13 +192,13 @@ the personal API key (`client_id`, `client_secret`) and the master password in t
 client. The host keeps them in `openbot-bitwarden-connector-v1.json`, encrypted with `safeStorage`,
 and its CLI data in `<userData>/provider-state/bitwarden-host` (`BITWARDENCLI_APPDATA_DIR`), apart from
 any `bw` configuration of the user. Without `bw` on `PATH`, it downloads the release that
-`src/main/bitwarden-cli-installer.ts` pins, with a SHA-256 per target, into
+`src/main/password-managers/bitwarden-cli-installer.ts` pins, with a SHA-256 per target, into
 `<userData>/provider-state/bitwarden-cli`. It runs `bw config server`, `bw login --apikey` and
 `bw unlock --passwordenv`; the secrets go to `bw` only in its environment. After a restart or eight
 idle hours, the next vault call unlocks again from the stored record. Disconnect removes the record and
 the CLI data. The phone shows the connector with no action.
 
-The GitHub connector is built in and has no SQLite row. `src/main/github-connector-service.ts` signs
+The GitHub connector is built in and has no SQLite row. `src/main/github/github-connector-service.ts` signs
 in to the `openbotgit` GitHub App with the device flow, which needs only the public Client ID, and keeps
 the tokens in `openbot-github-connector-v1.json`, encrypted with `safeStorage`. While it is
 connected, `McpGateway.enabled()` adds the `openbot-github` server (`api.githubcopilot.com/mcp/`),
@@ -227,11 +227,11 @@ for `administration: write` only because GitHub needs it to create a repository.
 user token, so a user creates only where GitHub lets that user create. When an installation has not
 granted the permission, the proxy adds an explanation to the `create_repository` error that the
 agent can give to the user. With no key it answers 503, and the desktop keeps the user token.
-`src/main/github-bot-tokens.ts` renews the set ten minutes before the first token expires.
+`src/main/github/github-bot-tokens.ts` renews the set ten minutes before the first token expires.
 - `git`: the helper runs with `useHttpPath`, and takes the bot token for the repository from
   `provider-state/github/repositories`, or else the computer's own git login,
   or else the user token.
-- MCP: `src/main/github-mcp-proxy.ts` is a loopback MCP server with a secret bearer. It forwards to
+- MCP: `src/main/github/github-mcp-proxy.ts` is a loopback MCP server with a secret bearer. It forwards to
   `api.githubcopilot.com/mcp/` with one current client for each token, because GitHub binds an MCP
   session to its token. A tool call with `owner` and `repo` arguments uses that repository's bot
   token. The port and the secret stay in the encrypted record, so a resumed Codex session keeps its
@@ -264,7 +264,7 @@ person.
 
 ## Local skill library
 
-`src/main/local-skill-library.ts` owns immutable revisions under the application's user-data directory, in `local-skills/<local-skill-uuid>/<revision>/bundle.zip`. A staging directory is renamed only after the bundle is written; reads ignore unpublished staging directories. Revisions are serialized and checked against the caller's expected revision. No SQLite migration is required.
+`src/main/skills/local-skill-library.ts` owns immutable revisions under the application's user-data directory, in `local-skills/<local-skill-uuid>/<revision>/bundle.zip`. A staging directory is renamed only after the bundle is written; reads ignore unpublished staging directories. Revisions are serialized and checked against the caller's expected revision. No SQLite migration is required.
 
 `create_skill` and `revise_skill` publish a folder of the agent's workspace. An agent often writes a plain frontmatter value with a colon, such as `description: Use when: ...`, which YAML refuses. When the frontmatter does not parse, the library quotes each top-level plain value that has a colon and tries again. When that parses, the bundle gets the quoted `SKILL.md`; the folder in the workspace does not change. Otherwise the publish fails as before.
 
@@ -286,7 +286,7 @@ A plugin is one developer's bundle: an MCP server, shown as an app, the skills t
 
 See [plugin distribution and sharing](../plugin-distribution.md) for the catalog shape, the fetch and cache rules, the install and uninstall order, the deep-link parser rules, and the security review. Three parts of that design run today. The Apps tab installs the listing's pinned skills into the chosen agent and saves its app as a host-global MCP server. The links work: `openbot.run/marketplace/apps` (which `openbot.run/plugins` redirects to) and `openbot.run/plugins/<slug>` are pages on the public site, and `openbot://plugins/<slug>` opens that listing in the app, which is one of the link kinds that `src/main/deep-link-router.ts` recognises beside an invitation. Both sides read one catalog, generated from `marketplace/plugin-catalog/`, because a listing that said one thing on the page and another in the app would be two catalogs. The Apps tab also uninstalls a listing.
 
-The Account Worker serves the whole catalog as JSON at `/v1/plugins/catalog` (`apps/auth-api/src/lib/plugin-catalog-response.ts`), with an ETag from the catalog hash. A merge to `main` deploys the Worker, so a catalog change reaches every client without a desktop release, a store build or an OTA update. The desktop renderer reads it through the main process (`skills:plugin-catalog`), the web client and the phone read it directly (`@brewbot/team-client/marketplace-catalog`), and each client keeps its generated list as the first and offline list, and keeps each generated entry that the remote list does not have. The host (`src/main/plugin-catalog-service.ts`) loads it at start and every 6 hours, tries again after 30 minutes when a load fails, and loads it on demand when a remote client tests or saves a server that the loaded catalog does not recognise or when an agent suggests an app that it does not list. A loaded catalog stays current for 30 minutes, so an on-demand load asks for it again only after that time. The host keeps its bundled snapshot for entries that the remote list does not have, and uses the result to recognise catalog apps (the `npx` runtime, the agent's app setup steps and analytics slugs). A host announces `plugin-catalog-v1` only after it has loaded the remote catalog once. A client shows a new remote entry with a `stdio` app only on a host with that capability; a new `http` app shows on every host. `decodePluginCatalog` (`packages/contracts/src/plugin-catalog.ts`) drops an entry that it cannot read, such as a sign-in kind that an older client does not know, so a new entry that needs new client code still needs a release. The agent tool that suggests an app names the apps of the loaded catalog and of the bundled snapshot. `bun run test:plugin-catalog` checks the whole path.
+The Account Worker serves the whole catalog as JSON at `/v1/plugins/catalog` (`apps/auth-api/src/lib/plugin-catalog-response.ts`), with an ETag from the catalog hash. A merge to `main` deploys the Worker, so a catalog change reaches every client without a desktop release, a store build or an OTA update. The desktop renderer reads it through the main process (`skills:plugin-catalog`), the web client and the phone read it directly (`@brewbot/team-client/marketplace-catalog`), and each client keeps its generated list as the first and offline list, and keeps each generated entry that the remote list does not have. The host (`src/main/skills/plugin-catalog-service.ts`) loads it at start and every 6 hours, tries again after 30 minutes when a load fails, and loads it on demand when a remote client tests or saves a server that the loaded catalog does not recognise or when an agent suggests an app that it does not list. A loaded catalog stays current for 30 minutes, so an on-demand load asks for it again only after that time. The host keeps its bundled snapshot for entries that the remote list does not have, and uses the result to recognise catalog apps (the `npx` runtime, the agent's app setup steps and analytics slugs). A host announces `plugin-catalog-v1` only after it has loaded the remote catalog once. A client shows a new remote entry with a `stdio` app only on a host with that capability; a new `http` app shows on every host. `decodePluginCatalog` (`packages/contracts/src/plugin-catalog.ts`) drops an entry that it cannot read, such as a sign-in kind that an older client does not know, so a new entry that needs new client code still needs a release. The agent tool that suggests an app names the apps of the loaded catalog and of the bundled snapshot. `bun run test:plugin-catalog` checks the whole path.
 
 ## Plugin management and group plugins
 
@@ -298,7 +298,7 @@ Skills install in the folder of each bot. A bot in two groups gets the plugins o
 
 ### Plugins from GitHub and plugins of one bot
 
-A plugin can come from a folder or from a GitHub link. `plugins.previewGithub` takes a link to `github.com/<owner>/<repo>`, optionally with `/tree/<ref>/<path>` and a `.git` suffix (`src/main/github-skill-source.ts`, `parseGithubLink`); a `blob` link is refused. The main process resolves the ref to a commit, reads the file list of that folder (`githubRepositoryClient`), and refuses a truncated list, a symbolic link, a path that leaves the folder, more than 500 files, or more than 20 MB in total before it downloads anything. It fetches only from `api.github.com` and `raw.githubusercontent.com`, writes the files to `<library>/.staging/<uuid>` (`src/main/plugin-github-source.ts`), reads them with the same scan as a folder (manifest, skill discovery, limits and symlink checks in `skill-package.ts`), and removes the staging folder in every case. Nothing from the repository runs. A GitHub draft keeps its link and commit; the stored plugin has `github: { url, commit }` and `sourcePath: null`. Records from before this change have no `github` field and read as folder plugins. `plugins.update` re-resolves the link for a GitHub plugin and keeps the last revision when GitHub fails.
+A plugin can come from a folder or from a GitHub link. `plugins.previewGithub` takes a link to `github.com/<owner>/<repo>`, optionally with `/tree/<ref>/<path>` and a `.git` suffix (`src/main/skills/github-skill-source.ts`, `parseGithubLink`); a `blob` link is refused. The main process resolves the ref to a commit, reads the file list of that folder (`githubRepositoryClient`), and refuses a truncated list, a symbolic link, a path that leaves the folder, more than 500 files, or more than 20 MB in total before it downloads anything. It fetches only from `api.github.com` and `raw.githubusercontent.com`, writes the files to `<library>/.staging/<uuid>` (`src/main/skills/plugin-github-source.ts`), reads them with the same scan as a folder (manifest, skill discovery, limits and symlink checks in `skill-package.ts`), and removes the staging folder in every case. Nothing from the repository runs. A GitHub draft keeps its link and commit; the stored plugin has `github: { url, commit }` and `sourcePath: null`. Records from before this change have no `github` field and read as folder plugins. `plugins.update` re-resolves the link for a GitHub plugin and keeps the last revision when GitHub fails.
 
 Bots have their own plugins in `agent_plugins(agent_id, plugin_id, revision, installed_at)` (migration 92). A bot gets the union of its own plugins and the plugins of its live channels (`ChannelPluginStore.wantedPluginIds`). Removing a plugin from a channel keeps it on a bot that has it itself, and removing a bot's own copy keeps it on a bot whose channel still has it. `channel-plugins:agent-install`, `agent-uninstall`, `agent-retry` and `agent-usage` change a bot's own plugins; they are local only, like the channel operations. `channel-plugins:for-agent` reports `own` and the failure `error` of each skill. Deleting a bot removes its rows in the removal flow (`AgentRemovalHooks.removeAgentPlugins`).
 

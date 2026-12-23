@@ -22,16 +22,16 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/local-mcp-bridge";
-import { PendingServerRequests } from "../src/backend/pending-server-requests";
+import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/mcp/local-mcp-bridge";
 import { type DynamicToolResult, isRecord, PROVIDER_STOPPED_WAITING, type RequestId } from "../src/backend/protocol";
-import { IdleRestart } from "../src/main/idle-restart";
-import { RequestedUpdate } from "../src/main/requested-update";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { PendingServerRequests } from "../src/backend/providers/pending-server-requests";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { routeHostUpdate } from "../src/main/team-api/route-host-update";
-import { checkRestartReadiness, withoutOpenQuestions } from "../src/main/update-readiness";
+import { IdleRestart } from "../src/main/updates/idle-restart";
+import { RequestedUpdate } from "../src/main/updates/requested-update";
+import { checkRestartReadiness, withoutOpenQuestions } from "../src/main/updates/update-readiness";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/update-open-question-e2e");
 const THREAD = "thread-1";

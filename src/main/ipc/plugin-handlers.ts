@@ -4,7 +4,7 @@ import { type BrowserWindow, dialog, type OpenDialogOptions } from "electron";
 import type { ChannelPlugins } from "../../backend/channel-plugins/channel-plugins";
 import type { ChannelPluginStore } from "../../backend/channel-plugins/channel-plugins-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { PluginLibrary } from "../plugin-library";
+import type { PluginLibrary } from "../skills/plugin-library";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import {
   parseAddPluginInput,

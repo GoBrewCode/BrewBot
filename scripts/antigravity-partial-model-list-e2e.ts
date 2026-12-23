@@ -25,11 +25,11 @@ process.env.GEMINI_HOME = join(home, ".gemini");
 process.env.BREWBOT_ANTIGRAVITY_PATH = fakeAgy;
 mkdirSync(home, { recursive: true });
 
-const { PARTIAL_LIST_RECHECK_MS } = await import("../src/backend/acp-flavor");
+const { PARTIAL_LIST_RECHECK_MS } = await import("../src/backend/providers/acp/acp-flavor");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface ListLine {

@@ -8,14 +8,14 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Schema } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
-import { stageSquirrelUpdate } from "../src/main/mac-squirrel-stage";
+import { stageSquirrelUpdate } from "../src/main/updates/mac-squirrel-stage";
 import {
   type UpdateAdapter,
   type UpdateCheckOutcome,
   type UpdateInstallPreparation,
   UpdateOperationFailure,
   UpdateService,
-} from "../src/main/update-service";
+} from "../src/main/updates/update-service";
 
 const logger = createBrewBotLogger("mac-staged-update-quit-e2e");
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mac-staged-update-quit-e2e");

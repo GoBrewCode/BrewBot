@@ -20,9 +20,9 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { Effect } from "effect";
 import { z } from "zod";
-import { codexMcpServers, GITHUB_TEXT_PAGES_HEADER, usableMcpServers } from "../src/backend/mcp-provider-shapes";
-import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
-import { GITHUB_PAGE_TOOL, GITHUB_RESULT_BYTES } from "../src/main/github-mcp-results";
+import { codexMcpServers, GITHUB_TEXT_PAGES_HEADER, usableMcpServers } from "../src/backend/mcp/mcp-provider-shapes";
+import { GitHubMcpProxy } from "../src/main/github/github-mcp-proxy";
+import { GITHUB_PAGE_TOOL, GITHUB_RESULT_BYTES } from "../src/main/github/github-mcp-results";
 import { browserLauncher, sourceRevision } from "./browser-fixture";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));

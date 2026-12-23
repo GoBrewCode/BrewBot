@@ -1,10 +1,10 @@
 import { Effect } from "effect";
 import type { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import type { AgentStore } from "../src/backend/agent-store";
 import { AgentTasks } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
-import type { MailboxStore } from "../src/backend/mailbox-store";
+import type { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
 
 export function routineTestThreads(store: AgentStore, mailbox: MailboxStore, conversation: ConversationRuntime) {
   const routines = new AgentRoutineStore(store.database);

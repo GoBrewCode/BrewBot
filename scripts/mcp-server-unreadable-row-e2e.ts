@@ -9,8 +9,8 @@ import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpServerError, McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { McpServerError, McpServerStore } from "../src/backend/mcp/mcp-server-store";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-server-unreadable-row-e2e");
 const HEADER_SECRET = "header-secret-5e19c3";

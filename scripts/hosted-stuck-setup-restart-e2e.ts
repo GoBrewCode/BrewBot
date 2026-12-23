@@ -8,7 +8,7 @@ import {
   restartWhenSetupIsStuck,
   STUCK_SETUP_RESTART_FILE,
   workBlockingStuckSetupRestart,
-} from "../src/main/stuck-setup-restart";
+} from "../src/main/updates/stuck-setup-restart";
 
 const logger = createBrewBotLogger("hosted-stuck-setup-restart-e2e");
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/hosted-stuck-setup-restart-e2e");

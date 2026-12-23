@@ -6,10 +6,10 @@ import {
   PROVIDER_MODEL_SOURCE_ROUTES,
 } from "@brewbot/contracts/team-protocol/provider-model-source-v1";
 import { Effect } from "effect";
-import { decodeAgentStatusFromHost } from "../remote-agent-decoding";
-import type { ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import { decodeAgentStatusFromHost } from "../remote-servers/remote-agent-decoding";
+import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 
 export interface RemoteStatusServers {
   supportsCapability(serverId: string, capability: TeamCurrentCapability): boolean;

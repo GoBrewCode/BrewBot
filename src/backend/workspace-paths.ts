@@ -12,7 +12,7 @@ import {
 import { legacyAgentId } from "@brewbot/contracts/validation";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { type AttachmentOperationError, attachmentCall, attachmentFailure } from "./attachment-effects";
+import { type AttachmentOperationError, attachmentCall, attachmentFailure } from "./mailbox/attachment-effects";
 import { isRecord } from "./protocol";
 
 export interface ResolvedSharedFile {

@@ -8,10 +8,10 @@ import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { Effect } from "effect";
-import * as targetWindow from "../src/main/computer-use-target-window";
-import { computerUseTrayItems } from "../src/main/computer-use-tray-menu";
-import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
-import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
+import * as targetWindow from "../src/main/computer-use/computer-use-target-window";
+import { computerUseTrayItems } from "../src/main/computer-use/computer-use-tray-menu";
+import { CuaDriverDaemonClient } from "../src/main/computer-use/cua-driver-daemon-client";
+import { CuaDriverRuntime } from "../src/main/computer-use/cua-driver-runtime";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/computer-use-stop");
 const DRIVER = resolve(import.meta.dirname, `../build/cua-driver/${process.platform}/${process.arch}/cua-driver`);

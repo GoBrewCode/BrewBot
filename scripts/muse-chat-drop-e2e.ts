@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
 import { getRecord, getString } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-chat-drop-e2e");

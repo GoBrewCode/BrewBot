@@ -1,8 +1,8 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { AgentModelOption } from "@brewbot/contracts/ipc";
 import { isFreeOpencodeModel, OPENCODE_RECOMMENDED_FREE_MODELS } from "@brewbot/contracts/ipc";
-import type { AgentProvider } from "./../agent-client";
 import type { ModelListResponse } from "./../protocol";
+import type { AgentProvider } from "../providers/agent-client";
 
 export function modelDisplayName(name: string): string {
   return name.slice(0, INPUT_LIMITS.modelName);

@@ -4,10 +4,10 @@ import { chmod, mkdir, mkdtemp, readFile, rm, stat, utimes, writeFile } from "no
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import type { AgentProviderId, ManagedProviderId } from "@brewbot/contracts/agent-providers";
-import { chooseInstalledFirst, resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { INSTALL_RECORD } from "../src/main/provider-runtime-descriptors";
-import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
+import { chooseInstalledFirst, resolveCodexCli } from "../src/backend/providers/cli";
+import { INSTALL_RECORD } from "../src/main/providers/provider-runtime-descriptors";
+import { ProviderRuntimeManager } from "../src/main/providers/provider-runtime-manager";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-remove-e2e");
 const DAY_MS = 24 * 60 * 60 * 1000;

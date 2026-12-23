@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { writeJsonFileAtomically } from "../src/backend/atomic-json-file";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { RemoteServerStore } from "../src/main/remote-server-store";
-import { emptyStoredRemoteServers } from "../src/main/remote-server-stored-shape";
-import { TeamStore } from "../src/main/team-store";
+import { writeJsonFileAtomically } from "../src/backend/storage/atomic-json-file";
+import { TeamStore } from "../src/main/host/team-store";
+import { RemoteServerStore } from "../src/main/remote-servers/remote-server-store";
+import { emptyStoredRemoteServers } from "../src/main/remote-servers/remote-server-stored-shape";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "zero-filled-settings-e2e");

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Fiber, Option, Schema } from "effect";
-import { type BrowserOperationError, browserFailure, browserSync } from "../browser-effects";
+import { type BrowserOperationError, browserFailure, browserSync } from "../browser/browser-effects";
 import { cancelMeetRequest, changeMeetRequest, reviseInOneBreath } from "./meet-correction";
 
 export interface MeetRequest {

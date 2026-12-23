@@ -1,5 +1,5 @@
 import type { MessagingPlatform } from "@brewbot/contracts/ipc";
-import { memoryPromptLine } from "../memory-store";
+import { memoryPromptLine } from "../memory/memory-store";
 
 export interface MessagingContextMessage {
   id?: string;

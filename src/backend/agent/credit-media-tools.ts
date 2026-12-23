@@ -27,7 +27,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit, Fiber, Option, type Scope } from "effect";
 import { z } from "zod";
-import { imageSizeOfBytes } from "../image-size";
+import { imageSizeOfBytes } from "../mailbox/image-size";
 import type { DynamicToolResult } from "../protocol";
 import type { CreditMediaInputRead, CreditMediaWorkflows } from "../workflows/credit-media";
 import type { CreditAnswerVia, CreditsHoldAnswer, CreditsHoldCall, CreditsHoldWallet } from "./attention-registry";

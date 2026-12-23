@@ -2,20 +2,20 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import type { ConversationMessage } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import { AgentHistoryTransfer } from "../src/backend/agent-history-transfer";
-import { AgentMemoryStore } from "../src/backend/agent-memory-store";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
+import { AgentHistoryTransfer } from "../src/backend/agent/agent-history-transfer";
 import type { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import type { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ConversationReadStore } from "../src/backend/conversation-read-store";
+import { ConversationReadStore } from "../src/backend/conversations/conversation-read-store";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { storagePlacementPage, storageThreadSize, storageThreads } from "../src/backend/database/storage-usage-queries";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import { importProviderHistory } from "../src/backend/provider-history-import";
-import { providerHistoryPersistence } from "../src/backend/provider-history-persistence";
-import { readDatabaseSchemaVersion } from "../src/main/start-recovery-release";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { AgentMemoryStore } from "../src/backend/memory/agent-memory-store";
+import { importProviderHistory } from "../src/backend/providers/provider-history-import";
+import { providerHistoryPersistence } from "../src/backend/providers/provider-history-persistence";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
+import { readDatabaseSchemaVersion } from "../src/main/startup/start-recovery-release";
 
 export function message(index: number): ConversationMessage {
   const author = index % 2 === 0 ? "user" : "assistant";

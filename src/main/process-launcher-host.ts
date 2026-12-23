@@ -1,5 +1,5 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { releaseProcessOutput } from "../backend/process-launch";
+import { releaseProcessOutput } from "../backend/processes/process-launch";
 import {
   isProcessLauncherRequest,
   type ProcessLauncherEvent,

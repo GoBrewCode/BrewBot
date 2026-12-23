@@ -5,7 +5,10 @@ import { fileURLToPath } from "node:url";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
-import { developmentInstanceIdForWorktree, developmentUserDataName } from "../../src/main/development-profile";
+import {
+  developmentInstanceIdForWorktree,
+  developmentUserDataName,
+} from "../../src/main/development/development-profile";
 import { resolveDevelopmentAppDataRoot } from "../development-state-paths";
 import { readScriptArguments } from "../script-arguments";
 import { cleanupSeedOwnedTransfers, seedDevelopmentState } from "../seed-dev-state";

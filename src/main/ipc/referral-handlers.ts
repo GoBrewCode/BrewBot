@@ -1,7 +1,7 @@
 import { parseReferralPageRequest } from "@brewbot/contracts/referral";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { ReferralDesktopService } from "../referral-service";
+import type { ReferralDesktopService } from "../account/referral-service";
 import { type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 
 export function referralIpcHandlers({

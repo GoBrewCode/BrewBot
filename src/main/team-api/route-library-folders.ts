@@ -12,7 +12,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { LibraryFolderChangeRefused } from "../../backend/library-folders-store";
-import type { LibraryFolderActionAgents } from "../library-folders-service";
+import type { LibraryFolderActionAgents } from "../files/library-folders-service";
 import type { TeamApiLibraryFolders } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

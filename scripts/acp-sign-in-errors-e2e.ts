@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { antigravitySignInRefusal } from "../src/backend/acp-flavor-antigravity";
-import { isGoogleLocalSignInPage, startAcpAuthentication } from "../src/backend/acp-sign-in";
+import { antigravitySignInRefusal } from "../src/backend/providers/acp/acp-flavor-antigravity";
+import { isGoogleLocalSignInPage, startAcpAuthentication } from "../src/backend/providers/acp/acp-sign-in";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-sign-in-errors-e2e");
 const TIMEOUT_MS = 1_500;

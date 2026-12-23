@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, BrowserWindow } from "electron";
-import type { BrowserHost } from "../src/backend/browser-host";
+import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
 export { argument, fixturePaths, listenOnLoopback, writeFixtureReport } from "./electron-fixture";

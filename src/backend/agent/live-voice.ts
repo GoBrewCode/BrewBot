@@ -18,7 +18,6 @@ import { speechTextFromMarkdown } from "@brewbot/contracts/speech-text";
 import { isFixedSourceText, matchingSourceKeys, sourceText, sourceTextValues } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Schema, Semaphore } from "effect";
-import type { AgentClient } from "../agent-client";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -26,6 +25,7 @@ import {
   getRecord,
   getString,
 } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 import { brewBotVoicePersonality } from "./brewbot-personality";
 import { readCodexVoiceChatgptRoute } from "./codex-model-source";
 import {

@@ -52,11 +52,11 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import type { ChannelAssignment } from "../src/backend/channel-store";
+import type { ChannelAssignment } from "../src/backend/channels/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
+import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage/storage-usage";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-notifications-e2e");
@@ -160,11 +160,11 @@ plugin({
     }));
   },
 });
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
-const { HostService } = await import("../src/main/host-service");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { HostService } = await import("../src/main/host/host-service");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { BrowserWindow } = await import("electron");
 const mainWindow = new BrowserWindow();
 

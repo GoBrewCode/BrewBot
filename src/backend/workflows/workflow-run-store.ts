@@ -30,7 +30,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import { webhookReceiptCutoff } from "../webhook-route-store";
+import { webhookReceiptCutoff } from "../routines/webhook-route-store";
 import { WorkflowQueueStore } from "./workflow-queue-store";
 import { workflowTransaction } from "./workflow-transaction";
 

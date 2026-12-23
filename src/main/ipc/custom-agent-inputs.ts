@@ -11,7 +11,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
-import { agentCommandForm } from "../../backend/acp-agent-command";
+import { agentCommandForm } from "../../backend/providers/acp/acp-agent-command";
 import { isObject, requireString } from "./validation";
 
 function parseAgentId(value: unknown): string {

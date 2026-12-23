@@ -2,9 +2,9 @@ import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
 import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
 import { readLimitedBody } from "../limited-body";
 import { decodeRecordResponse, getRecord, getString } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 
 const packages = new Map([
   ["openai", "openai"],

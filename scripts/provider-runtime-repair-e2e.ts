@@ -8,7 +8,7 @@ import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import lockValue from "../native-runtime.lock.json";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
+import { ProviderRuntimeManager } from "../src/main/providers/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-repair-e2e");

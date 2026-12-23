@@ -8,11 +8,11 @@ import type { AgentSummary, ChannelTask, ChannelTaskState } from "@brewbot/contr
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
-import type { ChannelAssignment } from "../src/backend/channel-store";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
+import type { ChannelAssignment } from "../src/backend/channels/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const logger = createBrewBotLogger("channel-update-gate-e2e");
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-update-gate-e2e");

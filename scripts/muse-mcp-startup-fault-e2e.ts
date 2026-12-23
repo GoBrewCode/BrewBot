@@ -5,8 +5,8 @@ import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { refusedSessionFailure } from "../src/backend/agent/thread-items";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
 import { type AppServerNotification, getString, isRecord } from "../src/backend/protocol";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 
 const museArg = process.argv.slice(2).find((arg) => arg.startsWith("--muse="));
 const executable = museArg ? museArg.slice(7) : join(process.env.HOME ?? "", ".local/bin/muse");

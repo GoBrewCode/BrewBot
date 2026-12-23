@@ -25,7 +25,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { type Browser, chromium, type Page } from "playwright-core";
 import { z } from "zod";
 import { migrateBrewBotDatabase } from "../src/backend/brewbot-database-schema";
-import { RUN_MARKER_FILE } from "../src/main/run-marker";
+import { RUN_MARKER_FILE } from "../src/main/startup/run-marker";
 
 declare global {
   interface Window {

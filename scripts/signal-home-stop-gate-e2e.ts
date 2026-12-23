@@ -13,9 +13,9 @@ import {
   WEBHOOK_TIMESTAMP_HEADER,
 } from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect, Schema } from "effect";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
-import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-service-effects";
-import { SignalIngress } from "../src/main/signal-ingress";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
+import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import { SignalIngress } from "../src/main/signal/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "signal-home-stop-gate");

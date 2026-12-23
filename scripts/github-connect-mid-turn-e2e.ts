@@ -8,11 +8,11 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS, type McpServerConfig } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
-import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-connect-mid-turn-e2e");
 const NL = String.fromCharCode(10);
@@ -39,9 +39,9 @@ delete process.env.GH_CONFIG_DIR;
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 
 type ChatMessage = { role?: string; content?: unknown; tool_calls?: Array<{ function?: { name?: string } }> };
 type ChatRequest = { tools?: Array<{ function?: { name?: string } }>; messages?: ChatMessage[] };

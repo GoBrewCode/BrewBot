@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
 import { Effect } from "effect";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
-import { MuseAgentClient } from "../src/backend/muse-client";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-signed-in-recursive-schema-e2e");

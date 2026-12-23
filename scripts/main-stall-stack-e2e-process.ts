@@ -6,7 +6,7 @@ import {
   MainStallStackCapture,
   type MainStallStackThresholds,
   mainStallStacksPath,
-} from "../src/main/main-stall-stack";
+} from "../src/main/diagnostics/main-stall-stack";
 
 const NEVER_BYTES = Number.MAX_SAFE_INTEGER;
 const RECORD_DEADLINE_MS = 20_000;

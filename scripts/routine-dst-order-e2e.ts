@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { RoutineSchedule } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
 
 const interval: RoutineSchedule = {
   kind: "interval",

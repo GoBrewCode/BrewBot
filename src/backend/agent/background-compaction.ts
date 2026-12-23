@@ -1,6 +1,6 @@
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Exit, Fiber } from "effect";
-import type { AgentClient } from "../agent-client";
+import type { AgentClient } from "../providers/agent-client";
 
 const BACKGROUND_COMPACTION_SHARE = 0.65;
 

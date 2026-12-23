@@ -16,10 +16,10 @@ import { type NearWalletStatus, parseNearDepositInput, parseNearWalletCreateInpu
 import { createAgentApi } from "@near-intents-agent-api/sdk";
 import { Effect, Result } from "effect";
 import { z } from "zod";
-import { NearWalletService } from "../src/main/near-wallet-service";
-import { NEAR_SIGNING_PATH, NearOwnerSigning } from "../src/main/near-wallet-signing";
-import { NearWalletStore } from "../src/main/near-wallet-store";
-import type { SecretCipher } from "../src/main/provider-credential-store";
+import type { SecretCipher } from "../src/main/credentials/provider-credential-store";
+import { NearWalletService } from "../src/main/wallets/near-wallet-service";
+import { NEAR_SIGNING_PATH, NearOwnerSigning } from "../src/main/wallets/near-wallet-signing";
+import { NearWalletStore } from "../src/main/wallets/near-wallet-store";
 import { KeyedNearGateway } from "./near-wallet-fake-api";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/near-wallet-live");

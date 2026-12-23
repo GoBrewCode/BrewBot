@@ -44,6 +44,95 @@ The desktop application stays at the repository root. Its package metadata is al
 metadata used by Electron Builder and GitHub releases. Moving it into `apps/desktop` would create a
 second version source and add package-signing risk without adding a useful runtime boundary.
 
+## Main process and backend folders
+
+The top level of `src/main` and `src/backend` keeps only build entry points, the trust boundary, the
+database facade and code that many features share. Put a new file in the folder of its feature, and
+its test beside it.
+
+### `src/main`
+
+| Folder | Contents |
+| --- | --- |
+| `account` | Central account, billing, licenses |
+| `agents` | Agent access, defaults, folders, templates, terminals |
+| `analytics` | Usage analytics and its preference |
+| `app-settings` | Theme, language, login item, setup state |
+| `app-windows` | Main window, dock window, tray, Dynamic Island |
+| `browser` | Browser windows, profiles, views, egress |
+| `computer-use` | Computer control and screen capture |
+| `credentials` | Secret encryption and credential stores |
+| `custom-agents` | ACP registry and custom agents |
+| `dashboards` | Dashboard pages and hosted sites |
+| `development` | Dev profile, dev remote, dev runtime directory |
+| `diagnostics` | Logs, performance, resources, maintenance |
+| `email` | Email accounts, sync, sending |
+| `files` | File previews, responses, dialogs, Library folders |
+| `github` | GitHub connector and its MCP proxy |
+| `host` | Host service, server mode, team store |
+| `host-events` | Host events and webhooks |
+| `ipc` | IPC handlers, one file per domain |
+| `local-servers` | Servers that run on this computer |
+| `mcp` | BrewBot MCP server, MCP stores, Google tokens |
+| `notifications` | Desktop and push notifications |
+| `password-managers` | 1Password, Bitwarden, Proton Pass |
+| `platform` | `linux`, `mac` and `windows` integrations |
+| `preferences` | One store for each small preference |
+| `providers` | Provider runtimes, detection, models, accounts |
+| `remote-desktop` | Remote screen, input, viewer |
+| `remote-servers` | Client for joined servers |
+| `routines` | Routine calendar feed and wake-up |
+| `selected-text` | Selected text and reading it aloud |
+| `sign-in` | Sign-in pages, callbacks, relay |
+| `signal` | Connections to Signal |
+| `skills` | Skills and plugins |
+| `startup` | Start checks and start recovery |
+| `team-api` | Team API server and routes |
+| `team-webrtc` | WebRTC transport of the Team API |
+| `transfer` | Import, export, move to another computer |
+| `updates` | App and host updates |
+| `vault` | Vault items |
+| `voice` | Speech, transcription, voice preferences |
+| `wallets` | Link and NEAR wallets |
+| `watch` | Watch relay |
+| `workflows` | Workflow files and folders |
+
+### `src/backend`
+
+| Folder | Contents |
+| --- | --- |
+| `agent` | Controllers that `agent-service.ts` owns |
+| `agent-data` | Agent databases and their host process |
+| `agent-tasks` | Agent tasks |
+| `agent-threads` | Agent side threads |
+| `agent-waits` | Agent waits |
+| `browser` | Agent browser: CDP, tabs, tools |
+| `browser-profiles` | Browser profiles |
+| `channel-plugins` | Plugins in channels |
+| `channels` | Channels, their history and replies |
+| `conversations` | Message reads, search, pins, deletion |
+| `crm` | CRM |
+| `dashboards` | Dashboards and custom widgets |
+| `database` | SQLite controllers and workers |
+| `email-drafts` | Gmail and Outlook drafts |
+| `follow-ups` | Follow-ups |
+| `mailbox` | Message queue and attachments |
+| `mcp` | MCP bridge, OAuth, proxy, redaction |
+| `memory` | Agent and channel memory |
+| `messaging` | Chat app connections |
+| `migration-tests` | Migration tests and their harness |
+| `migrations` | Frozen database migrations |
+| `processes` | Child process start, limits, stop |
+| `providers` | Shared provider code; one folder per large provider |
+| `released-schemas` | Schemas of released versions |
+| `routine-flows` | Routine flows |
+| `routine-results` | Routine results |
+| `routines` | Routine stores, timers, webhook triggers |
+| `slpc-board` | SLPC board |
+| `storage` | JSON stores, file safety, disk usage |
+| `vault` | Password vault and wallet types |
+| `workflows` | Workflow engine and folders |
+
 ## Dependency direction
 
 Dependencies point toward stable boundaries:
@@ -85,7 +174,7 @@ SolidJS, provider, Cloudflare, and application code; and the account server to d
   Generated response attachments become visible only after the conversation and mailbox commit
   succeeds. Agent deletion and queue edits record file removals in the mailbox transaction; the
   deletion outbox retries failed removals.
-- `src/backend/provider-history.ts` defines the internal fragment reader. Provider adapters own
+- `src/backend/providers/provider-history.ts` defines the internal fragment reader. Provider adapters own
   pagination and decoding. `provider-history-import.ts` commits normalized message pages without
   deleting messages absent from a page. SQLite stores incomplete turns and import progress.
   ACP replay records without stable BrewBot message IDs remain provider records for handoff and
@@ -128,10 +217,10 @@ SolidJS, provider, Cloudflare, and application code; and the account server to d
   migration runner. It is versioned in the file (`v1` predates the per-tab `BrowserEnvironment`, `v2`
   carries it) and always rewritten as the current version. A downgrade that finds a newer version keeps
   that file unchanged and saves its tabs in `<file>.v2` (`openbot-browser-state-v1.json.v2`)
-  (`src/backend/versioned-json-store.ts`). The sidebar layout, the library folders, the browsing steps
+  (`src/backend/storage/versioned-json-store.ts`). The sidebar layout, the library folders, the browsing steps
   and the memory review cursors use the same rule. A file that no released version can read goes to
   `.corrupt-<time>`.
-  Nothing copies it first, so `src/backend/browser-state.ts` re-validates every bound it reads rather
+  Nothing copies it first, so `src/backend/browser/browser-state.ts` re-validates every bound it reads rather
   than trusting it: a tab whose environment fails validation is still returned, without that
   environment, because losing the user's open tab is worse than losing an emulated viewport.
 - `~/BrewBot/Shared/Data/agent-data.db` is one SQLite file that holds every table the agents create

@@ -7,7 +7,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { IpcMainInvokeEvent } from "electron";
-import type { ScreenAskWindowController } from "../screen-ask-window";
+import type { ScreenAskWindowController } from "../app-windows/screen-ask-window";
 import { parseChatWindowTarget } from "./app-inputs";
 import { authorizedHandler, eventHandler, type IpcGroupHandlers } from "./define-ipc-group";
 
