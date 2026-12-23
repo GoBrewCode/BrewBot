@@ -3,7 +3,9 @@ import { createAgentInitialMessage } from "@brewbot/ui/features/agents/agent-ini
 import type { FirstAgentDraft } from "@brewbot/ui/features/agents/FirstAgentSetup";
 
 export type NewAgentDraft = Pick<FirstAgentDraft, "name" | "purpose" | "avatarSeed" | "avatarHue" | "avatarColor"> &
-  Partial<Pick<FirstAgentDraft, "provider" | "model" | "reasoningEffort" | "providerAccountId">>;
+  Partial<
+    Pick<FirstAgentDraft, "title" | "instructions" | "provider" | "model" | "reasoningEffort" | "providerAccountId">
+  >;
 
 export function newAgentInput(
   draft: NewAgentDraft,
@@ -13,6 +15,8 @@ export function newAgentInput(
   return {
     name: draft.name.trim(),
     description: draft.purpose.trim() || "General-purpose assistant",
+    ...(draft.title?.trim() ? { title: draft.title.trim() } : {}),
+    ...(draft.instructions?.trim() ? { instructions: draft.instructions.trim() } : {}),
     avatarSeed: draft.avatarSeed,
     avatarHue: draft.avatarHue,
     avatarColor: draft.avatarColor ?? null,

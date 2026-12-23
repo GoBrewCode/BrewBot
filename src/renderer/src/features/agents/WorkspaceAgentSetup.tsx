@@ -1,7 +1,9 @@
+import { AGENT_INSTRUCTIONS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-instructions-v1";
 import { TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
 import { resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation-model";
 import { FIRST_AGENT_SUGGESTIONS, FirstAgentSetup } from "@brewbot/ui/features/agents/FirstAgentSetup";
+import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo } from "solid-js";
 import { useProviders } from "../../providers";
 import { useAuth } from "../account/account-context";
@@ -11,6 +13,8 @@ import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useAgentActions } from "./agent-actions";
+import { resolveAgentProfileModel } from "./agent-profile-model";
+import { agentProfileNotes } from "./agent-profile-notes";
 import { useAgents } from "./agents-context";
 import { withHostAccountUsage } from "./host-provider-accounts";
 
@@ -45,6 +49,7 @@ export function WorkspaceAgentSetup() {
   } = useProviders();
   const { openServerSettings } = useServerSettings();
   const auth = useAuth();
+  const text = useText();
   const accountChoice = createMemo(() => serverCanAdminister(activeServer(), PROVIDER_ACCOUNTS_CAPABILITY));
   const localProviderDownloads = createMemo(
     () => activeServer()?.kind === "local" && providerRuntimeDownloadsAvailable(),
@@ -57,6 +62,29 @@ export function WorkspaceAgentSetup() {
   const createModelSupported = createMemo(
     () => activeServer()?.kind !== "remote" || activeServerSupportsCapability(TEAM_AGENT_CREATE_MODEL_CAPABILITY),
   );
+  const profileLoadSupported = createMemo(
+    () => activeServer()?.kind !== "remote" || serverCanAdminister(activeServer(), AGENT_INSTRUCTIONS_CAPABILITY),
+  );
+
+  async function loadProfile(file: File): Promise<string[]> {
+    const { readAgentProfileFile } = await import("./agent-profile-file");
+    const profile = await readAgentProfileFile(file);
+    const draft = agentSetupDraft();
+    const model = resolveAgentProfileModel(profile, draft, createModelSupported() ? modelOptions() : [], agentStatus());
+    if (model.choice) setAgentSetupModelTouched(true);
+    setAgentSetupDraft({
+      ...draft,
+      name: profile.name,
+      title: profile.title,
+      purpose: profile.description ?? "",
+      instructions: profile.instructions,
+      suggestionId: null,
+      ...model.choice,
+      ...(model.choice && model.choice.provider !== draft.provider ? { providerAccountId: undefined } : {}),
+    });
+    return agentProfileNotes(profile, model.problem, text);
+  }
+
   createEffect(
     () => ({
       touched: agentSetupModelTouched(),
@@ -115,6 +143,7 @@ export function WorkspaceAgentSetup() {
           setAgentSetupModelTouched(true);
         setAgentSetupDraft(next);
       }}
+      onLoadProfile={profileLoadSupported() ? loadProfile : undefined}
       onSubmit={createAgent}
       onCancel={agentList().length > 0 ? cancelAgentSetup : undefined}
     />

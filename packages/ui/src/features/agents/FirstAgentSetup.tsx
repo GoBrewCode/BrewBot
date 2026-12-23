@@ -30,12 +30,15 @@ import { createRecentInput, type RecentInputEvent } from "../../recent-input";
 import { currentText, useText } from "../../text";
 import { prefersReducedMotion } from "../../utils";
 import { AgentAvatar } from "./AgentAvatar";
+import { AgentProfileNotes } from "./AgentProfileDialog";
 import { avatarColorChoiceLabel } from "./avatar-hue-label";
 import { InstructionsLimit, instructionsTooLong } from "./InstructionsLimit";
 
 export interface FirstAgentDraft {
   name: string;
   purpose: string;
+  title?: string | undefined;
+  instructions?: string | undefined;
   avatarSeed: string;
   avatarHue: AvatarHue | null;
   avatarColor?: AvatarColor | null | undefined;
@@ -75,6 +78,7 @@ export interface FirstAgentSetupProps {
   onAddCustomProvider?: ((trigger: HTMLElement) => void) | undefined;
   onManageProviders?: ((trigger: HTMLElement) => void) | undefined;
   onChange: (value: FirstAgentDraft) => void;
+  onLoadProfile?: ((file: File) => Promise<string[]>) | undefined;
   onSubmit: (value: FirstAgentDraft) => void | Promise<void>;
   onCancel?: (() => void) | undefined;
 }
@@ -195,7 +199,7 @@ const PAGE_INPUT_EVENTS: readonly RecentInputEvent[] = [
 ];
 
 export function FirstAgentSetup(props: FirstAgentSetupProps) {
-  const { t, sourceText } = useText();
+  const { t, sourceText, errorMessage } = useText();
   let panel: HTMLElement | undefined;
   const pageInUse = createRecentInput({
     area: () => panel,
@@ -217,8 +221,14 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
   const [canScrollSuggestionsBack, setCanScrollSuggestionsBack] = createSignal(false);
   const [canScrollSuggestionsForward, setCanScrollSuggestionsForward] = createSignal(false);
   const [draggingSuggestions, setDraggingSuggestions] = createSignal(false);
+  const [profileNotes, setProfileNotes] = createSignal<string[]>([]);
+  const [profileError, setProfileError] = createSignal<string | null>(null);
+  let profileInput: HTMLInputElement | undefined;
   const canSubmit = () =>
-    Boolean(props.value.name.trim()) && !instructionsTooLong(props.value.purpose) && !props.submitting;
+    Boolean(props.value.name.trim()) &&
+    !instructionsTooLong(props.value.purpose) &&
+    !instructionsTooLong(props.value.instructions ?? "", INPUT_LIMITS.agentInstructionsFile) &&
+    !props.submitting;
   const displayName = () => props.value.name.trim() || t("agent.setup.nameFallback");
 
   function updateSuggestionFades(): void {
@@ -361,9 +371,26 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
     });
   }
 
+  async function loadProfile(input: HTMLInputElement, load: (file: File) => Promise<string[]>): Promise<void> {
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file || props.submitting) return;
+    setProfileError(null);
+    setProfileNotes([]);
+    try {
+      setProfileNotes(await load(file));
+    } catch (error) {
+      setProfileError(errorMessage(error, t("agent.profile.loadFailed")));
+    }
+  }
+
   function selectSuggestion(suggestion: FirstAgentSuggestion): void {
     if (props.submitting) return;
+    setProfileError(null);
+    setProfileNotes([]);
     props.onChange({
+      title: props.value.title,
+      instructions: props.value.instructions,
       name: t(suggestion.nameKey),
       purpose: t(suggestion.purposeKey),
       avatarSeed: suggestion.avatarSeed,
@@ -535,6 +562,17 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
                 onValueChange={(name) => updateDraft({ name })}
               />
             </Field>
+            <Show when={props.value.title !== undefined}>
+              <Field label={t("agent.setup.title")}>
+                <Input
+                  value={props.value.title ?? ""}
+                  maxlength={INPUT_LIMITS.agentTitle}
+                  autocomplete="off"
+                  disabled={props.submitting}
+                  onValueChange={(title) => updateDraft({ title })}
+                />
+              </Field>
+            </Show>
             <Field label={t("agent.setup.purpose")}>
               <Textarea
                 value={props.value.purpose}
@@ -546,6 +584,18 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
               />
               <InstructionsLimit text={props.value.purpose} />
             </Field>
+            <Show when={props.value.instructions !== undefined}>
+              <Field label={t("agent.setup.instructions")}>
+                <Textarea
+                  value={props.value.instructions ?? ""}
+                  rows={4}
+                  invalid={instructionsTooLong(props.value.instructions ?? "", INPUT_LIMITS.agentInstructionsFile)}
+                  disabled={props.submitting}
+                  onValueChange={(instructions) => updateDraft({ instructions })}
+                />
+                <InstructionsLimit text={props.value.instructions ?? ""} limit={INPUT_LIMITS.agentInstructionsFile} />
+              </Field>
+            </Show>
             <Show when={props.modelOptions}>
               {(options) => (
                 <Show when={props.agentStatus}>
@@ -579,6 +629,14 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
             </Show>
           </div>
 
+          <AgentProfileNotes notes={profileNotes()} />
+          <Show when={profileError()}>
+            {(message) => (
+              <p class="first-agent-error" role="alert">
+                {message()}
+              </p>
+            )}
+          </Show>
           <Show when={props.error}>
             {(error) => (
               <p class="first-agent-error" role="alert">
@@ -588,6 +646,28 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
           </Show>
 
           <div class="first-agent-submit-actions">
+            <Show when={props.onLoadProfile}>
+              {(load) => (
+                <>
+                  <Input
+                    ref={(element) => (profileInput = element)}
+                    hidden
+                    type="file"
+                    aria-label={t("agent.profile.chooseFile")}
+                    accept=".md,.markdown"
+                    onChange={(event) => void loadProfile(event.currentTarget, load())}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={props.submitting}
+                    onClick={() => profileInput?.click()}
+                  >
+                    {t("agent.profile.load")}
+                  </Button>
+                </>
+              )}
+            </Show>
             <Button
               type="submit"
               variant="default"

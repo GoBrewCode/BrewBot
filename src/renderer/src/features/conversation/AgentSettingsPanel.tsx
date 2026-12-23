@@ -57,6 +57,7 @@ import { type AgentFilesOptions, AgentFilesSettings } from "../files/AgentFilesS
 import { filesPort } from "../files/files-port";
 import { createStorageUsage } from "../files/storage-usage";
 import { AgentMemoriesSettings } from "./AgentMemoriesSettings";
+import { AgentProfileLoad } from "./AgentProfileLoad";
 import { AgentRoutinesSettings, type DetailLeaveGuard, type RoutineSelectionRequest } from "./AgentRoutinesSettings";
 import { AgentSkillsModal, type AgentSkillsMode, type SkillDetail } from "./AgentSkillsModal";
 import { agentCheckInOn, setAgentCheckIn } from "./agent-check-in";
@@ -613,6 +614,19 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                     })
                   }
                 />
+              </Show>
+              <Show when={!props.remoteClient && props.instructionsFile}>
+                {(calls) => (
+                  <AgentProfileLoad
+                    agent={props.agent}
+                    runtimeSettings={props.runtimeSettings}
+                    modelOptions={props.modelOptions}
+                    agentStatus={props.agentStatus}
+                    instructions={calls()}
+                    onUpdateAgent={props.onUpdateAgent}
+                    onUpdateRuntimeSettings={props.onUpdateRuntimeSettings}
+                  />
+                )}
               </Show>
               <Show when={memorySource()}>
                 {(api) => (

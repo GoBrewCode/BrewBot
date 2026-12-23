@@ -4651,6 +4651,24 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         yield* this.#prepareAgentWorkspace(agent);
         agent = yield* this.#assignNewAgentModel(agent, input, true);
         if (configure) agent = yield* configure(agent);
+        if (input.title?.trim())
+          agent = yield* this.#store
+            .updateAgent({ agentId: agent.id, title: input.title.trim() })
+            .pipe(
+              Effect.mapError(
+                (failure) => new AgentLifecycleFailed({ operation: "set agent title", cause: failure.cause }),
+              ),
+            );
+        if (input.instructions?.trim())
+          yield* saveAgentInstructionsFile(agent.workspacePath, input.instructions, "").pipe(
+            Effect.mapError(
+              () =>
+                new AgentLifecycleFailed({
+                  operation: "save agent instructions",
+                  cause: new Error(sourceText("error.agent.instructionsSaveFailed")),
+                }),
+            ),
+          );
         yield* this.#store
           .ensureThreadId(agent.id)
           .pipe(

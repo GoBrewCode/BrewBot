@@ -21,6 +21,7 @@
 @import "@brewbot/ui/features/account/language-wheel.css";
 @import "./features/onboarding/onboarding.css";
 @import "@brewbot/ui/features/agents/first-agent-setup.css";
+@import "@brewbot/ui/features/agents/agent-profile-dialog.css";
 @import "@brewbot/ui/features/agents/avatar-editor.css";
 @import "./styles/app-shell.css";
 @import "@xterm/xterm/css/xterm.css";

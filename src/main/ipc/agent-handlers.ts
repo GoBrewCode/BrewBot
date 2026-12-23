@@ -90,6 +90,10 @@ import {
   AGENT_FAST_MODE_ROUTES,
 } from "@brewbot/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@brewbot/contracts/team-protocol/agent-hidden-v1";
+import {
+  AGENT_INSTRUCTIONS_CAPABILITY,
+  AGENT_INSTRUCTIONS_ROUTES,
+} from "@brewbot/contracts/team-protocol/agent-instructions-v1";
 import { AGENT_MEET_MODEL_CAPABILITY, MEET_MODEL_ROUTE } from "@brewbot/contracts/team-protocol/agent-meet-model-v1";
 import {
   AGENT_MODEL_INPUTS_CAPABILITY,
@@ -303,6 +307,7 @@ import {
   decodeMeetModelSettingsFromHost,
   decodeQueuedMessageReceipt,
   decodeQueueSnapshot,
+  decodeRemoteAgentInstructionsFile,
   decodeRemoteAgentTask,
   decodeRemoteAgentTasks,
   decodeRemoteAgentThreadBranches,
@@ -540,6 +545,36 @@ export function agentIpcHandlers({
       accountLogger.warn("The account of a new remote agent was not set. The agent uses the provider's own sign-in.");
       return agent;
     }
+  };
+  const withCreatedAgentDetails = async (
+    serverId: string,
+    agent: ClientAgentSummary,
+    details: { title?: string; instructions?: string },
+  ): Promise<ClientAgentSummary> => {
+    const titled = details.title?.trim()
+      ? await runCauseEffect(
+          remoteServers.request(serverId, TEAM_API_ROUTES.agent.one(agent.id), decodeAgentSummary, {
+            method: "PATCH",
+            body: { title: details.title.trim() },
+          }),
+        )
+      : agent;
+    if (details.instructions?.trim()) {
+      const current = await runCauseEffect(
+        remoteServers.request(serverId, AGENT_INSTRUCTIONS_ROUTES.read, decodeRemoteAgentInstructionsFile, {
+          method: "POST",
+          body: { agentId: agent.id },
+        }),
+      );
+      if (current.text !== details.instructions)
+        await runCauseEffect(
+          remoteServers.request(serverId, AGENT_INSTRUCTIONS_ROUTES.save, decodeRemoteAgentInstructionsFile, {
+            method: "POST",
+            body: { agentId: agent.id, text: details.instructions, expected: current.text },
+          }),
+        );
+    }
+    return titled;
   };
   const requireLocalNotificationTarget = (scope: NotificationScope, id: string): void => {
     if (scope === "agent" && !service.listAgents().some((agent) => agent.id === id))
@@ -1218,7 +1253,9 @@ export function agentIpcHandlers({
         local: (parsed) =>
           runCauseEffect(service.createAgent(parsed, undefined, undefined, host.conversationSender(), true)),
         remote: async (parsed, serverId) => {
-          const { avatarColor, providerAccountId, ...input } = parsed;
+          const { avatarColor, providerAccountId, title, instructions, ...input } = parsed;
+          if (instructions?.trim() && !remoteServers.supportsCapability(serverId, AGENT_INSTRUCTIONS_CAPABILITY))
+            throw new Error(sourceText("error.team.agentInstructionsUnsupported"));
           const operation = remoteServers.supportsCapability(serverId, AGENT_CREATE_OPERATION_CAPABILITY)
             ? createOperationId([serverId, input])
             : null;
@@ -1231,7 +1268,13 @@ export function agentIpcHandlers({
             operation?.failed();
             throw error;
           });
-          const agent = await withCreatedAgentAccount(serverId, created, providerAccountId);
+          const detailed = await withCreatedAgentDetails(serverId, created, { title, instructions }).catch(
+            (error: unknown) => {
+              operation?.failed();
+              throw error;
+            },
+          );
+          const agent = await withCreatedAgentAccount(serverId, detailed, providerAccountId);
           if (!avatarColor || !remoteServers.supportsCapability(serverId, AGENT_COLORS_CAPABILITY)) return agent;
           await runCauseEffect(
             remoteServers

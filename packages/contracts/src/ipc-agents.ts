@@ -350,6 +350,8 @@ export interface CreateAgentInput {
   model?: AgentModelId;
   reasoningEffort?: AgentReasoningEffort;
   providerAccountId?: string;
+  title?: string;
+  instructions?: string;
   operationId?: string;
 }
 
