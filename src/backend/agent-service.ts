@@ -244,7 +244,6 @@ import { meetCommand } from "@brewbot/team-client/meet-transcript";
 import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@brewbot/team-client/workflow-decoding";
 import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
 import { Cause, Deferred, Effect, Exit, Fiber, Option, Result, Schedule, Schema, Scope, Semaphore } from "effect";
-import { PARTIAL_LIST_RECHECK_MS } from "./acp-flavor";
 import type { AgentFolderGrants } from "./agent/agent-folders-tool";
 import { AgentMemories } from "./agent/agent-memories";
 import { AgentRemoval, AgentRemovalFailed } from "./agent/agent-removal";
@@ -432,7 +431,6 @@ import {
 } from "./agent/workspace-instructions";
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
 import type { AgentApiKeys } from "./agent-api-keys";
-import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./agent-client";
 import type { AgentTables } from "./agent-data/agent-tables";
 import {
   AgentHistoryTransfer,
@@ -453,7 +451,6 @@ import { ChannelPluginStore } from "./channel-plugins/channel-plugins-store";
 import { ChannelRequestReturns } from "./channel-request-returns";
 import { ChannelRoutineScheduler } from "./channel-routine-scheduler";
 import { ChannelService, channelLeadFailureText } from "./channel-service";
-import type { BundledProviderExecutables } from "./cli";
 import { coalescedPasses } from "./coalesced-passes";
 import type { ConversationMarkerExclusions } from "./conversation-read-store";
 import {
@@ -479,7 +476,6 @@ import { FollowUps } from "./follow-ups/service";
 import type { FollowUpSources } from "./follow-ups/sources";
 import { GMAIL_MCP_URL } from "./gmail-drafts";
 import { type HostMemory, lowMemoryStopText } from "./host-memory";
-import type { SignInRegion } from "./kimi-region";
 import type { LinkWallet } from "./link-wallet";
 import {
   channelLane,
@@ -496,7 +492,6 @@ import type { MessageDeleteAccess, MessageDeleteRefused } from "./message-delete
 import type { MessagePinRefused } from "./message-pins";
 import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging/messaging-threads";
 import type { NearWallet } from "./near-wallet";
-import type { CustomProviderConfig } from "./opencode-config";
 import type { PasswordVault } from "./password-vault";
 import { workspaceOnlyUnavailable } from "./processes/process-confinement";
 import { shortenDiagnostic } from "./processes/stderr-diagnostics";
@@ -508,8 +503,17 @@ import {
   isRecord,
   type ThreadItem,
 } from "./protocol";
-import { NO_PROVIDER_CREDENTIALS, type ProviderClientContext, requireProviderDriver } from "./provider-drivers";
-import { providerHistoryPersistence } from "./provider-history-persistence";
+import { PARTIAL_LIST_RECHECK_MS } from "./providers/acp/acp-flavor";
+import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./providers/agent-client";
+import type { BundledProviderExecutables } from "./providers/cli";
+import type { SignInRegion } from "./providers/kimi/kimi-region";
+import type { CustomProviderConfig } from "./providers/opencode/opencode-config";
+import {
+  NO_PROVIDER_CREDENTIALS,
+  type ProviderClientContext,
+  requireProviderDriver,
+} from "./providers/provider-drivers";
+import { providerHistoryPersistence } from "./providers/provider-history-persistence";
 import { recordAgentRestartActivity } from "./restart-activity";
 import type { RoutineFlowTools } from "./routine-flows/routine-flow-tools";
 import { RoutineRecords } from "./routine-records";

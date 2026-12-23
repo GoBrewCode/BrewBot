@@ -15,7 +15,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthRecordSchema } from "../src/backend/mcp-oauth-provider";
 import { testMcpServer } from "../src/backend/mcp-probe";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/mcp-sign-in-client-metadata-document-e2e");
 const CLIENT_METADATA_URL = "https://openbot.run/oauth/mcp-client.json";

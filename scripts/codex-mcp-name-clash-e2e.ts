@@ -10,8 +10,6 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { Effect, Result } from "effect";
 import { readCodexMcpConfig } from "../src/backend/agent/codex-mcp-config";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type CodexMcpServer,
@@ -23,6 +21,8 @@ import {
   usableMcpServers,
 } from "../src/backend/mcp-provider-shapes";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { modelStreamServer } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-mcp-name-clash-e2e");

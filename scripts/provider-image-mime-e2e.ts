@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { AgentClient } from "../src/backend/agent-client";
 import { shellQuote } from "../src/backend/automation-command";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
-import { PiAgentClient } from "../src/backend/pi-client";
 import { getArray, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
+import { PiAgentClient } from "../src/backend/providers/pi/pi-client";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { completeLines } from "./complete-lines";
 import { completeProviderTurn, providerExited, startThread, writeProviderReport } from "./provider-fakes/host";
 

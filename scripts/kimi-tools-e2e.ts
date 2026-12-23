@@ -3,17 +3,17 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_ID, type McpServerConfig } from "@brewbot/contracts/ipc";
-import { AcpAgentClient } from "../src/backend/acp-client";
+import { runCauseEffect } from "../src/backend/effect-boundary";
+import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
 import {
   type AcpFlavor,
   customAgentFlavor,
   DEFAULT_ACP_FLAVOR,
   KIMI_ACP_FLAVOR,
   KIMI_CLI_ACP_FLAVOR,
-} from "../src/backend/acp-flavor";
-import type { AgentClient } from "../src/backend/agent-client";
-import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+} from "../src/backend/providers/acp/acp-flavor";
+import type { AgentClient } from "../src/backend/providers/agent-client";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/kimi-tools-e2e");

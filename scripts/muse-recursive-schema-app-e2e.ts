@@ -5,10 +5,10 @@ import { join, resolve } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
-import { MuseAgentClient } from "../src/backend/muse-client";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/muse-recursive-schema-app-e2e");

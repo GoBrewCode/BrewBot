@@ -85,7 +85,7 @@ SolidJS, provider, Cloudflare, and application code; and the account server to d
   Generated response attachments become visible only after the conversation and mailbox commit
   succeeds. Agent deletion and queue edits record file removals in the mailbox transaction; the
   deletion outbox retries failed removals.
-- `src/backend/provider-history.ts` defines the internal fragment reader. Provider adapters own
+- `src/backend/providers/provider-history.ts` defines the internal fragment reader. Provider adapters own
   pagination and decoding. `provider-history-import.ts` commits normalized message pages without
   deleting messages absent from a page. SQLite stores incomplete turns and import progress.
   ACP replay records without stable BrewBot message IDs remain provider records for handoff and

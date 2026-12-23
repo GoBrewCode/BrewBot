@@ -1,9 +1,9 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { AgentEvent, AgentRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Schema, Scope } from "effect";
-import type { AgentProvider } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { causeHelpers } from "../effect-boundary";
+import type { AgentProvider } from "../providers/agent-client";
 import type { ModelAccountUsage } from "./account-usage";
 import { ModelRecovery, type ReturnCheck, spentWindowReset } from "./model-recovery";
 import { agentProviderAccount as accountOf, providerForAgent } from "./thread-items";

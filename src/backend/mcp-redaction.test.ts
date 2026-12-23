@@ -7,8 +7,8 @@ import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { McpHandoffLog } from "./mcp-handoff-log";
 import { mcpModelTextValues, mcpSecretValues, redactMcpModelText, redactMcpRecord } from "./mcp-redaction";
-import { piCustomEndpointSecrets } from "./pi-custom-endpoints";
-import { createPiMcpExtension } from "./pi-mcp";
+import { piCustomEndpointSecrets } from "./providers/pi/pi-custom-endpoints";
+import { createPiMcpExtension } from "./providers/pi/pi-mcp";
 
 describe("redactMcpModelText", () => {
   it("masks a known key format and a value of the agent's apps", () => {

@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
-import { runInLoginShell } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { runInLoginShell } from "../src/backend/providers/cli";
 import { prepareLoginShell, stopClients, writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-session-login-path-e2e");

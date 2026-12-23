@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { AcpAgentClient } from "../src/backend/acp-client";
+import { runCauseEffect } from "../src/backend/effect-boundary";
+import { type AppServerNotification, getString, isRecord } from "../src/backend/protocol";
+import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
 import {
   type AcpCustomEndpoint,
   type AcpFlavor,
@@ -14,12 +16,10 @@ import {
   GROK_ACP_FLAVOR,
   HERMES_ACP_FLAVOR,
   MISTRAL_ACP_FLAVOR,
-} from "../src/backend/acp-flavor";
-import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/acp-flavor-antigravity";
-import { OPENCODE_ACP_FLAVOR } from "../src/backend/acp-flavor-opencode";
-import { type AgentClient, ProviderSessionBusyError } from "../src/backend/agent-client";
-import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type AppServerNotification, getString, isRecord } from "../src/backend/protocol";
+} from "../src/backend/providers/acp/acp-flavor";
+import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor-antigravity";
+import { OPENCODE_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor-opencode";
+import { type AgentClient, ProviderSessionBusyError } from "../src/backend/providers/agent-client";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, type TurnResult } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-turn-stall-e2e");

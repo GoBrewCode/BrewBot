@@ -5,7 +5,6 @@ import { type AgentSummary, isRoutineCheckScriptName, workspaceAccessEnforced } 
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
-import { cliSpawnTarget } from "../cli";
 import {
   canConfineProcesses,
   confineSpawnTarget,
@@ -13,6 +12,7 @@ import {
   type SpawnTarget,
 } from "../processes/process-confinement";
 import { windowsPowerShellFolder, windowsPowerShellPathEnv } from "../processes/windows-powershell-path";
+import { cliSpawnTarget } from "../providers/cli";
 import { isPathInside } from "../storage/path-containment";
 import { workspaceExcludedFolders, workspaceWritableRoots } from "./workspace-sandbox";
 

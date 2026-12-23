@@ -4,9 +4,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isMissingProviderSessionError } from "../src/backend/agent/thread-items";
-import { type AgentClient, MissingPiSessionError } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import { type AgentClient, MissingPiSessionError } from "../src/backend/providers/agent-client";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-session-loss-e2e");

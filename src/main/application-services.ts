@@ -114,7 +114,6 @@ import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
 import { ChannelPlugins } from "../backend/channel-plugins/channel-plugins";
 import { ChannelPluginStore } from "../backend/channel-plugins/channel-plugins-store";
-import { agentLaunchPath } from "../backend/cli";
 import { createConversationSearch } from "../backend/conversation-search";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
 import { CrmError } from "../backend/crm/crm-handle";
@@ -124,7 +123,6 @@ import { CUSTOM_WIDGET_PICTURES_FOLDER, CUSTOM_WIDGETS_FILE, CustomWidgetStore }
 import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../backend/dashboard-pages-store";
 import { DashboardRefresher, dashboardCommandEnvironment } from "../backend/dashboard-refresher";
 import { DASHBOARD_FILE, DashboardStore } from "../backend/dashboard-store";
-import { diskRestoreEnded, diskRestoring } from "../backend/disk-restore";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../backend/library-folders-store";
 import { MailboxStore } from "../backend/mailbox-store";
@@ -144,7 +142,9 @@ import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { setWindowsProcessTreeLauncher } from "../backend/processes/windows-process-tree";
-import { sweepProviderTemp } from "../backend/provider-temp";
+import { agentLaunchPath } from "../backend/providers/cli";
+import { diskRestoreEnded, diskRestoring } from "../backend/providers/disk-restore";
+import { sweepProviderTemp } from "../backend/providers/provider-temp";
 import { routineFlowRoutines } from "../backend/routine-flows/routine-flow-routines";
 import { RoutineFlowStore } from "../backend/routine-flows/routine-flow-store";
 import { createRoutineFlows, routineFlowNoticeEvent } from "../backend/routine-flows/routine-flows";

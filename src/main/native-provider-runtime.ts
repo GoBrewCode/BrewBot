@@ -2,7 +2,7 @@ import { chmod, copyFile, mkdir, rename } from "node:fs/promises";
 import { join } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { ANTIGRAVITY_UPDATE_ENV, COPILOT_ENV, NATIVE_VERSION_PARSERS } from "../backend/cli";
+import { ANTIGRAVITY_UPDATE_ENV, COPILOT_ENV, NATIVE_VERSION_PARSERS } from "../backend/providers/cli";
 import { sha256File } from "../backend/storage/file-hash";
 import { assertSafeArchive, extractArchive, extractZipTree, rejectNonRegularFiles } from "./provider-runtime-archive";
 import type { ProviderRuntimeDescriptor, ProviderStageContext } from "./provider-runtime-descriptors";

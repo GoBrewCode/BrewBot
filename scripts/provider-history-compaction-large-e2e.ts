@@ -9,7 +9,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/brewbot-database";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { compactImportedProviderHistory } from "../src/backend/provider-history-import";
+import { compactImportedProviderHistory } from "../src/backend/providers/provider-history-import";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-history-compaction-large");
 const GIB = 1024 ** 3;

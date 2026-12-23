@@ -13,13 +13,13 @@ import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client
 import { QueueEditRejectedError, type QueueEditRequest } from "@brewbot/contracts/team-protocol/queue-edit-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
-import type { AgentProvider } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import type { ChannelAssignment } from "../channel-store";
 import { promptMessage } from "../conversation-snapshots";
 import { causeHelpers } from "../effect-boundary";
 import { type MailboxStore, QUEUE_EDIT_HOLD_MS } from "../mailbox-store";
 import { decodeRecordResponse } from "../protocol";
+import type { AgentProvider } from "../providers/agent-client";
 import type { ConversationRuntime } from "./conversation-runtime";
 import type { CustomEndpoints } from "./custom-endpoints";
 import {

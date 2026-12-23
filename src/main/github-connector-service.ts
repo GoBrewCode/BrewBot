@@ -19,7 +19,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactText, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect, Exit, type Layer, Result, Scope, Semaphore } from "effect";
 import { z } from "zod";
-import type { AgentGitConfigForm } from "../backend/provider-drivers";
+import type { AgentGitConfigForm } from "../backend/providers/provider-drivers";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { isMissingFileError } from "../backend/storage/file-errors";
 import { GitHubBotTokens } from "./github-bot-tokens";

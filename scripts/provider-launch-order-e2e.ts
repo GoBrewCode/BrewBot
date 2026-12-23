@@ -6,14 +6,14 @@ import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
   requireProviderDriver,
-} from "../src/backend/provider-drivers";
+} from "../src/backend/providers/provider-drivers";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-launch-order-e2e");
 

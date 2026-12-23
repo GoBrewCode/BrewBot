@@ -38,10 +38,10 @@ import {
   type EmailSendCard,
   emailSendCardSpec,
 } from "../src/backend/agent/email-tool";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-agent-tools-e2e");
 const PAGE = 2;

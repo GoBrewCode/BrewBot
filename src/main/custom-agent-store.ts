@@ -5,9 +5,9 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
-import { resolveAgentCommand } from "../backend/acp-agent-command";
-import type { CustomAgentConfig } from "../backend/custom-acp-agents-client";
 import { causeHelpers } from "../backend/effect-boundary";
+import { resolveAgentCommand } from "../backend/providers/acp/acp-agent-command";
+import type { CustomAgentConfig } from "../backend/providers/acp/custom-acp-agents-client";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import type { CustomProviderCipher } from "./custom-provider-store";
 

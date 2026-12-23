@@ -18,8 +18,8 @@ import {
   PROVIDER_HISTORY_PAGE_SIZE,
   type ProviderHistoryFragment,
   type ReadProviderHistory,
-} from "../src/backend/provider-history";
-import { importProviderHistory } from "../src/backend/provider-history-import";
+} from "../src/backend/providers/provider-history";
+import { importProviderHistory } from "../src/backend/providers/provider-history-import";
 
 const BYTES_PER_MIB = 1024 * 1024;
 const PER_MESSAGE_BYTES_LIMIT = 256 * BYTES_PER_MIB;

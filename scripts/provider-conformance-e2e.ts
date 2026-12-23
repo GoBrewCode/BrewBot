@@ -5,15 +5,15 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS } from "@brewbot/contracts/agent-providers";
 import type { AgentProviderId } from "@brewbot/contracts/ipc";
 import { isMissingProviderSessionError } from "../src/backend/agent/thread-items";
-import type { AgentClient } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeAccountReadResult, decodeModelListResponse } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
 import {
   NO_PROVIDER_CREDENTIALS,
   type ProviderClientContext,
   requireProviderDriver,
-} from "../src/backend/provider-drivers";
+} from "../src/backend/providers/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { referenceRequest } from "./provider-fakes/api-reference";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";

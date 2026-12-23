@@ -32,7 +32,7 @@ const { ProviderAccountStore } = await import("../src/backend/agent/provider-acc
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
+const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/providers/provider-drivers");
 
 const FAKE_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");

@@ -25,10 +25,10 @@ import {
   apiKeyFormSpec,
 } from "../src/backend/agent/prompts";
 import { AgentApiKeys } from "../src/backend/agent-api-keys";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { requestApiKeyToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { decodeVaultSaveInput } from "../src/main/vault-inputs";
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";

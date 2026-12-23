@@ -9,10 +9,10 @@ import {
   type DeveloperInstructionOptions,
   developerInstructionParts,
 } from "../src/backend/agent/developer-instructions";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
-import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString } from "../src/backend/protocol";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { resolveClaudeCli } from "../src/backend/providers/cli";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-cache-e2e");
 const MODEL = "claude-haiku-5-5";

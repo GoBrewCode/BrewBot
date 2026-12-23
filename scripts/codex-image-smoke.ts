@@ -3,9 +3,9 @@ import { mkdtemp, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { decodeGeneratedImage, generatedImageName } from "../src/backend/agent/image-generation";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
 import { makeCodexHome, makeGitWorkspace, openbotConfig, removeRun, startCodexAgent } from "./codex-agent-harness";
 
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);

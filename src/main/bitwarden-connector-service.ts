@@ -7,7 +7,6 @@ import { parseTwoStepKey, twoStepCode } from "@brewbot/contracts/two-step-code";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Schema, Scope, Semaphore } from "effect";
-import { cliPathEnvironment, cliSpawnTarget, loginSearchPath, windowsRegistryPathFolders } from "../backend/cli";
 import { causeHelpers } from "../backend/effect-boundary";
 import {
   isWebProtocol,
@@ -20,6 +19,12 @@ import {
   websiteUrl,
 } from "../backend/password-vault";
 import { stopWindowsProcessTree } from "../backend/processes/windows-process-tree";
+import {
+  cliPathEnvironment,
+  cliSpawnTarget,
+  loginSearchPath,
+  windowsRegistryPathFolders,
+} from "../backend/providers/cli";
 import type { BitwardenConnectorRecord, BitwardenConnectorStore } from "./bitwarden-connector-store";
 
 const logger = createBrewBotLogger("bitwarden-connector");

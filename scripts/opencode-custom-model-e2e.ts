@@ -11,12 +11,12 @@ import { TRANSLATED_LOCALES } from "@brewbot/i18n";
 import { sourceText } from "@brewbot/i18n/source";
 import { userErrorMessage } from "@brewbot/user-errors";
 import { Effect } from "effect";
-import type { AgentClient } from "../src/backend/agent-client";
-import { resolveOpencodeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import { getArray, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { resolveOpencodeCli } from "../src/backend/providers/cli";
+import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { createModelReasoningSupport } from "../src/main/model-reasoning-probe";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 

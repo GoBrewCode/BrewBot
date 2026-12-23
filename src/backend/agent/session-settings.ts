@@ -9,8 +9,8 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Fiber, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
+import type { AgentClient } from "../providers/agent-client";
 import type { DrainScheduler } from "./drain-scheduler";
 import type { ProviderRuntime } from "./provider-runtime";
 import { isMissingProviderSessionError } from "./thread-items";

@@ -9,10 +9,14 @@ import type {
 import { isNewCustomAgentId } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
-import { checkAcpAgent } from "../backend/acp-agent-check";
-import { assertAgentArgs, assertWindowsScriptArgs, resolveAgentCommand } from "../backend/acp-agent-command";
 import { AgentLifecycleFailed, type AgentService } from "../backend/agent-service";
-import { agentLaunchPath } from "../backend/cli";
+import { checkAcpAgent } from "../backend/providers/acp/acp-agent-check";
+import {
+  assertAgentArgs,
+  assertWindowsScriptArgs,
+  resolveAgentCommand,
+} from "../backend/providers/acp/acp-agent-command";
+import { agentLaunchPath } from "../backend/providers/cli";
 import type { CustomAgentStore } from "./custom-agent-store";
 import { ProviderRuntimeFailure, runtimeSync, toProviderRuntimeFailure } from "./provider-runtime-effects";
 

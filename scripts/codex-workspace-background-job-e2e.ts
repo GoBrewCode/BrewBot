@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-model";
 
 if (process.platform !== "linux") throw new Error("This check needs the Codex Linux sandbox.");

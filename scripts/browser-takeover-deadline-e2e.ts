@@ -9,13 +9,13 @@ import { NO_APPROVAL_AUTOMATION } from "../src/backend/agent/approval-automation
 import { AttentionRegistry, type AttentionRegistryOptions } from "../src/backend/agent/attention-registry";
 import { ownerCardWaitingResult, vaultRequestFormSpec } from "../src/backend/agent/prompts";
 import { DIRECT_BROWSER_TOOL_DEFINITIONS, discoverTools } from "../src/backend/agent/tool-catalog";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { browserFailure } from "../src/backend/browser-effects";
 import type { AgentScriptTab, BrowserSecretOutcome, PreparedBrowserSecret } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { PasswordVault } from "../src/backend/password-vault";
 import { passwordVaultRouter } from "../src/backend/password-vault-router";
 import { type AppServerRequest, PROVIDER_STOPPED_WAITING, type RequestId } from "../src/backend/protocol";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { BitwardenConnectorService } from "../src/main/bitwarden-connector-service";
 import { OnePasswordConnectorService } from "../src/main/onepassword-connector-service";
 import { OnePasswordConnectorStore } from "../src/main/onepassword-connector-store";

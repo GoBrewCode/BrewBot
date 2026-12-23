@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve, toNamespacedPath } from "node:path";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
 import { type AppServerNotification, getRecord, getString } from "../src/backend/protocol";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { providerExited, readJsonl, writeProviderReport } from "./provider-fakes/host";
 
 const args = process.argv.slice(2);
@@ -286,7 +286,7 @@ async function run() {
   const read = (file: string) => readFile(resolve(import.meta.dirname, file));
   const manifest = await read("../node_modules/@muse-code/sdk/package.json");
   report.sdkVersion = JSON.parse(manifest.toString()).version;
-  for (const source of ["../src/backend/muse-client.ts", "muse-workspace-roots-e2e.ts"]) {
+  for (const source of ["../src/backend/providers/muse-client.ts", "muse-workspace-roots-e2e.ts"]) {
     const hash = createHash("sha256");
     hash.update(await read(source));
     report.sourceSha256[source] = hash.digest("hex");

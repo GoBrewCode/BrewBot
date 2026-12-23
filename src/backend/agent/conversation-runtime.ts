@@ -10,13 +10,13 @@ import {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
-import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import type { BrewBotDatabase } from "../brewbot-database";
 import { isTurnEndEvent, withoutQueuePositions } from "../database/conversation-writer";
 import { withTransaction } from "../database/sqlite-transaction";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
 import { perfCount, perfTimed } from "../perf-probe-hooks";
+import type { AgentClient } from "../providers/agent-client";
 import { conversationContentSignature, conversationMessageHash } from "./delivery-content";
 
 interface TransactionScope {

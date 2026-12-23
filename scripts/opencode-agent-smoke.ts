@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
 import {
   codeModeCatalog,
   type Json,

@@ -7,16 +7,16 @@ import { accountUsageHasReading, isAccountUsage, usageQuotaForModel } from "@bre
 import { teeLogLines } from "@brewbot/logging";
 import { planLimitRows } from "@brewbot/team-client/plan-limits";
 import { normalizeAccountUsage, UsageReadFailed } from "../src/backend/agent/account-usage";
-import type { AgentClient } from "../src/backend/agent-client";
-import { type AgentCliInfo, resolveAntigravityCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { ProcessLaunch, ProcessLaunchOptions } from "../src/backend/processes/process-launch";
 import { type AccountRateLimitsReadResult, decodeAccountRateLimitsReadResult } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { type AgentCliInfo, resolveAntigravityCli } from "../src/backend/providers/cli";
 import {
   NO_PROVIDER_CREDENTIALS,
   type ProviderClientContext,
   requireProviderDriver,
-} from "../src/backend/provider-drivers";
+} from "../src/backend/providers/provider-drivers";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-usage-e2e");

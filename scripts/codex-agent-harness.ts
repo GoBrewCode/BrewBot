@@ -10,9 +10,7 @@ import { codexPromptSettings } from "../src/backend/agent/codex-prompt-settings"
 import { generateTextWithoutTools } from "../src/backend/agent/profile-generation";
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { webSearchToolSchema } from "../src/backend/brewbot-tools";
-import type { CodexCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { codexDisabledServers, toMcpShapeFailed } from "../src/backend/mcp-provider-shapes";
 import {
@@ -22,6 +20,8 @@ import {
   getString,
   isRecord,
 } from "../src/backend/protocol";
+import type { CodexCliInfo } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 
 export const DEVELOPER_INSTRUCTIONS = "You are Ada, a careful assistant in an end-to-end benchmark.";
 

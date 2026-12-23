@@ -43,7 +43,6 @@ import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
 import { classifyUserError, userErrorMessage } from "@brewbot/user-errors";
 import { Cause, Deferred, Effect, Exit, Result, Schedule, Schema, Scope } from "effect";
-import type { AgentClient, AgentProvider } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import type { BrowserOperationError } from "../browser-effects";
 import type { BrowserDynamicToolHooks } from "../browser-tool-actions";
@@ -74,6 +73,7 @@ import {
   isRecord,
   type ThreadItem,
 } from "../protocol";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
 import { isCompactCommand } from "../slash-command";
 import type { AgentMemories } from "./agent-memories";
 import { answerFilePaths } from "./answer-file-paths";

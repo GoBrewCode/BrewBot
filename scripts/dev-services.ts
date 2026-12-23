@@ -6,7 +6,7 @@ import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
-import { cliSpawnTarget } from "../src/backend/cli";
+import { cliSpawnTarget } from "../src/backend/providers/cli";
 import {
   developmentInstanceIdForWorktree,
   developmentUserDataName,

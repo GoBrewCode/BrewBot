@@ -7,9 +7,13 @@ import type { AcpRegistryDistribution } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { checkAcpAgent } from "../backend/acp-agent-check";
-import { assertAgentArgs, assertWindowsScriptArgs, resolveAgentCommand } from "../backend/acp-agent-command";
-import { agentLaunchPath } from "../backend/cli";
+import { checkAcpAgent } from "../backend/providers/acp/acp-agent-check";
+import {
+  assertAgentArgs,
+  assertWindowsScriptArgs,
+  resolveAgentCommand,
+} from "../backend/providers/acp/acp-agent-command";
+import { agentLaunchPath } from "../backend/providers/cli";
 import { type RegistryAgent, registryDownload } from "./acp-registry-catalog";
 import { runRegistryInstaller } from "./acp-registry-process";
 import {

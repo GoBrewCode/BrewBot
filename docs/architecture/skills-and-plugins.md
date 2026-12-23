@@ -46,7 +46,7 @@ to it; it lists each folder with a valid `SKILL.md`, at most 200. `homeSkills` i
 descriptor says how each CLI gets these skills:
 
 - `native`: the CLI reads the folder by itself. BrewBot gives it nothing.
-- `plugin` (Claude Code): `claudeHomeSkillPlugin` (`src/backend/claude-workspace-sandbox.ts`) makes a
+- `plugin` (Claude Code): `claudeHomeSkillPlugin` (`src/backend/providers/claude/claude-workspace-sandbox.ts`) makes a
   plugin named `agents` in the provider state folder, with one link for each skill, and each session
   gets it. A skill whose folder name is also in `$CLAUDE_CONFIG_DIR/skills` (else `~/.claude/skills`)
   or in `.claude/skills` of the workspace is left out, because `npx skills` links a skill into both

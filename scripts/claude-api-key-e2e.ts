@@ -9,7 +9,7 @@ import { ProviderAccountStore } from "../src/backend/agent/provider-account-stor
 import { ProviderAccounts, type ProviderAccountsHost } from "../src/backend/agent/provider-accounts";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CLAUDE_API_KEY_ACCOUNT_TYPE } from "../src/backend/protocol";
-import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 import { ProviderAccountsHost as PeerAccountsHost } from "../src/main/provider-accounts-host";
 import { completeLines } from "./complete-lines";
 

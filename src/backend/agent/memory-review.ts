@@ -14,7 +14,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Schema, Scope } from "effect";
-import type { AgentClient } from "../agent-client";
+import type { AgentClient } from "../providers/agent-client";
 import { extractJsonObject } from "../structured-output";
 import type { UserBrowsingLog, UserBrowsingStep } from "../user-browsing-log";
 import type { AgentMemories } from "./agent-memories";

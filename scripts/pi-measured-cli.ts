@@ -1,7 +1,7 @@
 import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { resolvePiCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { resolvePiCli } from "../src/backend/providers/cli";
 import { completeLines } from "./complete-lines";
 
 const MEASURE_EXTENSION = `import { appendFileSync } from "node:fs";

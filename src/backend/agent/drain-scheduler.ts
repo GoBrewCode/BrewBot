@@ -15,17 +15,6 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { classifyFailure } from "@brewbot/telemetry";
 import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
-import {
-  type AgentProvider,
-  ProviderModelLimitedError,
-  ProviderModelNotOfferedError,
-  ProviderSessionBusyError,
-  ProviderSessionOpenTimedOutError,
-  ProviderSettingsConflictError,
-  ProviderStoppedError,
-  ProviderTurnActiveError,
-  RetryableSessionSetupError,
-} from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import type { ChannelService } from "../channel-service";
 import { incomingAgentExchange } from "../conversation-snapshots";
@@ -40,7 +29,18 @@ import {
 } from "../mailbox-store";
 import type { MessagingThreads } from "../messaging/messaging-threads";
 import { decodeTurnResponse } from "../protocol";
-import { ProviderSignInError } from "../provider-client-effects";
+import {
+  type AgentProvider,
+  ProviderModelLimitedError,
+  ProviderModelNotOfferedError,
+  ProviderSessionBusyError,
+  ProviderSessionOpenTimedOutError,
+  ProviderSettingsConflictError,
+  ProviderStoppedError,
+  ProviderTurnActiveError,
+  RetryableSessionSetupError,
+} from "../providers/agent-client";
+import { ProviderSignInError } from "../providers/provider-client-effects";
 import { isCompactCommand } from "../slash-command";
 import { TimeoutError } from "../with-timeout";
 import { type automaticApiReference, referenceBlock } from "./api-reference";

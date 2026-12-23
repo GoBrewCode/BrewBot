@@ -46,7 +46,11 @@ import { createBrewBotLogger, type LogValue, redactText, toLogValue } from "@bre
 import { Deferred, Effect, Exit, Fiber, Result, Schedule, Scope, Stream } from "effect";
 import lockValue from "../../native-runtime.lock.json";
 import { type AgentRuntimeLock, parseAgentRuntimeLock } from "../../scripts/agent-runtime-lock";
-import { reportsMissingProcessorFeature, unsupportedKernelReason } from "../backend/agent-client";
+import { runCauseEffect } from "../backend/effect-boundary";
+import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../backend/mcp-provider-shapes";
+import { limitProcessOutputDrain, type ProcessLaunch } from "../backend/processes/process-launch";
+import { launchedProcessOutput } from "../backend/processes/process-launch-output";
+import { reportsMissingProcessorFeature, unsupportedKernelReason } from "../backend/providers/agent-client";
 import {
   type BundledProviderExecutables,
   compareReleases,
@@ -56,11 +60,7 @@ import {
   olderVersion,
   resolveOpencodeCli,
   resolvePiCli,
-} from "../backend/cli";
-import { runCauseEffect } from "../backend/effect-boundary";
-import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../backend/mcp-provider-shapes";
-import { limitProcessOutputDrain, type ProcessLaunch } from "../backend/processes/process-launch";
-import { launchedProcessOutput } from "../backend/processes/process-launch-output";
+} from "../backend/providers/cli";
 import { sha256File } from "../backend/storage/file-hash";
 import { measureTree } from "../backend/storage/storage-usage";
 import type { HermesInstaller } from "./hermes-installer";

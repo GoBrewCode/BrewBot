@@ -25,11 +25,11 @@ computer of the user who signs in. A sign-in uses one of these kinds:
 | Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into BrewBot. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
 | CLI-owned browser login | Claude (`auth login`), Codex, Gemini (`acp-authenticate`) | The provider's CLI opens the browser and takes its own callback. | The relay (`provider/start`): the host captures the page, and the client sends the callback query to the CLI's listener on the host. Grok, Cursor and Cline: a code kind. Mistral: the host takes the page from Vibe (`acp-delegated`) and the client shows it as a link (`providers-v8` with `mistral-code-sign-in-v1`). |
 | Deep link | Slack, Discord (`openbot://slack-workspace`, `openbot://discord-guild`), MCP fallback (`openbot://mcp-auth`) | A hosted page ends in an `openbot://` link, which reaches only the computer that opened it. | Slack and Discord: `connectors-v1`. The client sends the sealed grant on to the host that started the install. The browser client gets the grant from a return page of its own origin (`web-messaging-install.ts`). |
-| Terminal | Pi | BrewBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts)). | Sign in on the host. |
+| Terminal | Pi | BrewBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/providers/provider-terminal-login.ts)). | Sign in on the host. |
 | Key or local session | API keys, 1Password, Bitwarden, Proton Pass | The user types a key or gives a CLI session. Proton Pass also signs in on Proton's web page. | Keys go to the host over the encrypted channel. Vault approval stays on the host. A Bitwarden session key works only on the computer that made it; a joined server gets an API key and the master password. Proton Pass: `password-managers-v1`; the client opens the host's sign-in page. |
 
 The sign-in kinds of providers are in `ProviderSignIn` and `ProviderCodeSignIn` in
-[`provider-drivers.ts`](../../src/backend/provider-drivers.ts). The kinds of applications are the
+[`provider-drivers.ts`](../../src/backend/providers/provider-drivers.ts). The kinds of applications are the
 `auth` kinds of a catalog entry: `link`, `key` and `local`.
 
 ### How an MCP sign-in renews and ends
@@ -326,17 +326,17 @@ other places.
    other fields. The table uses `satisfies Record<AgentProviderId, ...>`, so a missing row does not
    compile. Do not add to `AGENT_IDS_RESERVED_AT_RELEASE`: it is frozen.
 2. **Driver.** Add a row to `BUILT_IN_PROVIDER_DRIVERS` in
-   [`src/backend/provider-drivers.ts`](../../src/backend/provider-drivers.ts). Choose the sign-in:
+   [`src/backend/providers/provider-drivers.ts`](../../src/backend/providers/provider-drivers.ts). Choose the sign-in:
    - `signIn`: `browser`, `cli-command`, `external`, `terminal`, `muse-device` or `acp-authenticate`.
    - `codeSignIn` (optional): `codex-device`, `muse-device`, or `cli` with flow `device`, `paste`
      or `link`. A code sign-in is what lets a joined server sign in today.
    The dispatch is `#signIn` and `#startProviderCode` in
    [`provider-runtime.ts`](../../src/backend/agent/provider-runtime.ts). Reuse the helpers:
-   [`acp-sign-in.ts`](../../src/backend/acp-sign-in.ts),
+   [`acp-sign-in.ts`](../../src/backend/providers/acp/acp-sign-in.ts),
    [`cli-code-login.ts`](../../src/backend/agent/cli-code-login.ts),
    [`codex-login.ts`](../../src/backend/agent/codex-login.ts) and
-   [`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts).
-3. **Backend.** `resolve<X>Cli` in `src/backend/cli.ts`, the state paths in
+   [`provider-terminal-login.ts`](../../src/backend/providers/provider-terminal-login.ts).
+3. **Backend.** `resolve<X>Cli` in `src/backend/providers/cli.ts`, the state paths in
    `src/backend/processes/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
    `src/backend/agent/provider-diagnostics.ts`.
 4. **Managed runtime** (when BrewBot installs the CLI): `native-runtime.lock.json`,

@@ -13,7 +13,7 @@ import {
   isOneOf,
   isString,
 } from "@brewbot/contracts/runtime-values";
-import { piBrewBotToolName } from "./pi-mcp-names";
+import { piBrewBotToolName } from "./providers/pi/pi-mcp-names";
 
 export type RequestId = string | number;
 

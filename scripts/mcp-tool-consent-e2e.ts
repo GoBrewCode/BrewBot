@@ -5,8 +5,6 @@ import type { AgentPromptQuestion, ConversationSnapshot } from "@brewbot/contrac
 import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type AppServerNotification,
@@ -16,6 +14,8 @@ import {
   getString,
   type RequestId,
 } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { ApprovalAutomation } from "../src/main/approval-automation-store";
 import { modelStreamServer, writeProviderReport } from "./provider-fakes/host";
 

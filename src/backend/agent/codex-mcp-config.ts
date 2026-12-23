@@ -2,7 +2,6 @@ import { COMPUTER_USE_MCP_SERVER_NAME, isReservedMcpServerName } from "@brewbot/
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
-import type { AgentClient } from "../agent-client";
 import {
   CODEX_PLACEHOLDER_COMMAND,
   CODEX_PLACEHOLDER_URL,
@@ -11,7 +10,8 @@ import {
   codexOwnTransports,
 } from "../mcp-provider-shapes";
 import { decodeRecordResponse, getArray, getRecord, getString, isRecord } from "../protocol";
-import { ProviderClientOperationError } from "../provider-client-effects";
+import type { AgentClient } from "../providers/agent-client";
+import { ProviderClientOperationError } from "../providers/provider-client-effects";
 
 const registrationLock = Semaphore.makeUnsafe(1);
 

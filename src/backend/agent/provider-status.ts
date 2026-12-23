@@ -2,10 +2,10 @@ import type { ChildProcess } from "node:child_process";
 import type { AgentProviderStatus } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import { type AgentProvider, RequestTimeoutError } from "../agent-client";
-import { CodexCliError } from "../cli";
 import { stopProcessTree } from "../processes/windows-process-tree";
-import { ProviderSignInError } from "../provider-client-effects";
+import { type AgentProvider, RequestTimeoutError } from "../providers/agent-client";
+import { CodexCliError } from "../providers/cli";
+import { ProviderSignInError } from "../providers/provider-client-effects";
 import { TimeoutError } from "../with-timeout";
 
 export function isProviderTimeout(error: unknown): boolean {

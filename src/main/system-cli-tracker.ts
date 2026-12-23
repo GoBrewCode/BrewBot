@@ -1,7 +1,7 @@
 import { isManagedRuntimeProvider, type ManagedProviderId } from "@brewbot/contracts/agent-providers";
 import type { AgentProviderStatus, AgentStatus } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import { CodexCliError, resolveClaudeCli, resolveCodexCli } from "../backend/cli";
+import { CodexCliError, resolveClaudeCli, resolveCodexCli } from "../backend/providers/cli";
 import type { ProviderRuntimeManager } from "./provider-runtime-manager";
 import type { ProviderUseSettingsStore } from "./provider-use-settings-store";
 

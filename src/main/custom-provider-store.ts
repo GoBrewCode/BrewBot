@@ -24,7 +24,7 @@ import { replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
 import { causeHelpers } from "../backend/effect-boundary";
-import { type CustomProviderConfig, customProviderSecretValues } from "../backend/opencode-config";
+import { type CustomProviderConfig, customProviderSecretValues } from "../backend/providers/opencode/opencode-config";
 import { withoutByteOrderMark, writeFileAtomically } from "../backend/storage/atomic-json-file";
 
 export class CustomProviderFailure extends Schema.TaggedError<CustomProviderFailure>()("CustomProviderFailure", {

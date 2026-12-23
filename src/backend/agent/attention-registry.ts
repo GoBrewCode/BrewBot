@@ -61,7 +61,6 @@ import { createBrewBotLogger, redactText, registerSecretValue, toLogValue } from
 import { Deferred, Effect, Option, Result, Schema } from "effect";
 import { getDomain } from "tldts";
 import type { AgentApiKeys, SavedApiKey } from "../agent-api-keys";
-import type { AgentClient, AgentProvider } from "../agent-client";
 import { type BrowserOperationError, browserFailure, secureInputFailure } from "../browser-effects";
 import type { AgentScriptTab, PreparedBrowserSecret } from "../browser-host";
 import type { BrowserCardVault } from "../browser-tool-actions";
@@ -91,6 +90,7 @@ import {
   isRecord,
   type RequestId,
 } from "../protocol";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
 import {
   type VaultAgent,
   type VaultAgentChange,

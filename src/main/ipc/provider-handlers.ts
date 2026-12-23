@@ -26,10 +26,10 @@ import { decodeLiveVoiceAccount } from "@brewbot/contracts/team-protocol/live-vo
 import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
-import { isGoogleLocalSignInPage } from "../../backend/acp-sign-in";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { SignInRegion } from "../../backend/kimi-region";
+import { isGoogleLocalSignInPage } from "../../backend/providers/acp/acp-sign-in";
+import type { SignInRegion } from "../../backend/providers/kimi/kimi-region";
 import type { LocalSignInPages } from "../local-sign-in-pages";
 import type { ProviderCredentialStore } from "../provider-credential-store";
 import type { ProviderRuntimeManager } from "../provider-runtime-manager";

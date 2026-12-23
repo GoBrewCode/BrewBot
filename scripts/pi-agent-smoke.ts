@@ -13,7 +13,7 @@ import {
   getString,
   isRecord,
 } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { measuredPiCli, takeInceptionKey, usageTokens } from "./pi-measured-cli";
 import { stopClients } from "./provider-fakes/host";
 

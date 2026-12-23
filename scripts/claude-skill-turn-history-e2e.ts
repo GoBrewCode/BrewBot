@@ -8,9 +8,9 @@ import { redactPostText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { claudeHistoryReader } from "../src/backend/claude-history";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { importProviderHistory } from "../src/backend/provider-history-import";
+import { claudeHistoryReader } from "../src/backend/providers/claude/claude-history";
+import { importProviderHistory } from "../src/backend/providers/provider-history-import";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-skill-turn-history-e2e");
 const SESSIONS = { fresh: "22222222-3333-4444-8555-666666666661", upgraded: "22222222-3333-4444-8555-666666666662" };

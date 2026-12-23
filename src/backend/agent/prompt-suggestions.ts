@@ -1,8 +1,8 @@
 import { type AgentEvent, PROMPT_SUGGESTION_MAX_LENGTH } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Cause, Deferred, Effect } from "effect";
-import type { AgentClient } from "../agent-client";
 import { isRecord } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 
 const logger = createBrewBotLogger("prompt-suggestions");
 

@@ -56,7 +56,9 @@ const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime"
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
+const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import(
+  "../src/backend/providers/provider-drivers"
+);
 const { checkCodexApiKey, codexHomeUsesApiKey } = await import("../src/backend/agent/codex-api-models");
 
 const FAKE_CODEX = `#!/usr/bin/env node

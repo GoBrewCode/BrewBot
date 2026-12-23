@@ -4,11 +4,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect, Result } from "effect";
-import { withStartModels } from "../src/backend/acp-client";
-import type { AgentClient } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import { decodeModelListResponse } from "../src/backend/protocol";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import { withStartModels } from "../src/backend/providers/acp/acp-client";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/cursor-workspace-trust-e2e");

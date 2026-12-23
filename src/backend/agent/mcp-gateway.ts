@@ -18,7 +18,6 @@ import { mcpAccountFragment, mcpAccountUrl, withoutMcpAccountFragment } from "@b
 import { matchingSourceKeys, sourceText, sourceTextValues } from "@brewbot/i18n/source";
 import { type Logger, redactSecrets, redactTextKeepingUnscanned, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Schema, Scope } from "effect";
-import type { AgentProvider } from "../agent-client";
 import { causeHelpers } from "../effect-boundary";
 import { GoogleMcpUsage, type McpToolMeter } from "../google-mcp-usage";
 import { OPENCODE_SENDS_MCP_FORMS_SINCE, openCodeHidesMcpForms } from "../mcp-approval-filter";
@@ -66,7 +65,8 @@ import {
   redactMcpValues,
 } from "../mcp-redaction";
 import { McpServerError, type McpServerStore } from "../mcp-server-store";
-import type { ProviderClientContext } from "../provider-drivers";
+import type { AgentProvider } from "../providers/agent-client";
+import type { ProviderClientContext } from "../providers/provider-drivers";
 import { providerLabel } from "./thread-items";
 import type { RuntimeRefreshTiming } from "./thread-lifecycle";
 

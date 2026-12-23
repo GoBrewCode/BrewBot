@@ -118,7 +118,6 @@ import { createBrewBotLogger, maskIdentifiers, redactText, registerSecretValue, 
 import { Duration, Effect, Fiber, Option, Result } from "effect";
 import { z } from "zod";
 import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
-import type { AgentClient, AgentProvider, CommandWaitResult } from "../agent-client";
 import type { AgentTables } from "../agent-data/agent-tables";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
@@ -187,6 +186,7 @@ import {
   isRecord,
   PROVIDER_STOPPED_WAITING,
 } from "../protocol";
+import type { AgentClient, AgentProvider, CommandWaitResult } from "../providers/agent-client";
 import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
 import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
 import type { StoredStateFailure } from "../storage/stored-state-effects";

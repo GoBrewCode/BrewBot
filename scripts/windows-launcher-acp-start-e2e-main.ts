@@ -2,10 +2,10 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Deferred, Effect } from "effect";
 import { app } from "electron";
-import { AcpConnection } from "../src/backend/acp-connection";
-import { startAcpAuthentication } from "../src/backend/acp-sign-in";
 import type { ProcessLaunch } from "../src/backend/processes/process-launch";
 import { providerProcessIds } from "../src/backend/processes/provider-processes";
+import { AcpConnection } from "../src/backend/providers/acp/acp-connection";
+import { startAcpAuthentication } from "../src/backend/providers/acp/acp-sign-in";
 import { forkProcessLauncherHost, ProcessLauncher, type ProcessLauncherHost } from "../src/main/process-launcher";
 
 const reportPath = process.env.LAUNCHER_ACP_E2E_REPORT ?? "";

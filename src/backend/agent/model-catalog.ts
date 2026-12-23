@@ -2,11 +2,11 @@ import type { AgentModelOption, ProviderModelSource } from "@brewbot/contracts/i
 import { isAgentModel, isReasoningEffort } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger, registerPublicValues } from "@brewbot/logging";
 import { Effect, Result } from "effect";
-import type { AgentClient, AgentProvider } from "./../agent-client";
-import { providerCheckTimeoutMs } from "../disk-restore";
 import { decodeModelListResponse, type ModelListResponse } from "./../protocol";
-import { providerFailure } from "../provider-client-effects";
-import { BUILT_IN_PROVIDER_DRIVERS, type BuiltInProviderDriver } from "./../provider-drivers";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
+import { providerCheckTimeoutMs } from "../providers/disk-restore";
+import { providerFailure } from "../providers/provider-client-effects";
+import { BUILT_IN_PROVIDER_DRIVERS, type BuiltInProviderDriver } from "../providers/provider-drivers";
 import {
   compareModelVersions,
   FALLBACK_MODELS,

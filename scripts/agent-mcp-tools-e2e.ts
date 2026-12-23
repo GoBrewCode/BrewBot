@@ -30,7 +30,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CATALOG_PIN_MOVES, McpServerStore } from "../src/backend/mcp-server-store";
 import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analytics-plugin-catalog";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-mcp-tools-e2e");

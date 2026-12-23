@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PlanContinuation } from "../src/backend/agent/plan-continuation";
 import { PLAN_UPDATED_METHOD, planFromNotification } from "../src/backend/agent/plan-updates";
-import type { AgentClient } from "../src/backend/agent-client";
 import { getString } from "../src/backend/protocol";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { installFakeAgent, runTurn, startThread, stopClients, writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/antigravity-update-steps-e2e");

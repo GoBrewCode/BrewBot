@@ -19,7 +19,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type GoogleAppsRefusal, GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-usage-limit-e2e");
 const GMAIL = "https://gmailmcp.googleapis.com/mcp/v1";

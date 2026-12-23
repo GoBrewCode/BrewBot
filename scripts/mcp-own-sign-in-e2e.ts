@@ -11,7 +11,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-own-sign-in-e2e");
 const SHARED = "https://mcp.example.com/mcp";

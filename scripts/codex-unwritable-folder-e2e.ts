@@ -9,8 +9,8 @@ import {
   providerWorkspace,
   workspaceWritableRoots,
 } from "../src/backend/agent/workspace-sandbox";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { resolveCodexCli } from "../src/backend/providers/cli";
 
 type Expectation = { name: string; expected: boolean; actual: boolean };
 type SandboxRun = { roots: readonly string[]; exitCode: number | null; output: string; written: boolean };

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { cliSpawnTarget } from "../src/backend/cli";
+import { cliSpawnTarget } from "../src/backend/providers/cli";
 
 export function resolvePackageBin(root: string, name: string) {
   const fallback = join(root, "node_modules", ".bin", name);

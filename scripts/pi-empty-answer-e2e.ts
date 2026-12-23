@@ -8,10 +8,10 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { AgentCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 
@@ -39,11 +39,11 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { HistoryTools } = await import("../src/backend/agent/history-tools");
 const { isNoUpdateToolCall } = await import("../src/backend/agent/routine-quiet-runs");
-const { piMcpServerName } = await import("../src/backend/pi-mcp-names");
+const { piMcpServerName } = await import("../src/backend/providers/pi/pi-mcp-names");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];

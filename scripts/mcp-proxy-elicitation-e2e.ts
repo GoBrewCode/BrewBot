@@ -16,7 +16,7 @@ import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
 import { OPENCODE_SENDS_MCP_FORMS_SINCE } from "../src/backend/mcp-approval-filter";
 import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-proxy-elicitation-e2e");
 const CAPABILITIES_META = "io.modelcontextprotocol/clientCapabilities";

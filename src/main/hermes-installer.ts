@@ -9,7 +9,7 @@ import { isBoolean, isDynamicRecord, isString } from "@brewbot/contracts/runtime
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactText, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect";
-import { configuredCliPath, resolveHermesCli } from "../backend/cli";
+import { configuredCliPath, resolveHermesCli } from "../backend/providers/cli";
 import { ProviderRuntimeFailure, runtimeIO, runtimeSync } from "./provider-runtime-effects";
 import { readLimitedBody } from "./provider-runtime-releases";
 

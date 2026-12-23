@@ -14,16 +14,7 @@ import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runti
 import { sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { classifyFailure } from "@brewbot/telemetry";
-import {
-  type AgentProvider,
-  MissingClaudeSessionError,
-  MissingPiSessionError,
-  RequestTimeoutError,
-  reportsMissingClaudeSession,
-} from "../agent-client";
-import { AppServerError } from "../app-server-client";
 import { BREWBOT_BROWSER_NAMESPACE } from "../browser-tools";
-import { piBrewBotToolName } from "../pi-mcp-names";
 import {
   bridgedToolName,
   type DynamicToolCallParams,
@@ -35,6 +26,15 @@ import {
   reasoningText,
   type ThreadItem,
 } from "../protocol";
+import {
+  type AgentProvider,
+  MissingClaudeSessionError,
+  MissingPiSessionError,
+  RequestTimeoutError,
+  reportsMissingClaudeSession,
+} from "../providers/agent-client";
+import { AppServerError } from "../providers/codex/app-server-client";
+import { piBrewBotToolName } from "../providers/pi/pi-mcp-names";
 import {
   GEMINI_INVALID_ARGUMENT,
   GEMINI_UNREADABLE_HISTORY,

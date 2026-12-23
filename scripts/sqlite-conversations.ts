@@ -13,8 +13,8 @@ import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { storagePlacementPage, storageThreadSize, storageThreads } from "../src/backend/database/storage-usage-queries";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { importProviderHistory } from "../src/backend/provider-history-import";
-import { providerHistoryPersistence } from "../src/backend/provider-history-persistence";
+import { importProviderHistory } from "../src/backend/providers/provider-history-import";
+import { providerHistoryPersistence } from "../src/backend/providers/provider-history-persistence";
 import { readDatabaseSchemaVersion } from "../src/main/start-recovery-release";
 
 export function message(index: number): ConversationMessage {

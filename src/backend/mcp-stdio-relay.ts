@@ -17,7 +17,6 @@ import {
   type RequestId,
 } from "@modelcontextprotocol/sdk/types.js";
 import { Effect } from "effect";
-import { cliSpawnTarget } from "./cli";
 import {
   boundedError,
   MCP_STDIO_PROBE_TIMEOUT_MS,
@@ -33,7 +32,8 @@ import {
   withParentDeathSignal,
 } from "./processes/provider-process-group";
 import { stopWindowsProcessTree } from "./processes/windows-process-tree";
-import { type ProviderClientOperationError, providerCall, providerFailure } from "./provider-client-effects";
+import { cliSpawnTarget } from "./providers/cli";
+import { type ProviderClientOperationError, providerCall, providerFailure } from "./providers/provider-client-effects";
 
 export interface StdioMcpLaunch {
   command: string;

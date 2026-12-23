@@ -12,8 +12,8 @@ import {
   routineQuietStepsItemId,
   isTeammateRequest as teammateRequest,
 } from "@brewbot/contracts/ipc";
-import { piBrewBotToolName } from "../pi-mcp-names";
 import { bridgedToolName, getString, type ThreadItem } from "../protocol";
+import { piBrewBotToolName } from "../providers/pi/pi-mcp-names";
 
 export const ROUTINE_NO_UPDATE_MARKER = "[[no-update]]";
 

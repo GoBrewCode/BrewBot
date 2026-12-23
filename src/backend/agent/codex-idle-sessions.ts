@@ -1,5 +1,5 @@
 import { Effect, type Scope } from "effect";
-import type { AgentClient } from "../agent-client";
+import type { AgentClient } from "../providers/agent-client";
 
 type IdleSessionRelease = "released" | "held" | "gone";
 

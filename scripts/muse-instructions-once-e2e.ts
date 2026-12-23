@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
 import { COMPACTION_LANGUAGE_REMINDER } from "../src/backend/agent/brewbot-personality";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MuseAgentClient } from "../src/backend/muse-client";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { referenceRequest } from "./provider-fakes/api-reference";
 import { readJsonl, runTurn, startThread, stopClients } from "./provider-fakes/host";
 

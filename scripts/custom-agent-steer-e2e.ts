@@ -6,10 +6,10 @@ import { agentSteersTurns } from "@brewbot/contracts/agent-providers";
 import type { AgentModelOption } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { ModelCatalog } from "../src/backend/agent/model-catalog";
-import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 

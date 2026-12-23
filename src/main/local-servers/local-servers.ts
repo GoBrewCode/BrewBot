@@ -15,8 +15,11 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Deferred, Duration, Effect, Exit, Schema, Scope, Semaphore } from "effect";
-import { CLAUDE_USER_CONFIG_DIR_VARIABLE, claudeUserConfigDirectory } from "../../backend/claude-user-config";
 import { causeHelpers } from "../../backend/effect-boundary";
+import {
+  CLAUDE_USER_CONFIG_DIR_VARIABLE,
+  claudeUserConfigDirectory,
+} from "../../backend/providers/claude/claude-user-config";
 import { AuthApiError } from "../central-auth-manager";
 import type { RemoteMemberRecord } from "../central-auth-records";
 import {

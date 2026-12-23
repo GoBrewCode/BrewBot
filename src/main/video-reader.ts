@@ -15,8 +15,8 @@ import {
   type VideoReading,
   type VideoReadRequest,
 } from "../backend/agent/video-reader";
-import { agentLaunchPath } from "../backend/cli";
 import { runCauseEffect } from "../backend/effect-boundary";
+import { agentLaunchPath } from "../backend/providers/cli";
 import { fileResponse } from "./file-response";
 import { downloadArchive } from "./onepassword-cli-installer";
 import type { RuntimeTarget } from "./provider-runtime-descriptors";

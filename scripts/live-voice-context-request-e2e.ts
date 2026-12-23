@@ -9,7 +9,6 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets } from "@brewbot/logging";
 import { Deferred, Effect, Schema } from "effect";
 import { LiveVoice, type LiveVoiceRelayed, type LiveVoiceReply } from "../src/backend/agent/live-voice";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
 import { redactMcpValues } from "../src/backend/mcp-redaction";
 import {
   type AppServerNotification,
@@ -20,7 +19,8 @@ import {
   type RequestId,
   type ResponseDecoder,
 } from "../src/backend/protocol";
-import { ProviderClientOperationError } from "../src/backend/provider-client-effects";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import { ProviderClientOperationError } from "../src/backend/providers/provider-client-effects";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-voice-context-request-e2e");
 const THREAD = "voice";

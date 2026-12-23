@@ -9,7 +9,7 @@ import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { ProviderClientContext } from "../src/backend/provider-drivers";
+import type { ProviderClientContext } from "../src/backend/providers/provider-drivers";
 
 type Harness = "pi" | "opencode";
 type RequestKind = "turn" | "tool-result" | "finish-check" | "thread-title" | "continuation" | "other";
@@ -220,7 +220,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
+const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/providers/provider-drivers");
 
 const endpoint: ReturnType<ProviderClientContext["customProviders"]>[number] = {
   id: ENDPOINT_ID,

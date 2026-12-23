@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { automaticApiReference, referenceBlock } from "../../src/backend/agent/api-reference";
-import type { AgentClient } from "../../src/backend/agent-client";
 import { runCauseEffect } from "../../src/backend/effect-boundary";
+import type { AgentClient } from "../../src/backend/providers/agent-client";
 
 export const telegramPage =
   "<strong>Bot API 10.5</strong><h4><a></a>Workspace</h4><p>Build workspace parameters with workspace_mode.</p>";

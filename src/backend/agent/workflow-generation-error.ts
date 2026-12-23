@@ -1,7 +1,7 @@
 import { isFixedSourceText, sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { type CauseCode, classifyFailure } from "@brewbot/telemetry";
-import type { AgentProvider } from "../agent-client";
+import type { AgentProvider } from "../providers/agent-client";
 import { isSpentBalanceDiagnostic } from "./provider-diagnostics";
 import { providerLabel } from "./thread-items";
 

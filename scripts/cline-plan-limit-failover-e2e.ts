@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { CLINE_RECOMMENDED_MODELS_URL } from "../src/backend/cline-free-models";
+import { CLINE_RECOMMENDED_MODELS_URL } from "../src/backend/providers/cline-free-models";
 import { completeLines } from "./complete-lines";
 import { installFakeAgent } from "./provider-fakes/host";
 

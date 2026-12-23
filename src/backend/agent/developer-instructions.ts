@@ -30,7 +30,7 @@ import { automationRunCommand } from "../automation-command";
 import { browserRefusesPasskeys } from "../browser-tools";
 import type { HomeSkill } from "../home-skills";
 import { PASSWORD_MANAGER_BRAND_NAMES } from "../password-vault";
-import { COMPUTER_USE_GUIDE_URI, piComputerUseGuideStep } from "../pi-mcp-names";
+import { COMPUTER_USE_GUIDE_URI, piComputerUseGuideStep } from "../providers/pi/pi-mcp-names";
 import {
   BREWBOT_GROUP_CHAT_RULE,
   BREWBOT_HONESTY_AND_COMPLETION_RULE,

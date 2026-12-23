@@ -13,7 +13,7 @@ import {
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
-import { windowsSystemTool } from "../backend/cli";
+import { windowsSystemTool } from "../backend/providers/cli";
 import { PreferenceStore } from "./preference-file";
 
 const logger = createBrewBotLogger("external-links");

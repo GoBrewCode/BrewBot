@@ -3,8 +3,8 @@ import { chmod, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/pr
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { z } from "zod";
-import { ANTIGRAVITY_UPDATE_ENV } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { ANTIGRAVITY_UPDATE_ENV } from "../src/backend/providers/cli";
 import {
   assertSafeArchive,
   extractArchive,

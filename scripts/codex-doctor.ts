@@ -1,8 +1,8 @@
 import { Effect } from "effect";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeAccountReadResult, decodeRecordResponse } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 
 const strict = process.argv.includes("--strict");
 let client: CodexAppServerClient | null = null;

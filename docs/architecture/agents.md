@@ -202,7 +202,7 @@ The trigger, next run time and active state stay the same.
 
 If a routine returns only the marker, BrewBot omits it from the conversation and the preview.
 This rule also applies to a Test run. During a history import,
-`src/backend/provider-history-import.ts` checks the staged items and the deliveries that started
+`src/backend/providers/provider-history-import.ts` checks the staged items and the deliveries that started
 the turn. It omits answers that contain only the marker. When all answers in a quiet routine
 turn are markers, the import also omits the thinking text. This keeps a later import from
 restoring the hidden turn.
@@ -1924,7 +1924,7 @@ exists only after the user changes the setting, so a stored "queue" stays "queue
 reads the host's default from `agent-host-settings-v1`, so a host on an older version keeps its
 "queue" default. A provider that cannot steer natively (an ACP agent with no steer request of its
 own) queues the message in both modes. OpenCode steers through its `_session/steering` ACP extension
-(`steerAcpSession` in `src/backend/acp-session-steering.ts`). Only OpenCode 2.3.0 and later have it,
+(`steerAcpSession` in `src/backend/providers/acp/acp-session-steering.ts`). Only OpenCode 2.3.0 and later have it,
 and the copy that BrewBot installs can be older (2.3.0-2.3.2 are blocked, #13640). So the `opencode`
 descriptor has `steer: "reported"`: the catalog keeps the `steersTurns` of the `model/list` answer on
 each OpenCode model, and `agentSteersTurns` reads it for the whole OpenCode process. An OpenCode

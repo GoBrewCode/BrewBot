@@ -15,7 +15,7 @@ import {
   getString,
   isRecord,
 } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { DashboardService } from "../src/main/dashboard-service";
 import { argument, writeReport } from "./channel-e2e-support";
 import { measuredPiCli, takeInceptionKey, usageTokens } from "./pi-measured-cli";

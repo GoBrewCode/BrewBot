@@ -28,7 +28,7 @@ import {
   parseGrokVersion,
   parseKimiVersion,
   parseOpencodeVersion,
-} from "../backend/cli";
+} from "../backend/providers/cli";
 import { sha256File } from "../backend/storage/file-hash";
 import { nativeProviderRuntime } from "./native-provider-runtime";
 import {

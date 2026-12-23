@@ -3,9 +3,6 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
-import type { AgentClient } from "./../agent-client";
-import { AppServerError } from "./../app-server-client";
-import { type CodexCliInfo, resolveCodexCli, resolveInstalledFirst } from "./../cli";
 import { causeHelpers } from "../effect-boundary";
 import {
   type AccountLoginCompletedResult,
@@ -17,7 +14,10 @@ import {
   decodeRecordResponse,
   isCodexLoginType,
 } from "./../protocol";
-import { ProviderSignInError, signInReason } from "../provider-client-effects";
+import type { AgentClient } from "../providers/agent-client";
+import { type CodexCliInfo, resolveCodexCli, resolveInstalledFirst } from "../providers/cli";
+import { AppServerError } from "../providers/codex/app-server-client";
+import { ProviderSignInError, signInReason } from "../providers/provider-client-effects";
 import { recordRestartActivity } from "../restart-activity";
 
 const logger = createBrewBotLogger("codex-login");

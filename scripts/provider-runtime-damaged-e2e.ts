@@ -8,8 +8,13 @@ import { dirname, join, resolve } from "node:path";
 import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect, Result } from "effect";
 import lockValue from "../native-runtime.lock.json";
-import { type CodexCliInfo, chooseInstalledFirst, noteManagedStartFailure, resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import {
+  type CodexCliInfo,
+  chooseInstalledFirst,
+  noteManagedStartFailure,
+  resolveCodexCli,
+} from "../src/backend/providers/cli";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
