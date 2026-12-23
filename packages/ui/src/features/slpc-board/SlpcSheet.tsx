@@ -11,6 +11,7 @@ import { Badge, Button, Field, IconButton, Input, NativeSelect, Textarea, Triang
 import { useText } from "@brewbot/ui/text";
 import { createStore, For, Show } from "solid-js";
 import { SlpcInterventionForm } from "./SlpcInterventionForm";
+import { SlpcReviewPanel } from "./SlpcReviewPanel";
 import { SlpcTimeline } from "./SlpcTimeline";
 import {
   awaitsApproval,
@@ -133,6 +134,9 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
 
   return (
     <div class="slpc-sheet-body">
+      <Show when={props.detail.review}>
+        {(review) => <SlpcReviewPanel item={item()} review={review()} busy={props.busy} onApply={props.onApply} />}
+      </Show>
       <Show when={props.error}>
         <p class="slpc-sheet-error" role="alert">
           {errorMessage(props.error, t("slpcBoard.sheet.error"))}
