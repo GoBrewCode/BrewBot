@@ -5,7 +5,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
 import { localTimezone } from "../../backend/agent/routine-tools";
 import { isMissingFileError } from "../../backend/storage/file-errors";
-import { validTimezone } from "../agent-marketplace-service";
+import { validTimezone } from "../agents/agent-marketplace-service";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 export const SERVER_TIMEZONE_PREFERENCE_FILE = "openbot-server-timezone-v1.json";

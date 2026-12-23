@@ -6,8 +6,8 @@ import { pipeline } from "node:stream/promises";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { OnePasswordOperationError, onePasswordCall, toOnePasswordOperationError } from "./onepassword-effects";
-import { extractZipFiles } from "./provider-runtime-archive";
-import type { RuntimeTarget } from "./provider-runtime-descriptors";
+import { extractZipFiles } from "./providers/provider-runtime-archive";
+import type { RuntimeTarget } from "./providers/provider-runtime-descriptors";
 
 const ONEPASSWORD_CLI_VERSION = "2.39.0";
 

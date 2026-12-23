@@ -6,7 +6,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactText, replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { AgentTemplateService } from "../src/main/agent-template-service";
+import { AgentTemplateService } from "../src/main/agents/agent-template-service";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-publish-saved-secret-e2e");
 const SKILL_NAME = "Trip planner";

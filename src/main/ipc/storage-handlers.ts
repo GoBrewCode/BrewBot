@@ -58,7 +58,7 @@ import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";
 import type { LibraryFoldersService } from "../library-folders-service";
 import type { MachineAlertMonitor } from "../machine-alerts";
-import type { ProviderRuntimeManager } from "../provider-runtime-manager";
+import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

@@ -13,7 +13,7 @@ import {
 } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import { installFakeAgent, readJsonl, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-permission-stop-waiting-e2e");

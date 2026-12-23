@@ -10,7 +10,7 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { isMissingFileError } from "../../backend/storage/file-errors";
 import { readPreferenceFile, writePreferenceFile } from "../preferences/preference-file";
-import type { SkillMarketplaceService } from "../skill-marketplace-service";
+import type { SkillMarketplaceService } from "../skills/skill-marketplace-service";
 import type { AnalyticsInventoryDayStore } from "./analytics";
 import { AnalyticsOperationFailure, toAnalyticsOperationFailure } from "./analytics-effects";
 

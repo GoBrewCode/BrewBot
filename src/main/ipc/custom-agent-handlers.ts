@@ -8,7 +8,7 @@ import { CUSTOM_AGENTS_CAPABILITY, CUSTOM_AGENTS_ROUTES } from "@brewbot/contrac
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CustomAgentChanges } from "../custom-agent-changes";
+import type { CustomAgentChanges } from "../custom-agents/custom-agent-changes";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
 import { parseCheckCustomAgent, parseDeleteCustomAgent, parseSaveCustomAgent } from "./custom-agent-inputs";

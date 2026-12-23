@@ -6,7 +6,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeModelListResponse } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import {
   installFakeAgent,
   readJsonl,

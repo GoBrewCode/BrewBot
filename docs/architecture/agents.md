@@ -2,7 +2,7 @@
 
 ## Local scripts API
 
-`src/main/automation-server.ts` is a loopback HTTP listener through which a local script sends
+`src/main/agents/automation-server.ts` is a loopback HTTP listener through which a local script sends
 messages, runs routines, and answers pending questions and approvals for an enabled agent. It also
 reads delivery results, changes the agent's model and account, and starts a new chat. [docs/automation.md](../automation.md) has the routes and the
 commands. The listener runs only while at least one agent has `allowAutomation`, and binds
@@ -2548,11 +2548,11 @@ the earlier prompt from the cache.
 Server Settings > Import moves agents from a `.zip` export into the local host, or into a remote host
 that serves `agent-import-v2` or `agent-import-v1` (see [Agent import from a joined server](servers.md#agent-import-from-a-joined-server)).
 The format is `openbot-import.json` plus `agents/<key>/`
-folders. `resources/agent-import/grok-bot/SKILL.md` writes it and `src/main/agent-import-manifest.ts`
+folders. `resources/agent-import/grok-bot/SKILL.md` writes it and `src/main/transfer/agent-import-manifest.ts`
 reads it; both are a product contract, so add only optional fields and raise `version` for a change
 of meaning. The renderer never names a path: `agent-import:choose` opens the dialog in main, and
 `AgentImportService` keeps the checked export under a single-use token, with the SHA-256 of its size
-and central directory; `apply` refuses a file that changed. `src/main/agent-archive.ts` reads only the
+and central directory; `apply` refuses a file that changed. `src/main/transfer/agent-archive.ts` reads only the
 central directory (ZIP64 too) and inflates one entry at a time from disk, with its size and CRC
 checked, so a local import has no size limit, only 200,000 files. Files in `.git` and
 `node_modules` folders are left out with one warning, for this import and the transfer. `stage` rejects paths that
@@ -2580,7 +2580,7 @@ the providers that are off belong to the app, not to a server, so they are not i
 The file has `openbot-transfer.json` at its root, `agents/<key>/` folders (`avatar.<ext>`,
 `skills/<slug>/` and `workspace/`), and `shared/` for `~/BrewBot/Shared`. The manifest is
 `{ format: "openbot-instance-transfer", version: 1, source, agents, settings, shared, signedIn }`.
-`src/main/instance-transfer-manifest.ts` writes and reads it with Effect `Schema`; it is a contract
+`src/main/transfer/instance-transfer-manifest.ts` writes and reads it with Effect `Schema`; it is a contract
 between app versions, so add only optional fields and raise `version` for a change of meaning. A file
 with a higher `version` is refused. An invalid agent is left out with a warning and the others are
 offered; invalid settings are left out the same way.
@@ -2611,7 +2611,7 @@ chat history.
 
 Fields added after version 1 shipped are optional, so an older app ignores them:
 
-- `agents[].preferences` (`src/main/instance-transfer-preferences.ts`): access, Computer Use, the agent
+- `agents[].preferences` (`src/main/transfer/instance-transfer-preferences.ts`): access, Computer Use, the agent
   defaults, fast mode, backup models, hidden state (`hidden`, with `hiddenWorks` from an app that keeps
   a hidden agent at work), and the owner's notification level, pin and
   approval choice, plus the names of the agent's API keys and the count of its outside folders. A file
@@ -2627,7 +2627,7 @@ Fields added after version 1 shipped are optional, so an older app ignores them:
 - `agents[].webhookRoutines`, `channels[].webhookRoutines`: routines that a webhook starts, with their
   event type and filters. The import saves each one through `HostEventsService`, which gives it a new
   address and secret, and a warning tells the user to give them to the sender.
-- `settings.workflows` (`src/main/instance-transfer-workflows.ts`): each workflow's graph, with an
+- `settings.workflows` (`src/main/transfer/instance-transfer-workflows.ts`): each workflow's graph, with an
   agent step and a channel output named by key. A messaging connection is left empty and the
   workflow is marked `relink`; a webhook trigger needs a new address, which the user makes in the
   workflow, because its secret shows only once.
@@ -2636,7 +2636,7 @@ Fields added after version 1 shipped are optional, so an older app ignores them:
 - With "Include chat history" (`includeHistory`, this computer's server only; `instance-transfer-v1`
   does not carry it), `agents[].history` names `agents/<key>/history/index.json`, which lists the
   agent's own chat and side threads (title, title source, origin, archived state, routine key) and the
-  files of their messages. Messages are in JSON parts of 200 (`src/main/instance-transfer-history.ts`)
+  files of their messages. Messages are in JSON parts of 200 (`src/main/transfer/instance-transfer-history.ts`)
   without queue state or reactions; a sender agent is named by its key. `channels[].messages` names
   the parts of a channel's shown messages; their file cards stay behind.
 
@@ -2650,12 +2650,12 @@ messages go through `ChannelStore.update`, so their `channel.changed` events kee
 id and no task, and the person who exported becomes the person who imports. Imported chats and
 channels are marked read for the importing person.
 
-`InstanceTransferService` (`src/main/instance-transfer-service.ts`) writes the archive one file at a
+`InstanceTransferService` (`src/main/transfer/instance-transfer-service.ts`) writes the archive one file at a
 time, stored and not compressed, to `<name>.zip.part`, and renames it when it is complete. The writer
-(`src/main/transfer-zip-writer.ts`) writes ZIP64 when the file needs it. It reads a file over 1 MiB
+(`src/main/transfer/transfer-zip-writer.ts`) writes ZIP64 when the file needs it. It reads a file over 1 MiB
 from disk in parts of 1 MiB and gives it a ZIP64 local extra field, so it can write the sizes after
 the data. Older releases read these files, because their reader takes the sizes from the central
-directory. Import uses the same reader and checks as the agent import (`src/main/agent-archive.ts`):
+directory. Import uses the same reader and checks as the agent import (`src/main/transfer/agent-archive.ts`):
 the file stays under a single-use token with the SHA-256 of its central directory, under 64 GB and
 500,000 files (`INSTANCE_TRANSFER_LIMITS`). `apply` first adds the custom providers that are missing. It never saves a custom ACP agent:
 a saved custom agent starts its command to list its models, so a warning names the agent and its command,
@@ -2675,7 +2675,7 @@ were signed in on the other computer and are not signed in here, each with a sig
 An agent template is a link-only copy of one local agent: the name, title and instructions, the
 avatar, the routines, marketplace skills as references to approved versions, and local skills as
 their `SKILL.md` text. It has no workspace files and no memories. The Publish button in the chat
-header opens `PublishAgentDialog`; `src/main/agent-template-service.ts` builds the snapshot, stops
+header opens `PublishAgentDialog`; `src/main/agents/agent-template-service.ts` builds the snapshot, stops
 when a text field looks like a secret, and posts it to the Account Worker. The Worker keeps one row
 per account and local agent in D1 `agent_templates`, so a second publish updates the same link.
 Unpublish clears the row's content and images and sets `unpublished_at`, but keeps the row, so the

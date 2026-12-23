@@ -9,7 +9,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { ChannelFolders } from "../channel-folders";
+import type { ChannelFolders } from "../agents/channel-folders";
 import { pickFolder } from "../folder-dialog";
 import {
   decodeRemoteAgentFolderBrowse,

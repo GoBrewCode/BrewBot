@@ -20,12 +20,12 @@ import {
   instanceTransferSizeRefusal,
 } from "@brewbot/team-client/team-api-requests";
 import { Effect, Schedule } from "effect";
-import { type ArchiveOperationError, archiveCall, archiveFailure } from "./archive-effects";
-import { readFully, sha256Hex, writeFully } from "./instance-transfer-chunks";
 import { RemoteProtocolError, RemoteRequestError } from "./remote-server-errors";
 import { AGENT_IMPORT_UPLOAD_TIMEOUT_MS, type RemoteServerManager } from "./remote-server-manager";
 import { RemoteWorkflowError } from "./remote-service-effects";
 import { TeamFileStalledError } from "./team-webrtc-file-transfer";
+import { type ArchiveOperationError, archiveCall, archiveFailure } from "./transfer/archive-effects";
+import { readFully, sha256Hex, writeFully } from "./transfer/instance-transfer-chunks";
 
 type Remote = Pick<RemoteServerManager, "request" | "sendInstanceTransferPart" | "readInstanceTransferPart">;
 type TransferError = ArchiveOperationError | RemoteWorkflowError;

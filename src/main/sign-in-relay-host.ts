@@ -19,8 +19,8 @@ import { registerSecretValue } from "@brewbot/logging";
 import { Duration, Effect, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 import type { McpHostSignIns } from "./mcp-host-sign-ins";
-import type { ProviderAccountsHost } from "./provider-accounts-host";
 import type { ProviderHostSignIns } from "./provider-host-sign-ins";
+import type { ProviderAccountsHost } from "./providers/provider-accounts-host";
 import { HttpError } from "./team-api/http-error";
 
 export type SignInRelayProvider = ProviderSignInRelayProvider;

@@ -43,7 +43,7 @@ import { ChannelRoutineStore } from "../src/backend/routines/channel-routine-sto
 import { isMissingFileError } from "../src/backend/storage/file-errors";
 import { writeSetupState } from "../src/main/app-settings/setup-store";
 import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
-import { ProviderRuntimeManager, providerRuntimeRoot } from "../src/main/provider-runtime-manager";
+import { ProviderRuntimeManager, providerRuntimeRoot } from "../src/main/providers/provider-runtime-manager";
 import { TeamStore } from "../src/main/team-store";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 import { readScriptArguments } from "./script-arguments";

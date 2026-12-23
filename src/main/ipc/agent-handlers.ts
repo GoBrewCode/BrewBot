@@ -275,17 +275,17 @@ import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { canConfineProcesses } from "../../backend/processes/process-confinement";
 import type { SidebarLayoutStore } from "../../backend/sidebar-layout-store";
+import { runMessageDelete } from "../agents/message-delete-refusal";
+import { runMessagePin } from "../agents/message-pin-refusal";
 import { OWNER_PIN_KEY, type SidebarPinStore } from "../app-settings/sidebar-pin-store";
 import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";
 import type { NotificationChat } from "../desktop-notifications";
 import type { HostService } from "../host-service";
 import type { LibraryFoldersService } from "../library-folders-service";
-import { runMessageDelete } from "../message-delete-refusal";
 import { type MessageLinkRelay, openMessageLink } from "../message-link-relay";
-import { runMessagePin } from "../message-pin-refusal";
-import type { ModelVisibility } from "../model-visibility";
 import type { CreditAsksControl } from "../preferences/media-approval-credits-preference-store";
+import type { ModelVisibility } from "../providers/model-visibility";
 import {
   decodeAccountUsageFromHost,
   decodeAgentAnalyticsFromHost,
@@ -321,7 +321,7 @@ import {
 import { decodeConversationReadState } from "../remote-conversation-decoding";
 import { acceptEmpty, decodeVoid, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
-import type { SkillMarketplaceService } from "../skill-marketplace-service";
+import type { SkillMarketplaceService } from "../skills/skill-marketplace-service";
 import type { VoiceAudioControl } from "../voice-audio-preference-store";
 import {
   parseAcknowledgeFailedTurn,

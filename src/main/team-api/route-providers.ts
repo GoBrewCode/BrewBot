@@ -65,7 +65,6 @@ import { Effect } from "effect";
 import { normalizePastedCode } from "../../backend/agent/cli-code-login";
 import { AgentLifecycleFailed } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { withKeptModelSettings } from "../custom-provider-changes";
 import { parseProviderId } from "../ipc/app-inputs";
 import {
   checkModelOutputFitsWindow,
@@ -75,6 +74,7 @@ import {
 } from "../ipc/custom-provider-inputs";
 import { parseProviderApiKeyInput, signInCodexWithApiKey } from "../ipc/provider-handlers";
 import { isObject } from "../ipc/validation";
+import { withKeptModelSettings } from "../providers/custom-provider-changes";
 import type { TeamApiAdmin, TeamApiProviderAccounts } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

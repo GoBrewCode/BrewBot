@@ -20,7 +20,7 @@ import type { AgentService } from "../backend/agent-service";
 import { mcpCall, mcpFailure, mcpSync } from "../backend/mcp/mcp-effects";
 import { routineScheduleZodSchema } from "../backend/routines/routine-tool-schema";
 import type { WorkflowStore } from "../backend/workflows/workflow-store";
-import type { AgentInstructionsFiles } from "./agent-instructions-files";
+import type { AgentInstructionsFiles } from "./agents/agent-instructions-files";
 import type { McpActionContext } from "./brewbot-mcp-tools";
 import type { DashboardService } from "./dashboard-service";
 import type { HostReleaseService } from "./host-release-service";

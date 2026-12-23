@@ -28,7 +28,7 @@ import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
-import { exportWorkflows, importWorkflows } from "../src/main/instance-transfer-workflows";
+import { exportWorkflows, importWorkflows } from "../src/main/transfer/instance-transfer-workflows";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-format-e2e");
 const APP_VERSION = String(JSON.parse(readFileSync(resolve(import.meta.dirname, "../package.json"), "utf8")).version);

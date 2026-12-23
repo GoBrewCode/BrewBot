@@ -775,7 +775,7 @@ package's `vendor/<target>/bin/codex`, a Scoop `.shim` to its `path`, and a shel
 that cannot be followed this way, such as volta, mise or aqua, counts as complete. It runs only when no
 complete Codex starts, and Settings > Providers offers the managed copy. A desktop window waits for
 the user to click Download. A server (hosted, server mode, or a local server child) runs agents in
-the background, often for routines that nobody watches, so `createSystemCliTracker` in `src/main/system-cli-tracker.ts`
+the background, often for routines that nobody watches, so `createSystemCliTracker` in `src/main/providers/system-cli-tracker.ts`
 downloads the managed copy once per process when an agent uses ChatGPT, the provider is on, the
 managed copy is not downloaded, and the user did not choose "Use installed version". It checks
 again at each provider status and each change to the agent list, so a server's first ChatGPT agent
@@ -1688,7 +1688,7 @@ routes let an owner or admin start that sign-in and see the page through the liv
 
 The Cursor provider (id `cursor`) starts the Cursor CLI with `cursor-agent acp`. Cursor's terms do
 not allow redistribution, so the runtime manager downloads the archive on the user's computer.
-`extractZipTree` in `src/main/provider-runtime-archive.ts` extracts the Windows zip and accepts only
+`extractZipTree` in `src/main/providers/provider-runtime-archive.ts` extracts the Windows zip and accepts only
 entries in its `dist-package` folder; staging renames that folder to `bin`. The CLI's `--version`
 is not usable on Windows, where the launcher is a `.cmd` file, so staging writes
 `cursor-package.json` and `verifyInstalledRuntime` reads the version from it. A lock install also
@@ -2087,7 +2087,7 @@ holds now, after the `PATH` that BrewBot got at start, so a check finds a CLI th
 repaired while BrewBot was open.
 
 A missing CLI is `not-installed`. On macOS and Linux, with no `BREWBOT_HERMES_PATH`, its row has a
-Download: `HermesInstaller` (`src/main/hermes-installer.ts`) runs the official installer as the
+Download: `HermesInstaller` (`src/main/providers/hermes-installer.ts`) runs the official installer as the
 BrewBot user. The script is pinned to the commit of one release (`HERMES_INSTALLER`), and BrewBot
 checks its SHA-256 before it runs. It runs one `--stage <name> --json` at a time, with no browser,
 computer-use or setup stage, so each stage moves the progress bar and Cancel stops its process
@@ -2197,7 +2197,7 @@ runtime hands the conversation over as for a provider switch. When a process tha
 exits, the router exits, and every custom agent restarts. When a model list process exits, the
 next list starts another.
 
-`src/main/custom-agent-store.ts` keeps `custom-agents.json`: env names in plain text and all env
+`src/main/custom-agents/custom-agent-store.ts` keeps `custom-agents.json`: env names in plain text and all env
 values in one `safeStorage` ciphertext. `list()` returns summaries; only the backend gets the
 values. `customAgents.check` starts the program in a temporary folder, sends `initialize`, opens one
 `session/new` there with no MCP servers to read the model names, and stops its process group. A
@@ -2231,7 +2231,7 @@ saves a custom agent.
 
 The `providerDetection` IPC group scans local model servers and custom agents, loads the models of
 an address, and reads and writes the Local detection settings
-(`src/main/provider-detection-settings-store.ts`). `customProviders.update` edits a saved endpoint:
+(`src/main/providers/provider-detection-settings-store.ts`). `customProviders.update` edits a saved endpoint:
 a key or headers that the renderer does not send stay as stored, and a new origin with a kept key is
 refused. Both are local only: `providerAdmin` and the Team API take `PeerCustomProviderChanges`
 (`list`, `save` and `remove`), so a peer cannot reach them. The renderer
@@ -2257,7 +2257,7 @@ clients receive the host's filtered model list.
 
 Each provider page in Settings → Providers has an Environment section: variables that each process of
 the provider starts with, such as API keys and base URLs (`provider-environment-v1`,
-`src/main/provider-environment-store.ts`). Claude, Codex and Gemini take them. Names and plain values
+`src/main/providers/provider-environment-store.ts`). Claude, Codex and Gemini take them. Names and plain values
 are in `openbot-provider-environment-v1.json`. A sensitive value is in the encrypted provider key file
 under `openbot:provider-env:<provider>:<NAME>`; a read gives `stored: true` and never the value. The
 host refuses an invalid or repeated name, and a name that BrewBot sets for each process

@@ -196,13 +196,12 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { type AgentAccessStore, agentAccessSnapshot } from "../agent-access-store";
+import { type AgentAccessStore, agentAccessSnapshot } from "../agents/agent-access-store";
 import type { GoogleAppsUsageControl } from "../google-apps-allowance";
 import type { HostService } from "../host-service";
 import type { HostSignalHomeService } from "../host-signal-home";
 import type { HostVoiceModelService } from "../host-voice-model";
 import type { MachineAlertMonitor } from "../machine-alerts";
-import type { ModelVisibility } from "../model-visibility";
 import type { AgentMemoryLimitSetting } from "../preferences/agent-memory-limit-preference-store";
 import type { BackgroundCompactionControl } from "../preferences/background-compaction-preference-store";
 import type { BrowsingMemoryPreferenceStore } from "../preferences/browsing-memory-preference-store";
@@ -229,7 +228,8 @@ import {
   type ServerTimezonePreferenceStore,
 } from "../preferences/server-timezone-preference-store";
 import type { SkillLearningPreferenceStore } from "../preferences/skill-learning-preference-store";
-import type { ProviderEnvironmentControl } from "../provider-environment-store";
+import type { ModelVisibility } from "../providers/model-visibility";
+import type { ProviderEnvironmentControl } from "../providers/provider-environment-store";
 import { acceptEmpty, decodeHostReleaseStatusFromHost, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import { predatesRemoteChatContent } from "../remote-server-summaries";

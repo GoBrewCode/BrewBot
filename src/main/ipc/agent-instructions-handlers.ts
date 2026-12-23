@@ -8,7 +8,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { shell } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { AgentInstructionsFiles } from "../agent-instructions-files";
+import type { AgentInstructionsFiles } from "../agents/agent-instructions-files";
 import { decodeRemoteAgentInstructionsFile } from "../remote-agent-decoding";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";

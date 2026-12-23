@@ -8,8 +8,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { teeLogLines } from "@brewbot/logging";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { resolvePiCli } from "../src/backend/providers/cli";
-import { INSTALL_RECORD } from "../src/main/provider-runtime-descriptors";
-import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
+import { INSTALL_RECORD } from "../src/main/providers/provider-runtime-descriptors";
+import { ProviderRuntimeManager } from "../src/main/providers/provider-runtime-manager";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-start-failure-e2e");
 const PRINTED = "openbot-e2e-printed-text";

@@ -15,7 +15,7 @@ import {
   noteManagedStartFailure,
   resolveCodexCli,
 } from "../src/backend/providers/cli";
-import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
+import { ProviderRuntimeManager } from "../src/main/providers/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/provider-runtime-damaged-e2e");

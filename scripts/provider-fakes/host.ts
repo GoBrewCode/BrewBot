@@ -6,7 +6,7 @@ import { runCauseEffect } from "../../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../../src/backend/protocol";
 import type { AgentClient } from "../../src/backend/providers/agent-client";
 import type { ClaudeAgentClient } from "../../src/backend/providers/claude/claude-client";
-import type { CustomProviderCipher } from "../../src/main/custom-provider-store";
+import type { CustomProviderCipher } from "../../src/main/providers/custom-provider-store";
 import { completeLines } from "../complete-lines";
 
 export async function prepareLoginShell(home: string, profile: string, extraPath?: string) {

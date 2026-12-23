@@ -36,7 +36,7 @@ any of them before an upgrade. A renamed constant means the old file is never re
 persisted state.
 
 One versioned file lives outside `userData`: `.brewbot/skills-lock.json` under each agent workspace,
-written by `src/main/skill-marketplace-service.ts`, which accepts only `version === 1`. It records
+written by `src/main/skills/skill-marketplace-service.ts`, which accepts only `version === 1`. It records
 the marketplace skills installed into that workspace and is unrelated to the repository's own
 `.agents/skills/`.
 

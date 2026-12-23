@@ -40,7 +40,7 @@ import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashbo
 import { publishedDashboardPage } from "../src/main/dashboard-page-static";
 import { DashboardPagesService } from "../src/main/dashboard-pages-service";
 import { DashboardService } from "../src/main/dashboard-service";
-import { listManagedSkillsForChat, managedSkillsAt } from "../src/main/managed-skill-service";
+import { listManagedSkillsForChat, managedSkillsAt } from "../src/main/skills/managed-skill-service";
 import { HttpError } from "../src/main/team-api/http-error";
 import { requestCapabilities, requestProtocol } from "../src/main/team-api/request-helpers";
 import { routeDashboard } from "../src/main/team-api/route-dashboard";

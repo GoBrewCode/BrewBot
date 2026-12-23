@@ -31,7 +31,7 @@ const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { LibraryFoldersStore } = await import("../src/backend/library-folders-store");
-const { createAgentFolders } = await import("../src/main/agent-folders");
+const { createAgentFolders } = await import("../src/main/agents/agent-folders");
 
 const CALL_MARK = "FOLDERS-CALL";
 const PERSON = { id: "local", name: "Alex" };

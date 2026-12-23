@@ -937,15 +937,15 @@ import {
   resolveWorkspaceFile as resolveWorkspaceFileOnDisk,
 } from "../src/backend/workspace-paths";
 import { HostAccountActivity } from "../src/main/account/account-activity-reporter";
-import { type AgentAccessState, otherMembersAgentIds } from "../src/main/agent-access-store";
+import { type AgentAccessState, otherMembersAgentIds } from "../src/main/agents/agent-access-store";
 import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
-import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
-import { createAgentFolders } from "../src/main/agent-folders";
+import { createAgentDefaultsSettings } from "../src/main/agents/agent-defaults-settings";
+import { createAgentFolders } from "../src/main/agents/agent-folders";
 import { handleExternalMemoryTool } from "../src/backend/agent/external-memory";
-import { createAgentHostSettings } from "../src/main/agent-host-settings";
-import { AgentImportService } from "../src/main/agent-import-service";
-import { createAgentInstructionsFiles } from "../src/main/agent-instructions-files";
-import { AgentNotificationLevelStore } from "../src/main/agent-notification-level-store";
+import { createAgentHostSettings } from "../src/main/agents/agent-host-settings";
+import { AgentImportService } from "../src/main/transfer/agent-import-service";
+import { createAgentInstructionsFiles } from "../src/main/agents/agent-instructions-files";
+import { AgentNotificationLevelStore } from "../src/main/agents/agent-notification-level-store";
 import {
   type BitwardenCliRunner,
   BitwardenConnectorService,
@@ -963,7 +963,7 @@ import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
 } from "../src/main/preferences/cache-expiry-compaction-preference-store";
-import { createChannelFolders } from "../src/main/channel-folders";
+import { createChannelFolders } from "../src/main/agents/channel-folders";
 import {
   claudeCompactWindowControl,
   createClaudeCompactWindowPreferenceStore,
@@ -978,14 +978,14 @@ import {
   contextCompactionSizesControl,
   createContextCompactionSizesPreferenceStore,
 } from "../src/main/preferences/context-compaction-sizes-preference-store";
-import { createCustomProviderChanges } from "../src/main/custom-provider-changes";
-import { CustomProviderStore } from "../src/main/custom-provider-store";
+import { createCustomProviderChanges } from "../src/main/providers/custom-provider-changes";
+import { CustomProviderStore } from "../src/main/providers/custom-provider-store";
 import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboard-page-publisher";
 import { withPageTheme } from "../src/main/dashboard-page-static";
 import { DashboardPagesService } from "../src/main/dashboard-pages-service";
 import { DashboardService } from "../src/main/dashboard-service";
 import { createEmailService } from "../src/main/email/email-service";
-import { githubSkillSource } from "../src/main/github-skill-source";
+import { githubSkillSource } from "../src/main/skills/github-skill-source";
 import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/google-apps-allowance";
 import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/preferences/host-agent-limit-preference-store";
 import type { HostEventsApi } from "../src/main/host-events-api";
@@ -997,16 +997,16 @@ import {
   INSTANCE_TRANSFER_FORMAT,
   INSTANCE_TRANSFER_MANIFEST,
   INSTANCE_TRANSFER_VERSION,
-} from "../src/main/instance-transfer-manifest";
+} from "../src/main/transfer/instance-transfer-manifest";
 import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/library-folders-service";
-import { LocalSkillLibrary } from "../src/main/local-skill-library";
+import { LocalSkillLibrary } from "../src/main/skills/local-skill-library";
 import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/machine-alerts";
 import {
   createMediaApprovalCreditsPreferenceStore,
   mediaApprovalCreditsControl,
 } from "../src/main/preferences/media-approval-credits-preference-store";
 import { MemoryReviewPreferenceStore } from "../src/main/preferences/memory-review-preference-store";
-import { ModelReleaseCatalog, ModelVisibility } from "../src/main/model-visibility";
+import { ModelReleaseCatalog, ModelVisibility } from "../src/main/providers/model-visibility";
 import { NearOperationError } from "../src/main/near-wallet-effects";
 import { NearMemberSigning } from "../src/main/near-wallet-service";
 import { NotificationRulesStore } from "../src/main/notification-rules-store";
@@ -1016,13 +1016,13 @@ import {
   createPromptSuggestionsPreferenceStore,
   promptSuggestionsControl,
 } from "../src/main/preferences/prompt-suggestions-preference-store";
-import { ProviderAccountsHost } from "../src/main/provider-accounts-host";
+import { ProviderAccountsHost } from "../src/main/providers/provider-accounts-host";
 import { ProviderCredentialStore } from "../src/main/credentials/provider-credential-store";
 import {
   createProviderEnvironmentPreferenceStore,
   providerEnvironmentControl,
   providerEnvironmentSecret,
-} from "../src/main/provider-environment-store";
+} from "../src/main/providers/provider-environment-store";
 import { RemoteChatContentPreferenceStore } from "../src/main/preferences/remote-chat-content-preference-store";
 import { downloadTransferInParts, uploadTransferInParts } from "../src/main/remote-instance-transfer-chunks";
 import { RemoteRequestError } from "../src/main/remote-server-errors";
@@ -1030,7 +1030,7 @@ import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { ServerSharedInstructionsPreferenceStore } from "../src/main/preferences/server-shared-instructions-preference-store";
 import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import { SkillLearningPreferenceStore } from "../src/main/preferences/skill-learning-preference-store";
-import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skill-marketplace-service";
+import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skills/skill-marketplace-service";
 import type {
   TeamApiAgentAccess,
   TeamApiAgents,

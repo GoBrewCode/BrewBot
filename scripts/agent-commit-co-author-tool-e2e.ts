@@ -19,7 +19,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
-import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
+import { createAgentDefaultsSettings } from "../src/main/agents/agent-defaults-settings";
 import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
 import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 

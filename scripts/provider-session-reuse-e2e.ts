@@ -59,9 +59,9 @@ const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { CODEX_PLACEHOLDER_COMMAND, codexMcpServerKey } = await import("../src/backend/mcp/mcp-provider-shapes");
 const { CURRENT_MESSAGE_SEPARATOR, HANDOFF_START } = await import("../src/backend/agent/delivery-content");
-const { localSkillLearner } = await import("../src/main/local-skill-learner");
-const { LocalSkillLibrary } = await import("../src/main/local-skill-library");
-const { SkillMarketplaceService } = await import("../src/main/skill-marketplace-service");
+const { localSkillLearner } = await import("../src/main/skills/local-skill-learner");
+const { LocalSkillLibrary } = await import("../src/main/skills/local-skill-library");
+const { SkillMarketplaceService } = await import("../src/main/skills/skill-marketplace-service");
 
 const GROUP_CHILD = `const socket = require("node:net").connect(${JSON.stringify(groupSocket)});
 socket.on("error", () => process.exit(1));

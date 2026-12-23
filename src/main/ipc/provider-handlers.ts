@@ -32,7 +32,7 @@ import { isGoogleLocalSignInPage } from "../../backend/providers/acp/acp-sign-in
 import type { SignInRegion } from "../../backend/providers/kimi/kimi-region";
 import type { ProviderCredentialStore } from "../credentials/provider-credential-store";
 import type { LocalSignInPages } from "../local-sign-in-pages";
-import type { ProviderRuntimeManager } from "../provider-runtime-manager";
+import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import { parseProviderId } from "./app-inputs";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { optionalPayload, requireString } from "./validation";

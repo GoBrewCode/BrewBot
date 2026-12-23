@@ -7,7 +7,7 @@ import { crc32 } from "node:zlib";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit } from "effect";
 import lockValue from "../native-runtime.lock.json";
-import { providerRuntimeDescriptor } from "../src/main/provider-runtime-descriptors";
+import { providerRuntimeDescriptor } from "../src/main/providers/provider-runtime-descriptors";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const REPORT = join(".brewbot-build", "antigravity-windows-zip-e2e.json");

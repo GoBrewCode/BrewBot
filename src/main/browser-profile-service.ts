@@ -34,7 +34,7 @@ import type {
   BrowserProxyStore,
 } from "../backend/browser-profiles/browser-proxy-store";
 import { causeHelpers } from "../backend/effect-boundary";
-import { AgentNotFoundError } from "./agent-admin-settings";
+import { AgentNotFoundError } from "./agents/agent-admin-settings";
 import type { SecretStorageCipher } from "./credentials/secret-storage-cipher";
 
 export interface BrowserProfileServiceDependencies {

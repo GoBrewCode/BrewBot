@@ -16,7 +16,7 @@ import {
 } from "../src/backend/protocol";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
-import { ApprovalAutomation } from "../src/main/approval-automation-store";
+import { ApprovalAutomation } from "../src/main/agents/approval-automation-store";
 import { modelStreamServer, writeProviderReport } from "./provider-fakes/host";
 
 const fixture = String.raw`

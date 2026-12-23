@@ -11,11 +11,11 @@ import { app, type BrowserWindow, dialog } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import type { BrowserHost } from "../backend/browser/browser-host";
 import type { MailboxStore } from "../backend/mailbox/mailbox-store";
-import { type ArchiveOperationError, archiveCall, archiveFailure, archiveSync } from "./archive-effects";
 import { writeDirectoryZip } from "./directory-zip";
 import type { ResourceMonitor } from "./resource-monitor";
 import type { StartAttemptsSummary } from "./start-attempts";
 import { TraceFile } from "./trace-file";
+import { type ArchiveOperationError, archiveCall, archiveFailure, archiveSync } from "./transfer/archive-effects";
 import type { UpdateService } from "./update-service";
 
 const execFileAsync = promisify(execFile);

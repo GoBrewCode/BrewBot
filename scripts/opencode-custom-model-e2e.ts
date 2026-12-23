@@ -17,7 +17,7 @@ import type { AgentClient } from "../src/backend/providers/agent-client";
 import { resolveOpencodeCli } from "../src/backend/providers/cli";
 import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
-import { createModelReasoningSupport } from "../src/main/model-reasoning-probe";
+import { createModelReasoningSupport } from "../src/main/providers/model-reasoning-probe";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-custom-model");

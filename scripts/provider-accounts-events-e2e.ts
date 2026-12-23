@@ -53,7 +53,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { ProviderAccountsHost } from "../src/main/provider-accounts-host";
+import { ProviderAccountsHost } from "../src/main/providers/provider-accounts-host";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { createAccountReloads } from "../src/renderer/src/features/agents/host-account-reloads";
 

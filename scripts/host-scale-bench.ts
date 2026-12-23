@@ -42,7 +42,7 @@ import type { ConversationSearchHandle } from "../src/backend/conversations/conv
 import type { AppServerNotification, AppServerRequest, ResponseDecoder } from "../src/backend/protocol";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
 import { providerSync } from "../src/backend/providers/provider-client-effects";
-import { ProviderAccountsHost } from "../src/main/provider-accounts-host";
+import { ProviderAccountsHost } from "../src/main/providers/provider-accounts-host";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { createAccountReloads } from "../src/renderer/src/features/agents/host-account-reloads";
 

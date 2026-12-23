@@ -14,7 +14,7 @@ import {
   type ProviderClientContext,
   requireProviderDriver,
 } from "../src/backend/providers/provider-drivers";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import { referenceRequest } from "./provider-fakes/api-reference";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 

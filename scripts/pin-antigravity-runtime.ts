@@ -10,9 +10,9 @@ import {
   extractArchive,
   extractZipTree,
   rejectNonRegularFiles,
-} from "../src/main/provider-runtime-archive";
-import type { RuntimeTarget } from "../src/main/provider-runtime-descriptors";
-import { antigravityAssetName, antigravityReleaseUrl } from "../src/main/provider-runtime-releases";
+} from "../src/main/providers/provider-runtime-archive";
+import type { RuntimeTarget } from "../src/main/providers/provider-runtime-descriptors";
+import { antigravityAssetName, antigravityReleaseUrl } from "../src/main/providers/provider-runtime-releases";
 import { type AgentRuntimeLock, loadAgentRuntimeLock, parseAgentRuntimeLock } from "./agent-runtime-lock";
 import { sha256, sha256File } from "./remote-desktop-runtime-release";
 

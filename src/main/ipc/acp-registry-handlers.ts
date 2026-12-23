@@ -11,7 +11,7 @@ import {
 import { ACP_REGISTRY_CAPABILITY, ACP_REGISTRY_ROUTES } from "@brewbot/contracts/team-protocol/acp-registry-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { AcpRegistry } from "../acp-registry";
+import type { AcpRegistry } from "../custom-agents/acp-registry";
 import { acceptEmpty } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
 import type { IpcGroupHandlers } from "./define-ipc-group";

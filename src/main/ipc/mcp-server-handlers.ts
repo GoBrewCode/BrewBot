@@ -40,7 +40,7 @@ import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../backend/mcp/mcp-probe";
 import { type McpToolRuntimes, needsManagedRuntime } from "../../backend/mcp/mcp-provider-shapes";
 import { type McpAccessControl, mcpAccessSnapshot } from "../mcp-access-store";
 import { manageOpenBotMcp } from "../mcp-management";
-import type { ProviderRuntimeManager } from "../provider-runtime-manager";
+import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

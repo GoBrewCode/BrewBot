@@ -8,10 +8,10 @@ import { Effect, Exit, Schema } from "effect";
 import { zipSync } from "fflate";
 import { runLocalSkillTool } from "../src/backend/agent/skill-tools";
 import { isMissingFileError } from "../src/backend/storage/file-errors";
-import { localSkillLearner } from "../src/main/local-skill-learner";
-import { LocalSkillLibrary } from "../src/main/local-skill-library";
-import { localSkillTools } from "../src/main/local-skill-tools";
-import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";
+import { localSkillLearner } from "../src/main/skills/local-skill-learner";
+import { LocalSkillLibrary } from "../src/main/skills/local-skill-library";
+import { localSkillTools } from "../src/main/skills/local-skill-tools";
+import { SkillMarketplaceService } from "../src/main/skills/skill-marketplace-service";
 
 interface CaseReport {
   name: string;

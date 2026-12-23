@@ -24,7 +24,7 @@ import {
 import { installedManagedCli, installOnePasswordCli } from "./onepassword-cli-installer";
 import type { OnePasswordConnectorRecord, OnePasswordConnectorStore } from "./onepassword-connector-store";
 import { OnePasswordOperationError, onePasswordCall, onePasswordDecode } from "./onepassword-effects";
-import type { RuntimeTarget } from "./provider-runtime-descriptors";
+import type { RuntimeTarget } from "./providers/provider-runtime-descriptors";
 
 const logger = createBrewBotLogger("onepassword-connector");
 

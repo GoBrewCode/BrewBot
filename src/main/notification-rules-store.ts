@@ -19,7 +19,10 @@ import {
 } from "@brewbot/team-client/notification-rules";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import type { AgentNotificationLevelStore, LegacyNotificationLevelChange } from "./agent-notification-level-store";
+import type {
+  AgentNotificationLevelStore,
+  LegacyNotificationLevelChange,
+} from "./agents/agent-notification-level-store";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 interface SavedRules {

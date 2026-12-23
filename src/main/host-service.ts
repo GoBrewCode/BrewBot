@@ -82,8 +82,8 @@ import {
   type RemoteHostTicketHome,
   type VerifiedRemoteSessionTicket,
 } from "./account/central-auth-manager";
-import type { AgentAccessStore } from "./agent-access-store";
-import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
+import type { AgentAccessStore } from "./agents/agent-access-store";
+import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
 import { OWNER_PIN_KEY, type SidebarPinStore } from "./app-settings/sidebar-pin-store";
 import { BrowserViewGateway } from "./browser-view-gateway";
 import { LiveActivityPushService, LiveActivitySendFailure } from "./live-activity-push";

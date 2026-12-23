@@ -196,23 +196,26 @@ import { CreditsDesktopService } from "./account/credits-service";
 import { LicenseDesktopService } from "./account/license-service";
 import { ReferralDesktopService } from "./account/referral-service";
 import { sessionFetch } from "./account/session-fetch";
-import { type AcpRegistry, createAcpRegistry } from "./acp-registry";
-import { AGENT_ACCESS_FILE, AgentAccessStore, otherMembersAgentIds } from "./agent-access-store";
-import { type AgentAdminSettingsService, createAgentAdminSettings } from "./agent-admin-settings";
-import { checkDatabaseIntegrityOffMainThread, spawnAgentDatabaseHost } from "./agent-database-host-process";
-import { type AgentDefaultsSettingsService, createAgentDefaultsSettings } from "./agent-defaults-settings";
 import { agentDisplayEnvironment, hasSeparateAgentDisplay } from "./agent-display";
 import { AgentDockFailed, AgentDockWindowController, toAgentDockFailed } from "./agent-dock-window";
-import { type AgentFolders, createAgentFolders } from "./agent-folders";
-import { type AgentHostSettingsService, createAgentHostSettings } from "./agent-host-settings";
 import { compactScreenshot, fitImageForAgent } from "./agent-image-fit";
-import { AgentImportService } from "./agent-import-service";
-import { AgentInitializationGate } from "./agent-initialization";
-import { type AgentInstructionsFiles, createAgentInstructionsFiles } from "./agent-instructions-files";
-import { AgentMarketplaceService } from "./agent-marketplace-service";
-import { AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
-import { AgentTemplateService } from "./agent-template-service";
-import { AgentTerminals } from "./agent-terminals";
+import { AGENT_ACCESS_FILE, AgentAccessStore, otherMembersAgentIds } from "./agents/agent-access-store";
+import { type AgentAdminSettingsService, createAgentAdminSettings } from "./agents/agent-admin-settings";
+import { checkDatabaseIntegrityOffMainThread, spawnAgentDatabaseHost } from "./agents/agent-database-host-process";
+import { type AgentDefaultsSettingsService, createAgentDefaultsSettings } from "./agents/agent-defaults-settings";
+import { type AgentFolders, createAgentFolders } from "./agents/agent-folders";
+import { type AgentHostSettingsService, createAgentHostSettings } from "./agents/agent-host-settings";
+import { AgentInitializationGate } from "./agents/agent-initialization";
+import { type AgentInstructionsFiles, createAgentInstructionsFiles } from "./agents/agent-instructions-files";
+import { AgentMarketplaceService } from "./agents/agent-marketplace-service";
+import { AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
+import { AgentTemplateService } from "./agents/agent-template-service";
+import { AgentTerminals } from "./agents/agent-terminals";
+import { ApprovalAutomation, readApprovalAutomation } from "./agents/approval-automation-store";
+import { AutomationServer } from "./agents/automation-server";
+import { automationTeammateCreator } from "./agents/automation-teammate";
+import { listBackgroundProcesses, stopBackgroundProcess } from "./agents/background-processes";
+import { type ChannelFolders, createChannelFolders } from "./agents/channel-folders";
 import { HostAnalytics } from "./analytics/analytics";
 import { readAnalyticsInstallId } from "./analytics/analytics-install-id";
 import { analyticsInventoryDayStore, collectAnalyticsInventory } from "./analytics/analytics-inventory";
@@ -242,11 +245,7 @@ import { LogoColorService } from "./app-settings/logo-color-service";
 import { readSetupState, startupDatabaseState, writeSetupState } from "./app-settings/setup-store";
 import { OWNER_PIN_KEY, SidebarPinStore } from "./app-settings/sidebar-pin-store";
 import { THEME_PALETTE_DIRECTORY } from "./app-settings/theme-palette-files";
-import { ApprovalAutomation, readApprovalAutomation } from "./approval-automation-store";
 import { AttachmentPreviews } from "./attachment-previews";
-import { AutomationServer } from "./automation-server";
-import { automationTeammateCreator } from "./automation-teammate";
-import { listBackgroundProcesses, stopBackgroundProcess } from "./background-processes";
 import { managedBitwardenCli } from "./bitwarden-cli-installer";
 import { BitwardenConnectorService } from "./bitwarden-connector-service";
 import { BitwardenConnectorStore } from "./bitwarden-connector-store";
@@ -261,7 +260,6 @@ import {
   createBrowserProfileService,
 } from "./browser-profile-service";
 import { BrowserViewClient } from "./browser-view-client";
-import { type ChannelFolders, createChannelFolders } from "./channel-folders";
 import { ChatVisualPreviewer } from "./chat-visual-preview";
 import { ClientBrowserHub } from "./client-browser-hub";
 import { ClientComputerClient } from "./client-computer-client";
@@ -294,10 +292,9 @@ import {
   cuaDriverDrivesWayland,
   resolveCuaDriverEndpoint,
 } from "./cua-driver-runtime";
-import { type CustomAgentChanges, createCustomAgentChanges } from "./custom-agent-changes";
-import { CUSTOM_AGENTS_FILE, CustomAgentStore } from "./custom-agent-store";
-import { type CustomProviderChanges, createCustomProviderChanges } from "./custom-provider-changes";
-import { CustomProviderStore } from "./custom-provider-store";
+import { type AcpRegistry, createAcpRegistry } from "./custom-agents/acp-registry";
+import { type CustomAgentChanges, createCustomAgentChanges } from "./custom-agents/custom-agent-changes";
+import { CUSTOM_AGENTS_FILE, CustomAgentStore } from "./custom-agents/custom-agent-store";
 import { DASHBOARD_PAGE_PUBLISH_FOLDER, DashboardPagePublisher } from "./dashboard-page-publisher";
 import { DashboardPagesService } from "./dashboard-pages-service";
 import { DashboardService } from "./dashboard-service";
@@ -331,12 +328,8 @@ import { GitHubConnectorService } from "./github-connector-service";
 import { GitHubConnectorStore } from "./github-connector-store";
 import { GitHubRelay, receiveGitHubDelivery } from "./github-relay";
 import { createGitHubRest, type WorkflowGitHubDirectory, workflowGitHubDirectory } from "./github-rest";
-import { githubSkillSource } from "./github-skill-source";
 import { GoogleAppsAllowance, type GoogleAppsUsageControl, googleAppsCreditsClient } from "./google-apps-allowance";
 import { googleSignIn } from "./google-token-broker";
-import { hermesRoot } from "./hermes-import-reader";
-import { HermesImportService } from "./hermes-import-service";
-import { HermesInstaller } from "./hermes-installer";
 import { HostEventsRuntime } from "./host-events-runtime";
 import {
   agentWebhookRoutineWriter,
@@ -367,7 +360,6 @@ import {
 } from "./hosted-update-adapter";
 import { HumanCheckWindow } from "./human-check-window";
 import { IdleRestart } from "./idle-restart";
-import { InstanceTransferService } from "./instance-transfer-service";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
 import { LibraryFoldersService } from "./library-folders-service";
 import { LinkAccountService } from "./link-account-service";
@@ -398,9 +390,6 @@ import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
 import { LocalSignInPages } from "./local-sign-in-pages";
 import { LocalSignInWindows } from "./local-sign-in-window";
-import { localSkillLearner } from "./local-skill-learner";
-import { LocalSkillLibrary } from "./local-skill-library";
-import { localSkillTools } from "./local-skill-tools";
 import { captureMacDisplay } from "./mac-display-capture";
 import type { MacHapticFeedback } from "./mac-haptic-feedback";
 import { macHotkeyHeldByAnotherApp } from "./mac-hotkey-probe";
@@ -436,7 +425,6 @@ import {
   startWindowsShow,
   windowsOpenInBackground,
 } from "./main-window";
-import { managedSkillsAt } from "./managed-skill-service";
 import {
   MCP_ACCESS_FILE,
   type McpAccessControl,
@@ -453,8 +441,6 @@ import {
 } from "./mcp-oauth-redirect-server";
 import { McpOAuthStore } from "./mcp-oauth-store";
 import { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } from "./mcp-server-owners-store";
-import { createModelReasoningSupport, MODEL_REASONING_RETRY_WAITS_MS } from "./model-reasoning-probe";
-import { ModelReleaseCatalog, ModelVisibility } from "./model-visibility";
 import { createNearIntentsGateway } from "./near-intents-gateway";
 import { NearWalletService } from "./near-wallet-service";
 import { NEAR_PASSKEY_WALLET_ORIGIN, NearOwnerSigning, nearPasskeyPageOrigin } from "./near-wallet-signing";
@@ -468,8 +454,6 @@ import { EncryptedRecordStore } from "./password-managers/encrypted-record-store
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
-import { PluginCatalogService } from "./plugin-catalog-service";
-import { PluginLibrary } from "./plugin-library";
 import { PointerForwardingGate } from "./pointer-forwarding-gate";
 import {
   type AgentDefaultsPreferenceStore,
@@ -548,19 +532,28 @@ import {
 import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
 import { ProcessLauncher } from "./process-launcher";
-import { ProviderAccountsHost } from "./provider-accounts-host";
-import { createProviderDetection, type ProviderDetection } from "./provider-detection";
-import { PROVIDER_DETECTION_SETTINGS_FILE, ProviderDetectionSettingsStore } from "./provider-detection-settings-store";
+import { ProviderHostSignIns } from "./provider-host-sign-ins";
+import { startAccountLog, startAgentLog, startProviderLog } from "./provider-log";
+import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
+import { CustomProviderStore } from "./providers/custom-provider-store";
+import { HermesInstaller } from "./providers/hermes-installer";
+import { createModelReasoningSupport, MODEL_REASONING_RETRY_WAITS_MS } from "./providers/model-reasoning-probe";
+import { ModelReleaseCatalog, ModelVisibility } from "./providers/model-visibility";
+import { ProviderAccountsHost } from "./providers/provider-accounts-host";
+import { createProviderDetection, type ProviderDetection } from "./providers/provider-detection";
+import {
+  PROVIDER_DETECTION_SETTINGS_FILE,
+  ProviderDetectionSettingsStore,
+} from "./providers/provider-detection-settings-store";
 import {
   createProviderEnvironmentPreferenceStore,
   type ProviderEnvironmentControl,
   providerEnvironmentControl,
-} from "./provider-environment-store";
-import { ProviderHostSignIns } from "./provider-host-sign-ins";
-import { startAccountLog, startAgentLog, startProviderLog } from "./provider-log";
-import { toProviderRuntimeFailure } from "./provider-runtime-effects";
-import { ProviderRuntimeManager, providerRuntimeRoot, runtimeTarget } from "./provider-runtime-manager";
-import { ProviderUseSettingsStore } from "./provider-use-settings-store";
+} from "./providers/provider-environment-store";
+import { toProviderRuntimeFailure } from "./providers/provider-runtime-effects";
+import { ProviderRuntimeManager, providerRuntimeRoot, runtimeTarget } from "./providers/provider-runtime-manager";
+import { ProviderUseSettingsStore } from "./providers/provider-use-settings-store";
+import { createSystemCliTracker } from "./providers/system-cli-tracker";
 import { PushNotificationStore } from "./push-notification-store";
 import { DESKTOP_USE_MS } from "./push-notifications";
 import { RelayedMessagingInstalls } from "./relayed-messaging-installs";
@@ -603,15 +596,21 @@ import {
 import { SignInRelayClient } from "./sign-in-relay-client";
 import { agentPrintedLink, SignInRelayHost } from "./sign-in-relay-host";
 import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
-import { SkillMarketplaceService } from "./skill-marketplace-service";
+import { githubSkillSource } from "./skills/github-skill-source";
+import { localSkillLearner } from "./skills/local-skill-learner";
+import { LocalSkillLibrary } from "./skills/local-skill-library";
+import { localSkillTools } from "./skills/local-skill-tools";
+import { managedSkillsAt } from "./skills/managed-skill-service";
+import { PluginCatalogService } from "./skills/plugin-catalog-service";
+import { PluginLibrary } from "./skills/plugin-library";
+import { SkillMarketplaceService } from "./skills/skill-marketplace-service";
+import { slpcPluginRoot } from "./skills/slpc-plugin-root";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
-import { slpcPluginRoot } from "./slpc-plugin-root";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
 import { StartupTiming } from "./startup-timing";
 import { workBlockingStuckSetupRestart } from "./stuck-setup-restart";
 import { AGENT_CERTIFICATES_FILE, agentCertificateEnvironment } from "./system-certificates";
-import { createSystemCliTracker } from "./system-cli-tracker";
 import { mcpSignInSharedWithOthers } from "./team-api/mcp-member-access";
 import type { TeamApiGeminiLiveVoice } from "./team-api/route-gemini-live-voice";
 import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, TeamStore } from "./team-store";
@@ -619,6 +618,10 @@ import { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcClientTransport } from "./team-webrtc-client-transport";
 import type { TeardownRegistry } from "./teardown-registry";
 import { TraceFile } from "./trace-file";
+import { AgentImportService } from "./transfer/agent-import-service";
+import { hermesRoot } from "./transfer/hermes-import-reader";
+import { HermesImportService } from "./transfer/hermes-import-service";
+import { InstanceTransferService } from "./transfer/instance-transfer-service";
 import {
   macShipItDirectory,
   readNotInstalledUpdate,

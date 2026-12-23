@@ -122,9 +122,9 @@ import { normalizePastedCode } from "../../backend/agent/cli-code-login";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { ProviderCredentialStore } from "../credentials/provider-credential-store";
-import type { CustomProviderChanges, PeerCustomProviderChanges } from "../custom-provider-changes";
 import type { LocalSignInPages } from "../local-sign-in-pages";
-import type { ProviderRuntimeManager } from "../provider-runtime-manager";
+import type { CustomProviderChanges, PeerCustomProviderChanges } from "../providers/custom-provider-changes";
+import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import {
   decodeHostDefaultProviderFromHost,
   decodeHostProviderAccountsFromHost,

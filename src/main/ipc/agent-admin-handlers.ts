@@ -103,11 +103,11 @@ import { SKILLS_ADMIN_CAPABILITY, SKILLS_ADMIN_ROUTES } from "@brewbot/contracts
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { AgentAdminSettingsService } from "../agent-admin-settings";
-import type { AgentDefaultsSettingsService } from "../agent-defaults-settings";
-import type { AgentHostSettingsService } from "../agent-host-settings";
-import type { AgentMarketplaceService } from "../agent-marketplace-service";
-import type { AgentTemplateService } from "../agent-template-service";
+import type { AgentAdminSettingsService } from "../agents/agent-admin-settings";
+import type { AgentDefaultsSettingsService } from "../agents/agent-defaults-settings";
+import type { AgentHostSettingsService } from "../agents/agent-host-settings";
+import type { AgentMarketplaceService } from "../agents/agent-marketplace-service";
+import type { AgentTemplateService } from "../agents/agent-template-service";
 import type { BrowserProfileService } from "../browser-profile-service";
 import {
   decodeAgentHostSettingsFromHost,
@@ -119,7 +119,7 @@ import {
 import { acceptEmpty, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";
-import type { SkillMarketplaceService } from "../skill-marketplace-service";
+import type { SkillMarketplaceService } from "../skills/skill-marketplace-service";
 import { parseInstallAgentTemplate, parsePublishAgentTemplate } from "./agent-template-handlers";
 import {
   parseDeleteLibrarySkills,

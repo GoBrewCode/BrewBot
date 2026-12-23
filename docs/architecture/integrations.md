@@ -340,7 +340,7 @@ other places.
    `src/backend/processes/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
    `src/backend/agent/provider-diagnostics.ts`.
 4. **Managed runtime** (when BrewBot installs the CLI): `native-runtime.lock.json`,
-   `scripts/agent-runtime-lock.ts`, and `src/main/provider-runtime-descriptors.ts`,
+   `scripts/agent-runtime-lock.ts`, and `src/main/providers/provider-runtime-descriptors.ts`,
    `provider-runtime-releases.ts` and `provider-runtime-manager.ts`.
 5. **Contracts and preload.** The `AgentAuthState` arm in `ipc-agent-status.ts`, then
    `src/preload/agent-decoding.ts`. A managed runtime also needs its line in
@@ -634,7 +634,7 @@ Connect opens a wizard (`packages/ui/src/features/marketplace/T3CodeConnect.tsx`
 1. **Where it runs.** "This computer" is the computer that runs the host. The host reads
    `$T3CODE_HOME/userdata/server-runtime.json` (default `~/.t3`), which a running T3 Code writes,
    and gives its loopback `origin` plus `/mcp` when its `pid` is alive
-   (`src/main/t3-code-finder.ts`, IPC `t3-code:find`, Team API `POST /v1/admin/t3-code/find` with
+   (`src/main/providers/t3-code-finder.ts`, IPC `t3-code:find`, Team API `POST /v1/admin/t3-code/find` with
    `t3-code-v1`, admin only). "Another computer" takes a pasted MCP URL. It must be https, or http on
    a loopback address: the MCP OAuth client refuses plain http on a network address.
 2. **Sign in.** The normal MCP sign-in dialog, with the wizard's step bar. T3 Code approves BrewBot

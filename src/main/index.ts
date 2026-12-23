@@ -47,7 +47,7 @@ import { isDamagedDatabaseFailure } from "../backend/database/database-check-wor
 import { runCauseEffect } from "../backend/effect-boundary";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { setDiskRestoreProbe } from "../backend/providers/disk-restore";
-import { OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
+import { OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
 import { watchAppArchive } from "./app-archive-watch";
 import {
   readAppVariant,
@@ -66,7 +66,6 @@ import {
   createApplicationServices,
 } from "./application-services";
 import { type BackgroundTray, createBackgroundTray } from "./background-tray";
-import { removeClaudeCodeSessionEnvironment } from "./claude-session-environment";
 import { allowSlowConnectionAttempts } from "./connection-attempt-timeout";
 import { guardConsoleOutput } from "./console-output";
 import type { ComputerUseAgentSession } from "./cua-driver-action-tap";
@@ -80,7 +79,6 @@ import {
   readDevelopmentRemoteDebuggingPort,
   shouldAutoStartHost,
 } from "./development-profile";
-import { removeDevinDesktopShellEnvironment } from "./devin-desktop-environment";
 import { stopStuckExitAfterLimit } from "./exit-watchdog";
 import { filePreviewPages } from "./file-preview-pages";
 import { hostAllowsTenantLaunch } from "./host-update-coordinator";
@@ -185,10 +183,12 @@ import {
 import { ensureMacApplicationPresence, secondLaunchResponse } from "./main-window-state";
 import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
 import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
-import { removeOrcaPaneEnvironment } from "./orca-pane-environment";
 import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
 import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferences/server-timezone-preference-store";
 import { flushMainLog, startMainLog } from "./provider-log";
+import { removeClaudeCodeSessionEnvironment } from "./providers/claude-session-environment";
+import { removeDevinDesktopShellEnvironment } from "./providers/devin-desktop-environment";
+import { removeOrcaPaneEnvironment } from "./providers/orca-pane-environment";
 import { notifyRemoteControlStarted } from "./remote-control-question";
 import { watchRemoteHostDirectory } from "./remote-server-host-directory";
 import { predatesRemoteChatContent } from "./remote-server-summaries";

@@ -10,7 +10,7 @@ import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
 import { type AcpFlavor, customAgentFlavor, HERMES_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/acp-flavor-e2e");

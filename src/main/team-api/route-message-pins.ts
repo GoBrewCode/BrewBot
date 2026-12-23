@@ -1,6 +1,6 @@
 import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@brewbot/contracts/team-protocol/message-pins-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { MessagePinRefusedError, runMessagePin } from "../message-pin-refusal";
+import { MessagePinRefusedError, runMessagePin } from "../agents/message-pin-refusal";
 import type { TeamApiAgents, TeamApiAgentTasks } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

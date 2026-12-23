@@ -7,8 +7,8 @@ import { causeHelpers } from "../backend/effect-boundary";
 import { PasswordVaultError } from "../backend/vault/password-vault";
 import { runBitwardenCli } from "./bitwarden-connector-service";
 import { downloadArchive } from "./onepassword-cli-installer";
-import { extractZipFiles } from "./provider-runtime-archive";
-import type { RuntimeTarget } from "./provider-runtime-descriptors";
+import { extractZipFiles } from "./providers/provider-runtime-archive";
+import type { RuntimeTarget } from "./providers/provider-runtime-descriptors";
 
 const { io: vaultCall } = causeHelpers(PasswordVaultError);
 

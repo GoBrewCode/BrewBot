@@ -191,7 +191,7 @@ async function run(scenario: Scenario, index: number): Promise<ScenarioResult> {
     const after = change.instructionsChange?.after ?? null;
     let fileAfterUndo: string | null = null;
     if (before !== null && after !== null) {
-      const { createAgentInstructionsFiles } = await import("../src/main/agent-instructions-files");
+      const { createAgentInstructionsFiles } = await import("../src/main/agents/agent-instructions-files");
       const files = createAgentInstructionsFiles(agents);
       await files.save({ agentId: agent.id, text: before, expected: after });
       fileAfterUndo = await readFile(file, "utf8");

@@ -8,8 +8,8 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeModelListResponse } from "../src/backend/protocol";
 import { runInLoginShell } from "../src/backend/providers/cli";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
-import { createCustomAgentChanges } from "../src/main/custom-agent-changes";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { createCustomAgentChanges } from "../src/main/custom-agents/custom-agent-changes";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import { prepareLoginShell, stopClients, xorCipher } from "./provider-fakes/host";
 
 const interpreter = "openbot-login-path-node";

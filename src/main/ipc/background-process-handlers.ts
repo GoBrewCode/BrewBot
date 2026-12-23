@@ -6,7 +6,11 @@ import {
 } from "@brewbot/contracts/team-protocol/background-processes-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { type BackgroundProcessAgent, listBackgroundProcesses, stopBackgroundProcess } from "../background-processes";
+import {
+  type BackgroundProcessAgent,
+  listBackgroundProcesses,
+  stopBackgroundProcess,
+} from "../agents/background-processes";
 import { acceptEmpty } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
 import type { IpcGroupHandlers } from "./define-ipc-group";

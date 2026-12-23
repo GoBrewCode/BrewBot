@@ -6,7 +6,7 @@ import {
 } from "@brewbot/contracts/team-protocol/provider-environment-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { ProviderEnvironmentRefused } from "../provider-environment-store";
+import { ProviderEnvironmentRefused } from "../providers/provider-environment-store";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
