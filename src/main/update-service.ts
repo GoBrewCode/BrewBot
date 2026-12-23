@@ -19,7 +19,7 @@ import { Cause, Deferred, Effect, Exit, Fiber, Result, Schema, Scope, Semaphore 
 import type { AppImageUpdater, ProgressInfo, UpdateInfo } from "electron-updater";
 import type { HostUpdateState } from "../../packages/contracts/src/host-manager";
 import { causeHelpers } from "../backend/effect-boundary";
-import { startOutsideOwnMount } from "./linux-appimage-relaunch";
+import { startOutsideOwnMount } from "./platform/linux/linux-appimage-relaunch";
 import { type NotInstalledUpdate, writeUpdateHandover, writeUpdateInstallRecord } from "./update-install-guard";
 import type { BrewBotSiblingInstance, SiblingScanFailed } from "./update-sibling-instances";
 import { verifyWindowsUpdateSignature } from "./windows-update-signature";

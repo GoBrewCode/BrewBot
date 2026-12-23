@@ -1,5 +1,5 @@
 import { app, safeStorage } from "electron";
-import { configureLinuxPasswordStore } from "../src/main/linux-password-store";
+import { configureLinuxPasswordStore } from "../src/main/platform/linux/linux-password-store";
 
 const configured = configureLinuxPasswordStore();
 void app.whenReady().then(() => {

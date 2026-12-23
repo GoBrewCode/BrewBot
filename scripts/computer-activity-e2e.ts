@@ -98,7 +98,7 @@ plugin({
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");
 const { PushNotificationService } = await import("../src/main/push-notifications");
-const { ComputerActivityReport } = await import("../src/main/computer-activity-report");
+const { ComputerActivityReport } = await import("../src/main/computer-use/computer-activity-report");
 const { decodeComputerActivityReply } = await import("../src/main/remote-host-decoding");
 
 interface Step {

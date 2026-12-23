@@ -6,11 +6,11 @@ import type { AgentDockAgent, AgentDockInputRect, AgentDockPresentation } from "
 import { IPC_ENDPOINTS } from "@brewbot/contracts/ipc";
 import { Effect, Schema } from "effect";
 import { app, BrowserWindow, ipcMain, screen } from "electron";
-import { AgentDockWindowController } from "../src/main/agent-dock-window";
+import { AgentDockWindowController } from "../src/main/app-windows/agent-dock-window";
+import { createAgentDockWindow, loadAgentDockRenderer } from "../src/main/app-windows/main-window";
 import { agentDockIpcHandlers } from "../src/main/ipc/agent-dock-handlers";
 import { registerIpcGroup } from "../src/main/ipc/define-ipc-group";
-import { aboveAppsWindowKind, usesX11Windows } from "../src/main/linux-wayland-output";
-import { createAgentDockWindow, loadAgentDockRenderer } from "../src/main/main-window";
+import { aboveAppsWindowKind, usesX11Windows } from "../src/main/platform/linux/linux-wayland-output";
 import { readShape, SHAPE_BOUNDING, SHAPE_INPUT } from "./linux-x11-shape-reader";
 
 process.stdout.on("error", () => undefined);

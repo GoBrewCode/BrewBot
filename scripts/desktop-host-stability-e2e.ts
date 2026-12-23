@@ -26,7 +26,7 @@ import {
   PROVIDER_PROCESS_GROUP,
 } from "../src/backend/processes/provider-process-group";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { BrowserViewGateway } from "../src/main/browser-view-gateway";
+import { BrowserViewGateway } from "../src/main/browser/browser-view-gateway";
 import { writeDirectoryZip } from "../src/main/directory-zip";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { HttpError } from "../src/main/team-api/http-error";

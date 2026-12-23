@@ -50,7 +50,7 @@ import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { emailError } from "../email/email-errors";
 import type { EmailOperations } from "../email/email-operations";
-import { filePreviewPages } from "../file-preview-pages";
+import { filePreviewPages } from "../files/file-preview-pages";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

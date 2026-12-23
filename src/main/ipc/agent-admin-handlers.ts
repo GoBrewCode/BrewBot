@@ -108,7 +108,7 @@ import type { AgentDefaultsSettingsService } from "../agents/agent-defaults-sett
 import type { AgentHostSettingsService } from "../agents/agent-host-settings";
 import type { AgentMarketplaceService } from "../agents/agent-marketplace-service";
 import type { AgentTemplateService } from "../agents/agent-template-service";
-import type { BrowserProfileService } from "../browser-profile-service";
+import type { BrowserProfileService } from "../browser/browser-profile-service";
 import {
   decodeAgentHostSettingsFromHost,
   decodeGithubSkillSourceFromHost,

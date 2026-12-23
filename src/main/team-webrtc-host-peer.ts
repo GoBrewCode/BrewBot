@@ -203,7 +203,7 @@ import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, ManagedRuntime } 
 import type * as Ws from "ws";
 import { reportOriginalFailure } from "../backend/effect-boundary";
 import type { VerifiedRemoteSessionTicket } from "./account/central-auth-manager";
-import { contentDispositionFileName } from "./content-disposition";
+import { contentDispositionFileName } from "./files/content-disposition";
 import {
   decodeRemoteDesktopSignalBinary,
   decodeRemoteDesktopSignalControl,

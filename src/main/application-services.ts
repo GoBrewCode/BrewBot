@@ -196,9 +196,6 @@ import { CreditsDesktopService } from "./account/credits-service";
 import { LicenseDesktopService } from "./account/license-service";
 import { ReferralDesktopService } from "./account/referral-service";
 import { sessionFetch } from "./account/session-fetch";
-import { agentDisplayEnvironment, hasSeparateAgentDisplay } from "./agent-display";
-import { AgentDockFailed, AgentDockWindowController, toAgentDockFailed } from "./agent-dock-window";
-import { compactScreenshot, fitImageForAgent } from "./agent-image-fit";
 import { AGENT_ACCESS_FILE, AgentAccessStore, otherMembersAgentIds } from "./agents/agent-access-store";
 import { type AgentAdminSettingsService, createAgentAdminSettings } from "./agents/agent-admin-settings";
 import { checkDatabaseIntegrityOffMainThread, spawnAgentDatabaseHost } from "./agents/agent-database-host-process";
@@ -245,32 +242,72 @@ import { LogoColorService } from "./app-settings/logo-color-service";
 import { readSetupState, startupDatabaseState, writeSetupState } from "./app-settings/setup-store";
 import { OWNER_PIN_KEY, SidebarPinStore } from "./app-settings/sidebar-pin-store";
 import { THEME_PALETTE_DIRECTORY } from "./app-settings/theme-palette-files";
-import { AttachmentPreviews } from "./attachment-previews";
+import { AgentDockFailed, AgentDockWindowController, toAgentDockFailed } from "./app-windows/agent-dock-window";
+import { performDynamicIslandCriticalAction } from "./app-windows/dynamic-island-actions";
+import {
+  DynamicIslandFailed,
+  DynamicIslandWindowController,
+  toDynamicIslandFailed,
+} from "./app-windows/dynamic-island-window";
+import {
+  computerUseCoveringWindowIds,
+  computerUseDesktopPoint,
+  computerUseDesktopRect,
+  computerUseDisplays,
+  createAgentDockWindow,
+  createComputerUseHighlightWindow,
+  createComputerUsePermissionHelpWindow,
+  createDynamicIslandWindow,
+  createScreenAskWindow,
+  createSelectionSpeechWindow,
+  loadAgentDockRenderer,
+  loadBrowserDockRenderer,
+  loadComputerUseHighlightRenderer,
+  loadComputerUsePermissionHelpRenderer,
+  loadDynamicIslandRenderer,
+  loadScreenAskRenderer,
+  loadSelectionSpeechRenderer,
+  type MainWindowController,
+  sendComputerUseHighlightPlacement,
+  showMainWindow,
+  startPermissionGuide,
+  startWindowsShow,
+  windowsOpenInBackground,
+} from "./app-windows/main-window";
+import { PointerForwardingGate } from "./app-windows/pointer-forwarding-gate";
+import { ScreenAskWindowController } from "./app-windows/screen-ask-window";
 import { managedBitwardenCli } from "./bitwarden-cli-installer";
 import { BitwardenConnectorService } from "./bitwarden-connector-service";
 import { BitwardenConnectorStore } from "./bitwarden-connector-store";
 import { OpenBotMcpServer } from "./brewbot-mcp-server";
-import { BrowserDockOverlay } from "./browser-dock-overlay";
-import { BrowserEgressClient } from "./browser-egress-client";
-import { BrowserEgressHost } from "./browser-egress-host";
-import { BrowserPictureInPicture } from "./browser-picture-in-picture";
+import { BrowserDockOverlay } from "./browser/browser-dock-overlay";
+import { BrowserEgressClient } from "./browser/browser-egress-client";
+import { BrowserEgressHost } from "./browser/browser-egress-host";
+import { BrowserPictureInPicture } from "./browser/browser-picture-in-picture";
 import {
   type BrowserProfileService,
   browserProxyConnection,
   createBrowserProfileService,
-} from "./browser-profile-service";
-import { BrowserViewClient } from "./browser-view-client";
-import { ChatVisualPreviewer } from "./chat-visual-preview";
-import { ClientBrowserHub } from "./client-browser-hub";
-import { ClientComputerClient } from "./client-computer-client";
-import { electronComputerDevice, encodeComputerUseImage } from "./client-computer-device";
-import { ClientComputerHub } from "./client-computer-hub";
-import { RemoteComputerUse } from "./client-computer-use";
-import { createComputerIdle } from "./computer-idle";
-import { ComputerUseDisplayAwake, caffeinateDisplayHold } from "./computer-use-display-awake";
-import { ComputerUseHighlightController } from "./computer-use-highlight-window";
-import { applicationBundlePath, applicationIconName } from "./computer-use-permission-app";
-import { ComputerUsePermissionHelpWindowController } from "./computer-use-permission-help-window";
+} from "./browser/browser-profile-service";
+import { BrowserViewClient } from "./browser/browser-view-client";
+import { ClientBrowserHub } from "./browser/client-browser-hub";
+import { DetachedBrowserWindow } from "./browser/detached-browser-window";
+import {
+  createExternalLinkPreferenceStore,
+  ExternalLinkOpener,
+  type ExternalLinkPreferenceStore,
+} from "./browser/external-link-opener";
+import { HumanCheckWindow } from "./browser/human-check-window";
+import { agentDisplayEnvironment, hasSeparateAgentDisplay } from "./computer-use/agent-display";
+import { ClientComputerClient } from "./computer-use/client-computer-client";
+import { electronComputerDevice, encodeComputerUseImage } from "./computer-use/client-computer-device";
+import { ClientComputerHub } from "./computer-use/client-computer-hub";
+import { RemoteComputerUse } from "./computer-use/client-computer-use";
+import { createComputerIdle } from "./computer-use/computer-idle";
+import { ComputerUseDisplayAwake, caffeinateDisplayHold } from "./computer-use/computer-use-display-awake";
+import { ComputerUseHighlightController } from "./computer-use/computer-use-highlight-window";
+import { applicationBundlePath, applicationIconName } from "./computer-use/computer-use-permission-app";
+import { ComputerUsePermissionHelpWindowController } from "./computer-use/computer-use-permission-help-window";
 import {
   COMPUTER_USE_ACTION_MAX_AGE_MS,
   COMPUTER_USE_CURSOR_MAX_AGE_MS,
@@ -278,20 +315,23 @@ import {
   chooseTargets,
   liveSession,
   pointerOnDesktop,
-} from "./computer-use-target-window";
-import { loadIngressQueueKey } from "./credentials/ingress-queue-key";
-import { MessagingCredentialStore } from "./credentials/messaging-credential-store";
-import { ProviderCredentialStore } from "./credentials/provider-credential-store";
-import type { SecretStorageCipher } from "./credentials/secret-storage-cipher";
-import { CuaDriverActionTap } from "./cua-driver-action-tap";
-import { isSupportedCuaDriverTarget, resolveCuaDriver } from "./cua-driver-artifact";
-import { CuaDriverDaemonClient } from "./cua-driver-daemon-client";
+} from "./computer-use/computer-use-target-window";
+import { CuaDriverActionTap } from "./computer-use/cua-driver-action-tap";
+import { isSupportedCuaDriverTarget, resolveCuaDriver } from "./computer-use/cua-driver-artifact";
+import { CuaDriverDaemonClient } from "./computer-use/cua-driver-daemon-client";
 import {
   CuaDriverRuntime,
   cuaDriverCommandAlias,
   cuaDriverDrivesWayland,
   resolveCuaDriverEndpoint,
-} from "./cua-driver-runtime";
+} from "./computer-use/cua-driver-runtime";
+import { takePortalScreenshot } from "./computer-use/linux-screenshot-portal";
+import { captureMacDisplay } from "./computer-use/mac-display-capture";
+import { ScreenCapturer } from "./computer-use/screen-capture";
+import { loadIngressQueueKey } from "./credentials/ingress-queue-key";
+import { MessagingCredentialStore } from "./credentials/messaging-credential-store";
+import { ProviderCredentialStore } from "./credentials/provider-credential-store";
+import type { SecretStorageCipher } from "./credentials/secret-storage-cipher";
 import { type AcpRegistry, createAcpRegistry } from "./custom-agents/acp-registry";
 import { type CustomAgentChanges, createCustomAgentChanges } from "./custom-agents/custom-agent-changes";
 import { CUSTOM_AGENTS_FILE, CustomAgentStore } from "./custom-agents/custom-agent-store";
@@ -301,7 +341,6 @@ import { DashboardService } from "./dashboard-service";
 import { whileDatabaseCheckWindowShows } from "./database-check-window";
 import { MCP_OAUTH_REDIRECT_URL } from "./deep-link-router";
 import { desktopRulesAgentEventLevel, desktopShowsAgentEvent, showRetainedNotification } from "./desktop-notifications";
-import { DetachedBrowserWindow } from "./detached-browser-window";
 import { shouldAutoStartHost } from "./development-profile";
 import {
   applyDevelopmentRemoteAccount,
@@ -311,17 +350,15 @@ import {
   startDevelopmentRemoteRole,
 } from "./development-remote-bootstrap";
 import { DOWNLOAD_URL } from "./download-url";
-import { performDynamicIslandCriticalAction } from "./dynamic-island-actions";
-import { DynamicIslandFailed, DynamicIslandWindowController, toDynamicIslandFailed } from "./dynamic-island-window";
 import type { EmailError, EmailService } from "./email/email-operations";
 import { createEmailService } from "./email/email-service";
 import type { EmailArrival } from "./email/email-watcher";
-import {
-  createExternalLinkPreferenceStore,
-  ExternalLinkOpener,
-  type ExternalLinkPreferenceStore,
-} from "./external-link-opener";
 import { feedbackFacts } from "./feedback";
+import { compactScreenshot, fitImageForAgent } from "./files/agent-image-fit";
+import { AttachmentPreviews } from "./files/attachment-previews";
+import { ChatVisualPreviewer } from "./files/chat-visual-preview";
+import { LibraryFoldersService } from "./files/library-folders-service";
+import { VideoReader } from "./files/video-reader";
 import { geminiLiveHost } from "./gemini-live-host";
 import { githubAppConfig } from "./github-connector-config";
 import { GitHubConnectorService } from "./github-connector-service";
@@ -358,24 +395,10 @@ import {
   HOSTED_UPDATE_TRIGGER,
   HostedUpdateAdapter,
 } from "./hosted-update-adapter";
-import { HumanCheckWindow } from "./human-check-window";
 import { IdleRestart } from "./idle-restart";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
-import { LibraryFoldersService } from "./library-folders-service";
 import { LinkAccountService } from "./link-account-service";
 import { LinkAccountStore } from "./link-account-store";
-import { relaunchApp } from "./linux-appimage-relaunch";
-import { LINUX_DESKTOP_APP_ID } from "./linux-desktop-entry";
-import { type HyprlandWorkAreas, watchHyprlandWorkAreas } from "./linux-hyprland-overlay";
-import { takePortalScreenshot } from "./linux-screenshot-portal";
-import {
-  aboveAppsWindowKind,
-  inWaylandSession,
-  ozonePlatformArguments,
-  setAboveAppsXWayland,
-  waylandLayerShellAvailable,
-  x11OverlaysShow,
-} from "./linux-wayland-output";
 import { localRoutineFeedDocument } from "./local-routine-calendar";
 import {
   formatLocalServerMembersRequest,
@@ -390,41 +413,10 @@ import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
 import { LocalSignInPages } from "./local-sign-in-pages";
 import { LocalSignInWindows } from "./local-sign-in-window";
-import { captureMacDisplay } from "./mac-display-capture";
-import type { MacHapticFeedback } from "./mac-haptic-feedback";
-import { macHotkeyHeldByAnotherApp } from "./mac-hotkey-probe";
-import { restartFromInstalledCopy } from "./mac-installed-copy";
-import { hidePanelFromWindowSwitchers } from "./mac-panel-activation";
-import { MAC_PERMISSION_URLS } from "./mac-permission-urls";
 import { stageSquirrelUpdate } from "./mac-squirrel-stage";
 import { MACHINE_ALERTS_PREFERENCE_FILE, MachineAlertMonitor, MachineAlertPreferenceStore } from "./machine-alerts";
 import { desktopMemoryLow, MachineMetricsSampler } from "./machine-metrics";
 import { MainStallStackCapture } from "./main-stall-stack";
-import {
-  computerUseCoveringWindowIds,
-  computerUseDesktopPoint,
-  computerUseDesktopRect,
-  computerUseDisplays,
-  createAgentDockWindow,
-  createComputerUseHighlightWindow,
-  createComputerUsePermissionHelpWindow,
-  createDynamicIslandWindow,
-  createScreenAskWindow,
-  createSelectionSpeechWindow,
-  loadAgentDockRenderer,
-  loadBrowserDockRenderer,
-  loadComputerUseHighlightRenderer,
-  loadComputerUsePermissionHelpRenderer,
-  loadDynamicIslandRenderer,
-  loadScreenAskRenderer,
-  loadSelectionSpeechRenderer,
-  type MainWindowController,
-  sendComputerUseHighlightPlacement,
-  showMainWindow,
-  startPermissionGuide,
-  startWindowsShow,
-  windowsOpenInBackground,
-} from "./main-window";
 import {
   MCP_ACCESS_FILE,
   type McpAccessControl,
@@ -454,7 +446,24 @@ import { EncryptedRecordStore } from "./password-managers/encrypted-record-store
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
-import { PointerForwardingGate } from "./pointer-forwarding-gate";
+import { relaunchApp } from "./platform/linux/linux-appimage-relaunch";
+import { LINUX_DESKTOP_APP_ID } from "./platform/linux/linux-desktop-entry";
+import { type HyprlandWorkAreas, watchHyprlandWorkAreas } from "./platform/linux/linux-hyprland-overlay";
+import {
+  aboveAppsWindowKind,
+  inWaylandSession,
+  ozonePlatformArguments,
+  setAboveAppsXWayland,
+  waylandLayerShellAvailable,
+  x11OverlaysShow,
+} from "./platform/linux/linux-wayland-output";
+import type { MacHapticFeedback } from "./platform/mac/mac-haptic-feedback";
+import { macHotkeyHeldByAnotherApp } from "./platform/mac/mac-hotkey-probe";
+import { restartFromInstalledCopy } from "./platform/mac/mac-installed-copy";
+import { hidePanelFromWindowSwitchers } from "./platform/mac/mac-panel-activation";
+import { MAC_PERMISSION_URLS } from "./platform/mac/mac-permission-urls";
+import { windowsGpuChoiceAtStart, windowsGpuRelaunchArguments } from "./platform/windows/windows-gpu-recovery";
+import { WindowsTopmostKeeper } from "./platform/windows/windows-topmost-keeper";
 import {
   type AgentDefaultsPreferenceStore,
   createAgentDefaultsPreferenceStore,
@@ -579,10 +588,8 @@ import { StatementTimings } from "./resource-summary";
 import { RoutineFeedServer } from "./routine-feed-server";
 import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold } from "./routine-hold-file";
 import type { UncleanExitProperties } from "./run-marker";
-import { ScreenAskWindowController } from "./screen-ask-window";
-import { ScreenCapturer } from "./screen-capture";
-import { selectedText, watchSelectedText } from "./selected-text";
-import { SelectionSpeech } from "./selection-speech";
+import { selectedText, watchSelectedText } from "./selected-text/selected-text";
+import { SelectionSpeech } from "./selected-text/selection-speech";
 import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./server-audit-store";
 import { AGENT_PROCESS_VARIABLE, agentProcessEnvironment, ServerMemory } from "./server-memory";
 import { ServerMode, type ServerModeEnvironment } from "./server-mode";
@@ -645,7 +652,6 @@ import {
 import { listSiblingBrewBotInstances } from "./update-sibling-instances";
 import { VaultService } from "./vault-service";
 import { VaultStore } from "./vault-store";
-import { VideoReader } from "./video-reader";
 import { VoiceApiKeyStore } from "./voice-api-key-store";
 import {
   createVoiceAudioPreferenceStore,
@@ -681,8 +687,6 @@ import { WatchWidgetPushFailure, WatchWidgetPushService } from "./watch-widget-p
 import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./webhook-domain";
 import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./webhook-event-files";
 import { WebhookRelay } from "./webhook-relay";
-import { windowsGpuChoiceAtStart, windowsGpuRelaunchArguments } from "./windows-gpu-recovery";
-import { WindowsTopmostKeeper } from "./windows-topmost-keeper";
 import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflow-file-export";
 import { WorkflowFoldersService } from "./workflow-folders-service";
 import { sizeWorkflowPicture } from "./workflow-picture-size";

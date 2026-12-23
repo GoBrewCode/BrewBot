@@ -407,7 +407,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
    A `stdio` app that drives Apple apps through AppleScript lists them in `macAutomation`
    (`calendar`, `contacts`, `mail`, `notes`, `reminders`, `messages`, `safari`). On a Mac that runs
    the server, the listing page can then ask macOS for each app at install
-   ([`mac-automation.ts`](../../src/main/mac-automation.ts)). The mobile copy leaves the field out.
+   ([`mac-automation.ts`](../../src/main/platform/mac/mac-automation.ts)). The mobile copy leaves the field out.
 3. Never put a secret in the catalog. The user types it in the connect dialog.
 4. Build and check the generated files:
    ```sh
@@ -1132,7 +1132,7 @@ Chrome extension (`client-browser-v1`, `packages/contracts/src/team-protocol/cli
 The extension is a remote client, so no new data channel is necessary:
 
 - **Presence.** The extension sends `POST /v1/client-browser/presence` (`{ sharing, tabs }`, at most 50
-  tabs) when sharing starts or changes, and every 30 s. `ClientBrowserHub` (`src/main/client-browser-hub.ts`)
+  tabs) when sharing starts or changes, and every 30 s. `ClientBrowserHub` (`src/main/browser/client-browser-hub.ts`)
   keeps it per member and logical session. It ends at `sharing: false`, when the last event connection
   of the session closes (`team-api-server.ts`), or after 75 s with no presence. The newest session of a
   member that started to share gets the commands.
@@ -1303,9 +1303,9 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   id and name. The default name is the first label of the host name (on macOS, hyphens become spaces).
   The "Computer name" field under the setting renames it (1 to 80 characters, spaces collapsed); an
   empty field goes back to the default name.
-- **Presence.** `ClientComputerClient` (`src/main/client-computer-client.ts`) sends
+- **Presence.** `ClientComputerClient` (`src/main/computer-use/client-computer-client.ts`) sends
   `POST /v1/client-computer/presence` (`{ sharing, computer: { id, name, platform, home, shell, access } }`)
-  when the setting changes, and every 30 s. `ClientComputerHub` (`src/main/client-computer-hub.ts`) keeps
+  when the setting changes, and every 30 s. `ClientComputerHub` (`src/main/computer-use/client-computer-hub.ts`) keeps
   it per member and logical session, with the same end rules as `ClientBrowserHub`: `sharing: false`, the
   last event connection of the session closes and does not come back in 10 s, or 75 s with no presence.
   A member can share more than one computer. The hub lists them newest first, one per computer id, and
@@ -1353,7 +1353,7 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   tools, or the input schema of one tool, with no approval; `computer_use` sends `{ tool, arguments }`
   (a name of at most 64 characters, arguments of at most 200,000 characters as JSON) and needs the
   same approval as the other actions. The host refuses both with "not shared" for a computer without
-  the flag, because an older desktop cannot decode them. The desktop (`src/main/client-computer-use.ts`)
+  the flag, because an older desktop cannot decode them. The desktop (`src/main/computer-use/client-computer-use.ts`)
   sends the call through the tap socket of the agent session `remote:<serverId>:<agentId>`, so the
   member sees the agent cursor, the rim glow and the agent name and color (`agentColor` in the command
   event) as for a local agent. In "Ask" mode, "Allow" covers one call, and "Always allow this agent"

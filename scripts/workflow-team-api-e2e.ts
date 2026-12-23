@@ -149,7 +149,7 @@ import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 import { createEmailService } from "../src/main/email/email-service";
-import { LibraryFoldersService } from "../src/main/library-folders-service";
+import { LibraryFoldersService } from "../src/main/files/library-folders-service";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { createWorkflowFileExporter } from "../src/main/workflow-file-export";
 

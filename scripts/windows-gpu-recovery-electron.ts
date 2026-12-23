@@ -4,7 +4,7 @@ import {
   configureWindowsGpu,
   windowsGpuChoiceAtStart,
   windowsGpuRelaunchArguments,
-} from "../src/main/windows-gpu-recovery";
+} from "../src/main/platform/windows/windows-gpu-recovery";
 import { configureProbeProfile } from "./electron-probe-profile";
 
 const { argument, userDataPath } = configureProbeProfile();

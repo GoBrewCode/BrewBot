@@ -85,10 +85,11 @@ import {
 import type { AgentAccessStore } from "./agents/agent-access-store";
 import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
 import { OWNER_PIN_KEY, type SidebarPinStore } from "./app-settings/sidebar-pin-store";
-import { BrowserViewGateway } from "./browser-view-gateway";
+import { BrowserViewGateway } from "./browser/browser-view-gateway";
 import { LiveActivityPushService, LiveActivitySendFailure } from "./live-activity-push";
 import { notificationRulesQuietAgents } from "./notification-rule-filters";
 import type { NotificationRulesStore } from "./notification-rules-store";
+import { windowsSessionDisconnected } from "./platform/windows/windows-session-state";
 import type { PushNotificationStore } from "./push-notification-store";
 import {
   type NotificationRelayRequest,
@@ -123,7 +124,6 @@ import type { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "./team-webrtc-host-gateway";
 import type { TeamHostLink } from "./team-webrtc-host-peer";
 import type { WatchRelayTeamApi } from "./watch-relay-commands";
-import { windowsSessionDisconnected } from "./windows-session-state";
 
 export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "brewbot-dev-client";
 

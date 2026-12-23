@@ -111,7 +111,7 @@ open the inventory for the file-by-file detail.
     never overwrites a file a newer build can still read.
   - `src/main/team-store.ts` — keeps `openbot-team-server-v1.json` and `-v2.json` on disk together,
     so a user who downgrades still finds their host.
-  - `src/main/dynamic-island-preference-store.ts` — reads `version === 1` and `=== 2` into 3.
+  - `src/main/app-windows/dynamic-island-preference-store.ts` — reads `version === 1` and `=== 2` into 3.
   - Known gap, re-check every release: `src/main/app-settings/setup-store.ts` accepts only `version === 2` and
     falls back to defaults on anything else, silently. Bumping it to 3 without a read path re-runs
     setup for every installed user.
@@ -119,7 +119,7 @@ open the inventory for the file-by-file detail.
   every old shape says nothing about the old build reading the *new* one, and every file here is
   rewritten in place by whichever build opens it last. A user who rolls back to the previous
   release, or runs an older install beside the new one, hands the file to a reader that predates
-  the bump. `src/main/dynamic-island-preference-store.ts` treats an unknown version as defaults and
+  the bump. `src/main/app-windows/dynamic-island-preference-store.ts` treats an unknown version as defaults and
   then rewrites the file at its own version, so shipping a `version: 4` under that filename means
   the older build silently discards the user's setting rather than leaving it alone. Before reusing
   a filename, read the reader **at the release tag** and confirm it refuses an unknown version

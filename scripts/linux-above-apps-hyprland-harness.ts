@@ -3,12 +3,15 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { Effect } from "effect";
 import { app, BrowserWindow, screen } from "electron";
-import { keepOverlayOnAllHyprlandWorkspaces, watchHyprlandWorkAreas } from "../src/main/linux-hyprland-overlay";
+import {
+  keepOverlayOnAllHyprlandWorkspaces,
+  watchHyprlandWorkAreas,
+} from "../src/main/platform/linux/linux-hyprland-overlay";
 import {
   keepAboveAppsXWayland,
   restartOnXWaylandForAboveApps,
   takeXWaylandRestartMarker,
-} from "../src/main/linux-wayland-output";
+} from "../src/main/platform/linux/linux-wayland-output";
 
 const reportFile = process.env.BREWBOT_E2E_REPORT ?? "";
 

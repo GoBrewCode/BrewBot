@@ -309,7 +309,7 @@ To turn remote debugging on, the driver opens a setup tab and must recognize the
 address field. It refuses with `browser_wrong_target_refused` when it cannot, for example with side
 tabs on Windows (trycua/cua#8860) or a large side panel on macOS (#36100). The driver's own hint then
 points to another window, which does not help. `withBrowserSetupHint`
-(`src/main/cua-driver-browser-setup.ts`) replaces that hint in the answer: the agent asks the person
+(`src/main/computer-use/cua-driver-browser-setup.ts`) replaces that hint in the answer: the agent asks the person
 to turn on remote debugging at `chrome://inspect/#remote-debugging`, then tries one more time. The
 driver opens no setup tab when remote debugging is already on, so the tab layout has no effect. The
 driver also does not turn it off at the end, so the hint says how the person can. The tap runs on the
@@ -512,7 +512,7 @@ the rule can go.
 
 An agent of a joined server can use Computer Use on the member's desktop through `user_computer`
 (`client-computer-use-v1`, see [Agents on the member's computer](integrations.md#agents-on-the-members-computer)).
-`RemoteComputerUse` (`src/main/client-computer-use.ts`) opens one driver client for each server agent,
+`RemoteComputerUse` (`src/main/computer-use/client-computer-use.ts`) opens one driver client for each server agent,
 on the tap socket of the session ID `remote:<serverId>:<agentId>`
 (`CuaDriverRuntime.computerUseAddress`). The tap thus lists it with the local sessions, and the rim,
 the cursor, the press rings and the name tag work the same. The name and the color come from the

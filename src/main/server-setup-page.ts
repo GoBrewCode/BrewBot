@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { SERVER_SETUP_HEADER, SERVER_SETUP_ROUTES } from "@brewbot/contracts/server-setup";
 import { Effect } from "effect";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { applicationContentType } from "./application-content-type";
+import { applicationContentType } from "./files/application-content-type";
 import { readBodyWithin } from "./http-body";
 import { type RemoteWorkflowError, remoteCall } from "./remote-service-effects";
 import type { ServerModeAnswer, ServerSetupAction } from "./server-mode";

@@ -59,16 +59,33 @@ import { readSavedAppearance, readSavedTransparentWindow } from "./app-settings/
 import { KeepAwake } from "./app-settings/keep-awake";
 import { OWNER_PIN_KEY } from "./app-settings/sidebar-pin-store";
 import { systemHourCycle } from "./app-settings/system-hour-cycle";
-import { removeAppImageLaunchEnvironment } from "./appimage-runtime-environment";
+import { type BackgroundTray, createBackgroundTray } from "./app-windows/background-tray";
+import {
+  BlockedWindowError,
+  configureApplicationMenu,
+  createMainWindowController,
+  createMainWindowHolder,
+  hideWindowsForQuit,
+  keepWindowsHidden,
+  openWindowsInBackground,
+  showMainWindow,
+  windowsOpenInBackground,
+} from "./app-windows/main-window";
+import { ensureMacApplicationPresence, secondLaunchResponse } from "./app-windows/main-window-state";
+import {
+  setInitialNativeFrameTheme,
+  setInitialWindowGlass,
+  setWindowAppearance,
+} from "./app-windows/window-appearance";
+import { placeWindowButtons } from "./app-windows/window-buttons";
 import {
   APPEARANCE_PREFERENCE_FILE,
   type ApplicationServices,
   createApplicationServices,
 } from "./application-services";
-import { type BackgroundTray, createBackgroundTray } from "./background-tray";
+import type { ComputerUseAgentSession } from "./computer-use/cua-driver-action-tap";
 import { allowSlowConnectionAttempts } from "./connection-attempt-timeout";
 import { guardConsoleOutput } from "./console-output";
-import type { ComputerUseAgentSession } from "./cua-driver-action-tap";
 import { type DeepLink, findDeepLink, parseDeepLink } from "./deep-link-router";
 import { requestNotificationPermission, showRetainedNotification } from "./desktop-notifications";
 import {
@@ -80,7 +97,7 @@ import {
   shouldAutoStartHost,
 } from "./development-profile";
 import { stopStuckExitAfterLimit } from "./exit-watchdog";
-import { filePreviewPages } from "./file-preview-pages";
+import { filePreviewPages } from "./files/file-preview-pages";
 import { hostAllowsTenantLaunch } from "./host-update-coordinator";
 import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./hosted-server-bootstrap";
 import { takeHostingDeveloperKey } from "./hosted-server-service";
@@ -153,11 +170,16 @@ import { updateIpcHandlers } from "./ipc/update-handlers";
 import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
-import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
-import { relaunchApp } from "./linux-appimage-relaunch";
-import { installLinuxDesktopEntry } from "./linux-desktop-entry";
-import { configureLinuxGpu, readLinuxGpuMode } from "./linux-gpu-mode";
-import { configureLinuxPasswordStore } from "./linux-password-store";
+import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
+import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
+import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
+import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
+import { removeAppImageLaunchEnvironment } from "./platform/linux/appimage-runtime-environment";
+import { stopAppImageCrashpadHandlerAtExit } from "./platform/linux/linux-appimage-crashpad";
+import { relaunchApp } from "./platform/linux/linux-appimage-relaunch";
+import { installLinuxDesktopEntry } from "./platform/linux/linux-desktop-entry";
+import { configureLinuxGpu, readLinuxGpuMode } from "./platform/linux/linux-gpu-mode";
+import { configureLinuxPasswordStore } from "./platform/linux/linux-password-store";
 import {
   keepAboveAppsXWayland,
   restartOnXWaylandForAboveApps,
@@ -165,25 +187,17 @@ import {
   restartOnXWaylandWithoutMonitor,
   setAboveAppsXWayland,
   takeXWaylandRestartMarker,
-} from "./linux-wayland-output";
-import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
-import { hideMacDockWithoutWindow, setDockIcon } from "./mac-dock";
-import { MacHapticFeedback } from "./mac-haptic-feedback";
+} from "./platform/linux/linux-wayland-output";
+import { hideMacDockWithoutWindow, setDockIcon } from "./platform/mac/mac-dock";
+import { MacHapticFeedback } from "./platform/mac/mac-haptic-feedback";
+import { configureWindowsGpu, windowsGpuRelaunchArguments } from "./platform/windows/windows-gpu-recovery";
+import { clearWindowsNotifications } from "./platform/windows/windows-notification-history";
+import { restartOutsideWindowsPackage } from "./platform/windows/windows-package-restart";
 import {
-  BlockedWindowError,
-  configureApplicationMenu,
-  createMainWindowController,
-  createMainWindowHolder,
-  hideWindowsForQuit,
-  keepWindowsHidden,
-  openWindowsInBackground,
-  showMainWindow,
-  windowsOpenInBackground,
-} from "./main-window";
-import { ensureMacApplicationPresence, secondLaunchResponse } from "./main-window-state";
-import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
-import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
-import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
+  applyWindowsTaskbarIcon,
+  setWindowTaskbarIdentity,
+  type WindowsTaskbarIdentity,
+} from "./platform/windows/windows-taskbar-icon";
 import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferences/server-timezone-preference-store";
 import { flushMainLog, startMainLog } from "./provider-log";
 import { removeClaudeCodeSessionEnvironment } from "./providers/claude-session-environment";
@@ -231,12 +245,6 @@ import type { TraceFile } from "./trace-file";
 import { setIpcCallObserver } from "./trusted-ipc";
 import { macShipItDirectory, shipItInstallInProgress } from "./update-install-guard";
 import { UPDATE_INSTALL_TIMEOUT_MS } from "./update-service";
-import { setInitialNativeFrameTheme, setInitialWindowGlass, setWindowAppearance } from "./window-appearance";
-import { placeWindowButtons } from "./window-buttons";
-import { configureWindowsGpu, windowsGpuRelaunchArguments } from "./windows-gpu-recovery";
-import { clearWindowsNotifications } from "./windows-notification-history";
-import { restartOutsideWindowsPackage } from "./windows-package-restart";
-import { applyWindowsTaskbarIcon, setWindowTaskbarIdentity, type WindowsTaskbarIdentity } from "./windows-taskbar-icon";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
   if (!app.isPackaged) app.quit();

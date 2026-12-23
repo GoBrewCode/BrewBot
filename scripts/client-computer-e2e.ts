@@ -14,8 +14,8 @@ import {
   type ClientComputerApproval,
   type ClientComputerApprovalRequest,
   ClientComputerClient,
-} from "../src/main/client-computer-client";
-import { ClientComputerHub } from "../src/main/client-computer-hub";
+} from "../src/main/computer-use/client-computer-client";
+import { ClientComputerHub } from "../src/main/computer-use/client-computer-hub";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "client-computer-e2e");

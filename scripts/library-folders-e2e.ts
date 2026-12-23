@@ -29,7 +29,7 @@ const { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } = await import("../src/backe
 const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage/storage-usage");
-const { LibraryFoldersService } = await import("../src/main/library-folders-service");
+const { LibraryFoldersService } = await import("../src/main/files/library-folders-service");
 type WorkflowFileOwner = import("../src/backend/workflows/workflow-file-owners").WorkflowFileOwner;
 
 const CALL_MARK = "LIBRARY-CALL";

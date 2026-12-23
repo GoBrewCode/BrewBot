@@ -9,7 +9,7 @@ import {
 } from "@brewbot/contracts/team-protocol/browser-proxies-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { BrowserProfileRejectedError } from "../browser-profile-service";
+import { BrowserProfileRejectedError } from "../browser/browser-profile-service";
 import type { TeamApiBrowserProfiles } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

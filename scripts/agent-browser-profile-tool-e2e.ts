@@ -18,7 +18,7 @@ import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-pro
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
-import { createBrowserProfileService } from "../src/main/browser-profile-service";
+import { createBrowserProfileService } from "../src/main/browser/browser-profile-service";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-browser-profile-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-browser-profile-tool-"));

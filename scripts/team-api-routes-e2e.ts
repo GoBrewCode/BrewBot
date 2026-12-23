@@ -952,7 +952,7 @@ import {
   BitwardenKeyIdBackfillError,
 } from "../src/main/bitwarden-connector-service";
 import { BitwardenConnectorStore } from "../src/main/bitwarden-connector-store";
-import { createBrowserProfileService } from "../src/main/browser-profile-service";
+import { createBrowserProfileService } from "../src/main/browser/browser-profile-service";
 import { BrowsingMemoryPreferenceStore } from "../src/main/preferences/browsing-memory-preference-store";
 import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 import {
@@ -972,8 +972,8 @@ import {
   claudeUserSetupControl,
   createClaudeUserSetupPreferenceStore,
 } from "../src/main/preferences/claude-user-setup-preference-store";
-import { ClientBrowserHub } from "../src/main/client-browser-hub";
-import { ClientComputerHub } from "../src/main/client-computer-hub";
+import { ClientBrowserHub } from "../src/main/browser/client-browser-hub";
+import { ClientComputerHub } from "../src/main/computer-use/client-computer-hub";
 import {
   contextCompactionSizesControl,
   createContextCompactionSizesPreferenceStore,
@@ -998,7 +998,7 @@ import {
   INSTANCE_TRANSFER_MANIFEST,
   INSTANCE_TRANSFER_VERSION,
 } from "../src/main/transfer/instance-transfer-manifest";
-import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/library-folders-service";
+import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/files/library-folders-service";
 import { LocalSkillLibrary } from "../src/main/skills/local-skill-library";
 import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/machine-alerts";
 import {

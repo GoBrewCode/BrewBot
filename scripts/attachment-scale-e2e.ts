@@ -15,7 +15,7 @@ import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { StorageUsageScanner } from "../src/backend/storage/storage-usage";
-import { fileResponse } from "../src/main/file-response";
+import { fileResponse } from "../src/main/files/file-response";
 import { RemoteAttachmentCache } from "../src/main/remote-attachment-cache";
 
 const output = resolve(".brewbot-build/attachment-scale");

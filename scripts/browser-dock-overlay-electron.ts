@@ -6,7 +6,7 @@ import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, ipcMain, type WebContents, WebContentsView, webContents } from "electron";
 import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BrowserDockOverlay } from "../src/main/browser-dock-overlay";
+import { BrowserDockOverlay } from "../src/main/browser/browser-dock-overlay";
 import { argument, fixturePaths, hiddenFixtureWindow, launchFixture } from "./browser-electron-fixture";
 
 const { fixtureRoot, reportPath } = fixturePaths();

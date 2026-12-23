@@ -14,7 +14,7 @@ import type { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { AgentFolders } from "../agents/agent-folders";
-import { pickFolder } from "../folder-dialog";
+import { pickFolder } from "../files/folder-dialog";
 import {
   decodeRemoteAgentExclusionChange,
   decodeRemoteAgentFolderBrowse,

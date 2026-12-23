@@ -59,10 +59,10 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { IpcMainInvokeEvent, WebContents } from "electron";
 import type { BrowserHost } from "../../backend/browser/browser-host";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { BrowserPictureInPicture } from "../browser-picture-in-picture";
+import type { BrowserPictureInPicture } from "../browser/browser-picture-in-picture";
+import type { BrowserViewClient } from "../browser/browser-view-client";
+import type { DetachedBrowserWindow } from "../browser/detached-browser-window";
 import { isBrowserSignedInPage } from "../browser-sign-in-page";
-import type { BrowserViewClient } from "../browser-view-client";
-import type { DetachedBrowserWindow } from "../detached-browser-window";
 import type { LocalSignInWindows } from "../local-sign-in-window";
 import {
   decodeBrowserControlState,

@@ -212,12 +212,12 @@ are designed for a computer screen only.
 
 - Do not design for a phone and do not list phone gaps in reports. A narrow window stays in scope.
   The narrowest main window and chat window are 380 px wide (`NARROWEST_LAYOUT_WIDTH` in
-  `src/main/linux-tiling-desktop.ts`). Below 721 px the main window of the desktop app and the web
+  `src/main/platform/linux/linux-tiling-desktop.ts`). Below 721 px the main window of the desktop app and the web
   client show one pane at a time: the agent list or the chat (`narrow-window.ts` and the
   `data-narrow-pane` rules in `features/window/window.css`). Keep it working on both. The desktop
   main window and the web client keep their window frame and their page rail at every width
   (`app-frame-edge-layout`); the rail's Agents button changes the pane. The chat windows drop the
-  frame below 721 px. On a tiling Linux desktop (`src/main/linux-tiling-desktop.ts`) the
+  frame below 721 px. On a tiling Linux desktop (`src/main/platform/linux/linux-tiling-desktop.ts`) the
   compositor sets the size and the windows have no minimum. Below 380 px the main window zooms
   out, so its layout stays at least 380 CSS px wide.
 - On a phone (narrow screen and touch pointer), the web client opens on `WebPhoneAppScreen`, which

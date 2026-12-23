@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { join } from "node:path";
 import { Effect } from "effect";
 import { app, screen } from "electron";
-import { ChatVisualPreviewer } from "../src/main/chat-visual-preview";
+import { ChatVisualPreviewer } from "../src/main/files/chat-visual-preview";
 import { argument } from "./electron-fixture";
 
 const outDir = argument("out-dir");

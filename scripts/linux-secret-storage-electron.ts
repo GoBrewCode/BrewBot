@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { app, safeStorage } from "electron";
 import { createSecretStorage, SECRET_STORAGE_KEY_FILE } from "../src/main/credentials/secret-storage-cipher";
-import { configureLinuxPasswordStore } from "../src/main/linux-password-store";
+import { configureLinuxPasswordStore } from "../src/main/platform/linux/linux-password-store";
 import { configureProbeProfile } from "./electron-probe-profile";
 
 interface StepReport {

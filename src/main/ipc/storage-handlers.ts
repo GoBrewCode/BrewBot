@@ -56,7 +56,7 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import type { StorageAgent, StorageUsageService } from "../../backend/storage/storage-usage";
 import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";
-import type { LibraryFoldersService } from "../library-folders-service";
+import type { LibraryFoldersService } from "../files/library-folders-service";
 import type { MachineAlertMonitor } from "../machine-alerts";
 import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import type { ResponseDecoder } from "../remote-host-decoding";

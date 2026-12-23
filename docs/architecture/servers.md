@@ -68,7 +68,7 @@ adds `POST /v1/library-folders` and `POST /v1/library-folders/actions` for the f
 page. Each agent has folders for its files, five levels in all, and a file is in one folder of its
 agent or in none. The folders are a layout over the stored files: a change moves, copies and deletes
 no file. The host keeps them in `openbot-library-folders-v1.json` in its user data
-(`src/backend/library-folders-store.ts`), and `src/main/library-folders-service.ts` applies each change
+(`src/backend/library-folders-store.ts`), and `src/main/files/library-folders-service.ts` applies each change
 for the `storage:getLibraryFolders` and `storage:changeLibraryFolders` IPC of this computer and for the
 route, so a joined server uses the same rules. The service reads the agent of a file from the `host`
 scan, and scans one more time when the kept scan result does not have the file. Every member reads

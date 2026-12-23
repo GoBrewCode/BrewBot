@@ -10,7 +10,7 @@ import type { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { ChannelFolders } from "../agents/channel-folders";
-import { pickFolder } from "../folder-dialog";
+import { pickFolder } from "../files/folder-dialog";
 import {
   decodeRemoteAgentFolderBrowse,
   decodeRemoteChannelFolderChange,
