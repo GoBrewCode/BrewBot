@@ -512,6 +512,10 @@
   border: 0;
 }
 
+.plugin-add-library > .ui-button {
+  justify-content: space-between;
+}
+
 .plugin-add-library legend {
   padding: 0;
   font-size: var(--brewbot-text-sm);
