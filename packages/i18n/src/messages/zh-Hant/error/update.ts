@@ -15,8 +15,9 @@ export const messages = {
     "BrewBot 無法自行安裝更新，因為 macOS 需要管理員密碼才能替換 BrewBot。請在這台電腦上點選「重新啟動」，然後輸入密碼。",
   "error.update.downloadFailed": "無法下載更新。請重試。",
   "error.update.signatureNotConfirmed":
-    "BrewBot 無法驗證此更新，請重試。如果仍然出錯，請從 openbot.run/download 下載 BrewBot。",
-  "error.update.macSignatureRejected": "macOS 無法驗證更新的簽名。請從 openbot.run/download 下載 BrewBot 並手動安裝。",
+    "BrewBot 無法驗證此更新，請重試。如果仍然出錯，請從 github.com/GoBrewCode/BrewBot/releases 下載 BrewBot。",
+  "error.update.macSignatureRejected":
+    "macOS 無法驗證更新的簽名。請從 github.com/GoBrewCode/BrewBot/releases 下載 BrewBot 並手動安裝。",
   "error.update.checkFailed": "無法檢查更新。請重試。",
   "error.update.checkStalled": "更新檢查沒有響應。請重試。",
   "error.update.checkOffline": "無法連線更新服務。請檢查你的網路連線，然後重試。",

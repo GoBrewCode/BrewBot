@@ -17,9 +17,9 @@ export const messages = {
     "BrewBot no pudo instalar la actualización por sí solo, porque macOS pide una contraseña de administrador para reemplazar BrewBot. Haz clic en Reiniciar en este ordenador y luego introduce la contraseña.",
   "error.update.downloadFailed": "No se pudo descargar la actualización. Inténtalo de nuevo.",
   "error.update.signatureNotConfirmed":
-    "BrewBot no pudo verificar la actualización. Inténtalo de nuevo. Si el error continúa, descarga BrewBot desde openbot.run/download.",
+    "BrewBot no pudo verificar la actualización. Inténtalo de nuevo. Si el error continúa, descarga BrewBot desde github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "macOS no pudo verificar la firma de la actualización. Descarga BrewBot de openbot.run/download e instálalo manualmente.",
+    "macOS no pudo verificar la firma de la actualización. Descarga BrewBot de github.com/GoBrewCode/BrewBot/releases e instálalo manualmente.",
   "error.update.checkFailed": "No se pudieron buscar actualizaciones. Inténtalo de nuevo.",
   "error.update.checkStalled": "La búsqueda de actualizaciones dejó de responder. Inténtalo de nuevo.",
   "error.update.checkOffline":

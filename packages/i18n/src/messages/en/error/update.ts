@@ -14,9 +14,9 @@ export const messages = defineMessages("error.update", {
     "BrewBot could not install the update by itself, because macOS asks for an administrator password to replace BrewBot. Click Restart on this computer, then enter the password.",
   "error.update.downloadFailed": "Could not download the update. Try again.",
   "error.update.signatureNotConfirmed":
-    "BrewBot could not verify the update. Try again. If this error continues, download BrewBot from openbot.run/download.",
+    "BrewBot could not verify the update. Try again. If this error continues, download BrewBot from github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "macOS could not verify the update’s signature. Download BrewBot from openbot.run/download and install it manually.",
+    "macOS could not verify the update’s signature. Download BrewBot from github.com/GoBrewCode/BrewBot/releases and install it manually.",
   "error.update.checkFailed": "Could not check for updates. Try again.",
   "error.update.checkStalled": "The update check stopped responding. Try again.",
   "error.update.checkOffline": "Could not reach the update service. Check your internet connection, then try again.",

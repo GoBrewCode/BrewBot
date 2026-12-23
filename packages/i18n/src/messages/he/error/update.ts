@@ -15,9 +15,9 @@ export const messages = {
     "BrewBot לא הצליח להתקין את העדכון בעצמו, כי macOS מבקש סיסמת מנהל כדי להחליף את BrewBot. יש ללחוץ על „הפעלה מחדש” במחשב הזה ואז להזין את הסיסמה.",
   "error.update.downloadFailed": "לא ניתן להוריד את העדכון. יש לנסות שוב.",
   "error.update.signatureNotConfirmed":
-    "BrewBot לא הצליח לאמת את העדכון. יש לנסות שוב. אם השגיאה נמשכת, יש להוריד את BrewBot מ-openbot.run/download.",
+    "BrewBot לא הצליח לאמת את העדכון. יש לנסות שוב. אם השגיאה נמשכת, יש להוריד את BrewBot מ-github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "macOS לא הצליחה לאמת את חתימת העדכון. יש להוריד את BrewBot מהכתובת openbot.run/download ולהתקין אותו ידנית.",
+    "macOS לא הצליחה לאמת את חתימת העדכון. יש להוריד את BrewBot מהכתובת github.com/GoBrewCode/BrewBot/releases ולהתקין אותו ידנית.",
   "error.update.checkFailed": "לא ניתן לבדוק אם יש עדכונים. יש לנסות שוב.",
   "error.update.checkStalled": "בדיקת העדכונים הפסיקה להגיב. יש לנסות שוב.",
   "error.update.checkOffline": "לא ניתן להתחבר לשירות העדכונים. יש לבדוק את חיבור האינטרנט ולנסות שוב.",

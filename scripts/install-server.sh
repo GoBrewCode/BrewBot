@@ -2,7 +2,7 @@
 set -euo pipefail
 export LC_ALL=C DEBIAN_FRONTEND=noninteractive
 
-RELEASES=https://github.com/openbot-hub/openbot/releases
+RELEASES=https://github.com/GoBrewCode/BrewBot/releases
 OPENBOT=/usr/local/bin/openbot
 service_user=""
 auth_api_url=""

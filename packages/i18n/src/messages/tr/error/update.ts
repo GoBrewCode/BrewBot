@@ -16,9 +16,9 @@ export const messages = {
     "macOS, BrewBot'u değiştirmek için yönetici parolası istediğinden BrewBot güncellemeyi kendisi yükleyemedi. Bu bilgisayarda Yeniden başlat'a tıklayın, ardından parolayı girin.",
   "error.update.downloadFailed": "Güncelleme indirilemedi. Yeniden deneyin.",
   "error.update.signatureNotConfirmed":
-    "BrewBot güncellemeyi doğrulayamadı. Tekrar deneyin. Bu hata sürerse BrewBot'u openbot.run/download adresinden indirin.",
+    "BrewBot güncellemeyi doğrulayamadı. Tekrar deneyin. Bu hata sürerse BrewBot'u github.com/GoBrewCode/BrewBot/releases adresinden indirin.",
   "error.update.macSignatureRejected":
-    "macOS güncellemenin imzasını doğrulayamadı. BrewBot’u openbot.run/download adresinden indirip elle yükleyin.",
+    "macOS güncellemenin imzasını doğrulayamadı. BrewBot’u github.com/GoBrewCode/BrewBot/releases adresinden indirip elle yükleyin.",
   "error.update.checkFailed": "Güncellemeler denetlenemedi. Tekrar deneyin.",
   "error.update.checkStalled": "Güncelleme denetimi yanıt vermeyi durdurdu. Tekrar deneyin.",
   "error.update.checkOffline": "Güncelleme hizmetine ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",

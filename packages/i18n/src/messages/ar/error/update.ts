@@ -14,9 +14,9 @@ export const messages = {
     "لم يتمكن BrewBot من تثبيت التحديث بنفسه، لأن macOS يطلب كلمة مرور المسؤول لاستبدال BrewBot. انقر على «إعادة التشغيل» على هذا الكمبيوتر، ثم أدخل كلمة المرور.",
   "error.update.downloadFailed": "تعذّر تنزيل التحديث. حاول مرة أخرى.",
   "error.update.signatureNotConfirmed":
-    "تعذّر على BrewBot التحقق من التحديث. حاول مرة أخرى. إذا استمر هذا الخطأ، نزّل BrewBot من openbot.run/download.",
+    "تعذّر على BrewBot التحقق من التحديث. حاول مرة أخرى. إذا استمر هذا الخطأ، نزّل BrewBot من github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "تعذّر على macOS التحقق من توقيع التحديث. نزّل BrewBot من openbot.run/download وثبّته يدويًا.",
+    "تعذّر على macOS التحقق من توقيع التحديث. نزّل BrewBot من github.com/GoBrewCode/BrewBot/releases وثبّته يدويًا.",
   "error.update.checkFailed": "تعذّر التحقق من وجود تحديثات. حاول مرة أخرى.",
   "error.update.checkStalled": "توقف التحقق من التحديثات عن الاستجابة. حاول مرة أخرى.",
   "error.update.checkOffline": "تعذّر الوصول إلى خدمة التحديث. تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى.",

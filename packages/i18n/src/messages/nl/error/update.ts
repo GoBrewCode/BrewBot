@@ -18,9 +18,9 @@ export const messages = {
     "BrewBot kon de update niet zelf installeren, omdat macOS om een beheerderswachtwoord vraagt om BrewBot te vervangen. Klik op deze computer op Herstarten en voer dan het wachtwoord in.",
   "error.update.downloadFailed": "Kan de update niet downloaden. Probeer het opnieuw.",
   "error.update.signatureNotConfirmed":
-    "BrewBot kan de update niet verifiëren. Probeer het opnieuw. Blijft deze fout terugkomen, download BrewBot dan via openbot.run/download.",
+    "BrewBot kan de update niet verifiëren. Probeer het opnieuw. Blijft deze fout terugkomen, download BrewBot dan via github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "macOS kon de handtekening van de update niet verifiëren. Download BrewBot van openbot.run/download en installeer het handmatig.",
+    "macOS kon de handtekening van de update niet verifiëren. Download BrewBot van github.com/GoBrewCode/BrewBot/releases en installeer het handmatig.",
   "error.update.checkFailed": "Kan niet controleren op updates. Probeer het opnieuw.",
   "error.update.checkStalled": "De controle op updates reageert niet meer. Probeer het opnieuw.",
   "error.update.checkOffline":

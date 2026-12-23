@@ -148,6 +148,7 @@ interface UpdateServiceOptions {
   installRecordPath?: string | undefined;
   notInstalledUpdate?: NotInstalledUpdate | null | undefined;
   openDownloadPage?: (() => Effect.Effect<void, UpdateOperationFailure>) | undefined;
+  installedByHand?: boolean;
   updaterCacheDirectory?: string | undefined;
   initialCheckDelayMs?: number;
   checkIntervalMs?: number;
@@ -562,6 +563,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
   downloadUpdate(): Effect.Effect<UpdateStatus, UpdateOperationFailure> {
     return Effect.gen({ self: this }, function* () {
       if (this.#managedByHost) return this.getStatus();
+      if (this.#options.installedByHand) return this.getStatus();
       if (!this.#options.enabled || this.#teardownCommitted || !this.#canDownload()) return this.getStatus();
       if (this.#downloadInFlight) return this.getStatus();
       this.#downloadInFlight = true;
@@ -595,6 +597,15 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
           }),
         ),
       );
+      return this.getStatus();
+    });
+  }
+
+  downloadOrOpenPage(): Effect.Effect<UpdateStatus, UpdateOperationFailure> {
+    return Effect.gen({ self: this }, function* () {
+      const { installedByHand, openDownloadPage } = this.#options;
+      if (!installedByHand || !openDownloadPage) return yield* this.downloadUpdate();
+      yield* openDownloadPage();
       return this.getStatus();
     });
   }
