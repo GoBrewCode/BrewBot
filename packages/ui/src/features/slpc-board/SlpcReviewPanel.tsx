@@ -26,7 +26,7 @@ const VERDICT_KEY = {
   fail: "slpcBoard.review.verdict.fail",
 } as const satisfies Record<SlpcVerdict, string>;
 
-export const PASSED_BY_PERSON = "Checked by a person";
+const PASSED_BY_PERSON = "Checked by a person";
 
 function stepOf(stage: SlpcStage): Step {
   return stage === "blocked" ? "work" : stage;
@@ -34,7 +34,7 @@ function stepOf(stage: SlpcStage): Step {
 
 type StepState = "done" | "current" | "later";
 
-export function createSendBackDraft(item: () => SlpcWorkItem | null) {
+function createSendBackDraft(item: () => SlpcWorkItem | null) {
   const [backOpen, setBackOpen] = createSignal(false);
   const [reason, setReason] = createSignal("");
   let seen = "";

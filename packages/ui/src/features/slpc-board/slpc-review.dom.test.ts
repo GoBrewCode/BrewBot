@@ -133,8 +133,8 @@ describe("R-UI-03 requirement list", () => {
     expect(screen.getByText("The form submits")).toBeTruthy();
     expect(screen.getByText("R-2")).toBeTruthy();
     expect(screen.getByText("The error shows")).toBeTruthy();
-    expect(screen.getByText("Proved")).toBeTruthy();
-    expect(screen.getByText("No evidence yet")).toBeTruthy();
+    expect(screen.getByText("Reported")).toBeTruthy();
+    expect(screen.getByText("Not reported yet")).toBeTruthy();
   });
 
   it("R-UI-03 hides the requirement list when it is empty", () => {

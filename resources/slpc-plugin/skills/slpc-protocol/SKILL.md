@@ -27,7 +27,7 @@ The item type gives the role. Epic belongs to the supervisor. Feature, User Stor
 7. Verdict. A fail sends the item back to its peer by itself: the item moves to Active, and the peer gets one new task with the QC evidence and the corrections. A pass opens one task for the lead.
 8. Close. The lead checks a passed item and closes it with `slpc_transition` and the state Closed. Only the Lead closes a Task or a Story.
 
-An item has at most three rounds of work and QC. After the third round a fail or a lead's send-back blocks the item, and a person decides. A person can move a Blocked item back to Active to start one more round; a bot cannot do that once the task ended.
+An item has at most three rounds of work and QC. After the third round a fail or a lead's send-back blocks the item, and a person decides. A person can move a Blocked item back to Active to start again with three new rounds; a bot cannot do that once the task ended.
 
 Never start an item that is not approved. Never skip a step to make the board look finished.
 

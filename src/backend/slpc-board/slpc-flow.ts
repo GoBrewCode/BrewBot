@@ -170,7 +170,7 @@ function reworkInstruction(
 ): string {
   return [
     itemInstruction(item, goalTitle),
-    `Rework round ${round}${round <= SLPC_MAX_ROUNDS ? ` of ${SLPC_MAX_ROUNDS}` : ""}: ${reason}`,
+    `Rework round ${round} of ${SLPC_MAX_ROUNDS}: ${reason}`,
     ...corrections.map((text) => `Correction: ${text}`),
   ].join("\n");
 }
@@ -289,8 +289,9 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
     }).pipe(report);
 
-  const startRework = (itemId: number, reason: string): void => {
-    const next = roundOf(store.getItem(itemId)?.activity ?? []) + 1;
+  const startRework = (itemId: number, reason: string, bot: boolean): void => {
+    const round = roundOf(store.getItem(itemId)?.activity ?? []);
+    const next = !bot && round >= SLPC_MAX_ROUNDS ? 1 : round + 1;
     store.setDispatch(itemId, null, null);
     store.setQcTask(itemId, null);
     store.note(itemId, SYSTEM_ACTOR, "updated", `${REWORK}${next}: ${reason}`);
@@ -312,7 +313,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     const steps = pathTo(current.type, current.state, "Active");
     if (round < SLPC_MAX_ROUNDS && steps !== null) {
       for (const step of steps) store.transition(itemId, step, SYSTEM_ACTOR);
-      startRework(itemId, reason);
+      startRework(itemId, reason, true);
       return true;
     }
     escalate(itemId, truncate(`Round ${round} of ${SLPC_MAX_ROUNDS} stopped: ${reason} A person must decide.`));
@@ -755,13 +756,16 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           store.note(item.id, SYSTEM_ACTOR, "review", note);
           if (mode === "rework") {
             for (const step of steps ?? []) store.transition(item.id, step, SYSTEM_ACTOR);
-            startRework(item.id, reason);
+            startRework(item.id, reason, writer.bot);
           }
           if (mode === "escalate") {
             escalate(item.id, truncate(`QC failed round ${round} of ${SLPC_MAX_ROUNDS}: ${change.evidence}`));
           }
         }),
       );
+      if (!writer.bot && item.channelId !== null && item.qcTaskId !== null) {
+        yield* cancelTask(item.channelId, item.qcTaskId);
+      }
       if (mode === "rework") yield* dispatch(item.id);
       if (mode === "pass") yield* openLeadTask(item.id);
       deps.changed();
@@ -779,6 +783,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
   const qcGaveVerdict = (item: SlpcWorkItem): boolean => {
     const verdictNow = currentVerdict(store.getItem(item.id)?.activity ?? []);
     return verdictNow !== null && item.channelId !== null && qcNames(item.channelId).includes(verdictNow.giver);
+  };
+
+  const verdictText = (itemId: number): string => {
+    const current = currentVerdict(store.getItem(itemId)?.activity ?? []);
+    return current === null ? "" : ` QC ${current.result}: ${current.evidence}`;
   };
 
   const afterWrite: SlpcFlow["afterWrite"] = (before, after, writer) =>
@@ -819,9 +828,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         } else {
           yield* attempt(() =>
             withTransaction(deps.db, () => {
-              const verdictNow = currentVerdict(store.getItem(after.id)?.activity ?? []);
-              const evidence = verdictNow === null ? "" : ` QC ${verdictNow.result}: ${verdictNow.evidence}`;
-              startRework(after.id, `Sent back to ${after.state} by ${writer.name}.${evidence}`);
+              startRework(
+                after.id,
+                `Sent back to ${after.state} by ${writer.name}.${verdictText(after.id)}`,
+                writer.bot,
+              );
             }),
           );
           yield* dispatch(after.id);
@@ -834,7 +845,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         after.taskOutcome !== null &&
         approvedLive
       ) {
-        yield* attempt(() => withTransaction(deps.db, () => startRework(after.id, `Continued by ${writer.name}.`)));
+        yield* attempt(() =>
+          withTransaction(deps.db, () =>
+            startRework(after.id, `Continued by ${writer.name}.${verdictText(after.id)}`, false),
+          ),
+        );
         yield* dispatch(after.id);
       }
       const parent = after.parentId;

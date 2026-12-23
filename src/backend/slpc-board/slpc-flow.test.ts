@@ -1471,7 +1471,7 @@ describe("R-FLOW-02 the rework round and the approved Bug", () => {
 });
 
 describe("R-FLOW-02 a person's fail in the last round", () => {
-  it("R-FLOW-02 a person's fail in the last round starts round 4 with the note number and is not escalated", async () => {
+  it("R-FLOW-02 a person's fail in the last round starts again at round 1 and is not escalated", async () => {
     const { board, item } = await resolvedItem();
     await verdict(board, item.id, "fail", "round 1 broke");
     await finishRoot(board, item.id, "done 2");
@@ -1483,9 +1483,9 @@ describe("R-FLOW-02 a person's fail in the last round", () => {
 
     expect((await itemOf(board, item.id)).state).toBe("Active");
     expect(groups.tasksFor("bot-peer")[3]?.instruction).toContain(
-      "Rework round 4: you sent the work back: round 3 broke",
+      "Rework round 1 of 3: you sent the work back: round 3 broke",
     );
-    expect(countNotes(await notesOf(board, item.id), "rework 4: ")).toBe(1);
+    expect(countNotes(await notesOf(board, item.id), "rework 1: ")).toBe(1);
     const detail = await Effect.runPromise(board.item(item.id));
     expect(detail?.interventions.some((entry) => entry.type === "escalation")).toBe(false);
   });
@@ -1584,7 +1584,7 @@ describe("R-FLOW-06 a bot cannot continue an ended task, and the last round esca
     expect((await itemOf(board, item.id)).state).toBe("Active");
     const peer = groups.tasksFor("bot-peer");
     expect(peer).toHaveLength(4);
-    expect(peer[3]?.instruction).toContain("Rework round 4: Sent back to Active by you.");
+    expect(peer[3]?.instruction).toContain("Rework round 1 of 3: Sent back to Active by you.");
     const detail = await Effect.runPromise(board.item(item.id));
     expect(detail?.interventions.some((entry) => entry.type === "escalation")).toBe(false);
   });
@@ -1596,6 +1596,37 @@ describe("R-FLOW-06 a bot cannot continue an ended task, and the last round esca
 
     expect(groups.cancelled).toContain(qc);
     expect(await itemOf(board, item.id)).toMatchObject({ qcTaskId: null });
+  });
+
+  it("R-FLOW-11 a new round starts with no reported requirement, and the text does not repeat the ID", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two rounds", null, "- R-DONE-01: the file exists");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "R-DONE-01 done");
+    const requirements = async () => (await Effect.runPromise(board.item(item.id)))?.review?.requirements;
+    expect(await requirements()).toEqual([{ id: "R-DONE-01", text: "the file exists", covered: true }]);
+
+    await verdict(board, item.id, "fail", "it does not");
+    expect(await requirements()).toEqual([{ id: "R-DONE-01", text: "the file exists", covered: false }]);
+  });
+
+  it("R-FLOW-06 a person's verdict cancels the QC task that is still open", async () => {
+    const { board, item } = await resolvedItem();
+    const qc = groups.tasksFor("bot-qc")[0]?.id ?? "";
+    await Effect.runPromise(board.apply({ kind: "verdict", itemId: item.id, result: "fail", evidence: "no" }, "you"));
+
+    expect(groups.cancelled).toContain(qc);
+  });
+
+  it("R-FLOW-03 a person who continues an escalated item passes the QC evidence on to the peer", async () => {
+    const { board, item } = await thirdRound();
+    await verdict(board, item.id, "fail", "the header is missing");
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Active" }, "you"));
+
+    expect(groups.tasksFor("bot-peer").at(-1)?.instruction).toContain(
+      "Rework round 1 of 3: Continued by you. QC fail: the header is missing",
+    );
   });
 
   it("R-FLOW-06 the QC bot that passed the item keeps its QC task when a person closes it", async () => {

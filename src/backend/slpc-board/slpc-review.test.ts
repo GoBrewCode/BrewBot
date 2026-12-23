@@ -73,8 +73,8 @@ describe("R-FLOW-11 requirement IDs", () => {
   it("R-FLOW-11 requirements are the criteria lines with an ID, and covered is true when the latest answer names the ID", () => {
     const found = requirementsOf("R-A-01 first\nno id here\nR-A-02 second", "R-A-02 ok");
     expect(found).toEqual([
-      { id: "R-A-01", text: "R-A-01 first", covered: false },
-      { id: "R-A-02", text: "R-A-02 second", covered: true },
+      { id: "R-A-01", text: "first", covered: false },
+      { id: "R-A-02", text: "second", covered: true },
     ]);
   });
 });

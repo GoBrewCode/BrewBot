@@ -96,9 +96,17 @@ export function currentVerdict(activity: readonly SlpcActivity[]): SlpcVerdictNo
   return reworked ? null : verdict;
 }
 
-export function latestAnswer(activity: readonly SlpcActivity[]): string | null {
-  const note = systemNotes(activity, COMPLETED).at(-1);
+function latestAnswer(activity: readonly SlpcActivity[]): string | null {
+  const since = reworkNoteOf(activity)?.id ?? 0;
+  const note = systemNotes(activity, COMPLETED)
+    .filter((entry) => entry.id > since)
+    .at(-1);
   return note === undefined ? null : note.detail.slice(COMPLETED.length);
+}
+
+function withoutLeadingId(line: string, id: string): string {
+  const text = line.trim().replace(/^[-*]\s+/u, "");
+  return text.startsWith(id) ? text.slice(id.length).replace(/^[\s:.–-]+/u, "") : text;
 }
 
 export function requirementsOf(criteria: string, answer: string | null): SlpcRequirement[] {
@@ -106,7 +114,7 @@ export function requirementsOf(criteria: string, answer: string | null): SlpcReq
   const found = new Map<string, SlpcRequirement>();
   for (const line of criteria.split("\n")) {
     for (const id of requirementIds(line)) {
-      if (!found.has(id)) found.set(id, { id, text: line.trim(), covered: named.has(id) });
+      if (!found.has(id)) found.set(id, { id, text: withoutLeadingId(line, id), covered: named.has(id) });
     }
   }
   return [...found.values()];
