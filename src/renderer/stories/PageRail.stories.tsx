@@ -193,7 +193,6 @@ function RailPreview(props: {
   hiddenItems?: readonly PageRailHideableItem[];
   crm?: boolean;
   slpcBoard?: boolean;
-  plugins?: boolean;
   serverLoad?: ServerLoad;
 }) {
   const { t } = useText();
@@ -216,10 +215,6 @@ function RailPreview(props: {
   function slpcBoardAction(): (() => void) | undefined {
     if (!props.slpcBoard) return undefined;
     return () => setCurrent("slpcBoard");
-  }
-  function pluginsAction(): (() => void) | undefined {
-    if (!props.plugins) return undefined;
-    return () => setCurrent("plugins");
   }
   const wallet = createMemo(
     () =>
@@ -266,7 +261,6 @@ function RailPreview(props: {
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
           onSlpcBoard={slpcBoardAction()}
-          onPlugins={pluginsAction()}
           onCredits={creditsAction()}
           creditWallet={wallet()}
           creditAgents={creditAgents()}
@@ -453,8 +447,8 @@ export const SlpcBoardButton: Story = {
   args: { slpcBoard: true },
 };
 
-export const PluginsButton: Story = {
-  args: { plugins: true },
+export const GroupedPages: Story = {
+  args: { slpcBoard: true, crm: true },
 };
 
 export const ServerResources: Story = {

@@ -1,5 +1,4 @@
 import type { ChannelPluginView, PluginPreview, PluginSummary } from "@brewbot/contracts/ipc";
-import type { PluginGroupUsage } from "@brewbot/ui/features/plugins/plugin-model";
 
 const UPDATED_AT = "2026-12-20T09:00:00.000Z";
 
@@ -54,31 +53,6 @@ export const PLUGIN_MANY: PluginSummary[] = Array.from({ length: 100 }, (_, inde
   sourcePath: `/Demo/plugins/pack-${index + 1}`,
   skills: [{ slug: `demo-skill-${index + 1}`, name: `demo-skill-${index + 1}`, description: "Demo skill." }],
   updatedAt: UPDATED_AT,
-}));
-
-export const GROUP_USAGE_DEMO: PluginGroupUsage[] = [
-  {
-    channelId: "group-demo",
-    name: "Demo group",
-    installed: true,
-    bots: [
-      { agentId: "bot-lead", name: "Lead bot", state: "installed", error: null },
-      {
-        agentId: "bot-qc",
-        name: "QC bot",
-        state: "failed",
-        error: "This agent already has its own skill named demo-draft.",
-      },
-    ],
-  },
-  { channelId: "group-two", name: "Second group", installed: false, bots: [] },
-];
-
-export const GROUP_USAGE_MANY: PluginGroupUsage[] = Array.from({ length: 100 }, (_, index) => ({
-  channelId: `group-demo-${index + 1}`,
-  name: `Demo group ${index + 1}`,
-  installed: index % 3 === 0,
-  bots: index % 3 === 0 ? [{ agentId: "bot-lead", name: "Lead bot", state: "installed" as const, error: null }] : [],
 }));
 
 export const GROUP_VIEWS_DEMO: ChannelPluginView[] = [
