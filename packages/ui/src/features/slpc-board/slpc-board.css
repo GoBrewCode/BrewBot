@@ -799,3 +799,142 @@
     transition: none;
   }
 }
+
+.slpc-review {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-4);
+}
+
+.slpc-review-progress {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--brewbot-space-4);
+}
+
+.slpc-review-steps {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: var(--brewbot-space-1);
+  list-style: none;
+  font-size: var(--brewbot-text-sm);
+}
+
+.slpc-review-step {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--brewbot-space-1);
+  white-space: nowrap;
+}
+
+.slpc-review-step::after {
+  width: var(--brewbot-space-2);
+  height: 1px;
+  flex: none;
+  background: var(--brewbot-border-strong);
+  content: "";
+}
+
+.slpc-review-step:last-child::after {
+  display: none;
+}
+
+.slpc-review-step-label {
+  padding: var(--brewbot-space-0-5) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
+}
+
+.slpc-review-step[data-step-state="done"] {
+  color: var(--brewbot-text-secondary);
+}
+
+.slpc-review-step[data-step-state="current"] {
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.slpc-review-step[data-step-state="current"] .slpc-review-step-label {
+  background: var(--brewbot-accent);
+  color: var(--brewbot-text-on-accent);
+}
+
+.slpc-review-step[data-step-state="later"] {
+  color: var(--brewbot-text-muted);
+}
+
+.slpc-review-round {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+}
+
+.slpc-review-requirements {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  list-style: none;
+}
+
+.slpc-review-requirement {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--brewbot-space-2);
+}
+
+.slpc-review-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.slpc-team {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--brewbot-space-4);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-bottom: 1px solid var(--brewbot-border);
+  font-size: var(--brewbot-text-sm);
+}
+
+.slpc-team-part {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: var(--brewbot-space-1);
+  overflow-wrap: anywhere;
+}
+
+.slpc-team-role {
+  color: var(--brewbot-text-muted);
+}
+
+.slpc-team-missing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brewbot-space-1);
+  color: var(--brewbot-warning-text);
+}
+
+.slpc-team-missing svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.slpc-team-open {
+  margin-inline-start: auto;
+}

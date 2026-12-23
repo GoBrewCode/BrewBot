@@ -7,18 +7,23 @@ type RoleHost = Pick<SlpcBoardHost, "roles" | "setRole" | "onChanged">;
 
 export function createSlpcChannelRoles(host: () => RoleHost | undefined, channelId: () => string | undefined) {
   const [roles, setRoles] = createSignal<readonly SlpcChannelRole[]>([]);
+  const [loaded, setLoaded] = createSignal(false);
   let generation = 0;
   createEffect(
     () => [host(), channelId()] as const,
     ([current, channel]) => {
       generation += 1;
       setRoles([]);
+      setLoaded(false);
       if (!current || !channel) return;
       const read = () => {
         const request = generation;
         current.roles(channel).then(
           (next) => {
-            if (request === generation) setRoles(next);
+            if (request === generation) {
+              setRoles(next);
+              setLoaded(true);
+            }
           },
           () => undefined,
         );
@@ -33,6 +38,7 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
   );
   return {
     roles,
+    loaded,
     roleOf: (agentId: string): SlpcRole | null => roles().find((entry) => entry.agentId === agentId)?.role ?? null,
     async setRole(agentId: string, role: SlpcRole | null): Promise<void> {
       const current = host();
