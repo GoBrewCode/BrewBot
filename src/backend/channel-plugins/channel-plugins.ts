@@ -83,6 +83,32 @@ export class ChannelPlugins {
     });
   }
 
+  agentInstall(agentId: string, pluginId: string, revision: number): Effect.Effect<void> {
+    return Effect.suspend(() => {
+      const added = this.deps.store.installForAgent(agentId, pluginId, String(revision), this.deps.now());
+      return added ? this.reconcileAgents([agentId]) : Effect.void;
+    });
+  }
+
+  agentUninstall(agentId: string, pluginId: string): Effect.Effect<void> {
+    return Effect.suspend(() => {
+      const removed = this.deps.store.uninstallForAgent(agentId, pluginId);
+      return removed ? this.reconcileAgents([agentId]) : Effect.void;
+    });
+  }
+
+  agentRetry(agentId: string): Effect.Effect<void> {
+    return this.reconcileAgents([agentId]);
+  }
+
+  hasAgent(agentId: string): boolean {
+    return this.deps.agentIds().includes(agentId);
+  }
+
+  agentUsage(pluginId: string): string[] {
+    return this.agentsOfPlugin(pluginId).sort();
+  }
+
   retry(input: { channelId: string; agentId?: string }): Effect.Effect<void> {
     return this.reconcileAgents(input.agentId ? [input.agentId] : this.deps.store.memberAgentIds(input.channelId));
   }
@@ -169,6 +195,8 @@ export class ChannelPlugins {
                 version: skill.version,
                 state: skill.state,
                 channels: this.deps.store.channelsForAgent(agentId, parsed.pluginId),
+                own: this.deps.store.agentPluginIds(agentId).includes(parsed.pluginId),
+                error: this.statuses(agentId).find((status) => status.pluginId === parsed.pluginId)?.error ?? null,
               },
             ]
           : [];
@@ -182,9 +210,14 @@ export class ChannelPlugins {
   }
 
   private agentsOfPlugin(pluginId: string): string[] {
-    return this.deps.store
-      .channelsWithPlugin(pluginId)
-      .flatMap((channelId) => this.deps.store.memberAgentIds(channelId));
+    return [
+      ...new Set([
+        ...this.deps.store.agentsWithOwnPlugin(pluginId),
+        ...this.deps.store
+          .channelsWithPlugin(pluginId)
+          .flatMap((channelId) => this.deps.store.memberAgentIds(channelId)),
+      ]),
+    ];
   }
 
   reconcileAgents(agentIds: readonly string[]): Effect.Effect<void> {

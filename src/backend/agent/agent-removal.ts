@@ -24,6 +24,7 @@ export interface AgentRemovalHooks {
   listAgents(): AgentSummary[];
   deleteTasks(agentId: string): Effect.Effect<void, AgentRemovalFailed>;
   clearChannelContexts(agentId: string): Effect.Effect<void, AgentRemovalFailed>;
+  removeAgentPlugins(agentId: string): Effect.Effect<void, AgentRemovalFailed>;
   cancelMemoryReview(agentId: string): Effect.Effect<void>;
   stopAgentProcess(agentId: string): Effect.Effect<boolean, AgentRemovalFailed>;
   releaseFolderHolders(agentId: string): Effect.Effect<boolean, AgentRemovalFailed>;
@@ -293,6 +294,8 @@ export class AgentRemoval {
         .pipe(toAgentRemovalFailed);
       stage = "channel-contexts";
       yield* this.#hooks.clearChannelContexts(agent.id);
+      stage = "agent-plugins";
+      yield* this.#hooks.removeAgentPlugins(agent.id);
       stage = "api-keys";
       if (this.#apiKeys) yield* this.#apiKeys.removeAgent(agent.id).pipe(toAgentRemovalFailed);
       const stopped = yield* Effect.result(

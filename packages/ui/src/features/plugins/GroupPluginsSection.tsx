@@ -38,6 +38,7 @@ export interface GroupPluginsSectionProps {
   onUninstall: (pluginId: string) => void;
   onRetry: (target?: { pluginId?: string; agentId?: string }) => void;
   onRetryRoles: (roles: readonly GroupRoleAssignment[]) => void;
+  onAddNew?: () => void;
 }
 
 export function GroupPluginsSection(props: GroupPluginsSectionProps) {
@@ -81,6 +82,11 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
             <Button size="sm" variant="outline" disabled={pending()} onClick={() => props.onRetry()}>
               <RefreshCw aria-hidden="true" />
               {t("plugin.group.retryAll")}
+            </Button>
+          </Show>
+          <Show when={props.onAddNew}>
+            <Button size="sm" variant="outline" disabled={pending()} onClick={() => props.onAddNew?.()}>
+              {t("plugin.group.addNew")}
             </Button>
           </Show>
           <Popover.Root open={open()} onOpenChange={(next) => setOpen(next)}>

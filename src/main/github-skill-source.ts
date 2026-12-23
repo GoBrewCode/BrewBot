@@ -46,14 +46,14 @@ function failure(message: string): GithubSkillFailure {
   return new GithubSkillFailure({ cause: new Error(message) });
 }
 
-interface GithubLink {
+export interface GithubLink {
   owner: string;
   repo: string;
   kind: "repository" | "tree" | "blob";
   rest: string[];
 }
 
-function parseGithubLink(text: string): GithubLink | null {
+export function parseGithubLink(text: string): GithubLink | null {
   const trimmed = text.trim();
   let url: URL;
   try {
@@ -91,8 +91,15 @@ interface Tree {
   truncated: boolean;
 }
 
-export function githubSkillSource(fetchImpl: GitHubFetch) {
-  const downloads = new Map<string, { detail: MarketplaceSkillDetail; bundle: Uint8Array }>();
+export function filesIn(files: TreeEntry[], folder: string): TreeEntry[] {
+  if (!folder) return files;
+  const prefix = `${folder}/`;
+  return files
+    .filter((file) => file.path.startsWith(prefix))
+    .map((file) => ({ ...file, path: file.path.slice(prefix.length) }));
+}
+
+export function githubRepositoryClient(fetchImpl: GitHubFetch) {
   const request = (url: string) =>
     io((signal) =>
       fetchImpl(url, {
@@ -153,26 +160,6 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
     return result;
   });
 
-  function filesIn(files: TreeEntry[], folder: string): TreeEntry[] {
-    if (!folder) return files;
-    const prefix = `${folder}/`;
-    return files
-      .filter((file) => file.path.startsWith(prefix))
-      .map((file) => ({ ...file, path: file.path.slice(prefix.length) }));
-  }
-
-  function packageFiles(files: TreeEntry[], folder: string): TreeEntry[] {
-    return filesIn(files, folder).filter((file) => !isUnsafeArchivePath(file.path));
-  }
-
-  function packageProblem(own: TreeEntry[]): string | null {
-    if (own.some((file) => file.link)) return sourceText("error.skill.symlinks");
-    if (own.length > MAX_FILES) return sourceText("error.skill.tooManyFiles", { limit: MAX_FILES });
-    if (own.reduce((total, file) => total + file.size, 0) > MAX_BYTES)
-      return sourceText("error.skill.expandedTooLarge");
-    return null;
-  }
-
   const resolve = Effect.fn("GithubSkillSource.resolve")(function* (link: GithubLink) {
     const repository = `${link.owner}/${link.repo}`;
     const notFound = () => failure(sourceText("error.skill.githubNotFound", { repository }));
@@ -193,6 +180,24 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
     return yield* notFound();
   });
 
+  return { commit, tree, raw, resolve };
+}
+
+export function githubSkillSource(fetchImpl: GitHubFetch) {
+  const downloads = new Map<string, { detail: MarketplaceSkillDetail; bundle: Uint8Array }>();
+  const client = githubRepositoryClient(fetchImpl);
+  function packageFiles(files: TreeEntry[], folder: string): TreeEntry[] {
+    return filesIn(files, folder).filter((file) => !isUnsafeArchivePath(file.path));
+  }
+
+  function packageProblem(own: TreeEntry[]): string | null {
+    if (own.some((file) => file.link)) return sourceText("error.skill.symlinks");
+    if (own.length > MAX_FILES) return sourceText("error.skill.tooManyFiles", { limit: MAX_FILES });
+    if (own.reduce((total, file) => total + file.size, 0) > MAX_BYTES)
+      return sourceText("error.skill.expandedTooLarge");
+    return null;
+  }
+
   const readSkill = Effect.fn("GithubSkillSource.readSkill")(function* (
     address: GithubSkillAddress,
     files: TreeEntry[],
@@ -202,7 +207,7 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
     if (!markdownFile || markdownFile.size > GITHUB_SKILL_INSTRUCTIONS_MAX_LENGTH) return null;
     const id = githubSkillId(address);
     if (id.length > GITHUB_SKILL_ID_MAX_LENGTH) return null;
-    const bytes = yield* raw(address, address.path ? `${address.path}/SKILL.md` : "SKILL.md");
+    const bytes = yield* client.raw(address, address.path ? `${address.path}/SKILL.md` : "SKILL.md");
     const text = new TextDecoder("utf-8").decode(bytes);
     const metadata = yield* Effect.result(sync(() => inspectSkillMarkdown(text)));
     if (Result.isFailure(metadata)) return null;
@@ -225,9 +230,9 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
     read: Effect.fn("GithubSkillSource.read")(function* (text: string) {
       const link = parseGithubLink(text);
       if (!link) return yield* failure(sourceText("error.skill.githubLinkInvalid"));
-      const resolved = yield* resolve(link);
+      const resolved = yield* client.resolve(link);
       const base = { owner: link.owner, repo: link.repo, commit: resolved.sha };
-      const { files } = yield* tree(base);
+      const { files } = yield* client.tree(base);
       const inside = filesIn(files, resolved.path);
       const folders = inside
         .filter((file) => file.path === "SKILL.md" || file.path.endsWith("/SKILL.md"))
@@ -269,7 +274,7 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
       const id = githubSkillId(address);
       const kept = downloads.get(id);
       if (kept) return kept;
-      const { files, truncated } = yield* tree(address);
+      const { files, truncated } = yield* client.tree(address);
       if (truncated)
         return yield* failure(
           sourceText("error.skill.githubTooLarge", { repository: `${address.owner}/${address.repo}` }),
@@ -287,9 +292,9 @@ export function githubSkillSource(fetchImpl: GitHubFetch) {
       const contents = yield* Effect.forEach(
         own,
         (file) =>
-          raw(address, address.path ? `${address.path}/${file.path}` : file.path).pipe(
-            Effect.map((bytes) => [file.path, bytes] as const),
-          ),
+          client
+            .raw(address, address.path ? `${address.path}/${file.path}` : file.path)
+            .pipe(Effect.map((bytes) => [file.path, bytes] as const)),
         { concurrency: CONCURRENCY },
       );
       const executable = new Set(own.filter((file) => file.executable).map((file) => file.path));

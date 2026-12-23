@@ -449,6 +449,7 @@ import { AgentWaits } from "./agent-waits/agent-waits";
 import { automationRunCommand } from "./automation-command";
 import { channelSync, toChannelOperationError } from "./channel-effects";
 import { type ChannelImageFile, ChannelImages } from "./channel-images";
+import { ChannelPluginStore } from "./channel-plugins/channel-plugins-store";
 import { ChannelRequestReturns } from "./channel-request-returns";
 import { ChannelRoutineScheduler } from "./channel-routine-scheduler";
 import { ChannelService, channelLeadFailureText } from "./channel-service";
@@ -2729,6 +2730,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         taskFailed: (taskId, message) => this.#tasks.failed(taskId, this.#mcp.redact(message)),
       },
     });
+    const agentPlugins = new ChannelPluginStore(store.database.connection);
     this.#removal = new AgentRemoval({
       store,
       mailbox,
@@ -2764,6 +2766,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
             for (const threadId of threadIds) yield* this.#forgetExecutionThread(threadId);
             yield* lifecycleStep("clear agent channel contexts", () => this.channels.store.clearAgentContexts(agentId));
           }).pipe(Effect.mapError((failure) => new AgentRemovalFailed({ cause: failure.cause }))),
+        removeAgentPlugins: (agentId) =>
+          lifecycleStep("delete agent plugins", () => agentPlugins.removeAgent(agentId)).pipe(
+            Effect.mapError((failure) => new AgentRemovalFailed({ cause: failure.cause })),
+          ),
         cancelMemoryReview: (agentId) => this.#memoryReview.cancel(agentId),
         stopAgentProcess: (agentId) =>
           Effect.gen({ self: this }, function* () {

@@ -8,12 +8,14 @@ import type { PluginLibrary } from "../plugin-library";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import {
   parseAddPluginInput,
+  parseAgentPluginChange,
   parseAgentPluginInput,
   parseChannelPluginChange,
   parseChannelPluginChannel,
   parseChannelPluginRetry,
   parseChannelPluginUsage,
   parsePluginIdInput,
+  parsePluginLinkInput,
 } from "./plugin-inputs";
 import { scopedHandler } from "./scoped-handler";
 
@@ -27,7 +29,12 @@ interface PluginIpcDependencies {
   notifyChanged: () => void;
 }
 
-function channelError(code: "error.channelPlugins.channelNotFound" | "error.channelPlugins.remoteRefused"): Error {
+function channelError(
+  code:
+    | "error.channelPlugins.channelNotFound"
+    | "error.channelPlugins.agentNotFound"
+    | "error.channelPlugins.remoteRefused",
+): Error {
   return Object.assign(new Error(sourceText(code)), { code });
 }
 
@@ -42,6 +49,9 @@ export function pluginIpcHandlers({
 }: PluginIpcDependencies): Pick<IpcGroupHandlers, "plugins" | "channelPlugins"> {
   const requireChannel = (channelId: string): void => {
     if (!channelStore.channelExists(channelId)) throw channelError("error.channelPlugins.channelNotFound");
+  };
+  const requireAgent = (agentId: string): void => {
+    if (!channelPlugins.hasAgent(agentId)) throw channelError("error.channelPlugins.agentNotFound");
   };
   const noRemote = (): never => {
     throw channelError("error.channelPlugins.remoteRefused");
@@ -69,6 +79,9 @@ export function pluginIpcHandlers({
           ? null
           : runCauseEffect(pluginLibrary.preview(result.filePaths[0]));
       }),
+      previewGithub: payloadHandler(parsePluginLinkInput, ({ link }) =>
+        runCauseEffect(pluginLibrary.previewGithub(link)),
+      ),
       add: payloadHandler(parseAddPluginInput, async (input) => {
         const summary = await runCauseEffect(pluginLibrary.add(input));
         notifyChanged();
@@ -120,6 +133,35 @@ export function pluginIpcHandlers({
       }),
       forAgent: scopedHandler(parseAgentPluginInput, {
         local: async ({ agentId }) => ({ skills: await runCauseEffect(channelPlugins.forAgent(agentId)) }),
+        remote: noRemote,
+      }),
+      agentInstall: scopedHandler(parseAgentPluginChange, {
+        local: async ({ agentId, pluginId }) => {
+          requireAgent(agentId);
+          const plugin = await runCauseEffect(pluginLibrary.get(pluginId));
+          await runCauseEffect(channelPlugins.agentInstall(agentId, pluginId, plugin.revision));
+          notifyChanged();
+        },
+        remote: noRemote,
+      }),
+      agentUninstall: scopedHandler(parseAgentPluginChange, {
+        local: async ({ agentId, pluginId }) => {
+          requireAgent(agentId);
+          await runCauseEffect(channelPlugins.agentUninstall(agentId, pluginId));
+          notifyChanged();
+        },
+        remote: noRemote,
+      }),
+      agentRetry: scopedHandler(parseAgentPluginInput, {
+        local: async ({ agentId }) => {
+          requireAgent(agentId);
+          await runCauseEffect(channelPlugins.agentRetry(agentId));
+          notifyChanged();
+        },
+        remote: noRemote,
+      }),
+      agentUsage: scopedHandler(parseChannelPluginUsage, {
+        local: ({ pluginId }) => channelPlugins.agentUsage(pluginId),
         remote: noRemote,
       }),
     },

@@ -655,6 +655,7 @@
     "./features/email/email.css": "./src/features/email/email.css",
     "./features/conversation/ConversationHeader": "./src/features/conversation/ConversationHeader.tsx",
     "./features/plugins/AgentPluginSkillRows": "./src/features/plugins/AgentPluginSkillRows.tsx",
+    "./features/plugins/AgentPluginsSection": "./src/features/plugins/AgentPluginsSection.tsx",
     "./features/plugins/GroupPluginPicker": "./src/features/plugins/GroupPluginPicker.tsx",
     "./features/plugins/GroupPluginsSection": "./src/features/plugins/GroupPluginsSection.tsx",
     "./features/plugins/PluginAddDialog": "./src/features/plugins/PluginAddDialog.tsx",

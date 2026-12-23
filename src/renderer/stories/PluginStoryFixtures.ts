@@ -11,6 +11,7 @@ const PLUGIN_BUILT_IN: PluginSummary = {
   revision: 3,
   builtIn: true,
   sourcePath: null,
+  githubUrl: null,
   skills: [
     { slug: "slpc-planning", name: "slpc-planning", description: "Plan work across bots." },
     { slug: "slpc-review", name: "slpc-review", description: "Review a candidate." },
@@ -28,6 +29,7 @@ export const PLUGIN_DEMO: PluginSummary[] = [
     revision: 2,
     builtIn: false,
     sourcePath: "/Demo/plugins/research-pack",
+    githubUrl: null,
     skills: [{ slug: "demo-notes", name: "demo-notes", description: "Take demo notes." }],
     updatedAt: UPDATED_AT,
   },
@@ -39,6 +41,7 @@ export const PLUGIN_DEMO: PluginSummary[] = [
     revision: 1,
     builtIn: false,
     sourcePath: "/Demo/plugins/writing-pack",
+    githubUrl: null,
     skills: [{ slug: "demo-draft", name: "demo-draft", description: "Draft a demo text." }],
     updatedAt: UPDATED_AT,
   },
@@ -52,6 +55,7 @@ export const PLUGIN_MANY: PluginSummary[] = Array.from({ length: 100 }, (_, inde
   revision: 1,
   builtIn: false,
   sourcePath: `/Demo/plugins/pack-${index + 1}`,
+  githubUrl: null,
   skills: [{ slug: `demo-skill-${index + 1}`, name: `demo-skill-${index + 1}`, description: "Demo skill." }],
   updatedAt: UPDATED_AT,
 }));

@@ -32,6 +32,30 @@ export class ChannelPluginStore {
     return result.changes > 0;
   }
 
+  installForAgent(agentId: string, pluginId: string, revision: string, installedAt: string): boolean {
+    const result = this.db
+      .prepare("INSERT OR IGNORE INTO agent_plugins (agent_id, plugin_id, revision, installed_at) VALUES (?, ?, ?, ?)")
+      .run(agentId, pluginId, revision, installedAt);
+    return result.changes > 0;
+  }
+
+  uninstallForAgent(agentId: string, pluginId: string): boolean {
+    const result = this.db
+      .prepare("DELETE FROM agent_plugins WHERE agent_id = ? AND plugin_id = ?")
+      .run(agentId, pluginId);
+    return result.changes > 0;
+  }
+
+  agentPluginIds(agentId: string): string[] {
+    return this.strings("SELECT plugin_id AS value FROM agent_plugins WHERE agent_id = ? ORDER BY plugin_id", [
+      agentId,
+    ]);
+  }
+
+  removeAgent(agentId: string): void {
+    this.db.prepare("DELETE FROM agent_plugins WHERE agent_id = ?").run(agentId);
+  }
+
   forChannel(channelId: string): ChannelPluginRow[] {
     return this.query(
       "SELECT channel_id, plugin_id, revision, installed_at FROM channel_plugins WHERE channel_id = ? ORDER BY plugin_id",
@@ -42,6 +66,12 @@ export class ChannelPluginStore {
       revision: requiredStringColumn(row, "revision"),
       installedAt: requiredStringColumn(row, "installed_at"),
     }));
+  }
+
+  agentsWithOwnPlugin(pluginId: string): string[] {
+    return this.strings("SELECT agent_id AS value FROM agent_plugins WHERE plugin_id = ? ORDER BY agent_id", [
+      pluginId,
+    ]);
   }
 
   channelsWithPlugin(pluginId: string): string[] {
@@ -64,23 +94,32 @@ export class ChannelPluginStore {
 
   setRevision(pluginId: string, revision: string): void {
     this.db.prepare("UPDATE channel_plugins SET revision = ? WHERE plugin_id = ?").run(revision, pluginId);
+    this.db.prepare("UPDATE agent_plugins SET revision = ? WHERE plugin_id = ?").run(revision, pluginId);
   }
 
   removeEverywhere(pluginId: string): string[] {
     const channels = this.channelsWithPlugin(pluginId);
     this.db.prepare("DELETE FROM channel_plugins WHERE plugin_id = ?").run(pluginId);
+    this.db.prepare("DELETE FROM agent_plugins WHERE plugin_id = ?").run(pluginId);
     return channels;
   }
 
   wantedPluginIds(agentId: string): string[] {
     return this.strings(
-      `SELECT DISTINCT cp.plugin_id AS value ${LIVE_MEMBERS} AND json_extract(m.value, '$.agentId') = ? ORDER BY cp.plugin_id`,
-      [agentId],
+      `SELECT plugin_id AS value FROM agent_plugins WHERE agent_id = ?
+       UNION SELECT cp.plugin_id AS value ${LIVE_MEMBERS} AND json_extract(m.value, '$.agentId') = ?
+       ORDER BY value`,
+      [agentId, agentId],
     );
   }
 
   agentIdsWithPlugins(): string[] {
-    return this.strings(`SELECT DISTINCT json_extract(m.value, '$.agentId') AS value ${LIVE_MEMBERS}`, []);
+    return this.strings(
+      `SELECT agent_id AS value FROM agent_plugins
+       UNION SELECT json_extract(m.value, '$.agentId') AS value ${LIVE_MEMBERS}
+       ORDER BY value`,
+      [],
+    );
   }
 
   memberAgentIds(channelId: string): string[] {

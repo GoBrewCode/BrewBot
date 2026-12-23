@@ -2,11 +2,13 @@
 import { describe, expect, it } from "vitest";
 import {
   parseAddPluginInput,
+  parseAgentPluginChange,
   parseAgentPluginInput,
   parseChannelPluginChange,
   parseChannelPluginChannel,
   parseChannelPluginRetry,
   parsePluginIdInput,
+  parsePluginLinkInput,
 } from "./plugin-inputs";
 
 function refusal(parse: () => unknown): string | undefined {
@@ -56,5 +58,23 @@ describe("R-SW-05 plugin IPC input checks in the main process", () => {
 
   it("R-SW-05 accepts an agent id for the list of its plugin skills", () => {
     expect(parseAgentPluginInput({ agentId: "bot-peer" })).toEqual({ agentId: "bot-peer" });
+  });
+
+  it("R-SW-05 accepts a GitHub link and refuses a missing or oversized link", () => {
+    expect(parsePluginLinkInput({ link: "https://github.com/acme/demo" })).toEqual({
+      link: "https://github.com/acme/demo",
+    });
+    expect(refusal(() => parsePluginLinkInput({}))).toBe("error.channelPlugins.inputInvalid");
+    expect(refusal(() => parsePluginLinkInput({ link: "x".repeat(1_001) }))).toBe("error.channelPlugins.inputInvalid");
+  });
+
+  it("R-SW-05 accepts a bot plugin change and refuses one without a bot or plugin id", () => {
+    expect(parseAgentPluginChange({ agentId: "bot-lead", pluginId: "plugin-a" })).toEqual({
+      agentId: "bot-lead",
+      pluginId: "plugin-a",
+    });
+    expect(refusal(() => parseAgentPluginChange({ pluginId: "plugin-a" }))).toBe("error.channelPlugins.inputInvalid");
+    expect(refusal(() => parseAgentPluginChange({ agentId: "bot-lead" }))).toBe("error.channelPlugins.inputInvalid");
+    expect(refusal(() => parseAgentPluginInput({ agentId: "" }))).toBe("error.channelPlugins.inputInvalid");
   });
 });

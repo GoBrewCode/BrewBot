@@ -17,6 +17,7 @@ const LIBRARY: PluginSummary[] = [
     revision: 1,
     builtIn: false,
     sourcePath: "/d/w",
+    githubUrl: null,
     skills: [],
     updatedAt: "2026-12-20T09:00:00.000Z",
   },
@@ -28,6 +29,7 @@ const LIBRARY: PluginSummary[] = [
     revision: 1,
     builtIn: false,
     sourcePath: "/d/r",
+    githubUrl: null,
     skills: [],
     updatedAt: "2026-12-20T09:00:00.000Z",
   },
@@ -180,5 +182,19 @@ describe("R-SW-07 group Plugins section", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(props.onRetryRoles).toHaveBeenCalledWith(roles);
     expect(props.onInstall).not.toHaveBeenCalled();
+  });
+});
+
+describe("R-SW-05 add a plugin from a link or folder in a group", () => {
+  it("R-SW-05 offers Add from GitHub or folder when the group can add plugins", () => {
+    const onAddNew = vi.fn();
+    open({ onAddNew });
+    fireEvent.click(screen.getByRole("button", { name: "Add from GitHub or folder" }));
+    expect(onAddNew).toHaveBeenCalledTimes(1);
+  });
+
+  it("R-SW-05 hides Add from GitHub or folder without a handler", () => {
+    open();
+    expect(screen.queryByRole("button", { name: "Add from GitHub or folder" })).toBeNull();
   });
 });

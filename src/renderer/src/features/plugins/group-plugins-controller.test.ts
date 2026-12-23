@@ -125,6 +125,11 @@ describe("R-SW-07 SLPC roles after the group is saved", () => {
     const port: PluginsHost = {
       list: async () => [],
       preview: async () => null,
+      previewGithub: unused,
+      agentInstall: unused,
+      agentUninstall: unused,
+      agentRetry: unused,
+      agentUsage: async () => [],
       add: unused,
       update: unused,
       remove: unused,

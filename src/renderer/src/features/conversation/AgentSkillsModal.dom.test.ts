@@ -4,7 +4,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgentSkillsModal } from "./AgentSkillsModal";
 
 vi.mock("../plugins/plugins-port", () => ({
-  desktopPluginsHost: () => ({ agentSkills: async () => [], list: async () => [] }),
+  desktopPluginsHost: () => ({
+    agentSkills: async () => [],
+    list: async () => [],
+    onChanged: () => () => undefined,
+  }),
 }));
 
 afterEach(cleanup);

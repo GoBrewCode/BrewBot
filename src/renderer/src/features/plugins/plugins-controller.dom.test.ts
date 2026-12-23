@@ -12,6 +12,11 @@ describe("R-SW-06 the groups of the selected plugin", () => {
     const host: PluginsHost = {
       list: async () => [],
       preview: unused,
+      previewGithub: unused,
+      agentInstall: unused,
+      agentUninstall: unused,
+      agentRetry: unused,
+      agentUsage: async () => [],
       add: unused,
       update: unused,
       remove: unused,

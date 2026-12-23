@@ -119,6 +119,7 @@ function withoutRepeats(rows: Rows): Rows {
     proactive_assistance: [],
     proactive_assistance_accounts: [],
     channel_plugins: [],
+    agent_plugins: [],
     slpc_channel_roles: [],
     slpc_intakes: [],
     slpc_interventions: [],

@@ -212,6 +212,7 @@ describe("BrewBotDatabase", () => {
       { version: 89 },
       { version: 90 },
       { version: 91 },
+      { version: 92 },
     ]);
     database.close();
   });
@@ -1578,6 +1579,7 @@ describe("BrewBotDatabase", () => {
       { version: 89 },
       { version: 90 },
       { version: 91 },
+      { version: 92 },
     ]);
     expect(migrated.connection.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
     migrated.close();
@@ -2042,6 +2044,7 @@ describe("BrewBotDatabase", () => {
       { version: 89 },
       { version: 90 },
       { version: 91 },
+      { version: 92 },
     ]);
     migrated.close();
   });
@@ -2191,6 +2194,7 @@ describe("BrewBotDatabase", () => {
       { version: 89 },
       { version: 90 },
       { version: 91 },
+      { version: 92 },
     ]);
     retried.close();
   });

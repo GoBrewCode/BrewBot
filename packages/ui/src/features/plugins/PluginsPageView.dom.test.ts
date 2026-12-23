@@ -13,6 +13,7 @@ const MANY: PluginSummary[] = Array.from({ length: 100 }, (_, index) => ({
   revision: 1,
   builtIn: false,
   sourcePath: `/d/${index + 1}`,
+  githubUrl: null,
   skills: [],
   updatedAt: "2026-12-20T09:00:00.000Z",
 }));
@@ -63,6 +64,7 @@ describe("R-SW-06 Plugins & skills page", () => {
       revision: 1,
       builtIn: false,
       sourcePath: `/d/${name}`,
+      githubUrl: null,
       skills: Array.from({ length: skillCount }, (_, index) => ({
         slug: `s${index}`,
         name: `s${index}`,

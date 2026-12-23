@@ -14,6 +14,7 @@ const PLUGIN: PluginSummary = {
   revision: 1,
   builtIn: false,
   sourcePath: "/Demo/plugins/writing-pack",
+  githubUrl: null,
   skills: [{ slug: "demo-draft", name: "demo-draft", description: "Draft a demo text." }],
   updatedAt: "2026-12-20T09:00:00.000Z",
 };

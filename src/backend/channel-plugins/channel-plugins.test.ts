@@ -448,3 +448,115 @@ describe("R-SW-04 group plugins reach the bots of the group", () => {
     expect(networkCalls).toBe(0);
   });
 });
+
+describe("R-SW-05 plugins installed on one bot", () => {
+  it("R-SW-05 installs a plugin on one bot only, and the group members keep theirs", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const plugin = await makePlugin("pack-own", ["alpha-skill"]);
+
+    await run(plugins.agentInstall("bot-peer", plugin.id, plugin.revision));
+
+    expect(await pluginSkillIds("bot-peer")).toEqual([`plugin:${plugin.id}:alpha-skill`]);
+    expect(await pluginSkillIds("bot-lead")).toEqual([]);
+    expect(store.agentPluginIds("bot-peer")).toEqual([plugin.id]);
+    expect(changes).toBeGreaterThan(0);
+  });
+
+  it("R-SW-05 keeps a group plugin on a bot that also has it alone, and removes it from the bot that only got it from the group", async () => {
+    addChannel("group-a", ["bot-lead", "bot-peer"]);
+    const plugin = await makePlugin("pack-union", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    await run(plugins.agentInstall("bot-lead", plugin.id, plugin.revision));
+
+    await run(plugins.uninstall("group-a", plugin.id));
+    expect(await pluginSkillIds("bot-lead")).toEqual([`plugin:${plugin.id}:alpha-skill`]);
+    expect(await pluginSkillIds("bot-peer")).toEqual([]);
+
+    await run(plugins.agentUninstall("bot-lead", plugin.id));
+    expect(await pluginSkillIds("bot-lead")).toEqual([]);
+  });
+
+  it("R-SW-05 keeps a plugin installed on a bot when the bot's own copy is removed but a group still has it", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const plugin = await makePlugin("pack-other-way", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    await run(plugins.agentInstall("bot-lead", plugin.id, plugin.revision));
+
+    await run(plugins.agentUninstall("bot-lead", plugin.id));
+
+    expect(await pluginSkillIds("bot-lead")).toEqual([`plugin:${plugin.id}:alpha-skill`]);
+    expect(store.agentPluginIds("bot-lead")).toEqual([]);
+  });
+
+  it("R-SW-05 lists a bot's own plugin as its own in forAgent, and a group plugin as not its own", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const groupPlugin = await makePlugin("pack-group", ["group-skill"]);
+    const ownPlugin = await makePlugin("pack-mine", ["mine-skill"]);
+    await run(plugins.install("group-a", groupPlugin.id, groupPlugin.revision));
+    await run(plugins.agentInstall("bot-lead", ownPlugin.id, ownPlugin.revision));
+
+    const found = await run(plugins.forAgent("bot-lead"));
+    const byPlugin = Object.fromEntries(found.map((skill) => [skill.pluginId, skill]));
+    expect(byPlugin[groupPlugin.id]).toMatchObject({
+      own: false,
+      error: null,
+      channels: [{ id: "group-a", name: "group-a" }],
+    });
+    expect(byPlugin[ownPlugin.id]).toMatchObject({ own: true, error: null, channels: [] });
+  });
+
+  it("R-SW-05 reports the reason of a failed bot plugin in forAgent and retries that bot alone", async () => {
+    const plugin = await makePlugin("pack-retry", ["alpha-skill"]);
+    await run(plugins.agentInstall("bot-peer", plugin.id, plugin.revision));
+    const before = networkCalls;
+
+    await run(plugins.agentRetry("bot-peer"));
+
+    expect(networkCalls).toBe(before);
+    const found = await run(plugins.forAgent("bot-peer"));
+    expect(found[0]).toMatchObject({ pluginId: plugin.id, own: true, error: null });
+  });
+
+  it("R-SW-05 counts a bot with its own plugin in usage and the members of a group that has it", async () => {
+    addChannel("group-a", ["bot-lead"]);
+    const plugin = await makePlugin("pack-usage", ["alpha-skill"]);
+    await run(plugins.install("group-a", plugin.id, plugin.revision));
+    await run(plugins.agentInstall("bot-qc", plugin.id, plugin.revision));
+
+    expect(plugins.usage(plugin.id)).toEqual(["group-a"]);
+    expect(plugins.agentUsage(plugin.id)).toEqual(["bot-lead", "bot-qc"]);
+    expect(store.wantedPluginIds("bot-qc")).toEqual([plugin.id]);
+  });
+
+  it("R-SW-05 updates the revision of a bot's own plugin and removes the plugin from the bot when the library removes it", async () => {
+    const plugin = await makePlugin("pack-life", ["alpha-skill"]);
+    await run(plugins.agentInstall("bot-peer", plugin.id, plugin.revision));
+
+    await editSource(plugin, "beta-skill", "Version two.");
+    const updated = await run(library.update(plugin.id));
+    await run(plugins.pluginUpdated(plugin.id, updated.revision));
+    expect(store.agentPluginIds("bot-peer")).toEqual([plugin.id]);
+    expect(db.prepare("SELECT revision FROM agent_plugins WHERE plugin_id = ?").get(plugin.id)).toEqual({
+      revision: String(updated.revision),
+    });
+
+    await run(plugins.pluginRemoved(plugin.id));
+    expect(store.agentPluginIds("bot-peer")).toEqual([]);
+    expect(await pluginSkillIds("bot-peer")).toEqual([]);
+  });
+
+  it("R-SW-05 deletes the plugin rows of a bot when the bot is deleted", async () => {
+    const plugin = await makePlugin("pack-delete-bot", ["alpha-skill"]);
+    await run(plugins.agentInstall("bot-peer", plugin.id, plugin.revision));
+
+    store.removeAgent("bot-peer");
+
+    expect(store.agentPluginIds("bot-peer")).toEqual([]);
+    expect(store.wantedPluginIds("bot-peer")).toEqual([]);
+  });
+
+  it("R-SW-05 checks that a bot is in the bot list before a bot plugin change", () => {
+    expect(plugins.hasAgent("bot-lead")).toBe(true);
+    expect(plugins.hasAgent("bot-unknown")).toBe(false);
+  });
+});

@@ -16,8 +16,10 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
+import { githubRepositoryClient } from "./github-skill-source";
 import { withQuotedFrontmatter } from "./local-skill-library";
 import { MANAGED_SKILL_SLUGS } from "./managed-skill-service";
+import { fetchGithubPlugin, type GithubPluginOrigin } from "./plugin-github-source";
 import { archiveDirectory, inspectArchive, MAX_BYTES, normalizedFiles, SKILL_FRONTMATTER } from "./skill-package";
 
 const logger = createBrewBotLogger("plugin-library");
@@ -30,6 +32,7 @@ const PLUGIN_RECORD = "plugin.json";
 const PLUGIN_ID = /^plugin-[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/u;
 const SKILL_SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/u;
 const REVISION_FOLDER = /^[1-9]\d*$/u;
+const STAGING_FOLDER = ".staging";
 const NAME_LIMIT = 80;
 const VERSION_LIMIT = 32;
 const DESCRIPTION_LIMIT = 1_000;
@@ -70,6 +73,7 @@ interface StoredPlugin extends Manifest {
   revision: number;
   builtIn: boolean;
   sourcePath: string | null;
+  github: GithubPluginOrigin | null;
   contentHash: string;
   excluded: string[];
   skills: StoredSkill[];
@@ -79,6 +83,7 @@ interface StoredPlugin extends Manifest {
 interface Draft {
   folder: ScannedFolder;
   createdAt: number;
+  github: GithubPluginOrigin | null;
 }
 
 export class PluginLibraryFailure extends Schema.TaggedError<PluginLibraryFailure>()("PluginLibraryFailure", {
@@ -93,6 +98,7 @@ export class PluginLibrary {
   constructor(
     readonly root: string,
     private readonly builtInRoot: string,
+    private readonly github = githubRepositoryClient((url, init) => fetch(url, init)),
   ) {}
 
   list(): Effect.Effect<PluginSummary[], PluginLibraryFailure> {
@@ -115,18 +121,35 @@ export class PluginLibrary {
   preview(folder: string): Effect.Effect<PluginPreview, PluginLibraryFailure> {
     return Effect.gen({ self: this }, function* () {
       this.expireDrafts();
-      const scanned = yield* scanFolder(folder);
-      const draftId = randomUUID();
-      this.#drafts.set(draftId, { folder: scanned, createdAt: Date.now() });
-      return {
-        draftId,
-        name: scanned.manifest.name,
-        version: scanned.manifest.version,
-        description: scanned.manifest.description,
-        sourcePath: scanned.root,
-        skills: scanned.skills.map(previewSkill),
-      };
+      return this.draftPreview(yield* scanFolder(folder), null);
     });
+  }
+
+  previewGithub(link: string): Effect.Effect<PluginPreview, PluginLibraryFailure> {
+    return Effect.gen({ self: this }, function* () {
+      this.expireDrafts();
+      const staging = join(this.root, STAGING_FOLDER, randomUUID());
+      return yield* Effect.gen({ self: this }, function* () {
+        yield* libIO(() => mkdir(staging, { recursive: true, mode: 0o700 }));
+        const origin = yield* Effect.mapError(fetchGithubPlugin(this.github, link, staging), (cause) =>
+          failure(messageOf(cause.cause)),
+        );
+        return this.draftPreview(yield* scanFolder(staging), origin);
+      }).pipe(Effect.ensuring(libIO(() => rm(staging, { recursive: true, force: true })).pipe(Effect.ignore)));
+    });
+  }
+
+  private draftPreview(scanned: ScannedFolder, github: GithubPluginOrigin | null): PluginPreview {
+    const draftId = randomUUID();
+    this.#drafts.set(draftId, { folder: scanned, createdAt: Date.now(), github });
+    return {
+      draftId,
+      name: scanned.manifest.name,
+      version: scanned.manifest.version,
+      description: scanned.manifest.description,
+      sourcePath: github?.url ?? scanned.root,
+      skills: scanned.skills.map(previewSkill),
+    };
   }
 
   add(input: AddPluginInput): Effect.Effect<PluginSummary, PluginLibraryFailure> {
@@ -144,8 +167,13 @@ export class PluginLibrary {
           if (!isPackaged(skill)) return yield* failure(sourceText("error.skill.pluginSkillBroken"));
           chosen.push(skill);
         }
-        const sourcePath = draft.folder.root;
-        if ((yield* readAll(this.root)).some((plugin) => plugin.sourcePath === sourcePath))
+        const sourcePath = draft.github ? null : draft.folder.root;
+        const existing = yield* readAll(this.root);
+        if (
+          existing.some((plugin) =>
+            draft.github ? plugin.github?.url === draft.github.url : plugin.sourcePath === sourcePath,
+          )
+        )
           return yield* failure(sourceText("error.skill.pluginAlreadyAdded"));
         const { manifest } = draft.folder;
         const record: StoredPlugin = {
@@ -154,6 +182,7 @@ export class PluginLibrary {
           revision: 1,
           builtIn: false,
           sourcePath,
+          github: draft.github,
           contentHash: contentHash(manifest, chosen),
           excluded: draft.folder.skills
             .filter((skill) => isPackaged(skill) && !picked.has(skill.path))
@@ -172,9 +201,13 @@ export class PluginLibrary {
     return this.serialize(
       Effect.gen({ self: this }, function* () {
         const current = yield* this.require(pluginId);
-        if (current.builtIn || current.sourcePath === null)
-          return yield* failure(sourceText("error.skill.pluginBuiltIn"));
-        const folder = yield* scanFolder(current.sourcePath);
+        const source = current.github
+          ? yield* this.scanGithub(current.github.url)
+          : current.sourcePath !== null && !current.builtIn
+            ? { folder: yield* scanFolder(current.sourcePath), github: null }
+            : null;
+        if (!source) return yield* failure(sourceText("error.skill.pluginBuiltIn"));
+        const { folder, github } = source;
         const present = new Set(folder.skills.map((skill) => skill.path));
         const excluded = new Set(current.excluded);
         const chosen = folder.skills.filter(isPackaged).filter((skill) => !excluded.has(skill.path));
@@ -185,6 +218,7 @@ export class PluginLibrary {
           ...current,
           ...folder.manifest,
           revision: current.revision + 1,
+          github: github ?? current.github,
           contentHash: hash,
           excluded: current.excluded.filter((path) => present.has(path)),
           skills: chosen.map(storedSkill),
@@ -272,6 +306,7 @@ export class PluginLibrary {
                 revision: (current?.revision ?? 0) + 1,
                 builtIn: true,
                 sourcePath: null,
+                github: null,
                 contentHash: hash,
                 excluded: [],
                 skills: packages.map(storedSkill),
@@ -283,6 +318,21 @@ export class PluginLibrary {
         }),
       ),
     );
+  }
+
+  private scanGithub(
+    url: string,
+  ): Effect.Effect<{ folder: ScannedFolder; github: GithubPluginOrigin }, PluginLibraryFailure> {
+    return Effect.gen({ self: this }, function* () {
+      const staging = join(this.root, STAGING_FOLDER, randomUUID());
+      return yield* Effect.gen({ self: this }, function* () {
+        yield* libIO(() => mkdir(staging, { recursive: true, mode: 0o700 }));
+        const origin = yield* Effect.mapError(fetchGithubPlugin(this.github, url, staging), (cause) =>
+          failure(messageOf(cause.cause)),
+        );
+        return { folder: yield* scanFolder(staging), github: origin };
+      }).pipe(Effect.ensuring(libIO(() => rm(staging, { recursive: true, force: true })).pipe(Effect.ignore)));
+    });
   }
 
   private expireDrafts(): void {
@@ -328,6 +378,7 @@ function summaryOf(record: StoredPlugin): PluginSummary {
     revision: record.revision,
     builtIn: record.builtIn,
     sourcePath: record.sourcePath,
+    githubUrl: record.github?.url ?? null,
     skills: record.skills.map(({ slug, name, description }) => ({ slug, name, description })),
     updatedAt: record.updatedAt,
   };
@@ -558,6 +609,7 @@ function parseRecord(text: string): StoredPlugin | null {
   if (!isDynamicRecord(value)) return null;
   const { id, name, version, description, revision, builtIn, sourcePath, contentHash, excluded, skills, updatedAt } =
     value;
+  const github = value.github === undefined ? null : parseGithubOrigin(value.github);
   if (
     !isString(id) ||
     !isString(name) ||
@@ -573,7 +625,8 @@ function parseRecord(text: string): StoredPlugin | null {
     !excluded.every(isString) ||
     !Array.isArray(skills) ||
     !skills.every(isStoredSkill) ||
-    !isString(updatedAt)
+    !isString(updatedAt) ||
+    github === undefined
   )
     return null;
   return {
@@ -584,11 +637,18 @@ function parseRecord(text: string): StoredPlugin | null {
     revision,
     builtIn,
     sourcePath,
+    github,
     contentHash,
     excluded,
     skills,
     updatedAt,
   };
+}
+
+function parseGithubOrigin(value: unknown): GithubPluginOrigin | null | undefined {
+  if (value === null) return null;
+  if (!isDynamicRecord(value) || !isString(value.url) || !isString(value.commit)) return undefined;
+  return { url: value.url, commit: value.commit };
 }
 
 function isStoredSkill(value: unknown): value is StoredSkill {

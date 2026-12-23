@@ -9,6 +9,7 @@ import type {
 export interface PluginsHost {
   list(): Promise<PluginSummary[]>;
   preview(): Promise<PluginPreview | null>;
+  previewGithub(link: string): Promise<PluginPreview>;
   add(input: AddPluginInput): Promise<PluginSummary>;
   update(pluginId: string): Promise<PluginSummary>;
   remove(pluginId: string): Promise<void>;
@@ -19,6 +20,10 @@ export interface PluginsHost {
   uninstall(channelId: string, pluginId: string): Promise<void>;
   retry(channelId: string, target?: { pluginId?: string; agentId?: string }): Promise<void>;
   agentSkills(agentId: string): Promise<AgentPluginSkill[]>;
+  agentInstall(agentId: string, pluginId: string): Promise<void>;
+  agentUninstall(agentId: string, pluginId: string): Promise<void>;
+  agentRetry(agentId: string): Promise<void>;
+  agentUsage(pluginId: string): Promise<string[]>;
   setRole(channelId: string, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null): Promise<void>;
   supervisor(): Promise<string | null>;
   onChanged(listener: () => void): () => void;
@@ -30,6 +35,7 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
   return {
     list: () => plugins().list(),
     preview: () => plugins().preview(),
+    previewGithub: (link) => plugins().previewGithub({ link }),
     add: (input) => plugins().add(input),
     update: (pluginId) => plugins().update({ pluginId }),
     remove: (pluginId) => plugins().remove({ pluginId }),
@@ -40,6 +46,10 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
     uninstall: (channelId, pluginId) => groups().uninstall({ channelId, pluginId }, serverId),
     retry: (channelId, target) => groups().retry({ channelId, ...target }, serverId),
     agentSkills: async (agentId) => (await groups().forAgent({ agentId }, serverId)).skills,
+    agentInstall: (agentId, pluginId) => groups().agentInstall({ agentId, pluginId }, serverId),
+    agentUninstall: (agentId, pluginId) => groups().agentUninstall({ agentId, pluginId }, serverId),
+    agentRetry: (agentId) => groups().agentRetry({ agentId }, serverId),
+    agentUsage: (pluginId) => groups().agentUsage({ pluginId }, serverId),
     setRole: (channelId, agentId, role) =>
       window.brewbot.slpcBoard.setRole({ channelId, agentId, role }, serverId).then(() => undefined),
     supervisor: async () => (await window.brewbot.slpcBoard.overview(serverId)).supervisorAgentId,

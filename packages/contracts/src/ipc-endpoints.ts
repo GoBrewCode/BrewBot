@@ -630,6 +630,7 @@ import type {
 import type { PasswordManagerConnectInput, PasswordManagerId, PasswordManagerStatus } from "./ipc-password-managers";
 import type {
   AddPluginInput,
+  AgentPluginChangeInput,
   AgentPluginInput,
   AgentPluginList,
   ChannelPluginChangeInput,
@@ -638,6 +639,7 @@ import type {
   ChannelPluginRetryInput,
   ChannelPluginUsageInput,
   PluginIdInput,
+  PluginLinkInput,
   PluginPreview,
   PluginSummary,
 } from "./ipc-plugins";
@@ -2559,6 +2561,7 @@ export const IPC_ENDPOINTS = {
     list: request<undefined, PluginSummary[]>()("plugins:list"),
     get: request<PluginIdInput, PluginSummary>()("plugins:get"),
     preview: request<undefined, PluginPreview | null>()("plugins:preview"),
+    previewGithub: request<PluginLinkInput, PluginPreview>()("plugins:preview-github"),
     add: request<AddPluginInput, PluginSummary>()("plugins:add"),
     update: request<PluginIdInput, PluginSummary>()("plugins:update"),
     remove: request<PluginIdInput, void>()("plugins:remove"),
@@ -2570,6 +2573,10 @@ export const IPC_ENDPOINTS = {
     uninstall: scopedRequest<ChannelPluginChangeInput, void>()("channel-plugins:uninstall"),
     retry: scopedRequest<ChannelPluginRetryInput, void>()("channel-plugins:retry"),
     forAgent: scopedRequest<AgentPluginInput, AgentPluginList>()("channel-plugins:for-agent"),
+    agentInstall: scopedRequest<AgentPluginChangeInput, void>()("channel-plugins:agent-install"),
+    agentUninstall: scopedRequest<AgentPluginChangeInput, void>()("channel-plugins:agent-uninstall"),
+    agentRetry: scopedRequest<AgentPluginInput, void>()("channel-plugins:agent-retry"),
+    agentUsage: scopedRequest<ChannelPluginUsageInput, string[]>()("channel-plugins:agent-usage"),
   },
   marketplace: {
     takePendingListing: request<undefined, MarketplaceListingLink | null>()("marketplace:take-pending-listing"),

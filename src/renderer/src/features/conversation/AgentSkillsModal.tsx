@@ -39,6 +39,7 @@ import { desktopAnalytics } from "../../analytics";
 import { SkillPreview } from "../../components/SkillPreview";
 import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPort } from "../../skills-port";
 import { useChannels } from "../channels/channels-context";
+import { AgentPluginsPanel } from "../plugins/AgentPluginsPanel";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { LocalSkillsLibrary } from "./LocalSkillsLibrary";
 
@@ -123,6 +124,14 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
   let confirmationTrigger: HTMLButtonElement | undefined;
   const skillsMode = () => props.skillsMode ?? "mutable";
   const mutable = () => skillsMode() === "mutable" || skillsMode() === "host";
+  const pluginsPanel = () => (
+    <AgentPluginsPanel
+      agentId={props.agentId}
+      serverId={props.serverId}
+      canEdit={mutable()}
+      onChanged={() => void loadSkills(false)}
+    />
+  );
   const localLibrary = () => skillsMode() === "mutable";
   const calls = () => props.calls ?? agentSkillCalls(skillsMode() === "host" ? props.serverId : undefined);
   const catalogCalls = () => (props.catalog === undefined ? skillsPort().skills : props.catalog);
@@ -541,6 +550,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
                                   when={visibleSkills().length > 0}
                                   fallback={
                                     <div class="agent-skill-empty t-page" data-page-id="1">
+                                      {pluginsPanel()}
                                       <p class="agent-memory-state">
                                         {filter() === "enabled" ? t("skill.emptyEnabled") : t("skill.emptyAssigned")}
                                       </p>
@@ -558,6 +568,7 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
                                     data-page-id="1"
                                     onScroll={scrollFades.measure}
                                   >
+                                    {pluginsPanel()}
                                     <Show when={pluginRows().length > 0}>
                                       <AgentPluginSkillRows
                                         rows={pluginRows()}

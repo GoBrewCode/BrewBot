@@ -7,6 +7,7 @@ export const BUILT_IN_SLPC_PLUGIN_ID = "slpc";
 const PLUGIN_SKILL_ID_PREFIX = "plugin:";
 const PLUGIN_PATH_LIMIT = 1_000;
 const PLUGIN_SKILL_LIMIT = 500;
+const PLUGIN_LINK_LIMIT = 1_000;
 
 export interface PluginSkillSummary {
   slug: string;
@@ -22,6 +23,7 @@ export interface PluginSummary {
   revision: number;
   builtIn: boolean;
   sourcePath: string | null;
+  githubUrl: string | null;
   skills: PluginSkillSummary[];
   updatedAt: string;
 }
@@ -49,6 +51,15 @@ export interface AddPluginInput {
 }
 
 export interface PluginIdInput {
+  pluginId: string;
+}
+
+export interface PluginLinkInput {
+  link: string;
+}
+
+export interface AgentPluginChangeInput {
+  agentId: string;
   pluginId: string;
 }
 
@@ -83,6 +94,14 @@ export function isPluginIdInput(value: unknown): value is PluginIdInput {
   return isDynamicRecord(value) && isIdentifier(value.pluginId);
 }
 
+export function isPluginLinkInput(value: unknown): value is PluginLinkInput {
+  return isDynamicRecord(value) && isBoundedString(value.link, PLUGIN_LINK_LIMIT);
+}
+
+export function isAgentPluginChangeInput(value: unknown): value is AgentPluginChangeInput {
+  return isDynamicRecord(value) && isIdentifier(value.agentId) && isIdentifier(value.pluginId);
+}
+
 export function isPluginSummary(value: unknown): value is PluginSummary {
   return (
     isDynamicRecord(value) &&
@@ -93,6 +112,7 @@ export function isPluginSummary(value: unknown): value is PluginSummary {
     isNumber(value.revision) &&
     isBoolean(value.builtIn) &&
     isNullableBoundedString(value.sourcePath, PLUGIN_PATH_LIMIT) &&
+    isNullableBoundedString(value.githubUrl, PLUGIN_PATH_LIMIT) &&
     Array.isArray(value.skills) &&
     value.skills.every(isPluginSkillSummary) &&
     isString(value.updatedAt)
@@ -177,6 +197,8 @@ export interface AgentPluginSkill {
   version: number;
   state: "installed" | "modified" | "needs-repair";
   channels: { id: string; name: string }[];
+  own: boolean;
+  error: string | null;
 }
 
 export interface AgentPluginList {
@@ -248,6 +270,8 @@ function isAgentPluginSkill(value: unknown): value is AgentPluginSkill {
     isNumber(value.version) &&
     isOneOf(["installed", "modified", "needs-repair"] as const, value.state) &&
     Array.isArray(value.channels) &&
-    value.channels.every((channel) => isDynamicRecord(channel) && isIdentifier(channel.id) && isString(channel.name))
+    value.channels.every((channel) => isDynamicRecord(channel) && isIdentifier(channel.id) && isString(channel.name)) &&
+    isBoolean(value.own) &&
+    isNullableBoundedString(value.error, 1_000)
   );
 }

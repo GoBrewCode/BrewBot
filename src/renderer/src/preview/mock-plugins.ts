@@ -11,6 +11,7 @@ const BUILT_IN: PluginSummary = {
   revision: 3,
   builtIn: true,
   sourcePath: null,
+  githubUrl: null,
   skills: [
     { slug: "slpc-planning", name: "slpc-planning", description: "Plan work across bots." },
     { slug: "slpc-review", name: "slpc-review", description: "Review a candidate." },
@@ -25,6 +26,7 @@ const RESEARCH_PACK: PluginSummary = {
   revision: 2,
   builtIn: false,
   sourcePath: "/Users/demo/plugins/research-pack",
+  githubUrl: null,
   skills: [{ slug: "demo-notes", name: "demo-notes", description: "Take demo notes." }],
   updatedAt: UPDATED_AT,
 };
@@ -36,6 +38,7 @@ const WRITING_PACK: PluginSummary = {
   revision: 1,
   builtIn: false,
   sourcePath: "/Users/demo/plugins/writing-pack",
+  githubUrl: "https://github.com/demo-owner/demo-plugins/tree/main/writing-pack",
   skills: [{ slug: "demo-draft", name: "demo-draft", description: "Draft a demo text." }],
   updatedAt: UPDATED_AT,
 };
@@ -56,6 +59,22 @@ export function mockPlugins(): BrewBotDesktopApi["plugins"] {
       skills: [
         {
           path: "/Demo/plugins/writing-pack/demo-draft",
+          slug: "demo-draft",
+          name: "demo-draft",
+          description: "Draft a demo text.",
+          problem: null,
+        },
+      ],
+    }),
+    previewGithub: async () => ({
+      draftId: "draft-demo-github-pack",
+      name: WRITING_PACK.name,
+      version: WRITING_PACK.version,
+      description: WRITING_PACK.description,
+      sourcePath: WRITING_PACK.githubUrl ?? "",
+      skills: [
+        {
+          path: "demo-draft",
           slug: "demo-draft",
           name: "demo-draft",
           description: "Draft a demo text.",
@@ -112,5 +131,9 @@ export function mockChannelPlugins(emit: () => void): BrewBotDesktopApi["channel
     uninstall: async ({ channelId, pluginId }) => change(channelId, pluginId, false),
     retry: async () => emit(),
     forAgent: async () => ({ skills: [] }),
+    agentInstall: async () => emit(),
+    agentUninstall: async () => emit(),
+    agentRetry: async () => emit(),
+    agentUsage: async () => [],
   };
 }
