@@ -121,17 +121,16 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
   const detail = () => props.detail();
   const item = () => detail().item;
   const [draft, setDraft] = createStore<SlpcDetailDraft>(draftFromItem(item()));
-  const [holder, setHolder] = createStore({
-    agentId: item().assigneeAgentId ?? "",
-    name: item().assigneeLabel ?? "",
+  const holderOf = (source: SlpcWorkItem) => ({
+    agentId: source.assigneeAgentId ?? "",
+    name: source.assigneeLabel ?? "",
   });
+  const [holder, setHolder] = createStore(holderOf(item()));
   const draftTouched = new Set<keyof SlpcDetailDraft>();
-  const holderTouched = new Set<"agentId" | "name">();
+  let holderTouched = false;
   function edit<K extends keyof SlpcDetailDraft>(key: K, value: SlpcDetailDraft[K]) {
     draftTouched.add(key);
-    setDraft((d) => {
-      d[key] = value;
-    });
+    takeOver(key, value);
   }
   function takeOver<K extends keyof SlpcDetailDraft>(key: K, value: SlpcDetailDraft[K]) {
     setDraft((d) => {
@@ -139,7 +138,7 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
     });
   }
   function editHolder(key: "agentId" | "name", value: string) {
-    holderTouched.add(key);
+    holderTouched = true;
     setHolder((d) => {
       d[key] = value;
     });
@@ -152,11 +151,10 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
     for (const key of DRAFT_KEYS) {
       if (!draftTouched.has(key)) takeOver(key, fresh[key]);
     }
-    if (!holderTouched.has("agentId")) {
-      editHolder("agentId", next.assigneeAgentId ?? "");
-    }
-    if (!holderTouched.has("name")) {
-      editHolder("name", next.assigneeLabel ?? "");
+    if (!holderTouched) {
+      setHolder((d) => {
+        Object.assign(d, holderOf(next));
+      });
     }
   });
   const change = () => buildUpdateChange(item(), draft);
@@ -183,10 +181,19 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
     event.preventDefault();
     const next = change();
     if (props.busy || next === null || !canSaveDetail(draft)) return;
-    const sent = [...draftTouched];
+    const sent = [...draftTouched].map((key) => [key, draft[key]] as const);
     void Promise.resolve(props.onApply(next)).then((result) => {
       if (result === null || result === undefined) return;
-      for (const key of sent) draftTouched.delete(key);
+      for (const [key, value] of sent) {
+        if (draft[key] === value) draftTouched.delete(key);
+      }
+    });
+  };
+  const assign = () => {
+    const { agentId, name } = holder;
+    void Promise.resolve(props.onApply(buildAssignChange(item().id, agentId || null, name))).then((result) => {
+      if (result === null || result === undefined) return;
+      if (holder.agentId === agentId && holder.name === name) holderTouched = false;
     });
   };
 
@@ -361,12 +368,7 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
         <Field label={t("slpcBoard.field.holderName")}>
           <Input value={holder.name} onValueChange={(value) => editHolder("name", value)} />
         </Field>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={props.busy}
-          onClick={() => props.onApply(buildAssignChange(item().id, holder.agentId || null, holder.name))}
-        >
+        <Button variant="outline" size="sm" disabled={props.busy} onClick={assign}>
           {t("slpcBoard.field.holder.assign")}
         </Button>
       </section>

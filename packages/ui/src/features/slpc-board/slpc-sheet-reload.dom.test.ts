@@ -163,6 +163,45 @@ describe("R-UI-09 a board change keeps the edit form", () => {
     expect(after[after.length - 1]).toHaveProperty("value", "Pending note");
   });
 
+  it("R-UI-09 an untouched assignee follows every reload, and a typed one stays until it is assigned", async () => {
+    const holderName = () => screen.getByRole("textbox", { name: /outside|name/i });
+    const onApply = vi.fn(async () => ({ itemId: 7, item: null }));
+    const { setCurrent } = mount(detail(BASE), onApply);
+    for (const label of ["First", "Second"]) {
+      setCurrent(detail(later({ assigneeLabel: label })));
+      await tick();
+      expect(holderName()).toHaveProperty("value", label);
+    }
+    fireEvent.input(holderName(), { target: { value: "Typed" } });
+    await tick();
+    setCurrent(detail(later({ assigneeLabel: "Third" })));
+    await tick();
+    expect(holderName()).toHaveProperty("value", "Typed");
+    fireEvent.click(screen.getByRole("button", { name: "Assign" }));
+    await tick();
+    setCurrent(detail(later({ assigneeLabel: "Fourth" })));
+    await tick();
+    expect(holderName()).toHaveProperty("value", "Fourth");
+  });
+
+  it("R-UI-09 text typed while a save runs survives the reload after it", async () => {
+    let finish: (value: unknown) => void = () => undefined;
+    const { setCurrent } = mount(
+      detail(BASE),
+      vi.fn(() => new Promise((resolve) => (finish = resolve))),
+    );
+    fireEvent.input(descriptionBox(), { target: { value: "Saved" } });
+    await tick();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.input(descriptionBox(), { target: { value: "Saved and more" } });
+    await tick();
+    finish({ itemId: 7, item: null });
+    await tick();
+    setCurrent(detail(later({ description: "Saved" })));
+    await tick();
+    expect(descriptionBox().value).toBe("Saved and more");
+  });
+
   it("R-UI-09 another item starts with a clean form", async () => {
     const { setCurrent } = mount(detail(BASE));
 
