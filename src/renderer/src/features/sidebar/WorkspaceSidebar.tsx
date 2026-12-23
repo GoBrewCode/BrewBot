@@ -7,7 +7,6 @@ import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
 import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
-import { SidebarMobileAppCard } from "@brewbot/ui/features/sidebar/SidebarMobileAppCard";
 import { type SidebarPromoCard, SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import { sidebarChannelWaits } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
@@ -58,7 +57,6 @@ import { createSidebarAlertCards, SidebarAlertCards } from "./SidebarAlertCards"
 import { ServerUpgradeOffer } from "./server-upgrade-offer";
 import { useSidebar } from "./sidebar-context";
 
-const MOBILE_APP_DISMISSED_STORAGE_KEY = "openbot:mobile-app-card-dismissed";
 const CHROME_EXTENSION_DISMISSED_STORAGE_KEY = "openbot:chrome-extension-card-dismissed";
 
 export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
@@ -89,7 +87,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   );
   const { openServerSettings, serverSettingsOpen } = useServerSettings();
   const serverActions = useServerActions();
-  const { openMobileInstall, setSkillsMarketplaceOpen } = useSettings();
+  const { setSkillsMarketplaceOpen } = useSettings();
   const {
     agentList,
     agentListConnecting,
@@ -164,9 +162,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     reorderSidebarPeople,
   } = useSidebar();
   const folderPinsSupported = () => activeServerSupportsCapability(SIDEBAR_FOLDER_PINS_CAPABILITY);
-  const [mobileAppDismissed, setMobileAppDismissed] = createSignal(
-    window.localStorage.getItem(MOBILE_APP_DISMISSED_STORAGE_KEY) === "true",
-  );
   const orderedAgents = createMemo(() =>
     sidebarAgentOrder(agentList(), {
       layout: sidebarLayout(),
@@ -191,22 +186,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         onDismiss={() => {
           window.localStorage.setItem(CHROME_EXTENSION_DISMISSED_STORAGE_KEY, "true");
           setChromeExtensionDismissed(true);
-        }}
-      />
-    ),
-  };
-  const mobileAppPromoCard: SidebarPromoCard = {
-    id: "mobile-app",
-    get label() {
-      return t("sidebar.mobileApp.pocketTitle");
-    },
-    content: () => (
-      <SidebarMobileAppCard
-        agents={orderedAgents()}
-        onInstall={(phone) => openMobileInstall(phone)}
-        onDismiss={() => {
-          window.localStorage.setItem(MOBILE_APP_DISMISSED_STORAGE_KEY, "true");
-          setMobileAppDismissed(true);
         }}
       />
     ),
@@ -236,10 +215,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const promoCards = createMemo(() => [
     ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
     ...(chromeExtensionCardShown() ? [chromeExtensionCard] : []),
-    ...(!mobileAppDismissed() &&
-    serverActions.allServers().some((server) => server.kind === "local" || server.mobileConnectAvailable)
-      ? [mobileAppPromoCard]
-      : []),
   ]);
   const communityCard = createCommunityCardVisibility();
   const alertCards = createSidebarAlertCards(activeServer, serverSettingsOpen);
@@ -357,7 +332,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
                 onInstallServer: serverActions.addMenuInstallServer(),
                 addCreatesServer: serverActions.addCreatesServer(),
                 hiddenServers: serverActions.hiddenServers(),
-                credits: windowPage.creditsMenu(),
                 wrapped: wrapped.entry(),
                 ...serverActions.callbacks,
               }

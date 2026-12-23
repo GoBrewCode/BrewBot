@@ -319,7 +319,7 @@ const SECTION_ROWS: Partial<Record<Section, readonly AppTextKey[]>> = {
   ],
   providers: ["provider.settings.accounts", "provider.account.add"],
   storage: ["settings.backgroundProcesses.title"],
-  "google-apps": ["settings.googleApps.limit.title", "settings.googleApps.balance.title"],
+  "google-apps": ["settings.googleApps.limit.title"],
   experimental: [
     "server.settings.experimentalCrm",
     "server.settings.experimentalSlpcBoard",

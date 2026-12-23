@@ -1,9 +1,7 @@
 import { DEFAULT_TEAM_MEMBER_LIMIT } from "@brewbot/contracts/input-limits";
-import { LICENSE_INCLUDED_USERS, licenseMonthlyCredits } from "@brewbot/contracts/license";
 import { ArrowRight, Button, Dialog, Heart, UsersRound } from "@brewbot/ui";
 import { createUniqueId } from "solid-js";
 import { useText } from "../../text";
-import { CreditIcon } from "../credits/CreditIcon";
 import "./license-reminder.css";
 
 function LicenseHands() {
@@ -70,17 +68,6 @@ export function LicenseReminderDialog(props: { onDismiss: (method: DismissMethod
                     {t("billing.license.reminder.serverTitle", { limit: format.number(DEFAULT_TEAM_MEMBER_LIMIT) })}
                   </strong>
                   {t("billing.license.reminder.server")}
-                </div>
-              </li>
-              <li>
-                <CreditIcon />
-                <div>
-                  <strong>{t("billing.license.reminder.creditsTitle")}</strong>
-                  {t("billing.license.reminder.credits", {
-                    starter: format.number(licenseMonthlyCredits("starter", 1)),
-                    team: format.number(licenseMonthlyCredits("team", LICENSE_INCLUDED_USERS)),
-                    people: format.number(LICENSE_INCLUDED_USERS),
-                  })}
                 </div>
               </li>
               <li>

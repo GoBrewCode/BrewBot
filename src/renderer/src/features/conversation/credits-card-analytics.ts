@@ -30,15 +30,6 @@ async function trackedStep<T>(
 function trackedCreditsHold(hold: CreditsHoldControls, serverKind: () => CreditsCardServerKind): CreditsHoldControls {
   return {
     ...hold,
-    buy: () => {
-      desktopAnalytics.track("credits_card_action", {
-        card: "hold",
-        action: "buy",
-        server_kind: serverKind(),
-        result: "succeeded",
-      });
-      hold.buy();
-    },
     respond: (approval, action) =>
       trackedStep(
         { card: "hold", action, server_kind: serverKind() },

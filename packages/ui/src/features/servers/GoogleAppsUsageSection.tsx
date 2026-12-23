@@ -1,4 +1,3 @@
-import type { ServerCreditBalances } from "@brewbot/contracts/credits";
 import {
   GOOGLE_APPS,
   GOOGLE_APPS_DEFAULT_LIMIT,
@@ -62,19 +61,16 @@ type BarPart = (typeof BAR_PARTS)[number];
 
 export interface GoogleAppsUsageSectionProps {
   usage: GoogleAppsUsage | null;
-  balances: ServerCreditBalances | null;
   loading: boolean;
   error: string | null;
   disabled?: boolean;
   now?: number;
   onRetry?: () => void;
-  onBuy?: (() => void) | undefined;
   onSetLimit: (limitCredits: number | null) => void;
 }
 
 interface UsagePlan {
   usage: GoogleAppsUsage;
-  balances: ServerCreditBalances | null;
   monthStart: number;
   lastDay: number;
   used: number;
@@ -82,32 +78,23 @@ interface UsagePlan {
   paidCalls: number;
   limitOn: boolean;
   limit: number;
-  fundedCalls: number;
   pacedCalls: number;
   pacedCredits: number;
   limitTooLow: boolean;
   outOfCredits: boolean;
   limitReached: boolean;
-  balanceShort: boolean;
-  balanceEndDay: number;
 }
 
-function planUsage(usage: GoogleAppsUsage, balances: ServerCreditBalances | null, now: number): UsagePlan {
-  const balance = balances ? Math.floor(balances.server) + Math.floor(balances.personal ?? 0) : null;
-  const { monthStart, days, perDay, pacedCalls } = googleAppsPace(usage, now);
+function planUsage(usage: GoogleAppsUsage, now: number): UsagePlan {
+  const { monthStart, days, pacedCalls } = googleAppsPace(usage, now);
   const used = googleAppsCallTotal(usage.calls);
   const free = usage.freeCalls;
   const perCredit = usage.callsPerCredit;
   const pacedCredits = Math.ceil(Math.max(0, pacedCalls - free) / perCredit);
   const limitOn = usage.limitCredits !== null;
   const limit = usage.limitCredits ?? 0;
-  const fundedCalls =
-    balance === null ? Number.POSITIVE_INFINITY : free + (usage.paidCredits + Math.max(0, balance)) * perCredit;
-  const limitReached = googleAppsLimitReached(usage);
-  const outOfCredits = usage.stopped === "credits";
   return {
     usage,
-    balances,
     monthStart,
     lastDay: days,
     used,
@@ -115,15 +102,11 @@ function planUsage(usage: GoogleAppsUsage, balances: ServerCreditBalances | null
     paidCalls: Math.max(0, used - free),
     limitOn,
     limit,
-    fundedCalls,
     pacedCalls,
     pacedCredits,
     limitTooLow: limitOn && pacedCredits > limit,
-    outOfCredits,
-    limitReached,
-    balanceShort:
-      !limitReached && !outOfCredits && balance !== null && pacedCredits - usage.paidCredits > Math.max(0, balance),
-    balanceEndDay: perDay > 0 ? Math.min(days, Math.max(1, Math.ceil(fundedCalls / perDay))) : days,
+    outOfCredits: usage.stopped === "credits",
+    limitReached: googleAppsLimitReached(usage),
   };
 }
 
@@ -155,8 +138,8 @@ function MonthBar(props: { plan: UsagePlan; disabled: boolean; onSetLimit: (limi
   const [active, setActive] = createSignal<BarPart | null>(null);
   const free = () => props.plan.usage.freeCalls;
   const limitCalls = () => free() + props.plan.limit * props.plan.usage.callsPerCredit;
-  const limitBinds = () => props.plan.limitOn && limitCalls() <= props.plan.fundedCalls;
-  const ceiling = () => Math.min(props.plan.limitOn ? limitCalls() : Number.POSITIVE_INFINITY, props.plan.fundedCalls);
+  const limitBinds = () => props.plan.limitOn;
+  const ceiling = () => (props.plan.limitOn ? limitCalls() : Number.POSITIVE_INFINITY);
   const base = () => Math.max(props.plan.pacedCalls, props.plan.used, free());
   const limitShown = () => props.plan.limitOn && limitCalls() <= base() * LIMIT_SCALE_REACH;
   const scale = () => Math.max(base(), limitShown() ? limitCalls() : 0);
@@ -267,53 +250,6 @@ function MonthBar(props: { plan: UsagePlan; disabled: boolean; onSetLimit: (limi
         </Show>
       </div>
     </div>
-  );
-}
-
-function BalanceRow(props: { plan: UsagePlan; balances: ServerCreditBalances; onBuy?: (() => void) | undefined }) {
-  const text = useUsageText();
-  const low = () => props.plan.outOfCredits || props.plan.balanceShort;
-  const personal = () => props.balances.personal !== null;
-  const title = () => (personal() ? text.t("billing.credits.yours") : text.t("settings.googleApps.balance.title"));
-  const description = () => {
-    if (props.plan.outOfCredits) return text.t("settings.googleApps.balance.empty");
-    if (!props.plan.balanceShort)
-      return text.t("settings.googleApps.balance.enough", { month: text.month(props.plan) });
-    return text.t("settings.googleApps.balance.runsOut", {
-      date: text.day(props.plan, props.plan.balanceEndDay),
-    });
-  };
-  return (
-    <>
-      <Show when={personal() && props.balances.server > 0}>
-        <Item class="settings-modal-row">
-          <ItemContent>
-            <ItemTitle>{text.t("settings.googleApps.balance.title")}</ItemTitle>
-          </ItemContent>
-          <ItemActions class="google-apps-balance">
-            <span class="google-apps-balance-value">{text.credits(props.balances.server)}</span>
-          </ItemActions>
-        </Item>
-      </Show>
-      <Item class="settings-modal-row">
-        <ItemContent>
-          <ItemTitle>{title()}</ItemTitle>
-          <ItemDescription>{description()}</ItemDescription>
-        </ItemContent>
-        <ItemActions class="google-apps-balance">
-          <span class="google-apps-balance-value" data-tone={low() ? "low" : undefined}>
-            {text.credits(props.balances.personal ?? props.balances.server)}
-          </span>
-          <Show when={props.onBuy}>
-            {(buy) => (
-              <Button type="button" size="sm" variant={low() ? "default" : "outline"} onClick={() => buy()()}>
-                {text.t("billing.credits.buy")}
-              </Button>
-            )}
-          </Show>
-        </ItemActions>
-      </Item>
-    </>
   );
 }
 
@@ -460,7 +396,7 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
   );
   const plan = createMemo((previous?: UsagePlan | null) => {
     const usage = props.usage;
-    return usage ? planUsage(usage, props.balances, props.now ?? Date.now()) : (previous ?? null);
+    return usage ? planUsage(usage, props.now ?? Date.now()) : (previous ?? null);
   });
   const disabled = () => props.disabled === true;
   return (
@@ -525,9 +461,6 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
                     <MonthBar plan={current()} disabled={disabled()} onSetLimit={props.onSetLimit} />
                   </ItemContent>
                 </Item>
-                <Show when={current().balances}>
-                  {(balances) => <BalanceRow plan={current()} balances={balances()} onBuy={props.onBuy} />}
-                </Show>
                 <LimitRows
                   plan={current()}
                   disabled={disabled()}

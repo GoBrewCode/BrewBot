@@ -1,8 +1,5 @@
-import type { CreditsState } from "@brewbot/contracts/credits";
 import type { MachineMetrics } from "@brewbot/contracts/ipc";
 import { accountUsageProviderRows } from "@brewbot/ui/features/account/account-usage-view";
-import { createRailCreditMove, creditsRailMenu } from "@brewbot/ui/features/credits/credits-store";
-import { RailMoveCreditsDialog } from "@brewbot/ui/features/credits/MoveCreditsDialog";
 import { ServerMenu } from "@brewbot/ui/features/servers/ServerMenu";
 import { HelpMenu } from "@brewbot/ui/features/updates/HelpMenu";
 import {
@@ -16,10 +13,9 @@ import {
   type PageRailProps,
 } from "@brewbot/ui/features/window/PageRail";
 import { useText } from "@brewbot/ui/text";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { createMockCredits } from "../src/preview/mock-credits";
 import { railPinnedPages } from "../src/rail-pins";
 import { STORY_SERVERS } from "./fixtures";
 
@@ -164,32 +160,12 @@ const lowCredits: MediaCreditsRailRow[] = [
   { key: "higgsfield", provider: "higgsfield", name: "Higgsfield", available: 0, quota: null },
 ];
 
-const creditTeam = [{ kind: "remote", id: "team", active: true }] as const;
-
-function previewWallet(balance: number, name?: string) {
-  const state: CreditsState = {
-    available: true,
-    currency: "eur",
-    currencies: ["eur"],
-    balance: name ? 0 : balance,
-    servers: name ? [{ serverId: "team", name, role: "owner", balance }] : [],
-  };
-  return creditsRailMenu({ state, onRefresh: fn() }, creditTeam);
-}
-
 function RailPreview(props: {
   updateReady?: boolean;
   logo?: PageRailProps["logo"];
   customAgentUsage?: readonly CustomAgentUsageRailRow[];
   usageRows?: PageRailProps["usageRows"];
   mediaCredits?: readonly MediaCreditsRailRow[];
-  creditBalance?: number | undefined;
-  creditWallet?: PageRailProps["creditWallet"];
-  creditAgents?: boolean;
-  creditAsk?: boolean;
-  creditMove?: boolean;
-  creditWalletName?: string | undefined;
-  onCreditMove?: PageRailProps["onCreditMove"];
   hiddenItems?: readonly PageRailHideableItem[];
   crm?: boolean;
   slpcBoard?: boolean;
@@ -200,8 +176,6 @@ function RailPreview(props: {
   const [pinned, setPinned] = createSignal<readonly PageRailPinnablePage[]>(
     railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, props.crm ? { crm: true } : {}),
   );
-  const [creditAgents, setCreditAgents] = createSignal(props.creditAgents);
-  const [creditAsk, setCreditAsk] = createSignal(props.creditAsk);
   const [hidden, setHidden] = createSignal<readonly PageRailHideableItem[]>(props.hiddenItems ?? []);
   const [paceShown, setPaceShown] = createSignal<readonly string[]>([]);
   function crmAction(): (() => void) | undefined {
@@ -215,15 +189,6 @@ function RailPreview(props: {
   function slpcBoardAction(): (() => void) | undefined {
     if (!props.slpcBoard) return undefined;
     return () => setCurrent("slpcBoard");
-  }
-  const wallet = createMemo(
-    () =>
-      props.creditWallet ??
-      (props.creditBalance === undefined ? null : previewWallet(props.creditBalance, props.creditWalletName)),
-  );
-  function creditsAction(): (() => void) | undefined {
-    if (!wallet()) return undefined;
-    return () => setCurrent("credits");
   }
   return (
     <div class="app-window" style={{ height: "100vh" }}>
@@ -261,13 +226,6 @@ function RailPreview(props: {
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
           onSlpcBoard={slpcBoardAction()}
-          onCredits={creditsAction()}
-          creditWallet={wallet()}
-          creditAgents={creditAgents()}
-          onCreditAgentsChange={creditAgents() === undefined ? undefined : setCreditAgents}
-          creditAsk={creditAsk()}
-          onCreditAskChange={creditAsk() === undefined ? undefined : setCreditAsk}
-          onCreditMove={props.onCreditMove ?? (props.creditMove ? fn() : undefined)}
           hiddenItems={hidden()}
           onHiddenChange={(item, hide) =>
             setHidden((items) => (hide ? [...items, item] : items.filter((other) => other !== item)))
@@ -305,34 +263,6 @@ function RailPreview(props: {
         />
       </div>
     </div>
-  );
-}
-
-function CreditMovePreview(props: { personal: number; server: number }) {
-  const calls = createMockCredits({
-    balance: props.personal,
-    servers: [{ serverId: "team", name: "BrewBot team", role: "owner", balance: props.server }],
-  });
-  const [state, setState] = createSignal<CreditsState | null>(null);
-  void calls.getState().then(setState);
-  const wallet = createMemo(() => creditsRailMenu({ state: state(), onRefresh: fn() }, creditTeam));
-  const creditMove = createRailCreditMove(wallet);
-  return (
-    <>
-      <RailPreview creditWallet={wallet()} creditAgents creditAsk onCreditMove={creditMove.open} />
-      <Show when={creditMove.current()}>
-        {(move) => (
-          <RailMoveCreditsDialog
-            calls={() => calls}
-            credits={move().credits}
-            server={move().server}
-            direction={move().direction}
-            onChange={setState}
-            onClose={creditMove.close}
-          />
-        )}
-      </Show>
-    </>
   );
 }
 
@@ -375,48 +305,8 @@ export const DesktopLogo: Story = {
   args: { logo: { variant: "production" } },
 };
 
-export const Credits: Story = {
-  args: { creditBalance: 1250 },
-};
-
-export const CreditsAdmin: Story = {
-  args: {
-    creditBalance: 1250,
-    creditAgents: true,
-    creditAsk: true,
-    creditMove: true,
-    creditWalletName: "Studio server",
-  },
-};
-
-export const CreditsMember: Story = {
-  args: { creditBalance: 1250, creditAsk: false },
-};
-
-export const CreditsHundredThousand: Story = {
-  args: {
-    creditBalance: 100_000,
-    creditAgents: true,
-    creditAsk: true,
-    creditMove: true,
-    creditWalletName: "BrewBot team",
-  },
-};
-
-export const CreditsMove: Story = {
-  render: () => <CreditMovePreview personal={100_000} server={1_799.5} />,
-};
-
-export const CreditsAgentsOff: Story = {
-  args: { creditBalance: 1250, creditAgents: false },
-};
-
-export const CreditsLarge: Story = {
-  args: { creditBalance: 48_250.5, creditAgents: true },
-};
-
 export const HiddenItems: Story = {
-  args: { creditBalance: 1250, hiddenItems: ["marketplace", "help"] },
+  args: { hiddenItems: ["marketplace", "help"] },
 };
 
 export const MediaCreditsQuota: Story = {

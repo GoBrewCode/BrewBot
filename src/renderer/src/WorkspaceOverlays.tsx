@@ -21,7 +21,6 @@ import { VAULT_V3_CAPABILITY } from "@brewbot/contracts/team-protocol/vault-v3";
 import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@brewbot/team-client/remote-directory";
 import { classifyFailure } from "@brewbot/telemetry";
 import { isAgentAccount } from "@brewbot/ui/components/provider-accounts";
-import { serverCreditPayment } from "@brewbot/ui/features/credits/credits-store";
 import type { AcpRegistrySettingsApi } from "@brewbot/ui/features/custom-providers/AcpRegistrySettings";
 import type { CustomAgentSettingsApi } from "@brewbot/ui/features/custom-providers/CustomAgentSettings";
 import type { FollowUpSettingsAction } from "@brewbot/ui/features/follow-ups/FollowUpsPanel";
@@ -66,7 +65,6 @@ import {
 import { InstallServerOverlay } from "./features/servers/InstallServerOverlay";
 import { mcpToolRuntimeNote } from "./features/servers/mcp-servers";
 import { OwnerTransferPrompt } from "./features/servers/OwnerTransferPrompt";
-import type { ServerGoogleAppsOptions } from "./features/servers/ServerGoogleAppsPanel";
 import { ServerPlanReminder } from "./features/servers/ServerPlanReminder";
 import type { ServerCopyOptions } from "./features/servers/ServerTransferPanel";
 import { useServerActions } from "./features/servers/server-actions";
@@ -1018,19 +1016,6 @@ function ServerSettings() {
       openOnServer(server, agentId, () => selectGlobalSearchMessage(agentId, messageId)),
   });
 
-  function serverCreditWallet(server: ServerSummary) {
-    const menu = windowPage.creditsMenu();
-    return serverCreditPayment(menu.state, server.kind === "remote" ? server.id : (menu.localServerId ?? null));
-  }
-  function googleAppsOptions(server: ServerSummary): ServerGoogleAppsOptions {
-    return {
-      balances: () => serverCreditWallet(server).balances,
-      onBuy: windowPage.creditsAvailable()
-        ? () => windowPage.openCredits(serverCreditWallet(server).serverId)
-        : undefined,
-    };
-  }
-
   const serverSettingsVisible = () => serverSettingsOpen() && windowPage.settingsPlacement("server") !== undefined;
   return (
     <Show when={serverSettingsTarget()}>
@@ -1116,7 +1101,7 @@ function ServerSettings() {
           hostTurnLimits={{}}
           hostAgentLimit={{}}
           mediaApprovalCredits={{}}
-          googleApps={googleAppsOptions(server())}
+          googleApps={{}}
           hostPersonality={{}}
           hostSharedInstructions={{}}
           hostMemoryLimit={{}}
@@ -1272,8 +1257,6 @@ function AppSettings(props: AccountProps) {
     appSettingsTab,
     appSettingsOpenRequest,
     hostedServerDeleteRequest,
-    mobileInstallRequest,
-    clearMobileInstallRequest,
     generalSettings,
     builtInDisplayGeometry,
     updateGeneralSettings,
@@ -1340,10 +1323,6 @@ function AppSettings(props: AccountProps) {
         billingApi={appPort().billing}
         referralApi={appPort().referral}
         licenseApi={appPort().license}
-        creditsApi={appPort().credits}
-        onCreditsChange={windowPage.adoptCredits}
-        creditsChanges={windowPage.creditsChanges()}
-        onBuyCredits={(serverId) => windowPage.openCredits(serverId)}
         onContactUs={() => void appPort().openExternal("hosted-server-contact")}
         hostedServersApi={appPort().hostedServers}
         onAddHostedServer={() => {
@@ -1365,8 +1344,6 @@ function AppSettings(props: AccountProps) {
         openTab={appSettingsTab()}
         openRequest={appSettingsOpenRequest()}
         hostedServerDeleteRequest={hostedServerDeleteRequest()}
-        mobileInstallRequest={mobileInstallRequest()}
-        onMobileInstallRequestHandled={clearMobileInstallRequest}
       />
     </Loading>
   );

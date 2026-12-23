@@ -1239,10 +1239,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "Batas",
   "settings.googleApps.bar.of": "{used} dari {total}",
   "settings.googleApps.bar.setLimit": "Tetapkan batas ke {amount}",
-  "settings.googleApps.balance.title": "Kredit server",
-  "settings.googleApps.balance.empty": "Kredit habis. Panggilan ke aplikasi Google dihentikan.",
-  "settings.googleApps.balance.enough": "Cukup untuk {month} dengan laju ini.",
-  "settings.googleApps.balance.runsOut": "Akan habis sekitar {date} dengan laju ini.",
   "settings.googleApps.limit.title": "Batas kredit bulanan",
   "settings.googleApps.limit.description":
     "Saat server mencapai batas, panggilan ke aplikasi Google berhenti hingga {date}.",

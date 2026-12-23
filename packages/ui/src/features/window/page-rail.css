@@ -249,25 +249,6 @@
   line-height: 1;
 }
 
-.credit-rail-tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(:root:not([data-brewbot-still-icons])) .credit-rail-icon .credit-icon {
-    transition:
-      rotate var(--brewbot-duration-overlay) var(--brewbot-ease-out),
-      scale var(--brewbot-duration-overlay) var(--brewbot-ease-out);
-  }
-
-  :where(:root:not([data-brewbot-still-icons])) .credit-rail-icon:hover .credit-icon {
-    rotate: 90deg;
-    scale: 1.12;
-  }
-}
-
 .window-rail-credits-count[data-usage-tone="warning"] {
   color: var(--brewbot-warning-text);
 }

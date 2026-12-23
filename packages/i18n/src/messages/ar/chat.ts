@@ -279,7 +279,6 @@ export const messages = {
   "chat.googleAppsStop.limit": "استخدم هذا الخادم حد الأرصدة الشهري لتطبيقات Google.",
   "chat.googleAppsStop.limitMember": "اطلب من مالك أو مسؤول رفعه، أو انتظر حتى الشهر القادم.",
   "chat.googleAppsStop.credits": "يحتاج Gmail وGoogle Calendar وGoogle Drive إلى أرصدة بعد {free} طلب مجاني كل شهر.",
-  "chat.googleAppsStop.balance": "لدى هذا الخادم {amount}.",
   "chat.googleAppsStop.creditsMember": "اطلب من مالك أو مسؤول شراء أرصدة.",
   "chat.googleAppsStop.thanks": "شكرًا لك!",
   "chat.googleAppsStop.ready": "يمكنني استخدام {app} مرة أخرى. أخبرني متى أحاول.",

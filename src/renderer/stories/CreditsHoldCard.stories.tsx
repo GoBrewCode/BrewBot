@@ -36,8 +36,6 @@ function controls(hold: CreditsHold): MediaApprovalControls {
     allow: fn(async () => false),
     hold: {
       agent: () => AGENT,
-      balance: () => hold.balance,
-      buy: fn(),
       respond: fn(async (_approval: AgentApproval, action: CreditsHoldAction) => (action === "continue" ? hold : null)),
       unmute: fn(async () => undefined),
     },
