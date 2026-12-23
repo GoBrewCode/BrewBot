@@ -55,7 +55,10 @@ export type SlpcStoreErrorCode =
   | "error.slpc.role"
   | "error.slpc.assignee"
   | "error.slpc.changed"
-  | "error.slpc.supervisor";
+  | "error.slpc.supervisor"
+  | "error.slpc.notVerified"
+  | "error.slpc.notResolved"
+  | "error.slpc.verdict";
 
 export class SlpcStoreError extends Error {
   readonly code: SlpcStoreErrorCode;
@@ -488,6 +491,12 @@ export class SlpcStore {
       this.#db.prepare(`SELECT COUNT(*) AS n FROM slpc_work_items WHERE ${PENDING_APPROVAL_SQL}`).get(),
     );
     return row ? requiredNumberColumn(row, "n") : 0;
+  }
+
+  childStates(id: number): SlpcState[] {
+    return databaseRows(this.#db.prepare("SELECT state FROM slpc_work_items WHERE parent_id = ?").all(id)).map((row) =>
+      checkedColumn(row, "state", SLPC_STATES),
+    );
   }
 
   resolvedActivityId(id: number): number | null {

@@ -6,6 +6,7 @@ import {
   type SlpcAskInput,
   type SlpcBoardSettings,
   type SlpcChange,
+  type SlpcItemDetail,
   type SlpcNewGoalInput,
 } from "@brewbot/contracts/ipc";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
@@ -14,7 +15,8 @@ import { attempt, boardError } from "./slpc-attempt";
 import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
 import { createSlpcFlow, type SlpcFlow } from "./slpc-flow";
 import type { SlpcGroupPort } from "./slpc-group-port";
-import { slpcBotRefusal } from "./slpc-permissions";
+import { type SlpcCloseGate, slpcBotRefusal } from "./slpc-permissions";
+import { currentVerdict, reviewOf } from "./slpc-review";
 import type { SlpcWorkItem } from "./slpc-schema";
 import { SlpcStore, SlpcStoreError } from "./slpc-store";
 
@@ -92,9 +94,10 @@ class SlpcBoard extends Context.Service<
             return yield* attempt(() => store.listItems(input.filter ?? {}, input.page ?? 1));
           }),
           item: Effect.fn("SlpcBoard.item")(function* (id) {
-            return yield* attempt(() => store.getItem(id));
+            return yield* attempt(() => withReview(store.getItem(id)));
           }),
           apply: Effect.fn("SlpcBoard.apply")(function* (change, actor) {
+            if (change.kind === "verdict") return yield* flow.verdict(change);
             if (change.kind === "intervention" && change.type === "approval" && change.itemId !== null) {
               const item = yield* attempt(() => store.getItem(change.itemId ?? 0)?.item ?? null);
               if (item === null) return yield* Effect.fail(boardError("error.slpc.missing"));
@@ -110,6 +113,10 @@ class SlpcBoard extends Context.Service<
             return yield* edit(change, actor);
           }),
           applyAsAgent: Effect.fn("SlpcBoard.applyAsAgent")(function* (change, caller) {
+            if (change.kind === "verdict") {
+              yield* attempt(() => botRefusal(store, change, caller));
+              return yield* flow.verdict(change);
+            }
             const before = yield* attempt(() => beforeEdit(store, change));
             const result = yield* attempt((): SlpcApplyResult => applyAsBot(store, change, caller));
             if (before !== null) {
@@ -184,7 +191,28 @@ interface SlpcTarget {
   readonly item: SlpcWorkItem | null;
 }
 
-function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): SlpcApplyResult {
+function withReview(detail: SlpcItemDetail | null): SlpcItemDetail | null {
+  if (detail === null) return null;
+  const review = reviewOf(detail);
+  return review === undefined ? detail : { ...detail, review };
+}
+
+function closeGateOf(
+  store: SlpcStore,
+  change: SlpcChange,
+  target: SlpcTarget,
+  roles: readonly { agentId: string; role: string }[],
+): SlpcCloseGate | undefined {
+  const item = target.item;
+  if (change.kind !== "transition" || change.state !== "Closed" || item === null) return undefined;
+  const detail = store.getItem(item.id);
+  return {
+    qcMember: roles.some((entry) => entry.role === "qc" && entry.agentId !== item.assigneeAgentId),
+    passed: detail !== null && currentVerdict(detail.activity)?.result === "pass",
+  };
+}
+
+function botRefusal(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): void {
   const target = targetOf(store, change, caller.channelId);
   const roles = target.group === null ? [] : store.roles(target.group);
   const role = roles.find((entry) => entry.agentId === caller.agentId)?.role ?? null;
@@ -192,8 +220,13 @@ function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCalle
     caller: { agentId: caller.agentId, role, groupHasRoles: roles.length > 0 },
     action: change,
     item: target.item,
+    closeGate: closeGateOf(store, change, target, roles),
   });
   if (refusal !== null) throw new SlpcStoreError(refusal, refusal);
+}
+
+function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): SlpcApplyResult {
+  botRefusal(store, change, caller);
   return applyChange(store, change, caller.name, caller.channelId);
 }
 
@@ -223,7 +256,7 @@ function applyChange(
       return { itemId: change.itemId, item };
     }
     case "verdict":
-      throw new SlpcStoreError("error.slpc.invalid", "A verdict is not available yet.");
+      throw new SlpcStoreError("error.slpc.invalid", "A verdict is recorded by the board flow.");
     case "intervention": {
       if (change.type === "approval" && change.itemId !== null)
         throw new SlpcStoreError("error.slpc.approval", "error.slpc.approval");

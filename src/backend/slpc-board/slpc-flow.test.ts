@@ -6,6 +6,7 @@ import { migrateBrewBotDatabase } from "../brewbot-database-schema";
 import { createSlpcBoard, type SlpcBoardHandle } from "./slpc-board";
 import type { SlpcAgentCaller, SlpcBoardError } from "./slpc-board-handle";
 import type { SlpcGroup, SlpcGroupPort, SlpcGroupRequest, SlpcGroupTask } from "./slpc-group-port";
+import type { SlpcType } from "./slpc-schema";
 import { SlpcStore } from "./slpc-store";
 
 type FakeState = SlpcGroupTask["state"];
@@ -739,7 +740,7 @@ describe("R-SW-15 results return to the item", () => {
     const detail = await itemOf(board, item.id);
 
     expect(qc).toHaveLength(1);
-    expect(qc[0]?.instruction).toContain("slpc_intervention");
+    expect(qc[0]?.instruction).toContain("slpc_verdict");
     expect(detail.qcTaskId).toBe(qc[0]?.id ?? null);
   });
 
@@ -935,5 +936,478 @@ describe("delete a work item and its sub-items", () => {
     await Effect.runPromise(board.setSettings({ enabled: false }));
 
     expect(await codeOf(board.deleteItem(item.id))).toBe("error.slpc.off");
+  });
+});
+
+function make(type: SlpcType, title: string, assignee: string | null = null, acceptanceCriteria = "") {
+  const item = store().create({ type, title, channelId: GROUP, acceptanceCriteria }, "you");
+  if (assignee !== null) store().assign(item.id, { agentId: assignee }, "you");
+  return item;
+}
+
+async function verdict(
+  board: SlpcBoardHandle,
+  id: number,
+  result: "pass" | "fail",
+  evidence: string,
+  agent = "bot-qc",
+) {
+  return Effect.runPromise(board.applyAsAgent({ kind: "verdict", itemId: id, result, evidence }, bot(agent)));
+}
+
+async function finishRoot(board: SlpcBoardHandle, id: number, answer: string): Promise<void> {
+  groups.finish(rootOf(id) ?? "", "completed", answer);
+  await Effect.runPromise(board.reconcile(GROUP));
+}
+
+async function resolvedItem(type: SlpcType = "Task", assignee: string | null = null, criteria = "") {
+  const board = await openBoard();
+  await withRoles(board);
+  const item = make(type, `Item ${type}`, assignee, criteria);
+  await approveOne(board, item.id);
+  await finishRoot(board, item.id, "done");
+  return { board, item };
+}
+
+async function notesOf(board: SlpcBoardHandle, id: number): Promise<{ actor: string; detail: string }[]> {
+  const detail = await Effect.runPromise(board.item(id));
+  return detail?.activity.map((entry) => ({ actor: entry.actor, detail: entry.detail })) ?? [];
+}
+
+function countNotes(notes: { detail: string }[], prefix: string): number {
+  return notes.filter((entry) => entry.detail.startsWith(prefix)).length;
+}
+
+describe("R-FLOW-01 verdict by the QC member", () => {
+  it("R-FLOW-01 a QC bot records a pass on a Resolved item, and the system writes the note", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 checked: PASS");
+    const notes = await notesOf(board, item.id);
+
+    expect(notes).toContainEqual({ actor: "BrewBot", detail: "qc pass: R-DONE-01 checked: PASS" });
+  });
+
+  it("R-FLOW-01 a bot that is not QC is refused with error.slpc.role", async () => {
+    const { board, item } = await resolvedItem();
+    expect(
+      await codeOf(
+        board.applyAsAgent({ kind: "verdict", itemId: item.id, result: "pass", evidence: "ok" }, bot("bot-lead")),
+      ),
+    ).toBe("error.slpc.role");
+  });
+
+  it("R-FLOW-01 the assignee cannot give a verdict on its own item", async () => {
+    const { board, item } = await resolvedItem("Bug", "bot-qc");
+    expect(
+      await codeOf(
+        board.applyAsAgent({ kind: "verdict", itemId: item.id, result: "pass", evidence: "ok" }, bot("bot-qc")),
+      ),
+    ).toBe("error.slpc.role");
+  });
+
+  it("R-FLOW-01 a verdict on an item that is not Resolved is refused with error.slpc.notResolved", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Still working", "bot-peer");
+    await approveOne(board, item.id);
+    expect(await codeOf(verdictEffect(board, item.id))).toBe("error.slpc.notResolved");
+  });
+
+  it("R-FLOW-01 a verdict on an item that is not approved is refused with error.slpc.notApproved", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Not approved");
+    expect(await codeOf(board.apply({ kind: "verdict", itemId: item.id, result: "pass", evidence: "ok" }, "you"))).toBe(
+      "error.slpc.notApproved",
+    );
+  });
+
+  it("R-FLOW-01 an identical verdict of the same round changes nothing", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+
+    expect(countNotes(await notesOf(board, item.id), "qc pass: ")).toBe(1);
+  });
+
+  it("R-FLOW-01 a different second verdict of the same round is refused with error.slpc.verdict", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+
+    expect(await codeOf(verdictEffect(board, item.id, "fail"))).toBe("error.slpc.verdict");
+  });
+
+  it("R-FLOW-01 a person can record a verdict on a Resolved item", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(
+      board.apply({ kind: "verdict", itemId: item.id, result: "pass", evidence: "Checked by hand" }, "you"),
+    );
+
+    expect(await notesOf(board, item.id)).toContainEqual({ actor: "BrewBot", detail: "qc pass: Checked by hand" });
+  });
+
+  it("R-FLOW-01 a goal refuses a verdict with error.slpc.invalid", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const created = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Goal" }, "you"));
+    expect(
+      await codeOf(board.apply({ kind: "verdict", itemId: created.itemId ?? 0, result: "pass", evidence: "x" }, "you")),
+    ).toBe("error.slpc.invalid");
+  });
+
+  it("R-FLOW-01 a verdict is refused with error.slpc.invalid when the group is archived", async () => {
+    const { board, item } = await resolvedItem();
+    groups.groups.set(GROUP, { ...group(GROUP, "bot-lead", ["bot-lead", "bot-peer", "bot-qc"]), archived: true });
+    expect(await codeOf(verdictEffect(board, item.id))).toBe("error.slpc.invalid");
+  });
+});
+
+function verdictEffect(board: SlpcBoardHandle, id: number, result: "pass" | "fail" = "pass") {
+  return board.applyAsAgent({ kind: "verdict", itemId: id, result, evidence: "R-DONE-01 checked" }, bot("bot-qc"));
+}
+
+describe("R-FLOW-02 a fail starts a rework round", () => {
+  it("R-FLOW-02 a fail on a Task moves it from Resolved to Active and opens one rework task for its assignee", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "fail", "R-DONE-01 broke on empty input");
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    const peer = groups.tasksFor("bot-peer");
+    expect(peer).toHaveLength(2);
+    expect(peer[1]?.instruction).toContain("Rework round 2 of 3: QC failed the work: R-DONE-01 broke on empty input");
+  });
+
+  it("R-FLOW-02 the rework text carries the corrections recorded in this round", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(
+      board.applyAsAgent(
+        {
+          kind: "intervention",
+          itemId: item.id,
+          type: "correction",
+          source: "reviewer",
+          description: "Handle the empty list",
+        },
+        bot("bot-qc"),
+      ),
+    );
+    await verdict(board, item.id, "fail", "R-DONE-01 broke");
+
+    expect(groups.tasksFor("bot-peer")[1]?.instruction).toContain("Correction: Handle the empty list");
+  });
+
+  it("R-FLOW-02 a fail on a Bug goes Resolved to New and then to Active, the only moves the rules allow", async () => {
+    const { board, item } = await resolvedItem("Bug", "bot-peer");
+    await verdict(board, item.id, "fail", "R-DONE-01 broke");
+
+    const detail = await Effect.runPromise(board.item(item.id));
+    expect(detail?.activity.some((entry) => entry.oldState === "Resolved" && entry.newState === "New")).toBe(true);
+    expect(detail?.item.state).toBe("Active");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(2);
+  });
+
+  it("R-FLOW-02 the next Resolved opens a new QC task, because the fail cleared the old QC link", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect(groups.tasksFor("bot-qc")).toHaveLength(1);
+    await verdict(board, item.id, "fail", "R-DONE-01 broke");
+    expect(await itemOf(board, item.id)).toMatchObject({ qcTaskId: null });
+
+    await finishRoot(board, item.id, "done again");
+
+    expect(groups.tasksFor("bot-qc")).toHaveLength(2);
+  });
+});
+
+describe("R-FLOW-03 three rounds, then a person decides", () => {
+  it("R-FLOW-03 after the third round a fail opens no task: the item goes to Blocked with an escalation", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "fail", "round 1 broke");
+    await finishRoot(board, item.id, "done 2");
+    await verdict(board, item.id, "fail", "round 2 broke");
+    await finishRoot(board, item.id, "done 3");
+    await verdict(board, item.id, "fail", "round 3 broke");
+
+    expect((await itemOf(board, item.id)).state).toBe("Blocked");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(3);
+    const detail = await Effect.runPromise(board.item(item.id));
+    expect(detail?.interventions.map((entry) => [entry.type, entry.source])).toContainEqual(["escalation", "agent"]);
+  });
+
+  it("R-FLOW-03 a type with no move back to Active gets the escalation at once and stays Resolved", async () => {
+    const { board, item } = await resolvedItem("Testcase", "bot-peer");
+    await verdict(board, item.id, "fail", "step 2 does not match");
+
+    expect((await itemOf(board, item.id)).state).toBe("Resolved");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(1);
+    const detail = await Effect.runPromise(board.item(item.id));
+    expect(detail?.interventions.some((entry) => entry.type === "escalation")).toBe(true);
+  });
+});
+
+describe("R-FLOW-04 every requirement ID must be named", () => {
+  it("R-FLOW-04 a result that does not name every requirement ID starts a rework and opens no QC task", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "R-DONE-01 done");
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    expect(groups.tasksFor("bot-qc")).toHaveLength(0);
+    expect(groups.tasksFor("bot-peer")[1]?.instruction).toContain("The result does not name R-DONE-02");
+  });
+
+  it("R-FLOW-04 R-DONE-1 is not found in an answer that names R-DONE-10", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Whole ids", null, "R-DONE-1 one");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "R-DONE-10 done");
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+  });
+
+  it("R-FLOW-04 an item without requirement IDs keeps the old behaviour: its result moves it to Resolved", async () => {
+    const { item, board } = await resolvedItem("Task", null, "The export works");
+
+    expect((await itemOf(board, item.id)).state).toBe("Resolved");
+  });
+});
+
+describe("R-FLOW-05 the lead closes a passed item", () => {
+  it("R-FLOW-05 a pass opens one task for the channel lead, with the QC evidence and the close instruction", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 checked: PASS");
+
+    const lead = groups.tasksFor("bot-lead");
+    expect(lead).toHaveLength(1);
+    expect(lead[0]?.instruction).toContain("QC passed it: R-DONE-01 checked: PASS");
+    expect(lead[0]?.instruction).toContain("slpc_transition");
+  });
+
+  it("R-FLOW-05 a second reconcile opens no second lead task", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect(groups.tasksFor("bot-lead")).toHaveLength(1);
+  });
+
+  it("R-FLOW-05 without a lead in the channel no task is opened and the item waits for a person", async () => {
+    const { board, item } = await resolvedItem();
+    await setRole(board, "bot-lead", null);
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+
+    expect(groups.tasksFor("bot-lead")).toHaveLength(0);
+    expect((await itemOf(board, item.id)).state).toBe("Resolved");
+  });
+});
+
+describe("R-FLOW-06 a lead or a person sends a Resolved item back", () => {
+  it("R-FLOW-06 a lead that moves a Resolved item to Active starts one rework round for the assignee", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: item.id, state: "Active" }, bot("bot-lead")),
+    );
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    const peer = groups.tasksFor("bot-peer");
+    expect(peer).toHaveLength(2);
+    expect(peer[1]?.instruction).toContain("Sent back to Active by name-bot-lead.");
+  });
+
+  it("R-FLOW-06 a person who sends it back starts a rework round too", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Active" }, "you"));
+
+    expect(groups.tasksFor("bot-peer")).toHaveLength(2);
+  });
+});
+
+describe("R-FLOW-07 a bot closes only what QC passed", () => {
+  it("R-FLOW-07 a bot lead cannot close a Resolved item that QC has not passed", async () => {
+    const { board, item } = await resolvedItem();
+    expect(
+      await codeOf(board.applyAsAgent({ kind: "transition", itemId: item.id, state: "Closed" }, bot("bot-lead"))),
+    ).toBe("error.slpc.notVerified");
+  });
+
+  it("R-FLOW-07 a bot lead can close the item after QC passed it", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "pass", "R-DONE-01 PASS");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: item.id, state: "Closed" }, bot("bot-lead")),
+    );
+
+    expect((await itemOf(board, item.id)).state).toBe("Closed");
+  });
+
+  it("R-FLOW-07 a person can close an item that QC has not passed", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Closed" }, "you"));
+
+    expect((await itemOf(board, item.id)).state).toBe("Closed");
+  });
+
+  it("R-FLOW-07 a channel with no QC member other than the assignee does not need a pass", async () => {
+    const { board, item } = await resolvedItem();
+    await setRole(board, "bot-qc", null);
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: item.id, state: "Closed" }, bot("bot-lead")),
+    );
+
+    expect((await itemOf(board, item.id)).state).toBe("Closed");
+  });
+});
+
+describe("R-FLOW-08 a goal ends when its children end", () => {
+  it("R-FLOW-08 a goal is resolved once, with a note, when every child is closed or removed and one is closed", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Goal" }, "you"));
+    const goalId = goal.itemId ?? 0;
+    const first = store().create(
+      { type: "Task", title: "First", channelId: GROUP, parentId: goalId, acceptanceCriteria: "" },
+      "you",
+    );
+    const second = store().create({ type: "Task", title: "Second", channelId: GROUP, parentId: goalId }, "you");
+    await approveOne(board, first.id);
+    await finishRoot(board, first.id, "done");
+    await verdict(board, first.id, "pass", "PASS");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: first.id, state: "Closed" }, bot("bot-lead")),
+    );
+    await Effect.runPromise(board.dropItem(second.id, "you"));
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, goalId)).state).toBe("Resolved");
+    expect(countNotes(await notesOf(board, goalId), "every child item")).toBe(1);
+  });
+
+  it("R-FLOW-08 a goal with an open child is not resolved", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Goal" }, "you"));
+    const goalId = goal.itemId ?? 0;
+    store().create({ type: "Task", title: "Open", channelId: GROUP, parentId: goalId }, "you");
+    const done = store().create({ type: "Task", title: "Done", channelId: GROUP, parentId: goalId }, "you");
+    await Effect.runPromise(board.dropItem(done.id, "you"));
+
+    expect((await itemOf(board, goalId)).state).toBe("Active");
+  });
+
+  it("R-FLOW-08 a goal whose children are all removed is not resolved", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Goal" }, "you"));
+    const goalId = goal.itemId ?? 0;
+    const only = store().create({ type: "Task", title: "Only", channelId: GROUP, parentId: goalId }, "you");
+    await Effect.runPromise(board.dropItem(only.id, "you"));
+
+    expect((await itemOf(board, goalId)).state).toBe("Active");
+  });
+});
+
+describe("R-FLOW-09 a QC task that ends without a verdict", () => {
+  it("R-FLOW-09 a QC task that ends without a verdict writes one note, opens no task, and the item stays Resolved", async () => {
+    const { board, item } = await resolvedItem();
+    await Effect.runPromise(board.reconcile(GROUP));
+    const qc = groups.tasksFor("bot-qc")[0];
+    groups.finish(qc?.id ?? "", "completed", "looks fine");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect(countNotes(await notesOf(board, item.id), "qc no verdict: ")).toBe(1);
+    expect(groups.tasksFor("bot-qc")).toHaveLength(1);
+    expect((await itemOf(board, item.id)).state).toBe("Resolved");
+  });
+});
+
+describe("R-FLOW-10 idempotent across reconcile and restart", () => {
+  it("R-FLOW-10 a restart after a fail opens one rework task and writes one rework note", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "fail", "R-DONE-01 broke");
+    const restarted = await openBoard();
+    await Effect.runPromise(restarted.reconcile(GROUP));
+    await Effect.runPromise(restarted.reconcile(GROUP));
+
+    expect(groups.tasksFor("bot-peer")).toHaveLength(2);
+    expect(countNotes(await notesOf(board, item.id), "rework ")).toBe(1);
+  });
+});
+
+describe("R-FLOW-11 the review of an item", () => {
+  it("R-FLOW-11 an approved Task that is Resolved and passed reports stage lead, round 1 and the covered requirements", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Reviewed", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "R-DONE-01 and R-DONE-02 are done");
+    await verdict(board, item.id, "pass", "PASS");
+    const detail = await Effect.runPromise(board.item(item.id));
+
+    expect(detail?.review).toMatchObject({ stage: "lead", round: 1, maxRounds: 3, verdict: "pass" });
+    expect(detail?.review?.requirements.map((entry) => [entry.id, entry.covered])).toEqual([
+      ["R-DONE-01", true],
+      ["R-DONE-02", true],
+    ]);
+  });
+
+  it("R-FLOW-11 an item before approval reports stage approve, and an item with no channel reports no review", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const waiting = make("Task", "Waiting");
+    const loose = store().create({ type: "Task", title: "Loose" }, "you");
+
+    expect((await Effect.runPromise(board.item(waiting.id)))?.review?.stage).toBe("approve");
+    expect((await Effect.runPromise(board.item(loose.id)))?.review).toBeUndefined();
+  });
+
+  it("R-FLOW-11 a goal reports no review", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Goal" }, "you"));
+
+    expect((await Effect.runPromise(board.item(goal.itemId ?? 0)))?.review).toBeUndefined();
+  });
+});
+
+describe("R-FLOW-08 end to end", () => {
+  it("R-FLOW-08 end to end: a goal, two children, one passes first, one fails twice then passes, the lead closes both, the goal is Resolved", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Demo goal" }, "you"));
+    const goalId = goal.itemId ?? 0;
+    const a = store().create(
+      { type: "Task", title: "Child A", channelId: GROUP, parentId: goalId, acceptanceCriteria: "R-E2E-01 first" },
+      "you",
+    );
+    const b = store().create(
+      { type: "Task", title: "Child B", channelId: GROUP, parentId: goalId, acceptanceCriteria: "R-E2E-02 second" },
+      "you",
+    );
+    await approveOne(board, a.id);
+    await approveOne(board, b.id);
+
+    await finishRoot(board, a.id, "R-E2E-01 PASS");
+    await finishRoot(board, b.id, "R-E2E-02 done");
+    await verdict(board, a.id, "pass", "R-E2E-01 PASS");
+    await verdict(board, b.id, "fail", "R-E2E-02 wrong");
+    await finishRoot(board, b.id, "R-E2E-02 done again");
+    await verdict(board, b.id, "fail", "R-E2E-02 still wrong");
+    await finishRoot(board, b.id, "R-E2E-02 done third");
+    await verdict(board, b.id, "pass", "R-E2E-02 PASS");
+    await Effect.runPromise(board.applyAsAgent({ kind: "transition", itemId: a.id, state: "Closed" }, bot("bot-lead")));
+    await Effect.runPromise(board.applyAsAgent({ kind: "transition", itemId: b.id, state: "Closed" }, bot("bot-lead")));
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, a.id)).state).toBe("Closed");
+    expect((await itemOf(board, b.id)).state).toBe("Closed");
+    expect((await itemOf(board, goalId)).state).toBe("Resolved");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(4);
+    expect(groups.tasksFor("bot-lead")).toHaveLength(3);
+    const detail = await Effect.runPromise(board.item(b.id));
+    expect(detail?.interventions.some((entry) => entry.type === "escalation")).toBe(false);
   });
 });
