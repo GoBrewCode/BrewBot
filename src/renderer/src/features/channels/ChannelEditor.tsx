@@ -564,7 +564,7 @@ export function ChannelEditor(props: ChannelEditorProps) {
               <ChannelMemberRow
                 agent={entry.agent}
                 fallbackName={t("channel.members.unavailable", { id: entry.agentId })}
-                description={roleLabel(entry.agentId)}
+                description={entry.agent ? undefined : roleLabel(entry.agentId)}
                 actions={
                   <ItemActions>
                     <Show when={harness() && entry.agent}>

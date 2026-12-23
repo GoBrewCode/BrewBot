@@ -223,6 +223,7 @@
 
 .group-plugins {
   display: flex;
+  margin-top: var(--settings-panel-section-gap);
   min-width: 0;
   flex-direction: column;
   gap: var(--brewbot-space-2);
@@ -231,6 +232,7 @@
 .group-plugins-head {
   display: flex;
   min-width: 0;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--brewbot-space-2);
@@ -238,8 +240,10 @@
 
 .group-plugins-head h3 {
   margin: 0;
-  font-size: var(--brewbot-text-md);
-  font-weight: var(--brewbot-weight-semibold);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  font-weight: var(--brewbot-weight-regular);
+  line-height: var(--brewbot-leading-sm);
 }
 
 .group-plugins-tools {
@@ -277,6 +281,23 @@
 .group-plugins-state {
   margin: 0;
   color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+}
+
+.group-plugins-state {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+}
+
+.group-plugins-state p {
+  margin: 0;
+}
+
+.group-plugins-state > svg {
+  flex: 0 0 auto;
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
 }
 
 .group-plugin {
@@ -489,6 +510,10 @@
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.plugin-add-library > .ui-button {
+  justify-content: space-between;
 }
 
 .plugin-add-library legend {
