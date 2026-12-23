@@ -28,11 +28,12 @@ COPY --from=release /tmp/squashfs-root /opt/BrewBot/app
 RUN install -d -m 0755 /opt/BrewBot/hosted \
   && printf 'container\n' >/opt/BrewBot/hosted/mode \
   && ln -s /opt/BrewBot/app/resources/hosting/openbot /usr/local/bin/openbot
+COPY LICENSE NOTICE /opt/BrewBot/
 
 ARG VERSION=unknown
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title=BrewBot \
-  org.opencontainers.image.source=https://github.com/nightly-labs/openbot \
+  org.opencontainers.image.source=https://github.com/GoBrewCode/BrewBot \
   org.opencontainers.image.licenses=PolyForm-Noncommercial-1.0.0 \
   org.opencontainers.image.version=${VERSION} \
   org.opencontainers.image.revision=${REVISION}

@@ -6,9 +6,13 @@ on:
   push:
     tags: ["v*.*.*"]
   workflow_dispatch:
+    inputs:
+      push_image:
+        description: Push the Docker image to ghcr.io/gobrewcode/brewbot. The run builds it without pushing when this is off.
+        type: boolean
+        default: false
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: release-${{ github.ref }}
@@ -19,6 +23,8 @@ jobs:
     name: Check the tag
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,6 +45,8 @@ jobs:
     needs: version
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -100,5 +108,75 @@ jobs:
           sha256sum -- * > SHA256SUMS.txt
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
             gh release create "$GITHUB_REF_NAME" --draft --generate-notes --title "BrewBot $GITHUB_REF_NAME"
-          gh release upload "$GITHUB_REF_NAME" -- * --clobber
+          gh release upload "$GITHUB_REF_NAME" --clobber -- *
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+
+  docker:
+    name: Build and publish the Docker image
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/gobrewcode/brewbot
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the Linux installer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-linux-x64
+          path: ${{ runner.temp }}/linux-installer
+
+      - name: Prepare the build context
+        run: |
+          set -euo pipefail
+          context="$RUNNER_TEMP/docker-context"
+          mkdir -p "$context"
+          installer="$(find "$RUNNER_TEMP/linux-installer" -maxdepth 1 -name '*.AppImage' -print -quit)"
+          test -n "$installer"
+          cp "$installer" "$context/BrewBot.AppImage"
+          cp LICENSE NOTICE "$context/"
+
+      - name: Read the version and tags
+        id: meta
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version="$(jq -r .version package.json)"
+          tags="$IMAGE:$version"
+          if [ "$REF_TYPE" = tag ]; then tags="$tags"$'\n'"$IMAGE:latest"; fi
+          {
+            echo "version=$version"
+            echo "tags<<TAGS"
+            echo "$tags"
+            echo "TAGS"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' || inputs.push_image
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ runner.temp }}/docker-context
+          file: docker/Dockerfile
+          platforms: linux/amd64
+          push: ${{ github.event_name == 'push' || inputs.push_image }}
+          tags: ${{ steps.meta.outputs.tags }}
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
+            REVISION=${{ github.sha }}
