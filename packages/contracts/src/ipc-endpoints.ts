@@ -2201,6 +2201,7 @@ export const IPC_ENDPOINTS = {
     newGoal: scopedRequest<SlpcNewGoalInput, SlpcApplyResult>()("slpc-board:new-goal"),
     approve: scopedRequest<SlpcApproveInput, SlpcApproveResult>()("slpc-board:approve"),
     dropItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:drop-item"),
+    deleteItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:delete-item"),
     askForChanges: scopedRequest<SlpcAskInput, SlpcApplyResult>()("slpc-board:ask-for-changes"),
   },
   email: {

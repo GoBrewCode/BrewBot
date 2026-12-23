@@ -7,6 +7,7 @@ import type {
   SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
 import { DEFAULT_SLPC_BOARD_SETTINGS } from "@brewbot/contracts/ipc";
+import { SLPC_BOARD_STATES } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 
 const GROUP = "preview-group";
 const STAMP = "2026-12-23T09:00:00.000Z";
@@ -120,6 +121,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       const matched = items.filter(
         (entry) =>
           entry.state !== "Removed" &&
+          (filter.state === undefined || entry.state === filter.state) &&
           (filter.channelId === undefined || entry.channelId === filter.channelId) &&
           (filter.parentId === undefined || entry.parentId === filter.parentId) &&
           (filter.approval !== "pending" || (entry.channelId !== null && entry.approvedAt === null && !entry.goal)),
@@ -130,6 +132,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
           ...entry,
           childTotal: children.length,
           childDone: children.filter((child) => child.state === "Closed").length,
+          allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== entry.state),
         };
       });
       return { items: counted, total: counted.length, page: 1 };
@@ -142,7 +145,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
         activity: [],
         interventions: [],
         children: items.filter((entry) => entry.parentId === found.id),
-        allowedNextStates: [],
+        allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== found.state),
       };
     },
     apply: async (change) => {
@@ -151,6 +154,13 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
         const found = items.find((entry) => entry.id === itemId);
         if (!found) return changed({ itemId: null, item: null });
         const next = { ...found, ...fields, updatedAt: STAMP, approvedAt: null, approvedBy: null };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      if (change.kind === "transition") {
+        const found = items.find((entry) => entry.id === change.itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const next = { ...found, state: change.state, updatedAt: STAMP };
         items = items.map((entry) => (entry.id === found.id ? next : entry));
         return changed({ itemId: next.id, item: next });
       }
@@ -190,6 +200,16 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     },
     dropItem: async (input) => {
       items = items.filter((entry) => entry.id !== input.itemId);
+      return changed({ itemId: null, item: null });
+    },
+    deleteItem: async (input) => {
+      const doomed = new Set<number>();
+      const collect = (id: number) => {
+        doomed.add(id);
+        for (const child of items) if (child.parentId === id) collect(child.id);
+      };
+      collect(input.itemId);
+      items = items.filter((entry) => !doomed.has(entry.id));
       return changed({ itemId: null, item: null });
     },
     askForChanges: async () => changed({ itemId: null, item: null }),

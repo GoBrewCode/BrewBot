@@ -43,6 +43,7 @@ export interface SlpcFlow {
   approveItems(input: SlpcApprovalRequest, actor: string): Effect.Effect<SlpcApprovalOutcome[], SlpcBoardError>;
   newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  deleteItem(itemId: number): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   askForChanges(
     input: { channelId: string; text: string },
     actor: string,
@@ -433,6 +434,30 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       return result;
     });
 
+  const deleteItem: SlpcFlow["deleteItem"] = (itemId) =>
+    Effect.gen(function* () {
+      if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
+      if ((yield* attempt(() => read(itemId))) === null) return yield* Effect.fail(boardError("error.slpc.missing"));
+      const doomed = yield* attempt(() =>
+        store.subtreeIds(itemId).flatMap((id) => {
+          const item = read(id);
+          return item === null ? [] : [item];
+        }),
+      );
+      yield* attempt(() =>
+        withTransaction(deps.db, () => {
+          for (const item of doomed) store.remove(item.id);
+        }),
+      );
+      for (const item of doomed) {
+        if (item.channelId === null) continue;
+        if (item.rootTaskId !== null) yield* cancelTask(item.channelId, item.rootTaskId);
+        if (item.qcTaskId !== null) yield* cancelTask(item.channelId, item.qcTaskId);
+      }
+      deps.changed();
+      return { itemId: null, item: null };
+    });
+
   const askForChanges: SlpcFlow["askForChanges"] = (input, actor) =>
     Effect.gen(function* () {
       if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
@@ -487,6 +512,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     approveItems,
     newGoal,
     dropItem,
+    deleteItem,
     askForChanges,
     afterWrite,
     reconcile,

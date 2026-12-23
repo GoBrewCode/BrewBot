@@ -859,3 +859,81 @@ describe("R-SW-15 results return to the item", () => {
     expect((await activityOf(board, item.id)).some((entry) => entry.includes("Off result."))).toBe(false);
   });
 });
+
+describe("delete a work item and its sub-items", () => {
+  it("deletes a Resolved item with its descendants, from any state", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const parent = task("Feature", "Resolved parent");
+    store().transition(parent.id, "Active", "you");
+    store().transition(parent.id, "Resolved", "you");
+    const child = task("Task", "Child", { parentId: parent.id });
+    const grandchild = task("Task", "Grandchild", { parentId: child.id });
+    const sibling = task("Task", "Kept sibling");
+
+    const deleted = await Effect.runPromise(board.deleteItem(parent.id));
+
+    expect(deleted).toEqual({ itemId: null, item: null });
+    expect(await Effect.runPromise(board.item(parent.id))).toBeNull();
+    expect(await Effect.runPromise(board.item(child.id))).toBeNull();
+    expect(await Effect.runPromise(board.item(grandchild.id))).toBeNull();
+    expect(await Effect.runPromise(board.item(sibling.id))).not.toBeNull();
+  });
+
+  it("deletes a Closed item", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Closed item");
+    store().transition(item.id, "Active", "you");
+    store().transition(item.id, "Resolved", "you");
+    store().transition(item.id, "Closed", "you");
+
+    await Effect.runPromise(board.deleteItem(item.id));
+
+    expect(await Effect.runPromise(board.item(item.id))).toBeNull();
+  });
+
+  it("cancels the running task of the item and of a descendant, and the QC task", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const parent = task("Epic", "Running parent");
+    store().transition(parent.id, "Active", "you");
+    store().setDispatch(parent.id, "task-parent", null);
+    store().setQcTask(parent.id, "task-qc");
+    const child = task("Task", "Running child", { parentId: parent.id });
+    store().transition(child.id, "Active", "you");
+    store().setDispatch(child.id, "task-child", null);
+    for (const id of ["task-parent", "task-child", "task-qc"]) {
+      groups.known.set(id, {
+        id,
+        channelId: GROUP,
+        state: "running",
+        error: null,
+        answer: null,
+        requestMessageId: `request-${id}`,
+        instruction: "",
+        recipient: "bot-peer",
+      });
+    }
+
+    await Effect.runPromise(board.deleteItem(parent.id));
+
+    expect([...groups.cancelled].sort()).toEqual(["task-child", "task-parent", "task-qc"]);
+  });
+
+  it("refuses a missing item", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+
+    expect(await codeOf(board.deleteItem(9999))).toBe("error.slpc.missing");
+  });
+
+  it("refuses when the board is off", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Off");
+    await Effect.runPromise(board.setSettings({ enabled: false }));
+
+    expect(await codeOf(board.deleteItem(item.id))).toBe("error.slpc.off");
+  });
+});

@@ -26,6 +26,7 @@ export interface SlpcBoardHost {
   newGoal(input: SlpcNewGoalInput): Promise<SlpcApplyResult>;
   approve(input: SlpcApproveInput): Promise<SlpcApproveResult>;
   dropItem(itemId: number): Promise<SlpcApplyResult>;
+  deleteItem(itemId: number): Promise<SlpcApplyResult>;
   askForChanges(input: SlpcAskInput): Promise<SlpcApplyResult>;
   onChanged(listener: () => void): () => void;
 }
@@ -44,6 +45,7 @@ export function desktopSlpcBoardHost(serverId: string): SlpcBoardHost {
     newGoal: (input) => api().newGoal(input, serverId),
     approve: (input) => api().approve(input, serverId),
     dropItem: (itemId) => api().dropItem({ itemId }, serverId),
+    deleteItem: (itemId) => api().deleteItem({ itemId }, serverId),
     askForChanges: (input) => api().askForChanges(input, serverId),
     onChanged(listener) {
       return window.brewbot.agent.onScopedEvent((scoped) => {

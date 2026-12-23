@@ -8,7 +8,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { createComponent } from "@solidjs/web";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
@@ -33,6 +33,7 @@ function fakeHost() {
     newGoal: vi.fn(async () => ({ itemId: null, item: null })),
     approve: vi.fn(async () => ({ items: [] })),
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
+    deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
     onChanged: vi.fn(() => () => {}),
   };
@@ -88,6 +89,7 @@ function waitingItem(id: number, channelId: string): SlpcListItem {
     updatedAt: "2026-12-01T00:00:00.000Z",
     childTotal: 0,
     childDone: 0,
+    allowedNextStates: [],
   };
 }
 
@@ -135,6 +137,7 @@ function groupedHost() {
     newGoal: vi.fn(async () => ({ itemId: null, item: null })),
     approve,
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
+    deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
     onChanged: vi.fn((next: () => void) => {
       listeners.add(next);
@@ -179,5 +182,46 @@ describe("R-SW-13 plan panels on the Harness page", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: /Waiting for approval/ }).textContent).toContain("2"),
     );
+  });
+});
+
+describe("board view drops", () => {
+  afterEach(() => {
+    window.localStorage.removeItem("openbot:slpc-board-view");
+    vi.restoreAllMocks();
+  });
+
+  it("dropping an item awaiting approval on Active goes through the approve path, not a transition", async () => {
+    window.localStorage.setItem("openbot:slpc-board-view", "board");
+    const { host } = fakeHost();
+    host.overview = vi.fn(
+      async (): Promise<SlpcOverview> => ({
+        stateCounts: { New: 1, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
+        pendingApproval: 1,
+        supervisorAgentId: null,
+      }),
+    );
+    const awaiting = waitingItem(5, "group-1");
+    host.items = vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {
+      const matched = input.filter?.state === "New" ? [awaiting] : [];
+      return { items: matched, total: matched.length, page: 1 };
+    });
+    render(() => createComponent(SlpcBoardScreen, { host, agents: [], groups: GROUPS }));
+    const card = (await screen.findByText("Waiting 5")).closest("button");
+    if (!card) throw new Error("no card");
+    const active = document.querySelector<HTMLElement>('[data-board-state="Active"]');
+    document.elementFromPoint = vi.fn(() => active ?? document.body);
+
+    fireEvent.pointerDown(card, { button: 0, clientX: 10, clientY: 10 });
+    window.dispatchEvent(new MouseEvent("pointermove", { clientX: 40, clientY: 40, bubbles: true }));
+    window.dispatchEvent(new MouseEvent("pointerup", { clientX: 40, clientY: 40, bubbles: true }));
+
+    await waitFor(() =>
+      expect(host.approve).toHaveBeenCalledWith({
+        channelId: "group-1",
+        items: [{ itemId: 5, updatedAt: awaiting.updatedAt }],
+      }),
+    );
+    expect(host.apply).not.toHaveBeenCalled();
   });
 });
