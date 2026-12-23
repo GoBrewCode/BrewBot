@@ -14,9 +14,9 @@ export const messages = {
     "BrewBot ติดตั้งอัปเดตเองไม่ได้ เพราะ macOS ขอรหัสผ่านผู้ดูแลระบบเพื่อแทนที่ BrewBot คลิก รีสตาร์ต บนคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสผ่าน",
   "error.update.downloadFailed": "ดาวน์โหลดอัปเดตไม่สำเร็จ ลองอีกครั้ง",
   "error.update.signatureNotConfirmed":
-    "BrewBot ไม่สามารถยืนยันอัปเดตได้ ลองอีกครั้ง หากยังเกิดข้อผิดพลาดนี้ ให้ดาวน์โหลด BrewBot จาก openbot.run/download",
+    "BrewBot ไม่สามารถยืนยันอัปเดตได้ ลองอีกครั้ง หากยังเกิดข้อผิดพลาดนี้ ให้ดาวน์โหลด BrewBot จาก github.com/GoBrewCode/BrewBot/releases",
   "error.update.macSignatureRejected":
-    "macOS ตรวจสอบลายเซ็นของการอัปเดตไม่ได้ ดาวน์โหลด BrewBot จาก openbot.run/download แล้วติดตั้งด้วยตนเอง",
+    "macOS ตรวจสอบลายเซ็นของการอัปเดตไม่ได้ ดาวน์โหลด BrewBot จาก github.com/GoBrewCode/BrewBot/releases แล้วติดตั้งด้วยตนเอง",
   "error.update.checkFailed": "ตรวจหาอัปเดตไม่สำเร็จ ลองอีกครั้ง",
   "error.update.checkStalled": "การตรวจหาอัปเดตหยุดตอบสนอง ลองอีกครั้ง",
   "error.update.checkOffline": "ไม่สามารถเชื่อมต่อบริการอัปเดตได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",

@@ -18,9 +18,9 @@ export const messages = {
     "macOS が BrewBot の置き換えに管理者パスワードを求めるため、BrewBot はアップデートを自動でインストールできませんでした。このコンピュータで「再起動」をクリックし、パスワードを入力してください。",
   "error.update.downloadFailed": "アップデートをダウンロードできませんでした。もう一度お試しください。",
   "error.update.signatureNotConfirmed":
-    "BrewBot はアップデートを検証できませんでした。もう一度お試しください。エラーが続く場合は、openbot.run/download から BrewBot をダウンロードしてください。",
+    "BrewBot はアップデートを検証できませんでした。もう一度お試しください。エラーが続く場合は、github.com/GoBrewCode/BrewBot/releases から BrewBot をダウンロードしてください。",
   "error.update.macSignatureRejected":
-    "macOS でアップデートの署名を確認できませんでした。openbot.run/download から BrewBot をダウンロードし、手動でインストールしてください。",
+    "macOS でアップデートの署名を確認できませんでした。github.com/GoBrewCode/BrewBot/releases から BrewBot をダウンロードし、手動でインストールしてください。",
   "error.update.checkFailed": "アップデートを確認できませんでした。もう一度お試しください。",
   "error.update.checkStalled": "アップデートの確認が応答しなくなりました。もう一度お試しください。",
   "error.update.checkOffline":

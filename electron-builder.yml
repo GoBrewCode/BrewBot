@@ -18,8 +18,10 @@ electronFuses:
   onlyLoadAppFromAsar: true
   loadBrowserProcessSpecificV8Snapshot: false
   grantFileProtocolExtraPrivileges: false
-# No update feed: the upstream OpenBot releases would replace BrewBot. Set your own feed here.
-publish: null
+publish:
+  provider: github
+  owner: GoBrewCode
+  repo: BrewBot
 files:
   - out/**/*
   - package.json

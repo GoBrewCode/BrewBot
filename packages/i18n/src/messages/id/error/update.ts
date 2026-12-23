@@ -16,9 +16,9 @@ export const messages = {
     "BrewBot gagal menginstal pembaruan secara otomatis karena macOS meminta kata sandi administrator untuk mengganti BrewBot. Klik Mulai ulang di komputer ini, lalu masukkan kata sandi.",
   "error.update.downloadFailed": "Gagal mengunduh pembaruan. Coba lagi.",
   "error.update.signatureNotConfirmed":
-    "BrewBot gagal memverifikasi pembaruan. Coba lagi. Jika kesalahan berlanjut, unduh BrewBot dari openbot.run/download.",
+    "BrewBot gagal memverifikasi pembaruan. Coba lagi. Jika kesalahan berlanjut, unduh BrewBot dari github.com/GoBrewCode/BrewBot/releases.",
   "error.update.macSignatureRejected":
-    "macOS gagal memverifikasi tanda tangan pembaruan. Unduh BrewBot dari openbot.run/download dan instal secara manual.",
+    "macOS gagal memverifikasi tanda tangan pembaruan. Unduh BrewBot dari github.com/GoBrewCode/BrewBot/releases dan instal secara manual.",
   "error.update.checkFailed": "Gagal memeriksa pembaruan. Coba lagi.",
   "error.update.checkStalled": "Pemeriksaan pembaruan berhenti merespons. Coba lagi.",
   "error.update.checkOffline": "Gagal menghubungi layanan pembaruan. Periksa koneksi internet Anda, lalu coba lagi.",

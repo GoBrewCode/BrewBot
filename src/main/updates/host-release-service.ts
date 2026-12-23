@@ -3,6 +3,7 @@ import type { HostReleaseStatus, UpdateStatus } from "@brewbot/contracts/ipc";
 import { isNewerRelease, isValidSemver } from "@brewbot/contracts/release-version";
 import { Deferred, Effect, Exit, Schema } from "effect";
 import { parse } from "yaml";
+import { DOWNLOAD_URL } from "./download-url";
 
 class ReleaseCheckFailed extends Schema.TaggedError<ReleaseCheckFailed>()("ReleaseCheckFailed", {}) {}
 
@@ -122,7 +123,7 @@ export class HostReleaseService {
 }
 
 async function fetchLatestRelease(target: ReleaseTarget, request: typeof fetch, signal: AbortSignal): Promise<string> {
-  const response = await request(`https://github.com/openbot-hub/openbot/releases/latest/download/${target.feed}`, {
+  const response = await request(`${DOWNLOAD_URL}/download/${target.feed}`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
   });
   if (!response.ok || !response.body) {

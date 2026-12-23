@@ -30,7 +30,7 @@ export function updateIpcHandlers({
     update: {
       getStatus: handler(() => updater.getStatus()),
       check: handler(() => runCauseEffect(updater.checkForUpdates())),
-      download: handler(() => runCauseEffect(updater.downloadUpdate())),
+      download: handler(() => runCauseEffect(updater.downloadOrOpenPage())),
       install: handler(async () => {
         if (await runCauseEffect(updater.openDownloadPageIfInstallKeepsFailing())) return updater.getStatus();
         if (restartWouldStopWork(describeReadiness()))

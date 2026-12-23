@@ -5800,6 +5800,7 @@ export async function createApplicationServices({
       ? {
           shipItDirectory: macShipItDirectory(),
           stageInstall: stageMacInstall,
+          installedByHand: true,
           handoverPath: join(app.getPath("userData"), UPDATE_HANDOVER_FILE),
           appBundlePath: join(app.getPath("exe"), "..", "..", ".."),
           restartFromInstalledCopy: (bundlePath: string) => restartFromInstalledCopy(app, bundlePath, currentVersion),
