@@ -58,7 +58,8 @@ export type SlpcStoreErrorCode =
   | "error.slpc.supervisor"
   | "error.slpc.notVerified"
   | "error.slpc.notResolved"
-  | "error.slpc.verdict";
+  | "error.slpc.verdict"
+  | "error.slpc.needsPerson";
 
 export class SlpcStoreError extends Error {
   readonly code: SlpcStoreErrorCode;

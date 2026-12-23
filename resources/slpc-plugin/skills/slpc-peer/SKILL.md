@@ -48,7 +48,7 @@ Do not write "done" for a criterion that you did not check. Do not copy a result
 4. When the work is complete, the app moves the Task to Resolved. Do not move it yourself to Closed. Only the Lead closes a Task.
 5. Name every requirement ID of the criteria in the result. When an ID is missing, the app sends the Task back to you with the missing IDs.
 
-If QC fails the Task, the app opens a new task for you with the QC evidence and the corrections. Fix the work and post a new result.
+If QC fails the Task, the app opens a new task for you with the QC evidence and the corrections. Fix the work and post a new result. A Bug assigned to you is fixed the same way: name the bug's ID in the result.
 
 ## Messages
 

@@ -6,7 +6,8 @@ export type SlpcRefusalCode =
   | "error.slpc.notApproved"
   | "error.slpc.locked"
   | "error.slpc.role"
-  | "error.slpc.notVerified";
+  | "error.slpc.notVerified"
+  | "error.slpc.needsPerson";
 
 export interface SlpcBotCaller {
   readonly agentId: string;
@@ -53,6 +54,14 @@ export function slpcBotRefusal({ caller, action, item, closeGate }: SlpcBotCheck
       return "error.slpc.notApproved";
     }
     if (isLockedFor(action, item)) return "error.slpc.locked";
+    if (
+      action.kind === "transition" &&
+      action.state === "Active" &&
+      item.state === "Blocked" &&
+      item.taskOutcome !== null
+    ) {
+      return "error.slpc.needsPerson";
+    }
   }
   if (!caller.groupHasRoles) return null;
   const refusal = roleRefusal(caller, action, item);

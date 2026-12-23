@@ -14,7 +14,7 @@ import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
 import { attempt, boardError } from "./slpc-attempt";
 import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
-import { createSlpcFlow, type SlpcFlow } from "./slpc-flow";
+import { createSlpcFlow, type SlpcFlow, type SlpcWriter } from "./slpc-flow";
 import type { SlpcGroupPort } from "./slpc-group-port";
 import { type SlpcCloseGate, slpcBotRefusal } from "./slpc-permissions";
 import { currentVerdict, reviewOf } from "./slpc-review";
@@ -69,13 +69,13 @@ class SlpcBoard extends Context.Service<
           onError: dependencies.onError ?? (() => {}),
         });
         const changed = Effect.sync(() => dependencies.changed());
-        const edit = (change: SlpcChange, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
+        const edit = (change: SlpcChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
           Effect.gen(function* () {
             const before = yield* attempt(() => beforeEdit(store, change));
-            const result = yield* attempt((): SlpcApplyResult => applyChange(store, change, actor, null));
+            const result = yield* attempt((): SlpcApplyResult => applyChange(store, change, writer.name, null));
             if (before !== null) {
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
-              if (after !== null) yield* flow.afterWrite(before, after, actor);
+              if (after !== null) yield* flow.afterWrite(before, after, writer);
             }
             yield* changed;
             return result;
@@ -98,7 +98,7 @@ class SlpcBoard extends Context.Service<
             return yield* attempt(() => withReview(store.getItem(id)));
           }),
           apply: Effect.fn("SlpcBoard.apply")(function* (change, actor) {
-            if (change.kind === "verdict") return yield* flow.verdict(change);
+            if (change.kind === "verdict") return yield* flow.verdict(change, { name: actor, bot: false });
             if (change.kind === "intervention" && change.type === "approval" && change.itemId !== null) {
               const item = yield* attempt(() => store.getItem(change.itemId ?? 0)?.item ?? null);
               if (item === null) return yield* Effect.fail(boardError("error.slpc.missing"));
@@ -111,18 +111,18 @@ class SlpcBoard extends Context.Service<
               }
               return { itemId: item.id, item: outcome.item };
             }
-            return yield* edit(change, actor);
+            return yield* edit(change, { name: actor, bot: false });
           }),
           applyAsAgent: Effect.fn("SlpcBoard.applyAsAgent")(function* (change, caller) {
             if (change.kind === "verdict") {
               yield* attempt(() => botRefusal(store, change, caller));
-              return yield* flow.verdict(change);
+              return yield* flow.verdict(change, { name: caller.name, bot: true });
             }
             const before = yield* attempt(() => beforeEdit(store, change));
             const result = yield* attempt((): SlpcApplyResult => applyAsBot(store, change, caller));
             if (before !== null) {
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
-              if (after !== null) yield* flow.afterWrite(before, after, caller.name);
+              if (after !== null) yield* flow.afterWrite(before, after, { name: caller.name, bot: true });
             }
             yield* changed;
             return result;

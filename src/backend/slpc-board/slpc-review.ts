@@ -18,10 +18,12 @@ export const QC_FAIL = "qc fail: ";
 export const QC_NO_VERDICT = "qc no verdict: ";
 
 const REQUIREMENT_ID = /(?<![A-Za-z0-9_-])R-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+(?![A-Za-z0-9_])/gu;
+const REWORK_NUMBER = /^rework ([0-9]+): /u;
 
 export interface SlpcVerdictNote {
   readonly id: number;
   readonly result: SlpcVerdict;
+  readonly giver: string;
   readonly evidence: string;
   readonly detail: string;
 }
@@ -34,8 +36,29 @@ function systemNotes(activity: readonly SlpcActivity[], prefix: string): SlpcAct
   return activity.filter((entry) => entry.actor === SYSTEM_ACTOR && entry.detail.startsWith(prefix));
 }
 
+export function reworkNoteOf(activity: readonly SlpcActivity[]): SlpcActivity | undefined {
+  return systemNotes(activity, REWORK).at(-1);
+}
+
 export function roundOf(activity: readonly SlpcActivity[]): number {
-  return systemNotes(activity, REWORK).length + 1;
+  const match = reworkNoteOf(activity)?.detail.match(REWORK_NUMBER);
+  return match ? Number(match[1]) : 1;
+}
+
+export function recordedAnswer(answer: string | null): string {
+  const full = `${COMPLETED}${answer ?? "The member finished without a written result."}`;
+  if (Array.from(full).length <= NOTE_CHARACTERS) return full;
+  const ids = requirementIds(full);
+  const tail =
+    ids.length === 0
+      ? ""
+      : Array.from(`\n[named: ${ids.join(", ")}]`)
+          .slice(0, NOTE_CHARACTERS / 2)
+          .join("");
+  return Array.from(full)
+    .slice(0, NOTE_CHARACTERS - Array.from(tail).length)
+    .join("")
+    .concat(tail);
 }
 
 function resolvedId(activity: readonly SlpcActivity[]): number | null {
@@ -55,11 +78,13 @@ export function lastVerdict(activity: readonly SlpcActivity[]): SlpcVerdictNote 
     .at(-1);
   if (note === undefined) return null;
   const pass = note.detail.startsWith(QC_PASS);
-  const prefix = pass ? QC_PASS : QC_FAIL;
+  const rest = note.detail.slice(pass ? QC_PASS.length : QC_FAIL.length);
+  const split = rest.indexOf(": ");
   return {
     id: note.id,
     result: pass ? "pass" : "fail",
-    evidence: note.detail.slice(prefix.length),
+    giver: split < 0 ? "" : rest.slice(0, split),
+    evidence: split < 0 ? rest : rest.slice(split + 2),
     detail: note.detail,
   };
 }

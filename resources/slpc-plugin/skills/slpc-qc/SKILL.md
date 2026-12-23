@@ -51,7 +51,7 @@ A fail goes back to the peer by itself. The app opens the peer's new task with y
 
 ## Testcase and Bug items
 
-- For a Bug, check that the fix removes the defect and that a test with the bug's ID fails without the fix.
+- For a Bug, a peer fixes it and you verify: check that the fix removes the defect and that a test with the bug's ID fails without the fix.
 - For a Testcase, run the steps as written. Record each step that does not match the expected result as a correction.
 - Keep the same rules for evidence as for other items.
 
