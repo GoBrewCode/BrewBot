@@ -315,6 +315,7 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
     group: "settings.sections.group.thisComputer",
     rows: [
       { titleKey: "computerUse.permissions.title", descriptionKey: "computerUse.permissions.description" },
+      { titleKey: "computerUse.backgroundOnly.title", descriptionKey: "computerUse.backgroundOnly.description" },
       {
         titleKey: "computerUse.browserProfileAccess.title",
         descriptionKey: "computerUse.browserProfileAccess.description",

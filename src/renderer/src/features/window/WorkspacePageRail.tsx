@@ -24,6 +24,7 @@ import {
   prefetchStorageUsage,
   serverHasStorage,
 } from "../files/storage-usage";
+import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { createCreditAgentsRail } from "../servers/credit-agents-rail";
 import { openCreditPrices } from "../servers/credit-prices";
 import { useServerActions } from "../servers/server-actions";
@@ -31,8 +32,8 @@ import { serverCanAdminister, serverSupportsCapability } from "../servers/server
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
+import { slpcBoardAvailable } from "../slpc-board/slpc-board-rail";
 import { useUpdates } from "../updates/updates-context";
-import { useWhatsNew } from "../updates/whats-new-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
 import { useUsage } from "../usage/usage-context";
 import { usagePort } from "../usage/usage-port";
@@ -40,7 +41,6 @@ import { prefetchUsageReport, USAGE_WARM_UP_DELAY_MS } from "../usage/usage-repo
 import { createWorkflowMediaCredits } from "../workflows/workflow-media-credits";
 import { desktopMediaCredits } from "../workflows/workflows-port";
 import { useWrapped } from "../wrapped/wrapped-context";
-import { RailHelpMenu } from "./RailHelpMenu";
 import { createRailServerResources } from "./rail-server-resources";
 import { useWindowPage } from "./window-page-context";
 
@@ -53,7 +53,6 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const creditModels = useCreditModels();
   const updates = useUpdates();
   const layout = useLayout();
-  const whatsNew = useWhatsNew();
   const { activeServer } = useServers();
   const platform = usePlatform();
   const serverActions = useServerActions();
@@ -125,6 +124,14 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const crmShown = () => serverCanAdminister(activeServer(), CRM_CAPABILITY) && usage.crmEnabled() === true;
   function crmRailAction(): ((button: HTMLElement) => void) | undefined {
     return crmShown() ? windowPage.openCrm : undefined;
+  }
+  function slpcBoardRailAction(): ((button: HTMLElement) => void) | undefined {
+    const server = activeServer();
+    const shown = slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
+    return shown ? windowPage.openSlpcBoard : undefined;
+  }
+  function pluginsRailAction(): ((button: HTMLElement) => void) | undefined {
+    return pluginsPageAvailable(activeServer()) ? windowPage.openPlugins : undefined;
   }
   function dashboardRailAction(): ((button: HTMLElement) => void) | undefined {
     return serverHasDashboard(activeServer()) ? windowPage.openDashboard : undefined;
@@ -218,6 +225,8 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       }}
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
+      onSlpcBoard={slpcBoardRailAction()}
+      onPlugins={pluginsRailAction()}
       onCredits={creditsRailAction()}
       creditWallet={creditWallet()}
       onCreditMove={creditMove.open}
@@ -268,14 +277,6 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
             )}
           </Show>
         </>
-      }
-      help={
-        <RailHelpMenu
-          version={whatsNew.state.version}
-          onOpenWhatsNew={whatsNew.reopen}
-          onOpenLink={(destination) => void appPort().openExternal(destination)}
-          onOpenUrl={appPort().openUrl}
-        />
       }
     />
   );

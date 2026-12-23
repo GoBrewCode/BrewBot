@@ -8,6 +8,7 @@ import {
   type DashboardSnapshot,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
+import { DashboardOverview } from "@brewbot/ui/features/dashboard/DashboardOverview";
 import { DashboardView } from "@brewbot/ui/features/dashboard/DashboardView";
 import { activeDashboardPageId } from "@brewbot/ui/features/dashboard/dashboard-pages";
 import { currentText } from "@brewbot/ui/text";
@@ -38,6 +39,12 @@ const EMPTY: DashboardSnapshot = { revision: 0, cards: [] };
 function agentName(agentId: string): string | undefined {
   return STORY_AGENTS.find((agent) => agent.id === agentId)?.name;
 }
+
+const UPCOMING = [1, 5, 26].map((hours) => ({
+  id: `run-${hours}`,
+  name: hours === 1 ? "Check the build" : "Send the daily report",
+  at: new Date(Date.now() + hours * 3_600_000).toISOString(),
+}));
 
 const ANSWER_MS = 1_500;
 
@@ -120,6 +127,16 @@ function DashboardStory(props: { seed: DashboardSnapshot; pages?: DashboardPageV
           onUnpublishPage={(pageId) => publish(pageId, false)}
           onCopyPageLink={() => undefined}
           onOpenAgentChat={() => undefined}
+          overview={() => (
+            <DashboardOverview
+              agents={STORY_AGENTS}
+              working={(agentId) => agentId === STORY_AGENTS[1]?.id}
+              upcoming={snapshot().cards.length === 0 ? [] : UPCOMING}
+              onAdd={async () => true}
+              onOpenAgent={() => undefined}
+              onOpenSchedule={() => undefined}
+            />
+          )}
         />
       </div>
     </ChatChartProvider>

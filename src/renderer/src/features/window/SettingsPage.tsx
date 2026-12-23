@@ -145,7 +145,9 @@ export function SettingsPage(props: { kind: SettingsKind; followUps: FollowUpSea
     const personal = SEARCH_ROWS.filter(
       (row) =>
         tabShown(row.tab) &&
-        (row.anchor !== "computerUse.browserProfileAccess.title" || !platform.secondaryWindow) &&
+        ((row.anchor !== "computerUse.browserProfileAccess.title" &&
+          row.anchor !== "computerUse.backgroundOnly.title") ||
+          !platform.secondaryWindow) &&
         (row.anchor !== "followUps.primary" || props.followUps?.hasAssistance) &&
         settingsRowShown(row, platform.appInfo()?.platform, platform.appInfo()?.meetEnabled),
     );

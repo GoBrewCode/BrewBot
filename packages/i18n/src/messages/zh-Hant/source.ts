@@ -5,6 +5,7 @@ import { messages as errorAttachment } from "./error/attachment";
 import { messages as errorAuth } from "./error/auth";
 import { messages as errorBackend } from "./error/backend";
 import { messages as errorBilling } from "./error/billing";
+import { messages as errorChannelPlugins } from "./error/channelPlugins";
 import { messages as errorComputerUse } from "./error/computerUse";
 import { messages as errorConnector } from "./error/connector";
 import { messages as errorCrm } from "./error/crm";
@@ -20,6 +21,7 @@ import { messages as errorReference } from "./error/reference";
 import { messages as errorRemote } from "./error/remote";
 import { messages as errorSite } from "./error/site";
 import { messages as errorSkill } from "./error/skill";
+import { messages as errorSlpc } from "./error/slpc";
 import { messages as errorStorage } from "./error/storage";
 import { messages as errorTeam } from "./error/team";
 import { messages as errorUpdate } from "./error/update";
@@ -52,6 +54,8 @@ export const source = {
   ...errorEmail,
   ...errorBackend,
   ...errorSkill,
+  ...errorSlpc,
+  ...errorChannelPlugins,
   ...errorMarketplace,
   ...errorSite,
   ...errorBilling,

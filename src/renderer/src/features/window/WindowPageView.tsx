@@ -1,6 +1,15 @@
 import { useText } from "@brewbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
-import { AgentUsagePanel, CrmPage, DashboardPage, EmailPage, LibraryPanel, WorkflowsPage } from "../../lazy-views";
+import {
+  AgentUsagePanel,
+  CrmPage,
+  DashboardPage,
+  EmailPage,
+  LibraryPanel,
+  PluginsPage,
+  SlpcBoardPage,
+  WorkflowsPage,
+} from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import type { FollowUpSearch } from "../follow-ups/FollowUps";
 import { SchedulePanel } from "../schedule/SchedulePanel";
@@ -67,6 +76,16 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
               <Match when={usage.state.view === "crm"}>
                 <Loading>
                   <CrmPage serverId={serverId()} />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "slpcBoard"}>
+                <Loading>
+                  <SlpcBoardPage serverId={serverId()} />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "plugins"}>
+                <Loading>
+                  <PluginsPage serverId={serverId()} />
                 </Loading>
               </Match>
               <Match when={usage.state.view === "dashboard"}>

@@ -1,0 +1,265 @@
+import {
+  DEFAULT_SLPC_BOARD_SETTINGS,
+  type SlpcApplyResult,
+  type SlpcApproveInput,
+  type SlpcApproveResult,
+  type SlpcAskInput,
+  type SlpcBoardSettings,
+  type SlpcChange,
+  type SlpcNewGoalInput,
+} from "@brewbot/contracts/ipc";
+import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
+import type { BrewBotDatabase } from "../brewbot-database";
+import { attempt, boardError } from "./slpc-attempt";
+import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
+import { createSlpcFlow, type SlpcFlow } from "./slpc-flow";
+import type { SlpcGroupPort } from "./slpc-group-port";
+import { slpcBotRefusal } from "./slpc-permissions";
+import type { SlpcWorkItem } from "./slpc-schema";
+import { SlpcStore, SlpcStoreError } from "./slpc-store";
+
+export interface SlpcBoardDependencies {
+  database: Pick<BrewBotDatabase, "connection">;
+  changed: () => void;
+  now?: () => Date;
+  settings?: SlpcBoardSettingsStore;
+  group?: SlpcGroupPort | null;
+  onError?: (error: unknown) => void;
+}
+
+export type SlpcBoardHandle = SlpcBoardOperations & {
+  enabled(): boolean;
+  reconcile(channelId: string): Effect.Effect<void>;
+  reconcileAll(): Effect.Effect<void>;
+  close(): Effect.Effect<void>;
+};
+
+function memorySettings(): SlpcBoardSettingsStore {
+  let current: SlpcBoardSettings = { ...DEFAULT_SLPC_BOARD_SETTINGS };
+  return {
+    get: () => ({ ...current }),
+    set: (next) =>
+      Effect.sync(() => {
+        current = { ...next };
+        return { ...current };
+      }),
+  };
+}
+
+class SlpcBoard extends Context.Service<
+  SlpcBoard,
+  SlpcBoardOperations & Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll">
+>()("openbot/backend/SlpcBoard") {
+  static layer(dependencies: SlpcBoardDependencies) {
+    return Layer.effect(
+      SlpcBoard,
+      Effect.gen(function* () {
+        const now = () => (dependencies.now ?? (() => new Date()))().toISOString();
+        const store = new SlpcStore(dependencies.database.connection, now);
+        const settings = dependencies.settings ?? memorySettings();
+        const flow: SlpcFlow = createSlpcFlow({
+          db: dependencies.database.connection,
+          store,
+          port: dependencies.group ?? null,
+          enabled: () => settings.get().enabled,
+          changed: () => dependencies.changed(),
+          onError: dependencies.onError ?? (() => {}),
+        });
+        const changed = Effect.sync(() => dependencies.changed());
+        const edit = (change: SlpcChange, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
+          Effect.gen(function* () {
+            const before = yield* attempt(() => beforeEdit(store, change));
+            const result = yield* attempt((): SlpcApplyResult => applyChange(store, change, actor, null));
+            if (before !== null) {
+              const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
+              if (after !== null) yield* flow.afterWrite(before, after, actor);
+            }
+            yield* changed;
+            return result;
+          });
+        return SlpcBoard.of({
+          enabled: () => settings.get().enabled,
+          reconcile: (channelId) => flow.reconcile(channelId),
+          reconcileAll: () => flow.reconcileAll(),
+          overview: Effect.fn("SlpcBoard.overview")(function* () {
+            return yield* attempt(() => ({
+              stateCounts: store.stateCounts(),
+              pendingApproval: store.pendingApprovalCount(),
+              supervisorAgentId: store.supervisor(null),
+            }));
+          }),
+          items: Effect.fn("SlpcBoard.items")(function* (input) {
+            return yield* attempt(() => store.listItems(input.filter ?? {}, input.page ?? 1));
+          }),
+          item: Effect.fn("SlpcBoard.item")(function* (id) {
+            return yield* attempt(() => store.getItem(id));
+          }),
+          apply: Effect.fn("SlpcBoard.apply")(function* (change, actor) {
+            if (change.kind === "intervention" && change.type === "approval" && change.itemId !== null) {
+              const item = yield* attempt(() => store.getItem(change.itemId ?? 0)?.item ?? null);
+              if (item === null) return yield* Effect.fail(boardError("error.slpc.missing"));
+              const [outcome] = yield* flow.approveItems(
+                { channelId: item.channelId, items: [{ itemId: item.id, updatedAt: item.updatedAt }] },
+                actor,
+              );
+              if (outcome === undefined || !outcome.approved) {
+                return yield* Effect.fail(outcome?.error ?? boardError("error.slpc.approval"));
+              }
+              return { itemId: item.id, item: outcome.item };
+            }
+            return yield* edit(change, actor);
+          }),
+          applyAsAgent: Effect.fn("SlpcBoard.applyAsAgent")(function* (change, caller) {
+            const before = yield* attempt(() => beforeEdit(store, change));
+            const result = yield* attempt((): SlpcApplyResult => applyAsBot(store, change, caller));
+            if (before !== null) {
+              const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
+              if (after !== null) yield* flow.afterWrite(before, after, caller.name);
+            }
+            yield* changed;
+            return result;
+          }),
+          roles: Effect.fn("SlpcBoard.roles")(function* (channelId) {
+            return yield* attempt(() => store.roles(channelId));
+          }),
+          setRole: Effect.fn("SlpcBoard.setRole")(function* (input) {
+            const roles = yield* attempt(() => store.setRole(input.channelId, input.agentId, input.role));
+            yield* changed;
+            return roles;
+          }),
+          settings: () => Effect.sync(() => settings.get()),
+          setSettings: Effect.fn("SlpcBoard.setSettings")(function* (input) {
+            const before = settings.get().enabled;
+            const next = yield* settings.set({ enabled: input.enabled });
+            if (before !== next.enabled) yield* changed;
+            if (!before && next.enabled) yield* flow.reconcileAll();
+            return next;
+          }),
+          newGoal: Effect.fn("SlpcBoard.newGoal")(function* (input: SlpcNewGoalInput, actor: string) {
+            return yield* flow.newGoal(input, actor);
+          }),
+          approve: Effect.fn("SlpcBoard.approve")(function* (input: SlpcApproveInput, actor: string) {
+            const outcomes = yield* flow.approveItems(input, actor);
+            return {
+              items: outcomes.map((outcome) => ({
+                itemId: outcome.itemId,
+                approved: outcome.approved,
+                error: outcome.error?.code ?? null,
+                item: outcome.item,
+              })),
+            } satisfies SlpcApproveResult;
+          }),
+          dropItem: Effect.fn("SlpcBoard.dropItem")(function* (itemId: number, actor: string) {
+            return yield* flow.dropItem(itemId, actor);
+          }),
+          deleteItem: Effect.fn("SlpcBoard.deleteItem")(function* (itemId: number) {
+            return yield* flow.deleteItem(itemId);
+          }),
+          askForChanges: Effect.fn("SlpcBoard.askForChanges")(function* (input: SlpcAskInput, actor: string) {
+            return yield* flow.askForChanges(input, actor);
+          }),
+        });
+      }),
+    );
+  }
+}
+
+function targetOf(store: SlpcStore, change: SlpcChange, callerChannel: string | null): SlpcTarget {
+  if (change.kind === "create" || change.kind === "intake") {
+    const parent = change.parentId == null ? null : (store.getItem(change.parentId)?.item ?? null);
+    return { group: parent?.channelId ?? callerChannel, item: null };
+  }
+  if (change.itemId === null) return { group: callerChannel, item: null };
+  const item = store.getItem(change.itemId)?.item ?? null;
+  return { group: item?.channelId ?? callerChannel, item };
+}
+
+function beforeEdit(store: SlpcStore, change: SlpcChange): SlpcWorkItem | null {
+  if (change.kind !== "update" && change.kind !== "assign" && change.kind !== "transition") return null;
+  return store.getItem(change.itemId)?.item ?? null;
+}
+
+interface SlpcTarget {
+  readonly group: string | null;
+  readonly item: SlpcWorkItem | null;
+}
+
+function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): SlpcApplyResult {
+  const target = targetOf(store, change, caller.channelId);
+  const roles = target.group === null ? [] : store.roles(target.group);
+  const role = roles.find((entry) => entry.agentId === caller.agentId)?.role ?? null;
+  const refusal = slpcBotRefusal({
+    caller: { agentId: caller.agentId, role, groupHasRoles: roles.length > 0 },
+    action: change,
+    item: target.item,
+  });
+  if (refusal !== null) throw new SlpcStoreError(refusal, refusal);
+  return applyChange(store, change, caller.name, caller.channelId);
+}
+
+function applyChange(
+  store: SlpcStore,
+  change: SlpcChange,
+  actor: string,
+  callerChannel: string | null,
+): SlpcApplyResult {
+  switch (change.kind) {
+    case "create": {
+      const { kind: _kind, ...input } = change;
+      const item = store.create({ ...input, channelId: callerChannel }, actor);
+      return { itemId: item.id, item };
+    }
+    case "update": {
+      const { kind: _kind, itemId, ...patch } = change;
+      const item = store.update(itemId, patch, actor);
+      return { itemId, item };
+    }
+    case "assign": {
+      const item = store.assign(change.itemId, change.assignee, actor);
+      return { itemId: change.itemId, item };
+    }
+    case "transition": {
+      const item = store.transition(change.itemId, change.state, actor);
+      return { itemId: change.itemId, item };
+    }
+    case "intervention": {
+      if (change.type === "approval" && change.itemId !== null)
+        throw new SlpcStoreError("error.slpc.approval", "error.slpc.approval");
+      store.addIntervention(
+        {
+          workItemId: change.itemId,
+          type: change.type,
+          source: change.source,
+          description: change.description,
+          impact: change.impact,
+        },
+        actor,
+      );
+      const item = change.itemId === null ? null : (store.getItem(change.itemId)?.item ?? null);
+      return { itemId: change.itemId, item };
+    }
+    case "intake": {
+      const result = store.addIntake(
+        {
+          workType: change.workType,
+          summary: change.summary,
+          lane: change.lane,
+          createItem: change.createItem,
+          parentId: change.parentId,
+          channelId: callerChannel,
+        },
+        actor,
+      );
+      return { itemId: result.item?.id ?? null, item: result.item };
+    }
+  }
+}
+
+export const createSlpcBoard = Effect.fn("createSlpcBoard")(function* (dependencies: SlpcBoardDependencies) {
+  const runtime = ManagedRuntime.make(SlpcBoard.layer(dependencies));
+  const context = yield* runtime.contextEffect.pipe(
+    Effect.onExit((exit) => (Exit.isFailure(exit) ? runtime.disposeEffect : Effect.void)),
+  );
+  const service = Context.get(context, SlpcBoard);
+  return { ...service, close: () => runtime.disposeEffect } satisfies SlpcBoardHandle;
+});

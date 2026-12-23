@@ -91,6 +91,13 @@
 .channel-member .ui-item-title {
   font-weight: var(--brewbot-weight-regular);
 }
+.channel-member:has(.slpc-role-select) {
+  flex-wrap: wrap;
+}
+.channel-member:has(.slpc-role-select) .ui-item-actions {
+  flex-basis: 100%;
+  padding-inline-start: calc(var(--brewbot-space-6) + var(--brewbot-space-2));
+}
 
 .channel-member-add {
   width: 100%;
@@ -261,6 +268,20 @@
 .channel-create-form {
   min-height: 0;
   gap: var(--brewbot-space-4);
+  overflow-y: auto;
+}
+.channel-create-form > * {
+  flex: none;
+}
+.channel-create-form > :is(.ui-switch-field, .group-slpc-roles, .group-plugin-picker) {
+  width: auto;
+  margin-inline: var(--channel-dialog-inset);
+}
+.channel-create-form > .channel-editor-footer {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  background: var(--brewbot-bg-surface);
 }
 .channel-create-form > .ui-field,
 .channel-create-form > .ui-alert {

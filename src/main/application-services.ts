@@ -112,6 +112,8 @@ import { BrewBotDatabase } from "../backend/brewbot-database";
 import { type BrowserAgentChat, BrowserHost } from "../backend/browser-host";
 import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
+import { ChannelPlugins } from "../backend/channel-plugins/channel-plugins";
+import { ChannelPluginStore } from "../backend/channel-plugins/channel-plugins-store";
 import { agentLaunchPath } from "../backend/cli";
 import { createConversationSearch } from "../backend/conversation-search";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
@@ -152,6 +154,8 @@ import {
   routineResultNoticeEvent,
 } from "../backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../backend/sidebar-layout-store";
+import { createSlpcBoard, type SlpcBoardHandle } from "../backend/slpc-board/slpc-board";
+import { slpcGroupPort } from "../backend/slpc-board/slpc-group-port";
 import { StorageUsageScanner, StorageUsageService } from "../backend/storage-usage";
 import { TeamChatStore } from "../backend/team-chat-store";
 import { UserBrowsingLog } from "../backend/user-browsing-log";
@@ -499,6 +503,7 @@ import { PasswordManagersService } from "./password-managers/password-managers-s
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
 import { PluginCatalogService } from "./plugin-catalog-service";
+import { PluginLibrary } from "./plugin-library";
 import { PointerForwardingGate } from "./pointer-forwarding-gate";
 import { ProcessLauncher } from "./process-launcher";
 import { PromptCacheTtlPreferenceStore } from "./prompt-cache-ttl-preference-store";
@@ -583,6 +588,8 @@ import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
 import { SkillLearningPreferenceStore } from "./skill-learning-preference-store";
 import { SkillMarketplaceService } from "./skill-marketplace-service";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
+import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./slpc-board-preference-store";
+import { slpcPluginRoot } from "./slpc-plugin-root";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
 import { StartupTiming } from "./startup-timing";
@@ -710,6 +717,7 @@ const MEDIA_APPROVAL_CREDITS_PREFERENCE_FILE = "openbot-media-approval-credits-v
 const GOOGLE_APPS_USAGE_PREFERENCE_FILE = "openbot-google-apps-usage-v1.json";
 const CREDIT_ASKS_MUTED_PREFERENCE_FILE = "openbot-credit-asks-muted-v1.json";
 const CRM_PREFERENCE_FILE = "openbot-crm-v1.json";
+const SLPC_BOARD_PREFERENCE_FILE = "brewbot-slpc-board-v1.json";
 const CLAUDE_COMPACT_WINDOW_PREFERENCE_FILE = "openbot-claude-compact-window-v1.json";
 const CONTEXT_COMPACTION_SIZES_PREFERENCE_FILE = "openbot-context-compaction-sizes-v1.json";
 const PROVIDER_ENVIRONMENT_PREFERENCE_FILE = "openbot-provider-environment-v1.json";
@@ -799,6 +807,7 @@ const TEARDOWN_ORDER = {
   routineFlows: 103,
   workflows: 103.5,
   crm: 103.75,
+  slpcBoard: 103.78,
   email: 103.8,
   dashboardRefresh: 103.9,
   customWidgetRefresh: 103.92,
@@ -866,6 +875,11 @@ export interface ApplicationServices extends RemoteSessionServices {
   workflowFiles: WorkflowFileExporter;
   workflowGitHub: WorkflowGitHubDirectory;
   crm: CrmHandle;
+  slpcBoard: SlpcBoardHandle;
+  pluginLibrary: PluginLibrary;
+  channelPlugins: ChannelPlugins;
+  channelPluginStore: ChannelPluginStore;
+  notifyPluginsChanged: () => void;
   email: EmailService;
   routineResults: RoutineResultsHandle;
   providerRuntimes: ProviderRuntimeManager;
@@ -1902,6 +1916,7 @@ export async function createApplicationServices({
   let agentBrowserProfiles: BrowserProfileService | null = null;
   let browserMemberName: (memberId: string) => string | null = () => null;
   let crmHandle: CrmHandle | null = null;
+  let slpcBoardHandle: SlpcBoardHandle | null = null;
   let emailHandle: EmailService | null = null;
   const agentThreads = new AgentThreadStore(store.database);
   const agentMemoryOn = (agentId: string) => {
@@ -2094,6 +2109,7 @@ export async function createApplicationServices({
   );
   const creditAsks = creditAsksControl(mediaApprovalCreditsSetting, creditAsksMuted);
   const crmPreference = createCrmPreferenceStore(join(app.getPath("userData"), CRM_PREFERENCE_FILE));
+  const slpcBoardPreference = createSlpcBoardPreferenceStore(join(app.getPath("userData"), SLPC_BOARD_PREFERENCE_FILE));
   const claudeCompactWindow = createClaudeCompactWindowPreferenceStore(
     join(app.getPath("userData"), CLAUDE_COMPACT_WINDOW_PREFERENCE_FILE),
   );
@@ -2153,6 +2169,7 @@ export async function createApplicationServices({
       googleAppsAllowance.load(),
       creditAsksMuted.load(),
       crmPreference.load(),
+      slpcBoardPreference.load(),
       claudeCompactWindow.load(),
       contextCompactionSizes.load(),
       providerEnvironment.load(),
@@ -2990,6 +3007,7 @@ export async function createApplicationServices({
     clientBrowser,
     clientComputer,
     crm: () => crmHandle,
+    slpcBoard: () => slpcBoardHandle,
     email: () => emailHandle,
     emailLinks: () => {
       const serverId = teamStore.getIdentity()?.serverId;
@@ -3535,6 +3553,23 @@ export async function createApplicationServices({
     crmHandle = null;
     return Effect.runPromise(crm.close());
   });
+  const slpcBoard = await Effect.runPromise(
+    createSlpcBoard({
+      database: store.database,
+      changed: () => service.notifySlpcBoardChanged(),
+      settings: slpcBoardSettingsStore(slpcBoardPreference),
+      group: slpcGroupPort(service.channels, () => host.channelActor()),
+      onError: (error) => logger.error("The SLPC board flow failed:", toLogValue(error)),
+    }),
+  );
+  service.setSlpcResultsListener((channelId) => {
+    void Effect.runPromise(slpcBoard.reconcile(channelId));
+  });
+  slpcBoardHandle = slpcBoard;
+  teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => {
+    slpcBoardHandle = null;
+    return Effect.runPromise(slpcBoard.close());
+  });
   const email = createEmailService({
     directory: app.getPath("userData"),
     cipher: secretCipher,
@@ -3765,6 +3800,22 @@ export async function createApplicationServices({
     new LocalSkillLibrary(join(app.getPath("userData"), "local-skills"), () => service.listAgents()),
     githubSkillSource((url, init) => fetch(url, init)),
   );
+  const pluginLibrary = new PluginLibrary(
+    join(app.getPath("userData"), "plugins"),
+    slpcPluginRoot(app.isPackaged, process.resourcesPath, __dirname),
+  );
+  const channelPluginStore = new ChannelPluginStore(store.database.connection);
+  const channelPlugins = new ChannelPlugins({
+    store: channelPluginStore,
+    source: pluginLibrary,
+    installer: skills,
+    agentIds: () => service.listAgents().map((agent) => agent.id),
+    now: () => new Date().toISOString(),
+    changed: () => service.notifyPluginsChanged(),
+  });
+  agentEventHandlers.push((event) => {
+    if (event.type === "channels-changed") Effect.runFork(channelPlugins.channelChanged(event.channelId));
+  });
   const marketplaceAgents = new AgentMarketplaceService(marketplaceAuth, service, skills);
   const agentTemplates = new AgentTemplateService(
     centralAuth,
@@ -5740,6 +5791,8 @@ export async function createApplicationServices({
         rosterLoaded: rosterLoaded.pipe(Effect.andThen(host.limitEarlierMemberMcpServers())),
         beforeProviderStart: Fiber.join(computerUseWarmUp).pipe(Effect.asVoid),
       });
+      Effect.runFork(channelPlugins.startup());
+      Effect.runFork(slpcBoard.reconcileAll());
       if (quitting()) return;
       yield* eventsRuntime.start();
       yield* automation.sync();
@@ -5976,6 +6029,11 @@ export async function createApplicationServices({
     workflowFiles,
     workflowGitHub,
     crm,
+    slpcBoard,
+    pluginLibrary,
+    channelPlugins,
+    channelPluginStore,
+    notifyPluginsChanged: () => service.notifyPluginsChanged(),
     email,
     routineResults: routineResultRuntime,
     providerRuntimes,

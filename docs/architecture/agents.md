@@ -1212,6 +1212,95 @@ does not move the switch.
   counted. Disconnect deletes the key and the source; the rows stay and become editable, and a new
   connection links them again by `source_ref`.
 
+## SLPC board
+
+The SLPC board keeps the work items of the host. A request becomes a work item with an id (`#id`).
+Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one item type like the
+others; an item can name a parent item (any type) and the list can filter by that parent. The board
+is local to the computer; server sync is not yet built.
+
+The Harness page lists the items of every group. Its filters are state, type, role, group, parent and
+owner, and its state counts include the items that wait for approval. A row names its group. An
+Active item whose task failed shows a warning. The item detail shows its group (Open group), its root
+task (Open task opens the group that holds it), who approved it and when, and how many of its children
+are done. A group with a lead shows New goal and Plan to approve: the plan lists the items that wait
+for approval, and each can be edited, removed or approved, or all can be approved at once. The role of
+each group member is set in the group editor. The UI lives in
+[packages/ui/src/features/slpc-board](../../packages/ui/src/features/slpc-board/).
+
+The board is named Harness in the app. An owner or admin turns it off in Server Settings > Experimental.
+The switch is on by default: a computer with no `brewbot-slpc-board-v1.json` yet, or a file that says
+`enabled: true`, runs it on. The switch is kept in `brewbot-slpc-board-v1.json` in the user data folder
+([preference store](../../src/main/slpc-board-preference-store.ts)); a damaged file loads as off. While it is off, the page is hidden, the SLPC tools
+refuse each agent call with `error.slpc.off`, and the data stays.
+
+- Migration 88 ([0088-slpc-board.ts](../../src/backend/migrations/0088-slpc-board.ts)) creates four tables:
+  - `slpc_work_items`: id, type, title, description, acceptance criteria, state, priority, severity,
+    parent, assignee (agent id or label), worktree, branch, spec path and times.
+  - `slpc_work_item_activity`: one row for each change of an item. It is deleted with the item.
+  - `slpc_interventions`: a correction, override, escalation or approval. An item id can be NULL
+    (a board-level intervention).
+  - `slpc_intakes`: a request with its type and lane. It can keep the item that it created.
+- Types and roles ([slpc-rules.ts](../../src/backend/slpc-board/slpc-rules.ts)): `Epic` → supervisor; `Feature`,
+  `User Story` and `Technical Story` → lead; `Task` → peer; `Bug` and `Testcase` → qc. The seven types
+  are `Epic`, `Feature`, `User Story`, `Technical Story`, `Task`, `Bug` and `Testcase`. The seven
+  states are `New`, `Accepted`, `Active`, `Resolved`, `Closed`, `Blocked` and `Removed`. A priority
+  is `P0` to `P3` (default `P2`). A severity (`Low`, `Medium`, `High`, `Critical`) is set on a `Bug`
+  only.
+- A move to a state that the table does not allow is refused with `error.slpc.transition`. The
+  refusal gives the allowed states. A move to the same state is accepted, changes nothing and
+  writes no activity. No move leaves `Closed` or `Removed`.
+
+| Type | New | Accepted | Active | Blocked | Resolved | Closed / Removed |
+|---|---|---|---|---|---|---|
+| User Story | Accepted, Removed | Active, Removed | Resolved, Blocked, Removed | Active | Closed, Accepted | — |
+| Task | Active, Removed | — | Resolved, Blocked, Removed | Active | Closed, Active | — |
+| Bug | Active, Removed | — | Resolved, Removed | — | Closed, New | — |
+| Epic | Active | — | Resolved, Blocked | Active | Closed | — |
+| Feature | Active | — | Resolved, Blocked, Removed | Active | Closed | — |
+| Technical Story | Active | — | Resolved, Blocked | Active | Closed | — |
+| Testcase | Active | — | Resolved | — | Closed | — |
+
+- [`slpc-store.ts`](../../src/backend/slpc-board/slpc-store.ts) writes each change in one transaction, so a failure leaves
+  no partial data. The store writes these activity events: `updated` (create and field edits),
+  `assigned`, `state_changed` (old and new state) and `intervention`. The schema also allows
+  `reqs_check` and `review`; the store does not write them yet.
+- The top row of the page shows the number of items in each state (`Removed` included); a press on a
+  state filters the list by it. The item list has 50 items a page, newest first, hides `Removed`
+  unless a filter asks for it, and filters by type, role, holder, parent item and title text.
+- [`slpc-board.ts`](../../src/backend/slpc-board/slpc-board.ts) is the Effect service. Each accepted write calls the change
+  event, and so does a change of the switch.
+- IPC: `window.brewbot.slpcBoard` has `overview` (the state counts only), `items`, `item`, `apply`,
+  `enabled` and `setEnabled` ([ipc-slpc-board.ts](../../packages/contracts/src/ipc-slpc-board.ts)). `apply` takes one change: `create`,
+  `update`, `assign`, `transition`, `intervention` or `intake`. The main process checks each input.
+  A bad input gets `error.slpc.invalid`; a missing item gets `error.slpc.missing`.
+- The event `slpc-board-changed` has no payload. A client reads the board again when it gets the event.
+- Agents use eight tools ([slpc-board-tool.ts](../../src/backend/agent/slpc-board-tool.ts)): `slpc_list`, `slpc_show`,
+  `slpc_create`, `slpc_update`, `slpc_transition`, `slpc_assign`, `slpc_intervention` and
+  `slpc_intake`. The activity names the agent that called the tool, as the actor.
+- The renderer page is in progress. Its folder is `src/renderer/src/features/slpc-board/`. The shared
+  view is in [`SlpcBoardView.tsx`](../../packages/ui/src/features/slpc-board/SlpcBoardView.tsx).
+
+## SLPC team
+
+"New channel" is the one place that makes an SLPC group. The Dashboard and the Harness page open it
+when the board is empty.
+
+- The "SLPC team" switch installs the built-in SLPC plugin and gives each member a role. The bots are
+  the ones the user has. A bot named Supervisor, Lead, Peer or QC gets that role. Without those names,
+  the first bot is the Supervisor, the next one the Lead, and the others are Peers.
+- A department is one channel. It has one Lead, any number of Peers and QC bots, and the Supervisor.
+  One bot supervises every channel that is not archived. "New channel" adds the company Supervisor as a
+  member, and every role select offers every role. Choosing another bot as Supervisor makes it the new
+  Supervisor of every channel. Before the change, the new bot is added as a member of each other
+  channel that has a Supervisor. `SlpcStore.setRole` refuses the change with `error.slpc.supervisor`
+  when that bot is not a member of one of those channels. The old Supervisor becomes a Peer. A channel
+  cannot be created with the switch on and no Supervisor or Lead.
+- The bot with the Lead role is the group lead. Choosing another Lead makes the earlier one a Peer.
+  Choosing another Supervisor in a channel makes the earlier one a Peer too.
+- The Dashboard shows a Harness block with the count of items per state and the items that wait for
+  approval. Each count opens the Harness page with that filter. The block shows only when Harness is on.
+
 ## Email tools
 
 Agents read, search, sort and send the mail of the Email page with `email_mailboxes`,
@@ -2613,3 +2702,7 @@ like a plugin link, the link itself installs nothing. The page's fallback line a
 page links `/app` with the four invitation fields, and a plugin page links `/app?plugin=<slug>`. The
 browser client removes these fields after it reads them and opens the join dialog or the marketplace
 listing. It never joins or installs without a press.
+
+## Bot skills from plugins
+
+The skills dialog of a bot (`src/renderer/src/features/conversation/AgentSkillsModal.tsx`) lists the skills that the bot gets from plugins in their own group. Each row shows the plugin, the groups that bring the skill, and a switch that uses the same `setEnabled` call as the bot's own skills. A plugin skill has no remove action: its group owns it. The data comes from `channel-plugins:for-agent` (`channelPlugins.forAgent`), which lists each plugin skill with its channels. See [skills and plugins](skills-and-plugins.md#plugins--skills-page-and-group-plugins) for the page and the group settings.

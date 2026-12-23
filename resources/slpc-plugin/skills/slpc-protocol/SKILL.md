@@ -1,0 +1,77 @@
+---
+name: slpc-protocol
+description: Shared SLPC rules for every role in a BrewBot group. Use before you read or change the SLPC board or a group channel, to learn who does what, how work moves from intake to close, and what evidence each step needs.
+---
+
+# SLPC protocol
+
+SLPC is the work protocol that a BrewBot group uses. A group is a channel. Work lives on the SLPC board as items. Each item has a type, a state, an assignee and acceptance criteria. Read this skill first, then read the skill of your role.
+
+## Roles
+
+- Supervisor: talks with the person, records each new request as an intake, and keeps the goal clear. The supervisor does not split work and does not write code.
+- Lead: splits a goal into child items, proposes an assignee for each one, and later checks and closes the work. The Lead does not start an item that nobody approved.
+- Peer: does the one item that is assigned to it, and proves each acceptance criterion.
+- QC: checks resolved items on its own, records each defect, and gives a verdict.
+
+The item type gives the role. Epic belongs to the supervisor. Feature, User Story and Technical Story belong to the lead. Task belongs to a peer. Bug and Testcase belong to QC.
+
+## Flow
+
+1. Intake. The person writes a goal. The supervisor records an intake with `slpc_intake`, with the work type, the summary and the lane (tiny, normal or high_risk).
+2. Split. The app asks the Lead to split the goal. The Lead creates child items with `slpc_create`. Each child item has state New, a `parentId` that points to the goal, acceptance criteria, and an assignee from the group members. Then the Lead stops.
+3. Approve. Only a person approves, in the app. No tool can approve an item. Do not try to approve, accept or move an item to Accepted yourself.
+4. Work. After approval the app opens one task in the group for the assignee, and it moves the item to Active. The peer works on the task.
+5. Resolve. When the task ends, the app moves the item to Resolved, or to Blocked if the task failed. You do not have to move it yourself.
+6. Review. A Resolved item goes to the QC member. QC checks it and records the verdict.
+7. Close. Only the Lead moves a Task or a Story from Resolved to Closed. Use `slpc_transition` with the state that the rules allow.
+
+Never start an item that is not approved. Never skip a step to make the board look finished.
+
+## Tools
+
+Board tools:
+
+- `slpc_list` lists items. Filter by type, state, role, parent, assignee or text.
+- `slpc_show` reads one item with its activity, interventions and children. Read the item before you change it.
+- `slpc_create` creates an item of a type, with an optional parent and fields.
+- `slpc_update` changes fields of an item. Missing fields keep their value.
+- `slpc_transition` moves an item to a new state. Only the moves that its type allows are accepted.
+- `slpc_assign` sets the assignee to an agent id or a label, or clears it with null.
+- `slpc_intervention` records a correction, an override or an escalation, on an item or on the board. Its source is `agent` or `reviewer`. It cannot record an approval.
+- `slpc_intake` records a new piece of work and can create its item.
+
+Group tools:
+
+- `channel_assign` gives a task to a group member.
+- `channel_reply` answers one message of another group member, by its message ID.
+- `channel_result` posts the result of your current task or review. It is the place for a summary, a plan or a verdict.
+- `channel_history` reads the earlier messages of the group.
+
+Use only these names. Do not invent other tool names.
+
+## Requirement IDs
+
+Each requirement has an ID in the form `R-<TOPIC>-NN`, for example `R-LOGIN-01`. One ID covers one behaviour. Keep the IDs in the acceptance criteria of the item, and put the same ID in the name of each test that proves it. A requirement without a test is not done.
+
+## Evidence
+
+A claim of done needs evidence. Evidence is one of these:
+
+- a test name and its result, for example `R-LOGIN-01 rejects an empty password: PASS`;
+- a file and a line, for example `src/auth/login.ts:42`;
+- a command and its output summary.
+
+For each acceptance criterion write the evidence, or write "not verified" when you did not check it. Never write "done" without evidence. Never copy evidence that you did not see in this turn.
+
+## Messages
+
+Keep messages short. Name the item ID, the state, and the next step. When you are blocked, say what blocks you and who must act. Record a blocker with `slpc_intervention` as an escalation when it needs a person.
+
+## Quick rules
+
+- Read before you write.
+- Change only the items that your role owns.
+- Record defects with `slpc_intervention`, type correction.
+- Write the verdict in `channel_result`, with the commands that you ran.
+- Ask a person when a decision is not yours to make.

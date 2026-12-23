@@ -6,6 +6,7 @@ export const messages = defineMessages("dialog", {
   "dialog.chooseChannelFolder": "Choose a folder for {channel}",
   "dialog.chooseAgentExclusion": "Choose a folder that {agent} must not change",
   "dialog.chooseSkill": "Choose a skill folder or ZIP",
+  "dialog.choosePlugin": "Choose a plugin folder",
   "dialog.filter.skillPackages": "Skill packages",
   "dialog.filter.images": "Images",
   "dialog.filter.supportedFiles": "Supported files",

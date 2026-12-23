@@ -20,6 +20,7 @@ export function decodeComputerUseState(value: unknown): ComputerUseState {
   if (
     !isDynamicRecord(value) ||
     typeof value.browserProfileAccess !== "boolean" ||
+    (value.backgroundOnly !== null && typeof value.backgroundOnly !== "boolean") ||
     !isOneOf(COMPUTER_USE_STATUSES, value.status) ||
     !Array.isArray(value.permissions) ||
     (value.message !== null && !isString(value.message))
@@ -29,6 +30,7 @@ export function decodeComputerUseState(value: unknown): ComputerUseState {
   return {
     status: value.status,
     browserProfileAccess: value.browserProfileAccess,
+    backgroundOnly: value.backgroundOnly,
     permissions: value.permissions.map(decodeComputerUsePermission),
     message: value.message,
   };

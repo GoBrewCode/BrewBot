@@ -188,6 +188,7 @@ import {
   PROVIDER_STOPPED_WAITING,
 } from "../protocol";
 import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
+import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
 import type { StoredStateFailure } from "../stored-state-effects";
 import { type VaultItems, vaultClosedText } from "../vault-items";
 import type { WorkflowMemberAccess } from "../workflows/workflow-access";
@@ -365,6 +366,7 @@ import {
 } from "./setting-links";
 import { type AgentSidebar, handleSidebarTool, SIDEBAR_TOOL_NAMES } from "./sidebar-tools";
 import { LOCAL_SKILL_TOOL_DEFINITIONS, type LocalSkillTools, runLocalSkillTool } from "./skill-tools";
+import { handleSlpcBoardTool, SLPC_TOOL_NAMES } from "./slpc-board-tool";
 import { handleStartNewChatTool, type NewChatStart } from "./start-new-chat-tool";
 import { keepTeammateApprovals, teammateLimits } from "./teammate-limits";
 import { isDynamicToolCall } from "./thread-items";
@@ -714,6 +716,7 @@ export interface BrewBotToolRouterOptions {
   browserProfiles?: (() => AgentBrowserProfiles | null) | undefined;
   agentFolders?: (() => AgentFolderGrants | null) | undefined;
   crm?: (() => CrmHandle | null) | undefined;
+  slpcBoard?: (() => SlpcBoardHandle | null) | undefined;
   crmAgentVisibleToMembers?: ((agentId: string) => boolean) | undefined;
   email?: (() => AgentEmail | null) | undefined;
   emailLinks?: (() => AgentEmailLinks | null) | undefined;
@@ -850,6 +853,7 @@ export class BrewBotToolRouter {
   readonly #browserProfiles: () => AgentBrowserProfiles | null;
   readonly #agentFolders: () => AgentFolderGrants | null;
   readonly #crm: () => CrmHandle | null;
+  readonly #slpcBoard: () => SlpcBoardHandle | null;
   readonly #crmAgentVisibleToMembers: (agentId: string) => boolean;
   readonly #email: AgentEmailTools;
   readonly #personCanAdminister: (personId: string) => boolean;
@@ -933,6 +937,7 @@ export class BrewBotToolRouter {
     this.#browserProfiles = options.browserProfiles ?? (() => null);
     this.#agentFolders = options.agentFolders ?? (() => null);
     this.#crm = options.crm ?? (() => null);
+    this.#slpcBoard = options.slpcBoard ?? (() => null);
     this.#crmAgentVisibleToMembers = options.crmAgentVisibleToMembers ?? (() => true);
     this.#email = new AgentEmailTools(options.email ?? (() => null), options.emailLinks);
     this.#personCanAdminister = options.personCanAdminister ?? (() => true);
@@ -3340,6 +3345,25 @@ export class BrewBotToolRouter {
         (text) => this.#hooks.redactMcp(text),
       );
       if (crmResult) return crmResult;
+    }
+
+    if (SLPC_TOOL_NAMES.has(params.tool)) {
+      const name = this.#hooks.listAgents().find((agent) => agent.id === senderAgentId)?.name ?? senderAgentId;
+      const channelId = this.#channels.store.channelForThread(executionThreadId);
+      return yield* handleSlpcBoardTool(
+        params.tool,
+        params.arguments,
+        {
+          agentId: senderAgentId,
+          name,
+          channelId,
+          fromRemoteMember: this.#fromRemoteMember(senderAgentId, params.turnId),
+          externalChat:
+            Boolean(this.#messaging.store.linkForThread(executionThreadId)) ||
+            this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId),
+        },
+        this.#slpcBoard(),
+      );
     }
 
     if (EMAIL_TOOL_NAMES.has(params.tool) || params.tool === "save_gmail_attachments") {

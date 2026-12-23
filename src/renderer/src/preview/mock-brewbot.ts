@@ -319,6 +319,7 @@ import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
 import { createMockPasswordManagers } from "./mock-password-managers";
+import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
 import { createMockProviderRuntimes, type MockProviderRuntimeOptions } from "./mock-provider-runtimes";
 import { createMockReferral } from "./mock-referral";
 import { mockRoutineCalendar } from "./mock-routine-calendar";
@@ -327,6 +328,7 @@ import { type MockRoutineResultsOptions, mockRoutineResults } from "./mock-routi
 import { DYNAMIC_DUO_PLAN, mockServerRecap } from "./mock-server-recap";
 import { applySidebarLayoutAction } from "./mock-sidebar-layout";
 import { createMockSkills, type MockSkillsOptions } from "./mock-skills";
+import { mockSlpcBoard } from "./mock-slpc-board";
 import { createMockStorage } from "./mock-storage";
 import { clone, type Listener, type MockRuntime, matchesQuery } from "./mock-support";
 import { createMockTeam, type MockTeamOptions } from "./mock-team";
@@ -581,6 +583,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     },
   ];
   let browserProfileAccess = true;
+  let backgroundOnly = true;
   const computerUseState = (): ComputerUseState => {
     const permissions = (["screen-recording", "accessibility"] as const).map((id) => ({
       id,
@@ -588,6 +591,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     }));
     return {
       browserProfileAccess,
+      backgroundOnly,
       status: permissions.every(({ granted }) => granted) ? "ready" : "permissions-required",
       permissions,
       message: null,
@@ -1804,6 +1808,10 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
         browserProfileAccess = enabled;
         return computerUseState();
       },
+      setBackgroundOnly: async (enabled) => {
+        backgroundOnly = enabled;
+        return computerUseState();
+      },
       hasScreenRecordingAccess: async () => grantedComputerUsePermissions.has("screen-recording"),
       reopenPermissionPane: async () => undefined,
       openPermissionPane: async (permission) => {
@@ -2038,6 +2046,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
       return { ...workflows, ...workflowBuilder(workflows) };
     })(),
     crm: mockCrm(options.crm ?? {}, () => emitAgentEvent({ type: "crm-changed" })),
+    slpcBoard: mockSlpcBoard(() => emitAgentEvent({ type: "slpc-board-changed" })),
     email: mockEmail(options.email ?? mockEmailDemo(), (type) => emitAgentEvent({ type })),
     routineResults: mockRoutineResults(routines, options, (agentId) =>
       emitAgentEvent({ type: "routines-changed", agentId }),
@@ -4381,13 +4390,8 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     },
     servers: mockTeam.servers,
     localServers: mockTeam.localServers,
-    plugins: {
-      takePendingListing: async () => null,
-      onOpenListing: (listener) => {
-        void listener;
-        return () => undefined;
-      },
-    },
+    plugins: mockPlugins(),
+    channelPlugins: mockChannelPlugins(() => emitAgentEvent({ type: "plugins-changed" })),
     marketplace: {
       takePendingListing: async () => null,
       onOpenListing: (listener) => {

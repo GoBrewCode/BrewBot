@@ -135,6 +135,12 @@ describe("agent thread workflow migration", () => {
       "proactive_follow_ups",
       "proactive_assistance",
       "proactive_assistance_accounts",
+      "slpc_work_items",
+      "slpc_work_item_activity",
+      "slpc_interventions",
+      "slpc_intakes",
+      "slpc_channel_roles",
+      "channel_plugins",
     ];
     expect(Object.keys(after).filter((table) => !addedTables.includes(table))).toEqual(Object.keys(before));
     for (const table of addedTables) expect(after[table], table).toEqual([]);

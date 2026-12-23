@@ -264,16 +264,20 @@ export type PageRailPage =
   | "library"
   | "providers"
   | "crm"
+  | "slpcBoard"
+  | "plugins"
   | "email"
   | "marketplace"
   | "credits"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
+  "slpcBoard",
+  "plugins",
   "dashboard",
+  "schedule",
   "workflows",
   "tasks",
-  "schedule",
   "library",
   "crm",
 ] as const satisfies readonly PageRailPage[];
@@ -307,6 +311,8 @@ export interface PageRailProps {
   onPreloadLibrary?: (() => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
+  onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
+  onPlugins?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   onCredits?: (() => void) | undefined;
   creditWallet?: CreditsRailMenu | null | undefined;
@@ -321,7 +327,7 @@ export interface PageRailProps {
   onHiddenChange?: ((item: PageRailHideableItem, hidden: boolean) => void) | undefined;
   onSettings: (button: HTMLElement) => void;
   settingsNotice?: string | undefined;
-  help: JSX.Element;
+  help?: JSX.Element;
   server?: JSX.Element;
   serverResources?: RailServerResourcesData | null | undefined;
   logo?: { variant: AppLogoVariant; href?: string | undefined } | undefined;
@@ -528,6 +534,10 @@ export function PageRail(props: PageRailProps) {
   const pages = createMemo((): RailPage[] => {
     const list: RailPage[] = [];
     const { onWorkflows, onTasks, onSchedule } = props;
+    const onSlpcBoard = props.onSlpcBoard;
+    if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
+    const onPlugins = props.onPlugins;
+    if (onPlugins) list.push({ id: "plugins", label: t("app.rail.plugins"), open: onPlugins });
     const onDashboard = props.onDashboard;
     if (onDashboard) {
       const onDashboardWindow = props.onDashboardWindow;
@@ -540,6 +550,13 @@ export function PageRail(props: PageRailProps) {
         ],
       });
     }
+    if (onSchedule) {
+      list.push({
+        id: "schedule",
+        label: t("app.rail.schedule"),
+        open: onSchedule,
+      });
+    }
     if (onWorkflows) {
       list.push({
         id: "workflows",
@@ -550,13 +567,6 @@ export function PageRail(props: PageRailProps) {
     }
     if (onTasks) {
       list.push({ id: "tasks", label: t("app.rail.tasks"), open: onTasks });
-    }
-    if (onSchedule) {
-      list.push({
-        id: "schedule",
-        label: t("app.rail.schedule"),
-        open: onSchedule,
-      });
     }
     const onLibrary = props.onLibrary;
     if (onLibrary) {
@@ -584,7 +594,7 @@ export function PageRail(props: PageRailProps) {
   const hideableItems = () => [
     ...(props.onCredits ? [{ id: "credits" as const, label: t("app.rail.credits") }] : []),
     ...(props.onMarketplace ? [{ id: "marketplace" as const, label: t("app.rail.marketplace") }] : []),
-    { id: "help" as const, label: t("app.help.label") },
+    ...(props.help ? [{ id: "help" as const, label: t("app.help.label") }] : []),
   ];
   return (
     <ContextMenu.Root modal={false}>

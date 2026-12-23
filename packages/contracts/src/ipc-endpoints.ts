@@ -628,6 +628,19 @@ import type {
   OnePasswordHostConnectInput,
 } from "./ipc-onepassword-connector";
 import type { PasswordManagerConnectInput, PasswordManagerId, PasswordManagerStatus } from "./ipc-password-managers";
+import type {
+  AddPluginInput,
+  AgentPluginInput,
+  AgentPluginList,
+  ChannelPluginChangeInput,
+  ChannelPluginChannelInput,
+  ChannelPluginList,
+  ChannelPluginRetryInput,
+  ChannelPluginUsageInput,
+  PluginIdInput,
+  PluginPreview,
+  PluginSummary,
+} from "./ipc-plugins";
 import type { PromptCacheTtl, PromptCacheTtlSetting } from "./ipc-prompt-cache";
 import type { PromptSuggestionsSetting } from "./ipc-prompt-suggestions";
 import type {
@@ -731,6 +744,23 @@ import type {
   SubmitSkillInput,
   UninstallSkillInput,
 } from "./ipc-skills";
+import type {
+  SlpcApplyResult,
+  SlpcApproveInput,
+  SlpcApproveResult,
+  SlpcAskInput,
+  SlpcBoardSettings,
+  SlpcChange,
+  SlpcChannelInput,
+  SlpcChannelRole,
+  SlpcItemDetail,
+  SlpcItemInput,
+  SlpcItemPage,
+  SlpcItemsInput,
+  SlpcNewGoalInput,
+  SlpcOverview,
+  SlpcSetRoleInput,
+} from "./ipc-slpc-board";
 import type {
   ClearStorageInput,
   DeleteStoredFileInput,
@@ -1208,6 +1238,7 @@ export const IPC_ENDPOINTS = {
   computerUse: {
     getState: request<undefined, ComputerUseState>()("computer-use:get-state"),
     setBrowserProfileAccess: request<boolean, ComputerUseState>()("computer-use:set-browser-profile-access"),
+    setBackgroundOnly: request<boolean, ComputerUseState>()("computer-use:set-background-only"),
     hasScreenRecordingAccess: request<undefined, boolean>()("computer-use:has-screen-recording-access"),
     reopenPermissionPane: request<MacPermissionId, void>()("computer-use:reopen-permission-pane"),
     openPermissionPane: request<MacPermissionId, ComputerUseState>()("computer-use:open-permission-pane"),
@@ -2158,6 +2189,21 @@ export const IPC_ENDPOINTS = {
     settings: scopedQuery<CrmSettings>()("crm:settings"),
     setSettings: scopedRequest<CrmSettings, CrmSettings>()("crm:set-settings"),
   },
+  slpcBoard: {
+    overview: scopedQuery<SlpcOverview>()("slpc-board:overview"),
+    items: scopedRequest<SlpcItemsInput, SlpcItemPage>()("slpc-board:items"),
+    item: scopedRequest<SlpcItemInput, SlpcItemDetail | null>()("slpc-board:item"),
+    apply: scopedRequest<SlpcChange, SlpcApplyResult>()("slpc-board:apply"),
+    enabled: scopedQuery<SlpcBoardSettings>()("slpc-board:enabled"),
+    setEnabled: scopedRequest<SlpcBoardSettings, SlpcBoardSettings>()("slpc-board:set-enabled"),
+    roles: scopedRequest<SlpcChannelInput, SlpcChannelRole[]>()("slpc-board:roles"),
+    setRole: scopedRequest<SlpcSetRoleInput, SlpcChannelRole[]>()("slpc-board:set-role"),
+    newGoal: scopedRequest<SlpcNewGoalInput, SlpcApplyResult>()("slpc-board:new-goal"),
+    approve: scopedRequest<SlpcApproveInput, SlpcApproveResult>()("slpc-board:approve"),
+    dropItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:drop-item"),
+    deleteItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:delete-item"),
+    askForChanges: scopedRequest<SlpcAskInput, SlpcApplyResult>()("slpc-board:ask-for-changes"),
+  },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),
     setSettings: scopedRequest<EmailSettings, EmailSettings>()("email:set-settings"),
@@ -2511,6 +2557,20 @@ export const IPC_ENDPOINTS = {
   plugins: {
     takePendingListing: request<undefined, string | null>()("plugins:take-pending-listing"),
     openListing: event<string>()("plugins:open-listing"),
+    list: request<undefined, PluginSummary[]>()("plugins:list"),
+    get: request<PluginIdInput, PluginSummary>()("plugins:get"),
+    preview: request<undefined, PluginPreview | null>()("plugins:preview"),
+    add: request<AddPluginInput, PluginSummary>()("plugins:add"),
+    update: request<PluginIdInput, PluginSummary>()("plugins:update"),
+    remove: request<PluginIdInput, void>()("plugins:remove"),
+  },
+  channelPlugins: {
+    list: scopedRequest<ChannelPluginChannelInput, ChannelPluginList>()("channel-plugins:list"),
+    usage: scopedRequest<ChannelPluginUsageInput, string[]>()("channel-plugins:usage"),
+    install: scopedRequest<ChannelPluginChangeInput, void>()("channel-plugins:install"),
+    uninstall: scopedRequest<ChannelPluginChangeInput, void>()("channel-plugins:uninstall"),
+    retry: scopedRequest<ChannelPluginRetryInput, void>()("channel-plugins:retry"),
+    forAgent: scopedRequest<AgentPluginInput, AgentPluginList>()("channel-plugins:for-agent"),
   },
   marketplace: {
     takePendingListing: request<undefined, MarketplaceListingLink | null>()("marketplace:take-pending-listing"),
@@ -2614,6 +2674,7 @@ export const IPC_GROUP_PATHS = {
   routineFeed: "routineFeed",
   workflows: "workflows",
   crm: "crm",
+  slpcBoard: "slpcBoard",
   email: "email",
   routineResults: "routineResults",
   billing: "billing",
@@ -2648,6 +2709,7 @@ export const IPC_GROUP_PATHS = {
   t3Code: "t3Code",
   instanceTransfer: "instanceTransfer",
   plugins: "plugins",
+  channelPlugins: "channelPlugins",
   marketplace: "marketplace",
   emailLinks: "emailLinks",
   host: "host",

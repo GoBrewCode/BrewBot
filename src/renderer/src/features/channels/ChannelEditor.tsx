@@ -7,6 +7,7 @@ import {
   type ChannelDraft,
   type ChannelIcon,
   type ChannelRetryRule,
+  type SlpcRole,
 } from "@brewbot/contracts/ipc";
 import {
   Button,
@@ -36,9 +37,17 @@ import { ChannelContextActions } from "@brewbot/ui/features/channels/ChannelCont
 import { type ChannelFolders, ChannelFoldersRow } from "@brewbot/ui/features/channels/ChannelFolders";
 import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
 import { ChannelPictureEditor } from "@brewbot/ui/features/channels/ChannelPictureEditor";
+import { SlpcRoleSelect } from "@brewbot/ui/features/slpc-board/SlpcRoleSelect";
+import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { ContentExitMotion } from "@brewbot/ui/menu-motion";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
+import { actionToast } from "../../action-toast";
+import { GroupPluginsSettings } from "../plugins/GroupPluginsSettings";
+import { pluginsPageAvailable } from "../plugins/plugins-access";
+import { useServers } from "../servers/servers-context";
+import { createSlpcChannelRoles, joinSupervisorChannels } from "../slpc-board/slpc-channel-roles";
+import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";
 
@@ -56,9 +65,40 @@ const parallelLimits = Array.from({ length: CHANNEL_PARALLEL_LIMIT_MAX }, (_, in
 
 export function ChannelEditor(props: ChannelEditorProps) {
   const channels = useChannels();
-  const { t, format } = useText();
+  const { t, format, errorMessage } = useText();
+  const { activeServer, activeServerId } = useServers();
+  const pluginsAvailable = () => pluginsPageAvailable(activeServer());
   const agentList = channels.agents;
   const channel = () => channels.state.page?.channel;
+  const harness = useActiveHarnessHost();
+  const harnessRoles = createSlpcChannelRoles(harness, () => channel()?.id);
+  const roleLabel = (agentId: string) => {
+    const role = harnessRoles.roleOf(agentId);
+    return role === null ? undefined : t(ROLE_KEY[role]);
+  };
+  async function chooseHarnessRole(agentId: string, role: SlpcRole | null) {
+    try {
+      const host = harness();
+      const current = channel();
+      if (role === "supervisor" && host && current) {
+        const joined = await joinSupervisorChannels({
+          agentId,
+          channels: channels.state.channels,
+          exceptChannelId: current.id,
+          roles: (id) => host.roles(id),
+          save: (id, draft) =>
+            channels.command({ type: "save", operationId: crypto.randomUUID(), channelId: id, draft, update: true }),
+        });
+        if (!joined) {
+          actionToast.error(t("plugin.group.loadFailed"));
+          return;
+        }
+      }
+      await harnessRoles.setRole(agentId, role);
+    } catch (caught: unknown) {
+      actionToast.error(errorMessage(caught, t("plugin.group.loadFailed")));
+    }
+  }
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
     if (!channels.historyDeletionSupported()) return undefined;
     return () => channels.deleteHistory(channelId);
@@ -506,6 +546,16 @@ export function ChannelEditor(props: ChannelEditorProps) {
           />
         )}
       </Show>
+      <Show when={pluginsAvailable() && channel() && !channel()?.archived ? channel()?.id : null} keyed>
+        {(channelId) => (
+          <GroupPluginsSettings
+            serverId={activeServerId()}
+            channelId={channelId}
+            memberIds={members().map((entry) => entry.agentId)}
+            agentName={(agentId) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId}
+          />
+        )}
+      </Show>
       <section class="channel-members" aria-label={t("channel.members.title")}>
         <h3 class="channel-members-title">{t("channel.members.title")}</h3>
         <ItemGroup class="channel-member-list">
@@ -514,8 +564,18 @@ export function ChannelEditor(props: ChannelEditorProps) {
               <ChannelMemberRow
                 agent={entry.agent}
                 fallbackName={t("channel.members.unavailable", { id: entry.agentId })}
+                description={roleLabel(entry.agentId)}
                 actions={
                   <ItemActions>
+                    <Show when={harness() && entry.agent}>
+                      {(agent) => (
+                        <SlpcRoleSelect
+                          agentName={agent().name}
+                          value={harnessRoles.roleOf(entry.agentId)}
+                          onChange={(role) => void chooseHarnessRole(entry.agentId, role)}
+                        />
+                      )}
+                    </Show>
                     <Show when={entry.agent}>
                       {(agent) => (
                         <Tooltip.Root openDelay={250} closeDelay={75} placement="top" gutter={8}>

@@ -87,12 +87,12 @@ export function ComputerUseSetup(props: ComputerUseSetupProps) {
     }
   }
 
-  async function changeBrowserProfileAccess(enabled: boolean): Promise<void> {
+  async function changeSwitch(change: () => Promise<ComputerUseState>): Promise<void> {
     if (savingAccess() || loading() || busyPermission()) return;
     setSavingAccess(true);
     setAccessError(false);
     try {
-      const next = await computerUsePort().computerUse.setBrowserProfileAccess(enabled);
+      const next = await change();
       if (!disposed) setState(next);
     } catch {
       if (!disposed) setAccessError(true);
@@ -295,11 +295,23 @@ export function ComputerUseSetup(props: ComputerUseSetupProps) {
 
       <Show when={props.canChangeBrowserProfileAccess && state() !== null}>
         <ItemGroup class="settings-modal-card computer-use-card">
+          <Show when={state()?.backgroundOnly !== null}>
+            <SwitchField
+              data-settings-row="computerUse.backgroundOnly.title"
+              checked={state()?.backgroundOnly === true}
+              disabled={savingAccess() || loading() || busyPermission() !== null}
+              onChange={(enabled) => void changeSwitch(() => computerUsePort().computerUse.setBackgroundOnly(enabled))}
+              label={t("computerUse.backgroundOnly.title")}
+              description={t("computerUse.backgroundOnly.description")}
+            />
+          </Show>
           <SwitchField
             data-settings-row="computerUse.browserProfileAccess.title"
             checked={state()?.browserProfileAccess === true}
             disabled={savingAccess() || loading() || busyPermission() !== null}
-            onChange={(enabled) => void changeBrowserProfileAccess(enabled)}
+            onChange={(enabled) =>
+              void changeSwitch(() => computerUsePort().computerUse.setBrowserProfileAccess(enabled))
+            }
             label={t("computerUse.browserProfileAccess.title")}
             description={t("computerUse.browserProfileAccess.description")}
           />

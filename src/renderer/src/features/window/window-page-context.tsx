@@ -1,5 +1,6 @@
 import { type CreditsMenu, createCreditsSummary } from "@brewbot/ui/features/credits/credits-store";
 import type { SettingsPageBack, SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
+import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
@@ -18,6 +19,8 @@ export type WindowPage =
   | "usage"
   | "library"
   | "crm"
+  | "slpcBoard"
+  | "plugins"
   | "email"
   | "dashboard"
   | "marketplace"
@@ -250,6 +253,16 @@ const context = createSimpleContext({
         leavePricing();
         const serverId = activeServerId();
         if (serverId) usage.openCrm(serverId, source, connectors);
+      },
+      openSlpcBoard(source: HTMLElement | null, filter?: SlpcHarnessFilter) {
+        leavePricing();
+        const serverId = activeServerId();
+        if (serverId) usage.openSlpcBoard(serverId, source, filter);
+      },
+      openPlugins(source: HTMLElement | null) {
+        leavePricing();
+        const serverId = activeServerId();
+        if (serverId) usage.openPlugins(serverId, source);
       },
       openEmail(source: HTMLElement | null) {
         leavePricing();

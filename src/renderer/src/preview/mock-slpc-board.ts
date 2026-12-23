@@ -1,0 +1,234 @@
+import type {
+  BrewBotDesktopApi,
+  SlpcApplyResult,
+  SlpcChannelRole,
+  SlpcSetRoleInput,
+  SlpcState,
+  SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
+import { DEFAULT_SLPC_BOARD_SETTINGS } from "@brewbot/contracts/ipc";
+import { SLPC_BOARD_STATES } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+
+const GROUP = "preview-group";
+const STAMP = "2026-12-23T09:00:00.000Z";
+
+function item(id: number, patch: Partial<SlpcWorkItem>): SlpcWorkItem {
+  return {
+    id,
+    type: "Task",
+    title: `Demo task ${id}`,
+    description: "",
+    acceptanceCriteria: "",
+    state: "New",
+    priority: "P2",
+    severity: null,
+    parentId: null,
+    assigneeAgentId: null,
+    assigneeLabel: null,
+    worktreePath: null,
+    worktreeBranch: null,
+    specPath: null,
+    channelId: GROUP,
+    rootTaskId: null,
+    approvedAt: null,
+    approvedBy: null,
+    goal: false,
+    taskOutcome: null,
+    qcTaskId: null,
+    createdAt: STAMP,
+    updatedAt: STAMP,
+    ...patch,
+  };
+}
+
+function seed(): SlpcWorkItem[] {
+  return [
+    item(1, {
+      type: "Epic",
+      title: "Demo goal",
+      state: "Active",
+      goal: true,
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "demo-lead",
+      rootTaskId: "demo-root-1",
+    }),
+    item(2, { title: "Demo task 2", parentId: 1 }),
+    item(3, { title: "Demo task 3", parentId: 1 }),
+    item(4, { title: "Demo task 4", parentId: 1 }),
+    item(5, {
+      title: "Demo task 5",
+      state: "Active",
+      parentId: 1,
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "demo-peer",
+      rootTaskId: "demo-root-5",
+    }),
+    item(6, {
+      title: "Demo task 6",
+      state: "Blocked",
+      parentId: 1,
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "demo-peer",
+      rootTaskId: "demo-root-6",
+      taskOutcome: "failed",
+    }),
+  ];
+}
+
+export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] {
+  let enabled = DEFAULT_SLPC_BOARD_SETTINGS.enabled;
+  let items = seed();
+  let nextId = 7;
+  let roles: SlpcChannelRole[] = [{ agentId: "demo-lead", role: "lead" }];
+  const counts = () => {
+    const stateCounts: Record<SlpcState, number> = {
+      New: 0,
+      Accepted: 0,
+      Active: 0,
+      Resolved: 0,
+      Closed: 0,
+      Blocked: 0,
+      Removed: 0,
+    };
+    for (const entry of items) if (entry.state !== "Removed") stateCounts[entry.state] += 1;
+    stateCounts.Removed = items.filter((entry) => entry.state === "Removed").length;
+    const pendingApproval = items.filter(
+      (entry) => entry.channelId !== null && entry.approvedAt === null && !entry.goal,
+    ).length;
+    return { stateCounts, pendingApproval, supervisorAgentId: null };
+  };
+  const changed = (result: SlpcApplyResult) => {
+    emit();
+    return result;
+  };
+  const approveEntry = (entry: { itemId: number; updatedAt: string }) => {
+    const found = items.find((candidate) => candidate.id === entry.itemId);
+    if (!found) return { itemId: entry.itemId, approved: false, error: "error.slpc.missing", item: null };
+    if (found.approvedAt !== null) return { itemId: found.id, approved: true, error: null, item: found };
+    if (found.updatedAt !== entry.updatedAt)
+      return { itemId: found.id, approved: false, error: "error.slpc.changed", item: found };
+    const next = { ...found, approvedAt: STAMP, approvedBy: "you" };
+    items = items.map((candidate) => (candidate.id === found.id ? next : candidate));
+    return { itemId: found.id, approved: true, error: null, item: next };
+  };
+  return {
+    overview: async () => counts(),
+    items: async (input) => {
+      const filter = input.filter ?? {};
+      const matched = items.filter(
+        (entry) =>
+          entry.state !== "Removed" &&
+          (filter.state === undefined || entry.state === filter.state) &&
+          (filter.channelId === undefined || entry.channelId === filter.channelId) &&
+          (filter.parentId === undefined || entry.parentId === filter.parentId) &&
+          (filter.approval !== "pending" || (entry.channelId !== null && entry.approvedAt === null && !entry.goal)),
+      );
+      const counted = matched.map((entry) => {
+        const children = items.filter((child) => child.parentId === entry.id && child.state !== "Removed");
+        return {
+          ...entry,
+          childTotal: children.length,
+          childDone: children.filter((child) => child.state === "Closed").length,
+          allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== entry.state),
+        };
+      });
+      return { items: counted, total: counted.length, page: 1 };
+    },
+    item: async (input) => {
+      const found = items.find((entry) => entry.id === input.itemId);
+      if (!found) return null;
+      return {
+        item: found,
+        activity: [],
+        interventions: [],
+        children: items.filter((entry) => entry.parentId === found.id),
+        allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== found.state),
+      };
+    },
+    apply: async (change) => {
+      if (change.kind === "update") {
+        const { kind, itemId, ...fields } = change;
+        const found = items.find((entry) => entry.id === itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const next = { ...found, ...fields, updatedAt: STAMP, approvedAt: null, approvedBy: null };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      if (change.kind === "transition") {
+        const found = items.find((entry) => entry.id === change.itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const next = { ...found, state: change.state, updatedAt: STAMP };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      if (change.kind === "assign") {
+        const found = items.find((entry) => entry.id === change.itemId);
+        if (!found) return changed({ itemId: null, item: null });
+        const assignee = change.assignee;
+        const next = {
+          ...found,
+          assigneeAgentId: assignee !== null && "agentId" in assignee ? assignee.agentId : null,
+          assigneeLabel: assignee !== null && "label" in assignee ? assignee.label : null,
+          updatedAt: STAMP,
+        };
+        items = items.map((entry) => (entry.id === found.id ? next : entry));
+        return changed({ itemId: next.id, item: next });
+      }
+      return changed({ itemId: null, item: null });
+    },
+    newGoal: async (input) => {
+      const created = item(nextId++, {
+        type: "Epic",
+        title: input.title,
+        description: input.description ?? "",
+        state: "Active",
+        goal: true,
+        channelId: input.channelId,
+        approvedAt: STAMP,
+        approvedBy: "you",
+      });
+      items = [...items, created];
+      return changed({ itemId: created.id, item: created });
+    },
+    approve: async (input) => {
+      const outcomes = input.items.map(approveEntry);
+      emit();
+      return { items: outcomes };
+    },
+    dropItem: async (input) => {
+      items = items.filter((entry) => entry.id !== input.itemId);
+      return changed({ itemId: null, item: null });
+    },
+    deleteItem: async (input) => {
+      const doomed = new Set<number>();
+      const collect = (id: number) => {
+        doomed.add(id);
+        for (const child of items) if (child.parentId === id) collect(child.id);
+      };
+      collect(input.itemId);
+      items = items.filter((entry) => !doomed.has(entry.id));
+      return changed({ itemId: null, item: null });
+    },
+    askForChanges: async () => changed({ itemId: null, item: null }),
+    roles: async () => roles,
+    setRole: async (input: SlpcSetRoleInput) => {
+      roles = roles.filter(
+        (entry) => entry.agentId !== input.agentId && (input.role !== "lead" || entry.role !== "lead"),
+      );
+      if (input.role !== null) roles = [...roles, { agentId: input.agentId, role: input.role }];
+      emit();
+      return roles;
+    },
+    enabled: async () => ({ enabled }),
+    setEnabled: async (input) => {
+      if (input.enabled !== enabled) {
+        enabled = input.enabled;
+        emit();
+      }
+      return { enabled };
+    },
+  };
+}

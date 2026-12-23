@@ -1,0 +1,413 @@
+import {
+  SLPC_PRIORITIES,
+  SLPC_SEVERITIES,
+  type SlpcChange,
+  type SlpcItemDetail,
+  type SlpcSeverity,
+  type SlpcState,
+  type SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
+import { Badge, Button, Field, IconButton, Input, NativeSelect, Textarea, TriangleAlert, X } from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
+import { createStore, For, Show } from "solid-js";
+import { SlpcInterventionForm } from "./SlpcInterventionForm";
+import { SlpcTimeline } from "./SlpcTimeline";
+import {
+  awaitsApproval,
+  buildAssignChange,
+  buildUpdateChange,
+  canSaveDetail,
+  doneChildren,
+  draftFromItem,
+  needsAttention,
+  PRIORITY_KEY,
+  pickOption,
+  type SlpcBoardAgent,
+  type SlpcDetailDraft,
+  type SlpcGroupChoice,
+  type SlpcParentChoice,
+  STATE_KEY,
+  TYPE_KEY,
+} from "./slpc-board-model";
+
+const SEVERITY_KEY = {
+  Low: "slpcBoard.severity.low",
+  Medium: "slpcBoard.severity.medium",
+  High: "slpcBoard.severity.high",
+  Critical: "slpcBoard.severity.critical",
+} as const satisfies Record<SlpcSeverity, string>;
+
+export interface SlpcSheetProps {
+  detail: SlpcItemDetail | null;
+  agents: readonly SlpcBoardAgent[];
+  parents: readonly SlpcParentChoice[];
+  groups?: readonly SlpcGroupChoice[];
+  busy: boolean;
+  error?: unknown;
+  onClose: () => void;
+  onApply: (change: SlpcChange) => void;
+  onOpenGroup?: (channelId: string) => void;
+  onOpenTask?: (channelId: string, rootTaskId: string) => void;
+  onApprove?: (item: SlpcWorkItem) => void;
+  onSelectItem?: (id: number) => void;
+  onDelete?: (item: SlpcWorkItem) => void;
+}
+
+export function SlpcSheet(props: SlpcSheetProps) {
+  const { t } = useText();
+  return (
+    <Show when={props.detail} keyed>
+      {(detail) => (
+        <aside
+          class="slpc-sheet"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") props.onClose();
+          }}
+        >
+          <header class="slpc-sheet-header">
+            <Badge variant="secondary">{t(TYPE_KEY[detail.item.type])}</Badge>
+            <span class="slpc-sheet-id">#{detail.item.id}</span>
+            <IconButton
+              label={t("slpcBoard.sheet.close")}
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => props.onClose()}
+            >
+              <X aria-hidden="true" />
+            </IconButton>
+          </header>
+          <SheetBody
+            detail={detail}
+            agents={props.agents}
+            parents={props.parents}
+            groups={props.groups}
+            busy={props.busy}
+            error={props.error}
+            onApply={props.onApply}
+            onOpenGroup={props.onOpenGroup}
+            onOpenTask={props.onOpenTask}
+            onApprove={props.onApprove}
+            onSelectItem={props.onSelectItem}
+            onDelete={props.onDelete}
+          />
+        </aside>
+      )}
+    </Show>
+  );
+}
+
+function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail: SlpcItemDetail }) {
+  const { t, errorMessage, format } = useText();
+  const item = () => props.detail.item;
+  const [draft, setDraft] = createStore<SlpcDetailDraft>(draftFromItem(props.detail.item));
+  const [holder, setHolder] = createStore({
+    agentId: props.detail.item.assigneeAgentId ?? "",
+    name: props.detail.item.assigneeLabel ?? "",
+  });
+  const change = () => buildUpdateChange(item(), draft);
+  const parentChoices = () => {
+    const known = props.parents
+      .filter((parent) => parent.id !== item().id)
+      .map(({ id, title }) => ({ id, label: `#${id} ${title}` }));
+    const current = item().parentId;
+    return current === null || known.some((parent) => parent.id === current)
+      ? known
+      : [{ id: current, label: `#${current}` }, ...known];
+  };
+  const groupName = () => (props.groups ?? []).find((group) => group.id === item().channelId)?.name;
+  const openTaskTarget = () => {
+    const { channelId, rootTaskId } = item();
+    return channelId !== null && rootTaskId !== null ? { channelId, rootTaskId } : null;
+  };
+  const approvedAt = () => {
+    const value = item().approvedAt;
+    return value === null ? null : format.date(new Date(value), { dateStyle: "medium", timeStyle: "short" });
+  };
+
+  const save = (event: SubmitEvent) => {
+    event.preventDefault();
+    const next = change();
+    if (props.busy || next === null || !canSaveDetail(draft)) return;
+    props.onApply(next);
+  };
+
+  return (
+    <div class="slpc-sheet-body">
+      <Show when={props.error}>
+        <p class="slpc-sheet-error" role="alert">
+          {errorMessage(props.error, t("slpcBoard.sheet.error"))}
+        </p>
+      </Show>
+      <Show when={needsAttention(item())}>
+        <p class="slpc-sheet-warning" role="status">
+          <TriangleAlert aria-hidden="true" />
+          {item().taskOutcome === "failed"
+            ? t("slpcBoard.attention.failedDetail")
+            : t("slpcBoard.attention.cancelledDetail")}
+        </p>
+      </Show>
+      <section class="slpc-holder">
+        <h3 class="slpc-section-title">{t("slpcBoard.sheet.group")}</h3>
+        <p class="slpc-muted">{groupName() ?? t("slpcBoard.group.none")}</p>
+        <div class="slpc-transitions">
+          <Show when={item().channelId}>
+            {(channelId) => (
+              <Button variant="outline" size="sm" onClick={() => props.onOpenGroup?.(channelId())}>
+                {t("slpcBoard.sheet.openGroup")}
+              </Button>
+            )}
+          </Show>
+          <Show when={openTaskTarget()}>
+            {(target) => (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => props.onOpenTask?.(target().channelId, target().rootTaskId)}
+              >
+                {t("slpcBoard.sheet.openTask")}
+              </Button>
+            )}
+          </Show>
+        </div>
+      </section>
+      <Show when={approvedAt() !== null || awaitsApproval(item())}>
+        <section class="slpc-holder">
+          <h3 class="slpc-section-title">{t("slpcBoard.approval.title")}</h3>
+          <Show when={approvedAt()} fallback={<p class="slpc-muted">{t("slpcBoard.approval.waiting")}</p>}>
+            {(when) => (
+              <p class="slpc-muted">{t("slpcBoard.approval.by", { name: item().approvedBy ?? "", when: when() })}</p>
+            )}
+          </Show>
+          <Show when={awaitsApproval(item()) && props.onApprove}>
+            <div class="slpc-transitions">
+              <Button size="sm" disabled={props.busy} onClick={() => props.onApprove?.(item())}>
+                {t("slpcBoard.approval.approve")}
+              </Button>
+            </div>
+          </Show>
+        </section>
+      </Show>
+      <Show when={props.detail.children.length > 0}>
+        <section class="slpc-holder">
+          <h3 class="slpc-section-title">{t("slpcBoard.children.title")}</h3>
+          <p class="slpc-muted">
+            {t("slpcBoard.children.done", {
+              done: doneChildren(props.detail.children),
+              total: props.detail.children.length,
+            })}
+          </p>
+          <ul class="slpc-children">
+            <For each={props.detail.children}>
+              {(child) => (
+                <li>
+                  <Button variant="ghost" size="sm" class="slpc-child" onClick={() => props.onSelectItem?.(child.id)}>
+                    <span class="slpc-item-id">#{child.id}</span>
+                    <span class="slpc-item-title">{child.title}</span>
+                    <Badge variant="secondary">{t(STATE_KEY[child.state])}</Badge>
+                  </Button>
+                </li>
+              )}
+            </For>
+          </ul>
+        </section>
+      </Show>
+      <form class="slpc-form" onSubmit={save}>
+        <Field label={t("slpcBoard.field.title")} required>
+          <Input
+            value={draft.title}
+            maxlength={200}
+            required
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.title = value;
+              })
+            }
+          />
+        </Field>
+        <Field label={t("slpcBoard.field.description")}>
+          <Textarea
+            value={draft.description}
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.description = value;
+              })
+            }
+          />
+        </Field>
+        <Field label={t("slpcBoard.field.acceptanceCriteria")}>
+          <Textarea
+            value={draft.acceptanceCriteria}
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.acceptanceCriteria = value;
+              })
+            }
+          />
+        </Field>
+        <Field label={t("slpcBoard.field.priority")}>
+          <NativeSelect
+            value={draft.priority}
+            onChange={(event) =>
+              setDraft((d) => {
+                d.priority = pickOption(SLPC_PRIORITIES, event.currentTarget.value) ?? d.priority;
+              })
+            }
+          >
+            <For each={SLPC_PRIORITIES}>
+              {(priority) => <option value={priority}>{t(PRIORITY_KEY[priority])}</option>}
+            </For>
+          </NativeSelect>
+        </Field>
+        <Show when={item().type === "Bug"}>
+          <Field label={t("slpcBoard.field.severity")}>
+            <NativeSelect
+              value={draft.severity ?? ""}
+              onChange={(event) =>
+                setDraft((d) => {
+                  d.severity = pickOption(SLPC_SEVERITIES, event.currentTarget.value);
+                })
+              }
+            >
+              <option value="">{t("slpcBoard.severity.none")}</option>
+              <For each={SLPC_SEVERITIES}>
+                {(severity) => <option value={severity}>{t(SEVERITY_KEY[severity])}</option>}
+              </For>
+            </NativeSelect>
+          </Field>
+        </Show>
+        <Field label={t("slpcBoard.field.parent")}>
+          <NativeSelect
+            value={draft.parentId === null ? "" : String(draft.parentId)}
+            onChange={(event) =>
+              setDraft((d) => {
+                d.parentId = event.currentTarget.value === "" ? null : Number(event.currentTarget.value);
+              })
+            }
+          >
+            <option value="">{t("slpcBoard.field.parent.none")}</option>
+            <For each={parentChoices()}>
+              {(parent) => (
+                <option value={String(parent.id)} selected={draft.parentId === parent.id}>
+                  {parent.label}
+                </option>
+              )}
+            </For>
+          </NativeSelect>
+        </Field>
+        <Field label={t("slpcBoard.field.worktreePath")}>
+          <Input
+            value={draft.worktreePath}
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.worktreePath = value;
+              })
+            }
+          />
+        </Field>
+        <Field label={t("slpcBoard.field.worktreeBranch")}>
+          <Input
+            value={draft.worktreeBranch}
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.worktreeBranch = value;
+              })
+            }
+          />
+        </Field>
+        <Field label={t("slpcBoard.field.specPath")}>
+          <Input
+            value={draft.specPath}
+            onValueChange={(value) =>
+              setDraft((d) => {
+                d.specPath = value;
+              })
+            }
+          />
+        </Field>
+        <Show when={approvedAt() !== null && change() !== null}>
+          <p class="slpc-muted">{t("slpcBoard.approval.changeNeedsReview")}</p>
+        </Show>
+        <div class="slpc-form-actions">
+          <Button type="submit" disabled={props.busy || change() === null || !canSaveDetail(draft)}>
+            {t("slpcBoard.sheet.save")}
+          </Button>
+        </div>
+      </form>
+
+      <section class="slpc-holder">
+        <h3 class="slpc-section-title">{t("slpcBoard.field.holder")}</h3>
+        <Field label={t("slpcBoard.filter.owner")}>
+          <NativeSelect
+            value={holder.agentId}
+            onChange={(event) =>
+              setHolder((d) => {
+                d.agentId = event.currentTarget.value;
+              })
+            }
+          >
+            <option value="">{t("slpcBoard.owner.none")}</option>
+            <For each={props.agents}>
+              {(agent) => (
+                <option value={agent.id} selected={holder.agentId === agent.id}>
+                  {agent.name}
+                </option>
+              )}
+            </For>
+          </NativeSelect>
+        </Field>
+        <Field label={t("slpcBoard.field.holderName")}>
+          <Input
+            value={holder.name}
+            onValueChange={(value) =>
+              setHolder((d) => {
+                d.name = value;
+              })
+            }
+          />
+        </Field>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={props.busy}
+          onClick={() => props.onApply(buildAssignChange(item().id, holder.agentId || null, holder.name))}
+        >
+          {t("slpcBoard.field.holder.assign")}
+        </Button>
+      </section>
+
+      <section class="slpc-holder">
+        <h3 class="slpc-section-title">{t("slpcBoard.transition.title")}</h3>
+        <Show
+          when={props.detail.allowedNextStates.length > 0}
+          fallback={<p class="slpc-muted">{t("slpcBoard.transition.none")}</p>}
+        >
+          <div class="slpc-transitions">
+            <For each={props.detail.allowedNextStates}>
+              {(state: SlpcState) => (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={props.busy}
+                  onClick={() => props.onApply({ kind: "transition", itemId: item().id, state })}
+                >
+                  {t(STATE_KEY[state])}
+                </Button>
+              )}
+            </For>
+          </div>
+        </Show>
+      </section>
+
+      <Show when={props.onDelete}>
+        <section class="slpc-holder">
+          <Button variant="destructive" size="sm" disabled={props.busy} onClick={() => props.onDelete?.(item())}>
+            {t("common.delete")}
+          </Button>
+        </section>
+      </Show>
+
+      <SlpcTimeline agents={props.agents} activity={props.detail.activity} interventions={props.detail.interventions} />
+      <SlpcInterventionForm itemId={item().id} busy={props.busy} onApply={props.onApply} />
+    </div>
+  );
+}

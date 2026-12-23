@@ -30,6 +30,7 @@ import {
   USAGE_PACE_STORAGE_KEY,
 } from "./layout-constants";
 import { usePlatform } from "./platform";
+import { type RailPinChoices, railPinnedPages, railPinsAfterChange } from "./rail-pins";
 import { createSimpleContext } from "./simple-context";
 
 function shouldAutoCompactSidebar(
@@ -48,17 +49,7 @@ function shouldAutoCompactSidebar(
   return window.innerWidth - serverRailWidth - panelWidth < CONVERSATION_MIN_WIDTH;
 }
 
-const RAIL_PINNED_BY_DEFAULT: ReadonlySet<PageRailPinnablePage> = new Set([
-  "dashboard",
-  "tasks",
-  "workflows",
-  "library",
-  "crm",
-]);
-
 const railPinChoicesSchema = z.record(z.string(), z.boolean().optional().catch(undefined));
-
-type RailPinChoices = z.infer<typeof railPinChoicesSchema>;
 
 function readRailChoices(key: string): RailPinChoices {
   try {
@@ -105,10 +96,7 @@ const Layout = createSimpleContext({
     );
     const [sidebarChatOrder, setSidebarChatOrderSignal] = createSignal<SidebarChatOrder>(readSidebarChatOrder());
     const [railPinChoices, setRailPinChoices] = createSignal<RailPinChoices>(readRailPinChoices());
-    const railPinned = createMemo(() => {
-      const choices = railPinChoices();
-      return PAGE_RAIL_PINNABLE_PAGES.filter((page) => choices[page] ?? RAIL_PINNED_BY_DEFAULT.has(page));
-    });
+    const railPinned = createMemo(() => railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, railPinChoices()));
     const [railHiddenChoices, setRailHiddenChoices] = createSignal<RailPinChoices>(readRailHiddenChoices());
     const railHidden = createMemo(() => {
       const choices = railHiddenChoices();
@@ -182,7 +170,7 @@ const Layout = createSimpleContext({
     }
 
     function setRailPinned(page: PageRailPinnablePage, pinned: boolean): void {
-      const choices = { ...railPinChoices(), ...readRailPinChoices(), [page]: pinned };
+      const choices = railPinsAfterChange(PAGE_RAIL_PINNABLE_PAGES, readRailPinChoices(), page, pinned);
       setRailPinChoices(choices);
       try {
         window.localStorage.setItem(RAIL_PINS_STORAGE_KEY, JSON.stringify(choices));

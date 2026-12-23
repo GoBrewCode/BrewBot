@@ -28,6 +28,7 @@ import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { appSettingRowOpener } from "../settings/setting-link-targets";
 import { useSettings } from "../settings/settings-context";
+import { SlpcGroupHarness } from "../slpc-board/SlpcGroupHarness";
 import { isReaderAuthor } from "../team/reader-identity";
 import { usePresence } from "../team/team-context";
 import { useWindowPage } from "../window/window-page-context";
@@ -67,6 +68,13 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     openAppSettingRow,
   } = useSettings();
   const { agentStatus, agentList, updateAgent, setAgentAvatar, userPausedAgentIds } = useAgents();
+  const groupName = () => channels.state.channels.find((channel) => channel.id === props.channelId)?.name ?? "";
+  const groupMembers = () => {
+    const page = channels.state.page;
+    if (page?.channel.id !== props.channelId) return [];
+    const ids = new Set(page.channel.members.map((member) => member.agentId));
+    return agentList().filter((agent) => ids.has(agent.id));
+  };
   const { approvals, pendingPrompts, usageLimits } = useTurns();
   const {
     browserTabs,
@@ -138,7 +146,12 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
   return (
     <Conversation
       channel={view.source}
-      notice={<ChannelErrorNotice />}
+      notice={
+        <>
+          <ChannelErrorNotice />
+          <SlpcGroupHarness channelId={props.channelId} channelName={groupName()} members={groupMembers()} />
+        </>
+      }
       platform={device()}
       connectors={connectors.active}
       onOpenMarketplaceApp={openMarketplaceApp}

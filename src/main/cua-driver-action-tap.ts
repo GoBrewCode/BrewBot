@@ -231,6 +231,34 @@ function readRequest(line: string, at: number, screenshotWidth: (windowId: numbe
   };
 }
 
+const BRING_TO_FRONT_TOOL = "bring_to_front";
+
+export function takesScreen(line: string): boolean {
+  const parsed = parseAnswerLine(line);
+  if (parsed?.method !== "call" || typeof parsed.name !== "string") return false;
+  const args: DynamicRecord = isDynamicRecord(parsed.args) ? parsed.args : {};
+  if (parsed.name !== RUN_STEPS_TOOL) return callTakesScreen(parsed.name, args);
+  if (args.delivery_mode === FOREGROUND) return true;
+  let context = windowOf(args);
+  for (const raw of Array.isArray(args.steps) ? args.steps : []) {
+    const step = readStep(raw);
+    if (!step) continue;
+    if (isDynamicRecord(raw) && raw.delivery_mode === FOREGROUND) return true;
+    context = windowOf(step.args) ?? context;
+    if (callTakesScreen(step.tool, { ...context, ...step.args })) return true;
+  }
+  return false;
+}
+
+function callTakesScreen(tool: string, args: DynamicRecord): boolean {
+  if (tool === BRING_TO_FRONT_TOOL || args.delivery_mode === FOREGROUND) return true;
+  if (!INPUT_TOOLS.has(tool)) return false;
+  const target: DynamicRecord = isDynamicRecord(args.target) ? args.target : {};
+  if (args.scope === "desktop" || args.coordinate_frame === "desktop" || target.kind === "desktop") return true;
+  if (numberIn(args.x) === null || numberIn(args.y) === null) return false;
+  return windowOf(args) === null && windowOf(target) === null;
+}
+
 const START_SESSION_TOOL = "start_session";
 const END_SESSION_TOOL = "end_session";
 const RUN_STEPS_TOOL = "run_steps";
@@ -692,6 +720,13 @@ function stoppedAnswer(): Buffer {
   );
 }
 
+function backgroundOnlyAnswer(): Buffer {
+  return Buffer.from(
+    `${JSON.stringify({ ok: false, error: sourceText("error.computerUse.backgroundOnly") })}\n`,
+    "utf8",
+  );
+}
+
 function endDriverSession(upstream: string, session: DriverSession): Effect.Effect<void, CuaDriverFailure> {
   return Effect.callback<void, CuaDriverFailure>((resume) => {
     const socket = connect(upstream);
@@ -743,6 +778,7 @@ export class CuaDriverActionTap {
   readonly #toolCallListeners = new Set<() => void>();
   readonly #compact: CompactScreenshot | null;
   readonly #foregroundInput: boolean;
+  #backgroundOnly = true;
   #deliveryModeTools: ReadonlySet<string> = new Set();
   #typing = false;
   readonly #typingWaiters: TypingWaiter[] = [];
@@ -761,6 +797,14 @@ export class CuaDriverActionTap {
     this.#logger = logger;
     this.#compact = compact;
     this.#foregroundInput = foregroundInput;
+  }
+
+  get backgroundOnly(): boolean | null {
+    return this.#foregroundInput ? null : this.#backgroundOnly;
+  }
+
+  setBackgroundOnly(enabled: boolean): void {
+    this.#backgroundOnly = enabled;
   }
 
   onAccessibilityRefused(listener: () => void): void {
@@ -1086,6 +1130,11 @@ export class CuaDriverActionTap {
     const send = (line: string, at: number, request: ObservedRequest, settle: (() => void) | undefined) => {
       if (isStopped(agent) && request.tool !== null) {
         answers.reply(stoppedAnswer());
+        settle?.();
+        return;
+      }
+      if (this.backgroundOnly && request.tool !== null && takesScreen(line)) {
+        answers.reply(backgroundOnlyAnswer());
         settle?.();
         return;
       }

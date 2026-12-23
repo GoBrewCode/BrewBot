@@ -9,6 +9,8 @@ export const LayoutDashboard = /*#__PURE__*/ interfaceIcon("layout-dashboard", (
 
 export const Workflow = /*#__PURE__*/ interfaceIcon("workflow", () => <g>{drawIcon(shapes.Workflow)}</g>);
 
+export const Harness = /*#__PURE__*/ interfaceIcon("harness", () => <g>{drawIcon(shapes.Network)}</g>);
+
 export const MessageCircle = /*#__PURE__*/ interfaceIcon("message-circle", () => (
   <g>
     {drawIcon(shapes.MessageCircle)}
@@ -52,6 +54,8 @@ export const Mail = /*#__PURE__*/ interfaceIcon("mail", () => (
 export const Ellipsis = /*#__PURE__*/ interfaceIcon("ellipsis", () => <g>{drawIcon(shapes.Ellipsis)}</g>);
 
 export const Store = /*#__PURE__*/ interfaceIcon("store", () => drawIcon(shapes.Store));
+
+export const Puzzle = /*#__PURE__*/ interfaceIcon("puzzle", () => <g>{drawIcon(shapes.Puzzle)}</g>);
 
 export const CircleQuestionMark = /*#__PURE__*/ interfaceIcon("circle-question-mark", () => (
   <>

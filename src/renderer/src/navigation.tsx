@@ -168,6 +168,10 @@ const Navigation = createSimpleContext({
       void openAgentMessage(agentId, messageId);
     }
 
+    function focusChannelMessage(channelId: string, messageId: string): void {
+      setMessageFocusRequest({ agentId: channelId, messageId, nonce: Date.now() });
+    }
+
     async function openAgentMessage(agentId: string, messageId: string): Promise<boolean> {
       const serverId = activeServerId();
       await Promise.resolve();
@@ -280,6 +284,7 @@ const Navigation = createSimpleContext({
       openCreatedAgent,
       selectDirectMember,
       openAgentMessage,
+      focusChannelMessage,
       messageFocusRequest,
       globalSearchOpen: search.open,
       setGlobalSearchVisibility: search.setOpen,

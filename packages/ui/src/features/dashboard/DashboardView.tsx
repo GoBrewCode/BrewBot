@@ -44,6 +44,7 @@ import { useSparklineView } from "@brewbot/ui/features/conversation/chat-chart-v
 import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
 import { PageHeader } from "@brewbot/ui/features/window/PageHeader";
 import { useText } from "@brewbot/ui/text";
+import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,
@@ -103,6 +104,7 @@ export type DashboardViewProps = Readonly<{
   onOpenAgentChat?: ((agentId: string) => void) | undefined;
   modelPicker?: ((agentId: string) => DashboardModelPicker | undefined) | undefined;
   tabs?: DashboardPageTabs | undefined;
+  overview?: (() => JSX.Element) | undefined;
   class?: string | undefined;
 }>;
 
@@ -980,7 +982,7 @@ function DashboardEmpty(props: { pagesEnabled: boolean }) {
 }
 
 function DashboardCards(props: DashboardViewProps & { grid: DashboardGrid }) {
-  const empty = () => props.loaded && props.cards.length === 0;
+  const empty = () => props.loaded && props.cards.length === 0 && !props.overview;
   const fades = createScrollFades();
   onSettled(() => fades.stop);
   return (
@@ -1009,6 +1011,7 @@ function DashboardCards(props: DashboardViewProps & { grid: DashboardGrid }) {
           )}
         </For>
       </div>
+      {props.overview?.()}
     </div>
   );
 }

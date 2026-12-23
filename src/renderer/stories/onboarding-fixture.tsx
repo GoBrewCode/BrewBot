@@ -97,6 +97,7 @@ export function MockedOnboardingApi(props: { permissions?: boolean; children: JS
   if (props.permissions) {
     mock.api.computerUse.getState = async () => ({
       browserProfileAccess: true,
+      backgroundOnly: true,
       status: "permissions-required",
       permissions: [
         { id: "screen-recording", granted: false },

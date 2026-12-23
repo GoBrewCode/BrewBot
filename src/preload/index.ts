@@ -426,6 +426,15 @@ import {
   decodePasswordManagerResponse,
   decodePasswordManagerResponses,
 } from "./password-manager-decoding";
+import {
+  decodeAgentPluginList,
+  decodeChannelPluginList,
+  decodeChannelPluginUsage,
+  decodeNothing,
+  decodePluginPreviewOrNull,
+  decodePluginSummary,
+  decodePluginSummaryList,
+} from "./plugins-decoding";
 import { decodeProviderRuntimeSnapshot } from "./provider-runtime";
 import {
   decodeRoutineResultDeliveries,
@@ -467,6 +476,15 @@ import {
   decodeSubmission,
   decodeSubmissions,
 } from "./skills-decoding";
+import {
+  decodeSlpcApplyResult,
+  decodeSlpcApproveResult,
+  decodeSlpcBoardSettings,
+  decodeSlpcChannelRoles,
+  decodeSlpcItemDetail,
+  decodeSlpcItemPage,
+  decodeSlpcOverview,
+} from "./slpc-board-decoding";
 import {
   decodeDirectConversation,
   decodeDirectConversationPage,
@@ -1076,6 +1094,7 @@ const openbotApi: BrewBotDesktopApi = {
   computerUse: bridgeGroup(IPC_ENDPOINTS.computerUse, {
     getState: decodeComputerUseState,
     setBrowserProfileAccess: decodeComputerUseState,
+    setBackgroundOnly: decodeComputerUseState,
     hasScreenRecordingAccess: decodeScreenRecordingAccess,
     reopenPermissionPane: decodeVoid,
     openPermissionPane: decodeComputerUseState,
@@ -1164,6 +1183,21 @@ const openbotApi: BrewBotDesktopApi = {
     sourceSync: decodeCrmApplyResult,
     settings: decodeCrmSettings,
     setSettings: decodeCrmSettings,
+  }),
+  slpcBoard: bridgeGroup(IPC_ENDPOINTS.slpcBoard, {
+    overview: decodeSlpcOverview,
+    items: decodeSlpcItemPage,
+    item: decodeSlpcItemDetail,
+    apply: decodeSlpcApplyResult,
+    enabled: decodeSlpcBoardSettings,
+    setEnabled: decodeSlpcBoardSettings,
+    roles: decodeSlpcChannelRoles,
+    setRole: decodeSlpcChannelRoles,
+    newGoal: decodeSlpcApplyResult,
+    approve: decodeSlpcApproveResult,
+    dropItem: decodeSlpcApplyResult,
+    deleteItem: decodeSlpcApplyResult,
+    askForChanges: decodeSlpcApplyResult,
   }),
   email: bridgeGroup(IPC_ENDPOINTS.email, {
     settings: decodeEmailSettings,
@@ -2008,6 +2042,20 @@ const openbotApi: BrewBotDesktopApi = {
   plugins: bridgeGroup(IPC_ENDPOINTS.plugins, {
     takePendingListing: decodePendingListing,
     openListing: dropInvalid(decodePendingListing),
+    list: decodePluginSummaryList,
+    get: decodePluginSummary,
+    preview: decodePluginPreviewOrNull,
+    add: decodePluginSummary,
+    update: decodePluginSummary,
+    remove: decodeNothing,
+  }),
+  channelPlugins: bridgeGroup(IPC_ENDPOINTS.channelPlugins, {
+    list: decodeChannelPluginList,
+    usage: decodeChannelPluginUsage,
+    install: decodeNothing,
+    uninstall: decodeNothing,
+    retry: decodeNothing,
+    forAgent: decodeAgentPluginList,
   }),
   marketplace: bridgeGroup(IPC_ENDPOINTS.marketplace, {
     takePendingListing: decodePendingMarketplaceListing,
