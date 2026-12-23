@@ -183,25 +183,38 @@ export class ChannelPlugins {
   }
 
   forAgent(agentId: string): Effect.Effect<AgentPluginSkill[], CauseFailure> {
-    return Effect.map(this.deps.installer.pluginSkills(agentId), (skills) =>
-      skills.flatMap((skill) => {
+    return Effect.map(this.deps.installer.pluginSkills(agentId), (skills) => {
+      const own = new Set(this.deps.store.agentPluginIds(agentId));
+      const statuses = this.statuses(agentId);
+      const origin = (pluginId: string) => ({
+        channels: this.deps.store.channelsForAgent(agentId, pluginId),
+        own: own.has(pluginId),
+        error: statuses.find((status) => status.pluginId === pluginId)?.error ?? null,
+      });
+      const present = skills.flatMap((skill): AgentPluginSkill[] => {
         const parsed = parsePluginSkillId(skill.skillId);
-        return parsed
-          ? [
-              {
-                skillId: skill.skillId,
-                pluginId: parsed.pluginId,
-                slug: parsed.slug,
-                version: skill.version,
-                state: skill.state,
-                channels: this.deps.store.channelsForAgent(agentId, parsed.pluginId),
-                own: this.deps.store.agentPluginIds(agentId).includes(parsed.pluginId),
-                error: this.statuses(agentId).find((status) => status.pluginId === parsed.pluginId)?.error ?? null,
-              },
-            ]
-          : [];
-      }),
-    );
+        if (!parsed) return [];
+        const { pluginId, slug } = parsed;
+        return [
+          { skillId: skill.skillId, pluginId, slug, version: skill.version, state: skill.state, ...origin(pluginId) },
+        ];
+      });
+      const shown = new Set(present.map((skill) => skill.pluginId));
+      const missing = this.deps.store
+        .wantedPluginIds(agentId)
+        .filter((pluginId) => !shown.has(pluginId))
+        .map(
+          (pluginId): AgentPluginSkill => ({
+            skillId: `plugin:${pluginId}`,
+            pluginId,
+            slug: "",
+            version: 0,
+            state: "needs-repair",
+            ...origin(pluginId),
+          }),
+        );
+      return [...present, ...missing];
+    });
   }
 
   statuses(agentId?: string): ChannelPluginStatus[] {

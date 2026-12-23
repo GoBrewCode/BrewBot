@@ -129,7 +129,7 @@ export function pluginRows(
     const plugin = library.find((item) => item.id === pluginId);
     const own = items.some((item) => item.own);
     const channels = [...new Set(items.flatMap((item) => item.channels.map((channel) => channel.name)))];
-    const failed = items.find((item) => item.error !== null);
+    const failed = items.find((item) => item.error !== null || item.slug === "");
     return {
       pluginId,
       name: plugin?.name ?? pluginId,

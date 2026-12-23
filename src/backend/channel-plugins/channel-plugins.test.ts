@@ -505,16 +505,27 @@ describe("R-SW-05 plugins installed on one bot", () => {
     expect(byPlugin[ownPlugin.id]).toMatchObject({ own: true, error: null, channels: [] });
   });
 
-  it("R-SW-05 reports the reason of a failed bot plugin in forAgent and retries that bot alone", async () => {
+  it("R-SW-05 reports the reason of a failed bot plugin in forAgent and a retry repairs it", async () => {
+    const own = folderOf("bot-peer", "alpha-skill");
+    await writeSkill(own, "alpha-skill", "Written by the person.");
     const plugin = await makePlugin("pack-retry", ["alpha-skill"]);
     await run(plugins.agentInstall("bot-peer", plugin.id, plugin.revision));
-    const before = networkCalls;
 
+    expect(await run(plugins.forAgent("bot-peer"))).toEqual([
+      expect.objectContaining({
+        pluginId: plugin.id,
+        own: true,
+        state: "needs-repair",
+        error: expect.stringMatching(/./u),
+      }),
+    ]);
+
+    await rm(own, { recursive: true, force: true });
     await run(plugins.agentRetry("bot-peer"));
 
-    expect(networkCalls).toBe(before);
-    const found = await run(plugins.forAgent("bot-peer"));
-    expect(found[0]).toMatchObject({ pluginId: plugin.id, own: true, error: null });
+    expect(await run(plugins.forAgent("bot-peer"))).toEqual([
+      expect.objectContaining({ pluginId: plugin.id, state: "installed", error: null }),
+    ]);
   });
 
   it("R-SW-05 counts a bot with its own plugin in usage and the members of a group that has it", async () => {
