@@ -1295,10 +1295,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "Лимит",
   "settings.googleApps.bar.of": "{used} из {total}",
   "settings.googleApps.bar.setLimit": "Установить лимит {amount}",
-  "settings.googleApps.balance.title": "Кредиты сервера",
-  "settings.googleApps.balance.empty": "Кредиты закончились. Вызовы приложений Google остановлены.",
-  "settings.googleApps.balance.enough": "При таком темпе хватит на месяц: {month}.",
-  "settings.googleApps.balance.runsOut": "При таком темпе закончатся около {date}.",
   "settings.googleApps.limit.title": "Месячный лимит кредитов",
   "settings.googleApps.limit.description":
     "Когда сервер достигает лимита, вызовы приложений Google останавливаются до {date}.",

@@ -99,21 +99,11 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "Kredi kullanamıyorum",
   "prompt.creditsHold.thanks": "Teşekkürler!",
   "prompt.creditsHold.ready": "Şimdi devam ediyorum.",
-  "prompt.creditsHold.imagesCost": {
-    one: "Bu görselin maliyeti {cost}. Bakiyeniz {balance}.",
-    other: "Bu {count} görselin maliyeti {cost}. Bakiyeniz {balance}.",
-  },
-  "prompt.creditsHold.videosCost": {
-    one: "Bu videonun maliyeti {cost}. Bakiyeniz {balance}.",
-    other: "Bu {count} videonun maliyeti {cost}. Bakiyeniz {balance}.",
-  },
-  "prompt.creditsHold.mixedCost": "Bu görsellerin ve videoların maliyeti {cost}. Bakiyeniz {balance}.",
   "prompt.creditsHold.agentsOffAdmin": "Bu sunucudaki ajanlar kredi kullanamaz. Devam etmek için bunu açın.",
   "prompt.creditsHold.agentsOffMember":
     "Bu sunucudaki ajanlar kredi kullanamaz. Sunucunun bir sahibinden veya yöneticisinden bunu açmasını isteyin.",
   "prompt.creditsHold.dontAsk": "Bir daha sorma",
   "prompt.creditsHold.skip": "Atla",
-  "prompt.creditsHold.ownUse": "{cost} tutarı kendi kredilerinizle ({balance}) ödensin mi?",
   "prompt.creditsHold.useOwn": "Onayla",
   "prompt.creditsHold.turnOn": "Aç",
   "prompt.creditsHold.dontAskServer": "Bu sunucudaki ajanlar artık hiçbir üyeden kredi istemez.",

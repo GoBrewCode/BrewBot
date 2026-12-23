@@ -98,18 +98,10 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "ฉันใช้เครดิตไม่ได้",
   "prompt.creditsHold.thanks": "ขอบคุณ!",
   "prompt.creditsHold.ready": "ฉันจะทำงานต่อเลย",
-  "prompt.creditsHold.imagesCost": {
-    other: "รูปภาพ {count} รูปนี้มีค่าใช้จ่าย {cost} คุณมี {balance}",
-  },
-  "prompt.creditsHold.videosCost": {
-    other: "วิดีโอ {count} รายการนี้มีค่าใช้จ่าย {cost} คุณมี {balance}",
-  },
-  "prompt.creditsHold.mixedCost": "รูปภาพและวิดีโอเหล่านี้มีค่าใช้จ่าย {cost} คุณมี {balance}",
   "prompt.creditsHold.agentsOffAdmin": "เอเจนต์บนเซิร์ฟเวอร์นี้ใช้เครดิตไม่ได้ เปิดใช้เพื่อดำเนินการต่อ",
   "prompt.creditsHold.agentsOffMember": "เอเจนต์บนเซิร์ฟเวอร์นี้ใช้เครดิตไม่ได้ ขอให้เจ้าของหรือผู้ดูแลเซิร์ฟเวอร์เปิดใช้",
   "prompt.creditsHold.dontAsk": "ไม่ต้องถามอีก",
   "prompt.creditsHold.skip": "ข้าม",
-  "prompt.creditsHold.ownUse": "จ่าย {cost} ด้วยเครดิตของคุณเอง ({balance}) ไหม",
   "prompt.creditsHold.useOwn": "ยืนยัน",
   "prompt.creditsHold.turnOn": "เปิด",
   "prompt.creditsHold.dontAskServer": "เอเจนต์บนเซิร์ฟเวอร์นี้จะหยุดขอเครดิตจากสมาชิกทุกคน",

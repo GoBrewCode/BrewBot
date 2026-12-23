@@ -99,21 +99,11 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "No puedo usar créditos",
   "prompt.creditsHold.thanks": "¡Gracias!",
   "prompt.creditsHold.ready": "Continúo ahora.",
-  "prompt.creditsHold.imagesCost": {
-    one: "Esta imagen cuesta {cost}. Tienes {balance}.",
-    other: "Estas {count} imágenes cuestan {cost}. Tienes {balance}.",
-  },
-  "prompt.creditsHold.videosCost": {
-    one: "Este vídeo cuesta {cost}. Tienes {balance}.",
-    other: "Estos {count} vídeos cuestan {cost}. Tienes {balance}.",
-  },
-  "prompt.creditsHold.mixedCost": "Estas imágenes y vídeos cuestan {cost}. Tienes {balance}.",
   "prompt.creditsHold.agentsOffAdmin": "Los agentes de este servidor no pueden usar créditos. Actívalo para continuar.",
   "prompt.creditsHold.agentsOffMember":
     "Los agentes de este servidor no pueden usar créditos. Pide a un propietario o administrador del servidor que lo active.",
   "prompt.creditsHold.dontAsk": "No volver a preguntar",
   "prompt.creditsHold.skip": "Omitir",
-  "prompt.creditsHold.ownUse": "¿Pagar {cost} con tus propios créditos ({balance})?",
   "prompt.creditsHold.useOwn": "Confirmar",
   "prompt.creditsHold.turnOn": "Activar",
   "prompt.creditsHold.dontAskServer": "Los agentes de este servidor dejan de pedir créditos a todos los miembros.",

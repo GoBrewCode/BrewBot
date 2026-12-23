@@ -15,6 +15,14 @@ export function railPinnedPages<P extends string>(pages: readonly P[], choices: 
   return pages.filter((page) => flags[page]);
 }
 
+export function railHiddenItems<I extends string>(
+  items: readonly I[],
+  choices: RailPinChoices,
+  hiddenByDefault: ReadonlySet<I>,
+): I[] {
+  return items.filter((item) => choices[item] ?? hiddenByDefault.has(item));
+}
+
 export function railPinsAfterChange(
   pages: readonly string[],
   choices: RailPinChoices,

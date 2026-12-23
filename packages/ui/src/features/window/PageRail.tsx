@@ -1,5 +1,4 @@
 import { AppLogo, type AppLogoVariant, ProviderLogo } from "@brewbot/brand";
-import type { CreditMediaModel } from "@brewbot/contracts/credit-media";
 import { usageTone } from "@brewbot/team-client/plan-limits";
 import {
   AppWindow,
@@ -20,9 +19,6 @@ import type { AccountUsagePaceChoice, AccountUsageProviderRow } from "@brewbot/u
 import { useText } from "@brewbot/ui/text";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
-import { CreditIcon } from "../credits/CreditIcon";
-import { CreditsRailChip, type CreditsRailChipProps } from "../credits/CreditsRailChip";
-import type { CreditsRailMenu } from "../credits/credits-store";
 import { railEntryOf } from "./page-groups";
 import { RailIcon } from "./RailIcon";
 import { RailServerResources, type RailServerResourcesData } from "./RailServerResources";
@@ -268,7 +264,6 @@ export type PageRailPage =
   | "slpcBoard"
   | "email"
   | "marketplace"
-  | "credits"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
@@ -279,7 +274,7 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
 
-export const PAGE_RAIL_HIDEABLE_ITEMS = ["credits", "marketplace", "help", "serverResources"] as const;
+export const PAGE_RAIL_HIDEABLE_ITEMS = ["marketplace", "help", "serverResources"] as const;
 export type PageRailHideableItem = (typeof PAGE_RAIL_HIDEABLE_ITEMS)[number];
 export const PAGE_RAIL_HIDDEN_BY_DEFAULT: ReadonlySet<PageRailHideableItem> = new Set(["serverResources"]);
 
@@ -306,15 +301,6 @@ export interface PageRailProps {
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
   onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
-  onCredits?: (() => void) | undefined;
-  creditWallet?: CreditsRailMenu | null | undefined;
-  creditAgents?: boolean | undefined;
-  onCreditAgentsChange?: ((agents: boolean) => void) | undefined;
-  creditAsk?: boolean | undefined;
-  onCreditAskChange?: ((ask: boolean) => void) | undefined;
-  onCreditMove?: CreditsRailChipProps["onMove"];
-  onCreditPrices?: (() => void) | undefined;
-  creditModels?: readonly CreditMediaModel[] | undefined;
   hiddenItems?: readonly PageRailHideableItem[] | undefined;
   onHiddenChange?: ((item: PageRailHideableItem, hidden: boolean) => void) | undefined;
   onSettings: (button: HTMLElement) => void;
@@ -565,7 +551,6 @@ export function PageRail(props: PageRailProps) {
     return onHiddenChange ? (always: boolean) => onHiddenChange("serverResources", !always) : undefined;
   };
   const hideableItems = () => [
-    ...(props.onCredits ? [{ id: "credits" as const, label: t("app.rail.credits") }] : []),
     ...(props.onMarketplace ? [{ id: "marketplace" as const, label: t("app.rail.marketplace") }] : []),
     ...(props.help ? [{ id: "help" as const, label: t("app.help.label") }] : []),
   ];
@@ -669,40 +654,6 @@ export function PageRail(props: PageRailProps) {
             <For each={props.mediaCredits ?? []} keyed={(row) => row.key}>
               {(row) => <MediaCreditsButton row={row()} onOpen={() => props.onMediaCredits?.(row().provider)} />}
             </For>
-            <Show when={shown("credits") && props.onCredits}>
-              {(onCredits) => (
-                <Show
-                  when={props.creditWallet}
-                  fallback={
-                    <RailButton
-                      label={t("app.rail.credits")}
-                      class="credit-rail-icon"
-                      current={props.current === "credits"}
-                      onClick={() => onCredits()()}
-                    >
-                      <span class="credit-rail-tile">
-                        <CreditIcon />
-                      </span>
-                    </RailButton>
-                  }
-                >
-                  {(wallet) => (
-                    <CreditsRailChip
-                      wallet={wallet()}
-                      current={props.current === "credits"}
-                      agents={props.creditAgents}
-                      onAgentsChange={props.onCreditAgentsChange}
-                      ask={props.creditAsk}
-                      onAskChange={props.onCreditAskChange}
-                      onMove={props.onCreditMove}
-                      onOpenPrices={props.onCreditPrices}
-                      creditModels={props.creditModels}
-                      onBuy={() => onCredits()()}
-                    />
-                  )}
-                </Show>
-              )}
-            </Show>
             <Show when={shown("marketplace") && props.onMarketplace}>
               {(onMarketplace) => (
                 <RailButton

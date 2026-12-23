@@ -1,4 +1,3 @@
-import { hasSingleCreditBalance } from "@brewbot/contracts/credits";
 import type { ServerSummary } from "@brewbot/contracts/ipc";
 import type { AppTextKey } from "@brewbot/i18n";
 import {
@@ -20,8 +19,6 @@ import {
 import { SwapLabel } from "@brewbot/ui/components/SwapLabel";
 import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
-import { CreditAmount, CreditIcon } from "../credits/CreditIcon";
-import { type CreditsMenu, creditsServer, singleServerCreditSummary } from "../credits/credits-store";
 import { type WrappedEntryProps, WrappedMenuCard } from "../wrapped/WrappedEntry";
 import { type ServerActionCallbacks, ServerActionItems } from "./ServerActionItems";
 import {
@@ -69,7 +66,6 @@ export interface ServerMenuProps extends ServerActionCallbacks {
   hiddenServers?: HiddenServer[] | undefined;
   compact?: boolean;
   rail?: boolean;
-  credits?: CreditsMenu | undefined;
   wrapped?: WrappedEntryProps | undefined;
 }
 
@@ -84,34 +80,6 @@ function CheckCircle(props: { checked: boolean }) {
         <Check />
       </Show>
     </span>
-  );
-}
-
-function CreditsCard(props: { label: string; buyLabel: string; balance: number; onOpen: () => void }) {
-  const { t, format } = useText();
-  return (
-    <div class="server-menu-credits-card">
-      <DropdownMenu.Item
-        class="server-menu-credits-line"
-        aria-label={[
-          props.label,
-          t("billing.credits.amount", { count: props.balance, amount: format.number(props.balance) }),
-        ].join(", ")}
-        onSelect={props.onOpen}
-      >
-        <span class="server-menu-credits-label">{props.label}</span>
-        <CreditAmount credits={props.balance} class="ui-menu-trailing server-menu-credit-value" />
-      </DropdownMenu.Item>
-      <div class="server-menu-credits-buy">
-        <CreditIcon class="server-menu-credits-buy-icon" tile />
-        <span class="server-menu-credits-buy-label" aria-hidden="true">
-          {t("billing.credits.buy")}
-        </span>
-        <DropdownMenu.Item class="server-menu-credits-get" aria-label={props.buyLabel} onSelect={props.onOpen}>
-          {t("billing.credits.get")}
-        </DropdownMenu.Item>
-      </div>
-    </div>
   );
 }
 
@@ -131,41 +99,11 @@ export function ServerMenu(props: ServerMenuProps) {
   };
   const planEnds = () => serverPlanEnds(props.servers, props.planDeletesAt);
   const planDeletesAt = (serverId: string) => props.planDeletesAt?.(serverId) ?? null;
-  const creditBalance = (server?: ServerSummary) => {
-    const state = props.credits?.state;
-    if (!state?.available) return null;
-    const id = server?.kind === "local" ? props.credits?.localServerId : server?.id;
-    const wallet = creditsServer(state, id ?? null);
-    if (server && !wallet) return null;
-    return singleServerCreditSummary(state) ?? wallet ?? { balance: state.balance, serverId: null, name: null };
-  };
-  const buyLabel = (name: string | null) => (name ? t("billing.credits.buyFor", { name }) : t("billing.credits.buy"));
-  const creditLabel = (serverId: string | null) => {
-    const state = props.credits?.state;
-    if (state && hasSingleCreditBalance(state)) return t("billing.credits.title");
-    return serverId === null ? t("billing.credits.yours") : t("billing.credits.serversTitle");
-  };
-  const creditsCard = (server?: () => ServerSummary) => (
-    <Show when={creditBalance(server?.())}>
-      {(target) => (
-        <CreditsCard
-          label={creditLabel(target().serverId)}
-          buyLabel={buyLabel(target().name)}
-          balance={target().balance}
-          onOpen={() => props.credits?.onOpen(target().serverId)}
-        />
-      )}
-    </Show>
-  );
   const wrappedCard = () => (
     <Show when={props.wrapped}>
       {(wrapped) => <WrappedMenuCard year={wrapped().year} onOpen={() => wrapped().onOpen()} />}
     </Show>
   );
-  function changeMenuOpen(open: boolean): void {
-    setMenuOpen(open);
-    if (open) props.credits?.onRefresh();
-  }
   const planCount = () => {
     const first = props.view === "menu" ? planEnds()[0] : undefined;
     return first ? serverPlanDaysLeft(first.deleteAt) : null;
@@ -278,7 +216,7 @@ export function ServerMenu(props: ServerMenuProps) {
     <>
       <DropdownMenu.Root
         open={menuOpen()}
-        onOpenChange={changeMenuOpen}
+        onOpenChange={setMenuOpen}
         placement={rail ? "right-end" : "bottom-start"}
         gutter={rail ? 10 : 6}
       >
@@ -293,7 +231,6 @@ export function ServerMenu(props: ServerMenuProps) {
               when={props.view === "menu"}
               fallback={
                 <>
-                  {creditsCard()}
                   {wrappedCard()}
                   <Show when={props.onOpenSettings ? activeServer() : undefined}>
                     {(server) => (
@@ -324,7 +261,6 @@ export function ServerMenu(props: ServerMenuProps) {
                   </For>
                 )}
               </Show>
-              {creditsCard()}
               {wrappedCard()}
               <div class="ui-menu-label" aria-hidden="true">
                 {t("server.rail.label")}
@@ -362,7 +298,6 @@ export function ServerMenu(props: ServerMenuProps) {
                           class="ui-action-menu agent-context-menu server-submenu"
                           aria-label={t("server.rail.actions")}
                         >
-                          {creditsCard(server)}
                           <ServerActionItems
                             menu={DropdownMenu}
                             server={server()}

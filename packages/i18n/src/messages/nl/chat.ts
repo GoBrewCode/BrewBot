@@ -179,7 +179,6 @@ export const messages = {
     "Vraag een eigenaar of beheerder om deze te verhogen, of wacht tot volgende maand.",
   "chat.googleAppsStop.credits":
     "Gmail, Google Calendar en Google Drive hebben credits nodig na de {free} gratis aanroepen per maand.",
-  "chat.googleAppsStop.balance": "Deze server heeft {amount}.",
   "chat.googleAppsStop.creditsMember": "Vraag een eigenaar of beheerder om credits te kopen.",
   "chat.googleAppsStop.thanks": "Bedankt!",
   "chat.googleAppsStop.ready": "Ik kan {app} weer gebruiken. Zeg wanneer ik het moet proberen.",

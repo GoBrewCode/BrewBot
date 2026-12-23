@@ -7,63 +7,52 @@ import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";
-import { CreditsBuyButton } from "../credits/CreditsRailChip";
 import { UiBlockCard } from "./ui-blocks/UiBlockCard";
 
 const THANKS_MS = 1_400;
 const COST_MARK = "";
-const BALANCE_MARK = "";
 
 export type CreditsHoldAgent = Pick<AgentProfile, "avatarSeed" | "avatarHue" | "avatarColor" | "avatarUrl">;
 
 export interface CreditsHoldControls {
   agent: (agentId: string) => CreditsHoldAgent | undefined;
-  balance: () => number | null | undefined;
-  buy: () => void;
   respond: (approval: AgentApproval, action: CreditsHoldAction) => Promise<CreditsHold | null>;
   unmute: () => Promise<void>;
 }
 
 type Phase = "held" | "thanks" | "answering";
 
-function WithAmounts(props: { text: string; cost: number; balance: number }) {
-  const parts = () => props.text.split(new RegExp(`(${COST_MARK}|${BALANCE_MARK})`));
+function WithAmount(props: { text: string; cost: number }) {
+  const parts = () => props.text.split(COST_MARK);
   return (
     <For each={parts()}>
-      {(part) =>
-        part === COST_MARK ? (
-          <CreditAmount credits={props.cost} class="credits-hold-amount" />
-        ) : part === BALANCE_MARK ? (
-          <CreditAmount credits={props.balance} class="credits-hold-amount" />
-        ) : (
-          part
-        )
-      }
+      {(part, index) => (
+        <>
+          {index() > 0 ? <CreditAmount credits={props.cost} class="credits-hold-amount" /> : null}
+          {part}
+        </>
+      )}
     </For>
   );
 }
 
 function CostLine(props: { hold: CreditsHold }) {
   const { t } = useText();
-  const marks = { cost: COST_MARK, balance: BALANCE_MARK };
+  const marks = { cost: COST_MARK };
   const text = () => {
     const { images, videos } = props.hold;
     if (images > 0 && videos > 0) return t("prompt.creditsHold.mixedCost", marks);
     if (videos > 0) return t("prompt.creditsHold.videosCost", { count: videos, ...marks });
     return t("prompt.creditsHold.imagesCost", { count: images, ...marks });
   };
-  return <WithAmounts text={text()} cost={props.hold.cost} balance={props.hold.balance ?? 0} />;
+  return <WithAmount text={text()} cost={props.hold.cost} />;
 }
 
-function OwnLine(props: { cost: number; own: number }) {
+function OwnLine(props: { cost: number }) {
   const { t } = useText();
   return (
     <span class="credits-hold-own">
-      <WithAmounts
-        text={t("prompt.creditsHold.ownUse", { cost: COST_MARK, balance: BALANCE_MARK })}
-        cost={props.cost}
-        balance={props.own}
-      />
+      <WithAmount text={t("prompt.creditsHold.ownUse", { cost: COST_MARK })} cost={props.cost} />
     </span>
   );
 }
@@ -108,22 +97,6 @@ export function CreditsHoldCard(props: { approval: AgentApproval; hold: CreditsH
     }, THANKS_MS);
   };
 
-  createEffect(
-    () => props.controls.balance(),
-    (balance, previous) => {
-      if (previous === undefined || balance === previous || untrack(phase) !== "held") return;
-      const current = untrack(hold);
-      if (current.reason !== "balance") return;
-      if (typeof balance === "number" && balance >= current.cost) {
-        thankThen("continue");
-        return;
-      }
-      void respond("continue").then((still) => {
-        if (still) setHold(still);
-      });
-    },
-  );
-
   const serverWide = () => hold().canEnable;
   const own = () => {
     const current = hold();
@@ -164,7 +137,9 @@ export function CreditsHoldCard(props: { approval: AgentApproval; hold: CreditsH
       return (
         <>
           <CostLine hold={current} />
-          <Show when={own()}>{(credits) => <OwnLine cost={current.cost} own={credits()} />}</Show>
+          <Show when={own() !== undefined}>
+            <OwnLine cost={current.cost} />
+          </Show>
         </>
       );
     return current.canEnable ? t("prompt.creditsHold.agentsOffAdmin") : t("prompt.creditsHold.agentsOffMember");
@@ -213,9 +188,6 @@ export function CreditsHoldCard(props: { approval: AgentApproval; hold: CreditsH
           >
             {t("prompt.creditsHold.skip")}
           </Button>
-          <Show when={hold().reason === "balance" && own() === undefined}>
-            <CreditsBuyButton size="sm" label={t("app.rail.creditsBuy")} onBuy={() => props.controls.buy()} />
-          </Show>
           <Show when={own() !== undefined}>
             <Button size="sm" type="button" disabled={phase() !== "held"} onClick={() => thankThen("own")}>
               {t("prompt.creditsHold.useOwn")}

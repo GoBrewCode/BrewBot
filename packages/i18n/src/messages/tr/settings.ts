@@ -1201,10 +1201,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "Limit",
   "settings.googleApps.bar.of": "{used} / {total}",
   "settings.googleApps.bar.setLimit": "Limiti {amount} yap",
-  "settings.googleApps.balance.title": "Sunucu kredileri",
-  "settings.googleApps.balance.empty": "Kredi kalmadı. Google uygulama çağrıları durdu.",
-  "settings.googleApps.balance.enough": "Bu hızla {month} için yeterli.",
-  "settings.googleApps.balance.runsOut": "Bu hızla yaklaşık {date} tarihinde biter.",
   "settings.googleApps.limit.title": "Aylık kredi limiti",
   "settings.googleApps.limit.description":
     "Sunucu limite ulaşınca Google uygulama çağrıları {date} tarihine kadar durur.",

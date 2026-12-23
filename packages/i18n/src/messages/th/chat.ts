@@ -175,7 +175,6 @@ export const messages = {
   "chat.googleAppsStop.limitMember": "ขอให้เจ้าของหรือผู้ดูแลเพิ่มขีดจำกัด หรือรอจนถึงเดือนหน้า",
   "chat.googleAppsStop.credits":
     "Gmail, Google Calendar และ Google Drive ต้องใช้เครดิตหลังจากการเรียกใช้ฟรี {free} ครั้งในแต่ละเดือน",
-  "chat.googleAppsStop.balance": "เซิร์ฟเวอร์นี้มี {amount}",
   "chat.googleAppsStop.creditsMember": "ขอให้เจ้าของหรือผู้ดูแลซื้อเครดิต",
   "chat.googleAppsStop.thanks": "ขอบคุณ!",
   "chat.googleAppsStop.ready": "ฉันใช้ {app} ได้อีกครั้งแล้ว บอกฉันเมื่อต้องการให้ลอง",

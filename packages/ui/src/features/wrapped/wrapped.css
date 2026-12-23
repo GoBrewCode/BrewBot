@@ -2151,9 +2151,52 @@ aside.sidebar:hover .wrapped-promo,
   letter-spacing: -0.04em;
 }
 
-.ui-action-menu .server-menu-credits-buy [role="menuitem"].wrapped-menu-play {
+.wrapped-menu-card {
+  display: grid;
+  margin-block-end: var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-card);
+  background: color-mix(in srgb, var(--brewbot-text-primary) 5%, transparent);
+  padding: var(--brewbot-space-1);
+}
+
+.wrapped-menu-row {
+  position: relative;
+  display: flex;
+  min-height: var(--brewbot-control-lg);
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  padding-block: var(--brewbot-space-0-5);
+  padding-inline: var(--ui-menu-inset) var(--brewbot-space-1);
+}
+
+.wrapped-menu-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: var(--brewbot-text-lg);
+  line-height: var(--brewbot-leading-lg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-action-menu .wrapped-menu-row [role="menuitem"].wrapped-menu-play {
+  width: auto;
+  height: var(--brewbot-control-sm);
+  min-height: var(--brewbot-control-sm);
+  flex: 0 0 auto;
+  justify-content: center;
   gap: var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-surface-light);
   padding-inline: var(--brewbot-space-3);
+  color: var(--brewbot-text-on-light);
+  font-size: var(--brewbot-text-md);
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.ui-action-menu .wrapped-menu-row [role="menuitem"].wrapped-menu-play:is(:hover, :focus-visible, [data-highlighted]) {
+  background: color-mix(in srgb, var(--brewbot-surface-light) 82%, transparent);
+  color: var(--brewbot-text-on-light);
 }
 
 .ui-action-menu .wrapped-menu-play svg {

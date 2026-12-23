@@ -99,23 +99,11 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "אני לא יכול להשתמש בקרדיטים",
   "prompt.creditsHold.thanks": "תודה!",
   "prompt.creditsHold.ready": "אני ממשיך עכשיו.",
-  "prompt.creditsHold.imagesCost": {
-    one: "התמונה הזאת עולה {cost}. יש לך {balance}.",
-    two: "שתי התמונות האלה עולות {cost}. יש לך {balance}.",
-    other: "{count} התמונות האלה עולות {cost}. יש לך {balance}.",
-  },
-  "prompt.creditsHold.videosCost": {
-    one: "הסרטון הזה עולה {cost}. יש לך {balance}.",
-    two: "שני הסרטונים האלה עולים {cost}. יש לך {balance}.",
-    other: "{count} הסרטונים האלה עולים {cost}. יש לך {balance}.",
-  },
-  "prompt.creditsHold.mixedCost": "התמונות והסרטונים האלה עולים {cost}. יש לך {balance}.",
   "prompt.creditsHold.agentsOffAdmin": "סוכנים בשרת הזה לא יכולים להשתמש בקרדיטים. יש להפעיל את האפשרות כדי להמשיך.",
   "prompt.creditsHold.agentsOffMember":
     "סוכנים בשרת הזה לא יכולים להשתמש בקרדיטים. יש לבקש מבעלים או ממנהל של השרת להפעיל אותה.",
   "prompt.creditsHold.dontAsk": "לא לשאול שוב",
   "prompt.creditsHold.skip": "דילוג",
-  "prompt.creditsHold.ownUse": "לשלם {cost} מהקרדיטים שלך ({balance})?",
   "prompt.creditsHold.useOwn": "אישור",
   "prompt.creditsHold.turnOn": "הפעלה",
   "prompt.creditsHold.dontAskServer": "הסוכנים בשרת הזה מפסיקים לבקש קרדיטים מכל החברים.",

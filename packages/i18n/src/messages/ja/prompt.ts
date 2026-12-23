@@ -99,20 +99,12 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "クレジットを使えません",
   "prompt.creditsHold.thanks": "ありがとうございます！",
   "prompt.creditsHold.ready": "続けます。",
-  "prompt.creditsHold.imagesCost": {
-    other: "この {count} 枚の画像には {cost} かかります。残高は {balance} です。",
-  },
-  "prompt.creditsHold.videosCost": {
-    other: "この {count} 本の動画には {cost} かかります。残高は {balance} です。",
-  },
-  "prompt.creditsHold.mixedCost": "これらの画像と動画には {cost} かかります。残高は {balance} です。",
   "prompt.creditsHold.agentsOffAdmin":
     "このサーバーのエージェントはクレジットを使えません。続けるにはオンにしてください。",
   "prompt.creditsHold.agentsOffMember":
     "このサーバーのエージェントはクレジットを使えません。サーバーのオーナーまたは管理者にオンにしてもらってください。",
   "prompt.creditsHold.dontAsk": "今後は確認しない",
   "prompt.creditsHold.skip": "スキップ",
-  "prompt.creditsHold.ownUse": "自分のクレジット（{balance}）で {cost} を支払いますか？",
   "prompt.creditsHold.useOwn": "確認",
   "prompt.creditsHold.turnOn": "オンにする",
   "prompt.creditsHold.dontAskServer": "このサーバーのエージェントは、すべてのメンバーにクレジットを求めなくなります。",

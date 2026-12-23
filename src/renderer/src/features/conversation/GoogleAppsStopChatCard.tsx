@@ -1,6 +1,5 @@
 import {
   GOOGLE_APP_NAMES,
-  GOOGLE_APPS_BLOCK_CREDITS,
   GOOGLE_APPS_FREE_CALLS,
   googleAppsLimitReached,
   googleAppsMonth,
@@ -44,13 +43,8 @@ export function GoogleAppsStopChatCard(props: GoogleAppsStopChatCardProps) {
     const serverId = server()?.id;
     return serverId ? googleAppsUsage(serverId) : undefined;
   };
-  const balance = () => view.mediaApproval?.hold?.balance();
   const stopState = (): StopState => {
-    if (props.marker.stop === "credits") {
-      const credits = balance();
-      if (typeof credits !== "number") return "unknown";
-      return credits < GOOGLE_APPS_BLOCK_CREDITS ? "stopped" : "clear";
-    }
+    if (props.marker.stop === "credits") return "unknown";
     const current = usage();
     if (!current) return "unknown";
     return googleAppsLimitReached(current) ? "stopped" : "clear";
@@ -73,10 +67,6 @@ export function GoogleAppsStopChatCard(props: GoogleAppsStopChatCardProps) {
     const calls = untrack(() => view.googleAppsUsageCalls);
     if (serverId && calls) loadGoogleAppsUsage(serverId, calls).catch(() => undefined);
   });
-  const buy = () => {
-    const hold = view.mediaApproval?.hold;
-    return admin() && hold ? () => hold.buy() : undefined;
-  };
   const raiseLimit = () => {
     const open = view.onOpenGoogleAppsSettings;
     return admin() && open ? () => open() : undefined;
@@ -104,9 +94,7 @@ export function GoogleAppsStopChatCard(props: GoogleAppsStopChatCardProps) {
         phase={phase() === "thanks" ? "thanks" : "stopped"}
         freeCalls={usage()?.freeCalls ?? GOOGLE_APPS_FREE_CALLS}
         limitCredits={limitCredits()}
-        balance={admin() ? balance() : undefined}
         onClose={() => dismissGoogleAppsStop(props.messageId)}
-        onBuy={buy()}
         onRaiseLimit={raiseLimit()}
         onTryAgain={tryAgain}
       />
