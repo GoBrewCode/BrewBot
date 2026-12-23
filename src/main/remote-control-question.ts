@@ -1,7 +1,7 @@
 import type { AppTranslate } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { type BrowserWindow, dialog, Notification } from "electron";
-import { showRetainedNotification } from "./desktop-notifications";
+import { showRetainedNotification } from "./notifications/desktop-notifications";
 import { RemoteWorkflowError } from "./remote-service-effects";
 
 export function createRemoteControlQuestion(options: {

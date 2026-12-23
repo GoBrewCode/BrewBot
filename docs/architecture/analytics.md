@@ -84,7 +84,7 @@ The invitation-page funnel is separate: `join_page_action` with `action=view` fo
 
 ## Resource sampling
 
-`ResourceMonitor` (`src/main/resource-monitor.ts`) samples once a minute while the computer is awake.
+`ResourceMonitor` (`src/main/diagnostics/resource-monitor.ts`) samples once a minute while the computer is awake.
 It reads `app.getAppMetrics()` for the Electron processes and groups them by type: the utility process
 `name` separates the database and voice hosts, and `BrowserHost.tabProcessIds()` separates browser
 tabs from windows. On macOS and Linux one `ps` call lists all processes. The descendants of the main
@@ -94,7 +94,7 @@ in `src/backend/processes/provider-processes.ts` names its provider, its childre
 Windows reports `provider_tree_supported: false`. A sample with a failed `ps` records no total. CPU
 comes from the change in each process's CPU time between two listings, so a command that starts
 and ends between two samples, such as a short tool run, is not counted. The main event loop uses
-a 20 ms timer (`src/main/event-loop-delay.ts`): each value is the time between two runs, less the
+a 20 ms timer (`src/main/diagnostics/event-loop-delay.ts`): each value is the time between two runs, less the
 20 ms interval. When the system clock moves back, that run gives no value.
 Database time comes from `AgentDatabaseSupervisor`, from the send of a statement to its answer or to
 the end of the host. The supervisor sends a statement only after the host reports ready, so the
@@ -183,7 +183,7 @@ App windows (`src/renderer/src/renderer-timing.ts`) count long tasks and input d
 `PerformanceObserver` and send the counts at most once a minute over `app:report-renderer-timing`.
 The main handler decodes bounded counts only; `ResourceMonitor` buffers them and adds them to the day
 at the next sample. The same channel carries the main window's `workspaceReady` flag:
-`StartupTiming` (`src/main/startup-timing.ts`) reads the time on the main clock and sends one
+`StartupTiming` (`src/main/diagnostics/startup-timing.ts`) reads the time on the main clock and sends one
 `system_startup` per main process from the `openbot:*` startup marks. It keeps the last start in
 `startup-history.json` to tell a cold start from a warm one. Turn timing comes from the drain
 scheduler and `TurnLifecycle`, which keep the queue pick, the provider start and the first output of

@@ -6,7 +6,7 @@ import { isNewerRelease as isNewerSharedRelease } from "@brewbot/contracts/relea
 import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { HostManagerOperations } from "../src/main/host-manager";
-import { HOST_MANAGER_DIRECTORY, verifyHostDirectory } from "../src/main/host-update-files";
+import { HOST_MANAGER_DIRECTORY, verifyHostDirectory } from "../src/main/updates/host-update-files";
 
 const exec = promisify(execFile);
 export const SHARED_APP = "/Applications/BrewBot.app";

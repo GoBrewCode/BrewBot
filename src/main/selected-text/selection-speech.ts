@@ -17,7 +17,7 @@ import { Effect, Exit, Result } from "effect";
 import type { BrowserWindow } from "electron";
 import { sendToRenderer } from "../renderer-ipc";
 import { isTrustedRendererUrl } from "../trusted-renderer";
-import type { VoiceSpeechService } from "../voice-speech-service";
+import type { VoiceSpeechService } from "../voice/voice-speech-service";
 import { DesktopShortcut, type DesktopShortcutOptions } from "./desktop-shortcut";
 import type { SelectionAnchor, SelectionFailure } from "./selected-text";
 import { type SelectionPopupOptions, SelectionSpeechPopup } from "./selection-speech-popup";

@@ -48,7 +48,7 @@ import type { EmailService } from "../email/email-operations";
 import type { McpAccessControl } from "../mcp-access-store";
 import type { AgentDefaultsPreferenceStore } from "../preferences/agent-defaults-preference-store";
 import type { BusyMessageModePreferenceStore } from "../preferences/busy-message-mode-preference-store";
-import type { VoiceAudioControl } from "../voice-audio-preference-store";
+import type { VoiceAudioControl } from "../voice/voice-audio-preference-store";
 import { AgentNotFoundError } from "./agent-admin-settings";
 
 export class MemorySourceAccountError extends Error {}

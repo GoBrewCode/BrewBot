@@ -16,11 +16,11 @@ import { decodeVoiceServerWav } from "@brewbot/contracts/voice-server";
 import { Effect, Fiber } from "effect";
 import { utilityProcess } from "electron";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { createMeetModels, transcribeMeet } from "../src/main/host-voice-model";
-import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
-import { VoicePreferenceStore } from "../src/main/voice-preference-store";
-import { createVoiceServerPreferenceStore, VoiceServerService } from "../src/main/voice-server-service";
-import { VoiceTranscriptionService } from "../src/main/voice-transcription-service";
+import { createMeetModels, transcribeMeet } from "../src/main/voice/host-voice-model";
+import { VoiceApiKeyStore } from "../src/main/voice/voice-api-key-store";
+import { VoicePreferenceStore } from "../src/main/voice/voice-preference-store";
+import { createVoiceServerPreferenceStore, VoiceServerService } from "../src/main/voice/voice-server-service";
+import { VoiceTranscriptionService } from "../src/main/voice/voice-transcription-service";
 
 export async function checkMeetSpeech(root: string) {
   const path = join(root, "meet-test.wav");

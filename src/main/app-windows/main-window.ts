@@ -52,7 +52,7 @@ import {
 } from "../app-settings/interface-size-service";
 import type { HighlightDisplay } from "../computer-use/computer-use-highlight-window";
 import type { PermissionGuide } from "../computer-use/computer-use-permission-help-window";
-import { shouldShowDevelopmentWindow } from "../development-profile";
+import { shouldShowDevelopmentWindow } from "../development/development-profile";
 import { withLocalHostSummary } from "../ipc/team-handlers";
 import { keepOverlayOnAllHyprlandWorkspaces } from "../platform/linux/linux-hyprland-overlay";
 import {
@@ -75,7 +75,7 @@ import type { RemoteServerManager } from "../remote-server-manager";
 import type { RemoteWorkflowError } from "../remote-service-effects";
 import { sendToRenderer } from "../renderer-ipc";
 import { isTrustedRendererUrl } from "../trusted-renderer";
-import type { UpdateService } from "../update-service";
+import type { UpdateService } from "../updates/update-service";
 import { dynamicIslandNotchSizeForDisplay } from "./dynamic-island-window";
 import {
   createMainWindowBoundsRecorder,

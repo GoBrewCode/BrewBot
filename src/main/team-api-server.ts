@@ -805,7 +805,7 @@ import { TEAM_API_WEBSOCKET_COMPRESSION, UNCOMPRESSED_EVENT_SEND } from "./team-
 import { WorkflowPresenceRelay, type WorkflowPresenceSeat } from "./team-api/workflow-presence-relay";
 import { visibleWorkflowIds, workflowVisibleTo } from "./team-api/workflow-visibility";
 import { TeamStoreError } from "./team-store";
-import type { WatchRelayTeamApi } from "./watch-relay-commands";
+import type { WatchRelayTeamApi } from "./watch/watch-relay-commands";
 
 const EVENT_PAYLOAD_LIMIT = 256 * 1_024;
 const SLOW_SYNC_CLIENT_CLOSE_REASON = "Sync client is too slow";

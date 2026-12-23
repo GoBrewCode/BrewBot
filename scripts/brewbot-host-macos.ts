@@ -14,7 +14,7 @@ import {
   tenantStatusSchema,
   verifyHostDirectory,
   verifyTenantDirectory,
-} from "../src/main/host-update-files";
+} from "../src/main/updates/host-update-files";
 import { type HostAdminOperations, type HostTenant, validateHostNames } from "./brewbot-host-service";
 import {
   HOST_AGENT_PLIST,

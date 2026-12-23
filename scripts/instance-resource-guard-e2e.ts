@@ -161,11 +161,11 @@ async function until<A>(label: string, read: () => Promise<A | null>, timeoutMs 
   }
 }
 
-let serverMemoryModule: typeof import("../src/main/server-memory");
+let serverMemoryModule: typeof import("../src/main/diagnostics/server-memory");
 
 async function inside(): Promise<void> {
-  serverMemoryModule = await import("../src/main/server-memory");
-  const stopped: import("../src/main/server-memory").StoppedAgentProcess[] = [];
+  serverMemoryModule = await import("../src/main/diagnostics/server-memory");
+  const stopped: import("../src/main/diagnostics/server-memory").StoppedAgentProcess[] = [];
   const memory = new serverMemoryModule.ServerMemory({
     hostedPlan: false,
     onError: (message) => process.stderr.write(`${message}\n`),

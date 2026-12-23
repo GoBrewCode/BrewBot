@@ -3,7 +3,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseLinuxProcStat, parsePsOutput } from "../src/main/resource-summary";
+import { parseLinuxProcStat, parsePsOutput } from "../src/main/diagnostics/resource-summary";
 
 const reportDirectory = join(process.cwd(), ".brewbot-build", "linux-process-list");
 mkdirSync(reportDirectory, { recursive: true });

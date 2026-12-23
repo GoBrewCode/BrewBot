@@ -9,8 +9,8 @@ import { teeLogLines } from "@brewbot/logging";
 import { Effect } from "effect";
 import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { startProviderLog } from "../src/main/provider-log";
-import { appendRemoteDiagnosticLog } from "../src/main/remote-diagnostics";
+import { startProviderLog } from "../src/main/diagnostics/provider-log";
+import { appendRemoteDiagnosticLog } from "../src/main/diagnostics/remote-diagnostics";
 import { providerTurnReport, readTurnMetric, type TurnMetric } from "./provider-turn-report";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-usage-metering-e2e");

@@ -991,7 +991,7 @@ import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/mai
 import type { HostEventsApi } from "../src/main/host-events-api";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "../src/main/host-signal-home";
 import { HostTurnLimitsPreferenceStore } from "../src/main/preferences/host-turn-limits-preference-store";
-import { HostVoiceModelService, type VoiceModels } from "../src/main/host-voice-model";
+import { HostVoiceModelService, type VoiceModels } from "../src/main/voice/host-voice-model";
 import { HostedSiteFailure } from "../src/main/hosted-site-service";
 import {
   INSTANCE_TRANSFER_FORMAT,
@@ -1000,7 +1000,7 @@ import {
 } from "../src/main/transfer/instance-transfer-manifest";
 import { LibraryFoldersService, type LibraryFoldersSources } from "../src/main/files/library-folders-service";
 import { LocalSkillLibrary } from "../src/main/skills/local-skill-library";
-import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/machine-alerts";
+import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/diagnostics/machine-alerts";
 import {
   createMediaApprovalCreditsPreferenceStore,
   mediaApprovalCreditsControl,
@@ -1009,7 +1009,7 @@ import { MemoryReviewPreferenceStore } from "../src/main/preferences/memory-revi
 import { ModelReleaseCatalog, ModelVisibility } from "../src/main/providers/model-visibility";
 import { NearOperationError } from "../src/main/near-wallet-effects";
 import { NearMemberSigning } from "../src/main/near-wallet-service";
-import { NotificationRulesStore } from "../src/main/notification-rules-store";
+import { NotificationRulesStore } from "../src/main/notifications/notification-rules-store";
 import type { PasswordManagerDriver } from "../src/main/password-managers/driver";
 import { PasswordManagersService } from "../src/main/password-managers/password-managers-service";
 import {
@@ -1054,9 +1054,9 @@ import { TeamStore } from "../src/main/team-store";
 import { VaultInputError } from "../src/main/vault-inputs";
 import { VaultService } from "../src/main/vault-service";
 import { VaultStore } from "../src/main/vault-store";
-import { createVoiceAudioPreferenceStore, voiceAudioControl } from "../src/main/voice-audio-preference-store";
-import { VoiceOperationError } from "../src/main/voice-model-service";
-import { visibleWatchChannels } from "../src/main/watch-relay-commands";
+import { createVoiceAudioPreferenceStore, voiceAudioControl } from "../src/main/voice/voice-audio-preference-store";
+import { VoiceOperationError } from "../src/main/voice/voice-model-service";
+import { visibleWatchChannels } from "../src/main/watch/watch-relay-commands";
 import { CODEX_FILE_CHANGE_PATH, codexFileChangeApproval } from "./file-change-approval-target-e2e";
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 

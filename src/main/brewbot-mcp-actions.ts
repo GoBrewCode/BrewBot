@@ -23,10 +23,10 @@ import type { WorkflowStore } from "../backend/workflows/workflow-store";
 import type { AgentInstructionsFiles } from "./agents/agent-instructions-files";
 import type { McpActionContext } from "./brewbot-mcp-tools";
 import type { DashboardService } from "./dashboard-service";
-import type { HostReleaseService } from "./host-release-service";
 import type { HostService } from "./host-service";
-import type { RequestedUpdate } from "./requested-update";
 import type { TeamApiCrm, TeamApiLibraryFolders, TeamApiWorkflows } from "./team-api/dependencies";
+import type { HostReleaseService } from "./updates/host-release-service";
+import type { RequestedUpdate } from "./updates/requested-update";
 
 export interface McpActionHost {
   agents: Pick<

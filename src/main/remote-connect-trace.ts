@@ -1,6 +1,6 @@
 import { ticketSignalHome } from "@brewbot/contracts/signal-protocol/ticket";
-import { quantize } from "./resource-summary";
-import type { TraceFile } from "./trace-file";
+import { quantize } from "./diagnostics/resource-summary";
+import type { TraceFile } from "./diagnostics/trace-file";
 
 export const REMOTE_CONNECT_PHASES = [
   "session",

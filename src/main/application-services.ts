@@ -338,28 +338,38 @@ import { CUSTOM_AGENTS_FILE, CustomAgentStore } from "./custom-agents/custom-age
 import { DASHBOARD_PAGE_PUBLISH_FOLDER, DashboardPagePublisher } from "./dashboard-page-publisher";
 import { DashboardPagesService } from "./dashboard-pages-service";
 import { DashboardService } from "./dashboard-service";
-import { whileDatabaseCheckWindowShows } from "./database-check-window";
 import { MCP_OAUTH_REDIRECT_URL } from "./deep-link-router";
-import { desktopRulesAgentEventLevel, desktopShowsAgentEvent, showRetainedNotification } from "./desktop-notifications";
-import { shouldAutoStartHost } from "./development-profile";
+import { shouldAutoStartHost } from "./development/development-profile";
 import {
   applyDevelopmentRemoteAccount,
   type DevelopmentRemoteRole,
   readDevelopmentClientTransport,
   readDevelopmentHostEmail,
   startDevelopmentRemoteRole,
-} from "./development-remote-bootstrap";
-import { DOWNLOAD_URL } from "./download-url";
+} from "./development/development-remote-bootstrap";
+import { feedbackFacts } from "./diagnostics/feedback";
+import {
+  MACHINE_ALERTS_PREFERENCE_FILE,
+  MachineAlertMonitor,
+  MachineAlertPreferenceStore,
+} from "./diagnostics/machine-alerts";
+import { desktopMemoryLow, MachineMetricsSampler } from "./diagnostics/machine-metrics";
+import { MainStallStackCapture } from "./diagnostics/main-stall-stack";
+import { startAccountLog, startAgentLog, startProviderLog } from "./diagnostics/provider-log";
+import { appendRemoteDiagnosticLog } from "./diagnostics/remote-diagnostics";
+import { ResourceMonitor } from "./diagnostics/resource-monitor";
+import { StatementTimings } from "./diagnostics/resource-summary";
+import { AGENT_PROCESS_VARIABLE, agentProcessEnvironment, ServerMemory } from "./diagnostics/server-memory";
+import { StartupTiming } from "./diagnostics/startup-timing";
+import { TraceFile } from "./diagnostics/trace-file";
 import type { EmailError, EmailService } from "./email/email-operations";
 import { createEmailService } from "./email/email-service";
 import type { EmailArrival } from "./email/email-watcher";
-import { feedbackFacts } from "./feedback";
 import { compactScreenshot, fitImageForAgent } from "./files/agent-image-fit";
 import { AttachmentPreviews } from "./files/attachment-previews";
 import { ChatVisualPreviewer } from "./files/chat-visual-preview";
 import { LibraryFoldersService } from "./files/library-folders-service";
 import { VideoReader } from "./files/video-reader";
-import { geminiLiveHost } from "./gemini-live-host";
 import { githubAppConfig } from "./github-connector-config";
 import { GitHubConnectorService } from "./github-connector-service";
 import { GitHubConnectorStore } from "./github-connector-store";
@@ -375,11 +385,8 @@ import {
   type WebhookDeliveryReport,
 } from "./host-events-service";
 import { HostLiveConnection, sendLiveActivityWithFallback } from "./host-live-connection";
-import { HostReleaseService, readInstallationMode } from "./host-release-service";
 import { HostService, isHostRemovedRefusal } from "./host-service";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "./host-signal-home";
-import { HostUpdateCoordinator } from "./host-update-coordinator";
-import { createMeetModels, HostVoiceModelService, transcribeMeet } from "./host-voice-model";
 import { CLIENT_USE_WINDOW_MS, HostedServerActivity } from "./hosted-server-activity";
 import {
   applyHostedServerAccount,
@@ -389,13 +396,6 @@ import {
 import { HostedServerDesktopService, withHostingDeveloperKey } from "./hosted-server-service";
 import { HostedServerStartRetry } from "./hosted-server-start-retry";
 import { HostedSiteDesktopService } from "./hosted-site-service";
-import {
-  CONTAINER_UPDATE_PATHS,
-  CONTAINER_UPDATE_TRIGGER,
-  HOSTED_UPDATE_TRIGGER,
-  HostedUpdateAdapter,
-} from "./hosted-update-adapter";
-import { IdleRestart } from "./idle-restart";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
 import { LinkAccountService } from "./link-account-service";
 import { LinkAccountStore } from "./link-account-store";
@@ -413,10 +413,6 @@ import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
 import { LocalSignInPages } from "./local-sign-in-pages";
 import { LocalSignInWindows } from "./local-sign-in-window";
-import { stageSquirrelUpdate } from "./mac-squirrel-stage";
-import { MACHINE_ALERTS_PREFERENCE_FILE, MachineAlertMonitor, MachineAlertPreferenceStore } from "./machine-alerts";
-import { desktopMemoryLow, MachineMetricsSampler } from "./machine-metrics";
-import { MainStallStackCapture } from "./main-stall-stack";
 import {
   MCP_ACCESS_FILE,
   type McpAccessControl,
@@ -437,8 +433,15 @@ import { createNearIntentsGateway } from "./near-intents-gateway";
 import { NearWalletService } from "./near-wallet-service";
 import { NEAR_PASSKEY_WALLET_ORIGIN, NearOwnerSigning, nearPasskeyPageOrigin } from "./near-wallet-signing";
 import { NearWalletStore } from "./near-wallet-store";
-import { NotificationPreferenceStore } from "./notification-preference-store";
-import { NotificationRulesStore } from "./notification-rules-store";
+import {
+  desktopRulesAgentEventLevel,
+  desktopShowsAgentEvent,
+  showRetainedNotification,
+} from "./notifications/desktop-notifications";
+import { NotificationPreferenceStore } from "./notifications/notification-preference-store";
+import { NotificationRulesStore } from "./notifications/notification-rules-store";
+import { PushNotificationStore } from "./notifications/push-notification-store";
+import { DESKTOP_USE_MS } from "./notifications/push-notifications";
 import { OnePasswordConnectorService } from "./onepassword-connector-service";
 import { OnePasswordConnectorStore } from "./onepassword-connector-store";
 import { routeOnePasswordFetchThroughSession } from "./onepassword-fetch";
@@ -542,7 +545,6 @@ import { SkillLearningPreferenceStore } from "./preferences/skill-learning-prefe
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
 import { ProcessLauncher } from "./process-launcher";
 import { ProviderHostSignIns } from "./provider-host-sign-ins";
-import { startAccountLog, startAgentLog, startProviderLog } from "./provider-log";
 import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
 import { CustomProviderStore } from "./providers/custom-provider-store";
 import { HermesInstaller } from "./providers/hermes-installer";
@@ -563,8 +565,6 @@ import { toProviderRuntimeFailure } from "./providers/provider-runtime-effects";
 import { ProviderRuntimeManager, providerRuntimeRoot, runtimeTarget } from "./providers/provider-runtime-manager";
 import { ProviderUseSettingsStore } from "./providers/provider-use-settings-store";
 import { createSystemCliTracker } from "./providers/system-cli-tracker";
-import { PushNotificationStore } from "./push-notification-store";
-import { DESKTOP_USE_MS } from "./push-notifications";
 import { RelayedMessagingInstalls } from "./relayed-messaging-installs";
 import { RelayedNearSignatures } from "./relayed-near-signatures";
 import { decodeQueuedMessageReceipt, decodeRemoteAgentTask } from "./remote-agent-decoding";
@@ -573,7 +573,6 @@ import { createRemoteControlPolicyStore } from "./remote-control-policy-store";
 import { createRemoteControlQuestion } from "./remote-control-question";
 import { RemoteDesktopManager } from "./remote-desktop-manager";
 import { resolveRemoteDesktopRuntime } from "./remote-desktop-runtime-artifact";
-import { appendRemoteDiagnosticLog } from "./remote-diagnostics";
 import { decodeVoid } from "./remote-host-decoding";
 import { jitteredPollDelay, watchServerClaims } from "./remote-server-host-directory";
 import { RemoteServerManager } from "./remote-server-manager";
@@ -581,17 +580,11 @@ import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-eff
 import { RemoteSessionCache } from "./remote-session-cache";
 import { remoteSyncProfileFile } from "./remote-sync-profile-file";
 import { sendToRenderer } from "./renderer-ipc";
-import { HOSTED_UPDATE_MAXIMUM_IDLE_WAIT_MS, RequestedUpdate, RequestedUpdateRefusal } from "./requested-update";
-import { RequiredUpdate } from "./required-update";
-import { ResourceMonitor } from "./resource-monitor";
-import { StatementTimings } from "./resource-summary";
 import { RoutineFeedServer } from "./routine-feed-server";
 import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold } from "./routine-hold-file";
-import type { UncleanExitProperties } from "./run-marker";
 import { selectedText, watchSelectedText } from "./selected-text/selected-text";
 import { SelectionSpeech } from "./selected-text/selection-speech";
 import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./server-audit-store";
-import { AGENT_PROCESS_VARIABLE, agentProcessEnvironment, ServerMemory } from "./server-memory";
 import { ServerMode, type ServerModeEnvironment } from "./server-mode";
 import { ServerSetupPage } from "./server-setup-page";
 import { SERVER_USAGE_PATH, ServerUsageReporter } from "./server-usage-reporter";
@@ -613,10 +606,9 @@ import { PluginLibrary } from "./skills/plugin-library";
 import { SkillMarketplaceService } from "./skills/skill-marketplace-service";
 import { slpcPluginRoot } from "./skills/slpc-plugin-root";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
-import { SpeechPreferenceStore } from "./speech-preference-store";
-import { takeSkippedDatabaseHostCheck } from "./start-attempts";
-import { StartupTiming } from "./startup-timing";
-import { workBlockingStuckSetupRestart } from "./stuck-setup-restart";
+import { whileDatabaseCheckWindowShows } from "./startup/database-check-window";
+import type { UncleanExitProperties } from "./startup/run-marker";
+import { takeSkippedDatabaseHostCheck } from "./startup/start-attempts";
 import { AGENT_CERTIFICATES_FILE, agentCertificateEnvironment } from "./system-certificates";
 import { mcpSignInSharedWithOthers } from "./team-api/mcp-member-access";
 import type { TeamApiGeminiLiveVoice } from "./team-api/route-gemini-live-voice";
@@ -624,19 +616,36 @@ import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, TeamStore } from "./team-store
 import { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcClientTransport } from "./team-webrtc-client-transport";
 import type { TeardownRegistry } from "./teardown-registry";
-import { TraceFile } from "./trace-file";
 import { AgentImportService } from "./transfer/agent-import-service";
 import { hermesRoot } from "./transfer/hermes-import-reader";
 import { HermesImportService } from "./transfer/hermes-import-service";
 import { InstanceTransferService } from "./transfer/instance-transfer-service";
+import { DOWNLOAD_URL } from "./updates/download-url";
+import { HostReleaseService, readInstallationMode } from "./updates/host-release-service";
+import { HostUpdateCoordinator } from "./updates/host-update-coordinator";
+import {
+  CONTAINER_UPDATE_PATHS,
+  CONTAINER_UPDATE_TRIGGER,
+  HOSTED_UPDATE_TRIGGER,
+  HostedUpdateAdapter,
+} from "./updates/hosted-update-adapter";
+import { IdleRestart } from "./updates/idle-restart";
+import { stageSquirrelUpdate } from "./updates/mac-squirrel-stage";
+import {
+  HOSTED_UPDATE_MAXIMUM_IDLE_WAIT_MS,
+  RequestedUpdate,
+  RequestedUpdateRefusal,
+} from "./updates/requested-update";
+import { RequiredUpdate } from "./updates/required-update";
+import { workBlockingStuckSetupRestart } from "./updates/stuck-setup-restart";
 import {
   macShipItDirectory,
   readNotInstalledUpdate,
   UPDATE_HANDOVER_FILE,
   UPDATE_INSTALL_RECORD_FILE,
-} from "./update-install-guard";
-import { readUpdatePreference, UPDATE_PREFERENCE_FILE, writeUpdatePreference } from "./update-preference-store";
-import { checkRestartReadiness, type RestartReadiness, withoutOpenQuestions } from "./update-readiness";
+} from "./updates/update-install-guard";
+import { readUpdatePreference, UPDATE_PREFERENCE_FILE, writeUpdatePreference } from "./updates/update-preference-store";
+import { checkRestartReadiness, type RestartReadiness, withoutOpenQuestions } from "./updates/update-readiness";
 import {
   createDisabledUpdateAdapter,
   electronUpdaterCacheDirectory,
@@ -648,17 +657,20 @@ import {
   type UpdateInstallPreparation,
   UpdateOperationFailure,
   UpdateService,
-} from "./update-service";
-import { listSiblingBrewBotInstances } from "./update-sibling-instances";
+} from "./updates/update-service";
+import { listSiblingBrewBotInstances } from "./updates/update-sibling-instances";
 import { VaultService } from "./vault-service";
 import { VaultStore } from "./vault-store";
-import { VoiceApiKeyStore } from "./voice-api-key-store";
+import { geminiLiveHost } from "./voice/gemini-live-host";
+import { createMeetModels, HostVoiceModelService, transcribeMeet } from "./voice/host-voice-model";
+import { SpeechPreferenceStore } from "./voice/speech-preference-store";
+import { VoiceApiKeyStore } from "./voice/voice-api-key-store";
 import {
   createVoiceAudioPreferenceStore,
   type VoiceAudioControl,
   voiceAudioControl,
-} from "./voice-audio-preference-store";
-import { openScribeSocket } from "./voice-cloud-stream";
+} from "./voice/voice-audio-preference-store";
+import { openScribeSocket } from "./voice/voice-cloud-stream";
 import {
   BARK_PLUS_MODEL_DIRECTORY,
   COHERE_TRANSCRIBE_MODEL_DIRECTORY,
@@ -673,17 +685,17 @@ import {
   VoiceOperationError,
   WHISPER_TURBO_MODEL_DIRECTORY,
   ZIPFORMER_THAI_MODEL_DIRECTORY,
-} from "./voice-model-service";
-import { VoicePreferenceStore } from "./voice-preference-store";
-import { createVoiceServerPreferenceStore, VoiceServerService } from "./voice-server-service";
-import { spawnVoiceSpeechHost } from "./voice-speech-host-process";
-import { VoiceSpeechService } from "./voice-speech-service";
-import { spawnVoiceTranscriptionHost } from "./voice-transcription-host-process";
-import { VoiceTranscriptionService } from "./voice-transcription-service";
-import { visibleWatchChannels, WatchRelayCommands } from "./watch-relay-commands";
-import { createWatchRelayWantedStore, loadWatchRelayKey } from "./watch-relay-key";
-import { WatchRelayService } from "./watch-relay-service";
-import { WatchWidgetPushFailure, WatchWidgetPushService } from "./watch-widget-push";
+} from "./voice/voice-model-service";
+import { VoicePreferenceStore } from "./voice/voice-preference-store";
+import { createVoiceServerPreferenceStore, VoiceServerService } from "./voice/voice-server-service";
+import { spawnVoiceSpeechHost } from "./voice/voice-speech-host-process";
+import { VoiceSpeechService } from "./voice/voice-speech-service";
+import { spawnVoiceTranscriptionHost } from "./voice/voice-transcription-host-process";
+import { VoiceTranscriptionService } from "./voice/voice-transcription-service";
+import { visibleWatchChannels, WatchRelayCommands } from "./watch/watch-relay-commands";
+import { createWatchRelayWantedStore, loadWatchRelayKey } from "./watch/watch-relay-key";
+import { WatchRelayService } from "./watch/watch-relay-service";
+import { WatchWidgetPushFailure, WatchWidgetPushService } from "./watch/watch-widget-push";
 import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./webhook-domain";
 import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./webhook-event-files";
 import { WebhookRelay } from "./webhook-relay";

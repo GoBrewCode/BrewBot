@@ -42,7 +42,7 @@ import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
 import { ChannelRoutineStore } from "../src/backend/routines/channel-routine-store";
 import { isMissingFileError } from "../src/backend/storage/file-errors";
 import { writeSetupState } from "../src/main/app-settings/setup-store";
-import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
+import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development/development-profile";
 import { ProviderRuntimeManager, providerRuntimeRoot } from "../src/main/providers/provider-runtime-manager";
 import { TeamStore } from "../src/main/team-store";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";

@@ -14,10 +14,10 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import type { TraceSpan } from "../src/main/diagnostics/trace-file";
 import type { RemoteConnectSummary } from "../src/main/remote-connect-trace";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api-server";
-import type { TraceSpan } from "../src/main/trace-file";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/sync-handshake-latency-e2e");
 const APP_VERSION = "0.0.0-e2e";

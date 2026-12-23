@@ -150,7 +150,7 @@ a gate can be selected without opening anything:
   five files that decide deploy order: `.github/workflows/ci.yml`, `scripts/deploy-auth-api.ts`,
   `scripts/auth-api-objects-worker.ts`, `apps/auth-api/package.json`, `apps/auth-api/wrangler.jsonc`.
 - **F. The updater itself** → [gate-f-updater.md](references/gate-f-updater.md)
-  `electron-builder.yml`, `src/main/update-service.ts`, `package.json` (including its dependencies),
+  `electron-builder.yml`, `src/main/updates/update-service.ts`, `package.json` (including its dependencies),
   and the two files that enforce the gate at release time: `scripts/verify-update-artifacts.ts` and
   `.github/workflows/release.yml`. Weakening a size limit or a manifest check lives only in those
   two, so omitting them makes the weakening read as "not triggered".

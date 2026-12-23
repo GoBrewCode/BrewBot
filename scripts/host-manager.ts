@@ -8,8 +8,8 @@ import {
   hostConfigSchema,
   readHostConfig,
   writeProtocolJson,
-} from "../src/main/host-update-files";
-import { relaunchManagedTenant } from "../src/main/host-update-relaunch";
+} from "../src/main/updates/host-update-files";
+import { relaunchManagedTenant } from "../src/main/updates/host-update-relaunch";
 import {
   ensureHostDirectory,
   macHostOperations,

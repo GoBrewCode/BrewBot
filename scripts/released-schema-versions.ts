@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { compareReleaseVersions, parseReleaseVersion } from "../packages/contracts/src/release-version";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const TABLE = join(ROOT, "src/main/released-schema-versions.ts");
+const TABLE = join(ROOT, "src/main/startup/released-schema-versions.ts");
 const SCHEMA_SOURCE = "src/backend/brewbot-database-schema.ts";
 const LAST_RELEASE = "0.72.0";
 
@@ -47,7 +47,7 @@ function tableFromTags(): Map<string, number> {
     .sort(compareVersions);
   for (const version of all.filter((candidate) => compareVersions(candidate, LAST_RELEASE) > 0)) {
     try {
-      git(["cat-file", "-e", `v${version}:src/main/released-schema-versions.ts`]);
+      git(["cat-file", "-e", `v${version}:src/main/startup/released-schema-versions.ts`]);
     } catch {
       throw new Error(
         `v${version} does not record its schema version. Set LAST_RELEASE to ${version} and run --write.`,

@@ -22,8 +22,8 @@ import {
 import { pushNotificationKeys } from "@brewbot/team-client/push-notification-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
-import { LiveActivityPushService } from "../src/main/live-activity-push";
-import { type NotificationRelayRequest, PushNotificationService } from "../src/main/push-notifications";
+import { LiveActivityPushService } from "../src/main/notifications/live-activity-push";
+import { type NotificationRelayRequest, PushNotificationService } from "../src/main/notifications/push-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/notification-summary-e2e");
 const STEP_DEADLINE_MS = 10_000;

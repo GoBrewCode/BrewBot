@@ -86,11 +86,11 @@ import type { AgentAccessStore } from "./agents/agent-access-store";
 import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
 import { OWNER_PIN_KEY, type SidebarPinStore } from "./app-settings/sidebar-pin-store";
 import { BrowserViewGateway } from "./browser/browser-view-gateway";
-import { LiveActivityPushService, LiveActivitySendFailure } from "./live-activity-push";
-import { notificationRulesQuietAgents } from "./notification-rule-filters";
-import type { NotificationRulesStore } from "./notification-rules-store";
-import { windowsSessionDisconnected } from "./platform/windows/windows-session-state";
-import type { PushNotificationStore } from "./push-notification-store";
+import { appendRemoteDiagnosticLog } from "./diagnostics/remote-diagnostics";
+import { LiveActivityPushService, LiveActivitySendFailure } from "./notifications/live-activity-push";
+import { notificationRulesQuietAgents } from "./notifications/notification-rule-filters";
+import type { NotificationRulesStore } from "./notifications/notification-rules-store";
+import type { PushNotificationStore } from "./notifications/push-notification-store";
 import {
   type NotificationRelayRequest,
   PushNotificationSendFailure,
@@ -100,10 +100,10 @@ import {
   type WorkflowNoticeSource,
   type WorkflowPushDetail,
   type WorkflowPushNeed,
-} from "./push-notifications";
+} from "./notifications/push-notifications";
+import { windowsSessionDisconnected } from "./platform/windows/windows-session-state";
 import type { RemoteControlPolicyStore } from "./remote-control-policy-store";
 import type { RemoteDesktopRuntimePaths } from "./remote-desktop-runtime-artifact";
-import { appendRemoteDiagnosticLog } from "./remote-diagnostics";
 import {
   LOCAL_TEST_MEMBER_ID,
   RemoteScreenGateway,
@@ -123,7 +123,7 @@ import type { RemoteDirectoryMember, TeamIdentity, TeamStore } from "./team-stor
 import type { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "./team-webrtc-host-gateway";
 import type { TeamHostLink } from "./team-webrtc-host-peer";
-import type { WatchRelayTeamApi } from "./watch-relay-commands";
+import type { WatchRelayTeamApi } from "./watch/watch-relay-commands";
 
 export const DEVELOPMENT_REMOTE_CLIENT_USERNAME = "brewbot-dev-client";
 

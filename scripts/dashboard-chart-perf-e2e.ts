@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import type { Page } from "playwright-core";
 import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboards/dashboard-pages-store";
 import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
-import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development-profile";
+import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development/development-profile";
 import { MOCK_DASHBOARD_ALL_CHARTS, MOCK_DASHBOARD_NUMBER_FORMS } from "../src/renderer/src/preview/mock-dashboard";
 import { argument } from "./channel-e2e-support";
 import { median } from "./dev-automation/bench-stats";

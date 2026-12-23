@@ -5,7 +5,7 @@ import type { BackgroundProcess } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "../../backend/effect-boundary";
-import { AGENT_PROCESS_VARIABLE } from "../server-memory";
+import { AGENT_PROCESS_VARIABLE } from "../diagnostics/server-memory";
 
 class BackgroundProcessFailure extends Schema.TaggedError<BackgroundProcessFailure>()("BackgroundProcessFailure", {
   cause: Schema.Defect(),

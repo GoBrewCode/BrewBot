@@ -21,7 +21,7 @@ import {
   type LiveActivityRegistrationState,
   LiveActivityRemovals,
 } from "../apps/mobile/src/features/live-activity/model/live-activity-removals";
-import { LiveActivityPushService, LiveActivitySendFailure } from "../src/main/live-activity-push";
+import { LiveActivityPushService, LiveActivitySendFailure } from "../src/main/notifications/live-activity-push";
 
 const HARNESS = resolve(import.meta.dirname, "../apps/auth-api/scripts/live-activity-relay-harness.ts");
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-send-window-e2e");

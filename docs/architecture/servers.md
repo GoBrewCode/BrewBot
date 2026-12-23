@@ -274,7 +274,7 @@ use the chat Markdown, shows as its title and a table.
 The optional `machine-resources-v1` capability (`team-protocol/machine-resources-v1.ts`) adds the
 machine part at the top of Server settings › Storage, for an owner or admin only. `POST
 /v1/admin/host/machine/metrics` answers the disk, memory and CPU use of the machine that runs the
-host (`src/main/machine-metrics.ts`), as the server can use it. The disk is the one that holds the
+host (`src/main/diagnostics/machine-metrics.ts`), as the server can use it. The disk is the one that holds the
 data folder, counted as `df` counts it: space that ext4 keeps for root is neither used nor free. In
 a Docker container that is the disk of the Docker host, which all its containers share; Docker sets
 no disk limit per container. Memory counts what programs can still use: `MemAvailable` and the
@@ -284,7 +284,7 @@ such as `docker run --cpus`), it is the cgroup's `usage_usec` against that limit
 is the limit; otherwise it is the use of all cores of the machine. The panel reads it each minute
 while it is open; the read routes are passive. `.../machine/alerts` and `.../alerts/update` read and
 set one level per metric (50–99%) and the owner or admin who gets the alert, in
-`openbot-machine-alerts-v1.json` (`src/main/machine-alerts.ts`). With no member set, or when that
+`openbot-machine-alerts-v1.json` (`src/main/diagnostics/machine-alerts.ts`). With no member set, or when that
 member is no longer an admin, the owner gets it. The host checks the machine once a minute. A metric
 at or above its level alerts once, and again each day while it stays there; CPU must stay above for
 five readings. The alert ends when the use goes 5 points below the level. The host sends the
@@ -1638,7 +1638,7 @@ setup file of this computer. A member, the local server, and a host without `pro
 form directly.
 
 `host-voice-model-v1` gives the dictation model of the host to a remote admin
-(`HostVoiceModelService`, `src/main/host-voice-model.ts`). `read_video` transcribes the sound of a
+(`HostVoiceModelService`, `src/main/voice/host-voice-model.ts`). `read_video` transcribes the sound of a
 video without captions with this model, and it never starts a download. Only the models that the host
 downloads can be selected; a cloud model gets 400. The download route answers when the first status
 of the download arrives, and the download continues on the host; a client reads the route again each
@@ -2073,7 +2073,7 @@ replace the key.
 An older host saved the key but did not use it, so a client shows the Codex key for a joined server
 only when the host advertises the capability.
 
-`host-update-v1` runs the same update as the host's own Settings. `src/main/requested-update.ts`
+`host-update-v1` runs the same update as the host's own Settings. `src/main/updates/requested-update.ts`
 keeps the schedule in memory: who asked, and whether the restart waits until
 `describeRestartReadiness` reports no running work or happens as soon as the update is ready. The
 host user can turn the routes off with "Allow updates from server members" (`openbot-update-preference-v1.json`,
@@ -2734,9 +2734,9 @@ is automatically updated. A Host Manager upgrade requires an administrator-insta
 
 The optional standalone root helper (`scripts/host-manager.ts`) uses the lifecycle in
 `src/main/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
-`src/main/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
+`src/main/updates/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
 The local protocol types live in `packages/contracts/src/host-manager.ts`; bounded file parsing
-and owner checks live in `src/main/host-update-files.ts`. Only the helper publishes host control
+and owner checks live in `src/main/updates/host-update-files.ts`. Only the helper publishes host control
 state or replaces the shared application. It has no dependency on tenant storage services.
 The tenant process owns an in-memory activity generation in `src/backend/restart-activity.ts`.
 Backend work and main-process sessions advance it, so work between status polls resets the idle

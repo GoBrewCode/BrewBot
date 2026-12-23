@@ -57,9 +57,9 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
-import { createMeetModels } from "../src/main/host-voice-model";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
+import { createMeetModels } from "../src/main/voice/host-voice-model";
 
 function testModels(root: string, unavailable = new Set<MeetModelId>()) {
   return createMeetModels(join(root, "meet-model.json"), () => ({

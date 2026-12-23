@@ -4,7 +4,7 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, type Details, powerMonitor } from "electron";
 import { isMissingFileError } from "../../../backend/storage/file-errors";
-import { countCrashDumps } from "../../run-marker";
+import { countCrashDumps } from "../../startup/run-marker";
 
 const GPU_START_FILE = "gpu-start.json";
 const GPU_CRASH_FILE = "gpu-crash.json";

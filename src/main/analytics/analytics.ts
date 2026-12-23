@@ -38,24 +38,34 @@ import type { AgentContextCompactionReport } from "../../backend/agent-service";
 import type { BrowserSiteVisit } from "../../backend/browser/browser-host";
 import type { TurnModelUsage } from "../../backend/database/agent-usage";
 import type { WorkflowRunEnd } from "../../backend/workflows/workflows";
-import type { WebhookDeliveryReport } from "../host-events-service";
 import {
   isProfileFrame,
   isProfileStack,
   isRendererProfileFrame,
   isRendererProfileStack,
   type MainLoopProfileSummary,
-} from "../main-loop-profile";
+} from "../diagnostics/main-loop-profile";
+import type { MainLoopStallProfile, RendererStallProfile } from "../diagnostics/resource-monitor";
+import {
+  localDay,
+  RESOURCE_ENUMS,
+  RESOURCE_PROPERTY_NAMES,
+  type ResourceProperties,
+} from "../diagnostics/resource-summary";
+import {
+  SERVICE_STEP_PROPERTY_NAMES,
+  SERVICE_STEPS,
+  START_KINDS,
+  type StartupProperties,
+} from "../diagnostics/startup-timing";
+import type { WebhookDeliveryReport } from "../host-events-service";
 import {
   isSignalHomeName,
   REMOTE_CONNECT_PHASES,
   type RemoteConnectPhase,
   type RemoteConnectSummary,
 } from "../remote-connect-trace";
-import type { MainLoopStallProfile, RendererStallProfile } from "../resource-monitor";
-import { localDay, RESOURCE_ENUMS, RESOURCE_PROPERTY_NAMES, type ResourceProperties } from "../resource-summary";
-import { UNCLEAN_EXIT_ENUMS, type UncleanExitProperties } from "../run-marker";
-import { SERVICE_STEP_PROPERTY_NAMES, SERVICE_STEPS, START_KINDS, type StartupProperties } from "../startup-timing";
+import { UNCLEAN_EXIT_ENUMS, type UncleanExitProperties } from "../startup/run-marker";
 import { type AnalyticsOperationFailure, analyticsIO, analyticsSync } from "./analytics-effects";
 import { PROVIDER_AUTH_KINDS, type ProviderAuthKind } from "./analytics-provider-auth";
 

@@ -35,8 +35,8 @@ import type { LogoColorService } from "../app-settings/logo-color-service";
 import { readSetupState, writeSetupState } from "../app-settings/setup-store";
 import { systemHourCycle } from "../app-settings/system-hour-cycle";
 import type { ExternalLinkOpener, ExternalLinkPreferenceStore } from "../browser/external-link-opener";
-import { feedbackFacts } from "../feedback";
-import { exportBrewBotData, exportDiagnostics } from "../maintenance-service";
+import { feedbackFacts } from "../diagnostics/feedback";
+import { exportBrewBotData, exportDiagnostics } from "../diagnostics/maintenance-service";
 import { aboveAppsScreenSupport } from "../platform/linux/linux-wayland-output";
 import { MAC_PERMISSION_URLS } from "../platform/mac/mac-permission-urls";
 import type { AgentDefaultsPreferenceStore } from "../preferences/agent-defaults-preference-store";
@@ -46,7 +46,7 @@ import type { RemoteNetworkRoutePreferenceStore } from "../preferences/remote-ne
 import type { RemoteSessionReusePreferenceStore } from "../preferences/remote-session-reuse-preference-store";
 import { isTailscaleConnected } from "../private-network-detection";
 import type { RemoteSessionCache } from "../remote-session-cache";
-import type { UpdateService } from "../update-service";
+import type { UpdateService } from "../updates/update-service";
 import {
   parseAnalyticsPreference,
   parseAppAppearancePreference,
@@ -109,11 +109,11 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
 };
 
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { DOWNLOAD_URL } from "../download-url";
+import type { ResourceMonitor } from "../diagnostics/resource-monitor";
+import type { StartupTiming } from "../diagnostics/startup-timing";
+import type { TraceFile } from "../diagnostics/trace-file";
 import { openHttpLink } from "../message-link-relay";
-import type { ResourceMonitor } from "../resource-monitor";
-import type { StartupTiming } from "../startup-timing";
-import type { TraceFile } from "../trace-file";
+import { DOWNLOAD_URL } from "../updates/download-url";
 import { eventPayloadHandler, handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 
 export interface AppIpcDependencies {

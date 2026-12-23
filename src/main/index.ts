@@ -48,7 +48,6 @@ import { runCauseEffect } from "../backend/effect-boundary";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { setDiskRestoreProbe } from "../backend/providers/disk-restore";
 import { OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
-import { watchAppArchive } from "./app-archive-watch";
 import {
   readAppVariant,
   resolveAppIconPath,
@@ -85,9 +84,7 @@ import {
 } from "./application-services";
 import type { ComputerUseAgentSession } from "./computer-use/cua-driver-action-tap";
 import { allowSlowConnectionAttempts } from "./connection-attempt-timeout";
-import { guardConsoleOutput } from "./console-output";
 import { type DeepLink, findDeepLink, parseDeepLink } from "./deep-link-router";
-import { requestNotificationPermission, showRetainedNotification } from "./desktop-notifications";
 import {
   developmentUserDataName,
   readAnalyticsCaptureUrl,
@@ -95,10 +92,12 @@ import {
   readDevelopmentProfile,
   readDevelopmentRemoteDebuggingPort,
   shouldAutoStartHost,
-} from "./development-profile";
-import { stopStuckExitAfterLimit } from "./exit-watchdog";
+} from "./development/development-profile";
+import { guardConsoleOutput } from "./diagnostics/console-output";
+import { stopStuckExitAfterLimit } from "./diagnostics/exit-watchdog";
+import { flushMainLog, startMainLog } from "./diagnostics/provider-log";
+import type { TraceFile } from "./diagnostics/trace-file";
 import { filePreviewPages } from "./files/file-preview-pages";
-import { hostAllowsTenantLaunch } from "./host-update-coordinator";
 import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./hosted-server-bootstrap";
 import { takeHostingDeveloperKey } from "./hosted-server-service";
 import { accountIpcHandlers } from "./ipc/account-handlers";
@@ -172,7 +171,7 @@ import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
 import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
 import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
-import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
+import { requestNotificationPermission, showRetainedNotification } from "./notifications/desktop-notifications";
 import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
 import { removeAppImageLaunchEnvironment } from "./platform/linux/appimage-runtime-environment";
 import { stopAppImageCrashpadHandlerAtExit } from "./platform/linux/linux-appimage-crashpad";
@@ -199,7 +198,6 @@ import {
   type WindowsTaskbarIdentity,
 } from "./platform/windows/windows-taskbar-icon";
 import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferences/server-timezone-preference-store";
-import { flushMainLog, startMainLog } from "./provider-log";
 import { removeClaudeCodeSessionEnvironment } from "./providers/claude-session-environment";
 import { removeDevinDesktopShellEnvironment } from "./providers/devin-desktop-environment";
 import { removeOrcaPaneEnvironment } from "./providers/orca-pane-environment";
@@ -210,7 +208,6 @@ import { createRendererForwarders } from "./renderer-forwarders";
 import { sendToRenderer } from "./renderer-ipc";
 import { holdRoutinesOverRestart, ROUTINE_HOLD_FILE } from "./routine-hold-file";
 import { RoutineWake, type RoutineWakeOptions } from "./routine-wake";
-import { RunMarker, type UncleanExitProperties } from "./run-marker";
 import { memberAuditName } from "./server-audit-store";
 import { takeServerModeEnvironment } from "./server-mode";
 import { type ServerSafeMode, safeModeMarkerDirectory, startServerSafeMode } from "./server-safe-mode";
@@ -224,27 +221,30 @@ import {
   writeStartHalt,
 } from "./server-start-halt";
 import { configureContentSecurityPolicy, configureRendererPermissions } from "./session-configuration";
-import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./single-instance-owner";
+import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./startup/newer-database-recovery";
+import { RunMarker, type UncleanExitProperties } from "./startup/run-marker";
+import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./startup/single-instance-owner";
 import {
   StartAttempts,
   takeForcedRendererStop,
   takeForcedShutdownHang,
   takeForcedStartFailure,
-} from "./start-attempts";
-import { compatiblePreviousRelease, readDatabaseSchemaVersion } from "./start-recovery-release";
-import { openStartRecoveryWindow, type StartRecovery } from "./start-recovery-window";
+} from "./startup/start-attempts";
+import { compatiblePreviousRelease, readDatabaseSchemaVersion } from "./startup/start-recovery-release";
+import { openStartRecoveryWindow, type StartRecovery } from "./startup/start-recovery-window";
+import { trustSystemCertificates } from "./system-certificates";
+import { TeardownRegistry } from "./teardown-registry";
+import { setIpcCallObserver } from "./trusted-ipc";
+import { watchAppArchive } from "./updates/app-archive-watch";
+import { hostAllowsTenantLaunch } from "./updates/host-update-coordinator";
 import {
   LINUX_BOOT_ID_PATH,
   restartWhenSetupIsStuck,
   STUCK_SETUP_RECHECK_INTERVAL,
   STUCK_SETUP_RESTART_DELAY,
-} from "./stuck-setup-restart";
-import { trustSystemCertificates } from "./system-certificates";
-import { TeardownRegistry } from "./teardown-registry";
-import type { TraceFile } from "./trace-file";
-import { setIpcCallObserver } from "./trusted-ipc";
-import { macShipItDirectory, shipItInstallInProgress } from "./update-install-guard";
-import { UPDATE_INSTALL_TIMEOUT_MS } from "./update-service";
+} from "./updates/stuck-setup-restart";
+import { macShipItDirectory, shipItInstallInProgress } from "./updates/update-install-guard";
+import { UPDATE_INSTALL_TIMEOUT_MS } from "./updates/update-service";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
   if (!app.isPackaged) app.quit();

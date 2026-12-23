@@ -9,9 +9,12 @@ import {
   transcriptionHostThreads,
   VOICE_RUNTIME_ADDON,
   VOICE_SPEECH_DETECTOR,
-} from "../src/main/voice-model-service";
-import type { VoiceTranscriptionRequest, VoiceTranscriptionResponse } from "../src/main/voice-transcription-protocol";
-import { MODEL_ENGINES } from "../src/main/voice-transcription-service";
+} from "../src/main/voice/voice-model-service";
+import type {
+  VoiceTranscriptionRequest,
+  VoiceTranscriptionResponse,
+} from "../src/main/voice/voice-transcription-protocol";
+import { MODEL_ENGINES } from "../src/main/voice/voice-transcription-service";
 
 const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const RUNTIME = join(RESOURCES_ROOT, "runtime");

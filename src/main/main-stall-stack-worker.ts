@@ -3,7 +3,7 @@ import { Session } from "node:inspector/promises";
 import { dirname } from "node:path";
 import { workerData } from "node:worker_threads";
 import { Schema } from "effect";
-import { profileFrameLabel } from "./main-loop-profile";
+import { profileFrameLabel } from "./diagnostics/main-loop-profile";
 
 const CHECK_INTERVAL_MS = 250;
 const PAUSE_TIMEOUT_MS = 2_000;

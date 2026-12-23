@@ -18,9 +18,9 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { Deferred, Effect, Exit, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../../backend/storage/file-errors";
+import { forwardDiagnosticLines, stopRemoteProcess } from "../diagnostics/remote-diagnostics";
 import { LifecycleGate } from "../lifecycle-gate";
 import { readPreferenceFile, writePreferenceFile } from "../preferences/preference-file";
-import { forwardDiagnosticLines, stopRemoteProcess } from "../remote-diagnostics";
 import { agentDisplayEnvironment } from "./agent-display";
 import {
   type ComputerUseAgentSession,

@@ -1,6 +1,6 @@
 import { resolveLocale, translateFor } from "@brewbot/i18n";
 import { app, dialog, shell } from "electron";
-import { DOWNLOAD_URL } from "./download-url";
+import { DOWNLOAD_URL } from "./updates/download-url";
 
 function isDamagedInstallation(error: unknown): boolean {
   if (!app.isPackaged || !(error instanceof Error)) return false;
@@ -33,7 +33,7 @@ async function showDamagedInstallation(): Promise<void> {
 }
 
 if (__BREWBOT_PERF_PROBES__ && !app.isPackaged && process.env.BREWBOT_PERF_PROBES === "1") {
-  const { installPerfProbes } = await import("./perf-probes-install");
+  const { installPerfProbes } = await import("./diagnostics/perf-probes-install");
   installPerfProbes();
 }
 

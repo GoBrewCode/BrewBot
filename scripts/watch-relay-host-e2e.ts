@@ -108,10 +108,10 @@ plugin({
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");
 const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
-const { WatchRelayService } = await import("../src/main/watch-relay-service");
-const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch-relay-commands");
-const { createWatchRelayWantedStore, loadWatchRelayKey } = await import("../src/main/watch-relay-key");
-const { WatchWidgetPushFailure, WatchWidgetPushService } = await import("../src/main/watch-widget-push");
+const { WatchRelayService } = await import("../src/main/watch/watch-relay-service");
+const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch/watch-relay-commands");
+const { createWatchRelayWantedStore, loadWatchRelayKey } = await import("../src/main/watch/watch-relay-key");
+const { WatchWidgetPushFailure, WatchWidgetPushService } = await import("../src/main/watch/watch-widget-push");
 
 interface Step {
   name: string;

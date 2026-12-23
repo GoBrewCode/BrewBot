@@ -3,10 +3,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Effect } from "effect";
 import { app } from "electron";
-import { MainLoopProfiler, summarizeCpuProfile } from "../src/main/main-loop-profile";
-import { type MainLoopStallProfile, ResourceMonitor } from "../src/main/resource-monitor";
-import { StatementTimings } from "../src/main/resource-summary";
-import { TraceFile } from "../src/main/trace-file";
+import { MainLoopProfiler, summarizeCpuProfile } from "../src/main/diagnostics/main-loop-profile";
+import { type MainLoopStallProfile, ResourceMonitor } from "../src/main/diagnostics/resource-monitor";
+import { StatementTimings } from "../src/main/diagnostics/resource-summary";
+import { TraceFile } from "../src/main/diagnostics/trace-file";
 import { configureProbeProfile } from "./electron-probe-profile";
 
 const { argument, userDataPath } = configureProbeProfile();

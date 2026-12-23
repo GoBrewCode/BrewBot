@@ -5,9 +5,9 @@ import { join, resolve } from "node:path";
 import { isLocalVoiceModelId, type LocalVoiceModelId } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
-import { SpeechPreferenceStore } from "../src/main/speech-preference-store";
-import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
-import { openScribeSocket } from "../src/main/voice-cloud-stream";
+import { SpeechPreferenceStore } from "../src/main/voice/speech-preference-store";
+import { VoiceApiKeyStore } from "../src/main/voice/voice-api-key-store";
+import { openScribeSocket } from "../src/main/voice/voice-cloud-stream";
 import {
   BARK_PLUS_MODEL_DIRECTORY,
   COHERE_TRANSCRIBE_MODEL_DIRECTORY,
@@ -26,20 +26,20 @@ import {
   type VoiceSessionConfig,
   WHISPER_TURBO_MODEL_DIRECTORY,
   ZIPFORMER_THAI_MODEL_DIRECTORY,
-} from "../src/main/voice-model-service";
-import { VoicePreferenceStore } from "../src/main/voice-preference-store";
+} from "../src/main/voice/voice-model-service";
+import { VoicePreferenceStore } from "../src/main/voice/voice-preference-store";
 import type {
   VoiceSpeechHostProcess,
   VoiceSpeechRequest,
   VoiceSpeechResponse,
-} from "../src/main/voice-speech-protocol";
-import { VoiceSpeechService } from "../src/main/voice-speech-service";
+} from "../src/main/voice/voice-speech-protocol";
+import { VoiceSpeechService } from "../src/main/voice/voice-speech-service";
 import type {
   VoiceTranscriptionHostProcess,
   VoiceTranscriptionRequest,
   VoiceTranscriptionResponse,
-} from "../src/main/voice-transcription-protocol";
-import { MODEL_ENGINES, VoiceTranscriptionService } from "../src/main/voice-transcription-service";
+} from "../src/main/voice/voice-transcription-protocol";
+import { MODEL_ENGINES, VoiceTranscriptionService } from "../src/main/voice/voice-transcription-service";
 
 const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const RUNTIME = join(RESOURCES_ROOT, "runtime");

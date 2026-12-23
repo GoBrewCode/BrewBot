@@ -15,7 +15,7 @@ import { AgentMemoryStore } from "../src/backend/memory/agent-memory-store";
 import { importProviderHistory } from "../src/backend/providers/provider-history-import";
 import { providerHistoryPersistence } from "../src/backend/providers/provider-history-persistence";
 import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
-import { readDatabaseSchemaVersion } from "../src/main/start-recovery-release";
+import { readDatabaseSchemaVersion } from "../src/main/startup/start-recovery-release";
 
 export function message(index: number): ConversationMessage {
   const author = index % 2 === 0 ? "user" : "assistant";

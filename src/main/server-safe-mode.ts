@@ -10,7 +10,6 @@ import { app, session } from "electron";
 import { createCentralAuthManager } from "./account/account-service-access";
 import { isFinalClientError } from "./account/central-auth-manager";
 import { readSignalHomeChoice, SIGNAL_HOME_PREFERENCE_FILE } from "./host-signal-home";
-import { HOSTED_RUNTIME_DIRECTORY, HOSTED_UPDATE_TRIGGER } from "./hosted-update-adapter";
 import { listenLoopback } from "./listen-loopback";
 import { toRemoteWorkflowError } from "./remote-service-effects";
 import { configureApplicationProtocol } from "./session-configuration";
@@ -18,6 +17,7 @@ import { handleServerSafeModeRequest, refuseServerSafeModeUpgrade } from "./team
 import { TEAM_STORE_FILE, TeamStore } from "./team-store";
 import { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "./team-webrtc-host-gateway";
+import { HOSTED_RUNTIME_DIRECTORY, HOSTED_UPDATE_TRIGGER } from "./updates/hosted-update-adapter";
 
 const logger = createBrewBotLogger("server-safe-mode");
 

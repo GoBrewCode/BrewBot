@@ -49,7 +49,7 @@ does not depend on the machine. Developer decision, 2026-11-20. `leaseweb-pool.t
 | Server bootstrap | `src/main/hosted-server-bootstrap.ts` | On the first start, redeems the claim, signs in, and publishes the host. |
 | Start retry | `src/main/hosted-server-start-retry.ts` | Publishes the host again after a failed start. |
 | Activity report | `src/main/hosted-server-activity.ts` | Tells the Worker that the server is in use, and when its next routine runs. |
-| Memory guard | `src/main/server-memory.ts`, `src/backend/agent/memory-hold.ts`, `turn-slots.ts` | Reads the memory of the server, holds new turns when it is low, and limits the turns that run at the same time. See [Memory](#memory). |
+| Memory guard | `src/main/diagnostics/server-memory.ts`, `src/backend/agent/memory-hold.ts`, `turn-slots.ts` | Reads the memory of the server, holds new turns when it is low, and limits the turns that run at the same time. See [Memory](#memory). |
 | Billing link | `apps/auth-api/src/server/hosted-billing.ts`, `billing-service.ts` | Opens Stripe Checkout for a new server. Tells the hosting service when a subscription changes. |
 | Desktop and web clients | `AddServerOverlay`, `SettingsHostedServersTab`, `hosted-server-service.ts`, `web-hosted-servers.ts`, `web-hosted-server-wake.ts` | Pick a plan, pay, list, start, renew and delete. The web app shows the list in Billing. Start a stopped server when a connection fails. |
 | Mobile client | `mobile-workspace-context.tsx` | Starts the selected stopped server when a connection fails. |
@@ -583,7 +583,7 @@ from a removed snapshot keep running.
 Server Settings > Updates has the same controls as on a computer that updates itself: download,
 **Update when idle**, **Restart now**, automatic updates, and the switch that lets members update.
 BrewBot runs as the service user from a release that root owns, so it asks root to do the work
-(`src/main/hosted-update-adapter.ts`). It makes an empty file in its runtime directory:
+(`src/main/updates/hosted-update-adapter.ts`). It makes an empty file in its runtime directory:
 `/run/brewbot/update-stage` to download, and `/run/brewbot/update-install` to install.
 `openbot-update-request.path` then starts `openbot-update-request.service`, which runs
 `openbot-hosted-update request` as root. That removes the file without reading it and runs `stage`.
@@ -836,7 +836,7 @@ again with backoff (30 s to 10 min) and then publishes the host.
 
 Before it starts BrewBot, `openbot-hosted-server` starts itself again with `--watchdog` in the
 background. Main rewrites `~/.config/BrewBot/openbot-run-marker-v1.json` every 60 s from its event
-loop (`src/main/run-marker.ts`). The watchdog reads the file every 30 s. When the content does not
+loop (`src/main/startup/run-marker.ts`). The watchdog reads the file every 30 s. When the content does not
 change in 20 reads (10 minutes) after it changed once in this run, the watchdog logs "BrewBot did not
 update its heartbeat for 600 seconds" and sends `SIGKILL` to the process in
 `/run/brewbot/openbot.pid`. `Restart=always` starts the service again 10 s later. The Docker
@@ -871,7 +871,7 @@ their start, that quit, or that are not `openbot`.
 
 The watchdog does not see a main thread that runs but whose agent setup never finishes: the heartbeat
 continues, and no agent or provider starts. On a hosted server, main checks the agent setup 15 minutes
-after the start (`src/main/stuck-setup-restart.ts`). When the setup still runs, main writes the
+after the start (`src/main/updates/stuck-setup-restart.ts`). When the setup still runs, main writes the
 kernel boot ID (`/proc/sys/kernel/random/boot_id`) to
 `~/.config/BrewBot/openbot-stuck-setup-restart-v1.json`, logs "Agent setup did not finish after
 15m", and quits with exit code 0. `Restart=always` starts it again 10 s later. The Docker entrypoint
@@ -1023,7 +1023,7 @@ do not all pass the check before their processes grow. A start that fails counts
 | `low` | Free memory is less than 512 MB or 12% of the total. Below 2.5 GB of total memory, 20% of the total replaces 512 MB, so a small server does not stay `low`. It is always at least 64 MB above the `critical` limit. | No new turn starts; the message stays queued. The agent shows one notice in each low period. The browser opens a new tab only for a chat that has no tab with a loaded page (a tab that unloaded does not count), so the first tab still opens. At each sample, a Claude thread whose background tasks sent nothing for 30 minutes closes; with normal memory, background tasks keep their thread open. |
 | `critical` | Free memory is less than 256 MB or 6% of the total. | As `low`, but the browser opens no new tab. Also, the provider threads with no turn close one time. They open again from their session at the next turn. Leftover agent processes stop (see below). |
 
-Agent processes (`AgentProcesses` in `src/main/server-memory.ts`):
+Agent processes (`AgentProcesses` in `src/main/diagnostics/server-memory.ts`):
 
 - Each provider process gets `BREWBOT_AGENT_PROCESS=1`, so every program that an agent starts has
   it too. A job that an agent detaches (`nohup`, `&`, a routine wake-up job), and the workers of a

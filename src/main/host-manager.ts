@@ -14,7 +14,7 @@ import {
   tenantStatusSchema,
   verifyTenantDirectory,
   writeProtocolJson,
-} from "./host-update-files";
+} from "./updates/host-update-files";
 
 export interface HostManagerOperations {
   stageLatest: () => Promise<string | null>;

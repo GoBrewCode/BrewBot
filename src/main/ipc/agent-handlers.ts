@@ -280,10 +280,10 @@ import { runMessagePin } from "../agents/message-pin-refusal";
 import { OWNER_PIN_KEY, type SidebarPinStore } from "../app-settings/sidebar-pin-store";
 import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";
-import type { NotificationChat } from "../desktop-notifications";
 import type { LibraryFoldersService } from "../files/library-folders-service";
 import type { HostService } from "../host-service";
 import { type MessageLinkRelay, openMessageLink } from "../message-link-relay";
+import type { NotificationChat } from "../notifications/desktop-notifications";
 import type { CreditAsksControl } from "../preferences/media-approval-credits-preference-store";
 import type { ModelVisibility } from "../providers/model-visibility";
 import {
@@ -322,7 +322,7 @@ import { decodeConversationReadState } from "../remote-conversation-decoding";
 import { acceptEmpty, decodeVoid, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
 import type { SkillMarketplaceService } from "../skills/skill-marketplace-service";
-import type { VoiceAudioControl } from "../voice-audio-preference-store";
+import type { VoiceAudioControl } from "../voice/voice-audio-preference-store";
 import {
   parseAcknowledgeFailedTurn,
   parseAgentId,

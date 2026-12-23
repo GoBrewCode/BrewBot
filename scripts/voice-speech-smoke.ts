@@ -14,11 +14,11 @@ import {
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { parseSpeechInput, parseSpeechSettings } from "../src/main/ipc/voice-inputs";
-import { SpeechPreferenceStore } from "../src/main/speech-preference-store";
-import { VoiceApiKeyStore } from "../src/main/voice-api-key-store";
-import { SUPERTONIC_MODEL_DIRECTORY } from "../src/main/voice-model-service";
-import type { VoiceSpeechHostProcess, VoiceSpeechResponse } from "../src/main/voice-speech-protocol";
-import { VoiceSpeechService } from "../src/main/voice-speech-service";
+import { SpeechPreferenceStore } from "../src/main/voice/speech-preference-store";
+import { VoiceApiKeyStore } from "../src/main/voice/voice-api-key-store";
+import { SUPERTONIC_MODEL_DIRECTORY } from "../src/main/voice/voice-model-service";
+import type { VoiceSpeechHostProcess, VoiceSpeechResponse } from "../src/main/voice/voice-speech-protocol";
+import { VoiceSpeechService } from "../src/main/voice/voice-speech-service";
 
 const RESOURCES_ROOT = resolve(".brewbot-build/voice");
 const NO_CIPHER = { canPersist: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };

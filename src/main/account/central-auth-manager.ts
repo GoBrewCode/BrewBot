@@ -92,8 +92,8 @@ import { z } from "zod";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { CERTIFICATE_NAME_MISMATCH_CODES, UNTRUSTED_CERTIFICATE_CODES } from "../../backend/mcp/tls-certificate-errors";
 import { isMissingFileError } from "../../backend/storage/file-errors";
-import type { NotificationRelayRequest } from "../push-notifications";
-import type { WatchWearPush, WatchWidgetPush } from "../watch-widget-push";
+import type { NotificationRelayRequest } from "../notifications/push-notifications";
+import type { WatchWearPush, WatchWidgetPush } from "../watch/watch-widget-push";
 import { authCall, authDecode, CentralAuthOperationError, CentralAuthTransport } from "./central-auth-effects";
 import {
   type AccountAnalyticsSetting,
