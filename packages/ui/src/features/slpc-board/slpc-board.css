@@ -104,7 +104,7 @@
   width: 100%;
   min-width: 0;
   height: auto;
-  grid-template-columns: 48px minmax(0, 1fr) 72px 176px 128px 128px;
+  grid-template-columns: 48px minmax(0, 1fr) 112px 176px 144px 128px;
   align-items: center;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-2);
@@ -119,7 +119,10 @@
 .slpc-item-type,
 .slpc-item-group {
   font-size: var(--brewbot-text-sm);
+  min-width: 0;
+  overflow: hidden;
   color: var(--brewbot-text-secondary);
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -144,6 +147,12 @@
   gap: var(--brewbot-space-1-5);
   font-size: var(--brewbot-text-sm);
   white-space: nowrap;
+}
+
+.slpc-owner > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .slpc-avatar.agent-avatar {
@@ -362,13 +371,6 @@
   min-width: 0;
   align-items: center;
   overflow: hidden;
-}
-
-.slpc-item-group {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .slpc-notice {
