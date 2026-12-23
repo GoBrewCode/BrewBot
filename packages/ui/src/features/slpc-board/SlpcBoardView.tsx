@@ -49,6 +49,7 @@ export interface SlpcBoardViewProps {
   notice?: JSX.Element;
   plan?: JSX.Element;
   detail?: JSX.Element;
+  team?: JSX.Element;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
@@ -89,6 +90,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
               onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
             />
           </Show>
+          {props.team}
           <Show when={!firstUse()}>
             <SlpcStateCounts
               stateCounts={props.stateCounts}
