@@ -53,20 +53,18 @@ export function createSendBackDraft(item: () => SlpcWorkItem | null) {
   return { backOpen, setBackOpen, reason, setReason };
 }
 
-export type SendBackDraft = ReturnType<typeof createSendBackDraft>;
-
 export function SlpcReviewPanel(props: {
   item: SlpcWorkItem;
   review: SlpcReview;
   busy: boolean;
-  draft: SendBackDraft;
   onApply: (change: SlpcChange) => void;
 }) {
   const { t } = useText();
-  const backOpen = props.draft.backOpen;
-  const setBackOpen = props.draft.setBackOpen;
-  const reason = props.draft.reason;
-  const setReason = props.draft.setReason;
+  const draft = createSendBackDraft(() => props.item);
+  const backOpen = draft.backOpen;
+  const setBackOpen = draft.setBackOpen;
+  const reason = draft.reason;
+  const setReason = draft.setReason;
   const current = () => stepOf(props.review.stage);
   const canRecord = () => props.item.channelId !== null && !props.item.goal && props.item.state === "Resolved";
   const reasonText = () => reason().trim();
@@ -95,7 +93,7 @@ export function SlpcReviewPanel(props: {
                 data-step-state={stepState(step)}
                 aria-current={step === current() ? "step" : undefined}
               >
-                {t(STEP_KEY[step])}
+                <span class="slpc-review-step-label">{t(STEP_KEY[step])}</span>
               </li>
             )}
           </For>

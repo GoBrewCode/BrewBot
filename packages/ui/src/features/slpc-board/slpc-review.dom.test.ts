@@ -74,7 +74,7 @@ function props(patch: Partial<SlpcSheetProps> = {}): SlpcSheetProps {
 }
 
 function progressStep(label: string): string | null {
-  return screen.getByText(label).getAttribute("aria-current");
+  return screen.getByText(label).closest("li")?.getAttribute("aria-current") ?? null;
 }
 
 afterEach(() => cleanup());

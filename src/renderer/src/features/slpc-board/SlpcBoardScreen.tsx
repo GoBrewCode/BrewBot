@@ -291,7 +291,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                 busy={board.busy()}
                 error={board.actionError() ?? approvalError()}
                 onClose={() => board.select(null)}
-                onApply={(change) => void board.apply(change)}
+                onApply={(change) => board.apply(change)}
                 onOpenGroup={props.onOpenGroup}
                 onOpenTask={props.onOpenTask}
                 onApprove={(item) => void approveOne(item)}

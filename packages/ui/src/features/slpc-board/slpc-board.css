@@ -812,7 +812,7 @@
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--brewbot-space-2);
+  gap: var(--brewbot-space-4);
 }
 
 .slpc-review-steps {
@@ -832,12 +832,10 @@
   min-width: 0;
   align-items: center;
   gap: var(--brewbot-space-1);
-  padding: var(--brewbot-space-0-5) var(--brewbot-space-2);
-  border-radius: var(--brewbot-radius-pill);
   white-space: nowrap;
 }
 
-.slpc-review-step + .slpc-review-step::before {
+.slpc-review-step::after {
   width: var(--brewbot-space-2);
   height: 1px;
   flex: none;
@@ -845,14 +843,27 @@
   content: "";
 }
 
+.slpc-review-step:last-child::after {
+  display: none;
+}
+
+.slpc-review-step-label {
+  padding: var(--brewbot-space-0-5) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
+}
+
 .slpc-review-step[data-step-state="done"] {
   color: var(--brewbot-text-secondary);
 }
 
 .slpc-review-step[data-step-state="current"] {
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.slpc-review-step[data-step-state="current"] .slpc-review-step-label {
   background: var(--brewbot-accent);
   color: var(--brewbot-text-on-accent);
-  font-weight: var(--brewbot-weight-semibold);
 }
 
 .slpc-review-step[data-step-state="later"] {
@@ -861,7 +872,6 @@
 
 .slpc-review-round {
   margin: 0;
-  margin-inline-start: var(--brewbot-space-4);
   color: var(--brewbot-text-secondary);
   font-size: var(--brewbot-text-sm);
 }
