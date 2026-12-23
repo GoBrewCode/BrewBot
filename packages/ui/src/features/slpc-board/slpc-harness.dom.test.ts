@@ -53,6 +53,7 @@ function makeItem(patch: Partial<SlpcListItem> & Pick<SlpcWorkItem, "id" | "type
     updatedAt: "2026-12-01T00:00:00.000Z",
     childTotal: 0,
     childDone: 0,
+    allowedNextStates: [],
     ...patch,
   };
 }

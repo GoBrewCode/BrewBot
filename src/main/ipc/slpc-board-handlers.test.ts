@@ -50,6 +50,7 @@ function register() {
           return { items: [] };
         }),
       dropItem: refuse,
+      deleteItem: refuse,
       askForChanges: refuse,
     },
   });

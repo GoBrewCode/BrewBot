@@ -155,6 +155,7 @@ export interface SlpcPage<T> {
 export interface SlpcListItem extends SlpcWorkItem {
   childTotal: number;
   childDone: number;
+  allowedNextStates: readonly SlpcState[];
 }
 
 export type SlpcItemPage = SlpcPage<SlpcListItem>;
@@ -516,7 +517,15 @@ export function isSlpcItemPage(value: unknown): value is SlpcItemPage {
   return (
     isDynamicRecord(value) &&
     Array.isArray(value.items) &&
-    value.items.every(isSlpcWorkItem) &&
+    value.items.every(
+      (item: unknown) =>
+        isSlpcWorkItem(item) &&
+        isDynamicRecord(item) &&
+        Array.isArray(item.allowedNextStates) &&
+        item.allowedNextStates.every((state: unknown) => isOneOf(SLPC_STATES, state)) &&
+        typeof item.childTotal === "number" &&
+        typeof item.childDone === "number",
+    ) &&
     typeof value.total === "number" &&
     typeof value.page === "number"
   );

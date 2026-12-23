@@ -1,7 +1,12 @@
-import type { SlpcItemDetail } from "@brewbot/contracts/ipc";
+import type { SlpcItemDetail, SlpcListItem } from "@brewbot/contracts/ipc";
 import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
-import { EMPTY_SLPC_FILTER, type SlpcBoardFilter } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import {
+  EMPTY_SLPC_FILTER,
+  SLPC_BOARD_STATES,
+  type SlpcBoardColumn,
+  type SlpcBoardFilter,
+} from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
   SLPC_DEMO_COUNTS,
@@ -34,10 +39,19 @@ function BoardStory(props: Partial<SlpcBoardViewProps>) {
         onPage={() => undefined}
         onSelectItem={() => undefined}
         onNewRequest={() => undefined}
+        view="list"
+        onViewChange={() => undefined}
         {...props}
       />
     </div>
   );
+}
+
+function boardColumns(items: readonly SlpcListItem[]): SlpcBoardColumn[] {
+  return SLPC_BOARD_STATES.map((state) => {
+    const inState = items.filter((item) => item.state === state);
+    return { state, items: inState, total: inState.length, page: 1, loading: false };
+  });
 }
 
 const DETAIL: SlpcItemDetail = {
@@ -81,6 +95,30 @@ export const LoadError: Story = {
 export const Loading: Story = { render: () => <BoardStory status="loading" items={[]} total={0} /> };
 export const HundredItems: Story = {
   render: () => <BoardStory items={SLPC_MANY_ITEMS} total={SLPC_MANY_ITEMS.length} page={1} />,
+};
+export const Board: Story = {
+  render: () => (
+    <BoardStory
+      view="board"
+      columns={boardColumns(SLPC_DEMO_ITEMS)}
+      onMove={() => undefined}
+      onLoadMore={() => undefined}
+      onDelete={() => undefined}
+    />
+  ),
+};
+export const BoardHundredItems: Story = {
+  render: () => (
+    <BoardStory
+      view="board"
+      items={SLPC_MANY_ITEMS}
+      total={SLPC_MANY_ITEMS.length}
+      columns={boardColumns(SLPC_MANY_ITEMS)}
+      onMove={() => undefined}
+      onLoadMore={() => undefined}
+      onDelete={() => undefined}
+    />
+  ),
 };
 export const WithDetail: Story = {
   render: () => (

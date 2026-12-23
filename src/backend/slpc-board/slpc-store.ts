@@ -420,11 +420,15 @@ export class SlpcStore {
       )
       .all(...params, SLPC_PAGE_SIZE, (page - 1) * SLPC_PAGE_SIZE);
     return {
-      items: databaseRows(rows).map((row) => ({
-        ...itemFromRow(row),
-        childTotal: requiredNumberColumn(row, "child_total"),
-        childDone: requiredNumberColumn(row, "child_done"),
-      })),
+      items: databaseRows(rows).map((row) => {
+        const item = itemFromRow(row);
+        return {
+          ...item,
+          childTotal: requiredNumberColumn(row, "child_total"),
+          childDone: requiredNumberColumn(row, "child_done"),
+          allowedNextStates: allowedNextStates(item.type, item.state),
+        };
+      }),
       total,
       page,
     };
@@ -605,6 +609,19 @@ export class SlpcStore {
       this.#requireItem(id);
       this.#db.prepare("DELETE FROM slpc_work_items WHERE id = ?").run(id);
     });
+  }
+
+  subtreeIds(id: number): number[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `WITH RECURSIVE subtree(id) AS (
+            SELECT id FROM slpc_work_items WHERE id = ?
+            UNION SELECT w.id FROM slpc_work_items w JOIN subtree s ON w.parent_id = s.id
+          ) SELECT id FROM subtree`,
+        )
+        .all(id),
+    ).map((row) => requiredNumberColumn(row, "id"));
   }
 
   // ---- private ------------------------------------------------------------------------------

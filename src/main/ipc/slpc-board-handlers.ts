@@ -73,6 +73,10 @@ export function slpcBoardIpcHandlers({ slpcBoard }: SlpcBoardIpcDependencies): P
         local: (input) => Effect.runPromise(slpcBoard.dropItem(input.itemId, LOCAL_ACTOR)),
         remote: noRemote,
       }),
+      deleteItem: scopedHandler(parseSlpcItem, {
+        local: (input) => Effect.runPromise(slpcBoard.deleteItem(input.itemId)),
+        remote: noRemote,
+      }),
       askForChanges: scopedHandler(parseSlpcAsk, {
         local: (input) => Effect.runPromise(slpcBoard.askForChanges(input, LOCAL_ACTOR)),
         remote: noRemote,

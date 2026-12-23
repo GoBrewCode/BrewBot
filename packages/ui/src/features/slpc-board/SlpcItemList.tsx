@@ -3,6 +3,7 @@ import { Badge, Button, ChevronLeft, ChevronRight, IconButton, TriangleAlert, Us
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
+import { SlpcItemMenu } from "./SlpcItemMenu";
 import {
   awaitsApproval,
   hasNextPage,
@@ -34,7 +35,7 @@ export const TONE_VARIANT = {
   danger: "destructive-light",
 } as const satisfies Record<SlpcTone, BadgeVariant>;
 
-function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] }) {
+export function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] }) {
   const { t } = useText();
   const agent = () => props.agents.find((candidate) => candidate.id === props.item.assigneeAgentId);
   return (
@@ -60,6 +61,39 @@ function Owner(props: { item: SlpcWorkItem; agents: readonly SlpcBoardAgent[] })
   );
 }
 
+export function ItemProgress(props: { item: SlpcListItem }) {
+  const { t, format } = useText();
+  return (
+    <Show when={props.item.childTotal > 0}>
+      <span class="slpc-item-progress">
+        {t("slpcBoard.children.done", {
+          done: format.number(props.item.childDone),
+          total: format.number(props.item.childTotal),
+        })}
+      </span>
+    </Show>
+  );
+}
+
+export function ItemFlags(props: { item: SlpcListItem }) {
+  const { t } = useText();
+  return (
+    <>
+      <Show when={needsAttention(props.item)}>
+        <span class="slpc-item-attention">
+          <TriangleAlert aria-hidden="true" />
+          {props.item.taskOutcome === "failed" ? t("slpcBoard.attention.failed") : t("slpcBoard.attention.cancelled")}
+        </span>
+      </Show>
+      <Show when={awaitsApproval(props.item)}>
+        <Badge class="slpc-item-approval" variant="warning-light">
+          {t("slpcBoard.approval.waiting")}
+        </Badge>
+      </Show>
+    </>
+  );
+}
+
 export function SlpcItemList(props: {
   items: readonly SlpcListItem[];
   total: number;
@@ -68,6 +102,7 @@ export function SlpcItemList(props: {
   groups: readonly SlpcGroupChoice[];
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
+  onDelete?: (item: SlpcListItem) => void;
 }) {
   const { t, format } = useText();
   const groupName = (channelId: string | null) =>
@@ -82,37 +117,21 @@ export function SlpcItemList(props: {
                 <span class="slpc-item-id">#{format.number(item.id)}</span>
                 <span class="slpc-item-title">
                   {item.title}
-                  <Show when={item.childTotal > 0}>
-                    <span class="slpc-item-progress">
-                      {t("slpcBoard.children.done", {
-                        done: format.number(item.childDone),
-                        total: format.number(item.childTotal),
-                      })}
-                    </span>
-                  </Show>
+                  <ItemProgress item={item} />
                 </span>
                 <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
                 <span class="slpc-item-state">
                   <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>
-                  <Show when={needsAttention(item)}>
-                    <span class="slpc-item-attention">
-                      <TriangleAlert aria-hidden="true" />
-                      {item.taskOutcome === "failed"
-                        ? t("slpcBoard.attention.failed")
-                        : t("slpcBoard.attention.cancelled")}
-                    </span>
-                  </Show>
-                  <Show when={awaitsApproval(item)}>
-                    <Badge class="slpc-item-approval" variant="warning-light">
-                      {t("slpcBoard.approval.waiting")}
-                    </Badge>
-                  </Show>
+                  <ItemFlags item={item} />
                 </span>
                 <span class="slpc-item-owner">
                   <Owner item={item} agents={props.agents} />
                 </span>
                 <span class="slpc-item-group">{groupName(item.channelId)}</span>
               </Button>
+              <Show when={props.onDelete !== undefined}>
+                <SlpcItemMenu item={item} onDelete={() => props.onDelete?.(item)} />
+              </Show>
             </li>
           )}
         </For>
