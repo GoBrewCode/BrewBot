@@ -628,6 +628,7 @@ function ServerSettings() {
   const windowPage = useWindowPage();
   const usageRows = usePlanLimitRows();
   const platform = usePlatform();
+  const { localAccount } = useAuth();
   const {
     servers,
     activeServer,
@@ -1063,6 +1064,7 @@ function ServerSettings() {
           onSaveAppearance={saveServerAppearance}
           onSetPublished={setServerPublished}
           onRotateHostKey={serverRotatesHostKey(server()) ? rotateHostKey : undefined}
+          localAccount={localAccount()}
           onCreateInvite={createServerInvite}
           license={appPort().license}
           companySignIn={appPort().auth}
@@ -1296,6 +1298,7 @@ function AppSettings(props: AccountProps) {
         telemetry={platform.landingPreview ? undefined : { off: telemetryOff(), setOff: setTelemetryOff }}
         appInfo={platform.appInfo()}
         chatWindow={platform.secondaryWindow}
+        localAccount={auth.localAccount()}
         builtInDisplayGeometry={builtInDisplayGeometry()}
         servers={servers()}
         activeServer={activeServer()}

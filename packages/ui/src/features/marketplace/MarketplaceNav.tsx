@@ -15,7 +15,7 @@ import {
 
 const TAB_ICON = { apps: Blocks, agents: Bot, skills: BookOpen } as const;
 
-export function MarketplaceNav(props: { scope: MarketplaceScope; lists: BrowseLists }) {
+export function MarketplaceNav(props: { scope: MarketplaceScope; lists: BrowseLists; appsOnly: boolean }) {
   const { t } = useText();
   const nav = () => props.scope.nav;
   const top = () => nav().state.stack.at(-1);
@@ -38,7 +38,7 @@ export function MarketplaceNav(props: { scope: MarketplaceScope; lists: BrowseLi
       </h2>
       <nav aria-label={t("marketplace.kinds")}>
         <ul class="settings-modal-nav marketplace-nav-list">
-          <For each={MARKETPLACE_TABS}>
+          <For each={props.appsOnly ? MARKETPLACE_TABS.filter((tab) => tab === "apps") : MARKETPLACE_TABS}>
             {(tab) => (
               <li>
                 <Button

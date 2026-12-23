@@ -226,7 +226,7 @@ export type CentralAuthState =
       issue?: CentralAuthIssue | undefined;
     }
   | { status: "company_sign_in"; email: string; issue?: CentralAuthIssue | undefined }
-  | { status: "signed_in"; user: CentralAuthUser }
+  | { status: "signed_in"; user: CentralAuthUser; local?: true }
   | { status: "error"; issue: CentralAuthIssue };
 
 export interface CompanySignInConnection {

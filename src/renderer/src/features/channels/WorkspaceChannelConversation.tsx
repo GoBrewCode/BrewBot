@@ -160,6 +160,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
           platform: device(),
           chatWindow: platform.secondaryWindow,
           proactivity: activeServerSupportsCapability("follow-ups-v1"),
+          localAccount: auth.localAccount(),
         }),
         openAppSettingRow,
       )}

@@ -85,6 +85,7 @@ export interface SettingsModalProps {
   telemetry?: TelemetrySwitchValue | undefined;
   appInfo: AppInfo | null;
   chatWindow?: boolean;
+  localAccount?: boolean;
   builtInDisplayGeometry?: DynamicIslandGeometry | undefined;
   agentDock?: AgentDockSettingsModel | undefined;
   servers?: readonly ServerSummary[];
@@ -198,8 +199,11 @@ export function SettingsModal(props: SettingsModalProps) {
     },
   );
   const agentDockShown = () =>
-    settingsTabShown("agent-dock", { platform: props.appInfo?.platform, chatWindow: props.chatWindow === true }) &&
-    props.agentDock !== undefined;
+    settingsTabShown("agent-dock", {
+      platform: props.appInfo?.platform,
+      chatWindow: props.chatWindow === true,
+      localAccount: props.localAccount === true,
+    }) && props.agentDock !== undefined;
   createEffect(
     () => activeTab() === "proactivity" && !props.followUpSettings,
     (unavailable) => {
@@ -213,6 +217,7 @@ export function SettingsModal(props: SettingsModalProps) {
           platform: props.appInfo?.platform,
           chatWindow: props.chatWindow === true,
           proactivity: props.followUpSettings !== undefined,
+          localAccount: props.localAccount === true,
         }) &&
         (item.value !== "agent-dock" || props.agentDock !== undefined),
     );

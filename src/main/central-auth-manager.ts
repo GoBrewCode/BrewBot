@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { userInfo } from "node:os";
 import { dirname } from "node:path";
 import { type AccountDeletionStatus, parseAccountDeletionStatus } from "@brewbot/contracts/account-deletion";
 import { ACCOUNT_LIVE_PATH } from "@brewbot/contracts/account-live";
@@ -89,6 +90,7 @@ import { referenceFrom, safeReference } from "@brewbot/user-errors";
 import { Deferred, Duration, Effect, Exit, type Layer, Result, Schema, Semaphore } from "effect";
 import { createLocalJWKSet, type JWTPayload, jwtVerify } from "jose";
 import { z } from "zod";
+import { writeJsonFileAtomically } from "../backend/atomic-json-file";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { isMissingFileError } from "../backend/file-errors";
 import { CERTIFICATE_NAME_MISMATCH_CODES, UNTRUSTED_CERTIFICATE_CODES } from "../backend/tls-certificate-errors";
@@ -145,6 +147,7 @@ interface CentralAuthManagerOptions {
   emailCodeRequestTimeoutMs?: number;
   companySignInBrowser?: CompanySignInBrowser | null;
   confirmSessionAtStart?: boolean;
+  localAccountPath?: string | null;
 }
 
 interface StoredMobileConnectLink {
@@ -262,6 +265,8 @@ function liveHostListing(value: unknown): ReturnType<typeof hostListing> | null 
   }
 }
 
+const LOCAL_ACCOUNT_EMAIL = "local@brewbot.localhost";
+
 export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
   readonly #options: Required<CentralAuthManagerOptions>;
   readonly #transport: Layer.Layer<CentralAuthTransport>;
@@ -296,7 +301,9 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
 
   constructor(options: CentralAuthManagerOptions) {
     super();
-    const fetcher = detectBlockingNetwork(options.fetch ?? fetch, options.apiUrl);
+    const fetcher = options.localAccountPath
+      ? () => Promise.reject(new AuthApiError(401, "unauthorized", sourceText("error.auth.signInRequired")))
+      : detectBlockingNetwork(options.fetch ?? fetch, options.apiUrl);
     this.#transport = CentralAuthTransport.layer(fetcher);
     this.#options = {
       ...options,
@@ -310,6 +317,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       emailCodeRequestTimeoutMs: options.emailCodeRequestTimeoutMs ?? EMAIL_CODE_REQUEST_TIMEOUT_MS,
       companySignInBrowser: options.companySignInBrowser ?? null,
       confirmSessionAtStart: options.confirmSessionAtStart ?? false,
+      localAccountPath: options.localAccountPath ?? null,
     };
   }
 
@@ -344,6 +352,46 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
   getState(): CentralAuthState {
     return structuredClone(this.#state);
   }
+
+  get local(): boolean {
+    return this.#options.localAccountPath !== null;
+  }
+
+  readonly #useLocalAccount = Effect.fn("CentralAuth.useLocalAccount")(function* (
+    this: CentralAuthManager,
+    path: string,
+  ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError> {
+    const saved = yield* authCall(() => readFile(path, "utf8")).pipe(
+      Effect.catch((error) => (isMissingFileError(error.cause) ? Effect.succeed(null) : Effect.fail(error))),
+    );
+    const user =
+      saved === null
+        ? { ...(this.#sessionUser?.user ?? newLocalAccount()), avatarUrl: null }
+        : yield* authDecode(() => decodeCentralAuthUser(decodeRecord(JSON.parse(saved), "local account").user));
+    this.#forgetSession();
+    if (saved === null) yield* this.#saveLocalAccount(path, user);
+    return this.#setState({ status: "signed_in", user, local: true });
+  });
+
+  #saveLocalAccount(path: string, user: CentralAuthUser) {
+    return writeJsonFileAtomically(path, { version: 1, user }).pipe(
+      Effect.mapError((cause) => new CentralAuthOperationError({ cause })),
+    );
+  }
+
+  readonly #updateLocalAccount = Effect.fn("CentralAuth.updateLocalAccount")(function* (
+    this: CentralAuthManager,
+    path: string,
+    change: Partial<CentralAuthUser>,
+  ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError> {
+    return yield* this.#sessionWrites.withPermit(
+      Effect.gen({ self: this }, function* () {
+        const user = { ...(yield* authDecode(() => this.getSignedInUser())), ...change };
+        yield* this.#saveLocalAccount(path, user);
+        return this.#setState({ status: "signed_in", user, local: true });
+      }),
+    );
+  });
 
   stopProfileRefresh(): void {
     this.#profileRefreshGeneration += 1;
@@ -2091,6 +2139,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
     } else {
       logger.warn("The stored account session was not read: secure storage is unavailable.");
     }
+    if (this.#options.localAccountPath) return yield* this.#useLocalAccount(this.#options.localAccountPath);
     if (!this.#sessionToken) {
       yield* this.#startupRequestEffect("/health/live", { method: "GET" }, decodeRecordHealth);
       return this.#setState(
@@ -2643,6 +2692,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
     function* (
       this: CentralAuthManager,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.local) return this.getState();
       this.#emailCodeRequest = null;
       this.#endCompanySignIn();
       this.#endCompanySignInTest();
@@ -2702,6 +2752,8 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       name: string,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localAccountPath)
+        return yield* this.#updateLocalAccount(this.#options.localAccountPath, { name });
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({
@@ -2731,6 +2783,8 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       enabled: boolean,
       ageMs: number,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localAccountPath)
+        return yield* this.#updateLocalAccount(this.#options.localAccountPath, { analyticsEnabled: enabled });
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({
@@ -2759,6 +2813,15 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       preferences: FollowUpPreferences,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localAccountPath) {
+        if ((this.getSignedInUser().followUpPreferences?.revision ?? 0) !== preferences.revision)
+          return yield* new CentralAuthOperationError({
+            cause: new AuthApiError(409, "follow_ups_stale", sourceText("error.agent.followUpsStale")),
+          });
+        return yield* this.#updateLocalAccount(this.#options.localAccountPath, {
+          followUpPreferences: { ...preferences, revision: preferences.revision + 1 },
+        });
+      }
       const sessionToken = this.#sessionToken;
       if (!sessionToken || this.#state.status !== "signed_in")
         return yield* new CentralAuthOperationError({
@@ -2828,6 +2891,8 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
       this: CentralAuthManager,
       chatColor: AvatarColor | null,
     ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
+      if (this.#options.localAccountPath)
+        return yield* this.#updateLocalAccount(this.#options.localAccountPath, { chatColor });
       const sessionToken = this.#sessionToken;
       if (!sessionToken)
         return yield* new CentralAuthOperationError({
@@ -3217,6 +3282,10 @@ function serverClockOffsetMs(dateHeader: string | null, requestedAt: number, rec
   const serverSecondEnd = serverSecondStart + HTTP_DATE_RESOLUTION_MS;
   if (serverSecondEnd < requestedAt) return serverSecondEnd - requestedAt;
   return 0;
+}
+
+function newLocalAccount(): CentralAuthUser {
+  return { id: randomUUID(), email: LOCAL_ACCOUNT_EMAIL, name: userInfo().username || null, avatarUrl: null };
 }
 
 export function readCentralAuthApiUrl(value: string | undefined, fallback = "http://127.0.0.1:3100"): string {

@@ -48,7 +48,8 @@ the original project, not BrewBot releases.
 - Optional Computer Use on macOS, Windows and Linux through the `cua-driver` binary in the release, which BrewBot starts as its own child process and gives to every provider.
 - Per-agent model, reasoning, profile, notification, browser, and panel state.
 - Local data and privacy-safe diagnostics exports from the account menu.
-- Optional BrewBot accounts through one-time email codes. The account API runs on Cloudflare Workers and D1.
+- No sign-in: BrewBot makes a local profile on this computer. Set `BREWBOT_AUTH_API_URL` to use accounts
+  with one-time email codes on your own [account service](self-hosting.md).
 
 BrewBot is local-first, not offline-only. Codex connects to OpenAI, Claude connects to Anthropic,
 Grok connects to xAI, Gemini connects to Google, Cursor connects to Cursor, Cline connects to Cline,

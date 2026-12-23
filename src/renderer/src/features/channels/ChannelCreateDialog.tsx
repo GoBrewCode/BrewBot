@@ -59,6 +59,7 @@ export function ChannelCreateDialog() {
   const [slpcPluginTouched, setSlpcPluginTouched] = createSignal(false);
   const [roles, setRoles] = createSignal<Readonly<Record<string, SlpcRoleChoice>>>({});
   const [saving, setSaving] = createSignal(false);
+  const [overlay, setOverlay] = createSignal<HTMLElement>();
   const agentName = (agentId: string) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId;
   const [savedSupervisor, setSavedSupervisor] = createSignal<string | null>(null);
   const [supervisorSettled, setSupervisorSettled] = createSignal(false);
@@ -168,7 +169,7 @@ export function ChannelCreateDialog() {
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay class="channel-dialog-backdrop">
+        <Dialog.Overlay ref={setOverlay} class="channel-dialog-backdrop">
           <Dialog.Content class="channel-create-dialog">
             <header class="channel-dialog-header">
               <Dialog.Title>{t("sidebar.new.channel")}</Dialog.Title>
@@ -283,6 +284,7 @@ export function ChannelCreateDialog() {
                             label={t("plugin.create.roleFor", { name: name() })}
                             value={roleOf(member.agentId)}
                             disabled={channels.state.pending}
+                            mount={overlay()}
                             onChange={(role) => chooseRole(member.agentId, role)}
                           />
                         </div>

@@ -69,6 +69,7 @@ export interface SlpcRoleSelectProps {
   label: string;
   value: SlpcRoleChoice;
   disabled: boolean;
+  mount?: Element | undefined;
   onChange: (role: SlpcRoleChoice) => void;
 }
 
@@ -87,7 +88,7 @@ export function SlpcRoleSelect(props: SlpcRoleSelectProps) {
       <SelectTrigger id={props.id} aria-label={props.label}>
         <SelectValue<SlpcRoleChoice>>{() => t(ROLE_KEY[props.value])}</SelectValue>
       </SelectTrigger>
-      <SelectContent />
+      <SelectContent mount={props.mount} />
     </Select>
   );
 }

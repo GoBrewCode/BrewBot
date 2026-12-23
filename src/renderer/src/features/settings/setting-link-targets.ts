@@ -66,7 +66,12 @@ export function appSettingLinkTarget(
 }
 
 export function appSettingRowOpener(
-  surface: () => { platform: AppInfo["platform"] | undefined; chatWindow: boolean; proactivity?: boolean },
+  surface: () => {
+    platform: AppInfo["platform"] | undefined;
+    chatWindow: boolean;
+    proactivity?: boolean;
+    localAccount: boolean;
+  },
   openRow: (tab: SettingsTab, row: AppTextKey) => void,
 ): (settingId: AppSettingLinkId) => (() => void) | undefined {
   return (settingId) => {

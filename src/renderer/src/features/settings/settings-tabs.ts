@@ -360,11 +360,19 @@ export function navItem(tab: SettingsTab): SettingsNavItem {
   return found;
 }
 
+const ACCOUNT_TABS: ReadonlySet<SettingsTab> = new Set(["profile", "referral", "mobile-connect"]);
+
 export function settingsTabShown(
   tab: SettingsTab,
-  window: { platform: AppInfo["platform"] | undefined; chatWindow: boolean; proactivity?: boolean },
+  window: {
+    platform: AppInfo["platform"] | undefined;
+    chatWindow: boolean;
+    proactivity?: boolean;
+    localAccount: boolean;
+  },
 ): boolean {
   if (tab === "hosted-servers") return false;
+  if (window.localAccount && ACCOUNT_TABS.has(tab)) return false;
   if (tab === "proactivity") return window.proactivity === true;
   if (tab === "dynamic-island") return dynamicIslandSettingsShown(window.platform, window.chatWindow);
   if (tab === "agent-dock") return window.platform !== undefined && !window.chatWindow;

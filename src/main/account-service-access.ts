@@ -28,6 +28,8 @@ export function safeStorageCipher(
   return secretStorage().cipher(() => sourceText(unavailableKey));
 }
 
+const LOCAL_ACCOUNT_FILE = "brewbot-local-account-v1.json";
+
 export function centralAuthApiUrl(): string {
   return readCentralAuthApiUrl(
     process.env.BREWBOT_AUTH_API_URL,
@@ -38,6 +40,7 @@ export function centralAuthApiUrl(): string {
 export function createCentralAuthManager(options: {
   companySignInBrowser?: CompanySignInBrowser;
   confirmSessionAtStart: boolean;
+  usesServerSession: boolean;
 }): CentralAuthManager {
   const apiUrl = centralAuthApiUrl();
   return new CentralAuthManager({
@@ -49,5 +52,9 @@ export function createCentralAuthManager(options: {
     keyringChanged: () => secretStorage().madeKeyFile(),
     ...(options.companySignInBrowser ? { companySignInBrowser: options.companySignInBrowser } : {}),
     confirmSessionAtStart: options.confirmSessionAtStart,
+    localAccountPath:
+      options.usesServerSession || process.env.BREWBOT_AUTH_API_URL
+        ? null
+        : join(app.getPath("userData"), LOCAL_ACCOUNT_FILE),
   });
 }

@@ -20,6 +20,7 @@ import { PluginUninstallDialog } from "@brewbot/ui/features/settings/PluginUnins
 import type { SettingsPageBack } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
+import { useAuth } from "../account/account-context";
 import { McpServerControls } from "../servers/McpServerControls";
 import { McpServerForm } from "../servers/McpServerForm";
 import {
@@ -41,6 +42,7 @@ export interface MarketplaceModalProps extends MarketplaceControllerProps {
 }
 
 export function MarketplaceModal(props: MarketplaceModalProps) {
+  const { localAccount } = useAuth();
   const { t } = useText();
   const nav = createMarketplaceNavigation();
   const controller = createMarketplaceController(props, (tools) => ({
@@ -189,6 +191,7 @@ export function MarketplaceModal(props: MarketplaceModalProps) {
         model={controller.model}
         nav={nav}
         open={props.open}
+        appsOnly={localAccount()}
         onOpenChange={props.onOpenChange}
         onBack={props.onBack}
       />

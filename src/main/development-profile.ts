@@ -63,8 +63,9 @@ export function shouldAutoStartHost(input: {
   configured: boolean;
   enabledOnLaunch: boolean;
   remoteRole?: "host" | "client" | null;
+  localAccount: boolean;
 }): boolean {
-  return input.remoteRole !== "client" && input.configured && input.enabledOnLaunch;
+  return !input.localAccount && input.remoteRole !== "client" && input.configured && input.enabledOnLaunch;
 }
 
 export function shouldShowDevelopmentWindow(input: {

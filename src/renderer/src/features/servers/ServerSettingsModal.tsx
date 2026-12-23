@@ -144,6 +144,7 @@ import {
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export interface ServerSettingsModalProps {
+  localAccount?: boolean;
   open: boolean;
   platform: "darwin" | "win32" | "linux";
   remoteDesktopSupported?: boolean;
@@ -349,6 +350,8 @@ const NAV_SECTIONS: ReadonlyArray<{ value: Section; icon: typeof Settings; group
   { value: "experimental", icon: FlaskConical, group: "server.settings.group.server" },
 ];
 
+const ACCOUNT_SECTIONS: ReadonlySet<Section> = new Set(["members", "roles", "openbot-mcp", "sites", "google-apps"]);
+
 export function ServerSettingsModal(props: ServerSettingsModalProps) {
   const { t, errorMessage } = useText();
   const [section, setSection] = createSignal<Section>("general");
@@ -542,6 +545,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
   const memory = createServerMemorySection(host);
 
   const sectionSupported = (value: Section): boolean => {
+    if (props.localAccount && ACCOUNT_SECTIONS.has(value)) return false;
     switch (value) {
       case "general":
       case "members":

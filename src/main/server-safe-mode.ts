@@ -79,7 +79,7 @@ const open = Effect.fn("ServerSafeMode.open")(function* (options: ServerSafeMode
   );
 
   const centralAuth = yield* Effect.acquireRelease(
-    Effect.sync(() => createCentralAuthManager({ confirmSessionAtStart: false })),
+    Effect.sync(() => createCentralAuthManager({ confirmSessionAtStart: false, usesServerSession: true })),
     (manager) => manager.dispose().pipe(Effect.ignore),
   );
   yield* centralAuth.initialize().pipe(Effect.mapError(unavailable));

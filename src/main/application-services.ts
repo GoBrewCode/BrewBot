@@ -1614,6 +1614,7 @@ export async function createApplicationServices({
   const centralAuth = createCentralAuthManager({
     companySignInBrowser: { open: (url) => shell.openExternal(url), language: () => language },
     confirmSessionAtStart: hostedServer !== null && hostedServer !== undefined,
+    usesServerSession: Boolean(hostedServer || serverModeEnvironment || localServerChild),
   });
   teardown.push(TEARDOWN_ORDER.centralAuth, "the account runtime", () => Effect.runPromise(centralAuth.dispose()));
   centralAuth.on("changed", forwardCentralAuth);
@@ -4476,6 +4477,24 @@ export async function createApplicationServices({
   let liveActivityOverSocket: (push: LiveActivityRelayPush) => Effect.Effect<HostLiveActivityResult | null> = () =>
     Effect.succeed(null);
   const geminiLive = geminiLiveHost(service, geminiLiveKeys);
+  const accountHostUpdates: Pick<
+    ConstructorParameters<typeof HostService>[0],
+    "registerRemoteHost" | "updateRemoteHostLogo" | "updateRemoteHostAppearance"
+  > = {
+    registerRemoteHost: (input) => {
+      const account = centralAuth.getState();
+      if (account.status === "signed_in" && defaultServer?.shouldRegister(account.user.id, input.hostId))
+        return centralAuth.registerRemoteHost({ ...input, automatic: false }).pipe(
+          toRemoteWorkflowError,
+          Effect.tap(() => defaultServer.registered(input.hostId)),
+        );
+      return centralAuth.registerRemoteHost(input).pipe(toRemoteWorkflowError);
+    },
+    updateRemoteHostLogo: (hostId, image, version) =>
+      centralAuth.updateRemoteHostLogo(hostId, image, version).pipe(toRemoteWorkflowError),
+    updateRemoteHostAppearance: (hostId, appearance) =>
+      centralAuth.updateRemoteHostAppearance(hostId, appearance).pipe(toRemoteWorkflowError),
+  };
   const host = new HostService({
     defaultServerDeleted,
     watchRelay,
@@ -4741,15 +4760,6 @@ export async function createApplicationServices({
     teamWebRtcBridge,
     peerMemberChanged: browserEgress.peerMemberChanged,
     privateNetwork: () => remoteNetworkRoute.get().route === "private",
-    registerRemoteHost: (input) => {
-      const account = centralAuth.getState();
-      if (account.status === "signed_in" && defaultServer?.shouldRegister(account.user.id, input.hostId))
-        return centralAuth.registerRemoteHost({ ...input, automatic: false }).pipe(
-          toRemoteWorkflowError,
-          Effect.tap(() => defaultServer.registered(input.hostId)),
-        );
-      return centralAuth.registerRemoteHost(input).pipe(toRemoteWorkflowError);
-    },
     handOverRemoteHostKey: (hostId, handover) =>
       centralAuth.handOverRemoteHostKey(hostId, handover).pipe(toRemoteWorkflowError),
     onKeyRotated: () => remoteServers.requestDirectoryRefresh(),
@@ -4825,10 +4835,7 @@ export async function createApplicationServices({
       centralAuth.updateRemoteMember(hostId, membershipId, role, reactivate).pipe(toRemoteWorkflowError),
     removeRemoteMember: (hostId, membershipId) =>
       centralAuth.removeRemoteMember(hostId, membershipId).pipe(toRemoteWorkflowError),
-    updateRemoteHostLogo: (hostId, image, version) =>
-      centralAuth.updateRemoteHostLogo(hostId, image, version).pipe(toRemoteWorkflowError),
-    updateRemoteHostAppearance: (hostId, appearance) =>
-      centralAuth.updateRemoteHostAppearance(hostId, appearance).pipe(toRemoteWorkflowError),
+    ...(centralAuth.local ? {} : accountHostUpdates),
     localDevelopmentHost: developmentRemoteRole === "host",
     passwordOwner: localServerChild !== null,
     logDirectory: join(app.getPath("userData"), "logs", "remote"),
@@ -5945,7 +5952,14 @@ export async function createApplicationServices({
       hostPhase: () => host.phase(),
       startHost: () =>
         Effect.gen(function* () {
-          if (!shouldAutoStartHost({ ...host.getStatus(), remoteRole: developmentRemoteRole })) return;
+          if (
+            !shouldAutoStartHost({
+              ...host.getStatus(),
+              remoteRole: developmentRemoteRole,
+              localAccount: centralAuth.local,
+            })
+          )
+            return;
           const auth = centralAuth.getState();
           if (auth.status === "error" && auth.issue.code === "auth_api_unavailable")
             yield* centralAuth.retry().pipe(toRemoteWorkflowError);

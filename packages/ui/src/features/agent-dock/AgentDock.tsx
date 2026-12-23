@@ -585,16 +585,22 @@ export function AgentDock(props: AgentDockProps) {
     drop.style.transform = `translate(${dropX.value}px, ${dropY.value}px) translate(-50%, -50%) scale(${r / (SEAT / 2)})`;
   }
 
+  function restingBox(card: HTMLElement) {
+    const list = (shelf ?? card).getBoundingClientRect();
+    const { offsetLeft, offsetTop, offsetWidth: width, offsetHeight: height } = card;
+    const x = props.side === "left" ? list.right - offsetLeft - width : list.left + offsetLeft;
+    return { x, y: list.top + offsetTop, width, height };
+  }
+
   function reportShape() {
     const report = props.onShapeChange;
     if (!report) return;
     if (moving) return report(null);
     const parts: Element[] = [dockEdge, ...(props.onDrag ? [handleHit] : [])];
     if (panelOpen.value > 0.001) parts.push(panelEdge);
-    if (shelf && !shelf.hidden) parts.push(...shelfCards.map((card) => card.element));
+    const cards = shelf && !shelf.hidden ? shelfCards.map((card) => restingBox(card.element)) : [];
     report(
-      parts
-        .map((element) => element.getBoundingClientRect())
+      [...parts.map((element) => element.getBoundingClientRect()), ...cards]
         .filter((rect) => rect.width > 0 && rect.height > 0)
         .map((rect) => ({
           x: rect.x - SHAPE_MARGIN,

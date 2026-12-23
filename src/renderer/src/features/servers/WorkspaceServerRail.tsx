@@ -38,7 +38,7 @@ export function WorkspaceServerRail() {
         servers={orderedServers()}
         onSelect={select}
         onReorder={reorder}
-        onAdd={add}
+        onAdd={add()}
         onCreateLocal={addMenuCreateLocal()}
         onInstallServer={addMenuInstallServer()}
         addCreatesServer={addCreatesServer()}

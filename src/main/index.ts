@@ -1516,7 +1516,14 @@ function forwardCentralAuth(state: CentralAuthState): void {
               ),
             );
         if (host && services?.serverMode) yield* services.serverMode.publish(automaticSignIn);
-        else if (host && shouldAutoStartHost({ ...host.getStatus(), remoteRole: developmentRemoteRole }))
+        else if (
+          host &&
+          shouldAutoStartHost({
+            ...host.getStatus(),
+            remoteRole: developmentRemoteRole,
+            localAccount: state.local === true,
+          })
+        )
           yield* host.start(true);
       }),
     ),
@@ -2046,6 +2053,7 @@ if (!hasSingleInstanceLock) {
             configured: Boolean(teamIdentity),
             enabledOnLaunch: teamIdentity?.enabledOnLaunch ?? false,
             remoteRole: developmentRemoteRole,
+            localAccount: built.centralAuth.local,
           })
         ) {
           void runCauseEffect(built.centralAuthInitialization.pipe(Effect.flatMap(() => host.start(true)))).catch(

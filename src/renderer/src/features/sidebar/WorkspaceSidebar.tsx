@@ -178,7 +178,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const [chromeExtensionDismissed, setChromeExtensionDismissed] = createSignal(
     window.localStorage.getItem(CHROME_EXTENSION_DISMISSED_STORAGE_KEY) === "true",
   );
-  const { centralAuth } = useAuth();
+  const { centralAuth, localAccount } = useAuth();
   const chromeExtensionCard: SidebarPromoCard = {
     id: "chrome-extension",
     get label() {
@@ -231,7 +231,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     ),
   };
   const chromeExtensionCardShown = createMemo(
-    () => centralAuth().status === "signed_in" && !chromeExtensionDismissed(),
+    () => centralAuth().status === "signed_in" && !localAccount() && !chromeExtensionDismissed(),
   );
   const promoCards = createMemo(() => [
     ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
@@ -352,7 +352,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
                 view: layout.serverView(),
                 onViewChange: layout.setServerView,
                 onSelect: serverActions.select,
-                onAdd: serverActions.add,
+                onAdd: serverActions.add(),
                 onCreateLocal: serverActions.addMenuCreateLocal(),
                 onInstallServer: serverActions.addMenuInstallServer(),
                 addCreatesServer: serverActions.addCreatesServer(),

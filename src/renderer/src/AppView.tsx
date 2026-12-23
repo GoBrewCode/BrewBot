@@ -157,7 +157,7 @@ export function AppAccessGate() {
                 >
                   <Show when={!setup.setupReadFailed()} fallback={<SetupReadError />}>
                     <Show
-                      when={setup.pendingInviteUrl().trim()}
+                      when={!auth.localAccount() && setup.pendingInviteUrl().trim()}
                       fallback={
                         <Loading fallback={<LoadingScreen />}>
                           <FirstRunFlow
