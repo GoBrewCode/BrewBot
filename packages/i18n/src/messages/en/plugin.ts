@@ -118,10 +118,8 @@ export const messages = defineMessages("plugin", {
   "plugin.bot.more": "More actions for {name}",
   "plugin.bot.update": "Update from library",
   "plugin.bot.delete": "Delete from library",
-  "plugin.bot.trust": "Skills from a link are instructions your bot follows. Add only sources you trust.",
   "plugin.bot.deleteTitle": "Delete {name} from the library?",
   "plugin.bot.deleteDescription": "It is removed from {bots} bots and from {groups} groups.",
   "plugin.bot.deleteConfirm": "Delete plugin",
-  "plugin.bot.usageLine": "{count} bots and {groups} groups use this plugin.",
   "plugin.bot.loadFailed": "Plugins of this bot could not be loaded.",
 });

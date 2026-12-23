@@ -128,14 +128,8 @@ export class PluginLibrary {
   previewGithub(link: string): Effect.Effect<PluginPreview, PluginLibraryFailure> {
     return Effect.gen({ self: this }, function* () {
       this.expireDrafts();
-      const staging = join(this.root, STAGING_FOLDER, randomUUID());
-      return yield* Effect.gen({ self: this }, function* () {
-        yield* libIO(() => mkdir(staging, { recursive: true, mode: 0o700 }));
-        const origin = yield* Effect.mapError(fetchGithubPlugin(this.github, link, staging), (cause) =>
-          failure(messageOf(cause.cause)),
-        );
-        return this.draftPreview(yield* scanFolder(staging), origin);
-      }).pipe(Effect.ensuring(libIO(() => rm(staging, { recursive: true, force: true })).pipe(Effect.ignore)));
+      const { folder, github } = yield* this.scanGithub(link);
+      return this.draftPreview(folder, github);
     });
   }
 
@@ -327,10 +321,10 @@ export class PluginLibrary {
       const staging = join(this.root, STAGING_FOLDER, randomUUID());
       return yield* Effect.gen({ self: this }, function* () {
         yield* libIO(() => mkdir(staging, { recursive: true, mode: 0o700 }));
-        const origin = yield* Effect.mapError(fetchGithubPlugin(this.github, url, staging), (cause) =>
+        const fetched = yield* Effect.mapError(fetchGithubPlugin(this.github, url, staging), (cause) =>
           failure(messageOf(cause.cause)),
         );
-        return { folder: yield* scanFolder(staging), github: origin };
+        return { folder: yield* scanFolder(fetched.folder), github: fetched.origin };
       }).pipe(Effect.ensuring(libIO(() => rm(staging, { recursive: true, force: true })).pipe(Effect.ignore)));
     });
   }

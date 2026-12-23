@@ -76,7 +76,6 @@ describe("R-SW-05 bot Plugins section", () => {
     expect(screen.queryByRole("button", { name: "Add plugin" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
-    expect(screen.getByText(/Add only sources you trust/u)).toBeTruthy();
   });
 
   it("R-SW-05 shows the empty text when the bot has no plugin", () => {

@@ -100,7 +100,6 @@ export function AgentPluginsSection(props: AgentPluginsSectionProps) {
           )}
         </For>
       </Show>
-      <p class="agent-plugins-trust">{t("plugin.bot.trust")}</p>
     </section>
   );
 }

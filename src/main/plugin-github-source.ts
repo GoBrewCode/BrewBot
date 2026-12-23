@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, resolve as resolvePath, sep } from "node:path";
+import { basename, dirname, join, resolve as resolvePath, sep } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
@@ -34,7 +34,7 @@ export function fetchGithubPlugin(
   client: ReturnType<typeof githubRepositoryClient>,
   text: string,
   staging: string,
-): Effect.Effect<GithubPluginOrigin, GithubPluginFailure> {
+): Effect.Effect<{ folder: string; origin: GithubPluginOrigin }, GithubPluginFailure> {
   return Effect.gen(function* () {
     const link = parseGithubLink(text);
     if (!link || link.kind === "blob") return yield* failure(sourceText("error.skill.githubLinkInvalid"));
@@ -54,13 +54,14 @@ export function fetchGithubPlugin(
         isUnsafeArchivePath(file.path) || file.path.split("/").some((part) => part === "" || part === "..");
       if (unsafe) return yield* failure(sourceText("error.skill.unsafeFile", { name: file.path }));
     }
+    const folder = join(staging, basename(resolved.path) || link.repo);
     let written = 0;
     yield* Effect.forEach(
       own,
       (file) =>
         Effect.gen(function* () {
-          const target = resolvePath(staging, ...file.path.split("/"));
-          if (!target.startsWith(`${resolvePath(staging)}${sep}`))
+          const target = resolvePath(folder, ...file.path.split("/"));
+          if (!target.startsWith(`${resolvePath(folder)}${sep}`))
             return yield* failure(sourceText("error.skill.unsafeFile", { name: file.path }));
           const bytes = yield* Effect.mapError(
             client.raw(
@@ -76,7 +77,7 @@ export function fetchGithubPlugin(
         }),
       { concurrency: FETCH_CONCURRENCY, discard: true },
     );
-    return { url: githubPluginUrl(link), commit: resolved.sha };
+    return { folder, origin: { url: githubPluginUrl(link), commit: resolved.sha } };
   });
 }
 

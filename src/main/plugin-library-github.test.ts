@@ -141,6 +141,13 @@ describe("R-SW-02 plugin from GitHub", () => {
     expect(requests.some((url) => url.includes(`/git/trees/${NEXT_SHA}`))).toBe(true);
   });
 
+  it("R-SW-02 names a plugin without a manifest after its folder, or after the repository", async () => {
+    const lib = library({ refs: { HEAD: SHA, main: SHA }, files: { "skills/demo/SKILL.md": SKILL } });
+    const root = await run(lib.previewGithub("https://github.com/acme/demo-plugins"));
+    const folder = await run(lib.previewGithub("https://github.com/acme/demo-plugins/tree/main/skills/demo"));
+    expect([root.name, folder.name]).toEqual(["demo-plugins", "demo"]);
+  });
+
   it("R-SW-02 fetches only from api.github.com and raw.githubusercontent.com", async () => {
     await run(library(basicRepo()).previewGithub("https://github.com/acme/demo-plugins"));
     const hosts = new Set(requests.map((url) => new URL(url).hostname));
