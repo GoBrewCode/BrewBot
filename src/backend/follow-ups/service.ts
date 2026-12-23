@@ -23,8 +23,8 @@ import { ASSISTANCE_CAPABILITY, type AssistanceChange } from "@brewbot/contracts
 import { followUpInstant, followUpLocalDate } from "@brewbot/team-client/follow-ups";
 import { Effect, Option, Result, Schema } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
-import type { ReminderReference } from "../mailbox-store";
-import type { ForkRoutineRun, RoutineDueSource } from "../routine-timer";
+import type { ReminderReference } from "../mailbox/mailbox-store";
+import type { ForkRoutineRun, RoutineDueSource } from "../routines/routine-timer";
 import { Assistance, acceptsSuggestion } from "./assistance";
 import { discoverAssistance } from "./assistance-discovery";
 import {

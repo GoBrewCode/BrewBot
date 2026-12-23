@@ -4,7 +4,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { z } from "zod";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "../agent/routine-tools";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
 import { AgentWaitError, AgentWaitLimitError, type AgentWaitStore } from "./agent-wait-store";
 

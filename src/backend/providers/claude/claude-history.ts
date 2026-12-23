@@ -12,7 +12,7 @@ import {
   isClaudeInterruptMarker,
   isClaudeLocalCommand,
   isClaudeTaskNotification,
-} from "../../conversation-snapshots";
+} from "../../conversations/conversation-snapshots";
 import {
   databaseRow,
   optionalNumberColumn,

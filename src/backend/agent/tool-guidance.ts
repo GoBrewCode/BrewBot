@@ -1,6 +1,6 @@
 import { SIDEBAR_FOLDER_LEVELS, workflowTriggerFields } from "@brewbot/contracts/ipc";
 import { BREWBOT_BROWSER_NAMESPACE, browserRefusesPasskeys } from "../browser/browser-tools";
-import { ROUTINE_INSTRUCTION_RULE } from "../routine-tool-schema";
+import { ROUTINE_INSTRUCTION_RULE } from "../routines/routine-tool-schema";
 import { CUSTOM_WIDGET_GUIDANCE } from "./custom-widget-tools";
 
 export interface ToolGuidanceOptions {

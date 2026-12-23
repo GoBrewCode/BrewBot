@@ -17,7 +17,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { createBrowserProfileService } from "../src/main/browser-profile-service";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-browser-profile-tool-e2e");

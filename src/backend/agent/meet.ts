@@ -24,9 +24,9 @@ import type { AgentStore } from "../agent-store";
 import { browserCall, browserFailure, browserSync } from "../browser/browser-effects";
 import type { BrowserHost } from "../browser/browser-host";
 import { waitForLoading } from "../browser/browser-navigation";
-import { installMeetListener } from "../meet-audio";
-import { createAvatarStream, type MeetAvatar } from "../meet-avatar-stream";
+import { installMeetListener } from "./meet-audio";
 import { meetAvatar } from "./meet-avatar";
+import { createAvatarStream, type MeetAvatar } from "./meet-avatar-stream";
 import { MeetChatReplies, MeetDiscussion } from "./meet-chat";
 import type { MeetWork } from "./meet-work";
 

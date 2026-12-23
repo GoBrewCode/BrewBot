@@ -33,7 +33,7 @@ import { type CrmHandle, createCrm } from "../src/backend/crm/crm";
 import { CrmError } from "../src/backend/crm/crm-handle";
 import { stripeSource } from "../src/backend/crm/crm-stripe";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 

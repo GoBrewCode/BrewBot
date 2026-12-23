@@ -41,7 +41,7 @@ import {
 } from "@brewbot/contracts/team-protocol/current";
 import { SETTING_LINK_MARKERS_CAPABILITY } from "@brewbot/contracts/team-protocol/setting-link-markers-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { type ChannelService, descendants } from "../../backend/channel-service";
+import { type ChannelService, descendants } from "../../backend/channels/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import {
   parseCreateChannelMemory,

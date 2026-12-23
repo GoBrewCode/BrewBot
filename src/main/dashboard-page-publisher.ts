@@ -13,7 +13,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
-import { DashboardPageChangeRefused, type DashboardPagesStore } from "../backend/dashboard-pages-store";
+import { DashboardPageChangeRefused, type DashboardPagesStore } from "../backend/dashboards/dashboard-pages-store";
 import { causeHelpers } from "../backend/effect-boundary";
 import {
   createDashboardPageProtection,

@@ -37,12 +37,12 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { agentWebhookRoutineWriter, HostEventsService, hostAgentWebhookKeys } = await import(
   "../src/main/host-events-service"
 );
-const { AgentApiKeys } = await import("../src/backend/agent-api-keys");
+const { AgentApiKeys } = await import("../src/backend/agent/agent-api-keys");
 const { VaultService } = await import("../src/main/vault-service");
 const { VaultStore } = await import("../src/main/vault-store");
 

@@ -41,7 +41,7 @@ const { HistoryTools } = await import("../src/backend/agent/history-tools");
 const { isNoUpdateToolCall } = await import("../src/backend/agent/routine-quiet-runs");
 const { piMcpServerName } = await import("../src/backend/providers/pi/pi-mcp-names");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 

@@ -86,7 +86,7 @@ The optional `dashboard-v1` capability (`team-protocol/dashboard-v1.ts`, protoco
 `POST /v1/dashboard` and `POST /v1/dashboard/actions` for the Dashboard, one grid of cards for each
 host. Only agents add cards and change their content, with the deferred `openbot.dashboard` tool. Users
 move, resize and remove cards. The host keeps the cards in `openbot-dashboard-v1.json` in its user
-data (`src/backend/dashboard-store.ts`), and `src/main/dashboard-service.ts` applies each change for
+data (`src/backend/dashboards/dashboard-store.ts`), and `src/main/dashboard-service.ts` applies each change for
 the `storage:getDashboard` and `storage:changeDashboard` IPC of this computer and for the route.
 Every member reads the cards of each agent that they can see. A member changes a card only with `chat`
 access to its agent. A card of an agent that they cannot see, or that the host does not have, gets
@@ -125,13 +125,13 @@ The host keeps the pictures in `custom-widgets/<widgetId>/` in its user data; `P
 /v1/custom-widgets/picture` sends one, with its hash, so the phone downloads it only when it changes. An agent makes a
 widget only in its own chat, and the people who sent the messages of that turn own it. A routine of
 the agent can change its values. The host keeps the widgets in `openbot-custom-widgets-v1.json` in its
-user data (`src/backend/custom-widget-store.ts`). A member reads and changes only the widgets that
+user data (`src/backend/dashboards/custom-widget-store.ts`). A member reads and changes only the widgets that
 they own, of agents that they can see; other widgets get 404. Users rename and remove widgets. The
 same capability sends the `custom-widgets-changed` event, with no data. A deleted agent loses its
 widgets. The instance transfer does not carry the widgets.
 
 A design widget can also have a `refresh` that keeps its values current with no model turn
-(`src/backend/custom-widget-refresher.ts`). A `command` refresh is a shell command that the agent
+(`src/backend/dashboards/custom-widget-refresher.ts`). A `command` refresh is a shell command that the agent
 writes, such as a script in its workspace. The host runs it in the agent's workspace folder, like a
 Dashboard refresh command, every `everyMinutes` (15 minutes to 1 day) while it is on, and when the
 owner or the agent asks for an update. The last output line is `{"values": {...}}`; the host checks
@@ -167,7 +167,7 @@ adds Dashboard pages: Markdown or HTML reports that agents keep. `POST /v1/dashb
 without their Markdown, `POST /v1/dashboard/pages/read` gives one page (`{ page: null }` when the member
 cannot see it), and `POST /v1/dashboard/pages/actions` removes a page, makes it the main page, or publishes it. Only agents write pages, with the
 `openbot.dashboard_page` tool, and an agent changes or removes only its own pages. The host keeps the
-pages in `openbot-dashboard-pages-v1.json` in its user data (`src/backend/dashboard-pages-store.ts`);
+pages in `openbot-dashboard-pages-v1.json` in its user data (`src/backend/dashboards/dashboard-pages-store.ts`);
 `src/main/dashboard-pages-service.ts` serves the `storage:list-dashboard-pages`,
 `storage:get-dashboard-page` and `storage:change-dashboard-pages` IPC and the routes. A page can link one
 routine of its agent; `nextRefreshAt` is the next run of that routine while it is active. Buttons,
@@ -1024,7 +1024,7 @@ The optional `workflow-folders-v1` capability (`team-protocol/workflow-folders-v
 adds `POST /v1/workflow-folders` and `POST /v1/workflow-folders/actions` for the folders of the
 Workflows page. The folders are one flat list for the server, and a workflow is in one folder or in
 none. The folders are a layout only: a change moves, copies and deletes no workflow. The host keeps
-them in `openbot-workflow-folders-v1.json` in its user data (`src/backend/workflow-folders-store.ts`,
+them in `openbot-workflow-folders-v1.json` in its user data (`src/backend/workflows/workflow-folders-store.ts`,
 a versioned JSON file), and `src/main/workflow-folders-service.ts` applies each action (create,
 rename, delete, place) for the `workflows:folders` and `workflows:folder-action` IPC of this computer
 and for the route, so a joined server uses the same rules (`applyWorkflowFolderAction` in

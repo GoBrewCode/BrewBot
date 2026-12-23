@@ -50,7 +50,7 @@ import { app, BrowserWindow, dialog, type OpenDialogOptions, shell } from "elect
 import { type Zippable, zip } from "fflate";
 import type { AgentService } from "../../backend/agent-service";
 import { causeHelpers, runCauseEffect } from "../../backend/effect-boundary";
-import type { MailboxStore } from "../../backend/mailbox-store";
+import type { MailboxStore } from "../../backend/mailbox/mailbox-store";
 import { decodePath, withoutLocationSuffix } from "../../backend/workspace-paths";
 import { openWithXdg } from "../external-link-opener";
 import { filePreviewFromBytes, localFilePreview, mimeTypeForName } from "../file-preview";

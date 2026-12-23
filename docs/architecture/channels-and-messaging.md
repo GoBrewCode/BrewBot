@@ -613,7 +613,7 @@ channel turn; `channel_history` gives the channel history.
 
 The channel also copies the MCP Sign in card, the setting card and the Marketplace app card
 (`suggest_marketplace_app`) from the agent's thread for the channel (`channelCandidate` in
-`src/backend/channel-service.ts`). These cards stay out of the unread count, the channel preview of
+`src/backend/channels/channel-service.ts`). These cards stay out of the unread count, the channel preview of
 the app card and the history that the other members get. The Team API sends the app card in a
 channel only to a client with `channel-app-suggestions-v1`, and the setting card only to a client
 with `setting-link-markers-v1` (`shownChannelMessage`). In a channel the tool result tells the agent
@@ -648,7 +648,7 @@ the person asks for another member or for help, or when a part clearly needs ano
 
 ### How a channel keeps context
 
-`ChannelHistory.prepare` (`src/backend/channel-history.ts`) makes the packet of each turn.
+`ChannelHistory.prepare` (`src/backend/channels/channel-history.ts`) makes the packet of each turn.
 
 | Step | Value | Where |
 | --- | --- | --- |

@@ -27,7 +27,7 @@ import {
   storageThreadSize,
   storageThreads,
 } from "../database/storage-usage-queries";
-import type { MailboxStore, MailboxStoredFile } from "../mailbox-store";
+import type { MailboxStore, MailboxStoredFile } from "../mailbox/mailbox-store";
 import type { WorkflowFileOwner } from "../workflows/workflow-file-owners";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
 import type { UserFilesBytes } from "./user-files-bytes";

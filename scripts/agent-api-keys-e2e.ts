@@ -17,15 +17,15 @@ function runTool(command: string, args: readonly string[]): Promise<string> {
   );
 }
 
+import { AgentApiKeys } from "../src/backend/agent/agent-api-keys";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
+import { requestApiKeyToolSchema } from "../src/backend/agent/brewbot-tools";
 import {
   API_KEY_FIELD_ID,
   API_KEY_SCOPE_AGENT,
   API_KEY_SCOPE_FIELD_ID,
   apiKeyFormSpec,
 } from "../src/backend/agent/prompts";
-import { AgentApiKeys } from "../src/backend/agent-api-keys";
-import { requestApiKeyToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";

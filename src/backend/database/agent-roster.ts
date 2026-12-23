@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import type { AgentSummary } from "@brewbot/contracts/ipc";
-import { revokeRoutineWebhooks } from "../webhook-route-store";
+import { revokeRoutineWebhooks } from "../routines/webhook-route-store";
 import {
   chunkValues,
   type DatabaseCore,

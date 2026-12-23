@@ -11,8 +11,8 @@ import {
 import { TRANSLATED_LOCALES } from "@brewbot/i18n";
 import { localizeSourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
+import { AgentApiKeys } from "../src/backend/agent/agent-api-keys";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
-import { AgentApiKeys } from "../src/backend/agent-api-keys";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";

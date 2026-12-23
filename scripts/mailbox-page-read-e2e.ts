@@ -15,7 +15,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { withoutQueuePositions } from "../src/backend/database/conversation-writer";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-page-read-e2e");

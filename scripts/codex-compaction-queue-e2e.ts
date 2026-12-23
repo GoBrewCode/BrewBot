@@ -30,7 +30,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { USAGE_CHANGE_DELAY_MS } = await import("../src/backend/agent/context-compaction");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { StoredStateFailure } = await import("../src/backend/storage/stored-state-effects");
 

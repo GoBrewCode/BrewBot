@@ -41,7 +41,7 @@ const { RequestTimeoutError } = await import("../src/backend/providers/agent-cli
 const { providerFailure } = await import("../src/backend/providers/provider-client-effects");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const loader = process.versions.bun ? "" : `--import ${JSON.stringify(import.meta.resolve("tsx"))}`;

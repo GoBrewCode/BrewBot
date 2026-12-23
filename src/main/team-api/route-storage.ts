@@ -19,7 +19,7 @@ import {
 } from "@brewbot/contracts/team-protocol/storage-user-files-v1";
 import { STORAGE_ROUTES } from "@brewbot/contracts/team-protocol/storage-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import type { ChannelService } from "../../backend/channel-service";
+import type { ChannelService } from "../../backend/channels/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { StorageNotFoundError } from "../../backend/storage/storage-usage";
 import type { TeamApiLibraryFolders, TeamApiStorage } from "./dependencies";

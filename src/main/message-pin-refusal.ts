@@ -1,7 +1,7 @@
 import type { PinnedMessagesSnapshot } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { MessagePinRefused } from "../backend/message-pins";
+import { MessagePinRefused } from "../backend/conversations/message-pins";
 
 type MessagePinRefusal = MessagePinRefused["reason"];
 

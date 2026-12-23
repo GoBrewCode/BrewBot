@@ -65,11 +65,11 @@ plugin({
   },
 });
 
-const { AttachmentFiles } = await import("../src/backend/attachment-files");
+const { AttachmentFiles } = await import("../src/backend/mailbox/attachment-files");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { TeamApiServer } = await import("../src/main/team-api-server");

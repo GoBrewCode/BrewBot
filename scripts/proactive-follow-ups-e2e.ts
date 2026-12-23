@@ -41,7 +41,7 @@ import type { ReviewInput, ReviewResult } from "../src/backend/follow-ups/review
 import { FollowUps } from "../src/backend/follow-ups/service";
 import type { MailCheck, PullCheck } from "../src/backend/follow-ups/sources";
 import { FollowUpStore } from "../src/backend/follow-ups/store";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-follow-ups-e2e");
 mkdirSync(output, { recursive: true });

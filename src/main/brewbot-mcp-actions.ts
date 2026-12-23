@@ -18,7 +18,7 @@ import { permitsMcpTasks } from "../backend/agent/mcp-task-access";
 import type { AgentTables } from "../backend/agent-data/agent-tables";
 import type { AgentService } from "../backend/agent-service";
 import { mcpCall, mcpFailure, mcpSync } from "../backend/mcp/mcp-effects";
-import { routineScheduleZodSchema } from "../backend/routine-tool-schema";
+import { routineScheduleZodSchema } from "../backend/routines/routine-tool-schema";
 import type { WorkflowStore } from "../backend/workflows/workflow-store";
 import type { AgentInstructionsFiles } from "./agent-instructions-files";
 import type { McpActionContext } from "./brewbot-mcp-tools";

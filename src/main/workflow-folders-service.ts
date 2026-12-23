@@ -1,6 +1,6 @@
 import type { WorkflowFolderAction } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import type { WorkflowFoldersStore } from "../backend/workflow-folders-store";
+import type { WorkflowFoldersStore } from "../backend/workflows/workflow-folders-store";
 import type { WorkflowsHandle } from "../backend/workflows/workflows";
 
 export interface WorkflowFoldersSources {

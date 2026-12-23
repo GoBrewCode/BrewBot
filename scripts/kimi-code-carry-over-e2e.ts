@@ -36,7 +36,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 interface KimiLogEntry {

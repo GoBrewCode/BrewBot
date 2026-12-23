@@ -29,12 +29,12 @@ process.env.CODEX_HOME = join(home, ".codex");
 process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
-const { DashboardPagesStore } = await import("../src/backend/dashboard-pages-store");
+const { DashboardPagesStore } = await import("../src/backend/dashboards/dashboard-pages-store");
 const { DashboardPagesService } = await import("../src/main/dashboard-pages-service");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const PERSON = { id: "local", name: "Alex" };

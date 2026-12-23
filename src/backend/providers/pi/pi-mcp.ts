@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_NAME } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import { BREWBOT_DYNAMIC_TOOLS } from "../../brewbot-tools";
+import { BREWBOT_DYNAMIC_TOOLS } from "../../agent/brewbot-tools";
 import type { LocalMcpSession } from "../../mcp/local-mcp-bridge";
 import type { ClaudeMcpServer } from "../../mcp/mcp-provider-shapes";
 import { isInheritedProfileValue } from "../../mcp/mcp-redaction";

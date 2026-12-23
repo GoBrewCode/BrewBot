@@ -13,10 +13,10 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Effect, type Scope } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
-import { isMailboxMessageCopy } from "../conversation-snapshots";
+import { isMailboxMessageCopy } from "../conversations/conversation-snapshots";
 import { withoutQueuePositions } from "../database/conversation-writer";
-import { turnStartedAt } from "../delivery-turn-start";
-import type { MailboxStore } from "../mailbox-store";
+import { turnStartedAt } from "../mailbox/delivery-turn-start";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { conversationContentSignature } from "./delivery-content";
 import type { RoutineScheduler } from "./routine-scheduler";

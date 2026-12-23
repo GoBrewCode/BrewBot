@@ -47,6 +47,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { projectChatMessages } from "../apps/mobile/src/features/chat/model/chat-messages";
 import { conversationMessageId } from "../apps/mobile/src/features/workspace/model/conversation";
 import { meetAvatar } from "../src/backend/agent/meet-avatar";
+import type { MeetAvatar } from "../src/backend/agent/meet-avatar-stream";
 import { makeMeetFile } from "../src/backend/agent/meet-files";
 import { savedMeetingContext } from "../src/backend/agent/meet-notes";
 import { AgentService } from "../src/backend/agent-service";
@@ -55,8 +56,7 @@ import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-stor
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import type { MeetAvatar } from "../src/backend/meet-avatar-stream";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { createMeetModels } from "../src/main/host-voice-model";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";

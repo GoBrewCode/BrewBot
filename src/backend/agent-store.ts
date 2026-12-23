@@ -78,8 +78,8 @@ import { isGeneratedAgentId, isUuidV4, legacyAgentId } from "@brewbot/contracts/
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore, Stream } from "effect";
+import { automationRoot } from "./agent/automation-command";
 import { ProfileCreationRecovery } from "./agent/profile-creation-recovery";
-import { automationRoot } from "./automation-command";
 import { type BrewBotDatabase, type ProviderSession, stableThreadId } from "./brewbot-database";
 import type { AgentModelChange } from "./database/agent-roster";
 import { isRecord } from "./protocol";

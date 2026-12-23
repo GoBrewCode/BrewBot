@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { ChannelRoutine, Routine } from "@brewbot/contracts/ipc";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
-import { ChannelRoutineStore } from "../src/backend/channel-routine-store";
-import { ChannelStore } from "../src/backend/channel-store";
+import { ChannelStore } from "../src/backend/channels/channel-store";
 import { databaseRows, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
+import { ChannelRoutineStore } from "../src/backend/routines/channel-routine-store";
 import { fixtureText, openFixture } from "./routine-scheduler-fixture";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -36,15 +36,15 @@ const SOURCES = [
   "scripts/routine-cron-syntax-e2e.ts",
   "scripts/routine-due-revalidation-e2e.ts",
   "scripts/routine-scheduler-fixture.ts",
-  "src/backend/routine-store.ts",
-  "src/backend/agent-routine-store.ts",
-  "src/backend/channel-routine-store.ts",
-  "src/backend/channel-store.ts",
-  "src/backend/routine-tables.ts",
+  "src/backend/routines/routine-store.ts",
+  "src/backend/routines/agent-routine-store.ts",
+  "src/backend/routines/channel-routine-store.ts",
+  "src/backend/channels/channel-store.ts",
+  "src/backend/routines/routine-tables.ts",
   "packages/contracts/src/ipc-channel-routines.ts",
   "packages/contracts/src/ipc-chat-channels.ts",
   "src/backend/agent/routine-scheduler.ts",
-  "src/backend/mailbox-store.ts",
+  "src/backend/mailbox/mailbox-store.ts",
   "src/backend/brewbot-database.ts",
   "packages/team-client/src/routine-schedule.ts",
 ];

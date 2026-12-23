@@ -6,8 +6,8 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
 import { parse as parseYaml } from "yaml";
+import { SKILL_OWNERSHIP_MARKER } from "../backend/agent/home-skills";
 import { causeHelpers } from "../backend/effect-boundary";
-import { SKILL_OWNERSHIP_MARKER } from "../backend/home-skills";
 import { isMissingFileError } from "../backend/storage/file-errors";
 import { isPathInside } from "../backend/storage/path-containment";
 

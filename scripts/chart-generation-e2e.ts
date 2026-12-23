@@ -30,9 +30,13 @@ import { z } from "zod";
 import { dashboardPageToolSchema, runDashboardPageTool } from "../src/backend/agent/dashboard-page-tools";
 import { dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
-import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboard-pages-store";
-import { DashboardRefresher, dashboardCommandEnvironment, runShellCommand } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
+import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboards/dashboard-pages-store";
+import {
+  DashboardRefresher,
+  dashboardCommandEnvironment,
+  runShellCommand,
+} from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
 import { publishedDashboardPage } from "../src/main/dashboard-page-static";
 import { DashboardPagesService } from "../src/main/dashboard-pages-service";
 import { DashboardService } from "../src/main/dashboard-service";

@@ -24,7 +24,7 @@ await mkdir(codexHome, { recursive: true });
 Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, BREWBOT_CODEX_PATH: cli.executable });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const JOB = "echo started > job.start; while [ ! -e job.release ]; do sleep 0.1; done; echo done > job.finish";

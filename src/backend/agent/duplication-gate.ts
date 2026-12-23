@@ -5,7 +5,7 @@ import { Deferred, Effect, Result, Schema } from "effect";
 import type { AgentService } from "../agent-service";
 import { type AgentStore, duplicationProfileSignature } from "../agent-store";
 import { causeHelpers } from "../effect-boundary";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
 import type { SidebarLayoutStore } from "../sidebar-layout-store";
 import type { AgentMemories } from "./agent-memories";
 import type { ConversationRuntime } from "./conversation-runtime";

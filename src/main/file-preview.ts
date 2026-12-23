@@ -6,7 +6,7 @@ import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 import { type FilePreview, filePreviewKindForFile } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { attachmentCall } from "../backend/attachment-effects";
+import { attachmentCall } from "../backend/mailbox/attachment-effects";
 import { filePreviewPages } from "./file-preview-pages";
 
 export function mimeTypeForName(name: string) {

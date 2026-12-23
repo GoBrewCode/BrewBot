@@ -1,6 +1,6 @@
 import type { RoutineFlowRoutineInfo } from "@brewbot/contracts/ipc";
-import type { AgentRoutineStore } from "../agent-routine-store";
-import type { OwnedRoutineRecord } from "../routine-store";
+import type { AgentRoutineStore } from "../routines/agent-routine-store";
+import type { OwnedRoutineRecord } from "../routines/routine-store";
 import type { RoutineFlowsDependencies } from "./routine-flows";
 
 function flowRoutine({ ownerId, trigger, ...fields }: OwnedRoutineRecord): RoutineFlowRoutineInfo {

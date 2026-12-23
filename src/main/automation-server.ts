@@ -30,6 +30,11 @@ import { createBrewBotLogger, type LogValue, registerSecretValue, toLogValue } f
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect, Exit, Schema, Scope, Semaphore } from "effect";
 import { AgentSettingsRefused } from "../backend/agent/agent-settings-refused";
+import {
+  AUTOMATION_HEADERS_FILE,
+  AUTOMATION_TOKEN_FILE,
+  AUTOMATION_URL_FILE,
+} from "../backend/agent/automation-command";
 import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../backend/agent/inactive-attention-request";
 import {
   type HiddenModels,
@@ -40,7 +45,6 @@ import {
   requireRunnableChange,
 } from "../backend/agent/model-tools";
 import type { AgentLifecycleFailed, AgentService } from "../backend/agent-service";
-import { AUTOMATION_HEADERS_FILE, AUTOMATION_TOKEN_FILE, AUTOMATION_URL_FILE } from "../backend/automation-command";
 import { causeHelpers, runCauseEffect } from "../backend/effect-boundary";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { AgentInstructionsRefusedError } from "./agent-instructions-files";

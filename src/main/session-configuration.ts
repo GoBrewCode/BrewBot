@@ -8,7 +8,7 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, session } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
-import type { MailboxStore } from "../backend/mailbox-store";
+import type { MailboxStore } from "../backend/mailbox/mailbox-store";
 import { isMissingFileError } from "../backend/storage/file-errors";
 import { applicationContentType } from "./application-content-type";
 import type { AttachmentPreviews } from "./attachment-previews";

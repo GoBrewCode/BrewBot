@@ -14,7 +14,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { boundedHistoryPage, historyMessagePart } from "../src/backend/channel-history";
+import type { boundedHistoryPage, historyMessagePart } from "../src/backend/channels/channel-history";
 import { completeLines } from "./complete-lines";
 
 type HistoryPage = ReturnType<typeof boundedHistoryPage>;
@@ -37,7 +37,7 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const PERSON = { id: "local", name: "Alex" };

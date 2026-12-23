@@ -49,6 +49,7 @@ import { advertisedZodShape } from "../../agent/advertised-json-schema";
 import { backgroundTaskLanguageReminder, USER_LANGUAGE_LINE } from "../../agent/brewbot-personality";
 import { BASH_STEER_NOTE, isTurnContextBlock } from "../../agent/developer-instructions";
 import { fileChangeTarget } from "../../agent/file-change-targets";
+import { skillFolderNames } from "../../agent/home-skills";
 import {
   PLAN_APPROVE,
   PLAN_MODE_OFF,
@@ -96,16 +97,16 @@ import {
 import { TurnContext } from "../../agent/turn-context";
 import { USAGE_LIMIT_METHOD } from "../../agent/usage-limit-gate";
 import { BREWBOT_BROWSER_NAMESPACE } from "../../browser/browser-tools";
-import { CHANNEL_TOOL_DEFINITIONS } from "../../channel-tools";
+import { CHANNEL_TOOL_DEFINITIONS } from "../../channels/channel-tools";
 import {
   isClaudeCompactionSummary,
   isClaudeInterruptMarker,
   isClaudeLocalCommand,
   isClaudeTaskNotification,
   LOST_BACKGROUND_WORK_TAG,
-} from "../../conversation-snapshots";
+} from "../../conversations/conversation-snapshots";
+import { MAX_RUNS, untakenRunId } from "../../conversations/message-run-ids";
 import { runCauseEffect } from "../../effect-boundary";
-import { skillFolderNames } from "../../home-skills";
 import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../mcp/mcp-probe";
 import {
   agentMcpServers,
@@ -121,7 +122,6 @@ import {
   usableMcpServers,
 } from "../../mcp/mcp-provider-shapes";
 import { type StdioMcpRelay, startStdioMcpRelay } from "../../mcp/mcp-stdio-relay";
-import { MAX_RUNS, untakenRunId } from "../../message-run-ids";
 import type { ProcessLaunch } from "../../processes/process-launch";
 import {
   endProcessGroupOnExit,

@@ -10,8 +10,8 @@ import { Effect } from "effect";
 import type { WebContents } from "electron";
 import type { AgentStore } from "../agent-store";
 import { browserCall, browserFailure } from "../browser/browser-effects";
-import { AVATAR_FPS, type FlatFrame, type MeetAvatar, type PlushEye } from "../meet-avatar-stream";
 import { loadAvatarFile } from "./avatar-file";
+import { AVATAR_FPS, type FlatFrame, type MeetAvatar, type PlushEye } from "./meet-avatar-stream";
 
 const AVATAR_WORLD = 1_022;
 const IDLE_START = 0.8;

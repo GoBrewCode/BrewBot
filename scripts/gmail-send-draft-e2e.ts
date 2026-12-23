@@ -7,7 +7,7 @@ import { type UiBlockSpec, uiBlockActionIsPrivileged, uiBlockAnswersFromResponse
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
-import { sendGmailDraftToolSchema } from "../src/backend/brewbot-tools";
+import { sendGmailDraftToolSchema } from "../src/backend/agent/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   findGmailDraft,

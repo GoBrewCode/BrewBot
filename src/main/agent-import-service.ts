@@ -24,7 +24,7 @@ import { Deferred, Effect, Exit, Result } from "effect";
 import { zipSync } from "fflate";
 import { parseDocument } from "yaml";
 import type { AgentService } from "../backend/agent-service";
-import type { ChannelService } from "../backend/channel-service";
+import type { ChannelService } from "../backend/channels/channel-service";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { diskSpace } from "../backend/storage/storage-usage";
 import {

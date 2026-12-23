@@ -38,7 +38,7 @@ import {
   type CustomWidgetStore,
   customWidgetPictureHash,
   type StoredCustomWidget,
-} from "../custom-widget-store";
+} from "../dashboards/custom-widget-store";
 import type { DynamicToolResult } from "../protocol";
 import { StoredStateFailure } from "../storage/stored-state-effects";
 import {

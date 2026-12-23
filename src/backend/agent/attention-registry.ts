@@ -60,7 +60,6 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactText, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect, Option, Result, Schema } from "effect";
 import { getDomain } from "tldts";
-import type { AgentApiKeys, SavedApiKey } from "../agent-api-keys";
 import { type BrowserOperationError, browserFailure, secureInputFailure } from "../browser/browser-effects";
 import type { AgentScriptTab, PreparedBrowserSecret } from "../browser/browser-host";
 import type { BrowserCardVault } from "../browser/browser-tool-actions";
@@ -100,6 +99,7 @@ import {
   type VaultTypedLogin,
   vaultClosedText,
 } from "../vault/vault-items";
+import type { AgentApiKeys, SavedApiKey } from "./agent-api-keys";
 import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION, shouldAutoApprove } from "./approval-automation";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { FileChangeTargets, legacyFileChangeTarget } from "./file-change-targets";

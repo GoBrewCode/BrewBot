@@ -31,7 +31,7 @@ await installFakeAgent(executable, "acp-live-feed", { FAKE_LOG: join(root, "agen
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");

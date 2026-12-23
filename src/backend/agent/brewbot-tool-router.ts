@@ -117,38 +117,13 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Duration, Effect, Fiber, Option, Result } from "effect";
 import { z } from "zod";
-import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
 import type { AgentTables } from "../agent-data/agent-tables";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
 import type { AgentWaits } from "../agent-waits/agent-waits";
-import { attachmentCall, attachmentFailure } from "../attachment-effects";
-import {
-  ACKNOWLEDGE_REQUEST_ACTIONS,
-  acknowledgeRequestToolSchema,
-  askUiToolSchema,
-  CHAT_VISUAL_PREVIEW_DEFAULT_WIDTH,
-  htmlPreviewToolSchema,
-  htmlRenderToolSchema,
-  MARKETPLACE_APP_IDS,
-  readHealthToolSchema,
-  removeApiKeyToolSchema,
-  requestApiKeyToolSchema,
-  requestLocationToolSchema,
-  routineReportFailureToolSchema,
-  saveApiKeyToolSchema,
-  saveGmailAttachmentsToolSchema,
-  sendGmailDraftToolSchema,
-  sendOutlookDraftToolSchema,
-  sendToChannelToolSchema,
-  serverInstallCommandToolSchema,
-  setBackdropToolSchema,
-  webSearchToolSchema,
-  writeHealthToolSchema,
-} from "../brewbot-tools";
 import { repairBrowserToolInput } from "../browser/browser-tool-input";
 import { BREWBOT_BROWSER_NAMESPACE } from "../browser/browser-tools";
-import type { ChannelService } from "../channel-service";
+import type { ChannelService } from "../channels/channel-service";
 import type { CrmHandle } from "../crm/crm";
 import type { ProviderSession } from "../database/provider-sessions";
 import { saveGmailAttachments } from "../email-drafts/gmail-attachments";
@@ -172,7 +147,8 @@ import {
   outlookSendCardSpec,
   sendOutlookDraft,
 } from "../email-drafts/outlook-drafts";
-import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox-store";
+import { attachmentCall, attachmentFailure } from "../mailbox/attachment-effects";
+import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox/mailbox-store";
 import type { McpOperationError } from "../mcp/mcp-effects";
 import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp/mcp-provider-shapes";
 import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
@@ -200,6 +176,7 @@ import {
   WORKFLOW_TOOL_NAMES,
   type WorkflowTools,
 } from "../workflows/workflow-tools";
+import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "./agent-api-keys";
 import {
   type AgentFolderGrants,
   type AgentFolderToolRequest,
@@ -214,6 +191,29 @@ import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION } from "./approva
 import type { AttachmentGateway } from "./attachment-gateway";
 import type { AttentionRegistry, CodexSubagentParent } from "./attention-registry";
 import { type AvatarImageDecoder, loadAvatarFile } from "./avatar-file";
+import {
+  ACKNOWLEDGE_REQUEST_ACTIONS,
+  acknowledgeRequestToolSchema,
+  askUiToolSchema,
+  CHAT_VISUAL_PREVIEW_DEFAULT_WIDTH,
+  htmlPreviewToolSchema,
+  htmlRenderToolSchema,
+  MARKETPLACE_APP_IDS,
+  readHealthToolSchema,
+  removeApiKeyToolSchema,
+  requestApiKeyToolSchema,
+  requestLocationToolSchema,
+  routineReportFailureToolSchema,
+  saveApiKeyToolSchema,
+  saveGmailAttachmentsToolSchema,
+  sendGmailDraftToolSchema,
+  sendOutlookDraftToolSchema,
+  sendToChannelToolSchema,
+  serverInstallCommandToolSchema,
+  setBackdropToolSchema,
+  webSearchToolSchema,
+  writeHealthToolSchema,
+} from "./brewbot-tools";
 import {
   type AgentBrowserProfiles,
   agentBrowserProfileView,

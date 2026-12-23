@@ -2350,7 +2350,7 @@ the access and Computer Use limits of the agent that creates it, so a Workspace-
 get around its sandbox through a teammate. There is no creation step for skills or routines in
 the UI.
 The other providers receive the dynamic tool definitions; Claude exposes the same operations through
-its SDK MCP bridge. `src/backend/brewbot-tools.ts` owns the tool names, descriptions, and Zod
+its SDK MCP bridge. `src/backend/agent/brewbot-tools.ts` owns the tool names, descriptions, and Zod
 argument shapes used by both declarations. It reuses the profile, section, and routine schemas.
 Claude uses the SDK’s `AskUserQuestion` flow instead of the `ask_user` MCP tool.
 There is no separate prompt-generation button or review dialog.
@@ -2641,7 +2641,7 @@ Fields added after version 1 shipped are optional, so an older app ignores them:
   the parts of a channel's shown messages; their file cards stay behind.
 
 The import writes chats after every agent and routine exists (`AgentHistoryTransfer`,
-`src/backend/agent-history-transfer.ts`). Each batch of 200 messages is one `thread.history-imported`
+`src/backend/agent/agent-history-transfer.ts`). Each batch of 200 messages is one `thread.history-imported`
 event through `persistConversationChanges`, with its files copied as generated attachments of the chat
 in the same transaction, as a branch copies them. Messages get new ids; a reply, a sender agent and a
 routine card point to the copies. `ThreadLifecycle.buildProviderHandoff` gives the first session of a

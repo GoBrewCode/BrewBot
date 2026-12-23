@@ -55,7 +55,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/providers/claude/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore, QUEUE_EDIT_HOLD_MS } = await import("../src/backend/mailbox-store");
+const { MailboxStore, QUEUE_EDIT_HOLD_MS } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 holdWakeDelay = QUEUE_EDIT_HOLD_MS + 1_000;
 

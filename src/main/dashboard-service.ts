@@ -6,8 +6,8 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentDashboard } from "../backend/agent/dashboard-tools";
-import type { DashboardRefresher } from "../backend/dashboard-refresher";
-import { DashboardChangeRefused, type DashboardStore } from "../backend/dashboard-store";
+import type { DashboardRefresher } from "../backend/dashboards/dashboard-refresher";
+import { DashboardChangeRefused, type DashboardStore } from "../backend/dashboards/dashboard-store";
 import { type StoredStateFailure, storedSync } from "../backend/storage/stored-state-effects";
 
 export interface DashboardActionCards {

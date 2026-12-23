@@ -47,7 +47,7 @@ await installFakeAgent(executable, "antigravity-reply-before-step", { FAKE_LOG: 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { projectChatMessages } = await import("../apps/mobile/src/features/chat/model/chat-messages");
 

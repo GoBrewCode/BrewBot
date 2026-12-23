@@ -3,7 +3,7 @@ import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Effect } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
-import { WEBHOOK_DATA_PREVIEW_CHARS, type WebhookEventFile } from "../backend/webhook-trigger";
+import { WEBHOOK_DATA_PREVIEW_CHARS, type WebhookEventFile } from "../backend/routines/webhook-trigger";
 import { HostEventsFailure } from "./host-events-api";
 
 export const WEBHOOK_EVENT_FILES_DIRECTORY = "webhook-events";

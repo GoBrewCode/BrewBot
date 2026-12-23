@@ -1,7 +1,7 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { ROUTINE_RUN_SOURCES, type RoutineRunFields } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isOneOf, isString } from "@brewbot/contracts/runtime-values";
-import type { ImportedRoutineRun } from "../backend/routine-store";
+import type { ImportedRoutineRun } from "../backend/routines/routine-store";
 
 export interface TransferRun extends ImportedRoutineRun {
   id: string;

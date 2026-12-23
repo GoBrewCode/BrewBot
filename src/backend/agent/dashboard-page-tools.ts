@@ -21,7 +21,7 @@ import {
   DashboardPageChangeRefused,
   type DashboardPagesStore,
   dashboardPageForSharing,
-} from "../dashboard-pages-store";
+} from "../dashboards/dashboard-pages-store";
 import { StoredStateFailure } from "../storage/stored-state-effects";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 

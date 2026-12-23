@@ -9,7 +9,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { DeliveryContext } from "../src/backend/mailbox-store";
+import type { DeliveryContext } from "../src/backend/mailbox/mailbox-store";
 import { isRecord } from "../src/backend/protocol";
 import type { ProviderHistoryFragment, ReadProviderHistory } from "../src/backend/providers/provider-history";
 import {

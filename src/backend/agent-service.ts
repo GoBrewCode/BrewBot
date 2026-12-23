@@ -244,7 +244,15 @@ import { meetCommand } from "@brewbot/team-client/meet-transcript";
 import { workflowMediaCreditsOf, workflowMediaProvidersOf } from "@brewbot/team-client/workflow-decoding";
 import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry";
 import { Cause, Deferred, Effect, Exit, Fiber, Option, Result, Schedule, Schema, Scope, Semaphore } from "effect";
+import type { AgentApiKeys } from "./agent/agent-api-keys";
 import type { AgentFolderGrants } from "./agent/agent-folders-tool";
+import {
+  AgentHistoryTransfer,
+  AgentHistoryTransferFailed,
+  HISTORY_IMPORTED_EVENT,
+  type HistoryThread,
+  type ImportHistoryThreadInput,
+} from "./agent/agent-history-transfer";
 import { AgentMemories } from "./agent/agent-memories";
 import { AgentRemoval, AgentRemovalFailed } from "./agent/agent-removal";
 import { AgentSettingsRefused } from "./agent/agent-settings-refused";
@@ -258,6 +266,7 @@ import {
   type LocalAttentionResponse,
   type PromptResponder,
 } from "./agent/attention-registry";
+import { automationRunCommand } from "./agent/automation-command";
 import type { AvatarImageDecoder } from "./agent/avatar-file";
 import { backgroundModel, withBackgroundEffort } from "./agent/background-model";
 import { BootRecovery } from "./agent/boot-recovery";
@@ -430,35 +439,27 @@ import {
   saveAgentInstructionsFile,
 } from "./agent/workspace-instructions";
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
-import type { AgentApiKeys } from "./agent-api-keys";
 import type { AgentTables } from "./agent-data/agent-tables";
-import {
-  AgentHistoryTransfer,
-  AgentHistoryTransferFailed,
-  HISTORY_IMPORTED_EVENT,
-  type HistoryThread,
-  type ImportHistoryThreadInput,
-} from "./agent-history-transfer";
 import type { AgentStore } from "./agent-store";
 import { type AgentTaskBranchFailed, AgentTasks, publicHold, type ShownTaskReport } from "./agent-tasks/agent-tasks";
 import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
 import { AgentWaits } from "./agent-waits/agent-waits";
-import { automationRunCommand } from "./automation-command";
 import type { UserBrowsingLog } from "./browser/user-browsing-log";
-import { channelSync, toChannelOperationError } from "./channel-effects";
-import { type ChannelImageFile, ChannelImages } from "./channel-images";
 import { ChannelPluginStore } from "./channel-plugins/channel-plugins-store";
-import { ChannelRequestReturns } from "./channel-request-returns";
-import { ChannelRoutineScheduler } from "./channel-routine-scheduler";
-import { ChannelService, channelLeadFailureText } from "./channel-service";
+import { channelSync, toChannelOperationError } from "./channels/channel-effects";
+import { type ChannelImageFile, ChannelImages } from "./channels/channel-images";
+import { ChannelRequestReturns } from "./channels/channel-request-returns";
+import { ChannelService, channelLeadFailureText } from "./channels/channel-service";
 import { coalescedPasses } from "./coalesced-passes";
-import type { ConversationMarkerExclusions } from "./conversation-read-store";
+import type { ConversationMarkerExclusions } from "./conversations/conversation-read-store";
 import {
   type ConversationSearchBudget,
   type ConversationSearchHandle,
   mainThreadConversationSearch,
-} from "./conversation-search";
+} from "./conversations/conversation-search";
+import type { MessageDeleteAccess, MessageDeleteRefused } from "./conversations/message-delete";
+import type { MessagePinRefused } from "./conversations/message-pins";
 import type { CrmHandle } from "./crm/crm";
 import { crmChangedEvent } from "./crm/crm-changed-event";
 import type { ConversationPageOptions } from "./database/conversation-queries";
@@ -484,12 +485,10 @@ import {
   MESSAGING_LANE,
   type ReminderReference,
   type TeammateRequestSender,
-} from "./mailbox-store";
+} from "./mailbox/mailbox-store";
 import { toMcpOperationError } from "./mcp/mcp-effects";
 import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp/mcp-oauth-provider";
 import { McpServerStore } from "./mcp/mcp-server-store";
-import type { MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
-import type { MessagePinRefused } from "./message-pins";
 import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging/messaging-threads";
 import { workspaceOnlyUnavailable } from "./processes/process-confinement";
 import { shortenDiagnostic } from "./processes/stderr-diagnostics";
@@ -514,14 +513,15 @@ import {
 import { providerHistoryPersistence } from "./providers/provider-history-persistence";
 import { recordAgentRestartActivity } from "./restart-activity";
 import type { RoutineFlowTools } from "./routine-flows/routine-flow-tools";
-import { RoutineRecords } from "./routine-records";
+import { ChannelRoutineScheduler } from "./routines/channel-routine-scheduler";
+import { RoutineRecords } from "./routines/routine-records";
 import {
   type ImportedRoutineRun,
   type RoutineHoldWindow,
   readRoutineCalendarRows,
   routineHoldUntilStart,
-} from "./routine-store";
-import { type RoutineDueSource, RoutineTimer } from "./routine-timer";
+} from "./routines/routine-store";
+import { type RoutineDueSource, RoutineTimer } from "./routines/routine-timer";
 import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
 import type { SlpcBoardHandle } from "./slpc-board/slpc-board";

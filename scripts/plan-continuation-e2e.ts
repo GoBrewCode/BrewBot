@@ -44,11 +44,11 @@ const { projectChatMessages } = await import("../apps/mobile/src/features/chat/m
 const desktopProjection = "../src/renderer/src/app-message-projection";
 const { toAgentMessages }: { toAgentMessages(messages: readonly ConversationMessage[]): { id: string }[] } =
   await import(desktopProjection);
-const { AgentApiKeys } = await import("../src/backend/agent-api-keys");
+const { AgentApiKeys } = await import("../src/backend/agent/agent-api-keys");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { VaultService } = await import("../src/main/vault-service");
 const { VaultStore } = await import("../src/main/vault-store");

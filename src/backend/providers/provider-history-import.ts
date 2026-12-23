@@ -14,10 +14,14 @@ import {
   quietTeammateTurnDelivery,
   teammateRequest,
 } from "../agent/routine-quiet-runs";
-import { mergeProviderHistoryMessages, messagesFromThreadItems, threadTurnBaseTime } from "../conversation-snapshots";
+import {
+  mergeProviderHistoryMessages,
+  messagesFromThreadItems,
+  threadTurnBaseTime,
+} from "../conversations/conversation-snapshots";
+import { runIdOrigins } from "../conversations/message-run-ids";
 import { databaseRow, decodeConversationMessageJson, requiredStringColumn } from "../database/database-rows";
-import type { DeliveryContext } from "../mailbox-store";
-import { runIdOrigins } from "../message-run-ids";
+import type { DeliveryContext } from "../mailbox/mailbox-store";
 import type { ThreadItem } from "../protocol";
 import { type ProviderClientOperationError, providerFailure, providerSync } from "./provider-client-effects";
 import type {

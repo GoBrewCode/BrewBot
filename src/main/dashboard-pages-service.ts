@@ -16,7 +16,7 @@ import {
   DashboardPageChangeRefused,
   type DashboardPagesStore,
   dashboardPageForSharing,
-} from "../backend/dashboard-pages-store";
+} from "../backend/dashboards/dashboard-pages-store";
 import { type StoredStateFailure, storedSync, toStoredStateFailure } from "../backend/storage/stored-state-effects";
 import { type DashboardPagePublisher, DashboardPagePublishFailure } from "./dashboard-page-publisher";
 

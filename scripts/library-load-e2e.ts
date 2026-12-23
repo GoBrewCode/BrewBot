@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { type AttachmentSummary, parseGetStorageUsageInput, STORAGE_LIMITS } from "@brewbot/contracts/ipc";
-import type { MailboxStoredFile } from "../src/backend/mailbox-store";
+import type { MailboxStoredFile } from "../src/backend/mailbox/mailbox-store";
 import { readScriptArguments } from "./script-arguments";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/library-load-e2e");

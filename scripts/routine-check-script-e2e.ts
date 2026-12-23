@@ -12,14 +12,14 @@ import {
   runRoutineCheckScript,
 } from "../src/backend/agent/routine-check-script";
 import type { RoutineScheduler } from "../src/backend/agent/routine-scheduler";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { canConfineProcesses } from "../src/backend/processes/process-confinement";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";
 

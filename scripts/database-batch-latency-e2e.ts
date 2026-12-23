@@ -6,10 +6,10 @@ import { isNumber } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/brewbot-database";
+import { compactThreadEvents } from "../src/backend/conversations/thread-event-compaction-run";
 import { FIRST_RETENTION_PRUNE_CURSOR, type RetentionPruneCursor } from "../src/backend/database/retention-pruner";
 import { drainCommitDurations } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/database-batch-latency");
 const MAX_AGENTS = 100;

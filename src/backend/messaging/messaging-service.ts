@@ -52,7 +52,7 @@ import { createBrewBotLogger, redactPostText, redactText } from "@brewbot/loggin
 import { Deferred, Effect, Exit, Result, Schedule, Schema, Scope, Semaphore } from "effect";
 import type { AgentLifecycleFailed } from "../agent-service";
 import { causeHelpers } from "../effect-boundary";
-import type { MessagingOrigin } from "../mailbox-store";
+import type { MessagingOrigin } from "../mailbox/mailbox-store";
 import type { SidebarLayoutStore } from "../sidebar-layout-store";
 import { type DiscordAppPort, DiscordConnect, type DiscordConnectFailed } from "./discord/discord-connect";
 import { discordOrchestratorMemories, discordOrchestratorProfile } from "./discord/discord-orchestrator";

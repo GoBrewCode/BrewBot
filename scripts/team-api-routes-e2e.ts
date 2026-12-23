@@ -905,33 +905,33 @@ import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../src/backe
 import type { LiveVoiceRelayed, LiveVoiceReply } from "../src/backend/agent/live-voice";
 import { SteerUnsupportedError } from "../src/backend/agent/queue-controls";
 import { fixedContextCompaction } from "../src/backend/providers/agent-client";
-import { AgentMemorySelectionError } from "../src/backend/agent-memory-store";
+import { AgentMemorySelectionError } from "../src/backend/memory/agent-memory-store";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { AgentThreadLimitError } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentWaitError } from "../src/backend/agent-waits/agent-wait-store";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
 import type { BrowserTabSession } from "../src/backend/browser/browser-state";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
-import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversation-search";
-import { CustomWidgetRefresher } from "../src/backend/custom-widget-refresher";
-import { CUSTOM_WIDGETS_FILE, CustomWidgetStore } from "../src/backend/custom-widget-store";
-import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboard-pages-store";
-import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
+import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversations/conversation-search";
+import { CustomWidgetRefresher } from "../src/backend/dashboards/custom-widget-refresher";
+import { CUSTOM_WIDGETS_FILE, CustomWidgetStore } from "../src/backend/dashboards/custom-widget-store";
+import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../src/backend/dashboards/dashboard-pages-store";
+import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { FollowUps } from "../src/backend/follow-ups/service";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/library-folders-store";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import { MessageDeleteRefused } from "../src/backend/message-delete";
-import { MessagePinRefused } from "../src/backend/message-pins";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { MessageDeleteRefused } from "../src/backend/conversations/message-delete";
+import { MessagePinRefused } from "../src/backend/conversations/message-pins";
 import { MessagingOperationFailed } from "../src/backend/messaging/messaging-service";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { canConfineProcesses } from "../src/backend/processes/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
-import type { OwnedRoutineRecord } from "../src/backend/routine-store";
-import { TeamChatStore } from "../src/backend/team-chat-store";
+import type { OwnedRoutineRecord } from "../src/backend/routines/routine-store";
+import { TeamChatStore } from "../src/backend/conversations/team-chat-store";
 import {
   resolveSharedFile as resolveSharedFileOnDisk,
   resolveWorkspaceFile as resolveWorkspaceFileOnDisk,

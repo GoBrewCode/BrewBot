@@ -14,7 +14,7 @@ import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/error
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { z } from "zod";
-import { MARKETPLACE_APP_IDS } from "../src/backend/brewbot-tools";
+import { MARKETPLACE_APP_IDS } from "../src/backend/agent/brewbot-tools";
 import { findOutlookDraft, outlookSendCardSpec, sendOutlookDraft } from "../src/backend/email-drafts/outlook-drafts";
 import { McpOAuth, type McpOAuthRecord, type McpOAuthStorage } from "../src/backend/mcp/mcp-oauth-provider";
 import { McpOAuthProxy, mcpOAuthProxyRoute } from "../src/backend/mcp/mcp-oauth-proxy";

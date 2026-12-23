@@ -16,8 +16,8 @@ import { classifyFailure } from "@brewbot/telemetry";
 import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
 import type { AgentStore } from "../agent-store";
-import type { ChannelService } from "../channel-service";
-import { incomingAgentExchange } from "../conversation-snapshots";
+import type { ChannelService } from "../channels/channel-service";
+import { incomingAgentExchange } from "../conversations/conversation-snapshots";
 import { causeHelpers } from "../effect-boundary";
 import {
   channelLane,
@@ -26,7 +26,7 @@ import {
   type MailboxStore,
   MESSAGING_LANE,
   type ReminderReference,
-} from "../mailbox-store";
+} from "../mailbox/mailbox-store";
 import type { MessagingThreads } from "../messaging/messaging-threads";
 import { decodeTurnResponse } from "../protocol";
 import {

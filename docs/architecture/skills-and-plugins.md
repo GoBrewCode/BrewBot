@@ -41,7 +41,7 @@ problem is not offered as a chat tag.
 BrewBot does not show the home-directory folders in the Skills panel. They hold the host user's
 skills, which are the same for every agent, and each provider CLI changes its home-folder rules
 without notice. `~/.agents/skills` is the one exception, because it is the folder that the Agent
-Skills tools share, so every provider gets it. `src/backend/home-skills.ts` reads it and never writes
+Skills tools share, so every provider gets it. `src/backend/agent/home-skills.ts` reads it and never writes
 to it; it lists each folder with a valid `SKILL.md`, at most 200. `homeSkills` in the provider
 descriptor says how each CLI gets these skills:
 
@@ -150,7 +150,7 @@ before 0.70.0, because scripts, MCP servers and provider configs read it (#8983)
 agents never does. "Only this agent" saves a Vault key for the asking agent. All agents run as
 the same system user, so an agent can read the key files of other agents: the scope controls which
 agents BrewBot gives a key to, not which agents can read it. The Vault text says this. Otherwise, `AttentionRegistry` saves the value with
-`AgentApiKeys` (`src/backend/agent-api-keys.ts`) before the prompt resolves, as
+`AgentApiKeys` (`src/backend/agent/agent-api-keys.ts`) before the prompt resolves, as
 `<userData>/agent-api-keys/<agentId>/<NAME>`: a 0600 file in a 0700 folder, outside every workspace,
 and not encrypted. A failed save leaves the form open. The agent gets only the name and the path, and
 reads the file in its own command. Only the server owner or an admin can answer. The

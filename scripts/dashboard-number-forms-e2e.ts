@@ -8,8 +8,8 @@ import type { DashboardCard } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import { type AgentDashboard, dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";
-import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
+import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/dashboard-number-forms-e2e");

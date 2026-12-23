@@ -26,11 +26,10 @@ import {
   workspaceAccessEnforced,
 } from "@brewbot/contracts/ipc";
 import { redactPostText, redactSecrets, redactText } from "@brewbot/logging";
-import { automationRunCommand } from "../automation-command";
 import { browserRefusesPasskeys } from "../browser/browser-tools";
-import type { HomeSkill } from "../home-skills";
 import { COMPUTER_USE_GUIDE_URI, piComputerUseGuideStep } from "../providers/pi/pi-mcp-names";
 import { PASSWORD_MANAGER_BRAND_NAMES } from "../vault/password-vault";
+import { automationRunCommand } from "./automation-command";
 import {
   BREWBOT_GROUP_CHAT_RULE,
   BREWBOT_HONESTY_AND_COMPLETION_RULE,
@@ -45,6 +44,7 @@ import {
   REPLY_LANGUAGE_START,
   TURN_STYLE_START,
 } from "./brewbot-personality";
+import type { HomeSkill } from "./home-skills";
 import { ROUTINE_NO_UPDATE_MARKER, ROUTINE_NO_UPDATE_TOOL } from "./routine-quiet-runs";
 import type { PromptInstructionsFile } from "./workspace-instructions";
 import { existingAgentFolders, workspaceExcludedFolders } from "./workspace-sandbox";

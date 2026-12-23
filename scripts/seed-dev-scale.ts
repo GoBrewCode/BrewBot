@@ -11,12 +11,12 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { strToU8, zlibSync } from "fflate";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import type { AgentStore } from "../src/backend/agent-store";
-import { ChannelRoutineStore } from "../src/backend/channel-routine-store";
-import { ChannelStore } from "../src/backend/channel-store";
+import { ChannelStore } from "../src/backend/channels/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { MailboxStore } from "../src/backend/mailbox-store";
+import type { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
+import { ChannelRoutineStore } from "../src/backend/routines/channel-routine-store";
 
 export interface SeedScale {
   agents: number;

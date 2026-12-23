@@ -22,7 +22,7 @@ import { app, type BrowserWindow, dialog, type OpenDialogOptions, type WebConten
 import { version as developmentVersion } from "../../../package.json";
 import type { AgentService } from "../../backend/agent-service";
 import type { BrowserHost } from "../../backend/browser/browser-host";
-import type { MailboxStore } from "../../backend/mailbox-store";
+import type { MailboxStore } from "../../backend/mailbox/mailbox-store";
 import type { AgentDefaultsPreferenceStore } from "../agent-defaults-preference-store";
 import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
 import type { AnalyticsPreferenceService } from "../analytics-preference-service";

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import { shellQuote } from "../src/backend/automation-command";
+import { shellQuote } from "../src/backend/agent/automation-command";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getArray, getString, isRecord } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";

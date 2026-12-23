@@ -7,8 +7,8 @@ import {
   folderInside,
 } from "@brewbot/contracts/ipc";
 import type { AgentService } from "../backend/agent-service";
-import type { ChannelService } from "../backend/channel-service";
-import type { ChannelStore } from "../backend/channel-store";
+import type { ChannelService } from "../backend/channels/channel-service";
+import type { ChannelStore } from "../backend/channels/channel-store";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { type AgentFolders, isDirectory, isProtectedFolder, realFolder } from "./agent-folders";
 import { oneAtATimePerKey } from "./ipc/one-at-a-time";

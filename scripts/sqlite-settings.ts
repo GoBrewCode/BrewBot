@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES } from "@brewbot/contracts/agent-memory-context";
 import type { CrmChange, McpServerConfig } from "@brewbot/contracts/ipc";
-import { AgentMemoryStore } from "../src/backend/agent-memory-store";
 import type { AgentStore } from "../src/backend/agent-store";
 import type { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
@@ -11,6 +10,7 @@ import { CrmSourceStore, type SourcePayment, type SourcePlan } from "../src/back
 import { CrmStore, encodeCrmCursor } from "../src/backend/crm/crm-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
+import { AgentMemoryStore } from "../src/backend/memory/agent-memory-store";
 
 function browser(database: BrewBotDatabase) {
   const profiles = new BrowserProfileStore(database);

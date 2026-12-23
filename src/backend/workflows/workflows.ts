@@ -99,7 +99,7 @@ import type {
 } from "../messaging/messaging-threads";
 import type { AgentProvider } from "../providers/agent-client";
 import { resultText } from "../routine-results/routine-results";
-import type { ReceivedWebhookEvent } from "../routine-store";
+import type { ReceivedWebhookEvent } from "../routines/routine-store";
 import {
   type DiscordOutputPlan,
   discordOutputPlan,

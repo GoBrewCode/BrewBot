@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 import { LATEST_SCHEMA_VERSION } from "../src/backend/brewbot-database-schema";
-import { buildDatabaseAtVersion, openHarnessDatabase } from "../src/backend/migration-harness";
+import { buildDatabaseAtVersion, openHarnessDatabase } from "../src/backend/migration-tests/migration-harness";
 import { completeLines } from "./complete-lines";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 

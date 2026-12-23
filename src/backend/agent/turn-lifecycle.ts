@@ -46,7 +46,7 @@ import { Cause, Deferred, Effect, Exit, Result, Schedule, Schema, Scope } from "
 import type { AgentStore } from "../agent-store";
 import type { BrowserOperationError } from "../browser/browser-effects";
 import type { BrowserDynamicToolHooks } from "../browser/browser-tool-actions";
-import { newAssistantMessage, normalizeCompletionStatus } from "../conversation-snapshots";
+import { newAssistantMessage, normalizeCompletionStatus } from "../conversations/conversation-snapshots";
 import { causeHelpers, reportOriginalFailure } from "../effect-boundary";
 import {
   AUTO_RESULT_KEY_PREFIX,
@@ -57,7 +57,7 @@ import {
   MESSAGING_LANE,
   type ReminderReference,
   type UsageLimitContinuation,
-} from "../mailbox-store";
+} from "../mailbox/mailbox-store";
 import type { McpCallOrigin } from "../mcp/mcp-approval-relay";
 import type { ModelTextMask } from "../mcp/mcp-redaction";
 import { perfCount } from "../perf-probe-hooks";

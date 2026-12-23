@@ -11,11 +11,12 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Cause, Clock, Duration, Effect, Schema } from "effect";
 import type { AgentStore } from "../agent-store";
 import type { ProviderSession } from "../brewbot-database";
-import { mergeConversationSnapshots } from "../conversation-snapshots";
+import { mergeConversationSnapshots } from "../conversations/conversation-snapshots";
+import { compactThreadEvents } from "../conversations/thread-event-compaction-run";
 import { FIRST_RETENTION_PRUNE_CURSOR, type RetentionPruneCursor } from "../database/retention-pruner";
 import { causeHelpers, reportOriginalFailure } from "../effect-boundary";
 import { LineTooLongError } from "../jsonl";
-import type { DeliveryContext, MailboxStore } from "../mailbox-store";
+import type { DeliveryContext, MailboxStore } from "../mailbox/mailbox-store";
 import { type AgentProvider, MissingPiSessionError, RequestTimeoutError } from "../providers/agent-client";
 import { providerSync } from "../providers/provider-client-effects";
 import type { ReadProviderHistory } from "../providers/provider-history";
@@ -24,7 +25,6 @@ import {
   importProviderHistory,
   retiredSessionNeedsHistoryRead,
 } from "../providers/provider-history-import";
-import { compactThreadEvents } from "../thread-event-compaction-run";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { conversationContentSignature } from "./delivery-content";
 import { markIncompleteMediaGeneration } from "./image-generation";

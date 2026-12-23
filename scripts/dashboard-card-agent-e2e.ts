@@ -5,8 +5,8 @@ import { Effect } from "effect";
 import { dashboardToolSchema, runDashboardTool } from "../src/backend/agent/dashboard-tools";
 import { brewBotToolFailure, brewBotToolResult } from "../src/backend/agent/routine-tools";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboard-store";
+import { DashboardRefresher, dashboardCommandEnvironment } from "../src/backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../src/backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type AppServerNotification,

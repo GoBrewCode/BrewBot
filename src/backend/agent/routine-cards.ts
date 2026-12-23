@@ -14,11 +14,11 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import type { AgentRoutineStore } from "../agent-routine-store";
 import type { AgentStore } from "../agent-store";
 import { AgentThreadStore, agentThreadCreationKey, HIDDEN_ROUTINE_THREAD } from "../agent-threads/agent-thread-store";
 import { readCommandResults } from "../database/database-core";
-import type { MailboxStore } from "../mailbox-store";
+import type { MailboxStore } from "../mailbox/mailbox-store";
+import type { AgentRoutineStore } from "../routines/agent-routine-store";
 import type { ConversationRuntime, ConversationTransaction } from "./conversation-runtime";
 import { isNoUpdateAnswer } from "./routine-quiet-runs";
 

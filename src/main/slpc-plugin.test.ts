@@ -6,7 +6,7 @@ import { BUILT_IN_SLPC_PLUGIN_ID } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { afterAll, describe, expect, it } from "vitest";
 import { SLPC_TOOL_DEFINITIONS } from "../backend/agent/slpc-board-tool";
-import { CHANNEL_TOOL_DEFINITIONS } from "../backend/channel-tools";
+import { CHANNEL_TOOL_DEFINITIONS } from "../backend/channels/channel-tools";
 import { PluginLibrary } from "./plugin-library";
 import { inspectSkillMarkdown } from "./skill-package";
 import { slpcPluginRoot } from "./slpc-plugin-root";

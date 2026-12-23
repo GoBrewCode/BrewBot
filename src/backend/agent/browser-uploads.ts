@@ -6,15 +6,15 @@ import { pipeline } from "node:stream/promises";
 import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { Effect, Exit, Fiber, Scope } from "effect";
+import type { BrowserOperationError } from "../browser/browser-effects";
+import { parseBrowserToolArguments } from "../browser/browser-tools";
 import {
   type AttachmentOperationError,
   attachmentCall,
   attachmentFailure,
   attachmentSync,
-} from "../attachment-effects";
-import type { BrowserOperationError } from "../browser/browser-effects";
-import { parseBrowserToolArguments } from "../browser/browser-tools";
-import type { GeneratedAttachmentSource } from "../mailbox-store";
+} from "../mailbox/attachment-effects";
+import type { GeneratedAttachmentSource } from "../mailbox/mailbox-store";
 import type { DynamicToolCallParams, DynamicToolResult } from "../protocol";
 import type { AttachmentSourceScope } from "./attachment-gateway";
 import { BROWSER_TAKEOVER_BLOCKS_TOOLS } from "./prompts";

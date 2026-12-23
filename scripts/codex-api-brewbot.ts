@@ -76,7 +76,7 @@ export async function openbotAttempt(
 ) {
   const { AgentService } = await import("../src/backend/agent-service");
   const { AgentStore } = await import("../src/backend/agent-store");
-  const { MailboxStore } = await import("../src/backend/mailbox-store");
+  const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
   const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
   const temp = await mkdtemp(join(root, "case-"));
   const home = join(temp, "home");

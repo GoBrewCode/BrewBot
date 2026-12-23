@@ -14,10 +14,10 @@ import { QueueEditRejectedError, type QueueEditRequest } from "@brewbot/contract
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentStore } from "../agent-store";
-import type { ChannelAssignment } from "../channel-store";
-import { promptMessage } from "../conversation-snapshots";
+import type { ChannelAssignment } from "../channels/channel-store";
+import { promptMessage } from "../conversations/conversation-snapshots";
 import { causeHelpers } from "../effect-boundary";
-import { type MailboxStore, QUEUE_EDIT_HOLD_MS } from "../mailbox-store";
+import { type MailboxStore, QUEUE_EDIT_HOLD_MS } from "../mailbox/mailbox-store";
 import { decodeRecordResponse } from "../protocol";
 import type { AgentProvider } from "../providers/agent-client";
 import type { ConversationRuntime } from "./conversation-runtime";

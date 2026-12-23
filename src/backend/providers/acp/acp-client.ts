@@ -82,7 +82,7 @@ import {
 } from "../../agent/tool-catalog";
 import { TurnContext } from "../../agent/turn-context";
 import { runCauseEffect } from "../../effect-boundary";
-import { imageMimeTypeOfBytes } from "../../image-size";
+import { imageMimeTypeOfBytes } from "../../mailbox/image-size";
 import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../../mcp/local-mcp-bridge";
 import type { McpToolArguments } from "../../mcp/mcp-probe";
 import {

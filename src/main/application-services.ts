@@ -94,17 +94,15 @@ import {
   systemPreferences,
   webContents,
 } from "electron";
+import { AgentApiKeys } from "../backend/agent/agent-api-keys";
 import { toAgentRemovalFailed } from "../backend/agent/agent-removal";
 import { pasteCodeLoginSupported } from "../backend/agent/cli-code-login";
 import { toHostedSiteOperationFailed } from "../backend/agent/hosted-site-coordinator";
 import { toMcpGatewayFailed } from "../backend/agent/mcp-gateway";
 import { ProviderAccountStore } from "../backend/agent/provider-account-store";
 import { toToolOperationFailed } from "../backend/agent/tool-operation";
-import { AgentApiKeys } from "../backend/agent-api-keys";
 import { AgentDatabaseSupervisor } from "../backend/agent-data/agent-database-supervisor";
 import { AgentTables } from "../backend/agent-data/agent-tables";
-import { AgentMemoryStore } from "../backend/agent-memory-store";
-import { AgentRoutineStore } from "../backend/agent-routine-store";
 import { AgentLifecycleFailed, AgentService } from "../backend/agent-service";
 import { AgentStore } from "../backend/agent-store";
 import { AgentThreadStore } from "../backend/agent-threads/agent-thread-store";
@@ -115,20 +113,26 @@ import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
 import { ChannelPlugins } from "../backend/channel-plugins/channel-plugins";
 import { ChannelPluginStore } from "../backend/channel-plugins/channel-plugins-store";
-import { createConversationSearch } from "../backend/conversation-search";
+import { createConversationSearch } from "../backend/conversations/conversation-search";
+import { TeamChatStore } from "../backend/conversations/team-chat-store";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
 import { CrmError } from "../backend/crm/crm-handle";
 import { stripeSource } from "../backend/crm/crm-stripe";
-import { CustomWidgetRefresher } from "../backend/custom-widget-refresher";
-import { CUSTOM_WIDGET_PICTURES_FOLDER, CUSTOM_WIDGETS_FILE, CustomWidgetStore } from "../backend/custom-widget-store";
-import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../backend/dashboard-pages-store";
-import { DashboardRefresher, dashboardCommandEnvironment } from "../backend/dashboard-refresher";
-import { DASHBOARD_FILE, DashboardStore } from "../backend/dashboard-store";
+import { CustomWidgetRefresher } from "../backend/dashboards/custom-widget-refresher";
+import {
+  CUSTOM_WIDGET_PICTURES_FOLDER,
+  CUSTOM_WIDGETS_FILE,
+  CustomWidgetStore,
+} from "../backend/dashboards/custom-widget-store";
+import { DASHBOARD_PAGES_FILE, DashboardPagesStore } from "../backend/dashboards/dashboard-pages-store";
+import { DashboardRefresher, dashboardCommandEnvironment } from "../backend/dashboards/dashboard-refresher";
+import { DASHBOARD_FILE, DashboardStore } from "../backend/dashboards/dashboard-store";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../backend/library-folders-store";
-import { MailboxStore } from "../backend/mailbox-store";
+import { MailboxStore } from "../backend/mailbox/mailbox-store";
 import { McpOAuth } from "../backend/mcp/mcp-oauth-provider";
 import { microsoftSignIn } from "../backend/mcp/microsoft-mcp-sign-in";
+import { AgentMemoryStore } from "../backend/memory/agent-memory-store";
 import { DiscordConnectFailed, toDiscordConnectFailed } from "../backend/messaging/discord/discord-connect";
 import { discordDriver, downloadDiscordAttachment } from "../backend/messaging/discord/discord-driver";
 import { MessagingOperationFailed, MessagingService } from "../backend/messaging/messaging-service";
@@ -153,17 +157,17 @@ import {
   type RoutineResultsHandle,
   routineResultNoticeEvent,
 } from "../backend/routine-results/routine-results";
+import { AgentRoutineStore } from "../backend/routines/agent-routine-store";
 import { SidebarLayoutStore } from "../backend/sidebar-layout-store";
 import { createSlpcBoard, type SlpcBoardHandle } from "../backend/slpc-board/slpc-board";
 import { slpcGroupPort } from "../backend/slpc-board/slpc-group-port";
 import { StorageUsageScanner, StorageUsageService } from "../backend/storage/storage-usage";
 import { UserFilesBytes } from "../backend/storage/user-files-bytes";
-import { TeamChatStore } from "../backend/team-chat-store";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/vault/password-vault";
 import { passwordVaultRouter } from "../backend/vault/password-vault-router";
-import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../backend/workflow-folders-store";
 import { clearFlatBackground } from "../backend/workflows/flat-background";
 import { workflowFileOwners } from "../backend/workflows/workflow-file-owners";
+import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../backend/workflows/workflow-folders-store";
 import { WorkflowGitHubStore } from "../backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../backend/workflows/workflow-store";
