@@ -17,7 +17,7 @@ import {
 } from "../../backend/agent/video-reader";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { agentLaunchPath } from "../../backend/providers/cli";
-import { downloadArchive } from "../onepassword-cli-installer";
+import { downloadArchive } from "../password-managers/onepassword-cli-installer";
 import type { RuntimeTarget } from "../providers/provider-runtime-descriptors";
 import { fileResponse } from "./file-response";
 

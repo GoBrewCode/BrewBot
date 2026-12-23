@@ -50,8 +50,8 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { VaultService } = await import("../src/main/vault-service");
-const { VaultStore } = await import("../src/main/vault-store");
+const { VaultService } = await import("../src/main/vault/vault-service");
+const { VaultStore } = await import("../src/main/vault/vault-store");
 
 type StepStatus = "pending" | "inProgress" | "completed";
 

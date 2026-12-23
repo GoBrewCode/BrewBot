@@ -869,8 +869,8 @@ retry after a restart under the existing missed run policy.
 
 ## Routine calendar feed
 
-`src/main/routine-feed-server.ts` is a loopback HTTP listener that serves the routines of this
-computer as an iCalendar feed (`src/main/routine-feed-ics.ts`) for Server Settings > Routines. It
+`src/main/routines/routine-feed-server.ts` is a loopback HTTP listener that serves the routines of this
+computer as an iCalendar feed (`src/main/routines/routine-feed-ics.ts`) for Server Settings > Routines. It
 runs only after the user makes a feed URL, and binds `127.0.0.1`. The URL is
 `/routines/<token>.ics`, with an optional `?agent=<id>`: a calendar app cannot send a header, so the
 token is in the path. `<userData>/openbot-routine-feed-v1.json` keeps the token, encrypted with the
@@ -978,7 +978,7 @@ changed, on this computer and on a joined host.
   GitHub run blocks only its own issue or pull request: a second event for the same item waits, and
   events for other items run at the same time. Schedule and webhook triggers keep one open run per
   workflow. A GitHub output (`github-output.ts`) changes GitHub as the App's bot through
-  `src/main/github-rest.ts`, with 10 actions. "Agent chooses" asks a model to choose labels or a
+  `src/main/github/github-rest.ts`, with 10 actions. "Agent chooses" asks a model to choose labels or a
   person from the repository's own lists, and drops other values. `workflow_github_actions` keeps
   each change, so a restart does not post a comment, review or issue again. When a Discord mention
   started the run, a new issue or a comment links the files of the mention and of the message that it

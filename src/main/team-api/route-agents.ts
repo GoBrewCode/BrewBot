@@ -46,7 +46,7 @@ import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../../backen
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseSidebarLayoutAction } from "../ipc/agent-inputs";
 import type { ModelVisibility } from "../providers/model-visibility";
-import { VaultInputError } from "../vault-inputs";
+import { VaultInputError } from "../vault/vault-inputs";
 import type {
   TeamApiAgents,
   TeamApiDashboard,

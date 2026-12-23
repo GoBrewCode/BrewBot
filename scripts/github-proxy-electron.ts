@@ -8,8 +8,8 @@ import { Effect, Exit } from "effect";
 import { app, protocol, type Session, session } from "electron";
 import { GITHUB_TOOL_SERVER_NETWORK_FAILURE } from "../src/backend/mcp/mcp-probe";
 import { sessionFetch } from "../src/main/account/session-fetch";
-import { GitHubDeviceFlowError, requestGitHubDeviceCode } from "../src/main/github-device-flow";
-import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
+import { GitHubDeviceFlowError, requestGitHubDeviceCode } from "../src/main/github/github-device-flow";
+import { GitHubMcpProxy } from "../src/main/github/github-mcp-proxy";
 import { argument, fixturePaths } from "./electron-fixture";
 
 const { fixtureRoot, reportPath } = fixturePaths();

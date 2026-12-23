@@ -62,8 +62,6 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import type { BrowserPictureInPicture } from "../browser/browser-picture-in-picture";
 import type { BrowserViewClient } from "../browser/browser-view-client";
 import type { DetachedBrowserWindow } from "../browser/detached-browser-window";
-import { isBrowserSignedInPage } from "../browser-sign-in-page";
-import type { LocalSignInWindows } from "../local-sign-in-window";
 import {
   decodeBrowserControlState,
   decodeBrowserDisplayState,
@@ -73,6 +71,8 @@ import {
 } from "../remote-device-decoding";
 import { acceptEmpty, decodeVoid } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
+import { isBrowserSignedInPage } from "../sign-in/browser-sign-in-page";
+import type { LocalSignInWindows } from "../sign-in/local-sign-in-window";
 import {
   parseBrowserBounds,
   parseBrowserNavigate,

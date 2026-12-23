@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { Effect, Result } from "effect";
 import { ImapFlow } from "imapflow";
 import { createEmailService } from "../src/main/email/email-service";
-import { createGitHubRest } from "../src/main/github-rest";
+import { createGitHubRest } from "../src/main/github/github-rest";
 
 const output = resolve(import.meta.dirname, "../.brewbot-build/follow-up-sources-e2e");
 mkdirSync(output, { recursive: true });

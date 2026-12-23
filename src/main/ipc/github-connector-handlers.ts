@@ -14,7 +14,7 @@ import type { TeamCurrentCapability } from "@brewbot/contracts/team-protocol/cur
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { GitHubConnectorService } from "../github-connector-service";
+import type { GitHubConnectorService } from "../github/github-connector-service";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

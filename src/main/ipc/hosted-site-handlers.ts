@@ -7,7 +7,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { type BrowserWindow, dialog, type OpenDialogOptions } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { HostedSiteDesktopService } from "../hosted-site-service";
+import type { HostedSiteDesktopService } from "../dashboards/hosted-site-service";
 import { acceptEmpty, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

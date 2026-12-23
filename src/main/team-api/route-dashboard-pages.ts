@@ -11,7 +11,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { DashboardPageChangeRefused } from "../../backend/dashboards/dashboard-pages-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { DashboardPagePublishUnavailable } from "../dashboard-pages-service";
+import { DashboardPagePublishUnavailable } from "../dashboards/dashboard-pages-service";
 import type { TeamApiDashboardPages } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

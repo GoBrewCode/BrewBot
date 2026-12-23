@@ -40,11 +40,11 @@ const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { agentWebhookRoutineWriter, HostEventsService, hostAgentWebhookKeys } = await import(
-  "../src/main/host-events-service"
+  "../src/main/host-events/host-events-service"
 );
 const { AgentApiKeys } = await import("../src/backend/agent/agent-api-keys");
-const { VaultService } = await import("../src/main/vault-service");
-const { VaultStore } = await import("../src/main/vault-store");
+const { VaultService } = await import("../src/main/vault/vault-service");
+const { VaultStore } = await import("../src/main/vault/vault-store");
 
 const RELAY_ORIGIN = "https://signal.example.test";
 const CALL_MARK = "WEBHOOK-CALL";

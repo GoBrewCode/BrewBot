@@ -13,7 +13,7 @@ import {
   type McpOAuthRecord,
   mcpOAuthRecordSchema,
 } from "../src/backend/mcp/mcp-oauth-provider";
-import { MCP_OAUTH_REDIRECT_PORT, startMcpOAuthRedirectServer } from "../src/main/mcp-oauth-redirect-server";
+import { MCP_OAUTH_REDIRECT_PORT, startMcpOAuthRedirectServer } from "../src/main/sign-in/mcp-oauth-redirect-server";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".brewbot-build/mcp-sign-in-https-relay-e2e");

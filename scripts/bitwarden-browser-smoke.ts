@@ -7,7 +7,7 @@ import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { VaultLogin } from "../src/backend/vault/password-vault";
 import { passwordVaultRouter } from "../src/backend/vault/password-vault-router";
-import { BitwardenConnectorService } from "../src/main/bitwarden-connector-service";
+import { BitwardenConnectorService } from "../src/main/password-managers/bitwarden-connector-service";
 import { waitForPresentedFrame } from "./browser-smoke-frames";
 
 const ORIGIN = "https://authentication.openbot.test";

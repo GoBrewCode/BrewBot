@@ -28,7 +28,7 @@ const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { HostAnalytics } = await import("../src/main/analytics/analytics");
-const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events-service");
+const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events/host-events-service");
 const { webhookFailureCode } = await import("../src/renderer/src/webhook-failure-code");
 
 const RELAY_ORIGIN = "https://signal.example.test";

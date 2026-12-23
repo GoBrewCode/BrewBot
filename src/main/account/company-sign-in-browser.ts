@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { Deferred, Effect, Schema } from "effect";
 import type { LanguageService } from "../app-settings/language-service";
-import { startLoopbackCallbackServer } from "../loopback-callback-server";
+import { startLoopbackCallbackServer } from "../sign-in/loopback-callback-server";
 
 const COMPANY_SIGN_IN_PATH = "/company-sign-in";
 const COMPANY_SIGN_IN_WAIT_MS = 10 * 60_000;

@@ -1,5 +1,5 @@
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { LinkAccountService } from "../link-account-service";
+import type { LinkAccountService } from "../wallets/link-account-service";
 import { handler, type IpcGroupHandlers } from "./define-ipc-group";
 
 export interface LinkAccountIpcDependencies {

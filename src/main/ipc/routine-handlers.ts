@@ -91,7 +91,6 @@ import { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
-import { localRoutineCalendarSource, localWorkflowCalendar } from "../local-routine-calendar";
 import {
   decodeAgentSummaries,
   decodeRoutine,
@@ -102,6 +101,7 @@ import {
 import { acceptEmpty, decodeVoid } from "../remote-host-decoding";
 import type { RemoteServerManager } from "../remote-server-manager";
 import type { RemoteWorkflowError } from "../remote-service-effects";
+import { localRoutineCalendarSource, localWorkflowCalendar } from "../routines/local-routine-calendar";
 import {
   parseAgentId,
   parseDeleteRoutine,

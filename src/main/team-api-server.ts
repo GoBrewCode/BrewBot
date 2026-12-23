@@ -560,7 +560,7 @@ import { StoredStateFailure } from "../backend/storage/stored-state-effects";
 import { agentAccessLevel } from "./agents/agent-access-store";
 import { LifecycleGate } from "./lifecycle-gate";
 import { listenLoopback } from "./listen-loopback";
-import { mcpAccessLevel } from "./mcp-access-store";
+import { mcpAccessLevel } from "./mcp/mcp-access-store";
 import { findT3Code } from "./providers/t3-code-finder";
 import { RemoteScreenError } from "./remote-screen-gateway";
 import { RemoteWorkflowError, remoteCall, toRemoteWorkflowError } from "./remote-service-effects";

@@ -17,7 +17,7 @@ import {
 import { WEBHOOK_TESTS_CAPABILITY, WEBHOOK_TESTS_ROUTES } from "@brewbot/contracts/team-protocol/webhook-tests-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { type HostEventsApi, HostEventsFailure, hostEventsFailureMessage } from "../host-events-api";
+import { type HostEventsApi, HostEventsFailure, hostEventsFailureMessage } from "../host-events/host-events-api";
 import {
   parseEventRoutineRef,
   parseListEventActivity,
@@ -26,7 +26,7 @@ import {
   parseSaveEventRoutine,
   parseSetWebhookSecret,
   parseWebhookDomainSettings,
-} from "../host-events-inputs";
+} from "../host-events/host-events-inputs";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { readJson, requireAdmin, requireReleasedSchedule } from "./request-helpers";

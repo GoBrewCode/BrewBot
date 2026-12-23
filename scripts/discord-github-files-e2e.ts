@@ -15,7 +15,7 @@ import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
-import { createGitHubRest } from "../src/main/github-rest";
+import { createGitHubRest } from "../src/main/github/github-rest";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/discord-github-files-e2e");
 const CONNECTION = "messaging-discord-files-e2e";

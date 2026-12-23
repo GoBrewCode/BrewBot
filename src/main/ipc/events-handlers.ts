@@ -66,7 +66,7 @@ import {
 } from "@brewbot/team-client/team-api-requests";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { HostEventsApi, HostEventsFailure } from "../host-events-api";
+import type { HostEventsApi, HostEventsFailure } from "../host-events/host-events-api";
 import {
   parseEventRoutineRef,
   parseListEventActivity,
@@ -75,7 +75,7 @@ import {
   parseLocalSaveEventRoutine,
   parseSetWebhookSecret,
   parseWebhookDomainSettings,
-} from "../host-events-inputs";
+} from "../host-events/host-events-inputs";
 import { acceptEmpty, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

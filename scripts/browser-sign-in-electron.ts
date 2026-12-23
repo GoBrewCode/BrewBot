@@ -6,7 +6,7 @@ import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow, session, type WebContents, webContents } from "electron";
 import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { LocalSignInWindows } from "../src/main/local-sign-in-window";
+import { LocalSignInWindows } from "../src/main/sign-in/local-sign-in-window";
 import {
   argument,
   destroyFixture,

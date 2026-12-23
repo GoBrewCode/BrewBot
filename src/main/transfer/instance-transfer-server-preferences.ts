@@ -24,13 +24,13 @@ import {
 import { isBoolean, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
-import { type GoogleAppsState, parseGoogleAppsState } from "../google-apps-allowance";
 import {
   parseAgentDefaults,
   parseAgentMemoryLimitPreference,
   parseBusyMessageModePreference,
   parseMemoryReviewPreference,
 } from "../ipc/app-inputs";
+import { type GoogleAppsState, parseGoogleAppsState } from "../mcp/google-apps-allowance";
 import { parseServerPersonality } from "../preferences/server-personality-preference-store";
 import { parseServerSharedInstructions } from "../preferences/server-shared-instructions-preference-store";
 import { parseServerTimezone } from "../preferences/server-timezone-preference-store";

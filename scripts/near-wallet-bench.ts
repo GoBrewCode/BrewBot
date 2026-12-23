@@ -7,9 +7,9 @@ import { createAgentApi } from "@near-intents-agent-api/sdk";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import type { NearPaymentRequest } from "../src/backend/vault/near-wallet";
-import { NearWalletService } from "../src/main/near-wallet-service";
-import { NearOwnerSigning } from "../src/main/near-wallet-signing";
-import { NearWalletStore } from "../src/main/near-wallet-store";
+import { NearWalletService } from "../src/main/wallets/near-wallet-service";
+import { NearOwnerSigning } from "../src/main/wallets/near-wallet-signing";
+import { NearWalletStore } from "../src/main/wallets/near-wallet-store";
 import {
   FakeAgentApi,
   KeyedNearGateway,

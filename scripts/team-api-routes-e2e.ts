@@ -950,8 +950,8 @@ import {
   type BitwardenCliRunner,
   BitwardenConnectorService,
   BitwardenKeyIdBackfillError,
-} from "../src/main/bitwarden-connector-service";
-import { BitwardenConnectorStore } from "../src/main/bitwarden-connector-store";
+} from "../src/main/password-managers/bitwarden-connector-service";
+import { BitwardenConnectorStore } from "../src/main/password-managers/bitwarden-connector-store";
 import { createBrowserProfileService } from "../src/main/browser/browser-profile-service";
 import { BrowsingMemoryPreferenceStore } from "../src/main/preferences/browsing-memory-preference-store";
 import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
@@ -980,19 +980,19 @@ import {
 } from "../src/main/preferences/context-compaction-sizes-preference-store";
 import { createCustomProviderChanges } from "../src/main/providers/custom-provider-changes";
 import { CustomProviderStore } from "../src/main/providers/custom-provider-store";
-import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboard-page-publisher";
-import { withPageTheme } from "../src/main/dashboard-page-static";
-import { DashboardPagesService } from "../src/main/dashboard-pages-service";
-import { DashboardService } from "../src/main/dashboard-service";
+import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboards/dashboard-page-publisher";
+import { withPageTheme } from "../src/main/dashboards/dashboard-page-static";
+import { DashboardPagesService } from "../src/main/dashboards/dashboard-pages-service";
+import { DashboardService } from "../src/main/dashboards/dashboard-service";
 import { createEmailService } from "../src/main/email/email-service";
 import { githubSkillSource } from "../src/main/skills/github-skill-source";
-import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/google-apps-allowance";
+import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/mcp/google-apps-allowance";
 import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/preferences/host-agent-limit-preference-store";
-import type { HostEventsApi } from "../src/main/host-events-api";
+import type { HostEventsApi } from "../src/main/host-events/host-events-api";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "../src/main/host-signal-home";
 import { HostTurnLimitsPreferenceStore } from "../src/main/preferences/host-turn-limits-preference-store";
 import { HostVoiceModelService, type VoiceModels } from "../src/main/voice/host-voice-model";
-import { HostedSiteFailure } from "../src/main/hosted-site-service";
+import { HostedSiteFailure } from "../src/main/dashboards/hosted-site-service";
 import {
   INSTANCE_TRANSFER_FORMAT,
   INSTANCE_TRANSFER_MANIFEST,
@@ -1007,8 +1007,8 @@ import {
 } from "../src/main/preferences/media-approval-credits-preference-store";
 import { MemoryReviewPreferenceStore } from "../src/main/preferences/memory-review-preference-store";
 import { ModelReleaseCatalog, ModelVisibility } from "../src/main/providers/model-visibility";
-import { NearOperationError } from "../src/main/near-wallet-effects";
-import { NearMemberSigning } from "../src/main/near-wallet-service";
+import { NearOperationError } from "../src/main/wallets/near-wallet-effects";
+import { NearMemberSigning } from "../src/main/wallets/near-wallet-service";
 import { NotificationRulesStore } from "../src/main/notifications/notification-rules-store";
 import type { PasswordManagerDriver } from "../src/main/password-managers/driver";
 import { PasswordManagersService } from "../src/main/password-managers/password-managers-service";
@@ -1051,9 +1051,9 @@ import type { TeamApiGeminiLiveVoice } from "../src/main/team-api/route-gemini-l
 import { peerSidebarPins } from "../src/main/team-api/route-sidebar-pins";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
-import { VaultInputError } from "../src/main/vault-inputs";
-import { VaultService } from "../src/main/vault-service";
-import { VaultStore } from "../src/main/vault-store";
+import { VaultInputError } from "../src/main/vault/vault-inputs";
+import { VaultService } from "../src/main/vault/vault-service";
+import { VaultStore } from "../src/main/vault/vault-store";
 import { createVoiceAudioPreferenceStore, voiceAudioControl } from "../src/main/voice/voice-audio-preference-store";
 import { VoiceOperationError } from "../src/main/voice/voice-model-service";
 import { visibleWatchChannels } from "../src/main/watch/watch-relay-commands";

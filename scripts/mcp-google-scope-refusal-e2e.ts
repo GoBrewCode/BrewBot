@@ -18,7 +18,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord, mcpOAuthAccountKey } from "../src/backend/mcp/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
-import { googleSignIn } from "../src/main/google-token-broker";
+import { googleSignIn } from "../src/main/mcp/google-token-broker";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-scope-refusal-e2e");
 const GMAIL = "https://gmailmcp.googleapis.com/mcp/v1";

@@ -30,7 +30,7 @@ import {
 import { copiedTransferUpload } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { GoogleAppsState } from "../src/main/google-apps-allowance";
+import type { GoogleAppsState } from "../src/main/mcp/google-apps-allowance";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/instance-transfer-everything-e2e");
@@ -58,7 +58,7 @@ const { LocalSkillLibrary } = await import("../src/main/skills/local-skill-libra
 const { WorkflowStore } = await import("../src/backend/workflows/workflow-store");
 const { workflowScheduleDueAt } = await import("../src/backend/workflows/workflow-triggers");
 const { telegramTriggerMatches } = await import("../src/backend/workflows/telegram-matching");
-const { HostEventsService } = await import("../src/main/host-events-service");
+const { HostEventsService } = await import("../src/main/host-events/host-events-service");
 
 const HISTORY_MARK = "the blue notebook is on the second shelf";
 

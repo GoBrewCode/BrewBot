@@ -151,7 +151,7 @@ import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/
 import { createEmailService } from "../src/main/email/email-service";
 import { LibraryFoldersService } from "../src/main/files/library-folders-service";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import { createWorkflowFileExporter } from "../src/main/workflow-file-export";
+import { createWorkflowFileExporter } from "../src/main/workflows/workflow-file-export";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-team-api-e2e");
 let sunraSignedIn = false;

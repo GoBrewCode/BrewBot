@@ -30,7 +30,7 @@ process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { DashboardPagesStore } = await import("../src/backend/dashboards/dashboard-pages-store");
-const { DashboardPagesService } = await import("../src/main/dashboard-pages-service");
+const { DashboardPagesService } = await import("../src/main/dashboards/dashboard-pages-service");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");

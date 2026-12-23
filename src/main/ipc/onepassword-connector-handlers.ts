@@ -13,7 +13,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { OnePasswordConnectorService } from "../onepassword-connector-service";
+import type { OnePasswordConnectorService } from "../password-managers/onepassword-connector-service";
 import type { ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import type { RemoteWorkflowError } from "../remote-service-effects";

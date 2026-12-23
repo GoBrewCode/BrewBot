@@ -13,7 +13,7 @@ import { Cause, Effect, Fiber } from "effect";
 import type { ResponseDecoder } from "./remote-host-decoding";
 import type { RemoteRequestInit } from "./remote-server-client";
 import { RemoteWorkflowError, remoteCall, remoteDecode } from "./remote-service-effects";
-import { type SignInRelayClient, signInRelayRemote } from "./sign-in-relay-client";
+import { type SignInRelayClient, signInRelayRemote } from "./sign-in/sign-in-relay-client";
 
 const logger = createBrewBotLogger("message-link-relay");
 

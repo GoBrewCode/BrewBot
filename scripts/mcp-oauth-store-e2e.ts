@@ -16,7 +16,7 @@ import {
   normalizeResource,
 } from "../src/backend/mcp/mcp-oauth-provider";
 import type { SecretCipher } from "../src/main/credentials/provider-credential-store";
-import { McpOAuthStore } from "../src/main/mcp-oauth-store";
+import { McpOAuthStore } from "../src/main/mcp/mcp-oauth-store";
 import { writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-oauth-store-e2e");

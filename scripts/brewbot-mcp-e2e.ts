@@ -13,10 +13,10 @@ import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { callMcpServerTool, inspectMcpServer, type McpToolArguments } from "../src/backend/mcp/mcp-probe";
 import { NO_MCP_TOOL_RUNTIMES } from "../src/backend/mcp/mcp-provider-shapes";
-import { digest } from "../src/main/brewbot-mcp-access";
-import { OpenBotMcpServer } from "../src/main/brewbot-mcp-server";
-import type { OpenBotMcpOptions } from "../src/main/brewbot-mcp-tools";
 import { listenLoopbackExact } from "../src/main/listen-loopback";
+import { digest } from "../src/main/mcp/brewbot-mcp-access";
+import { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
+import type { OpenBotMcpOptions } from "../src/main/mcp/brewbot-mcp-tools";
 
 function checkPublishedPatterns(schema: unknown) {
   if (!schema || typeof schema !== "object") return;

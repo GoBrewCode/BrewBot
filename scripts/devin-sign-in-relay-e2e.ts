@@ -17,7 +17,7 @@ import { SIGN_IN_RELAY_CAPABILITY, SIGN_IN_RELAY_ROUTES } from "@brewbot/contrac
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { startAcpAuthentication } from "../src/backend/providers/acp/acp-sign-in";
-import { SignInRelayHost } from "../src/main/sign-in-relay-host";
+import { SignInRelayHost } from "../src/main/sign-in/sign-in-relay-host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/devin-sign-in-relay-e2e");
 const MEMBER = "member-1";

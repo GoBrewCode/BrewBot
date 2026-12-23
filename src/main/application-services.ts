@@ -276,10 +276,6 @@ import {
 } from "./app-windows/main-window";
 import { PointerForwardingGate } from "./app-windows/pointer-forwarding-gate";
 import { ScreenAskWindowController } from "./app-windows/screen-ask-window";
-import { managedBitwardenCli } from "./bitwarden-cli-installer";
-import { BitwardenConnectorService } from "./bitwarden-connector-service";
-import { BitwardenConnectorStore } from "./bitwarden-connector-store";
-import { OpenBotMcpServer } from "./brewbot-mcp-server";
 import { BrowserDockOverlay } from "./browser/browser-dock-overlay";
 import { BrowserEgressClient } from "./browser/browser-egress-client";
 import { BrowserEgressHost } from "./browser/browser-egress-host";
@@ -335,9 +331,10 @@ import type { SecretStorageCipher } from "./credentials/secret-storage-cipher";
 import { type AcpRegistry, createAcpRegistry } from "./custom-agents/acp-registry";
 import { type CustomAgentChanges, createCustomAgentChanges } from "./custom-agents/custom-agent-changes";
 import { CUSTOM_AGENTS_FILE, CustomAgentStore } from "./custom-agents/custom-agent-store";
-import { DASHBOARD_PAGE_PUBLISH_FOLDER, DashboardPagePublisher } from "./dashboard-page-publisher";
-import { DashboardPagesService } from "./dashboard-pages-service";
-import { DashboardService } from "./dashboard-service";
+import { DASHBOARD_PAGE_PUBLISH_FOLDER, DashboardPagePublisher } from "./dashboards/dashboard-page-publisher";
+import { DashboardPagesService } from "./dashboards/dashboard-pages-service";
+import { DashboardService } from "./dashboards/dashboard-service";
+import { HostedSiteDesktopService } from "./dashboards/hosted-site-service";
 import { MCP_OAUTH_REDIRECT_URL } from "./deep-link-router";
 import { shouldAutoStartHost } from "./development/development-profile";
 import {
@@ -370,20 +367,21 @@ import { AttachmentPreviews } from "./files/attachment-previews";
 import { ChatVisualPreviewer } from "./files/chat-visual-preview";
 import { LibraryFoldersService } from "./files/library-folders-service";
 import { VideoReader } from "./files/video-reader";
-import { githubAppConfig } from "./github-connector-config";
-import { GitHubConnectorService } from "./github-connector-service";
-import { GitHubConnectorStore } from "./github-connector-store";
-import { GitHubRelay, receiveGitHubDelivery } from "./github-relay";
-import { createGitHubRest, type WorkflowGitHubDirectory, workflowGitHubDirectory } from "./github-rest";
-import { GoogleAppsAllowance, type GoogleAppsUsageControl, googleAppsCreditsClient } from "./google-apps-allowance";
-import { googleSignIn } from "./google-token-broker";
-import { HostEventsRuntime } from "./host-events-runtime";
+import { githubAppConfig } from "./github/github-connector-config";
+import { GitHubConnectorService } from "./github/github-connector-service";
+import { GitHubConnectorStore } from "./github/github-connector-store";
+import { GitHubRelay, receiveGitHubDelivery } from "./github/github-relay";
+import { createGitHubRest, type WorkflowGitHubDirectory, workflowGitHubDirectory } from "./github/github-rest";
+import { HostEventsRuntime } from "./host-events/host-events-runtime";
 import {
   agentWebhookRoutineWriter,
   HostEventsService,
   hostAgentWebhookKeys,
   type WebhookDeliveryReport,
-} from "./host-events-service";
+} from "./host-events/host-events-service";
+import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./host-events/webhook-domain";
+import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./host-events/webhook-event-files";
+import { WebhookRelay } from "./host-events/webhook-relay";
 import { HostLiveConnection, sendLiveActivityWithFallback } from "./host-live-connection";
 import { HostService, isHostRemovedRefusal } from "./host-service";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "./host-signal-home";
@@ -395,11 +393,7 @@ import {
 } from "./hosted-server-bootstrap";
 import { HostedServerDesktopService, withHostingDeveloperKey } from "./hosted-server-service";
 import { HostedServerStartRetry } from "./hosted-server-start-retry";
-import { HostedSiteDesktopService } from "./hosted-site-service";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
-import { LinkAccountService } from "./link-account-service";
-import { LinkAccountStore } from "./link-account-store";
-import { localRoutineFeedDocument } from "./local-routine-calendar";
 import {
   formatLocalServerMembersRequest,
   type LocalServerChildEnvironment,
@@ -411,28 +405,19 @@ import {
 import { DefaultServer } from "./local-servers/default-server";
 import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
-import { LocalSignInPages } from "./local-sign-in-pages";
-import { LocalSignInWindows } from "./local-sign-in-window";
+import { OpenBotMcpServer } from "./mcp/brewbot-mcp-server";
+import { GoogleAppsAllowance, type GoogleAppsUsageControl, googleAppsCreditsClient } from "./mcp/google-apps-allowance";
+import { googleSignIn } from "./mcp/google-token-broker";
 import {
   MCP_ACCESS_FILE,
   type McpAccessControl,
   McpAccessStore,
   mcpAgentsOnlyAdded,
   sameMcpAgents,
-} from "./mcp-access-store";
-import { McpHostSignIns } from "./mcp-host-sign-ins";
-import { McpOAuthProxySettingsFile } from "./mcp-oauth-proxy-store";
-import {
-  MCP_OAUTH_REDIRECT_PATHS,
-  MCP_OAUTH_REDIRECT_PORT,
-  startMcpOAuthRedirectServer,
-} from "./mcp-oauth-redirect-server";
-import { McpOAuthStore } from "./mcp-oauth-store";
-import { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } from "./mcp-server-owners-store";
-import { createNearIntentsGateway } from "./near-intents-gateway";
-import { NearWalletService } from "./near-wallet-service";
-import { NEAR_PASSKEY_WALLET_ORIGIN, NearOwnerSigning, nearPasskeyPageOrigin } from "./near-wallet-signing";
-import { NearWalletStore } from "./near-wallet-store";
+} from "./mcp/mcp-access-store";
+import { McpOAuthProxySettingsFile } from "./mcp/mcp-oauth-proxy-store";
+import { McpOAuthStore } from "./mcp/mcp-oauth-store";
+import { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } from "./mcp/mcp-server-owners-store";
 import {
   desktopRulesAgentEventLevel,
   desktopShowsAgentEvent,
@@ -442,10 +427,13 @@ import { NotificationPreferenceStore } from "./notifications/notification-prefer
 import { NotificationRulesStore } from "./notifications/notification-rules-store";
 import { PushNotificationStore } from "./notifications/push-notification-store";
 import { DESKTOP_USE_MS } from "./notifications/push-notifications";
-import { OnePasswordConnectorService } from "./onepassword-connector-service";
-import { OnePasswordConnectorStore } from "./onepassword-connector-store";
-import { routeOnePasswordFetchThroughSession } from "./onepassword-fetch";
+import { managedBitwardenCli } from "./password-managers/bitwarden-cli-installer";
+import { BitwardenConnectorService } from "./password-managers/bitwarden-connector-service";
+import { BitwardenConnectorStore } from "./password-managers/bitwarden-connector-store";
 import { EncryptedRecordStore } from "./password-managers/encrypted-record-store";
+import { OnePasswordConnectorService } from "./password-managers/onepassword-connector-service";
+import { OnePasswordConnectorStore } from "./password-managers/onepassword-connector-store";
+import { routeOnePasswordFetchThroughSession } from "./password-managers/onepassword-fetch";
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
@@ -544,7 +532,6 @@ import {
 import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
 import { ProcessLauncher } from "./process-launcher";
-import { ProviderHostSignIns } from "./provider-host-sign-ins";
 import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
 import { CustomProviderStore } from "./providers/custom-provider-store";
 import { HermesInstaller } from "./providers/hermes-installer";
@@ -580,8 +567,9 @@ import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-eff
 import { RemoteSessionCache } from "./remote-session-cache";
 import { remoteSyncProfileFile } from "./remote-sync-profile-file";
 import { sendToRenderer } from "./renderer-ipc";
-import { RoutineFeedServer } from "./routine-feed-server";
-import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold } from "./routine-hold-file";
+import { localRoutineFeedDocument } from "./routines/local-routine-calendar";
+import { RoutineFeedServer } from "./routines/routine-feed-server";
+import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold } from "./routines/routine-hold-file";
 import { selectedText, watchSelectedText } from "./selected-text/selected-text";
 import { SelectionSpeech } from "./selected-text/selection-speech";
 import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./server-audit-store";
@@ -593,8 +581,18 @@ import {
   configureAttachmentProtocol,
   configureServerLogoProtocols,
 } from "./session-configuration";
-import { SignInRelayClient } from "./sign-in-relay-client";
-import { agentPrintedLink, SignInRelayHost } from "./sign-in-relay-host";
+import { LocalSignInPages } from "./sign-in/local-sign-in-pages";
+import { LocalSignInWindows } from "./sign-in/local-sign-in-window";
+import { McpHostSignIns } from "./sign-in/mcp-host-sign-ins";
+import {
+  MCP_OAUTH_REDIRECT_PATHS,
+  MCP_OAUTH_REDIRECT_PORT,
+  startMcpOAuthRedirectServer,
+} from "./sign-in/mcp-oauth-redirect-server";
+import { ProviderHostSignIns } from "./sign-in/provider-host-sign-ins";
+import { SignInRelayClient } from "./sign-in/sign-in-relay-client";
+import { agentPrintedLink, SignInRelayHost } from "./sign-in/sign-in-relay-host";
+import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./sign-in/slack-dev-callback-server";
 import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
 import { githubSkillSource } from "./skills/github-skill-source";
 import { localSkillLearner } from "./skills/local-skill-learner";
@@ -605,7 +603,6 @@ import { PluginCatalogService } from "./skills/plugin-catalog-service";
 import { PluginLibrary } from "./skills/plugin-library";
 import { SkillMarketplaceService } from "./skills/skill-marketplace-service";
 import { slpcPluginRoot } from "./skills/slpc-plugin-root";
-import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
 import { whileDatabaseCheckWindowShows } from "./startup/database-check-window";
 import type { UncleanExitProperties } from "./startup/run-marker";
 import { takeSkippedDatabaseHostCheck } from "./startup/start-attempts";
@@ -659,8 +656,8 @@ import {
   UpdateService,
 } from "./updates/update-service";
 import { listSiblingBrewBotInstances } from "./updates/update-sibling-instances";
-import { VaultService } from "./vault-service";
-import { VaultStore } from "./vault-store";
+import { VaultService } from "./vault/vault-service";
+import { VaultStore } from "./vault/vault-store";
 import { geminiLiveHost } from "./voice/gemini-live-host";
 import { createMeetModels, HostVoiceModelService, transcribeMeet } from "./voice/host-voice-model";
 import { SpeechPreferenceStore } from "./voice/speech-preference-store";
@@ -692,16 +689,19 @@ import { spawnVoiceSpeechHost } from "./voice/voice-speech-host-process";
 import { VoiceSpeechService } from "./voice/voice-speech-service";
 import { spawnVoiceTranscriptionHost } from "./voice/voice-transcription-host-process";
 import { VoiceTranscriptionService } from "./voice/voice-transcription-service";
+import { LinkAccountService } from "./wallets/link-account-service";
+import { LinkAccountStore } from "./wallets/link-account-store";
+import { createNearIntentsGateway } from "./wallets/near-intents-gateway";
+import { NearWalletService } from "./wallets/near-wallet-service";
+import { NEAR_PASSKEY_WALLET_ORIGIN, NearOwnerSigning, nearPasskeyPageOrigin } from "./wallets/near-wallet-signing";
+import { NearWalletStore } from "./wallets/near-wallet-store";
 import { visibleWatchChannels, WatchRelayCommands } from "./watch/watch-relay-commands";
 import { createWatchRelayWantedStore, loadWatchRelayKey } from "./watch/watch-relay-key";
 import { WatchRelayService } from "./watch/watch-relay-service";
 import { WatchWidgetPushFailure, WatchWidgetPushService } from "./watch/watch-widget-push";
-import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./webhook-domain";
-import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./webhook-event-files";
-import { WebhookRelay } from "./webhook-relay";
-import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflow-file-export";
-import { WorkflowFoldersService } from "./workflow-folders-service";
-import { sizeWorkflowPicture } from "./workflow-picture-size";
+import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflows/workflow-file-export";
+import { WorkflowFoldersService } from "./workflows/workflow-folders-service";
+import { sizeWorkflowPicture } from "./workflows/workflow-picture-size";
 
 const logger = createBrewBotLogger("application-services");
 const SETUP_FILE = "openbot-setup-v2.json";

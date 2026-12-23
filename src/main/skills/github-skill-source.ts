@@ -19,7 +19,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Schema } from "effect";
 import { zipSync } from "fflate";
 import { causeHelpers } from "../../backend/effect-boundary";
-import { GITHUB_REQUEST_TIMEOUT_MS, type GitHubFetch } from "../github-device-flow";
+import { GITHUB_REQUEST_TIMEOUT_MS, type GitHubFetch } from "../github/github-device-flow";
 import {
   inspectSkillMarkdown,
   isUnsafeArchivePath,

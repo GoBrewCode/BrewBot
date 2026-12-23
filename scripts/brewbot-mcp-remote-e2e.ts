@@ -7,8 +7,8 @@ import { join, resolve } from "node:path";
 import { Effect } from "effect";
 import { z } from "zod";
 import { grantSchema } from "../src/backend/agent/mcp-task-access";
-import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "../src/main/brewbot-mcp-remote";
 import { listenLoopbackExact } from "../src/main/listen-loopback";
+import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "../src/main/mcp/brewbot-mcp-remote";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/brewbot-mcp-remote-e2e");
 

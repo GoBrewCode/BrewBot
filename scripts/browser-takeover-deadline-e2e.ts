@@ -16,13 +16,13 @@ import { type AppServerRequest, PROVIDER_STOPPED_WAITING, type RequestId } from 
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import type { PasswordVault } from "../src/backend/vault/password-vault";
 import { passwordVaultRouter } from "../src/backend/vault/password-vault-router";
-import { BitwardenConnectorService } from "../src/main/bitwarden-connector-service";
-import { OnePasswordConnectorService } from "../src/main/onepassword-connector-service";
-import { OnePasswordConnectorStore } from "../src/main/onepassword-connector-store";
+import { BitwardenConnectorService } from "../src/main/password-managers/bitwarden-connector-service";
 import { EncryptedRecordStore } from "../src/main/password-managers/encrypted-record-store";
+import { OnePasswordConnectorService } from "../src/main/password-managers/onepassword-connector-service";
+import { OnePasswordConnectorStore } from "../src/main/password-managers/onepassword-connector-store";
 import { ProtonPassDriver, protonPassRecordSchema } from "../src/main/password-managers/proton-pass-driver";
-import { VaultService } from "../src/main/vault-service";
-import { VaultStore } from "../src/main/vault-store";
+import { VaultService } from "../src/main/vault/vault-service";
+import { VaultStore } from "../src/main/vault/vault-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-takeover-deadline-e2e");
 const AGENT = "agent-1";

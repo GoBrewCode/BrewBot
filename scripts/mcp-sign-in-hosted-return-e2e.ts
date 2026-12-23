@@ -20,8 +20,8 @@ import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp/mcp-oauth-provider";
 import { testMcpServer } from "../src/backend/mcp/mcp-probe";
-import { McpHostSignIns } from "../src/main/mcp-host-sign-ins";
-import { SignInRelayHost } from "../src/main/sign-in-relay-host";
+import { McpHostSignIns } from "../src/main/sign-in/mcp-host-sign-ins";
+import { SignInRelayHost } from "../src/main/sign-in/sign-in-relay-host";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".brewbot-build/mcp-sign-in-hosted-return-e2e");

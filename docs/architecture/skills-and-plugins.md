@@ -79,11 +79,11 @@ and its user settings (see `plans/003-mcp-works-on-a-clean-machine.md`). The pan
 environment values, `src/backend/mcp/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
 `safeStorage`.
 
-The 1Password connector is built in and has no SQLite row. `src/main/onepassword-connector-service.ts`
+The 1Password connector is built in and has no SQLite row. `src/main/password-managers/onepassword-connector-service.ts`
 runs the user's `op` CLI once to create the vault "Shared with BrewBot" and a `read_items` service
 account, or takes a pasted service account token. Before Connect, the page shows three setup steps
 that `checkSetup()` reads: a CLI of 2.18 or later (the user's own on `PATH`, else the copy that
-`src/main/onepassword-cli-installer.ts` downloads, with a SHA-256 pinned per target, into
+`src/main/password-managers/onepassword-cli-installer.ts` downloads, with a SHA-256 pinned per target, into
 `<userData>/provider-state/1password-cli`), the 1Password app's CLI integration (`op account list`
 answers at least one account), and Connect. The service keeps only the token in
 `openbot-onepassword-connector-v1.json`, encrypted with `safeStorage`. It reads the vault with
@@ -192,13 +192,13 @@ the personal API key (`client_id`, `client_secret`) and the master password in t
 client. The host keeps them in `openbot-bitwarden-connector-v1.json`, encrypted with `safeStorage`,
 and its CLI data in `<userData>/provider-state/bitwarden-host` (`BITWARDENCLI_APPDATA_DIR`), apart from
 any `bw` configuration of the user. Without `bw` on `PATH`, it downloads the release that
-`src/main/bitwarden-cli-installer.ts` pins, with a SHA-256 per target, into
+`src/main/password-managers/bitwarden-cli-installer.ts` pins, with a SHA-256 per target, into
 `<userData>/provider-state/bitwarden-cli`. It runs `bw config server`, `bw login --apikey` and
 `bw unlock --passwordenv`; the secrets go to `bw` only in its environment. After a restart or eight
 idle hours, the next vault call unlocks again from the stored record. Disconnect removes the record and
 the CLI data. The phone shows the connector with no action.
 
-The GitHub connector is built in and has no SQLite row. `src/main/github-connector-service.ts` signs
+The GitHub connector is built in and has no SQLite row. `src/main/github/github-connector-service.ts` signs
 in to the `openbotgit` GitHub App with the device flow, which needs only the public Client ID, and keeps
 the tokens in `openbot-github-connector-v1.json`, encrypted with `safeStorage`. While it is
 connected, `McpGateway.enabled()` adds the `openbot-github` server (`api.githubcopilot.com/mcp/`),
@@ -227,11 +227,11 @@ for `administration: write` only because GitHub needs it to create a repository.
 user token, so a user creates only where GitHub lets that user create. When an installation has not
 granted the permission, the proxy adds an explanation to the `create_repository` error that the
 agent can give to the user. With no key it answers 503, and the desktop keeps the user token.
-`src/main/github-bot-tokens.ts` renews the set ten minutes before the first token expires.
+`src/main/github/github-bot-tokens.ts` renews the set ten minutes before the first token expires.
 - `git`: the helper runs with `useHttpPath`, and takes the bot token for the repository from
   `provider-state/github/repositories`, or else the computer's own git login,
   or else the user token.
-- MCP: `src/main/github-mcp-proxy.ts` is a loopback MCP server with a secret bearer. It forwards to
+- MCP: `src/main/github/github-mcp-proxy.ts` is a loopback MCP server with a secret bearer. It forwards to
   `api.githubcopilot.com/mcp/` with one current client for each token, because GitHub binds an MCP
   session to its token. A tool call with `owner` and `repo` arguments uses that repository's bot
   token. The port and the secret stay in the encrypted record, so a resumed Codex session keeps its

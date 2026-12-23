@@ -20,7 +20,7 @@ computer of the user who signs in. A sign-in uses one of these kinds:
 
 | Kind | Example | On this computer | On a joined server |
 | --- | --- | --- | --- |
-| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
+| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/sign-in/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
 | Device code | Codex (`codex-device`), Grok, Cline, Kimi, Muse, the GitHub connector | The user types a short code on the provider's page. Nothing comes back to BrewBot. | The host starts it and the client shows the code (`providers-v1` to `providers-v5`; Kimi `providers-v8` only). Muse: the relay opens its device page with no callback. GitHub: `connectors-v1`. |
 | Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into BrewBot. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
 | CLI-owned browser login | Claude (`auth login`), Codex, Gemini (`acp-authenticate`) | The provider's CLI opens the browser and takes its own callback. | The relay (`provider/start`): the host captures the page, and the client sends the callback query to the CLI's listener on the host. Grok, Cursor and Cline: a code kind. Mistral: the host takes the page from Vibe (`acp-delegated`) and the client shows it as a link (`providers-v8` with `mistral-code-sign-in-v1`). |
@@ -112,7 +112,7 @@ Run `bun run test:mcp-member-access` to check these rules on a real host.
 ### Who gets each MCP server
 
 A host with `mcp-access-v1` keeps one entry for each MCP server in
-[`mcp-access-store.ts`](../../src/main/mcp-access-store.ts), a preference file with no migration.
+[`mcp-access-store.ts`](../../src/main/mcp/mcp-access-store.ts), a preference file with no migration.
 
 | Part | Rule |
 | --- | --- |
@@ -229,18 +229,18 @@ POST complete {flowId, query} ----------------> check state, give code to McpOAu
 | Part | File |
 | --- | --- |
 | Frozen wire contract | [`packages/contracts/src/team-protocol/sign-in-relay-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-v1.ts) |
-| Host flows (single use, expiry, member, state) | [`src/main/sign-in-relay-host.ts`](../../src/main/sign-in-relay-host.ts) |
+| Host flows (single use, expiry, member, state) | [`src/main/sign-in/sign-in-relay-host.ts`](../../src/main/sign-in/sign-in-relay-host.ts) |
 | Host route (`requireAdmin` on every route) | [`src/main/team-api/route-sign-in-relay.ts`](../../src/main/team-api/route-sign-in-relay.ts) |
-| Host sign-in with no tab (`"relay"` mode) | [`src/main/host-sign-in-pages.ts`](../../src/main/host-sign-in-pages.ts), [`src/main/mcp-host-sign-ins.ts`](../../src/main/mcp-host-sign-ins.ts) |
-| Client flow (listen, open, complete, paste) | [`src/main/sign-in-relay-client.ts`](../../src/main/sign-in-relay-client.ts) |
-| Loopback listener checks (Host, method, path) | [`src/main/loopback-callback-server.ts`](../../src/main/loopback-callback-server.ts) |
+| Host sign-in with no tab (`"relay"` mode) | [`src/main/sign-in/host-sign-in-pages.ts`](../../src/main/sign-in/host-sign-in-pages.ts), [`src/main/sign-in/mcp-host-sign-ins.ts`](../../src/main/sign-in/mcp-host-sign-ins.ts) |
+| Client flow (listen, open, complete, paste) | [`src/main/sign-in/sign-in-relay-client.ts`](../../src/main/sign-in/sign-in-relay-client.ts) |
+| Loopback listener checks (Host, method, path) | [`src/main/sign-in/loopback-callback-server.ts`](../../src/main/sign-in/loopback-callback-server.ts) |
 | Desktop IPC (`servers:mcp:sign-in-relay`, `servers:mcp:open-sign-in-relay`, `servers:mcp:complete-sign-in-relay`) | [`src/main/ipc/mcp-server-handlers.ts`](../../src/main/ipc/mcp-server-handlers.ts) |
 | Hosted return pages (`/mcp-sign-in/web`, `/mcp-sign-in/app`) | [`apps/auth-api/src/routes/mcp-sign-in/`](../../apps/auth-api/src/routes/mcp-sign-in/) |
 | Address pasted in a chat (`test_mcp_server` `signInAddress`) | `McpOAuth.finishSignInAddress` in [`src/backend/mcp/mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts) |
 | Paste dialog | `McpSignInRelayDialog` in [`packages/ui/src/features/settings/McpSignInPage.tsx`](../../packages/ui/src/features/settings/McpSignInPage.tsx) |
 | Browser client (paste only) | [`src/renderer/src/features/web-client/web-server-settings.ts`](../../src/renderer/src/features/web-client/web-server-settings.ts) |
 | Marketplace | [`src/renderer/src/features/settings/marketplace-controller.ts`](../../src/renderer/src/features/settings/marketplace-controller.ts), [`web-marketplace.ts`](../../src/renderer/src/features/web-client/web-marketplace.ts) |
-| Provider page capture on the host (`BROWSER` command, ACP link) | [`src/backend/agent/browser-capture.ts`](../../src/backend/agent/browser-capture.ts), [`src/main/provider-host-sign-ins.ts`](../../src/main/provider-host-sign-ins.ts) |
+| Provider page capture on the host (`BROWSER` command, ACP link) | [`src/backend/agent/browser-capture.ts`](../../src/backend/agent/browser-capture.ts), [`src/main/sign-in/provider-host-sign-ins.ts`](../../src/main/sign-in/provider-host-sign-ins.ts) |
 | Provider Connect on a joined server | [`src/main/ipc/provider-admin-handlers.ts`](../../src/main/ipc/provider-admin-handlers.ts), [`web-provider-relay.ts`](../../src/renderer/src/features/web-client/web-provider-relay.ts) |
 | Agent links (`agent:open-message-link`, `agent:paste-message-link`, `agent:cancel-message-link`) | [`src/main/message-link-relay.ts`](../../src/main/message-link-relay.ts), [`web-message-link-relay.ts`](../../src/renderer/src/features/web-client/web-message-link-relay.ts) |
 
@@ -469,7 +469,7 @@ The one exception is Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, C
 own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/mcp/google-mcp-sign-in.ts)):
 `GOOGLE_MCP_SCOPES` names each server URL and its scopes, and the smoke skips the registration check
 for these URLs. A Google server with no sign-in app that the user saved gets the BrewBot app. The
-client ID is public ([`google-token-broker.ts`](../../src/main/google-token-broker.ts)); the client
+client ID is public ([`google-token-broker.ts`](../../src/main/mcp/google-token-broker.ts)); the client
 secret is only in Signal. So the code exchange and the refresh go to Signal
 (`POST /v1/google/oauth/token`, with the host's remote ticket), which adds the secret and returns
 Google's answer. The tokens stay on the host, and the MCP traffic goes to Google directly. Before
@@ -520,7 +520,7 @@ request again without it. A plan change takes effect with the next host ticket (
 next token request. `bun run test:mcp-google-broker` checks this with a real Signal.
 
 Gmail, Calendar and Drive are the Google servers that Google bills. For them, a host that has
-[`google-apps-allowance.ts`](../../src/main/google-apps-allowance.ts) uses a monthly meter in place of
+[`google-apps-allowance.ts`](../../src/main/mcp/google-apps-allowance.ts) uses a monthly meter in place of
 the daily one: `GoogleMcpUsage.useAppsMeter`. The counts use the same rule (a Gmail search counts 10).
 Each server gets `GOOGLE_APPS_FREE_CALLS` (5,000) calls each UTC month, then 1 credit for each
 `GOOGLE_APPS_CALLS_PER_CREDIT` (50) calls (`packages/contracts/src/google-apps-usage.ts`). The host
@@ -687,12 +687,12 @@ state on each of them.
 
 | Connector | Service | Sign-in | Contract |
 | --- | --- | --- | --- |
-| GitHub | [`github-connector-service.ts`](../../src/main/github-connector-service.ts), `github-device-flow.ts` | Device flow of a GitHub App with only the public client ID | `ipc-github-connector.ts`; joined server: `connectors-v1` GitHub routes |
+| GitHub | [`github-connector-service.ts`](../../src/main/github/github-connector-service.ts), `github-device-flow.ts` | Device flow of a GitHub App with only the public client ID | `ipc-github-connector.ts`; joined server: `connectors-v1` GitHub routes |
 | Slack | `src/backend/messaging/slack/` | Hosted OAuth in the account Worker, which ends in `openbot://slack-workspace` with a sealed grant | `slack-workspace-grant.ts`, `ipc-messaging.ts` |
 | Discord | `src/backend/messaging/discord/` | The same, with `openbot://discord-guild` | `discord-guild-grant.ts`, `ipc-messaging.ts` |
 | Telegram | `src/backend/messaging/telegram/` | A one-use link code in a `t.me` link. No OAuth | `telegram-app.ts`, `ipc-messaging.ts` |
-| 1Password | [`onepassword-connector-service.ts`](../../src/main/onepassword-connector-service.ts) | The user's `op` session creates a read-only service account, or the user pastes a token | `ipc-onepassword-connector.ts`; joined server: `onepassword-connector-v1` (token only) |
-| Bitwarden | [`bitwarden-connector-service.ts`](../../src/main/bitwarden-connector-service.ts) | A `bw` session key, kept in memory only; a joined server signs in with an API key and the master password | `ipc-bitwarden-connector.ts`; joined server: `bitwarden-connector-v1` |
+| 1Password | [`onepassword-connector-service.ts`](../../src/main/password-managers/onepassword-connector-service.ts) | The user's `op` session creates a read-only service account, or the user pastes a token | `ipc-onepassword-connector.ts`; joined server: `onepassword-connector-v1` (token only) |
+| Bitwarden | [`bitwarden-connector-service.ts`](../../src/main/password-managers/bitwarden-connector-service.ts) | A `bw` session key, kept in memory only; a joined server signs in with an API key and the master password | `ipc-bitwarden-connector.ts`; joined server: `bitwarden-connector-v1` |
 | Proton Pass | [`proton-pass-driver.ts`](../../src/main/password-managers/proton-pass-driver.ts) | A web sign-in in a temporary `pass-cli` session makes an agent access key, or the user pastes one | `ipc-password-managers.ts`; joined server: `password-managers-v1` |
 
 To add a connector:
@@ -946,13 +946,13 @@ user removes it there.
 
 The Crypto tab of the Vault connects one NEAR Intents agent account (Agent API, SDK
 `@near-intents-agent-api/sdk`) for agent payments. Main owns it:
-[`near-wallet-service.ts`](../../src/main/near-wallet-service.ts) and
-[`near-wallet-store.ts`](../../src/main/near-wallet-store.ts). The renderer, the backend and the
+[`near-wallet-service.ts`](../../src/main/wallets/near-wallet-service.ts) and
+[`near-wallet-store.ts`](../../src/main/wallets/near-wallet-store.ts). The renderer, the backend and the
 agent processes never get the partner key, the grant token or a signature.
 
 - **Owner.** A passkey. BrewBot does not support an EVM wallet owner. Each owner action (register, create, grant, budget, freeze,
   unfreeze, auto-pay, a vote on a payment) opens `/near/sign` of the account service in the system
-  browser ([`near-wallet-signing.ts`](../../src/main/near-wallet-signing.ts)). The request is in the
+  browser ([`near-wallet-signing.ts`](../../src/main/wallets/near-wallet-signing.ts)). The request is in the
   URL fragment, which no server gets. The page returns the signature with
   `openbot://near-signature?nonce=…&data=…`; a development build uses a loopback listener. Main takes
   only the result of the one waiting nonce (32 random bytes, used once) and checks its shape and the

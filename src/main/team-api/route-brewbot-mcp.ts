@@ -1,7 +1,7 @@
 import { type McpManagementInput, parseMcpManagementInput } from "@brewbot/contracts/brewbot-mcp";
 import { BREWBOT_MCP_CAPABILITY, BREWBOT_MCP_ROUTE } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
 import { isFixedSourceText, sourceText } from "@brewbot/i18n/source";
-import { manageOpenBotMcp } from "../mcp-management";
+import { manageOpenBotMcp } from "../mcp/mcp-management";
 import type { TeamApiOpenBotMcp } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

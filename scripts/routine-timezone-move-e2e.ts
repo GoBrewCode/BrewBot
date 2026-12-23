@@ -11,7 +11,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
-import { parseSaveEventRoutine } from "../src/main/host-events-inputs";
+import { parseSaveEventRoutine } from "../src/main/host-events/host-events-inputs";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";
 

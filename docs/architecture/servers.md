@@ -86,7 +86,7 @@ The optional `dashboard-v1` capability (`team-protocol/dashboard-v1.ts`, protoco
 `POST /v1/dashboard` and `POST /v1/dashboard/actions` for the Dashboard, one grid of cards for each
 host. Only agents add cards and change their content, with the deferred `openbot.dashboard` tool. Users
 move, resize and remove cards. The host keeps the cards in `openbot-dashboard-v1.json` in its user
-data (`src/backend/dashboards/dashboard-store.ts`), and `src/main/dashboard-service.ts` applies each change for
+data (`src/backend/dashboards/dashboard-store.ts`), and `src/main/dashboards/dashboard-service.ts` applies each change for
 the `storage:getDashboard` and `storage:changeDashboard` IPC of this computer and for the route.
 Every member reads the cards of each agent that they can see. A member changes a card only with `chat`
 access to its agent. A card of an agent that they cannot see, or that the host does not have, gets
@@ -168,7 +168,7 @@ without their Markdown, `POST /v1/dashboard/pages/read` gives one page (`{ page:
 cannot see it), and `POST /v1/dashboard/pages/actions` removes a page, makes it the main page, or publishes it. Only agents write pages, with the
 `openbot.dashboard_page` tool, and an agent changes or removes only its own pages. The host keeps the
 pages in `openbot-dashboard-pages-v1.json` in its user data (`src/backend/dashboards/dashboard-pages-store.ts`);
-`src/main/dashboard-pages-service.ts` serves the `storage:list-dashboard-pages`,
+`src/main/dashboards/dashboard-pages-service.ts` serves the `storage:list-dashboard-pages`,
 `storage:get-dashboard-page` and `storage:change-dashboard-pages` IPC and the routes. A page can link one
 routine of its agent; `nextRefreshAt` is the next run of that routine while it is active. Buttons,
 questions and block edits on a page are normal chat messages to its agent, so they need no route. The
@@ -179,10 +179,10 @@ The instance transfer does not carry the pages. An agent names a page in a reply
 opens the page; it is not a chat tag, so the protocol adapters do not change it, and an older client or
 the phone shows only the title.
 
-The `publish` action makes a page public as a hosted site (`src/main/dashboard-page-publisher.ts`). Only
+The `publish` action makes a page public as a hosted site (`src/main/dashboards/dashboard-page-publisher.ts`). Only
 an owner or admin can publish, and only when the host is signed in to BrewBot; otherwise the route
 answers 403 or 409. The list sets `canPublish` for such a member. A Markdown page becomes one static
-HTML file with no scripts (`src/main/dashboard-page-static.ts`); an HTML page goes as it is. Both pass
+HTML file with no scripts (`src/main/dashboards/dashboard-page-static.ts`); an HTML page goes as it is. Both pass
 through `redactSecrets`. The host uploads the file with `HostedSiteDesktopService` and keeps the site ID
 and content hash in the page. The public link is `https://openbot.run/artifacts/<label>`, where `<label>`
 is the first label of the site hostname. The account route
@@ -219,7 +219,7 @@ password in chat stays in the tool trace. The host excludes it from logs and app
 A `publish` action can have a `password` (8 to 128 characters after NFC): a text sets a new password,
 `null` removes it, and no field keeps the current one. A password on another action gets 400. The host
 derives a key with PBKDF2-SHA256 (600,000 iterations, 16-byte salt) and encrypts the page with
-AES-256-GCM (`src/main/dashboard-page-protection.ts`). It uploads an unlock page with the encrypted
+AES-256-GCM (`src/main/dashboards/dashboard-page-protection.ts`). It uploads an unlock page with the encrypted
 page, the salt, the IV and its texts in all translated languages; the visitor's browser derives the
 same key with WebCrypto and writes the decrypted page into the document. The site title is "Protected
 page". The page keeps `published.access` (`salt`, `key`) on the host only; the list and the read routes
@@ -1025,7 +1025,7 @@ adds `POST /v1/workflow-folders` and `POST /v1/workflow-folders/actions` for the
 Workflows page. The folders are one flat list for the server, and a workflow is in one folder or in
 none. The folders are a layout only: a change moves, copies and deletes no workflow. The host keeps
 them in `openbot-workflow-folders-v1.json` in its user data (`src/backend/workflows/workflow-folders-store.ts`,
-a versioned JSON file), and `src/main/workflow-folders-service.ts` applies each action (create,
+a versioned JSON file), and `src/main/workflows/workflow-folders-service.ts` applies each action (create,
 rename, delete, place) for the `workflows:folders` and `workflows:folder-action` IPC of this computer
 and for the route, so a joined server uses the same rules (`applyWorkflowFolderAction` in
 `@brewbot/contracts/ipc-workflow-folders`). The placement shows only the workflows that the member
@@ -1342,7 +1342,7 @@ before.
 `browser-sign-in-v1` adds `POST /v1/browser/sign-in` with `{ tabId, cookies }`, up to 150 cookies,
 and answers with `{ cookies }`, the count that the host set. Some sites refuse a sign-in from a
 data-center address, but accept the session that the member's own computer made. The desktop opens a
-window on this computer (`src/main/local-sign-in-window.ts`) with its own session in memory, the
+window on this computer (`src/main/sign-in/local-sign-in-window.ts`) with its own session in memory, the
 sandbox of the embedded browser, and no downloads or permissions other than a clipboard write. When
 the member selects Done, it sends only the cookies of the tab's site: the tab's host, a parent domain
 that is not a top-level one, or a subdomain (`browserSignInCookieFitsHost`, which both sides apply).
@@ -1359,7 +1359,7 @@ that tab.
 The window does not send by itself. A site can show more steps after it sets its session cookie, for
 example a verification code on a page with no sign-in word in its address, so only Done sends
 (#17404). After a send that set cookies, when the window shows a page of the site that is not a
-sign-in step (`src/main/browser-sign-in-page.ts`) and the server tab still shows a sign-in step, the
+sign-in step (`src/main/sign-in/browser-sign-in-page.ts`) and the server tab still shows a sign-in step, the
 desktop opens the window's page in the tab (with `browser-navigation`). For the pages only, the site
 also includes the other subdomains of the same registrable domain (`tldts`, private suffixes kept
 apart), because some sites sign in on one subdomain and then show the page on another (#11219). The

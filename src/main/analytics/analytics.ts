@@ -58,7 +58,7 @@ import {
   START_KINDS,
   type StartupProperties,
 } from "../diagnostics/startup-timing";
-import type { WebhookDeliveryReport } from "../host-events-service";
+import type { WebhookDeliveryReport } from "../host-events/host-events-service";
 import {
   isSignalHomeName,
   REMOTE_CONNECT_PHASES,

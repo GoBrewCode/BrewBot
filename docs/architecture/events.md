@@ -37,7 +37,7 @@ runs do not change.
 - `webhook-trigger.ts` has trigger validation, filter matching, the run instruction, and template
   filling.
 - Main owns the secret cipher, signature checks, and the relay: `HostEventsService`
-  (`src/main/host-events-service.ts`), `WebhookRelay`, `HostEventsRuntime`, and `webhook-security.ts`.
+  (`src/main/host-events/host-events-service.ts`), `WebhookRelay`, `HostEventsRuntime`, and `webhook-security.ts`.
 
 ## Route lifecycle
 
@@ -158,7 +158,7 @@ data, is the trigger's output. Workflow triggers have no test event.
 ### Workflow GitHub triggers
 
 A GitHub trigger has no secret or route of its own. The OpenBot GitHub App sends every event to
-Signal (`/v1/github/events`, see `remote/README.md`). `GitHubRelay` (`src/main/github-relay.ts`)
+Signal (`/v1/github/events`, see `remote/README.md`). `GitHubRelay` (`src/main/github/github-relay.ts`)
 asks the account service for a GitHub route ticket that names the repositories of the saved GitHub
 triggers, and the `ingress` socket sends it to Signal. The account service checks the repositories
 with the host's GitHub sign-in; D1 keeps none of them. Signal gives each event to every host that

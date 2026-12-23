@@ -18,7 +18,7 @@ import { Cause, Effect, Exit, Option, Semaphore } from "effect";
 import { providerLabel } from "../../backend/agent/thread-items";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
 import type { BrowserHost } from "../../backend/browser/browser-host";
-import { type HostSignInPageMode, HostSignInPages } from "../host-sign-in-pages";
+import { type HostSignInPageMode, HostSignInPages } from "../sign-in/host-sign-in-pages";
 
 export interface ProviderAccountsHostDependencies {
   service: Pick<

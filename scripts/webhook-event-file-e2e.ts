@@ -31,8 +31,10 @@ const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { EXTERNAL_EVENT_START, WEBHOOK_DATA_PREVIEW_CHARS, WEBHOOK_INLINE_DATA_CHARS } = await import(
   "../src/backend/routines/webhook-trigger"
 );
-const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events-service");
-const { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } = await import("../src/main/webhook-event-files");
+const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events/host-events-service");
+const { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } = await import(
+  "../src/main/host-events/webhook-event-files"
+);
 
 const RELAY_ORIGIN = "https://signal.example.test";
 const SMALL_MARK = "small-build-log";

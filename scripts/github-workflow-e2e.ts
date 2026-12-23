@@ -19,7 +19,7 @@ import {
   type WorkflowsDependencies,
   type WorkflowsHandle,
 } from "../src/backend/workflows/workflows";
-import { receiveGitHubDelivery } from "../src/main/github-relay";
+import { receiveGitHubDelivery } from "../src/main/github/github-relay";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-workflow-e2e");
 const BOT = "openbotgit";
