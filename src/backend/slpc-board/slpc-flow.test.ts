@@ -1055,6 +1055,12 @@ describe("R-FLOW-01 verdict by the QC member", () => {
     ).toBe("error.slpc.invalid");
   });
 
+  it("R-FLOW-01 a verdict with empty evidence is refused with error.slpc.invalid and writes nothing", async () => {
+    const { board, item } = await resolvedItem();
+    expect(await codeOf(verdictEffect(board, item.id, "pass", "   "))).toBe("error.slpc.invalid");
+    expect(countNotes(await notesOf(board, item.id), "qc ")).toBe(0);
+  });
+
   it("R-FLOW-01 a verdict is refused with error.slpc.invalid when the group is archived", async () => {
     const { board, item } = await resolvedItem();
     groups.groups.set(GROUP, { ...group(GROUP, "bot-lead", ["bot-lead", "bot-peer", "bot-qc"]), archived: true });
@@ -1062,8 +1068,13 @@ describe("R-FLOW-01 verdict by the QC member", () => {
   });
 });
 
-function verdictEffect(board: SlpcBoardHandle, id: number, result: "pass" | "fail" = "pass") {
-  return board.applyAsAgent({ kind: "verdict", itemId: id, result, evidence: "R-DONE-01 checked" }, bot("bot-qc"));
+function verdictEffect(
+  board: SlpcBoardHandle,
+  id: number,
+  result: "pass" | "fail" = "pass",
+  evidence = "R-DONE-01 checked",
+) {
+  return board.applyAsAgent({ kind: "verdict", itemId: id, result, evidence }, bot("bot-qc"));
 }
 
 describe("R-FLOW-02 a fail starts a rework round", () => {

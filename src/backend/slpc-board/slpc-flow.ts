@@ -6,6 +6,7 @@ import type {
   SlpcNewGoalInput,
   SlpcTaskOutcome,
 } from "@brewbot/contracts/ipc";
+import { SLPC_LIMITS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { withTransaction } from "../database/sqlite-transaction";
 import { attempt, boardError } from "./slpc-attempt";
@@ -680,6 +681,9 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     });
 
   const verdictPlan = (change: VerdictChange) => {
+    if (change.evidence.trim().length === 0 || Array.from(change.evidence).length > SLPC_LIMITS.text) {
+      throw new SlpcStoreError("error.slpc.invalid", "The evidence must be 1 to 4000 characters.");
+    }
     const detail = store.getItem(change.itemId);
     if (detail === null) throw new SlpcStoreError("error.slpc.missing", `Work item ${change.itemId} does not exist.`);
     const item = detail.item;
