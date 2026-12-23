@@ -6,7 +6,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { z } from "zod";
-import { type McpOperationError, mcpCall, mcpFailure, toMcpOperationError } from "../backend/mcp-effects";
+import { type McpOperationError, mcpCall, mcpFailure, toMcpOperationError } from "../backend/mcp/mcp-effects";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { WebhookRouteConflict } from "./host-events-api";
 

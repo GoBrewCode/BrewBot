@@ -53,7 +53,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import type { BrowserHost } from "../src/backend/browser-host";
+import type { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import type { MeetAvatar } from "../src/backend/meet-avatar-stream";

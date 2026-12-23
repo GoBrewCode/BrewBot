@@ -8,6 +8,13 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Schema, Scope, Semaphore } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
+import { stopWindowsProcessTree } from "../backend/processes/windows-process-tree";
+import {
+  cliPathEnvironment,
+  cliSpawnTarget,
+  loginSearchPath,
+  windowsRegistryPathFolders,
+} from "../backend/providers/cli";
 import {
   isWebProtocol,
   type PasswordVault,
@@ -17,14 +24,7 @@ import {
   type VaultLoginReport,
   websiteMatchesOrigin,
   websiteUrl,
-} from "../backend/password-vault";
-import { stopWindowsProcessTree } from "../backend/processes/windows-process-tree";
-import {
-  cliPathEnvironment,
-  cliSpawnTarget,
-  loginSearchPath,
-  windowsRegistryPathFolders,
-} from "../backend/providers/cli";
+} from "../backend/vault/password-vault";
 import type { BitwardenConnectorRecord, BitwardenConnectorStore } from "./bitwarden-connector-store";
 
 const logger = createBrewBotLogger("bitwarden-connector");

@@ -4,9 +4,9 @@ import { type BrowserBounds, type BrowserEnvironment, isBrowserProfileId } from 
 import { type DynamicRecord, isBoolean, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { legacyAgentId } from "@brewbot/contracts/validation";
 import { Effect } from "effect";
+import { isRecord } from "../protocol";
+import { readVersionedJsonFile, type VersionedJsonFormat } from "../storage/versioned-json-store";
 import type { BrowserToolArguments } from "./browser-tools";
-import { isRecord } from "./protocol";
-import { readVersionedJsonFile, type VersionedJsonFormat } from "./storage/versioned-json-store";
 
 export interface StoredBrowserTab {
   id: string;

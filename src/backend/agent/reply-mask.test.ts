@@ -1,6 +1,6 @@
 import { replaceSecretValueGroup } from "@brewbot/logging";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { modelTextMask } from "../mcp-redaction";
+import { modelTextMask } from "../mcp/mcp-redaction";
 import { ReplyMask } from "./reply-mask";
 
 const vaultPassword = "Sl0pe-Harbor-7731";

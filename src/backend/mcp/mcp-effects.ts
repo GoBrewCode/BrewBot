@@ -1,5 +1,5 @@
 import { Effect, Result, Schema } from "effect";
-import { causeHelpers } from "./effect-boundary";
+import { causeHelpers } from "../effect-boundary";
 
 export class McpOperationError extends Schema.TaggedError<McpOperationError>()("McpOperationError", {
   cause: Schema.Defect(),

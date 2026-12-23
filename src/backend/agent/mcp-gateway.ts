@@ -19,11 +19,11 @@ import { matchingSourceKeys, sourceText, sourceTextValues } from "@brewbot/i18n/
 import { type Logger, redactSecrets, redactTextKeepingUnscanned, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Schema, Scope } from "effect";
 import { causeHelpers } from "../effect-boundary";
-import { GoogleMcpUsage, type McpToolMeter } from "../google-mcp-usage";
-import { OPENCODE_SENDS_MCP_FORMS_SINCE, openCodeHidesMcpForms } from "../mcp-approval-filter";
-import type { McpFormAnswer } from "../mcp-approval-relay";
-import type { McpOperationError } from "../mcp-effects";
-import { McpHandoffLog } from "../mcp-handoff-log";
+import { GoogleMcpUsage, type McpToolMeter } from "../mcp/google-mcp-usage";
+import { OPENCODE_SENDS_MCP_FORMS_SINCE, openCodeHidesMcpForms } from "../mcp/mcp-approval-filter";
+import type { McpFormAnswer } from "../mcp/mcp-approval-relay";
+import type { McpOperationError } from "../mcp/mcp-effects";
+import { McpHandoffLog } from "../mcp/mcp-handoff-log";
 import {
   type McpOAuthAuthority,
   type McpSignInAddressOutcome,
@@ -31,14 +31,14 @@ import {
   type McpSignInOpener,
   mcpOAuthAccountKey,
   normalizeResource,
-} from "../mcp-oauth-provider";
+} from "../mcp/mcp-oauth-provider";
 import {
   type McpApprovalPrompt,
   McpOAuthProxy,
   type McpOAuthProxyTarget,
   mcpOAuthProxyAgentKey,
   mcpOAuthProxyRoute,
-} from "../mcp-oauth-proxy";
+} from "../mcp/mcp-oauth-proxy";
 import {
   callMcpServerTool,
   hasCredentialHeader,
@@ -46,7 +46,7 @@ import {
   type McpProbeOutcome,
   type McpSignInPlace,
   type McpToolArguments,
-} from "../mcp-probe";
+} from "../mcp/mcp-probe";
 import {
   type McpEndpoint,
   type McpEndpointRefusal,
@@ -55,7 +55,7 @@ import {
   type McpToolRuntimes,
   mcpFingerprintValues,
   NO_MCP_TOOL_RUNTIMES,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import {
   type ModelTextMask,
   mcpModelTextValues,
@@ -63,8 +63,8 @@ import {
   modelTextMask,
   redactMcpModelText,
   redactMcpValues,
-} from "../mcp-redaction";
-import { McpServerError, type McpServerStore } from "../mcp-server-store";
+} from "../mcp/mcp-redaction";
+import { McpServerError, type McpServerStore } from "../mcp/mcp-server-store";
 import type { AgentProvider } from "../providers/agent-client";
 import type { ProviderClientContext } from "../providers/provider-drivers";
 import { providerLabel } from "./thread-items";

@@ -17,7 +17,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Cause, Effect, Exit, Scope } from "effect";
 import { mcpTaskSenderId, readMcpTaskGrant } from "../backend/agent/mcp-task-access";
-import { mcpCall, mcpSync } from "../backend/mcp-effects";
+import { mcpCall, mcpSync } from "../backend/mcp/mcp-effects";
 import { digest, McpAccess } from "./brewbot-mcp-access";
 import { type McpLinkResponse, type OpenBotMcpOptions, OpenBotMcpTools } from "./brewbot-mcp-tools";
 import { readBodyWithin } from "./http-body";

@@ -1,6 +1,6 @@
 import { CONVERSATION_TRACE_TEXT_LIMIT } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
-import { redactMcpValues } from "../mcp-redaction";
+import { redactMcpValues } from "../mcp/mcp-redaction";
 import type { ThreadItem } from "../protocol";
 import { toolFailureText, toolResultText } from "./thread-items";
 

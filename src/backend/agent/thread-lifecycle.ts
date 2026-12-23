@@ -30,7 +30,7 @@ import type { ProviderSession } from "../database/provider-sessions";
 import { causeHelpers } from "../effect-boundary";
 import { type HomeSkill, listHomeSkills, skillFolderNames, userSkillFolderNames } from "../home-skills";
 import type { MailboxStore } from "../mailbox-store";
-import type { McpOperationError } from "../mcp-effects";
+import type { McpOperationError } from "../mcp/mcp-effects";
 import {
   agentMcpServers,
   type CodexDisabledMcpServer,
@@ -54,7 +54,7 @@ import {
   providerMcpServerName,
   toMcpShapeFailed,
   usableMcpServers,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import { decodeRecordResponse, decodeThreadResponse, getRecord, getString, type ResponseDecoder } from "../protocol";
 import { type AgentClient, type AgentProvider, ProviderStoppedError } from "../providers/agent-client";
 import {

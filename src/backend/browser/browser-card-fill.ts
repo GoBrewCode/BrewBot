@@ -1,6 +1,6 @@
 import type { BrowserTarget } from "@brewbot/contracts/ipc";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
-import type { VaultCardSecret } from "./vault-items";
+import type { VaultCardSecret } from "../vault/vault-items";
 
 export const BROWSER_CARD_FIELDS = ["number", "securityCode", "expiry", "expMonth", "expYear", "nameOnCard"] as const;
 export type BrowserCardField = (typeof BROWSER_CARD_FIELDS)[number];

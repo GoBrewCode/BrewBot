@@ -43,7 +43,7 @@ import {
   type NearPaymentResult,
   type NearWallet,
   NearWalletError,
-} from "../backend/near-wallet";
+} from "../backend/vault/near-wallet";
 import type { NearGatewayOwner, NearIntentsGateway } from "./near-intents-gateway";
 import { type NearOperationError, nearCall, nearFailure, nearMessage } from "./near-wallet-effects";
 import {

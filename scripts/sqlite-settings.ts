@@ -10,7 +10,7 @@ import { CrmAgentView } from "../src/backend/crm/crm-agent-view";
 import { CrmSourceStore, type SourcePayment, type SourcePlan } from "../src/backend/crm/crm-source-store";
 import { CrmStore, encodeCrmCursor } from "../src/backend/crm/crm-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpServerStore } from "../src/backend/mcp-server-store";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 
 function browser(database: BrewBotDatabase) {
   const profiles = new BrowserProfileStore(database);

@@ -5,10 +5,10 @@ import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { redactText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { piCustomEndpointSecrets } from "../providers/pi/pi-custom-endpoints";
+import { createPiMcpExtension } from "../providers/pi/pi-mcp";
 import { McpHandoffLog } from "./mcp-handoff-log";
 import { mcpModelTextValues, mcpSecretValues, redactMcpModelText, redactMcpRecord } from "./mcp-redaction";
-import { piCustomEndpointSecrets } from "./providers/pi/pi-custom-endpoints";
-import { createPiMcpExtension } from "./providers/pi/pi-mcp";
 
 describe("redactMcpModelText", () => {
   it("masks a known key format and a value of the agent's apps", () => {

@@ -47,7 +47,7 @@ import { Deferred, Effect, Exit, Fiber, Result, Schedule, Scope, Stream } from "
 import lockValue from "../../native-runtime.lock.json";
 import { type AgentRuntimeLock, parseAgentRuntimeLock } from "../../scripts/agent-runtime-lock";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../backend/mcp-provider-shapes";
+import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../backend/mcp/mcp-provider-shapes";
 import { limitProcessOutputDrain, type ProcessLaunch } from "../backend/processes/process-launch";
 import { launchedProcessOutput } from "../backend/processes/process-launch-output";
 import { reportsMissingProcessorFeature, unsupportedKernelReason } from "../backend/providers/agent-client";

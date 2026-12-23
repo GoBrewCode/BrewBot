@@ -7,10 +7,10 @@ import { Effect, Exit } from "effect";
 import { app, type BrowserWindow, type WebContents, webContents } from "electron";
 import { z } from "zod";
 import { browserUserControlResult } from "../src/backend/agent/prompts";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
+import type { UserBrowsingStep } from "../src/backend/browser/user-browsing-log";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams, DynamicToolResult } from "../src/backend/protocol";
-import type { UserBrowsingStep } from "../src/backend/user-browsing-log";
 import { RemoteEventRefresh } from "../src/main/remote-server-event-refresh";
 import {
   argument,

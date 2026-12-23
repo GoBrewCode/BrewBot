@@ -16,7 +16,7 @@ import {
   type LinkPaymentResult,
   type LinkWallet,
   LinkWalletError,
-} from "../backend/link-wallet";
+} from "../backend/vault/link-wallet";
 import type { LinkAccountRecord, LinkAccountStore } from "./link-account-store";
 import {
   isLinkPage,

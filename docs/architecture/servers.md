@@ -1382,7 +1382,7 @@ cookies only for an older server. The host never sends the values back or record
 `browser-http-sign-in` (protocol 10) is for a site that asks for its sign-in in its own prompt (HTTP
 Basic or Digest), not in a page field (#8462). Before it, Electron cancelled such a prompt, and the
 tab and the takeover showed only the empty 401 page. The host records a prompt only for a page load
-over HTTPS that is not for a proxy (`#siteSignIn` in `src/backend/browser-host.ts`). Electron still
+over HTTPS that is not for a proxy (`#siteSignIn` in `src/backend/browser/browser-host.ts`). Electron still
 cancels it, so the page load and the agent do not wait. The tab shows the prompt as
 `httpSignIn: { origin, refused? }`, and a snapshot gives the agent a `needs-user` challenge that tells
 it to call `request_takeover`. `POST /v1/browser/http-sign-in` (empty body) and

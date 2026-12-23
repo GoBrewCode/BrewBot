@@ -10,7 +10,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { BREWBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "../src/backend/browser/browser-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
 import { claudeBrewBotTools, claudeBrowserTools } from "../src/backend/providers/claude/claude-client";

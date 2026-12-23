@@ -16,9 +16,9 @@ import { Effect } from "effect";
 import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type GoogleAppsRefusal, GoogleMcpUsage } from "../src/backend/google-mcp-usage";
-import type { McpOAuthAuthority } from "../src/backend/mcp-oauth-provider";
-import { McpServerStore } from "../src/backend/mcp-server-store";
+import { type GoogleAppsRefusal, GoogleMcpUsage } from "../src/backend/mcp/google-mcp-usage";
+import type { McpOAuthAuthority } from "../src/backend/mcp/mcp-oauth-provider";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const OUTPUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-google-usage-limit-e2e");

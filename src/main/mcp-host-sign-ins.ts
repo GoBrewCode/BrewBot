@@ -11,8 +11,8 @@ import type {
 import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit, Option } from "effect";
 import type { AgentService } from "../backend/agent-service";
-import type { BrowserHost } from "../backend/browser-host";
-import { mcpOAuthAccountKey } from "../backend/mcp-oauth-provider";
+import type { BrowserHost } from "../backend/browser/browser-host";
+import { mcpOAuthAccountKey } from "../backend/mcp/mcp-oauth-provider";
 import { HostSignInPages } from "./host-sign-in-pages";
 
 const ERROR_LIMIT = 2_000;

@@ -131,7 +131,7 @@ SolidJS, provider, Cloudflare, and application code; and the account server to d
   (`src/backend/storage/versioned-json-store.ts`). The sidebar layout, the library folders, the browsing steps
   and the memory review cursors use the same rule. A file that no released version can read goes to
   `.corrupt-<time>`.
-  Nothing copies it first, so `src/backend/browser-state.ts` re-validates every bound it reads rather
+  Nothing copies it first, so `src/backend/browser/browser-state.ts` re-validates every bound it reads rather
   than trusting it: a tab whose environment fails validation is still returned, without that
   environment, because losing the user's open tab is worse than losing an emulated viewport.
 - `~/BrewBot/Shared/Data/agent-data.db` is one SQLite file that holds every table the agents create

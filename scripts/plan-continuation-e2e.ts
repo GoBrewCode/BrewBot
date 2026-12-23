@@ -20,8 +20,8 @@ import { userErrorMessage } from "@brewbot/user-errors";
 import { Effect } from "effect";
 import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { deliverSnapshot } from "../src/backend/browser-snapshot-delivery";
-import type { VaultItems } from "../src/backend/vault-items";
+import { deliverSnapshot } from "../src/backend/browser/browser-snapshot-delivery";
+import type { VaultItems } from "../src/backend/vault/vault-items";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/plan-continuation-e2e");

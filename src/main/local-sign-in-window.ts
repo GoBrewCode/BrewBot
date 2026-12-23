@@ -20,14 +20,14 @@ import {
   type WebContents,
   type WebPreferences,
 } from "electron";
-import { sessionBrowserUserAgent } from "../backend/browser-identity";
+import { sessionBrowserUserAgent } from "../backend/browser/browser-identity";
 import {
   browserRequestHeaders,
   isAllowedBrowserPermission,
   normalizeBrowserUrl,
   preferredBrowserLanguageCodes,
   withoutFragment,
-} from "../backend/browser-policy";
+} from "../backend/browser/browser-policy";
 
 const COOKIE_LIMIT = 150;
 const COOKIE_TEXT_LIMIT = 4096;

@@ -4,7 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { codexMcpServers, type UsableMcpServer } from "../src/backend/mcp-provider-shapes";
+import { codexMcpServers, type UsableMcpServer } from "../src/backend/mcp/mcp-provider-shapes";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { resolveCodexCli } from "../src/backend/providers/cli";

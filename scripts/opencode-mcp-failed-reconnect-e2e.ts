@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MCP_RECONNECT_HEADER } from "../src/backend/mcp-provider-shapes";
+import { MCP_RECONNECT_HEADER } from "../src/backend/mcp/mcp-provider-shapes";
 import { getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { resolveOpencodeCli } from "../src/backend/providers/cli";

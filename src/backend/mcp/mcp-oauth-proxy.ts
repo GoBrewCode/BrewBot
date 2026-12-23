@@ -13,7 +13,7 @@ import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contract
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
-import { runCauseEffect } from "./effect-boundary";
+import { runCauseEffect } from "../effect-boundary";
 import type { McpToolMeter } from "./google-mcp-usage";
 import {
   type ApprovalRefusalRewriter,

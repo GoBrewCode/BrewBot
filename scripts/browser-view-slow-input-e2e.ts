@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { Deferred, Effect } from "effect";
-import type { BrowserScreencastFrame, BrowserViewportInput } from "../src/backend/browser-cdp";
+import type { BrowserScreencastFrame, BrowserViewportInput } from "../src/backend/browser/browser-cdp";
 import { BrowserViewGateway } from "../src/main/browser-view-gateway";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/browser-view-slow-input-e2e");

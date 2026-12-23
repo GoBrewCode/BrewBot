@@ -4,7 +4,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit, Option } from "effect";
 import { providerLabel } from "../backend/agent/thread-items";
 import type { AgentService } from "../backend/agent-service";
-import type { BrowserHost } from "../backend/browser-host";
+import type { BrowserHost } from "../backend/browser/browser-host";
 import { HostSignInPages } from "./host-sign-in-pages";
 
 export interface ProviderHostSignInDependencies {

@@ -23,7 +23,7 @@ import {
   type WebContents,
   WebContentsView,
 } from "electron";
-import type { BrowserMainPage } from "../backend/browser-host";
+import type { BrowserMainPage } from "../backend/browser/browser-host";
 import { causeHelpers } from "../backend/effect-boundary";
 import { onTilingLinuxDesktop } from "./linux-tiling-desktop";
 import { sendToRenderer } from "./renderer-ipc";

@@ -3,8 +3,8 @@ import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect, Schema } from "effect";
 import { z } from "zod";
-import { runCauseEffect } from "./effect-boundary";
-import { readLimitedBody } from "./limited-body";
+import { runCauseEffect } from "../effect-boundary";
+import { readLimitedBody } from "../limited-body";
 import { type McpOperationError, mcpFailure } from "./mcp-effects";
 import { microsoftProtectedResourceMetadataUrl, withMicrosoftProtectedResourceMetadata } from "./microsoft-mcp-sign-in";
 

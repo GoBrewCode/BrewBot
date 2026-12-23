@@ -16,7 +16,7 @@ import { secretElicitationField } from "../agent/prompts";
 import { TurnContext } from "../agent/turn-context";
 import { USAGE_LIMIT_METHOD } from "../agent/usage-limit-gate";
 import { runCauseEffect } from "../effect-boundary";
-import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../local-mcp-bridge";
+import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../mcp/local-mcp-bridge";
 import {
   acpMcpServers,
   agentMcpServers,
@@ -27,7 +27,7 @@ import {
   type McpToolRuntimeSource,
   mcpAgentParam,
   usableMcpServers,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import {
   isInheritedProfileValue,
   mcpModelTextValues,
@@ -35,8 +35,8 @@ import {
   mcpShownServerOrigins,
   redactMcpModelText,
   redactMcpValues,
-} from "../mcp-redaction";
-import { McpToolCheck } from "../mcp-tool-check";
+} from "../mcp/mcp-redaction";
+import { McpToolCheck } from "../mcp/mcp-tool-check";
 import type { SpawnTarget } from "../processes/process-confinement";
 import { createDiagnosticStream } from "../processes/stderr-diagnostics";
 import {

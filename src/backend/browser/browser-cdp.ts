@@ -16,6 +16,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Option, Scope } from "effect";
 import { type NativeImage, nativeImage, type WebContents } from "electron";
+import type { VaultCardSecret } from "../vault/vault-items";
 import { type CaptchaArea, findCaptchaArea, sameCaptchaArea } from "./browser-captcha-area";
 import {
   BROWSER_CARD_FIELDS,
@@ -116,7 +117,6 @@ import { probeSettle, SETTLE_BUSY_WAIT_MS, SETTLE_RESERVE_MS, waitForSettle } fr
 import { elementBody } from "./browser-snapshot-delivery";
 import { CLICK_READ_TIMEOUT_MS, readClickTarget } from "./browser-user-click";
 import { BROWSER_VALUE_TOO_LARGE } from "./model-text-limit";
-import type { VaultCardSecret } from "./vault-items";
 
 export const SNAPSHOT_NAVIGATED_MESSAGE = "Page navigated during the browser snapshot. Take a fresh snapshot.";
 

@@ -65,6 +65,21 @@ import {
   type WebContentsWillFrameNavigateEventParams,
   webContents,
 } from "electron";
+import {
+  type BrowserProxyRelay,
+  openBrowserProxyRelay,
+  type RelayExit,
+  type RelayExitFailure,
+  type RelaySiteRefusal,
+  socksExit,
+} from "../browser-profiles/browser-proxy-relay";
+import type { BrowserProxyConnection } from "../browser-profiles/browser-proxy-store";
+import { runCauseEffect } from "../effect-boundary";
+import type { DynamicToolCallParams, DynamicToolResult } from "../protocol";
+import { isRecord } from "../protocol";
+import { writeJsonFileAtomically } from "../storage/atomic-json-file";
+import { isWebProtocol, websiteMatchesOrigin } from "../vault/password-vault";
+import type { VaultCardSecret } from "../vault/vault-items";
 import type { BrowserCardFillResult } from "./browser-card-fill";
 import {
   BrowserCdpEngine,
@@ -116,15 +131,6 @@ import {
   preferredBrowserLanguageCodes,
   withoutFragment,
 } from "./browser-policy";
-import {
-  type BrowserProxyRelay,
-  openBrowserProxyRelay,
-  type RelayExit,
-  type RelayExitFailure,
-  type RelaySiteRefusal,
-  socksExit,
-} from "./browser-profiles/browser-proxy-relay";
-import type { BrowserProxyConnection } from "./browser-profiles/browser-proxy-store";
 import { BrowserRecorder, recordingFrameSize } from "./browser-recorder";
 import { endRenderer } from "./browser-renderer-exit";
 import {
@@ -206,7 +212,6 @@ import {
   parseBrowserToolCall,
 } from "./browser-tools";
 import { pageHoldsUnsentText, watchUserEdits } from "./browser-unsent-text";
-import { runCauseEffect } from "./effect-boundary";
 import {
   BROWSER_VALUE_MORE,
   BROWSER_VALUE_TEXT_LIMIT,
@@ -214,13 +219,8 @@ import {
   cutModelText,
   cutStringValue,
 } from "./model-text-limit";
-import { isWebProtocol, websiteMatchesOrigin } from "./password-vault";
 import { allowPinchZoom, blockPinchZoom } from "./pinch-zoom";
-import type { DynamicToolCallParams, DynamicToolResult } from "./protocol";
-import { isRecord } from "./protocol";
-import { writeJsonFileAtomically } from "./storage/atomic-json-file";
 import { stepPlace, stepText, type UserBrowsingStep } from "./user-browsing-log";
-import type { VaultCardSecret } from "./vault-items";
 
 interface BrowserHostEvents {
   changed: [tabs: BrowserTab[], activeTabId: string | null];

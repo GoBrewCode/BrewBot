@@ -17,10 +17,10 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 import { Deferred, Effect, Exit } from "effect";
-import { runCauseEffect } from "./effect-boundary";
+import { runCauseEffect } from "../effect-boundary";
+import { type DynamicToolResult, PROVIDER_STOPPED_WAITING } from "../protocol";
+import type { ProviderClientOperationError } from "../providers/provider-client-effects";
 import { type McpOperationError, mcpCall, mcpFailure, mcpResult, mcpSync } from "./mcp-effects";
-import { type DynamicToolResult, PROVIDER_STOPPED_WAITING } from "./protocol";
-import type { ProviderClientOperationError } from "./providers/provider-client-effects";
 
 interface DynamicToolDefinition {
   type: "function";

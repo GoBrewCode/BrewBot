@@ -4,7 +4,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
 import type { AgentThreadRecord } from "../agent-threads/agent-thread-store";
-import { browserFailure, browserSync } from "../browser-effects";
+import { browserFailure, browserSync } from "../browser/browser-effects";
 import type { AgentClient } from "../providers/agent-client";
 import { extractJsonObject } from "../structured-output";
 import type { AttachmentGateway } from "./attachment-gateway";

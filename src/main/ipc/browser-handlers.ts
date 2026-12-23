@@ -57,7 +57,7 @@ import { TEAM_BROWSER_NAVIGATION_CAPABILITY } from "@brewbot/contracts/team-prot
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { IpcMainInvokeEvent, WebContents } from "electron";
-import type { BrowserHost } from "../../backend/browser-host";
+import type { BrowserHost } from "../../backend/browser/browser-host";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { BrowserPictureInPicture } from "../browser-picture-in-picture";
 import { isBrowserSignedInPage } from "../browser-sign-in-page";

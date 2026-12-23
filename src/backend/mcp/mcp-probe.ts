@@ -27,7 +27,7 @@ import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/tran
 import { type CallToolRequest, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
-import { causeHelpers } from "./effect-boundary";
+import { causeHelpers } from "../effect-boundary";
 import {
   type AuthorizationServerLookup,
   isLoopback,

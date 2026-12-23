@@ -12,7 +12,7 @@ import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, resolveDeferredTool, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { webSearchToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { codexDisabledServers, toMcpShapeFailed } from "../src/backend/mcp-provider-shapes";
+import { codexDisabledServers, toMcpShapeFailed } from "../src/backend/mcp/mcp-provider-shapes";
 import {
   type DynamicToolCallParams,
   decodeRecordResponse,

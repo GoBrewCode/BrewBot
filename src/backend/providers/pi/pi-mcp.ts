@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_NAME } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { BREWBOT_DYNAMIC_TOOLS } from "../../brewbot-tools";
-import type { LocalMcpSession } from "../../local-mcp-bridge";
-import type { ClaudeMcpServer } from "../../mcp-provider-shapes";
-import { isInheritedProfileValue } from "../../mcp-redaction";
-import { type StdioMcpRelay, startStdioMcpRelay } from "../../mcp-stdio-relay";
+import type { LocalMcpSession } from "../../mcp/local-mcp-bridge";
+import type { ClaudeMcpServer } from "../../mcp/mcp-provider-shapes";
+import { isInheritedProfileValue } from "../../mcp/mcp-redaction";
+import { type StdioMcpRelay, startStdioMcpRelay } from "../../mcp/mcp-stdio-relay";
 import { providerCall } from "../provider-client-effects";
 import { COMPUTER_USE_GUIDE_URI, piMcpServerName } from "./pi-mcp-names";
 

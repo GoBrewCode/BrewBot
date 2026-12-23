@@ -17,7 +17,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit, Option, Semaphore } from "effect";
 import { providerLabel } from "../backend/agent/thread-items";
 import { AgentLifecycleFailed, type AgentService } from "../backend/agent-service";
-import type { BrowserHost } from "../backend/browser-host";
+import type { BrowserHost } from "../backend/browser/browser-host";
 import { type HostSignInPageMode, HostSignInPages } from "./host-sign-in-pages";
 
 export interface ProviderAccountsHostDependencies {

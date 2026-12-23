@@ -90,8 +90,8 @@ import { Deferred, Duration, Effect, Exit, type Layer, Result, Schema, Semaphore
 import { createLocalJWKSet, type JWTPayload, jwtVerify } from "jose";
 import { z } from "zod";
 import { runCauseEffect } from "../backend/effect-boundary";
+import { CERTIFICATE_NAME_MISMATCH_CODES, UNTRUSTED_CERTIFICATE_CODES } from "../backend/mcp/tls-certificate-errors";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { CERTIFICATE_NAME_MISMATCH_CODES, UNTRUSTED_CERTIFICATE_CODES } from "../backend/tls-certificate-errors";
 import { authCall, authDecode, CentralAuthOperationError, CentralAuthTransport } from "./central-auth-effects";
 import {
   type AccountAnalyticsSetting,

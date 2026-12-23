@@ -34,7 +34,7 @@ import type { WorkflowSpotEvent } from "@brewbot/contracts/team-protocol/workflo
 import type { Logger } from "@brewbot/logging";
 import type { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
-import type { BrowserHost } from "../../backend/browser-host";
+import type { BrowserHost } from "../../backend/browser/browser-host";
 import type { ChannelService } from "../../backend/channel-service";
 import type { CrmPeopleOperations } from "../../backend/crm/crm-handle";
 import type { CustomWidgetStore } from "../../backend/custom-widget-store";

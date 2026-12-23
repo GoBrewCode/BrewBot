@@ -8,7 +8,7 @@ import { isCauseCode } from "@brewbot/telemetry";
 import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import { FAILOVER_CAUSES } from "../src/backend/agent/turn-lifecycle";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
 import { type AppServerRequest, getRecord, getString } from "../src/backend/protocol";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import type { AgentCliInfo } from "../src/backend/providers/cli";

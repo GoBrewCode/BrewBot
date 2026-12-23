@@ -30,15 +30,15 @@ import type { ImageFitter } from "../agent/image-reader";
 import { readMuseAccount } from "../agent/muse-login";
 import { claudeModelName, modelsAfterOpenCodeDiscoveryFailure, serviceTierFields } from "../agent/provider-models";
 import type { TurnContext } from "../agent/turn-context";
-import type { McpOAuthAuthority } from "../mcp-oauth-provider";
-import type { McpOAuthProxySettingsStore } from "../mcp-oauth-proxy";
+import type { McpOAuthAuthority } from "../mcp/mcp-oauth-provider";
+import type { McpOAuthProxySettingsStore } from "../mcp/mcp-oauth-proxy";
 import type {
   McpDropReporter,
   McpEndpointSource,
   McpReconnectSource,
   McpServerSource,
   McpToolRuntimeSource,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import { isPublicAddress } from "../network-address";
 import {
   antigravityStatePaths,

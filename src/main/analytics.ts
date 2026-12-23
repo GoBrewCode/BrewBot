@@ -35,7 +35,7 @@ import type { ToolUsageSignal } from "../backend/agent/thread-items";
 import type { SessionStart } from "../backend/agent/thread-lifecycle";
 import type { TurnTiming } from "../backend/agent/turn-lifecycle";
 import type { AgentContextCompactionReport } from "../backend/agent-service";
-import type { BrowserSiteVisit } from "../backend/browser-host";
+import type { BrowserSiteVisit } from "../backend/browser/browser-host";
 import type { TurnModelUsage } from "../backend/database/agent-usage";
 import type { WorkflowRunEnd } from "../backend/workflows/workflows";
 import { type AnalyticsOperationFailure, analyticsIO, analyticsSync } from "./analytics-effects";

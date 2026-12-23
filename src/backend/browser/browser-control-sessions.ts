@@ -1,7 +1,7 @@
 import type { BrowserControlSession, BrowserControlState } from "@brewbot/contracts/ipc";
+import type { DynamicToolCallParams } from "../protocol";
 import { browserControlAction, browserControlDetailAction, controlSessionId } from "./browser-control";
 import type { BrowserToolCall } from "./browser-tools";
-import type { DynamicToolCallParams } from "./protocol";
 
 export class BrowserControlSessions {
   static readonly IDLE_GRACE_MS = 1_200;

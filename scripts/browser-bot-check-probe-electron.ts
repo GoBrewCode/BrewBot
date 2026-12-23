@@ -4,7 +4,7 @@ import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { app, type WebContents } from "electron";
 import { z } from "zod";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { argument, fixturePaths, hiddenFixtureWindow, launchFixture } from "./browser-electron-fixture";
 import { parseBrowserToolText } from "./browser-snapshot-text";

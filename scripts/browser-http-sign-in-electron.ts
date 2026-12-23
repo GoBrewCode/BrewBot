@@ -8,7 +8,7 @@ import type { BrowserTab } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow } from "electron";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   argument,

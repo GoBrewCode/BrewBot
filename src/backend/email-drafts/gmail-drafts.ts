@@ -2,7 +2,7 @@ import { normalizeUiBlockSpec, UI_BLOCK_LIMITS, type UiBlockSpec } from "@brewbo
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
 import { z } from "zod";
-import { readLimitedBody } from "./limited-body";
+import { readLimitedBody } from "../limited-body";
 
 export const GMAIL_MCP_URL = "https://gmailmcp.googleapis.com/mcp/v1";
 

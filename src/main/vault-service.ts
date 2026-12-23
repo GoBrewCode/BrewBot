@@ -36,7 +36,7 @@ import {
   PasswordVaultError,
   websiteMatchesOrigin,
   websiteUrl,
-} from "../backend/password-vault";
+} from "../backend/vault/password-vault";
 import type {
   VaultAgent,
   VaultAgentApiKey,
@@ -46,7 +46,7 @@ import type {
   VaultEnteredItem,
   VaultItems,
   VaultTypedLogin,
-} from "../backend/vault-items";
+} from "../backend/vault/vault-items";
 import { parseLoginCsv } from "./vault-csv";
 import { decodeVaultSaveInput, vaultWebsite } from "./vault-inputs";
 import type { StoredApiKey, StoredCard, StoredContact, StoredLogin, VaultRecord, VaultStore } from "./vault-store";

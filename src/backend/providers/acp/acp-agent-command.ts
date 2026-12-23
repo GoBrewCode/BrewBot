@@ -5,7 +5,7 @@ import { extname, isAbsolute, join } from "node:path";
 import { CUSTOM_AGENT_LIMITS } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { pickWindowsExecutable } from "../../mcp-provider-shapes";
+import { pickWindowsExecutable } from "../../mcp/mcp-provider-shapes";
 import { loginSearchPath, windowsWhere } from "../cli";
 import { providerCall, providerFailure } from "../provider-client-effects";
 

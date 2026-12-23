@@ -14,7 +14,7 @@ import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runti
 import { sourceText } from "@brewbot/i18n/source";
 import { redactText } from "@brewbot/logging";
 import { classifyFailure } from "@brewbot/telemetry";
-import { BREWBOT_BROWSER_NAMESPACE } from "../browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "../browser/browser-tools";
 import {
   bridgedToolName,
   type DynamicToolCallParams,

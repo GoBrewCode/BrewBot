@@ -6,7 +6,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { app } from "electron";
-import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
+import { startStdioMcpRelay } from "../src/backend/mcp/mcp-stdio-relay";
 import type { ProcessLaunch } from "../src/backend/processes/process-launch";
 import { decodeRecordResponse } from "../src/backend/protocol";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";

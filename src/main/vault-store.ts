@@ -3,8 +3,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
-import { PasswordVaultError } from "../backend/password-vault";
 import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
+import { PasswordVaultError } from "../backend/vault/password-vault";
 import type { SecretCipher } from "./provider-credential-store";
 
 const { io: vaultCall, sync: vaultDecode } = causeHelpers(PasswordVaultError);

@@ -19,8 +19,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { exportJWK, SignJWT } from "jose";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { GoogleAppsMeter } from "../src/backend/google-mcp-usage";
-import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
+import type { GoogleAppsMeter } from "../src/backend/mcp/google-mcp-usage";
+import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp/mcp-oauth-provider";
 import { type GoogleHost, googleSignIn } from "../src/main/google-token-broker";
 
 const ROOT = resolve(import.meta.dirname, "..");

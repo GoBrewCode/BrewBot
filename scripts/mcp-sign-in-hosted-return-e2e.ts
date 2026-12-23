@@ -18,8 +18,8 @@ import { Effect, Fiber } from "effect";
 import { chromium } from "playwright-core";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
-import { testMcpServer } from "../src/backend/mcp-probe";
+import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp/mcp-oauth-provider";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
 import { McpHostSignIns } from "../src/main/mcp-host-sign-ins";
 import { SignInRelayHost } from "../src/main/sign-in-relay-host";
 

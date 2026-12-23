@@ -36,15 +36,15 @@ import {
   webContents,
 } from "electron";
 import type { AgentService } from "../backend/agent-service";
-import type { BrowserHost } from "../backend/browser-host";
+import type { BrowserHost } from "../backend/browser/browser-host";
 import {
   type ChatEditAction,
   chatContextMenuItems,
   isCloseBrowserTabShortcut,
   isSelectAllShortcut,
   isToggleDevToolsShortcut,
-} from "../backend/browser-shortcuts";
-import { allowPinchZoom } from "../backend/pinch-zoom";
+} from "../backend/browser/browser-shortcuts";
+import { allowPinchZoom } from "../backend/browser/pinch-zoom";
 import type { HighlightDisplay } from "./computer-use-highlight-window";
 import type { PermissionGuide } from "./computer-use-permission-help-window";
 import { shouldShowDevelopmentWindow } from "./development-profile";

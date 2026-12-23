@@ -10,7 +10,7 @@ import { Effect } from "effect";
 import { z } from "zod";
 import { visibleDynamicTools, withCatalogTools } from "../src/backend/agent/tool-catalog";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { LocalMcpBridge, type LocalMcpSession } from "../src/backend/local-mcp-bridge";
+import { LocalMcpBridge, type LocalMcpSession } from "../src/backend/mcp/local-mcp-bridge";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { isDynamicToolNamespace } from "../src/backend/providers/acp/acp-client";
 import { customAgentFlavor, HERMES_ACP_FLAVOR } from "../src/backend/providers/acp/acp-flavor";

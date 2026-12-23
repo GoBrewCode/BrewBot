@@ -1,4 +1,4 @@
-import type { ModelTextMask } from "../mcp-redaction";
+import type { ModelTextMask } from "../mcp/mcp-redaction";
 
 const SETTLED_DISTANCE = 1024;
 const LONGEST_TAIL = 8192;

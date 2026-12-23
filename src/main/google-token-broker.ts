@@ -1,8 +1,8 @@
 import { GOOGLE_CLIENT_ID_PATTERN, GOOGLE_OAUTH_TOKEN_PATH } from "@brewbot/contracts/signal-protocol/google-oauth";
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
-import type { GoogleSignIn, GoogleTokenBroker } from "../backend/google-mcp-sign-in";
-import { GoogleMcpUsage } from "../backend/google-mcp-usage";
+import type { GoogleSignIn, GoogleTokenBroker } from "../backend/mcp/google-mcp-sign-in";
+import { GoogleMcpUsage } from "../backend/mcp/google-mcp-usage";
 
 const GOOGLE_CLIENT_ID = "377728991172-kkk4955ok8li6dbav7al3pdu3cs55nft.apps.googleusercontent.com";
 

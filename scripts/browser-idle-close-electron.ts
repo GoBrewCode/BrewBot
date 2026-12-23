@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, type BrowserWindow } from "electron";
 import { z } from "zod";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams, DynamicToolResult } from "../src/backend/protocol";
 import {

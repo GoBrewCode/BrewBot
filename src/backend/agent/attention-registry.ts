@@ -61,24 +61,13 @@ import { createBrewBotLogger, redactText, registerSecretValue, toLogValue } from
 import { Deferred, Effect, Option, Result, Schema } from "effect";
 import { getDomain } from "tldts";
 import type { AgentApiKeys, SavedApiKey } from "../agent-api-keys";
-import { type BrowserOperationError, browserFailure, secureInputFailure } from "../browser-effects";
-import type { AgentScriptTab, PreparedBrowserSecret } from "../browser-host";
-import type { BrowserCardVault } from "../browser-tool-actions";
-import { repairBrowserToolInput } from "../browser-tool-input";
-import { type BrowserToolArguments, parseBrowserToolCall } from "../browser-tools";
+import { type BrowserOperationError, browserFailure, secureInputFailure } from "../browser/browser-effects";
+import type { AgentScriptTab, PreparedBrowserSecret } from "../browser/browser-host";
+import type { BrowserCardVault } from "../browser/browser-tool-actions";
+import { repairBrowserToolInput } from "../browser/browser-tool-input";
+import { type BrowserToolArguments, parseBrowserToolCall } from "../browser/browser-tools";
 import { causeHelpers } from "../effect-boundary";
-import { LINK_CARD_ID_PREFIX, type LinkWallet } from "../link-wallet";
-import type { McpFormAnswer } from "../mcp-approval-relay";
-import type { NearPaymentResult, NearWallet } from "../near-wallet";
-import {
-  isWebProtocol,
-  type PasswordVault,
-  type PasswordVaultError,
-  type SkippedVaultLogin,
-  type VaultLogin,
-  vaultLoginReport,
-  websiteUrl,
-} from "../password-vault";
+import type { McpFormAnswer } from "../mcp/mcp-approval-relay";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -91,6 +80,17 @@ import {
   type RequestId,
 } from "../protocol";
 import type { AgentClient, AgentProvider } from "../providers/agent-client";
+import { LINK_CARD_ID_PREFIX, type LinkWallet } from "../vault/link-wallet";
+import type { NearPaymentResult, NearWallet } from "../vault/near-wallet";
+import {
+  isWebProtocol,
+  type PasswordVault,
+  type PasswordVaultError,
+  type SkippedVaultLogin,
+  type VaultLogin,
+  vaultLoginReport,
+  websiteUrl,
+} from "../vault/password-vault";
 import {
   type VaultAgent,
   type VaultAgentChange,
@@ -99,7 +99,7 @@ import {
   type VaultItems,
   type VaultTypedLogin,
   vaultClosedText,
-} from "../vault-items";
+} from "../vault/vault-items";
 import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION, shouldAutoApprove } from "./approval-automation";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { FileChangeTargets, legacyFileChangeTarget } from "./file-change-targets";

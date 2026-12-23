@@ -287,7 +287,7 @@ grant (checked 2026-11-13). A user whose Adobe ID is in more than one organizati
 sign-in.
 
 The metadata does not list `offline_access` in `scopes_supported`, so OpenBot does not ask for it
-(`withOfflineAccess` in `src/backend/mcp-oauth-provider.ts`). Adobe's authorize endpoint accepts the
+(`withOfflineAccess` in `src/backend/mcp/mcp-oauth-provider.ts`). Adobe's authorize endpoint accepts the
 request with or without that scope. Not confirmed with an Adobe account: whether the token answer
 then has a refresh token. Without one, the user signs in again when the access token expires.
 

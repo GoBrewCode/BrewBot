@@ -6,11 +6,11 @@ import { basename, dirname, join, resolve } from "node:path";
 import { SIDEBAR_PEOPLE_SECTION_ID, SIDEBAR_UNASSIGNED_SECTION_ID } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { MemoryReviewCursors } from "../src/backend/agent/memory-review-cursors";
-import { readBrowserState } from "../src/backend/browser-state";
+import { readBrowserState } from "../src/backend/browser/browser-state";
+import { UserBrowsingLog } from "../src/backend/browser/user-browsing-log";
 import { LibraryFoldersStore } from "../src/backend/library-folders-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { versionedJsonFallbackPath, versionedJsonLastGoodPath } from "../src/backend/storage/versioned-json-store";
-import { UserBrowsingLog } from "../src/backend/user-browsing-log";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/versioned-json-stores-e2e");
 const FUTURE_VERSION = 99;

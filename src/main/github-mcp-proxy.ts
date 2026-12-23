@@ -19,14 +19,14 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { Effect } from "effect";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { readJsonBody } from "../backend/local-mcp-bridge";
+import { readJsonBody } from "../backend/mcp/local-mcp-bridge";
 import {
   GITHUB_TOOL_SERVER_NETWORK_FAILURE,
   GITHUB_TOOL_SERVER_UNREACHABLE,
   isNetworkFailure,
   networkFailureCode,
-} from "../backend/mcp-probe";
-import { GITHUB_TEXT_PAGES_HEADER } from "../backend/mcp-provider-shapes";
+} from "../backend/mcp/mcp-probe";
+import { GITHUB_TEXT_PAGES_HEADER } from "../backend/mcp/mcp-provider-shapes";
 import type { GitHubFetch } from "./github-device-flow";
 import { GitHubOperationError, githubCall, toGitHubOperationError } from "./github-effects";
 import {

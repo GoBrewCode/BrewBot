@@ -23,7 +23,7 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/local-mcp-bridge";
+import { type DynamicToolNamespace, LocalMcpBridge } from "../src/backend/mcp/local-mcp-bridge";
 import { type DynamicToolResult, isRecord, PROVIDER_STOPPED_WAITING, type RequestId } from "../src/backend/protocol";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { PendingServerRequests } from "../src/backend/providers/pending-server-requests";

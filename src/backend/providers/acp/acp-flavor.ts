@@ -14,7 +14,7 @@ import { type CauseCode, classifyFailure } from "@brewbot/telemetry";
 import type { GeneratedMediaKind } from "../../agent/image-generation";
 import { PLAN_APPROVE, PLAN_STOP, PLAN_UNANSWERED, planApprovalQuestion } from "../../agent/plan-approval";
 import type { PlanUpdateStep } from "../../agent/plan-updates";
-import { grokMcpServerName } from "../../mcp-provider-shapes";
+import { grokMcpServerName } from "../../mcp/mcp-provider-shapes";
 import { isRecord, type ThreadItem } from "../../protocol";
 import { enableCursorMcpServers, trustCursorFolder } from "../cursor-mcp-disabled";
 import { grokMediaItem, grokMediaKind, grokMediaToolKind } from "../grok-media";

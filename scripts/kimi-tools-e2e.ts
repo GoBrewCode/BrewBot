@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { COMPUTER_USE_MCP_SERVER_ID, type McpServerConfig } from "@brewbot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
 import { AcpAgentClient } from "../src/backend/providers/acp/acp-client";
 import {
   type AcpFlavor,

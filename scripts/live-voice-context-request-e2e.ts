@@ -9,7 +9,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets } from "@brewbot/logging";
 import { Deferred, Effect, Schema } from "effect";
 import { LiveVoice, type LiveVoiceRelayed, type LiveVoiceReply } from "../src/backend/agent/live-voice";
-import { redactMcpValues } from "../src/backend/mcp-redaction";
+import { redactMcpValues } from "../src/backend/mcp/mcp-redaction";
 import {
   type AppServerNotification,
   type AppServerRequest,

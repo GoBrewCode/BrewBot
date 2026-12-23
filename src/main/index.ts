@@ -42,7 +42,7 @@ import {
 import { version as developmentVersion } from "../../package.json";
 import { localTimezone } from "../backend/agent/routine-tools";
 import { LATEST_SCHEMA_VERSION, NewerDatabaseError } from "../backend/brewbot-database-schema";
-import { replaceInvalidLinuxSystemLanguages } from "../backend/browser-policy";
+import { replaceInvalidLinuxSystemLanguages } from "../backend/browser/browser-policy";
 import { isDamagedDatabaseFailure } from "../backend/database/database-check-worker";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { perfTime } from "../backend/perf-probe-hooks";

@@ -6,7 +6,7 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { type AgentSummary, isWorkflowBuilderAgentId } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
-import { mcpCall, mcpSync } from "../mcp-effects";
+import { mcpCall, mcpSync } from "../mcp/mcp-effects";
 
 const PREFIX = "mcp:";
 

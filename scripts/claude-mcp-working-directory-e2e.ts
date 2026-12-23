@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import type { McpServerStatus, Query } from "@anthropic-ai/claude-agent-sdk";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { testMcpServer } from "../src/backend/mcp-probe";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
 import { getRecord, getString } from "../src/backend/protocol";
 import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
 import { resolveClaudeCli } from "../src/backend/providers/cli";

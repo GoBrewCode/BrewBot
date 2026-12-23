@@ -12,8 +12,8 @@ import {
   attachmentFailure,
   attachmentSync,
 } from "../attachment-effects";
-import type { BrowserOperationError } from "../browser-effects";
-import { parseBrowserToolArguments } from "../browser-tools";
+import type { BrowserOperationError } from "../browser/browser-effects";
+import { parseBrowserToolArguments } from "../browser/browser-tools";
 import type { GeneratedAttachmentSource } from "../mailbox-store";
 import type { DynamicToolCallParams, DynamicToolResult } from "../protocol";
 import type { AttachmentSourceScope } from "./attachment-gateway";

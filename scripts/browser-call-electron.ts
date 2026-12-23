@@ -13,7 +13,7 @@ import { app, BaseWindow, BrowserWindow, type Session, utilityProcess, type WebC
 import { projectChatMessages } from "../apps/mobile/src/features/chat/model/chat-messages";
 import { installListener } from "../src/backend/agent/meet";
 import { MeetChatReplies, MeetDiscussion } from "../src/backend/agent/meet-chat";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { VoiceTranscriptionRequest, VoiceTranscriptionResponse } from "../src/main/voice-transcription-protocol";
 import {

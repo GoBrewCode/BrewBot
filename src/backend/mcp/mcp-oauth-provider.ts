@@ -40,8 +40,16 @@ import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Deferred, Effect, Exit, Fiber, Result, Scope } from "effect";
 import { getDomain } from "tldts";
 import { z } from "zod";
-import { runCauseEffect } from "./effect-boundary";
-
+import { runCauseEffect } from "../effect-boundary";
+import { readLimitedBody } from "../limited-body";
+import {
+  type AddressLookup,
+  type AddressLookupError,
+  hostAddresses,
+  isPublicAddress,
+  systemAddressLookup,
+} from "../network-address";
+import { withTimeout } from "../with-timeout";
 import {
   type GoogleSignIn,
   grantableScope,
@@ -49,9 +57,7 @@ import {
   withGoogleDiscoveryFallback,
   withGoogleTokenBroker,
 } from "./google-mcp-sign-in";
-
 import type { GoogleMcpUsage } from "./google-mcp-usage";
-import { readLimitedBody } from "./limited-body";
 import { McpOperationError, mcpCall, mcpFailure, mcpSync, toMcpOperationError } from "./mcp-effects";
 import {
   isMicrosoftEntraIssuer,
@@ -61,14 +67,6 @@ import {
   microsoftScopeForResource,
   withMicrosoftProtectedResourceMetadata,
 } from "./microsoft-mcp-sign-in";
-import {
-  type AddressLookup,
-  type AddressLookupError,
-  hostAddresses,
-  isPublicAddress,
-  systemAddressLookup,
-} from "./network-address";
-import { withTimeout } from "./with-timeout";
 
 const MCP_CLIENT_METADATA_URL = "https://openbot.run/oauth/mcp-client.json";
 

@@ -12,7 +12,8 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { TWO_STEP_KEY_LIMIT } from "@brewbot/contracts/two-step-code";
 import { UI_BLOCK_LIMITS, UI_VAULT_REQUEST_KINDS } from "@brewbot/contracts/ui-blocks";
 import { z } from "zod";
-import { advertisedJsonSchema } from "./agent/advertised-json-schema";
+import { advertisedJsonSchema } from "../agent/advertised-json-schema";
+import { PASSWORD_MANAGER_BRAND_NAMES } from "../vault/password-vault";
 import {
   BROWSER_FILL_FIELDS_MAX_FIELDS,
   BROWSER_FILL_FIELDS_MAX_TEXT_BYTES,
@@ -24,7 +25,6 @@ import {
   repairBrowserStep,
   repairBrowserToolInput,
 } from "./browser-tool-input";
-import { PASSWORD_MANAGER_BRAND_NAMES } from "./password-vault";
 
 export const BREWBOT_BROWSER_NAMESPACE = "openbot_browser";
 

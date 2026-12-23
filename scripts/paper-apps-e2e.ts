@@ -7,8 +7,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { isPluginAppConfig, type MarketplacePluginApp } from "@brewbot/ui/features/settings/marketplace-plugins";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { testMcpServer } from "../src/backend/mcp-probe";
-import { McpServerStore } from "../src/backend/mcp-server-store";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 import {
   createPluginAppConfig,
   MARKETPLACE_PLUGINS,

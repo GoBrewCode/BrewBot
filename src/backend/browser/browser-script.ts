@@ -10,11 +10,11 @@ import {
   type QuickJSWASMModule,
   shouldInterruptAfterDeadline,
 } from "quickjs-emscripten-core";
+import { withTimeout } from "../with-timeout";
 import { browserCall, browserSync } from "./browser-effects";
 import type { DialogTabResult } from "./browser-tab-operations";
 import { BROWSER_SCRIPT_MAX_SLEEP_MS, type BrowserStep, parseBrowserStep } from "./browser-tools";
 import { BROWSER_VALUE_TOO_LARGE } from "./model-text-limit";
-import { withTimeout } from "./with-timeout";
 
 const MEMORY_LIMIT_BYTES = 64 * 1024 * 1024;
 const STACK_LIMIT_BYTES = 1024 * 1024;

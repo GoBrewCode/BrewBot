@@ -44,8 +44,8 @@ import { type CauseCode, classifyFailure, isCauseCode } from "@brewbot/telemetry
 import { classifyUserError, userErrorMessage } from "@brewbot/user-errors";
 import { Cause, Deferred, Effect, Exit, Result, Schedule, Schema, Scope } from "effect";
 import type { AgentStore } from "../agent-store";
-import type { BrowserOperationError } from "../browser-effects";
-import type { BrowserDynamicToolHooks } from "../browser-tool-actions";
+import type { BrowserOperationError } from "../browser/browser-effects";
+import type { BrowserDynamicToolHooks } from "../browser/browser-tool-actions";
 import { newAssistantMessage, normalizeCompletionStatus } from "../conversation-snapshots";
 import { causeHelpers, reportOriginalFailure } from "../effect-boundary";
 import {
@@ -58,8 +58,8 @@ import {
   type ReminderReference,
   type UsageLimitContinuation,
 } from "../mailbox-store";
-import type { McpCallOrigin } from "../mcp-approval-relay";
-import type { ModelTextMask } from "../mcp-redaction";
+import type { McpCallOrigin } from "../mcp/mcp-approval-relay";
+import type { ModelTextMask } from "../mcp/mcp-redaction";
 import { perfCount } from "../perf-probe-hooks";
 import {
   type AppServerNotification,

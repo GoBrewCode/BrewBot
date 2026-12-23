@@ -7,7 +7,7 @@ import { createBrewBotLogger, type LogValue, registerSecretValue, toLogValue } f
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { writeFileAtomically } from "./storage/atomic-json-file";
 import { isMissingFileError } from "./storage/file-errors";
-import type { VaultAgent, VaultItems } from "./vault-items";
+import type { VaultAgent, VaultItems } from "./vault/vault-items";
 
 const AGENT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 

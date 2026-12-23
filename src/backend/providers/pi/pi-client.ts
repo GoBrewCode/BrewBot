@@ -18,7 +18,7 @@ import { waitForSuccessfulProcess } from "../../agent/provider-status";
 import { toolActivity, toolProgressText } from "../../agent/thread-items";
 import { TurnContext } from "../../agent/turn-context";
 import { runCauseEffect } from "../../effect-boundary";
-import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../../local-mcp-bridge";
+import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../../mcp/local-mcp-bridge";
 import {
   agentMcpServers,
   claudeMcpServers,
@@ -29,7 +29,7 @@ import {
   type McpToolRuntimeSource,
   mcpAgentParam,
   usableMcpServers,
-} from "../../mcp-provider-shapes";
+} from "../../mcp/mcp-provider-shapes";
 import {
   mcpModelTextValues,
   mcpSecretValues,
@@ -37,7 +37,7 @@ import {
   redactMcpModelText,
   redactMcpRecord,
   redactMcpValues,
-} from "../../mcp-redaction";
+} from "../../mcp/mcp-redaction";
 import { piAgentDirectory, type SpawnTarget } from "../../processes/process-confinement";
 import { stopProcessTree } from "../../processes/windows-process-tree";
 import {

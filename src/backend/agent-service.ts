@@ -445,6 +445,7 @@ import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
 import { AgentWaits } from "./agent-waits/agent-waits";
 import { automationRunCommand } from "./automation-command";
+import type { UserBrowsingLog } from "./browser/user-browsing-log";
 import { channelSync, toChannelOperationError } from "./channel-effects";
 import { type ChannelImageFile, ChannelImages } from "./channel-images";
 import { ChannelPluginStore } from "./channel-plugins/channel-plugins-store";
@@ -470,13 +471,12 @@ import {
   readUsageReportInWorker,
 } from "./database/usage-report-reader";
 import { reportOriginalFailure } from "./effect-boundary";
+import { GMAIL_MCP_URL } from "./email-drafts/gmail-drafts";
 import { assistanceModel } from "./follow-ups/assistance-review";
 import { type FollowUpModel, followUpComposer, followUpReviewer } from "./follow-ups/review";
 import { FollowUps } from "./follow-ups/service";
 import type { FollowUpSources } from "./follow-ups/sources";
-import { GMAIL_MCP_URL } from "./gmail-drafts";
 import { type HostMemory, lowMemoryStopText } from "./host-memory";
-import type { LinkWallet } from "./link-wallet";
 import {
   channelLane,
   KEPT_DRAFT_SWEEP_INTERVAL_MS,
@@ -485,14 +485,12 @@ import {
   type ReminderReference,
   type TeammateRequestSender,
 } from "./mailbox-store";
-import { toMcpOperationError } from "./mcp-effects";
-import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp-oauth-provider";
-import { McpServerStore } from "./mcp-server-store";
+import { toMcpOperationError } from "./mcp/mcp-effects";
+import type { McpSignInAddressOutcome, McpSignInOpener } from "./mcp/mcp-oauth-provider";
+import { McpServerStore } from "./mcp/mcp-server-store";
 import type { MessageDeleteAccess, MessageDeleteRefused } from "./message-delete";
 import type { MessagePinRefused } from "./message-pins";
 import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging/messaging-threads";
-import type { NearWallet } from "./near-wallet";
-import type { PasswordVault } from "./password-vault";
 import { workspaceOnlyUnavailable } from "./processes/process-confinement";
 import { shortenDiagnostic } from "./processes/stderr-diagnostics";
 import {
@@ -529,8 +527,10 @@ import { isCompactCommand } from "./slash-command";
 import type { SlpcBoardHandle } from "./slpc-board/slpc-board";
 import { slpcBoardChangedEvent } from "./slpc-board/slpc-board-changed-event";
 import { extractJsonObject } from "./structured-output";
-import type { UserBrowsingLog } from "./user-browsing-log";
-import type { VaultItems } from "./vault-items";
+import type { LinkWallet } from "./vault/link-wallet";
+import type { NearWallet } from "./vault/near-wallet";
+import type { PasswordVault } from "./vault/password-vault";
+import type { VaultItems } from "./vault/vault-items";
 import { type CreditMediaGateway, CreditMediaWorkflows } from "./workflows/credit-media";
 import { generateHiggsfieldMedia, HIGGSFIELD_MCP_HOST, readHiggsfieldCredits } from "./workflows/higgsfield-media";
 import { WorkflowMediaCatalogCache } from "./workflows/media-catalog";

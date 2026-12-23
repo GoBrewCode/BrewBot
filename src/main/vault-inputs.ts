@@ -16,7 +16,7 @@ import {
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { normalizeTwoStepKey, TWO_STEP_KEY_LIMIT } from "@brewbot/contracts/two-step-code";
 import { type SourceMessages, sourceText } from "@brewbot/i18n/source";
-import { isWebProtocol, websiteUrl } from "../backend/password-vault";
+import { isWebProtocol, websiteUrl } from "../backend/vault/password-vault";
 import { isObject } from "./ipc/validation";
 
 const SECRET_FIELDS: readonly VaultSecretField[] = ["password", "number", "securityCode", "key"];

@@ -76,7 +76,7 @@ whole computer. No shared MCP file format exists: Claude Code reads `.mcp.json` 
 Gemini CLI read their own folders. BrewBot writes none of these files. It gives the servers to each
 provider when the session starts. Claude starts with `strictMcpConfig`, so it ignores `.mcp.json`
 and its user settings (see `plans/003-mcp-works-on-a-clean-machine.md`). The panel masks header and
-environment values, `src/backend/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
+environment values, `src/backend/mcp/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
 `safeStorage`.
 
 The 1Password connector is built in and has no SQLite row. `src/main/onepassword-connector-service.ts`
@@ -87,7 +87,7 @@ that `checkSetup()` reads: a CLI of 2.18 or later (the user's own on `PATH`, els
 `<userData>/provider-state/1password-cli`), the 1Password app's CLI integration (`op account list`
 answers at least one account), and Connect. The service keeps only the token in
 `openbot-onepassword-connector-v1.json`, encrypted with `safeStorage`. It reads the vault with
-`@1password/sdk` and implements `PasswordVault` (`src/backend/password-vault.ts`). The developer
+`@1password/sdk` and implements `PasswordVault` (`src/backend/vault/password-vault.ts`). The developer
 instructions tell agents about the vault only while `PasswordVault.connected()` is true, read at
 each session start and resume, because most users have no vault. The agent service
 uses it in two places: `openbot_browser.list_logins` returns the logins saved for the tab's HTTPS

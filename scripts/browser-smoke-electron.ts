@@ -20,8 +20,8 @@ import {
 import { z } from "zod";
 import { BrowserUploads } from "../src/backend/agent/browser-uploads";
 import { attachmentCall } from "../src/backend/attachment-effects";
-import { CONSENT_WORLD } from "../src/backend/browser-consent";
-import { BrowserHost } from "../src/backend/browser-host";
+import { CONSENT_WORLD } from "../src/backend/browser/browser-consent";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type DynamicToolResult, getString } from "../src/backend/protocol";
 import { runSecretHandoffScenario } from "./browser-secret-smoke";

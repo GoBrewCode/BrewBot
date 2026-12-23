@@ -5,7 +5,7 @@ import type { BrowserElementNote, BrowserElementPickerLabels, BrowserTab } from 
 import { redactText } from "@brewbot/logging";
 import { Schema } from "effect";
 import { app, type BrowserWindow, nativeImage, type WebContents, webContents } from "electron";
-import { BrowserHost } from "../src/backend/browser-host";
+import { BrowserHost } from "../src/backend/browser/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import {

@@ -911,7 +911,7 @@ import { AgentThreadLimitError } from "../src/backend/agent-tasks/agent-tasks";
 import { AgentWaitError } from "../src/backend/agent-waits/agent-wait-store";
 import { BrowserProfileStore } from "../src/backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../src/backend/browser-profiles/browser-proxy-store";
-import type { BrowserTabSession } from "../src/backend/browser-state";
+import type { BrowserTabSession } from "../src/backend/browser/browser-state";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { ConversationSearchBusy, ConversationSearchTimedOut } from "../src/backend/conversation-search";

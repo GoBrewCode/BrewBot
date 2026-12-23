@@ -17,7 +17,7 @@ import { z } from "zod";
 import { permitsMcpTasks } from "../backend/agent/mcp-task-access";
 import type { AgentTables } from "../backend/agent-data/agent-tables";
 import type { AgentService } from "../backend/agent-service";
-import { mcpCall, mcpFailure, mcpSync } from "../backend/mcp-effects";
+import { mcpCall, mcpFailure, mcpSync } from "../backend/mcp/mcp-effects";
 import { routineScheduleZodSchema } from "../backend/routine-tool-schema";
 import type { WorkflowStore } from "../backend/workflows/workflow-store";
 import type { AgentInstructionsFiles } from "./agent-instructions-files";

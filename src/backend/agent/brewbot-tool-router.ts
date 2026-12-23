@@ -146,12 +146,12 @@ import {
   webSearchToolSchema,
   writeHealthToolSchema,
 } from "../brewbot-tools";
-import { repairBrowserToolInput } from "../browser-tool-input";
-import { BREWBOT_BROWSER_NAMESPACE } from "../browser-tools";
+import { repairBrowserToolInput } from "../browser/browser-tool-input";
+import { BREWBOT_BROWSER_NAMESPACE } from "../browser/browser-tools";
 import type { ChannelService } from "../channel-service";
 import type { CrmHandle } from "../crm/crm";
 import type { ProviderSession } from "../database/provider-sessions";
-import { saveGmailAttachments } from "../gmail-attachments";
+import { saveGmailAttachments } from "../email-drafts/gmail-attachments";
 import {
   findGmailDraft,
   GMAIL_SEND_ACTION_ID,
@@ -162,12 +162,7 @@ import {
   gmailSendCardSpec,
   gmailSentOutput,
   sendGmailDraft,
-} from "../gmail-drafts";
-import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox-store";
-import type { McpOperationError } from "../mcp-effects";
-import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
-import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
-import { isMessagingOutboundCall } from "../messaging/messaging-tools";
+} from "../email-drafts/gmail-drafts";
 import {
   findOutlookDraft,
   OUTLOOK_SEND_ACTION_ID,
@@ -176,8 +171,12 @@ import {
   OutlookDraftFailed,
   outlookSendCardSpec,
   sendOutlookDraft,
-} from "../outlook-drafts";
-import { PASSWORD_MANAGER_BRANDS } from "../password-vault";
+} from "../email-drafts/outlook-drafts";
+import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox-store";
+import type { McpOperationError } from "../mcp/mcp-effects";
+import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp/mcp-provider-shapes";
+import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
+import { isMessagingOutboundCall } from "../messaging/messaging-tools";
 import { workspaceOnlyUnavailable } from "../processes/process-confinement";
 import {
   type AppServerRequest,
@@ -190,7 +189,8 @@ import type { AgentClient, AgentProvider, CommandWaitResult } from "../providers
 import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
 import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
 import type { StoredStateFailure } from "../storage/stored-state-effects";
-import { type VaultItems, vaultClosedText } from "../vault-items";
+import { PASSWORD_MANAGER_BRANDS } from "../vault/password-vault";
+import { type VaultItems, vaultClosedText } from "../vault/vault-items";
 import type { WorkflowMemberAccess } from "../workflows/workflow-access";
 import { WORKFLOW_ANSWER_TOOL } from "../workflows/workflow-answers";
 import {

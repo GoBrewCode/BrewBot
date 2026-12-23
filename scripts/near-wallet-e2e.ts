@@ -16,7 +16,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { z } from "zod";
-import type { NearPaymentPlan, NearPaymentRequest, NearPaymentResult } from "../src/backend/near-wallet";
+import type { NearPaymentPlan, NearPaymentRequest, NearPaymentResult } from "../src/backend/vault/near-wallet";
 import { NearMemberSigning, NearWalletService } from "../src/main/near-wallet-service";
 import { NearOwnerSigning } from "../src/main/near-wallet-signing";
 import { NearWalletStore } from "../src/main/near-wallet-store";

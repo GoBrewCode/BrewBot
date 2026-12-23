@@ -47,7 +47,7 @@ tools. These counts describe different interfaces. Neither measures user action 
 - The [MCP gateway](../../src/backend/agent/mcp-gateway.ts) calls installed servers. The
   [Team API MCP routes](../../src/main/team-api/route-mcp.ts) manage those connections.
   Keep incoming access separate from the apps that agents can use.
-- The [local MCP bridge](../../src/backend/local-mcp-bridge.ts) binds a provider call to an
+- The [local MCP bridge](../../src/backend/mcp/local-mcp-bridge.ts) binds a provider call to an
   agent thread and turn. Keep its temporary credentials private. Reuse schema definitions where
   the meaning matches. An agent's [send_message](../../src/backend/brewbot-tools.ts) accepts
   paths on its computer. A remote caller must never supply a path on the receiving computer.

@@ -21,9 +21,9 @@ import {
 import { Cause, Effect, Fiber, Option, Schema, Scope, Semaphore } from "effect";
 import type { WebContents } from "electron";
 import type { AgentStore } from "../agent-store";
-import { browserCall, browserFailure, browserSync } from "../browser-effects";
-import type { BrowserHost } from "../browser-host";
-import { waitForLoading } from "../browser-navigation";
+import { browserCall, browserFailure, browserSync } from "../browser/browser-effects";
+import type { BrowserHost } from "../browser/browser-host";
+import { waitForLoading } from "../browser/browser-navigation";
 import { installMeetListener } from "../meet-audio";
 import { createAvatarStream, type MeetAvatar } from "../meet-avatar-stream";
 import { meetAvatar } from "./meet-avatar";

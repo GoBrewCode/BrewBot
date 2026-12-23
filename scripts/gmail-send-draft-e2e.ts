@@ -19,7 +19,7 @@ import {
   gmailSendCardSpec,
   gmailSentOutput,
   sendGmailDraft,
-} from "../src/backend/gmail-drafts";
+} from "../src/backend/email-drafts/gmail-drafts";
 import type { RequestId } from "../src/backend/protocol";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 

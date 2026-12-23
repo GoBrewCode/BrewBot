@@ -6,9 +6,9 @@ import type { AgentBrowserProfile } from "@brewbot/contracts/ipc";
 import { redactText } from "@brewbot/logging";
 import { app, BrowserWindow, type Cookie, session, type WebContents, webContents } from "electron";
 import { z } from "zod";
-import { BrowserHost } from "../src/backend/browser-host";
-import { SESSION_COOKIE_LIFETIME_SECONDS } from "../src/backend/browser-session-cookies";
-import { agentBrowserSessionKey } from "../src/backend/browser-state";
+import { BrowserHost } from "../src/backend/browser/browser-host";
+import { SESSION_COOKIE_LIFETIME_SECONDS } from "../src/backend/browser/browser-session-cookies";
+import { agentBrowserSessionKey } from "../src/backend/browser/browser-state";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   argument,

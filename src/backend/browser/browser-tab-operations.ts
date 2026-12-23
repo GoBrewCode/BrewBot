@@ -1,6 +1,7 @@
 import type { BrowserDiagnosticEntry, BrowserSiteMemory, BrowserSnapshot, BrowserTarget } from "@brewbot/contracts/ipc";
 import { Context, Deferred, Effect, Fiber, Option, Result } from "effect";
 import type { WebContents } from "electron";
+import { TimeoutError, withTimeout } from "../with-timeout";
 import type { BrowserDialog, BrowserDialogOwner, BrowserPageStatus, SnapshotReadResult } from "./browser-cdp";
 import {
   CHALLENGE_CLICK_WAIT_MS,
@@ -21,7 +22,6 @@ import {
 } from "./browser-fill-fields";
 import type { BrowserHostTab, KeepQueueBlocked } from "./browser-host-tab";
 import { describeBrowserTarget } from "./browser-navigation";
-import { TimeoutError, withTimeout } from "./with-timeout";
 
 const ACTION_POST_DISPATCH_TIMEOUT_MS = 10_000;
 const OPERATION_UNWIND_GRACE_MS = 1_000;

@@ -7,7 +7,7 @@ import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { mcpProviderFailureKind } from "../src/backend/agent/provider-diagnostics";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { resolveGrokCli } from "../src/backend/providers/cli";
 import { requireProviderDriver } from "../src/backend/providers/provider-drivers";

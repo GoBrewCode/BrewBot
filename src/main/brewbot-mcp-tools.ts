@@ -9,7 +9,7 @@ import { z } from "zod";
 import { type McpTaskGrant, permitsMcpTasks } from "../backend/agent/mcp-task-access";
 import { type AgentService, userSendKey } from "../backend/agent-service";
 import type { MailboxStore } from "../backend/mailbox-store";
-import { McpOperationError, mcpCall, mcpSync } from "../backend/mcp-effects";
+import { McpOperationError, mcpCall, mcpSync } from "../backend/mcp/mcp-effects";
 import { digest, type McpAccess } from "./brewbot-mcp-access";
 import { type McpActionHost, registerMcpActions } from "./brewbot-mcp-actions";
 import type { McpPublicAddressOptions } from "./mcp-public-address";

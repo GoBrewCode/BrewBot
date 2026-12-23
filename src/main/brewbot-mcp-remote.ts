@@ -8,7 +8,7 @@ import { Effect } from "effect";
 import { z } from "zod";
 import type { McpTaskGrant } from "../backend/agent/mcp-task-access";
 import { readLimitedBody } from "../backend/limited-body";
-import { type McpOperationError, mcpCall, mcpFailure, mcpSync } from "../backend/mcp-effects";
+import { type McpOperationError, mcpCall, mcpFailure, mcpSync } from "../backend/mcp/mcp-effects";
 import { readBodyWithin } from "./http-body";
 
 const INVITE = "/mcp/invite";

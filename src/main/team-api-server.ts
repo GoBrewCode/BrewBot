@@ -551,7 +551,7 @@ import { AgentThreadLimitError } from "../backend/agent-tasks/agent-tasks";
 import { crmChangedCustomerIds } from "../backend/crm/crm-changed-event";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { FollowUpChangeError } from "../backend/follow-ups/policy";
-import { McpServerError } from "../backend/mcp-server-store";
+import { McpServerError } from "../backend/mcp/mcp-server-store";
 import { perfCount } from "../backend/perf-probe-hooks";
 import { canConfineProcesses } from "../backend/processes/process-confinement";
 import { devinSignInPageRelayed } from "../backend/providers/acp/acp-sign-in";

@@ -26,7 +26,7 @@ import {
   GITHUB_TEXT_PAGES_HEADER,
   toMcpShapeFailed,
   usableMcpServers,
-} from "../src/backend/mcp-provider-shapes";
+} from "../src/backend/mcp/mcp-provider-shapes";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";

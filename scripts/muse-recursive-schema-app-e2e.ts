@@ -6,7 +6,7 @@ import { setTimeout } from "node:timers/promises";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
+import type { McpServerDrop } from "../src/backend/mcp/mcp-provider-shapes";
 import type { AgentClient } from "../src/backend/providers/agent-client";
 import { MuseAgentClient } from "../src/backend/providers/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";

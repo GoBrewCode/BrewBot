@@ -5,7 +5,7 @@ import { createServer, type Server, type Socket } from "node:net";
 import { join, resolve } from "node:path";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { GITHUB_TOOL_SERVER_NETWORK_FAILURE } from "../src/backend/mcp-probe";
+import { GITHUB_TOOL_SERVER_NETWORK_FAILURE } from "../src/backend/mcp/mcp-probe";
 import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-mcp-proxy-stall-e2e");

@@ -95,7 +95,7 @@ import {
 } from "../../agent/tool-catalog";
 import { TurnContext } from "../../agent/turn-context";
 import { USAGE_LIMIT_METHOD } from "../../agent/usage-limit-gate";
-import { BREWBOT_BROWSER_NAMESPACE } from "../../browser-tools";
+import { BREWBOT_BROWSER_NAMESPACE } from "../../browser/browser-tools";
 import { CHANNEL_TOOL_DEFINITIONS } from "../../channel-tools";
 import {
   isClaudeCompactionSummary,
@@ -106,7 +106,7 @@ import {
 } from "../../conversation-snapshots";
 import { runCauseEffect } from "../../effect-boundary";
 import { skillFolderNames } from "../../home-skills";
-import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../mcp-probe";
+import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../mcp/mcp-probe";
 import {
   agentMcpServers,
   type ClaudeMcpServer,
@@ -119,8 +119,8 @@ import {
   mcpAgentParam,
   providerMcpServerName,
   usableMcpServers,
-} from "../../mcp-provider-shapes";
-import { type StdioMcpRelay, startStdioMcpRelay } from "../../mcp-stdio-relay";
+} from "../../mcp/mcp-provider-shapes";
+import { type StdioMcpRelay, startStdioMcpRelay } from "../../mcp/mcp-stdio-relay";
 import { MAX_RUNS, untakenRunId } from "../../message-run-ids";
 import type { ProcessLaunch } from "../../processes/process-launch";
 import {

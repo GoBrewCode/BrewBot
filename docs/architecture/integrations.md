@@ -34,7 +34,7 @@ The sign-in kinds of providers are in `ProviderSignIn` and `ProviderCodeSignIn` 
 
 ### How an MCP sign-in renews and ends
 
-`McpOAuth` ([`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)) renews a token
+`McpOAuth` ([`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)) renews a token
 before a thread start or a test, with no browser. The renewal calls `refreshAuthorization` of the
 SDK, not `auth()`, so it never registers a new client. The answer of the token endpoint sets what
 stays:
@@ -147,7 +147,7 @@ list hold 100 rows when both peers send it. The rows and the requests keep their
 ### How an agent reaches a signed-in MCP server
 
 An agent never gets an OAuth token. `McpGateway.endpoint` gives a provider a route of
-`McpOAuthProxy` ([`mcp-oauth-proxy.ts`](../../src/backend/mcp-oauth-proxy.ts)) for each http row
+`McpOAuthProxy` ([`mcp-oauth-proxy.ts`](../../src/backend/mcp/mcp-oauth-proxy.ts)) for each http row
 that has a sign-in on this computer, or a sign-in that the server ended, and no `Authorization`
 header that the user typed. The GitHub row keeps its own proxy. Other rows, stdio rows and the Test
 probe are not changed.
@@ -158,7 +158,7 @@ probe are not changed.
 | Bearer | An HMAC of the route and the agent segment with the proxy secret. A bearer opens one route for one agent only. It is compared with `timingSafeEqual` and registered for redaction. |
 | Identity | The `clientInfo` of each `initialize` becomes `{ name: "openbot", title: "<agent name> (BrewBot)", version, websiteUrl }`; the name is read at each `initialize`, so a rename shows in the next session. With no known agent the title is `BrewBot`. `User-Agent` is `BrewBot/<version>` unless the row sets one. A body that is not JSON, is a batch, or is larger than 64 KiB goes through unchanged. |
 | Approval forms | For an agent whose provider is OpenCode, the proxy removes `elicitation` from the `capabilities` of `initialize` and from the `io.modelcontextprotocol/clientCapabilities` of each request's `_meta`, also in a batch. OpenCode up to 2.5.1 and its dev builds of 2026-12-14 offer forms but keep a server's form away from BrewBot (the form gets the session `"global"`), so a call that needs approval (Google Calendar `delete_event`) waited until the turn stopped (#30817, anomalyco/opencode#66682). Without the offer the server refuses at once. A refusal for approval in the answer to a tool call (a JSON-RPC error whose `data.requiredCapabilities` has `elicitation`, or an error result with Google's "requires user confirmation" or `CONFIRMATION_REQUIRED` text) becomes `error.backend.mcpApprovalUnavailable`, in a JSON or an event-stream answer. The provider and the OpenCode version are read at each request. |
-| Approval forms: end of the filter | `OPENCODE_SENDS_MCP_FORMS_SINCE` in `src/backend/mcp-approval-filter.ts` is `null`: no tested OpenCode release sends these forms, so the filter applies to every version. When a release does, run `OPENCODE_CLI=<that binary> OPENCODE_REQUIRE_FORMS=1 bun run test:opencode-mcp-approval`; it checks that the approval request reaches BrewBot and that approve, decline and Stop end the call. When it passes, set the constant to that version. Then the filter applies only to an older version, and to a version that BrewBot cannot read (unknown, not `x.y.z`, or a dev build, which reads as `0.0.0`). |
+| Approval forms: end of the filter | `OPENCODE_SENDS_MCP_FORMS_SINCE` in `src/backend/mcp/mcp-approval-filter.ts` is `null`: no tested OpenCode release sends these forms, so the filter applies to every version. When a release does, run `OPENCODE_CLI=<that binary> OPENCODE_REQUIRE_FORMS=1 bun run test:opencode-mcp-approval`; it checks that the approval request reaches BrewBot and that approve, decline and Stop end the call. When it passes, set the constant to that version. Then the filter applies only to an older version, and to a version that BrewBot cannot read (unknown, not `x.y.z`, or a dev build, which reads as `0.0.0`). |
 | Refused with 403 | A `Host` that is not `127.0.0.1:<port>` or `localhost:<port>`, an unknown path, a wrong bearer. |
 | Upstream | The row's URL and its headers, with the current token. The provider's `Authorization` and cookies are not sent. Only same-origin 307 and 308 redirects are followed, at most 3. |
 | Server answers 401 | One `McpOAuth.refreshAccessToken`, then one retry with the new token. |
@@ -236,7 +236,7 @@ POST complete {flowId, query} ----------------> check state, give code to McpOAu
 | Loopback listener checks (Host, method, path) | [`src/main/loopback-callback-server.ts`](../../src/main/loopback-callback-server.ts) |
 | Desktop IPC (`servers:mcp:sign-in-relay`, `servers:mcp:open-sign-in-relay`, `servers:mcp:complete-sign-in-relay`) | [`src/main/ipc/mcp-server-handlers.ts`](../../src/main/ipc/mcp-server-handlers.ts) |
 | Hosted return pages (`/mcp-sign-in/web`, `/mcp-sign-in/app`) | [`apps/auth-api/src/routes/mcp-sign-in/`](../../apps/auth-api/src/routes/mcp-sign-in/) |
-| Address pasted in a chat (`test_mcp_server` `signInAddress`) | `McpOAuth.finishSignInAddress` in [`src/backend/mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts) |
+| Address pasted in a chat (`test_mcp_server` `signInAddress`) | `McpOAuth.finishSignInAddress` in [`src/backend/mcp/mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts) |
 | Paste dialog | `McpSignInRelayDialog` in [`packages/ui/src/features/settings/McpSignInPage.tsx`](../../packages/ui/src/features/settings/McpSignInPage.tsx) |
 | Browser client (paste only) | [`src/renderer/src/features/web-client/web-server-settings.ts`](../../src/renderer/src/features/web-client/web-server-settings.ts) |
 | Marketplace | [`src/renderer/src/features/settings/marketplace-controller.ts`](../../src/renderer/src/features/settings/marketplace-controller.ts), [`web-marketplace.ts`](../../src/renderer/src/features/web-client/web-marketplace.ts) |
@@ -398,7 +398,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
 2. Each app has a `server`: `http` with a `url`, or `stdio` with a `command` and `args`. Its `auth`
    names how the user connects:
    - `link`: a browser sign-in. BrewBot is the OAuth client (`McpOAuth` in
-     [`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)): discovery, dynamic
+     [`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)): discovery, dynamic
      registration or a client metadata document, PKCE and refresh. The tokens stay in encrypted
      storage. No bridge program.
    - `key`: one or two fields that go into a `header` (http) or an `env` value (stdio).
@@ -448,7 +448,7 @@ loopback address has another port, and a server that compares ports refuses it.
 
 A server that registers only the clients it approved, and that approved BrewBot's own app, gets a
 **built-in client** (`BUILT_IN_MCP_CLIENTS` in
-[`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)), chosen by the MCP server
+[`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)), chosen by the MCP server
 address and the issuer that discovery finds. Both must match: any server can name an issuer in its
 metadata, and the token goes to the server that asked for it. Meta Ads (`https://www.facebook.com/ads`) is one: its registration endpoint answers
 "Dynamic registration is not available for this client", and it refuses every `http` redirect,
@@ -466,7 +466,7 @@ App Review puts the app in Live mode. `bun run test:mcp-sign-in-https-relay` che
 the relay, and that another server that names Meta's issuer does not get the app.
 
 The one exception is Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar). BrewBot brings its
-own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/google-mcp-sign-in.ts)):
+own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/mcp/google-mcp-sign-in.ts)):
 `GOOGLE_MCP_SCOPES` names each server URL and its scopes, and the smoke skips the registration check
 for these URLs. A Google server with no sign-in app that the user saved gets the BrewBot app. The
 client ID is public ([`google-token-broker.ts`](../../src/main/google-token-broker.ts)); the client
@@ -494,7 +494,7 @@ do not ask for a sign-in. An account with its own sign-in app keeps the usual ne
 `bun scripts/mcp-google-scope-refusal-e2e.ts` checks both refusal paths.
 
 All accounts that use the BrewBot app share the daily quota of that project, and Google bills each
-call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/google-mcp-usage.ts) gives each
+call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/mcp/google-mcp-usage.ts) gives each
 account with the BrewBot app a number of units a day for each Google server, counted on the host and
 reset at midnight Pacific time, as Google does. Gmail `search_threads` and `list_drafts` count 10,
 as at Google; other tools count 1. The sign-in proxy and `McpGateway.callTool` answer a call over
@@ -582,8 +582,8 @@ reply carries the refusal there.
 
 Two BrewBot tools use the Gmail REST API (`gmail.googleapis.com`) with the token of the Gmail MCP
 sign-in, on the host, so they also work on a joined server: `send_gmail_draft`
-([`gmail-drafts.ts`](../../src/backend/gmail-drafts.ts)) and `save_gmail_attachments`
-([`gmail-attachments.ts`](../../src/backend/gmail-attachments.ts)). Before it reads a token for an
+([`gmail-drafts.ts`](../../src/backend/email-drafts/gmail-drafts.ts)) and `save_gmail_attachments`
+([`gmail-attachments.ts`](../../src/backend/email-drafts/gmail-attachments.ts)). Before it reads a token for an
 attachment, the host checks that the agent has access to that Gmail account. The tool reads a
 thread or, if no thread has the ID, a message. It saves up to 10 files and 50 MB in `email-files/`
 in the agent's workspace. Each call also limits separate attachment downloads to 10 requests and
@@ -654,13 +654,13 @@ capability (`packages/contracts/src/team-protocol/outlook-mcp-v1.ts`). Desktop, 
 mobile show them when the target host is local or advertises `outlook-mcp-v1`, so older hosts keep
 working without broken listings.
 
-The host handles both MCP endpoints in process (`src/backend/microsoft-graph-mcp.ts`), routed from
+The host handles both MCP endpoints in process (`src/backend/mcp/microsoft-graph-mcp.ts`), routed from
 `McpOAuthProxy` and `mcp-probe.ts`, and calls Microsoft Graph (`https://graph.microsoft.com/v1.0`)
 directly with the signed-in user's token. No third-party bridge process is started and no mail or
 calendar traffic goes through BrewBot servers.
 
 Sign-in uses Microsoft Entra ID (`https://login.microsoftonline.com/common/v2.0`) through `McpOAuth`
-(`src/backend/microsoft-mcp-sign-in.ts`), so one flow supports both personal Outlook.com accounts
+(`src/backend/mcp/microsoft-mcp-sign-in.ts`), so one flow supports both personal Outlook.com accounts
 and work or school Microsoft 365 accounts without requiring a Copilot license:
 
 - `McpOAuth` serves synthetic protected-resource metadata for the two built-in URLs, matches Entra
@@ -674,7 +674,7 @@ and work or school Microsoft 365 accounts without requiring a Copilot license:
 - Joined servers use the existing `mcp-sign-in-v1`, `mcp-sign-in-app-v1`, `mcp-access-v1`,
   `sign-in-relay-v1` and hosted return routes without new Team API endpoints.
 - Outlook Mail exposes no direct send tool: agents write or edit drafts and call
-  `openbot.send_outlook_draft` (`src/backend/outlook-drafts.ts`), which displays the Send
+  `openbot.send_outlook_draft` (`src/backend/email-drafts/outlook-drafts.ts`), which displays the Send
   confirmation card and sends the draft through Microsoft Graph only after owner or admin approval
   and only when the draft's `changeKey` has not changed.
 

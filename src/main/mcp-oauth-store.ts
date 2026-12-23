@@ -4,8 +4,8 @@ import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
 import { causeHelpers } from "../backend/effect-boundary";
-import { McpOperationError } from "../backend/mcp-effects";
-import { type McpOAuthRecord, type McpOAuthStorage, mcpOAuthRecordSchema } from "../backend/mcp-oauth-provider";
+import { McpOperationError } from "../backend/mcp/mcp-effects";
+import { type McpOAuthRecord, type McpOAuthStorage, mcpOAuthRecordSchema } from "../backend/mcp/mcp-oauth-provider";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import type { SecretCipher } from "./provider-credential-store";
 

@@ -83,8 +83,8 @@ import {
 import { TurnContext } from "../../agent/turn-context";
 import { runCauseEffect } from "../../effect-boundary";
 import { imageMimeTypeOfBytes } from "../../image-size";
-import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../../local-mcp-bridge";
-import type { McpToolArguments } from "../../mcp-probe";
+import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "../../mcp/local-mcp-bridge";
+import type { McpToolArguments } from "../../mcp/mcp-probe";
 import {
   type AcpMcpServer,
   acpMcpServerName,
@@ -100,10 +100,10 @@ import {
   mcpAgentParam,
   type UsableMcpServer,
   usableMcpServers,
-} from "../../mcp-provider-shapes";
-import { mcpSecretValues, redactMcpValues } from "../../mcp-redaction";
-import { type RelayedMcpToolOutcome, type StdioMcpRelay, startStdioMcpRelay } from "../../mcp-stdio-relay";
-import { McpToolCheck } from "../../mcp-tool-check";
+} from "../../mcp/mcp-provider-shapes";
+import { mcpSecretValues, redactMcpValues } from "../../mcp/mcp-redaction";
+import { type RelayedMcpToolOutcome, type StdioMcpRelay, startStdioMcpRelay } from "../../mcp/mcp-stdio-relay";
+import { McpToolCheck } from "../../mcp/mcp-tool-check";
 import type { SpawnTarget } from "../../processes/process-confinement";
 import {
   type AccountRateLimitsReadResult,

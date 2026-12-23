@@ -9,7 +9,7 @@ import {
   discordEmbedTextLength,
 } from "@brewbot/contracts/signal-protocol/discord-api";
 import { z } from "zod";
-import { splitsSurrogatePair } from "../model-text-limit";
+import { splitsSurrogatePair } from "../browser/model-text-limit";
 import type { ContextEntry, HistoryFilter, PostChange } from "./messaging-types";
 
 const HISTORY_DEFAULT = 30;

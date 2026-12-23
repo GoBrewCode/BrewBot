@@ -7,7 +7,7 @@ import {
   SKILL_DESCRIPTION_MAX_LENGTH,
 } from "@brewbot/contracts/ipc";
 import { Schema } from "effect";
-import type { UserBrowsingStep } from "../user-browsing-log";
+import type { UserBrowsingStep } from "../browser/user-browsing-log";
 import type { MemoryReviewBase } from "./agent-memories";
 import { chatTranscript, promptJson } from "./side-question";
 import { workSteps } from "./skill-suggestion";

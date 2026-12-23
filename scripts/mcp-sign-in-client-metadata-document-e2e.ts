@@ -12,9 +12,9 @@ import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { handleMcpServerTool, mcpServersFromGateway, searchSignIns } from "../src/backend/agent/mcp-tools";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpOAuth, type McpOAuthRecord, mcpOAuthRecordSchema } from "../src/backend/mcp-oauth-provider";
-import { testMcpServer } from "../src/backend/mcp-probe";
-import { McpServerStore } from "../src/backend/mcp-server-store";
+import { McpOAuth, type McpOAuthRecord, mcpOAuthRecordSchema } from "../src/backend/mcp/mcp-oauth-provider";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
+import { McpServerStore } from "../src/backend/mcp/mcp-server-store";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/mcp-sign-in-client-metadata-document-e2e");

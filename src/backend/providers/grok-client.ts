@@ -8,8 +8,13 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { parse as parseToml } from "smol-toml";
 import type { ImageFitter } from "../agent/image-reader";
-import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../mcp-probe";
-import type { McpDropReporter, McpEndpointSource, McpServerSource, McpToolRuntimeSource } from "../mcp-provider-shapes";
+import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../mcp/mcp-probe";
+import type {
+  McpDropReporter,
+  McpEndpointSource,
+  McpServerSource,
+  McpToolRuntimeSource,
+} from "../mcp/mcp-provider-shapes";
 import {
   confineSpawnTarget,
   grokHomeDirectory,

@@ -3,8 +3,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect, Schema } from "effect";
 import { z } from "zod";
-import { readLimitedBody } from "./limited-body";
-import { htmlToText, MICROSOFT_GRAPH_API_URL } from "./microsoft-graph-mcp";
+import { readLimitedBody } from "../limited-body";
+import { htmlToText, MICROSOFT_GRAPH_API_URL } from "../mcp/microsoft-graph-mcp";
 
 const GRAPH_BODY_LIMIT = 4 * 1024 * 1024;
 const GRAPH_REQUEST_TIMEOUT_MS = 20_000;

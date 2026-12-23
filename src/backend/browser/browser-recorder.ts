@@ -4,9 +4,9 @@ import { join } from "node:path";
 import type { BrowserEnvironment, BrowserRecordingArtifact } from "@brewbot/contracts/ipc";
 import { Deferred, Effect, Result, Schema, Semaphore } from "effect";
 import { BrowserWindow, type WebContents } from "electron";
+import { runCauseEffect } from "../effect-boundary";
 import { type BrowserOperationError, browserCall, browserFailure, browserSync } from "./browser-effects";
 import { isRecorderTabCapture, RECORDER_ORIGIN } from "./browser-recorder-permission";
-import { runCauseEffect } from "./effect-boundary";
 
 const MAX_RECORDING_MS = 5 * 60 * 1_000;
 const MAX_RECORDING_BYTES = 100 * 1024 * 1024;

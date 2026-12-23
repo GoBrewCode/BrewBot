@@ -8,7 +8,7 @@ import {
   type CodexMcpServer,
   type CodexOwnTransports,
   codexOwnTransports,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import { decodeRecordResponse, getArray, getRecord, getString, isRecord } from "../protocol";
 import type { AgentClient } from "../providers/agent-client";
 import { ProviderClientOperationError } from "../providers/provider-client-effects";

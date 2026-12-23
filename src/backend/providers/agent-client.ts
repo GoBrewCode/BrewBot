@@ -8,8 +8,8 @@ import type {
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { hasZeroRealtimeLimit } from "../agent/realtime-limit";
-import type { McpToolArguments } from "../mcp-probe";
-import type { RelayedMcpToolOutcome } from "../mcp-stdio-relay";
+import type { McpToolArguments } from "../mcp/mcp-probe";
+import type { RelayedMcpToolOutcome } from "../mcp/mcp-stdio-relay";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder, RpcError } from "../protocol";
 import type { ProviderClientOperationError } from "./provider-client-effects";
 import type { ReadProviderHistory } from "./provider-history";

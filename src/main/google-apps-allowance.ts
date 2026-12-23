@@ -29,7 +29,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import type { GoogleAppsUsageReport } from "@brewbot/contracts/signal-protocol/google-oauth";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
-import type { GoogleAppsMeter, GoogleAppsRefusal } from "../backend/google-mcp-usage";
+import type { GoogleAppsMeter, GoogleAppsRefusal } from "../backend/mcp/google-mcp-usage";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import { authApiErrorCode } from "./central-auth-manager";
 import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
