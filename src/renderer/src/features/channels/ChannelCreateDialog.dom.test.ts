@@ -18,12 +18,22 @@ const fakes = vi.hoisted(() => {
     },
   ];
   const agents: { id: string; name: string; description: string }[] = [];
+  const channelList: {
+    id: string;
+    name: string;
+    title: string;
+    instructions: string;
+    members: { agentId: string }[];
+    leadAgentId: string | null;
+    archived: boolean;
+    isolated?: boolean;
+  }[] = [];
   return {
     LIBRARY,
     agents,
     channels: {
       agents: () => fakes.agents,
-      state: { pending: false, error: null, errorReference: null },
+      state: { pending: false, error: null, errorReference: null, channels: channelList },
       command: vi.fn(),
       closeEditor: vi.fn(),
       editChannel: vi.fn(),
@@ -33,6 +43,7 @@ const fakes = vi.hoisted(() => {
       install: vi.fn(),
       setRole: vi.fn(),
       supervisor: vi.fn(),
+      roles: vi.fn(),
     },
   };
 });
@@ -53,6 +64,9 @@ beforeEach(() => {
   fakes.port.setRole.mockClear();
   fakes.port.setRole.mockResolvedValue(undefined);
   fakes.port.supervisor.mockResolvedValue(null);
+  fakes.port.roles.mockReset();
+  fakes.port.roles.mockResolvedValue([]);
+  fakes.channels.state.channels.splice(0);
   fakes.channels.command.mockClear();
   fakes.port.install.mockClear();
   fakes.agents.splice(
@@ -76,6 +90,18 @@ function submitGroupForm() {
 
 function pickBots(...names: string[]) {
   for (const name of names) fireEvent.click(screen.getByRole("checkbox", { name: new RegExp(name) }));
+}
+
+async function pickRole(name: string, role: string) {
+  const trigger = await screen.findByRole("button", { name: new RegExp(`SLPC role for ${name}`) });
+  await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+  fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
+  fireEvent.click(trigger);
+  const options = await screen.findAllByRole("option", { name: role, hidden: true });
+  const open = options.find((option) => !option.closest("[data-closed]"));
+  if (!open) throw new Error(`The ${role} option is not open for ${name}.`);
+  fireEvent.click(open);
+  await waitFor(() => expect(trigger).toHaveTextContent(role));
 }
 
 describe("R-SW-07 create group dialog", () => {
@@ -151,5 +177,104 @@ describe("R-SW-07 create group dialog", () => {
       ["research", "supervisor"],
       ["chief", "lead"],
     ]);
+  });
+
+  it("adds the company supervisor when its id loads after the switch is turned on", async () => {
+    let loadSupervisor: (id: string | null) => void = () => undefined;
+    fakes.port.supervisor.mockReturnValueOnce(
+      new Promise<string | null>((resolve) => {
+        loadSupervisor = resolve;
+      }),
+    );
+    render(() => ChannelCreateDialog());
+    pickBots("Chief");
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    loadSupervisor("research");
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
+  });
+
+  it("does not add the company supervisor again after the user unticks it", async () => {
+    fakes.port.supervisor.mockResolvedValue("research");
+    render(() => ChannelCreateDialog());
+    await waitFor(() => expect(fakes.port.supervisor).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    const research = await screen.findByRole("checkbox", { name: /Research/ });
+    await waitFor(() => expect(research).toBeChecked());
+    fireEvent.click(research);
+    await waitFor(() => expect(research).not.toBeChecked());
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await waitFor(() => expect(research).not.toBeChecked());
+  });
+
+  it("lets the user untick the company supervisor, pick another member as Supervisor and create", async () => {
+    fakes.agents.push({ id: "launch", name: "Launch", description: "" });
+    fakes.port.supervisor.mockResolvedValue("research");
+    render(() => ChannelCreateDialog());
+    await waitFor(() => expect(fakes.port.supervisor).toHaveBeenCalled());
+    pickBots("Chief", "Builder", "Launch");
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
+    fireEvent.click(screen.getByRole("checkbox", { name: /Research/ }));
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).not.toBeChecked());
+    expect(await screen.findByText(/^Choose one Supervisor/)).toBeTruthy();
+    await pickRole("Launch", "Supervisor");
+    submitGroupForm();
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["chief", "lead"],
+      ["builder", "peer"],
+      ["launch", "supervisor"],
+    ]);
+    expect(actionToast.error).not.toHaveBeenCalled();
+  });
+
+  it("shows the replacing hint and gives the new Supervisor to every other channel with its draft kept", async () => {
+    fakes.port.supervisor.mockResolvedValue("research");
+    fakes.channels.state.channels.push({
+      id: "ops",
+      name: "Ops",
+      title: "Ops title",
+      instructions: "Run ops.",
+      members: [{ agentId: "research" }],
+      leadAgentId: "research",
+      archived: false,
+      isolated: true,
+    });
+    fakes.port.roles.mockImplementation(async (channelId: string) =>
+      channelId === "ops" ? [{ agentId: "research", role: "supervisor" }] : [],
+    );
+    render(() => ChannelCreateDialog());
+    await waitFor(() => expect(fakes.port.supervisor).toHaveBeenCalled());
+    pickBots("Chief", "Builder");
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
+    await pickRole("Chief", "Supervisor");
+    expect(await screen.findByText("Chief replaces Research as the Supervisor of every channel.")).toBeTruthy();
+    submitGroupForm();
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    expect(fakes.channels.command).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "save",
+        channelId: "ops",
+        update: true,
+        draft: {
+          name: "Ops",
+          title: "Ops title",
+          instructions: "Run ops.",
+          members: [{ agentId: "research" }, { agentId: "chief" }],
+          leadAgentId: "research",
+          isolated: true,
+          browser: undefined,
+          icon: undefined,
+        },
+      }),
+    );
+    expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["chief", "supervisor"],
+      ["builder", "lead"],
+      ["research", "peer"],
+    ]);
+    expect(actionToast.error).not.toHaveBeenCalled();
   });
 });

@@ -46,7 +46,7 @@ import { actionToast } from "../../action-toast";
 import { GroupPluginsSettings } from "../plugins/GroupPluginsSettings";
 import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { useServers } from "../servers/servers-context";
-import { createSlpcChannelRoles } from "../slpc-board/slpc-channel-roles";
+import { createSlpcChannelRoles, joinSupervisorChannels } from "../slpc-board/slpc-channel-roles";
 import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";
@@ -76,10 +76,28 @@ export function ChannelEditor(props: ChannelEditorProps) {
     const role = harnessRoles.roleOf(agentId);
     return role === null ? undefined : t(ROLE_KEY[role]);
   };
-  function chooseHarnessRole(agentId: string, role: SlpcRole | null) {
-    return harnessRoles.setRole(agentId, role).catch((caught: unknown) => {
+  async function chooseHarnessRole(agentId: string, role: SlpcRole | null) {
+    try {
+      const host = harness();
+      const current = channel();
+      if (role === "supervisor" && host && current) {
+        const joined = await joinSupervisorChannels({
+          agentId,
+          channels: channels.state.channels,
+          exceptChannelId: current.id,
+          roles: (id) => host.roles(id),
+          save: (id, draft) =>
+            channels.command({ type: "save", operationId: crypto.randomUUID(), channelId: id, draft, update: true }),
+        });
+        if (!joined) {
+          actionToast.error(t("plugin.group.loadFailed"));
+          return;
+        }
+      }
+      await harnessRoles.setRole(agentId, role);
+    } catch (caught: unknown) {
       actionToast.error(errorMessage(caught, t("plugin.group.loadFailed")));
-    });
+    }
   }
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
     if (!channels.historyDeletionSupported()) return undefined;

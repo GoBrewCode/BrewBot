@@ -1290,10 +1290,14 @@ when the board is empty.
   the ones the user has. A bot named Supervisor, Lead, Peer or QC gets that role. Without those names,
   the first bot is the Supervisor, the next one the Lead, and the others are Peers.
 - A department is one channel. It has one Lead, any number of Peers and QC bots, and the Supervisor.
-  One bot supervises every channel that is not archived. "New channel" adds that bot, and
-  `SlpcStore.setRole` refuses another one with `error.slpc.supervisor`. A channel cannot be created with
-  the switch on and no Supervisor or Lead.
+  One bot supervises every channel that is not archived. "New channel" adds the company Supervisor as a
+  member, and every role select offers every role. Choosing another bot as Supervisor makes it the new
+  Supervisor of every channel. Before the change, the new bot is added as a member of each other
+  channel that has a Supervisor. `SlpcStore.setRole` refuses the change with `error.slpc.supervisor`
+  when that bot is not a member of one of those channels. The old Supervisor becomes a Peer. A channel
+  cannot be created with the switch on and no Supervisor or Lead.
 - The bot with the Lead role is the group lead. Choosing another Lead makes the earlier one a Peer.
+  Choosing another Supervisor in a channel makes the earlier one a Peer too.
 - The Dashboard shows a Harness block with the count of items per state and the items that wait for
   approval. Each count opens the Harness page with that filter. The block shows only when Harness is on.
 

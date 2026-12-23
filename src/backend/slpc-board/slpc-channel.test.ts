@@ -98,23 +98,59 @@ describe("R-SW-09 roles of a group", () => {
     expect(await Effect.runPromise(board.roles("group-a"))).toEqual([]);
   });
 
-  it("R-SW-09 gives the lead role to one bot at a time in a group", async () => {
+  it("R-SW-09 gives the lead role to one bot at a time, and the old lead becomes a peer", async () => {
     const board = await openBoard();
     await setRole(board, "bot-lead", "lead");
     const roles = await setRole(board, "bot-qc", "lead");
 
-    expect(roles).toEqual([{ agentId: "bot-qc", role: "lead" }]);
+    expect(roles).toEqual([
+      { agentId: "bot-lead", role: "peer" },
+      { agentId: "bot-qc", role: "lead" },
+    ]);
   });
 
   it("keeps one supervisor in a group and lets that bot supervise another group", async () => {
     addChannel("group-c", ["bot-peer", "bot-other"]);
     const board = await openBoard();
     await setRole(board, "bot-lead", "supervisor");
-    expect(await setRole(board, "bot-peer", "supervisor")).toEqual([{ agentId: "bot-peer", role: "supervisor" }]);
+    expect(await setRole(board, "bot-peer", "supervisor")).toEqual([
+      { agentId: "bot-lead", role: "peer" },
+      { agentId: "bot-peer", role: "supervisor" },
+    ]);
 
     const roles = board.setRole({ channelId: "group-c", agentId: "bot-peer", role: "supervisor" });
     expect(await Effect.runPromise(roles)).toEqual([{ agentId: "bot-peer", role: "supervisor" }]);
     expect((await Effect.runPromise(board.overview())).supervisorAgentId).toBe("bot-peer");
+  });
+
+  it("R-SW-09 replaces the supervisor of every other group whose members include the new bot", async () => {
+    addChannel("group-c", ["bot-lead", "bot-peer"]);
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "supervisor");
+    await setRole(board, "bot-lead", "supervisor", "group-c");
+
+    await setRole(board, "bot-peer", "supervisor");
+
+    const replaced = [
+      { agentId: "bot-lead", role: "peer" },
+      { agentId: "bot-peer", role: "supervisor" },
+    ];
+    expect(await Effect.runPromise(board.roles("group-a"))).toEqual(replaced);
+    expect(await Effect.runPromise(board.roles("group-c"))).toEqual(replaced);
+    expect((await Effect.runPromise(board.overview())).supervisorAgentId).toBe("bot-peer");
+  });
+
+  it("R-SW-09 refuses a new supervisor that is not a member of every group with a supervisor, and changes nothing", async () => {
+    addChannel("group-c", ["bot-lead"]);
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "supervisor");
+    await setRole(board, "bot-lead", "supervisor", "group-c");
+
+    expect(await refusedCode(board.setRole({ channelId: "group-a", agentId: "bot-peer", role: "supervisor" }))).toBe(
+      "error.slpc.supervisor",
+    );
+    expect(await Effect.runPromise(board.roles("group-a"))).toEqual([{ agentId: "bot-lead", role: "supervisor" }]);
+    expect(await Effect.runPromise(board.roles("group-c"))).toEqual([{ agentId: "bot-lead", role: "supervisor" }]);
   });
 
   it("refuses a second supervisor in another group until the first role is cleared", async () => {

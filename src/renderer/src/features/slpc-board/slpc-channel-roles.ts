@@ -1,5 +1,6 @@
-import type { SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
+import type { Channel, ChannelDraft, SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
 import { createEffect, createSignal } from "solid-js";
+import { channelDraftOf, toggleChannelMember } from "../channels/channels-draft";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
 type RoleHost = Pick<SlpcBoardHost, "roles" | "setRole" | "onChanged">;
@@ -42,4 +43,23 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
       setRoles(next);
     },
   };
+}
+
+export async function joinSupervisorChannels(input: {
+  agentId: string;
+  channels: readonly Channel[];
+  exceptChannelId: string;
+  roles: (channelId: string) => Promise<readonly SlpcChannelRole[]>;
+  save: (channelId: string, draft: ChannelDraft) => Promise<boolean>;
+}): Promise<boolean> {
+  for (const channel of input.channels) {
+    if (channel.id === input.exceptChannelId || channel.archived) continue;
+    if (channel.members.some((member) => member.agentId === input.agentId)) continue;
+    const roles = await input.roles(channel.id);
+    if (!roles.some((entry) => entry.role === "supervisor")) continue;
+    const draft = channelDraftOf(channel);
+    toggleChannelMember(draft, input.agentId, true);
+    if (!(await input.save(channel.id, draft))) return false;
+  }
+  return true;
 }
