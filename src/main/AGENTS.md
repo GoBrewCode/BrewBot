@@ -32,7 +32,7 @@ below.
 
 A Unix socket path holds at most 103 characters on macOS, and a worktree dev profile path can be
 longer. A path that is too long fails with a bare `EINVAL`. Check the length before you connect, as
-`cua-driver-runtime.ts` does, or put the socket in a short folder under `tmpdir()`.
+`computer-use/cua-driver-runtime.ts` does, or put the socket in a short folder under `tmpdir()`.
 
 ## Trust boundary
 
@@ -78,10 +78,10 @@ Keep `index.ts` as the dispatcher and lifecycle module. Do not move these respon
 | File | Owner of |
 | --- | --- |
 | `application-services.ts` | Service construction in dependency order |
-| `main-window.ts` | Every `BrowserWindow`, renderer URLs, menu, bounds recorder |
-| `main-window-state.ts` | Reading, resolving and debounce-writing saved window position |
+| `app-windows/main-window.ts` | Every `BrowserWindow`, renderer URLs, menu, bounds recorder |
+| `app-windows/main-window-state.ts` | Reading, resolving and debounce-writing saved window position |
 | `teardown-registry.ts` | Shutdown sequence |
-| `development-remote-bootstrap.ts` | Dev-only `BREWBOT_DEV_REMOTE_ROLE` account and connection |
+| `development/development-remote-bootstrap.ts` | Dev-only `BREWBOT_DEV_REMOTE_ROLE` account and connection |
 | `session-configuration.ts` | Renderer CSP, bundle protocol, permissions, attachment/avatar/logo protocols |
 | `renderer-forwarders.ts` | Service events sent to the renderer |
 | `ipc/*-handlers.ts` | IPC endpoints by domain |
@@ -94,15 +94,15 @@ from construction order or reverse it.
 
 Dependencies wired at module scope before `app.whenReady()` must be getters, such as
 `getAgentService: () => AgentService | null`, read on each call. This applies to
-`renderer-forwarders.ts` and `main-window.ts`. Dependencies wired inside `application-services.ts`
+`renderer-forwarders.ts` and `app-windows/main-window.ts`. Dependencies wired inside `application-services.ts`
 take values, including protocol services and IPC stores. Constructor arguments take the current
 window; callbacks that run later must read `getMainWindow()` again.
 
-`remote-server-manager.ts` owns the IPC surface and connects its modules through callbacks. Keep
+`remote-servers/remote-server-manager.ts` owns the IPC surface and connects its modules through callbacks. Keep
 new concerns in the matching module below, or a new sibling. Do not connect the request, event or
 error paths by importing each other.
 
-| Concern | Files |
+| Concern | Files in `remote-servers/` |
 | --- | --- |
 | Stored server list and schema | `remote-server-store.ts`, `remote-server-stored-shape.ts` |
 | Team API requests | `remote-server-client.ts`, `remote-server-http.ts`, `remote-server-errors.ts`, `remote-attachment-cache.ts`, `remote-picture-cache.ts` |
@@ -113,7 +113,7 @@ error paths by importing each other.
 
 ## Team API routes
 
-`team-api-server.ts` keeps the class, WebSocket handling and lifecycle. Routes live in `team-api/`,
+`team-api/team-api-server.ts` keeps the class, WebSocket handling and lifecycle. Routes live in `team-api/`,
 one file per domain. Each exports `route*(context, deps)` with narrow `*RouteDependencies` and an
 explicit `Promise<RouteOutcome>` return type. Finish each route with `return "unmatched"`; the
 return type enforces this without a test.
