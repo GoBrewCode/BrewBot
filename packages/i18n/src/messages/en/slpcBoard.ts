@@ -193,7 +193,6 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.review.verdict.fail": "QC failed",
   "slpcBoard.review.pass": "Pass",
   "slpcBoard.review.sendBack": "Send back",
-  "slpcBoard.review.submitBack": "Send back",
   "slpcBoard.review.reason": "Reason",
 
   "slpcBoard.team.label": "Channel team",

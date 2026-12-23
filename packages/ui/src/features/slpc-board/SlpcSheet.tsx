@@ -11,7 +11,7 @@ import { Badge, Button, Field, IconButton, Input, NativeSelect, Textarea, Triang
 import { useText } from "@brewbot/ui/text";
 import { createStore, For, Show } from "solid-js";
 import { SlpcInterventionForm } from "./SlpcInterventionForm";
-import { SlpcReviewPanel } from "./SlpcReviewPanel";
+import { createSendBackDraft, type SendBackDraft, SlpcReviewPanel } from "./SlpcReviewPanel";
 import { SlpcTimeline } from "./SlpcTimeline";
 import {
   awaitsApproval,
@@ -56,6 +56,7 @@ export interface SlpcSheetProps {
 
 export function SlpcSheet(props: SlpcSheetProps) {
   const { t } = useText();
+  const sendBack = createSendBackDraft(() => props.detail?.item ?? null);
   return (
     <Show when={props.detail} keyed>
       {(detail) => (
@@ -78,6 +79,7 @@ export function SlpcSheet(props: SlpcSheetProps) {
             </IconButton>
           </header>
           <SheetBody
+            sendBack={sendBack}
             detail={detail}
             agents={props.agents}
             parents={props.parents}
@@ -97,7 +99,9 @@ export function SlpcSheet(props: SlpcSheetProps) {
   );
 }
 
-function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail: SlpcItemDetail }) {
+function SheetBody(
+  props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail: SlpcItemDetail; sendBack: SendBackDraft },
+) {
   const { t, errorMessage, format } = useText();
   const item = () => props.detail.item;
   const [draft, setDraft] = createStore<SlpcDetailDraft>(draftFromItem(props.detail.item));
@@ -135,7 +139,15 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
   return (
     <div class="slpc-sheet-body">
       <Show when={props.detail.review}>
-        {(review) => <SlpcReviewPanel item={item()} review={review()} busy={props.busy} onApply={props.onApply} />}
+        {(review) => (
+          <SlpcReviewPanel
+            item={item()}
+            review={review()}
+            busy={props.busy}
+            draft={props.sendBack}
+            onApply={props.onApply}
+          />
+        )}
       </Show>
       <Show when={props.error}>
         <p class="slpc-sheet-error" role="alert">

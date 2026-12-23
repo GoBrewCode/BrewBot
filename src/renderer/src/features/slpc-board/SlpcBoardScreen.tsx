@@ -1,6 +1,7 @@
 import type { SlpcListItem, SlpcNewGoalInput, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Button } from "@brewbot/ui";
-import { SlpcBoardView, SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcBoardView } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
 import { SlpcDeleteDialog } from "@brewbot/ui/features/slpc-board/SlpcDeleteDialog";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
@@ -231,7 +232,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         onNewRequest={() => setIntakeOpen(true)}
         onNewChannel={props.onNewChannel}
         team={
-          board.filter().channelId === null ? undefined : (
+          board.filter().channelId === null || !team.loaded() ? undefined : (
             <SlpcChannelTeam
               roles={team.roles()}
               agents={props.agents}

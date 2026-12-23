@@ -5,8 +5,6 @@ import type { JSX } from "@solidjs/web";
 import { Match, Show, Switch } from "solid-js";
 import { SlpcBoardColumns } from "./SlpcBoardColumns";
 
-export { SlpcChannelTeam } from "./SlpcChannelTeam";
-
 import { SlpcChannelTabs } from "./SlpcChannelTabs";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";

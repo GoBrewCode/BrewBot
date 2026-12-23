@@ -1,5 +1,6 @@
 import type { SlpcChange, SlpcItemDetail, SlpcReview, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SlpcSheet, type SlpcSheetProps } from "./SlpcSheet";
 import type { SlpcBoardAgent, SlpcParentChoice } from "./slpc-board-model";
@@ -215,6 +216,87 @@ describe("R-UI-05 person verdict on a Resolved channel item", () => {
   it("R-UI-05 the verdict buttons are hidden when the item has no review", () => {
     render(() => SlpcSheet(props({ detail: detail(RESOLVED, undefined) })));
     expect(screen.queryByRole("button", { name: "Pass" })).toBeNull();
+  });
+});
+
+function currentDetail(initial: SlpcItemDetail) {
+  const [current, setCurrent] = createSignal<SlpcItemDetail | null>(initial);
+  render(() =>
+    SlpcSheet({
+      ...props({ onApply: vi.fn() }),
+      get detail() {
+        return current();
+      },
+    }),
+  );
+  return setCurrent;
+}
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("R-UI-05 send-back form keeps the reason until the round changes", () => {
+  it("R-UI-05 a Send back that changed nothing keeps the form and the typed reason", async () => {
+    const onApply = vi.fn();
+    render(() => SlpcSheet(props({ detail: detail(RESOLVED, REVIEW), onApply })));
+
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+    fireEvent.input(screen.getByRole("textbox", { name: /Reason/ }), { target: { value: "The form is missing" } });
+    await tick();
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+
+    expect(onApply).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("textbox", { name: /Reason/ })).toHaveProperty("value", "The form is missing");
+  });
+
+  it("R-UI-05 a reload of the same item keeps the typed reason", async () => {
+    const setCurrent = currentDetail(detail(RESOLVED, REVIEW));
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+    fireEvent.input(screen.getByRole("textbox", { name: /Reason/ }), { target: { value: "Still typing" } });
+    await tick();
+
+    setCurrent(detail({ ...RESOLVED }, REVIEW));
+    await tick();
+
+    expect(screen.getByRole("textbox", { name: /Reason/ })).toHaveProperty("value", "Still typing");
+  });
+
+  it("R-UI-05 the form is closed and empty after the item is Resolved again in a later round", async () => {
+    const setCurrent = currentDetail(detail(RESOLVED, REVIEW));
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+    fireEvent.input(screen.getByRole("textbox", { name: /Reason/ }), { target: { value: "Old reason" } });
+    await tick();
+
+    setCurrent(
+      detail({ ...RESOLVED, state: "Active", updatedAt: "2026-12-10T00:00:00.000Z" }, { ...REVIEW, round: 2 }),
+    );
+    await tick();
+    setCurrent(
+      detail({ ...RESOLVED, state: "Resolved", updatedAt: "2026-12-11T00:00:00.000Z" }, { ...REVIEW, round: 2 }),
+    );
+    await tick();
+
+    expect(screen.queryByRole("textbox", { name: /Reason/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+    expect(screen.getByRole("textbox", { name: /Reason/ })).toHaveProperty("value", "");
+  });
+
+  it("R-UI-05 opening another item starts with a closed, empty form", async () => {
+    const setCurrent = currentDetail(detail(RESOLVED, REVIEW));
+    fireEvent.click(screen.getByRole("button", { name: "Send back" }));
+    await tick();
+    fireEvent.input(screen.getByRole("textbox", { name: /Reason/ }), { target: { value: "Other item text" } });
+    await tick();
+
+    setCurrent(detail({ ...RESOLVED, id: 9, title: "Other item" }, REVIEW));
+    await tick();
+
+    expect(screen.queryByRole("textbox", { name: /Reason/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Send back" })).toBeTruthy();
   });
 });
 

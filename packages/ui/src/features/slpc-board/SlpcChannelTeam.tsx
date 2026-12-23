@@ -1,5 +1,5 @@
 import type { SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
-import { Button } from "@brewbot/ui";
+import { Button, TriangleAlert } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
 import { ROLE_KEY, type SlpcBoardAgent } from "./slpc-board-model";
@@ -36,16 +36,22 @@ export function SlpcChannelTeam(props: {
         {(part) => (
           <Show
             when={namesOf(part.role).length > 0}
-            fallback={<span class="slpc-team-missing">{t(MISSING_KEY[part.role])}</span>}
+            fallback={
+              <span class="slpc-team-missing">
+                <TriangleAlert aria-hidden="true" />
+                {t(MISSING_KEY[part.role])}
+              </span>
+            }
           >
             <span class="slpc-team-part">
-              <span class="slpc-team-role">{t(part.label)}</span> {namesOf(part.role).join(", ")}
+              <span class="slpc-team-role">{t(part.label)}</span>
+              <span>{namesOf(part.role).join(", ")}</span>
             </span>
           </Show>
         )}
       </For>
       <Show when={props.onOpen}>
-        <Button variant="outline" size="sm" onClick={() => props.onOpen?.()}>
+        <Button class="slpc-team-open" variant="outline" size="sm" onClick={() => props.onOpen?.()}>
           {t("slpcBoard.sheet.openGroup")}
         </Button>
       </Show>

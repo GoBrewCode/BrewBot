@@ -7,7 +7,8 @@ import type {
   SlpcState,
   SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
-import { SlpcBoardView, type SlpcBoardViewProps, SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   EMPTY_SLPC_FILTER,

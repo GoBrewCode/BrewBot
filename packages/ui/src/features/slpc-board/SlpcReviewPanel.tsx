@@ -8,7 +8,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Badge, Button, Field, Textarea } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { createSignal, For, Show } from "solid-js";
+import { createEffect, createSignal, For, Show } from "solid-js";
 
 const STEPS = ["approve", "work", "qc", "lead", "done"] as const;
 type Step = (typeof STEPS)[number];
@@ -32,27 +32,56 @@ function stepOf(stage: SlpcStage): Step {
   return stage === "blocked" ? "work" : stage;
 }
 
+type StepState = "done" | "current" | "later";
+
+export function createSendBackDraft(item: () => SlpcWorkItem | null) {
+  const [backOpen, setBackOpen] = createSignal(false);
+  const [reason, setReason] = createSignal("");
+  let seen = "";
+  createEffect(
+    () => {
+      const next = item();
+      return next === null ? "" : `${next.id}:${next.updatedAt}`;
+    },
+    (key) => {
+      if (key === seen) return;
+      seen = key;
+      setReason("");
+      setBackOpen(false);
+    },
+  );
+  return { backOpen, setBackOpen, reason, setReason };
+}
+
+export type SendBackDraft = ReturnType<typeof createSendBackDraft>;
+
 export function SlpcReviewPanel(props: {
   item: SlpcWorkItem;
   review: SlpcReview;
   busy: boolean;
+  draft: SendBackDraft;
   onApply: (change: SlpcChange) => void;
 }) {
   const { t } = useText();
-  const [backOpen, setBackOpen] = createSignal(false);
-  const [reason, setReason] = createSignal("");
+  const backOpen = props.draft.backOpen;
+  const setBackOpen = props.draft.setBackOpen;
+  const reason = props.draft.reason;
+  const setReason = props.draft.setReason;
   const current = () => stepOf(props.review.stage);
   const canRecord = () => props.item.channelId !== null && !props.item.goal && props.item.state === "Resolved";
   const reasonText = () => reason().trim();
   const pass = () =>
     props.onApply({ kind: "verdict", itemId: props.item.id, result: "pass", evidence: PASSED_BY_PERSON });
+  const stepState = (step: Step): StepState => {
+    const index = STEPS.indexOf(step);
+    const at = STEPS.indexOf(current());
+    return index < at ? "done" : index === at ? "current" : "later";
+  };
   const sendBack = (event: SubmitEvent) => {
     event.preventDefault();
     const evidence = reasonText();
     if (props.busy || evidence === "" || evidence.length > SLPC_LIMITS.text) return;
     props.onApply({ kind: "verdict", itemId: props.item.id, result: "fail", evidence });
-    setReason("");
-    setBackOpen(false);
   };
 
   return (
@@ -61,7 +90,11 @@ export function SlpcReviewPanel(props: {
         <ol class="slpc-review-steps">
           <For each={STEPS}>
             {(step) => (
-              <li class="slpc-review-step" aria-current={step === current() ? "step" : undefined}>
+              <li
+                class="slpc-review-step"
+                data-step-state={stepState(step)}
+                aria-current={step === current() ? "step" : undefined}
+              >
                 {t(STEP_KEY[step])}
               </li>
             )}
@@ -71,7 +104,7 @@ export function SlpcReviewPanel(props: {
           <Badge variant="warning-light">{t("slpcBoard.review.blocked")}</Badge>
         </Show>
         <Show when={props.review.round > 1}>
-          <p class="slpc-muted">
+          <p class="slpc-review-round">
             {t("slpcBoard.review.round", { round: props.review.round, maxRounds: props.review.maxRounds })}
           </p>
         </Show>
@@ -126,7 +159,7 @@ export function SlpcReviewPanel(props: {
                   {t("common.cancel")}
                 </Button>
                 <Button type="submit" size="sm" disabled={props.busy || reasonText() === ""}>
-                  {t("slpcBoard.review.submitBack")}
+                  {t("slpcBoard.review.sendBack")}
                 </Button>
               </div>
             </form>

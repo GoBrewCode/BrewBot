@@ -111,6 +111,32 @@ describe("R-UI-06 channel team line on the Harness page", () => {
     expect(onOpenGroup).toHaveBeenCalledWith("channel-a");
   });
 
+  it("R-UI-06 shows no team line and no missing-role text while the roles are still loading", async () => {
+    const { host } = fakeHost(() => new Promise<SlpcChannelRole[]>(() => undefined));
+    renderScreen(host);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    await waitFor(() => expect(host.roles).toHaveBeenCalledWith("channel-a"));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(teamLine()).toBeNull();
+    expect(screen.queryByText("No QC: finished work waits for you")).toBeNull();
+  });
+
+  it("R-UI-06 shows no team line and no missing-role text when the roles read fails", async () => {
+    const { host } = fakeHost(async () => {
+      throw new Error("roles unavailable");
+    });
+    renderScreen(host);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    await waitFor(() => expect(host.roles).toHaveBeenCalledWith("channel-a"));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(teamLine()).toBeNull();
+    expect(screen.queryByText("No QC: finished work waits for you")).toBeNull();
+  });
+
   it("R-UI-06 is not shown in All channels", async () => {
     const { host } = fakeHost(async () => FULL_TEAM);
     renderScreen(host);
