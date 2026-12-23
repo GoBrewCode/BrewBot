@@ -246,7 +246,7 @@ function applyChange(
           lane: change.lane,
           createItem: change.createItem,
           parentId: change.parentId,
-          channelId: callerChannel,
+          channelId: callerChannel ?? change.channelId ?? null,
         },
         actor,
       );

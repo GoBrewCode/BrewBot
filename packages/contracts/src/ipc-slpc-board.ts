@@ -241,6 +241,7 @@ export type SlpcChange =
       lane: SlpcLane;
       createItem: boolean;
       parentId?: number | null;
+      channelId?: string;
     };
 
 /** The result of one change. `itemId` is the item written or created, null when no item is involved. */
@@ -444,13 +445,14 @@ export function isSlpcChange(value: unknown): value is SlpcChange {
       );
     case "intake":
       return (
-        hasOnly(value, ["kind", "workType", "summary", "lane", "createItem", "parentId"]) &&
+        hasOnly(value, ["kind", "workType", "summary", "lane", "createItem", "parentId", "channelId"]) &&
         isOneOf(SLPC_TYPES, value.workType) &&
         isBoundedString(value.summary, SLPC_LIMITS.text) &&
         value.summary.trim().length > 0 &&
         isOneOf(SLPC_LANES, value.lane) &&
         isBoolean(value.createItem) &&
-        isOptional(value.parentId, isNullableItemId)
+        isOptional(value.parentId, isNullableItemId) &&
+        isOptional(value.channelId, isChannelId)
       );
     default:
       return false;

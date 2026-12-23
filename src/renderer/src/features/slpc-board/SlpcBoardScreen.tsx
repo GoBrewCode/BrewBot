@@ -97,7 +97,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     if (next === "board") void columns.reload();
   };
   if (view() === "board") void columns.reload();
-  const parents = () => board.items().map(({ id, title, type }) => ({ id, title, type }));
+  const parents = () => board.items().map(({ id, title, type, channelId }) => ({ id, title, type, channelId }));
   const planGroups = createMemo(
     () => {
       const { approval, channelId } = board.filter();
@@ -295,6 +295,8 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
       <Show when={intakeOpen()}>
         <SlpcIntakeDialog
           parents={parents()}
+          groups={groups()}
+          channelId={board.filter().channelId}
           busy={board.busy()}
           error={board.actionError()}
           onClose={() => setIntakeOpen(false)}
@@ -308,6 +310,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         {(choices) => (
           <SlpcNewGoalDialog
             groups={choices}
+            initialChannelId={board.filter().channelId}
             busy={goalBusy()}
             error={goalError()}
             onClose={() => setGoalGroups(null)}

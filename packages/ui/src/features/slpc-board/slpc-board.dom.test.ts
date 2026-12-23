@@ -134,7 +134,7 @@ describe("R-SB-10 SLPC board UI", () => {
     render(() => SlpcBoardView(props({ items: [bug], total: 1 })));
     const list = within(await screen.findByRole("list", { name: "Work items" }));
     expect(list.getByText("Outside tester")).toBeTruthy();
-    expect(list.getByText("No group")).toBeTruthy();
+    expect(list.getByText("No channel")).toBeTruthy();
   });
 
   it("R-SB-10 sends the changed text, keeping the other fields", async () => {
@@ -155,6 +155,22 @@ describe("R-SB-10 SLPC board UI", () => {
     expect(await screen.findByText("No work items match")).toBeTruthy();
     for (const button of screen.getAllByRole("button", { name: "Clear filters" })) fireEvent.click(button);
     expect(onFilterChange).toHaveBeenLastCalledWith(EMPTY_SLPC_FILTER);
+  });
+
+  it("R-SW-11 an empty channel offers a new request, and Clear filters keeps the channel", async () => {
+    const onFilterChange = vi.fn();
+    const onNewRequest = vi.fn();
+    const filter = { ...EMPTY_SLPC_FILTER, channelId: "group-1" };
+    const empty = render(() => SlpcBoardView(props({ filter, onFilterChange, onNewRequest })));
+    expect(await screen.findByText("No work in this channel yet")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "New request" }));
+    expect(onNewRequest).toHaveBeenCalledTimes(1);
+    empty.unmount();
+    render(() => SlpcBoardView(props({ filter: { ...filter, text: "nothing" }, onFilterChange })));
+    await screen.findByText("No work items match");
+    for (const button of screen.getAllByRole("button", { name: "Clear filters" })) fireEvent.click(button);
+    expect(onFilterChange).toHaveBeenLastCalledWith(filter);
   });
 
   it("R-SB-10 shows a loading state while the board loads", async () => {

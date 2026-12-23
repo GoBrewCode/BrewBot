@@ -99,7 +99,7 @@ describe("R-SW-19 Harness page states", () => {
   });
 
   it("R-SW-19 keeps the no-match text for an active filter and not the first-use state", async () => {
-    render(() => SlpcBoardView(props({ filter: { ...EMPTY_SLPC_FILTER, channelId: "group-1" } })));
+    render(() => SlpcBoardView(props({ filter: { ...EMPTY_SLPC_FILTER, type: "Bug" } })));
     expect(await screen.findByText("No work items match")).toBeTruthy();
     expect(screen.queryByText("No work in Harness yet")).toBeNull();
   });
@@ -229,7 +229,7 @@ describe("R-SW-11 item detail links", () => {
       }),
     );
     expect(screen.getByText("Demo group")).toBeTruthy();
-    fireEvent.click(await screen.findByRole("button", { name: "Open group" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Open channel" }));
     expect(onOpenGroup).toHaveBeenCalledWith("group-1");
   });
 
@@ -266,7 +266,7 @@ describe("R-SW-11 item detail links", () => {
         onOpenTask: vi.fn(),
       }),
     );
-    expect(await screen.findByRole("button", { name: "Open group" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Open channel" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Open task" })).toBeNull();
   });
 
@@ -346,7 +346,7 @@ describe("R-SW-11 work by channel", () => {
     render(() => SlpcBoardView(props({ items, total: 3 })));
     const list = await screen.findByRole("list", { name: "Work items" });
     const text = list.textContent ?? "";
-    const order = ["Demo group", "First demo", "Second group", "Second demo", "No group", "Loose demo"];
+    const order = ["Demo group", "First demo", "Second group", "Second demo", "No channel", "Loose demo"];
     const places = order.map((part) => text.indexOf(part));
     expect(places).not.toContain(-1);
     expect(places).toEqual([...places].sort((left, right) => left - right));

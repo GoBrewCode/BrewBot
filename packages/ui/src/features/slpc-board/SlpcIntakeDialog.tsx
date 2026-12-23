@@ -7,6 +7,7 @@ import {
   buildIntakeChange,
   canSubmitIntake,
   pickOption,
+  type SlpcGroupChoice,
   type SlpcIntakeDraft,
   type SlpcParentChoice,
   TYPE_KEY,
@@ -66,6 +67,8 @@ export function SlpcFormDialog(props: {
 
 export interface SlpcIntakeDialogProps {
   parents: readonly SlpcParentChoice[];
+  groups: readonly SlpcGroupChoice[];
+  channelId: string | null;
   busy: boolean;
   error?: unknown;
   onClose: () => void;
@@ -79,7 +82,10 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
     workType: "Task",
     lane: "normal",
     parentId: null,
+    channelId: props.channelId,
   });
+  const parents = () =>
+    props.parents.filter((parent) => parent.channelId === null || parent.channelId === draft.channelId);
   const valid = () => canSubmitIntake(draft);
   return (
     <SlpcFormDialog
@@ -102,6 +108,26 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
             })
           }
         />
+      </Field>
+      <Field label={t("slpcBoard.sheet.group")}>
+        <NativeSelect
+          value={draft.channelId ?? ""}
+          onChange={(event) =>
+            setDraft((d) => {
+              d.channelId = event.currentTarget.value === "" ? null : event.currentTarget.value;
+              d.parentId = null;
+            })
+          }
+        >
+          <option value="">{t("slpcBoard.group.none")}</option>
+          <For each={props.groups}>
+            {(group) => (
+              <option value={group.id} selected={draft.channelId === group.id}>
+                {group.name}
+              </option>
+            )}
+          </For>
+        </NativeSelect>
       </Field>
       <Field label={t("slpcBoard.intake.type")}>
         <NativeSelect
@@ -139,7 +165,7 @@ export function SlpcIntakeDialog(props: SlpcIntakeDialogProps) {
           }
         >
           <option value="">{t("slpcBoard.field.parent.none")}</option>
-          <For each={props.parents}>
+          <For each={parents()}>
             {(parent) => (
               <option
                 value={String(parent.id)}

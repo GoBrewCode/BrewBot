@@ -82,14 +82,14 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
       </header>
       <div class="slpc-body">
         <div class="slpc-main">
+          <Show when={props.groups.length > 0 && (!firstUse() || props.filter.channelId !== null)}>
+            <SlpcChannelTabs
+              groups={props.groups}
+              value={props.filter.channelId}
+              onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
+            />
+          </Show>
           <Show when={!firstUse()}>
-            <Show when={props.groups.length > 0}>
-              <SlpcChannelTabs
-                groups={props.groups}
-                value={props.filter.channelId}
-                onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
-              />
-            </Show>
             <SlpcStateCounts
               stateCounts={props.stateCounts}
               pendingApproval={props.pendingApproval}
@@ -121,10 +121,12 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
             </Match>
             <Match when={firstUse()}>
               <div class="slpc-empty">
-                <h2>{t("slpcBoard.firstUse.title")}</h2>
-                <p>{t("slpcBoard.firstUse.hint")}</p>
+                <h2>{t(props.filter.channelId === null ? "slpcBoard.firstUse.title" : "slpcBoard.channels.empty")}</h2>
+                <Show when={props.filter.channelId === null}>
+                  <p>{t("slpcBoard.firstUse.hint")}</p>
+                </Show>
                 <div class="slpc-empty-actions">
-                  <Show when={props.onNewChannel}>
+                  <Show when={props.filter.channelId === null && props.onNewChannel}>
                     <Button variant="outline" size="sm" onClick={() => props.onNewChannel?.()}>
                       {t("sidebar.new.channel")}
                     </Button>
@@ -157,7 +159,11 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
               <div class="slpc-empty">
                 <h2>{t("slpcBoard.empty.title")}</h2>
                 <p>{t("slpcBoard.empty.hint")}</p>
-                <Button variant="outline" size="sm" onClick={() => props.onFilterChange(EMPTY_SLPC_FILTER)}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => props.onFilterChange({ ...EMPTY_SLPC_FILTER, channelId: props.filter.channelId })}
+                >
                   {t("slpcBoard.filter.clear")}
                 </Button>
               </div>

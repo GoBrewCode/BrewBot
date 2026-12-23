@@ -395,7 +395,7 @@ function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessE
     ...environment,
     CLAUDE_AGENT_SDK_CLIENT_APP: "openbot/0.1.0",
     CLAUDE_CODE_ARTIFACT: "0",
-    CLAUDE_CODE_ENTRYPOINT: environment.ANTHROPIC_API_KEY ? "sdk-ts" : "openbot",
+    CLAUDE_CODE_ENTRYPOINT: "sdk-ts",
     CLAUDE_CODE_SILENT_TURN_REMINDER: "0",
     CLAUDE_CODE_TODO_REMINDER_MODE: "off",
   };

@@ -80,6 +80,30 @@ async function refusedCode(effect: Effect.Effect<unknown, SlpcBoardError>): Prom
   );
 }
 
+describe("a request that a person files in a channel", () => {
+  const request = { kind: "intake", workType: "Task", summary: "Demo", lane: "normal", createItem: true } as const;
+
+  it("belongs to the channel, and its approval gives it to the bot with the role", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
+    const { item } = await Effect.runPromise(board.apply({ ...request, channelId: "group-a" }, "you"));
+    expect(item?.channelId).toBe("group-a");
+    await approve(board, item?.id ?? 0);
+    expect((await Effect.runPromise(board.item(item?.id ?? 0)))?.item.assigneeAgentId).toBe("bot-peer");
+  });
+
+  it("is refused when the channel does not exist", async () => {
+    const board = await openBoard();
+    expect(await refusedCode(board.apply({ ...request, channelId: "missing" }, "you"))).toBe("error.slpc.invalid");
+  });
+
+  it("stays in the caller's channel when a bot names another one", async () => {
+    const board = await openBoard();
+    const { item } = await Effect.runPromise(board.applyAsAgent({ ...request, channelId: "group-b" }, bot("bot-lead")));
+    expect(item?.channelId).toBe("group-a");
+  });
+});
+
 describe("R-SW-09 roles of a group", () => {
   it("R-SW-09 gives a member bot a role and lists it", async () => {
     const board = await openBoard();

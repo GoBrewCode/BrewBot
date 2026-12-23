@@ -134,7 +134,6 @@ export function isFilterEmpty(filter: SlpcBoardFilter): boolean {
     filter.type === null &&
     filter.role === null &&
     filter.assigneeAgentId === null &&
-    filter.channelId === null &&
     filter.parentId === null &&
     !filter.approval &&
     filter.text.trim() === ""
@@ -230,6 +229,7 @@ export interface SlpcParentChoice {
   id: number;
   title: string;
   type: SlpcType;
+  channelId: string | null;
 }
 
 export interface SlpcIntakeDraft {
@@ -237,6 +237,7 @@ export interface SlpcIntakeDraft {
   workType: SlpcType;
   lane: SlpcLane;
   parentId: number | null;
+  channelId: string | null;
 }
 
 export function canSubmitIntake(draft: SlpcIntakeDraft): boolean {
@@ -252,6 +253,7 @@ export function buildIntakeChange(draft: SlpcIntakeDraft): SlpcChange {
     lane: draft.lane,
     createItem: true,
     parentId: draft.parentId,
+    ...(draft.channelId === null ? {} : { channelId: draft.channelId }),
   };
 }
 

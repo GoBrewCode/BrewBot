@@ -105,7 +105,12 @@ export function SlpcFilters(props: {
         onChange={(assigneeAgentId) => update({ assigneeAgentId })}
       />
       <Show when={!isFilterEmpty(props.filter)}>
-        <Button variant="ghost" size="sm" class="slpc-clear" onClick={() => props.onFilterChange(EMPTY_SLPC_FILTER)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          class="slpc-clear"
+          onClick={() => props.onFilterChange({ ...EMPTY_SLPC_FILTER, channelId: props.filter.channelId })}
+        >
           {t("slpcBoard.filter.clear")}
         </Button>
       </Show>

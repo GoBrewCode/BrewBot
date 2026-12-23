@@ -191,7 +191,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const chromeExtensionCardShown = createMemo(
     () => centralAuth().status === "signed_in" && !localAccount() && !chromeExtensionDismissed(),
   );
-  const promoCards = createMemo(() => [...(chromeExtensionCardShown() ? [chromeExtensionCard] : [])]);
+  const promoCards = createMemo(() => (chromeExtensionCardShown() ? [chromeExtensionCard] : []));
   const alertCards = createSidebarAlertCards(activeServer, serverSettingsOpen);
 
   const channelsListed = () => channels.supported();

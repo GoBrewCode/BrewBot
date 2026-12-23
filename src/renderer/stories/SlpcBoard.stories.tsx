@@ -32,7 +32,7 @@ function BoardStory(props: Partial<SlpcBoardViewProps>) {
         filter={EMPTY_SLPC_FILTER}
         agents={SLPC_STORY_AGENTS}
         groups={SLPC_STORY_GROUPS}
-        parents={SLPC_DEMO_ITEMS.map(({ id, title, type }) => ({ id, title, type }))}
+        parents={SLPC_DEMO_ITEMS.map(({ id, title, type, channelId }) => ({ id, title, type, channelId }))}
         status="ready"
         onRetry={() => undefined}
         onFilterChange={() => undefined}
