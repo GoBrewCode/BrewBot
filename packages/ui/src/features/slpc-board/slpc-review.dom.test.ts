@@ -187,7 +187,6 @@ describe("R-UI-05 person verdict on a Resolved channel item", () => {
     expect(submit).toHaveProperty("disabled", true);
 
     fireEvent.input(screen.getByRole("textbox", { name: /Reason/ }), { target: { value: "The form is missing" } });
-    // Solid 2 applies signal writes on the next flush, so let it run before the click reads them.
     await new Promise((resolve) => setTimeout(resolve, 0));
     fireEvent.click(screen.getByRole("button", { name: "Send back" }));
 
