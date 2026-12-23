@@ -29,9 +29,10 @@
 - **Channels**: put several agents in one group chat and give the group a task.
 - **SLPC teams**: turn on "SLPC team" in a new channel to give your agents roles. A channel has one Lead,
   any number of Peers and, if you want, QC. One Supervisor manages every channel.
-- **Harness**: a board of the work in every SLPC channel, from plan and approval to QC and close.
+- **Harness**: the work in every SLPC channel, from plan and approval to QC and close. See it as a list or
+  as a board where you drag the cards between columns.
 - **Dashboard and Schedule**: what your agents made, and work that runs at set times.
-- **Plugins and skills**: add a plugin from a folder and install it for each channel.
+- **Plugins and skills**: add a plugin from a GitHub link or a folder, for one bot or for a channel.
 - **Browser and Computer Use**: agents can use a built-in browser and, if you allow it, your apps.
 
 ## Install

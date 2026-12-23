@@ -6,8 +6,8 @@ import { causeHelpers } from "../backend/effect-boundary";
 import { filesIn, type GithubLink, type githubRepositoryClient, parseGithubLink } from "./github-skill-source";
 import { isUnsafeArchivePath } from "./skill-package";
 
-export const PLUGIN_MAX_FILES = 500;
-export const PLUGIN_MAX_BYTES = 20 * 1024 * 1024;
+const PLUGIN_MAX_FILES = 500;
+const PLUGIN_MAX_BYTES = 20 * 1024 * 1024;
 const FETCH_CONCURRENCY = 8;
 
 export interface GithubPluginOrigin {
@@ -25,7 +25,7 @@ function failure(message: string): GithubPluginFailure {
   return new GithubPluginFailure({ cause: new Error(message) });
 }
 
-export function githubPluginUrl(link: GithubLink): string {
+function githubPluginUrl(link: GithubLink): string {
   const base = `https://github.com/${link.owner}/${link.repo}`;
   return link.kind === "repository" ? base : `${base}/tree/${link.rest.join("/")}`;
 }

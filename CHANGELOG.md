@@ -31,9 +31,16 @@ All notable changes to OpenBot will be documented here. The project follows
 - Add SLPC teams to channels. Turn on "SLPC team" in New channel to give your agents roles: one Lead,
   any number of Peers and QC. One Supervisor manages every channel.
 - Add the Harness page, which shows the work of every SLPC channel from plan to QC.
+- See the Harness work items as a list or as a board, and drag a card to change its state. You can also
+  delete a work item together with its sub-items.
+- Give one bot its own plugins in its skills settings. Paste a GitHub link or choose a folder.
 
 ### Changed
 
+- Any bot can be the Supervisor. Choosing a new one moves the role in every channel.
+- The page menu is shorter: Harness has Work items and Threads, Dashboard has Overview and Library, and
+  Schedule has Schedule and Workflows. The Plugins & skills page is gone, because plugins are now added
+  on each bot or channel.
 - Claude Opus 5.6 and Claude Sonnet 5.6 start on Medium effort, as Anthropic recommends. Before, they
   started on High. An agent that already has an effort keeps it.
 - Small background tasks of an agent on Claude Opus 5.6 or Claude Sonnet 5.6 can now use Claude Haiku

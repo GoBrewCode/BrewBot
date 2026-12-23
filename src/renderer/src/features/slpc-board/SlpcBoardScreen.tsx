@@ -34,7 +34,7 @@ export interface SlpcBoardScreenProps {
   initialFilter?: SlpcHarnessFilter | null;
 }
 
-async function countSubItems(host: SlpcBoardHost, itemId: number): Promise<number> {
+async function countSubItems(host: SlpcBoardHost, itemId: number) {
   let count = 0;
   let level = [itemId];
   while (level.length > 0) {
