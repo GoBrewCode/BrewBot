@@ -92,6 +92,8 @@ function roleRefusal(caller: SlpcBotCaller, action: SlpcChange, item: SlpcWorkIt
     case "transition":
       if (item === null) return null;
       return transitionAllowed(role, action.state, item, own) ? null : "error.slpc.role";
+    case "verdict":
+      return role === "qc" && !own ? null : "error.slpc.role";
     case "intervention":
       if (action.type === "correction" || action.type === "escalation") return null;
       if (action.type === "override" && leads) return null;

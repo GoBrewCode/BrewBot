@@ -77,6 +77,31 @@ export interface SlpcWorkItem {
   updatedAt: string;
 }
 
+/** Rework rounds of one item before a person must decide. */
+export const SLPC_MAX_ROUNDS = 3;
+
+export const SLPC_VERDICTS = ["pass", "fail"] as const;
+export type SlpcVerdict = (typeof SLPC_VERDICTS)[number];
+
+export const SLPC_STAGES = ["approve", "work", "qc", "lead", "blocked", "done"] as const;
+export type SlpcStage = (typeof SLPC_STAGES)[number];
+
+/** One requirement ID of the acceptance criteria. `covered` is true when the latest result names it. */
+export interface SlpcRequirement {
+  id: string;
+  text: string;
+  covered: boolean;
+}
+
+/** Where an item of a channel is on its way from approval to close. `verdict` is of the current round. */
+export interface SlpcReview {
+  stage: SlpcStage;
+  round: number;
+  maxRounds: number;
+  verdict: SlpcVerdict | null;
+  requirements: readonly SlpcRequirement[];
+}
+
 export interface SlpcChannelRole {
   agentId: string;
   role: SlpcRole;
@@ -171,6 +196,7 @@ export interface SlpcItemDetail {
   children: readonly SlpcWorkItem[];
   /** States the item can move to in one step (R-SB-03). The detail sheet shows only these. */
   allowedNextStates: readonly SlpcState[];
+  review?: SlpcReview;
 }
 
 export type SlpcAssignee = { agentId: string } | { label: string } | null;
@@ -226,6 +252,7 @@ export type SlpcChange =
   | ({ kind: "update"; itemId: number } & SlpcEditFields)
   | { kind: "assign"; itemId: number; assignee: SlpcAssignee }
   | { kind: "transition"; itemId: number; state: SlpcState }
+  | { kind: "verdict"; itemId: number; result: SlpcVerdict; evidence: string }
   | {
       kind: "intervention";
       itemId: number | null;
@@ -433,6 +460,14 @@ export function isSlpcChange(value: unknown): value is SlpcChange {
       return hasOnly(value, ["kind", "itemId", "assignee"]) && isItemId(value.itemId) && isAssignee(value.assignee);
     case "transition":
       return hasOnly(value, ["kind", "itemId", "state"]) && isItemId(value.itemId) && isOneOf(SLPC_STATES, value.state);
+    case "verdict":
+      return (
+        hasOnly(value, ["kind", "itemId", "result", "evidence"]) &&
+        isItemId(value.itemId) &&
+        isOneOf(SLPC_VERDICTS, value.result) &&
+        isBoundedString(value.evidence, SLPC_LIMITS.text) &&
+        value.evidence.trim().length > 0
+      );
     case "intervention":
       return (
         hasOnly(value, ["kind", "itemId", "type", "source", "description", "impact"]) &&
@@ -533,6 +568,24 @@ export function isSlpcItemPage(value: unknown): value is SlpcItemPage {
   );
 }
 
+function isSlpcReview(value: unknown): value is SlpcReview {
+  return (
+    isDynamicRecord(value) &&
+    isOneOf(SLPC_STAGES, value.stage) &&
+    typeof value.round === "number" &&
+    typeof value.maxRounds === "number" &&
+    (value.verdict === null || isOneOf(SLPC_VERDICTS, value.verdict)) &&
+    Array.isArray(value.requirements) &&
+    value.requirements.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) &&
+        typeof entry.id === "string" &&
+        typeof entry.text === "string" &&
+        isBoolean(entry.covered),
+    )
+  );
+}
+
 export function isSlpcItemDetail(value: unknown): value is SlpcItemDetail {
   return (
     isDynamicRecord(value) &&
@@ -543,6 +596,7 @@ export function isSlpcItemDetail(value: unknown): value is SlpcItemDetail {
     value.interventions.every(isDynamicRecord) &&
     Array.isArray(value.children) &&
     value.children.every(isSlpcWorkItem) &&
+    isOptional(value.review, isSlpcReview) &&
     Array.isArray(value.allowedNextStates) &&
     value.allowedNextStates.every((state: unknown) => isOneOf(SLPC_STATES, state))
   );

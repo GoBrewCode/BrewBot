@@ -222,6 +222,8 @@ function applyChange(
       const item = store.transition(change.itemId, change.state, actor);
       return { itemId: change.itemId, item };
     }
+    case "verdict":
+      throw new SlpcStoreError("error.slpc.invalid", "A verdict is not available yet.");
     case "intervention": {
       if (change.type === "approval" && change.itemId !== null)
         throw new SlpcStoreError("error.slpc.approval", "error.slpc.approval");
