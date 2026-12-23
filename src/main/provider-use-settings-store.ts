@@ -7,7 +7,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 const ProviderUseFile = Schema.Struct({
   version: Schema.Literal(1),

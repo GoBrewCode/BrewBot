@@ -4,7 +4,7 @@ import { Effect, Result, Schema, Semaphore } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
 import { PasswordVaultError } from "../backend/vault/password-vault";
-import type { SecretCipher } from "./provider-credential-store";
+import type { SecretCipher } from "./credentials/provider-credential-store";
 
 const { io: vaultCall, sync: vaultDecode } = causeHelpers(PasswordVaultError);
 

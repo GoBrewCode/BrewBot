@@ -9,7 +9,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect } from "effect";
 import QRCode from "qrcode";
 import { runCauseEffect } from "../backend/effect-boundary";
-import type { CentralAuthManager } from "./central-auth-manager";
+import type { CentralAuthManager } from "./account/central-auth-manager";
 import type { HostService } from "./host-service";
 import { readBodyWithin } from "./http-body";
 import { createHostedMobileConnect } from "./mobile-connect-host";

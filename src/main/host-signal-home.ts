@@ -2,7 +2,7 @@ import { type HostSignalHomeSettings, isSignalHomeId } from "@brewbot/contracts/
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
-import { PreferenceStore, readPreferenceFile } from "./preference-file";
+import { PreferenceStore, readPreferenceFile } from "./preferences/preference-file";
 import { signalHttpOrigin } from "./telegram-files";
 
 export const SIGNAL_HOME_PREFERENCE_FILE = "openbot-signal-home-v1.json";

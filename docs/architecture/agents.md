@@ -1155,7 +1155,7 @@ customer; a client reads the CRM again.
 
 The CRM is an experimental feature. An owner or admin turns it on in Server Settings > Experimental;
 the switch is off by default and is kept in `openbot-crm-v1.json` in the user data folder
-(`src/main/crm-preference-store.ts`). While it is off, the clients hide the CRM, the CRM tools refuse
+(`src/main/preferences/crm-preference-store.ts`). While it is off, the clients hide the CRM, the CRM tools refuse
 each agent call with `error.crm.off`, and the payment source sync does not run. The data stays. The
 tools stay in the tool list, so the prompt does not change with the switch. The instance transfer
 does not move the switch.
@@ -1231,7 +1231,7 @@ each group member is set in the group editor. The UI lives in
 The board is named Harness in the app. An owner or admin turns it off in Server Settings > Experimental.
 The switch is on by default: a computer with no `brewbot-slpc-board-v1.json` yet, or a file that says
 `enabled: true`, runs it on. The switch is kept in `brewbot-slpc-board-v1.json` in the user data folder
-([preference store](../../src/main/slpc-board-preference-store.ts)); a damaged file loads as off. While it is off, the page is hidden, the SLPC tools
+([preference store](../../src/main/preferences/slpc-board-preference-store.ts)); a damaged file loads as off. While it is off, the page is hidden, the SLPC tools
 refuse each agent call with `error.slpc.off`, and the data stays.
 
 - Migration 88 ([0088-slpc-board.ts](../../src/backend/migrations/0088-slpc-board.ts)) creates four tables:

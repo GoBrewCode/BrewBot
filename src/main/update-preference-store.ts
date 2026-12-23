@@ -2,7 +2,7 @@ import type { UpdatePreference, UpdatePreferenceChange } from "@brewbot/contract
 import { isBoolean, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 export const UPDATE_PREFERENCE_FILE = "openbot-update-preference-v1.json";
 

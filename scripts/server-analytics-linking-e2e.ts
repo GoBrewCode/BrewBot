@@ -8,9 +8,9 @@ import type { CentralAuthUser } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type AnalyticsAccount, AnalyticsPreferenceService } from "../src/main/analytics-preference-service";
-import { writeAnalyticsPreference } from "../src/main/analytics-preference-store";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
+import { type AnalyticsAccount, AnalyticsPreferenceService } from "../src/main/analytics/analytics-preference-service";
+import { writeAnalyticsPreference } from "../src/main/analytics/analytics-preference-store";
 
 process.env.TZ = "America/New_York";
 

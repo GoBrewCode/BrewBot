@@ -65,7 +65,7 @@ import {
   TelegramCallError,
   type TelegramGateway,
 } from "../backend/messaging/messaging-types";
-import type { IngressQueueKey } from "./ingress-queue-key";
+import type { IngressQueueKey } from "./credentials/ingress-queue-key";
 import { RemoteWorkflowError, remoteDecode } from "./remote-service-effects";
 import { downloadTelegramFile, signalHttpOrigin, uploadTelegramFile } from "./telegram-files";
 

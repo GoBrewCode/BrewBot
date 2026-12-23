@@ -37,7 +37,7 @@ Other sessions can still get tokens. The client can use the current access token
 expires. Then it uses the session token. A 401 on refresh clears the old access token.
 The client ignores a late token reply after sign-out.
 
-Clients that use the shared client: desktop (`src/main/central-auth-manager.ts`), mobile
+Clients that use the shared client: desktop (`src/main/account/central-auth-manager.ts`), mobile
 (`apps/mobile/src/features/auth/api/account-fetch.ts`) and the Chrome extension (through
 `RemoteTeamDirectoryClient` in `packages/team-client/src/remote-directory.ts`). The web client uses
 the session cookie and gets no access tokens.

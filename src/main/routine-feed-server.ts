@@ -7,7 +7,7 @@ import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { z } from "zod";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 const logger = createBrewBotLogger("routine-feed");
 

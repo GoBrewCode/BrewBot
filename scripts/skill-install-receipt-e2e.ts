@@ -9,7 +9,7 @@ import { Effect, Exit, Result } from "effect";
 import { zipSync } from "fflate";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
 import { isMissingFileError } from "../src/backend/storage/file-errors";
-import { CentralAuthOperationError } from "../src/main/central-auth-effects";
+import { CentralAuthOperationError } from "../src/main/account/central-auth-effects";
 import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";
 
 const fixture = {

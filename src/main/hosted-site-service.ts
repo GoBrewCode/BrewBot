@@ -30,7 +30,7 @@ import { Deferred, Effect, Result, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 import { isMissingFileError } from "../backend/storage/file-errors";
 import { isPathInside } from "../backend/storage/path-containment";
-import type { CentralAuthOperationError } from "./central-auth-effects";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
 
 const PATH_PROBLEM_KEYS = {
   invalid: "error.site.unsafePath",

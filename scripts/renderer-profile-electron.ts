@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
 import { Effect } from "effect";
 import { app, BrowserWindow, protocol, type WebContents } from "electron";
-import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
+import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics/analytics";
 import { isRendererProfileFrame, isRendererProfileStack } from "../src/main/main-loop-profile";
 import { RendererProfiler } from "../src/main/renderer-profile";
 import { argument } from "./electron-fixture";

@@ -2277,7 +2277,7 @@ starts a test sign-in at the provider. Only a test that passes saves the values.
 Sign-in routes are `/v1/auth/company/start`, `/callback` and `/exchange`. The flow uses PKCE twice:
 once between the account service and the provider, and once between the app and the account service.
 
-- Desktop (`src/main/company-sign-in-browser.ts`): the main process opens a loopback listener on
+- Desktop (`src/main/account/company-sign-in-browser.ts`): the main process opens a loopback listener on
   `127.0.0.1`, opens the provider page in the user's browser, and gets a one-time code (2 minutes)
   at the listener. It exchanges the code and its verifier for an account session.
 - Web `/app`: `POST /api/browser/company/start` keeps the state and the verifier in the HttpOnly

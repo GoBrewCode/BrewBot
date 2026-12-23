@@ -14,7 +14,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
-import { ProviderCredentialStore } from "../src/main/provider-credential-store";
+import { ProviderCredentialStore } from "../src/main/credentials/provider-credential-store";
 import { installFakeAgent, readJsonl } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-key-accounts-e2e");

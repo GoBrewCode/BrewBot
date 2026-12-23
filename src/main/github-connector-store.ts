@@ -3,8 +3,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
 import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
+import type { SecretCipher } from "./credentials/provider-credential-store";
 import { GitHubOperationError, githubCall, githubDecode, toGitHubOperationError } from "./github-effects";
-import type { SecretCipher } from "./provider-credential-store";
 
 const githubConnectorRecordSchema = z.object({
   accessToken: z.string().min(1),

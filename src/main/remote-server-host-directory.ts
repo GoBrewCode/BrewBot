@@ -5,7 +5,7 @@ import {
   hostKeyChangedAt,
 } from "@brewbot/team-client/host-key-handover";
 import { Effect } from "effect";
-import type { RemoteHostSummary } from "./central-auth-records";
+import type { RemoteHostSummary } from "./account/central-auth-records";
 import type { PreservedHostIdentity, StoredRemoteServerView } from "./remote-server-store";
 import type { StoredRemoteServer } from "./remote-server-stored-shape";
 import type { RemoteWorkflowError } from "./remote-service-effects";

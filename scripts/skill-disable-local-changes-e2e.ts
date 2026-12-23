@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
 import { LocalSkillLibrary } from "../src/main/local-skill-library";
 import { localSkillTools } from "../src/main/local-skill-tools";
 import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";

@@ -85,6 +85,7 @@ import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import {
   decodeAgentSummaries,
   decodeQueueSnapshot,
@@ -93,7 +94,6 @@ import {
 } from "../src/main/remote-agent-decoding";
 import { addRemotePreviewUrls, parseRemoteAvatarUrl } from "../src/main/remote-server-urls";
 import type { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-server-sync-e2e");

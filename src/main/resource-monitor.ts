@@ -17,8 +17,8 @@ import {
 } from "electron";
 import { drainCommitDurations } from "../backend/database/sqlite-transaction";
 import { providerProcessIds } from "../backend/processes/provider-processes";
-import type { AnalyticsResourceSource } from "./analytics";
-import { AnalyticsOperationFailure, toAnalyticsOperationFailure } from "./analytics-effects";
+import type { AnalyticsResourceSource } from "./analytics/analytics";
+import { AnalyticsOperationFailure, toAnalyticsOperationFailure } from "./analytics/analytics-effects";
 import { EventLoopDelayMonitor } from "./event-loop-delay";
 import {
   MainLoopProfiler,
@@ -26,7 +26,7 @@ import {
   PROFILE_STALL_MS,
   summarizeCpuProfile,
 } from "./main-loop-profile";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 import { type RendererLongTaskProfile, RendererProfiler } from "./renderer-profile";
 import {
   addCount,

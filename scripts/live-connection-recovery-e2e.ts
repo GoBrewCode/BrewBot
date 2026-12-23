@@ -30,7 +30,7 @@ import {
 } from "@brewbot/team-client/account-live";
 import { Effect, ManagedRuntime } from "effect";
 import { type WebSocket, WebSocketServer } from "ws";
-import { createAccountLiveConnection } from "../src/main/account-live-connection";
+import { createAccountLiveConnection } from "../src/main/account/account-live-connection";
 import { HostLiveConnection, type HostLiveTarget } from "../src/main/host-live-connection";
 
 const output = join(import.meta.dirname, "..", ".brewbot-build", "live-connection-recovery");

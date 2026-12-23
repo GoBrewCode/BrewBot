@@ -16,7 +16,7 @@ import {
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { encodeVoiceServerWav } from "@brewbot/contracts/voice-server";
 import { Deferred, Effect } from "effect";
-import { PreferenceStore } from "./preference-file";
+import { PreferenceStore } from "./preferences/preference-file";
 import type { VoiceServerService } from "./voice-server-service";
 import type { VoiceTranscriptionService } from "./voice-transcription-service";
 

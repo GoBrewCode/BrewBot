@@ -29,7 +29,7 @@ import {
 import { CUA_DRIVER_VENDOR_CALLS_OFF } from "./cua-driver-artifact";
 import { CuaDriverFailure, cuaIO, cuaSync, toCuaDriverFailure } from "./cua-driver-effects";
 import { LifecycleGate } from "./lifecycle-gate";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 import { forwardDiagnosticLines, stopRemoteProcess } from "./remote-diagnostics";
 
 const SOCKET_FILE = "driver.sock";

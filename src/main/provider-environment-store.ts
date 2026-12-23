@@ -11,13 +11,13 @@ import {
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
-import { PreferenceStore } from "./preference-file";
 import {
   type BrewBotSecretName,
   CredentialFileTooLarge,
   type CredentialStoreFailure,
   type ProviderCredentialStore,
-} from "./provider-credential-store";
+} from "./credentials/provider-credential-store";
+import { PreferenceStore } from "./preferences/preference-file";
 
 interface StoredVariable {
   name: string;

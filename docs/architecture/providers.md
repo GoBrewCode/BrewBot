@@ -1119,7 +1119,7 @@ only while that provider has no key, so a refused key there failed every free mo
 `session/new` returns, not from a credential, and a keyless OpenCode reports `available`.
 `AcpProviderOptions.extraEnv` is read at every spawn, which is what lets a key saved in Settings
 reach the next process with no other plumbing, and what carries `OPENCODE_DISABLE_AUTOUPDATE` to a
-managed install so the CLI cannot update past the pin. `src/main/provider-credential-store.ts` holds
+managed install so the CLI cannot update past the pin. `src/main/credentials/provider-credential-store.ts` holds
 that optional key, encrypted by `safeStorage` in a `0o600` envelope under `userData`.
 
 OpenCode uses its own key before that config key: the newest active `credential` row (OpenCode 2.4

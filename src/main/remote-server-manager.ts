@@ -168,11 +168,11 @@ import {
 } from "@brewbot/team-client/hosted-server-wake";
 import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { Deferred, Effect, Exit, Layer, Option, Result, Scope, Semaphore } from "effect";
-import type { CentralAuthOperationError } from "./central-auth-effects";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
 import { ComputerActivityReport } from "./computer-activity-report";
 import { contentDispositionFileName } from "./content-disposition";
 import type { HostedServerDesktopService } from "./hosted-server-service";
-import type { PreferenceFileFailure } from "./preference-file";
+import type { PreferenceFileFailure } from "./preferences/preference-file";
 import {
   decodeAgentNotificationLevelsFromHost,
   decodeAgentSummary,

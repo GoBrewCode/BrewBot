@@ -1,8 +1,8 @@
 import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
-import { PreferenceStore } from "./preference-file";
-import type { SecretCipher } from "./provider-credential-store";
-import { loadStoredP256Key, type StoredP256Key } from "./stored-p256-key";
+import type { SecretCipher } from "./credentials/provider-credential-store";
+import { loadStoredP256Key, type StoredP256Key } from "./credentials/stored-p256-key";
+import { PreferenceStore } from "./preferences/preference-file";
 
 const logger = createBrewBotLogger("watch-relay-key");
 

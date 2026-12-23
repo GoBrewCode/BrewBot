@@ -74,7 +74,7 @@ plugin({
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
 const { TeamStore } = await import("../src/main/team-store");
-const { createCrmPreferenceStore, crmSettingsStore } = await import("../src/main/crm-preference-store");
+const { createCrmPreferenceStore, crmSettingsStore } = await import("../src/main/preferences/crm-preference-store");
 
 interface Step {
   name: string;

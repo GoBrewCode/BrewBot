@@ -17,7 +17,7 @@ Bun.plugin({
   },
 });
 
-const { AuthApiError } = await import("../src/main/central-auth-manager");
+const { AuthApiError } = await import("../src/main/account/central-auth-manager");
 const { feedbackSender } = await import("../src/main/feedback");
 const { LocalServerMarketplace, LocalServerMembers, startLocalServerChild, takeLocalServerChildEnvironment } =
   await import("../src/main/local-server-child");

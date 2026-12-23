@@ -121,9 +121,9 @@ import { Cause, Effect, Exit, Fiber } from "effect";
 import { normalizePastedCode } from "../../backend/agent/cli-code-login";
 import { AgentLifecycleFailed, type AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import type { ProviderCredentialStore } from "../credentials/provider-credential-store";
 import type { CustomProviderChanges, PeerCustomProviderChanges } from "../custom-provider-changes";
 import type { LocalSignInPages } from "../local-sign-in-pages";
-import type { ProviderCredentialStore } from "../provider-credential-store";
 import type { ProviderRuntimeManager } from "../provider-runtime-manager";
 import {
   decodeHostDefaultProviderFromHost,

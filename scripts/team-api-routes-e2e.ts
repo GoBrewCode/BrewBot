@@ -936,9 +936,9 @@ import {
   resolveSharedFile as resolveSharedFileOnDisk,
   resolveWorkspaceFile as resolveWorkspaceFileOnDisk,
 } from "../src/backend/workspace-paths";
-import { HostAccountActivity } from "../src/main/account-activity-reporter";
+import { HostAccountActivity } from "../src/main/account/account-activity-reporter";
 import { type AgentAccessState, otherMembersAgentIds } from "../src/main/agent-access-store";
-import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
+import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
 import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
 import { createAgentFolders } from "../src/main/agent-folders";
 import { handleExternalMemoryTool } from "../src/backend/agent/external-memory";
@@ -953,31 +953,31 @@ import {
 } from "../src/main/bitwarden-connector-service";
 import { BitwardenConnectorStore } from "../src/main/bitwarden-connector-store";
 import { createBrowserProfileService } from "../src/main/browser-profile-service";
-import { BrowsingMemoryPreferenceStore } from "../src/main/browsing-memory-preference-store";
-import { BusyMessageModePreferenceStore } from "../src/main/busy-message-mode-preference-store";
+import { BrowsingMemoryPreferenceStore } from "../src/main/preferences/browsing-memory-preference-store";
+import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 import {
   backgroundCompactionControl,
   createBackgroundCompactionPreferenceStore,
-} from "../src/main/background-compaction-preference-store";
+} from "../src/main/preferences/background-compaction-preference-store";
 import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
-} from "../src/main/cache-expiry-compaction-preference-store";
+} from "../src/main/preferences/cache-expiry-compaction-preference-store";
 import { createChannelFolders } from "../src/main/channel-folders";
 import {
   claudeCompactWindowControl,
   createClaudeCompactWindowPreferenceStore,
-} from "../src/main/claude-compact-window-preference-store";
+} from "../src/main/preferences/claude-compact-window-preference-store";
 import {
   claudeUserSetupControl,
   createClaudeUserSetupPreferenceStore,
-} from "../src/main/claude-user-setup-preference-store";
+} from "../src/main/preferences/claude-user-setup-preference-store";
 import { ClientBrowserHub } from "../src/main/client-browser-hub";
 import { ClientComputerHub } from "../src/main/client-computer-hub";
 import {
   contextCompactionSizesControl,
   createContextCompactionSizesPreferenceStore,
-} from "../src/main/context-compaction-sizes-preference-store";
+} from "../src/main/preferences/context-compaction-sizes-preference-store";
 import { createCustomProviderChanges } from "../src/main/custom-provider-changes";
 import { CustomProviderStore } from "../src/main/custom-provider-store";
 import { DashboardPagePublisher, type DashboardPageSites } from "../src/main/dashboard-page-publisher";
@@ -987,10 +987,10 @@ import { DashboardService } from "../src/main/dashboard-service";
 import { createEmailService } from "../src/main/email/email-service";
 import { githubSkillSource } from "../src/main/github-skill-source";
 import { GoogleAppsAllowance, type GoogleAppsCreditsClient } from "../src/main/google-apps-allowance";
-import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/host-agent-limit-preference-store";
+import { HostAgentLimitPreferenceStore, hostAgentLimitSetting } from "../src/main/preferences/host-agent-limit-preference-store";
 import type { HostEventsApi } from "../src/main/host-events-api";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "../src/main/host-signal-home";
-import { HostTurnLimitsPreferenceStore } from "../src/main/host-turn-limits-preference-store";
+import { HostTurnLimitsPreferenceStore } from "../src/main/preferences/host-turn-limits-preference-store";
 import { HostVoiceModelService, type VoiceModels } from "../src/main/host-voice-model";
 import { HostedSiteFailure } from "../src/main/hosted-site-service";
 import {
@@ -1004,8 +1004,8 @@ import { MachineAlertMonitor, MachineAlertPreferenceStore } from "../src/main/ma
 import {
   createMediaApprovalCreditsPreferenceStore,
   mediaApprovalCreditsControl,
-} from "../src/main/media-approval-credits-preference-store";
-import { MemoryReviewPreferenceStore } from "../src/main/memory-review-preference-store";
+} from "../src/main/preferences/media-approval-credits-preference-store";
+import { MemoryReviewPreferenceStore } from "../src/main/preferences/memory-review-preference-store";
 import { ModelReleaseCatalog, ModelVisibility } from "../src/main/model-visibility";
 import { NearOperationError } from "../src/main/near-wallet-effects";
 import { NearMemberSigning } from "../src/main/near-wallet-service";
@@ -1015,21 +1015,21 @@ import { PasswordManagersService } from "../src/main/password-managers/password-
 import {
   createPromptSuggestionsPreferenceStore,
   promptSuggestionsControl,
-} from "../src/main/prompt-suggestions-preference-store";
+} from "../src/main/preferences/prompt-suggestions-preference-store";
 import { ProviderAccountsHost } from "../src/main/provider-accounts-host";
-import { ProviderCredentialStore } from "../src/main/provider-credential-store";
+import { ProviderCredentialStore } from "../src/main/credentials/provider-credential-store";
 import {
   createProviderEnvironmentPreferenceStore,
   providerEnvironmentControl,
   providerEnvironmentSecret,
 } from "../src/main/provider-environment-store";
-import { RemoteChatContentPreferenceStore } from "../src/main/remote-chat-content-preference-store";
+import { RemoteChatContentPreferenceStore } from "../src/main/preferences/remote-chat-content-preference-store";
 import { downloadTransferInParts, uploadTransferInParts } from "../src/main/remote-instance-transfer-chunks";
 import { RemoteRequestError } from "../src/main/remote-server-errors";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { ServerSharedInstructionsPreferenceStore } from "../src/main/server-shared-instructions-preference-store";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
-import { SkillLearningPreferenceStore } from "../src/main/skill-learning-preference-store";
+import { ServerSharedInstructionsPreferenceStore } from "../src/main/preferences/server-shared-instructions-preference-store";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
+import { SkillLearningPreferenceStore } from "../src/main/preferences/skill-learning-preference-store";
 import { SkillMarketplaceFailure, SkillMarketplaceService } from "../src/main/skill-marketplace-service";
 import type {
   TeamApiAgentAccess,

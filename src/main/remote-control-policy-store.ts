@@ -1,6 +1,6 @@
 import { DEFAULT_REMOTE_CONTROL_POLICY, isRemoteControlAccess, type RemoteControlPolicy } from "@brewbot/contracts/ipc";
 import { isBoolean, isDynamicRecord } from "@brewbot/contracts/runtime-values";
-import { PreferenceStore } from "./preference-file";
+import { PreferenceStore } from "./preferences/preference-file";
 
 export type RemoteControlPolicyStore = PreferenceStore<RemoteControlPolicy>;
 

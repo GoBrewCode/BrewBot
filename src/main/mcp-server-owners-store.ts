@@ -1,6 +1,6 @@
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
-import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
+import { type PreferenceFileFailure, PreferenceStore } from "./preferences/preference-file";
 
 export const MCP_SERVER_OWNERS_FILE = "openbot-mcp-server-owners-v1.json";
 

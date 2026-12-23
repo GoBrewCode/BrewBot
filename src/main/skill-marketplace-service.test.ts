@@ -6,7 +6,7 @@ import { join } from "node:path";
 import type { AgentSummary, PluginSummary } from "@brewbot/contracts/ipc";
 import { Effect, Result } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { CentralAuthOperationError } from "./central-auth-effects";
+import { CentralAuthOperationError } from "./account/central-auth-effects";
 import { PluginLibrary } from "./plugin-library";
 import { SkillMarketplaceService } from "./skill-marketplace-service";
 

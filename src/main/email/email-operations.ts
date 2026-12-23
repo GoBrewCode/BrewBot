@@ -48,7 +48,7 @@ import type { FollowUpMailbox } from "@brewbot/contracts/team-protocol/follow-up
 import { type Effect, Schema } from "effect";
 import type { MailCheck } from "../../backend/follow-ups/sources";
 import type { FollowUpMail } from "../../backend/follow-ups/store";
-import type { SecretStorageCipher } from "../secret-storage-cipher";
+import type { SecretStorageCipher } from "../credentials/secret-storage-cipher";
 import type { DictationGenerator } from "./email-dictation";
 import type { EmailArrival } from "./email-watcher";
 

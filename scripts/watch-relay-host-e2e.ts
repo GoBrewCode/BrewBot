@@ -54,7 +54,7 @@ import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/watch-relay-host-e2e");
@@ -107,7 +107,7 @@ plugin({
 });
 const { TeamApiServer } = await import("../src/main/team-api-server");
 const { TeamStore } = await import("../src/main/team-store");
-const { CentralAuthManager } = await import("../src/main/central-auth-manager");
+const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
 const { WatchRelayService } = await import("../src/main/watch-relay-service");
 const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch-relay-commands");
 const { createWatchRelayWantedStore, loadWatchRelayKey } = await import("../src/main/watch-relay-key");

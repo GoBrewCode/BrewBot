@@ -6,7 +6,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Duration, Effect } from "effect";
 import { HostEventsFailure } from "./host-events-api";
 import type { HostWebhookDomain } from "./host-events-service";
-import { PreferenceStore } from "./preference-file";
+import { PreferenceStore } from "./preferences/preference-file";
 
 export const WEBHOOK_DOMAIN_PREFERENCE_FILE = "openbot-webhook-domain-v1.json";
 

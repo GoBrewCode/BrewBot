@@ -32,7 +32,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, redactSecrets, registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { readLimitedBody } from "../backend/limited-body";
-import { PreferenceStore } from "./preference-file";
+import { PreferenceStore } from "./preferences/preference-file";
 import type { VoiceApiKeyStore } from "./voice-api-key-store";
 import { VoiceOperationError } from "./voice-model-service";
 

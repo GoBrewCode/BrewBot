@@ -1,8 +1,8 @@
 import type { GitHubDeliveryStatus } from "@brewbot/contracts/signal-protocol/github-route";
 import { Effect, Result } from "effect";
 import type { WorkflowsHandle } from "../backend/workflows/workflows";
-import type { CentralAuthOperationError } from "./central-auth-effects";
-import type { GitHubRouteTicket, GitHubRouteTicketRepository } from "./central-auth-manager";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
+import type { GitHubRouteTicket, GitHubRouteTicketRepository } from "./account/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-effects";
 import type { GitHubIngressDelivery, GitHubIngressHandler, GitHubRouteIssue, SignalIngress } from "./signal-ingress";
 

@@ -179,17 +179,27 @@ import {
   type WorkflowsHandle,
   workflowNoticeEvent,
 } from "../backend/workflows/workflows";
-import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account-activity-reporter";
-import { type AccountLiveConnection, createAccountLiveConnection } from "./account-live-connection";
-import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account-service-access";
+import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account/account-activity-reporter";
+import { type AccountLiveConnection, createAccountLiveConnection } from "./account/account-live-connection";
+import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account/account-service-access";
+import { BillingDesktopService } from "./account/billing-service";
+import { CentralAuthOperationError } from "./account/central-auth-effects";
+import {
+  authApiRateLimit,
+  type CentralAuthManager,
+  isFinalClientError,
+  isHostNotOnAccount,
+  readMobileConnectApiUrl,
+} from "./account/central-auth-manager";
+import { createCreditMediaGateway } from "./account/credit-media-gateway";
+import { CreditsDesktopService } from "./account/credits-service";
+import { LicenseDesktopService } from "./account/license-service";
+import { ReferralDesktopService } from "./account/referral-service";
+import { sessionFetch } from "./account/session-fetch";
 import { type AcpRegistry, createAcpRegistry } from "./acp-registry";
 import { AGENT_ACCESS_FILE, AgentAccessStore, otherMembersAgentIds } from "./agent-access-store";
 import { type AgentAdminSettingsService, createAgentAdminSettings } from "./agent-admin-settings";
 import { checkDatabaseIntegrityOffMainThread, spawnAgentDatabaseHost } from "./agent-database-host-process";
-import {
-  type AgentDefaultsPreferenceStore,
-  createAgentDefaultsPreferenceStore,
-} from "./agent-defaults-preference-store";
 import { type AgentDefaultsSettingsService, createAgentDefaultsSettings } from "./agent-defaults-settings";
 import { agentDisplayEnvironment, hasSeparateAgentDisplay } from "./agent-display";
 import { AgentDockFailed, AgentDockWindowController, toAgentDockFailed } from "./agent-dock-window";
@@ -200,39 +210,43 @@ import { AgentImportService } from "./agent-import-service";
 import { AgentInitializationGate } from "./agent-initialization";
 import { type AgentInstructionsFiles, createAgentInstructionsFiles } from "./agent-instructions-files";
 import { AgentMarketplaceService } from "./agent-marketplace-service";
-import {
-  AgentMemoryLimitPreferenceStore,
-  type AgentMemoryLimitSetting,
-  reloadingAgentMemoryLimit,
-} from "./agent-memory-limit-preference-store";
 import { AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
 import { AgentTemplateService } from "./agent-template-service";
 import { AgentTerminals } from "./agent-terminals";
-import { HostAnalytics } from "./analytics";
-import { readAnalyticsInstallId } from "./analytics-install-id";
-import { analyticsInventoryDayStore, collectAnalyticsInventory } from "./analytics-inventory";
+import { HostAnalytics } from "./analytics/analytics";
+import { readAnalyticsInstallId } from "./analytics/analytics-install-id";
+import { analyticsInventoryDayStore, collectAnalyticsInventory } from "./analytics/analytics-inventory";
 import {
   catalogPluginServersOf,
   catalogPluginSlug,
   isReportedMcpServerName,
   loadCatalogPluginServers,
-} from "./analytics-plugin-catalog";
-import { AnalyticsPreferenceService } from "./analytics-preference-service";
-import { readAnalyticsPreference, saveAnalyticsDefault } from "./analytics-preference-store";
-import { providerAuthKind } from "./analytics-provider-auth";
-import { APP_BEHAVIOR_PREFERENCE_FILE, AppBehaviorService } from "./app-behavior-service";
-import { AppearanceService } from "./appearance-service";
+} from "./analytics/analytics-plugin-catalog";
+import { AnalyticsPreferenceService } from "./analytics/analytics-preference-service";
+import { readAnalyticsPreference, saveAnalyticsDefault } from "./analytics/analytics-preference-store";
+import { providerAuthKind } from "./analytics/analytics-provider-auth";
+import {
+  ANALYTICS_INSTALL_ID_FILE,
+  readTelemetryPreference,
+  removeFileIfPresent,
+  TELEMETRY_PREFERENCE_FILE,
+  type TelemetryState,
+  TelemetrySwitch,
+} from "./analytics/telemetry-preference";
+import { APP_BEHAVIOR_PREFERENCE_FILE, AppBehaviorService } from "./app-settings/app-behavior-service";
+import { AppearanceService } from "./app-settings/appearance-service";
+import { InterfaceSizeService } from "./app-settings/interface-size-service";
+import { LanguageService } from "./app-settings/language-service";
+import { createLoginItem } from "./app-settings/login-item";
+import { LogoColorService } from "./app-settings/logo-color-service";
+import { readSetupState, startupDatabaseState, writeSetupState } from "./app-settings/setup-store";
+import { OWNER_PIN_KEY, SidebarPinStore } from "./app-settings/sidebar-pin-store";
+import { THEME_PALETTE_DIRECTORY } from "./app-settings/theme-palette-files";
 import { ApprovalAutomation, readApprovalAutomation } from "./approval-automation-store";
 import { AttachmentPreviews } from "./attachment-previews";
 import { AutomationServer } from "./automation-server";
 import { automationTeammateCreator } from "./automation-teammate";
-import {
-  type BackgroundCompactionControl,
-  backgroundCompactionControl,
-  createBackgroundCompactionPreferenceStore,
-} from "./background-compaction-preference-store";
 import { listBackgroundProcesses, stopBackgroundProcess } from "./background-processes";
-import { BillingDesktopService } from "./billing-service";
 import { managedBitwardenCli } from "./bitwarden-cli-installer";
 import { BitwardenConnectorService } from "./bitwarden-connector-service";
 import { BitwardenConnectorStore } from "./bitwarden-connector-store";
@@ -247,32 +261,8 @@ import {
   createBrowserProfileService,
 } from "./browser-profile-service";
 import { BrowserViewClient } from "./browser-view-client";
-import { BrowsingMemoryPreferenceStore } from "./browsing-memory-preference-store";
-import { BusyMessageModePreferenceStore } from "./busy-message-mode-preference-store";
-import {
-  type CacheExpiryCompactionControl,
-  cacheExpiryCompactionControl,
-  createCacheExpiryCompactionPreferenceStore,
-} from "./cache-expiry-compaction-preference-store";
-import { CentralAuthOperationError } from "./central-auth-effects";
-import {
-  authApiRateLimit,
-  type CentralAuthManager,
-  isFinalClientError,
-  isHostNotOnAccount,
-  readMobileConnectApiUrl,
-} from "./central-auth-manager";
 import { type ChannelFolders, createChannelFolders } from "./channel-folders";
 import { ChatVisualPreviewer } from "./chat-visual-preview";
-import {
-  claudeCompactWindowControl,
-  createClaudeCompactWindowPreferenceStore,
-} from "./claude-compact-window-preference-store";
-import {
-  type ClaudeUserSetupControl,
-  claudeUserSetupControl,
-  createClaudeUserSetupPreferenceStore,
-} from "./claude-user-setup-preference-store";
 import { ClientBrowserHub } from "./client-browser-hub";
 import { ClientComputerClient } from "./client-computer-client";
 import { electronComputerDevice, encodeComputerUseImage } from "./client-computer-device";
@@ -291,16 +281,10 @@ import {
   liveSession,
   pointerOnDesktop,
 } from "./computer-use-target-window";
-import {
-  brewBotContextCompactionSize,
-  type ContextCompactionSizesControl,
-  contextCompactionSizesControl,
-  createContextCompactionSizesPreferenceStore,
-  transferredContextCompactionSizes,
-} from "./context-compaction-sizes-preference-store";
-import { createCreditMediaGateway } from "./credit-media-gateway";
-import { CreditsDesktopService } from "./credits-service";
-import { createCrmPreferenceStore, crmSettingsStore } from "./crm-preference-store";
+import { loadIngressQueueKey } from "./credentials/ingress-queue-key";
+import { MessagingCredentialStore } from "./credentials/messaging-credential-store";
+import { ProviderCredentialStore } from "./credentials/provider-credential-store";
+import type { SecretStorageCipher } from "./credentials/secret-storage-cipher";
 import { CuaDriverActionTap } from "./cua-driver-action-tap";
 import { isSupportedCuaDriverTarget, resolveCuaDriver } from "./cua-driver-artifact";
 import { CuaDriverDaemonClient } from "./cua-driver-daemon-client";
@@ -353,11 +337,6 @@ import { googleSignIn } from "./google-token-broker";
 import { hermesRoot } from "./hermes-import-reader";
 import { HermesImportService } from "./hermes-import-service";
 import { HermesInstaller } from "./hermes-installer";
-import {
-  HostAgentLimitPreferenceStore,
-  type HostAgentLimitSetting,
-  hostAgentLimitSetting,
-} from "./host-agent-limit-preference-store";
 import { HostEventsRuntime } from "./host-events-runtime";
 import {
   agentWebhookRoutineWriter,
@@ -369,7 +348,6 @@ import { HostLiveConnection, sendLiveActivityWithFallback } from "./host-live-co
 import { HostReleaseService, readInstallationMode } from "./host-release-service";
 import { HostService, isHostRemovedRefusal } from "./host-service";
 import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "./host-signal-home";
-import { HostTurnLimitsPreferenceStore } from "./host-turn-limits-preference-store";
 import { HostUpdateCoordinator } from "./host-update-coordinator";
 import { createMeetModels, HostVoiceModelService, transcribeMeet } from "./host-voice-model";
 import { CLIENT_USE_WINDOW_MS, HostedServerActivity } from "./hosted-server-activity";
@@ -389,13 +367,9 @@ import {
 } from "./hosted-update-adapter";
 import { HumanCheckWindow } from "./human-check-window";
 import { IdleRestart } from "./idle-restart";
-import { loadIngressQueueKey } from "./ingress-queue-key";
 import { InstanceTransferService } from "./instance-transfer-service";
-import { InterfaceSizeService } from "./interface-size-service";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
-import { LanguageService } from "./language-service";
 import { LibraryFoldersService } from "./library-folders-service";
-import { LicenseDesktopService } from "./license-service";
 import { LinkAccountService } from "./link-account-service";
 import { LinkAccountStore } from "./link-account-store";
 import { relaunchApp } from "./linux-appimage-relaunch";
@@ -427,8 +401,6 @@ import { LocalSignInWindows } from "./local-sign-in-window";
 import { localSkillLearner } from "./local-skill-learner";
 import { LocalSkillLibrary } from "./local-skill-library";
 import { localSkillTools } from "./local-skill-tools";
-import { createLoginItem } from "./login-item";
-import { LogoColorService } from "./logo-color-service";
 import { captureMacDisplay } from "./mac-display-capture";
 import type { MacHapticFeedback } from "./mac-haptic-feedback";
 import { macHotkeyHeldByAnotherApp } from "./mac-hotkey-probe";
@@ -481,16 +453,6 @@ import {
 } from "./mcp-oauth-redirect-server";
 import { McpOAuthStore } from "./mcp-oauth-store";
 import { MCP_SERVER_OWNERS_FILE, McpServerOwnersStore } from "./mcp-server-owners-store";
-import {
-  type CreditAsksControl,
-  createCreditAsksMutedStore,
-  createMediaApprovalCreditsPreferenceStore,
-  creditAsksControl,
-  type MediaApprovalCreditsControl,
-  mediaApprovalCreditsControl,
-} from "./media-approval-credits-preference-store";
-import { MemoryReviewPreferenceStore } from "./memory-review-preference-store";
-import { MessagingCredentialStore } from "./messaging-credential-store";
 import { createModelReasoningSupport, MODEL_REASONING_RETRY_WAITS_MS } from "./model-reasoning-probe";
 import { ModelReleaseCatalog, ModelVisibility } from "./model-visibility";
 import { createNearIntentsGateway } from "./near-intents-gateway";
@@ -509,15 +471,84 @@ import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/pr
 import { PluginCatalogService } from "./plugin-catalog-service";
 import { PluginLibrary } from "./plugin-library";
 import { PointerForwardingGate } from "./pointer-forwarding-gate";
-import { ProcessLauncher } from "./process-launcher";
-import { PromptCacheTtlPreferenceStore } from "./prompt-cache-ttl-preference-store";
+import {
+  type AgentDefaultsPreferenceStore,
+  createAgentDefaultsPreferenceStore,
+} from "./preferences/agent-defaults-preference-store";
+import {
+  AgentMemoryLimitPreferenceStore,
+  type AgentMemoryLimitSetting,
+  reloadingAgentMemoryLimit,
+} from "./preferences/agent-memory-limit-preference-store";
+import {
+  type BackgroundCompactionControl,
+  backgroundCompactionControl,
+  createBackgroundCompactionPreferenceStore,
+} from "./preferences/background-compaction-preference-store";
+import { BrowsingMemoryPreferenceStore } from "./preferences/browsing-memory-preference-store";
+import { BusyMessageModePreferenceStore } from "./preferences/busy-message-mode-preference-store";
+import {
+  type CacheExpiryCompactionControl,
+  cacheExpiryCompactionControl,
+  createCacheExpiryCompactionPreferenceStore,
+} from "./preferences/cache-expiry-compaction-preference-store";
+import {
+  claudeCompactWindowControl,
+  createClaudeCompactWindowPreferenceStore,
+} from "./preferences/claude-compact-window-preference-store";
+import {
+  type ClaudeUserSetupControl,
+  claudeUserSetupControl,
+  createClaudeUserSetupPreferenceStore,
+} from "./preferences/claude-user-setup-preference-store";
+import {
+  brewBotContextCompactionSize,
+  type ContextCompactionSizesControl,
+  contextCompactionSizesControl,
+  createContextCompactionSizesPreferenceStore,
+  transferredContextCompactionSizes,
+} from "./preferences/context-compaction-sizes-preference-store";
+import { createCrmPreferenceStore, crmSettingsStore } from "./preferences/crm-preference-store";
+import {
+  HostAgentLimitPreferenceStore,
+  type HostAgentLimitSetting,
+  hostAgentLimitSetting,
+} from "./preferences/host-agent-limit-preference-store";
+import { HostTurnLimitsPreferenceStore } from "./preferences/host-turn-limits-preference-store";
+import {
+  type CreditAsksControl,
+  createCreditAsksMutedStore,
+  createMediaApprovalCreditsPreferenceStore,
+  creditAsksControl,
+  type MediaApprovalCreditsControl,
+  mediaApprovalCreditsControl,
+} from "./preferences/media-approval-credits-preference-store";
+import { MemoryReviewPreferenceStore } from "./preferences/memory-review-preference-store";
+import { PromptCacheTtlPreferenceStore } from "./preferences/prompt-cache-ttl-preference-store";
 import {
   createPromptSuggestionsPreferenceStore,
   type PromptSuggestionsControl,
   promptSuggestionsControl,
-} from "./prompt-suggestions-preference-store";
+} from "./preferences/prompt-suggestions-preference-store";
+import { RemoteChatContentPreferenceStore } from "./preferences/remote-chat-content-preference-store";
+import {
+  createRemoteNetworkRoutePreferenceStore,
+  type RemoteNetworkRoutePreferenceStore,
+} from "./preferences/remote-network-route-preference-store";
+import {
+  createRemoteSessionReusePreferenceStore,
+  type RemoteSessionReusePreferenceStore,
+} from "./preferences/remote-session-reuse-preference-store";
+import { ServerPersonalityPreferenceStore } from "./preferences/server-personality-preference-store";
+import { ServerSharedInstructionsPreferenceStore } from "./preferences/server-shared-instructions-preference-store";
+import {
+  SERVER_TIMEZONE_PREFERENCE_FILE,
+  ServerTimezonePreferenceStore,
+} from "./preferences/server-timezone-preference-store";
+import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
+import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
+import { ProcessLauncher } from "./process-launcher";
 import { ProviderAccountsHost } from "./provider-accounts-host";
-import { ProviderCredentialStore } from "./provider-credential-store";
 import { createProviderDetection, type ProviderDetection } from "./provider-detection";
 import { PROVIDER_DETECTION_SETTINGS_FILE, ProviderDetectionSettingsStore } from "./provider-detection-settings-store";
 import {
@@ -532,11 +563,9 @@ import { ProviderRuntimeManager, providerRuntimeRoot, runtimeTarget } from "./pr
 import { ProviderUseSettingsStore } from "./provider-use-settings-store";
 import { PushNotificationStore } from "./push-notification-store";
 import { DESKTOP_USE_MS } from "./push-notifications";
-import { ReferralDesktopService } from "./referral-service";
 import { RelayedMessagingInstalls } from "./relayed-messaging-installs";
 import { RelayedNearSignatures } from "./relayed-near-signatures";
 import { decodeQueuedMessageReceipt, decodeRemoteAgentTask } from "./remote-agent-decoding";
-import { RemoteChatContentPreferenceStore } from "./remote-chat-content-preference-store";
 import { RemoteConnectTrace } from "./remote-connect-trace";
 import { createRemoteControlPolicyStore } from "./remote-control-policy-store";
 import { createRemoteControlQuestion } from "./remote-control-question";
@@ -544,18 +573,10 @@ import { RemoteDesktopManager } from "./remote-desktop-manager";
 import { resolveRemoteDesktopRuntime } from "./remote-desktop-runtime-artifact";
 import { appendRemoteDiagnosticLog } from "./remote-diagnostics";
 import { decodeVoid } from "./remote-host-decoding";
-import {
-  createRemoteNetworkRoutePreferenceStore,
-  type RemoteNetworkRoutePreferenceStore,
-} from "./remote-network-route-preference-store";
 import { jitteredPollDelay, watchServerClaims } from "./remote-server-host-directory";
 import { RemoteServerManager } from "./remote-server-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-effects";
 import { RemoteSessionCache } from "./remote-session-cache";
-import {
-  createRemoteSessionReusePreferenceStore,
-  type RemoteSessionReusePreferenceStore,
-} from "./remote-session-reuse-preference-store";
 import { remoteSyncProfileFile } from "./remote-sync-profile-file";
 import { sendToRenderer } from "./renderer-ipc";
 import { HOSTED_UPDATE_MAXIMUM_IDLE_WAIT_MS, RequestedUpdate, RequestedUpdateRefusal } from "./requested-update";
@@ -567,32 +588,23 @@ import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold 
 import type { UncleanExitProperties } from "./run-marker";
 import { ScreenAskWindowController } from "./screen-ask-window";
 import { ScreenCapturer } from "./screen-capture";
-import type { SecretStorageCipher } from "./secret-storage-cipher";
 import { selectedText, watchSelectedText } from "./selected-text";
 import { SelectionSpeech } from "./selection-speech";
 import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./server-audit-store";
 import { AGENT_PROCESS_VARIABLE, agentProcessEnvironment, ServerMemory } from "./server-memory";
 import { ServerMode, type ServerModeEnvironment } from "./server-mode";
-import { ServerPersonalityPreferenceStore } from "./server-personality-preference-store";
 import { ServerSetupPage } from "./server-setup-page";
-import { ServerSharedInstructionsPreferenceStore } from "./server-shared-instructions-preference-store";
-import { SERVER_TIMEZONE_PREFERENCE_FILE, ServerTimezonePreferenceStore } from "./server-timezone-preference-store";
 import { SERVER_USAGE_PATH, ServerUsageReporter } from "./server-usage-reporter";
 import {
   configureApplicationProtocol,
   configureAttachmentProtocol,
   configureServerLogoProtocols,
 } from "./session-configuration";
-import { sessionFetch } from "./session-fetch";
-import { readSetupState, startupDatabaseState, writeSetupState } from "./setup-store";
-import { OWNER_PIN_KEY, SidebarPinStore } from "./sidebar-pin-store";
 import { SignInRelayClient } from "./sign-in-relay-client";
 import { agentPrintedLink, SignInRelayHost } from "./sign-in-relay-host";
 import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
-import { SkillLearningPreferenceStore } from "./skill-learning-preference-store";
 import { SkillMarketplaceService } from "./skill-marketplace-service";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
-import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./slpc-board-preference-store";
 import { slpcPluginRoot } from "./slpc-plugin-root";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
@@ -606,15 +618,6 @@ import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, TeamStore } from "./team-store
 import { TeamWebRtcBridge } from "./team-webrtc-bridge";
 import { TeamWebRtcClientTransport } from "./team-webrtc-client-transport";
 import type { TeardownRegistry } from "./teardown-registry";
-import {
-  ANALYTICS_INSTALL_ID_FILE,
-  readTelemetryPreference,
-  removeFileIfPresent,
-  TELEMETRY_PREFERENCE_FILE,
-  type TelemetryState,
-  TelemetrySwitch,
-} from "./telemetry-preference";
-import { THEME_PALETTE_DIRECTORY } from "./theme-palette-files";
 import { TraceFile } from "./trace-file";
 import {
   macShipItDirectory,

@@ -2,12 +2,12 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { Effect, Result } from "effect";
 import { z } from "zod";
-import type { CentralAuthManager } from "./central-auth-manager";
+import type { CentralAuthManager } from "./account/central-auth-manager";
+import { writeSetupState } from "./app-settings/setup-store";
 import { developmentRemoteConnectionPath } from "./development-runtime-directory";
 import { DEVELOPMENT_REMOTE_CLIENT_USERNAME, type HostService } from "./host-service";
 import type { DevelopmentRemoteServerConnection, RemoteServerManager } from "./remote-server-manager";
 import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "./remote-service-effects";
-import { writeSetupState } from "./setup-store";
 import type { TeamStore } from "./team-store";
 
 export type DevelopmentRemoteRole = "host" | "client";

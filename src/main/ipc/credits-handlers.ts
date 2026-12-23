@@ -5,7 +5,7 @@ import {
 } from "@brewbot/contracts/credits";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CreditsDesktopService } from "../credits-service";
+import type { CreditsDesktopService } from "../account/credits-service";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 
 export function creditsIpcHandlers({ credits }: { credits: CreditsDesktopService }): Pick<IpcGroupHandlers, "credits"> {

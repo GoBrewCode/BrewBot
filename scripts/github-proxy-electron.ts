@@ -7,9 +7,9 @@ import { redactText } from "@brewbot/logging";
 import { Effect, Exit } from "effect";
 import { app, protocol, type Session, session } from "electron";
 import { GITHUB_TOOL_SERVER_NETWORK_FAILURE } from "../src/backend/mcp/mcp-probe";
+import { sessionFetch } from "../src/main/account/session-fetch";
 import { GitHubDeviceFlowError, requestGitHubDeviceCode } from "../src/main/github-device-flow";
 import { GitHubMcpProxy } from "../src/main/github-mcp-proxy";
-import { sessionFetch } from "../src/main/session-fetch";
 import { argument, fixturePaths } from "./electron-fixture";
 
 const { fixtureRoot, reportPath } = fixturePaths();

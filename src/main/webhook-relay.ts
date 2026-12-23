@@ -2,7 +2,7 @@ import { MCP_RELAY_PATH } from "@brewbot/contracts/signal-protocol/mcp-relay";
 import { WEBHOOK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/webhook-route";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import type { CentralAuthOperationError } from "./central-auth-effects";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
 import { HostEventsFailure, WebhookRouteConflict } from "./host-events-api";
 import type { HostWebhookRelay } from "./host-events-service";
 import type { SignalIngress } from "./signal-ingress";

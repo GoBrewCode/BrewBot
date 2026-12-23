@@ -6,7 +6,7 @@ import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
-import { readSetupState, startupDatabaseState, writeSetupState } from "../src/main/setup-store";
+import { readSetupState, startupDatabaseState, writeSetupState } from "../src/main/app-settings/setup-store";
 
 const output = resolve(import.meta.dirname, "../.brewbot-build/profile-restart-e2e");
 await mkdir(output, { recursive: true });

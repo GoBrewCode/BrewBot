@@ -8,7 +8,7 @@ import {
 import { isBoolean, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 export const readDynamicIslandPreference = Effect.fn("readDynamicIslandPreference")(
   (path: string, defaults: DynamicIslandPreference = DEFAULT_DYNAMIC_ISLAND_PREFERENCE) =>

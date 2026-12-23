@@ -77,14 +77,15 @@ import {
 import type { AgentService } from "../backend/agent-service";
 import type { ChannelService } from "../backend/channels/channel-service";
 import type { TeamChatStore } from "../backend/conversations/team-chat-store";
-import type { AgentAccessStore } from "./agent-access-store";
-import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
-import { BrowserViewGateway } from "./browser-view-gateway";
 import {
   isFinalClientError,
   type RemoteHostTicketHome,
   type VerifiedRemoteSessionTicket,
-} from "./central-auth-manager";
+} from "./account/central-auth-manager";
+import type { AgentAccessStore } from "./agent-access-store";
+import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
+import { OWNER_PIN_KEY, type SidebarPinStore } from "./app-settings/sidebar-pin-store";
+import { BrowserViewGateway } from "./browser-view-gateway";
 import { LiveActivityPushService, LiveActivitySendFailure } from "./live-activity-push";
 import { notificationRulesQuietAgents } from "./notification-rule-filters";
 import type { NotificationRulesStore } from "./notification-rules-store";
@@ -110,7 +111,6 @@ import {
 } from "./remote-screen-gateway";
 import { RemoteWorkflowError, remoteDecode } from "./remote-service-effects";
 import { memberAuditChanges, memberAuditName, type ServerAuditStore } from "./server-audit-store";
-import { OWNER_PIN_KEY, type SidebarPinStore } from "./sidebar-pin-store";
 import type {
   TeamApiAgentNotificationLevels,
   TeamApiNotificationRules,

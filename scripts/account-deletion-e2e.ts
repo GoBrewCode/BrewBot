@@ -12,7 +12,7 @@ import {
 } from "@brewbot/contracts/account-deletion";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "account-deletion-e2e");

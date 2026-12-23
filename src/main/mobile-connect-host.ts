@@ -1,8 +1,8 @@
 import type { MobileConnectHostBinding } from "@brewbot/contracts/mobile-connect";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import type { CentralAuthOperationError } from "./central-auth-effects";
-import type { CentralAuthManager } from "./central-auth-manager";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
+import type { CentralAuthManager } from "./account/central-auth-manager";
 import { RemoteWorkflowError } from "./remote-service-effects";
 
 interface MobileConnectHostDependencies<Operation extends keyof CentralAuthManager> {

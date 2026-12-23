@@ -49,8 +49,16 @@ import { perfTime } from "../backend/perf-probe-hooks";
 import { setDiskRestoreProbe } from "../backend/providers/disk-restore";
 import { OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
 import { watchAppArchive } from "./app-archive-watch";
-import { readAppVariant, resolveAppIconPath, resolveLogoColorIconPath, resolveMenuBarIconPath } from "./app-icon";
-import { readSavedAppearance, readSavedTransparentWindow } from "./appearance-service";
+import {
+  readAppVariant,
+  resolveAppIconPath,
+  resolveLogoColorIconPath,
+  resolveMenuBarIconPath,
+} from "./app-settings/app-icon";
+import { readSavedAppearance, readSavedTransparentWindow } from "./app-settings/appearance-service";
+import { KeepAwake } from "./app-settings/keep-awake";
+import { OWNER_PIN_KEY } from "./app-settings/sidebar-pin-store";
+import { systemHourCycle } from "./app-settings/system-hour-cycle";
 import { removeAppImageLaunchEnvironment } from "./appimage-runtime-environment";
 import {
   APPEARANCE_PREFERENCE_FILE,
@@ -147,7 +155,6 @@ import { updateIpcHandlers } from "./ipc/update-handlers";
 import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
-import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
 import { relaunchApp } from "./linux-appimage-relaunch";
 import { installLinuxDesktopEntry } from "./linux-desktop-entry";
@@ -180,6 +187,7 @@ import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
 import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
 import { removeOrcaPaneEnvironment } from "./orca-pane-environment";
 import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
+import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferences/server-timezone-preference-store";
 import { flushMainLog, startMainLog } from "./provider-log";
 import { notifyRemoteControlStarted } from "./remote-control-question";
 import { watchRemoteHostDirectory } from "./remote-server-host-directory";
@@ -201,9 +209,7 @@ import {
   takeStartHalt,
   writeStartHalt,
 } from "./server-start-halt";
-import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./server-timezone-preference-store";
 import { configureContentSecurityPolicy, configureRendererPermissions } from "./session-configuration";
-import { OWNER_PIN_KEY } from "./sidebar-pin-store";
 import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./single-instance-owner";
 import {
   StartAttempts,
@@ -220,7 +226,6 @@ import {
   STUCK_SETUP_RESTART_DELAY,
 } from "./stuck-setup-restart";
 import { trustSystemCertificates } from "./system-certificates";
-import { systemHourCycle } from "./system-hour-cycle";
 import { TeardownRegistry } from "./teardown-registry";
 import type { TraceFile } from "./trace-file";
 import { setIpcCallObserver } from "./trusted-ipc";

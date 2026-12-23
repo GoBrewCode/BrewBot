@@ -80,7 +80,7 @@ import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-trigger
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { AgentNotificationLevelStore } from "../src/main/agent-notification-level-store";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import type { TeamApiAgentAccess, TeamApiBrowser, TeamApiOptions } from "../src/main/team-api/dependencies";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";

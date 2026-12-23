@@ -4,7 +4,7 @@ import { OWNER_TRANSFER_CAPABILITY } from "@brewbot/contracts/team-protocol/owne
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { CentralAuthManager } from "../central-auth-manager";
+import type { CentralAuthManager } from "../account/central-auth-manager";
 import type { HostService } from "../host-service";
 import type { LocalServers } from "../local-servers/local-servers";
 import type { RemoteDesktopManager } from "../remote-desktop-manager";

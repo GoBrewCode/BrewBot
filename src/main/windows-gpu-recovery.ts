@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app } from "electron";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { APP_BEHAVIOR_PREFERENCE_FILE, gpuTurnedOff } from "./app-behavior-service";
+import { APP_BEHAVIOR_PREFERENCE_FILE, gpuTurnedOff } from "./app-settings/app-behavior-service";
 
 const SOFTWARE_SESSION_ARGUMENT = "--brewbot-software-rendering-session";
 const RESTART_LOOP_LIMIT = 10;

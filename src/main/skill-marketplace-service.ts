@@ -40,8 +40,8 @@ import type { SkillInstallSource } from "../backend/agent/skill-learning";
 import type { AgentLifecycleFailed } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
 import { isHeldTargetError, writeFileAtomically } from "../backend/storage/atomic-json-file";
+import type { CentralAuthManager } from "./account/central-auth-manager";
 import { toArrayBuffer } from "./agent-marketplace-service";
-import type { CentralAuthManager } from "./central-auth-manager";
 import type { GithubSkillSourceReader } from "./github-skill-source";
 import {
   isLocalSkillId,

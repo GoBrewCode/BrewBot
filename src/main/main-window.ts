@@ -45,11 +45,15 @@ import {
   isToggleDevToolsShortcut,
 } from "../backend/browser/browser-shortcuts";
 import { allowPinchZoom } from "../backend/browser/pinch-zoom";
+import {
+  type InterfaceSizeService,
+  type InterfaceSizeStep,
+  interfaceSizeShortcut,
+} from "./app-settings/interface-size-service";
 import type { HighlightDisplay } from "./computer-use-highlight-window";
 import type { PermissionGuide } from "./computer-use-permission-help-window";
 import { shouldShowDevelopmentWindow } from "./development-profile";
 import { dynamicIslandNotchSizeForDisplay } from "./dynamic-island-window";
-import { type InterfaceSizeService, type InterfaceSizeStep, interfaceSizeShortcut } from "./interface-size-service";
 import { withLocalHostSummary } from "./ipc/team-handlers";
 import { keepOverlayOnAllHyprlandWorkspaces } from "./linux-hyprland-overlay";
 import {

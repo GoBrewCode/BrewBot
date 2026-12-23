@@ -26,7 +26,7 @@ socket, a change shows in about 1 s, and the timers run once an hour as a fallba
 | Upgrade route `/v1/live` (bearer) and `/api/browser/live` (cookie) | `apps/auth-api/src/server/account-live-route.ts` |
 | Change fan-out from the Worker | `apps/auth-api/src/server/account-live.ts` |
 | Shared client (retry, heartbeat, version check, suspend) | `packages/team-client/src/account-live.ts` |
-| Desktop main process | `src/main/account-live-connection.ts`, `src/main/application-services.ts` |
+| Desktop main process | `src/main/account/account-live-connection.ts`, `src/main/application-services.ts` |
 | Web client | `src/renderer/src/features/web-client/web-account-live.ts`, `web-client-context.tsx` |
 | Mobile | `apps/mobile/src/features/auth/model/mobile-account-live.ts`, `mobile-session-context.tsx` |
 | Presence router (known host, `online` spread) | `packages/team-client/src/account-live-presence.ts` |
@@ -258,7 +258,7 @@ setting `SESSION_START_TICKET` turns it on (`on`). It is not set in the producti
 - A ticket failure does not fail the start: the response is the old `{sessionId, hostId, expiresAt}`
   with no `sessionTicket`. An old client body (`{hostId}`) also gets the old response.
 - `createBootstrap` in `packages/team-client/src/remote-directory.ts` and `startRemoteSession` in
-  `src/main/central-auth-manager.ts` send the key and decode the response with
+  `src/main/account/central-auth-manager.ts` send the key and decode the response with
   `decodeRemoteSessionStart`. With no `sessionTicket`, or one that does not decode, they send the
   ticket route as before. An old Worker ignores the key. The browser extension now starts its session
   through `createBootstrap` too.

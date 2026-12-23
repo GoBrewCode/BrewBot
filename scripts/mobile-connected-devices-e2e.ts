@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import { type MobileConnectHostBinding, parseMobileConnectUrl } from "@brewbot/contracts/mobile-connect";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
 import { RemoteServerManager } from "../src/main/remote-server-manager";
 import { RemoteServerStore } from "../src/main/remote-server-store";
 

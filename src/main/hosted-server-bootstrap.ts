@@ -3,7 +3,7 @@ import { serverStorageGb } from "@brewbot/contracts/billing";
 import { parseHostedServerList } from "@brewbot/contracts/hosted-servers";
 import type { CentralAuthState, CentralAuthUser } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import type { CentralAuthManager } from "./central-auth-manager";
+import type { CentralAuthManager } from "./account/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-effects";
 import type { TeamStore } from "./team-store";
 

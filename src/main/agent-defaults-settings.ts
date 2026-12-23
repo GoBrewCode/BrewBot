@@ -11,8 +11,8 @@ import { Effect, Schema, Semaphore } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
 import { AgentNotFoundError } from "./agent-admin-settings";
-import type { AgentDefaultsPreferenceStore } from "./agent-defaults-preference-store";
-import type { BusyMessageModePreferenceStore } from "./busy-message-mode-preference-store";
+import type { AgentDefaultsPreferenceStore } from "./preferences/agent-defaults-preference-store";
+import type { BusyMessageModePreferenceStore } from "./preferences/busy-message-mode-preference-store";
 
 export interface AgentDefaultsSettingsDependencies {
   agents: Pick<AgentService, "listAgents" | "updateAgent" | "agentDefaultsChanged">;

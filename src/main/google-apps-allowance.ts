@@ -30,9 +30,9 @@ import type { GoogleAppsUsageReport } from "@brewbot/contracts/signal-protocol/g
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import type { GoogleAppsMeter, GoogleAppsRefusal } from "../backend/mcp/google-mcp-usage";
-import type { CentralAuthOperationError } from "./central-auth-effects";
-import { authApiErrorCode } from "./central-auth-manager";
-import { type PreferenceFileFailure, PreferenceStore } from "./preference-file";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
+import { authApiErrorCode } from "./account/central-auth-manager";
+import { type PreferenceFileFailure, PreferenceStore } from "./preferences/preference-file";
 
 const logger = createBrewBotLogger("google-apps-allowance");
 

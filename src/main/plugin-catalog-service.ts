@@ -2,7 +2,11 @@ import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { decodePluginCatalog, PLUGIN_CATALOG_PATH, type PluginCatalog } from "@brewbot/contracts/plugin-catalog";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Clock, Effect, Schema } from "effect";
-import { type CatalogPluginServer, catalogPluginServersOf, catalogPluginSlug } from "./analytics-plugin-catalog";
+import {
+  type CatalogPluginServer,
+  catalogPluginServersOf,
+  catalogPluginSlug,
+} from "./analytics/analytics-plugin-catalog";
 
 const logger = createBrewBotLogger("plugin-catalog");
 

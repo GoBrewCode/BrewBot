@@ -2,7 +2,7 @@ import { uptime } from "node:os";
 import { join } from "node:path";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 import { quantize } from "./resource-summary";
 
 const STARTUP_FILE = "startup-history.json";

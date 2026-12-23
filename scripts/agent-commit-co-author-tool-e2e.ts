@@ -19,9 +19,9 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
-import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
 import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
-import { BusyMessageModePreferenceStore } from "../src/main/busy-message-mode-preference-store";
+import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
+import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-commit-co-author-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-commit-co-author-tool-"));

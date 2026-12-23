@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { Socket } from "node:net";
 import type { AppTextKey } from "@brewbot/i18n";
 import { createBrewBotLogger } from "@brewbot/logging";
-import type { LanguageService } from "./language-service";
+import type { LanguageService } from "./app-settings/language-service";
 import { listenLoopback, listenLoopbackExact } from "./listen-loopback";
 
 const logger = createBrewBotLogger("loopback-callback-server");

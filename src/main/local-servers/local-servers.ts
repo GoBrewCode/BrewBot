@@ -20,8 +20,9 @@ import {
   CLAUDE_USER_CONFIG_DIR_VARIABLE,
   claudeUserConfigDirectory,
 } from "../../backend/providers/claude/claude-user-config";
-import { AuthApiError } from "../central-auth-manager";
-import type { RemoteMemberRecord } from "../central-auth-records";
+import { AuthApiError } from "../account/central-auth-manager";
+import type { RemoteMemberRecord } from "../account/central-auth-records";
+import { copyTelemetryPreference } from "../analytics/telemetry-preference";
 import {
   formatLocalServerCommand,
   LOCAL_SERVER_CONTROL_FD,
@@ -40,7 +41,6 @@ import type { TokenCipher } from "../remote-server-store";
 import { isLocalDevelopmentApi } from "../remote-server-urls";
 import type { RemoteWorkflowError } from "../remote-service-effects";
 import { validateServerName } from "../team-store";
-import { copyTelemetryPreference } from "../telemetry-preference";
 import type { DefaultServer, DefaultServerOwner } from "./default-server";
 import { LocalServerRegistry, type StoredLocalServer } from "./local-server-registry";
 

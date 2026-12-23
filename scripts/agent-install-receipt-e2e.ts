@@ -10,8 +10,8 @@ import type {
   MarketplaceAgentDetail,
 } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Schema } from "effect";
+import { CentralAuthOperationError } from "../src/main/account/central-auth-effects";
 import { type AgentMarketplaceFailure, AgentMarketplaceService } from "../src/main/agent-marketplace-service";
-import { CentralAuthOperationError } from "../src/main/central-auth-effects";
 import { SkillMarketplaceFailure } from "../src/main/skill-marketplace-service";
 
 type AgentMarketplaceDependencies = ConstructorParameters<typeof AgentMarketplaceService>;

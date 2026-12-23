@@ -35,7 +35,7 @@ import {
   type AccountRequestClient,
   type AccountServiceFailure,
   AccountServicePlatform,
-} from "./account-service-platform";
+} from "./account/account-service-platform";
 
 const RUNNING_REFRESH_INTERVAL_MS = 15_000;
 const LIST_REUSE = "10 seconds";

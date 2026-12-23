@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 import type { WebContents } from "electron";
-import { AnalyticsOperationFailure } from "./analytics-effects";
+import { AnalyticsOperationFailure } from "./analytics/analytics-effects";
 import {
   type CpuProfile,
   decodeProfileStop,

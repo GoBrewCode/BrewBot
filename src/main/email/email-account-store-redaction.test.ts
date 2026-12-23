@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { SecretStorageCipher } from "../secret-storage-cipher";
+import type { SecretStorageCipher } from "../credentials/secret-storage-cipher";
 import { EmailAccountStore, type StoredEmailAccount } from "./email-account-store";
 
 const cipher: SecretStorageCipher = {

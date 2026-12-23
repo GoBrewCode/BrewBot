@@ -7,7 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { AgentSummary, PluginSummary } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { CentralAuthOperationError } from "../../main/central-auth-effects";
+import { CentralAuthOperationError } from "../../main/account/central-auth-effects";
 import { PluginLibrary } from "../../main/plugin-library";
 import { SkillMarketplaceService } from "../../main/skill-marketplace-service";
 import { migrateBrewBotDatabase } from "../brewbot-database-schema";

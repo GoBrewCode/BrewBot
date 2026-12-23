@@ -33,8 +33,8 @@ import { containsSecret, containsSecretBesidesSavedValues, redactText } from "@b
 import { Effect, Result, Schema } from "effect";
 import type { AgentLifecycleFailed } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
 import { imageMimeType, localSchedule, toArrayBuffer, validTimezone } from "./agent-marketplace-service";
-import type { CentralAuthOperationError } from "./central-auth-effects";
 import type { LocalSkillLibrary } from "./local-skill-library";
 import { MANAGED_SKILL_SLUGS } from "./managed-skill-service";
 import type { SkillMarketplaceFailure } from "./skill-marketplace-service";

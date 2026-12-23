@@ -1,4 +1,4 @@
-import type { CentralAuthManager } from "./central-auth-manager";
+import type { CentralAuthManager } from "./account/central-auth-manager";
 import type { RemoteServerManager } from "./remote-server-manager";
 
 export function forwardOwnerTransferReloads(

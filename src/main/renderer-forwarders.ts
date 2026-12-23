@@ -59,7 +59,7 @@ import { isNoUpdateAnswer } from "../backend/agent/routine-quiet-runs";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
 import type { WorkflowNotice } from "../backend/workflows/workflows";
-import type { HostAnalytics } from "./analytics";
+import type { HostAnalytics } from "./analytics/analytics";
 import {
   closeRetainedNotification,
   desktopAgentEventLevel,

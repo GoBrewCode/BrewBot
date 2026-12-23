@@ -7,7 +7,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 export const PROVIDER_DETECTION_SETTINGS_FILE = "openbot-provider-detection-v1.json";
 

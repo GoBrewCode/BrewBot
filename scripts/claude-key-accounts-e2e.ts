@@ -11,7 +11,7 @@ import { ProviderAccounts, type ProviderAccountsHost } from "../src/backend/agen
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeAccountReadResult } from "../src/backend/protocol";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
-import { ProviderCredentialStore } from "../src/main/provider-credential-store";
+import { ProviderCredentialStore } from "../src/main/credentials/provider-credential-store";
 import { readJsonl } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-key-accounts-e2e");

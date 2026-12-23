@@ -7,7 +7,7 @@ import { causeHelpers } from "../backend/effect-boundary";
 import { McpOperationError } from "../backend/mcp/mcp-effects";
 import { type McpOAuthRecord, type McpOAuthStorage, mcpOAuthRecordSchema } from "../backend/mcp/mcp-oauth-provider";
 import { writeFileAtomically } from "../backend/storage/atomic-json-file";
-import type { SecretCipher } from "./provider-credential-store";
+import type { SecretCipher } from "./credentials/provider-credential-store";
 
 const { io: mcpIO, sync: mcpSync } = causeHelpers(McpOperationError);
 

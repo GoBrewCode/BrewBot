@@ -112,7 +112,7 @@ open the inventory for the file-by-file detail.
   - `src/main/team-store.ts` — keeps `openbot-team-server-v1.json` and `-v2.json` on disk together,
     so a user who downgrades still finds their host.
   - `src/main/dynamic-island-preference-store.ts` — reads `version === 1` and `=== 2` into 3.
-  - Known gap, re-check every release: `src/main/setup-store.ts` accepts only `version === 2` and
+  - Known gap, re-check every release: `src/main/app-settings/setup-store.ts` accepts only `version === 2` and
     falls back to defaults on anything else, silently. Bumping it to 3 without a read path re-runs
     setup for every installed user.
 - **A read path is only the upgrade half — check the downgrade too.** Proving the new build reads

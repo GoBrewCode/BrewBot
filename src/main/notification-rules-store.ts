@@ -20,7 +20,7 @@ import {
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
 import type { AgentNotificationLevelStore, LegacyNotificationLevelChange } from "./agent-notification-level-store";
-import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 interface SavedRules {
   defaults: NotificationDefaults;

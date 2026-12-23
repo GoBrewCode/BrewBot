@@ -63,14 +63,14 @@ import {
 import { remoteWorkspaceReadTimeout, startRemoteRequestDeadline } from "@brewbot/team-client/remote-recovery";
 import { type RemoteRequestProfile, startRemoteRequest } from "@brewbot/team-client/sync-profile";
 import { Context, Deferred, Effect, Exit, Fiber, Layer, Result, Schema } from "effect";
-import type { CentralAuthOperationError } from "./central-auth-effects";
-import type { RemoteConnectionBootstrap } from "./central-auth-manager";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
+import type { RemoteConnectionBootstrap } from "./account/central-auth-manager";
 import type {
   RemoteHostSummary,
   RemoteInvitePreview,
   RemoteInviteRecord,
   RemoteMemberRecord,
-} from "./central-auth-records";
+} from "./account/central-auth-records";
 import type { TransportConnectTrace } from "./remote-connect-trace";
 import { LOCAL_TEAM_PROTOCOL, transportFailure } from "./remote-server-connection-status";
 import {

@@ -1,6 +1,6 @@
 import { Session } from "node:inspector";
 import { Effect, Option, Schema } from "effect";
-import { AnalyticsOperationFailure } from "./analytics-effects";
+import { AnalyticsOperationFailure } from "./analytics/analytics-effects";
 
 export const PROFILE_STALL_MS = 2_000;
 const PROFILE_TOP_COUNT = 20;

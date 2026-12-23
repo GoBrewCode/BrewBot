@@ -3,8 +3,8 @@ import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@brewbot/contracts/te
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/storage/file-errors";
-import { DAY_CHANGE_SPREAD_MS } from "./account-activity-reporter";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
+import { DAY_CHANGE_SPREAD_MS } from "./account/account-activity-reporter";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 export const SERVER_USAGE_PATH = "/v1/me/server-usage";
 const KEPT_DAYS = 14;

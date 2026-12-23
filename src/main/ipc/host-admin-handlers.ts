@@ -197,38 +197,44 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { type AgentAccessStore, agentAccessSnapshot } from "../agent-access-store";
-import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
-import type { BackgroundCompactionControl } from "../background-compaction-preference-store";
-import type { BrowsingMemoryPreferenceStore } from "../browsing-memory-preference-store";
-import type { CacheExpiryCompactionControl } from "../cache-expiry-compaction-preference-store";
-import type { ClaudeUserSetupControl } from "../claude-user-setup-preference-store";
-import type { ContextCompactionSizesControl } from "../context-compaction-sizes-preference-store";
 import type { GoogleAppsUsageControl } from "../google-apps-allowance";
-import type { HostAgentLimitSetting } from "../host-agent-limit-preference-store";
 import type { HostService } from "../host-service";
 import type { HostSignalHomeService } from "../host-signal-home";
-import type { HostTurnLimitsPreferenceStore } from "../host-turn-limits-preference-store";
 import type { HostVoiceModelService } from "../host-voice-model";
 import type { MachineAlertMonitor } from "../machine-alerts";
-import type { MediaApprovalCreditsControl } from "../media-approval-credits-preference-store";
-import type { MemoryReviewPreferenceStore } from "../memory-review-preference-store";
 import type { ModelVisibility } from "../model-visibility";
-import type { PromptCacheTtlPreferenceStore } from "../prompt-cache-ttl-preference-store";
-import type { PromptSuggestionsControl } from "../prompt-suggestions-preference-store";
+import type { AgentMemoryLimitSetting } from "../preferences/agent-memory-limit-preference-store";
+import type { BackgroundCompactionControl } from "../preferences/background-compaction-preference-store";
+import type { BrowsingMemoryPreferenceStore } from "../preferences/browsing-memory-preference-store";
+import type { CacheExpiryCompactionControl } from "../preferences/cache-expiry-compaction-preference-store";
+import type { ClaudeUserSetupControl } from "../preferences/claude-user-setup-preference-store";
+import type { ContextCompactionSizesControl } from "../preferences/context-compaction-sizes-preference-store";
+import type { HostAgentLimitSetting } from "../preferences/host-agent-limit-preference-store";
+import type { HostTurnLimitsPreferenceStore } from "../preferences/host-turn-limits-preference-store";
+import type { MediaApprovalCreditsControl } from "../preferences/media-approval-credits-preference-store";
+import type { MemoryReviewPreferenceStore } from "../preferences/memory-review-preference-store";
+import type { PromptCacheTtlPreferenceStore } from "../preferences/prompt-cache-ttl-preference-store";
+import type { PromptSuggestionsControl } from "../preferences/prompt-suggestions-preference-store";
+import type { RemoteChatContentPreferenceStore } from "../preferences/remote-chat-content-preference-store";
+import {
+  parseServerPersonality,
+  type ServerPersonalityPreferenceStore,
+} from "../preferences/server-personality-preference-store";
+import {
+  parseServerSharedInstructions,
+  type ServerSharedInstructionsPreferenceStore,
+} from "../preferences/server-shared-instructions-preference-store";
+import {
+  parseServerTimezone,
+  type ServerTimezonePreferenceStore,
+} from "../preferences/server-timezone-preference-store";
+import type { SkillLearningPreferenceStore } from "../preferences/skill-learning-preference-store";
 import type { ProviderEnvironmentControl } from "../provider-environment-store";
-import type { RemoteChatContentPreferenceStore } from "../remote-chat-content-preference-store";
 import { acceptEmpty, decodeHostReleaseStatusFromHost, type ResponseDecoder } from "../remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-server-client";
 import { predatesRemoteChatContent } from "../remote-server-summaries";
 import type { RemoteWorkflowError } from "../remote-service-effects";
 import type { ServerAuditStore } from "../server-audit-store";
-import { parseServerPersonality, type ServerPersonalityPreferenceStore } from "../server-personality-preference-store";
-import {
-  parseServerSharedInstructions,
-  type ServerSharedInstructionsPreferenceStore,
-} from "../server-shared-instructions-preference-store";
-import { parseServerTimezone, type ServerTimezonePreferenceStore } from "../server-timezone-preference-store";
-import type { SkillLearningPreferenceStore } from "../skill-learning-preference-store";
 import type { VoiceAudioControl } from "../voice-audio-preference-store";
 import { parseAgentMemoryLimitPreference, parseHostUpdateSettings, parseMemoryReviewPreference } from "./app-inputs";
 import type { IpcGroupHandlers } from "./define-ipc-group";

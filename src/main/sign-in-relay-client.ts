@@ -10,7 +10,7 @@ import { SIGN_IN_RELAY_ROUTES } from "@brewbot/contracts/team-protocol/sign-in-r
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Deferred, Duration, Effect } from "effect";
-import type { LanguageService } from "./language-service";
+import type { LanguageService } from "./app-settings/language-service";
 import { type LoopbackCallbackServer, startLoopbackCallbackServer } from "./loopback-callback-server";
 
 const logger = createBrewBotLogger("sign-in-relay-client");

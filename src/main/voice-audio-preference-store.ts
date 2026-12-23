@@ -1,7 +1,7 @@
 import type { AgentModelOption, SetVoiceAudioInput, VoiceAudioSetting } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { PreferenceStore } from "./preference-file";
+import { PreferenceStore } from "./preferences/preference-file";
 
 interface VoiceAudioPreference {
   providers: string[];

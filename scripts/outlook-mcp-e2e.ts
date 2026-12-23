@@ -28,7 +28,7 @@ import {
   microsoftSignIn,
   withMicrosoftProtectedResourceMetadata,
 } from "../src/backend/mcp/microsoft-mcp-sign-in";
-import { catalogPluginServersOf } from "../src/main/analytics-plugin-catalog";
+import { catalogPluginServersOf } from "../src/main/analytics/analytics-plugin-catalog";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/outlook-mcp-e2e");
 

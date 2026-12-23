@@ -31,9 +31,9 @@ import {
   parseBusyMessageModePreference,
   parseMemoryReviewPreference,
 } from "./ipc/app-inputs";
-import { parseServerPersonality } from "./server-personality-preference-store";
-import { parseServerSharedInstructions } from "./server-shared-instructions-preference-store";
-import { parseServerTimezone } from "./server-timezone-preference-store";
+import { parseServerPersonality } from "./preferences/server-personality-preference-store";
+import { parseServerSharedInstructions } from "./preferences/server-shared-instructions-preference-store";
+import { parseServerTimezone } from "./preferences/server-timezone-preference-store";
 
 interface Preference<T> {
   get(): T;

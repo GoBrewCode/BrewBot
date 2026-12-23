@@ -70,8 +70,8 @@ plugin({
 });
 
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { createAccountLiveConnection } = await import("../src/main/account-live-connection");
-const { CentralAuthManager } = await import("../src/main/central-auth-manager");
+const { createAccountLiveConnection } = await import("../src/main/account/account-live-connection");
+const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
 const { RemoteServerManager } = await import("../src/main/remote-server-manager");
 const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
 const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");

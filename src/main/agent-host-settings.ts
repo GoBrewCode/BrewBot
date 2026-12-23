@@ -45,10 +45,10 @@ import { Effect, Schema } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";
 import { AgentNotFoundError } from "./agent-admin-settings";
-import type { AgentDefaultsPreferenceStore } from "./agent-defaults-preference-store";
-import type { BusyMessageModePreferenceStore } from "./busy-message-mode-preference-store";
 import type { EmailService } from "./email/email-operations";
 import type { McpAccessControl } from "./mcp-access-store";
+import type { AgentDefaultsPreferenceStore } from "./preferences/agent-defaults-preference-store";
+import type { BusyMessageModePreferenceStore } from "./preferences/busy-message-mode-preference-store";
 import type { VoiceAudioControl } from "./voice-audio-preference-store";
 
 export class MemorySourceAccountError extends Error {}

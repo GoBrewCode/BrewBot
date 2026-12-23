@@ -4,7 +4,7 @@ import { isEmailFolder, isEmailListInput } from "@brewbot/contracts/ipc";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "../../backend/storage/atomic-json-file";
-import type { SecretStorageCipher } from "../secret-storage-cipher";
+import type { SecretStorageCipher } from "../credentials/secret-storage-cipher";
 import type { FolderList } from "./email-folders";
 import type { ListedPage } from "./email-list";
 import type { EmailSyncSnapshot } from "./email-sync";

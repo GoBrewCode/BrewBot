@@ -4,7 +4,7 @@ import type { AgentEvent } from "@brewbot/contracts/ipc";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { redactValue } from "@brewbot/logging";
 import { Effect, Exit, Scope, Semaphore } from "effect";
-import { analyticsIO } from "./analytics-effects";
+import { analyticsIO } from "./analytics/analytics-effects";
 
 export interface TraceSpan {
   kind: "ipc" | "turn" | "crash" | "connect" | "exit" | "stall";

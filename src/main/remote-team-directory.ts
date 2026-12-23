@@ -8,8 +8,8 @@ import type {
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import type { CentralAuthOperationError } from "./central-auth-effects";
-import type { RemoteInviteRecord, RemoteMemberRecord } from "./central-auth-records";
+import type { CentralAuthOperationError } from "./account/central-auth-effects";
+import type { RemoteInviteRecord, RemoteMemberRecord } from "./account/central-auth-records";
 import { decodeVoid } from "./remote-host-decoding";
 import type { RemoteRequestFn } from "./remote-server-client";
 import type { RemoteServerDirectory } from "./remote-server-store";

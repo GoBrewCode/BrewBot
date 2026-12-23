@@ -3,8 +3,8 @@ import { Effect, Result } from "effect";
 import { z } from "zod";
 import { McpOperationError } from "../backend/mcp/mcp-effects";
 import type { McpOAuthProxySettings, McpOAuthProxySettingsStore } from "../backend/mcp/mcp-oauth-proxy";
-import { readPreferenceFile, writePreferenceFile } from "./preference-file";
-import type { SecretCipher } from "./provider-credential-store";
+import type { SecretCipher } from "./credentials/provider-credential-store";
+import { readPreferenceFile, writePreferenceFile } from "./preferences/preference-file";
 
 const storedSettingsSchema = z.object({ version: z.literal(1), value: z.string() });
 const settingsSchema = z.object({

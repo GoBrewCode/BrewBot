@@ -53,13 +53,13 @@ import type {
 import type { WebhookRouteOwner } from "../backend/routines/webhook-route-store";
 import { WEBHOOK_EVENT_TYPE_MAX_LENGTH, WEBHOOK_INLINE_DATA_CHARS } from "../backend/routines/webhook-trigger";
 import type { WorkflowWebhookDelivery, WorkflowWebhookResult } from "../backend/workflows/workflows";
+import type { SecretCipher } from "./credentials/provider-credential-store";
 import {
   type HostEventsApi,
   HostEventsFailure,
   hostEventsFailureMessage,
   WebhookRouteConflict,
 } from "./host-events-api";
-import type { SecretCipher } from "./provider-credential-store";
 import type { WebhookIngressDelivery } from "./signal-ingress";
 import { normalizeWebhookDomain } from "./webhook-domain";
 import type { HostWebhookEventFiles } from "./webhook-event-files";
