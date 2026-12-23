@@ -371,6 +371,14 @@ export function createChannelsController(env: ChannelsEnvironment) {
     );
     await refresh(channelId);
   }
+  function close(): void {
+    env.writeSelection(null);
+    const current = state.page;
+    if (current && state.selectedId === current.channel.id) keepPage(current);
+    setState((state) => {
+      Object.assign(state, initialChannelView(null));
+    });
+  }
   async function perform(action: () => Promise<void>): Promise<boolean> {
     const account = env.scopeKey();
     try {
@@ -778,7 +786,10 @@ export function createChannelsController(env: ChannelsEnvironment) {
       });
     },
     remove: async (channelId: string) => {
-      if (await command({ type: "archive", channelId, operationId: crypto.randomUUID() })) return;
+      if (await command({ type: "archive", channelId, operationId: crypto.randomUUID() })) {
+        if (state.selectedId === channelId) close();
+        return;
+      }
       const message = state.error ?? currentText().t("channel.error.delete");
       if (failedCommand?.type === "archive" && failedCommand.channelId === channelId) {
         failedCommand = null;
@@ -817,14 +828,7 @@ export function createChannelsController(env: ChannelsEnvironment) {
     laterSentMessage,
     perform,
     loadOlder,
-    close: () => {
-      env.writeSelection(null);
-      const current = state.page;
-      if (current && state.selectedId === current.channel.id) keepPage(current);
-      setState((state) => {
-        Object.assign(state, initialChannelView(null));
-      });
-    },
+    close,
     edit: () =>
       setState((state) => {
         if (!state.page?.channel.archived) Object.assign(state, { editing: "settings" });

@@ -6,6 +6,36 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.96.0] - 2026-12-23
+
+### Changed
+
+- BrewBot opens without a sign-in. It makes a local profile on this computer and does not contact an
+  account server. Features that need an account are hidden: other computers, the phone app, invitations,
+  shared agents and skills, sites and the GitHub connection. To use your own account server, set
+  `BREWBOT_AUTH_API_URL`. To show the GitHub connection, set `BREWBOT_GITHUB_CLIENT_ID` and
+  `BREWBOT_GITHUB_APP_SLUG` for your own GitHub App.
+
+### Removed
+
+- The credits balance, the Buy credits page and the credits items in the server menu, the page rail, the
+  help menu, settings and workflows. BrewBot has no credits. Image and video models that were paid with
+  credits are no longer in the workflow model list.
+- The cards about the phone app and the Discord community in the sidebar.
+
+### Fixed
+
+- Select an SLPC role in the New channel window. Before, the list of roles opened behind the window and
+  a click had no effect.
+- On Linux and Windows, the message cards next to the agent dock show in full. Before, the cards were
+  cut off until you moved the dock.
+- The mouse works again on the Harness page and on the tabs above Harness, Dashboard and Schedule. Before, **New request**, **Library**, **Threads** and **Workflows** did not react.
+- When you delete the channel that is open, its chat closes. Before, the chat stayed on the screen.
+- The Plugins section in the channel settings has the same spacing and heading as the sections around it.
+- The arrow of a drop-down list no longer touches the edge of the list.
+- The Harness part of the Dashboard is a card, like the other parts.
+- The role of a member shows one time in the channel settings.
+
 ## [0.95.0] - 2026-12-23
 
 ### Added

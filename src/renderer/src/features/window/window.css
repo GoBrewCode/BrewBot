@@ -1616,6 +1616,10 @@
   flex-direction: column;
 }
 
+.app-frame-edge-layout > .window-page:has(> .page-group-bar) > * {
+  pointer-events: auto;
+}
+
 .app-window
   > .app-frame-edge-layout[data-window-page-kind="titled"]
   > .window-page:has(> .page-group-bar)
