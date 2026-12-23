@@ -46,6 +46,9 @@ Do not write "done" for a criterion that you did not check. Do not copy a result
 2. Post the result with `channel_result`. Include the commands that you ran, the test results, the files that you changed, and the evidence for each criterion.
 3. If a criterion is "not verified", say so at the top of the result. The Lead decides whether the Task can go to QC.
 4. When the work is complete, the app moves the Task to Resolved. Do not move it yourself to Closed. Only the Lead closes a Task.
+5. Name every requirement ID of the criteria in the result. When an ID is missing, the app sends the Task back to you with the missing IDs.
+
+If QC fails the Task, the app opens a new task for you with the QC evidence and the corrections. Fix the work and post a new result.
 
 ## Messages
 

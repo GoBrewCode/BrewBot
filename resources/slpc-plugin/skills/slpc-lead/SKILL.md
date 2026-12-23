@@ -45,12 +45,13 @@ You do not write the code of a Task. That is the peer's work. You do not approve
 2. Read the peer's result in the group with `channel_history`.
 3. Compare the result with each acceptance criterion. Look for the evidence for each one.
 4. If a criterion has no evidence, or the evidence says "not verified", the item is not done. Record the gap with `slpc_intervention`, type correction, and tell the peer: answer its message with `channel_reply`, or name the gap in your `channel_result`.
-5. If the work is correct and QC has passed it, move the item to Closed with `slpc_transition`, if the transition is allowed.
+5. If QC passed it, the app opens one task for you. When the work is correct, close the item with `slpc_transition` and the state Closed, if the transition is allowed.
+6. If the work is not correct, record a correction with `slpc_intervention` on the item, then move it to Active with `slpc_transition`. The app opens a new task for the peer.
 
 ## Closing
 
 - Only the Lead moves a Task or a Story from Resolved to Closed.
-- Use `slpc_transition` with the state Closed. If the transition is refused, read the reason and fix the state first. Do not force it.
+- Use `slpc_transition` with the state Closed. A close is refused until QC has passed the item in this round. If the transition is refused, read the reason and fix the state first. Do not force it.
 - Post the closing result with `channel_result`, with the commands and tests that you checked.
 
 ## Blocks and changes

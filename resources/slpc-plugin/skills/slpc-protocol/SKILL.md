@@ -23,8 +23,11 @@ The item type gives the role. Epic belongs to the supervisor. Feature, User Stor
 3. Approve. Only a person approves, in the app. No tool can approve an item. Do not try to approve, accept or move an item to Accepted yourself.
 4. Work. After approval the app opens one task in the group for the assignee, and it moves the item to Active. The peer works on the task.
 5. Resolve. When the task ends, the app moves the item to Resolved, or to Blocked if the task failed. You do not have to move it yourself.
-6. Review. A Resolved item goes to the QC member. QC checks it and records the verdict.
-7. Close. Only the Lead moves a Task or a Story from Resolved to Closed. Use `slpc_transition` with the state that the rules allow.
+6. Review. A Resolved item goes to the QC member. QC checks it and gives the verdict with `slpc_verdict`: pass or fail.
+7. Verdict. A fail sends the item back to its peer by itself: the item moves to Active, and the peer gets one new task with the QC evidence and the corrections. A pass opens one task for the lead.
+8. Close. The lead checks a passed item and closes it with `slpc_transition` and the state Closed. Only the Lead closes a Task or a Story.
+
+An item has at most three rounds of work and QC. After the third round a fail blocks the item, and a person decides.
 
 Never start an item that is not approved. Never skip a step to make the board look finished.
 
@@ -40,6 +43,7 @@ Board tools:
 - `slpc_assign` sets the assignee to an agent id or a label, or clears it with null.
 - `slpc_intervention` records a correction, an override or an escalation, on an item or on the board. Its source is `agent` or `reviewer`. It cannot record an approval.
 - `slpc_intake` records a new piece of work and can create its item.
+- `slpc_verdict` records the QC verdict on a Resolved item: `pass` or `fail`, with the evidence.
 
 Group tools:
 
@@ -52,7 +56,7 @@ Use only these names. Do not invent other tool names.
 
 ## Requirement IDs
 
-Each requirement has an ID in the form `R-<TOPIC>-NN`, for example `R-LOGIN-01`. One ID covers one behaviour. Keep the IDs in the acceptance criteria of the item, and put the same ID in the name of each test that proves it. A requirement without a test is not done.
+Each requirement has an ID in the form `R-<TOPIC>-NN`, for example `R-LOGIN-01`. One ID covers one behaviour. Keep the IDs in the acceptance criteria of the item, and put the same ID in the name of each test that proves it. A requirement without a test is not done. A result must name every ID of the criteria, or the app sends the work back.
 
 ## Evidence
 
@@ -73,5 +77,5 @@ Keep messages short. Name the item ID, the state, and the next step. When you ar
 - Read before you write.
 - Change only the items that your role owns.
 - Record defects with `slpc_intervention`, type correction.
-- Write the verdict in `channel_result`, with the commands that you ran.
+- Give the verdict with `slpc_verdict`, and post the commands that you ran in `channel_result`.
 - Ask a person when a decision is not yours to make.
