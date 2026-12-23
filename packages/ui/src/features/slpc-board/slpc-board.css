@@ -662,7 +662,7 @@
 }
 
 .slpc-column {
-  flex: 1 0 180px;
+  flex: 1 0 160px;
   display: flex;
   min-width: 0;
   min-height: 0;
@@ -766,6 +766,8 @@
 
 .slpc-card-title {
   display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
   overflow: hidden;
   color: var(--brewbot-text-primary);
   -webkit-box-orient: vertical;
