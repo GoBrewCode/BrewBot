@@ -11,7 +11,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { EMPTY_SLPC_FILTER } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { PAGE_RAIL_PINNABLE_PAGES } from "@brewbot/ui/features/window/PageRail";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { railPinnedPages } from "../../rail-pins";
 import { createSlpcBoardController, type SlpcBoardPort } from "./slpc-board-controller";
 import { slpcBoardAvailable } from "./slpc-board-rail";
@@ -97,6 +97,24 @@ function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe("R-SB-13 slpc board page controller", () => {
+  it("R-SW-11 counts only the picked channel", async () => {
+    const { port } = fakePort({
+      items: async (input): Promise<SlpcItemPage> => {
+        const { channelId, state, approval } = input.filter ?? {};
+        const total = channelId === "group-1" && (state === "Active" || approval === "pending") ? 3 : 0;
+        return { items: [], total, page: 1 };
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    expect(board.stateCounts().New).toBe(2);
+    board.setFilter({ ...board.filter(), channelId: "group-1" });
+    await vi.waitFor(() => expect(board.stateCounts().Active).toBe(3));
+    expect(board.stateCounts().New).toBe(0);
+    expect(board.pendingApproval()).toBe(3);
+    board.dispose();
+  });
+
   it("R-SB-13 loads the counts and the first page, status goes loading then ready", async () => {
     const { port, calls } = fakePort();
     const board = createSlpcBoardController(port);

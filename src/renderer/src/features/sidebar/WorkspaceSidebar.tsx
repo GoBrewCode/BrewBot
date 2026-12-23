@@ -10,7 +10,6 @@ import { type SidebarPromoCard, SidebarPromoDeck } from "@brewbot/ui/features/si
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import { sidebarChannelWaits } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
 import { teamMemberName } from "@brewbot/ui/features/team/TeamPersonAvatar";
-import { WrappedPromoCard } from "@brewbot/ui/features/wrapped/WrappedEntry";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { appPort } from "../../app-port";
@@ -189,31 +188,10 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     ),
   };
   const wrapped = useWrapped();
-  const wrappedPromoCard: SidebarPromoCard = {
-    id: "wrapped",
-    get label() {
-      return t("wrapped.title");
-    },
-    content: () => (
-      <Show when={wrapped.entry()}>
-        {(entry) => (
-          <WrappedPromoCard
-            year={entry().year}
-            onOpen={() => entry().onOpen()}
-            onDismiss={wrapped.dismissPromo}
-            onSeen={wrapped.markPromoSeen}
-          />
-        )}
-      </Show>
-    ),
-  };
   const chromeExtensionCardShown = createMemo(
     () => centralAuth().status === "signed_in" && !localAccount() && !chromeExtensionDismissed(),
   );
-  const promoCards = createMemo(() => [
-    ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
-    ...(chromeExtensionCardShown() ? [chromeExtensionCard] : []),
-  ]);
+  const promoCards = createMemo(() => [...(chromeExtensionCardShown() ? [chromeExtensionCard] : [])]);
   const alertCards = createSidebarAlertCards(activeServer, serverSettingsOpen);
 
   const channelsListed = () => channels.supported();

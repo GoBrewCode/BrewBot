@@ -186,8 +186,6 @@ export const messages = defineMessages("wrapped", {
   "wrapped.empty.lede":
     "You have no recorded activity on this server in {year} yet. Send a message to an agent, and your Year with BrewBot fills in from there.",
   "wrapped.empty.start": "Start a chat",
-  "wrapped.entry.play": "Play your recap",
-  "wrapped.entry.dismiss": "Dismiss Your Year with BrewBot",
   "wrapped.entry.menu": "Your Year",
   "wrapped.entry.menuPlay": "Play",
   "wrapped.entry.menuLabel": "Play Your Year with BrewBot",

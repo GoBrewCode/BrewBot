@@ -15,7 +15,6 @@ import {
   type ProviderUpdate,
   providerAnnouncesUpdate,
   providerUpdateAvailable,
-  providerUpdatesToAnnounce,
 } from "@brewbot/ui/features/provider-updates/provider-update";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, flush, onSettled } from "solid-js";
@@ -24,7 +23,6 @@ import { FALLBACK_PROVIDER_RUNTIMES } from "../../app-defaults";
 import {
   dismissProviderUpdateToast,
   hideProviderUpdateToast,
-  providerUpdateOfferClosed,
   reportProviderUpdateToast,
   showProviderUpdateToast,
 } from "./provider-update-toast";
@@ -376,10 +374,6 @@ export function createProviderRuntimeStore(
         if (update.availableVersion !== null || updating.has(update.provider) || failed.has(update.provider)) continue;
         if (update.runtime.phase === "ready" || update.runtime.phase === "not-downloaded")
           hideProviderUpdateToast(update.provider);
-      }
-      for (const update of providerUpdatesToAnnounce(announced, next)) {
-        if (providerUpdateOfferClosed(update.provider, update.availableVersion)) continue;
-        showProviderUpdateToast(update, () => void startProviderUpdate(update.provider));
       }
       announced = next;
     },

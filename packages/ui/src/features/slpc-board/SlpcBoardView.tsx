@@ -4,6 +4,7 @@ import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Match, Show, Switch } from "solid-js";
 import { SlpcBoardColumns } from "./SlpcBoardColumns";
+import { SlpcChannelTabs } from "./SlpcChannelTabs";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";
 import { SlpcStateCounts } from "./SlpcStateCounts";
@@ -82,6 +83,13 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
       <div class="slpc-body">
         <div class="slpc-main">
           <Show when={!firstUse()}>
+            <Show when={props.groups.length > 0}>
+              <SlpcChannelTabs
+                groups={props.groups}
+                value={props.filter.channelId}
+                onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
+              />
+            </Show>
             <SlpcStateCounts
               stateCounts={props.stateCounts}
               pendingApproval={props.pendingApproval}
@@ -91,7 +99,6 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
             <SlpcFilters
               filter={props.filter}
               agents={props.agents}
-              groups={props.groups}
               parents={props.parents}
               onFilterChange={props.onFilterChange}
             />

@@ -270,6 +270,7 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "slpcBoard",
   "dashboard",
   "schedule",
+  "workflows",
   "crm",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
@@ -294,6 +295,7 @@ export interface PageRailProps {
   onDashboardWindow?: (() => void) | undefined;
   onPreloadWorkflows?: (() => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
+  onWorkflows?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
   onPreloadUsage?: (() => void) | undefined;
   onPreloadLibrary?: (() => void) | undefined;
@@ -528,8 +530,15 @@ export function PageRail(props: PageRailProps) {
       });
     }
     const onSchedule = props.onSchedule;
-    if (onSchedule) {
-      list.push({ id: "schedule", label: t("app.rail.schedule"), open: onSchedule, preload: props.onPreloadWorkflows });
+    if (onSchedule) list.push({ id: "schedule", label: t("app.rail.schedule"), open: onSchedule });
+    const onWorkflows = props.onWorkflows;
+    if (onWorkflows) {
+      list.push({
+        id: "workflows",
+        label: t("app.rail.workflows"),
+        open: onWorkflows,
+        preload: props.onPreloadWorkflows,
+      });
     }
     const onCrm = props.onCrm;
     if (onCrm) {

@@ -111,7 +111,8 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.intake.lane.highRisk": "High risk",
 
   "slpcBoard.filters.label": "Filters",
-  "slpcBoard.filter.group": "Group",
+  "slpcBoard.channels.label": "Channels",
+  "slpcBoard.channels.all": "All channels",
   "slpcBoard.filter.parent": "Parent",
   "slpcBoard.filter.assignee": "Assignee",
   "slpcBoard.filter.clear": "Clear filters",

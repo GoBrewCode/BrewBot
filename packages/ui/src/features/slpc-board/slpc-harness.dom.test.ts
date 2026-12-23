@@ -125,7 +125,7 @@ describe("R-SW-19 Harness page states", () => {
 describe("R-SW-19 state counts", () => {
   it("R-SW-19 shows All first, selected with aria-pressed, and no waiting chip when nothing waits", async () => {
     render(() => SlpcBoardView(props({ stateCounts: { ...EMPTY_COUNTS, New: 2, Active: 1 } })));
-    const all = await screen.findByRole("button", { name: /All/ });
+    const all = await screen.findByRole("button", { name: /^All(?! channels)/ });
     expect(all.getAttribute("aria-pressed")).toBe("true");
     expect(within(all).getByText("3")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Waiting for approval/ })).toBeNull();
@@ -146,7 +146,7 @@ describe("R-SW-19 state counts", () => {
     const onFilterChange = vi.fn();
     const filter: SlpcBoardFilter = { ...EMPTY_SLPC_FILTER, state: "Blocked", approval: true, text: "login" };
     render(() => SlpcBoardView(props({ filter, onFilterChange, pendingApproval: 1 })));
-    fireEvent.click(await screen.findByRole("button", { name: /All/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^All(?! channels)/ }));
     expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: null, approval: false });
   });
 });
@@ -174,10 +174,9 @@ describe("R-SW-11 group, parent and attention", () => {
     expect(list.queryByText("Cancelled")).toBeNull();
   });
 
-  it("R-SW-11 offers the group and parent filters in the toolbar under their names", async () => {
+  it("R-SW-11 offers the parent filter in the toolbar under their names", async () => {
     render(() => SlpcBoardView(props({ stateCounts: { ...EMPTY_COUNTS, New: 1 } })));
-    expect(await screen.findByRole("button", { name: "Group" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Parent" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Parent" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Assignee" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Type" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Role" })).toBeTruthy();
@@ -325,20 +324,32 @@ describe("R-SW-11 item detail links", () => {
   });
 });
 
-describe("R-SW-11 group filter", () => {
-  it("R-SW-11 picks a group in the Group filter and sends its id, and picking All sends null", async () => {
+describe("R-SW-11 work by channel", () => {
+  it("R-SW-11 picks a channel tab and sends its id, and All channels sends null", async () => {
     const onFilterChange = vi.fn();
-    render(() => SlpcBoardView(props({ onFilterChange, stateCounts: { ...EMPTY_COUNTS, New: 1 } })));
-    const trigger = await screen.findByRole("button", { name: "Group" });
-    fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
-    fireEvent.click(trigger);
-    fireEvent.click(await screen.findByRole("option", { name: "Second group" }));
+    const filter = { ...EMPTY_SLPC_FILTER, channelId: "group-1" };
+    render(() => SlpcBoardView(props({ filter, onFilterChange })));
+    const tabs = within(await screen.findByRole("navigation", { name: "Channels" }));
+    expect(tabs.getByRole("button", { name: "Demo group" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(tabs.getByRole("button", { name: "Second group" }));
     expect(onFilterChange).toHaveBeenLastCalledWith({ ...EMPTY_SLPC_FILTER, channelId: "group-2" });
+    fireEvent.click(tabs.getByRole("button", { name: "All channels" }));
+    expect(onFilterChange).toHaveBeenLastCalledWith(EMPTY_SLPC_FILTER);
   });
 
-  it("R-SW-11 shows the picked group name on the Group filter", async () => {
-    render(() => SlpcBoardView(props({ filter: { ...EMPTY_SLPC_FILTER, channelId: "group-1" } })));
-    expect(await screen.findByRole("button", { name: "Group: Demo group" })).toBeTruthy();
+  it("R-SW-11 lists items under their channel, and items with no known channel last", async () => {
+    const items = [
+      makeItem({ id: 31, type: "Task", title: "Loose demo", channelId: "deleted" }),
+      makeItem({ id: 32, type: "Task", title: "Second demo", channelId: "group-2" }),
+      makeItem({ id: 33, type: "Task", title: "First demo", channelId: "group-1" }),
+    ];
+    render(() => SlpcBoardView(props({ items, total: 3 })));
+    const list = await screen.findByRole("list", { name: "Work items" });
+    const text = list.textContent ?? "";
+    const order = ["Demo group", "First demo", "Second group", "Second demo", "No group", "Loose demo"];
+    const places = order.map((part) => text.indexOf(part));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((left, right) => left - right));
   });
 });
 

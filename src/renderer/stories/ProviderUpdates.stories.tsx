@@ -4,7 +4,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Button, Checkbox, Heading, Text, Toaster, toast } from "@brewbot/ui";
 import type { ProviderPickerOption } from "@brewbot/ui/components/ProviderPicker";
 import { ProviderPicker } from "@brewbot/ui/components/ProviderPicker";
-import { type ProviderUpdate, providerUpdatesToAnnounce } from "@brewbot/ui/features/provider-updates/provider-update";
+import type { ProviderUpdate } from "@brewbot/ui/features/provider-updates/provider-update";
 import { createEffect, createSignal, createUniqueId, onCleanup, onSettled, Show, untrack } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
@@ -104,7 +104,6 @@ function ProviderUpdateFlow(props: { controls?: boolean; failure?: string; compa
   const failToggleId = createUniqueId();
   const timers = new Set<number>();
   const running = new Set<AgentProviderId>();
-  let announced: ProviderUpdate[] = [];
 
   const updates = (): ProviderUpdate[] =>
     PROVIDERS.map((id) => ({
@@ -183,16 +182,12 @@ function ProviderUpdateFlow(props: { controls?: boolean; failure?: string; compa
   function replayFlow(): void {
     clearTimers();
     running.clear();
-    announced = [];
     setRuntimes(readyRuntimes());
   }
 
   createEffect(
     () => updates(),
     (next) => {
-      for (const update of providerUpdatesToAnnounce(announced, next)) {
-        showProviderUpdateToast(update, () => startUpdate(update.provider));
-      }
       for (const update of next) {
         if (!running.has(update.provider)) continue;
         reportProviderUpdateToast(update, () => startUpdate(update.provider));
@@ -200,7 +195,6 @@ function ProviderUpdateFlow(props: { controls?: boolean; failure?: string; compa
           running.delete(update.provider);
         }
       }
-      announced = next;
     },
   );
 

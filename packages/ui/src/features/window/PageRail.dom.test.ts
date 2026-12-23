@@ -22,7 +22,7 @@ function rail(current: PageRailPage | null, overrides: Partial<PageRailProps> = 
 
 describe("R-SW-16 page rail groups", () => {
   it("R-SW-16 highlights the group entry while a grouped page is open", () => {
-    const { container, unmount } = rail("workflows");
+    const { container, unmount } = rail("schedule");
     const current = container.querySelectorAll('[aria-current="page"]');
     expect(Array.from(current).map((element) => element.getAttribute("aria-label"))).toEqual(["Schedule"]);
     unmount();

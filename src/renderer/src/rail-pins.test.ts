@@ -9,9 +9,9 @@ import { railHiddenItems, railPinFlags, railPinnedPages, railPinsAfterChange } f
 const PAGES = PAGE_RAIL_PINNABLE_PAGES;
 
 describe("R-SW-16 rail pins by page groups", () => {
-  it("R-SW-16 pins Harness, Dashboard and Schedule by default, and CRM stays in More", () => {
+  it("R-SW-16 pins Harness, Dashboard and Schedule by default, and Workflows and CRM stay in More", () => {
     expect(railPinnedPages(PAGES, {})).toEqual(["slpcBoard", "dashboard", "schedule"]);
-    expect(PAGES).toEqual(["slpcBoard", "dashboard", "schedule", "crm"]);
+    expect(PAGES).toEqual(["slpcBoard", "dashboard", "schedule", "workflows", "crm"]);
   });
 
   it("R-SW-16 a person who already pinned pages with the earlier default keeps those pins", () => {
@@ -23,7 +23,7 @@ describe("R-SW-16 rail pins by page groups", () => {
   });
 
   it("R-SW-16 a saved pin for a removed page is ignored and crashes nothing", () => {
-    const removed = { plugins: true, workflows: true, tasks: true, library: true };
+    const removed = { plugins: true, tasks: true, library: true };
     expect(Object.keys(railPinFlags(PAGES, removed))).toEqual([...PAGES]);
     expect(railPinnedPages(PAGES, removed)).toEqual(["slpcBoard", "dashboard", "crm"]);
   });

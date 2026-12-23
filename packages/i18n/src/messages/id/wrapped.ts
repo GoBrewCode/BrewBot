@@ -157,8 +157,6 @@ export const messages = {
   "wrapped.empty.lede":
     "Belum ada aktivitas Anda yang tercatat di server ini pada tahun {year}. Kirim pesan ke agen untuk mulai mengisi Setahun Bersama BrewBot.",
   "wrapped.empty.start": "Mulai obrolan",
-  "wrapped.entry.play": "Putar kilas balik Anda",
-  "wrapped.entry.dismiss": "Tutup Setahun Bersama BrewBot",
   "wrapped.entry.menu": "Tahun Anda",
   "wrapped.entry.menuPlay": "Putar",
   "wrapped.entry.menuLabel": "Putar Setahun Bersama BrewBot",

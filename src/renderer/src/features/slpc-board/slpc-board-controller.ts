@@ -1,11 +1,13 @@
-import type {
-  SlpcApplyResult,
-  SlpcChange,
-  SlpcItemDetail,
-  SlpcItemFilter,
-  SlpcItemsInput,
-  SlpcListItem,
-  SlpcState,
+import {
+  SLPC_STATES,
+  type SlpcApplyResult,
+  type SlpcChange,
+  type SlpcItemDetail,
+  type SlpcItemFilter,
+  type SlpcItemsInput,
+  type SlpcListItem,
+  type SlpcOverview,
+  type SlpcState,
 } from "@brewbot/contracts/ipc";
 import {
   EMPTY_SLPC_FILTER,
@@ -58,6 +60,21 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
   let loadRun = 0;
   let detailRun = 0;
 
+  async function counts(channelId: string | null): Promise<Pick<SlpcOverview, "stateCounts" | "pendingApproval">> {
+    if (channelId === null) return port.overview();
+    const count = async (extra: SlpcItemFilter) =>
+      (await port.items({ filter: { channelId, ...extra }, page: 1 })).total;
+    const [waiting, ...totals] = await Promise.all([
+      count({ approval: "pending" }),
+      ...SLPC_STATES.map((state) => count({ state })),
+    ]);
+    const byState = { ...EMPTY_COUNTS };
+    SLPC_STATES.forEach((state, index) => {
+      byState[state] = totals[index] ?? 0;
+    });
+    return { stateCounts: byState, pendingApproval: waiting ?? 0 };
+  }
+
   async function reload(): Promise<void> {
     const run = ++loadRun;
     // shortcut: one microtask keeps the first load out of the component body's owned scope (R-SB-13); upgrade to an explicit ownedWrite only if ordering matters.
@@ -65,7 +82,10 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
     if (disposed || run !== loadRun) return;
     if (status() !== "ready") setStatus("loading");
     try {
-      const [overview, result] = await Promise.all([port.overview(), port.items(toItemsInput(filter(), page()))]);
+      const [overview, result] = await Promise.all([
+        counts(filter().channelId),
+        port.items(toItemsInput(filter(), page())),
+      ]);
       if (disposed || run !== loadRun) return;
       setStateCounts(overview.stateCounts);
       setPendingApproval(overview.pendingApproval);
