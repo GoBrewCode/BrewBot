@@ -1337,6 +1337,18 @@ describe("R-FLOW-10 idempotent across reconcile and restart", () => {
   });
 });
 
+describe("R-FLOW-10 a crash between opening a task and linking it", () => {
+  it("R-FLOW-10 a crash after the rework task opened but before its link was written opens no second task", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "fail", "R-DONE-01 broke");
+    db.prepare("UPDATE slpc_work_items SET root_task_id = NULL WHERE id = ?").run(item.id);
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect(groups.tasksFor("bot-peer")).toHaveLength(2);
+    expect(rootOf(item.id)).toBe(groups.tasksFor("bot-peer")[1]?.id ?? null);
+  });
+});
+
 describe("R-FLOW-11 the review of an item", () => {
   it("R-FLOW-11 an approved Task that is Resolved and passed reports stage lead, round 1 and the covered requirements", async () => {
     const board = await openBoard();

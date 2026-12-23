@@ -6,6 +6,7 @@ import {
   type SlpcAskInput,
   type SlpcBoardSettings,
   type SlpcChange,
+  type SlpcChannelRole,
   type SlpcItemDetail,
   type SlpcNewGoalInput,
 } from "@brewbot/contracts/ipc";
@@ -201,7 +202,7 @@ function closeGateOf(
   store: SlpcStore,
   change: SlpcChange,
   target: SlpcTarget,
-  roles: readonly { agentId: string; role: string }[],
+  roles: readonly SlpcChannelRole[],
 ): SlpcCloseGate | undefined {
   const item = target.item;
   if (change.kind !== "transition" || change.state !== "Closed" || item === null) return undefined;
