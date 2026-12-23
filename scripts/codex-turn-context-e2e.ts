@@ -12,10 +12,10 @@ import {
   type SectionTeammates,
 } from "../src/backend/agent/developer-instructions";
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { modelStreamServer } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-turn-context-e2e");

@@ -5,8 +5,8 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { PromptCacheTtl } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
-import type { AgentClient } from "../src/backend/agent-client";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-custom-endpoint-cache-retention-e2e");

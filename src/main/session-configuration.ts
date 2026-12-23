@@ -8,10 +8,11 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app, session } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { isMissingFileError } from "../backend/file-errors";
-import type { MailboxStore } from "../backend/mailbox-store";
-import { applicationContentType } from "./application-content-type";
-import type { AttachmentPreviews } from "./attachment-previews";
+import type { MailboxStore } from "../backend/mailbox/mailbox-store";
+import { isMissingFileError } from "../backend/storage/file-errors";
+import { buildContentSecurityPolicy, readSelfHostedSignalOrigin } from "./content-security-policy";
+import { applicationContentType } from "./files/application-content-type";
+import type { AttachmentPreviews } from "./files/attachment-previews";
 import {
   attachmentCorsHeaders,
   attachmentDocumentHeaders,
@@ -19,18 +20,20 @@ import {
   chatVisualResponse,
   chatVisualUnavailableResponse,
   staticChatVisualOptions,
-} from "./chat-visual-protocol";
-import { inlineContentDisposition } from "./content-disposition";
-import { buildContentSecurityPolicy, readSelfHostedSignalOrigin } from "./content-security-policy";
-import { filePreviewPages } from "./file-preview-pages";
-import { byteRange, bytesResponse, fileResponse, pieceResponse } from "./file-response";
-import { canAnswerRemoteRanges, type RemoteAttachment } from "./remote-attachment-cache";
-import { REMOTE_ATTACHMENT_BUFFER_PIECES, REMOTE_ATTACHMENT_PIECE_BYTES } from "./remote-attachment-pieces";
-import { RemoteRequestError } from "./remote-server-errors";
-import type { RemoteServerManager } from "./remote-server-manager";
-import { parseRemoteAvatarUrl, remoteAttachmentPreviewSize } from "./remote-server-urls";
+} from "./files/chat-visual-protocol";
+import { inlineContentDisposition } from "./files/content-disposition";
+import { filePreviewPages } from "./files/file-preview-pages";
+import { byteRange, bytesResponse, fileResponse, pieceResponse } from "./files/file-response";
+import type { TeamStore } from "./host/team-store";
+import { canAnswerRemoteRanges, type RemoteAttachment } from "./remote-servers/remote-attachment-cache";
+import {
+  REMOTE_ATTACHMENT_BUFFER_PIECES,
+  REMOTE_ATTACHMENT_PIECE_BYTES,
+} from "./remote-servers/remote-attachment-pieces";
+import { RemoteRequestError } from "./remote-servers/remote-server-errors";
+import type { RemoteServerManager } from "./remote-servers/remote-server-manager";
+import { parseRemoteAvatarUrl, remoteAttachmentPreviewSize } from "./remote-servers/remote-server-urls";
 import { canCheckRendererPermission, canRequestRendererPermission } from "./renderer-permissions";
-import type { TeamStore } from "./team-store";
 import { isTrustedRendererUrl } from "./trusted-renderer";
 
 export function configureContentSecurityPolicy(): void {

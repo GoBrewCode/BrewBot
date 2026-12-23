@@ -13,7 +13,7 @@ import {
 } from "@brewbot/team-client/live-activity-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
-import { LiveActivityPushService } from "../src/main/live-activity-push";
+import { LiveActivityPushService } from "../src/main/notifications/live-activity-push";
 import { markerExclusionsForCapabilities } from "../src/main/team-api/request-helpers";
 
 type Suite = "autolink" | "inline-fence" | "code-span";
@@ -209,7 +209,7 @@ async function recordSources(suite: Suite, hashes: Record<string, string>) {
   const sources = new Set([
     `scripts/live-activity-${suite}-e2e.ts`,
     "scripts/live-activity-autolink-e2e.ts",
-    "src/main/live-activity-push.ts",
+    "src/main/notifications/live-activity-push.ts",
     "src/main/team-api/request-helpers.ts",
     "apps/mobile/src/features/live-activity/model/live-activity-open.ts",
     ...modules.map((module) => `packages/team-client/src/${module}.ts`),

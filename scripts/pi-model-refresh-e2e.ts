@@ -11,9 +11,9 @@ import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { PiAgentClient } from "../src/backend/pi-client";
 import { getArray, getRecord, getString } from "../src/backend/protocol";
-import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { PiAgentClient } from "../src/backend/providers/pi/pi-client";
+import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/pi-model-refresh");

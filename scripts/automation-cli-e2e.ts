@@ -15,13 +15,13 @@ import { registerSecretValue } from "@brewbot/logging";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
 import { Effect } from "effect";
 import { AgentSettingsRefused } from "../src/backend/agent/agent-settings-refused";
-import { AgentInstructionsRefusedError } from "../src/main/agent-instructions-files";
+import { AgentInstructionsRefusedError } from "../src/main/agents/agent-instructions-files";
 import {
   AutomationServer,
   type AutomationServerOptions,
   type AutomationTeammateInput,
   type UpdatedAgent,
-} from "../src/main/automation-server";
+} from "../src/main/agents/automation-server";
 
 const root = mkdtempSync(join(tmpdir(), "automation-service-"));
 const project = resolve(import.meta.dirname, "..");

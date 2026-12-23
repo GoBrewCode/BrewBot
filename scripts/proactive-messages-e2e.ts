@@ -14,7 +14,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { HOUR, iso, MINUTE } from "../src/backend/follow-ups/policy";
 import type { ComposeInput, ReviewResult } from "../src/backend/follow-ups/review";
 import { type FollowUpPost, FollowUps, type FollowUpsOptions } from "../src/backend/follow-ups/service";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const output = resolve(import.meta.dirname, "../.brewbot-build/proactive-messages-e2e");
 mkdirSync(output, { recursive: true });

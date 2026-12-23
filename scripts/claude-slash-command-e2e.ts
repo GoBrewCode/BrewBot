@@ -107,11 +107,11 @@ process.env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { claudeHistoryReader } = await import("../src/backend/claude-history");
+const { claudeHistoryReader } = await import("../src/backend/providers/claude/claude-history");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { importProviderHistory } = await import("../src/backend/provider-history-import");
+const { importProviderHistory } = await import("../src/backend/providers/provider-history-import");
 
 const unused = () => Effect.die(new Error("The browser is not part of this check."));
 const browser: AgentBrowserHost = {

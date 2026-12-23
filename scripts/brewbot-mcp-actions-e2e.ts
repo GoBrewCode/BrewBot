@@ -7,10 +7,10 @@ import { z } from "zod";
 import { AgentDatabaseSupervisor } from "../src/backend/agent-data/agent-database-supervisor";
 import { AgentTables } from "../src/backend/agent-data/agent-tables";
 import type { AgentService } from "../src/backend/agent-service";
-import type { McpToolCallResult } from "../src/backend/mcp-probe";
-import { createAgentInstructionsFiles } from "../src/main/agent-instructions-files";
-import type { McpActionHost } from "../src/main/brewbot-mcp-actions";
-import type { OpenBotMcpServer } from "../src/main/brewbot-mcp-server";
+import type { McpToolCallResult } from "../src/backend/mcp/mcp-probe";
+import { createAgentInstructionsFiles } from "../src/main/agents/agent-instructions-files";
+import type { McpActionHost } from "../src/main/mcp/brewbot-mcp-actions";
+import type { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
 
 export function mcpTables(sharedRoot: string) {
   return new AgentTables({

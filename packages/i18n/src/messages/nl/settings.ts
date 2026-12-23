@@ -1206,10 +1206,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "Limiet",
   "settings.googleApps.bar.of": "{used} van {total}",
   "settings.googleApps.bar.setLimit": "Limiet op {amount} zetten",
-  "settings.googleApps.balance.title": "Servercredits",
-  "settings.googleApps.balance.empty": "Geen credits meer. Aanroepen naar Google-apps zijn gestopt.",
-  "settings.googleApps.balance.enough": "Genoeg voor {month} in dit tempo.",
-  "settings.googleApps.balance.runsOut": "Op rond {date} in dit tempo.",
   "settings.googleApps.limit.title": "Maandelijkse creditlimiet",
   "settings.googleApps.limit.description":
     "Als de server de limiet bereikt, stoppen aanroepen naar Google-apps tot {date}.",

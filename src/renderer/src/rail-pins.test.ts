@@ -1,6 +1,10 @@
-import { PAGE_RAIL_PINNABLE_PAGES } from "@brewbot/ui/features/window/PageRail";
+import {
+  PAGE_RAIL_HIDDEN_BY_DEFAULT,
+  PAGE_RAIL_HIDEABLE_ITEMS,
+  PAGE_RAIL_PINNABLE_PAGES,
+} from "@brewbot/ui/features/window/PageRail";
 import { describe, expect, it } from "vitest";
-import { railPinFlags, railPinnedPages, railPinsAfterChange } from "./rail-pins";
+import { railHiddenItems, railPinFlags, railPinnedPages, railPinsAfterChange } from "./rail-pins";
 
 const PAGES = PAGE_RAIL_PINNABLE_PAGES;
 
@@ -35,6 +39,18 @@ describe("R-SW-16 rail pins by page groups", () => {
     expect(Object.keys(saved).sort()).toEqual([...PAGES].sort());
     expect(railPinnedPages(PAGES, saved)).toEqual(["slpcBoard", "dashboard", "schedule", "crm"]);
     expect(railPinnedPages(PAGES, railPinsAfterChange(PAGES, saved, "schedule", false))).toEqual([
+      "slpcBoard",
+      "dashboard",
+      "crm",
+    ]);
+  });
+});
+
+describe("saved rail choices for the removed BrewBot credits page", () => {
+  it("a saved hide or pin for the removed credits item is ignored and crashes nothing", () => {
+    const saved = { credits: true, marketplace: false };
+    expect(railHiddenItems(PAGE_RAIL_HIDEABLE_ITEMS, saved, PAGE_RAIL_HIDDEN_BY_DEFAULT)).toEqual(["serverResources"]);
+    expect(railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, { ...saved, dashboard: true })).toEqual([
       "slpcBoard",
       "dashboard",
       "crm",

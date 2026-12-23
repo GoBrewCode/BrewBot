@@ -152,7 +152,7 @@ plugin({
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { WorkflowGitHubStore } = await import("../src/backend/workflows/workflow-github-store");
@@ -160,9 +160,9 @@ const { WorkflowRunStore } = await import("../src/backend/workflows/workflow-run
 const { WorkflowStore } = await import("../src/backend/workflows/workflow-store");
 const { workflowScheduleDueAt } = await import("../src/backend/workflows/workflow-triggers");
 const { createWorkflows } = await import("../src/backend/workflows/workflows");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 interface Step {
   name: string;

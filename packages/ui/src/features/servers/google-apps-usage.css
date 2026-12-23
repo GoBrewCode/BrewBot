@@ -161,18 +161,3 @@
   gap: var(--brewbot-space-3);
   min-height: var(--brewbot-space-8);
 }
-
-.google-apps-balance {
-  gap: var(--brewbot-space-3);
-}
-
-.google-apps-balance-value {
-  color: var(--brewbot-text-primary);
-  font-size: var(--brewbot-text-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.google-apps-balance-value[data-tone="low"] {
-  color: var(--brewbot-warning);
-}

@@ -5,9 +5,9 @@ import { join } from "node:path";
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import { Effect } from "effect";
 import { app } from "electron";
-import { forgetWindowsLookups, resolvePiCli, windowsWhere } from "../src/backend/cli";
-import type { ProcessLaunch } from "../src/backend/process-launch";
-import { setWindowsProcessTreeLauncher, stopWindowsProcessTree } from "../src/backend/windows-process-tree";
+import type { ProcessLaunch } from "../src/backend/processes/process-launch";
+import { setWindowsProcessTreeLauncher, stopWindowsProcessTree } from "../src/backend/processes/windows-process-tree";
+import { forgetWindowsLookups, resolvePiCli, windowsWhere } from "../src/backend/providers/cli";
 import { forkProcessLauncherHost, ProcessLauncher } from "../src/main/process-launcher";
 
 const reportPath = process.env.SHORT_COMMANDS_E2E_REPORT ?? "";

@@ -2770,7 +2770,7 @@ export function WorkflowCanvas(props: WorkflowCanvasProps) {
     );
   };
   const runNode = (id: string) => {
-    if (board.creditsShort(id) || waitsForEarlier(id)) return;
+    if (waitsForEarlier(id)) return;
     if (kindOf(id) === "trigger") props.onRun({ fromNodeId: id });
     else props.onRunStep(id, takesOf(id));
   };
@@ -4048,10 +4048,7 @@ export function WorkflowCanvas(props: WorkflowCanvasProps) {
                 {(id) => (
                   <>
                     <Show when={runnable(id())}>
-                      <ContextMenu.Item
-                        disabled={board.creditsShort(id()) || waitsForEarlier(id())}
-                        onSelect={() => board.runStep(id())}
-                      >
+                      <ContextMenu.Item disabled={waitsForEarlier(id())} onSelect={() => board.runStep(id())}>
                         <Play aria-hidden="true" />
                         <span class="wfn-menu-text">
                           {kindOf(id()) === "trigger"

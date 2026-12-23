@@ -17,21 +17,21 @@ function runTool(command: string, args: readonly string[]): Promise<string> {
   );
 }
 
+import { AgentApiKeys } from "../src/backend/agent/agent-api-keys";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
+import { requestApiKeyToolSchema } from "../src/backend/agent/brewbot-tools";
 import {
   API_KEY_FIELD_ID,
   API_KEY_SCOPE_AGENT,
   API_KEY_SCOPE_FIELD_ID,
   apiKeyFormSpec,
 } from "../src/backend/agent/prompts";
-import { AgentApiKeys } from "../src/backend/agent-api-keys";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { requestApiKeyToolSchema } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
-import { decodeVaultSaveInput } from "../src/main/vault-inputs";
-import { VaultService } from "../src/main/vault-service";
-import { VaultStore } from "../src/main/vault-store";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { decodeVaultSaveInput } from "../src/main/vault/vault-inputs";
+import { VaultService } from "../src/main/vault/vault-service";
+import { VaultStore } from "../src/main/vault/vault-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-api-keys-e2e");
 const AGENT = "agent-1";

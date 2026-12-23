@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { requestMacAutomation } from "../mac-automation";
+import { requestMacAutomation } from "../platform/mac/mac-automation";
 import { parseMacAutomationTargets } from "./app-inputs";
 import { type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 

@@ -139,19 +139,19 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/library-folders-store";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflow-folders-store";
 import { type WorkflowFileOwnerSources, workflowFileOwners } from "../src/backend/workflows/workflow-file-owners";
+import { WORKFLOW_FOLDERS_FILE, WorkflowFoldersStore } from "../src/backend/workflows/workflow-folders-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 import { createEmailService } from "../src/main/email/email-service";
-import { LibraryFoldersService } from "../src/main/library-folders-service";
+import { LibraryFoldersService } from "../src/main/files/library-folders-service";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import { createWorkflowFileExporter } from "../src/main/workflow-file-export";
+import { createWorkflowFileExporter } from "../src/main/workflows/workflow-file-export";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/workflow-team-api-e2e");
 let sunraSignedIn = false;
@@ -279,9 +279,9 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 interface Step {
   name: string;

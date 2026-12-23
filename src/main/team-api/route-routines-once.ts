@@ -4,7 +4,7 @@ import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routi
 import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@brewbot/contracts/team-protocol/routines-once-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { RoutineInputError } from "@brewbot/team-client/routine-schedule";
-import type { ChannelService } from "../../backend/channel-service";
+import type { ChannelService } from "../../backend/channels/channel-service";
 import {
   parseCreateChannelRoutine,
   parseCreateRoutine,

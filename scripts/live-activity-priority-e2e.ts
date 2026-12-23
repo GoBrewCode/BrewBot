@@ -14,7 +14,7 @@ import {
 } from "@brewbot/team-client/live-activity-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
-import { LiveActivityPushService } from "../src/main/live-activity-push";
+import { LiveActivityPushService } from "../src/main/notifications/live-activity-push";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/live-activity-priority-e2e");
 const STEP_DEADLINE_MS = 15_000;

@@ -14,10 +14,8 @@ const meta = {
     admin: true,
     phase: "stopped",
     freeCalls: GOOGLE_APPS_FREE_CALLS,
-    balance: 0.4,
     limitCredits: 500,
     onClose: fn(),
-    onBuy: fn(),
     onRaiseLimit: fn(),
     onTryAgain: fn(),
   },
@@ -35,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 
 export const NoCredits: Story = {};
 export const NoCreditsMember: Story = {
-  args: { admin: false, balance: undefined },
+  args: { admin: false },
 };
 export const LimitReached: Story = {
   args: { stop: "limit", app: "calendar" },

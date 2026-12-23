@@ -177,7 +177,7 @@
 
 ; Only the files and folders that an BrewBot installation has are deleted from FOLDER, so the agent
 ; folders stay. A file that Windows still holds stays too; it does not stop the update. The login
-; item names the executable (`src/main/login-item.ts`), and Electron calls it by the AppUserModelId:
+; item names the executable (`src/main/app-settings/login-item.ts`), and Electron calls it by the AppUserModelId:
 ; point it at the new copy, or BrewBot no longer opens at sign-in.
 !macro brewBotRemoveAppFiles FOLDER
   Push $0
@@ -235,7 +235,7 @@
   StrCpy $isForceCurrentInstall "1"
 !macroend
 
-; The app starts an update visibly (`src/main/update-service.ts`), so the user sees the progress page
+; The app starts an update visibly (`src/main/updates/update-service.ts`), so the user sees the progress page
 ; until the new version opens. An update skips every other page; the earlier uninstaller deletes
 ; BrewBot.exe before the new files are copied, and a silent update gave no sign of that. This is the
 ; default finish page of the assisted installer, but in an update it opens the app at once and skips

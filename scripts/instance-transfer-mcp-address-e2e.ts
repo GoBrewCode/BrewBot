@@ -6,9 +6,9 @@ import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { unzipSync } from "fflate";
-import { loadCatalogPluginServers } from "../src/main/analytics-plugin-catalog";
-import { INSTANCE_TRANSFER_MANIFEST } from "../src/main/instance-transfer-manifest";
-import type { InstanceTransferOptions } from "../src/main/instance-transfer-service";
+import { loadCatalogPluginServers } from "../src/main/analytics/analytics-plugin-catalog";
+import { INSTANCE_TRANSFER_MANIFEST } from "../src/main/transfer/instance-transfer-manifest";
+import type { InstanceTransferOptions } from "../src/main/transfer/instance-transfer-service";
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 
 const run = Effect.runPromise;

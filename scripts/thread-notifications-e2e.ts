@@ -55,9 +55,9 @@ import {
   sideThreadDestination,
 } from "../apps/mobile/src/features/workspace/model/outside-target";
 import type { ShownTaskReport } from "../src/backend/agent-tasks/agent-tasks";
-import { LiveActivityPushService } from "../src/main/live-activity-push";
-import { PushNotificationStore } from "../src/main/push-notification-store";
-import { type NotificationRelayRequest, PushNotificationService } from "../src/main/push-notifications";
+import { LiveActivityPushService } from "../src/main/notifications/live-activity-push";
+import { PushNotificationStore } from "../src/main/notifications/push-notification-store";
+import { type NotificationRelayRequest, PushNotificationService } from "../src/main/notifications/push-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-notifications-e2e");
 const STEP_DEADLINE_MS = 20_000;

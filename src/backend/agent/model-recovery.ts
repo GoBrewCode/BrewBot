@@ -1,6 +1,6 @@
 import type { AccountUsage } from "@brewbot/contracts/ipc";
 import { Effect, Exit, Scope } from "effect";
-import type { AgentProvider } from "../agent-client";
+import type { AgentProvider } from "../providers/agent-client";
 import type { ModelAccountUsage } from "./account-usage";
 
 const UNTIMED_HOLD_MS = 10 * 60_000;

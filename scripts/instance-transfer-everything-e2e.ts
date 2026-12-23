@@ -30,7 +30,7 @@ import {
 import { copiedTransferUpload } from "@brewbot/team-client/team-api-requests";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { GoogleAppsState } from "../src/main/google-apps-allowance";
+import type { GoogleAppsState } from "../src/main/mcp/google-apps-allowance";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/instance-transfer-everything-e2e");
@@ -47,18 +47,18 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { HISTORY_IMPORTED_EVENT } = await import("../src/backend/agent-history-transfer");
-const { InstanceTransferService } = await import("../src/main/instance-transfer-service");
-const { FREE_SPACE_MARGIN_BYTES } = await import("../src/main/instance-transfer-chunks");
-type MemberPreferences<Id> = import("../src/main/instance-transfer-service").MemberPreferences<Id>;
-const { INSTANCE_TRANSFER_MANIFEST } = await import("../src/main/instance-transfer-manifest");
-const { LocalSkillLibrary } = await import("../src/main/local-skill-library");
+const { HISTORY_IMPORTED_EVENT } = await import("../src/backend/agent/agent-history-transfer");
+const { InstanceTransferService } = await import("../src/main/transfer/instance-transfer-service");
+const { FREE_SPACE_MARGIN_BYTES } = await import("../src/main/transfer/instance-transfer-chunks");
+type MemberPreferences<Id> = import("../src/main/transfer/instance-transfer-service").MemberPreferences<Id>;
+const { INSTANCE_TRANSFER_MANIFEST } = await import("../src/main/transfer/instance-transfer-manifest");
+const { LocalSkillLibrary } = await import("../src/main/skills/local-skill-library");
 const { WorkflowStore } = await import("../src/backend/workflows/workflow-store");
 const { workflowScheduleDueAt } = await import("../src/backend/workflows/workflow-triggers");
 const { telegramTriggerMatches } = await import("../src/backend/workflows/telegram-matching");
-const { HostEventsService } = await import("../src/main/host-events-service");
+const { HostEventsService } = await import("../src/main/host-events/host-events-service");
 
 const HISTORY_MARK = "the blue notebook is on the second shelf";
 

@@ -26,9 +26,9 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { writeFileAtomically } from "../../backend/atomic-json-file";
-import { isMissingFileError } from "../../backend/file-errors";
-import { PreferenceStore } from "../preference-file";
+import { writeFileAtomically } from "../../backend/storage/atomic-json-file";
+import { isMissingFileError } from "../../backend/storage/file-errors";
+import { PreferenceStore } from "../preferences/preference-file";
 import { saveFailedError } from "./email-errors";
 import type { EmailError } from "./email-operations";
 

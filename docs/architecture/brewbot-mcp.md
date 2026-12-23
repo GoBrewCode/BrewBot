@@ -5,7 +5,7 @@ Design proposal, 2026-12-15. The [setup guide](../brewbot-mcp.md) and
 The design below also covers future work.
 
 The main process owns the listener, OAuth exchange, grant management, task tools and scoped
-actions in `src/main/openbot-mcp-*.ts`. The owner and admins manage grants through the optional
+actions in `src/main/mcp/brewbot-mcp-*.ts`. The owner and admins manage grants through the optional
 `openbot-mcp-v1` Team API capability on protocol 10. Clients send jobs directly to the host.
 The owner or an admin selects the scopes once. The server checks the key, allowed transport,
 tools and targets on each call. API keys and peer credentials stay valid until revoked.
@@ -47,9 +47,9 @@ tools. These counts describe different interfaces. Neither measures user action 
 - The [MCP gateway](../../src/backend/agent/mcp-gateway.ts) calls installed servers. The
   [Team API MCP routes](../../src/main/team-api/route-mcp.ts) manage those connections.
   Keep incoming access separate from the apps that agents can use.
-- The [local MCP bridge](../../src/backend/local-mcp-bridge.ts) binds a provider call to an
+- The [local MCP bridge](../../src/backend/mcp/local-mcp-bridge.ts) binds a provider call to an
   agent thread and turn. Keep its temporary credentials private. Reuse schema definitions where
-  the meaning matches. An agent's [send_message](../../src/backend/brewbot-tools.ts) accepts
+  the meaning matches. An agent's [send_message](../../src/backend/agent/brewbot-tools.ts) accepts
   paths on its computer. A remote caller must never supply a path on the receiving computer.
 - The [Local scripts API](../automation.md) already supports a queued receipt, a later answer
   and rate limits. Preserve its opt-in and credentials. A grant for Local scripts conveys no
@@ -139,7 +139,7 @@ publishing it. Keep the grant and receipt records on the receiving host.
   delegation. A exposes B to its agents as an MCP server at `http://127.0.0.1:<port>/link/<B>/mcp`
   with a local bearer token. A response is limited to 1.5 MiB.
 - **Private hosts.** A local adapter or peer needs an encrypted path to a joined host.
-  Evaluate [Team transport](team-api.md) for this path. Its [current ticket](../../src/main/team-webrtc-host-peer.ts)
+  Evaluate [Team transport](team-api.md) for this path. Its [current ticket](../../src/main/team-webrtc/team-webrtc-host-peer.ts)
   opens a member session. A restricted ticket and routing for MCP calls are new work. Never
   fall back to a member session if a host lacks this support. A
   cloud app cannot reach a private host with a URL alone. Keep chats, files and commands

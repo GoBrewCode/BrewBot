@@ -44,7 +44,7 @@ table, IPC channel or product string, or when a term in the code disagrees with 
   credit of invite links (`billing-referral.ts`), the usage credits of `usage-credits-v1`, or the media credits of a provider
   (`mediaCredits`).
 - **server**: a joined team server (`ServerSummary`, `servers:*`), the local Team API host
-  (`HostStatus`, `host:*`, `src/main/team-api-server.ts`), the account API (`apps/auth-api`,
+  (`HostStatus`, `host:*`, `src/main/team-api/team-api-server.ts`), the account API (`apps/auth-api`,
   `auth:*`), or an MCP server (`createSdkMcpServer`).
 - **thread**: durable `projection_threads` record. **conversation**: its read projection, with no
   separate table. **provider session**: private CLI resume state (`projection_provider_sessions`).

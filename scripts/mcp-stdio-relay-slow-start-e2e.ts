@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
+import { startStdioMcpRelay } from "../src/backend/mcp/mcp-stdio-relay";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mcp-stdio-relay-slow-start-e2e");
 

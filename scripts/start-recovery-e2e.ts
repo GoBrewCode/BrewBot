@@ -18,8 +18,8 @@ import { TRANSLATED_LOCALES, translateFor } from "@brewbot/i18n";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Option, Schema } from "effect";
 import { LATEST_SCHEMA_VERSION } from "../src/backend/brewbot-database-schema";
-import { developmentUserDataName } from "../src/main/development-profile";
-import { START_ATTEMPTS_FILE } from "../src/main/start-attempts";
+import { developmentUserDataName } from "../src/main/development/development-profile";
+import { START_ATTEMPTS_FILE } from "../src/main/startup/start-attempts";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 
 const NAME = "start-recovery-e2e";

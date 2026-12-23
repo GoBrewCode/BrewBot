@@ -6,9 +6,9 @@ import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import type { AgentProviderId } from "@brewbot/contracts/ipc";
 import { steerNoteFor } from "../src/backend/agent/queue-controls";
-import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString } from "../src/backend/protocol";
+import { resolveClaudeCli } from "../src/backend/providers/cli";
 import { observedQuery, startClaudeAgent } from "./claude-agent-harness";
 
 type Provider = Extract<AgentProviderId, "claude" | "codex">;

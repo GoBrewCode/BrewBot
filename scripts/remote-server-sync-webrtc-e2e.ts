@@ -43,7 +43,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -116,14 +116,16 @@ globalThis.fetch = Object.assign(
   { preconnect: realFetch.preconnect },
 );
 
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
-const { REMOTE_SYNC_CONVERSATION_ROWS, syncedOrRequest } = await import("../src/main/remote-server-sync");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
+const { REMOTE_SYNC_CONVERSATION_ROWS, syncedOrRequest } = await import(
+  "../src/main/remote-servers/remote-server-sync"
+);
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
 
 type Manager = InstanceType<typeof RemoteServerManager>;
 type HostPeer = InstanceType<typeof TeamWebRtcHostPeer>;

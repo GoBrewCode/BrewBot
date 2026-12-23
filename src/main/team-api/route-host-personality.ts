@@ -4,7 +4,7 @@ import {
 } from "@brewbot/contracts/team-protocol/host-personality-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { parseServerPersonality } from "../server-personality-preference-store";
+import { parseServerPersonality } from "../preferences/server-personality-preference-store";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

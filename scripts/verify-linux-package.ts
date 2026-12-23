@@ -7,7 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { FuseV1Options, getCurrentFuseWire } from "@electron/fuses";
-import { isMissingFileError } from "../src/backend/file-errors";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
 import { elfSearchPaths, ORIGIN_SEARCH_PATH } from "./elf-search-paths";
 
 const logger = createBrewBotLogger("verify-linux-package");

@@ -1,7 +1,7 @@
 import { sourceText } from "@brewbot/i18n/source";
 import { Duration, Effect, Exit, Schedule, Scope } from "effect";
 import type { HostMemory } from "../host-memory";
-import type { ProviderClientOperationError } from "../provider-client-effects";
+import type { ProviderClientOperationError } from "../providers/provider-client-effects";
 
 export interface MemoryHoldHooks {
   scheduleAll(): void;

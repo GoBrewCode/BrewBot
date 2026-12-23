@@ -8,9 +8,9 @@ import {
 import { Effect } from "effect";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
-import type { MailboxStore } from "../mailbox-store";
-import { type MessageDeleteAccess, MessageDeleteRefused } from "../message-delete";
-import { type StoredStateFailure, storedSync } from "../stored-state-effects";
+import { type MessageDeleteAccess, MessageDeleteRefused } from "../conversations/message-delete";
+import type { MailboxStore } from "../mailbox/mailbox-store";
+import { type StoredStateFailure, storedSync } from "../storage/stored-state-effects";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { requestPreview } from "./delivery-content";
 import { isNoUpdateAnswer } from "./routine-quiet-runs";

@@ -7,10 +7,10 @@ import { AGENT_PROVIDERS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { readCapturedSteps } from "../src/backend/agent/handoff-tool-steps";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { CODE_MODE_MODEL, MODEL_CATALOG, SEARCH_MODEL } from "./provider-fakes/codex-code-mode-model";
 
 const longWait = process.argv.includes("--long-wait");
@@ -32,7 +32,7 @@ await mkdir(codexHome, { recursive: true });
 Object.assign(process.env, { HOME: home, CODEX_HOME: codexHome, BREWBOT_CODEX_PATH: cli.executable });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const turns = new Map<string, { client: CodexAppServerClient; threadId: string }>();

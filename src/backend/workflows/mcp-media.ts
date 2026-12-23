@@ -8,7 +8,7 @@ import { StreamableHTTPClientTransport, StreamableHTTPError } from "@modelcontex
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { type Duration, Effect, Schema } from "effect";
 import { readLimitedBody } from "../limited-body";
-import { secureOAuthFetch } from "../mcp-oauth-provider";
+import { secureOAuthFetch } from "../mcp/mcp-oauth-provider";
 import { hostAddresses, isPublicAddress, systemAddressLookup } from "../network-address";
 
 export interface McpMediaSignIn {

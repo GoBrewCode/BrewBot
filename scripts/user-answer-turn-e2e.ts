@@ -19,7 +19,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/user-answer-turn-e2e");
@@ -362,8 +362,8 @@ function turnOf(events: EventSocket, type: string, turnId: string | null): Promi
 }
 
 async function checkHostEvents(root: string): Promise<void> {
-  const { TeamApiServer } = await import("../src/main/team-api-server");
-  const { TeamStore } = await import("../src/main/team-store");
+  const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+  const { TeamStore } = await import("../src/main/host/team-store");
   const userData = join(root, "host");
   const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, join(root, "home"), database);

@@ -57,22 +57,22 @@ import { TEAM_BROWSER_NAVIGATION_CAPABILITY } from "@brewbot/contracts/team-prot
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import type { IpcMainInvokeEvent, WebContents } from "electron";
-import type { BrowserHost } from "../../backend/browser-host";
+import type { BrowserHost } from "../../backend/browser/browser-host";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { BrowserPictureInPicture } from "../browser-picture-in-picture";
-import { isBrowserSignedInPage } from "../browser-sign-in-page";
-import type { BrowserViewClient } from "../browser-view-client";
-import type { DetachedBrowserWindow } from "../detached-browser-window";
-import type { LocalSignInWindows } from "../local-sign-in-window";
+import type { BrowserPictureInPicture } from "../browser/browser-picture-in-picture";
+import type { BrowserViewClient } from "../browser/browser-view-client";
+import type { DetachedBrowserWindow } from "../browser/detached-browser-window";
 import {
   decodeBrowserControlState,
   decodeBrowserDisplayState,
   decodeBrowserPreviewFromHost,
   decodeBrowserTab,
   decodeBrowserTabs,
-} from "../remote-device-decoding";
-import { acceptEmpty, decodeVoid } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
+} from "../remote-servers/remote-device-decoding";
+import { acceptEmpty, decodeVoid } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
+import { isBrowserSignedInPage } from "../sign-in/browser-sign-in-page";
+import type { LocalSignInWindows } from "../sign-in/local-sign-in-window";
 import {
   parseBrowserBounds,
   parseBrowserNavigate,

@@ -58,13 +58,13 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import type { AgentAccessState } from "../src/main/agent-access-store";
-import { decodeCentralAuthUser } from "../src/main/central-auth-records";
+import { decodeCentralAuthUser } from "../src/main/account/central-auth-records";
+import type { AgentAccessState } from "../src/main/agents/agent-access-store";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiAgentAccess, TeamApiBrowser } from "../src/main/team-api/dependencies";
-import { TeamApiServer } from "../src/main/team-api-server";
-import { TeamStore } from "../src/main/team-store";
+import { TeamApiServer } from "../src/main/team-api/team-api-server";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "mobile-server-sync-e2e");

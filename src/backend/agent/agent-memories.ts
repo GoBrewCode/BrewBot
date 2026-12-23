@@ -16,14 +16,14 @@ import { isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets } from "@brewbot/logging";
 import { z } from "zod";
+import type { AgentStore } from "../agent-store";
 import {
   type AgentMemoryListPage,
   type AgentMemorySearchResult,
   AgentMemorySelectionError,
   AgentMemoryStore,
-} from "../agent-memory-store";
-import type { AgentStore } from "../agent-store";
-import { memorySitesForHost, normalizeMemorySite, normalizeMemoryText } from "../memory-store";
+} from "../memory/agent-memory-store";
+import { memorySitesForHost, normalizeMemorySite, normalizeMemoryText } from "../memory/memory-store";
 import { type DynamicToolCallParams, isRecord } from "../protocol";
 import type { ConversationRuntime } from "./conversation-runtime";
 import type { MemoryReviewOperation } from "./memory-review-prompt";

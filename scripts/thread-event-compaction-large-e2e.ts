@@ -9,8 +9,8 @@ import { type DynamicRecord, isDynamicRecord, isNumber } from "@brewbot/contract
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase, type ThreadEventCompactionBatch } from "../src/backend/brewbot-database";
+import { compactThreadEvents } from "../src/backend/conversations/thread-event-compaction-run";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/thread-event-compaction-large");
 const GIB = 1024 ** 3;

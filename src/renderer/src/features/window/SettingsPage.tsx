@@ -128,7 +128,7 @@ export function SettingsPage(props: { kind: SettingsKind; followUps: FollowUpSea
   const platform = usePlatform();
   const connectors = useConnectors();
   const { activeServer } = useServers();
-  const { signedInAccount } = useAuth();
+  const { localAccount, signedInAccount } = useAuth();
   const [personalQuery, setPersonalQuery] = createSignal("");
   const query = () => (props.kind === "personal" ? personalQuery() : windowPage.serverSettingsQuery());
   const setQuery = (value: string) =>
@@ -139,6 +139,7 @@ export function SettingsPage(props: { kind: SettingsKind; followUps: FollowUpSea
       platform: platform.appInfo()?.platform,
       chatWindow: platform.secondaryWindow,
       proactivity: props.followUps !== undefined,
+      localAccount: localAccount(),
     });
   const searchRows = (): SearchRow[] => {
     const server = activeServer();

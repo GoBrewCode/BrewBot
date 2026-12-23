@@ -20,12 +20,12 @@ import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import { ProviderSignInWaits } from "../src/backend/agent/provider-sign-in-waits";
 import type { FollowUpPost } from "../src/backend/follow-ups/service";
-import { LiveActivityPushService } from "../src/main/live-activity-push";
+import { LiveActivityPushService } from "../src/main/notifications/live-activity-push";
 import {
   type NotificationRelayRequest,
   PushNotificationSendFailure,
   PushNotificationService,
-} from "../src/main/push-notifications";
+} from "../src/main/notifications/push-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/push-notification-away-e2e");
 const STEP_DEADLINE_MS = 20_000;

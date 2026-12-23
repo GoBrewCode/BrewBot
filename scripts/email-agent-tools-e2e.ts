@@ -28,6 +28,7 @@ import { redactPostText, registerSecretValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { z } from "zod";
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
+import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/agent/brewbot-tools";
 import {
   type AgentEmail,
   type AgentEmailFailure,
@@ -38,10 +39,9 @@ import {
   type EmailSendCard,
   emailSendCardSpec,
 } from "../src/backend/agent/email-tool";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { RequestId } from "../src/backend/protocol";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-agent-tools-e2e");
 const PAGE = 2;

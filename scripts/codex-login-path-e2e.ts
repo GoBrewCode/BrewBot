@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { providerFailureStatus } from "../src/backend/agent/provider-status";
-import type { AgentClient } from "../src/backend/agent-client";
-import { type CodexCliInfo, resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { type CodexCliInfo, resolveCodexCli } from "../src/backend/providers/cli";
+import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/codex-login-path-e2e");

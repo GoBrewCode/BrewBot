@@ -13,8 +13,8 @@ import {
   routineScheduleToDraft,
 } from "@brewbot/team-client/routine-schedule-draft";
 import { Effect } from "effect";
-import { AgentRoutineStore } from "../src/backend/agent-routine-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
+import { AgentRoutineStore } from "../src/backend/routines/agent-routine-store";
 
 type HourlyDraft = Extract<RoutineScheduleDraft, { kind: "hourly" }>;
 

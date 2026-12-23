@@ -13,7 +13,7 @@ import { AgentTasks, type ShownTaskReport } from "../src/backend/agent-tasks/age
 import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX } from "../src/backend/mailbox-store";
+import { MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX } from "../src/backend/mailbox/mailbox-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "task-follow-up-report-e2e");

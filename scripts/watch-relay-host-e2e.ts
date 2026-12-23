@@ -49,12 +49,12 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/watch-relay-host-e2e");
@@ -105,13 +105,13 @@ plugin({
     }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { CentralAuthManager } = await import("../src/main/central-auth-manager");
-const { WatchRelayService } = await import("../src/main/watch-relay-service");
-const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch-relay-commands");
-const { createWatchRelayWantedStore, loadWatchRelayKey } = await import("../src/main/watch-relay-key");
-const { WatchWidgetPushFailure, WatchWidgetPushService } = await import("../src/main/watch-widget-push");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
+const { WatchRelayService } = await import("../src/main/watch/watch-relay-service");
+const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch/watch-relay-commands");
+const { createWatchRelayWantedStore, loadWatchRelayKey } = await import("../src/main/watch/watch-relay-key");
+const { WatchWidgetPushFailure, WatchWidgetPushService } = await import("../src/main/watch/watch-widget-push");
 
 interface Step {
   name: string;

@@ -6,7 +6,7 @@ import {
 } from "@brewbot/contracts/custom-widgets";
 import { CUSTOM_WIDGETS_CAPABILITY, CUSTOM_WIDGETS_ROUTES } from "@brewbot/contracts/team-protocol/custom-widgets-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { CustomWidgetChangeRefused, type StoredCustomWidget } from "../../backend/custom-widget-store";
+import { CustomWidgetChangeRefused, type StoredCustomWidget } from "../../backend/dashboards/custom-widget-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiCustomWidgets } from "./dependencies";
 import { HttpError } from "./http-error";

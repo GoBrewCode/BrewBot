@@ -13,8 +13,8 @@ import { type SyncClientMessage, type SyncServerMessage, syncName } from "@brewb
 import { createFormat, translateFor } from "@brewbot/i18n";
 import { plugin } from "bun";
 import { Effect } from "effect";
-import type { RemoteEventStreamOptions } from "../src/main/remote-server-event-stream";
-import type { RemoteServerDirectory, StoredRemoteServerView } from "../src/main/remote-server-store";
+import type { RemoteEventStreamOptions } from "../src/main/remote-servers/remote-server-event-stream";
+import type { RemoteServerDirectory, StoredRemoteServerView } from "../src/main/remote-servers/remote-server-store";
 
 const SERVERS = 5;
 const CHANNEL_MESSAGES = 20;
@@ -90,8 +90,8 @@ plugin({
 });
 
 const { BrowserWindow } = await import("electron");
-const { RemoteServerSync } = await import("../src/main/remote-server-sync");
-const { RemoteEventStream } = await import("../src/main/remote-server-event-stream");
+const { RemoteServerSync } = await import("../src/main/remote-servers/remote-server-sync");
+const { RemoteEventStream } = await import("../src/main/remote-servers/remote-server-event-stream");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
 
 const serverIds = Array.from({ length: SERVERS }, (_, index) => `server-${index}`);

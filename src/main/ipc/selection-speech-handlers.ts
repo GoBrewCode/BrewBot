@@ -15,7 +15,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isOneOf } from "@brewbot/contracts/runtime-values";
 import type { IpcMainInvokeEvent } from "electron";
-import type { SelectionSpeech } from "../selection-speech";
+import type { SelectionSpeech } from "../selected-text/selection-speech";
 import { authorizedHandler, type IpcGroupHandlers } from "./define-ipc-group";
 import { isObject } from "./validation";
 

@@ -7,11 +7,11 @@ import { dirname, join, resolve } from "node:path";
 import type { AgentStatus, ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import lockValue from "../native-runtime.lock.json";
-import { chooseInstalledFirst, resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
-import { ProviderUseSettingsStore } from "../src/main/provider-use-settings-store";
-import { createSystemCliTracker } from "../src/main/system-cli-tracker";
+import { chooseInstalledFirst, resolveCodexCli } from "../src/backend/providers/cli";
+import { ProviderRuntimeManager } from "../src/main/providers/provider-runtime-manager";
+import { ProviderUseSettingsStore } from "../src/main/providers/provider-use-settings-store";
+import { createSystemCliTracker } from "../src/main/providers/system-cli-tracker";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-incomplete-codex-e2e");

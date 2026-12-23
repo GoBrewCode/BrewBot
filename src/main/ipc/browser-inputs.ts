@@ -27,7 +27,7 @@ import {
   BROWSER_HTTP_SIGN_IN_USERNAME_LIMIT,
 } from "@brewbot/contracts/team-protocol/browser-http-sign-in-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { decodeBrowserTabs } from "../remote-device-decoding";
+import { decodeBrowserTabs } from "../remote-servers/remote-device-decoding";
 import { isObject, requireString } from "./validation";
 
 export function parseBrowserOpen(value: unknown): BrowserOpenInput {

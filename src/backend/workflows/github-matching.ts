@@ -18,7 +18,7 @@ import {
   isOneOf,
   isString,
 } from "@brewbot/contracts/runtime-values";
-import { EXTERNAL_EVENT_END, EXTERNAL_EVENT_START } from "../webhook-trigger";
+import { EXTERNAL_EVENT_END, EXTERNAL_EVENT_START } from "../routines/webhook-trigger";
 
 export interface GitHubEventFacts {
   repository: string;

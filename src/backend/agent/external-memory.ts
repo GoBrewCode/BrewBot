@@ -10,7 +10,7 @@ import { isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets } from "@brewbot/logging";
 import { Effect, Result } from "effect";
-import type { McpToolArguments } from "../mcp-probe";
+import type { McpToolArguments } from "../mcp/mcp-probe";
 import { type DynamicToolCallParams, isRecord } from "../protocol";
 import type { AgentMcpServers } from "./mcp-tools";
 import { searchMemoriesArguments } from "./memory-tool-inputs";

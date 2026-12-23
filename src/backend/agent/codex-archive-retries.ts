@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Result, Schema, Semaphore } from "effect";
-import type { AgentClient, AgentProvider } from "../agent-client";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
 import { isCodexThreadInUse, isMissingProviderSessionError } from "./thread-items";
 
 const logger = createBrewBotLogger("codex-archive-retries");

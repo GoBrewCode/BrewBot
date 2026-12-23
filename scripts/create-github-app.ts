@@ -157,7 +157,7 @@ async function main(): Promise<void> {
   });
 
   logger.info(`GitHub created the app ${conversion.slug}: ${conversion.html_url}`);
-  logger.info("Put the Client ID in GITHUB_APP_CLIENT_ID in src/main/github-connector-config.ts:");
+  logger.info("Put the Client ID in GITHUB_APP_CLIENT_ID in src/main/github/github-connector-config.ts:");
   process.stdout.write(`${conversion.client_id}\n`);
   let secretsPath: string;
   try {

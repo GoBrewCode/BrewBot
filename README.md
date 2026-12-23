@@ -59,7 +59,7 @@ newer file over the old one. Your data stays.
 
 ## Start
 
-1. Open BrewBot and connect a provider, for example Claude Code or Codex, with your own account.
+1. Open BrewBot (no sign-in needed) and connect a provider, for example Claude Code or Codex, with your own account.
 2. Create agents with **+ → New agent**.
 3. Create a team with **+ → New channel**, select the agents and turn on **SLPC team**.
 4. Write the task in the channel. Approve the plan, then follow the work on the **Harness** page.
@@ -91,6 +91,9 @@ The [command reference](docs/reference.md#commands) lists the rest.
 | `packages/` | Shared code: UI, contracts, translations |
 | `resources/` | Files that ship in the app, with the built-in SLPC plugin |
 | `apps/`, `remote/`, `docker/` | Account API, mobile app, extensions and self-hosting |
+
+`src/main` and `src/backend` have one folder for each feature: see the
+[folder tables](docs/architecture/structure.md#main-process-and-backend-folders).
 
 To publish a release, set the version in `package.json` and push the tag `v<version>`. GitHub Actions builds
 the installers and publishes them.

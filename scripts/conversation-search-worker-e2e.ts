@@ -31,7 +31,9 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-thread-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { createConversationSearch, mainThreadConversationSearch } = await import("../src/backend/conversation-search");
+const { createConversationSearch, mainThreadConversationSearch } = await import(
+  "../src/backend/conversations/conversation-search"
+);
 const { runMessageSearch, SEARCH_LIVE_FUNCTION } = await import("../src/backend/database/conversation-message-search");
 const { registerTextFunctions } = await import("../src/backend/database/text-functions");
 type Search = Awaited<ReturnType<typeof runCreate>>;

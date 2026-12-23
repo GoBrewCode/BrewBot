@@ -6,6 +6,7 @@ import type { HiddenServer } from "@brewbot/ui/features/servers/ServerRail";
 import { useText } from "@brewbot/ui/text";
 import { actionToast } from "../../action-toast";
 import { usePlatform } from "../../platform";
+import { useAuth } from "../account/account-context";
 import { useSettings } from "../settings/settings-context";
 import { openServerPlanCheckout } from "./ServerPlanReminder";
 import { serverSupportsCapability } from "./server-capabilities";
@@ -20,6 +21,7 @@ export function renewServerPlan(serverId: string): Promise<void> {
 
 export function useServerActions() {
   const platform = usePlatform();
+  const { localAccount } = useAuth();
   const { t, errorMessage } = useText();
   const {
     servers,
@@ -95,7 +97,7 @@ export function useServerActions() {
   const createLocal = platform.landingPreview ? undefined : () => setCreateLocalServerOpen(true);
 
   function addMenuCreateLocal(): (() => void) | undefined {
-    return hostedServersAvailable() ? undefined : createLocal;
+    return localAccount() || hostedServersAvailable() ? undefined : createLocal;
   }
 
   // The upstream script installs BrewBot, so the entry stays hidden until the URL names a BrewBot script.
@@ -105,7 +107,7 @@ export function useServerActions() {
       : () => setInstallServerOpen(true);
 
   function addMenuInstallServer(): (() => void) | undefined {
-    return hostedServersAvailable() ? undefined : installServer;
+    return localAccount() || hostedServersAvailable() ? undefined : installServer;
   }
 
   function hideFailed(server: ServerSummary, hidden: boolean, error: unknown): void {
@@ -179,7 +181,7 @@ export function useServerActions() {
     canRemove: (serverId) => hostedServersLoaded() && !hostedServerIds().has(serverId) && !onThisComputer(serverId),
     onDelete: (serverId, trigger) =>
       onThisComputer(serverId) ? requestLeaveServer(serverId, trigger) : openHostedServerDelete(serverId, trigger),
-    canDelete: (serverId) => hostedServerIds().has(serverId) || onThisComputer(serverId),
+    canDelete: (serverId) => !localAccount() && (hostedServerIds().has(serverId) || onThisComputer(serverId)),
     onRestart: requestRestartServer,
     canRestart: (serverId) => {
       if (onThisComputer(serverId)) return true;
@@ -198,7 +200,7 @@ export function useServerActions() {
     orderedServers,
     reorder,
     select,
-    add,
+    add: () => (localAccount() ? undefined : add),
     createLocal,
     addMenuCreateLocal,
     installServer,

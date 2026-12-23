@@ -9,7 +9,7 @@ import { WEBHOOK_DELIVERY_BODY_BYTES_LIMIT } from "@brewbot/contracts/signal-pro
 import { URL_TOKEN_WEBHOOK_FORMAT, WEBHOOK_ROUTES_LIMIT } from "@brewbot/contracts/signal-protocol/webhook-route";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { HostOpenPanelClient } from "../src/main/analytics";
+import type { HostOpenPanelClient } from "../src/main/analytics/analytics";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/webhook-analytics-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-webhook-analytics-"));
@@ -25,10 +25,10 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { HostAnalytics } = await import("../src/main/analytics");
-const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events-service");
+const { HostAnalytics } = await import("../src/main/analytics/analytics");
+const { agentWebhookRoutineWriter, HostEventsService } = await import("../src/main/host-events/host-events-service");
 const { webhookFailureCode } = await import("../src/renderer/src/webhook-failure-code");
 
 const RELAY_ORIGIN = "https://signal.example.test";

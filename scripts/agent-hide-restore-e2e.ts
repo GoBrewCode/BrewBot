@@ -26,7 +26,7 @@ import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentService as AgentServiceType } from "../src/backend/agent-service";
 import type { BrewBotDatabase as BrewBotDatabaseType } from "../src/backend/brewbot-database";
-import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox-store";
+import type { MailboxStore as MailboxStoreType } from "../src/backend/mailbox/mailbox-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { completeLines } from "./complete-lines";
 
@@ -121,7 +121,7 @@ await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
@@ -153,8 +153,8 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 interface Step {
   name: string;

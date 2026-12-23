@@ -14,7 +14,7 @@ import {
   query,
   quote,
   seedEveryTable,
-} from "../src/backend/migration-harness";
+} from "../src/backend/migration-tests/migration-harness";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;

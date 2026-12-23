@@ -11,7 +11,7 @@ import { AgentLifecycleFailed, AgentService } from "../src/backend/agent-service
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import type { MessagingIngress } from "../src/backend/messaging/messaging-types";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";

@@ -5,7 +5,7 @@ import { type ConversationMessage, routineRunConversationEventItemType } from "@
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Schema } from "effect";
 import type { Page } from "playwright-core";
-import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
+import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development/development-profile";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";

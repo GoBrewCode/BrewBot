@@ -33,7 +33,7 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { type CrmHandle, createCrm } from "../src/backend/crm/crm";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -71,10 +71,10 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
-const { createCrmPreferenceStore, crmSettingsStore } = await import("../src/main/crm-preference-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { createCrmPreferenceStore, crmSettingsStore } = await import("../src/main/preferences/crm-preference-store");
 
 interface Step {
   name: string;

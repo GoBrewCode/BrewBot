@@ -6,10 +6,10 @@ import { join, resolve } from "node:path";
 import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@brewbot/contracts/ipc";
 import { displayMessageReferences } from "../src/backend/agent/delivery-content";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
+import { listHomeSkills } from "../src/backend/agent/home-skills";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { listHomeSkills } from "../src/backend/home-skills";
-import { listHomeFolderSkills } from "../src/main/skill-folder-discovery";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { listHomeFolderSkills } from "../src/main/skills/skill-folder-discovery";
 
 const SIGN_IN_TOKEN = "e2e-sign-in-token";
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/home-agent-skills-e2e");

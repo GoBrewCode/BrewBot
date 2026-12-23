@@ -14,7 +14,7 @@ import {
   remoteHostFingerprint,
 } from "@brewbot/team-client/host-key-handover";
 import { Effect } from "effect";
-import { verifyHostKeySignature } from "../src/main/remote-server-host-directory";
+import { verifyHostKeySignature } from "../src/main/remote-servers/remote-server-host-directory";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/host-key-rotation-e2e");
 const HOST_LINE = "host-key-rotation ";
@@ -38,7 +38,7 @@ interface StepResult {
 
 async function runHost(file: string, step: Step): Promise<void> {
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const { TeamStore } = await import("../src/main/team-store");
+  const { TeamStore } = await import("../src/main/host/team-store");
   const store = new TeamStore(file);
   await runCauseEffect(store.initialize());
   if (step === "begin") {

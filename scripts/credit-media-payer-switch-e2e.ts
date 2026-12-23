@@ -9,8 +9,8 @@ import {
 } from "@brewbot/contracts/credit-media";
 import { Effect, Result } from "effect";
 import { CreditMediaWorkflows } from "../src/backend/workflows/credit-media";
-import { CentralAuthOperationError } from "../src/main/central-auth-effects";
-import { createCreditMediaGateway } from "../src/main/credit-media-gateway";
+import { CentralAuthOperationError } from "../src/main/account/central-auth-effects";
+import { createCreditMediaGateway } from "../src/main/account/credit-media-gateway";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/credit-media-payer-switch-e2e");
 const HOST_ID = "host-1";

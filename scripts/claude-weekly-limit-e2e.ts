@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeAccountRateLimitsReadResult } from "../src/backend/protocol";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
 import { claudeUsageQuery } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-weekly-limit-e2e");

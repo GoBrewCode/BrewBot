@@ -1,14 +1,14 @@
 import type { ProviderCodeLoginStart } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit, Fiber, Schema, Scope } from "effect";
-import type { AgentClient, AgentProvider } from "./../agent-client";
-import type { AgentCliInfo } from "./../cli";
 import { causeHelpers } from "../effect-boundary";
-import type { RunningProcess } from "../process-launch";
+import type { RunningProcess } from "../processes/process-launch";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import type { AccountReadResult } from "./../protocol";
-import type { ProviderClientOperationError } from "../provider-client-effects";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
+import type { AgentCliInfo } from "../providers/cli";
+import type { ProviderClientOperationError } from "../providers/provider-client-effects";
 import { recordRestartActivity } from "../restart-activity";
-import { stopProcessTree } from "../windows-process-tree";
 import type { CliCodeLogin, CliCodeLoginFailed } from "./cli-code-login";
 import type { ProviderProcessFailed } from "./provider-status";
 

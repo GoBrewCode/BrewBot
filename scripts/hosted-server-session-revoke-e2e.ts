@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { AccountSession } from "@brewbot/contracts/mobile-connect";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { CentralAuthManager } from "../src/main/central-auth-manager";
+import { CentralAuthManager } from "../src/main/account/central-auth-manager";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "hosted-server-session-revoke-e2e");

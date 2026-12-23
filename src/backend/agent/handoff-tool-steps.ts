@@ -1,9 +1,9 @@
 import { type DynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
-import type { AgentClient } from "../agent-client";
 import { getArray, getRecord, getString, isRecord } from "../protocol";
-import { providerFailure, providerSync } from "../provider-client-effects";
+import type { AgentClient } from "../providers/agent-client";
+import { providerFailure, providerSync } from "../providers/provider-client-effects";
 
 export const REASONING_ID = /:(?:reasoning|thought(?::\d+)?)$/u;
 

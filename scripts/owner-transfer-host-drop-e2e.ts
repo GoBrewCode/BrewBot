@@ -56,13 +56,13 @@ plugin({
 });
 
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { CentralAuthManager } = await import("../src/main/central-auth-manager");
-const { forwardOwnerTransferReloads } = await import("../src/main/owner-transfer-reloads");
-const { watchServerClaims } = await import("../src/main/remote-server-host-directory");
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
+const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
+const { forwardOwnerTransferReloads } = await import("../src/main/remote-servers/owner-transfer-reloads");
+const { watchServerClaims } = await import("../src/main/remote-servers/remote-server-host-directory");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
 const { RemoteTeamDirectoryClient } = await import("@brewbot/team-client/remote-directory");
 
 const steps: { name: string; passed: boolean; detail?: unknown; error?: string }[] = [];

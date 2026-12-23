@@ -7,7 +7,7 @@ import type { WorkflowGitHubHistory, WorkflowGraph, WorkflowNode } from "@brewbo
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { EXTERNAL_EVENT_END } from "../src/backend/webhook-trigger";
+import { EXTERNAL_EVENT_END } from "../src/backend/routines/webhook-trigger";
 import type { WorkflowGitHubApi, WorkflowGitHubChange } from "../src/backend/workflows/workflow-github-api";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -19,7 +19,7 @@ import {
   type WorkflowsDependencies,
   type WorkflowsHandle,
 } from "../src/backend/workflows/workflows";
-import { receiveGitHubDelivery } from "../src/main/github-relay";
+import { receiveGitHubDelivery } from "../src/main/github/github-relay";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/github-workflow-e2e");
 const BOT = "openbotgit";

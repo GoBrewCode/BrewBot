@@ -3,8 +3,8 @@ import type { EmailMessage, EmailMessageRef } from "@brewbot/contracts/ipc";
 import { isEmailThread } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
-import { writeFileAtomically } from "../../backend/atomic-json-file";
-import type { SecretStorageCipher } from "../secret-storage-cipher";
+import { writeFileAtomically } from "../../backend/storage/atomic-json-file";
+import type { SecretStorageCipher } from "../credentials/secret-storage-cipher";
 import type { ReadMessage } from "./email-read";
 
 const FILE_FORMAT = 3;

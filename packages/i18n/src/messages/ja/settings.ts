@@ -1186,10 +1186,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "上限",
   "settings.googleApps.bar.of": "{used} / {total}",
   "settings.googleApps.bar.setLimit": "上限を {amount} にする",
-  "settings.googleApps.balance.title": "サーバーのクレジット",
-  "settings.googleApps.balance.empty": "クレジットがありません。Google アプリの呼び出しは停止しました。",
-  "settings.googleApps.balance.enough": "このペースで {month} は足ります。",
-  "settings.googleApps.balance.runsOut": "このペースでは {date} ごろになくなります。",
   "settings.googleApps.limit.title": "月間クレジット上限",
   "settings.googleApps.limit.description":
     "サーバーが上限に達すると、Google アプリの呼び出しは {date} まで停止します。",

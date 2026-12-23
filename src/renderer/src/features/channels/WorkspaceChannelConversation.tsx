@@ -160,6 +160,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
           platform: device(),
           chatWindow: platform.secondaryWindow,
           proactivity: activeServerSupportsCapability("follow-ups-v1"),
+          localAccount: auth.localAccount(),
         }),
         openAppSettingRow,
       )}
@@ -223,9 +224,6 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
         setDefault: desktopMediaApprovalDefault(activeServerId),
         hold: creditsHoldControls({
           agents: agentList,
-          credits: windowPage.creditsMenu,
-          walletId: () =>
-            activeServer()?.kind === "local" ? (windowPage.creditsMenu().localServerId ?? null) : activeServerId(),
           serverId: () => activeServer()?.id,
           ...view.creditsHold,
         }),

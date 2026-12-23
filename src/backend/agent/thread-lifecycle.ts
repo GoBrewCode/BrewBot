@@ -25,16 +25,11 @@ import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Result, Schema, Semaphore } from "effect";
-import { type AgentClient, type AgentProvider, ProviderStoppedError } from "../agent-client";
 import type { AgentStore } from "../agent-store";
-import { codexCompactsInBackground, codexTakesDynamicSubagentTools, codexTakesMcpToolListChanged } from "../cli";
-import { codexSupportsNativeWait } from "../codex-command-waits";
 import type { ProviderSession } from "../database/provider-sessions";
-import { providerCheckTimeoutMs } from "../disk-restore";
 import { causeHelpers } from "../effect-boundary";
-import { type HomeSkill, listHomeSkills, skillFolderNames, userSkillFolderNames } from "../home-skills";
-import type { MailboxStore } from "../mailbox-store";
-import type { McpOperationError } from "../mcp-effects";
+import type { MailboxStore } from "../mailbox/mailbox-store";
+import type { McpOperationError } from "../mcp/mcp-effects";
 import {
   agentMcpServers,
   type CodexDisabledMcpServer,
@@ -58,8 +53,16 @@ import {
   providerMcpServerName,
   toMcpShapeFailed,
   usableMcpServers,
-} from "../mcp-provider-shapes";
+} from "../mcp/mcp-provider-shapes";
 import { decodeRecordResponse, decodeThreadResponse, getRecord, getString, type ResponseDecoder } from "../protocol";
+import { type AgentClient, type AgentProvider, ProviderStoppedError } from "../providers/agent-client";
+import {
+  codexCompactsInBackground,
+  codexTakesDynamicSubagentTools,
+  codexTakesMcpToolListChanged,
+} from "../providers/cli";
+import { codexSupportsNativeWait } from "../providers/codex/codex-command-waits";
+import { providerCheckTimeoutMs } from "../providers/disk-restore";
 import { TimeoutError, withTimeout } from "../with-timeout";
 import type { AgentMemories } from "./agent-memories";
 import { CodexArchiveRetries } from "./codex-archive-retries";
@@ -85,6 +88,7 @@ import {
   unsentHandoff,
 } from "./handoff-history";
 import { decodeCapturedSteps, readCapturedSteps } from "./handoff-tool-steps";
+import { type HomeSkill, listHomeSkills, skillFolderNames, userSkillFolderNames } from "./home-skills";
 import { mcpFallbackRunsServer, mcpToolCallFallback } from "./mcp-tools";
 import { isProviderTimeout } from "./provider-status";
 import { sessionSettingsIdentity } from "./session-settings";

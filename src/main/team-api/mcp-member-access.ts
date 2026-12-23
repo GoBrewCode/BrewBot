@@ -8,7 +8,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { MCP_MEMBER_ACCESS_CAPABILITY } from "@brewbot/contracts/team-protocol/current";
 import { sourceText } from "@brewbot/i18n/source";
-import { mcpOAuthAccountKey, normalizeResource } from "../../backend/mcp-oauth-provider";
+import { mcpOAuthAccountKey, normalizeResource } from "../../backend/mcp/mcp-oauth-provider";
 import type { TeamApiMcpServerOwners } from "./dependencies";
 import { HttpError } from "./http-error";
 import { requireAdmin } from "./request-helpers";

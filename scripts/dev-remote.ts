@@ -6,7 +6,7 @@ import { createInterface, emitKeypressEvents } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { z } from "zod";
-import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development-profile";
+import { developmentInstanceIdForWorktree, developmentUserDataName } from "../src/main/development/development-profile";
 import { readDevStackRecords } from "./dev-automation/stack-registry";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 

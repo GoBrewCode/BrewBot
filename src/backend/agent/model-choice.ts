@@ -3,8 +3,8 @@ import { developmentStartingModel } from "@brewbot/contracts/development-default
 import type { AgentModelId, AgentModelOption, AgentProviderStatus, CreateAgentInput } from "@brewbot/contracts/ipc";
 import { defaultProviderModel, PICKER_PROVIDERS } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
-import type { AgentProvider } from "../agent-client";
 import { DEFAULT_AGENT_PROVIDER } from "../agent-store";
+import type { AgentProvider } from "../providers/agent-client";
 import { AgentSettingsRefused } from "./agent-settings-refused";
 import { providerCanRun, providerNotReadyText } from "./model-tools";
 import { providerLabel } from "./thread-items";

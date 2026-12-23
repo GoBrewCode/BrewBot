@@ -10,7 +10,7 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Message, type MessageBus, MessageType, sessionBus, Variant } from "@particle/dbus-next";
 import { Effect, Schema } from "effect";
 import type { ScreenCaptureRectangle } from "../src/backend/agent/screen-capture";
-import { type CaptureImage, ScreenCapturer } from "../src/main/screen-capture";
+import { type CaptureImage, ScreenCapturer } from "../src/main/computer-use/screen-capture";
 
 const OUT = join(process.cwd(), ".brewbot-build", "linux-screenshot-portal-e2e");
 const PORTAL = "org.freedesktop.portal.Desktop";
@@ -152,7 +152,7 @@ if (process.platform !== "linux" || (dbusMissing && !process.env.CI)) {
   const folder = await mkdtemp(join(tmpdir(), "openbot-portal-"));
   const { daemon, address } = await startBus();
   process.env.DBUS_SESSION_BUS_ADDRESS = address;
-  const { takePortalScreenshot } = await import("../src/main/linux-screenshot-portal");
+  const { takePortalScreenshot } = await import("../src/main/computer-use/linux-screenshot-portal");
   const portalImage = (crops: ScreenCaptureRectangle[]) => () =>
     takePortalScreenshot("openbot").pipe(
       Effect.map((png) => {

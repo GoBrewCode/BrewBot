@@ -146,7 +146,7 @@ existing MCP server form. A secret is never in a public file, in a log, or in an
 
 The skills are pins into the skills marketplace. They are `marketplace_skills` identifiers and
 version identifiers. Thus the install reuses `installVersion` in
-`src/main/skill-marketplace-service.ts`. The catalog carries no bundle bytes.
+`src/main/skills/skill-marketplace-service.ts`. The catalog carries no bundle bytes.
 
 ### 2.4 How the catalog is published
 
@@ -164,7 +164,7 @@ The build script refuses:
 | Condition | Reason |
 | --- | --- |
 | A value that looks like a secret | A public file must hold no secret. |
-| `workingDirectory` in a server | ACP drops a server that has one (`src/backend/mcp-provider-shapes.ts`). |
+| `workingDirectory` in a server | ACP drops a server that has one (`src/backend/mcp/mcp-provider-shapes.ts`). |
 | A name in `RESERVED_MCP_SERVER_NAMES` | The machine keeps those names. |
 | A config that `mcpConfigErrors(normalizeMcpConfig(config))` rejects | The catalog must not describe a server that the settings form refuses. |
 | A skill `versionId` that is not published | The install would fail for all users. |
@@ -182,7 +182,7 @@ Two controls protect the catalog:
 
 - HTTPS to `openbot.run`, which is a Cloudflare custom domain;
 - `detailSha256` in the index. The main process compares the hash after each detail download. This
-  is the control that `src/main/skill-marketplace-service.ts` already uses for a skill bundle
+  is the control that `src/main/skills/skill-marketplace-service.ts` already uses for a skill bundle
   (`sha256(bundle) === detail.bundleSha256`).
 
 There is **no signature**. The party that holds a signing key would also be the party that deploys
@@ -191,7 +191,7 @@ only if the catalog moves to a host that BrewBot does not control.
 
 ### 2.6 Fetch and cache in the app
 
-A new `src/main/plugin-catalog-service.ts` owns this. `src/main/application-services.ts` builds it.
+A new `src/main/skills/plugin-catalog-service.ts` owns this. `src/main/application-services.ts` builds it.
 It does not use `CentralAuthManager`, because the browse path must work when the user is not signed
 in.
 
@@ -231,9 +231,9 @@ the first agent. The app page has no agent picker.
 2. Check before any write: build the `McpServerConfig`, run `mcpConfigErrors`, and refuse a reserved
    name or a name that another plugin uses.
 3. Install each pinned skill into the chosen agent with
-   `installVersion({ agentId, skillId, versionId })` in `src/main/skill-marketplace-service.ts`.
+   `installVersion({ agentId, skillId, versionId })` in `src/main/skills/skill-marketplace-service.ts`.
 4. Save the MCP server with `saveMcpServer` in `src/backend/agent-service.ts`, which writes through
-   `src/backend/mcp-server-store.ts` and then refreshes each agent runtime. The server is saved with
+   `src/backend/mcp/mcp-server-store.ts` and then refreshes each agent runtime. The server is saved with
    `enabled: false` when it needs credentials. A server that cannot connect must not go to each agent
    on the machine.
 5. Write a receipt in `userData/plugin-installs.json`.
@@ -245,7 +245,7 @@ The skills are installed before the app. Thus a failure leaves no server that ha
 ### 3.1 Failure
 
 A failure removes the skills that this attempt installed, and does not write the MCP record.
-`src/main/agent-marketplace-service.ts` already works in this way. A skill that the agent had before
+`src/main/agents/agent-marketplace-service.ts` already works in this way. A skill that the agent had before
 the attempt stays. A failed receipt write does not cancel the install, because the state is read
 again from the store.
 
@@ -476,7 +476,7 @@ Ordered by cost.
    (`apps/auth-api/src/routes/plugins/`) and the sitemap entries (`apps/auth-api/src/server/content-feed.ts`)
    read the generated catalog. The JSON route does not exist.
 4. The contract types, the channels, the decoders, the preload and the mock.
-5. `src/main/plugin-catalog-service.ts`: the request, the cache and the snapshot.
+5. `src/main/skills/plugin-catalog-service.ts`: the request, the cache and the snapshot.
 6. ~~Connect the Plugins tab (now the Apps tab) to the real data. Keep the fixtures for Storybook.~~ Partly done: the
    tab reads the generated `src/renderer/src/features/settings/marketplace-plugin-catalog.ts`,
    built from `marketplace/plugin-catalog/`. Steps 3 to 5 replace that generated

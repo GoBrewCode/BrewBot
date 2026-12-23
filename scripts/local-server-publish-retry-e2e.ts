@@ -5,10 +5,10 @@ import { join, resolve } from "node:path";
 import type { ServerSummary } from "@brewbot/contracts/ipc";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { formatLocalServerReady } from "../src/main/local-server-child";
+import { formatLocalServerReady } from "../src/main/local-servers/local-server-child";
 import { LOCAL_SERVERS_FILE } from "../src/main/local-servers/local-server-registry";
 import { LocalServers } from "../src/main/local-servers/local-servers";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/local-server-publish-retry-e2e");

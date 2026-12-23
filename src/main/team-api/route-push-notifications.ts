@@ -16,8 +16,12 @@ import {
   PUSH_NOTIFICATIONS_ROUTES,
 } from "@brewbot/contracts/team-protocol/push-notifications-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import { type PushTarget, readAndroidPushRegistration, readPushRegistration } from "../push-notification-store";
-import type { PushNotificationService } from "../push-notifications";
+import {
+  type PushTarget,
+  readAndroidPushRegistration,
+  readPushRegistration,
+} from "../notifications/push-notification-store";
+import type { PushNotificationService } from "../notifications/push-notifications";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { readJson } from "./request-helpers";

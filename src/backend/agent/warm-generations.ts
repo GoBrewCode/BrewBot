@@ -2,7 +2,7 @@ import type { AgentModelOption } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Fiber } from "effect";
-import type { AgentClient, AgentProvider } from "../agent-client";
+import type { AgentClient, AgentProvider } from "../providers/agent-client";
 import type { ProfileClients } from "./profile-clients";
 import {
   type GenerationObserver,

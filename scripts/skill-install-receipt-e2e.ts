@@ -8,9 +8,9 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Exit, Result } from "effect";
 import { zipSync } from "fflate";
 import { AgentLifecycleFailed } from "../src/backend/agent-service";
-import { isMissingFileError } from "../src/backend/file-errors";
-import { CentralAuthOperationError } from "../src/main/central-auth-effects";
-import { SkillMarketplaceService } from "../src/main/skill-marketplace-service";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
+import { CentralAuthOperationError } from "../src/main/account/central-auth-effects";
+import { SkillMarketplaceService } from "../src/main/skills/skill-marketplace-service";
 
 const fixture = {
   "SKILL.md": Buffer.from("---\nname: Weekly Brief\ndescription: Report weekly tasks.\n---\nRead the task list.\n"),

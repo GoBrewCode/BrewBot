@@ -20,12 +20,12 @@ import {
   routineResultSummary,
 } from "../src/backend/agent/finish-check";
 import { generateTextWithoutTools, startToolless, stopToolless } from "../src/backend/agent/profile-generation";
-import type { AgentClient } from "../src/backend/agent-client";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
-import { cliPathEnvironment, resolveClaudeCli, resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { cliPathEnvironment, resolveClaudeCli, resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { extractJsonObject } from "../src/backend/structured-output";
 import { observedQuery } from "./claude-agent-harness";
 

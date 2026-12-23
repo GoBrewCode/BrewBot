@@ -52,7 +52,7 @@ import { gc, plugin } from "bun";
 import { Effect, Exit } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
+import type { TeamWebRtcChannel } from "../src/main/team-webrtc/team-webrtc-bridge";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/server-safe-mode-e2e");
 const HOST_VERSION = "0.0.0-e2e";
@@ -90,16 +90,16 @@ plugin({
   },
 });
 
-const { TEAM_STORE_FILE, TeamStore } = await import("../src/main/team-store");
+const { TEAM_STORE_FILE, TeamStore } = await import("../src/main/host/team-store");
 const { handleServerSafeModeRequest, refuseServerSafeModeUpgrade } = await import(
   "../src/main/team-api/server-safe-mode-api"
 );
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { RemoteServerClient } = await import("../src/main/remote-server-client");
-const { RemoteProtocolError } = await import("../src/main/remote-server-errors");
-const { classifyRemoteConnectionError } = await import("../src/main/remote-server-connection-status");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { RemoteServerClient } = await import("../src/main/remote-servers/remote-server-client");
+const { RemoteProtocolError } = await import("../src/main/remote-servers/remote-server-errors");
+const { classifyRemoteConnectionError } = await import("../src/main/remote-servers/remote-server-connection-status");
 
 interface Step {
   name: string;

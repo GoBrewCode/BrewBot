@@ -7,11 +7,11 @@ import { join } from "node:path";
 import { decodeTeamProtocolV2FileControlFrame } from "@brewbot/contracts/team-protocol/v2";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { uploadTransferInParts } from "../src/main/remote-instance-transfer-chunks";
-import { RemoteRequestError } from "../src/main/remote-server-errors";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
-import { TeamFileStalledError, TeamWebRtcFileTransfer } from "../src/main/team-webrtc-file-transfer";
+import { uploadTransferInParts } from "../src/main/remote-servers/remote-instance-transfer-chunks";
+import { RemoteRequestError } from "../src/main/remote-servers/remote-server-errors";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import type { TeamWebRtcBridge } from "../src/main/team-webrtc/team-webrtc-bridge";
+import { TeamFileStalledError, TeamWebRtcFileTransfer } from "../src/main/team-webrtc/team-webrtc-file-transfer";
 
 type BridgeEvents = TeamWebRtcBridge extends EventEmitter<infer Events> ? Events : never;
 

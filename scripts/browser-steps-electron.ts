@@ -5,8 +5,8 @@ import { redactText } from "@brewbot/logging";
 import { Effect, Fiber } from "effect";
 import { app, type BrowserWindow, webContents } from "electron";
 import { z } from "zod";
-import { BrowserHost } from "../src/backend/browser-host";
-import { BROWSER_DYNAMIC_TOOLS, BROWSER_SCRIPT_MAX_STEPS } from "../src/backend/browser-tools";
+import { BrowserHost } from "../src/backend/browser/browser-host";
+import { BROWSER_DYNAMIC_TOOLS, BROWSER_SCRIPT_MAX_STEPS } from "../src/backend/browser/browser-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams, DynamicToolResult } from "../src/backend/protocol";
 import {

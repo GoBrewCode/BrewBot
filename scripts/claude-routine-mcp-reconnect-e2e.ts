@@ -3,10 +3,10 @@ import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
-import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { resolveClaudeCli } from "../src/backend/providers/cli";
 import { makeGitWorkspace, removeRun } from "./claude-agent-harness";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/claude-routine-mcp-reconnect-e2e");

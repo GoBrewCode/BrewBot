@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { type AttachmentSummary, parseGetStorageUsageInput, STORAGE_LIMITS } from "@brewbot/contracts/ipc";
-import type { MailboxStoredFile } from "../src/backend/mailbox-store";
+import type { MailboxStoredFile } from "../src/backend/mailbox/mailbox-store";
 import { readScriptArguments } from "./script-arguments";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/library-load-e2e");
@@ -31,7 +31,7 @@ if (!args) process.exit(0);
 const label = args.values.label ?? "current";
 
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
+const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage/storage-usage");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 
 function agentId(index: number): string {

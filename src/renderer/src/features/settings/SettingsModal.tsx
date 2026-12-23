@@ -1,4 +1,3 @@
-import type { CreditsState } from "@brewbot/contracts/credits";
 import type {
   AccountSession,
   AppInfo,
@@ -6,7 +5,6 @@ import type {
   AvatarImageInput,
   BillingDesktopApi,
   CentralAuthUser,
-  CreditsDesktopApi,
   DynamicIslandGeometry,
   HostedServersDesktopApi,
   LicenseDesktopApi,
@@ -43,7 +41,6 @@ import {
   type SettingsPagePlacement,
 } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import { SettingsHostedServersTab } from "@brewbot/ui/features/settings/SettingsHostedServersTab";
-import type { MobileInstallRequest } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsMobileConnectTab } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsProfileTab } from "@brewbot/ui/features/settings/SettingsProfileTab";
 import { SettingsUpdatesTab } from "@brewbot/ui/features/settings/SettingsUpdatesTab";
@@ -85,6 +82,7 @@ export interface SettingsModalProps {
   telemetry?: TelemetrySwitchValue | undefined;
   appInfo: AppInfo | null;
   chatWindow?: boolean;
+  localAccount?: boolean;
   builtInDisplayGeometry?: DynamicIslandGeometry | undefined;
   agentDock?: AgentDockSettingsModel | undefined;
   servers?: readonly ServerSummary[];
@@ -122,10 +120,6 @@ export interface SettingsModalProps {
   billingApi?: BillingDesktopApi;
   referralApi?: ReferralDesktopApi | undefined;
   licenseApi?: LicenseDesktopApi | undefined;
-  creditsApi?: CreditsDesktopApi | undefined;
-  creditsChanges?: number | undefined;
-  onCreditsChange?: ((credits: CreditsState) => void) | undefined;
-  onBuyCredits?: ((serverId: string | null) => void) | undefined;
   onContactUs?: (() => void) | undefined;
   hostedServersApi?: HostedServersDesktopApi | undefined;
   onAddHostedServer?: (() => void) | undefined;
@@ -133,8 +127,6 @@ export interface SettingsModalProps {
   liveVoiceAccount?: LiveVoiceAccountChoice | undefined;
   onConnectCodex?: (() => void) | undefined;
   hostedServerDeleteRequest?: { serverId: string; nonce: number } | null;
-  mobileInstallRequest?: MobileInstallRequest | null;
-  onMobileInstallRequestHandled?: (() => void) | undefined;
   onTestNotification?: () => void | Promise<void>;
   onOpenNotificationSettings?: () => void | Promise<void>;
   restoreFocusTarget?: HTMLElement | null;
@@ -198,8 +190,11 @@ export function SettingsModal(props: SettingsModalProps) {
     },
   );
   const agentDockShown = () =>
-    settingsTabShown("agent-dock", { platform: props.appInfo?.platform, chatWindow: props.chatWindow === true }) &&
-    props.agentDock !== undefined;
+    settingsTabShown("agent-dock", {
+      platform: props.appInfo?.platform,
+      chatWindow: props.chatWindow === true,
+      localAccount: props.localAccount === true,
+    }) && props.agentDock !== undefined;
   createEffect(
     () => activeTab() === "proactivity" && !props.followUpSettings,
     (unavailable) => {
@@ -213,6 +208,7 @@ export function SettingsModal(props: SettingsModalProps) {
           platform: props.appInfo?.platform,
           chatWindow: props.chatWindow === true,
           proactivity: props.followUpSettings !== undefined,
+          localAccount: props.localAccount === true,
         }) &&
         (item.value !== "agent-dock" || props.agentDock !== undefined),
     );
@@ -471,8 +467,6 @@ export function SettingsModal(props: SettingsModalProps) {
                   }
                   canRevokeDevice={Boolean(props.onRevokeMobileConnectedDevice)}
                   canSetRoute={Boolean(props.onSetRemoteNetworkRoute)}
-                  installRequest={props.open ? props.mobileInstallRequest : null}
-                  onInstallRequestHandled={props.onMobileInstallRequestHandled}
                 />
               );
             }}

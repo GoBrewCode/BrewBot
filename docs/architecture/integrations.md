@@ -20,21 +20,21 @@ computer of the user who signs in. A sign-in uses one of these kinds:
 
 | Kind | Example | On this computer | On a joined server |
 | --- | --- | --- | --- |
-| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
+| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/sign-in/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
 | Device code | Codex (`codex-device`), Grok, Cline, Kimi, Muse, the GitHub connector | The user types a short code on the provider's page. Nothing comes back to BrewBot. | The host starts it and the client shows the code (`providers-v1` to `providers-v5`; Kimi `providers-v8` only). Muse: the relay opens its device page with no callback. GitHub: `connectors-v1`. |
 | Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into BrewBot. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
 | CLI-owned browser login | Claude (`auth login`), Codex, Gemini (`acp-authenticate`) | The provider's CLI opens the browser and takes its own callback. | The relay (`provider/start`): the host captures the page, and the client sends the callback query to the CLI's listener on the host. Grok, Cursor and Cline: a code kind. Mistral: the host takes the page from Vibe (`acp-delegated`) and the client shows it as a link (`providers-v8` with `mistral-code-sign-in-v1`). |
 | Deep link | Slack, Discord (`openbot://slack-workspace`, `openbot://discord-guild`), MCP fallback (`openbot://mcp-auth`) | A hosted page ends in an `openbot://` link, which reaches only the computer that opened it. | Slack and Discord: `connectors-v1`. The client sends the sealed grant on to the host that started the install. The browser client gets the grant from a return page of its own origin (`web-messaging-install.ts`). |
-| Terminal | Pi | BrewBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts)). | Sign in on the host. |
+| Terminal | Pi | BrewBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/providers/provider-terminal-login.ts)). | Sign in on the host. |
 | Key or local session | API keys, 1Password, Bitwarden, Proton Pass | The user types a key or gives a CLI session. Proton Pass also signs in on Proton's web page. | Keys go to the host over the encrypted channel. Vault approval stays on the host. A Bitwarden session key works only on the computer that made it; a joined server gets an API key and the master password. Proton Pass: `password-managers-v1`; the client opens the host's sign-in page. |
 
 The sign-in kinds of providers are in `ProviderSignIn` and `ProviderCodeSignIn` in
-[`provider-drivers.ts`](../../src/backend/provider-drivers.ts). The kinds of applications are the
+[`provider-drivers.ts`](../../src/backend/providers/provider-drivers.ts). The kinds of applications are the
 `auth` kinds of a catalog entry: `link`, `key` and `local`.
 
 ### How an MCP sign-in renews and ends
 
-`McpOAuth` ([`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)) renews a token
+`McpOAuth` ([`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)) renews a token
 before a thread start or a test, with no browser. The renewal calls `refreshAuthorization` of the
 SDK, not `auth()`, so it never registers a new client. The answer of the token endpoint sets what
 stays:
@@ -112,7 +112,7 @@ Run `bun run test:mcp-member-access` to check these rules on a real host.
 ### Who gets each MCP server
 
 A host with `mcp-access-v1` keeps one entry for each MCP server in
-[`mcp-access-store.ts`](../../src/main/mcp-access-store.ts), a preference file with no migration.
+[`mcp-access-store.ts`](../../src/main/mcp/mcp-access-store.ts), a preference file with no migration.
 
 | Part | Rule |
 | --- | --- |
@@ -147,7 +147,7 @@ list hold 100 rows when both peers send it. The rows and the requests keep their
 ### How an agent reaches a signed-in MCP server
 
 An agent never gets an OAuth token. `McpGateway.endpoint` gives a provider a route of
-`McpOAuthProxy` ([`mcp-oauth-proxy.ts`](../../src/backend/mcp-oauth-proxy.ts)) for each http row
+`McpOAuthProxy` ([`mcp-oauth-proxy.ts`](../../src/backend/mcp/mcp-oauth-proxy.ts)) for each http row
 that has a sign-in on this computer, or a sign-in that the server ended, and no `Authorization`
 header that the user typed. The GitHub row keeps its own proxy. Other rows, stdio rows and the Test
 probe are not changed.
@@ -158,7 +158,7 @@ probe are not changed.
 | Bearer | An HMAC of the route and the agent segment with the proxy secret. A bearer opens one route for one agent only. It is compared with `timingSafeEqual` and registered for redaction. |
 | Identity | The `clientInfo` of each `initialize` becomes `{ name: "openbot", title: "<agent name> (BrewBot)", version, websiteUrl }`; the name is read at each `initialize`, so a rename shows in the next session. With no known agent the title is `BrewBot`. `User-Agent` is `BrewBot/<version>` unless the row sets one. A body that is not JSON, is a batch, or is larger than 64 KiB goes through unchanged. |
 | Approval forms | For an agent whose provider is OpenCode, the proxy removes `elicitation` from the `capabilities` of `initialize` and from the `io.modelcontextprotocol/clientCapabilities` of each request's `_meta`, also in a batch. OpenCode up to 2.5.1 and its dev builds of 2026-12-14 offer forms but keep a server's form away from BrewBot (the form gets the session `"global"`), so a call that needs approval (Google Calendar `delete_event`) waited until the turn stopped (#30817, anomalyco/opencode#66682). Without the offer the server refuses at once. A refusal for approval in the answer to a tool call (a JSON-RPC error whose `data.requiredCapabilities` has `elicitation`, or an error result with Google's "requires user confirmation" or `CONFIRMATION_REQUIRED` text) becomes `error.backend.mcpApprovalUnavailable`, in a JSON or an event-stream answer. The provider and the OpenCode version are read at each request. |
-| Approval forms: end of the filter | `OPENCODE_SENDS_MCP_FORMS_SINCE` in `src/backend/mcp-approval-filter.ts` is `null`: no tested OpenCode release sends these forms, so the filter applies to every version. When a release does, run `OPENCODE_CLI=<that binary> OPENCODE_REQUIRE_FORMS=1 bun run test:opencode-mcp-approval`; it checks that the approval request reaches BrewBot and that approve, decline and Stop end the call. When it passes, set the constant to that version. Then the filter applies only to an older version, and to a version that BrewBot cannot read (unknown, not `x.y.z`, or a dev build, which reads as `0.0.0`). |
+| Approval forms: end of the filter | `OPENCODE_SENDS_MCP_FORMS_SINCE` in `src/backend/mcp/mcp-approval-filter.ts` is `null`: no tested OpenCode release sends these forms, so the filter applies to every version. When a release does, run `OPENCODE_CLI=<that binary> OPENCODE_REQUIRE_FORMS=1 bun run test:opencode-mcp-approval`; it checks that the approval request reaches BrewBot and that approve, decline and Stop end the call. When it passes, set the constant to that version. Then the filter applies only to an older version, and to a version that BrewBot cannot read (unknown, not `x.y.z`, or a dev build, which reads as `0.0.0`). |
 | Refused with 403 | A `Host` that is not `127.0.0.1:<port>` or `localhost:<port>`, an unknown path, a wrong bearer. |
 | Upstream | The row's URL and its headers, with the current token. The provider's `Authorization` and cookies are not sent. Only same-origin 307 and 308 redirects are followed, at most 3. |
 | Server answers 401 | One `McpOAuth.refreshAccessToken`, then one retry with the new token. |
@@ -229,20 +229,20 @@ POST complete {flowId, query} ----------------> check state, give code to McpOAu
 | Part | File |
 | --- | --- |
 | Frozen wire contract | [`packages/contracts/src/team-protocol/sign-in-relay-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-v1.ts) |
-| Host flows (single use, expiry, member, state) | [`src/main/sign-in-relay-host.ts`](../../src/main/sign-in-relay-host.ts) |
+| Host flows (single use, expiry, member, state) | [`src/main/sign-in/sign-in-relay-host.ts`](../../src/main/sign-in/sign-in-relay-host.ts) |
 | Host route (`requireAdmin` on every route) | [`src/main/team-api/route-sign-in-relay.ts`](../../src/main/team-api/route-sign-in-relay.ts) |
-| Host sign-in with no tab (`"relay"` mode) | [`src/main/host-sign-in-pages.ts`](../../src/main/host-sign-in-pages.ts), [`src/main/mcp-host-sign-ins.ts`](../../src/main/mcp-host-sign-ins.ts) |
-| Client flow (listen, open, complete, paste) | [`src/main/sign-in-relay-client.ts`](../../src/main/sign-in-relay-client.ts) |
-| Loopback listener checks (Host, method, path) | [`src/main/loopback-callback-server.ts`](../../src/main/loopback-callback-server.ts) |
+| Host sign-in with no tab (`"relay"` mode) | [`src/main/sign-in/host-sign-in-pages.ts`](../../src/main/sign-in/host-sign-in-pages.ts), [`src/main/sign-in/mcp-host-sign-ins.ts`](../../src/main/sign-in/mcp-host-sign-ins.ts) |
+| Client flow (listen, open, complete, paste) | [`src/main/sign-in/sign-in-relay-client.ts`](../../src/main/sign-in/sign-in-relay-client.ts) |
+| Loopback listener checks (Host, method, path) | [`src/main/sign-in/loopback-callback-server.ts`](../../src/main/sign-in/loopback-callback-server.ts) |
 | Desktop IPC (`servers:mcp:sign-in-relay`, `servers:mcp:open-sign-in-relay`, `servers:mcp:complete-sign-in-relay`) | [`src/main/ipc/mcp-server-handlers.ts`](../../src/main/ipc/mcp-server-handlers.ts) |
 | Hosted return pages (`/mcp-sign-in/web`, `/mcp-sign-in/app`) | [`apps/auth-api/src/routes/mcp-sign-in/`](../../apps/auth-api/src/routes/mcp-sign-in/) |
-| Address pasted in a chat (`test_mcp_server` `signInAddress`) | `McpOAuth.finishSignInAddress` in [`src/backend/mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts) |
+| Address pasted in a chat (`test_mcp_server` `signInAddress`) | `McpOAuth.finishSignInAddress` in [`src/backend/mcp/mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts) |
 | Paste dialog | `McpSignInRelayDialog` in [`packages/ui/src/features/settings/McpSignInPage.tsx`](../../packages/ui/src/features/settings/McpSignInPage.tsx) |
 | Browser client (paste only) | [`src/renderer/src/features/web-client/web-server-settings.ts`](../../src/renderer/src/features/web-client/web-server-settings.ts) |
 | Marketplace | [`src/renderer/src/features/settings/marketplace-controller.ts`](../../src/renderer/src/features/settings/marketplace-controller.ts), [`web-marketplace.ts`](../../src/renderer/src/features/web-client/web-marketplace.ts) |
-| Provider page capture on the host (`BROWSER` command, ACP link) | [`src/backend/agent/browser-capture.ts`](../../src/backend/agent/browser-capture.ts), [`src/main/provider-host-sign-ins.ts`](../../src/main/provider-host-sign-ins.ts) |
+| Provider page capture on the host (`BROWSER` command, ACP link) | [`src/backend/agent/browser-capture.ts`](../../src/backend/agent/browser-capture.ts), [`src/main/sign-in/provider-host-sign-ins.ts`](../../src/main/sign-in/provider-host-sign-ins.ts) |
 | Provider Connect on a joined server | [`src/main/ipc/provider-admin-handlers.ts`](../../src/main/ipc/provider-admin-handlers.ts), [`web-provider-relay.ts`](../../src/renderer/src/features/web-client/web-provider-relay.ts) |
-| Agent links (`agent:open-message-link`, `agent:paste-message-link`, `agent:cancel-message-link`) | [`src/main/message-link-relay.ts`](../../src/main/message-link-relay.ts), [`web-message-link-relay.ts`](../../src/renderer/src/features/web-client/web-message-link-relay.ts) |
+| Agent links (`agent:open-message-link`, `agent:paste-message-link`, `agent:cancel-message-link`) | [`src/main/remote-servers/message-link-relay.ts`](../../src/main/remote-servers/message-link-relay.ts), [`web-message-link-relay.ts`](../../src/renderer/src/features/web-client/web-message-link-relay.ts) |
 
 ### How the client takes the callback
 
@@ -326,21 +326,21 @@ other places.
    other fields. The table uses `satisfies Record<AgentProviderId, ...>`, so a missing row does not
    compile. Do not add to `AGENT_IDS_RESERVED_AT_RELEASE`: it is frozen.
 2. **Driver.** Add a row to `BUILT_IN_PROVIDER_DRIVERS` in
-   [`src/backend/provider-drivers.ts`](../../src/backend/provider-drivers.ts). Choose the sign-in:
+   [`src/backend/providers/provider-drivers.ts`](../../src/backend/providers/provider-drivers.ts). Choose the sign-in:
    - `signIn`: `browser`, `cli-command`, `external`, `terminal`, `muse-device` or `acp-authenticate`.
    - `codeSignIn` (optional): `codex-device`, `muse-device`, or `cli` with flow `device`, `paste`
      or `link`. A code sign-in is what lets a joined server sign in today.
    The dispatch is `#signIn` and `#startProviderCode` in
    [`provider-runtime.ts`](../../src/backend/agent/provider-runtime.ts). Reuse the helpers:
-   [`acp-sign-in.ts`](../../src/backend/acp-sign-in.ts),
+   [`acp-sign-in.ts`](../../src/backend/providers/acp/acp-sign-in.ts),
    [`cli-code-login.ts`](../../src/backend/agent/cli-code-login.ts),
    [`codex-login.ts`](../../src/backend/agent/codex-login.ts) and
-   [`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts).
-3. **Backend.** `resolve<X>Cli` in `src/backend/cli.ts`, the state paths in
-   `src/backend/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
+   [`provider-terminal-login.ts`](../../src/backend/providers/provider-terminal-login.ts).
+3. **Backend.** `resolve<X>Cli` in `src/backend/providers/cli.ts`, the state paths in
+   `src/backend/processes/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
    `src/backend/agent/provider-diagnostics.ts`.
 4. **Managed runtime** (when BrewBot installs the CLI): `native-runtime.lock.json`,
-   `scripts/agent-runtime-lock.ts`, and `src/main/provider-runtime-descriptors.ts`,
+   `scripts/agent-runtime-lock.ts`, and `src/main/providers/provider-runtime-descriptors.ts`,
    `provider-runtime-releases.ts` and `provider-runtime-manager.ts`.
 5. **Contracts and preload.** The `AgentAuthState` arm in `ipc-agent-status.ts`, then
    `src/preload/agent-decoding.ts`. A managed runtime also needs its line in
@@ -398,7 +398,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
 2. Each app has a `server`: `http` with a `url`, or `stdio` with a `command` and `args`. Its `auth`
    names how the user connects:
    - `link`: a browser sign-in. BrewBot is the OAuth client (`McpOAuth` in
-     [`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)): discovery, dynamic
+     [`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)): discovery, dynamic
      registration or a client metadata document, PKCE and refresh. The tokens stay in encrypted
      storage. No bridge program.
    - `key`: one or two fields that go into a `header` (http) or an `env` value (stdio).
@@ -407,7 +407,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
    A `stdio` app that drives Apple apps through AppleScript lists them in `macAutomation`
    (`calendar`, `contacts`, `mail`, `notes`, `reminders`, `messages`, `safari`). On a Mac that runs
    the server, the listing page can then ask macOS for each app at install
-   ([`mac-automation.ts`](../../src/main/mac-automation.ts)). The mobile copy leaves the field out.
+   ([`mac-automation.ts`](../../src/main/platform/mac/mac-automation.ts)). The mobile copy leaves the field out.
 3. Never put a secret in the catalog. The user types it in the connect dialog.
 4. Build and check the generated files:
    ```sh
@@ -448,7 +448,7 @@ loopback address has another port, and a server that compares ports refuses it.
 
 A server that registers only the clients it approved, and that approved BrewBot's own app, gets a
 **built-in client** (`BUILT_IN_MCP_CLIENTS` in
-[`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)), chosen by the MCP server
+[`mcp-oauth-provider.ts`](../../src/backend/mcp/mcp-oauth-provider.ts)), chosen by the MCP server
 address and the issuer that discovery finds. Both must match: any server can name an issuer in its
 metadata, and the token goes to the server that asked for it. Meta Ads (`https://www.facebook.com/ads`) is one: its registration endpoint answers
 "Dynamic registration is not available for this client", and it refuses every `http` redirect,
@@ -466,10 +466,10 @@ App Review puts the app in Live mode. `bun run test:mcp-sign-in-https-relay` che
 the relay, and that another server that names Meta's issuer does not get the app.
 
 The one exception is Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar). BrewBot brings its
-own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/google-mcp-sign-in.ts)):
+own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/mcp/google-mcp-sign-in.ts)):
 `GOOGLE_MCP_SCOPES` names each server URL and its scopes, and the smoke skips the registration check
 for these URLs. A Google server with no sign-in app that the user saved gets the BrewBot app. The
-client ID is public ([`google-token-broker.ts`](../../src/main/google-token-broker.ts)); the client
+client ID is public ([`google-token-broker.ts`](../../src/main/mcp/google-token-broker.ts)); the client
 secret is only in Signal. So the code exchange and the refresh go to Signal
 (`POST /v1/google/oauth/token`, with the host's remote ticket), which adds the secret and returns
 Google's answer. The tokens stay on the host, and the MCP traffic goes to Google directly. Before
@@ -494,7 +494,7 @@ do not ask for a sign-in. An account with its own sign-in app keeps the usual ne
 `bun scripts/mcp-google-scope-refusal-e2e.ts` checks both refusal paths.
 
 All accounts that use the BrewBot app share the daily quota of that project, and Google bills each
-call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/google-mcp-usage.ts) gives each
+call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/mcp/google-mcp-usage.ts) gives each
 account with the BrewBot app a number of units a day for each Google server, counted on the host and
 reset at midnight Pacific time, as Google does. Gmail `search_threads` and `list_drafts` count 10,
 as at Google; other tools count 1. The sign-in proxy and `McpGateway.callTool` answer a call over
@@ -520,7 +520,7 @@ request again without it. A plan change takes effect with the next host ticket (
 next token request. `bun run test:mcp-google-broker` checks this with a real Signal.
 
 Gmail, Calendar and Drive are the Google servers that Google bills. For them, a host that has
-[`google-apps-allowance.ts`](../../src/main/google-apps-allowance.ts) uses a monthly meter in place of
+[`google-apps-allowance.ts`](../../src/main/mcp/google-apps-allowance.ts) uses a monthly meter in place of
 the daily one: `GoogleMcpUsage.useAppsMeter`. The counts use the same rule (a Gmail search counts 10).
 Each server gets `GOOGLE_APPS_FREE_CALLS` (5,000) calls each UTC month, then 1 credit for each
 `GOOGLE_APPS_CALLS_PER_CREDIT` (50) calls (`packages/contracts/src/google-apps-usage.ts`). The host
@@ -582,8 +582,8 @@ reply carries the refusal there.
 
 Two BrewBot tools use the Gmail REST API (`gmail.googleapis.com`) with the token of the Gmail MCP
 sign-in, on the host, so they also work on a joined server: `send_gmail_draft`
-([`gmail-drafts.ts`](../../src/backend/gmail-drafts.ts)) and `save_gmail_attachments`
-([`gmail-attachments.ts`](../../src/backend/gmail-attachments.ts)). Before it reads a token for an
+([`gmail-drafts.ts`](../../src/backend/email-drafts/gmail-drafts.ts)) and `save_gmail_attachments`
+([`gmail-attachments.ts`](../../src/backend/email-drafts/gmail-attachments.ts)). Before it reads a token for an
 attachment, the host checks that the agent has access to that Gmail account. The tool reads a
 thread or, if no thread has the ID, a message. It saves up to 10 files and 50 MB in `email-files/`
 in the agent's workspace. Each call also limits separate attachment downloads to 10 requests and
@@ -634,7 +634,7 @@ Connect opens a wizard (`packages/ui/src/features/marketplace/T3CodeConnect.tsx`
 1. **Where it runs.** "This computer" is the computer that runs the host. The host reads
    `$T3CODE_HOME/userdata/server-runtime.json` (default `~/.t3`), which a running T3 Code writes,
    and gives its loopback `origin` plus `/mcp` when its `pid` is alive
-   (`src/main/t3-code-finder.ts`, IPC `t3-code:find`, Team API `POST /v1/admin/t3-code/find` with
+   (`src/main/providers/t3-code-finder.ts`, IPC `t3-code:find`, Team API `POST /v1/admin/t3-code/find` with
    `t3-code-v1`, admin only). "Another computer" takes a pasted MCP URL. It must be https, or http on
    a loopback address: the MCP OAuth client refuses plain http on a network address.
 2. **Sign in.** The normal MCP sign-in dialog, with the wizard's step bar. T3 Code approves BrewBot
@@ -654,13 +654,13 @@ capability (`packages/contracts/src/team-protocol/outlook-mcp-v1.ts`). Desktop, 
 mobile show them when the target host is local or advertises `outlook-mcp-v1`, so older hosts keep
 working without broken listings.
 
-The host handles both MCP endpoints in process (`src/backend/microsoft-graph-mcp.ts`), routed from
+The host handles both MCP endpoints in process (`src/backend/mcp/microsoft-graph-mcp.ts`), routed from
 `McpOAuthProxy` and `mcp-probe.ts`, and calls Microsoft Graph (`https://graph.microsoft.com/v1.0`)
 directly with the signed-in user's token. No third-party bridge process is started and no mail or
 calendar traffic goes through BrewBot servers.
 
 Sign-in uses Microsoft Entra ID (`https://login.microsoftonline.com/common/v2.0`) through `McpOAuth`
-(`src/backend/microsoft-mcp-sign-in.ts`), so one flow supports both personal Outlook.com accounts
+(`src/backend/mcp/microsoft-mcp-sign-in.ts`), so one flow supports both personal Outlook.com accounts
 and work or school Microsoft 365 accounts without requiring a Copilot license:
 
 - `McpOAuth` serves synthetic protected-resource metadata for the two built-in URLs, matches Entra
@@ -674,7 +674,7 @@ and work or school Microsoft 365 accounts without requiring a Copilot license:
 - Joined servers use the existing `mcp-sign-in-v1`, `mcp-sign-in-app-v1`, `mcp-access-v1`,
   `sign-in-relay-v1` and hosted return routes without new Team API endpoints.
 - Outlook Mail exposes no direct send tool: agents write or edit drafts and call
-  `openbot.send_outlook_draft` (`src/backend/outlook-drafts.ts`), which displays the Send
+  `openbot.send_outlook_draft` (`src/backend/email-drafts/outlook-drafts.ts`), which displays the Send
   confirmation card and sends the draft through Microsoft Graph only after owner or admin approval
   and only when the draft's `changeKey` has not changed.
 
@@ -687,12 +687,12 @@ state on each of them.
 
 | Connector | Service | Sign-in | Contract |
 | --- | --- | --- | --- |
-| GitHub | [`github-connector-service.ts`](../../src/main/github-connector-service.ts), `github-device-flow.ts` | Device flow of a GitHub App with only the public client ID | `ipc-github-connector.ts`; joined server: `connectors-v1` GitHub routes |
+| GitHub | [`github-connector-service.ts`](../../src/main/github/github-connector-service.ts), `github-device-flow.ts` | Device flow of a GitHub App with only the public client ID | `ipc-github-connector.ts`; joined server: `connectors-v1` GitHub routes |
 | Slack | `src/backend/messaging/slack/` | Hosted OAuth in the account Worker, which ends in `openbot://slack-workspace` with a sealed grant | `slack-workspace-grant.ts`, `ipc-messaging.ts` |
 | Discord | `src/backend/messaging/discord/` | The same, with `openbot://discord-guild` | `discord-guild-grant.ts`, `ipc-messaging.ts` |
 | Telegram | `src/backend/messaging/telegram/` | A one-use link code in a `t.me` link. No OAuth | `telegram-app.ts`, `ipc-messaging.ts` |
-| 1Password | [`onepassword-connector-service.ts`](../../src/main/onepassword-connector-service.ts) | The user's `op` session creates a read-only service account, or the user pastes a token | `ipc-onepassword-connector.ts`; joined server: `onepassword-connector-v1` (token only) |
-| Bitwarden | [`bitwarden-connector-service.ts`](../../src/main/bitwarden-connector-service.ts) | A `bw` session key, kept in memory only; a joined server signs in with an API key and the master password | `ipc-bitwarden-connector.ts`; joined server: `bitwarden-connector-v1` |
+| 1Password | [`onepassword-connector-service.ts`](../../src/main/password-managers/onepassword-connector-service.ts) | The user's `op` session creates a read-only service account, or the user pastes a token | `ipc-onepassword-connector.ts`; joined server: `onepassword-connector-v1` (token only) |
+| Bitwarden | [`bitwarden-connector-service.ts`](../../src/main/password-managers/bitwarden-connector-service.ts) | A `bw` session key, kept in memory only; a joined server signs in with an API key and the master password | `ipc-bitwarden-connector.ts`; joined server: `bitwarden-connector-v1` |
 | Proton Pass | [`proton-pass-driver.ts`](../../src/main/password-managers/proton-pass-driver.ts) | A web sign-in in a temporary `pass-cli` session makes an agent access key, or the user pastes one | `ipc-password-managers.ts`; joined server: `password-managers-v1` |
 
 To add a connector:
@@ -739,7 +739,7 @@ and Telegram:
 - **Slack and Discord**: the host answers the install page and a `nonce`, and opens nothing. The
   client opens the page. The install ends in an `openbot://` link on the client, with a grant that is
   sealed to a one-use key of the host. `RelayedMessagingInstalls`
-  ([`relayed-messaging-installs.ts`](../../src/main/relayed-messaging-installs.ts)) sends the grant
+  ([`relayed-messaging-installs.ts`](../../src/main/remote-servers/relayed-messaging-installs.ts)) sends the grant
   with `messagingComplete` only to the server whose install this computer opened, and only once. The
   client cannot open the grant.
 - **Telegram**: the client opens the `t.me` link. There is no callback.
@@ -946,13 +946,13 @@ user removes it there.
 
 The Crypto tab of the Vault connects one NEAR Intents agent account (Agent API, SDK
 `@near-intents-agent-api/sdk`) for agent payments. Main owns it:
-[`near-wallet-service.ts`](../../src/main/near-wallet-service.ts) and
-[`near-wallet-store.ts`](../../src/main/near-wallet-store.ts). The renderer, the backend and the
+[`near-wallet-service.ts`](../../src/main/wallets/near-wallet-service.ts) and
+[`near-wallet-store.ts`](../../src/main/wallets/near-wallet-store.ts). The renderer, the backend and the
 agent processes never get the partner key, the grant token or a signature.
 
 - **Owner.** A passkey. BrewBot does not support an EVM wallet owner. Each owner action (register, create, grant, budget, freeze,
   unfreeze, auto-pay, a vote on a payment) opens `/near/sign` of the account service in the system
-  browser ([`near-wallet-signing.ts`](../../src/main/near-wallet-signing.ts)). The request is in the
+  browser ([`near-wallet-signing.ts`](../../src/main/wallets/near-wallet-signing.ts)). The request is in the
   URL fragment, which no server gets. The page returns the signature with
   `openbot://near-signature?nonce=…&data=…`; a development build uses a loopback listener. Main takes
   only the result of the one waiting nonce (32 random bytes, used once) and checks its shape and the
@@ -969,7 +969,7 @@ agent processes never get the partner key, the grant token or a signature.
   signing page is ready (or after 60 s). The client then asks `signing-page` and opens it in its own
   browser:
   - **Desktop client:** `returnTo: "app"`. The page returns `openbot://near-signature`, and
-    [`relayed-near-signatures.ts`](../../src/main/relayed-near-signatures.ts) sends it to the server
+    [`relayed-near-signatures.ts`](../../src/main/remote-servers/relayed-near-signatures.ts) sends it to the server
     that gave that nonce.
   - **Web client:** `returnTo: "web"`. The page opens `/near/signed` on the BrewBot site, which gives
     the result to the open `/app` tab through a `BroadcastChannel` (`openbot:near-signature`). That
@@ -1014,11 +1014,11 @@ Team API adapters stay while a release in the support window speaks them (see [T
    capabilities and their lists are full, so only a protocol 10 peer sends or gets a new capability.
 5. **Host route.** Add `src/main/team-api/route-<name>.ts`. Return `"unmatched"` for other paths,
    refuse with `400` when the capability is off, and call `requireAdmin` for admin routes. Register
-   it in `TeamApiServer.#handle` in [`team-api-server.ts`](../../src/main/team-api-server.ts), and
+   it in `TeamApiServer.#handle` in [`team-api-server.ts`](../../src/main/team-api/team-api-server.ts), and
    advertise the capability in `#protocolSupport` only when its dependency is present. Add the
    dependency type to [`team-api/dependencies.ts`](../../src/main/team-api/dependencies.ts), and
    create it in [`application-services.ts`](../../src/main/application-services.ts), which passes it
-   through [`host-service.ts`](../../src/main/host-service.ts).
+   through [`host-service.ts`](../../src/main/host/host-service.ts).
 6. **Client gate.** Add the capability to the explicit list in `serverSupportsCapability`
    ([`server-capabilities.ts`](../../src/renderer/src/features/servers/server-capabilities.ts)), so
    an older host that never sent it is not given the benefit of the doubt. In main, gate with
@@ -1132,7 +1132,7 @@ Chrome extension (`client-browser-v1`, `packages/contracts/src/team-protocol/cli
 The extension is a remote client, so no new data channel is necessary:
 
 - **Presence.** The extension sends `POST /v1/client-browser/presence` (`{ sharing, tabs }`, at most 50
-  tabs) when sharing starts or changes, and every 30 s. `ClientBrowserHub` (`src/main/client-browser-hub.ts`)
+  tabs) when sharing starts or changes, and every 30 s. `ClientBrowserHub` (`src/main/browser/client-browser-hub.ts`)
   keeps it per member and logical session. It ends at `sharing: false`, when the last event connection
   of the session closes (`team-api-server.ts`), or after 75 s with no presence. The newest session of a
   member that started to share gets the commands.
@@ -1303,9 +1303,9 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   id and name. The default name is the first label of the host name (on macOS, hyphens become spaces).
   The "Computer name" field under the setting renames it (1 to 80 characters, spaces collapsed); an
   empty field goes back to the default name.
-- **Presence.** `ClientComputerClient` (`src/main/client-computer-client.ts`) sends
+- **Presence.** `ClientComputerClient` (`src/main/computer-use/client-computer-client.ts`) sends
   `POST /v1/client-computer/presence` (`{ sharing, computer: { id, name, platform, home, shell, access } }`)
-  when the setting changes, and every 30 s. `ClientComputerHub` (`src/main/client-computer-hub.ts`) keeps
+  when the setting changes, and every 30 s. `ClientComputerHub` (`src/main/computer-use/client-computer-hub.ts`) keeps
   it per member and logical session, with the same end rules as `ClientBrowserHub`: `sharing: false`, the
   last event connection of the session closes and does not come back in 10 s, or 75 s with no presence.
   A member can share more than one computer. The hub lists them newest first, one per computer id, and
@@ -1353,7 +1353,7 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   tools, or the input schema of one tool, with no approval; `computer_use` sends `{ tool, arguments }`
   (a name of at most 64 characters, arguments of at most 200,000 characters as JSON) and needs the
   same approval as the other actions. The host refuses both with "not shared" for a computer without
-  the flag, because an older desktop cannot decode them. The desktop (`src/main/client-computer-use.ts`)
+  the flag, because an older desktop cannot decode them. The desktop (`src/main/computer-use/client-computer-use.ts`)
   sends the call through the tap socket of the agent session `remote:<serverId>:<agentId>`, so the
   member sees the agent cursor, the rim glow and the agent name and color (`agentColor` in the command
   event) as for a local agent. In "Ask" mode, "Allow" covers one call, and "Always allow this agent"

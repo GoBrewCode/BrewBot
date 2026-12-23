@@ -990,7 +990,7 @@ How the apps use it:
   (`null` for none or an unknown surface). `GET /v1/mobile/features` has the same field for the phone
   platform.
 - A packaged desktop app or server asks 15 seconds after start and every 6 hours
-  (`src/main/required-update.ts`). Below the minimum, the desktop app shows **Update required** in
+  (`src/main/updates/required-update.ts`). Below the minimum, the desktop app shows **Update required** in
   place of the workspace. The update downloads and installs when the agents are idle
   (`RequestedUpdate`: agent turns, routines, browser control and transfers), or at once with the
   button. A server does the same without the screen. A tenant whose Host Manager manages updates, a

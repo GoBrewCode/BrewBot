@@ -15,8 +15,8 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { type ChangelogRelease, parseChangelog } from "../apps/auth-api/src/lib/changelog";
 import { APP_MINIMUM_VERSIONS } from "../apps/auth-api/src/server/app-minimum-version";
-import { RequestedUpdate } from "../src/main/requested-update";
-import { RequiredUpdate, type RequiredUpdateFetch } from "../src/main/required-update";
+import { RequestedUpdate } from "../src/main/updates/requested-update";
+import { RequiredUpdate, type RequiredUpdateFetch } from "../src/main/updates/required-update";
 import { appMinimumVersionProblems } from "./check-app-minimum-version";
 
 const logger = createBrewBotLogger("app-minimum-version-e2e");

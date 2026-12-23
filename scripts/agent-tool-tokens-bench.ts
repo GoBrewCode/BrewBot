@@ -10,12 +10,12 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { CODEX_FEATURES_CONFIG } from "../src/backend/agent/thread-lifecycle";
 import { discoverTools, visibleDynamicTools } from "../src/backend/agent/tool-catalog";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
-import { BREWBOT_BROWSER_NAMESPACE } from "../src/backend/browser-tools";
-import { claudeBrewBotTools, claudeBrowserTools } from "../src/backend/claude-client";
-import { resolveCodexCli } from "../src/backend/cli";
+import { BREWBOT_BROWSER_NAMESPACE } from "../src/backend/browser/browser-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeRecordResponse, getRecord, getString } from "../src/backend/protocol";
+import { claudeBrewBotTools, claudeBrowserTools } from "../src/backend/providers/claude/claude-client";
+import { resolveCodexCli } from "../src/backend/providers/cli";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
 import { modelStreamServer } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-tool-tokens-bench");

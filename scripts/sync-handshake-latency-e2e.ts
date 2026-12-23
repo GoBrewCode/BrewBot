@@ -12,12 +12,12 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import type { RemoteConnectSummary } from "../src/main/remote-connect-trace";
+import type { TraceSpan } from "../src/main/diagnostics/trace-file";
+import type { RemoteConnectSummary } from "../src/main/remote-servers/remote-connect-trace";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api-server";
-import type { TraceSpan } from "../src/main/trace-file";
+import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api/team-api-server";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/sync-handshake-latency-e2e");
 const APP_VERSION = "0.0.0-e2e";
@@ -91,14 +91,14 @@ globalThis.fetch = Object.assign(
   { preconnect: realFetch.preconnect },
 );
 
-const { RemoteConnectTrace } = await import("../src/main/remote-connect-trace");
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
+const { RemoteConnectTrace } = await import("../src/main/remote-servers/remote-connect-trace");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
 
 type Manager = InstanceType<typeof RemoteServerManager>;
 type HostPeer = InstanceType<typeof TeamWebRtcHostPeer>;

@@ -20,9 +20,9 @@ import {
 } from "@brewbot/contracts/ipc";
 import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
 import { matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
-import type { AgentProvider } from "../agent-client";
-import { isEncodedModelOf } from "../encoded-model-id";
-import { shortenDiagnostic } from "../stderr-diagnostics";
+import { shortenDiagnostic } from "../processes/stderr-diagnostics";
+import type { AgentProvider } from "../providers/agent-client";
+import { isEncodedModelOf } from "../providers/encoded-model-id";
 import { AgentSettingsRefused } from "./agent-settings-refused";
 import { providerLabel } from "./thread-items";
 

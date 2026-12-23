@@ -18,11 +18,11 @@ import { Effect } from "effect";
 import { automaticApiReference } from "../src/backend/agent/api-reference";
 import type { AgentClientFactory } from "../src/backend/agent/provider-runtime";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { ClaudeCliInfo } from "../src/backend/cli";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
-import type { ReadProviderHistory } from "../src/backend/provider-history";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import type { ClaudeCliInfo } from "../src/backend/providers/cli";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
+import type { ReadProviderHistory } from "../src/backend/providers/provider-history";
 import { completeLines } from "./complete-lines";
 import { referenceTask, telegramPage } from "./provider-fakes/api-reference";
 
@@ -53,15 +53,15 @@ mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { ClaudeAgentClient } = await import("../src/backend/claude-client");
+const { ClaudeAgentClient } = await import("../src/backend/providers/claude/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { CODEX_PLACEHOLDER_COMMAND, codexMcpServerKey } = await import("../src/backend/mcp-provider-shapes");
+const { CODEX_PLACEHOLDER_COMMAND, codexMcpServerKey } = await import("../src/backend/mcp/mcp-provider-shapes");
 const { CURRENT_MESSAGE_SEPARATOR, HANDOFF_START } = await import("../src/backend/agent/delivery-content");
-const { localSkillLearner } = await import("../src/main/local-skill-learner");
-const { LocalSkillLibrary } = await import("../src/main/local-skill-library");
-const { SkillMarketplaceService } = await import("../src/main/skill-marketplace-service");
+const { localSkillLearner } = await import("../src/main/skills/local-skill-learner");
+const { LocalSkillLibrary } = await import("../src/main/skills/local-skill-library");
+const { SkillMarketplaceService } = await import("../src/main/skills/skill-marketplace-service");
 
 const GROUP_CHILD = `const socket = require("node:net").connect(${JSON.stringify(groupSocket)});
 socket.on("error", () => process.exit(1));

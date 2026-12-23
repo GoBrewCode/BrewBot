@@ -25,7 +25,7 @@ import {
 } from "@brewbot/contracts/team-protocol/vault-v4";
 import { isFixedSourceText, sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { decodeVaultSaveInput, decodeVaultSecretRequest } from "../vault-inputs";
+import { decodeVaultSaveInput, decodeVaultSecretRequest } from "../vault/vault-inputs";
 import type { TeamApiVault } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

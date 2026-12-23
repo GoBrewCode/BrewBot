@@ -8,11 +8,11 @@ import { setTimeout as delay } from "node:timers/promises";
 import type { AgentEvent, AgentPromptQuestion, ConversationSnapshot } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
-import { resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { GrokAgentClient } from "../src/backend/grok-client";
 import { getString, isRecord, PROVIDER_STOPPED_WAITING } from "../src/backend/protocol";
-import { ApprovalAutomation } from "../src/main/approval-automation-store";
+import { resolveGrokCli } from "../src/backend/providers/cli";
+import { GrokAgentClient } from "../src/backend/providers/grok-client";
+import { ApprovalAutomation } from "../src/main/agents/approval-automation-store";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/grok-mcp-elicitation-e2e");

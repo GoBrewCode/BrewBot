@@ -78,15 +78,15 @@ import { isGeneratedAgentId, isUuidV4, legacyAgentId } from "@brewbot/contracts/
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore, Stream } from "effect";
+import { automationRoot } from "./agent/automation-command";
 import { ProfileCreationRecovery } from "./agent/profile-creation-recovery";
-import { isEmptyStoredFile, isHeldTargetError, parseStoredJson, writeFileAtomically } from "./atomic-json-file";
-import { automationRoot } from "./automation-command";
 import { type BrewBotDatabase, type ProviderSession, stableThreadId } from "./brewbot-database";
 import type { AgentModelChange } from "./database/agent-roster";
-import { fsPromisesWithoutAsarArchives } from "./fs-without-asar-archives";
-import { isPathInside } from "./path-containment";
 import { isRecord } from "./protocol";
-import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
+import { isEmptyStoredFile, isHeldTargetError, parseStoredJson, writeFileAtomically } from "./storage/atomic-json-file";
+import { fsPromisesWithoutAsarArchives } from "./storage/fs-without-asar-archives";
+import { isPathInside } from "./storage/path-containment";
+import { StoredStateFailure, storedIO, storedSync } from "./storage/stored-state-effects";
 
 type StoredAgent = AgentSummary & { access: AgentAccess; computerUse: boolean };
 type PersistedStoredAgent = Omit<StoredAgent, "avatarUrl" | "provider" | "access" | "computerUse"> & {

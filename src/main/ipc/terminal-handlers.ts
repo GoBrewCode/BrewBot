@@ -8,7 +8,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import type { IpcMainInvokeEvent } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { AgentTerminals } from "../agent-terminals";
+import type { AgentTerminals } from "../agents/agent-terminals";
 import { authorizedHandler, type IpcGroupHandlers } from "./define-ipc-group";
 
 export interface TerminalIpcDependencies {

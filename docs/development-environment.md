@@ -35,7 +35,7 @@ the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
 - **The disk is full.** Each worktree that ran `bun run dev` keeps the profiles
   `BrewBot Dev wt-<hash>` and `BrewBot Dev Test Client wt-<hash>` in the application data folder,
   and nothing removes them. `<hash>` is the SHA-256 of the worktree path
-  (`developmentInstanceIdForWorktree` in `src/main/development-profile.ts`). A profile whose hash
+  (`developmentInstanceIdForWorktree` in `src/main/development/development-profile.ts`). A profile whose hash
   matches no worktree path and that no process has open is an orphan. These profiles free more
   space than removed worktrees, whose `node_modules` are clones. Ask the owner before you delete one.
 - **The computer is slow and `kernel_task`, `fseventsd` or `mds` use much CPU.** Look at memory

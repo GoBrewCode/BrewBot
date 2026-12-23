@@ -246,18 +246,6 @@ import { createLicenseStore } from "@brewbot/ui/features/billing/license-store";
 import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
 import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
-import { BuyCreditsPage } from "@brewbot/ui/features/credits/BuyCreditsPage";
-import { CreditActivitySection } from "@brewbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@brewbot/ui/features/credits/CreditsSection";
-import {
-  type CreditsMenu,
-  createCreditsStore,
-  createCreditsSummary,
-  createRailCreditMove,
-  creditsRailMenu,
-  serverCreditPayment,
-} from "@brewbot/ui/features/credits/credits-store";
-import { RailMoveCreditsDialog } from "@brewbot/ui/features/credits/MoveCreditsDialog";
 import { LeaveServerDialog } from "@brewbot/ui/features/servers/LeaveServerDialog";
 import { RestartServerDialog } from "@brewbot/ui/features/servers/RestartServerDialog";
 import type { ServerActionCallbacks } from "@brewbot/ui/features/servers/ServerActionItems";
@@ -274,7 +262,6 @@ import { type HiddenServer, ServerRail } from "@brewbot/ui/features/servers/Serv
 import type { SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import { createSettingsHostedServersStore } from "@brewbot/ui/features/settings/stores/hosted-servers-store";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
-import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
 import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import {
@@ -398,7 +385,6 @@ import { createPromptSuggestionTracker } from "../conversation/prompt-suggestion
 import { webEventRoutinesApi } from "../conversation/routine-webhooks-api";
 import { absentSentMessageIds } from "../conversation/stores/pending-send-store";
 import { trackUsageLimitShown, usageLimitAskFrom } from "../conversation/usage-limit-ask";
-import { CreditModelsProvider, createCreditModels, useCreditModels } from "../credits/credits-context";
 import { createCrmEnabled } from "../crm/crm-enabled";
 import { requestDashboardPage } from "../dashboard/dashboard-pages-store";
 import type { DashboardPort } from "../dashboard/dashboard-port";
@@ -412,8 +398,6 @@ import { createRoutineTimezonePrompt } from "../schedule/routine-timezone-prompt
 import type { ScheduleRoutine } from "../schedule/SchedulePanel";
 import { scheduleRoutinePorts } from "../schedule/schedule-routine-create";
 import { AddServerOverlay, type AddServerResume } from "../servers/AddServerOverlay";
-import { createCreditAgentsRail } from "../servers/credit-agents-rail";
-import { openCreditPrices } from "../servers/credit-prices";
 import { createHostedUpsellOffline, HostedServerUpsell } from "../servers/hosted-server-upsell-controller";
 import { mcpSignInRecord } from "../servers/mcp-servers";
 import { type HostMediaApprovalCreditsCalls, saveMediaApprovalCredits } from "../servers/media-approval-credits-store";
@@ -469,7 +453,6 @@ import type { HostPromptCacheTtlCalls } from "../settings/provider-prompt-cache"
 import type { HostPromptSuggestionsCalls } from "../settings/provider-prompt-suggestions";
 import type { HostVoiceAudioCalls } from "../settings/provider-voice-audio";
 import { createSettingsShortcut } from "../settings/settings-shortcut";
-import { createCommunityCardVisibility } from "../sidebar/community-card";
 import { createSidebarAlertCards, SidebarAlertCards } from "../sidebar/SidebarAlertCards";
 import { ServerUpgradeOffer } from "../sidebar/server-upgrade-offer";
 import { isReaderAuthor } from "../team/reader-identity";
@@ -505,14 +488,7 @@ import { createWebAgentImportCalls } from "./web-agent-import";
 import { createWebAgentThreads } from "./web-agent-threads";
 import { createWebAttachmentMedia } from "./web-attachment-media";
 import { openWebLink } from "./web-attachments";
-import {
-  createWebBillingCalls,
-  createWebCreditsCalls,
-  createWebLicenseCalls,
-  createWebReferralCalls,
-  readCreditCatalog,
-  type WebAppStart,
-} from "./web-billing";
+import { createWebBillingCalls, createWebLicenseCalls, createWebReferralCalls, type WebAppStart } from "./web-billing";
 import { webBitwardenConnectorPort } from "./web-bitwarden-connector";
 import { createWebChannelsPort } from "./web-channels-runtime";
 import { createWebChatHistory, type WebChatHistoryEntry } from "./web-chat-history";
@@ -617,15 +593,12 @@ type WebWorkspaceProps = {
 const WebAccountSettings = lazy(() => import("./WebAccountSettings"));
 
 export function WebWorkspace(props: WebWorkspaceProps) {
-  const creditModels = createCreditModels(() => readCreditCatalog(props.accountFetch));
   return (
     <PlatformProvider appInfo={WEB_APP_INFO}>
       <LayoutProvider>
-        <CreditModelsProvider models={creditModels}>
-          <WindowAmbientMotion>
-            <WebWorkspaceFrame {...props} />
-          </WindowAmbientMotion>
-        </CreditModelsProvider>
+        <WindowAmbientMotion>
+          <WebWorkspaceFrame {...props} />
+        </WindowAmbientMotion>
       </LayoutProvider>
     </PlatformProvider>
   );
@@ -976,7 +949,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     };
   };
   const [marketplaceOpen, setMarketplaceOpen] = createSignal(false);
-  const [creditsOpen, setCreditsOpen] = createSignal<{ serverId: string | null } | null>(null);
   const [hostPage, setHostPage] = createSignal<{ view: HostPageView; trigger: HTMLElement | null } | null>(null);
   const [crmConnectorsRequest, setCrmConnectorsRequest] = createSignal<string>();
   const [workflowRequest, setWorkflowRequest] = createSignal<{ serverId: string; workflowId: string }>();
@@ -1133,7 +1105,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       hiddenAgentIds: hiddenAgentIds(),
     }),
   );
-  const communityCard = createCommunityCardVisibility();
   const [messageFocusRequest, setMessageFocusRequest] = createSignal<{
     agentId: string;
     messageId: string;
@@ -1499,14 +1470,8 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     if (marketplaceOpen()) return "marketplace";
     const host = hostPage();
     if (host && server() && !blockedServer()) return host.view;
-    return creditsOpen() ? "credits" : "agents";
+    return "agents";
   });
-  createEffect(
-    () => Boolean(serverSettings.state.open || accountSettingsOpen() || marketplaceOpen() || hostPage()),
-    (otherPage) => {
-      if (otherPage) setCreditsOpen(null);
-    },
-  );
   const pageCovered = () => page() !== "agents";
   const narrowPane = (): NarrowPane => (pageCovered() ? "conversation" : mobilePane());
   const conversationHidden = () => pageCovered() || (phone() && mobilePane() === "workspace");
@@ -1516,15 +1481,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     serverSettings.setOpen(false);
     setMarketplaceOpen(false);
     setHostPage(null);
-    setCreditsOpen(null);
-  }
-  function openCredits(serverId: string | null) {
-    setMobilePane("conversation");
-    setAccountSettingsOpen(false);
-    serverSettings.setOpen(false);
-    setMarketplaceOpen(false);
-    setHostPage(null);
-    setCreditsOpen({ serverId });
   }
   function openMarketplace() {
     setMobilePane("conversation");
@@ -1872,34 +1828,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   }
   const license = createLicenseStore(() => licenseCalls, billingOpen, trackLicenseEvent);
   const referralCalls = createWebReferralCalls(props.accountFetch);
-  const creditsCalls = createWebCreditsCalls(props.accountFetch);
-  const creditModels = useCreditModels();
-  const credits = createCreditsStore(
-    () => creditsCalls,
-    () => billingOpen() || creditsOpen() !== null,
-    (state) => creditsSummary.adopt(state),
-    { activity: true },
-  );
-  const creditsSummary = createCreditsSummary(
-    () => creditsCalls,
-    () => props.accountId,
-  );
-  onCleanup(
-    workspace.onHostEvent((event) => {
-      if (event.type !== "openbot-credits-changed") return;
-      creditsSummary.refresh();
-      if (billingOpen() || creditsOpen() !== null) void credits.load();
-    }),
-  );
-  const creditWallet = createMemo(() => creditsRailMenu(creditsMenu(), shownServers(), selectServer));
-  const creditMove = createRailCreditMove(creditWallet);
-  function creditsRailAction(): (() => void) | undefined {
-    if (!creditsSummary.available()) return undefined;
-    return () => openCredits(serverCreditPayment(creditsSummary.state(), server()?.id ?? null).serverId);
-  }
-  function creditsMenu(): CreditsMenu {
-    return { state: creditsSummary.state(), onOpen: openCredits, onRefresh: creditsSummary.refresh };
-  }
   const wrapped = createWrappedController({
     serverId: () => server()?.id,
     supported: () =>
@@ -2251,22 +2179,8 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       ),
   };
   function googleAppsOptions(): ServerGoogleAppsOptions {
-    const payment = () => serverCreditPayment(creditsSummary.state(), server()?.id ?? null);
-    return {
-      calls: hostGoogleAppsUsageCalls,
-      balances: () => payment().balances,
-      onBuy: creditsSummary.available() ? () => openCredits(payment().serverId) : undefined,
-    };
+    return { calls: hostGoogleAppsUsageCalls };
   }
-  const creditAgents = createCreditAgentsRail({
-    server,
-    shown: () => creditsRailAction() !== undefined,
-    calls: hostMediaApprovalCreditsCalls,
-    asks: {
-      readMuted: () => workspace.readCreditsAskMuted(),
-      setMuted: (muted) => workspace.setCreditsAskMuted(muted),
-    },
-  });
   const hostMemoryReviewCalls: HostMemoryReviewCalls = {
     getMemoryReview: async (serverId) =>
       runTeamEffect(getHostMemoryReview(hostRequest(serverId)).pipe(Effect.mapError((error) => error.cause))),
@@ -2630,7 +2544,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     beforeOpen: () => {
       setCreating(false);
       setHostPage(null);
-      setCreditsOpen(null);
       setMessageFocusRequest(null);
     },
     canMarkRead,
@@ -3363,8 +3276,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       setDefault: setMediaApprovalDefault,
       hold: creditsHoldControls({
         agents: workspace.profiles,
-        credits: creditsMenu,
-        walletId: () => server()?.id ?? null,
         serverId: () => server()?.id,
         respond: (approval, action) =>
           workspace.respondToCreditsHold({ agentId: approval.agentId, requestId: approval.requestId, action }),
@@ -3395,8 +3306,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   );
   createEffect(
     () => workspace.state.host?.hostId,
-    (hostId, previous) => {
-      if (previous && previous !== hostId) setCreditsOpen(null);
+    () => {
       cachedRoutines.clear();
       cachedWaits.clear();
       usageReading.reset();
@@ -3792,7 +3702,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               current={railPage()}
               pinned={layout.railPinned()}
               onPinChange={layout.setRailPinned}
-              creditModels={creditModels()}
               usageRows={usageRows()}
               onRefreshUsage={refreshRailUsage}
               usagePace={{ shown: layout.usagePaceShown(), onChange: layout.setUsagePaceShown }}
@@ -3825,54 +3734,30 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 setSuggestedApp({ appId: provider, connect: false });
                 openMarketplace();
               }}
-              onCredits={creditsRailAction()}
-              creditWallet={creditWallet()}
-              onCreditMove={creditMove.open}
-              onCreditPrices={() => openCreditPrices(openWebLink)}
-              creditAgents={creditAgents.agents()}
-              onCreditAgentsChange={creditAgents.change()}
-              creditAsk={creditAgents.ask()}
-              onCreditAskChange={creditAgents.changeAsk()}
               hiddenItems={layout.railHidden()}
               onHiddenChange={layout.setRailHidden}
               onMarketplace={workspace.state.status === "online" ? openMarketplace : undefined}
               onSettings={openAccountSettings}
               server={
-                <>
-                  <ServerMenu
-                    rail
-                    serverName={workspace.state.host?.name ?? "BrewBot"}
-                    servers={shownServers()}
-                    hiddenServers={hiddenServers()}
-                    view={layout.serverView()}
-                    onViewChange={layout.setServerView}
-                    onSelect={selectServer}
-                    onAdd={() => hostedServers.openAddServer("server_rail")}
-                    addCreatesServer={hostedServers.available()}
-                    credits={creditsMenu()}
-                    wrapped={wrapped.entry()}
-                    {...serverActionCallbacks}
-                  />
-                  <Show when={creditMove.current()}>
-                    {(move) => (
-                      <RailMoveCreditsDialog
-                        calls={() => creditsCalls}
-                        credits={move().credits}
-                        server={move().server}
-                        direction={move().direction}
-                        onChange={(state) => creditsSummary.adopt(state)}
-                        onClose={creditMove.close}
-                      />
-                    )}
-                  </Show>
-                </>
+                <ServerMenu
+                  rail
+                  serverName={workspace.state.host?.name ?? "BrewBot"}
+                  servers={shownServers()}
+                  hiddenServers={hiddenServers()}
+                  view={layout.serverView()}
+                  onViewChange={layout.setServerView}
+                  onSelect={selectServer}
+                  onAdd={() => hostedServers.openAddServer("server_rail")}
+                  addCreatesServer={hostedServers.available()}
+                  wrapped={wrapped.entry()}
+                  {...serverActionCallbacks}
+                />
               }
               help={
                 <RailHelpMenu
                   version={null}
                   onOpenWhatsNew={() => void openWebDestination("changelog")}
                   onOpenLink={(destination) => void openWebDestination(destination)}
-                  onOpenUrl={openWebLink}
                 />
               }
             />
@@ -3938,61 +3823,44 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       when={settingsKind()}
                       keyed
                       fallback={
-                        <Show
-                          when={creditsOpen()}
-                          keyed
-                          fallback={
-                            <MarketplaceOverlay
-                              open={page() === "marketplace"}
-                              onOpenChange={setMarketplaceOpen}
-                              calls={marketplaceCalls}
-                              browserRuntime={workspace.runtime.browser}
-                              connectors={connectors}
-                              server={server()}
-                              agents={workspace.shownAgents()}
-                              activeAgentId={workspace.state.selectedId ?? ""}
-                              composerAvailable={status().phase === "ready" && !agentFormOpen()}
-                              onOpenAgent={(agentId) => {
-                                setMobilePane("conversation");
-                                if (agentId !== workspace.state.selectedId) void select(agentId);
-                                else {
-                                  userOpensChat("agent", agentId);
-                                  setCreating(false);
-                                  showAgents();
-                                  channels.close();
-                                }
-                              }}
-                              onAgentInstalled={async (agent) => {
-                                setMarketplaceOpen(false);
-                                await openAddedAgent(agent);
-                              }}
-                              pluginSlug={suggestedApp()?.appId ?? props.pluginSlug}
-                              pluginConnect={suggestedApp()?.connect ?? false}
-                              onPluginSlugConsumed={() => {
-                                if (suggestedApp()) setSuggestedApp(null);
-                                else props.onPluginSlugConsumed?.();
-                              }}
-                              marketplaceListing={props.marketplaceListing}
-                              onMarketplaceListingConsumed={props.onMarketplaceListingConsumed}
-                              mcpInstall={mcpInstallServer()}
-                              onMcpInstallConsumed={() => setMcpInstallServer(null)}
-                              mcpSignInRequest={mcpSignInRequest()}
-                              onMcpSignInRequestHandled={() => setMcpSignInRequest(null)}
-                              onMcpSignIns={(serverId, states) => setMcpSignIns({ serverId, states })}
-                            />
-                          }
-                        >
-                          {(request) => (
-                            <BuyCreditsPage
-                              store={credits}
-                              initialServerId={request.serverId}
-                              headerFrame="window"
-                              billingDetails={billingCalls}
-                              models={creditModels()}
-                              onClose={showAgents}
-                            />
-                          )}
-                        </Show>
+                        <MarketplaceOverlay
+                          open={page() === "marketplace"}
+                          onOpenChange={setMarketplaceOpen}
+                          calls={marketplaceCalls}
+                          browserRuntime={workspace.runtime.browser}
+                          connectors={connectors}
+                          server={server()}
+                          agents={workspace.shownAgents()}
+                          activeAgentId={workspace.state.selectedId ?? ""}
+                          composerAvailable={status().phase === "ready" && !agentFormOpen()}
+                          onOpenAgent={(agentId) => {
+                            setMobilePane("conversation");
+                            if (agentId !== workspace.state.selectedId) void select(agentId);
+                            else {
+                              userOpensChat("agent", agentId);
+                              setCreating(false);
+                              showAgents();
+                              channels.close();
+                            }
+                          }}
+                          onAgentInstalled={async (agent) => {
+                            setMarketplaceOpen(false);
+                            await openAddedAgent(agent);
+                          }}
+                          pluginSlug={suggestedApp()?.appId ?? props.pluginSlug}
+                          pluginConnect={suggestedApp()?.connect ?? false}
+                          onPluginSlugConsumed={() => {
+                            if (suggestedApp()) setSuggestedApp(null);
+                            else props.onPluginSlugConsumed?.();
+                          }}
+                          marketplaceListing={props.marketplaceListing}
+                          onMarketplaceListingConsumed={props.onMarketplaceListingConsumed}
+                          mcpInstall={mcpInstallServer()}
+                          onMcpInstallConsumed={() => setMcpInstallServer(null)}
+                          mcpSignInRequest={mcpSignInRequest()}
+                          onMcpSignInRequestHandled={() => setMcpSignInRequest(null)}
+                          onMcpSignIns={(serverId, states) => setMcpSignIns({ serverId, states })}
+                        />
                       }
                     >
                       {(kind) => (
@@ -4287,7 +4155,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         onSelect: selectServer,
                         onAdd: () => hostedServers.openAddServer("server_rail"),
                         addCreatesServer: hostedServers.available(),
-                        credits: creditsMenu(),
                         wrapped: wrapped.entry(),
                         ...serverActionCallbacks,
                       }}
@@ -4397,13 +4264,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                                 ]}
                               />
                             )}
-                          </Show>
-                          <Show when={!alertCards.shown() && !wrapped.promoShown() && !communityCard.dismissed()}>
-                            <SidebarCommunityCard
-                              onJoinDiscord={() => void openWebDestination("discord")}
-                              onFollowX={() => void openWebDestination("x")}
-                              onDismiss={communityCard.dismiss}
-                            />
                           </Show>
                         </>
                       }
@@ -4793,18 +4653,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         billingDetails={billingCalls}
                       />
                     }
-                    credits={
-                      <>
-                        <CreditsSection
-                          store={credits}
-                          onBuy={(serverId) => {
-                            setBillingOpen(false);
-                            openCredits(serverId);
-                          }}
-                        />
-                        <CreditActivitySection store={credits} />
-                      </>
-                    }
                   />
                   <ServerUpgradeOffer
                     billing={billingCalls}
@@ -5043,8 +4891,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             setDefault: setMediaApprovalDefault,
                             hold: creditsHoldControls({
                               agents: workspace.profiles,
-                              credits: creditsMenu,
-                              walletId: () => server()?.id ?? null,
                               serverId: () => server()?.id,
                               ...channelView.creditsHold,
                             }),

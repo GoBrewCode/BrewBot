@@ -17,7 +17,7 @@ import {
   type HostLiveTarget,
   type LiveActivitySocketRefused,
   sendLiveActivityWithFallback,
-} from "../src/main/host-live-connection";
+} from "../src/main/signal/host-live-connection";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "host-live-client");

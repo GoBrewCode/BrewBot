@@ -8,13 +8,13 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
-import type { AgentClient } from "../src/backend/agent-client";
-import { resolveOpencodeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MCP_RECONNECT_HEADER } from "../src/backend/mcp-provider-shapes";
-import type { CustomProviderConfig } from "../src/backend/opencode-config";
+import { MCP_RECONNECT_HEADER } from "../src/backend/mcp/mcp-provider-shapes";
 import { getArray, getRecord, getString, isRecord } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import type { AgentClient } from "../src/backend/providers/agent-client";
+import { resolveOpencodeCli } from "../src/backend/providers/cli";
+import type { CustomProviderConfig } from "../src/backend/providers/opencode/opencode-config";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/opencode-mcp-failed-reconnect");

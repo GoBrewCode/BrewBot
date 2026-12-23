@@ -12,8 +12,8 @@ import {
 import { Effect } from "effect";
 import { z } from "zod";
 import type { LibraryFoldersStore } from "../library-folders-store";
-import type { MailboxStoredFile } from "../mailbox-store";
-import { StoredStateFailure } from "../stored-state-effects";
+import type { MailboxStoredFile } from "../mailbox/mailbox-store";
+import { StoredStateFailure } from "../storage/stored-state-effects";
 
 export interface AgentLibraryFolders
   extends Pick<LibraryFoldersStore, "getSnapshot" | "placeInPath" | "mutate" | "removeAgent"> {

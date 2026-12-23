@@ -6,8 +6,8 @@ import { GOOGLE_TOKEN_ENDPOINT } from "@brewbot/contracts/signal-protocol/google
 import { auth } from "@modelcontextprotocol/sdk/client/auth.js";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { GoogleMcpUsage } from "../src/backend/google-mcp-usage";
-import { McpOAuth, type McpOAuthRecord, secureOAuthFetch } from "../src/backend/mcp-oauth-provider";
+import { GoogleMcpUsage } from "../src/backend/mcp/google-mcp-usage";
+import { McpOAuth, type McpOAuthRecord, secureOAuthFetch } from "../src/backend/mcp/mcp-oauth-provider";
 
 const gmail = "https://gmailmcp.googleapis.com/mcp/v1";
 const issuer = "https://accounts.google.com";

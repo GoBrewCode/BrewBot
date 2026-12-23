@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { app, protocol, session } from "electron";
-import { routeOnePasswordFetchThroughSession } from "../src/main/onepassword-fetch";
+import { routeOnePasswordFetchThroughSession } from "../src/main/password-managers/onepassword-fetch";
 import { argument, fixturePaths } from "./electron-fixture";
 
 const { fixtureRoot, reportPath } = fixturePaths();

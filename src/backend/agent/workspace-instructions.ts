@@ -8,9 +8,9 @@ import {
   type AgentInstructionsFile,
 } from "@brewbot/contracts/ipc";
 import { Effect, Option, Schema } from "effect";
-import { writeFileAtomically } from "../atomic-json-file";
-import { isMissingFileError } from "../file-errors";
-import { isPathInside } from "../path-containment";
+import { writeFileAtomically } from "../storage/atomic-json-file";
+import { isMissingFileError } from "../storage/file-errors";
+import { isPathInside } from "../storage/path-containment";
 
 export class AgentInstructionsFileRefused extends Schema.TaggedError<AgentInstructionsFileRefused>()(
   "AgentInstructionsFileRefused",

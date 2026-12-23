@@ -78,22 +78,22 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
 import {
   decodeAgentSummaries,
   decodeQueueSnapshot,
   decodeRoutines,
   decodeSidebarPinsFromHost,
-} from "../src/main/remote-agent-decoding";
-import { addRemotePreviewUrls, parseRemoteAvatarUrl } from "../src/main/remote-server-urls";
-import type { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { SidebarPinStore } from "../src/main/sidebar-pin-store";
+} from "../src/main/remote-servers/remote-agent-decoding";
+import { addRemotePreviewUrls, parseRemoteAvatarUrl } from "../src/main/remote-servers/remote-server-urls";
+import type { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-server-sync-e2e");
@@ -207,12 +207,12 @@ globalThis.fetch = Object.assign(
   { preconnect: realFetch.preconnect },
 );
 
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
 const { REMOTE_SYNC_CONVERSATION_ROWS, RemoteServerSync, syncedOrRequest } = await import(
-  "../src/main/remote-server-sync"
+  "../src/main/remote-servers/remote-server-sync"
 );
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
 const { BrowserWindow } = await import("electron");
 const mainWindow = new BrowserWindow();

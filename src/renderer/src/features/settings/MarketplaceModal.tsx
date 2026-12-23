@@ -30,6 +30,7 @@ import {
 import { T3_CODE_ICON, T3_CODE_NAME } from "./t3-code-app";
 
 export interface MarketplaceModalProps extends MarketplaceControllerProps {
+  appsOnly?: boolean | undefined;
   initialPluginSlug?: string | undefined;
   initialPluginConnect?: boolean | undefined;
   onInitialPluginSlugConsumed?: (() => void) | undefined;
@@ -189,6 +190,7 @@ export function MarketplaceModal(props: MarketplaceModalProps) {
         model={controller.model}
         nav={nav}
         open={props.open}
+        appsOnly={props.appsOnly}
         onOpenChange={props.onOpenChange}
         onBack={props.onBack}
       />

@@ -6,13 +6,13 @@ import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
-import { cliSpawnTarget } from "../src/backend/cli";
+import { cliSpawnTarget } from "../src/backend/providers/cli";
 import {
   developmentInstanceIdForWorktree,
   developmentUserDataName,
   readDevelopmentInstanceId,
-} from "../src/main/development-profile";
-import { developmentRemoteConnectionPath } from "../src/main/development-runtime-directory";
+} from "../src/main/development/development-profile";
+import { developmentRemoteConnectionPath } from "../src/main/development/development-runtime-directory";
 import {
   type DevInstanceRecord,
   removeDevInstanceRecord,

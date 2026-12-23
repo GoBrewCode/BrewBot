@@ -42,28 +42,49 @@ import {
 import { version as developmentVersion } from "../../package.json";
 import { localTimezone } from "../backend/agent/routine-tools";
 import { LATEST_SCHEMA_VERSION, NewerDatabaseError } from "../backend/brewbot-database-schema";
-import { replaceInvalidLinuxSystemLanguages } from "../backend/browser-policy";
+import { replaceInvalidLinuxSystemLanguages } from "../backend/browser/browser-policy";
 import { isDamagedDatabaseFailure } from "../backend/database/database-check-worker";
-import { setDiskRestoreProbe } from "../backend/disk-restore";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { perfTime } from "../backend/perf-probe-hooks";
-import { OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
-import { watchAppArchive } from "./app-archive-watch";
-import { readAppVariant, resolveAppIconPath, resolveLogoColorIconPath, resolveMenuBarIconPath } from "./app-icon";
-import { readSavedAppearance, readSavedTransparentWindow } from "./appearance-service";
-import { removeAppImageLaunchEnvironment } from "./appimage-runtime-environment";
+import { setDiskRestoreProbe } from "../backend/providers/disk-restore";
+import { OWNER_NOTIFICATION_KEY } from "./agents/agent-notification-level-store";
+import {
+  readAppVariant,
+  resolveAppIconPath,
+  resolveLogoColorIconPath,
+  resolveMenuBarIconPath,
+} from "./app-settings/app-icon";
+import { readSavedAppearance, readSavedTransparentWindow } from "./app-settings/appearance-service";
+import { KeepAwake } from "./app-settings/keep-awake";
+import { OWNER_PIN_KEY } from "./app-settings/sidebar-pin-store";
+import { systemHourCycle } from "./app-settings/system-hour-cycle";
+import { type BackgroundTray, createBackgroundTray } from "./app-windows/background-tray";
+import {
+  BlockedWindowError,
+  configureApplicationMenu,
+  createMainWindowController,
+  createMainWindowHolder,
+  hideWindowsForQuit,
+  keepWindowsHidden,
+  openWindowsInBackground,
+  showMainWindow,
+  windowsOpenInBackground,
+} from "./app-windows/main-window";
+import { ensureMacApplicationPresence, secondLaunchResponse } from "./app-windows/main-window-state";
+import {
+  setInitialNativeFrameTheme,
+  setInitialWindowGlass,
+  setWindowAppearance,
+} from "./app-windows/window-appearance";
+import { placeWindowButtons } from "./app-windows/window-buttons";
 import {
   APPEARANCE_PREFERENCE_FILE,
   type ApplicationServices,
   createApplicationServices,
 } from "./application-services";
-import { type BackgroundTray, createBackgroundTray } from "./background-tray";
-import { removeClaudeCodeSessionEnvironment } from "./claude-session-environment";
+import type { ComputerUseAgentSession } from "./computer-use/cua-driver-action-tap";
 import { allowSlowConnectionAttempts } from "./connection-attempt-timeout";
-import { guardConsoleOutput } from "./console-output";
-import type { ComputerUseAgentSession } from "./cua-driver-action-tap";
 import { type DeepLink, findDeepLink, parseDeepLink } from "./deep-link-router";
-import { requestNotificationPermission, showRetainedNotification } from "./desktop-notifications";
 import {
   developmentUserDataName,
   readAnalyticsCaptureUrl,
@@ -71,13 +92,26 @@ import {
   readDevelopmentProfile,
   readDevelopmentRemoteDebuggingPort,
   shouldAutoStartHost,
-} from "./development-profile";
-import { removeDevinDesktopShellEnvironment } from "./devin-desktop-environment";
-import { stopStuckExitAfterLimit } from "./exit-watchdog";
-import { filePreviewPages } from "./file-preview-pages";
-import { hostAllowsTenantLaunch } from "./host-update-coordinator";
-import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./hosted-server-bootstrap";
-import { takeHostingDeveloperKey } from "./hosted-server-service";
+} from "./development/development-profile";
+import { guardConsoleOutput } from "./diagnostics/console-output";
+import { stopStuckExitAfterLimit } from "./diagnostics/exit-watchdog";
+import { flushMainLog, startMainLog } from "./diagnostics/provider-log";
+import type { TraceFile } from "./diagnostics/trace-file";
+import { filePreviewPages } from "./files/file-preview-pages";
+import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./host/hosted-server-bootstrap";
+import { takeHostingDeveloperKey } from "./host/hosted-server-service";
+import { memberAuditName } from "./host/server-audit-store";
+import { takeServerModeEnvironment } from "./host/server-mode";
+import { type ServerSafeMode, safeModeMarkerDirectory, startServerSafeMode } from "./host/server-safe-mode";
+import {
+  START_LOOP_EXIT_CODE,
+  type StartHaltReason,
+  type StartHaltRecord,
+  startHaltReason,
+  takeServerStartGuardTest,
+  takeStartHalt,
+  writeStartHalt,
+} from "./host/server-start-halt";
 import { accountIpcHandlers } from "./ipc/account-handlers";
 import { acpRegistryIpcHandlers } from "./ipc/acp-registry-handlers";
 import { agentAdminIpcHandlers } from "./ipc/agent-admin-handlers";
@@ -147,12 +181,14 @@ import { updateIpcHandlers } from "./ipc/update-handlers";
 import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
-import { KeepAwake } from "./keep-awake";
-import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
-import { relaunchApp } from "./linux-appimage-relaunch";
-import { installLinuxDesktopEntry } from "./linux-desktop-entry";
-import { configureLinuxGpu, readLinuxGpuMode } from "./linux-gpu-mode";
-import { configureLinuxPasswordStore } from "./linux-password-store";
+import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-servers/local-server-child";
+import { requestNotificationPermission, showRetainedNotification } from "./notifications/desktop-notifications";
+import { removeAppImageLaunchEnvironment } from "./platform/linux/appimage-runtime-environment";
+import { stopAppImageCrashpadHandlerAtExit } from "./platform/linux/linux-appimage-crashpad";
+import { relaunchApp } from "./platform/linux/linux-appimage-relaunch";
+import { installLinuxDesktopEntry } from "./platform/linux/linux-desktop-entry";
+import { configureLinuxGpu, readLinuxGpuMode } from "./platform/linux/linux-gpu-mode";
+import { configureLinuxPasswordStore } from "./platform/linux/linux-password-store";
 import {
   keepAboveAppsXWayland,
   restartOnXWaylandForAboveApps,
@@ -160,78 +196,55 @@ import {
   restartOnXWaylandWithoutMonitor,
   setAboveAppsXWayland,
   takeXWaylandRestartMarker,
-} from "./linux-wayland-output";
-import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
-import { hideMacDockWithoutWindow, setDockIcon } from "./mac-dock";
-import { MacHapticFeedback } from "./mac-haptic-feedback";
+} from "./platform/linux/linux-wayland-output";
+import { hideMacDockWithoutWindow, setDockIcon } from "./platform/mac/mac-dock";
+import { MacHapticFeedback } from "./platform/mac/mac-haptic-feedback";
+import { configureWindowsGpu, windowsGpuRelaunchArguments } from "./platform/windows/windows-gpu-recovery";
+import { clearWindowsNotifications } from "./platform/windows/windows-notification-history";
+import { restartOutsideWindowsPackage } from "./platform/windows/windows-package-restart";
 import {
-  BlockedWindowError,
-  configureApplicationMenu,
-  createMainWindowController,
-  createMainWindowHolder,
-  hideWindowsForQuit,
-  keepWindowsHidden,
-  openWindowsInBackground,
-  showMainWindow,
-  windowsOpenInBackground,
-} from "./main-window";
-import { ensureMacApplicationPresence, secondLaunchResponse } from "./main-window-state";
-import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
-import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
-import { removeOrcaPaneEnvironment } from "./orca-pane-environment";
-import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
-import { flushMainLog, startMainLog } from "./provider-log";
-import { notifyRemoteControlStarted } from "./remote-control-question";
-import { watchRemoteHostDirectory } from "./remote-server-host-directory";
-import { predatesRemoteChatContent } from "./remote-server-summaries";
+  applyWindowsTaskbarIcon,
+  setWindowTaskbarIdentity,
+  type WindowsTaskbarIdentity,
+} from "./platform/windows/windows-taskbar-icon";
+import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferences/server-timezone-preference-store";
+import { removeClaudeCodeSessionEnvironment } from "./providers/claude-session-environment";
+import { removeDevinDesktopShellEnvironment } from "./providers/devin-desktop-environment";
+import { removeOrcaPaneEnvironment } from "./providers/orca-pane-environment";
+import { MessageLinkRelay, openMessageLink } from "./remote-servers/message-link-relay";
+import { forwardOwnerTransferReloads } from "./remote-servers/owner-transfer-reloads";
+import { notifyRemoteControlStarted } from "./remote-servers/remote-control-question";
+import { watchRemoteHostDirectory } from "./remote-servers/remote-server-host-directory";
+import { predatesRemoteChatContent } from "./remote-servers/remote-server-summaries";
 import { createRendererForwarders } from "./renderer-forwarders";
 import { sendToRenderer } from "./renderer-ipc";
-import { holdRoutinesOverRestart, ROUTINE_HOLD_FILE } from "./routine-hold-file";
-import { RoutineWake, type RoutineWakeOptions } from "./routine-wake";
-import { RunMarker, type UncleanExitProperties } from "./run-marker";
-import { memberAuditName } from "./server-audit-store";
-import { takeServerModeEnvironment } from "./server-mode";
-import { type ServerSafeMode, safeModeMarkerDirectory, startServerSafeMode } from "./server-safe-mode";
-import {
-  START_LOOP_EXIT_CODE,
-  type StartHaltReason,
-  type StartHaltRecord,
-  startHaltReason,
-  takeServerStartGuardTest,
-  takeStartHalt,
-  writeStartHalt,
-} from "./server-start-halt";
-import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./server-timezone-preference-store";
+import { holdRoutinesOverRestart, ROUTINE_HOLD_FILE } from "./routines/routine-hold-file";
+import { RoutineWake, type RoutineWakeOptions } from "./routines/routine-wake";
 import { configureContentSecurityPolicy, configureRendererPermissions } from "./session-configuration";
-import { OWNER_PIN_KEY } from "./sidebar-pin-store";
-import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./single-instance-owner";
+import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./startup/newer-database-recovery";
+import { RunMarker, type UncleanExitProperties } from "./startup/run-marker";
+import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./startup/single-instance-owner";
 import {
   StartAttempts,
   takeForcedRendererStop,
   takeForcedShutdownHang,
   takeForcedStartFailure,
-} from "./start-attempts";
-import { compatiblePreviousRelease, readDatabaseSchemaVersion } from "./start-recovery-release";
-import { openStartRecoveryWindow, type StartRecovery } from "./start-recovery-window";
+} from "./startup/start-attempts";
+import { compatiblePreviousRelease, readDatabaseSchemaVersion } from "./startup/start-recovery-release";
+import { openStartRecoveryWindow, type StartRecovery } from "./startup/start-recovery-window";
+import { trustSystemCertificates } from "./system-certificates";
+import { TeardownRegistry } from "./teardown-registry";
+import { setIpcCallObserver } from "./trusted-ipc";
+import { watchAppArchive } from "./updates/app-archive-watch";
+import { hostAllowsTenantLaunch } from "./updates/host-update-coordinator";
 import {
   LINUX_BOOT_ID_PATH,
   restartWhenSetupIsStuck,
   STUCK_SETUP_RECHECK_INTERVAL,
   STUCK_SETUP_RESTART_DELAY,
-} from "./stuck-setup-restart";
-import { trustSystemCertificates } from "./system-certificates";
-import { systemHourCycle } from "./system-hour-cycle";
-import { TeardownRegistry } from "./teardown-registry";
-import type { TraceFile } from "./trace-file";
-import { setIpcCallObserver } from "./trusted-ipc";
-import { macShipItDirectory, shipItInstallInProgress } from "./update-install-guard";
-import { UPDATE_INSTALL_TIMEOUT_MS } from "./update-service";
-import { setInitialNativeFrameTheme, setInitialWindowGlass, setWindowAppearance } from "./window-appearance";
-import { placeWindowButtons } from "./window-buttons";
-import { configureWindowsGpu, windowsGpuRelaunchArguments } from "./windows-gpu-recovery";
-import { clearWindowsNotifications } from "./windows-notification-history";
-import { restartOutsideWindowsPackage } from "./windows-package-restart";
-import { applyWindowsTaskbarIcon, setWindowTaskbarIdentity, type WindowsTaskbarIdentity } from "./windows-taskbar-icon";
+} from "./updates/stuck-setup-restart";
+import { macShipItDirectory, shipItInstallInProgress } from "./updates/update-install-guard";
+import { UPDATE_INSTALL_TIMEOUT_MS } from "./updates/update-service";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
   if (!app.isPackaged) app.quit();
@@ -1516,7 +1529,14 @@ function forwardCentralAuth(state: CentralAuthState): void {
               ),
             );
         if (host && services?.serverMode) yield* services.serverMode.publish(automaticSignIn);
-        else if (host && shouldAutoStartHost({ ...host.getStatus(), remoteRole: developmentRemoteRole }))
+        else if (
+          host &&
+          shouldAutoStartHost({
+            ...host.getStatus(),
+            remoteRole: developmentRemoteRole,
+            localAccount: state.local === true,
+          })
+        )
           yield* host.start(true);
       }),
     ),
@@ -2046,6 +2066,7 @@ if (!hasSingleInstanceLock) {
             configured: Boolean(teamIdentity),
             enabledOnLaunch: teamIdentity?.enabledOnLaunch ?? false,
             remoteRole: developmentRemoteRole,
+            localAccount: built.centralAuth.local,
           })
         ) {
           void runCauseEffect(built.centralAuthInitialization.pipe(Effect.flatMap(() => host.start(true)))).catch(

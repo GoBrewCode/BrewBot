@@ -2,7 +2,7 @@ import {
   COMPUTER_ACTIVITY_CAPABILITY,
   COMPUTER_ACTIVITY_ROUTES,
 } from "@brewbot/contracts/team-protocol/computer-activity-v1";
-import type { PushNotificationService } from "../push-notifications";
+import type { PushNotificationService } from "../notifications/push-notifications";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { readJson } from "./request-helpers";
 

@@ -206,7 +206,6 @@ export const messages = {
   "chat.googleAppsStop.limitMember": "Minta pemilik atau admin menaikkan batas, atau tunggu hingga bulan depan.",
   "chat.googleAppsStop.credits":
     "Gmail, Google Kalender, dan Google Drive memerlukan kredit setelah {free} panggilan gratis per bulan habis.",
-  "chat.googleAppsStop.balance": "Server ini memiliki {amount}.",
   "chat.googleAppsStop.creditsMember": "Minta pemilik atau admin membeli kredit.",
   "chat.googleAppsStop.thanks": "Terima kasih!",
   "chat.googleAppsStop.ready": "Saya bisa menggunakan {app} lagi. Beri tahu saya kapan harus mencoba.",

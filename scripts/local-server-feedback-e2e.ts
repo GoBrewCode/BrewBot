@@ -17,13 +17,13 @@ Bun.plugin({
   },
 });
 
-const { AuthApiError } = await import("../src/main/central-auth-manager");
-const { feedbackSender } = await import("../src/main/feedback");
+const { AuthApiError } = await import("../src/main/account/central-auth-manager");
+const { feedbackSender } = await import("../src/main/diagnostics/feedback");
 const { LocalServerMarketplace, LocalServerMembers, startLocalServerChild, takeLocalServerChildEnvironment } =
-  await import("../src/main/local-server-child");
+  await import("../src/main/local-servers/local-server-child");
 const { LOCAL_SERVERS_FILE } = await import("../src/main/local-servers/local-server-registry");
 const { LocalServers } = await import("../src/main/local-servers/local-servers");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/local-server-feedback-e2e");
 const API_ORIGIN = "https://api.openbot.run";

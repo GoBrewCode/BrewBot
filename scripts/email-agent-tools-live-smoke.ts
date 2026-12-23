@@ -7,8 +7,8 @@ import { redactPostText, redactText, registerSecretValue } from "@brewbot/loggin
 import { Effect } from "effect";
 import { z } from "zod";
 import { AgentEmailTools } from "../src/backend/agent/email-tool";
+import type { SecretStorageCipher } from "../src/main/credentials/secret-storage-cipher";
 import { createEmailService } from "../src/main/email/email-service";
-import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/email-agent-tools-live");
 const FIRST_SYNC_MS = 300_000;

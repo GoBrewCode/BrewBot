@@ -4,7 +4,7 @@ import { closeSync, openSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { isProfileFrame, isProfileStack, type MainLoopProfileSummary } from "../src/main/main-loop-profile";
+import { isProfileFrame, isProfileStack, type MainLoopProfileSummary } from "../src/main/diagnostics/main-loop-profile";
 import { buildDesktopProbe, electronPath } from "./desktop-probe";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 

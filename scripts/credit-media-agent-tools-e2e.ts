@@ -10,6 +10,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect";
 import { z } from "zod";
 import type { CreditsHoldAnswer, CreditsHoldCall, CreditsHoldWallet } from "../src/backend/agent/attention-registry";
+import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/agent/brewbot-tools";
 import {
   CREDIT_MEDIA_TOOL_DEFINITIONS,
   type CreditAsksPerson,
@@ -20,7 +21,6 @@ import {
   CreditMediaTools,
   DEFAULT_MEDIA_APPROVAL_CREDITS,
 } from "../src/backend/agent/credit-media-tools";
-import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import type { DynamicToolResult } from "../src/backend/protocol";
 import {
   type CreditMediaGateway,

@@ -10,10 +10,10 @@ import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@brewbot/contracts/team-pr
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { causeHelpers } from "../effect-boundary";
 import { decodeRecordResponse, getRecord } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 import { finiteNumberOrNull } from "./account-usage";
 import { BackgroundCompaction } from "./background-compaction";
 import { CacheExpiryCompaction } from "./cache-expiry-compaction";

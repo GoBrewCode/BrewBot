@@ -8,7 +8,7 @@ import { withDatabaseTransaction } from "../src/backend/agent/conversation-runti
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-views-e2e");
 const AGENTS = 85;

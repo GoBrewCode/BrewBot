@@ -6,10 +6,10 @@ import { browserSignInOnThisComputer } from "@brewbot/contracts/agent-providers"
 import { sourceText } from "@brewbot/i18n/source";
 import { Cause, Effect, Exit } from "effect";
 import { accountCodeSignInOffered, type ProviderAccountActions } from "../packages/ui/src/components/provider-accounts";
-import { startAcpAuthentication } from "../src/backend/acp-sign-in";
 import { startCliCodeLogin } from "../src/backend/agent/cli-code-login";
-import type { AgentCliInfo } from "../src/backend/cli";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
+import { startAcpAuthentication } from "../src/backend/providers/acp/acp-sign-in";
+import type { AgentCliInfo } from "../src/backend/providers/cli";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
 import {
   type ProviderConnectRoute,
   providerConnectRoute,

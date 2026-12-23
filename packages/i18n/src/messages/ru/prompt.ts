@@ -99,26 +99,12 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "Я не могу использовать кредиты",
   "prompt.creditsHold.thanks": "Спасибо!",
   "prompt.creditsHold.ready": "Теперь продолжаю.",
-  "prompt.creditsHold.imagesCost": {
-    one: "Это изображение стоит {cost}. У вас {balance}.",
-    few: "Эти {count} изображения стоят {cost}. У вас {balance}.",
-    many: "Эти {count} изображений стоят {cost}. У вас {balance}.",
-    other: "Эти {count} изображения стоят {cost}. У вас {balance}.",
-  },
-  "prompt.creditsHold.videosCost": {
-    one: "Это видео стоит {cost}. У вас {balance}.",
-    few: "Эти {count} видео стоят {cost}. У вас {balance}.",
-    many: "Эти {count} видео стоят {cost}. У вас {balance}.",
-    other: "Эти {count} видео стоят {cost}. У вас {balance}.",
-  },
-  "prompt.creditsHold.mixedCost": "Эти изображения и видео стоят {cost}. У вас {balance}.",
   "prompt.creditsHold.agentsOffAdmin":
     "Агенты на этом сервере не могут использовать кредиты. Включите это, чтобы продолжить.",
   "prompt.creditsHold.agentsOffMember":
     "Агенты на этом сервере не могут использовать кредиты. Попросите владельца или администратора сервера включить это.",
   "prompt.creditsHold.dontAsk": "Больше не спрашивать",
   "prompt.creditsHold.skip": "Пропустить",
-  "prompt.creditsHold.ownUse": "Оплатить {cost} своими кредитами ({balance})?",
   "prompt.creditsHold.useOwn": "Подтвердить",
   "prompt.creditsHold.turnOn": "Включить",
   "prompt.creditsHold.dontAskServer": "Агенты на этом сервере больше не просят кредиты ни у кого из участников.",

@@ -20,10 +20,15 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Result, Schema, type Scope } from "effect";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "../agent/routine-tools";
-import type { AttachmentOperationError } from "../attachment-effects";
 import type { BrewBotDatabase } from "../brewbot-database";
 import { causeHelpers } from "../effect-boundary";
-import { cleanReplyReference, type DeliveryContext, type MailboxStore, type MessagingOrigin } from "../mailbox-store";
+import type { AttachmentOperationError } from "../mailbox/attachment-effects";
+import {
+  cleanReplyReference,
+  type DeliveryContext,
+  type MailboxStore,
+  type MessagingOrigin,
+} from "../mailbox/mailbox-store";
 import { MessagingHistoryStore } from "./messaging-history-store";
 import { MessagingMemoryStore } from "./messaging-memory-store";
 import { type MessagingContextMessage, messagingPromptText, REPLY_CHARACTERS } from "./messaging-prompt";

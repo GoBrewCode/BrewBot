@@ -283,11 +283,16 @@ const Auth = createSimpleContext({
       const state = centralAuth();
       return state.status === "signed_in" ? state.user : null;
     });
+    const localAccount = createMemo(() => {
+      const state = centralAuth();
+      return state.status === "signed_in" && state.local === true;
+    });
     const visibleSignedInAccount = createMemo(() => (authSuccessVisible() ? null : signedInAccount()));
 
     return {
       centralAuth,
       signedInAccount,
+      localAccount,
       visibleSignedInAccount,
       accountUsage,
       accountUsageRefreshRevision,

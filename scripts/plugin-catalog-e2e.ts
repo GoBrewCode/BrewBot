@@ -19,9 +19,9 @@ import { createMarketplaceCatalog } from "@brewbot/team-client/marketplace-catal
 import { Effect, Fiber } from "effect";
 import { TestClock } from "effect/testing";
 import { createPluginCatalogResponder, pluginCatalogResponse } from "../apps/auth-api/src/lib/plugin-catalog-response";
-import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analytics-plugin-catalog";
+import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analytics/analytics-plugin-catalog";
 import { prepareToolRuntimeForTest } from "../src/main/ipc/mcp-server-handlers";
-import { PluginCatalogService } from "../src/main/plugin-catalog-service";
+import { PluginCatalogService } from "../src/main/skills/plugin-catalog-service";
 import { buildPluginCatalog, defaultPluginCatalogPaths } from "./build-plugin-catalog";
 
 const ROOT = resolve(import.meta.dirname, "..");

@@ -9,7 +9,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
-import { PreferenceStore } from "../preference-file";
+import { PreferenceStore } from "../preferences/preference-file";
 import { saveFailedError } from "./email-errors";
 import type { EmailError } from "./email-operations";
 

@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { redactText } from "@brewbot/logging";
 import { Effect } from "effect";
-import { runInLoginShell } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { decodeModelListResponse } from "../src/backend/protocol";
-import { requireProviderDriver } from "../src/backend/provider-drivers";
-import { createCustomAgentChanges } from "../src/main/custom-agent-changes";
-import { CustomAgentStore } from "../src/main/custom-agent-store";
+import { runInLoginShell } from "../src/backend/providers/cli";
+import { requireProviderDriver } from "../src/backend/providers/provider-drivers";
+import { createCustomAgentChanges } from "../src/main/custom-agents/custom-agent-changes";
+import { CustomAgentStore } from "../src/main/custom-agents/custom-agent-store";
 import { prepareLoginShell, stopClients, xorCipher } from "./provider-fakes/host";
 
 const interpreter = "openbot-login-path-node";

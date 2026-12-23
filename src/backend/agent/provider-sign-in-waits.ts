@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import type { AgentStatus } from "@brewbot/contracts/ipc";
-import type { AgentProvider } from "../agent-client";
+import type { AgentProvider } from "../providers/agent-client";
 
 export interface ProviderSignInWait {
   agentId: string;

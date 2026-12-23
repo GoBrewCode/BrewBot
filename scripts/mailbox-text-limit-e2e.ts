@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const NAME = "mailbox-text-limit-e2e";
 const ROOT = process.env.BREWBOT_E2E_ROOT ?? resolve(import.meta.dirname, "..");

@@ -86,7 +86,6 @@ import {
   Semaphore,
 } from "effect";
 import { isNoUpdateAnswer } from "../agent/routine-quiet-runs";
-import type { AgentProvider } from "../agent-client";
 import { coalescedPasses } from "../coalesced-passes";
 import type {
   MessagingDiscordMention,
@@ -98,8 +97,9 @@ import type {
   MessagingTelegramMention,
   MessagingTelegramSend,
 } from "../messaging/messaging-threads";
+import type { AgentProvider } from "../providers/agent-client";
 import { resultText } from "../routine-results/routine-results";
-import type { ReceivedWebhookEvent } from "../routine-store";
+import type { ReceivedWebhookEvent } from "../routines/routine-store";
 import {
   type DiscordOutputPlan,
   discordOutputPlan,

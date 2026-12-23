@@ -1236,10 +1236,6 @@ export const messages = {
   "settings.googleApps.bar.limit": "Límite",
   "settings.googleApps.bar.of": "{used} de {total}",
   "settings.googleApps.bar.setLimit": "Poner el límite en {amount}",
-  "settings.googleApps.balance.title": "Créditos del servidor",
-  "settings.googleApps.balance.empty": "No quedan créditos. Las llamadas a apps de Google se detuvieron.",
-  "settings.googleApps.balance.enough": "Suficiente para {month} a este ritmo.",
-  "settings.googleApps.balance.runsOut": "Se acaba hacia el {date} a este ritmo.",
   "settings.googleApps.limit.title": "Límite mensual de créditos",
   "settings.googleApps.limit.description":
     "Cuando el servidor llega al límite, las llamadas a apps de Google se detienen hasta el {date}.",

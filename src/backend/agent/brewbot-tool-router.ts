@@ -117,13 +117,80 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Duration, Effect, Fiber, Option, Result } from "effect";
 import { z } from "zod";
-import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
-import type { AgentClient, AgentProvider, CommandWaitResult } from "../agent-client";
 import type { AgentTables } from "../agent-data/agent-tables";
 import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
 import type { AgentWaits } from "../agent-waits/agent-waits";
-import { attachmentCall, attachmentFailure } from "../attachment-effects";
+import { repairBrowserToolInput } from "../browser/browser-tool-input";
+import { BREWBOT_BROWSER_NAMESPACE } from "../browser/browser-tools";
+import type { ChannelService } from "../channels/channel-service";
+import type { CrmHandle } from "../crm/crm";
+import type { ProviderSession } from "../database/provider-sessions";
+import { saveGmailAttachments } from "../email-drafts/gmail-attachments";
+import {
+  findGmailDraft,
+  GMAIL_SEND_ACTION_ID,
+  type GmailAccountToken,
+  type GmailApi,
+  GmailDraftFailed,
+  gmailRedirectNote,
+  gmailSendCardSpec,
+  gmailSentOutput,
+  sendGmailDraft,
+} from "../email-drafts/gmail-drafts";
+import {
+  findOutlookDraft,
+  OUTLOOK_SEND_ACTION_ID,
+  type OutlookAccountToken,
+  type OutlookApi,
+  OutlookDraftFailed,
+  outlookSendCardSpec,
+  sendOutlookDraft,
+} from "../email-drafts/outlook-drafts";
+import { attachmentCall, attachmentFailure } from "../mailbox/attachment-effects";
+import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox/mailbox-store";
+import type { McpOperationError } from "../mcp/mcp-effects";
+import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp/mcp-provider-shapes";
+import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
+import { isMessagingOutboundCall } from "../messaging/messaging-tools";
+import { workspaceOnlyUnavailable } from "../processes/process-confinement";
+import {
+  type AppServerRequest,
+  type DynamicToolCallParams,
+  type DynamicToolResult,
+  isRecord,
+  PROVIDER_STOPPED_WAITING,
+} from "../protocol";
+import type { AgentClient, AgentProvider, CommandWaitResult } from "../providers/agent-client";
+import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
+import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
+import type { StoredStateFailure } from "../storage/stored-state-effects";
+import { PASSWORD_MANAGER_BRANDS } from "../vault/password-vault";
+import { type VaultItems, vaultClosedText } from "../vault/vault-items";
+import type { WorkflowMemberAccess } from "../workflows/workflow-access";
+import { WORKFLOW_ANSWER_TOOL } from "../workflows/workflow-answers";
+import {
+  handleWorkflowAnswerTool,
+  handleWorkflowTool,
+  WORKFLOW_CHANGE_TOOL_NAMES,
+  WORKFLOW_TOOL_NAMES,
+  type WorkflowTools,
+} from "../workflows/workflow-tools";
+import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "./agent-api-keys";
+import {
+  type AgentFolderGrants,
+  type AgentFolderToolRequest,
+  grantAgentFolders,
+  handleAddAgentFoldersTool,
+  planAgentFolderGrant,
+} from "./agent-folders-tool";
+import { AgentInterruptTool } from "./agent-interrupt-tool";
+import type { AgentMemories } from "./agent-memories";
+import { AgentSettingsRefused } from "./agent-settings-refused";
+import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION } from "./approval-automation";
+import type { AttachmentGateway } from "./attachment-gateway";
+import type { AttentionRegistry, CodexSubagentParent } from "./attention-registry";
+import { type AvatarImageDecoder, loadAvatarFile } from "./avatar-file";
 import {
   ACKNOWLEDGE_REQUEST_ACTIONS,
   acknowledgeRequestToolSchema,
@@ -146,74 +213,7 @@ import {
   setBackdropToolSchema,
   webSearchToolSchema,
   writeHealthToolSchema,
-} from "../brewbot-tools";
-import { repairBrowserToolInput } from "../browser-tool-input";
-import { BREWBOT_BROWSER_NAMESPACE } from "../browser-tools";
-import type { ChannelService } from "../channel-service";
-import type { CrmHandle } from "../crm/crm";
-import type { ProviderSession } from "../database/provider-sessions";
-import { saveGmailAttachments } from "../gmail-attachments";
-import {
-  findGmailDraft,
-  GMAIL_SEND_ACTION_ID,
-  type GmailAccountToken,
-  type GmailApi,
-  GmailDraftFailed,
-  gmailRedirectNote,
-  gmailSendCardSpec,
-  gmailSentOutput,
-  sendGmailDraft,
-} from "../gmail-drafts";
-import { cleanReplyReference, type MailboxStore, type TeammateRequestSender } from "../mailbox-store";
-import type { McpOperationError } from "../mcp-effects";
-import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
-import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
-import { isMessagingOutboundCall } from "../messaging/messaging-tools";
-import {
-  findOutlookDraft,
-  OUTLOOK_SEND_ACTION_ID,
-  type OutlookAccountToken,
-  type OutlookApi,
-  OutlookDraftFailed,
-  outlookSendCardSpec,
-  sendOutlookDraft,
-} from "../outlook-drafts";
-import { PASSWORD_MANAGER_BRANDS } from "../password-vault";
-import { workspaceOnlyUnavailable } from "../process-confinement";
-import {
-  type AppServerRequest,
-  type DynamicToolCallParams,
-  type DynamicToolResult,
-  isRecord,
-  PROVIDER_STOPPED_WAITING,
-} from "../protocol";
-import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
-import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
-import type { StoredStateFailure } from "../stored-state-effects";
-import { type VaultItems, vaultClosedText } from "../vault-items";
-import type { WorkflowMemberAccess } from "../workflows/workflow-access";
-import { WORKFLOW_ANSWER_TOOL } from "../workflows/workflow-answers";
-import {
-  handleWorkflowAnswerTool,
-  handleWorkflowTool,
-  WORKFLOW_CHANGE_TOOL_NAMES,
-  WORKFLOW_TOOL_NAMES,
-  type WorkflowTools,
-} from "../workflows/workflow-tools";
-import {
-  type AgentFolderGrants,
-  type AgentFolderToolRequest,
-  grantAgentFolders,
-  handleAddAgentFoldersTool,
-  planAgentFolderGrant,
-} from "./agent-folders-tool";
-import { AgentInterruptTool } from "./agent-interrupt-tool";
-import type { AgentMemories } from "./agent-memories";
-import { AgentSettingsRefused } from "./agent-settings-refused";
-import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION } from "./approval-automation";
-import type { AttachmentGateway } from "./attachment-gateway";
-import type { AttentionRegistry, CodexSubagentParent } from "./attention-registry";
-import { type AvatarImageDecoder, loadAvatarFile } from "./avatar-file";
+} from "./brewbot-tools";
 import {
   type AgentBrowserProfiles,
   agentBrowserProfileView,

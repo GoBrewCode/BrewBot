@@ -5,7 +5,12 @@ import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import { AGENT_PROCESS_VARIABLE, readCgroupRoot, readLinuxMemory, ServerMemory } from "../src/main/server-memory";
+import {
+  AGENT_PROCESS_VARIABLE,
+  readCgroupRoot,
+  readLinuxMemory,
+  ServerMemory,
+} from "../src/main/diagnostics/server-memory";
 
 const NAME = "server-agent-cgroup-e2e";
 const ROOT = resolve(import.meta.dirname, "..");

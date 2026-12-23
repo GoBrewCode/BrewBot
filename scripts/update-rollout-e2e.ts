@@ -17,12 +17,12 @@ import { AppUpdater } from "electron-updater/out/AppUpdater";
 import { parseUpdateInfo } from "electron-updater/out/providers/Provider";
 import { parse, stringify } from "yaml";
 import { z } from "zod";
-import { RequestedUpdate } from "../src/main/requested-update";
 import { HttpError } from "../src/main/team-api/http-error";
 import type { TeamApiRequestContext } from "../src/main/team-api/request-context";
 import { routeHostUpdate } from "../src/main/team-api/route-host-update";
-import { checkRestartReadiness } from "../src/main/update-readiness";
-import { UpdateService } from "../src/main/update-service";
+import { RequestedUpdate } from "../src/main/updates/requested-update";
+import { checkRestartReadiness } from "../src/main/updates/update-readiness";
+import { UpdateService } from "../src/main/updates/update-service";
 import { mergeMacUpdateManifests } from "./merge-mac-update-manifests";
 import { readScriptArguments } from "./script-arguments";
 import {

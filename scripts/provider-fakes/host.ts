@@ -2,11 +2,11 @@ import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, resolve } from "node:path";
 import type { MemoryContext } from "../../src/backend/agent/developer-instructions";
-import type { AgentClient } from "../../src/backend/agent-client";
-import type { ClaudeAgentClient } from "../../src/backend/claude-client";
 import { runCauseEffect } from "../../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../../src/backend/protocol";
-import type { CustomProviderCipher } from "../../src/main/custom-provider-store";
+import type { AgentClient } from "../../src/backend/providers/agent-client";
+import type { ClaudeAgentClient } from "../../src/backend/providers/claude/claude-client";
+import type { CustomProviderCipher } from "../../src/main/providers/custom-provider-store";
 import { completeLines } from "../complete-lines";
 
 export async function prepareLoginShell(home: string, profile: string, extraPath?: string) {

@@ -21,7 +21,7 @@ Object.assign(process.env, { HOME: home, BREWBOT_GROK_PATH: fakeGrok });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type SetupLine = { event: string; models: string[]; cwd: string; pid: number };

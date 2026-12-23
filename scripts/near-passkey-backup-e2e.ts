@@ -12,9 +12,9 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { z } from "zod";
-import { NearWalletService } from "../src/main/near-wallet-service";
-import { NEAR_SIGNING_PATH, NearOwnerSigning, type NearSigningResult } from "../src/main/near-wallet-signing";
-import { type NearOwner, NearWalletStore } from "../src/main/near-wallet-store";
+import { NearWalletService } from "../src/main/wallets/near-wallet-service";
+import { NEAR_SIGNING_PATH, NearOwnerSigning, type NearSigningResult } from "../src/main/wallets/near-wallet-signing";
+import { type NearOwner, NearWalletStore } from "../src/main/wallets/near-wallet-store";
 import {
   FakeAgentApi,
   type Json,

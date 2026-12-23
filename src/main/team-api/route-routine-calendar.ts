@@ -31,7 +31,7 @@ import {
   visitRoutineCalendar,
 } from "@brewbot/team-client/routine-calendar";
 import { Effect } from "effect";
-import type { ChannelService } from "../../backend/channel-service";
+import type { ChannelService } from "../../backend/channels/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseRoutineCalendar } from "../ipc/agent-inputs";
 import type { TeamApiAgents, TeamApiWorkflows } from "./dependencies";

@@ -30,7 +30,7 @@ import {
   USAGE_PACE_STORAGE_KEY,
 } from "./layout-constants";
 import { usePlatform } from "./platform";
-import { type RailPinChoices, railPinnedPages, railPinsAfterChange } from "./rail-pins";
+import { type RailPinChoices, railHiddenItems, railPinnedPages, railPinsAfterChange } from "./rail-pins";
 import { createSimpleContext } from "./simple-context";
 
 function shouldAutoCompactSidebar(
@@ -100,7 +100,7 @@ const Layout = createSimpleContext({
     const [railHiddenChoices, setRailHiddenChoices] = createSignal<RailPinChoices>(readRailHiddenChoices());
     const railHidden = createMemo(() => {
       const choices = railHiddenChoices();
-      return PAGE_RAIL_HIDEABLE_ITEMS.filter((item) => choices[item] ?? PAGE_RAIL_HIDDEN_BY_DEFAULT.has(item));
+      return railHiddenItems(PAGE_RAIL_HIDEABLE_ITEMS, choices, PAGE_RAIL_HIDDEN_BY_DEFAULT);
     });
     const [usagePaceChoices, setUsagePaceChoices] = createSignal<RailPinChoices>(readUsagePaceChoices());
     const usagePaceShown = createMemo(() =>

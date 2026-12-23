@@ -108,9 +108,9 @@ Object.defineProperty(globalThis, "setTimeout", { value: fasterSetTimeout, confi
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { loginSearchPath } = await import("../src/backend/cli");
+const { loginSearchPath } = await import("../src/backend/providers/cli");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 const FAKE_CODEX = `#!${NODE}

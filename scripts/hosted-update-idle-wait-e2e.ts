@@ -6,9 +6,9 @@ import type { ScheduledUpdateRestart, UpdatePreference, UpdateStatus } from "@br
 import type { HostRestartState } from "@brewbot/contracts/team-protocol/host-update-v1";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
-import { IdleRestart } from "../src/main/idle-restart";
-import { RequestedUpdate } from "../src/main/requested-update";
-import { checkRestartReadiness, type RestartReadinessInput } from "../src/main/update-readiness";
+import { IdleRestart } from "../src/main/updates/idle-restart";
+import { RequestedUpdate } from "../src/main/updates/requested-update";
+import { checkRestartReadiness, type RestartReadinessInput } from "../src/main/updates/update-readiness";
 
 const logger = createBrewBotLogger("hosted-update-idle-wait-e2e");
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/hosted-update-idle-wait-e2e");

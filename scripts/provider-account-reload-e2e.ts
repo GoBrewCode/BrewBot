@@ -10,11 +10,11 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderAccountStore } from "../src/backend/agent/provider-account-store";
 import { type AgentClientFactory, ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
-import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { ClaudeAgentClient } from "../src/backend/providers/claude/claude-client";
+import { CodexAppServerClient } from "../src/backend/providers/codex/app-server-client";
+import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/providers/provider-drivers";
 
 import { claudeUsageQuery, writeProviderReport } from "./provider-fakes/host";
 

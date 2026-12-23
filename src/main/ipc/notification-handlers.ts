@@ -2,8 +2,8 @@ import type { AppTranslate } from "@brewbot/i18n";
 import { sourceText } from "@brewbot/i18n/source";
 import { Notification } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { notificationSettingsUrl, showRetainedNotification } from "../desktop-notifications";
-import type { NotificationPreferenceStore } from "../notification-preference-store";
+import { notificationSettingsUrl, showRetainedNotification } from "../notifications/desktop-notifications";
+import type { NotificationPreferenceStore } from "../notifications/notification-preference-store";
 import { parseNotificationPreference } from "./app-inputs";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 

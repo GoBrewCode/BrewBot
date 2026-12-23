@@ -9,6 +9,7 @@ import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal } from "solid-js";
 import { formatMessageTime } from "./app-message-projection";
 import { appPort } from "./app-port";
+import { useAuth } from "./features/account/account-context";
 import { useAgents } from "./features/agents/agents-context";
 import { useChannels } from "./features/channels/channels-context";
 import { globalSearchChannels } from "./features/channels/global-search-channels";
@@ -31,6 +32,7 @@ const FILE_SEARCH_LIMIT = 50;
 export function useGlobalSearchSources(open: () => boolean, proactivity: () => boolean) {
   const { t, sourceText } = useText();
   const platform = usePlatform();
+  const { localAccount } = useAuth();
   const channels = useChannels();
   const { agentList, agentSetupOpen, creatingAgent, openAgentSetup, setSettingsRequest } = useAgents();
   const { selectAgent, globalSearchOpener } = useNavigation();
@@ -115,6 +117,7 @@ export function useGlobalSearchSources(open: () => boolean, proactivity: () => b
         platform: platform.appInfo()?.platform,
         chatWindow: platform.secondaryWindow,
         proactivity: proactivity(),
+        localAccount: localAccount(),
       };
       const list: GlobalSearchAction[] = [
         {
@@ -165,24 +168,23 @@ export function useGlobalSearchSources(open: () => boolean, proactivity: () => b
         });
       }
       if (server) {
-        list.push(
-          {
-            id: "server:general",
-            label: t("server.settings.generalTitle"),
-            detail: server.name,
-            group: "settings",
-            icon: Server,
-            run: () => openServerSettings(server.id, globalSearchOpener(), "general"),
-          },
-          {
+        list.push({
+          id: "server:general",
+          label: t("server.settings.generalTitle"),
+          detail: server.name,
+          group: "settings",
+          icon: Server,
+          run: () => openServerSettings(server.id, globalSearchOpener(), "general"),
+        });
+        if (!localAccount())
+          list.push({
             id: "server:members",
             label: t("server.settings.membersTitle"),
             detail: server.name,
             group: "settings",
             icon: UsersRound,
             run: () => openServerSettings(server.id, globalSearchOpener(), "members"),
-          },
-        );
+          });
         if (
           serverCanAdminister(server, "agent-memory-limit-v1") &&
           (server.kind === "local" || server.state === "online")

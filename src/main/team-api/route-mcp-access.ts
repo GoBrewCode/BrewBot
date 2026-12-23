@@ -2,7 +2,7 @@ import { type AgentAccessRole, MCP_SERVERS_CAPABILITY, parseSetMcpAccessInput } 
 import { MCP_ACCESS_CAPABILITY, MCP_ACCESS_ROUTES } from "@brewbot/contracts/team-protocol/mcp-access-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { mcpAccessSnapshot } from "../mcp-access-store";
+import { mcpAccessSnapshot } from "../mcp/mcp-access-store";
 import type { TeamApiMcpAccess, TeamApiMcpServerOwners, TeamApiMcpServers } from "./dependencies";
 import { HttpError } from "./http-error";
 import { requireMcpAccess } from "./mcp-member-access";

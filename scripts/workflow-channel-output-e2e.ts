@@ -7,10 +7,10 @@ import type { ChannelMessage, WorkflowGraph, WorkflowNode, WorkflowStep } from "
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";

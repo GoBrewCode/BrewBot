@@ -1,7 +1,7 @@
 import type { ChannelTaskState } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
-import type { ChannelActor, ChannelService } from "../channel-service";
-import { channelResultId } from "../channel-service";
+import type { ChannelActor, ChannelService } from "../channels/channel-service";
+import { channelResultId } from "../channels/channel-service";
 
 type SlpcGroupTaskState = ChannelTaskState;
 

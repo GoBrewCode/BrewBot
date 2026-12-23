@@ -14,10 +14,11 @@ import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/error
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { Effect } from "effect";
 import { z } from "zod";
-import { MARKETPLACE_APP_IDS } from "../src/backend/brewbot-tools";
-import { McpOAuth, type McpOAuthRecord, type McpOAuthStorage } from "../src/backend/mcp-oauth-provider";
-import { McpOAuthProxy, mcpOAuthProxyRoute } from "../src/backend/mcp-oauth-proxy";
-import { handleMicrosoftGraphMcpRequest } from "../src/backend/microsoft-graph-mcp";
+import { MARKETPLACE_APP_IDS } from "../src/backend/agent/brewbot-tools";
+import { findOutlookDraft, outlookSendCardSpec, sendOutlookDraft } from "../src/backend/email-drafts/outlook-drafts";
+import { McpOAuth, type McpOAuthRecord, type McpOAuthStorage } from "../src/backend/mcp/mcp-oauth-provider";
+import { McpOAuthProxy, mcpOAuthProxyRoute } from "../src/backend/mcp/mcp-oauth-proxy";
+import { handleMicrosoftGraphMcpRequest } from "../src/backend/mcp/microsoft-graph-mcp";
 import {
   isMicrosoftEntraIssuer,
   MICROSOFT_AUTHORIZATION_SERVER,
@@ -26,9 +27,8 @@ import {
   microsoftProtectedResourceMetadataUrl,
   microsoftSignIn,
   withMicrosoftProtectedResourceMetadata,
-} from "../src/backend/microsoft-mcp-sign-in";
-import { findOutlookDraft, outlookSendCardSpec, sendOutlookDraft } from "../src/backend/outlook-drafts";
-import { catalogPluginServersOf } from "../src/main/analytics-plugin-catalog";
+} from "../src/backend/mcp/microsoft-mcp-sign-in";
+import { catalogPluginServersOf } from "../src/main/analytics/analytics-plugin-catalog";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/outlook-mcp-e2e");
 

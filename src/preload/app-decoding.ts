@@ -394,7 +394,11 @@ export function decodeCentralAuthState(value: unknown): CentralAuthState {
       };
     }
     case "signed_in":
-      return { status: "signed_in", user: decodeCentralAuthUser(state.user) };
+      return {
+        status: "signed_in",
+        user: decodeCentralAuthUser(state.user),
+        ...(state.local === true ? { local: true } : {}),
+      };
     case "error":
       return { status: "error", issue: decodeCentralAuthIssue(state.issue) };
     default:

@@ -3,8 +3,8 @@ import { join, resolve } from "node:path";
 import { REMOTE_TICKET_AUDIENCE, type RemoteTicketClaims } from "@brewbot/contracts/signal-protocol/ticket";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { ANALYTICS_GENERATIONS } from "@brewbot/telemetry";
-import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics";
-import { REMOTE_CONNECT_PHASES, RemoteConnectTrace } from "../src/main/remote-connect-trace";
+import { HostAnalytics, type HostOpenPanelClient } from "../src/main/analytics/analytics";
+import { REMOTE_CONNECT_PHASES, RemoteConnectTrace } from "../src/main/remote-servers/remote-connect-trace";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "remote-connect-analytics-e2e");

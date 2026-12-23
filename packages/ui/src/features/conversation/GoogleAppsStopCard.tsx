@@ -5,7 +5,6 @@ import { CreditAmount } from "@brewbot/ui/features/credits/CreditIcon";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { CreditsBuyButton } from "../credits/CreditsRailChip";
 import type { CreditsHoldAgent } from "./CreditsHoldCard";
 import { UiBlockCard } from "./ui-blocks/UiBlockCard";
 
@@ -21,9 +20,7 @@ export interface GoogleAppsStopCardProps {
   phase: GoogleAppsStopPhase;
   freeCalls: number;
   limitCredits?: number | null | undefined;
-  balance?: number | null | undefined;
   onClose: () => void;
-  onBuy?: (() => void) | undefined;
   onRaiseLimit?: (() => void) | undefined;
   onTryAgain?: (() => void) | undefined;
 }
@@ -47,17 +44,12 @@ function WithAmount(props: { text: string; credits: number }) {
 function StoppedText(props: GoogleAppsStopCardProps) {
   const { t } = useText();
   const limit = () => (typeof props.limitCredits === "number" ? props.limitCredits : null);
-  const balance = () => (typeof props.balance === "number" ? props.balance : null);
   return (
     <Show
       when={props.stop === "limit"}
       fallback={
         <>
           {t("chat.googleAppsStop.credits", { free: props.freeCalls })}
-          <Show when={balance() !== null}>
-            {" "}
-            <WithAmount text={t("chat.googleAppsStop.balance", { amount: AMOUNT_MARK })} credits={balance() ?? 0} />
-          </Show>
           <Show when={!props.admin}> {t("chat.googleAppsStop.creditsMember")}</Show>
         </>
       }
@@ -83,7 +75,6 @@ export function GoogleAppsStopCard(props: GoogleAppsStopCardProps) {
   const subtitle = (): JSX.Element =>
     thanked() ? t("chat.googleAppsStop.ready", { app: appName() }) : <StoppedText {...props} />;
   const closeLabel = () => (props.admin && !thanked() ? t("chat.googleAppsStop.skip") : t("chat.googleAppsStop.ok"));
-  const buy = () => (props.admin && props.stop === "credits" && !thanked() ? props.onBuy : undefined);
   const raiseLimit = () => (props.admin && props.stop === "limit" && !thanked() ? props.onRaiseLimit : undefined);
   const tryAgain = () => (thanked() ? props.onTryAgain : undefined);
 
@@ -108,9 +99,6 @@ export function GoogleAppsStopCard(props: GoogleAppsStopCardProps) {
           <Button variant="secondary" size="sm" type="button" onClick={() => props.onClose()}>
             {closeLabel()}
           </Button>
-          <Show when={buy()}>
-            {(onBuy) => <CreditsBuyButton size="sm" label={t("app.rail.creditsBuy")} onBuy={() => onBuy()()} />}
-          </Show>
           <Show when={raiseLimit()}>
             {(onRaise) => (
               <Button size="sm" type="button" onClick={() => onRaise()()}>

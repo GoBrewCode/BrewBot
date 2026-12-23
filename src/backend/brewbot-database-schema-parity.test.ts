@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { migrateBrewBotDatabase } from "./brewbot-database-schema";
-import { readAppliedVersions, readNormalizedDeclarations } from "./migration-harness";
+import { readAppliedVersions, readNormalizedDeclarations } from "./migration-tests/migration-harness";
 import recordedSchemaHistory from "./openbot-database-schema-history.json";
 
 const appliedAt = "2026-09-03T10:00:00.000Z";

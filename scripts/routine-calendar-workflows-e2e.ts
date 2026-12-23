@@ -35,7 +35,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -79,10 +79,12 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
-const { localRoutineCalendarSource, localWorkflowCalendar } = await import("../src/main/local-routine-calendar");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { localRoutineCalendarSource, localWorkflowCalendar } = await import(
+  "../src/main/routines/local-routine-calendar"
+);
 
 interface Step {
   name: string;

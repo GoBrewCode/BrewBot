@@ -14,12 +14,12 @@ import {
   type ClientComputerApproval,
   type ClientComputerApprovalRequest,
   ClientComputerClient,
-} from "../src/main/client-computer-client";
-import { ClientComputerHub } from "../src/main/client-computer-hub";
-import { RemoteComputerUse, remoteComputerUseId } from "../src/main/client-computer-use";
-import { computerUseTrayItems } from "../src/main/computer-use-tray-menu";
-import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
-import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
+} from "../src/main/computer-use/client-computer-client";
+import { ClientComputerHub } from "../src/main/computer-use/client-computer-hub";
+import { RemoteComputerUse, remoteComputerUseId } from "../src/main/computer-use/client-computer-use";
+import { computerUseTrayItems } from "../src/main/computer-use/computer-use-tray-menu";
+import { CuaDriverDaemonClient } from "../src/main/computer-use/cua-driver-daemon-client";
+import { CuaDriverRuntime } from "../src/main/computer-use/cua-driver-runtime";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "client-computer-use-e2e");

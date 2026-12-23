@@ -11,7 +11,7 @@ import {
   NOTIFICATION_RULES_ROUTES,
 } from "@brewbot/contracts/team-protocol/notification-rules-v1";
 import { sourceText } from "@brewbot/i18n/source";
-import type { ChannelService } from "../../backend/channel-service";
+import type { ChannelService } from "../../backend/channels/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents, TeamApiNotificationRules } from "./dependencies";
 import { HttpError } from "./http-error";

@@ -4,9 +4,7 @@ import type { AvatarMood } from "@brewbot/ui/bloub-avatar";
 import type { ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
 import { SidebarMachineCard } from "@brewbot/ui/features/sidebar/SidebarMachineCard";
-import { SidebarMobileAppCard } from "@brewbot/ui/features/sidebar/SidebarMobileAppCard";
 import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { SidebarStorageCard } from "@brewbot/ui/features/sidebar/SidebarStorageCard";
 import { normalizeSidebarPinnedItems, type SidebarPinnedItem } from "@brewbot/ui/features/sidebar/sidebar-pins";
@@ -322,11 +320,6 @@ export const ChatHistory: Story = {
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
 };
 
-export const MobileAppCard: Story = {
-  args: { footer: <SidebarMobileAppCard agents={STORY_AGENTS} onInstall={fn()} onDismiss={fn()} /> },
-  decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
-};
-
 export const ChromeExtensionCard: Story = {
   args: { footer: <SidebarChromeExtensionCard agents={STORY_AGENTS} onAdd={fn()} onDismiss={fn()} /> },
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
@@ -342,20 +335,10 @@ export const PromoDeck: Story = {
             label: "Your agents, in Chrome",
             content: () => <SidebarChromeExtensionCard agents={STORY_AGENTS} onAdd={fn()} onDismiss={fn()} />,
           },
-          {
-            id: "mobile-app",
-            label: "Your agents, in your pocket",
-            content: () => <SidebarMobileAppCard agents={STORY_AGENTS} onInstall={fn()} onDismiss={fn()} />,
-          },
         ]}
       />
     ),
   },
-  decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
-};
-
-export const CommunityCard: Story = {
-  args: { footer: <SidebarCommunityCard onJoinDiscord={fn()} onFollowX={fn()} onDismiss={fn()} /> },
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
 };
 

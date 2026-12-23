@@ -6,8 +6,6 @@ import { SIDEBAR_FOLDER_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
-import { SidebarMobileAppCard } from "@brewbot/ui/features/sidebar/SidebarMobileAppCard";
 import { type SidebarPromoCard, SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import { sidebarChannelWaits } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
@@ -52,13 +50,11 @@ import { SidebarUpdateIsland } from "../updates/SidebarUpdateIsland";
 import { useWindowPage } from "../window/window-page-context";
 import { createNeighborAgentShortcuts, createNumberedShortcuts } from "../window/workspace-shortcuts";
 import { useWrapped } from "../wrapped/wrapped-context";
-import { createCommunityCardVisibility } from "./community-card";
 import { DevWorktreeLabel } from "./DevWorktreeLabel";
 import { createSidebarAlertCards, SidebarAlertCards } from "./SidebarAlertCards";
 import { ServerUpgradeOffer } from "./server-upgrade-offer";
 import { useSidebar } from "./sidebar-context";
 
-const MOBILE_APP_DISMISSED_STORAGE_KEY = "openbot:mobile-app-card-dismissed";
 const CHROME_EXTENSION_DISMISSED_STORAGE_KEY = "openbot:chrome-extension-card-dismissed";
 
 export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
@@ -89,7 +85,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   );
   const { openServerSettings, serverSettingsOpen } = useServerSettings();
   const serverActions = useServerActions();
-  const { openMobileInstall, setSkillsMarketplaceOpen } = useSettings();
+  const { setSkillsMarketplaceOpen } = useSettings();
   const {
     agentList,
     agentListConnecting,
@@ -164,9 +160,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     reorderSidebarPeople,
   } = useSidebar();
   const folderPinsSupported = () => activeServerSupportsCapability(SIDEBAR_FOLDER_PINS_CAPABILITY);
-  const [mobileAppDismissed, setMobileAppDismissed] = createSignal(
-    window.localStorage.getItem(MOBILE_APP_DISMISSED_STORAGE_KEY) === "true",
-  );
   const orderedAgents = createMemo(() =>
     sidebarAgentOrder(agentList(), {
       layout: sidebarLayout(),
@@ -178,7 +171,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const [chromeExtensionDismissed, setChromeExtensionDismissed] = createSignal(
     window.localStorage.getItem(CHROME_EXTENSION_DISMISSED_STORAGE_KEY) === "true",
   );
-  const { centralAuth } = useAuth();
+  const { centralAuth, localAccount } = useAuth();
   const chromeExtensionCard: SidebarPromoCard = {
     id: "chrome-extension",
     get label() {
@@ -191,22 +184,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         onDismiss={() => {
           window.localStorage.setItem(CHROME_EXTENSION_DISMISSED_STORAGE_KEY, "true");
           setChromeExtensionDismissed(true);
-        }}
-      />
-    ),
-  };
-  const mobileAppPromoCard: SidebarPromoCard = {
-    id: "mobile-app",
-    get label() {
-      return t("sidebar.mobileApp.pocketTitle");
-    },
-    content: () => (
-      <SidebarMobileAppCard
-        agents={orderedAgents()}
-        onInstall={(phone) => openMobileInstall(phone)}
-        onDismiss={() => {
-          window.localStorage.setItem(MOBILE_APP_DISMISSED_STORAGE_KEY, "true");
-          setMobileAppDismissed(true);
         }}
       />
     ),
@@ -231,17 +208,12 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     ),
   };
   const chromeExtensionCardShown = createMemo(
-    () => centralAuth().status === "signed_in" && !chromeExtensionDismissed(),
+    () => centralAuth().status === "signed_in" && !localAccount() && !chromeExtensionDismissed(),
   );
   const promoCards = createMemo(() => [
     ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
     ...(chromeExtensionCardShown() ? [chromeExtensionCard] : []),
-    ...(!mobileAppDismissed() &&
-    serverActions.allServers().some((server) => server.kind === "local" || server.mobileConnectAvailable)
-      ? [mobileAppPromoCard]
-      : []),
   ]);
-  const communityCard = createCommunityCardVisibility();
   const alertCards = createSidebarAlertCards(activeServer, serverSettingsOpen);
 
   const channelsListed = () => channels.supported();
@@ -352,12 +324,11 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
                 view: layout.serverView(),
                 onViewChange: layout.setServerView,
                 onSelect: serverActions.select,
-                onAdd: serverActions.add,
+                onAdd: serverActions.add(),
                 onCreateLocal: serverActions.addMenuCreateLocal(),
                 onInstallServer: serverActions.addMenuInstallServer(),
                 addCreatesServer: serverActions.addCreatesServer(),
                 hiddenServers: serverActions.hiddenServers(),
-                credits: windowPage.creditsMenu(),
                 wrapped: wrapped.entry(),
                 ...serverActions.callbacks,
               }
@@ -445,20 +416,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
             />
             <Show when={!platform.landingPreview && !alertCards.shown()}>
               <SidebarPromoDeck cards={promoCards()} />
-            </Show>
-            <Show
-              when={
-                !platform.landingPreview &&
-                !alertCards.shown() &&
-                promoCards().length === 0 &&
-                !communityCard.dismissed()
-              }
-            >
-              <SidebarCommunityCard
-                onJoinDiscord={() => void appPort().openExternal("discord")}
-                onFollowX={() => void appPort().openExternal("x")}
-                onDismiss={communityCard.dismiss}
-              />
             </Show>
             <SidebarUpdateIsland />
           </>

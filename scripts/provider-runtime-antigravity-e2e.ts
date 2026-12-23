@@ -8,14 +8,14 @@ import type { ProviderRuntimeSnapshot } from "@brewbot/contracts/ipc";
 import { zipSync } from "fflate";
 import lockValue from "../native-runtime.lock.json";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { tarExecutable } from "../src/main/provider-runtime-archive";
-import type { RuntimeTarget } from "../src/main/provider-runtime-descriptors";
-import { ProviderRuntimeManager, runtimeTarget } from "../src/main/provider-runtime-manager";
+import { tarExecutable } from "../src/main/providers/provider-runtime-archive";
+import type { RuntimeTarget } from "../src/main/providers/provider-runtime-descriptors";
+import { ProviderRuntimeManager, runtimeTarget } from "../src/main/providers/provider-runtime-manager";
 import {
   antigravityAssetName,
   antigravityReleaseUrl,
   REMOTE_RUNTIME_LOCK_URL,
-} from "../src/main/provider-runtime-releases";
+} from "../src/main/providers/provider-runtime-releases";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 import {
   isPinnedAlready,

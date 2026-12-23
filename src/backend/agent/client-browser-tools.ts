@@ -10,14 +10,14 @@ import {
 } from "@brewbot/contracts/team-protocol/client-browser-v1";
 import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
-import { type BrowserStepOutcome, runBrowserScript } from "../browser-script";
+import { type BrowserStepOutcome, runBrowserScript } from "../browser/browser-script";
 import {
   BROWSER_SCRIPT_DEFAULT_TIMEOUT_MS,
   BROWSER_SCRIPT_MAX_STEPS,
   type BrowserToolArguments,
   parseBrowserToolCall,
-} from "../browser-tools";
-import { boundedScriptValue } from "../model-text-limit";
+} from "../browser/browser-tools";
+import { boundedScriptValue } from "../browser/model-text-limit";
 import { type DynamicToolResult, isRecord } from "../protocol";
 
 const TAB_PREFIX = "chrome:";

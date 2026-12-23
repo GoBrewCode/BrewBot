@@ -50,36 +50,13 @@ import { createBrewBotLogger, redactText } from "@brewbot/logging";
 import { classifyFailure } from "@brewbot/telemetry";
 import { classifyUserError } from "@brewbot/user-errors";
 import { Deferred, Effect, Exit, Fiber, Result, Schema, Scope, Semaphore } from "effect";
-import { isOpenCodeInternalFailure, isOpenCodeStarting, OPENCODE_INTERNAL_FAILURE } from "./../acp-flavor-opencode";
-import { devinSignInPageRelayed, googleSignInByBrewBot, startAcpAuthentication } from "./../acp-sign-in";
-import { type AgentClient, AgentProcessExitError, type AgentProvider, knownProcessExitText } from "./../agent-client";
-import { CodexAppServerClient } from "./../app-server-client";
-import {
-  type AgentCliInfo,
-  type BundledProviderExecutables,
-  CodexCliError,
-  chooseInstalledFirst,
-  cliPathEnvironment,
-  cliSpawnTarget,
-  forgetLoginPath,
-  forgetWindowsLookups,
-  isVersion,
-  loginShellUnread,
-  noteManagedStartFailure,
-  recoverLoginPath,
-} from "./../cli";
-import { readCursorUsage } from "./../cursor-usage";
-import { CUSTOM_AGENT_MODELS_LISTED } from "./../custom-acp-agents-client";
-import { DISK_RESTORE_WAIT_MS, diskRestoring, providerCheckTimeoutMs } from "../disk-restore";
 import { causeHelpers } from "../effect-boundary";
-import { isPythonKimiCli, type SignInRegion } from "../kimi-region";
-import { readKimiUsage } from "../kimi-usage";
-import { McpHandoffLog } from "./../mcp-handoff-log";
-import { grokMcpServerName, providerMcpServerName } from "./../mcp-provider-shapes";
-import { customProvidersOn, openCodeSignInMessage } from "./../opencode-config";
-import { readOpenCodeGoUsage } from "./../opencode-usage";
-import { type ProcessConfinement, piAgentDirectory } from "../process-confinement";
-import type { RunningProcess } from "../process-launch";
+import { McpHandoffLog } from "../mcp/mcp-handoff-log";
+import { grokMcpServerName, providerMcpServerName } from "../mcp/mcp-provider-shapes";
+import { type ProcessConfinement, piAgentDirectory } from "../processes/process-confinement";
+import type { RunningProcess } from "../processes/process-launch";
+import { shortenDiagnostic } from "../processes/stderr-diagnostics";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import {
   type AccountLoginCompletedResult,
   type AccountReadResult,
@@ -94,7 +71,41 @@ import {
   getRecord,
   getString,
 } from "./../protocol";
-import { ProviderSignInError } from "../provider-client-effects";
+import {
+  isOpenCodeInternalFailure,
+  isOpenCodeStarting,
+  OPENCODE_INTERNAL_FAILURE,
+} from "../providers/acp/acp-flavor-opencode";
+import { devinSignInPageRelayed, googleSignInByBrewBot, startAcpAuthentication } from "../providers/acp/acp-sign-in";
+import { CUSTOM_AGENT_MODELS_LISTED } from "../providers/acp/custom-acp-agents-client";
+import {
+  type AgentClient,
+  AgentProcessExitError,
+  type AgentProvider,
+  knownProcessExitText,
+} from "../providers/agent-client";
+import {
+  type AgentCliInfo,
+  type BundledProviderExecutables,
+  CodexCliError,
+  chooseInstalledFirst,
+  cliPathEnvironment,
+  cliSpawnTarget,
+  forgetLoginPath,
+  forgetWindowsLookups,
+  isVersion,
+  loginShellUnread,
+  noteManagedStartFailure,
+  recoverLoginPath,
+} from "../providers/cli";
+import { CodexAppServerClient } from "../providers/codex/app-server-client";
+import { readCursorUsage } from "../providers/cursor-usage";
+import { DISK_RESTORE_WAIT_MS, diskRestoring, providerCheckTimeoutMs } from "../providers/disk-restore";
+import { isPythonKimiCli, type SignInRegion } from "../providers/kimi/kimi-region";
+import { readKimiUsage } from "../providers/kimi/kimi-usage";
+import { customProvidersOn, openCodeSignInMessage } from "../providers/opencode/opencode-config";
+import { readOpenCodeGoUsage } from "../providers/opencode/opencode-usage";
+import { ProviderSignInError } from "../providers/provider-client-effects";
 import {
   antigravityTemp,
   BUILT_IN_PROVIDER_DRIVERS,
@@ -102,12 +113,10 @@ import {
   type ProviderClientContext,
   requireProviderDriver,
   savedCustomAgents,
-} from "./../provider-drivers";
-import { ProviderTempDiskSpaceError } from "../provider-temp";
-import { startProviderTerminalLogin } from "../provider-terminal-login";
+} from "../providers/provider-drivers";
+import { ProviderTempDiskSpaceError } from "../providers/provider-temp";
+import { startProviderTerminalLogin } from "../providers/provider-terminal-login";
 import { recordRestartActivity } from "../restart-activity";
-import { shortenDiagnostic } from "./../stderr-diagnostics";
-import { stopProcessTree } from "../windows-process-tree";
 import {
   asksForAccountVerification,
   normalizeAccountUsage,

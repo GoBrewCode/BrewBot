@@ -7,9 +7,9 @@ import {
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import type { TeamStore } from "../host/team-store";
 import { parseRemoteDesktopTest } from "../ipc/server-inputs";
-import { RemoteScreenError } from "../remote-screen-gateway";
-import type { TeamStore } from "../team-store";
+import { RemoteScreenError } from "../remote-desktop/remote-screen-gateway";
 import type { TeamApiRemoteScreen } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

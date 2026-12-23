@@ -200,7 +200,6 @@ export const messages = {
   "chat.googleAppsStop.limit": "此服务器已用完 Google 应用的每月积分上限。",
   "chat.googleAppsStop.limitMember": "请让所有者或管理员提高上限，或等到下个月。",
   "chat.googleAppsStop.credits": "每月 {free} 次免费调用之后，Gmail、Google Calendar 和 Google Drive 需要积分。",
-  "chat.googleAppsStop.balance": "此服务器有 {amount}。",
   "chat.googleAppsStop.creditsMember": "请让所有者或管理员购买积分。",
   "chat.googleAppsStop.thanks": "谢谢！",
   "chat.googleAppsStop.ready": "我可以再次使用 {app} 了。告诉我何时重试。",

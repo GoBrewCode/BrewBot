@@ -26,10 +26,10 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } = await import("../src/backend/library-folders-store");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
-const { LibraryFoldersService } = await import("../src/main/library-folders-service");
+const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage/storage-usage");
+const { LibraryFoldersService } = await import("../src/main/files/library-folders-service");
 type WorkflowFileOwner = import("../src/backend/workflows/workflow-file-owners").WorkflowFileOwner;
 
 const CALL_MARK = "LIBRARY-CALL";

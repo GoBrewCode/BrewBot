@@ -8,6 +8,7 @@ import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { ToolApprovalDecision } from "../src/backend/agent/attention-registry";
+import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/agent/brewbot-tools";
 import { handleSetCommitCoAuthorTool } from "../src/backend/agent/commit-co-author-tool";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { PROFILE_TOOL_NAMES, profileToolErrorMessage } from "../src/backend/agent/profile-tools";
@@ -16,12 +17,11 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { BREWBOT_TOOL_DEFINITIONS } from "../src/backend/brewbot-tools";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
-import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
-import { createAgentDefaultsSettings } from "../src/main/agent-defaults-settings";
-import { BusyMessageModePreferenceStore } from "../src/main/busy-message-mode-preference-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { createAgentDefaultsSettings } from "../src/main/agents/agent-defaults-settings";
+import { createAgentDefaultsPreferenceStore } from "../src/main/preferences/agent-defaults-preference-store";
+import { BusyMessageModePreferenceStore } from "../src/main/preferences/busy-message-mode-preference-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/agent-commit-co-author-tool-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-commit-co-author-tool-"));

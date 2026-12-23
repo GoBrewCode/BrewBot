@@ -99,16 +99,12 @@ export const messages = {
   "prompt.creditsHold.cannotUse": "Saya tidak dapat menggunakan kredit",
   "prompt.creditsHold.thanks": "Terima kasih!",
   "prompt.creditsHold.ready": "Saya akan melanjutkan sekarang.",
-  "prompt.creditsHold.imagesCost": { other: "Biaya untuk {count} gambar ini adalah {cost}. Saldo Anda {balance}." },
-  "prompt.creditsHold.videosCost": { other: "Biaya untuk {count} video ini adalah {cost}. Saldo Anda {balance}." },
-  "prompt.creditsHold.mixedCost": "Biaya untuk gambar dan video ini adalah {cost}. Saldo Anda {balance}.",
   "prompt.creditsHold.agentsOffAdmin":
     "Agen di server ini tidak dapat menggunakan kredit. Aktifkan penggunaan kredit untuk melanjutkan.",
   "prompt.creditsHold.agentsOffMember":
     "Agen di server ini tidak dapat menggunakan kredit. Minta pemilik atau admin server untuk mengaktifkannya.",
   "prompt.creditsHold.dontAsk": "Jangan tanya lagi",
   "prompt.creditsHold.skip": "Lewati",
-  "prompt.creditsHold.ownUse": "Bayar {cost} dengan kredit Anda sendiri ({balance})?",
   "prompt.creditsHold.useOwn": "Konfirmasi",
   "prompt.creditsHold.turnOn": "Aktifkan",
   "prompt.creditsHold.dontAskServer": "Agen di server ini akan berhenti meminta kredit dari semua anggota.",

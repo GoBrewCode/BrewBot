@@ -59,7 +59,9 @@ import { isNoUpdateAnswer } from "../backend/agent/routine-quiet-runs";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
 import type { WorkflowNotice } from "../backend/workflows/workflows";
-import type { HostAnalytics } from "./analytics";
+import type { HostAnalytics } from "./analytics/analytics";
+import type { HostService } from "./host/host-service";
+import { withLocalHostSummary } from "./ipc/team-handlers";
 import {
   closeRetainedNotification,
   desktopAgentEventLevel,
@@ -69,15 +71,13 @@ import {
   RETAINED_NOTIFICATION_LIMIT,
   releaseWhenNotificationGone,
   showRetainedNotification,
-} from "./desktop-notifications";
-import type { HostService } from "./host-service";
-import { withLocalHostSummary } from "./ipc/team-handlers";
+} from "./notifications/desktop-notifications";
 import {
   decodeAgentSummaries,
   decodeHiddenAgentsFromHost,
   decodeRemoteTaskConversation,
-} from "./remote-agent-decoding";
-import type { RemoteServerManager } from "./remote-server-manager";
+} from "./remote-servers/remote-agent-decoding";
+import type { RemoteServerManager } from "./remote-servers/remote-server-manager";
 import { sendToRenderer } from "./renderer-ipc";
 
 type NotifyLevel = (

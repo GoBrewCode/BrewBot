@@ -20,8 +20,8 @@ import { userErrorMessage } from "@brewbot/user-errors";
 import { Effect } from "effect";
 import { THREAD_TITLE_MARKER } from "../src/backend/agent/thread-title";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { deliverSnapshot } from "../src/backend/browser-snapshot-delivery";
-import type { VaultItems } from "../src/backend/vault-items";
+import { deliverSnapshot } from "../src/backend/browser/browser-snapshot-delivery";
+import type { VaultItems } from "../src/backend/vault/vault-items";
 import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/plan-continuation-e2e");
@@ -44,14 +44,14 @@ const { projectChatMessages } = await import("../apps/mobile/src/features/chat/m
 const desktopProjection = "../src/renderer/src/app-message-projection";
 const { toAgentMessages }: { toAgentMessages(messages: readonly ConversationMessage[]): { id: string }[] } =
   await import(desktopProjection);
-const { AgentApiKeys } = await import("../src/backend/agent-api-keys");
+const { AgentApiKeys } = await import("../src/backend/agent/agent-api-keys");
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { VaultService } = await import("../src/main/vault-service");
-const { VaultStore } = await import("../src/main/vault-store");
+const { VaultService } = await import("../src/main/vault/vault-service");
+const { VaultStore } = await import("../src/main/vault/vault-store");
 
 type StepStatus = "pending" | "inProgress" | "completed";
 

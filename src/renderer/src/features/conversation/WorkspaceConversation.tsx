@@ -536,6 +536,7 @@ export function WorkspaceConversation(props: { account: () => CentralAuthUser })
             platform: platform.appInfo()?.platform,
             chatWindow: platform.secondaryWindow,
             proactivity: activeServerSupportsCapability("follow-ups-v1"),
+            localAccount: auth.localAccount(),
           }),
           openAppSettingRow,
         )}

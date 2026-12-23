@@ -8,11 +8,11 @@ import type { AgentSummary } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { ChannelOperationError } from "../src/backend/channel-effects";
-import { ChannelImages } from "../src/backend/channel-images";
-import { ChannelService } from "../src/backend/channel-service";
+import { ChannelOperationError } from "../src/backend/channels/channel-effects";
+import { ChannelImages } from "../src/backend/channels/channel-images";
+import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-routing-fallback-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };

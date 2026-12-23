@@ -1,4 +1,3 @@
-import type { MobilePlatformLogoVariant } from "@brewbot/brand";
 import {
   type ApprovalAutomationPreference,
   agentAutoApprovalEnabled,
@@ -12,7 +11,6 @@ import type { MarketplaceListingLink } from "@brewbot/contracts/marketplace-link
 import type { McpInstallRequest, McpInstallServer } from "@brewbot/contracts/mcp-install-links";
 import type { AppTextKey } from "@brewbot/i18n";
 import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
-import type { MobileInstallRequest } from "@brewbot/ui/features/settings/SettingsMobileConnectTab";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, flush, onSettled } from "solid-js";
 import { isActionSoundEnabled, readActionSoundTheme, setActionSoundChoice } from "../../action-sounds";
@@ -126,13 +124,10 @@ const Settings = createSimpleContext({
     let notificationFocusNonce = 0;
     const [appSettingRowRequest, setAppSettingRowRequest] = createSignal<AppSettingRowRequest | null>(null);
     let appSettingRowNonce = 0;
-    const [mobileInstallRequest, setMobileInstallRequest] = createSignal<MobileInstallRequest | null>(null);
-    let mobileInstallNonce = 0;
     createEffect(appSettingsOpen, (open) => {
       if (open) return;
       setNotificationFocusRequest(null);
       setAppSettingRowRequest(null);
-      setMobileInstallRequest(null);
     });
     const [hostedServerDeleteRequest, setHostedServerDeleteRequest] = createSignal<{
       serverId: string;
@@ -495,15 +490,6 @@ const Settings = createSimpleContext({
       openAppSettings(trigger, "hosted-servers");
     }
 
-    function openMobileInstall(platform: MobilePlatformLogoVariant, trigger?: HTMLElement | null): void {
-      setMobileInstallRequest({ platform, nonce: ++mobileInstallNonce });
-      openAppSettings(trigger, "mobile-connect");
-    }
-
-    function clearMobileInstallRequest(): void {
-      setMobileInstallRequest(null);
-    }
-
     function applyTelemetryOff(off: boolean): void {
       setTelemetryOffChange(off);
       if (off) {
@@ -759,9 +745,6 @@ const Settings = createSimpleContext({
       openMarketplaceApp,
       hostedServerDeleteRequest,
       openHostedServerDelete,
-      mobileInstallRequest,
-      openMobileInstall,
-      clearMobileInstallRequest,
       skillsMarketplaceOpen,
       setSkillsMarketplaceOpen,
       pendingPluginSlug,

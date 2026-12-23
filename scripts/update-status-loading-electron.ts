@@ -7,7 +7,7 @@ import { createFormat, translateFor } from "@brewbot/i18n";
 import { Effect } from "effect";
 import { app, BrowserWindow, ipcMain } from "electron";
 import { createRendererForwarders } from "../src/main/renderer-forwarders";
-import { type UpdateAdapter, type UpdateCheckOutcome, UpdateService } from "../src/main/update-service";
+import { type UpdateAdapter, type UpdateCheckOutcome, UpdateService } from "../src/main/updates/update-service";
 import { until } from "./desktop-probe";
 import { configureProbeProfile } from "./electron-probe-profile";
 

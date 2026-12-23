@@ -34,14 +34,14 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, type OpenDialogOptions, type SaveDialogOptions, shell } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { InstanceTransferService } from "../instance-transfer-service";
-import { decodeAgentSummaries } from "../remote-agent-decoding";
+import { decodeAgentSummaries } from "../remote-servers/remote-agent-decoding";
 import {
   downloadTransferInParts,
   type TransferExportRoute,
   uploadTransferInParts,
-} from "../remote-instance-transfer-chunks";
-import { AGENT_IMPORT_UPLOAD_TIMEOUT_MS, type RemoteServerManager } from "../remote-server-manager";
+} from "../remote-servers/remote-instance-transfer-chunks";
+import { AGENT_IMPORT_UPLOAD_TIMEOUT_MS, type RemoteServerManager } from "../remote-servers/remote-server-manager";
+import type { InstanceTransferService } from "../transfer/instance-transfer-service";
 import { agentRequest } from "./agent-inputs";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { routeToServer } from "./route-to-server";

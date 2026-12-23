@@ -1,8 +1,8 @@
 import { resolve } from "node:path";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
-import { testMcpServer } from "../src/backend/mcp-probe";
+import { McpOAuth, type McpOAuthRecord } from "../src/backend/mcp/mcp-oauth-provider";
+import { testMcpServer } from "../src/backend/mcp/mcp-probe";
 import { writeProviderReport } from "./provider-fakes/host";
 
 const calendar = "https://calendarmcp.googleapis.com/mcp/v1";

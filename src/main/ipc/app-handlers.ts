@@ -21,32 +21,32 @@ import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, type OpenDialogOptions, type WebContents } from "electron";
 import { version as developmentVersion } from "../../../package.json";
 import type { AgentService } from "../../backend/agent-service";
-import type { BrowserHost } from "../../backend/browser-host";
-import type { MailboxStore } from "../../backend/mailbox-store";
-import type { AgentDefaultsPreferenceStore } from "../agent-defaults-preference-store";
-import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
-import type { AnalyticsPreferenceService } from "../analytics-preference-service";
-import type { AppBehaviorService } from "../app-behavior-service";
-import type { AppearanceService } from "../appearance-service";
-import type { ApprovalAutomation } from "../approval-automation-store";
-import type { BusyMessageModePreferenceStore } from "../busy-message-mode-preference-store";
-import type { ExternalLinkOpener, ExternalLinkPreferenceStore } from "../external-link-opener";
-import { feedbackFacts } from "../feedback";
-import { listInstalledFonts } from "../installed-fonts";
-import type { InterfaceSizeService } from "../interface-size-service";
-import type { LanguageService } from "../language-service";
-import { aboveAppsScreenSupport } from "../linux-wayland-output";
-import type { LogoColorService } from "../logo-color-service";
-import { MAC_PERMISSION_URLS } from "../mac-permission-urls";
-import { exportBrewBotData, exportDiagnostics } from "../maintenance-service";
-import { isTailscaleConnected } from "../private-network-detection";
-import type { RemoteNetworkRoutePreferenceStore } from "../remote-network-route-preference-store";
-import type { RemoteSessionCache } from "../remote-session-cache";
-import type { RemoteSessionReusePreferenceStore } from "../remote-session-reuse-preference-store";
-import { readSetupState, writeSetupState } from "../setup-store";
-import { systemHourCycle } from "../system-hour-cycle";
-import type { TelemetrySwitch } from "../telemetry-preference";
-import type { UpdateService } from "../update-service";
+import type { BrowserHost } from "../../backend/browser/browser-host";
+import type { MailboxStore } from "../../backend/mailbox/mailbox-store";
+import type { ApprovalAutomation } from "../agents/approval-automation-store";
+import type { AnalyticsPreferenceService } from "../analytics/analytics-preference-service";
+import type { TelemetrySwitch } from "../analytics/telemetry-preference";
+import type { AppBehaviorService } from "../app-settings/app-behavior-service";
+import type { AppearanceService } from "../app-settings/appearance-service";
+import { listInstalledFonts } from "../app-settings/installed-fonts";
+import type { InterfaceSizeService } from "../app-settings/interface-size-service";
+import type { LanguageService } from "../app-settings/language-service";
+import type { LogoColorService } from "../app-settings/logo-color-service";
+import { readSetupState, writeSetupState } from "../app-settings/setup-store";
+import { systemHourCycle } from "../app-settings/system-hour-cycle";
+import type { ExternalLinkOpener, ExternalLinkPreferenceStore } from "../browser/external-link-opener";
+import { feedbackFacts } from "../diagnostics/feedback";
+import { exportBrewBotData, exportDiagnostics } from "../diagnostics/maintenance-service";
+import { isTailscaleConnected } from "../host/private-network-detection";
+import { aboveAppsScreenSupport } from "../platform/linux/linux-wayland-output";
+import { MAC_PERMISSION_URLS } from "../platform/mac/mac-permission-urls";
+import type { AgentDefaultsPreferenceStore } from "../preferences/agent-defaults-preference-store";
+import type { AgentMemoryLimitSetting } from "../preferences/agent-memory-limit-preference-store";
+import type { BusyMessageModePreferenceStore } from "../preferences/busy-message-mode-preference-store";
+import type { RemoteNetworkRoutePreferenceStore } from "../preferences/remote-network-route-preference-store";
+import type { RemoteSessionReusePreferenceStore } from "../preferences/remote-session-reuse-preference-store";
+import type { RemoteSessionCache } from "../remote-servers/remote-session-cache";
+import type { UpdateService } from "../updates/update-service";
 import {
   parseAnalyticsPreference,
   parseAppAppearancePreference,
@@ -109,11 +109,11 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
 };
 
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { DOWNLOAD_URL } from "../download-url";
-import { openHttpLink } from "../message-link-relay";
-import type { ResourceMonitor } from "../resource-monitor";
-import type { StartupTiming } from "../startup-timing";
-import type { TraceFile } from "../trace-file";
+import type { ResourceMonitor } from "../diagnostics/resource-monitor";
+import type { StartupTiming } from "../diagnostics/startup-timing";
+import type { TraceFile } from "../diagnostics/trace-file";
+import { openHttpLink } from "../remote-servers/message-link-relay";
+import { DOWNLOAD_URL } from "../updates/download-url";
 import { eventPayloadHandler, handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 
 export interface AppIpcDependencies {

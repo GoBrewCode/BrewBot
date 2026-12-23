@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { databaseRow, requiredNumberColumn, requiredStringColumn } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/mailbox-unreadable-row-e2e");
 const AGENT_ID = "agent-unreadable-row";

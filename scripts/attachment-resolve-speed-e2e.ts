@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, open, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { Effect } from "effect";
-import { AttachmentFiles } from "../src/backend/attachment-files";
+import { AttachmentFiles } from "../src/backend/mailbox/attachment-files";
 
 const workspace = dirname(dirname(import.meta.filename));
 const artifactPath = join(workspace, ".brewbot-build", "attachment-resolve-speed-e2e.json");

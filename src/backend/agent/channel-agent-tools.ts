@@ -11,7 +11,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { z } from "zod";
-import type { ChannelService } from "../channel-service";
+import type { ChannelService } from "../channels/channel-service";
 import type { DynamicToolCallParams } from "../protocol";
 import { type AvatarImageDecoder, loadAvatarFile } from "./avatar-file";
 import { profileToolErrorMessage } from "./profile-tools";

@@ -17,7 +17,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { NearMemberSigning } from "../near-wallet-service";
+import { NearMemberSigning } from "../wallets/near-wallet-service";
 import type { TeamApiNearWallet } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

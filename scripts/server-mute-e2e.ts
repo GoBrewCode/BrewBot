@@ -13,7 +13,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { MailboxStore } from "../src/backend/mailbox-store";
+import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
@@ -96,10 +96,10 @@ plugin({
     }));
   },
 });
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
-const { RemoteDesktopManager } = await import("../src/main/remote-desktop-manager");
-const { HostService } = await import("../src/main/host-service");
-const { TeamStore } = await import("../src/main/team-store");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
+const { RemoteDesktopManager } = await import("../src/main/remote-desktop/remote-desktop-manager");
+const { HostService } = await import("../src/main/host/host-service");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { teamIpcHandlers } = await import("../src/main/ipc/team-handlers");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
 const { BrowserWindow } = await import("electron");

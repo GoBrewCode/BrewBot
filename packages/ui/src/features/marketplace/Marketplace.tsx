@@ -27,6 +27,7 @@ export interface MarketplaceProps {
   model: MarketplaceModel;
   nav: MarketplaceNavigation;
   open: boolean;
+  appsOnly?: boolean | undefined;
   onOpenChange: (open: boolean) => void;
   onBack?: ((back: SettingsPageBack | null) => void) | undefined;
 }
@@ -161,7 +162,7 @@ function MarketplaceWindow(props: MarketplaceProps) {
       <div class="skills-marketplace-topbar">
         <MarketplaceHeader scope={scope} />
       </div>
-      <MarketplaceNav scope={scope} lists={lists} />
+      <MarketplaceNav scope={scope} lists={lists} appsOnly={props.appsOnly === true} />
       <div
         class={["skills-marketplace-body", fades.classes()]}
         ref={(element) => {
@@ -293,6 +294,7 @@ function MarketplacePage(props: MarketplaceProps) {
         model={props.model}
         nav={nav}
         open={props.open}
+        appsOnly={props.appsOnly}
         onOpenChange={props.onOpenChange}
         onBack={props.onBack}
       />

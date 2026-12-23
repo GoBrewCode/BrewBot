@@ -9,9 +9,9 @@ import { Effect } from "effect";
 import { chromium } from "playwright-core";
 import { z } from "zod";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { RemoteDesktopRuntimePaths } from "../src/main/remote-desktop-runtime-artifact";
-import { RemoteScreenGateway } from "../src/main/remote-screen-gateway";
-import { SunshineMoonlightRuntime } from "../src/main/sunshine-moonlight-runtime";
+import type { RemoteDesktopRuntimePaths } from "../src/main/remote-desktop/remote-desktop-runtime-artifact";
+import { RemoteScreenGateway } from "../src/main/remote-desktop/remote-screen-gateway";
+import { SunshineMoonlightRuntime } from "../src/main/remote-desktop/sunshine-moonlight-runtime";
 
 declare global {
   interface Window {

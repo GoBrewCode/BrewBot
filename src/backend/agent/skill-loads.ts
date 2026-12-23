@@ -3,8 +3,8 @@ import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { agentProviderDescriptor, isAgentProvider } from "@brewbot/contracts/agent-providers";
 import { Effect, Option, Schema } from "effect";
-import { homeSkillRoot } from "../home-skills";
 import { getRecord, getString, isRecord } from "../protocol";
+import { homeSkillRoot } from "./home-skills";
 import { shellCommand } from "./step-labels";
 
 export interface SkillLoad {

@@ -200,7 +200,7 @@ Do not prepare optional long drafts that will expire before the next possible co
 ### 1. Collect only changes
 
 Use the existing [message and mail inputs](../src/backend/follow-ups/sources.ts),
-[email watcher](../src/main/email/email-watcher.ts) and [routine timer](../src/backend/routine-timer.ts).
+[email watcher](../src/main/email/email-watcher.ts) and [routine timer](../src/backend/routines/routine-timer.ts).
 The host runs the checks even when the phone or browser is closed. Each client reads the result.
 
 - After a direct conversation, wait for the existing one-minute idle period. Group changes
@@ -510,7 +510,7 @@ server must also be updated. No new content storage on the account service or Si
 
 1. Add read-only calendar changes and meeting preparation. Match attendees and project IDs
    with the selected mail and chat sources. Check cancellations and time-zone changes.
-   If the user permits it, use [local memory search](../src/backend/agent-memory-store.ts)
+   If the user permits it, use [local memory search](../src/backend/memory/agent-memory-store.ts)
    to retrieve up to two relevant facts from the same private agent. Check their source,
    access and age. Include only facts that change the brief. Do not start a memory review.
 2. Add approved summaries from other agents on the same host. Each source agent checks its

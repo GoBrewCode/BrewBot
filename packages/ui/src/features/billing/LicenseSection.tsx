@@ -17,7 +17,6 @@ import {
   type LicenseUser,
   licenseIncludedUsers,
   licenseListMonthly,
-  licenseMonthlyCredits,
   licenseOrderFor,
   licenseOrderMonthly,
   licensePeriodAmount,
@@ -301,17 +300,6 @@ function LicenseAlerts(props: {
   );
 }
 
-function LicenseCreditsLine(props: { tier: LicenseTier; users: number }): JSX.Element {
-  const { t, format } = useText();
-  const credits = () => licenseMonthlyCredits(props.tier, props.users);
-  return (
-    <div>
-      <dt>{t("billing.license.credits.month", { count: credits(), amount: format.number(credits()) })}</dt>
-      <dd>{t("billing.license.credits.included")}</dd>
-    </div>
-  );
-}
-
 function LicenseIcon(props: { offer?: boolean }): JSX.Element {
   return (
     <ItemMedia>
@@ -338,7 +326,6 @@ function ActiveLicenseRow(props: {
   const { t, format } = useText();
   const badge = () => STATUS_BADGE[props.license.status];
   const plan = () => licensePlanOf(props.license);
-  const credits = () => licenseMonthlyCredits(plan().tier, props.license.users);
   const price = () => {
     if (plan().interval === "month") {
       return t("billing.server.price.month", {
@@ -371,11 +358,6 @@ function ActiveLicenseRow(props: {
               users: format.number(props.license.users),
             })}
           </ItemDescription>
-          <Show when={props.license.status === "active"}>
-            <ItemDescription>
-              {t("billing.license.credits.month", { count: credits(), amount: format.number(credits()) })}
-            </ItemDescription>
-          </Show>
           <Show when={periodEnd()}>{(line) => <ItemDescription>{line()}</ItemDescription>}</Show>
         </ItemContent>
         <ItemActions>
@@ -667,9 +649,6 @@ export function BuyLicenseDialog(props: {
                   </Show>
                 </dd>
               </div>
-              <Show when={!trialEnd()}>
-                <LicenseCreditsLine tier={order().tier} users={order().users} />
-              </Show>
               <Show when={trialEnd()}>
                 {(end) => (
                   <div>
@@ -692,12 +671,7 @@ export function BuyLicenseDialog(props: {
   );
 }
 
-function Quote(props: {
-  plan: LicensePlan;
-  users: number;
-  currency: BillingCurrency;
-  withCredits: boolean;
-}): JSX.Element {
+function Quote(props: { plan: LicensePlan; users: number; currency: BillingCurrency }): JSX.Element {
   const { t, format } = useText();
   const included = () => licenseIncludedUsers(props.plan.tier);
   const extra = () => props.users - included();
@@ -717,9 +691,6 @@ function Quote(props: {
             </dt>
             <dd>{money(extra() * price().extraUser)}</dd>
           </div>
-        </Show>
-        <Show when={props.withCredits}>
-          <LicenseCreditsLine tier={props.plan.tier} users={props.users} />
         </Show>
       </dl>
       <p class="billing-license-total">
@@ -808,12 +779,7 @@ function ChangeUsersDialog(props: {
             </div>
           }
         >
-          <Quote
-            plan={licensePlanOf(props.license)}
-            users={users()}
-            currency={props.license.currency}
-            withCredits={props.license.status === "active"}
-          />
+          <Quote plan={licensePlanOf(props.license)} users={users()} currency={props.license.currency} />
           <Show when={users() !== props.license.users}>
             <Text variant="caption" tone="muted">
               <Switch>
@@ -885,12 +851,7 @@ function ChangePlanDialog(props: {
           formatValue={(value) => format.number(value)}
           onChange={setUsers}
         />
-        <Quote
-          plan={plan()}
-          users={users()}
-          currency={props.license.currency}
-          withCredits={props.license.status === "active"}
-        />
+        <Quote plan={plan()} users={users()} currency={props.license.currency} />
         <Text variant="caption" tone="muted">
           {t("billing.license.plan.charge")}
         </Text>

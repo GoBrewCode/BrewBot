@@ -27,7 +27,7 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 
 type Approvals = "ask-first" | "automatic";
@@ -191,7 +191,7 @@ async function run(scenario: Scenario, index: number): Promise<ScenarioResult> {
     const after = change.instructionsChange?.after ?? null;
     let fileAfterUndo: string | null = null;
     if (before !== null && after !== null) {
-      const { createAgentInstructionsFiles } = await import("../src/main/agent-instructions-files");
+      const { createAgentInstructionsFiles } = await import("../src/main/agents/agent-instructions-files");
       const files = createAgentInstructionsFiles(agents);
       await files.save({ agentId: agent.id, text: before, expected: after });
       fileAfterUndo = await readFile(file, "utf8");

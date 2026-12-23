@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { CODEX_UNFIT_SKILLS } from "../src/backend/agent/codex-prompt-settings";
-import { resolveCodexCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
+import { resolveCodexCli } from "../src/backend/providers/cli";
 import {
   answerCatalogTool,
   listsSkill,

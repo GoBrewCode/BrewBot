@@ -15,11 +15,11 @@ import type {
 import { hostedSiteConversationEventItemType, hostedSiteConversationEventText } from "@brewbot/contracts/ipc";
 import { isBoolean } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Schema } from "effect";
-import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import type { PendingHostedSiteTerminalEvent } from "../brewbot-database";
 import { causeHelpers } from "../effect-boundary";
 import { type AppServerRequest, type DynamicToolCallParams, isRecord, type RequestId } from "../protocol";
+import type { AgentClient } from "../providers/agent-client";
 import type { ConversationRuntime } from "./conversation-runtime";
 import {
   type HostedSiteMutationTool,

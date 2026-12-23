@@ -6,7 +6,7 @@ import { connect } from "node:net";
 import { join, resolve } from "node:path";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { Effect } from "effect";
-import { RemoteViewerProxy } from "../src/main/remote-viewer-proxy";
+import { RemoteViewerProxy } from "../src/main/remote-desktop/remote-viewer-proxy";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build/remote-viewer-proxy-e2e");

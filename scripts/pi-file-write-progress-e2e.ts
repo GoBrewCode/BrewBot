@@ -7,7 +7,6 @@ import { AGENT_PROVIDERS, type AgentEvent } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -15,7 +14,8 @@ import {
   type RequestId,
   type ResponseDecoder,
 } from "../src/backend/protocol";
-import { providerSync } from "../src/backend/provider-client-effects";
+import type { AgentClient, DiagnosticOrigin } from "../src/backend/providers/agent-client";
+import { providerSync } from "../src/backend/providers/provider-client-effects";
 import { installFakeAgent, waitForProvider, writeProviderReport } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/pi-file-write-progress-e2e");
@@ -36,9 +36,9 @@ await installFakeAgent(piExecutable, "pi-file-write-progress", { FAKE_DIR: root,
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { requireProviderDriver } = await import("../src/backend/provider-drivers");
+const { requireProviderDriver } = await import("../src/backend/providers/provider-drivers");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];

@@ -49,7 +49,7 @@ T3 Code.
 ## Setting
 
 One switch for each server, on by default. Only an admin can change it
-(`src/main/prompt-suggestions-preference-store.ts`, `host-admin:*-prompt-suggestions`). A Claude
+(`src/main/preferences/prompt-suggestions-preference-store.ts`, `host-admin:*-prompt-suggestions`). A Claude
 session always starts with `promptSuggestions: true`. Before each turn, `claude-client.ts` sets the
 flag setting `promptSuggestionEnabled` with `applyFlagSettings` when the switch changed: `false` when
 off, and `null` when on, so a `promptSuggestionEnabled: false` in the user's own Claude settings still

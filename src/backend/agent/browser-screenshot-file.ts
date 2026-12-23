@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
-import { parseBrowserToolCall } from "../browser-tools";
+import { parseBrowserToolCall } from "../browser/browser-tools";
 import type { DynamicToolResult } from "../protocol";
 
 const logger = createBrewBotLogger("browser-screenshot-file");

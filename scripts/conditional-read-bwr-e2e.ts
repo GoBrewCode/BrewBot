@@ -63,7 +63,7 @@ mkdirSync(home, { recursive: true });
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { MailboxStore } = await import("../src/backend/mailbox-store");
+const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 
@@ -95,11 +95,11 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { requestJson } = await import("../src/main/remote-server-http");
-const { RemoteEventRefresh } = await import("../src/main/remote-server-event-refresh");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { requestJson } = await import("../src/main/remote-servers/remote-server-http");
+const { RemoteEventRefresh } = await import("../src/main/remote-servers/remote-server-event-refresh");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
 
 interface Step {
   name: string;

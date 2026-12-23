@@ -3,10 +3,10 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
 import { basename, dirname, resolve } from "node:path";
 import { Effect } from "effect";
+import { saveGmailAttachmentsToolSchema } from "../src/backend/agent/brewbot-tools";
 import { writeWorkspaceFile } from "../src/backend/agent/email-tool";
-import { saveGmailAttachmentsToolSchema } from "../src/backend/brewbot-tools";
-import { type GmailAttachmentsResult, saveGmailAttachments } from "../src/backend/gmail-attachments";
-import type { GmailAccountToken, GmailApi } from "../src/backend/gmail-drafts";
+import { type GmailAttachmentsResult, saveGmailAttachments } from "../src/backend/email-drafts/gmail-attachments";
+import type { GmailAccountToken, GmailApi } from "../src/backend/email-drafts/gmail-drafts";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/gmail-attachments-e2e");
 const WORKSPACE = resolve(OUT, "workspace");
