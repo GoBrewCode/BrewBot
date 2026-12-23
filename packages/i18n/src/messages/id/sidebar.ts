@@ -186,9 +186,4 @@ export const messages = {
   "sidebar.machine.alertTo": "Peringatan dikirim ke {name}",
   "sidebar.machine.details": "Lihat detail",
   "sidebar.machine.dismiss": "Sembunyikan hingga peringatan berikutnya",
-  "sidebar.community.title": "Mari bergabung.",
-  "sidebar.community.body": "Anda punya tempat di masa depan AI. Bergabunglah dengan komunitas di Discord dan X.",
-  "sidebar.community.joinDiscord": "Gabung di Discord",
-  "sidebar.community.followX": "Ikuti BrewBot di X",
-  "sidebar.community.dismiss": "Tutup undangan komunitas",
 } as const satisfies PartialTranslation<typeof source>;

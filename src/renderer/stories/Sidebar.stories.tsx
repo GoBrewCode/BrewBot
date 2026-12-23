@@ -4,7 +4,6 @@ import type { AvatarMood } from "@brewbot/ui/bloub-avatar";
 import type { ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
 import { SidebarMachineCard } from "@brewbot/ui/features/sidebar/SidebarMachineCard";
 import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { SidebarStorageCard } from "@brewbot/ui/features/sidebar/SidebarStorageCard";
@@ -340,11 +339,6 @@ export const PromoDeck: Story = {
       />
     ),
   },
-  decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
-};
-
-export const CommunityCard: Story = {
-  args: { footer: <SidebarCommunityCard onJoinDiscord={fn()} onFollowX={fn()} onDismiss={fn()} /> },
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
 };
 

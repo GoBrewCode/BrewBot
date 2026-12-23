@@ -54,6 +54,7 @@ export function JoinServerOverlay(props: { open: boolean } & ComponentProps<type
 }
 
 export function MarketplaceOverlay(props: {
+  appsOnly?: boolean | undefined;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onBack?: ((back: SettingsPageBack | null) => void) | undefined;
@@ -144,6 +145,7 @@ export function MarketplaceOverlay(props: {
       <Loading>
         <MarketplaceModal
           open={true}
+          appsOnly={props.appsOnly}
           calls={props.calls}
           macOS={props.macOS}
           macAppsUnavailable={

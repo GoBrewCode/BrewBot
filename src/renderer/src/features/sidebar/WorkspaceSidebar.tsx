@@ -6,7 +6,6 @@ import { SIDEBAR_FOLDER_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@brewbot/ui/features/sidebar/SidebarCommunityCard";
 import { type SidebarPromoCard, SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import { sidebarChannelWaits } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
@@ -51,7 +50,6 @@ import { SidebarUpdateIsland } from "../updates/SidebarUpdateIsland";
 import { useWindowPage } from "../window/window-page-context";
 import { createNeighborAgentShortcuts, createNumberedShortcuts } from "../window/workspace-shortcuts";
 import { useWrapped } from "../wrapped/wrapped-context";
-import { createCommunityCardVisibility } from "./community-card";
 import { DevWorktreeLabel } from "./DevWorktreeLabel";
 import { createSidebarAlertCards, SidebarAlertCards } from "./SidebarAlertCards";
 import { ServerUpgradeOffer } from "./server-upgrade-offer";
@@ -216,7 +214,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     ...(wrapped.promoShown() ? [wrappedPromoCard] : []),
     ...(chromeExtensionCardShown() ? [chromeExtensionCard] : []),
   ]);
-  const communityCard = createCommunityCardVisibility();
   const alertCards = createSidebarAlertCards(activeServer, serverSettingsOpen);
 
   const channelsListed = () => channels.supported();
@@ -419,20 +416,6 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
             />
             <Show when={!platform.landingPreview && !alertCards.shown()}>
               <SidebarPromoDeck cards={promoCards()} />
-            </Show>
-            <Show
-              when={
-                !platform.landingPreview &&
-                !alertCards.shown() &&
-                promoCards().length === 0 &&
-                !communityCard.dismissed()
-              }
-            >
-              <SidebarCommunityCard
-                onJoinDiscord={() => void appPort().openExternal("discord")}
-                onFollowX={() => void appPort().openExternal("x")}
-                onDismiss={communityCard.dismiss}
-              />
             </Show>
             <SidebarUpdateIsland />
           </>

@@ -259,6 +259,7 @@ function OwnerTransfers() {
 }
 
 export function SkillsMarketplace() {
+  const { localAccount } = useAuth();
   const {
     skillsMarketplaceOpen,
     setSkillsMarketplaceOpen,
@@ -297,6 +298,7 @@ export function SkillsMarketplace() {
 
   return (
     <MarketplaceOverlay
+      appsOnly={localAccount()}
       open={skillsMarketplaceOpen()}
       onOpenChange={setSkillsMarketplaceOpen}
       onBack={windowPage.setMarketplaceBack}

@@ -27,7 +27,7 @@ export interface MarketplaceProps {
   model: MarketplaceModel;
   nav: MarketplaceNavigation;
   open: boolean;
-  appsOnly?: boolean;
+  appsOnly?: boolean | undefined;
   onOpenChange: (open: boolean) => void;
   onBack?: ((back: SettingsPageBack | null) => void) | undefined;
 }
@@ -294,6 +294,7 @@ function MarketplacePage(props: MarketplaceProps) {
         model={props.model}
         nav={nav}
         open={props.open}
+        appsOnly={props.appsOnly}
         onOpenChange={props.onOpenChange}
         onBack={props.onBack}
       />
