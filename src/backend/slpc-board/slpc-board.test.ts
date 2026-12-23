@@ -59,7 +59,7 @@ describe("R-SB-06 SlpcBoard service", () => {
 
     const overview = await Effect.runPromise(board.overview());
 
-    expect(Object.keys(overview)).toEqual(["stateCounts", "pendingApproval"]);
+    expect(Object.keys(overview)).toEqual(["stateCounts", "pendingApproval", "supervisorAgentId"]);
     expect(overview.stateCounts.New).toBe(1);
   });
 

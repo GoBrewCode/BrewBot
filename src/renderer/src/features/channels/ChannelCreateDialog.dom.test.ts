@@ -17,10 +17,12 @@ const fakes = vi.hoisted(() => {
       updatedAt: "2026-12-20T09:00:00.000Z",
     },
   ];
+  const agents: { id: string; name: string; description: string }[] = [];
   return {
     LIBRARY,
+    agents,
     channels: {
-      agents: () => [],
+      agents: () => fakes.agents,
       state: { pending: false, error: null, errorReference: null },
       command: vi.fn(),
       closeEditor: vi.fn(),
@@ -30,6 +32,7 @@ const fakes = vi.hoisted(() => {
       list: vi.fn(),
       install: vi.fn(),
       setRole: vi.fn(),
+      supervisor: vi.fn(),
     },
   };
 });
@@ -47,7 +50,16 @@ beforeEach(() => {
   fakes.channels.editChannel.mockResolvedValue(undefined);
   fakes.port.list.mockResolvedValue(fakes.LIBRARY);
   fakes.port.install.mockResolvedValue(undefined);
+  fakes.port.setRole.mockClear();
   fakes.port.setRole.mockResolvedValue(undefined);
+  fakes.port.supervisor.mockResolvedValue(null);
+  fakes.channels.command.mockClear();
+  fakes.port.install.mockClear();
+  fakes.agents.splice(
+    0,
+    fakes.agents.length,
+    ...["Chief", "Builder", "Research"].map((name) => ({ id: name.toLowerCase(), name, description: "" })),
+  );
 });
 
 afterEach(cleanup);
@@ -60,6 +72,10 @@ function submitGroupForm() {
   const form = document.querySelector<HTMLFormElement>("form.channel-create-form");
   if (!form) throw new Error("The create group form is not on screen.");
   fireEvent.submit(form);
+}
+
+function pickBots(...names: string[]) {
+  for (const name of names) fireEvent.click(screen.getByRole("checkbox", { name: new RegExp(name) }));
 }
 
 describe("R-SW-07 create group dialog", () => {
@@ -76,7 +92,9 @@ describe("R-SW-07 create group dialog", () => {
   it("R-SW-07 a failed install after the group is saved shows a toast whose action opens the group settings", async () => {
     fakes.port.install.mockRejectedValueOnce(new Error("Plugin not found."));
     render(() => ChannelCreateDialog());
+    pickBots("Chief", "Builder");
     fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await screen.findByRole("button", { name: /SLPC role for Builder/ });
     submitGroupForm();
     await waitFor(() => expect(actionToast.error).toHaveBeenCalledTimes(1));
     const [message, options] = vi.mocked(actionToast.error).mock.calls[0] ?? [];
@@ -93,9 +111,45 @@ describe("R-SW-07 create group dialog", () => {
 
   it("R-SW-07 when every plugin install succeeds the group save shows no failure toast", async () => {
     render(() => ChannelCreateDialog());
+    pickBots("Chief", "Builder");
     fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await screen.findByRole("button", { name: /SLPC role for Builder/ });
     submitGroupForm();
     await waitFor(() => expect(fakes.port.install).toHaveBeenCalledTimes(1));
     expect(actionToast.error).not.toHaveBeenCalled();
+  });
+
+  it("reuses the bots you have: one supervisor, one lead and the rest peers", async () => {
+    render(() => ChannelCreateDialog());
+    pickBots("Chief", "Builder", "Research");
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await screen.findByRole("button", { name: /SLPC role for Research/ });
+    submitGroupForm();
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["chief", "supervisor"],
+      ["builder", "lead"],
+      ["research", "peer"],
+    ]);
+    expect(fakes.channels.command.mock.calls[0]?.[0]?.draft.leadAgentId).toBe("builder");
+  });
+
+  it("adds the supervisor of the other channels and does not create a channel without a lead", async () => {
+    fakes.port.supervisor.mockResolvedValue("research");
+    render(() => ChannelCreateDialog());
+    await waitFor(() => expect(fakes.port.supervisor).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
+    expect(await screen.findByText("Choose one Supervisor and one Lead.")).toBeTruthy();
+    submitGroupForm();
+    expect(fakes.channels.command).not.toHaveBeenCalled();
+    pickBots("Chief");
+    await waitFor(() => expect(screen.queryByText("Choose one Supervisor and one Lead.")).toBeNull());
+    submitGroupForm();
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(2));
+    expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["research", "supervisor"],
+      ["chief", "lead"],
+    ]);
   });
 });

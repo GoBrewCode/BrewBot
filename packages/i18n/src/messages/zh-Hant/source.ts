@@ -22,7 +22,6 @@ import { messages as errorRemote } from "./error/remote";
 import { messages as errorSite } from "./error/site";
 import { messages as errorSkill } from "./error/skill";
 import { messages as errorSlpc } from "./error/slpc";
-import { messages as errorSlpcTeam } from "./error/slpcTeam";
 import { messages as errorStorage } from "./error/storage";
 import { messages as errorTeam } from "./error/team";
 import { messages as errorUpdate } from "./error/update";
@@ -56,7 +55,6 @@ export const source = {
   ...errorBackend,
   ...errorSkill,
   ...errorSlpc,
-  ...errorSlpcTeam,
   ...errorChannelPlugins,
   ...errorMarketplace,
   ...errorSite,

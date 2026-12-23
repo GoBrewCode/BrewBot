@@ -106,6 +106,36 @@ describe("R-SW-09 roles of a group", () => {
     expect(roles).toEqual([{ agentId: "bot-qc", role: "lead" }]);
   });
 
+  it("keeps one supervisor in a group and lets that bot supervise another group", async () => {
+    addChannel("group-c", ["bot-peer", "bot-other"]);
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "supervisor");
+    expect(await setRole(board, "bot-peer", "supervisor")).toEqual([{ agentId: "bot-peer", role: "supervisor" }]);
+
+    const roles = board.setRole({ channelId: "group-c", agentId: "bot-peer", role: "supervisor" });
+    expect(await Effect.runPromise(roles)).toEqual([{ agentId: "bot-peer", role: "supervisor" }]);
+    expect((await Effect.runPromise(board.overview())).supervisorAgentId).toBe("bot-peer");
+  });
+
+  it("refuses a second supervisor in another group until the first role is cleared", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "supervisor");
+    const second = { channelId: "group-b", agentId: "bot-other", role: "supervisor" } as const;
+
+    expect(await refusedCode(board.setRole(second))).toBe("error.slpc.supervisor");
+    await setRole(board, "bot-lead", null);
+    expect(await Effect.runPromise(board.setRole(second))).toEqual([{ agentId: "bot-other", role: "supervisor" }]);
+  });
+
+  it("does not count the supervisor of an archived group", async () => {
+    const board = await openBoard();
+    await setRole(board, "bot-lead", "supervisor");
+    db.exec(
+      "UPDATE projection_channels SET channel_json = json_set(channel_json, '$.archived', json('true')) WHERE channel_id = 'group-a'",
+    );
+    expect((await Effect.runPromise(board.overview())).supervisorAgentId).toBeNull();
+  });
+
   it("R-SW-09 clears a role with null and keeps the other roles of the group", async () => {
     const board = await openBoard();
     await setRole(board, "bot-lead", "lead");

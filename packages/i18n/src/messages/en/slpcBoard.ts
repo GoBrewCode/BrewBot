@@ -135,8 +135,7 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.children.done": "{done} of {total} done",
   "slpcBoard.firstUse.title": "No work in Harness yet",
   "slpcBoard.firstUse.hint":
-    "Harness runs the work of a group that has an SLPC team. Create the team in a group, or add a request now.",
-  "slpcBoard.firstUse.createTeam": "Create SLPC team",
+    "Harness runs the work of a channel that has an SLPC team. Create a channel with the SLPC team switch on, or add a request now.",
   "slpcBoard.goal.new": "New goal",
   "slpcBoard.goal.title": "New goal",
   "slpcBoard.goal.submit": "Create goal",

@@ -20,6 +20,7 @@ export interface PluginsHost {
   retry(channelId: string, target?: { pluginId?: string; agentId?: string }): Promise<void>;
   agentSkills(agentId: string): Promise<AgentPluginSkill[]>;
   setRole(channelId: string, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null): Promise<void>;
+  supervisor(): Promise<string | null>;
   onChanged(listener: () => void): () => void;
 }
 
@@ -41,6 +42,7 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
     agentSkills: async (agentId) => (await groups().forAgent({ agentId }, serverId)).skills,
     setRole: (channelId, agentId, role) =>
       window.brewbot.slpcBoard.setRole({ channelId, agentId, role }, serverId).then(() => undefined),
+    supervisor: async () => (await window.brewbot.slpcBoard.overview(serverId)).supervisorAgentId,
     onChanged(listener) {
       return window.brewbot.agent.onScopedEvent((scoped) => {
         if ((serverId === undefined || scoped.serverId === serverId) && scoped.event.type === "plugins-changed")

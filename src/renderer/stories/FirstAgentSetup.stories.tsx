@@ -91,8 +91,6 @@ export const SuggestionSelected: Story = {
   },
 };
 
-export const TeamOffer: Story = { args: { teamOffer: { onCreate: fn(), onSkip: fn() } } };
-
 export const Submitting: Story = {
   args: {
     value: selectedSuggestion ? draftFromSuggestion(selectedSuggestion) : DEFAULT_FIRST_AGENT_DRAFT,

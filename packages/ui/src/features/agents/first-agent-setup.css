@@ -382,36 +382,3 @@
     transition: none;
   }
 }
-
-.first-agent-team-offer {
-  display: flex;
-  width: min(560px, calc(100% - 48px));
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--brewbot-space-3);
-  margin: var(--brewbot-space-6) auto 0;
-  padding: var(--brewbot-space-4);
-  border: 1px solid var(--brewbot-border);
-  border-radius: var(--brewbot-radius-md);
-}
-
-.first-agent-team-offer-copy h2 {
-  margin: 0;
-  font-size: var(--brewbot-text-md);
-  font-weight: var(--brewbot-weight-semibold);
-}
-
-.first-agent-team-offer-copy p {
-  margin: 0;
-  color: var(--brewbot-text-secondary);
-}
-
-.first-agent-team-offer-actions {
-  display: flex;
-  gap: var(--brewbot-space-2);
-}
-
-.first-agent-setup-content:has(> .first-agent-team-offer) {
-  grid-template-rows: auto minmax(min-content, 1fr) auto;
-}

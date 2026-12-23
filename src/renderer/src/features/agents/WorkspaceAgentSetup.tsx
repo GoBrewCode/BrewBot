@@ -2,7 +2,7 @@ import { TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@brewbot/contracts/team-prot
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
 import { resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation-model";
 import { FIRST_AGENT_SUGGESTIONS, FirstAgentSetup } from "@brewbot/ui/features/agents/FirstAgentSetup";
-import { createEffect, createMemo, createSignal } from "solid-js";
+import { createEffect, createMemo } from "solid-js";
 import { useProviders } from "../../providers";
 import { useAuth } from "../account/account-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
@@ -10,15 +10,11 @@ import { useSetup } from "../onboarding/onboarding-context";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
-import { useSlpcTeam } from "../slpc-team/slpc-team-context";
 import { useAgentActions } from "./agent-actions";
 import { useAgents } from "./agents-context";
 import { withHostAccountUsage } from "./host-provider-accounts";
 
-const [teamOfferSkipped, setTeamOfferSkipped] = createSignal(false);
-
 export function WorkspaceAgentSetup() {
-  const team = useSlpcTeam();
   const {
     agentList,
     agentSetupDraft,
@@ -91,11 +87,6 @@ export function WorkspaceAgentSetup() {
 
   return (
     <FirstAgentSetup
-      teamOffer={
-        team.available() && !teamOfferSkipped()
-          ? { onCreate: () => team.open(), onSkip: () => setTeamOfferSkipped(true) }
-          : undefined
-      }
       value={agentSetupDraft()}
       suggestions={FIRST_AGENT_SUGGESTIONS}
       mode={agentList().length === 0 ? "first" : "additional"}

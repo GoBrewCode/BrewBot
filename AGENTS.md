@@ -393,7 +393,7 @@ Decided by the developer on 2026-12-19.
 When a dev command or the dev app does not behave as expected, read
 [Development environment](docs/development-environment.md) before you report a product bug.
 
-See [README.md — Commands](README.md#commands) for the flags these commands take, and
+See [docs/reference.md — Commands](docs/reference.md#commands) for the flags these commands take, and
 [docs/architecture/change-rules.md](docs/architecture/change-rules.md#change-rules) for why the registry works this way, when a dev command
 does not behave as expected.
 

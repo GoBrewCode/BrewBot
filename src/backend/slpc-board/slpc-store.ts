@@ -54,7 +54,8 @@ export type SlpcStoreErrorCode =
   | "error.slpc.locked"
   | "error.slpc.role"
   | "error.slpc.assignee"
-  | "error.slpc.changed";
+  | "error.slpc.changed"
+  | "error.slpc.supervisor";
 
 export class SlpcStoreError extends Error {
   readonly code: SlpcStoreErrorCode;
@@ -543,6 +544,23 @@ export class SlpcStore {
     }));
   }
 
+  supervisor(exceptChannelId: string | null): string | null {
+    const row = databaseRow(
+      this.#db
+        .prepare(
+          `SELECT r.agent_id FROM slpc_channel_roles AS r
+           JOIN projection_channels AS c ON c.channel_id = r.channel_id
+           WHERE r.role = 'supervisor' AND r.channel_id IS NOT ?
+             AND COALESCE(json_extract(c.channel_json, '$.archived'), 0) = 0
+             AND EXISTS (SELECT 1 FROM json_each(c.channel_json, '$.members') AS m
+               WHERE json_extract(m.value, '$.agentId') = r.agent_id)
+           ORDER BY r.rowid LIMIT 1`,
+        )
+        .get(exceptChannelId),
+    );
+    return row ? requiredStringColumn(row, "agent_id") : null;
+  }
+
   setRole(channelId: string, agentId: string, role: SlpcRole | null): SlpcChannelRole[] {
     const agent = textLength(agentId, "agentId", 1, 255);
     if (role !== null) requireEnum(role, SLPC_ROLES, "role");
@@ -554,10 +572,16 @@ export class SlpcStore {
       if (role === null) {
         this.#db.prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND agent_id = ?").run(channelId, agent);
       } else {
-        if (role === "lead") {
+        if (role === "supervisor") {
+          const current = this.supervisor(channelId);
+          if (current !== null && current !== agent) {
+            throw new SlpcStoreError("error.slpc.supervisor", "Another bot already supervises the other groups.");
+          }
+        }
+        if (role === "lead" || role === "supervisor") {
           this.#db
-            .prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND role = 'lead' AND agent_id <> ?")
-            .run(channelId, agent);
+            .prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND role = ? AND agent_id <> ?")
+            .run(channelId, role, agent);
         }
         this.#db
           .prepare(

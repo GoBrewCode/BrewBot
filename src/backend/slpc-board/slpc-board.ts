@@ -85,6 +85,7 @@ class SlpcBoard extends Context.Service<
             return yield* attempt(() => ({
               stateCounts: store.stateCounts(),
               pendingApproval: store.pendingApprovalCount(),
+              supervisorAgentId: store.supervisor(null),
             }));
           }),
           items: Effect.fn("SlpcBoard.items")(function* (input) {

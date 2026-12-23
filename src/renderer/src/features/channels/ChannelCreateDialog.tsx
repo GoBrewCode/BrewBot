@@ -19,13 +19,13 @@ import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow
 import { GroupPluginPicker, type SlpcRoleChoice, SlpcRoleSelect } from "@brewbot/ui/features/plugins/GroupPluginPicker";
 import { pluginsAfterSlpcSwitch, SLPC_PLUGIN_ID } from "@brewbot/ui/features/plugins/plugin-model";
 import { useText } from "@brewbot/ui/text";
-import { createEffect, createSignal, createStore, For, onSettled, Show, snapshot } from "solid-js";
+import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { setUpNewGroup } from "../plugins/group-plugins-controller";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useServers } from "../servers/servers-context";
 import { useChannels } from "./channels-context";
-import { emptyChannelDraft, matchesAgentSearch, toggleChannelMember } from "./channels-draft";
+import { emptyChannelDraft, matchesAgentSearch, slpcRolesOf, toggleChannelMember } from "./channels-draft";
 
 export function ChannelCreateDialog() {
   const channels = useChannels();
@@ -58,11 +58,29 @@ export function ChannelCreateDialog() {
   const [slpcPluginTouched, setSlpcPluginTouched] = createSignal(false);
   const [roles, setRoles] = createSignal<Readonly<Record<string, SlpcRoleChoice>>>({});
   const [saving, setSaving] = createSignal(false);
-  const roleOf = (agentId: string): SlpcRoleChoice =>
-    roles()[agentId] ?? (draft.leadAgentId === agentId ? "lead" : "none");
+  const agentName = (agentId: string) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId;
+  const [savedSupervisor, setSavedSupervisor] = createSignal<string | null>(null);
+  const supervisorId = () => agentList().find((agent) => agent.id === savedSupervisor())?.id ?? null;
+  const memberRoles = createMemo(() =>
+    slpcRolesOf(
+      draft.members.map(({ agentId }) => ({ id: agentId, name: agentName(agentId) })),
+      roles(),
+      supervisorId(),
+    ),
+  );
+  const roleOf = (agentId: string): SlpcRoleChoice => memberRoles()[agentId] ?? "none";
+  const holderOf = (role: SlpcRoleChoice) => draft.members.find((member) => roleOf(member.agentId) === role)?.agentId;
+  const slpcReady = () => !slpc() || (holderOf("supervisor") !== undefined && holderOf("lead") !== undefined);
+  function chooseRole(agentId: string, role: SlpcRoleChoice) {
+    const previous = role === "lead" || role === "supervisor" ? holderOf(role) : undefined;
+    setRoles((current) => ({ ...current, ...(previous ? { [previous]: "peer" } : {}), [agentId]: role }));
+  }
   void port.list().then(setLibrary, () => setLibrary([]));
+  void port.supervisor().then(setSavedSupervisor, () => undefined);
   function setSlpcOn(on: boolean) {
     setSlpc(on);
+    const supervisor = supervisorId();
+    if (on && supervisor) toggle(supervisor, true);
     setPlugins((current) => pluginsAfterSlpcSwitch(current, on, slpcPluginTouched()));
   }
   function togglePlugin(pluginId: string, checked: boolean) {
@@ -70,21 +88,23 @@ export function ChannelCreateDialog() {
     setPlugins((current) => (checked ? [...new Set([...current, pluginId])] : current.filter((id) => id !== pluginId)));
   }
   async function saveGroup(): Promise<void> {
-    if (saving()) return;
+    if (saving() || !slpcReady()) return;
     setSaving(true);
+    const group = snapshot(draft);
+    const groupDraft = slpc() ? { ...group, leadAgentId: holderOf("lead") ?? group.leadAgentId } : group;
     try {
       const saved = await channels.command({
         type: "save",
         operationId: crypto.randomUUID(),
         channelId,
-        draft: snapshot(draft),
+        draft: groupDraft,
       });
       if (!saved) return;
       const chosen = library()
         .filter((plugin) => plugins().includes(plugin.id))
         .map((plugin) => ({ pluginId: plugin.id, name: plugin.name }));
       const roles = slpc()
-        ? snapshot(draft).members.flatMap((member) => {
+        ? groupDraft.members.flatMap((member) => {
             const role = roleOf(member.agentId);
             return role === "none" ? [] : [{ agentId: member.agentId, role }];
           })
@@ -217,8 +237,7 @@ export function ChannelCreateDialog() {
                 <fieldset class="group-slpc-roles">
                   <For each={draft.members}>
                     {(member) => {
-                      const name = () =>
-                        agentList().find((agent) => agent.id === member.agentId)?.name ?? member.agentId;
+                      const name = () => agentName(member.agentId);
                       const selectId = `group-slpc-role-${member.agentId}`;
                       return (
                         <div class="group-slpc-role-row">
@@ -227,13 +246,19 @@ export function ChannelCreateDialog() {
                             id={selectId}
                             label={t("plugin.create.roleFor", { name: name() })}
                             value={roleOf(member.agentId)}
-                            disabled={channels.state.pending}
-                            onChange={(role) => setRoles((current) => ({ ...current, [member.agentId]: role }))}
+                            disabled={channels.state.pending || member.agentId === supervisorId()}
+                            supervisorTaken={supervisorId() !== null && member.agentId !== supervisorId()}
+                            onChange={(role) => chooseRole(member.agentId, role)}
                           />
                         </div>
                       );
                     }}
                   </For>
+                  <Show when={!slpcReady()}>
+                    <p class="group-plugins-hint" role="status">
+                      {t("plugin.create.slpcNeeds")}
+                    </p>
+                  </Show>
                 </fieldset>
               </Show>
               <GroupPluginPicker
@@ -245,7 +270,9 @@ export function ChannelCreateDialog() {
               <footer class="channel-editor-footer">
                 <Button
                   type="submit"
-                  disabled={channels.state.pending || saving() || !draft.name.trim() || !draft.members.length}
+                  disabled={
+                    channels.state.pending || saving() || !draft.name.trim() || !draft.members.length || !slpcReady()
+                  }
                 >
                   {t("common.create")}
                 </Button>

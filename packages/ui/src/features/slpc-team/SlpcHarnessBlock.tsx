@@ -15,7 +15,7 @@ export interface SlpcHarnessBlockProps {
   readonly overview: SlpcOverview | null;
   readonly onRetry: () => void;
   readonly onOpen: (filter: SlpcHarnessFilter) => void;
-  readonly onCreateTeam: () => void;
+  readonly onNewChannel: () => void;
 }
 
 const STATE_KEY = {
@@ -53,8 +53,8 @@ export function SlpcHarnessBlock(props: SlpcHarnessBlockProps) {
           when={props.overview !== null && totalItems(props.overview) === 0 && props.overview.pendingApproval === 0}
         >
           <p>{t("slpcTeam.block.empty")}</p>
-          <Button type="button" onClick={() => props.onCreateTeam()}>
-            {t("slpcTeam.open")}
+          <Button type="button" onClick={() => props.onNewChannel()}>
+            {t("sidebar.new.channel")}
           </Button>
         </Match>
         <Match when={props.overview !== null}>

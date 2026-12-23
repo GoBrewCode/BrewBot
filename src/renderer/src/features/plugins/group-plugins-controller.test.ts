@@ -138,6 +138,7 @@ describe("R-SW-07 SLPC roles after the group is saved", () => {
       setRole: async (channelId, agentId, role) => {
         calls.push(`${channelId}:${agentId}:${role}`);
       },
+      supervisor: async () => null,
       onChanged: () => () => undefined,
     };
     const controller = createGroupPluginsController(port, "group-roles-retry", message);

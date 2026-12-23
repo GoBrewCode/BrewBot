@@ -69,6 +69,7 @@ export interface SlpcRoleSelectProps {
   label: string;
   value: SlpcRoleChoice;
   disabled: boolean;
+  supervisorTaken?: boolean;
   onChange: (role: SlpcRoleChoice) => void;
 }
 
@@ -76,7 +77,7 @@ export function SlpcRoleSelect(props: SlpcRoleSelectProps) {
   const { t } = useText();
   return (
     <Select<SlpcRoleChoice>
-      options={ROLE_CHOICES}
+      options={props.supervisorTaken ? ROLE_CHOICES.filter((role) => role !== "supervisor") : ROLE_CHOICES}
       value={props.value}
       disabled={props.disabled}
       onChange={(role) => {

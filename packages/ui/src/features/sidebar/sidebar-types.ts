@@ -129,7 +129,6 @@ export interface SidebarProps {
         avatarHue: AvatarHue | null;
         avatarColor: AvatarColor | null;
         onSelect: () => void;
-        onCreateTeam?: () => void;
       }
     | undefined;
 }

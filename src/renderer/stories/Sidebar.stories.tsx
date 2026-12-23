@@ -860,7 +860,6 @@ export const FirstAgent: Story = {
       label: "Create your first agent",
       avatarSeed: "first-bot",
       onSelect: fn(),
-      onCreateTeam: fn(),
     },
   },
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],

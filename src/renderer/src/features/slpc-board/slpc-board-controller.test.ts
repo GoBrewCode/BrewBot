@@ -72,7 +72,7 @@ function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
   const port: SlpcBoardPort = {
     overview: async (): Promise<SlpcOverview> => {
       calls.overview += 1;
-      return { stateCounts: COUNTS, pendingApproval: 0 };
+      return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
     },
     items: async (input): Promise<SlpcItemPage> => {
       calls.items.push(input);
@@ -117,7 +117,7 @@ describe("R-SB-13 slpc board page controller", () => {
       overview: async () => {
         calls.overview += 1;
         if (fail) throw new Error("offline");
-        return { stateCounts: COUNTS, pendingApproval: 0 };
+        return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
       },
     });
     const board = createSlpcBoardController(port);

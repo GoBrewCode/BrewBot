@@ -64,7 +64,7 @@ export const FirstUse: Story = {
       pendingApproval={0}
       items={[]}
       total={0}
-      onCreateTeam={() => undefined}
+      onNewChannel={() => undefined}
     />
   ),
 };

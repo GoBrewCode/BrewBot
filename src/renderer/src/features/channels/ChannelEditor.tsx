@@ -7,6 +7,7 @@ import {
   type ChannelDraft,
   type ChannelIcon,
   type ChannelRetryRule,
+  type SlpcRole,
 } from "@brewbot/contracts/ipc";
 import {
   Button,
@@ -41,6 +42,7 @@ import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { ContentExitMotion } from "@brewbot/ui/menu-motion";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
+import { actionToast } from "../../action-toast";
 import { GroupPluginsSettings } from "../plugins/GroupPluginsSettings";
 import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { useServers } from "../servers/servers-context";
@@ -63,7 +65,7 @@ const parallelLimits = Array.from({ length: CHANNEL_PARALLEL_LIMIT_MAX }, (_, in
 
 export function ChannelEditor(props: ChannelEditorProps) {
   const channels = useChannels();
-  const { t, format } = useText();
+  const { t, format, errorMessage } = useText();
   const { activeServer, activeServerId } = useServers();
   const pluginsAvailable = () => pluginsPageAvailable(activeServer());
   const agentList = channels.agents;
@@ -74,6 +76,11 @@ export function ChannelEditor(props: ChannelEditorProps) {
     const role = harnessRoles.roleOf(agentId);
     return role === null ? undefined : t(ROLE_KEY[role]);
   };
+  function chooseHarnessRole(agentId: string, role: SlpcRole | null) {
+    return harnessRoles.setRole(agentId, role).catch((caught: unknown) => {
+      actionToast.error(errorMessage(caught, t("plugin.group.loadFailed")));
+    });
+  }
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
     if (!channels.historyDeletionSupported()) return undefined;
     return () => channels.deleteHistory(channelId);
@@ -547,7 +554,7 @@ export function ChannelEditor(props: ChannelEditorProps) {
                         <SlpcRoleSelect
                           agentName={agent().name}
                           value={harnessRoles.roleOf(entry.agentId)}
-                          onChange={(role) => void harnessRoles.setRole(entry.agentId, role)}
+                          onChange={(role) => void chooseHarnessRole(entry.agentId, role)}
                         />
                       )}
                     </Show>

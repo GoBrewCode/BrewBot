@@ -91,7 +91,9 @@ export const messages = defineMessages("plugin", {
   "plugin.group.rolesFailed": "SLPC roles could not be set: {error}",
 
   "plugin.create.slpc": "SLPC team",
-  "plugin.create.slpcHint": "Adds the SLPC workflow plugin. Each member gets an SLPC role.",
+  "plugin.create.slpcHint":
+    "Gives the bots you have an SLPC role. A channel has one Lead and any number of Peers. One Supervisor manages every channel.",
+  "plugin.create.slpcNeeds": "Choose one Supervisor and one Lead.",
   "plugin.create.plugins": "Plugins",
   "plugin.create.roleFor": "SLPC role for {name}",
   "plugin.create.setupFailed":

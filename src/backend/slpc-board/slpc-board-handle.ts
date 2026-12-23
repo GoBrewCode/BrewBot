@@ -26,6 +26,7 @@ const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.role",
   "error.slpc.assignee",
   "error.slpc.changed",
+  "error.slpc.supervisor",
 ] as const;
 
 export interface SlpcAgentCaller {

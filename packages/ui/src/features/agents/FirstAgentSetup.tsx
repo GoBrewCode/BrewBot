@@ -57,7 +57,6 @@ export interface FirstAgentSuggestion {
 }
 
 export interface FirstAgentSetupProps {
-  teamOffer?: { onCreate: () => void; onSkip: () => void } | undefined;
   value: FirstAgentDraft;
   suggestions: FirstAgentSuggestion[];
   mode?: "first" | "additional";
@@ -431,24 +430,6 @@ export function FirstAgentSetup(props: FirstAgentSetupProps) {
       </header>
 
       <div class="first-agent-setup-content">
-        <Show when={props.mode !== "additional" && props.teamOffer}>
-          {(offer) => (
-            <section class="first-agent-team-offer" aria-labelledby="first-agent-team-offer-title">
-              <div class="first-agent-team-offer-copy">
-                <h2 id="first-agent-team-offer-title">{t("slpcTeam.offer.title")}</h2>
-                <p>{t("slpcTeam.offer.text")}</p>
-              </div>
-              <div class="first-agent-team-offer-actions">
-                <Button type="button" variant="ghost" size="sm" onClick={() => offer().onSkip()}>
-                  {t("slpcTeam.offer.skip")}
-                </Button>
-                <Button type="button" size="sm" onClick={() => offer().onCreate()}>
-                  {t("slpcTeam.open")}
-                </Button>
-              </div>
-            </section>
-          )}
-        </Show>
         <form
           class="first-agent-editor"
           onSubmit={(event) => {

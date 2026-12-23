@@ -4,7 +4,6 @@ import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
-import { useSlpcTeam } from "../slpc-team/slpc-team-context";
 import { useUsage } from "../usage/usage-context";
 import { useWindowPage } from "../window/window-page-context";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
@@ -16,7 +15,6 @@ export function SlpcBoardPage(props: { serverId: string }) {
   const { servers } = useServers();
   const { agentList } = useAgents();
   const usage = useUsage();
-  const team = useSlpcTeam();
   const channels = useChannels();
   const windowPage = useWindowPage();
   const { focusChannelMessage } = useNavigation();
@@ -52,7 +50,7 @@ export function SlpcBoardPage(props: { serverId: string }) {
           onOpenGroup={openGroup}
           onOpenTask={openTask}
           initialFilter={initialFilter}
-          onCreateTeam={team.open}
+          onNewChannel={channels.create}
         />
       )}
     </Show>

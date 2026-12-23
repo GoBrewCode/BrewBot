@@ -276,10 +276,9 @@ The backend local skill tools derive the agent from the calling provider session
 
 ## SLPC plugin in a new team
 
-The built-in SLPC plugin (`resources/slpc-plugin`) is installed in a group by the "Create SLPC team"
-dialog. Its five skills are `slpc-protocol`, `slpc-supervisor`, `slpc-lead`, `slpc-peer` and `slpc-qc`.
-The dialog installs the plugin once, and a bot whose install fails is listed in the result, not
-treated as a failure of the team. See [Agents](agents.md#slpc-team).
+The built-in SLPC plugin (`resources/slpc-plugin`) is installed in a group by the "SLPC team"
+switch of "New channel". Its five skills are `slpc-protocol`, `slpc-supervisor`, `slpc-lead`, `slpc-peer` and `slpc-qc`.
+A failed install shows a message that opens the group settings, where the person can retry. See [Agents](agents.md#slpc-team).
 
 ## Plugin distribution
 

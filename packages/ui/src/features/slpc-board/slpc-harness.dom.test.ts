@@ -80,21 +80,21 @@ function props(patch: Partial<SlpcBoardViewProps> = {}): SlpcBoardViewProps {
 describe("R-SW-19 Harness page states", () => {
   it("R-SW-19 titles the page Harness and shows the first-use state with its two buttons", async () => {
     const onNewRequest = vi.fn();
-    const onCreateTeam = vi.fn();
-    render(() => SlpcBoardView(props({ onNewRequest, onCreateTeam })));
+    const onNewChannel = vi.fn();
+    render(() => SlpcBoardView(props({ onNewRequest, onNewChannel })));
     expect(screen.getByRole("heading", { level: 1, name: "Harness" })).toBeTruthy();
     expect(await screen.findByRole("heading", { level: 2, name: "No work in Harness yet" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Create SLPC team" }));
+    fireEvent.click(screen.getByRole("button", { name: "New channel" }));
     fireEvent.click(screen.getByRole("button", { name: "New request" }));
-    expect(onCreateTeam).toHaveBeenCalledTimes(1);
+    expect(onNewChannel).toHaveBeenCalledTimes(1);
     expect(onNewRequest).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("No work items match")).toBeNull();
   });
 
-  it("R-SW-19 hides the Create SLPC team button when no opener is given", async () => {
+  it("R-SW-19 hides the New channel button when no opener is given", async () => {
     render(() => SlpcBoardView(props({ onNewRequest: vi.fn() })));
     expect(await screen.findByRole("button", { name: "New request" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Create SLPC team" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "New channel" })).toBeNull();
   });
 
   it("R-SW-19 keeps the no-match text for an active filter and not the first-use state", async () => {

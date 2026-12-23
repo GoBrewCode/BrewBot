@@ -126,6 +126,7 @@ export interface SlpcIntake {
 export interface SlpcOverview {
   stateCounts: Record<SlpcState, number>;
   pendingApproval: number;
+  supervisorAgentId: string | null;
 }
 
 export interface SlpcItemFilter {
@@ -503,7 +504,12 @@ function isStateCounts(value: unknown): value is Record<SlpcState, number> {
 }
 
 export function isSlpcOverview(value: unknown): value is SlpcOverview {
-  return isDynamicRecord(value) && isStateCounts(value.stateCounts) && typeof value.pendingApproval === "number";
+  return (
+    isDynamicRecord(value) &&
+    isStateCounts(value.stateCounts) &&
+    typeof value.pendingApproval === "number" &&
+    (value.supervisorAgentId === null || typeof value.supervisorAgentId === "string")
+  );
 }
 
 export function isSlpcItemPage(value: unknown): value is SlpcItemPage {

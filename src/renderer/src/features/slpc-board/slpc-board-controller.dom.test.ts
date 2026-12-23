@@ -8,6 +8,7 @@ describe("R-SW-16 opening an item", () => {
       overview: async () => ({
         stateCounts: { New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
         pendingApproval: 0,
+        supervisorAgentId: null,
       }),
       items: async () => ({ items: [], total: 0, page: 1 }),
       item,

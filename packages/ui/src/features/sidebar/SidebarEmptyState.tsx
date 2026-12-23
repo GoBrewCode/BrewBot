@@ -42,19 +42,6 @@ export function SidebarEmptyState() {
               </span>
             </span>
           </Button>
-          <Show when={action().onCreateTeam}>
-            {(createTeam) => (
-              <Button
-                variant="outline"
-                size="sm"
-                type="button"
-                class="sidebar-create-team"
-                onClick={() => createTeam()()}
-              >
-                {t("slpcTeam.open")}
-              </Button>
-            )}
-          </Show>
         </div>
       )}
     </Show>

@@ -33,7 +33,7 @@ export interface SlpcBoardViewProps {
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
   onNewRequest?: () => void;
-  onCreateTeam?: () => void;
+  onNewChannel?: () => void;
   actions?: JSX.Element;
   notice?: JSX.Element;
   plan?: JSX.Element;
@@ -91,9 +91,9 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 <h2>{t("slpcBoard.firstUse.title")}</h2>
                 <p>{t("slpcBoard.firstUse.hint")}</p>
                 <div class="slpc-empty-actions">
-                  <Show when={props.onCreateTeam}>
-                    <Button variant="outline" size="sm" onClick={() => props.onCreateTeam?.()}>
-                      {t("slpcBoard.firstUse.createTeam")}
+                  <Show when={props.onNewChannel}>
+                    <Button variant="outline" size="sm" onClick={() => props.onNewChannel?.()}>
+                      {t("sidebar.new.channel")}
                     </Button>
                   </Show>
                   <Show when={props.onNewRequest}>

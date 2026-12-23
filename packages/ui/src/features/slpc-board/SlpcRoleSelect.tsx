@@ -19,7 +19,11 @@ export function SlpcRoleSelect(props: {
       aria-label={t("slpcBoard.role.for", { name: props.agentName })}
       value={props.value ?? NONE}
       disabled={props.disabled}
-      onChange={(event) => props.onChange(pickOption(SLPC_ROLES, event.currentTarget.value))}
+      onChange={(event) => {
+        const role = pickOption(SLPC_ROLES, event.currentTarget.value);
+        event.currentTarget.value = props.value ?? NONE;
+        props.onChange(role);
+      }}
     >
       <option value={NONE}>{t("slpcBoard.role.none")}</option>
       <For each={SLPC_ROLES}>{(role) => <option value={role}>{t(ROLE_KEY[role])}</option>}</For>

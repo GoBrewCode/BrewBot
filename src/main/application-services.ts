@@ -590,9 +590,6 @@ import { SkillMarketplaceService } from "./skill-marketplace-service";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./slack-dev-callback-server";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./slpc-board-preference-store";
 import { slpcPluginRoot } from "./slpc-plugin-root";
-import { type SlpcTeamWiring, slpcTeamPorts } from "./slpc-team/slpc-team-ports";
-import { createSlpcTeamRecordFile } from "./slpc-team/slpc-team-record-file";
-import { createSlpcTeamService, type SlpcTeamService } from "./slpc-team/slpc-team-service";
 import { SpeechPreferenceStore } from "./speech-preference-store";
 import { takeSkippedDatabaseHostCheck } from "./start-attempts";
 import { StartupTiming } from "./startup-timing";
@@ -721,7 +718,6 @@ const GOOGLE_APPS_USAGE_PREFERENCE_FILE = "openbot-google-apps-usage-v1.json";
 const CREDIT_ASKS_MUTED_PREFERENCE_FILE = "openbot-credit-asks-muted-v1.json";
 const CRM_PREFERENCE_FILE = "openbot-crm-v1.json";
 const SLPC_BOARD_PREFERENCE_FILE = "brewbot-slpc-board-v1.json";
-const SLPC_TEAM_RECORD_FILE = "brewbot-slpc-team-v1.json";
 const CLAUDE_COMPACT_WINDOW_PREFERENCE_FILE = "openbot-claude-compact-window-v1.json";
 const CONTEXT_COMPACTION_SIZES_PREFERENCE_FILE = "openbot-context-compaction-sizes-v1.json";
 const PROVIDER_ENVIRONMENT_PREFERENCE_FILE = "openbot-provider-environment-v1.json";
@@ -880,7 +876,6 @@ export interface ApplicationServices extends RemoteSessionServices {
   workflowGitHub: WorkflowGitHubDirectory;
   crm: CrmHandle;
   slpcBoard: SlpcBoardHandle;
-  slpcTeam: SlpcTeamService;
   pluginLibrary: PluginLibrary;
   channelPlugins: ChannelPlugins;
   channelPluginStore: ChannelPluginStore;
@@ -3821,30 +3816,6 @@ export async function createApplicationServices({
   agentEventHandlers.push((event) => {
     if (event.type === "channels-changed") Effect.runFork(channelPlugins.channelChanged(event.channelId));
   });
-  const slpcTeamWiring: SlpcTeamWiring = {
-    agents: {
-      listAgents: () => service.listAgents(),
-      createAgentProfile: (input) => service.createAgentProfile(input),
-    },
-    channels: {
-      exists: (channelId) => service.channels.store.exists(channelId),
-      command: (command, actor) => service.channels.command(command, actor),
-    },
-    actor: () => host.channelActor(),
-    plugins: {
-      revision: (pluginId) => pluginLibrary.get(pluginId).pipe(Effect.map((plugin) => plugin.revision)),
-      install: (channelId, pluginId, revision) => channelPlugins.install(channelId, pluginId, revision),
-    },
-    board: slpcBoard,
-    providers: {
-      status: () => service.getStatus(),
-      preferred: () => service.preferredProvider(),
-      models: () => service.listModels(),
-    },
-  };
-  const slpcTeam = createSlpcTeamService(
-    slpcTeamPorts(slpcTeamWiring, createSlpcTeamRecordFile(join(app.getPath("userData"), SLPC_TEAM_RECORD_FILE))),
-  );
   const marketplaceAgents = new AgentMarketplaceService(marketplaceAuth, service, skills);
   const agentTemplates = new AgentTemplateService(
     centralAuth,
@@ -6059,7 +6030,6 @@ export async function createApplicationServices({
     workflowGitHub,
     crm,
     slpcBoard,
-    slpcTeam,
     pluginLibrary,
     channelPlugins,
     channelPluginStore,

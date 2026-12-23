@@ -1283,33 +1283,19 @@ refuse each agent call with `error.slpc.off`, and the data stays.
 
 ## SLPC team
 
-The "Create SLPC team" dialog makes a group for the Harness board in one step. The Dashboard
-opens it now. The first-run step, the sidebar and the Harness page do not open it yet.
+"New channel" is the one place that makes an SLPC group. The Dashboard and the Harness page open it
+when the board is empty.
 
-- The dialog asks for a group name, an optional goal, and one seat for each role (Supervisor, Lead,
-  Peer, QC). A seat is a new bot, with a provider and a model, or an existing bot. A new bot's
-  provider and model come from the same picker as the channel settings, with every signed-in provider.
-  Without a signed-in provider, "Sign in" opens the provider settings.
-- The steps show their state while the team is created: the dialog reads the record each second. A
-  success opens the group. A continued team shows its saved name, goal and seats.
-- The defaults follow the signed-in provider. For Claude, Supervisor and Lead get the newest Opus and
-  Peer and QC get the newest Haiku from the live model list. Another provider uses its default model.
-- The service is `createSlpcTeamService` in [slpc-team-service.ts](../../src/main/slpc-team/slpc-team-service.ts).
-  It checks every seat first. A bot that is not found, a bot in two seats, or a provider that is not
-  signed in stops the create before any write.
-- The steps run in order: the bots, the group (Lead is the group lead), the roles, the SLPC plugin,
-  Harness on, and the goal. The goal's first non-empty line, at most 200 characters, is the title of
-  the goal item, and the whole goal is its description. A retry finds the goal by that title. Each bot gets an avatar seed from the team id and the role. A retry looks
-  for that seed first, so a crash after a bot was made does not make a second bot.
-- Each step records its progress in `brewbot-slpc-team-v1.json` in the user data folder. An
-  unfinished record is kept until the user continues it or starts over. A create with the same team id
-  continues the record and does not repeat a finished step; a finished record returns its result.
-  Two calls with the same team id run once.
-- Each bot gets a short English instruction that names its skill (`slpc-supervisor`, `slpc-lead`,
-  `slpc-peer` or `slpc-qc`). An existing bot keeps its own description.
+- The "SLPC team" switch installs the built-in SLPC plugin and gives each member a role. The bots are
+  the ones the user has. A bot named Supervisor, Lead, Peer or QC gets that role. Without those names,
+  the first bot is the Supervisor, the next one the Lead, and the others are Peers.
+- A department is one channel. It has one Lead, any number of Peers and QC bots, and the Supervisor.
+  One bot supervises every channel that is not archived. "New channel" adds that bot, and
+  `SlpcStore.setRole` refuses another one with `error.slpc.supervisor`. A channel cannot be created with
+  the switch on and no Supervisor or Lead.
+- The bot with the Lead role is the group lead. Choosing another Lead makes the earlier one a Peer.
 - The Dashboard shows a Harness block with the count of items per state and the items that wait for
   approval. Each count opens the Harness page with that filter. The block shows only when Harness is on.
-- The team is created on this computer only. A remote server has no route for it.
 
 ## Email tools
 

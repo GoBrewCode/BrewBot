@@ -17,6 +17,7 @@ function fakeHost() {
     async (): Promise<SlpcOverview> => ({
       stateCounts: { New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
       pendingApproval: 0,
+      supervisorAgentId: null,
     }),
   );
   const items = vi.fn(async (): Promise<SlpcItemPage> => ({ items: [], total: 0, page: 1 }));
@@ -102,6 +103,7 @@ function groupedHost() {
     async (): Promise<SlpcOverview> => ({
       stateCounts: { New: all.length, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
       pendingApproval: all.filter((item) => item.approvedAt === null).length,
+      supervisorAgentId: null,
     }),
   );
   const items = vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {

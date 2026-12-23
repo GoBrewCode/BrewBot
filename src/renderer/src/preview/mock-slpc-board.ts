@@ -97,7 +97,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     const pendingApproval = items.filter(
       (entry) => entry.channelId !== null && entry.approvedAt === null && !entry.goal,
     ).length;
-    return { stateCounts, pendingApproval };
+    return { stateCounts, pendingApproval, supervisorAgentId: null };
   };
   const changed = (result: SlpcApplyResult) => {
     emit();

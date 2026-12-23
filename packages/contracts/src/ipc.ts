@@ -122,7 +122,6 @@ export * from "./ipc-sidebar-layout";
 export * from "./ipc-sidebar-pins";
 export * from "./ipc-skills";
 export * from "./ipc-slpc-board";
-export * from "./ipc-slpc-team";
 export * from "./ipc-storage";
 export * from "./ipc-t3-code";
 export * from "./ipc-team-host";

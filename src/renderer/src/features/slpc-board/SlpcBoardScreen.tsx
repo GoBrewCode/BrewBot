@@ -23,7 +23,7 @@ export interface SlpcBoardScreenProps {
   groups?: readonly SlpcGroupChoice[];
   onOpenGroup?: (channelId: string) => void;
   onOpenTask?: (channelId: string, rootTaskId: string) => void;
-  onCreateTeam?: () => void;
+  onNewChannel?: () => void;
   initialFilter?: SlpcHarnessFilter | null;
 }
 
@@ -129,7 +129,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         onPage={board.setPage}
         onSelectItem={(id) => board.select(id)}
         onNewRequest={() => setIntakeOpen(true)}
-        onCreateTeam={props.onCreateTeam}
+        onNewChannel={props.onNewChannel}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={() => void openGoal()}>

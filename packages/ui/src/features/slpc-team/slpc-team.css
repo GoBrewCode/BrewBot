@@ -1,67 +1,3 @@
-.slpc-dialog.slpc-team-dialog {
-  width: min(680px, calc(100vw - var(--brewbot-space-8)));
-  max-height: calc(100vh - var(--brewbot-space-8));
-  overflow-y: auto;
-  box-shadow: none;
-}
-
-.slpc-team-seats {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--brewbot-text-sm);
-}
-
-.slpc-team-seats th,
-.slpc-team-seats td {
-  padding: var(--brewbot-space-1) var(--brewbot-space-2);
-  text-align: left;
-  vertical-align: middle;
-}
-
-@media (max-width: 640px) {
-  .slpc-team-seats thead {
-    display: none;
-  }
-
-  .slpc-team-seats,
-  .slpc-team-seats tbody,
-  .slpc-team-seats tr,
-  .slpc-team-seats th,
-  .slpc-team-seats td {
-    display: block;
-    width: 100%;
-  }
-
-  .slpc-team-seats tr {
-    display: grid;
-    gap: var(--brewbot-space-1);
-    padding: var(--brewbot-space-2) 0;
-    border-bottom: 1px solid var(--brewbot-border);
-  }
-}
-
-.slpc-team-signin {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--brewbot-space-2);
-}
-
-.slpc-team-steps {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  gap: var(--brewbot-space-1);
-  list-style: none;
-}
-
-.slpc-team-steps li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--brewbot-space-2);
-}
-
 .slpc-harness-block {
   display: grid;
   grid-column: 1 / -1;
@@ -100,12 +36,4 @@
 .slpc-harness-block-count:focus-visible {
   outline: 2px solid var(--brewbot-focus-ring);
   outline-offset: 2px;
-}
-
-.slpc-team-seats .provider-model-trigger-field {
-  border-radius: var(--brewbot-radius-md);
-}
-
-.slpc-team-seats .provider-model-field-label {
-  display: none;
 }
