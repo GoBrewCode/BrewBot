@@ -1,21 +1,28 @@
-import type { SlpcNewGoalInput, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcListItem, SlpcNewGoalInput, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Button } from "@brewbot/ui";
 import { SlpcBoardView } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcDeleteDialog } from "@brewbot/ui/features/slpc-board/SlpcDeleteDialog";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   approveEntries,
+  awaitsApproval,
   EMPTY_SLPC_FILTER,
+  SLPC_START_STATE,
   type SlpcBoardAgent,
   type SlpcGroupChoice,
+  type SlpcViewMode,
+  visibleBoardColumns,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
+import { createSlpcBoardColumns } from "./slpc-board-columns";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
+import { readSlpcBoardView, writeSlpcBoardView } from "./slpc-board-view";
 
 export interface SlpcBoardScreenProps {
   host: SlpcBoardHost;
@@ -25,6 +32,22 @@ export interface SlpcBoardScreenProps {
   onOpenTask?: (channelId: string, rootTaskId: string) => void;
   onNewChannel?: () => void;
   initialFilter?: SlpcHarnessFilter | null;
+}
+
+async function countSubItems(host: SlpcBoardHost, itemId: number): Promise<number> {
+  let count = 0;
+  let level = [itemId];
+  while (level.length > 0) {
+    const next: number[] = [];
+    for (const id of level) {
+      for (const child of (await host.item(id))?.children ?? []) {
+        count += 1;
+        next.push(child.id);
+      }
+    }
+    level = next;
+  }
+  return count;
 }
 
 async function leadGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice[]): Promise<SlpcGroupChoice[]> {
@@ -55,8 +78,25 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
   const [goalError, setGoalError] = createSignal<unknown>();
   const [goalStatus, setGoalStatus] = createSignal<string | null>(null);
   const [approvalError, setApprovalError] = createSignal<unknown>();
+  const [view, setViewValue] = createSignal<SlpcViewMode>(readSlpcBoardView());
+  const [deleteTarget, setDeleteTarget] = createSignal<Pick<SlpcWorkItem, "id" | "title"> | null>(null);
+  const [subItems, setSubItems] = createSignal<number | null>(null);
+  const [deleteBusy, setDeleteBusy] = createSignal(false);
+  const [deleteError, setDeleteError] = createSignal<unknown>();
   const groups = () => props.groups ?? [];
+  const columns = createSlpcBoardColumns(
+    props.host,
+    () => board.filter(),
+    () => view() === "board",
+  );
   onCleanup(board.dispose);
+  onCleanup(columns.dispose);
+  const setView = (next: SlpcViewMode) => {
+    writeSlpcBoardView(next);
+    setViewValue(next);
+    if (next === "board") void columns.reload();
+  };
+  if (view() === "board") void columns.reload();
   const parents = () => board.items().map(({ id, title, type }) => ({ id, title, type }));
   const planGroups = createMemo(
     () => {
@@ -110,6 +150,51 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     }
   }
 
+  function moveItem(item: SlpcListItem, state: SlpcState): void {
+    void columns.move(item, state, () =>
+      awaitsApproval(item) && state === SLPC_START_STATE
+        ? approveForMove(item)
+        : props.host.apply({ kind: "transition", itemId: item.id, state }).then(() => undefined),
+    );
+  }
+
+  async function approveForMove(item: SlpcWorkItem): Promise<void> {
+    if (item.channelId === null) throw new Error("error.slpc.invalid");
+    const result = await props.host.approve({ channelId: item.channelId, items: approveEntries([item]) });
+    const outcome = result.items[0];
+    if (outcome !== undefined && !outcome.approved) throw new Error(outcome.error ?? "error.slpc.approval");
+  }
+
+  async function openDelete(item: Pick<SlpcWorkItem, "id" | "title">): Promise<void> {
+    setDeleteError(undefined);
+    setSubItems(null);
+    setDeleteTarget(item);
+    try {
+      const count = await countSubItems(props.host, item.id);
+      if (deleteTarget()?.id === item.id) setSubItems(count);
+    } catch (caught) {
+      if (deleteTarget()?.id === item.id) setDeleteError(caught);
+    }
+  }
+
+  async function confirmDelete(): Promise<void> {
+    const target = deleteTarget();
+    if (target === null || deleteBusy()) return;
+    setDeleteBusy(true);
+    setDeleteError(undefined);
+    try {
+      await props.host.deleteItem(target.id);
+      setDeleteTarget(null);
+      if (board.selected() === target.id) board.select(null);
+      void board.reload();
+      void columns.reload();
+    } catch (caught) {
+      setDeleteError(caught);
+    } finally {
+      setDeleteBusy(false);
+    }
+  }
+
   return (
     <div class="slpc-board-window-page">
       <SlpcBoardView
@@ -125,7 +210,17 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         status={board.status()}
         error={board.error()}
         onRetry={() => void board.retry()}
-        onFilterChange={board.setFilter}
+        view={view()}
+        onViewChange={setView}
+        columns={visibleBoardColumns(columns.columns())}
+        boardError={columns.error()}
+        onLoadMore={(state) => void columns.loadMore(state)}
+        onMove={moveItem}
+        onDelete={(item) => void openDelete(item)}
+        onFilterChange={(next) => {
+          board.setFilter(next);
+          void columns.reload();
+        }}
         onPage={board.setPage}
         onSelectItem={(id) => board.select(id)}
         onNewRequest={() => setIntakeOpen(true)}
@@ -179,11 +274,24 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                 onOpenTask={props.onOpenTask}
                 onApprove={(item) => void approveOne(item)}
                 onSelectItem={(id) => board.select(id)}
+                onDelete={(item) => void openDelete(item)}
               />
             )}
           </Show>
         }
       />
+      <Show when={deleteTarget()} keyed>
+        {(target) => (
+          <SlpcDeleteDialog
+            item={target}
+            subItems={subItems()}
+            busy={deleteBusy()}
+            error={deleteError()}
+            onCancel={() => setDeleteTarget(null)}
+            onConfirm={() => void confirmDelete()}
+          />
+        )}
+      </Show>
       <Show when={intakeOpen()}>
         <SlpcIntakeDialog
           parents={parents()}

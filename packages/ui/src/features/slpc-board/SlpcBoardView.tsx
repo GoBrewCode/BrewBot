@@ -3,6 +3,7 @@ import { Button } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Match, Show, Switch } from "solid-js";
+import { SlpcBoardColumns } from "./SlpcBoardColumns";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";
 import { SlpcStateCounts } from "./SlpcStateCounts";
@@ -10,10 +11,12 @@ import {
   EMPTY_SLPC_FILTER,
   isFilterEmpty,
   type SlpcBoardAgent,
+  type SlpcBoardColumn,
   type SlpcBoardFilter,
   type SlpcBoardStatus,
   type SlpcGroupChoice,
   type SlpcParentChoice,
+  type SlpcViewMode,
 } from "./slpc-board-model";
 
 export interface SlpcBoardViewProps {
@@ -32,6 +35,13 @@ export interface SlpcBoardViewProps {
   onFilterChange: (filter: SlpcBoardFilter) => void;
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
+  view?: SlpcViewMode;
+  onViewChange?: (view: SlpcViewMode) => void;
+  columns?: readonly SlpcBoardColumn[];
+  boardError?: unknown;
+  onLoadMore?: (state: SlpcState) => void;
+  onMove?: (item: SlpcListItem, state: SlpcState) => void;
+  onDelete?: (item: SlpcListItem) => void;
   onNewRequest?: () => void;
   onNewChannel?: () => void;
   actions?: JSX.Element;
@@ -42,6 +52,18 @@ export interface SlpcBoardViewProps {
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
   const { t, errorMessage } = useText();
+  const viewMode = () => props.view ?? "list";
+  const viewButton = (view: SlpcViewMode, label: string) => (
+    <Button
+      variant="ghost"
+      size="sm"
+      class="slpc-view-option"
+      aria-pressed={viewMode() === view ? "true" : "false"}
+      onClick={() => props.onViewChange?.(view)}
+    >
+      {label}
+    </Button>
+  );
   const firstUse = () =>
     props.status === "ready" &&
     props.total === 0 &&
@@ -51,6 +73,10 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
     <section class="slpc-board">
       <header class="slpc-top">
         <h1 class="slpc-title">{t("slpcBoard.page.title")}</h1>
+        <nav class="slpc-view-switch" aria-label={t("slpcBoard.view.label")}>
+          {viewButton("list", t("slpcBoard.view.list"))}
+          {viewButton("board", t("slpcBoard.view.board"))}
+        </nav>
         <Show when={props.actions}>{(actions) => <div class="slpc-top-tools">{actions()}</div>}</Show>
       </header>
       <div class="slpc-body">
@@ -104,6 +130,22 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </div>
               </div>
             </Match>
+            <Match when={viewMode() === "board"}>
+              <Show when={props.boardError !== undefined}>
+                <p class="slpc-sheet-error" role="alert">
+                  {errorMessage(props.boardError, t("slpcBoard.error.title"))}
+                </p>
+              </Show>
+              <SlpcBoardColumns
+                columns={props.columns ?? []}
+                agents={props.agents}
+                groups={props.groups}
+                onSelectItem={props.onSelectItem}
+                onMove={(item, state) => props.onMove?.(item, state)}
+                onLoadMore={(state) => props.onLoadMore?.(state)}
+                onDelete={(item) => props.onDelete?.(item)}
+              />
+            </Match>
             <Match when={props.items.length === 0 && !props.plan}>
               <div class="slpc-empty">
                 <h2>{t("slpcBoard.empty.title")}</h2>
@@ -122,6 +164,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 groups={props.groups}
                 onPage={props.onPage}
                 onSelectItem={props.onSelectItem}
+                onDelete={props.onDelete}
               />
             </Match>
           </Switch>

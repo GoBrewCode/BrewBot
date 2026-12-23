@@ -4,7 +4,6 @@ export const messages = defineMessages("plugin", {
   "plugin.link.website": "Website",
   "plugin.link.privacyPolicy": "Privacy Policy",
   "plugin.link.terms": "Terms of Service",
-  "plugin.page.title": "Plugins & skills",
   "plugin.copyLink": "Copy link",
   "plugin.askPrompt": "Ask {name}: {prompt}",
   "plugin.section.skills": "Skills",
@@ -24,17 +23,9 @@ export const messages = defineMessages("plugin", {
   "plugin.uninstallDialog.skillsLabel": "Skills to remove, {number}",
   "plugin.uninstallDialog.skillsTitle": "Skills removed from {agentName}",
 
-  "plugin.page.add": "Add from folder",
-  "plugin.page.search": "Search plugins",
   "plugin.page.loading": "Loading plugins...",
-  "plugin.page.loadFailed": "Plugins could not be loaded.",
-  "plugin.page.empty.title": "No plugins yet",
-  "plugin.page.empty.description": "Add a plugin folder to give your bots new skills.",
-  "plugin.page.noMatches": "No plugin matches the search.",
-  "plugin.page.choose": "Choose a plugin to see its skills and groups.",
   "plugin.page.back": "All plugins",
   "plugin.page.builtIn": "Built in",
-  "plugin.page.countSkills": { one: "{count} skill", other: "{count} skills" },
 
   "plugin.detail.source": "Source folder",
   "plugin.detail.version": "Version {version}",
@@ -103,6 +94,7 @@ export const messages = defineMessages("plugin", {
   "plugin.create.slpcHint":
     "Gives the bots you have an SLPC role. A channel has one Lead and any number of Peers. One Supervisor manages every channel.",
   "plugin.create.slpcNeeds": "Choose one Supervisor and one Lead.",
+  "plugin.create.supervisorReplaces": "{name} replaces {old} as the Supervisor of every channel.",
   "plugin.create.plugins": "Plugins",
   "plugin.create.roleFor": "SLPC role for {name}",
   "plugin.create.setupFailed":

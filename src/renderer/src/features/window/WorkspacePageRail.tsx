@@ -1,5 +1,4 @@
 import { isUpdateActivePhase } from "@brewbot/contracts/ipc";
-import { AGENT_TASKS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
 import { MACHINE_RESOURCES_CAPABILITY } from "@brewbot/contracts/team-protocol/machine-resources-v1";
 import { STORAGE_USER_FILES_CAPABILITY } from "@brewbot/contracts/team-protocol/storage-user-files-v1";
@@ -7,6 +6,7 @@ import { createRailCreditMove, creditsRailMenu, serverCreditPayment } from "@bre
 import { RailMoveCreditsDialog } from "@brewbot/ui/features/credits/MoveCreditsDialog";
 import { ServerMenu } from "@brewbot/ui/features/servers/ServerMenu";
 import { PageRail, type PageRailPage } from "@brewbot/ui/features/window/PageRail";
+import { PAGE_GROUPS, type PageGroupEntry } from "@brewbot/ui/features/window/page-groups";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, Show } from "solid-js";
 import { appPort } from "../../app-port";
@@ -17,14 +17,12 @@ import { useAuth } from "../account/account-context";
 import { useAgents } from "../agents/agents-context";
 import { useCreditModels } from "../credits/credits-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
-import { serverHasDashboard } from "../dashboard/dashboard-access";
 import {
   hostedPlanStorageGb,
   LIBRARY_FILES_INPUT,
   prefetchStorageUsage,
   serverHasStorage,
 } from "../files/storage-usage";
-import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { createCreditAgentsRail } from "../servers/credit-agents-rail";
 import { openCreditPrices } from "../servers/credit-prices";
 import { useServerActions } from "../servers/server-actions";
@@ -32,7 +30,6 @@ import { serverCanAdminister, serverSupportsCapability } from "../servers/server
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
-import { slpcBoardAvailable } from "../slpc-board/slpc-board-rail";
 import { useUpdates } from "../updates/updates-context";
 import { usePlanLimitRows } from "../usage/plan-limit-rows";
 import { useUsage } from "../usage/usage-context";
@@ -42,7 +39,7 @@ import { createWorkflowMediaCredits } from "../workflows/workflow-media-credits"
 import { desktopMediaCredits } from "../workflows/workflows-port";
 import { useWrapped } from "../wrapped/wrapped-context";
 import { createRailServerResources } from "./rail-server-resources";
-import { useWindowPage } from "./window-page-context";
+import { openWindowPage, useWindowPage } from "./window-page-context";
 
 export function WorkspacePageRail(props: { hidden: boolean }) {
   const text = useText();
@@ -117,28 +114,18 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
     if (!sidebarHidden() || !isUpdateActivePhase(phase)) return undefined;
     return text.t(phase === "ready" || phase === "installing" ? "account.update.ready" : "account.update.available");
   };
-  const tasksAvailable = () => {
-    const server = activeServer();
-    return !server || server.kind === "local" || serverSupportsCapability(server, AGENT_TASKS_CAPABILITY);
-  };
   const crmShown = () => serverCanAdminister(activeServer(), CRM_CAPABILITY) && usage.crmEnabled() === true;
   function crmRailAction(): ((button: HTMLElement) => void) | undefined {
     return crmShown() ? windowPage.openCrm : undefined;
   }
-  function slpcBoardRailAction(): ((button: HTMLElement) => void) | undefined {
-    const server = activeServer();
-    const shown = slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
-    return shown ? windowPage.openSlpcBoard : undefined;
-  }
-  function pluginsRailAction(): ((button: HTMLElement) => void) | undefined {
-    return pluginsPageAvailable(activeServer()) ? windowPage.openPlugins : undefined;
-  }
-  function dashboardRailAction(): ((button: HTMLElement) => void) | undefined {
-    return serverHasDashboard(activeServer()) ? windowPage.openDashboard : undefined;
+  function groupRailAction(entry: PageGroupEntry): ((button: HTMLElement) => void) | undefined {
+    const page = PAGE_GROUPS[entry].find((member) => windowPage.pageAvailable(member));
+    return page ? (button) => openWindowPage(windowPage, page, button) : undefined;
   }
   function dashboardWindowAction(): (() => void) | undefined {
     const server = activeServer();
-    if (!server || !dashboardRailAction() || !platform.appInfo() || platform.secondaryWindow) return undefined;
+    if (!server || !windowPage.pageAvailable("dashboard") || !platform.appInfo() || platform.secondaryWindow)
+      return undefined;
     return () => void appPort().openDashboardWindow({ serverId: server.id });
   }
   const creditWallet = createMemo(() =>
@@ -208,15 +195,12 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         windowPage.showAgents();
         if (layout.sidebarClosed()) layout.setSidebarClosed(false);
       }}
-      onDashboard={dashboardRailAction()}
+      onDashboard={groupRailAction("dashboard")}
       onDashboardWindow={dashboardWindowAction()}
-      onWorkflows={() => windowPage.openWorkflows(null)}
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
-      onSchedule={windowPage.openSchedule}
-      onTasks={tasksAvailable() ? windowPage.openTasks : undefined}
+      onSchedule={groupRailAction("schedule")}
       onUsage={(button) => openAppSettings(button, "usage")}
       onPreloadUsage={() => preloadUsage(readyUsageServerId())}
-      onLibrary={serverHasStorage(activeServer()) ? windowPage.openLibrary : undefined}
       onPreloadLibrary={() => {
         const server = activeServer();
         if (!serverHasStorage(server)) return;
@@ -225,8 +209,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       }}
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
-      onSlpcBoard={slpcBoardRailAction()}
-      onPlugins={pluginsRailAction()}
+      onSlpcBoard={groupRailAction("slpcBoard")}
       onCredits={creditsRailAction()}
       creditWallet={creditWallet()}
       onCreditMove={creditMove.open}

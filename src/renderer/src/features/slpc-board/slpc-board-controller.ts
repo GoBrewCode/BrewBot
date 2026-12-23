@@ -27,7 +27,7 @@ const EMPTY_COUNTS: Record<SlpcState, number> = {
   Removed: 0,
 };
 
-function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
+export function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsInput {
   const itemFilter: SlpcItemFilter = {};
   if (filter.state !== null) itemFilter.state = filter.state;
   if (filter.type !== null) itemFilter.type = filter.type;

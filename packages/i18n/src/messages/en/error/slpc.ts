@@ -14,7 +14,7 @@ export const messages = defineMessages("error.slpc", {
     "A person must pick an assignee who is a member of this group, and that member needs the role the item type needs. Pick one and approve again.",
   "error.slpc.changed": "This work item changed after you read it. Review it again, then approve it.",
   "error.slpc.supervisor":
-    "One Supervisor manages every SLPC channel, and another bot has that role now. Choose that bot, or clear its role in the other channels first.",
+    "The new Supervisor must first be a member of every SLPC channel. Add that bot to each channel, then choose it again.",
   "error.slpc.role":
     "Your SLPC role in this group does not allow this action. Do the steps your role allows and ask the group's lead for the rest.",
 });

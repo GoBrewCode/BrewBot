@@ -27,7 +27,7 @@ const COUNTS: Record<SlpcState, number> = {
 };
 
 function withCounts(item: SlpcWorkItem): SlpcListItem {
-  return { ...item, childTotal: 0, childDone: 0 };
+  return { ...item, childTotal: 0, childDone: 0, allowedNextStates: [] };
 }
 
 function demoItem(id: number): SlpcWorkItem {

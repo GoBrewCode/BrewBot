@@ -23,6 +23,7 @@ import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { CreditIcon } from "../credits/CreditIcon";
 import { CreditsRailChip, type CreditsRailChipProps } from "../credits/CreditsRailChip";
 import type { CreditsRailMenu } from "../credits/credits-store";
+import { railEntryOf } from "./page-groups";
 import { RailIcon } from "./RailIcon";
 import { RailServerResources, type RailServerResourcesData } from "./RailServerResources";
 
@@ -265,7 +266,6 @@ export type PageRailPage =
   | "providers"
   | "crm"
   | "slpcBoard"
-  | "plugins"
   | "email"
   | "marketplace"
   | "credits"
@@ -273,12 +273,8 @@ export type PageRailPage =
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
   "slpcBoard",
-  "plugins",
   "dashboard",
   "schedule",
-  "workflows",
-  "tasks",
-  "library",
   "crm",
 ] as const satisfies readonly PageRailPage[];
 export type PageRailPinnablePage = (typeof PAGE_RAIL_PINNABLE_PAGES)[number];
@@ -301,18 +297,14 @@ export interface PageRailProps {
   onAgents: () => void;
   onDashboard?: ((button: HTMLElement) => void) | undefined;
   onDashboardWindow?: (() => void) | undefined;
-  onWorkflows?: (() => void) | undefined;
   onPreloadWorkflows?: (() => void) | undefined;
-  onTasks?: ((button: HTMLElement) => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
   onPreloadUsage?: (() => void) | undefined;
-  onLibrary?: ((button: HTMLElement) => void) | undefined;
   onPreloadLibrary?: (() => void) | undefined;
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
   onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
-  onPlugins?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   onCredits?: (() => void) | undefined;
   creditWallet?: CreditsRailMenu | null | undefined;
@@ -358,7 +350,8 @@ function RailMoreMenu(props: {
     props.onOpenChange(next);
   };
   const pinned = (page: PageRailPinnablePage) => props.pinned.includes(page);
-  const currentInMenu = () => props.pages.some((page) => page.id === props.current && !props.shown.includes(page.id));
+  const currentInMenu = () =>
+    props.pages.some((page) => page.id === railEntryOf(props.current) && !props.shown.includes(page.id));
   return (
     <DropdownMenu.Root
       placement="right-start"
@@ -533,11 +526,8 @@ export function PageRail(props: PageRailProps) {
   });
   const pages = createMemo((): RailPage[] => {
     const list: RailPage[] = [];
-    const { onWorkflows, onTasks, onSchedule } = props;
     const onSlpcBoard = props.onSlpcBoard;
     if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
-    const onPlugins = props.onPlugins;
-    if (onPlugins) list.push({ id: "plugins", label: t("app.rail.plugins"), open: onPlugins });
     const onDashboard = props.onDashboard;
     if (onDashboard) {
       const onDashboardWindow = props.onDashboardWindow;
@@ -545,32 +535,15 @@ export function PageRail(props: PageRailProps) {
         id: "dashboard",
         label: t("app.rail.dashboard"),
         open: onDashboard,
+        preload: props.onPreloadLibrary,
         menu: onDashboardWindow && [
           { label: t("dashboard.page.openWindow"), icon: AppWindow, open: () => onDashboardWindow() },
         ],
       });
     }
+    const onSchedule = props.onSchedule;
     if (onSchedule) {
-      list.push({
-        id: "schedule",
-        label: t("app.rail.schedule"),
-        open: onSchedule,
-      });
-    }
-    if (onWorkflows) {
-      list.push({
-        id: "workflows",
-        label: t("app.rail.workflows"),
-        open: () => onWorkflows(),
-        preload: props.onPreloadWorkflows,
-      });
-    }
-    if (onTasks) {
-      list.push({ id: "tasks", label: t("app.rail.tasks"), open: onTasks });
-    }
-    const onLibrary = props.onLibrary;
-    if (onLibrary) {
-      list.push({ id: "library", label: t("app.rail.library"), open: onLibrary, preload: props.onPreloadLibrary });
+      list.push({ id: "schedule", label: t("app.rail.schedule"), open: onSchedule, preload: props.onPreloadWorkflows });
     }
     const onCrm = props.onCrm;
     if (onCrm) {
@@ -627,7 +600,7 @@ export function PageRail(props: PageRailProps) {
             {(page) => (
               <RailButton
                 label={page().label}
-                current={props.current === page().id}
+                current={railEntryOf(props.current) === page().id}
                 suppressTooltip={moreOpen()}
                 menu={[
                   ...(page().menu ?? []),

@@ -1,14 +1,20 @@
+import { AGENT_TASKS_CAPABILITY } from "@brewbot/contracts/team-protocol/agent-tasks-v1";
 import { type CreditsMenu, createCreditsSummary } from "@brewbot/ui/features/credits/credits-store";
 import type { SettingsPageBack, SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
+import type { PageGroupPage } from "@brewbot/ui/features/window/page-groups";
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
 import { createSimpleContext } from "../../simple-context";
 import { useAuth } from "../account/account-context";
+import { serverHasDashboard } from "../dashboard/dashboard-access";
+import { serverHasStorage } from "../files/storage-usage";
+import { serverCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
+import { slpcBoardAvailable } from "../slpc-board/slpc-board-rail";
 import { useUsage } from "../usage/usage-context";
 
 export type WindowPage =
@@ -20,7 +26,6 @@ export type WindowPage =
   | "library"
   | "crm"
   | "slpcBoard"
-  | "plugins"
   | "email"
   | "dashboard"
   | "marketplace"
@@ -51,7 +56,7 @@ const context = createSimpleContext({
     const settings = useSettings();
     const serverSettings = useServerSettings();
     const usage = useUsage();
-    const { activeServerId, hostStatus } = useServers();
+    const { activeServer, activeServerId, hostStatus } = useServers();
     const { signedInAccount } = useAuth();
     const credits = createCreditsSummary(
       () => appPort().credits,
@@ -259,11 +264,6 @@ const context = createSimpleContext({
         const serverId = activeServerId();
         if (serverId) usage.openSlpcBoard(serverId, source, filter);
       },
-      openPlugins(source: HTMLElement | null) {
-        leavePricing();
-        const serverId = activeServerId();
-        if (serverId) usage.openPlugins(serverId, source);
-      },
       openEmail(source: HTMLElement | null) {
         leavePricing();
         const serverId = activeServerId();
@@ -278,9 +278,29 @@ const context = createSimpleContext({
         leavePricing();
         settings.openAppSettings(source);
       },
+      pageAvailable(page: PageGroupPage): boolean {
+        const server = activeServer();
+        if (page === "slpcBoard")
+          return slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
+        if (page === "tasks")
+          return !server || server.kind === "local" || serverSupportsCapability(server, AGENT_TASKS_CAPABILITY);
+        if (page === "dashboard") return serverHasDashboard(server);
+        if (page === "library") return serverHasStorage(server);
+        return true;
+      },
     };
   },
 });
 
 export const WindowPageProvider = context.provider;
 export const useWindowPage = context.use;
+export type WindowPageApi = ReturnType<typeof useWindowPage>;
+
+export function openWindowPage(windowPage: WindowPageApi, page: PageGroupPage, source: HTMLElement | null) {
+  if (page === "slpcBoard") windowPage.openSlpcBoard(source);
+  else if (page === "tasks") windowPage.openTasks(source);
+  else if (page === "dashboard") windowPage.openDashboard(source);
+  else if (page === "library") windowPage.openLibrary(source);
+  else if (page === "workflows") windowPage.openWorkflows(source);
+  else windowPage.openSchedule(source);
+}

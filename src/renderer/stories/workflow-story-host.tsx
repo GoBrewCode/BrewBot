@@ -249,11 +249,10 @@ export function WorkflowAppWindow(props: { children: JSX.Element }) {
       <PageRail
         hidden={false}
         current={page()}
-        pinned={["workflows"]}
+        pinned={["schedule"]}
         onPinChange={fn()}
         usageRows={usageRows}
         onAgents={() => setPage("agents")}
-        onWorkflows={() => setPage("workflows")}
         onSchedule={() => setPage("schedule")}
         onUsage={() => setPage("usage")}
         onMarketplace={fn()}

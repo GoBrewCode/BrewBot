@@ -420,11 +420,15 @@ export class SlpcStore {
       )
       .all(...params, SLPC_PAGE_SIZE, (page - 1) * SLPC_PAGE_SIZE);
     return {
-      items: databaseRows(rows).map((row) => ({
-        ...itemFromRow(row),
-        childTotal: requiredNumberColumn(row, "child_total"),
-        childDone: requiredNumberColumn(row, "child_done"),
-      })),
+      items: databaseRows(rows).map((row) => {
+        const item = itemFromRow(row);
+        return {
+          ...item,
+          childTotal: requiredNumberColumn(row, "child_total"),
+          childDone: requiredNumberColumn(row, "child_done"),
+          allowedNextStates: allowedNextStates(item.type, item.state),
+        };
+      }),
       total,
       page,
     };
@@ -572,23 +576,13 @@ export class SlpcStore {
       if (role === null) {
         this.#db.prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND agent_id = ?").run(channelId, agent);
       } else {
-        if (role === "supervisor") {
-          const current = this.supervisor(channelId);
-          if (current !== null && current !== agent) {
-            throw new SlpcStoreError("error.slpc.supervisor", "Another bot already supervises the other groups.");
-          }
-        }
+        if (role === "supervisor") this.#moveSupervisor(channelId, agent);
         if (role === "lead" || role === "supervisor") {
           this.#db
-            .prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND role = ? AND agent_id <> ?")
+            .prepare("UPDATE slpc_channel_roles SET role = 'peer' WHERE channel_id = ? AND role = ? AND agent_id <> ?")
             .run(channelId, role, agent);
         }
-        this.#db
-          .prepare(
-            `INSERT INTO slpc_channel_roles (channel_id, agent_id, role) VALUES (?, ?, ?)
-             ON CONFLICT(channel_id, agent_id) DO UPDATE SET role = excluded.role`,
-          )
-          .run(channelId, agent, role);
+        this.#setRoleRow(channelId, agent, role);
       }
       return this.roles(channelId);
     });
@@ -617,6 +611,19 @@ export class SlpcStore {
     });
   }
 
+  subtreeIds(id: number): number[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `WITH RECURSIVE subtree(id) AS (
+            SELECT id FROM slpc_work_items WHERE id = ?
+            UNION SELECT w.id FROM slpc_work_items w JOIN subtree s ON w.parent_id = s.id
+          ) SELECT id FROM subtree`,
+        )
+        .all(id),
+    ).map((row) => requiredNumberColumn(row, "id"));
+  }
+
   // ---- private ------------------------------------------------------------------------------
 
   #groupForChild(parentId: number | null, channelId: string | null): string | null {
@@ -638,6 +645,46 @@ export class SlpcStore {
     ) {
       throw new SlpcStoreError("error.slpc.invalid", "The group does not exist.");
     }
+  }
+
+  #moveSupervisor(channelId: string, agentId: string): void {
+    const others = databaseRows(
+      this.#db
+        .prepare(
+          `SELECT DISTINCT r.channel_id FROM slpc_channel_roles AS r
+           JOIN projection_channels AS c ON c.channel_id = r.channel_id
+           WHERE r.role = 'supervisor' AND r.channel_id IS NOT ? AND r.agent_id IS NOT ?
+             AND COALESCE(json_extract(c.channel_json, '$.archived'), 0) = 0
+             AND EXISTS (SELECT 1 FROM json_each(c.channel_json, '$.members') AS m
+               WHERE json_extract(m.value, '$.agentId') = r.agent_id)`,
+        )
+        .all(channelId, agentId),
+    ).map((row) => requiredStringColumn(row, "channel_id"));
+    for (const other of others) {
+      if (!this.#isMember(other, agentId)) {
+        throw new SlpcStoreError(
+          "error.slpc.supervisor",
+          "The new Supervisor must be a member of every SLPC channel that has a Supervisor.",
+        );
+      }
+    }
+    for (const other of others) {
+      this.#db
+        .prepare(
+          "UPDATE slpc_channel_roles SET role = 'peer' WHERE channel_id = ? AND role = 'supervisor' AND agent_id <> ?",
+        )
+        .run(other, agentId);
+      this.#setRoleRow(other, agentId, "supervisor");
+    }
+  }
+
+  #setRoleRow(channelId: string, agentId: string, role: SlpcRole): void {
+    this.#db
+      .prepare(
+        `INSERT INTO slpc_channel_roles (channel_id, agent_id, role) VALUES (?, ?, ?)
+         ON CONFLICT(channel_id, agent_id) DO UPDATE SET role = excluded.role`,
+      )
+      .run(channelId, agentId, role);
   }
 
   #isMember(channelId: string, agentId: string): boolean {

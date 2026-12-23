@@ -1,5 +1,6 @@
 import type { SlpcListItem, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import type { SlpcBoardAgent, SlpcGroupChoice } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { allowedNextStates } from "../../backend/slpc-board/slpc-rules";
 import { STORY_AGENTS } from "./fixtures";
 
 export const SLPC_STORY_AGENTS: readonly SlpcBoardAgent[] = STORY_AGENTS.slice(0, 2);
@@ -17,6 +18,7 @@ function demoItem(
     id,
     childTotal: 0,
     childDone: 0,
+    allowedNextStates: allowedNextStates(fields.type, fields.state),
     description: "",
     acceptanceCriteria: "",
     priority: "P2",

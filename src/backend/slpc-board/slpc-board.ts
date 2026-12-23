@@ -152,6 +152,9 @@ class SlpcBoard extends Context.Service<
           dropItem: Effect.fn("SlpcBoard.dropItem")(function* (itemId: number, actor: string) {
             return yield* flow.dropItem(itemId, actor);
           }),
+          deleteItem: Effect.fn("SlpcBoard.deleteItem")(function* (itemId: number) {
+            return yield* flow.deleteItem(itemId);
+          }),
           askForChanges: Effect.fn("SlpcBoard.askForChanges")(function* (input: SlpcAskInput, actor: string) {
             return yield* flow.askForChanges(input, actor);
           }),

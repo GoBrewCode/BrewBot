@@ -4,6 +4,7 @@ import type {
   ChannelPluginView,
   PluginPreview,
   PluginSummary,
+  SlpcChannelRole,
 } from "@brewbot/contracts/ipc";
 
 export interface PluginsHost {
@@ -26,6 +27,7 @@ export interface PluginsHost {
   agentUsage(pluginId: string): Promise<string[]>;
   setRole(channelId: string, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null): Promise<void>;
   supervisor(): Promise<string | null>;
+  roles(channelId: string): Promise<SlpcChannelRole[]>;
   onChanged(listener: () => void): () => void;
 }
 
@@ -53,6 +55,7 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
     setRole: (channelId, agentId, role) =>
       window.brewbot.slpcBoard.setRole({ channelId, agentId, role }, serverId).then(() => undefined),
     supervisor: async () => (await window.brewbot.slpcBoard.overview(serverId)).supervisorAgentId,
+    roles: (channelId) => window.brewbot.slpcBoard.roles({ channelId }, serverId),
     onChanged(listener) {
       return window.brewbot.agent.onScopedEvent((scoped) => {
         if ((serverId === undefined || scoped.serverId === serverId) && scoped.event.type === "plugins-changed")

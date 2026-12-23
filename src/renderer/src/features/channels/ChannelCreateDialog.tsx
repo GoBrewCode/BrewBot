@@ -24,6 +24,7 @@ import { actionToast } from "../../action-toast";
 import { setUpNewGroup } from "../plugins/group-plugins-controller";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useServers } from "../servers/servers-context";
+import { joinSupervisorChannels } from "../slpc-board/slpc-channel-roles";
 import { useChannels } from "./channels-context";
 import { emptyChannelDraft, matchesAgentSearch, slpcRolesOf, toggleChannelMember } from "./channels-draft";
 
@@ -60,6 +61,7 @@ export function ChannelCreateDialog() {
   const [saving, setSaving] = createSignal(false);
   const agentName = (agentId: string) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId;
   const [savedSupervisor, setSavedSupervisor] = createSignal<string | null>(null);
+  const [supervisorSettled, setSupervisorSettled] = createSignal(false);
   const supervisorId = () => agentList().find((agent) => agent.id === savedSupervisor())?.id ?? null;
   const memberRoles = createMemo(() =>
     slpcRolesOf(
@@ -71,16 +73,32 @@ export function ChannelCreateDialog() {
   const roleOf = (agentId: string): SlpcRoleChoice => memberRoles()[agentId] ?? "none";
   const holderOf = (role: SlpcRoleChoice) => draft.members.find((member) => roleOf(member.agentId) === role)?.agentId;
   const slpcReady = () => !slpc() || (holderOf("supervisor") !== undefined && holderOf("lead") !== undefined);
+  const replacedSupervisor = () => {
+    const next = holderOf("supervisor");
+    const previous = supervisorId();
+    return next !== undefined && previous !== null && next !== previous
+      ? { name: agentName(next), old: agentName(previous) }
+      : null;
+  };
   function chooseRole(agentId: string, role: SlpcRoleChoice) {
     const previous = role === "lead" || role === "supervisor" ? holderOf(role) : undefined;
+    if (role === "supervisor") setSupervisorSettled(true);
     setRoles((current) => ({ ...current, ...(previous ? { [previous]: "peer" } : {}), [agentId]: role }));
   }
+  function toggleMember(agentId: string, checked: boolean) {
+    if (agentId === supervisorId()) setSupervisorSettled(true);
+    toggle(agentId, checked);
+  }
+  createEffect(
+    () => (slpc() && !supervisorSettled() ? supervisorId() : null),
+    (supervisor) => {
+      if (supervisor && !draft.members.some((member) => member.agentId === supervisor)) toggle(supervisor, true);
+    },
+  );
   void port.list().then(setLibrary, () => setLibrary([]));
   void port.supervisor().then(setSavedSupervisor, () => undefined);
   function setSlpcOn(on: boolean) {
     setSlpc(on);
-    const supervisor = supervisorId();
-    if (on && supervisor) toggle(supervisor, true);
     setPlugins((current) => pluginsAfterSlpcSwitch(current, on, slpcPluginTouched()));
   }
   function togglePlugin(pluginId: string, checked: boolean) {
@@ -109,6 +127,24 @@ export function ChannelCreateDialog() {
             return role === "none" ? [] : [{ agentId: member.agentId, role }];
           })
         : [];
+      const supervisor = slpc() ? holderOf("supervisor") : undefined;
+      const joined =
+        supervisor === undefined || supervisor === supervisorId()
+          ? true
+          : await joinSupervisorChannels({
+              agentId: supervisor,
+              channels: snapshot(channels.state.channels),
+              exceptChannelId: channelId,
+              roles: (id) => port.roles(id),
+              save: (id, next) =>
+                channels.command({
+                  type: "save",
+                  operationId: crypto.randomUUID(),
+                  channelId: id,
+                  draft: next,
+                  update: true,
+                }),
+            }).catch(() => false);
       const failures = await setUpNewGroup(port, {
         channelId,
         plugins: chosen,
@@ -116,7 +152,7 @@ export function ChannelCreateDialog() {
         roleName: t("plugin.create.slpc"),
         message: (caught) => errorMessage(caught, t("plugin.group.loadFailed")),
       });
-      if (failures > 0)
+      if (failures > 0 || !joined)
         actionToast.error(t("plugin.create.setupFailed"), {
           action: { label: t("plugin.create.openSettings"), onClick: () => void channels.editChannel(channelId) },
         });
@@ -205,7 +241,7 @@ export function ChannelCreateDialog() {
                               <Checkbox
                                 id={`channel-member-${agent.id}`}
                                 checked={draft.members.some((member) => member.agentId === agent.id)}
-                                onChange={(event) => toggle(agent.id, event.currentTarget.checked)}
+                                onChange={(event) => toggleMember(agent.id, event.currentTarget.checked)}
                               />
                             }
                           />
@@ -246,14 +282,20 @@ export function ChannelCreateDialog() {
                             id={selectId}
                             label={t("plugin.create.roleFor", { name: name() })}
                             value={roleOf(member.agentId)}
-                            disabled={channels.state.pending || member.agentId === supervisorId()}
-                            supervisorTaken={supervisorId() !== null && member.agentId !== supervisorId()}
+                            disabled={channels.state.pending}
                             onChange={(role) => chooseRole(member.agentId, role)}
                           />
                         </div>
                       );
                     }}
                   </For>
+                  <Show when={replacedSupervisor()}>
+                    {(replaced) => (
+                      <p class="group-plugins-hint" role="status">
+                        {t("plugin.create.supervisorReplaces", { name: replaced().name, old: replaced().old })}
+                      </p>
+                    )}
+                  </Show>
                   <Show when={!slpcReady()}>
                     <p class="group-plugins-hint" role="status">
                       {t("plugin.create.slpcNeeds")}

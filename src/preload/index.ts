@@ -1197,6 +1197,7 @@ const openbotApi: BrewBotDesktopApi = {
     newGoal: decodeSlpcApplyResult,
     approve: decodeSlpcApproveResult,
     dropItem: decodeSlpcApplyResult,
+    deleteItem: decodeSlpcApplyResult,
     askForChanges: decodeSlpcApplyResult,
   }),
   email: bridgeGroup(IPC_ENDPOINTS.email, {

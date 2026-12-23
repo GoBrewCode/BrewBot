@@ -1,7 +1,20 @@
-import type { ChannelDraft, SlpcRole } from "@brewbot/contracts/ipc";
+import type { Channel, ChannelDraft, SlpcRole } from "@brewbot/contracts/ipc";
 
 export function emptyChannelDraft(): ChannelDraft {
   return { name: "", title: "", instructions: "", members: [], leadAgentId: null };
+}
+
+export function channelDraftOf(channel: Channel): ChannelDraft {
+  return {
+    name: channel.name,
+    title: channel.title,
+    instructions: channel.instructions,
+    members: channel.members.map((member) => ({ agentId: member.agentId })),
+    leadAgentId: channel.leadAgentId,
+    isolated: channel.isolated,
+    browser: channel.browser,
+    icon: channel.icon,
+  };
 }
 
 export function matchesAgentSearch(agent: { name: string; description: string }, search: string): boolean {
@@ -30,11 +43,14 @@ export function slpcRolesOf(
   const open = members.filter((member) => chosen[member.id] === undefined);
   const holder = (role: SlpcRole) => members.find((member) => chosen[member.id] === role)?.id;
   const unnamed = open.filter((member) => namedSlpcRole(member.name) === undefined);
+  const company = members.find((member) => member.id === companySupervisorId && chosen[member.id] === undefined)?.id;
   const supervisor =
-    companySupervisorId ??
     holder("supervisor") ??
-    open.find((member) => namedSlpcRole(member.name) === "supervisor")?.id ??
-    (members.length > 1 ? unnamed[0]?.id : undefined);
+    company ??
+    (companySupervisorId === null
+      ? (open.find((member) => namedSlpcRole(member.name) === "supervisor")?.id ??
+        (members.length > 1 ? unnamed[0]?.id : undefined))
+      : undefined);
   const lead =
     holder("lead") ??
     open.find((member) => namedSlpcRole(member.name) === "lead")?.id ??

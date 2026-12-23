@@ -22,11 +22,25 @@ describe("SLPC roles of a new channel", () => {
     });
   });
 
-  it("keeps the company supervisor and never adds a second one", () => {
-    expect(slpcRolesOf(bots("Supervisor", "Chief", "Builder"), { Builder: "supervisor" }, "Chief")).toEqual({
+  it("keeps the company supervisor as the default supervisor", () => {
+    expect(slpcRolesOf(bots("Chief", "Builder"), {}, "Chief")).toEqual({ Chief: "supervisor", Builder: "lead" });
+  });
+
+  it("lets a Supervisor chosen in the dialog replace the company one", () => {
+    expect(
+      slpcRolesOf(bots("Supervisor", "Chief", "Builder"), { Builder: "supervisor", Chief: "peer" }, "Chief"),
+    ).toEqual({
       Supervisor: "lead",
-      Chief: "supervisor",
-      Builder: "peer",
+      Chief: "peer",
+      Builder: "supervisor",
+    });
+  });
+
+  it("does not guess a new company supervisor when the current one gets another role", () => {
+    expect(slpcRolesOf(bots("Chief", "Builder", "Research"), { Chief: "peer" }, "Chief")).toEqual({
+      Chief: "peer",
+      Builder: "lead",
+      Research: "peer",
     });
   });
 

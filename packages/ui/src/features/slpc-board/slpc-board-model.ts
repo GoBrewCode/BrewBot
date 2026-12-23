@@ -7,6 +7,7 @@ import {
   type SlpcInterventionSource,
   type SlpcInterventionType,
   type SlpcLane,
+  type SlpcListItem,
   type SlpcPriority,
   type SlpcRole,
   type SlpcSeverity,
@@ -340,3 +341,50 @@ export function settleApprove(
   }
   return { items, errors };
 }
+
+export const SLPC_START_STATE: SlpcState = "Active";
+
+export const SLPC_BOARD_STATES: readonly SlpcState[] = ["New", "Accepted", "Active", "Blocked", "Resolved", "Closed"];
+
+export function canMoveTo(item: SlpcListItem, state: SlpcState): boolean {
+  if (state === item.state) return false;
+  if (awaitsApproval(item) && state === SLPC_START_STATE) return true;
+  return item.allowedNextStates.includes(state);
+}
+
+export interface SlpcBoardColumn {
+  state: SlpcState;
+  items: readonly SlpcListItem[];
+  total: number;
+  page: number;
+  loading: boolean;
+}
+
+export function visibleBoardColumns(columns: readonly SlpcBoardColumn[]): SlpcBoardColumn[] {
+  return columns.filter((column) => column.state !== "Removed" || column.total > 0);
+}
+
+export function moveCard(
+  columns: readonly SlpcBoardColumn[],
+  itemId: number,
+  from: SlpcState,
+  to: SlpcState,
+  card: SlpcListItem,
+): SlpcBoardColumn[] {
+  return columns.map((column) => {
+    if (column.state === from && column.state !== to) {
+      const items = column.items.filter((item) => item.id !== itemId);
+      return { ...column, items, total: Math.max(0, column.total - (items.length < column.items.length ? 1 : 0)) };
+    }
+    if (column.state === to && column.state !== from) {
+      return {
+        ...column,
+        items: [card, ...column.items.filter((item) => item.id !== itemId)],
+        total: column.total + 1,
+      };
+    }
+    return column;
+  });
+}
+
+export type SlpcViewMode = "list" | "board";

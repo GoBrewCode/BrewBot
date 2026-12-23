@@ -53,6 +53,7 @@ export interface SlpcBoardOperations {
   newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   approve(input: SlpcApproveInput, actor: string): Effect.Effect<SlpcApproveResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  deleteItem(itemId: number): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   askForChanges(input: SlpcAskInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
 }
 

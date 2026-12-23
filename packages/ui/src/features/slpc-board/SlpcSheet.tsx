@@ -50,6 +50,7 @@ export interface SlpcSheetProps {
   onOpenTask?: (channelId: string, rootTaskId: string) => void;
   onApprove?: (item: SlpcWorkItem) => void;
   onSelectItem?: (id: number) => void;
+  onDelete?: (item: SlpcWorkItem) => void;
 }
 
 export function SlpcSheet(props: SlpcSheetProps) {
@@ -87,6 +88,7 @@ export function SlpcSheet(props: SlpcSheetProps) {
             onOpenTask={props.onOpenTask}
             onApprove={props.onApprove}
             onSelectItem={props.onSelectItem}
+            onDelete={props.onDelete}
           />
         </aside>
       )}
@@ -395,6 +397,14 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
           </div>
         </Show>
       </section>
+
+      <Show when={props.onDelete}>
+        <section class="slpc-holder">
+          <Button variant="destructive" size="sm" disabled={props.busy} onClick={() => props.onDelete?.(item())}>
+            {t("common.delete")}
+          </Button>
+        </section>
+      </Show>
 
       <SlpcTimeline agents={props.agents} activity={props.detail.activity} interventions={props.detail.interventions} />
       <SlpcInterventionForm itemId={item().id} busy={props.busy} onApply={props.onApply} />

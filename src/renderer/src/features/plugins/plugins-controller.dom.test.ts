@@ -29,6 +29,7 @@ describe("R-SW-06 the groups of the selected plugin", () => {
       agentSkills: unused,
       setRole: unused,
       supervisor: async () => null,
+      roles: async () => [],
       onChanged: () => () => undefined,
     };
     const page = createPluginsController(host, { message: String, agentName: (id) => id });
