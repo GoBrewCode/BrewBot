@@ -1,0 +1,58 @@
+.ui-dialog-content.agent-profile-dialog {
+  width: min(600px, 100%);
+}
+
+.agent-profile-changes {
+  display: grid;
+  gap: var(--brewbot-space-4);
+}
+
+.agent-profile-change {
+  display: grid;
+  min-width: 0;
+  gap: var(--brewbot-space-2);
+}
+
+.agent-profile-change-field {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.agent-profile-change-values {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--brewbot-space-1-5) var(--brewbot-space-3);
+  margin: 0;
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-control);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+}
+
+.agent-profile-change-values dt {
+  color: var(--brewbot-text-muted);
+}
+
+.agent-profile-change-values dd {
+  max-height: 120px;
+  margin: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.agent-profile-notes {
+  display: grid;
+  gap: var(--brewbot-space-1);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-md);
+  line-height: var(--brewbot-leading-md);
+}
+
+.agent-profile-notes p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

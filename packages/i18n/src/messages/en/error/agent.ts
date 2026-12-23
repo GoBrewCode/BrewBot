@@ -53,6 +53,16 @@ export const messages = defineMessages("error.agent", {
   "error.agent.instructionsReadFailed": "Could not read the instructions file.",
   "error.agent.instructionsSaveFailed": "Could not save the instructions file.",
   "error.agent.profileGenerationBusy": "Profile generation is busy. Try again shortly.",
+  "error.agent.profileFileTooLarge": "The file is too large. Use a file below {limit} KB.",
+  "error.agent.profileFileNotUtf8": "The file is not UTF-8 text. Save it as UTF-8 and load it again.",
+  "error.agent.profileFileFrontmatterUnclosed":
+    "The frontmatter has no closing --- line. Add a --- line after the frontmatter.",
+  "error.agent.profileFileYamlInvalid": "The frontmatter is not valid YAML. Correct the lines between the --- lines.",
+  "error.agent.profileFileFieldNotText": 'The "{field}" value in the file must be text.',
+  "error.agent.profileFileNameMissing": "The file has no name. Add a name line to the frontmatter.",
+  "error.agent.profileFileFieldTooLong":
+    'The "{field}" value in the file is longer than {limit} characters. Shorten it in the file.',
+  "error.agent.profileFileInstructionsMissing": "The file has no instructions. Add them below the frontmatter.",
   "error.agent.instructionsHiddenSecrets":
     "The instructions contain secrets that scripts cannot see. Change them in the agent's settings in BrewBot.",
   "error.agent.instructionsChanged":

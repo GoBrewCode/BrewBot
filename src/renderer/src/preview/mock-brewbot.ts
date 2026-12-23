@@ -1556,7 +1556,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
   async function createMockAgent(input: CreateAgentInput, welcome: boolean): Promise<ClientAgentSummary> {
     const agent = createAgentSummary({
       name: input.name,
-      title: "",
+      title: input.title?.trim() ?? "",
       description: input.description,
       avatarSeed: input.avatarSeed,
       avatarHue: input.avatarHue,
@@ -1565,6 +1565,8 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
       ...(input.reasoningEffort === undefined ? {} : { reasoningEffort: input.reasoningEffort }),
     });
     if (input.provider && input.model && input.providerAccountId) agent.providerAccountId = input.providerAccountId;
+    if (input.instructions?.trim())
+      mockInstructionFiles.set(agent.id, { fileName: "AGENTS.md", exists: true, text: input.instructions });
     agents = [...agents, agent];
     queues.set(agent.id, emptyQueue(agent.id));
     emitAgentEvent({ type: "agents-changed", agents });

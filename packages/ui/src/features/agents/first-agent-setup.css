@@ -193,7 +193,9 @@
 
 .first-agent-submit-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--brewbot-space-2);
   margin-top: var(--brewbot-space-1);
 }
 

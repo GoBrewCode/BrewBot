@@ -2526,6 +2526,30 @@ for teammates and the Team API; it keeps its meaning and its 2,000-character lim
   the file name when it is not `AGENTS.md`, and the file text. A change to the file starts a new
   Codex session. Other providers read the file again when they start or resume a session.
 
+## Agent profile files
+
+**Load profile** on the New agent screen and in the agent settings reads one Markdown file, in the
+format of a Claude Code agent file (`agent-profile-file.ts` in `src/renderer/src/features/agents/`).
+
+- The frontmatter can have `name`, `title`, `description`, `model`, `provider` and `effort`. The body is
+  the text of the [agent instruction file](#agent-instruction-file). Without frontmatter, the name comes
+  from the file name.
+- The file is untrusted data. The sandboxed renderer parses it. All other keys, such as `tools`,
+  `permissionMode` and `hooks`, are ignored and named to the user. A profile never changes access,
+  computer use, tools, apps, notifications or accounts.
+- Nothing is saved before the user confirms. A new agent gets the values in the form, which the user can
+  edit. An existing agent gets a list of old and new values, and the user selects the fields to save.
+- `agent-profile-model.ts` matches the model with the model list. `opus`, `sonnet`, `haiku` and `fable`
+  select the newest Claude model with that name, and `inherit` keeps the model. When the model is not in
+  the list or its provider is not connected, the model stays and the screen says so.
+- `CreateAgentInput` has `title` and `instructions` for this. `AgentService` writes the instruction file
+  before it sends the first message, and removes the agent if the write fails. The Team API create route
+  does not take these fields: for an agent on a joined server, the desktop sets them after the creation
+  with the existing routes, so the first message can run before the instructions are there. This needs
+  the `agent-instructions-v1` capability.
+
+The web client and the mobile app do not have this action.
+
 ## Claude agent context in turns
 
 Claude puts the developer instructions in the system prompt (`systemPrompt.append`). The prompt

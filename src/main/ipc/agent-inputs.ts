@@ -286,6 +286,16 @@ export function parseCreateAgent(value: unknown): CreateAgentInput {
     if (!isProviderAccountId(value.providerAccountId)) throw new Error("Invalid provider account.");
     result.providerAccountId = value.providerAccountId;
   }
+  if (value.title !== undefined) {
+    if (!isString(value.title)) throw new Error("Invalid title.");
+    if (value.title.length > INPUT_LIMITS.agentTitle) throw new Error("title is too long.");
+    result.title = value.title;
+  }
+  if (value.instructions !== undefined) {
+    if (!isString(value.instructions)) throw new Error("Invalid instructions.");
+    if (value.instructions.length > INPUT_LIMITS.agentInstructionsFile) throw new Error("instructions is too long.");
+    result.instructions = value.instructions;
+  }
   return result;
 }
 
