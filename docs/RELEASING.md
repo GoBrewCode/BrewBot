@@ -92,7 +92,7 @@ public as above. The images of earlier releases have attestations of `nightly-la
 verify them with `--repo nightly-labs/openbot`.
 
 The Docker image keeps the label
-`org.opencontainers.image.source=https://github.com/nightly-labs/openbot`: instance hosts prune
+`org.opencontainers.image.source=https://github.com/GoBrewCode/BrewBot`: instance hosts prune
 old images by that value (`docker/instances/openbot-instance`). Do not change it.
 
 Check access with an empty Docker configuration, so a saved login cannot hide the fault:

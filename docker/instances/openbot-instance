@@ -17,7 +17,7 @@ LXCFS_FILES=(proc/cpuinfo proc/stat proc/meminfo proc/swaps)
 LXCFS_DROP_IN=/etc/systemd/system/lxcfs.service.d/openbot.conf
 REQUIRED_FILES=(.config/BrewBot/openbot.db .local/share/keyrings/login.keyring .config/openbot-container/keyring-password)
 SHARED_DATABASE=BrewBot/Shared/Data/agent-data.db
-IMAGE_LABEL=org.opencontainers.image.source=https://github.com/nightly-labs/openbot
+IMAGE_LABEL=org.opencontainers.image.source=https://github.com/GoBrewCode/BrewBot
 
 fail() {
   echo "$*" >&2

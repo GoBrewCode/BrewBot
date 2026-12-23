@@ -999,6 +999,8 @@
     "shell-quote": "1.12.0",
     "proxy-addr": "2.0.8",
     "cross-spawn": "7.1.2",
+    "domutils": "4.1.0",
+    "es-toolkit": "1.53.1",
     "@cloudflare/vite-plugin": {
       "ws": "8.23.0"
     },
