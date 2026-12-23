@@ -25,11 +25,15 @@ import {
   type McpToolArguments,
   type McpToolCallResult,
 } from "./mcp-probe";
-import type { SpawnTarget } from "./process-confinement";
-import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
+import type { SpawnTarget } from "./processes/process-confinement";
+import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
+import { stopWindowsProcessTree } from "./processes/windows-process-tree";
 import { type ProviderClientOperationError, providerCall, providerFailure } from "./provider-client-effects";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
-import { stopWindowsProcessTree } from "./windows-process-tree";
 
 export interface StdioMcpLaunch {
   command: string;

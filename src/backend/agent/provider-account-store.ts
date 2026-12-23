@@ -11,9 +11,9 @@ import {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
-import { writeJsonFileAtomically } from "../atomic-json-file";
 import { causeHelpers } from "../effect-boundary";
-import { isMissingFileError } from "../file-errors";
+import { writeJsonFileAtomically } from "../storage/atomic-json-file";
+import { isMissingFileError } from "../storage/file-errors";
 
 type AccountProvider = Exclude<AgentProviderId, "acp">;
 

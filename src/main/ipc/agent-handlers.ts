@@ -273,7 +273,7 @@ import { Effect } from "effect";
 import { duplicateAgentIntoLayout } from "../../backend/agent/duplication-gate";
 import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { canConfineProcesses } from "../../backend/process-confinement";
+import { canConfineProcesses } from "../../backend/processes/process-confinement";
 import type { SidebarLayoutStore } from "../../backend/sidebar-layout-store";
 import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";

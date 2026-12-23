@@ -4,8 +4,8 @@ import {
   type VersionedJsonFile,
   type WriteJsonFileOptions,
   writeJsonFileAtomically,
-} from "../backend/atomic-json-file";
-import { isMissingFileError } from "../backend/file-errors";
+} from "../backend/storage/atomic-json-file";
+import { isMissingFileError } from "../backend/storage/file-errors";
 
 export class PreferenceFileFailure extends Schema.TaggedError<PreferenceFileFailure>()("PreferenceFileFailure", {
   cause: Schema.Defect(),

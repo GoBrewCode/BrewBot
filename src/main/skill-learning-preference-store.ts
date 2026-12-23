@@ -1,7 +1,7 @@
 import { DEFAULT_SKILL_LEARNING_MODE, isSkillLearningMode, type SkillLearningPreference } from "@brewbot/contracts/ipc";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 export class SkillLearningPreferenceStore {

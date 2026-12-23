@@ -6,7 +6,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { cliPathEnvironment, cliSpawnTarget } from "./cli";
-import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./process-confinement";
+import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./processes/process-confinement";
 import { ProviderClientOperationError } from "./provider-client-effects";
 
 const execFileAsync = promisify(execFile);

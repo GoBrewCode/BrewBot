@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { dirname, parse, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
-import { isMissingFileError } from "../src/backend/file-errors";
+import { isMissingFileError } from "../src/backend/storage/file-errors";
 import { type DevelopmentProfile, developmentUserDataName } from "../src/main/development-profile";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 import { readScriptArguments } from "./script-arguments";

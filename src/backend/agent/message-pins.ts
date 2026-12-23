@@ -14,7 +14,7 @@ import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
 import type { PinnedThreadMessage } from "../database/pinned-thread-messages";
 import { MessagePinRefused } from "../message-pins";
-import { type StoredStateFailure, storedSync } from "../stored-state-effects";
+import { type StoredStateFailure, storedSync } from "../storage/stored-state-effects";
 
 export interface MessagePinsOptions {
   store: AgentStore;

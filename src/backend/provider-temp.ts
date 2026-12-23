@@ -5,7 +5,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
-import type { StreamedProcess } from "./process-launch";
+import type { StreamedProcess } from "./processes/process-launch";
 
 const logger = createBrewBotLogger("provider-temp");
 

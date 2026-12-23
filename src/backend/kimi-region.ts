@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { kimiHomeDirectory } from "./process-confinement";
+import { kimiHomeDirectory } from "./processes/process-confinement";
 
 export type SignInRegion = "global" | "mainland-cn";
 

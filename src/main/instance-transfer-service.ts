@@ -90,9 +90,9 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@brewbot/team-client/instance-transfer-copy";
 import { Cause, Deferred, Effect, Result } from "effect";
 import { zipSync } from "fflate";
-import { isMissingFileError } from "../backend/file-errors";
 import type { ImportedRoutineRun } from "../backend/routine-store";
-import { diskSpace } from "../backend/storage-usage";
+import { isMissingFileError } from "../backend/storage/file-errors";
+import { diskSpace } from "../backend/storage/storage-usage";
 import {
   type ArchiveFile,
   type ArchiveLimits,

@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { utilityProcess } from "electron";
-import { type LaunchedProcess, type ProcessLaunchOptions, releaseProcessOutput } from "../backend/process-launch";
+import {
+  type LaunchedProcess,
+  type ProcessLaunchOptions,
+  releaseProcessOutput,
+} from "../backend/processes/process-launch";
 import {
   PROCESS_LAUNCHER_START_DEADLINE_MS,
   type ProcessLauncherEvent,

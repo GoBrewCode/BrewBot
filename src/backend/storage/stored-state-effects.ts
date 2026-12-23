@@ -1,5 +1,5 @@
 import { Schema } from "effect";
-import { causeHelpers } from "./effect-boundary";
+import { causeHelpers } from "../effect-boundary";
 
 export class StoredStateFailure extends Schema.TaggedError<StoredStateFailure>()("StoredStateFailure", {
   cause: Schema.Defect(),

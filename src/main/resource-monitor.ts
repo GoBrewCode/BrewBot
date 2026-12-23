@@ -16,7 +16,7 @@ import {
   type WebContents,
 } from "electron";
 import { drainCommitDurations } from "../backend/database/sqlite-transaction";
-import { providerProcessIds } from "../backend/provider-processes";
+import { providerProcessIds } from "../backend/processes/provider-processes";
 import type { AnalyticsResourceSource } from "./analytics";
 import { AnalyticsOperationFailure, toAnalyticsOperationFailure } from "./analytics-effects";
 import { EventLoopDelayMonitor } from "./event-loop-delay";

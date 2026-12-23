@@ -1,7 +1,7 @@
 import { readFile, rm } from "node:fs/promises";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Schema, Semaphore } from "effect";
-import { writeFileAtomically } from "../backend/atomic-json-file";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 
 const sessionRecord = Schema.Struct({
   sessionId: Schema.NonEmptyString,

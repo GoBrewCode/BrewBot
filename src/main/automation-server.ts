@@ -40,9 +40,9 @@ import {
   requireRunnableChange,
 } from "../backend/agent/model-tools";
 import type { AgentLifecycleFailed, AgentService } from "../backend/agent-service";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { AUTOMATION_HEADERS_FILE, AUTOMATION_TOKEN_FILE, AUTOMATION_URL_FILE } from "../backend/automation-command";
 import { causeHelpers, runCauseEffect } from "../backend/effect-boundary";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { AgentInstructionsRefusedError } from "./agent-instructions-files";
 import { readBodyWithin } from "./http-body";
 import { parseCreateRoutine, parseUpdateRoutine } from "./ipc/agent-inputs";

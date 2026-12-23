@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { sourceText } from "@brewbot/i18n/source";
 import { httpStatusCause } from "@brewbot/telemetry";
 import { Effect, Option, Schema } from "effect";
-import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./process-confinement";
+import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./processes/process-confinement";
 
 const LOG_TAIL_BYTES = 128 * 1024;
 const MAX_WORKSPACES = 128;

@@ -18,7 +18,7 @@ import {
   removeNotificationException,
 } from "@brewbot/team-client/notification-rules";
 import { Effect, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import type { AgentNotificationLevelStore, LegacyNotificationLevelChange } from "./agent-notification-level-store";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 

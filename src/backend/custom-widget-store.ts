@@ -19,9 +19,9 @@ import { isIdentifier } from "@brewbot/contracts/ipc-bounded-values";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
-import { writeFileAtomically } from "./atomic-json-file";
-import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
-import { readVersionedJsonFile, type VersionedJsonFormat } from "./versioned-json-store";
+import { writeFileAtomically } from "./storage/atomic-json-file";
+import { StoredStateFailure, storedIO, storedSync } from "./storage/stored-state-effects";
+import { readVersionedJsonFile, type VersionedJsonFormat } from "./storage/versioned-json-store";
 
 export const CUSTOM_WIDGETS_FILE = "openbot-custom-widgets-v1.json";
 export const CUSTOM_WIDGET_PICTURES_FOLDER = "custom-widgets";

@@ -22,7 +22,7 @@ import {
   OPENCODE_CONFINED_ENV,
   openCodeStatePaths,
   type ProcessConfinement,
-} from "../src/backend/process-confinement";
+} from "../src/backend/processes/process-confinement";
 import {
   decodeModelListResponse,
   decodeRecordResponse,

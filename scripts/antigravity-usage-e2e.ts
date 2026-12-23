@@ -10,7 +10,7 @@ import { normalizeAccountUsage, UsageReadFailed } from "../src/backend/agent/acc
 import type { AgentClient } from "../src/backend/agent-client";
 import { type AgentCliInfo, resolveAntigravityCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { ProcessLaunch, ProcessLaunchOptions } from "../src/backend/process-launch";
+import type { ProcessLaunch, ProcessLaunchOptions } from "../src/backend/processes/process-launch";
 import { type AccountRateLimitsReadResult, decodeAccountRateLimitsReadResult } from "../src/backend/protocol";
 import {
   NO_PROVIDER_CREDENTIALS,

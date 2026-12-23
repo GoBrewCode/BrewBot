@@ -16,9 +16,9 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Option, Schema } from "effect";
 import { agentLaunchPath, isExecutable, isWindowsRunnable, windowsPathExtensions } from "./cli";
 import { causeHelpers } from "./effect-boundary";
-import { isMissingFileError } from "./file-errors";
 import type { McpOperationError } from "./mcp-effects";
 import { getRecord } from "./protocol";
+import { isMissingFileError } from "./storage/file-errors";
 
 export type McpServerSource = (agentId?: string | null) => readonly McpServerConfig[];
 

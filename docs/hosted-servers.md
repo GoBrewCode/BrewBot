@@ -996,7 +996,7 @@ The unit (`openbot.service`):
     configured `/tmp` in `/etc/fstab` or `/etc/systemd/system/tmp.mount`.
 
   The temporary files of the user then count toward the storage that the clients show
-  (`src/backend/user-files-bytes.ts` counts `/tmp` and `/var/tmp` on the data disk).
+  (`src/backend/storage/user-files-bytes.ts` counts `/tmp` and `/var/tmp` on the data disk).
 
   `scripts/hosting/tmp-on-disk-e2e.ts root@<test machine> --reboot` runs the check on a hosted test
   machine, installs the unit, restarts BrewBot and the machine, and checks where the files go. It

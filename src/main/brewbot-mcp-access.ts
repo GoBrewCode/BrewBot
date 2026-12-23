@@ -15,8 +15,8 @@ import {
   mcpGrantExpired,
   mcpTaskSenderId,
 } from "../backend/agent/mcp-task-access";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { mcpCall, mcpFailure, mcpSync, toMcpOperationError } from "../backend/mcp-effects";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "./brewbot-mcp-remote";
 import type { OpenBotMcpOptions } from "./brewbot-mcp-tools";
 import { McpPublicAddress } from "./mcp-public-address";

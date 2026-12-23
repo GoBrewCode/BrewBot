@@ -8,17 +8,21 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { RequestTimeoutError } from "./agent-client";
-import type { SpawnTarget } from "./process-confinement";
-import { limitProcessOutputDrain } from "./process-launch";
+import type { SpawnTarget } from "./processes/process-confinement";
+import { limitProcessOutputDrain } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
+import { registerProviderProcess } from "./processes/provider-processes";
+import { createDiagnosticStream } from "./processes/stderr-diagnostics";
+import { stopWindowsProcessTree } from "./processes/windows-process-tree";
 import {
   type ProviderClientOperationError,
   providerFailure,
   toProviderClientOperationError,
 } from "./provider-client-effects";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
-import { registerProviderProcess } from "./provider-processes";
-import { createDiagnosticStream } from "./stderr-diagnostics";
-import { stopWindowsProcessTree } from "./windows-process-tree";
 
 const PI_RECORD_LIMIT_BYTES = 256 * 1024 * 1024;
 

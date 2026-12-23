@@ -3,10 +3,10 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { causeHelpers } from "../backend/effect-boundary";
 import { McpOperationError } from "../backend/mcp-effects";
 import { type McpOAuthRecord, type McpOAuthStorage, mcpOAuthRecordSchema } from "../backend/mcp-oauth-provider";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import type { SecretCipher } from "./provider-credential-store";
 
 const { io: mcpIO, sync: mcpSync } = causeHelpers(McpOperationError);

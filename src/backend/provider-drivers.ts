@@ -91,7 +91,6 @@ import {
   type CustomAgentSource,
   isDeniedWriteLine,
 } from "./custom-acp-agents-client";
-import { isMissingFileError } from "./file-errors";
 import { GrokAgentClient } from "./grok-client";
 import { hermesSettingsEnvironment } from "./hermes-settings";
 import { carryKimiSignIn, kimiCodeCarriedSessionId } from "./kimi-code-carry-over";
@@ -170,8 +169,9 @@ import {
   piAgentDirectory,
   piStatePaths,
   type SpawnTarget,
-} from "./process-confinement";
-import type { ProcessLaunch } from "./process-launch";
+} from "./processes/process-confinement";
+import type { ProcessLaunch } from "./processes/process-launch";
+import { windowsPowerShellPathEnv } from "./processes/windows-powershell-path";
 import {
   type AccountRateLimitsReadResult,
   type AccountReadResult,
@@ -180,7 +180,7 @@ import {
 } from "./protocol";
 import { checkAnthropicApiKey, checkGeminiApiKey } from "./provider-api-key-checks";
 import { type ProviderClientOperationError, providerCall, providerFailure } from "./provider-client-effects";
-import { windowsPowerShellPathEnv } from "./windows-powershell-path";
+import { isMissingFileError } from "./storage/file-errors";
 
 interface ProviderCliCommand {
   readonly argv: readonly string[];

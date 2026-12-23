@@ -12,7 +12,6 @@ import { isMethodNotFound } from "./acp-configuration";
 import { GROK_ACP_FLAVOR } from "./acp-flavor";
 import type { ImageFitter } from "./agent/image-reader";
 import type { GrokCliInfo } from "./cli";
-import { isMissingFileError } from "./file-errors";
 import { MCP_STDIO_PROBE_TIMEOUT_MS } from "./mcp-probe";
 import type { McpDropReporter, McpEndpointSource, McpServerSource, McpToolRuntimeSource } from "./mcp-provider-shapes";
 import {
@@ -21,10 +20,11 @@ import {
   grokSignInFile,
   grokStatePaths,
   type ProcessConfinement,
-} from "./process-confinement";
-import type { ProcessLaunch } from "./process-launch";
+} from "./processes/process-confinement";
+import type { ProcessLaunch } from "./processes/process-launch";
 import { type AccountRateLimitsReadResult, getRecord, getString, isRecord } from "./protocol";
 import { providerCall } from "./provider-client-effects";
+import { isMissingFileError } from "./storage/file-errors";
 
 export class GrokAgentClient extends AcpAgentClient {
   constructor(

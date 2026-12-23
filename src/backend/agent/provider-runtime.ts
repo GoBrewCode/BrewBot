@@ -78,8 +78,10 @@ import { McpHandoffLog } from "./../mcp-handoff-log";
 import { grokMcpServerName, providerMcpServerName } from "./../mcp-provider-shapes";
 import { customProvidersOn, openCodeSignInMessage } from "./../opencode-config";
 import { readOpenCodeGoUsage } from "./../opencode-usage";
-import { type ProcessConfinement, piAgentDirectory } from "../process-confinement";
-import type { RunningProcess } from "../process-launch";
+import { type ProcessConfinement, piAgentDirectory } from "../processes/process-confinement";
+import type { RunningProcess } from "../processes/process-launch";
+import { shortenDiagnostic } from "../processes/stderr-diagnostics";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import {
   type AccountLoginCompletedResult,
   type AccountReadResult,
@@ -106,8 +108,6 @@ import {
 import { ProviderTempDiskSpaceError } from "../provider-temp";
 import { startProviderTerminalLogin } from "../provider-terminal-login";
 import { recordRestartActivity } from "../restart-activity";
-import { shortenDiagnostic } from "./../stderr-diagnostics";
-import { stopProcessTree } from "../windows-process-tree";
 import {
   asksForAccountVerification,
   normalizeAccountUsage,

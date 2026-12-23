@@ -26,11 +26,11 @@ import {
   storagePlacementPage,
   storageThreadSize,
   storageThreads,
-} from "./database/storage-usage-queries";
-import type { MailboxStore, MailboxStoredFile } from "./mailbox-store";
+} from "../database/storage-usage-queries";
+import type { MailboxStore, MailboxStoredFile } from "../mailbox-store";
+import type { WorkflowFileOwner } from "../workflows/workflow-file-owners";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
 import type { UserFilesBytes } from "./user-files-bytes";
-import type { WorkflowFileOwner } from "./workflows/workflow-file-owners";
 
 interface StorageRoots {
   database: string;

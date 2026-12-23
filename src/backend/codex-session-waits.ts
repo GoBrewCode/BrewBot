@@ -5,8 +5,8 @@ import { isString } from "@brewbot/contracts/runtime-values";
 import { parse } from "acorn";
 import { simple } from "acorn-walk";
 import { Effect, Option, Result, Schema } from "effect";
-import { isPathInside } from "./path-containment";
 import { getRecord, getString } from "./protocol";
+import { isPathInside } from "./storage/path-containment";
 
 const MAX_TURN_BYTES = 512 * 1024;
 const decodeLine = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));

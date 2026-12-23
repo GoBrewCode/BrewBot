@@ -7,7 +7,7 @@ settings > Files (scope `agent`) and the chat Files panel (scope `conversation`)
 `src/renderer/src/features/files/storage-usage.ts`, which names the server explicitly, because Server
 Settings can be open for a server that is not the selected one.
 
-`src/backend/storage-usage.ts` owns the scan and has no Electron imports. Sent and generated files
+`src/backend/storage/storage-usage.ts` owns the scan and has no Electron imports. Sent and generated files
 come from the mailbox state in memory, with their chat from paged read-only queries in
 `database/storage-usage-queries.ts`; a file's status comes from `lstat`, not from
 `resolveAttachment`, which hashes the file. Workspaces, shared files, downloads, caches, logs and
@@ -55,7 +55,7 @@ The optional `storage-user-files-v1` capability (`team-protocol/storage-user-fil
 only) adds `POST /v1/storage/user-files`. It answers the same free and total bytes, plus `userBytes`:
 the bytes that the home folder and the temporary folders of the server's user use on that disk. The
 frozen `storage-disk-v1` reply cannot get a new field, so this is a new route. Only a hosted server
-measures it (`src/backend/user-files-bytes.ts`, `nice -n 19 du -s -x -c`), at most each 10 minutes,
+measures it (`src/backend/storage/user-files-bytes.ts`, `nice -n 19 du -s -x -c`), at most each 10 minutes,
 in the background after the first value. It is null on another host, and on a machine with Docker,
 because `du` cannot read the Docker folder. The clients count the plan storage that is left
 (`hostedPlanDisk` in `@brewbot/contracts/hosted-servers`) from `userBytes`. When it is null or the

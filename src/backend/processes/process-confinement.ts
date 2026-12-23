@@ -4,8 +4,8 @@ import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { type AgentProviderId, agentProviderDescriptor } from "@brewbot/contracts/agent-providers";
 import { sourceText } from "@brewbot/i18n/source";
-import { workspaceTemporaryPaths } from "./agent/workspace-sandbox";
-import { isPathInside } from "./path-containment";
+import { workspaceTemporaryPaths } from "../agent/workspace-sandbox";
+import { isPathInside } from "../storage/path-containment";
 
 export interface ProcessConfinement {
   readonly writableRoots: readonly string[];

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { isMessagingStatusTexts, type MessagingStatusTexts } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
-import { writeJsonFileAtomically } from "../atomic-json-file";
+import { writeJsonFileAtomically } from "../storage/atomic-json-file";
 
 const logger = createBrewBotLogger("messaging-status-posts");
 

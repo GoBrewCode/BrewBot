@@ -12,7 +12,7 @@ import {
   parseStoredJson,
   setAsideDamagedFile,
   writeJsonFileAtomically,
-} from "../backend/atomic-json-file";
+} from "../backend/storage/atomic-json-file";
 import {
   emptyStoredRemoteServers,
   readStoredRemoteServers,

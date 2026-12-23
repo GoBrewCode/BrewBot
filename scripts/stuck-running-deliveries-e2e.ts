@@ -32,7 +32,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { StoredStateFailure } = await import("../src/backend/stored-state-effects");
+const { StoredStateFailure } = await import("../src/backend/storage/stored-state-effects");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");

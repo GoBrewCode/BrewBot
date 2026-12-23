@@ -22,8 +22,8 @@ import {
 } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Clock, Effect, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
-import { OPENCODE_CONFINED_ENV } from "../backend/process-confinement";
+import { OPENCODE_CONFINED_ENV } from "../backend/processes/process-confinement";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 const SHORT_LIST = 12;

@@ -145,7 +145,7 @@ import { mcpSecretValues, redactMcpValues } from "./mcp-redaction";
 import { type RelayedMcpToolOutcome, type StdioMcpRelay, startStdioMcpRelay } from "./mcp-stdio-relay";
 import { McpToolCheck } from "./mcp-tool-check";
 import { PendingServerRequests } from "./pending-server-requests";
-import type { SpawnTarget } from "./process-confinement";
+import type { SpawnTarget } from "./processes/process-confinement";
 import {
   type AccountRateLimitsReadResult,
   type AppServerNotification,

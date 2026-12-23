@@ -8,7 +8,7 @@ import {
 import { isDynamicRecord, isOneOf } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import type { LoginItem, LoginItemFailure } from "./login-item";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 

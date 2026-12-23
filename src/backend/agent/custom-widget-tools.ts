@@ -40,7 +40,7 @@ import {
   type StoredCustomWidget,
 } from "../custom-widget-store";
 import type { DynamicToolResult } from "../protocol";
-import { StoredStateFailure } from "../stored-state-effects";
+import { StoredStateFailure } from "../storage/stored-state-effects";
 import {
   changeCustomWidgetValues,
   checkCustomWidgetDesign,

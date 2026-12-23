@@ -6,7 +6,7 @@ import { Deferred, Effect, Fiber, Option, Schema } from "effect";
 import { googleSignInPageWithChooser } from "../acp-sign-in";
 import { shellQuote } from "../automation-command";
 import { cliSpawnTarget } from "../cli";
-import { stopProcessTree } from "../windows-process-tree";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import { orNewSavedSignIn, waitForSuccessfulProcess, watchSavedSignIn } from "./provider-status";
 
 export type CliCodePrompt =

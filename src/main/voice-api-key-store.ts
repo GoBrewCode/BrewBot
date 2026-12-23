@@ -4,7 +4,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 export interface VoiceApiKeyCipher {

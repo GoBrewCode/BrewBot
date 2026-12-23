@@ -4,8 +4,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import { z } from "zod";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { causeHelpers } from "../backend/effect-boundary";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 
 export class CredentialStoreFailure extends Schema.TaggedError<CredentialStoreFailure>()("CredentialStoreFailure", {
   cause: Schema.Defect(),

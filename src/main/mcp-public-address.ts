@@ -6,8 +6,8 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
 import { z } from "zod";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { type McpOperationError, mcpCall, mcpFailure, toMcpOperationError } from "../backend/mcp-effects";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import { WebhookRouteConflict } from "./host-events-api";
 
 const logger = createBrewBotLogger("openbot-mcp");

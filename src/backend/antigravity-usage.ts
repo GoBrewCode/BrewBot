@@ -13,15 +13,15 @@ import {
   antigravitySignInFile,
 } from "./antigravity-token-import";
 import { antigravityHasUsageCommand, antigravityReportsUsage, cliSpawnTarget } from "./cli";
-import { isCrossDeviceError } from "./file-errors";
-import { type ProcessLaunch, type RunningProcess, stopUnspawned } from "./process-launch";
+import { type ProcessLaunch, type RunningProcess, stopUnspawned } from "./processes/process-launch";
+import { stopProcessTree } from "./processes/windows-process-tree";
 import {
   type AccountRateLimitGroupResult,
   type AccountRateLimitsReadResult,
   type AccountRateLimitWindowResult,
   bindingWindow,
 } from "./protocol";
-import { stopProcessTree } from "./windows-process-tree";
+import { isCrossDeviceError } from "./storage/file-errors";
 
 const logger = createBrewBotLogger("antigravity-usage");
 

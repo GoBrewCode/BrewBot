@@ -17,7 +17,7 @@ import {
   type DashboardPagesStore,
   dashboardPageForSharing,
 } from "../backend/dashboard-pages-store";
-import { type StoredStateFailure, storedSync, toStoredStateFailure } from "../backend/stored-state-effects";
+import { type StoredStateFailure, storedSync, toStoredStateFailure } from "../backend/storage/stored-state-effects";
 import { type DashboardPagePublisher, DashboardPagePublishFailure } from "./dashboard-page-publisher";
 
 export type DashboardPageRoutines = (agentId: string) => readonly DashboardPageRoutine[];

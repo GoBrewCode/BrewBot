@@ -5,8 +5,8 @@ import { API_KEY_NAME_PATTERN } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, type LogValue, registerSecretValue, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema, Semaphore } from "effect";
-import { writeFileAtomically } from "./atomic-json-file";
-import { isMissingFileError } from "./file-errors";
+import { writeFileAtomically } from "./storage/atomic-json-file";
+import { isMissingFileError } from "./storage/file-errors";
 import type { VaultAgent, VaultItems } from "./vault-items";
 
 const AGENT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;

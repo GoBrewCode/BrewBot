@@ -6,7 +6,7 @@ import type { AgentClient } from "../src/backend/agent-client";
 import { resolvePiCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { providerModelValue } from "../src/backend/encoded-model-id";
-import type { ProcessConfinement } from "../src/backend/process-confinement";
+import type { ProcessConfinement } from "../src/backend/processes/process-confinement";
 import { getArray, getString } from "../src/backend/protocol";
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { stopClients } from "./provider-fakes/host";

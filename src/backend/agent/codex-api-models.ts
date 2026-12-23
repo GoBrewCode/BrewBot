@@ -7,8 +7,8 @@ import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import { CodexAppServerClient } from "../app-server-client";
-import { isMissingFileError } from "../file-errors";
 import { decodeCodexAccountReadResult, decodeRecordResponse, getArray, getRecord, getString } from "../protocol";
+import { isMissingFileError } from "../storage/file-errors";
 import { codexOpenaiModelsUrl } from "./codex-model-source";
 
 const logger = createBrewBotLogger("codex-api-models");

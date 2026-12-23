@@ -58,11 +58,11 @@ import {
   resolvePiCli,
 } from "../backend/cli";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { sha256File } from "../backend/file-hash";
 import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../backend/mcp-provider-shapes";
-import { limitProcessOutputDrain, type ProcessLaunch } from "../backend/process-launch";
-import { launchedProcessOutput } from "../backend/process-launch-output";
-import { measureTree } from "../backend/storage-usage";
+import { limitProcessOutputDrain, type ProcessLaunch } from "../backend/processes/process-launch";
+import { launchedProcessOutput } from "../backend/processes/process-launch-output";
+import { sha256File } from "../backend/storage/file-hash";
+import { measureTree } from "../backend/storage/storage-usage";
 import type { HermesInstaller } from "./hermes-installer";
 import { isSafeLinkTarget } from "./provider-runtime-archive";
 import {

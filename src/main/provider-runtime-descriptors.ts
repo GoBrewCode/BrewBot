@@ -29,7 +29,7 @@ import {
   parseKimiVersion,
   parseOpencodeVersion,
 } from "../backend/cli";
-import { sha256File } from "../backend/file-hash";
+import { sha256File } from "../backend/storage/file-hash";
 import { nativeProviderRuntime } from "./native-provider-runtime";
 import {
   assertSafeArchive,

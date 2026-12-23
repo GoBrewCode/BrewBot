@@ -9,8 +9,8 @@ import { Effect, Result, Schema, Semaphore } from "effect";
 import { zipSync } from "fflate";
 import { parse as parseYaml } from "yaml";
 import type { LocalSkillListing, UnreadableLocalSkill } from "../backend/agent/skill-tools";
-import { isHeldTargetError } from "../backend/atomic-json-file";
 import { causeHelpers } from "../backend/effect-boundary";
+import { isHeldTargetError } from "../backend/storage/atomic-json-file";
 import { MANAGED_SKILL_SLUGS } from "./managed-skill-service";
 import {
   archiveDirectory,

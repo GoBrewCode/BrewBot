@@ -2,7 +2,7 @@ import { type FileHandle, open } from "node:fs/promises";
 import { crc32 } from "node:zlib";
 import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 
 export type TransferZipEntry = { name: string; describe?: (path: string) => string; executable?: boolean } & (
   | { read: () => Promise<Uint8Array> }

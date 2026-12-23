@@ -928,7 +928,7 @@ import { MessageDeleteRefused } from "../src/backend/message-delete";
 import { MessagePinRefused } from "../src/backend/message-pins";
 import { MessagingOperationFailed } from "../src/backend/messaging/messaging-service";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
-import { canConfineProcesses } from "../src/backend/process-confinement";
+import { canConfineProcesses } from "../src/backend/processes/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
 import { TeamChatStore } from "../src/backend/team-chat-store";

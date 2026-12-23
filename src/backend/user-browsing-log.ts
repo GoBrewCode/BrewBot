@@ -1,8 +1,8 @@
 import { rm } from "node:fs/promises";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
-import { writeJsonFileAtomically } from "./atomic-json-file";
-import { readVersionedJsonFile, type VersionedJsonFormat } from "./versioned-json-store";
+import { writeJsonFileAtomically } from "./storage/atomic-json-file";
+import { readVersionedJsonFile, type VersionedJsonFormat } from "./storage/versioned-json-store";
 
 const logger = createBrewBotLogger("user-browsing");
 

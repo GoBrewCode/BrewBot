@@ -4,9 +4,9 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import { causeHelpers } from "../backend/effect-boundary";
 import { type MessagingCredentials, MessagingOperationFailed } from "../backend/messaging/messaging-service";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import type { SecretCipher } from "./provider-credential-store";
 
 const { io: messagingIO, sync: messagingSync } = causeHelpers(MessagingOperationFailed);

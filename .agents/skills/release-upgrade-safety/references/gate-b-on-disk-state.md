@@ -20,7 +20,7 @@ The gate fires if the release diff touches any file that prints. Five deliberate
   release adds, and the tag side carries the pre-rename filename you need to spot a rename.
 - **Four more spellings than the comparison.** A store that pins its version by schema matches no
   comparison operator: `z.literal(1)` in older code, `Schema.Literal(1)` (Effect) in newer code. A
-  store on `src/backend/versioned-json-store.ts` names no `version` field at all: its format has
+  store on `src/backend/storage/versioned-json-store.ts` names no `version` field at all: its format has
   `current` and one reader per released version in `releases`, so a removed `releases` entry
   strands the files of that release. On mobile, a store on
   `apps/mobile/src/shared/lib/locked-keychain.ts` (`LockedKeychain`) wraps `SecureStore` and names

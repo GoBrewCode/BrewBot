@@ -6,8 +6,8 @@ import { promisify } from "node:util";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Result } from "effect";
 import { forgetWindowsLookups, resolvePiCli, windowsLauncherScriptTarget } from "../src/backend/cli";
-import type { ProcessLaunch } from "../src/backend/process-launch";
-import { launchedProcessOutput } from "../src/backend/process-launch-output";
+import type { ProcessLaunch } from "../src/backend/processes/process-launch";
+import { launchedProcessOutput } from "../src/backend/processes/process-launch-output";
 
 const execFileAsync = promisify(execFile);
 const MISSING_PROGRAM = "/openbot-missing/program";

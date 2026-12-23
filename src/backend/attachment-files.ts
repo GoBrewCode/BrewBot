@@ -26,10 +26,10 @@ import type {
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { isHeldTargetError } from "./atomic-json-file";
 import { type AttachmentOperationError, attachmentCall, attachmentFailure, attachmentSync } from "./attachment-effects";
-import { sha256File } from "./file-hash";
 import { ImageSizeMemory } from "./image-header-size";
+import { isHeldTargetError } from "./storage/atomic-json-file";
+import { sha256File } from "./storage/file-hash";
 import { isWithin } from "./workspace-paths";
 
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;

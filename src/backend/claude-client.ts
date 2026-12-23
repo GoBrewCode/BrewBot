@@ -175,7 +175,12 @@ import {
 import { type StdioMcpRelay, startStdioMcpRelay } from "./mcp-stdio-relay";
 import { MAX_RUNS, untakenRunId } from "./message-run-ids";
 import { PendingServerRequests } from "./pending-server-requests";
-import type { ProcessLaunch } from "./process-launch";
+import type { ProcessLaunch } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
 import {
   type AccountRateLimitsReadResult,
   type AccountRateLimitWindowResult,
@@ -207,7 +212,6 @@ import {
   toProviderClientOperationError,
 } from "./provider-client-effects";
 import type { ReadProviderHistory } from "./provider-history";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
 import { isCompactCommand, slashCommandName } from "./slash-command";
 
 const execFileAsync = promisify(execFile);

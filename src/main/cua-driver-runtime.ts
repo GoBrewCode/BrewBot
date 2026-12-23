@@ -17,7 +17,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { Deferred, Effect, Exit, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { agentDisplayEnvironment } from "./agent-display";
 import {
   type ComputerUseAgentSession,

@@ -13,7 +13,7 @@ import {
 import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Schema, Semaphore } from "effect";
 import type { AgentLifecycleFailed } from "../backend/agent-service";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
 export const MCP_ACCESS_FILE = "openbot-mcp-access-v1.json";

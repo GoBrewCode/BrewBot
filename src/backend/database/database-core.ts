@@ -11,7 +11,7 @@ import {
   brewBotDatabaseHasSchema,
   brewBotDatabaseNeedsMigration,
 } from "../brewbot-database-schema";
-import { storedIO, storedSync } from "../stored-state-effects";
+import { storedIO, storedSync } from "../storage/stored-state-effects";
 import { databaseRow, databaseRows, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { MessageSearchIndexer } from "./message-search-indexer";
 import { observeCommits, withTransaction } from "./sqlite-transaction";

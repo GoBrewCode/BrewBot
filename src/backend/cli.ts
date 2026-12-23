@@ -12,10 +12,10 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Fiber, Option, Result, type Scope } from "effect";
 import { providerCheckTimeoutMs } from "./disk-restore";
 import type { SignInRegion } from "./kimi-region";
-import { limitProcessOutputDrain, type ProcessLaunch } from "./process-launch";
-import { launchedProcessOutput } from "./process-launch-output";
+import { limitProcessOutputDrain, type ProcessLaunch } from "./processes/process-launch";
+import { launchedProcessOutput } from "./processes/process-launch-output";
+import { PROVIDER_PROCESS_GROUP, readProcessGroupOutput } from "./processes/provider-process-group";
 import { type ProviderClientOperationError, providerCall, providerFailure } from "./provider-client-effects";
-import { PROVIDER_PROCESS_GROUP, readProcessGroupOutput } from "./provider-process-group";
 
 export { compareReleases, isVersion, olderVersion } from "@brewbot/contracts/cli-version";
 

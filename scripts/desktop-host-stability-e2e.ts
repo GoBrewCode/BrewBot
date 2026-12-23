@@ -24,7 +24,7 @@ import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
   PROVIDER_PROCESS_GROUP,
-} from "../src/backend/provider-process-group";
+} from "../src/backend/processes/provider-process-group";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { BrowserViewGateway } from "../src/main/browser-view-gateway";
 import { writeDirectoryZip } from "../src/main/directory-zip";

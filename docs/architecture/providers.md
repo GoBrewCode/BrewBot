@@ -589,7 +589,7 @@ BrewBot unloads a session that has no turn, keeps its identity, and resumes it a
 - When the memory of a server is critical, `MemoryHold` releases every idle session of each kind at once.
 - A routine session is ephemeral and is not released.
 - Outside Windows, the Claude, Codex and Pi CLIs start as the leaders of their own process groups
-  (`src/backend/provider-process-group.ts`). When the CLI exits, BrewBot sends SIGTERM to what is
+  (`src/backend/processes/provider-process-group.ts`). When the CLI exits, BrewBot sends SIGTERM to what is
   left of the group, then SIGKILL after 2 seconds. A child of an MCP server outlived the Claude CLI
   without this. Shell commands run in groups of their own, so a server that the agent started keeps
   running. Windows stops the tree with `taskkill /T`.

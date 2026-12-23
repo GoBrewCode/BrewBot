@@ -48,11 +48,10 @@ import {
   type StoredGeneratedAttachment,
   toAttachmentSummary,
 } from "./attachment-files";
-import { StoredStateFailure, storedIO, storedSync, toStoredStateFailure } from "./stored-state-effects";
+import { StoredStateFailure, storedIO, storedSync, toStoredStateFailure } from "./storage/stored-state-effects";
 
 export type { ExportedAttachmentFile, GeneratedAttachmentSource } from "./attachment-files";
 
-import { isEmptyStoredFile, parseStoredJson } from "./atomic-json-file";
 import type { BrewBotDatabase } from "./brewbot-database";
 import { routineNameInLimit } from "./database/legacy-conversation-message";
 import { type MailboxRowLookup, mailboxReactionRowKey } from "./database/mailbox-projection";
@@ -63,6 +62,7 @@ import { runIdOrigins } from "./message-run-ids";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
 import { isSlashCommand } from "./slash-command";
+import { isEmptyStoredFile, parseStoredJson } from "./storage/atomic-json-file";
 
 const logger = createBrewBotLogger("mailbox-store");
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;

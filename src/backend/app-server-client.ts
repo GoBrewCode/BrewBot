@@ -22,8 +22,16 @@ import { CodexCommandWaits } from "./codex-command-waits";
 import { sessionWaitTargets } from "./codex-session-waits";
 import { encodedAfterProvider, listedModelValue } from "./encoded-model-id";
 import { JsonLineDecoder, LineTooLongError } from "./jsonl";
-import { codexHomeDirectory, type SpawnTarget } from "./process-confinement";
-import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
+import { codexHomeDirectory, type SpawnTarget } from "./processes/process-confinement";
+import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
+import { registerProviderProcess } from "./processes/provider-processes";
+import { createDiagnosticStream } from "./processes/stderr-diagnostics";
+import { endProcessTree } from "./processes/windows-process-tree";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -44,10 +52,6 @@ import {
   type ProviderHistoryFragment,
   type ProviderHistoryRequest,
 } from "./provider-history";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
-import { registerProviderProcess } from "./provider-processes";
-import { createDiagnosticStream } from "./stderr-diagnostics";
-import { endProcessTree } from "./windows-process-tree";
 
 interface PendingRequest {
   resolve: (value: unknown) => void;

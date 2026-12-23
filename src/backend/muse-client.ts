@@ -56,7 +56,8 @@ import {
   museUsageLimitResetsAt,
 } from "./muse-protocol";
 import { PendingServerRequests } from "./pending-server-requests";
-import type { SpawnTarget } from "./process-confinement";
+import type { SpawnTarget } from "./processes/process-confinement";
+import { createDiagnosticStream } from "./processes/stderr-diagnostics";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -78,7 +79,6 @@ import {
   toProviderClientOperationError,
 } from "./provider-client-effects";
 import type { ReadProviderHistory } from "./provider-history";
-import { createDiagnosticStream } from "./stderr-diagnostics";
 import { TimeoutError } from "./with-timeout";
 
 export interface MuseProviderOptions {

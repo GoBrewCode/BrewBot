@@ -18,7 +18,7 @@ import { AgentThreadStore } from "../src/backend/agent-threads/agent-thread-stor
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { canConfineProcesses } from "../src/backend/process-confinement";
+import { canConfineProcesses } from "../src/backend/processes/process-confinement";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { startTestScheduler } from "./routine-scheduler-fixture";
 import { routineTestThreads } from "./routine-test-threads";

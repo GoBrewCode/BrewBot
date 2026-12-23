@@ -42,7 +42,7 @@ import type { MailboxStore } from "../../backend/mailbox-store";
 import type { MessagingService } from "../../backend/messaging/messaging-service";
 import type { RoutineFlowsHandle } from "../../backend/routine-flows/routine-flows";
 import type { SidebarLayoutStore } from "../../backend/sidebar-layout-store";
-import type { StorageUsageService } from "../../backend/storage-usage";
+import type { StorageUsageService } from "../../backend/storage/storage-usage";
 import type { TeamChatStore } from "../../backend/team-chat-store";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
 import type { AcpRegistry } from "../acp-registry";

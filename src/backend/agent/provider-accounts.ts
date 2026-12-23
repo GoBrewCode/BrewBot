@@ -32,7 +32,9 @@ import { PARTIAL_LIST_RECHECK_MS } from "./../acp-flavor";
 import { googleSignInByBrewBot, startAcpAuthentication } from "./../acp-sign-in";
 import type { AgentClient } from "./../agent-client";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./../cli";
-import type { ProcessLaunch } from "../process-launch";
+import type { ProcessLaunch } from "../processes/process-launch";
+import { shortenDiagnostic } from "../processes/stderr-diagnostics";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import { type AccountReadResult, CLAUDE_CLI_API_KEY_ACCOUNT_TYPE } from "./../protocol";
 import { ProviderSignInError } from "../provider-client-effects";
 import {
@@ -44,8 +46,6 @@ import {
   requireProviderDriver,
 } from "./../provider-drivers";
 import type { ProviderTempOptions } from "./../provider-temp";
-import { shortenDiagnostic } from "./../stderr-diagnostics";
-import { stopProcessTree } from "../windows-process-tree";
 import {
   asksForAccountVerification,
   type ModelAccountUsage,

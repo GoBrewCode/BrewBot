@@ -5,7 +5,7 @@ import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@brewbot/contracts
 import { ATTACHMENT_LIMITS } from "@brewbot/contracts/input-limits";
 import { isFilePreviewPageUrl } from "@brewbot/contracts/ipc";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { isPathInside } from "../backend/path-containment";
+import { isPathInside } from "../backend/storage/path-containment";
 import { attachmentDocumentHeaders, chatVisualResponse, staticChatVisualOptions } from "./chat-visual-protocol";
 import { inlineContentDisposition } from "./content-disposition";
 import { fileResponse } from "./file-response";

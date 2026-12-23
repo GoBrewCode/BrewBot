@@ -4,9 +4,9 @@ import { performance } from "node:perf_hooks";
 import { Effect, Fiber, Result } from "effect";
 import { app } from "electron";
 import { PiProcessClosedError, PiRpc } from "../src/backend/pi-rpc";
-import type { LaunchedProcess, ProcessLaunch, ProcessLaunchOptions } from "../src/backend/process-launch";
-import { launchedProcessOutput } from "../src/backend/process-launch-output";
-import { stopWindowsProcessTree } from "../src/backend/windows-process-tree";
+import type { LaunchedProcess, ProcessLaunch, ProcessLaunchOptions } from "../src/backend/processes/process-launch";
+import { launchedProcessOutput } from "../src/backend/processes/process-launch-output";
+import { stopWindowsProcessTree } from "../src/backend/processes/windows-process-tree";
 import { forkProcessLauncherHost, ProcessLauncher, type ProcessLauncherHost } from "../src/main/process-launcher";
 import { runOutputCases } from "./process-launcher-e2e-output";
 

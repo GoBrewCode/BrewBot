@@ -10,9 +10,9 @@ import {
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Result, Semaphore } from "effect";
 import type { DashboardStore } from "./dashboard-store";
-import { limitProcessOutputDrain, releaseProcessOutput } from "./process-launch";
-import { PROVIDER_PROCESS_GROUP, readProcessGroupOutput } from "./provider-process-group";
-import { stopWindowsProcessTree } from "./windows-process-tree";
+import { limitProcessOutputDrain, releaseProcessOutput } from "./processes/process-launch";
+import { PROVIDER_PROCESS_GROUP, readProcessGroupOutput } from "./processes/provider-process-group";
+import { stopWindowsProcessTree } from "./processes/windows-process-tree";
 
 const RUN_TIMEOUT_MS = 20_000;
 const OUTPUT_LIMIT = 64 * 1024;

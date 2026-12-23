@@ -17,8 +17,8 @@ import {
 } from "@brewbot/contracts/team-protocol/v2";
 import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Result, Semaphore } from "effect";
-import { sha256File } from "../backend/file-hash";
 import { recordRestartActivity } from "../backend/restart-activity";
+import { sha256File } from "../backend/storage/file-hash";
 import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "./remote-service-effects";
 import type { TeamWebRtcBridge, TeamWebRtcChannel } from "./team-webrtc-bridge";
 import type { PartialUpload, TeamWebRtcHeldUploads } from "./team-webrtc-held-uploads";

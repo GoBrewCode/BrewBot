@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
-import { hermesHome } from "./process-confinement";
+import { hermesHome } from "./processes/process-confinement";
 
 const logger = createBrewBotLogger("provider-runtime");
 

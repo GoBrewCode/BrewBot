@@ -12,14 +12,14 @@ import { Deferred, Effect } from "effect";
 import { BREWBOT_ACP_CLIENT_CAPABILITIES, BREWBOT_ACP_CLIENT_INFO } from "./acp-client";
 import { type AcpModel, modelsFromSessionSetup } from "./acp-configuration";
 import { cliSpawnTarget } from "./cli";
+import { shortenDiagnostic } from "./processes/stderr-diagnostics";
+import { stopWindowsProcessTree } from "./processes/windows-process-tree";
 import {
   type ProviderClientOperationError,
   providerCall,
   providerFailure,
   providerSync,
 } from "./provider-client-effects";
-import { shortenDiagnostic } from "./stderr-diagnostics";
-import { stopWindowsProcessTree } from "./windows-process-tree";
 import { TimeoutError } from "./with-timeout";
 
 const logger = createBrewBotLogger("acp-agent-check");

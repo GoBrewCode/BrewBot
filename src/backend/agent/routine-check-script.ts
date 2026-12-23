@@ -6,14 +6,14 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { cliSpawnTarget } from "../cli";
-import { isPathInside } from "../path-containment";
 import {
   canConfineProcesses,
   confineSpawnTarget,
   customAgentStatePaths,
   type SpawnTarget,
-} from "../process-confinement";
-import { windowsPowerShellFolder, windowsPowerShellPathEnv } from "../windows-powershell-path";
+} from "../processes/process-confinement";
+import { windowsPowerShellFolder, windowsPowerShellPathEnv } from "../processes/windows-powershell-path";
+import { isPathInside } from "../storage/path-containment";
 import { workspaceExcludedFolders, workspaceWritableRoots } from "./workspace-sandbox";
 
 export const ROUTINE_CHECK_SCRIPT_FOLDER = "scripts";

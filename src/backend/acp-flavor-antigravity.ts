@@ -18,8 +18,8 @@ import {
   GOOGLE_TIMED_QUOTA,
 } from "./agent/provider-diagnostics";
 import { readAntigravitySubagentUsage } from "./antigravity-subagent-usage";
-import { isMissingFileError } from "./file-errors";
 import { getRecord, getString, isRecord } from "./protocol";
+import { isMissingFileError } from "./storage/file-errors";
 
 const GEMINI_QUOTA_CHUNK = /^\s*(?:\u26A0 )?Usage Limit Reached\n\n([\s\S]*)$/u;
 const GEMINI_BARE_QUOTA_CHUNK =

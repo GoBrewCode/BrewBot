@@ -6,7 +6,7 @@ import { legacyAgentId } from "@brewbot/contracts/validation";
 import { Effect } from "effect";
 import type { BrowserToolArguments } from "./browser-tools";
 import { isRecord } from "./protocol";
-import { readVersionedJsonFile, type VersionedJsonFormat } from "./versioned-json-store";
+import { readVersionedJsonFile, type VersionedJsonFormat } from "./storage/versioned-json-store";
 
 export interface StoredBrowserTab {
   id: string;

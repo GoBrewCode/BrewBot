@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect, Option, Schema } from "effect";
 import { OPENCODE_GO_PROVIDER } from "./opencode-config";
-import { openCodeDataDirectory } from "./process-confinement";
+import { openCodeDataDirectory } from "./processes/process-confinement";
 import {
   type AccountRateLimitsReadResult,
   type AccountRateLimitWindowResult,

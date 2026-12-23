@@ -4,8 +4,8 @@ import { Deferred, Effect } from "effect";
 import { app } from "electron";
 import { AcpConnection } from "../src/backend/acp-connection";
 import { startAcpAuthentication } from "../src/backend/acp-sign-in";
-import type { ProcessLaunch } from "../src/backend/process-launch";
-import { providerProcessIds } from "../src/backend/provider-processes";
+import type { ProcessLaunch } from "../src/backend/processes/process-launch";
+import { providerProcessIds } from "../src/backend/processes/provider-processes";
 import { forkProcessLauncherHost, ProcessLauncher, type ProcessLauncherHost } from "../src/main/process-launcher";
 
 const reportPath = process.env.LAUNCHER_ACP_E2E_REPORT ?? "";

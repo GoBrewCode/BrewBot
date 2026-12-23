@@ -1,6 +1,6 @@
 import { Effect, Result, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
-import { StoredStateFailure } from "./stored-state-effects";
+import { StoredStateFailure } from "./storage/stored-state-effects";
 
 export class ChannelOperationError extends Schema.TaggedError<ChannelOperationError>()("ChannelOperationError", {
   cause: Schema.Defect(),

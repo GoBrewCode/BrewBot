@@ -20,7 +20,7 @@ import {
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
-import { parseStoredJson, writeJsonFileAtomically } from "../backend/atomic-json-file";
+import { parseStoredJson, writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
 import { writeTreeEffect } from "./agent-archive";
 import type { AgentImportAgents, AgentImportSkills } from "./agent-import-service";
 import { type ArchiveOperationError, archiveCall, archiveFailure } from "./archive-effects";

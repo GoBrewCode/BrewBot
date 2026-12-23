@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { Deferred, Effect } from "effect";
 import type { Rectangle } from "electron";
-import { writeJsonFileAtomically } from "../backend/atomic-json-file";
-import { isMissingFileError } from "../backend/file-errors";
+import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { type RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "./remote-service-effects";
 
 interface WindowSize {

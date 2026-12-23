@@ -2,7 +2,7 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@brewbot/contracts/team-protocol/client-kind-v1";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result, Semaphore } from "effect";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { DAY_CHANGE_SPREAD_MS } from "./account-activity-reporter";
 import { readPreferenceFile, writePreferenceFile } from "./preference-file";
 

@@ -7,8 +7,8 @@ import type {
 import { Effect } from "effect";
 import type { AgentLibraryFolders, LibraryFileStamp } from "../backend/agent/library-folder-tools";
 import type { LibraryFoldersStore } from "../backend/library-folders-store";
-import type { StorageUsageService } from "../backend/storage-usage";
-import { storedSync } from "../backend/stored-state-effects";
+import type { StorageUsageService } from "../backend/storage/storage-usage";
+import { storedSync } from "../backend/storage/stored-state-effects";
 
 export interface LibraryFoldersSources {
   store: Pick<LibraryFoldersStore, "getSnapshot" | "mutate" | "placeInPath" | "removeAgent" | "removeFiles">;

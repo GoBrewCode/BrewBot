@@ -9,7 +9,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient } from "../src/backend/agent-client";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import type { ProcessLaunch } from "../src/backend/process-launch";
+import type { ProcessLaunch } from "../src/backend/processes/process-launch";
 import { getRecord, getString } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import type { RequestUsage } from "./codex-agent-harness";

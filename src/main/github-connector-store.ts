@@ -2,7 +2,7 @@ import { readFile, rm } from "node:fs/promises";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
-import { writeJsonFileAtomically } from "../backend/atomic-json-file";
+import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
 import { GitHubOperationError, githubCall, githubDecode, toGitHubOperationError } from "./github-effects";
 import type { SecretCipher } from "./provider-credential-store";
 

@@ -4,8 +4,8 @@ import { EMAIL_LIMITS, isEmailAddress, isEmailAliasList, isEmailHue, isEmailServ
 import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { replaceSecretValueGroup } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
-import { writeJsonFileAtomically } from "../../backend/atomic-json-file";
-import { isMissingFileError } from "../../backend/file-errors";
+import { writeJsonFileAtomically } from "../../backend/storage/atomic-json-file";
+import { isMissingFileError } from "../../backend/storage/file-errors";
 import type { SecretStorageCipher } from "../secret-storage-cipher";
 import { saveFailedError, secretStorageError } from "./email-errors";
 import type { EmailError } from "./email-operations";

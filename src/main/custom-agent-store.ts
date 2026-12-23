@@ -6,9 +6,9 @@ import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
 import { resolveAgentCommand } from "../backend/acp-agent-command";
-import { writeFileAtomically } from "../backend/atomic-json-file";
 import type { CustomAgentConfig } from "../backend/custom-acp-agents-client";
 import { causeHelpers } from "../backend/effect-boundary";
+import { writeFileAtomically } from "../backend/storage/atomic-json-file";
 import type { CustomProviderCipher } from "./custom-provider-store";
 
 export class CustomAgentFailure extends Schema.TaggedError<CustomAgentFailure>()("CustomAgentFailure", {

@@ -53,7 +53,7 @@ import { STORAGE_ROUTES } from "@brewbot/contracts/team-protocol/storage-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { StorageAgent, StorageUsageService } from "../../backend/storage-usage";
+import type { StorageAgent, StorageUsageService } from "../../backend/storage/storage-usage";
 import type { DashboardPagesService } from "../dashboard-pages-service";
 import type { DashboardService } from "../dashboard-service";
 import type { LibraryFoldersService } from "../library-folders-service";

@@ -12,7 +12,7 @@ import {
 } from "@brewbot/contracts/team-protocol/instance-transfer-chunks-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Deferred, Effect, Exit } from "effect";
-import { diskSpace } from "../backend/storage-usage";
+import { diskSpace } from "../backend/storage/storage-usage";
 import { type ArchiveOperationError, archiveCall, archiveFailure } from "./archive-effects";
 
 const IDLE_TTL_MS = 30 * 60_000;

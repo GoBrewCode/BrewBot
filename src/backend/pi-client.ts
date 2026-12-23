@@ -27,7 +27,6 @@ import {
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./cli";
 import { runCauseEffect } from "./effect-boundary";
 import { encodedModelId, providerModelValue } from "./encoded-model-id";
-import { isMissingFileError } from "./file-errors";
 import { type DynamicToolNamespace, LocalMcpBridge, type LocalMcpSession } from "./local-mcp-bridge";
 import {
   agentMcpServers,
@@ -63,7 +62,8 @@ import {
 import { piMessageItems, piPrompt, piShellCommand, piText } from "./pi-messages";
 import { PI_REQUEST_TIMEOUT_MS, PiProcessClosedError, PiRpc } from "./pi-rpc";
 import { piWindowsShellArguments } from "./pi-windows-shell";
-import { piAgentDirectory, type SpawnTarget } from "./process-confinement";
+import { piAgentDirectory, type SpawnTarget } from "./processes/process-confinement";
+import { stopProcessTree } from "./processes/windows-process-tree";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -91,7 +91,7 @@ import type {
   ProviderHistoryRequest,
   ReadProviderHistory,
 } from "./provider-history";
-import { stopProcessTree } from "./windows-process-tree";
+import { isMissingFileError } from "./storage/file-errors";
 
 const logger = createBrewBotLogger("provider-runtime");
 

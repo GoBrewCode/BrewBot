@@ -7,9 +7,9 @@ import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Result, Schema } from "effect";
 import { parse as parseYaml } from "yaml";
 import { causeHelpers } from "../backend/effect-boundary";
-import { isMissingFileError } from "../backend/file-errors";
 import { SKILL_OWNERSHIP_MARKER } from "../backend/home-skills";
-import { isPathInside } from "../backend/path-containment";
+import { isMissingFileError } from "../backend/storage/file-errors";
+import { isPathInside } from "../backend/storage/path-containment";
 
 export const MANAGED_SKILL_SLUGS: ReadonlySet<string> = new Set([
   "brewbot-site-hosting",

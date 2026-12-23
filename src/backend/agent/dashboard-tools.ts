@@ -19,7 +19,7 @@ import { Effect } from "effect";
 import { z } from "zod";
 import type { DashboardRefreshOutcome } from "../dashboard-refresher";
 import { DashboardChangeRefused, type DashboardStore } from "../dashboard-store";
-import { StoredStateFailure } from "../stored-state-effects";
+import { StoredStateFailure } from "../storage/stored-state-effects";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
 export type AgentDashboard = Pick<DashboardStore, "getSnapshot" | "mutate" | "removeAgent"> & {

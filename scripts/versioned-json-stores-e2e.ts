@@ -9,8 +9,8 @@ import { MemoryReviewCursors } from "../src/backend/agent/memory-review-cursors"
 import { readBrowserState } from "../src/backend/browser-state";
 import { LibraryFoldersStore } from "../src/backend/library-folders-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { versionedJsonFallbackPath, versionedJsonLastGoodPath } from "../src/backend/storage/versioned-json-store";
 import { UserBrowsingLog } from "../src/backend/user-browsing-log";
-import { versionedJsonFallbackPath, versionedJsonLastGoodPath } from "../src/backend/versioned-json-store";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/versioned-json-stores-e2e");
 const FUTURE_VERSION = 99;

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, parse, resolve } from "node:path";
-import { isMissingFileError } from "./file-errors";
-import { cursorDataHome } from "./process-confinement";
+import { cursorDataHome } from "./processes/process-confinement";
+import { isMissingFileError } from "./storage/file-errors";
 
 export function enableCursorMcpServers(cwd: string, names: readonly string[]): void {
   const file = join(cursorDataHome(), "projects", cursorProjectSlug(cursorProjectRoot(cwd)), "mcp-disabled.json");

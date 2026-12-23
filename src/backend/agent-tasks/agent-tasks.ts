@@ -49,7 +49,7 @@ import {
 } from "../agent-threads/agent-thread-store";
 import { type MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX, type TaskWork } from "../mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
-import { storedSync } from "../stored-state-effects";
+import { storedSync } from "../storage/stored-state-effects";
 
 const logger = createBrewBotLogger("agent-tasks");
 

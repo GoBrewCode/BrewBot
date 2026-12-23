@@ -9,19 +9,23 @@ import { Deferred, Effect } from "effect";
 import { AgentProcessExitError, type DiagnosticOrigin } from "./agent-client";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./cli";
 import { LineTooLongError, limitLineLength, PROVIDER_LINE_LIMIT_BYTES } from "./jsonl";
-import type { SpawnTarget } from "./process-confinement";
-import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
+import type { SpawnTarget } from "./processes/process-confinement";
+import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
+import { registerProviderProcess } from "./processes/provider-processes";
+import { createDiagnosticStream } from "./processes/stderr-diagnostics";
+import { endProcessTree } from "./processes/windows-process-tree";
 import {
   type ProviderClientOperationError,
   providerCall,
   providerFailure,
   providerSync,
 } from "./provider-client-effects";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
-import { registerProviderProcess } from "./provider-processes";
 import { type ProviderTempOptions, spawnWithProviderTemp } from "./provider-temp";
-import { createDiagnosticStream } from "./stderr-diagnostics";
-import { endProcessTree } from "./windows-process-tree";
 
 const EXIT_REPORT_WAIT_MS = 2_000;
 const CRASH_LINE =

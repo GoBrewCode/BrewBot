@@ -13,7 +13,7 @@ import {
 import { dirname } from "node:path";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { app, safeStorage } from "electron";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 
 export const SECRET_STORAGE_KEY_FILE = "secret-storage.key";
 

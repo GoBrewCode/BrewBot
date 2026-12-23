@@ -21,7 +21,7 @@ import { STORAGE_ROUTES } from "@brewbot/contracts/team-protocol/storage-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import type { ChannelService } from "../../backend/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { StorageNotFoundError } from "../../backend/storage-usage";
+import { StorageNotFoundError } from "../../backend/storage/storage-usage";
 import type { TeamApiLibraryFolders, TeamApiStorage } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

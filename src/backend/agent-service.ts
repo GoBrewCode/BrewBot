@@ -498,7 +498,8 @@ import { isAnswer, MessagingThreads, toMessagingThreadFailed } from "./messaging
 import type { NearWallet } from "./near-wallet";
 import type { CustomProviderConfig } from "./opencode-config";
 import type { PasswordVault } from "./password-vault";
-import { workspaceOnlyUnavailable } from "./process-confinement";
+import { workspaceOnlyUnavailable } from "./processes/process-confinement";
+import { shortenDiagnostic } from "./processes/stderr-diagnostics";
 import {
   type AppServerNotification,
   decodeRecordResponse,
@@ -523,7 +524,6 @@ import type { SidebarLayoutStore } from "./sidebar-layout-store";
 import { isCompactCommand } from "./slash-command";
 import type { SlpcBoardHandle } from "./slpc-board/slpc-board";
 import { slpcBoardChangedEvent } from "./slpc-board/slpc-board-changed-event";
-import { shortenDiagnostic } from "./stderr-diagnostics";
 import { extractJsonObject } from "./structured-output";
 import type { UserBrowsingLog } from "./user-browsing-log";
 import type { VaultItems } from "./vault-items";

@@ -4,8 +4,8 @@ import { redactText } from "@brewbot/logging";
 import { Effect, Schema } from "effect";
 import { type AgentProvider, RequestTimeoutError } from "../agent-client";
 import { CodexCliError } from "../cli";
+import { stopProcessTree } from "../processes/windows-process-tree";
 import { ProviderSignInError } from "../provider-client-effects";
-import { stopProcessTree } from "../windows-process-tree";
 import { TimeoutError } from "../with-timeout";
 
 export function isProviderTimeout(error: unknown): boolean {

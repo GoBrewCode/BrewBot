@@ -26,7 +26,7 @@ import { parseDocument } from "yaml";
 import type { AgentService } from "../backend/agent-service";
 import type { ChannelService } from "../backend/channel-service";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { diskSpace } from "../backend/storage-usage";
+import { diskSpace } from "../backend/storage/storage-usage";
 import {
   type ArchiveEntry,
   type ArchiveFile,

@@ -22,7 +22,7 @@ A skill follows the [Agent Skills specification](https://agentskills.io/specific
 | `~/.codex/skills/`, `~/.config/opencode/skills/` | the user | Codex, OpenCode |
 
 A confined agent (Grok, OpenCode, Gemini, Cursor, Cline, Pi, Muse or a custom agent, not in Full access) cannot write the workspace
-skill folders: `src/backend/process-confinement.ts` protects them as project settings.
+skill folders: `src/backend/processes/process-confinement.ts` protects them as project settings.
 
 BrewBot writes each skill that it installs to both `.agents/skills/<slug>` and
 `.claude/skills/<slug>`, because Claude Code does not read `.agents/skills`. It copies the files and

@@ -22,7 +22,7 @@ import {
   type DashboardPagesStore,
   dashboardPageForSharing,
 } from "../dashboard-pages-store";
-import { StoredStateFailure } from "../stored-state-effects";
+import { StoredStateFailure } from "../storage/stored-state-effects";
 import { type BrewBotToolResponse, brewBotToolFailure, brewBotToolResult } from "./routine-tools";
 
 const logger = createBrewBotLogger("dashboard-page-tools");

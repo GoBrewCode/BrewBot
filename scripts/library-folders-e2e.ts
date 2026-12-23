@@ -28,7 +28,7 @@ const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
+const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage/storage-usage");
 const { LibraryFoldersService } = await import("../src/main/library-folders-service");
 type WorkflowFileOwner = import("../src/backend/workflows/workflow-file-owners").WorkflowFileOwner;
 

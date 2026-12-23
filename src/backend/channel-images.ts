@@ -11,8 +11,8 @@ import type { AvatarImageInput, Channel } from "@brewbot/contracts/ipc";
 import { isUuidV4 } from "@brewbot/contracts/validation";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { writeFileAtomically } from "./atomic-json-file";
 import { channelFailure } from "./channel-effects";
+import { writeFileAtomically } from "./storage/atomic-json-file";
 
 export interface ChannelImageFile {
   path: string;

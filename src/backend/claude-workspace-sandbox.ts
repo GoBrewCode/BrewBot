@@ -6,10 +6,10 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { Effect, Result } from "effect";
 import { linkSafeRealPaths, sandboxWritePaths, workspaceTemporaryPaths } from "./agent/workspace-sandbox";
 import { runCauseEffect } from "./effect-boundary";
-import { isMissingFileError } from "./file-errors";
 import { listHomeSkills, skillFolderNames } from "./home-skills";
-import { isPathInside } from "./path-containment";
 import { type ProviderClientOperationError, providerCall, providerFailure } from "./provider-client-effects";
+import { isMissingFileError } from "./storage/file-errors";
+import { isPathInside } from "./storage/path-containment";
 
 export const claudeWorkspaceSandbox = Effect.fn("ClaudeWorkspace.sandbox")(function* (
   roots: readonly string[],

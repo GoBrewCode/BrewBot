@@ -56,7 +56,7 @@ import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
-import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
+import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage/storage-usage";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/channel-notifications-e2e");

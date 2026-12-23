@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Effect, Option, Schema } from "effect";
-import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./process-confinement";
+import { kimiCodeHomeDirectory, kimiHomeDirectory } from "./processes/process-confinement";
 import {
   type AccountRateLimitsReadResult,
   type AccountRateLimitWindowResult,

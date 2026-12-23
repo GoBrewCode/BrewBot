@@ -15,9 +15,9 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets } from "@brewbot/logging";
 import { Effect, Semaphore } from "effect";
-import { writeFileAtomically } from "./atomic-json-file";
-import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
-import { readVersionedJsonFile, type VersionedJsonFormat } from "./versioned-json-store";
+import { writeFileAtomically } from "./storage/atomic-json-file";
+import { StoredStateFailure, storedIO, storedSync } from "./storage/stored-state-effects";
+import { readVersionedJsonFile, type VersionedJsonFormat } from "./storage/versioned-json-store";
 
 export const DASHBOARD_PAGES_FILE = "openbot-dashboard-pages-v1.json";
 

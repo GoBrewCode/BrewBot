@@ -18,7 +18,7 @@ import { visibleDynamicTools } from "../src/backend/agent/tool-catalog";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { HERMES_AGENT_SETTINGS, type HermesAgentSettings } from "../src/backend/hermes-settings";
-import { hermesHome } from "../src/backend/process-confinement";
+import { hermesHome } from "../src/backend/processes/process-confinement";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { NO_PROVIDER_CREDENTIALS, requireProviderDriver } from "../src/backend/provider-drivers";
 import { median } from "./dev-automation/bench-stats";

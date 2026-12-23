@@ -6,7 +6,7 @@ import { isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { sharedWindowsLookup } from "./cli";
-import { piAgentDirectory } from "./process-confinement";
+import { piAgentDirectory } from "./processes/process-confinement";
 
 const execFileAsync = promisify(execFile);
 const logger = createBrewBotLogger("provider-runtime");

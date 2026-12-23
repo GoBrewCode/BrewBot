@@ -3,7 +3,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { registerSecretValue } from "@brewbot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { z } from "zod";
-import { writeJsonFileAtomically } from "../backend/atomic-json-file";
+import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
 import { NearOperationError, nearCall, nearDecode, nearFailure, toNearOperationError } from "./near-wallet-effects";
 import type { SecretCipher } from "./provider-credential-store";
 

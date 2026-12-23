@@ -1,9 +1,9 @@
 import { readFile, rm } from "node:fs/promises";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Schema, Semaphore } from "effect";
-import { writeJsonFileAtomically } from "../backend/atomic-json-file";
 import { causeHelpers } from "../backend/effect-boundary";
 import { PasswordVaultError } from "../backend/password-vault";
+import { writeJsonFileAtomically } from "../backend/storage/atomic-json-file";
 import type { SecretCipher } from "./provider-credential-store";
 
 const { io: vaultCall, sync: vaultDecode } = causeHelpers(PasswordVaultError);

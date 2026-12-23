@@ -5,7 +5,7 @@ import type { AgentSummary, CentralAuthUser } from "@brewbot/contracts/ipc";
 import { legacyAgentId } from "@brewbot/contracts/validation";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
-import { parseStoredJson, writeJsonFileAtomically } from "../../backend/atomic-json-file";
+import { parseStoredJson, writeJsonFileAtomically } from "../../backend/storage/atomic-json-file";
 import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "../remote-service-effects";
 import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, type TeamStore } from "../team-store";
 

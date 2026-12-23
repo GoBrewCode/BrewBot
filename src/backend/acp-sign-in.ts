@@ -8,16 +8,20 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, registerSecretValue } from "@brewbot/logging";
 import { Effect, Fiber } from "effect";
 import { cliSpawnTarget } from "./cli";
-import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
+import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./processes/process-launch";
+import {
+  endProcessGroupOnExit,
+  PROVIDER_PROCESS_GROUP,
+  withParentDeathSignal,
+} from "./processes/provider-process-group";
+import { stopProcessTree } from "./processes/windows-process-tree";
 import {
   type ProviderClientOperationError,
   ProviderSignInError,
   providerFailure,
   signInReason,
 } from "./provider-client-effects";
-import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP, withParentDeathSignal } from "./provider-process-group";
 import { type ProviderTempOptions, spawnWithProviderTemp } from "./provider-temp";
-import { stopProcessTree } from "./windows-process-tree";
 
 const logger = createBrewBotLogger("acp-sign-in");
 

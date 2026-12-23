@@ -179,7 +179,7 @@ import {
   sendOutlookDraft,
 } from "../outlook-drafts";
 import { PASSWORD_MANAGER_BRANDS } from "../password-vault";
-import { workspaceOnlyUnavailable } from "../process-confinement";
+import { workspaceOnlyUnavailable } from "../processes/process-confinement";
 import {
   type AppServerRequest,
   type DynamicToolCallParams,
@@ -189,7 +189,7 @@ import {
 } from "../protocol";
 import { handleRoutineFlowTool, type RoutineFlowTools } from "../routine-flows/routine-flow-tools";
 import type { SlpcBoardHandle } from "../slpc-board/slpc-board";
-import type { StoredStateFailure } from "../stored-state-effects";
+import type { StoredStateFailure } from "../storage/stored-state-effects";
 import { type VaultItems, vaultClosedText } from "../vault-items";
 import type { WorkflowMemberAccess } from "../workflows/workflow-access";
 import { WORKFLOW_ANSWER_TOOL } from "../workflows/workflow-answers";

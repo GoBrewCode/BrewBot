@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { app } from "electron";
-import { isMissingFileError } from "../backend/file-errors";
+import { isMissingFileError } from "../backend/storage/file-errors";
 import { APP_BEHAVIOR_PREFERENCE_FILE, gpuTurnedOff } from "./app-behavior-service";
 
 const SOFTWARE_SESSION_ARGUMENT = "--brewbot-software-rendering-session";

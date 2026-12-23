@@ -19,7 +19,7 @@ import {
   websiteMatchesOrigin,
   websiteUrl,
 } from "../backend/password-vault";
-import { stopWindowsProcessTree } from "../backend/windows-process-tree";
+import { stopWindowsProcessTree } from "../backend/processes/windows-process-tree";
 import type { BitwardenConnectorRecord, BitwardenConnectorStore } from "./bitwarden-connector-store";
 
 const logger = createBrewBotLogger("bitwarden-connector");

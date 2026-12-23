@@ -31,7 +31,7 @@ if (!args) process.exit(0);
 const label = args.values.label ?? "current";
 
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
-const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage-usage");
+const { StorageUsageScanner, StorageUsageService } = await import("../src/backend/storage/storage-usage");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 
 function agentId(index: number): string {
