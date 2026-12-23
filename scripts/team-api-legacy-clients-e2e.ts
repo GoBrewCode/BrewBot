@@ -91,7 +91,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import type { TeamWebRtcChannel } from "../src/main/team-webrtc-bridge";
+import type { TeamWebRtcChannel } from "../src/main/team-webrtc/team-webrtc-bridge";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/team-api-legacy-clients-e2e");
 const FIXTURES = resolve(import.meta.dirname, "../packages/contracts/src/team-protocol/fixtures");
@@ -129,11 +129,11 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
 const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
 
 interface Step {

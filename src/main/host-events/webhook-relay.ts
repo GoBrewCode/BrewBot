@@ -3,7 +3,7 @@ import { WEBHOOK_EVENTS_PATH } from "@brewbot/contracts/signal-protocol/webhook-
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { CentralAuthOperationError } from "../account/central-auth-effects";
-import type { SignalIngress } from "../signal-ingress";
+import type { SignalIngress } from "../signal/signal-ingress";
 import { HostEventsFailure, WebhookRouteConflict } from "./host-events-api";
 import type { HostWebhookRelay } from "./host-events-service";
 import { webhookDomainUrl } from "./webhook-domain";

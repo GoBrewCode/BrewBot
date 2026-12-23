@@ -43,8 +43,8 @@ import { ChannelRoutineStore } from "../src/backend/routines/channel-routine-sto
 import { isMissingFileError } from "../src/backend/storage/file-errors";
 import { writeSetupState } from "../src/main/app-settings/setup-store";
 import { developmentUserDataName, readDevelopmentInstanceId } from "../src/main/development/development-profile";
+import { TeamStore } from "../src/main/host/team-store";
 import { ProviderRuntimeManager, providerRuntimeRoot } from "../src/main/providers/provider-runtime-manager";
-import { TeamStore } from "../src/main/team-store";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 import { readScriptArguments } from "./script-arguments";
 import { NO_SCALE, parseSeedScale, type SeedScale, seedScale } from "./seed-dev-scale";

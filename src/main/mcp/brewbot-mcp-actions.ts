@@ -22,7 +22,7 @@ import { routineScheduleZodSchema } from "../../backend/routines/routine-tool-sc
 import type { WorkflowStore } from "../../backend/workflows/workflow-store";
 import type { AgentInstructionsFiles } from "../agents/agent-instructions-files";
 import type { DashboardService } from "../dashboards/dashboard-service";
-import type { HostService } from "../host-service";
+import type { HostService } from "../host/host-service";
 import type { TeamApiCrm, TeamApiLibraryFolders, TeamApiWorkflows } from "../team-api/dependencies";
 import type { HostReleaseService } from "../updates/host-release-service";
 import type { RequestedUpdate } from "../updates/requested-update";

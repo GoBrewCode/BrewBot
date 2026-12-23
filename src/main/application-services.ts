@@ -372,6 +372,20 @@ import { GitHubConnectorService } from "./github/github-connector-service";
 import { GitHubConnectorStore } from "./github/github-connector-store";
 import { GitHubRelay, receiveGitHubDelivery } from "./github/github-relay";
 import { createGitHubRest, type WorkflowGitHubDirectory, workflowGitHubDirectory } from "./github/github-rest";
+import { HostService, isHostRemovedRefusal } from "./host/host-service";
+import { CLIENT_USE_WINDOW_MS, HostedServerActivity } from "./host/hosted-server-activity";
+import {
+  applyHostedServerAccount,
+  type HostedServerEnvironment,
+  hostedServerStorageGb,
+} from "./host/hosted-server-bootstrap";
+import { HostedServerDesktopService, withHostingDeveloperKey } from "./host/hosted-server-service";
+import { HostedServerStartRetry } from "./host/hosted-server-start-retry";
+import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./host/server-audit-store";
+import { ServerMode, type ServerModeEnvironment } from "./host/server-mode";
+import { ServerSetupPage } from "./host/server-setup-page";
+import { SERVER_USAGE_PATH, ServerUsageReporter } from "./host/server-usage-reporter";
+import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, TeamStore } from "./host/team-store";
 import { HostEventsRuntime } from "./host-events/host-events-runtime";
 import {
   agentWebhookRoutineWriter,
@@ -382,18 +396,8 @@ import {
 import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./host-events/webhook-domain";
 import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./host-events/webhook-event-files";
 import { WebhookRelay } from "./host-events/webhook-relay";
-import { HostLiveConnection, sendLiveActivityWithFallback } from "./host-live-connection";
-import { HostService, isHostRemovedRefusal } from "./host-service";
-import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "./host-signal-home";
-import { CLIENT_USE_WINDOW_MS, HostedServerActivity } from "./hosted-server-activity";
-import {
-  applyHostedServerAccount,
-  type HostedServerEnvironment,
-  hostedServerStorageGb,
-} from "./hosted-server-bootstrap";
-import { HostedServerDesktopService, withHostingDeveloperKey } from "./hosted-server-service";
-import { HostedServerStartRetry } from "./hosted-server-start-retry";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
+import { DefaultServer } from "./local-servers/default-server";
 import {
   formatLocalServerMembersRequest,
   type LocalServerChildEnvironment,
@@ -401,8 +405,7 @@ import {
   LocalServerMembers,
   reportLocalServerWorkingAgents,
   startLocalServerChild,
-} from "./local-server-child";
-import { DefaultServer } from "./local-servers/default-server";
+} from "./local-servers/local-server-child";
 import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
 import { OpenBotMcpServer } from "./mcp/brewbot-mcp-server";
@@ -552,30 +555,26 @@ import { toProviderRuntimeFailure } from "./providers/provider-runtime-effects";
 import { ProviderRuntimeManager, providerRuntimeRoot, runtimeTarget } from "./providers/provider-runtime-manager";
 import { ProviderUseSettingsStore } from "./providers/provider-use-settings-store";
 import { createSystemCliTracker } from "./providers/system-cli-tracker";
-import { RelayedMessagingInstalls } from "./relayed-messaging-installs";
-import { RelayedNearSignatures } from "./relayed-near-signatures";
-import { decodeQueuedMessageReceipt, decodeRemoteAgentTask } from "./remote-agent-decoding";
-import { RemoteConnectTrace } from "./remote-connect-trace";
-import { createRemoteControlPolicyStore } from "./remote-control-policy-store";
-import { createRemoteControlQuestion } from "./remote-control-question";
-import { RemoteDesktopManager } from "./remote-desktop-manager";
-import { resolveRemoteDesktopRuntime } from "./remote-desktop-runtime-artifact";
-import { decodeVoid } from "./remote-host-decoding";
-import { jitteredPollDelay, watchServerClaims } from "./remote-server-host-directory";
-import { RemoteServerManager } from "./remote-server-manager";
-import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-service-effects";
-import { RemoteSessionCache } from "./remote-session-cache";
-import { remoteSyncProfileFile } from "./remote-sync-profile-file";
+import { RemoteDesktopManager } from "./remote-desktop/remote-desktop-manager";
+import { resolveRemoteDesktopRuntime } from "./remote-desktop/remote-desktop-runtime-artifact";
+import { RelayedMessagingInstalls } from "./remote-servers/relayed-messaging-installs";
+import { RelayedNearSignatures } from "./remote-servers/relayed-near-signatures";
+import { decodeQueuedMessageReceipt, decodeRemoteAgentTask } from "./remote-servers/remote-agent-decoding";
+import { RemoteConnectTrace } from "./remote-servers/remote-connect-trace";
+import { createRemoteControlPolicyStore } from "./remote-servers/remote-control-policy-store";
+import { createRemoteControlQuestion } from "./remote-servers/remote-control-question";
+import { decodeVoid } from "./remote-servers/remote-host-decoding";
+import { jitteredPollDelay, watchServerClaims } from "./remote-servers/remote-server-host-directory";
+import { RemoteServerManager } from "./remote-servers/remote-server-manager";
+import { RemoteWorkflowError, toRemoteWorkflowError } from "./remote-servers/remote-service-effects";
+import { RemoteSessionCache } from "./remote-servers/remote-session-cache";
+import { remoteSyncProfileFile } from "./remote-servers/remote-sync-profile-file";
 import { sendToRenderer } from "./renderer-ipc";
 import { localRoutineFeedDocument } from "./routines/local-routine-calendar";
 import { RoutineFeedServer } from "./routines/routine-feed-server";
 import { clearRoutineHold, ROUTINE_HOLD_FILE, takeRoutineHold, writeRoutineHold } from "./routines/routine-hold-file";
 import { selectedText, watchSelectedText } from "./selected-text/selected-text";
 import { SelectionSpeech } from "./selected-text/selection-speech";
-import { SERVER_AUDIT_FILE, ServerAuditStore, serverAuditNames } from "./server-audit-store";
-import { ServerMode, type ServerModeEnvironment } from "./server-mode";
-import { ServerSetupPage } from "./server-setup-page";
-import { SERVER_USAGE_PATH, ServerUsageReporter } from "./server-usage-reporter";
 import {
   configureApplicationProtocol,
   configureAttachmentProtocol,
@@ -593,7 +592,9 @@ import { ProviderHostSignIns } from "./sign-in/provider-host-sign-ins";
 import { SignInRelayClient } from "./sign-in/sign-in-relay-client";
 import { agentPrintedLink, SignInRelayHost } from "./sign-in/sign-in-relay-host";
 import { SLACK_DEV_CALLBACK_PATH, startSlackDevCallbackServer } from "./sign-in/slack-dev-callback-server";
-import { type GitHubRouteIssue, SignalIngress } from "./signal-ingress";
+import { HostLiveConnection, sendLiveActivityWithFallback } from "./signal/host-live-connection";
+import { HostSignalHomeService, SIGNAL_HOME_PREFERENCE_FILE } from "./signal/host-signal-home";
+import { type GitHubRouteIssue, SignalIngress } from "./signal/signal-ingress";
 import { githubSkillSource } from "./skills/github-skill-source";
 import { localSkillLearner } from "./skills/local-skill-learner";
 import { LocalSkillLibrary } from "./skills/local-skill-library";
@@ -609,9 +610,8 @@ import { takeSkippedDatabaseHostCheck } from "./startup/start-attempts";
 import { AGENT_CERTIFICATES_FILE, agentCertificateEnvironment } from "./system-certificates";
 import { mcpSignInSharedWithOthers } from "./team-api/mcp-member-access";
 import type { TeamApiGeminiLiveVoice } from "./team-api/route-gemini-live-voice";
-import { LEGACY_TEAM_STORE_FILE, TEAM_STORE_FILE, TeamStore } from "./team-store";
-import { TeamWebRtcBridge } from "./team-webrtc-bridge";
-import { TeamWebRtcClientTransport } from "./team-webrtc-client-transport";
+import { TeamWebRtcBridge } from "./team-webrtc/team-webrtc-bridge";
+import { TeamWebRtcClientTransport } from "./team-webrtc/team-webrtc-client-transport";
 import type { TeardownRegistry } from "./teardown-registry";
 import { AgentImportService } from "./transfer/agent-import-service";
 import { hermesRoot } from "./transfer/hermes-import-reader";

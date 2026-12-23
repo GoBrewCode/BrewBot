@@ -9,14 +9,14 @@ import { AgentStore } from "../src/backend/agent-store";
 import { BrewBotDatabase } from "../src/backend/brewbot-database";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MessagingCredentialStore } from "../src/main/credentials/messaging-credential-store";
+import { fingerprint, TEAM_STORE_FILE, TeamStore } from "../src/main/host/team-store";
 import { routeToServer, setLocalServerAvailable } from "../src/main/ipc/route-to-server";
 import { DefaultServer } from "../src/main/local-servers/default-server";
 import { LOCAL_SERVERS_FILE } from "../src/main/local-servers/local-server-registry";
 import { LocalServers } from "../src/main/local-servers/local-servers";
-import { RemoteServerManager } from "../src/main/remote-server-manager";
-import { RemoteServerStore } from "../src/main/remote-server-store";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { fingerprint, TEAM_STORE_FILE, TeamStore } from "../src/main/team-store";
+import { RemoteServerManager } from "../src/main/remote-servers/remote-server-manager";
+import { RemoteServerStore } from "../src/main/remote-servers/remote-server-store";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
 
 const out = resolve(import.meta.dirname, "../.brewbot-build/default-server-e2e");
 await mkdir(out, { recursive: true });

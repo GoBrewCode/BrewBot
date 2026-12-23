@@ -3,8 +3,13 @@ import { Effect, Result } from "effect";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
 import type { CentralAuthOperationError } from "../account/central-auth-effects";
 import type { GitHubRouteTicket, GitHubRouteTicketRepository } from "../account/central-auth-manager";
-import { RemoteWorkflowError, toRemoteWorkflowError } from "../remote-service-effects";
-import type { GitHubIngressDelivery, GitHubIngressHandler, GitHubRouteIssue, SignalIngress } from "../signal-ingress";
+import { RemoteWorkflowError, toRemoteWorkflowError } from "../remote-servers/remote-service-effects";
+import type {
+  GitHubIngressDelivery,
+  GitHubIngressHandler,
+  GitHubRouteIssue,
+  SignalIngress,
+} from "../signal/signal-ingress";
 
 interface GitHubRelayAccount {
   issueGitHubRoute(

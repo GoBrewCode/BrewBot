@@ -30,7 +30,7 @@ socket, a change shows in about 1 s, and the timers run once an hour as a fallba
 | Web client | `src/renderer/src/features/web-client/web-account-live.ts`, `web-client-context.tsx` |
 | Mobile | `apps/mobile/src/features/auth/model/mobile-account-live.ts`, `mobile-session-context.tsx` |
 | Presence router (known host, `online` spread) | `packages/team-client/src/account-live-presence.ts` |
-| Presence in the clients | `src/main/remote-server-manager.ts`, `src/main/remote-server-event-stream.ts`, `web-host-connections.ts`, `packages/team-client/src/remote-recovery.ts`, `apps/mobile/src/features/workspace/context/mobile-workspace-context.tsx` |
+| Presence in the clients | `src/main/remote-servers/remote-server-manager.ts`, `src/main/remote-servers/remote-server-event-stream.ts`, `web-host-connections.ts`, `packages/team-client/src/remote-recovery.ts`, `apps/mobile/src/features/workspace/context/mobile-workspace-context.tsx` |
 | Session truth copy (shadow, off in production) | [session-truth.md](session-truth.md) |
 | E2E | `apps/auth-api/scripts/account-live-e2e.ts` (`bun run test:account-live`), `scripts/account-live-presence-client-e2e.ts` (`bun run test:account-live-presence-client`) |
 
@@ -405,7 +405,7 @@ stays more than 100 s and shows in 130 s or less. The report is in `.brewbot-bui
 ## Host presence
 
 A host can keep a socket open to its `HostState` object, so that members learn in less than 5 s
-that the host went offline. The host side is in `src/main/host-live-connection.ts` (see [Host client](#host-client)).
+that the host went offline. The host side is in `src/main/signal/host-live-connection.ts` (see [Host client](#host-client)).
 The desktop, web and mobile clients use presence (see [Presence client](#presence-client)).
 
 Route and setting:
@@ -486,7 +486,7 @@ also checks the Live Activity pushes (see [Live Activity pushes](#live-activity-
 
 ### Host client
 
-`HostLiveConnection` (`src/main/host-live-connection.ts`) is an Effect service with its own managed
+`HostLiveConnection` (`src/main/signal/host-live-connection.ts`) is an Effect service with its own managed
 runtime. `application-services.ts` builds it after the host service, and the teardown step
 `hostLive` (89, before `host` at 90) disposes it. A desktop and a hosted server use the same code.
 It needs no window.
@@ -607,7 +607,7 @@ Wire, in `packages/contracts/src/account-live.ts`:
   directions in the support window keep HTTP. The host socket is not the Team API, so there is no
   team capability.
 
-Host client (`sendLiveActivityWithFallback` in `src/main/host-live-connection.ts`):
+Host client (`sendLiveActivityWithFallback` in `src/main/signal/host-live-connection.ts`):
 
 - It sends over the socket only when the socket is open and its hello has `live-activity`.
 - It uses HTTP when there is no socket, no feature, no reply in 8 s, or the socket closes before the

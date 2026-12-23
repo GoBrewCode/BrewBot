@@ -198,8 +198,8 @@ import { Effect, Result } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { type AgentAccessStore, agentAccessSnapshot } from "../agents/agent-access-store";
 import type { MachineAlertMonitor } from "../diagnostics/machine-alerts";
-import type { HostService } from "../host-service";
-import type { HostSignalHomeService } from "../host-signal-home";
+import type { HostService } from "../host/host-service";
+import type { ServerAuditStore } from "../host/server-audit-store";
 import type { GoogleAppsUsageControl } from "../mcp/google-apps-allowance";
 import type { AgentMemoryLimitSetting } from "../preferences/agent-memory-limit-preference-store";
 import type { BackgroundCompactionControl } from "../preferences/background-compaction-preference-store";
@@ -229,11 +229,15 @@ import {
 import type { SkillLearningPreferenceStore } from "../preferences/skill-learning-preference-store";
 import type { ModelVisibility } from "../providers/model-visibility";
 import type { ProviderEnvironmentControl } from "../providers/provider-environment-store";
-import { acceptEmpty, decodeHostReleaseStatusFromHost, type ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import { predatesRemoteChatContent } from "../remote-server-summaries";
-import type { RemoteWorkflowError } from "../remote-service-effects";
-import type { ServerAuditStore } from "../server-audit-store";
+import {
+  acceptEmpty,
+  decodeHostReleaseStatusFromHost,
+  type ResponseDecoder,
+} from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import { predatesRemoteChatContent } from "../remote-servers/remote-server-summaries";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
+import type { HostSignalHomeService } from "../signal/host-signal-home";
 import type { HostVoiceModelService } from "../voice/host-voice-model";
 import type { VoiceAudioControl } from "../voice/voice-audio-preference-store";
 import { parseAgentMemoryLimitPreference, parseHostUpdateSettings, parseMemoryReviewPreference } from "./app-inputs";

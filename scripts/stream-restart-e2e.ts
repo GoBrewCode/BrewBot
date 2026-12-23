@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import { Effect, Exit, Result } from "effect";
 import { restartActivityGeneration as generation } from "../src/backend/restart-activity";
-import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
-import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc-file-transfer";
+import type { TeamWebRtcBridge } from "../src/main/team-webrtc/team-webrtc-bridge";
+import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc/team-webrtc-file-transfer";
 
 type PeerEvents = TeamWebRtcBridge extends EventEmitter<infer T> ? T : never;
 type Termination = "stop" | "failure" | "stop-open" | "stop-web";

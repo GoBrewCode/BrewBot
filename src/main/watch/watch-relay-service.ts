@@ -16,7 +16,7 @@ import type { WatchCommand } from "@brewbot/contracts/watch-protocol";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect, Exit, Result } from "effect";
 import type { PreferenceStore } from "../preferences/preference-file";
-import type { WatchIngressAnswer, WatchIngressDelivery } from "../signal-ingress";
+import type { WatchIngressAnswer, WatchIngressDelivery } from "../signal/signal-ingress";
 import type {
   WatchCommandReply,
   WatchRelayCommands,

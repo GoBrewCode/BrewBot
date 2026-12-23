@@ -7,9 +7,9 @@ import type { ServerSummary } from "@brewbot/contracts/ipc";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { formatLocalServerReady, LOCAL_SERVER_ENVIRONMENT } from "../local-server-child";
-import type { LocalServerAttachInput } from "../remote-server-manager";
-import { RemoteWorkflowError } from "../remote-service-effects";
+import type { LocalServerAttachInput } from "../remote-servers/remote-server-manager";
+import { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
+import { formatLocalServerReady, LOCAL_SERVER_ENVIRONMENT } from "./local-server-child";
 import { LOCAL_SERVERS_FILE } from "./local-server-registry";
 import { LocalServers, type LocalServersOptions } from "./local-servers";
 

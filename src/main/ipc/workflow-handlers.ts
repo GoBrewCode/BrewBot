@@ -120,11 +120,15 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
 import type { WorkflowGitHubDirectory } from "../github/github-rest";
 import type { HostEventsService } from "../host-events/host-events-service";
-import { decodeRemoteAgentTask } from "../remote-agent-decoding";
-import { acceptEmpty, decodeWorkflowFoldersSnapshotFromHost, type ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteServerSync } from "../remote-server-sync";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import { decodeRemoteAgentTask } from "../remote-servers/remote-agent-decoding";
+import {
+  acceptEmpty,
+  decodeWorkflowFoldersSnapshotFromHost,
+  type ResponseDecoder,
+} from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteServerSync } from "../remote-servers/remote-server-sync";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import type { WorkflowFileExporter } from "../workflows/workflow-file-export";
 import type { WorkflowFoldersService } from "../workflows/workflow-folders-service";
 import { agentRequest } from "./agent-inputs";

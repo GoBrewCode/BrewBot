@@ -1,7 +1,7 @@
 import { chown, lstat, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { HostManager } from "../src/main/host-manager";
+import { HostManager } from "../src/main/host/host-manager";
 import {
   HOST_MANAGER_DIRECTORY,
   HOST_POLL_MS,

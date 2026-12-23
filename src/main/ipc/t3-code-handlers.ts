@@ -6,7 +6,7 @@ import {
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { findT3Code } from "../providers/t3-code-finder";
-import type { RemoteServerManager } from "../remote-server-manager";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedQueryHandler } from "./scoped-handler";
 

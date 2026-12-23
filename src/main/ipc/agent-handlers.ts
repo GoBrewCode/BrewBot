@@ -281,11 +281,11 @@ import { OWNER_PIN_KEY, type SidebarPinStore } from "../app-settings/sidebar-pin
 import type { DashboardPagesService } from "../dashboards/dashboard-pages-service";
 import type { DashboardService } from "../dashboards/dashboard-service";
 import type { LibraryFoldersService } from "../files/library-folders-service";
-import type { HostService } from "../host-service";
-import { type MessageLinkRelay, openMessageLink } from "../message-link-relay";
+import type { HostService } from "../host/host-service";
 import type { NotificationChat } from "../notifications/desktop-notifications";
 import type { CreditAsksControl } from "../preferences/media-approval-credits-preference-store";
 import type { ModelVisibility } from "../providers/model-visibility";
+import { type MessageLinkRelay, openMessageLink } from "../remote-servers/message-link-relay";
 import {
   decodeAccountUsageFromHost,
   decodeAgentAnalyticsFromHost,
@@ -317,10 +317,10 @@ import {
   decodeSidebarLayoutSnapshot,
   decodeSidebarPinsFromHost,
   decodeUsageCreditsList,
-} from "../remote-agent-decoding";
-import { decodeConversationReadState } from "../remote-conversation-decoding";
-import { acceptEmpty, decodeVoid, type ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
+} from "../remote-servers/remote-agent-decoding";
+import { decodeConversationReadState } from "../remote-servers/remote-conversation-decoding";
+import { acceptEmpty, decodeVoid, type ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
 import type { SkillMarketplaceService } from "../skills/skill-marketplace-service";
 import type { VoiceAudioControl } from "../voice/voice-audio-preference-store";
 import {

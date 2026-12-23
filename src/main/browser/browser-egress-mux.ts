@@ -10,7 +10,7 @@ import {
   encodeBrowserEgressControl,
   encodeBrowserEgressData,
 } from "@brewbot/contracts/team-protocol/browser-egress-v1";
-import type { TeamWebRtcBridge } from "../team-webrtc-bridge";
+import type { TeamWebRtcBridge } from "../team-webrtc/team-webrtc-bridge";
 
 export type BrowserEgressFrame = string | ArrayBuffer;
 

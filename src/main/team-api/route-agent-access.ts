@@ -3,7 +3,7 @@ import { AGENT_ACCESS_CAPABILITY, AGENT_ACCESS_ROUTES } from "@brewbot/contracts
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import { agentAccessSnapshot } from "../agents/agent-access-store";
-import { memberAuditName } from "../server-audit-store";
+import { memberAuditName } from "../host/server-audit-store";
 import type { TeamApiAgentAccess, TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

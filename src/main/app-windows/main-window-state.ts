@@ -4,7 +4,12 @@ import { Deferred, Effect } from "effect";
 import type { Rectangle } from "electron";
 import { writeJsonFileAtomically } from "../../backend/storage/atomic-json-file";
 import { isMissingFileError } from "../../backend/storage/file-errors";
-import { type RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "../remote-service-effects";
+import {
+  type RemoteWorkflowError,
+  remoteCall,
+  remoteDecode,
+  toRemoteWorkflowError,
+} from "../remote-servers/remote-service-effects";
 
 interface WindowSize {
   width: number;

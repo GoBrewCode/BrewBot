@@ -6,7 +6,7 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { SignalHomeUnknownError } from "../host-signal-home";
+import { SignalHomeUnknownError } from "../signal/host-signal-home";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";

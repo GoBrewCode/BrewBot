@@ -20,7 +20,7 @@ import { mcpTaskSenderId, readMcpTaskGrant } from "../../backend/agent/mcp-task-
 import { mcpCall, mcpSync } from "../../backend/mcp/mcp-effects";
 import { readBodyWithin } from "../http-body";
 import { listenLoopbackExact } from "../listen-loopback";
-import type { McpIngressAnswer, McpIngressDelivery } from "../signal-ingress";
+import type { McpIngressAnswer, McpIngressDelivery } from "../signal/signal-ingress";
 import { digest, McpAccess } from "./brewbot-mcp-access";
 import { type McpLinkResponse, type OpenBotMcpOptions, OpenBotMcpTools } from "./brewbot-mcp-tools";
 

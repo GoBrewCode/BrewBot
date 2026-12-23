@@ -365,7 +365,7 @@ the computer. `sudo openbot uninstall` removes the rule.
 
 With `mode` set to `self`, `openbot-hosted-server` does not wait for a claim or for a boat desktop.
 It starts a D-Bus session with an unlocked keyring, as on a hosted server, and runs BrewBot under
-Xvfb with `BREWBOT_SERVER=1`. Main (`src/main/server-mode.ts`) then opens the control socket
+Xvfb with `BREWBOT_SERVER=1`. Main (`src/main/host/server-mode.ts`) then opens the control socket
 `/run/brewbot/control.sock` and publishes the host after each sign-in. The
 [watchdog](hosted-servers.md#watchdog) also runs: when main stops updating its heartbeat file for 10
 minutes, the watchdog stops BrewBot and systemd starts it again.

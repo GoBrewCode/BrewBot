@@ -46,9 +46,9 @@ does not depend on the machine. Developer decision, 2026-11-20. `leaseweb-pool.t
 | --- | --- | --- |
 | Account Worker | `apps/auth-api/src/server/hosted-server-service.ts`, `boat-client.ts` | Creates, restarts and deletes sandboxes. Stores state in D1 (`0023_hosted_servers.sql`, `0028_hosted_server_lifecycle.sql`). |
 | Server template | `scripts/hosting/` | Builds the boat named snapshot that each server starts from. |
-| Server bootstrap | `src/main/hosted-server-bootstrap.ts` | On the first start, redeems the claim, signs in, and publishes the host. |
-| Start retry | `src/main/hosted-server-start-retry.ts` | Publishes the host again after a failed start. |
-| Activity report | `src/main/hosted-server-activity.ts` | Tells the Worker that the server is in use, and when its next routine runs. |
+| Server bootstrap | `src/main/host/hosted-server-bootstrap.ts` | On the first start, redeems the claim, signs in, and publishes the host. |
+| Start retry | `src/main/host/hosted-server-start-retry.ts` | Publishes the host again after a failed start. |
+| Activity report | `src/main/host/hosted-server-activity.ts` | Tells the Worker that the server is in use, and when its next routine runs. |
 | Memory guard | `src/main/diagnostics/server-memory.ts`, `src/backend/agent/memory-hold.ts`, `turn-slots.ts` | Reads the memory of the server, holds new turns when it is low, and limits the turns that run at the same time. See [Memory](#memory). |
 | Billing link | `apps/auth-api/src/server/hosted-billing.ts`, `billing-service.ts` | Opens Stripe Checkout for a new server. Tells the hosting service when a subscription changes. |
 | Desktop and web clients | `AddServerOverlay`, `SettingsHostedServersTab`, `hosted-server-service.ts`, `web-hosted-servers.ts`, `web-hosted-server-wake.ts` | Pick a plan, pay, list, start, renew and delete. The web app shows the list in Billing. Start a stopped server when a connection fails. |
@@ -395,7 +395,7 @@ self-hosted host that has a plan.
   mobile member screens show it. They use 3 when an older Worker sends no limit.
 - After each subscription sync, the Worker sends `account-servers-changed` to each active member,
   so their devices read the host list, and the new limit, again.
-- A host that is not on an account keeps 3 in its own store (`src/main/team-store.ts`). It has no plan.
+- A host that is not on an account keeps 3 in its own store (`src/main/host/team-store.ts`). It has no plan.
 
 ## Configure the test Worker
 
@@ -670,7 +670,7 @@ it. A release without all of its `resources/hosting` files cannot update a serve
 
 A server has no window for the recovery window of the desktop. A server whose start
 failed started again each 10 seconds, without an end, in earlier releases. Now main stops the loop
-(`src/main/server-start-halt.ts`):
+(`src/main/host/server-start-halt.ts`):
 
 - at the first failure when the database is from a newer BrewBot (`newer_database`): a restart
   cannot help;
@@ -681,7 +681,7 @@ failed started again each 10 seconds, without an end, in earlier releases. Now m
 
 Main then writes `openbot-start-halt-v1.json` in its user data folder. The file has the reason
 word, the app version and a time only. The journal shows the reason. Then main runs its safe mode
-(`src/main/server-safe-mode.ts`): it keeps a minimal Team API up, so each member's app shows why
+(`src/main/host/server-safe-mode.ts`): it keeps a minimal Team API up, so each member's app shows why
 the server does not start and which version it runs. The safe mode opens no database and changes
 no user data. It writes the empty file `/run/brewbot/server-safe-mode` while it runs. See
 [Team API](architecture/team-api.md#server-safe-mode).

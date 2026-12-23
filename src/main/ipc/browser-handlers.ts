@@ -68,9 +68,9 @@ import {
   decodeBrowserPreviewFromHost,
   decodeBrowserTab,
   decodeBrowserTabs,
-} from "../remote-device-decoding";
-import { acceptEmpty, decodeVoid } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
+} from "../remote-servers/remote-device-decoding";
+import { acceptEmpty, decodeVoid } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
 import { isBrowserSignedInPage } from "../sign-in/browser-sign-in-page";
 import type { LocalSignInWindows } from "../sign-in/local-sign-in-window";
 import {

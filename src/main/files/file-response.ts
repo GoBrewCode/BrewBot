@@ -1,7 +1,7 @@
 import { open } from "node:fs/promises";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { RemoteWorkflowError, remoteCall } from "../remote-service-effects";
+import { RemoteWorkflowError, remoteCall } from "../remote-servers/remote-service-effects";
 
 const CHUNK_BYTES = 64 * 1_024;
 

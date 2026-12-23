@@ -51,9 +51,9 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import { emailError } from "../email/email-errors";
 import type { EmailOperations } from "../email/email-operations";
 import { filePreviewPages } from "../files/file-preview-pages";
-import type { ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { chooseSavePath } from "./attachment-handlers";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import {

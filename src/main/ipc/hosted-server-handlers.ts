@@ -11,8 +11,8 @@ import {
 } from "@brewbot/contracts/hosted-servers";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import { measureServerLatency, parseTestSite } from "../hosted-server-latency";
-import type { HostedServerDesktopService } from "../hosted-server-service";
+import { measureServerLatency, parseTestSite } from "../host/hosted-server-latency";
+import type { HostedServerDesktopService } from "../host/hosted-server-service";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { requireString } from "./validation";
 

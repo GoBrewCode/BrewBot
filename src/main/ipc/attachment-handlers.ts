@@ -55,10 +55,10 @@ import { decodePath, withoutLocationSuffix } from "../../backend/workspace-paths
 import { openWithXdg } from "../browser/external-link-opener";
 import { filePreviewFromBytes, localFilePreview, mimeTypeForName } from "../files/file-preview";
 import { filePreviewPages } from "../files/file-preview-pages";
-import { AttachmentDownloadStopped } from "../remote-attachment-cache";
-import { decodeVoid } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
-import { remoteCall, remoteDecode } from "../remote-service-effects";
+import { AttachmentDownloadStopped } from "../remote-servers/remote-attachment-cache";
+import { decodeVoid } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
+import { remoteCall, remoteDecode } from "../remote-servers/remote-service-effects";
 import {
   closeSpreadsheetPreview,
   editSpreadsheetCell,

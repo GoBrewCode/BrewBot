@@ -97,10 +97,10 @@ import {
   decodeRoutineRun,
   decodeRoutineRuns,
   decodeRoutines,
-} from "../remote-agent-decoding";
-import { acceptEmpty, decodeVoid } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+} from "../remote-servers/remote-agent-decoding";
+import { acceptEmpty, decodeVoid } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { localRoutineCalendarSource, localWorkflowCalendar } from "../routines/local-routine-calendar";
 import {
   parseAgentId,

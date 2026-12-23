@@ -9,9 +9,9 @@ import {
   decodeTeamProtocolV2FileControlFrame,
 } from "@brewbot/contracts/team-protocol/v2";
 import { Effect, Result } from "effect";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
-import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc-file-transfer";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import type { TeamWebRtcBridge } from "../src/main/team-webrtc/team-webrtc-bridge";
+import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc/team-webrtc-file-transfer";
 
 type BridgeEvents = TeamWebRtcBridge extends EventEmitter<infer Events> ? Events : never;
 

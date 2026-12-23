@@ -105,8 +105,8 @@ plugin({
     }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { CentralAuthManager } = await import("../src/main/account/central-auth-manager");
 const { WatchRelayService } = await import("../src/main/watch/watch-relay-service");
 const { visibleWatchChannels, WatchRelayCommands } = await import("../src/main/watch/watch-relay-commands");

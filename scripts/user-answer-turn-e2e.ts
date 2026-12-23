@@ -362,8 +362,8 @@ function turnOf(events: EventSocket, type: string, turnId: string | null): Promi
 }
 
 async function checkHostEvents(root: string): Promise<void> {
-  const { TeamApiServer } = await import("../src/main/team-api-server");
-  const { TeamStore } = await import("../src/main/team-store");
+  const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+  const { TeamStore } = await import("../src/main/host/team-store");
   const userData = join(root, "host");
   const database = new BrewBotDatabase(userData);
   const agentStore = new AgentStore(userData, join(root, "home"), database);

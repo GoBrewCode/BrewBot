@@ -98,7 +98,7 @@ adding a module or moving ownership between workspaces.
   Signal. Its signing key and the key that encrypts its watch session token are in the Android
   Keystore. Sign-out deletes all of it. Decided by the developer on 2026-11-30.
   A desktop or browser client also keeps a copy of the agent and channel pictures that it loaded from a
-  joined server (`src/main/remote-picture-cache.ts`,
+  joined server (`src/main/remote-servers/remote-picture-cache.ts`,
   `src/renderer/src/features/web-client/web-agent-pictures.ts`), so the saved workspace shows the agent
   pictures while the host is offline. Sign-out, server removal and the end of access delete it.
   The Home Screen and Lock Screen widgets of the phone (`apps/mobile/src/features/widgets/`) keep a

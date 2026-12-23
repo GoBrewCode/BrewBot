@@ -81,9 +81,9 @@ import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/
 import type { AgentAccessState } from "../src/main/agents/agent-access-store";
 import { AgentNotificationLevelStore } from "../src/main/agents/agent-notification-level-store";
 import { SidebarPinStore } from "../src/main/app-settings/sidebar-pin-store";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiAgentAccess, TeamApiBrowser, TeamApiOptions } from "../src/main/team-api/dependencies";
-import { TeamApiServer } from "../src/main/team-api-server";
-import { TeamStore } from "../src/main/team-store";
+import { TeamApiServer } from "../src/main/team-api/team-api-server";
 import { syncHubCases } from "./sync-hub-cases";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/sync");

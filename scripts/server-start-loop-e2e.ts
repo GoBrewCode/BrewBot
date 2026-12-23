@@ -19,7 +19,7 @@ import { DatabaseSync } from "node:sqlite";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Option, Schema } from "effect";
 import { developmentUserDataName } from "../src/main/development/development-profile";
-import { START_HALT_FILE, START_LOOP_EXIT_CODE } from "../src/main/server-start-halt";
+import { START_HALT_FILE, START_LOOP_EXIT_CODE } from "../src/main/host/server-start-halt";
 import { START_ATTEMPTS_FILE } from "../src/main/startup/start-attempts";
 import { resolveDevelopmentAppDataRoot } from "./development-state-paths";
 

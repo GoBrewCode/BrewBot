@@ -131,7 +131,7 @@ a gate can be selected without opening anything:
   `src/backend/openbot-database-schema-history.json`, `src/backend/database/`, and the frozen
   migration check (`scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts`).
 - **B. On-disk state outside SQLite** → [gate-b-on-disk-state.md](references/gate-b-on-disk-state.md)
-  `src/main/index.ts`, `src/backend/workspace-paths.ts`, `src/main/sunshine-moonlight-runtime.ts`,
+  `src/main/index.ts`, `src/backend/workspace-paths.ts`, `src/main/remote-desktop/sunshine-moonlight-runtime.ts`,
   `electron-builder.yml`, **any file that decodes a versioned payload**, and **any file that reads
   or writes a client-side store or its keys** — `localStorage` under `src/renderer/src/**`,
   `SecureStore`, `LockedKeychain` and `AsyncStorage` under `apps/mobile/src/**`, and `packages/team-client/src/**`.

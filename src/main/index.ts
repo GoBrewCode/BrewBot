@@ -98,8 +98,20 @@ import { stopStuckExitAfterLimit } from "./diagnostics/exit-watchdog";
 import { flushMainLog, startMainLog } from "./diagnostics/provider-log";
 import type { TraceFile } from "./diagnostics/trace-file";
 import { filePreviewPages } from "./files/file-preview-pages";
-import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./hosted-server-bootstrap";
-import { takeHostingDeveloperKey } from "./hosted-server-service";
+import { hostedDiskRestoreProbe, takeHostedServerEnvironment } from "./host/hosted-server-bootstrap";
+import { takeHostingDeveloperKey } from "./host/hosted-server-service";
+import { memberAuditName } from "./host/server-audit-store";
+import { takeServerModeEnvironment } from "./host/server-mode";
+import { type ServerSafeMode, safeModeMarkerDirectory, startServerSafeMode } from "./host/server-safe-mode";
+import {
+  START_LOOP_EXIT_CODE,
+  type StartHaltReason,
+  type StartHaltRecord,
+  startHaltReason,
+  takeServerStartGuardTest,
+  takeStartHalt,
+  writeStartHalt,
+} from "./host/server-start-halt";
 import { accountIpcHandlers } from "./ipc/account-handlers";
 import { acpRegistryIpcHandlers } from "./ipc/acp-registry-handlers";
 import { agentAdminIpcHandlers } from "./ipc/agent-admin-handlers";
@@ -169,10 +181,8 @@ import { updateIpcHandlers } from "./ipc/update-handlers";
 import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
-import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
-import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
+import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-servers/local-server-child";
 import { requestNotificationPermission, showRetainedNotification } from "./notifications/desktop-notifications";
-import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
 import { removeAppImageLaunchEnvironment } from "./platform/linux/appimage-runtime-environment";
 import { stopAppImageCrashpadHandlerAtExit } from "./platform/linux/linux-appimage-crashpad";
 import { relaunchApp } from "./platform/linux/linux-appimage-relaunch";
@@ -201,25 +211,15 @@ import { applyServerTimezone, SERVER_TIMEZONE_PREFERENCE_FILE } from "./preferen
 import { removeClaudeCodeSessionEnvironment } from "./providers/claude-session-environment";
 import { removeDevinDesktopShellEnvironment } from "./providers/devin-desktop-environment";
 import { removeOrcaPaneEnvironment } from "./providers/orca-pane-environment";
-import { notifyRemoteControlStarted } from "./remote-control-question";
-import { watchRemoteHostDirectory } from "./remote-server-host-directory";
-import { predatesRemoteChatContent } from "./remote-server-summaries";
+import { MessageLinkRelay, openMessageLink } from "./remote-servers/message-link-relay";
+import { forwardOwnerTransferReloads } from "./remote-servers/owner-transfer-reloads";
+import { notifyRemoteControlStarted } from "./remote-servers/remote-control-question";
+import { watchRemoteHostDirectory } from "./remote-servers/remote-server-host-directory";
+import { predatesRemoteChatContent } from "./remote-servers/remote-server-summaries";
 import { createRendererForwarders } from "./renderer-forwarders";
 import { sendToRenderer } from "./renderer-ipc";
 import { holdRoutinesOverRestart, ROUTINE_HOLD_FILE } from "./routines/routine-hold-file";
 import { RoutineWake, type RoutineWakeOptions } from "./routines/routine-wake";
-import { memberAuditName } from "./server-audit-store";
-import { takeServerModeEnvironment } from "./server-mode";
-import { type ServerSafeMode, safeModeMarkerDirectory, startServerSafeMode } from "./server-safe-mode";
-import {
-  START_LOOP_EXIT_CODE,
-  type StartHaltReason,
-  type StartHaltRecord,
-  startHaltReason,
-  takeServerStartGuardTest,
-  takeStartHalt,
-  writeStartHalt,
-} from "./server-start-halt";
 import { configureContentSecurityPolicy, configureRendererPermissions } from "./session-configuration";
 import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./startup/newer-database-recovery";
 import { RunMarker, type UncleanExitProperties } from "./startup/run-marker";

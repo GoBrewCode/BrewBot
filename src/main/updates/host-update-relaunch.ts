@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { Effect } from "effect";
-import { RemoteWorkflowError, remoteCall } from "../remote-service-effects";
+import { RemoteWorkflowError, remoteCall } from "../remote-servers/remote-service-effects";
 import { HOST_MANAGER_DIRECTORY, hostStateSchema, readHostConfig, readOwnedJson } from "./host-update-files";
 
 interface RelaunchOperations {

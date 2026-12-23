@@ -132,7 +132,7 @@ plugin({
     }));
   },
 });
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
 const { createRendererForwarders } = await import("../src/main/renderer-forwarders");
 const { desktopRulesAgentEventLevel, desktopShowsAgentEvent } = await import(
   "../src/main/notifications/desktop-notifications"

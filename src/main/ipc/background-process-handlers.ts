@@ -11,8 +11,8 @@ import {
   listBackgroundProcesses,
   stopBackgroundProcess,
 } from "../agents/background-processes";
-import { acceptEmpty } from "../remote-host-decoding";
-import type { RemoteServerManager } from "../remote-server-manager";
+import { acceptEmpty } from "../remote-servers/remote-host-decoding";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler, scopedQueryHandler } from "./scoped-handler";
 import { requireString } from "./validation";

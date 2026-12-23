@@ -28,10 +28,10 @@ import {
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { BrowserViewGateway } from "../src/main/browser/browser-view-gateway";
 import { writeDirectoryZip } from "../src/main/diagnostics/directory-zip";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 import { HttpError } from "../src/main/team-api/http-error";
 import { readBinary } from "../src/main/team-api/request-helpers";
-import { TeamStore } from "../src/main/team-store";
 
 plugin({
   name: "desktop-host-ipc",
@@ -39,7 +39,7 @@ plugin({
     build.module("electron", () => ({ loader: "object", exports: { ipcMain: {} } }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/desktop-host-stability-e2e");
 const root = mkdtempSync(join(tmpdir(), "openbot-desktop-host-stability-e2e-"));

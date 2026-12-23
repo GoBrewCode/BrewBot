@@ -37,6 +37,7 @@ import { systemHourCycle } from "../app-settings/system-hour-cycle";
 import type { ExternalLinkOpener, ExternalLinkPreferenceStore } from "../browser/external-link-opener";
 import { feedbackFacts } from "../diagnostics/feedback";
 import { exportBrewBotData, exportDiagnostics } from "../diagnostics/maintenance-service";
+import { isTailscaleConnected } from "../host/private-network-detection";
 import { aboveAppsScreenSupport } from "../platform/linux/linux-wayland-output";
 import { MAC_PERMISSION_URLS } from "../platform/mac/mac-permission-urls";
 import type { AgentDefaultsPreferenceStore } from "../preferences/agent-defaults-preference-store";
@@ -44,8 +45,7 @@ import type { AgentMemoryLimitSetting } from "../preferences/agent-memory-limit-
 import type { BusyMessageModePreferenceStore } from "../preferences/busy-message-mode-preference-store";
 import type { RemoteNetworkRoutePreferenceStore } from "../preferences/remote-network-route-preference-store";
 import type { RemoteSessionReusePreferenceStore } from "../preferences/remote-session-reuse-preference-store";
-import { isTailscaleConnected } from "../private-network-detection";
-import type { RemoteSessionCache } from "../remote-session-cache";
+import type { RemoteSessionCache } from "../remote-servers/remote-session-cache";
 import type { UpdateService } from "../updates/update-service";
 import {
   parseAnalyticsPreference,
@@ -112,7 +112,7 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import type { ResourceMonitor } from "../diagnostics/resource-monitor";
 import type { StartupTiming } from "../diagnostics/startup-timing";
 import type { TraceFile } from "../diagnostics/trace-file";
-import { openHttpLink } from "../message-link-relay";
+import { openHttpLink } from "../remote-servers/message-link-relay";
 import { DOWNLOAD_URL } from "../updates/download-url";
 import { eventPayloadHandler, handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 

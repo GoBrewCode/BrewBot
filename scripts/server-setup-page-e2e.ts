@@ -9,8 +9,8 @@ import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect } from "effect";
 import { chromium, type Page } from "playwright-core";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ServerMode, type ServerModeOptions } from "../src/main/server-mode";
-import { ServerSetupPage } from "../src/main/server-setup-page";
+import { ServerMode, type ServerModeOptions } from "../src/main/host/server-mode";
+import { ServerSetupPage } from "../src/main/host/server-setup-page";
 
 const logger = createBrewBotLogger("server-setup-page-e2e");
 const ROOT = resolve(import.meta.dirname, "..");

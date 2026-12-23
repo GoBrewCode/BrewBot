@@ -629,7 +629,7 @@ connection fails; it does not send a part again when the host refuses it. A down
 when it is complete.
 
 When the WebRTC connection is replaced, the host keeps each upload that it has only in part
-(`src/main/team-webrtc-held-uploads.ts`). The next connection of the same session gets it back when it
+(`src/main/team-webrtc/team-webrtc-held-uploads.ts`). The next connection of the same session gets it back when it
 opens the same transfer id with the same size and SHA-256: the first `file-ack` gives the bytes that the
 host has, and the client sends the rest. The host removes the file after 10 minutes, when the session is
 revoked and when the server stops. It keeps at most one file set (`TEAM_PROTOCOL_V2_MAX_FILE_SET_BYTES`)
@@ -1646,7 +1646,7 @@ second while a model downloads. The desktop and web clients show it in Server se
 defaults for a joined server; mobile shows it in Server settings > Agents.
 
 `host-signal-home-v1` gives the Signal server (Signal home) of the host to an owner or an admin
-(`HostSignalHomeService`, `src/main/host-signal-home.ts`). The host asks the account service for the
+(`HostSignalHomeService`, `src/main/signal/host-signal-home.ts`). The host asks the account service for the
 homes (`POST /v2/remote/hosts/:hostId/signal-homes`, machine token) and measures the latency of each
 one: one `GET /health/ready` to open the connection, then the median of three more. A home that does
 not answer in 3 seconds has no latency. The host uses a measurement again for 60 seconds, because any
@@ -2221,7 +2221,7 @@ for a join. A member update or removal gives the actor only to the changes of th
 changes that the same directory sync finds have a null actor. A client leaves out an entry whose
 `kind` it does not know, so a later kind needs no new capability.
 
-The host keeps the log in `openbot-server-audit-v1.json`, by server ID (`src/main/server-audit-store.ts`),
+The host keeps the log in `openbot-server-audit-v1.json`, by server ID (`src/main/host/server-audit-store.ts`),
 with the newest 500 entries of each server. Like the roles file it is a preference file: no migration,
 and an older build ignores it. A file that does not decode reads as an empty log, and an entry that
 does not decode is left out. The next write removes those entries, so a downgrade loses the entries
@@ -2607,7 +2607,7 @@ Cancellation uses the server that issued the ticket.
 
 ### Additional servers
 
-Each extra server is a headless child process of the same binary (`src/main/local-server-child.ts`).
+Each extra server is a headless child process of the same binary (`src/main/local-servers/local-server-child.ts`).
 `LocalServers` (`src/main/local-servers/local-servers.ts`) starts it with its own `--user-data-dir`
 (`<userData>/local-servers/<id>`) and its own agent root (`~/BrewBot/Servers/<id>`). The child
 sets up a password host whose one member is the owner, starts the Team API on loopback only, and
@@ -2733,7 +2733,7 @@ payload manifest. Package installation preserves host registration and state; on
 is automatically updated. A Host Manager upgrade requires an administrator-installed signed PKG.
 
 The optional standalone root helper (`scripts/host-manager.ts`) uses the lifecycle in
-`src/main/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
+`src/main/host/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
 `src/main/updates/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
 The local protocol types live in `packages/contracts/src/host-manager.ts`; bounded file parsing
 and owner checks live in `src/main/updates/host-update-files.ts`. Only the helper publishes host control
@@ -2760,7 +2760,7 @@ turns while it is low and limits the turns that run at the same time. See
 
 A self-hosted server uses the same Linux build, scripts and units on the owner's own computer, with
 `/opt/BrewBot/hosted/mode` set to `self`. It has no claim: main starts in server mode
-(`src/main/server-mode.ts`, `BREWBOT_SERVER=1`), and the `openbot` terminal command signs it in over
+(`src/main/host/server-mode.ts`, `BREWBOT_SERVER=1`), and the `openbot` terminal command signs it in over
 a Unix socket in the 0700 runtime directory of the service user. Main publishes the host after each
 sign-in. See [self-hosted servers](../self-hosted-server.md).
 
@@ -2916,7 +2916,7 @@ and replaces it when the host answers (`src/renderer/src/features/servers/remote
 - The frame names each picture by a host URL, which only the host can answer. Each client thus keeps
   a copy of the pictures that it loaded, and shows the agent pictures while the host is offline. The
   frame keeps no channel picture URL, so a channel copy only saves a download while the host is online. Desktop keeps agent
-  and channel pictures on disk in the main process (`src/main/remote-picture-cache.ts`, folder
+  and channel pictures on disk in the main process (`src/main/remote-servers/remote-picture-cache.ts`, folder
   `remote-pictures` in `userData`, one account, 400 pictures for each server). Web keeps agent
   pictures in the browser's Cache storage
   (`src/renderer/src/features/web-client/web-agent-pictures.ts`). A picture URL names a version, so

@@ -95,11 +95,11 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { requestJson } = await import("../src/main/remote-server-http");
-const { RemoteEventRefresh } = await import("../src/main/remote-server-event-refresh");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { requestJson } = await import("../src/main/remote-servers/remote-server-http");
+const { RemoteEventRefresh } = await import("../src/main/remote-servers/remote-server-event-refresh");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
 
 interface Step {
   name: string;

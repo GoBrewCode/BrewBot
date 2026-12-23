@@ -534,7 +534,7 @@ or more, level 3, 10 parallel jobs). `scripts/wire-bwr-bench.ts` measures the sa
 ### Server safe mode
 
 A server that stopped its start loop (see [hosted servers](../hosted-servers.md#start-loop)) keeps a
-minimal Team API up: `src/main/server-safe-mode.ts`, with the routes in
+minimal Team API up: `src/main/host/server-safe-mode.ts`, with the routes in
 `src/main/team-api/server-safe-mode-api.ts`. It opens no `openbot.db` and starts no service. It reads
 the team file without a write, so members sign in with their sessions and the WebRTC peer
 (`TeamWebRtcHostGateway`) works as before. It answers:

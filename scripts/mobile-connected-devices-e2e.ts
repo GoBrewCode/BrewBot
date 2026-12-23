@@ -9,8 +9,8 @@ import { type MobileConnectHostBinding, parseMobileConnectUrl } from "@brewbot/c
 import { isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { CentralAuthManager } from "../src/main/account/central-auth-manager";
-import { RemoteServerManager } from "../src/main/remote-server-manager";
-import { RemoteServerStore } from "../src/main/remote-server-store";
+import { RemoteServerManager } from "../src/main/remote-servers/remote-server-manager";
+import { RemoteServerStore } from "../src/main/remote-servers/remote-server-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "mobile-connected-devices-e2e");

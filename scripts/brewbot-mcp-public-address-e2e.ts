@@ -21,8 +21,8 @@ import { exportJWK, type JWTPayload, SignJWT } from "jose";
 import WebSocket from "ws";
 import { WebhookRelay } from "../src/main/host-events/webhook-relay";
 import { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import { SignalIngress } from "../src/main/signal-ingress";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import { SignalIngress } from "../src/main/signal/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".brewbot-build/openbot-mcp-public-address");

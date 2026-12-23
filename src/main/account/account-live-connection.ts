@@ -10,8 +10,8 @@ import {
 } from "@brewbot/team-client/account-live";
 import { Effect } from "effect";
 import WebSocket from "ws";
-import { liveMessageText, openLiveWebSocket } from "../live-websocket";
-import { proxyUrlFromRules } from "../signal-ingress";
+import { liveMessageText, openLiveWebSocket } from "../signal/live-websocket";
+import { proxyUrlFromRules } from "../signal/signal-ingress";
 
 const HANDSHAKE_TIMEOUT_MS = 15_000;
 

@@ -79,9 +79,9 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
 const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { localRoutineCalendarSource, localWorkflowCalendar } = await import(
   "../src/main/routines/local-routine-calendar"
 );

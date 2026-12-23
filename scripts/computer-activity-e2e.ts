@@ -95,11 +95,11 @@ plugin({
     }));
   },
 });
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 const { PushNotificationService } = await import("../src/main/notifications/push-notifications");
 const { ComputerActivityReport } = await import("../src/main/computer-use/computer-activity-report");
-const { decodeComputerActivityReply } = await import("../src/main/remote-host-decoding");
+const { decodeComputerActivityReply } = await import("../src/main/remote-servers/remote-host-decoding");
 
 interface Step {
   name: string;

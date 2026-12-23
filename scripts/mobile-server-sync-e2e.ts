@@ -62,9 +62,9 @@ import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { decodeCentralAuthUser } from "../src/main/account/central-auth-records";
 import type { AgentAccessState } from "../src/main/agents/agent-access-store";
+import { TeamStore } from "../src/main/host/team-store";
 import type { TeamApiAgentAccess, TeamApiBrowser } from "../src/main/team-api/dependencies";
-import { TeamApiServer } from "../src/main/team-api-server";
-import { TeamStore } from "../src/main/team-store";
+import { TeamApiServer } from "../src/main/team-api/team-api-server";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "mobile-server-sync-e2e");

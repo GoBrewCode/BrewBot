@@ -5,7 +5,11 @@ import { StringDecoder } from "node:string_decoder";
 import { redactText } from "@brewbot/logging";
 import { Deferred, Effect } from "effect";
 import { perfCount } from "../../backend/perf-probe-hooks";
-import { desktopCall, desktopFailure, type RemoteDesktopOperationError } from "../remote-desktop-effects";
+import {
+  desktopCall,
+  desktopFailure,
+  type RemoteDesktopOperationError,
+} from "../remote-desktop/remote-desktop-effects";
 
 const MAX_LOG_BYTES = 1024 * 1024;
 const MAX_LINE_CHARACTERS = 8_000;

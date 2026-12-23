@@ -71,8 +71,8 @@ import {
   showPanelWithoutAnimation,
 } from "../platform/mac/mac-panel-activation";
 import { frontSystemSettingsWindow, type SettingsWindow } from "../platform/mac/mac-system-settings-window";
-import type { RemoteServerManager } from "../remote-server-manager";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { sendToRenderer } from "../renderer-ipc";
 import { isTrustedRendererUrl } from "../trusted-renderer";
 import type { UpdateService } from "../updates/update-service";

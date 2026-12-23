@@ -242,7 +242,7 @@ POST complete {flowId, query} ----------------> check state, give code to McpOAu
 | Marketplace | [`src/renderer/src/features/settings/marketplace-controller.ts`](../../src/renderer/src/features/settings/marketplace-controller.ts), [`web-marketplace.ts`](../../src/renderer/src/features/web-client/web-marketplace.ts) |
 | Provider page capture on the host (`BROWSER` command, ACP link) | [`src/backend/agent/browser-capture.ts`](../../src/backend/agent/browser-capture.ts), [`src/main/sign-in/provider-host-sign-ins.ts`](../../src/main/sign-in/provider-host-sign-ins.ts) |
 | Provider Connect on a joined server | [`src/main/ipc/provider-admin-handlers.ts`](../../src/main/ipc/provider-admin-handlers.ts), [`web-provider-relay.ts`](../../src/renderer/src/features/web-client/web-provider-relay.ts) |
-| Agent links (`agent:open-message-link`, `agent:paste-message-link`, `agent:cancel-message-link`) | [`src/main/message-link-relay.ts`](../../src/main/message-link-relay.ts), [`web-message-link-relay.ts`](../../src/renderer/src/features/web-client/web-message-link-relay.ts) |
+| Agent links (`agent:open-message-link`, `agent:paste-message-link`, `agent:cancel-message-link`) | [`src/main/remote-servers/message-link-relay.ts`](../../src/main/remote-servers/message-link-relay.ts), [`web-message-link-relay.ts`](../../src/renderer/src/features/web-client/web-message-link-relay.ts) |
 
 ### How the client takes the callback
 
@@ -739,7 +739,7 @@ and Telegram:
 - **Slack and Discord**: the host answers the install page and a `nonce`, and opens nothing. The
   client opens the page. The install ends in an `openbot://` link on the client, with a grant that is
   sealed to a one-use key of the host. `RelayedMessagingInstalls`
-  ([`relayed-messaging-installs.ts`](../../src/main/relayed-messaging-installs.ts)) sends the grant
+  ([`relayed-messaging-installs.ts`](../../src/main/remote-servers/relayed-messaging-installs.ts)) sends the grant
   with `messagingComplete` only to the server whose install this computer opened, and only once. The
   client cannot open the grant.
 - **Telegram**: the client opens the `t.me` link. There is no callback.
@@ -969,7 +969,7 @@ agent processes never get the partner key, the grant token or a signature.
   signing page is ready (or after 60 s). The client then asks `signing-page` and opens it in its own
   browser:
   - **Desktop client:** `returnTo: "app"`. The page returns `openbot://near-signature`, and
-    [`relayed-near-signatures.ts`](../../src/main/relayed-near-signatures.ts) sends it to the server
+    [`relayed-near-signatures.ts`](../../src/main/remote-servers/relayed-near-signatures.ts) sends it to the server
     that gave that nonce.
   - **Web client:** `returnTo: "web"`. The page opens `/near/signed` on the BrewBot site, which gives
     the result to the open `/app` tab through a `BroadcastChannel` (`openbot:near-signature`). That
@@ -1014,11 +1014,11 @@ Team API adapters stay while a release in the support window speaks them (see [T
    capabilities and their lists are full, so only a protocol 10 peer sends or gets a new capability.
 5. **Host route.** Add `src/main/team-api/route-<name>.ts`. Return `"unmatched"` for other paths,
    refuse with `400` when the capability is off, and call `requireAdmin` for admin routes. Register
-   it in `TeamApiServer.#handle` in [`team-api-server.ts`](../../src/main/team-api-server.ts), and
+   it in `TeamApiServer.#handle` in [`team-api-server.ts`](../../src/main/team-api/team-api-server.ts), and
    advertise the capability in `#protocolSupport` only when its dependency is present. Add the
    dependency type to [`team-api/dependencies.ts`](../../src/main/team-api/dependencies.ts), and
    create it in [`application-services.ts`](../../src/main/application-services.ts), which passes it
-   through [`host-service.ts`](../../src/main/host-service.ts).
+   through [`host-service.ts`](../../src/main/host/host-service.ts).
 6. **Client gate.** Add the capability to the explicit list in `serverSupportsCapability`
    ([`server-capabilities.ts`](../../src/renderer/src/features/servers/server-capabilities.ts)), so
    an older host that never sent it is not given the benefit of the doubt. In main, gate with

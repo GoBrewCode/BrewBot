@@ -23,6 +23,12 @@ import {
 import { AuthApiError } from "../account/central-auth-manager";
 import type { RemoteMemberRecord } from "../account/central-auth-records";
 import { copyTelemetryPreference } from "../analytics/telemetry-preference";
+import { validateServerName } from "../host/team-store";
+import type { LocalServerAttachInput, RemoteServerManager } from "../remote-servers/remote-server-manager";
+import type { TokenCipher } from "../remote-servers/remote-server-store";
+import { isLocalDevelopmentApi } from "../remote-servers/remote-server-urls";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
+import type { DefaultServer, DefaultServerOwner } from "./default-server";
 import {
   formatLocalServerCommand,
   LOCAL_SERVER_CONTROL_FD,
@@ -35,13 +41,7 @@ import {
   type LocalServerMarketplaceRequest,
   type LocalServerReady,
   parseLocalServerMarketplaceRequest,
-} from "../local-server-child";
-import type { LocalServerAttachInput, RemoteServerManager } from "../remote-server-manager";
-import type { TokenCipher } from "../remote-server-store";
-import { isLocalDevelopmentApi } from "../remote-server-urls";
-import type { RemoteWorkflowError } from "../remote-service-effects";
-import { validateServerName } from "../team-store";
-import type { DefaultServer, DefaultServerOwner } from "./default-server";
+} from "./local-server-child";
 import { LocalServerRegistry, type StoredLocalServer } from "./local-server-registry";
 
 export class LocalServerFailure extends Schema.TaggedError<LocalServerFailure>()("LocalServerFailure", {

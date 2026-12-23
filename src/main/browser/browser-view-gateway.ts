@@ -36,7 +36,7 @@ import type * as Ws from "ws";
 import type { BrowserScreencastFrame } from "../../backend/browser/browser-cdp";
 import type { BrowserHost } from "../../backend/browser/browser-host";
 import { recordRestartActivity } from "../../backend/restart-activity";
-import { RemoteWorkflowError, remoteDecode } from "../remote-service-effects";
+import { RemoteWorkflowError, remoteDecode } from "../remote-servers/remote-service-effects";
 import { HttpError } from "../team-api/http-error";
 import { rawDataSize, rawDataText } from "../ws-raw-data";
 

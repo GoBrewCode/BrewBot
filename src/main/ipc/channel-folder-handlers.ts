@@ -15,10 +15,10 @@ import {
   decodeRemoteAgentFolderBrowse,
   decodeRemoteChannelFolderChange,
   decodeRemoteChannelFolderList,
-} from "../remote-agent-decoding";
-import type { ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+} from "../remote-servers/remote-agent-decoding";
+import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { parseChannelId } from "./agent-inputs";
 import { type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";

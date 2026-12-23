@@ -71,9 +71,9 @@ plugin({
   },
 });
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { requestJson } = await import("../src/main/remote-server-http");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { requestJson } = await import("../src/main/remote-servers/remote-server-http");
 
 interface Step {
   name: string;

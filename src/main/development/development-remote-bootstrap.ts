@@ -4,10 +4,15 @@ import { Effect, Result } from "effect";
 import { z } from "zod";
 import type { CentralAuthManager } from "../account/central-auth-manager";
 import { writeSetupState } from "../app-settings/setup-store";
-import { DEVELOPMENT_REMOTE_CLIENT_USERNAME, type HostService } from "../host-service";
-import type { DevelopmentRemoteServerConnection, RemoteServerManager } from "../remote-server-manager";
-import { RemoteWorkflowError, remoteCall, remoteDecode, toRemoteWorkflowError } from "../remote-service-effects";
-import type { TeamStore } from "../team-store";
+import { DEVELOPMENT_REMOTE_CLIENT_USERNAME, type HostService } from "../host/host-service";
+import type { TeamStore } from "../host/team-store";
+import type { DevelopmentRemoteServerConnection, RemoteServerManager } from "../remote-servers/remote-server-manager";
+import {
+  RemoteWorkflowError,
+  remoteCall,
+  remoteDecode,
+  toRemoteWorkflowError,
+} from "../remote-servers/remote-service-effects";
 import { developmentRemoteConnectionPath } from "./development-runtime-directory";
 
 export type DevelopmentRemoteRole = "host" | "client";

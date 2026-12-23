@@ -16,7 +16,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { StorageUsageScanner } from "../src/backend/storage/storage-usage";
 import { fileResponse } from "../src/main/files/file-response";
-import { RemoteAttachmentCache } from "../src/main/remote-attachment-cache";
+import { RemoteAttachmentCache } from "../src/main/remote-servers/remote-attachment-cache";
 
 const output = resolve(".brewbot-build/attachment-scale");
 const messages = 25_000;

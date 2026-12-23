@@ -139,7 +139,7 @@ publishing it. Keep the grant and receipt records on the receiving host.
   delegation. A exposes B to its agents as an MCP server at `http://127.0.0.1:<port>/link/<B>/mcp`
   with a local bearer token. A response is limited to 1.5 MiB.
 - **Private hosts.** A local adapter or peer needs an encrypted path to a joined host.
-  Evaluate [Team transport](team-api.md) for this path. Its [current ticket](../../src/main/team-webrtc-host-peer.ts)
+  Evaluate [Team transport](team-api.md) for this path. Its [current ticket](../../src/main/team-webrtc/team-webrtc-host-peer.ts)
   opens a member session. A restricted ticket and routing for MCP calls are new work. Never
   fall back to a member session if a host lacks this support. A
   cloud app cannot reach a private host with a URL alone. Keep chats, files and commands

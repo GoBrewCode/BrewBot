@@ -354,11 +354,11 @@ mock.module(join(MOBILE, "shared", "lib", "text.ts"), () => ({
   currentText: () => ({ t: (key: string) => key }),
 }));
 
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
 
 type HostPeer = InstanceType<typeof TeamWebRtcHostPeer>;
 type Channel = "rpc" | "events" | "files" | "desktop";

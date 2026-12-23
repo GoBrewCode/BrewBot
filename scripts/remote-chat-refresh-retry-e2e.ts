@@ -4,9 +4,9 @@ import { resolve } from "node:path";
 import type { AgentEvent, ConversationPage } from "@brewbot/contracts/ipc";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { Effect } from "effect";
-import type { RemoteRequestFn } from "../src/main/remote-server-client";
-import { RemoteEventRefresh } from "../src/main/remote-server-event-refresh";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
+import type { RemoteRequestFn } from "../src/main/remote-servers/remote-server-client";
+import { RemoteEventRefresh } from "../src/main/remote-servers/remote-server-event-refresh";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
 
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/remote-chat-refresh-retry-e2e");
 const SERVER_ID = "joined-server";

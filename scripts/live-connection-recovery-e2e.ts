@@ -31,7 +31,7 @@ import {
 import { Effect, ManagedRuntime } from "effect";
 import { type WebSocket, WebSocketServer } from "ws";
 import { createAccountLiveConnection } from "../src/main/account/account-live-connection";
-import { HostLiveConnection, type HostLiveTarget } from "../src/main/host-live-connection";
+import { HostLiveConnection, type HostLiveTarget } from "../src/main/signal/host-live-connection";
 
 const output = join(import.meta.dirname, "..", ".brewbot-build", "live-connection-recovery");
 const checks: { name: string; passed: boolean }[] = [];

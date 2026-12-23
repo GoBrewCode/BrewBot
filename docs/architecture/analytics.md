@@ -189,7 +189,7 @@ at the next sample. The same channel carries the main window's `workspaceReady` 
 scheduler and `TurnLifecycle`, which keep the queue pick, the provider start and the first output of
 each turn until `HostAnalytics` takes them at `turn-completed`.
 
-`RemoteConnectTrace` (`src/main/remote-connect-trace.ts`) times each connection to a remote host for
+`RemoteConnectTrace` (`src/main/remote-servers/remote-connect-trace.ts`) times each connection to a remote host for
 the trace file and gives `HostAnalytics` one summary, sent as `system_remote_connect`: when an attempt
 makes its first request, and for the first failed attempt after a connection or a cancel. Later
 failures are counted in the next connection. An attempt is keyed by the id that `begin` returns, so

@@ -160,9 +160,9 @@ const { WorkflowRunStore } = await import("../src/backend/workflows/workflow-run
 const { WorkflowStore } = await import("../src/backend/workflows/workflow-store");
 const { workflowScheduleDueAt } = await import("../src/backend/workflows/workflow-triggers");
 const { createWorkflows } = await import("../src/backend/workflows/workflows");
-const { TeamApiServer } = await import("../src/main/team-api-server");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
 const { AGENT_ACCESS_FILE, AgentAccessStore } = await import("../src/main/agents/agent-access-store");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 interface Step {
   name: string;

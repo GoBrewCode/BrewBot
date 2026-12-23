@@ -8,7 +8,7 @@ import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
 import { Effect } from "effect";
 import type { PromptResponder } from "../../backend/agent/attention-registry";
 import type { AgentLifecycleFailed } from "../../backend/agent-service";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 
 export type CriticalAction =
   | Extract<DynamicIslandAction, { type: "answer-prompt" | "respond-approval" | "stop-agent" }>

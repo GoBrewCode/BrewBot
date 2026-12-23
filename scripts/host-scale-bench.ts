@@ -300,8 +300,8 @@ const { createConversationSearch } = await import("../src/backend/conversations/
 const { MailboxStore } = await import("../src/backend/mailbox/mailbox-store");
 const { BrewBotDatabase } = await import("../src/backend/brewbot-database");
 const { NO_PROVIDER_CREDENTIALS } = await import("../src/backend/providers/provider-drivers");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
 
 type Service = InstanceType<typeof AgentService>;
 type Database = InstanceType<typeof BrewBotDatabase>;

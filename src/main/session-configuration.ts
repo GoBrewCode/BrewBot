@@ -24,13 +24,16 @@ import {
 import { inlineContentDisposition } from "./files/content-disposition";
 import { filePreviewPages } from "./files/file-preview-pages";
 import { byteRange, bytesResponse, fileResponse, pieceResponse } from "./files/file-response";
-import { canAnswerRemoteRanges, type RemoteAttachment } from "./remote-attachment-cache";
-import { REMOTE_ATTACHMENT_BUFFER_PIECES, REMOTE_ATTACHMENT_PIECE_BYTES } from "./remote-attachment-pieces";
-import { RemoteRequestError } from "./remote-server-errors";
-import type { RemoteServerManager } from "./remote-server-manager";
-import { parseRemoteAvatarUrl, remoteAttachmentPreviewSize } from "./remote-server-urls";
+import type { TeamStore } from "./host/team-store";
+import { canAnswerRemoteRanges, type RemoteAttachment } from "./remote-servers/remote-attachment-cache";
+import {
+  REMOTE_ATTACHMENT_BUFFER_PIECES,
+  REMOTE_ATTACHMENT_PIECE_BYTES,
+} from "./remote-servers/remote-attachment-pieces";
+import { RemoteRequestError } from "./remote-servers/remote-server-errors";
+import type { RemoteServerManager } from "./remote-servers/remote-server-manager";
+import { parseRemoteAvatarUrl, remoteAttachmentPreviewSize } from "./remote-servers/remote-server-urls";
 import { canCheckRendererPermission, canRequestRendererPermission } from "./renderer-permissions";
-import type { TeamStore } from "./team-store";
 import { isTrustedRendererUrl } from "./trusted-renderer";
 
 export function configureContentSecurityPolicy(): void {

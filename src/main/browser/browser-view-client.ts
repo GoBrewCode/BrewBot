@@ -23,8 +23,8 @@ import {
 import { sourceText } from "@brewbot/i18n/source";
 import { browserViewFailureText } from "@brewbot/team-client/browser-view";
 import { Deferred, Effect, Fiber } from "effect";
-import type { RemoteServerManager } from "../remote-server-manager";
-import { RemoteWorkflowError, remoteDecode } from "../remote-service-effects";
+import type { RemoteServerManager } from "../remote-servers/remote-server-manager";
+import { RemoteWorkflowError, remoteDecode } from "../remote-servers/remote-service-effects";
 
 export interface BrowserViewClientOptions {
   servers: Pick<

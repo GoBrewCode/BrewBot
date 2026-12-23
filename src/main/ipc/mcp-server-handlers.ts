@@ -41,9 +41,9 @@ import { type McpToolRuntimes, needsManagedRuntime } from "../../backend/mcp/mcp
 import { type McpAccessControl, mcpAccessSnapshot } from "../mcp/mcp-access-store";
 import { manageOpenBotMcp } from "../mcp/mcp-management";
 import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
-import type { ResponseDecoder } from "../remote-host-decoding";
-import type { RemoteRequestInit } from "../remote-server-client";
-import type { RemoteWorkflowError } from "../remote-service-effects";
+import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
+import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { type SignInRelayClient, type SignInRelayRemote, signInRelayRemote } from "../sign-in/sign-in-relay-client";
 import type { TeamApiOpenBotMcp } from "../team-api/dependencies";
 import type { IpcGroupHandlers } from "./define-ipc-group";

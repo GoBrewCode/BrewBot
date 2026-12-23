@@ -35,7 +35,7 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
-import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api-server";
+import type { TeamApiServer as TeamApiServerType } from "../src/main/team-api/team-api-server";
 
 const REPORT_DIRECTORY = join(process.cwd(), ".brewbot-build", "fast-sync-connect-e2e");
 const REPORT_FILE = join(REPORT_DIRECTORY, "report.json");
@@ -96,14 +96,14 @@ plugin({
   },
 });
 
-const { RemoteConnectTrace } = await import("../src/main/remote-connect-trace");
-const { RemoteServerManager } = await import("../src/main/remote-server-manager");
-const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
-const { TeamApiServer } = await import("../src/main/team-api-server");
-const { TeamStore } = await import("../src/main/team-store");
-const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
-const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc-host-peer");
+const { RemoteConnectTrace } = await import("../src/main/remote-servers/remote-connect-trace");
+const { RemoteServerManager } = await import("../src/main/remote-servers/remote-server-manager");
+const { RemoteWorkflowError } = await import("../src/main/remote-servers/remote-service-effects");
+const { TeamApiServer } = await import("../src/main/team-api/team-api-server");
+const { TeamStore } = await import("../src/main/host/team-store");
+const { TeamWebRtcBridge } = await import("../src/main/team-webrtc/team-webrtc-bridge");
+const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc/team-webrtc-client-transport");
+const { TeamWebRtcHostPeer } = await import("../src/main/team-webrtc/team-webrtc-host-peer");
 
 type HostPeer = InstanceType<typeof TeamWebRtcHostPeer>;
 type Manager = InstanceType<typeof RemoteServerManager>;

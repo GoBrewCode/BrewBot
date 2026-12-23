@@ -15,7 +15,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Exit, Result, Schema, Scope } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { PreferenceFileFailure } from "../preferences/preference-file";
-import { RemoteWorkflowError, remoteDecode } from "../remote-service-effects";
+import { RemoteWorkflowError, remoteDecode } from "../remote-servers/remote-service-effects";
 import { blockersAfterMaximumWait, type RestartReadiness } from "./update-readiness";
 import type { UpdateOperationFailure } from "./update-service";
 

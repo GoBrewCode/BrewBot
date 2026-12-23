@@ -8,9 +8,9 @@ import { decodeTeamProtocolV2FileControlFrame, encodeTeamProtocolV2Frame } from 
 import { Effect, Result } from "effect";
 import { createRemoteFileReceiver } from "../packages/team-client/src/file-download";
 import { MOBILE_ATTACHMENT_BYTES } from "../packages/team-client/src/file-upload";
-import { RemoteWorkflowError } from "../src/main/remote-service-effects";
-import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
-import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc-file-transfer";
+import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
+import type { TeamWebRtcBridge } from "../src/main/team-webrtc/team-webrtc-bridge";
+import { TeamWebRtcFileTransfer } from "../src/main/team-webrtc/team-webrtc-file-transfer";
 
 type BridgeEvents = TeamWebRtcBridge extends EventEmitter<infer Events> ? Events : never;
 

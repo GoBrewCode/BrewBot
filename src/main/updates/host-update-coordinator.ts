@@ -3,7 +3,7 @@ import { Deferred, Effect } from "effect";
 import type { HostUpdateState } from "../../../packages/contracts/src/host-manager";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { restartActivityGeneration } from "../../backend/restart-activity";
-import { RemoteWorkflowError, remoteCall } from "../remote-service-effects";
+import { RemoteWorkflowError, remoteCall } from "../remote-servers/remote-service-effects";
 import {
   HOST_HEARTBEAT_TIMEOUT_MS,
   HOST_IDLE_GRACE_MS,

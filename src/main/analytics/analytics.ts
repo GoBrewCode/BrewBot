@@ -64,7 +64,7 @@ import {
   REMOTE_CONNECT_PHASES,
   type RemoteConnectPhase,
   type RemoteConnectSummary,
-} from "../remote-connect-trace";
+} from "../remote-servers/remote-connect-trace";
 import { UNCLEAN_EXIT_ENUMS, type UncleanExitProperties } from "../startup/run-marker";
 import { type AnalyticsOperationFailure, analyticsIO, analyticsSync } from "./analytics-effects";
 import { PROVIDER_AUTH_KINDS, type ProviderAuthKind } from "./analytics-provider-auth";

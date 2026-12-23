@@ -54,7 +54,7 @@ import type { WebhookRouteOwner } from "../../backend/routines/webhook-route-sto
 import { WEBHOOK_EVENT_TYPE_MAX_LENGTH, WEBHOOK_INLINE_DATA_CHARS } from "../../backend/routines/webhook-trigger";
 import type { WorkflowWebhookDelivery, WorkflowWebhookResult } from "../../backend/workflows/workflows";
 import type { SecretCipher } from "../credentials/provider-credential-store";
-import type { WebhookIngressDelivery } from "../signal-ingress";
+import type { WebhookIngressDelivery } from "../signal/signal-ingress";
 import {
   type HostEventsApi,
   HostEventsFailure,

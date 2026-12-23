@@ -151,7 +151,7 @@ Why it is safe:
 - Billing does not read these columns.
 
 A report with no change costs 2 statements, not 1. The host sends a report only for new use or a
-new routine time (`src/main/hosted-server-activity.ts`), so this is rare.
+new routine time (`src/main/host/hosted-server-activity.ts`), so this is rare.
 
 ### Pool poll
 
