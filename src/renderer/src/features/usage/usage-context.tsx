@@ -22,7 +22,6 @@ type HostPaneView =
   | "library"
   | "crm"
   | "slpcBoard"
-  | "plugins"
   | "email"
   | "dashboard";
 
@@ -124,10 +123,6 @@ const context = createSimpleContext({
       open("slpcBoard", serverId, source);
     }
 
-    function openPlugins(serverId: string, source: HTMLElement | null) {
-      open("plugins", serverId, source);
-    }
-
     function openEmail(serverId: string, source: HTMLElement | null) {
       open("email", serverId, source);
     }
@@ -169,7 +164,6 @@ const context = createSimpleContext({
       openCrm,
       openSlpcBoard,
       takeSlpcBoardFilter: slpcBoardFilter.take,
-      openPlugins,
       openEmail,
       openDashboard,
       crmEnabled: crm.enabled,

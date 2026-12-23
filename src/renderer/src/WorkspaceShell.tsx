@@ -50,6 +50,7 @@ import { WorkspaceSidebar } from "./features/sidebar/WorkspaceSidebar";
 import { TasksPanel } from "./features/tasks/TasksPanel";
 import { createHostRestartToasts, type HostRestartView, noteServerAgents } from "./features/updates/host-restart-toast";
 import { useUsage } from "./features/usage/usage-context";
+import { WindowGroupBar } from "./features/window/PageGroupBar";
 import { finishRestartedStart, startsAfterRestart } from "./features/window/restarted-start";
 import { WindowBackdrop } from "./features/window/WindowBackdrop";
 import { WindowPageView } from "./features/window/WindowPageView";
@@ -523,11 +524,14 @@ export function WorkspaceShell(props: {
         >
           <Show when={middlePane() === "tasks" && tasksSupported() ? usage.state.serverId : null}>
             {(serverId) => (
-              <TasksPanel
-                serverId={serverId()}
-                hostName={servers().find((server) => server.id === serverId())?.name ?? t("app.page.serverFallback")}
-                onBack={usage.closeUsage}
-              />
+              <>
+                <WindowGroupBar page="tasks" />
+                <TasksPanel
+                  serverId={serverId()}
+                  hostName={servers().find((server) => server.id === serverId())?.name ?? t("app.page.serverFallback")}
+                  onBack={usage.closeUsage}
+                />
+              </>
             )}
           </Show>
           <Show when={serverOnboardingOpen() && middlePane() !== "tasks"}>

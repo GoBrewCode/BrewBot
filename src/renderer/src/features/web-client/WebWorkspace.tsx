@@ -283,6 +283,7 @@ import {
   sidebarChannelWaits,
 } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
 import { PageRail, type PageRailPage } from "@brewbot/ui/features/window/PageRail";
+import type { PageGroupPage } from "@brewbot/ui/features/window/page-groups";
 import { WrappedPromoCard } from "@brewbot/ui/features/wrapped/WrappedEntry";
 import { useText } from "@brewbot/ui/text";
 import { Effect } from "effect";
@@ -477,6 +478,7 @@ import type { ServerVaultOptions } from "../vault/ServerVaultPanel";
 import { createNearWalletStore } from "../vault/stores/near-wallet-store";
 import { createVaultStore } from "../vault/stores/vault-store";
 import type { NarrowPane } from "../window/narrow-window";
+import { PageGroupBar } from "../window/PageGroupBar";
 import { RailHelpMenu } from "../window/RailHelpMenu";
 import { createRailServerResources } from "../window/rail-server-resources";
 import {
@@ -1768,12 +1770,12 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     const prompt = dashboardUpdatePrompt(card);
     void select(card.agentId).then(() => controller.appendPluginPrompt({ serverId, agentId: card.agentId }, prompt));
   }
-  function workflowsRailAction(): (() => void) | undefined {
-    if (!workflowsSupported()) return undefined;
-    return () => {
-      const id = server()?.id;
-      if (id) void openHostPage(id, "workflows", null);
-    };
+  function webPageAvailable(page: PageGroupPage): boolean {
+    if (page === "tasks") return tasksSupported();
+    if (page === "workflows") return workflowsSupported();
+    if (page === "library") return librarySupported();
+    if (page === "dashboard") return dashboardAllowed();
+    return page !== "slpcBoard";
   }
   const onePasswordPort = webOnePasswordConnectorPort(() => hostRequest());
   const bitwardenPort = webBitwardenConnectorPort(() => hostRequest());
@@ -3796,7 +3798,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
               usagePace={{ shown: layout.usagePaceShown(), onChange: layout.setUsagePaceShown }}
               serverResources={serverResources()}
               onAgents={showAgentsPage}
-              onTasks={
+              onSlpcBoard={
                 tasksSupported()
                   ? (button) => {
                       const id = server()?.id;
@@ -3808,13 +3810,11 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 const id = server()?.id;
                 if (id) void openHostPage(id, "schedule", button);
               }}
-              onWorkflows={workflowsRailAction()}
               onPreloadWorkflows={() => void WorkflowsCanvas.preload()}
-              onLibrary={libraryRailAction()}
               onPreloadLibrary={preloadLibrary}
               onCrm={crmRailAction()}
               onCrmConnectors={crmConnectorsAction()}
-              onDashboard={dashboardRailAction()}
+              onDashboard={dashboardRailAction() ?? libraryRailAction()}
               onUsage={(button) => {
                 const id = server()?.id;
                 if (id) void openHostPage(id, "usage", button);
@@ -4049,166 +4049,179 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                   }
                 >
                   {(target) => (
-                    <Switch
-                      fallback={
-                        <Loading>
-                          <AgentUsagePanel
-                            port={usageCalls}
-                            serverId={target().id}
-                            hostName={target().name}
-                            onBack={closeHostPage}
-                          />
-                        </Loading>
-                      }
-                    >
-                      <Match when={page() === "workflows"}>
-                        <Show when={target().id} keyed>
-                          {(serverId) => (
-                            <Loading>
-                              <WorkflowsCanvas
-                                host={workflowHost}
-                                serverId={serverId}
-                                admin={canAdministerServer(workspace.state.host?.role)}
-                                agents={workspace.profiles()}
-                                models={models()}
-                                status={providerAdmin.status()}
-                                self={account().name ?? undefined}
-                                preference={serverSetupChoice()}
-                                agentProgress={(agentId) =>
-                                  workflowAgentProgress(
-                                    agentId,
-                                    workspace.state.progress[agentId],
-                                    workspace.stepLines(),
-                                  )
-                                }
-                                members={workspace.state.presence?.members}
-                                selfMemberId={workspace.state.memberId}
-                                request={{
-                                  workflowId: () => {
-                                    const requested = workflowRequest();
-                                    return requested?.serverId === serverId ? requested.workflowId : undefined;
-                                  },
-                                  taken: () => setWorkflowRequest(undefined),
-                                }}
-                              />
-                            </Loading>
-                          )}
-                        </Show>
-                      </Match>
-                      <Match when={page() === "library"}>
-                        <Show when={target().id} keyed>
-                          {(serverId) => (
-                            <Loading>
-                              <ServerLibrary
-                                serverId={serverId}
-                                server={server()}
-                                calls={() => storageCalls}
-                                levels={hostAgentLevels}
-                                onShowInChat={(agentId, messageId) => void openMessage(agentId, messageId)}
-                                onOpenUrl={(url) => void openWebLink(url)}
-                                mediaSource={runtime.attachmentMedia}
-                                opensFiles={false}
-                              />
-                            </Loading>
-                          )}
-                        </Show>
-                      </Match>
-                      <Match when={page() === "crm"}>
-                        <Show when={target().id} keyed>
-                          {(serverId) => (
-                            <Loading>
-                              <CrmScreen
-                                serverId={serverId}
-                                host={crmHost}
-                                agents={workspace.profiles()}
-                                connectors={{
-                                  requested: () => crmConnectorsRequest() === serverId,
-                                  taken: () => setCrmConnectorsRequest(undefined),
-                                }}
-                              />
-                            </Loading>
-                          )}
-                        </Show>
-                      </Match>
-                      <Match when={page() === "dashboard"}>
-                        <Show when={target().id} keyed>
-                          {(serverId) => (
-                            <Loading>
-                              <DashboardScreen
-                                serverId={serverId}
-                                port={dashboardCalls}
-                                server={server()}
-                                levels={hostAgentLevels}
-                                agentName={dashboardAgentName}
-                                onAskUpdate={(card) => askDashboardUpdate(serverId, card)}
-                                onOpenLink={(url) => void openWebLink(url)}
-                                pagesEnabled={dashboardPagesAllowed()}
-                                onOpenAgentChat={openDashboardAgentChat}
-                                modelPicker={dashboardModelChoice}
-                              />
-                            </Loading>
-                          )}
-                        </Show>
-                      </Match>
-                      <Match when={page() === "email"}>
-                        <Show when={target().id} keyed>
+                    <>
+                      <PageGroupBar
+                        page={page()}
+                        available={webPageAvailable}
+                        onOpen={(next) => {
+                          if (next !== "slpcBoard") void openHostPage(target().id, next, null);
+                        }}
+                      />
+                      <Switch
+                        fallback={
                           <Loading>
-                            <EmailScreen
-                              host={emailHost}
-                              canManage={() => canAdministerServer(workspace.state.host?.role)}
-                              multiAccount={() => workspace.state.capabilities.includes(EMAIL_MULTI_ACCOUNT_CAPABILITY)}
-                              canReorder={() => workspace.state.capabilities.includes(EMAIL_ORDER_CAPABILITY)}
-                              features={() => ({
-                                suggest: workspace.state.capabilities.includes(EMAIL_SUGGEST_CAPABILITY),
-                                files: workspace.state.capabilities.includes(EMAIL_FILES_CAPABILITY),
-                                signatureCards: workspace.state.capabilities.includes(EMAIL_SIGNATURE_CARDS_CAPABILITY),
-                                domainRules: workspace.state.capabilities.includes(EMAIL_DOMAIN_RULES_CAPABILITY),
-                                bcc: workspace.state.capabilities.includes(EMAIL_BCC_CAPABILITY),
-                                links: workspace.state.capabilities.includes(EMAIL_LINKS_CAPABILITY),
-                              })}
-                              drafts={() => workspace.state.capabilities.includes(EMAIL_DRAFTS_CAPABILITY)}
-                              templates={() => workspace.state.capabilities.includes(EMAIL_TEMPLATES_CAPABILITY)}
+                            <AgentUsagePanel
+                              port={usageCalls}
                               serverId={target().id}
-                              dictation={
-                                workspace.runtime.admin &&
-                                workspace.state.capabilities.includes(VOICE_TRANSCRIPTION_CAPABILITY)
-                                  ? { runtime }
-                                  : null
-                              }
-                              models={models}
-                              sendShortcut={deviceSendShortcut()}
-                              people={() => workspace.state.presence?.members ?? []}
-                              linkTarget={() => ({
-                                serverId: target().id,
-                                webOrigin: emailLinkWebOrigin(window.location.origin),
-                                copy: writeClipboardText,
-                              })}
+                              hostName={target().name}
+                              onBack={closeHostPage}
                             />
                           </Loading>
-                        </Show>
-                      </Match>
-                      <Match when={page() === "schedule"}>
-                        <Loading>
-                          <ScheduleView
-                            serverId={target().id}
-                            hostName={target().name}
-                            onBack={closeHostPage}
-                            source={scheduleSource}
-                            agents={workspace.profiles()}
-                            channels={channels.state.channels}
-                            channelsSupported={channels.supported()}
-                            onOpenAgent={(agentId) => {
-                              setMobilePane("conversation");
-                              void select(agentId);
-                            }}
-                            onOpenRoutine={openRoutine}
-                            onOpenWorkflow={(workflowId) => openScheduledWorkflow(target().id, workflowId)}
-                            onCreateRoutine={createRoutine}
-                            routinePorts={scheduleRoutinePorts(target(), runtime)}
-                          />
-                        </Loading>
-                      </Match>
-                    </Switch>
+                        }
+                      >
+                        <Match when={page() === "workflows"}>
+                          <Show when={target().id} keyed>
+                            {(serverId) => (
+                              <Loading>
+                                <WorkflowsCanvas
+                                  host={workflowHost}
+                                  serverId={serverId}
+                                  admin={canAdministerServer(workspace.state.host?.role)}
+                                  agents={workspace.profiles()}
+                                  models={models()}
+                                  status={providerAdmin.status()}
+                                  self={account().name ?? undefined}
+                                  preference={serverSetupChoice()}
+                                  agentProgress={(agentId) =>
+                                    workflowAgentProgress(
+                                      agentId,
+                                      workspace.state.progress[agentId],
+                                      workspace.stepLines(),
+                                    )
+                                  }
+                                  members={workspace.state.presence?.members}
+                                  selfMemberId={workspace.state.memberId}
+                                  request={{
+                                    workflowId: () => {
+                                      const requested = workflowRequest();
+                                      return requested?.serverId === serverId ? requested.workflowId : undefined;
+                                    },
+                                    taken: () => setWorkflowRequest(undefined),
+                                  }}
+                                />
+                              </Loading>
+                            )}
+                          </Show>
+                        </Match>
+                        <Match when={page() === "library"}>
+                          <Show when={target().id} keyed>
+                            {(serverId) => (
+                              <Loading>
+                                <ServerLibrary
+                                  serverId={serverId}
+                                  server={server()}
+                                  calls={() => storageCalls}
+                                  levels={hostAgentLevels}
+                                  onShowInChat={(agentId, messageId) => void openMessage(agentId, messageId)}
+                                  onOpenUrl={(url) => void openWebLink(url)}
+                                  mediaSource={runtime.attachmentMedia}
+                                  opensFiles={false}
+                                />
+                              </Loading>
+                            )}
+                          </Show>
+                        </Match>
+                        <Match when={page() === "crm"}>
+                          <Show when={target().id} keyed>
+                            {(serverId) => (
+                              <Loading>
+                                <CrmScreen
+                                  serverId={serverId}
+                                  host={crmHost}
+                                  agents={workspace.profiles()}
+                                  connectors={{
+                                    requested: () => crmConnectorsRequest() === serverId,
+                                    taken: () => setCrmConnectorsRequest(undefined),
+                                  }}
+                                />
+                              </Loading>
+                            )}
+                          </Show>
+                        </Match>
+                        <Match when={page() === "dashboard"}>
+                          <Show when={target().id} keyed>
+                            {(serverId) => (
+                              <Loading>
+                                <DashboardScreen
+                                  serverId={serverId}
+                                  port={dashboardCalls}
+                                  server={server()}
+                                  levels={hostAgentLevels}
+                                  agentName={dashboardAgentName}
+                                  onAskUpdate={(card) => askDashboardUpdate(serverId, card)}
+                                  onOpenLink={(url) => void openWebLink(url)}
+                                  pagesEnabled={dashboardPagesAllowed()}
+                                  onOpenAgentChat={openDashboardAgentChat}
+                                  modelPicker={dashboardModelChoice}
+                                />
+                              </Loading>
+                            )}
+                          </Show>
+                        </Match>
+                        <Match when={page() === "email"}>
+                          <Show when={target().id} keyed>
+                            <Loading>
+                              <EmailScreen
+                                host={emailHost}
+                                canManage={() => canAdministerServer(workspace.state.host?.role)}
+                                multiAccount={() =>
+                                  workspace.state.capabilities.includes(EMAIL_MULTI_ACCOUNT_CAPABILITY)
+                                }
+                                canReorder={() => workspace.state.capabilities.includes(EMAIL_ORDER_CAPABILITY)}
+                                features={() => ({
+                                  suggest: workspace.state.capabilities.includes(EMAIL_SUGGEST_CAPABILITY),
+                                  files: workspace.state.capabilities.includes(EMAIL_FILES_CAPABILITY),
+                                  signatureCards: workspace.state.capabilities.includes(
+                                    EMAIL_SIGNATURE_CARDS_CAPABILITY,
+                                  ),
+                                  domainRules: workspace.state.capabilities.includes(EMAIL_DOMAIN_RULES_CAPABILITY),
+                                  bcc: workspace.state.capabilities.includes(EMAIL_BCC_CAPABILITY),
+                                  links: workspace.state.capabilities.includes(EMAIL_LINKS_CAPABILITY),
+                                })}
+                                drafts={() => workspace.state.capabilities.includes(EMAIL_DRAFTS_CAPABILITY)}
+                                templates={() => workspace.state.capabilities.includes(EMAIL_TEMPLATES_CAPABILITY)}
+                                serverId={target().id}
+                                dictation={
+                                  workspace.runtime.admin &&
+                                  workspace.state.capabilities.includes(VOICE_TRANSCRIPTION_CAPABILITY)
+                                    ? { runtime }
+                                    : null
+                                }
+                                models={models}
+                                sendShortcut={deviceSendShortcut()}
+                                people={() => workspace.state.presence?.members ?? []}
+                                linkTarget={() => ({
+                                  serverId: target().id,
+                                  webOrigin: emailLinkWebOrigin(window.location.origin),
+                                  copy: writeClipboardText,
+                                })}
+                              />
+                            </Loading>
+                          </Show>
+                        </Match>
+                        <Match when={page() === "schedule"}>
+                          <Loading>
+                            <ScheduleView
+                              serverId={target().id}
+                              hostName={target().name}
+                              onBack={closeHostPage}
+                              source={scheduleSource}
+                              agents={workspace.profiles()}
+                              channels={channels.state.channels}
+                              channelsSupported={channels.supported()}
+                              onOpenAgent={(agentId) => {
+                                setMobilePane("conversation");
+                                void select(agentId);
+                              }}
+                              onOpenRoutine={openRoutine}
+                              onOpenWorkflow={(workflowId) => openScheduledWorkflow(target().id, workflowId)}
+                              onCreateRoutine={createRoutine}
+                              routinePorts={scheduleRoutinePorts(target(), runtime)}
+                            />
+                          </Loading>
+                        </Match>
+                      </Switch>
+                    </>
                   )}
                 </Show>
               }

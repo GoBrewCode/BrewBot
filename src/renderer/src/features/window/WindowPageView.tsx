@@ -6,7 +6,6 @@ import {
   DashboardPage,
   EmailPage,
   LibraryPanel,
-  PluginsPage,
   SlpcBoardPage,
   WorkflowsPage,
 } from "../../lazy-views";
@@ -17,6 +16,7 @@ import { useServers } from "../servers/servers-context";
 import { UsageMachine } from "../usage/UsageMachine";
 import { useUsage } from "../usage/usage-context";
 import { CreditsPage } from "./CreditsPage";
+import { WindowGroupBar } from "./PageGroupBar";
 import { SettingsPage } from "./SettingsPage";
 import { type SettingsKind, useWindowPage } from "./window-page-context";
 
@@ -47,58 +47,56 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
           }
         >
           {(serverId) => (
-            <Switch
-              fallback={
-                <Loading>
-                  <AgentUsagePanel
-                    serverId={serverId()}
-                    hostName={hostName(serverId())}
-                    agentId={usage.state.agentId}
-                    onBack={usage.closeUsage}
-                    machine={<UsageMachine serverId={serverId()} />}
-                  />
-                </Loading>
-              }
-            >
-              <Match when={usage.state.view === "schedule"}>
-                <SchedulePanel serverId={serverId()} hostName={hostName(serverId())} onBack={usage.closeUsage} />
-              </Match>
-              <Match when={usage.state.view === "workflows"}>
-                <Loading>
-                  <WorkflowsPage serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "library"}>
-                <Loading>
-                  <LibraryPanel serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "crm"}>
-                <Loading>
-                  <CrmPage serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "slpcBoard"}>
-                <Loading>
-                  <SlpcBoardPage serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "plugins"}>
-                <Loading>
-                  <PluginsPage serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "dashboard"}>
-                <Loading>
-                  <DashboardPage serverId={serverId()} />
-                </Loading>
-              </Match>
-              <Match when={usage.state.view === "email"}>
-                <Loading>
-                  <EmailPage serverId={serverId()} />
-                </Loading>
-              </Match>
-            </Switch>
+            <>
+              <WindowGroupBar page={usage.state.view} />
+              <Switch
+                fallback={
+                  <Loading>
+                    <AgentUsagePanel
+                      serverId={serverId()}
+                      hostName={hostName(serverId())}
+                      agentId={usage.state.agentId}
+                      onBack={usage.closeUsage}
+                      machine={<UsageMachine serverId={serverId()} />}
+                    />
+                  </Loading>
+                }
+              >
+                <Match when={usage.state.view === "schedule"}>
+                  <SchedulePanel serverId={serverId()} hostName={hostName(serverId())} onBack={usage.closeUsage} />
+                </Match>
+                <Match when={usage.state.view === "workflows"}>
+                  <Loading>
+                    <WorkflowsPage serverId={serverId()} />
+                  </Loading>
+                </Match>
+                <Match when={usage.state.view === "library"}>
+                  <Loading>
+                    <LibraryPanel serverId={serverId()} />
+                  </Loading>
+                </Match>
+                <Match when={usage.state.view === "crm"}>
+                  <Loading>
+                    <CrmPage serverId={serverId()} />
+                  </Loading>
+                </Match>
+                <Match when={usage.state.view === "slpcBoard"}>
+                  <Loading>
+                    <SlpcBoardPage serverId={serverId()} />
+                  </Loading>
+                </Match>
+                <Match when={usage.state.view === "dashboard"}>
+                  <Loading>
+                    <DashboardPage serverId={serverId()} />
+                  </Loading>
+                </Match>
+                <Match when={usage.state.view === "email"}>
+                  <Loading>
+                    <EmailPage serverId={serverId()} />
+                  </Loading>
+                </Match>
+              </Switch>
+            </>
           )}
         </Show>
       </Show>

@@ -491,6 +491,8 @@
     "./features/window/page-header.css": "./src/features/window/page-header.css",
     "./features/follow-ups/FollowUpsPanel": "./src/features/follow-ups/FollowUpsPanel.tsx",
     "./features/follow-ups/follow-ups.css": "./src/features/follow-ups/follow-ups.css",
+    "./features/window/PageGroupTabs": "./src/features/window/PageGroupTabs.tsx",
+    "./features/window/page-groups": "./src/features/window/page-groups.ts",
     "./features/window/PageRail": "./src/features/window/PageRail.tsx",
     "./features/window/page-rail.css": "./src/features/window/page-rail.css",
     "./features/window/RailServerResources": "./src/features/window/RailServerResources.tsx",
@@ -659,7 +661,6 @@
     "./features/plugins/GroupPluginsSection": "./src/features/plugins/GroupPluginsSection.tsx",
     "./features/plugins/PluginAddDialog": "./src/features/plugins/PluginAddDialog.tsx",
     "./features/plugins/PluginDetailView": "./src/features/plugins/PluginDetailView.tsx",
-    "./features/plugins/PluginsPageView": "./src/features/plugins/PluginsPageView.tsx",
     "./features/plugins/plugin-model": "./src/features/plugins/plugin-model.ts",
     "./features/plugins/plugins.css": "./src/features/plugins/plugins.css"
   },
