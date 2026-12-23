@@ -15,12 +15,26 @@ function stateAt(x: number, y: number): SlpcState | null {
   return SLPC_STATES.find((candidate) => candidate === state) ?? null;
 }
 
+function ghostOf(card: HTMLElement): HTMLElement {
+  const box = card.getBoundingClientRect();
+  const ghost = document.createElement("div");
+  ghost.className = "slpc-card-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.inert = true;
+  Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px` });
+  const copy = card.cloneNode(true);
+  ghost.append(copy);
+  document.body.append(ghost);
+  return ghost;
+}
+
 export function beginCardDrag(event: PointerEvent, card: HTMLElement, callbacks: SlpcBoardDragCallbacks): void {
   if (event.button !== 0) return;
   const startX = event.clientX;
   const startY = event.clientY;
   let dragging = false;
   let hover: SlpcState | null = null;
+  let ghost: HTMLElement | null = null;
 
   const detach = () => {
     window.removeEventListener("pointermove", move);
@@ -31,7 +45,7 @@ export function beginCardDrag(event: PointerEvent, card: HTMLElement, callbacks:
   };
   const finish = (target: SlpcState | null) => {
     detach();
-    card.style.transform = "";
+    ghost?.remove();
     if (!dragging) return;
     callbacks.onHover(null);
     callbacks.onEnd();
@@ -43,9 +57,10 @@ export function beginCardDrag(event: PointerEvent, card: HTMLElement, callbacks:
     if (!dragging) {
       if (Math.hypot(event.clientX - startX, event.clientY - startY) < DRAG_THRESHOLD_PX) return;
       dragging = true;
+      ghost = ghostOf(card);
       callbacks.onStart();
     }
-    card.style.transform = `translate(${event.clientX - startX}px, ${event.clientY - startY}px)`;
+    if (ghost) ghost.style.transform = `translate(${event.clientX - startX}px, ${event.clientY - startY}px)`;
     const next = stateAt(event.clientX, event.clientY);
     if (next !== hover) {
       hover = next;

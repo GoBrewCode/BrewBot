@@ -662,10 +662,10 @@
 }
 
 .slpc-column {
+  flex: 1 0 180px;
   display: flex;
   min-width: 0;
   min-height: 0;
-  flex: 0 0 260px;
   flex-direction: column;
   gap: var(--brewbot-space-2);
   padding: var(--brewbot-space-2);
@@ -710,6 +710,10 @@
   list-style: none;
 }
 
+.slpc-column-cards:not(:has(li)) {
+  flex: none;
+}
+
 .slpc-column-more {
   align-self: center;
 }
@@ -724,9 +728,16 @@
 }
 
 .slpc-card[data-dragging] {
-  z-index: 2;
-  opacity: 0.85;
+  opacity: 0.4;
+}
+
+.slpc-card-ghost {
+  position: fixed;
+  z-index: 1000;
+  border-radius: var(--brewbot-radius-sm);
   box-shadow: var(--brewbot-shadow-menu);
+  list-style: none;
+  pointer-events: none;
 }
 
 .slpc-card-main {
