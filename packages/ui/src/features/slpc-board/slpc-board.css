@@ -954,3 +954,126 @@
   height: 16px;
   flex: none;
 }
+
+.slpc-org {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: var(--brewbot-space-4);
+  font-size: var(--brewbot-text-sm);
+}
+.slpc-org-tree {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+.slpc-org-person {
+  display: flex;
+  width: 280px;
+  min-width: 0;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-surface);
+  font-size: var(--brewbot-text-sm);
+}
+.slpc-org-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.slpc-org-role {
+  width: 136px;
+  flex: none;
+}
+.slpc-org-departments,
+.slpc-org-team {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slpc-org-departments {
+  position: relative;
+  display: flex;
+  padding-top: var(--brewbot-space-4);
+}
+.slpc-org-departments::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--brewbot-space-4);
+  border-left: 1px solid var(--brewbot-text-muted);
+  content: "";
+}
+.slpc-org-department {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--brewbot-space-4) var(--brewbot-space-4) 0;
+}
+.slpc-org-department::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--brewbot-text-muted);
+  content: "";
+}
+.slpc-org-department:first-child::before {
+  left: 50%;
+}
+.slpc-org-department:last-child::before {
+  right: 50%;
+}
+.slpc-org-department::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--brewbot-space-4);
+  border-left: 1px solid var(--brewbot-text-muted);
+  content: "";
+}
+.slpc-org-title {
+  align-self: center;
+  margin: 0 0 var(--brewbot-space-2);
+  font-size: var(--brewbot-text-sm);
+  font-weight: 600;
+}
+.slpc-org-team > li {
+  position: relative;
+  padding-top: var(--brewbot-space-2);
+  padding-left: var(--brewbot-space-6);
+}
+.slpc-org-team > li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--brewbot-space-3);
+  border-left: 1px solid var(--brewbot-text-muted);
+  content: "";
+}
+.slpc-org-team > li:last-child::before {
+  bottom: calc(50% - var(--brewbot-space-1));
+}
+.slpc-org-team > li::after {
+  position: absolute;
+  top: calc(50% + var(--brewbot-space-1));
+  left: var(--brewbot-space-3);
+  width: var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-text-muted);
+  content: "";
+}
+.slpc-org-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-4);
+}

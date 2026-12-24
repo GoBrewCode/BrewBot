@@ -5,6 +5,7 @@ import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam
 import { SlpcDeleteDialog } from "@brewbot/ui/features/slpc-board/SlpcDeleteDialog";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
+import { SlpcOrgChart, slpcSupervisorOf } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   approveEntries,
@@ -26,6 +27,7 @@ import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
 import { readSlpcBoardView, writeSlpcBoardView } from "./slpc-board-view";
 import { createSlpcChannelRoles } from "./slpc-channel-roles";
+import { createSlpcOrgChart } from "./slpc-org-chart";
 
 export interface SlpcBoardScreenProps {
   host: SlpcBoardHost;
@@ -34,6 +36,7 @@ export interface SlpcBoardScreenProps {
   onOpenGroup?: (channelId: string) => void;
   onOpenTask?: (channelId: string, rootTaskId: string) => void;
   onNewChannel?: () => void;
+  onJoinChannel?: (channelId: string, agentId: string) => Promise<boolean>;
   initialFilter?: SlpcHarnessFilter | null;
 }
 
@@ -66,7 +69,7 @@ async function leadGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice[
 }
 
 export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
-  const { t } = useText();
+  const { t, errorMessage } = useText();
   const board = createSlpcBoardController(
     props.host,
     untrack(() => ({
@@ -97,6 +100,16 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     () => board.filter(),
     () => view() === "board",
   );
+  const org = createSlpcOrgChart({
+    host: props.host,
+    groups,
+    active: () => view() === "team",
+    join: (channelId, agentId) => props.onJoinChannel?.(channelId, agentId) ?? Promise.resolve(false),
+  });
+  const shownDepartments = () => {
+    const { channelId } = board.filter();
+    return org.departments().filter((department) => channelId === null || department.id === channelId);
+  };
   onCleanup(board.dispose);
   onCleanup(columns.dispose);
   const setView = (next: SlpcViewMode) => {
@@ -258,6 +271,24 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
               }
             />
           )
+        }
+        orgChart={
+          <>
+            <Show when={org.error() !== undefined}>
+              <p class="slpc-sheet-error" role="alert">
+                {errorMessage(org.error(), t("slpcBoard.error.title"))}
+              </p>
+            </Show>
+            <SlpcOrgChart
+              departments={shownDepartments()}
+              supervisorId={slpcSupervisorOf(org.departments())}
+              agents={props.agents}
+              busy={org.busy()}
+              onSetRole={(channelId, agentId, role) => void org.setRole(channelId, agentId, role)}
+              onSetSupervisor={(agentId) => void org.setSupervisor(agentId)}
+              onOpen={props.onOpenGroup}
+            />
+          </>
         }
         actions={
           <>

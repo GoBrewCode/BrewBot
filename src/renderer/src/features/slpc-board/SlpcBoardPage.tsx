@@ -2,6 +2,7 @@ import { Show } from "solid-js";
 import { useNavigation } from "../../navigation";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
+import { channelDraftOf, toggleChannelMember } from "../channels/channels-draft";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { useUsage } from "../usage/usage-context";
@@ -23,7 +24,19 @@ export function SlpcBoardPage(props: { serverId: string }) {
     return slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
   };
   const initialFilter = usage.takeSlpcBoardFilter();
-  const groups = () => channels.state.channels.map((channel) => ({ id: channel.id, name: channel.name }));
+  const groups = () =>
+    channels.state.channels.map((channel) => ({
+      id: channel.id,
+      name: channel.name,
+      ...(channel.archived ? {} : { memberIds: channel.members.map((member) => member.agentId) }),
+    }));
+  const joinChannel = async (channelId: string, agentId: string) => {
+    const channel = channels.state.channels.find((item) => item.id === channelId);
+    if (!channel) return false;
+    const draft = channelDraftOf(channel);
+    toggleChannelMember(draft, agentId, true);
+    return channels.command({ type: "save", operationId: crypto.randomUUID(), channelId, draft, update: true });
+  };
   const openGroup = (channelId: string) => {
     windowPage.showAgents();
     void channels.open(channelId);
@@ -49,6 +62,7 @@ export function SlpcBoardPage(props: { serverId: string }) {
           groups={groups()}
           onOpenGroup={openGroup}
           onOpenTask={openTask}
+          onJoinChannel={joinChannel}
           initialFilter={initialFilter}
           onNewChannel={channels.create}
         />

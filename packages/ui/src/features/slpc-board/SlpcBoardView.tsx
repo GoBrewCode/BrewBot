@@ -51,6 +51,7 @@ export interface SlpcBoardViewProps {
   plan?: JSX.Element;
   detail?: JSX.Element;
   team?: JSX.Element;
+  orgChart?: JSX.Element;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
@@ -79,6 +80,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
         <nav class="slpc-view-switch" aria-label={t("slpcBoard.view.label")}>
           {viewButton("list", t("slpcBoard.view.list"))}
           {viewButton("board", t("slpcBoard.view.board"))}
+          {viewButton("team", t("slpcBoard.view.team"))}
         </nav>
         <Show when={props.actions}>{(actions) => <div class="slpc-top-tools">{actions()}</div>}</Show>
       </header>
@@ -91,8 +93,8 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
               onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
             />
           </Show>
-          {props.team}
-          <Show when={!firstUse()}>
+          <Show when={viewMode() !== "team"}>{props.team}</Show>
+          <Show when={!firstUse() && viewMode() !== "team"}>
             <SlpcStateCounts
               stateCounts={props.stateCounts}
               pendingApproval={props.pendingApproval}
@@ -107,8 +109,9 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
             />
           </Show>
           {props.notice}
-          <Show when={props.plan}>{(plan) => <div class="slpc-plans">{plan()}</div>}</Show>
+          <Show when={viewMode() !== "team" && props.plan}>{(plan) => <div class="slpc-plans">{plan()}</div>}</Show>
           <Switch>
+            <Match when={viewMode() === "team"}>{props.orgChart}</Match>
             <Match when={props.status === "loading"}>
               <p class="slpc-state" role="status">
                 {t("slpcBoard.loading")}

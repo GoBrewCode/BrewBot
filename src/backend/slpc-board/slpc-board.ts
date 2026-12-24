@@ -118,7 +118,7 @@ class SlpcBoard extends Context.Service<
           applyAsAgent: Effect.fn("SlpcBoard.applyAsAgent")(function* (change, caller) {
             if (change.kind === "verdict") {
               yield* attempt(() => botRefusal(store, change, caller));
-              return yield* flow.verdict(change, { name: caller.name, bot: true });
+              return yield* flow.verdict(change, { name: caller.name, agentId: caller.agentId, bot: true });
             }
             const before = yield* attempt(() => beforeEdit(store, change));
             const result = yield* attempt((): SlpcApplyResult => applyAsBot(store, change, caller));

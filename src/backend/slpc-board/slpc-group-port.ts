@@ -1,6 +1,7 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { ChannelTaskState } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
+import { CHANNEL_REPLY_ID_PREFIX } from "../channels/channel-replies";
 import type { ChannelActor, ChannelService } from "../channels/channel-service";
 import { channelResultId } from "../channels/channel-service";
 
@@ -33,6 +34,17 @@ export interface SlpcGroupRequest {
   readonly recipientAgentId: string | null;
 }
 
+export interface SlpcGroupNote {
+  readonly id: string;
+  readonly fromAgentId: string | null;
+  readonly text: string;
+}
+
+interface SlpcGroupResult {
+  readonly taskId: string;
+  readonly text: string;
+}
+
 export interface SlpcGroupPort {
   group(channelId: string): SlpcGroup | null;
   taskForRequest(channelId: string, requestMessageId: string): SlpcGroupTask | null;
@@ -43,10 +55,16 @@ export interface SlpcGroupPort {
   stop(channelId: string, taskId: string, operationId: string): Effect.Effect<void, unknown>;
   cancel(channelId: string, taskId: string, operationId: string): Effect.Effect<void, unknown>;
   say(channelId: string, operationId: string, text: string, recipientAgentId: string): Effect.Effect<void, unknown>;
+  tag(agentId: string): string;
+  personName(): string;
+  resultAfterPerson(channelId: string, agentId: string, time: string): SlpcGroupResult | null;
+  note(channelId: string, note: SlpcGroupNote): Effect.Effect<void, unknown>;
 }
 
+const ANSWER_MESSAGES = 50;
 const SLPC_ROUTINE_ID = "slpc";
 const SLPC_ROUTINE_NAME = "Harness";
+const HARNESS_AUTHOR = { id: "harness", name: SLPC_ROUTINE_NAME };
 
 export function slpcGroupPort(channels: ChannelService, person: () => ChannelActor): SlpcGroupPort {
   const system: ChannelActor = { id: `routine:${SLPC_ROUTINE_ID}`, name: SLPC_ROUTINE_NAME };
@@ -94,8 +112,19 @@ export function slpcGroupPort(channels: ChannelService, person: () => ChannelAct
         .filter((assignment) => assignment.taskId === taskId)
         .sort((left, right) => right.taskRevision - left.taskRevision);
       const result = latest ? channels.store.message(channelId, channelResultId(latest)) : null;
-      if (!result || result.superseded || !result.message.text.trim()) return null;
-      return result.message.text.trim();
+      if (result && !result.superseded && result.message.text.trim()) return result.message.text.trim();
+      const written = channels.store
+        .messages(channelId, undefined, ANSWER_MESSAGES)
+        .findLast(
+          (entry) =>
+            entry.taskId === taskId &&
+            entry.message.turnId === latest?.turnId &&
+            entry.message.author === "assistant" &&
+            entry.message.itemType !== "commentary" &&
+            !entry.id.startsWith(CHANNEL_REPLY_ID_PREFIX) &&
+            !entry.superseded,
+        );
+      return written?.message.text.trim() || null;
     },
     open(channelId, request) {
       return channels
@@ -126,6 +155,32 @@ export function slpcGroupPort(channels: ChannelService, person: () => ChannelAct
     cancel(channelId, taskId, operationId) {
       return channels
         .command({ type: "cancel", operationId, channelId, taskId, recipientAgentId: null }, system)
+        .pipe(Effect.asVoid);
+    },
+    tag: (agentId) => channels.tag(agentId),
+    personName: () => person().name,
+    resultAfterPerson(channelId, agentId, time) {
+      const recent = channels.store
+        .messages(channelId, undefined, ANSWER_MESSAGES)
+        .filter((entry) => entry.message.createdAt > time);
+      const asked = recent.findIndex((entry) => entry.author.kind === "member" && entry.author.id !== system.id);
+      const result = recent.findLast(
+        (entry, index) =>
+          asked >= 0 && index > asked && entry.author.id === agentId && entry.id.startsWith("channel-result-"),
+      );
+      if (!result?.taskId || result.superseded) return null;
+      return { taskId: result.taskId, text: result.message.text };
+    },
+    note(channelId, note) {
+      return channels
+        .postNote({
+          operationId: note.id,
+          messageId: note.id,
+          channelId,
+          author: note.fromAgentId === null ? HARNESS_AUTHOR : channels.agentActorOf(note.fromAgentId),
+          agent: note.fromAgentId !== null,
+          text: note.text,
+        })
         .pipe(Effect.asVoid);
     },
     say(channelId, operationId, text, recipientAgentId) {

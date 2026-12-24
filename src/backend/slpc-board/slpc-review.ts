@@ -15,6 +15,7 @@ export const COMPLETED = "completed: ";
 export const REWORK = "rework ";
 export const QC_PASS = "qc pass: ";
 export const QC_FAIL = "qc fail: ";
+export const QC_DEFECT = "qc defect";
 export const QC_NO_VERDICT = "qc no verdict: ";
 
 const REQUIREMENT_ID = /(?<![A-Za-z0-9_-])R-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+(?![A-Za-z0-9_])/gu;

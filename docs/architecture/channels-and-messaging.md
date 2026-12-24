@@ -500,8 +500,11 @@ channel controls still accepts only a stopped or failed run. On desktop, each ro
 waiting-for-subtasks list above the composer has Stop, which sends the `stop` command for that
 subtask. Its stopped-task card then offers Continue, Reassign and Cancel.
 
-Members can reply to each other (#4847). `channel_reply` takes the id of a message of another member
-and a short text (`CHANNEL_REPLY_CHARACTERS`). It posts the text in the shared chat as a reply to
+Members can tag and ask each other (#4847). `channel_reply` takes a short text
+(`CHANNEL_REPLY_CHARACTERS`) and the id of a message of another member, or `recipientAgentId` to ask a
+member that wrote nothing. The text starts with a structured mention of that member. A final answer that
+tags a member at the start of a line does the same when the turn ends (`#askTaggedMembers`), within the
+same `CHANNEL_REPLY_LIMIT`; `channel_result` with such a tag is refused, so that the model asks first. It posts the text in the shared chat as a reply to
 that message (`replyToMessageId`), and gives the author of that message one turn to answer: a child
 task of the caller's task, with the reply as its request and instruction. The caller waits for it
 as for `channel_assign`: the child is in `dependencies`, so the caller's turn ends `waiting` and the
