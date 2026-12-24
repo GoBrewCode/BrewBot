@@ -1711,6 +1711,60 @@ describe("R-FLOW-08 end to end with escalation", () => {
   });
 });
 
+describe("an item with child items", () => {
+  async function parentAndChild() {
+    const board = await openBoard();
+    await withRoles(board);
+    const parent = make("Task", "Parent", "bot-peer", "R-PARENT-01 the whole works");
+    const child = store().create({ type: "Task", title: "Child", channelId: GROUP, parentId: parent.id }, "you");
+    await approveOne(board, parent.id);
+    await approveOne(board, child.id);
+    return { board, parent, child };
+  }
+
+  it("waits for its children: no QC task and no lost round, then one new task finishes it", async () => {
+    const { board, parent, child } = await parentAndChild();
+    await finishRoot(board, parent.id, "waiting for the child");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, parent.id)).state).toBe("Active");
+    expect(groups.tasksFor("bot-qc")).toHaveLength(0);
+    expect(countNotes(await notesOf(board, parent.id), "waits for its child items: ")).toBe(1);
+
+    await finishRoot(board, child.id, "done");
+    await verdict(board, child.id, "pass", "checked");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "transition", itemId: child.id, state: "Closed" }, bot("bot-lead")),
+    );
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    const last = groups.tasksFor("bot-peer").at(-1);
+    expect(groups.tasksFor("bot-peer")).toHaveLength(3);
+    expect(last?.instruction).toContain("Rework round 1 of 3: The child items are finished.");
+
+    await finishRoot(board, parent.id, "R-PARENT-01 checked");
+    expect((await itemOf(board, parent.id)).state).toBe("Resolved");
+  });
+
+  it("continues when the last open child is deleted", async () => {
+    const { board, parent, child } = await parentAndChild();
+    await finishRoot(board, parent.id, "waiting for the child");
+    await Effect.runPromise(board.deleteItem(child.id));
+
+    expect(groups.tasksFor("bot-peer").at(-1)?.instruction).toContain("The child items are finished.");
+  });
+
+  it("refuses a bot that resolves it too early, and lets a person decide", async () => {
+    const { board, parent } = await parentAndChild();
+    const resolve = { kind: "transition", itemId: parent.id, state: "Resolved" } as const;
+
+    expect(await codeOf(board.applyAsAgent(resolve, bot("bot-lead")))).toBe("error.slpc.openChildren");
+    expect((await itemOf(board, parent.id)).state).toBe("Active");
+    await Effect.runPromise(board.apply(resolve, "you"));
+    expect((await itemOf(board, parent.id)).state).toBe("Resolved");
+  });
+});
+
 describe("auto accept of a channel", () => {
   const create = (board: SlpcBoardHandle, title: string, caller: SlpcAgentCaller, parentId?: number) =>
     Effect.runPromise(

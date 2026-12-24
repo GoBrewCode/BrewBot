@@ -3,20 +3,26 @@ import {
   type AgentApproval,
   type AgentEvent,
   type BrowserTakeoverRequest,
+  type ChannelMessage,
   type CreditsHoldAction,
   channelBrowserAgent,
+  type SlpcState,
 } from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
 import { channelLimitWaits } from "@brewbot/team-client/channel-limit-waits";
 import type { AgentMessage } from "@brewbot/ui/data";
+import { WorkThreadRow } from "@brewbot/ui/features/channels/WorkThread";
+import type { ChatMessageAuthor } from "@brewbot/ui/features/conversation/ChatMessageRow";
 import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRail";
 import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
 import { useText } from "@brewbot/ui/text";
-import { createEffect, createMemo } from "solid-js";
+import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { agentMessagesEqual } from "../../app-message-projection";
 import { channelAwaitingReplies } from "../../awaiting-replies";
 import type {
   AgentSettingsRequest,
   ConversationChannelSource,
+  ConversationProps,
   PromptAnswerOptions,
   SendMessageResult,
 } from "../conversation/conversation-types";
@@ -30,6 +36,7 @@ import {
   type ChannelRoutineHost,
   ChannelSettingsPane,
 } from "./ChannelConversationParts";
+import { ChannelWorkThreadPane } from "./ChannelWorkThread";
 import {
   activeChannelRuns,
   channelApproval,
@@ -44,6 +51,7 @@ import {
   sentChannelMessageId,
   waitingChannelPrompt,
 } from "./channel-conversation-rows";
+import { channelWorkThreads, workThreadRowId } from "./channel-work-threads";
 import { useChannels } from "./channels-context";
 
 export interface ChannelConversationEnvironment {
@@ -57,6 +65,18 @@ export interface ChannelConversationEnvironment {
   pausedAgentIds: () => ReadonlySet<string>;
   usageLimits?: () => Readonly<Record<string, number | null>>;
   usageLimitCardAgentId?: () => string | undefined;
+  workItems?: () => ReadonlyMap<number, { title: string; state: SlpcState }>;
+  messageFocusRequest: () => ConversationProps["messageFocusRequest"];
+}
+
+const MIN_ROWS = 20;
+const MAX_OLDER_PAGES = 20;
+
+function workResult(entries: readonly ChannelMessage[]): string {
+  const answer = entries.findLast(
+    (entry) => entry.author.kind === "agent" && entry.message.itemType !== "commentary" && entry.message.text.trim(),
+  );
+  return answer ? markdownPreviewText(answer.message.text) : "";
 }
 
 export function createChannelConversation(env: ChannelConversationEnvironment) {
@@ -91,6 +111,28 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
   };
 
   const entries = createMemo(() => page()?.messages.filter(channelMessageHasContent) ?? []);
+  const [shownAgentId, setShownAgentId] = createSignal<string | null>(null);
+  const work = createMemo(() => channelWorkThreads(entries(), page()?.tasks ?? [], shownAgentId()));
+  const workTitle = (itemId: number) =>
+    env.workItems?.().get(itemId)?.title ?? work().threads.get(itemId)?.title ?? null;
+  const workAgents = createMemo(() => {
+    const ids = new Set(
+      [...work().threads.values()].flatMap((thread) => thread.steps.flatMap((step) => step.agentId ?? [])),
+    );
+    return channels.agents().filter((agent) => ids.has(agent.id));
+  });
+  let olderPages = 0;
+  createEffect(
+    () => {
+      const cursor = page()?.olderCursor ?? null;
+      return cursor !== null && work().threads.size > 0 && work().main.length < MIN_ROWS ? cursor : null;
+    },
+    (cursor) => {
+      if (cursor === null || olderPages >= MAX_OLDER_PAGES) return;
+      olderPages += 1;
+      void channels.loadOlder();
+    },
+  );
   const limitWaits = createMemo(() => {
     const current = page();
     if (!current) return [];
@@ -108,7 +150,7 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     const current = page();
     if (!current) return [];
     const next = new Map<string, AgentMessage>();
-    const mappedRows = channelConversationRows(entries(), current.tasks, sourceText);
+    const mappedRows = channelConversationRows(work().main, current.tasks, sourceText);
     const lastKnown = mappedRows.findLastIndex((mapped) => rowsById.has(mapped.id));
     const rows = mappedRows.map((mapped, index) => {
       const known = rowsById.get(mapped.id);
@@ -126,7 +168,7 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
   const stoppedTurns = new Set<string>();
   const workingTurns = createMemo(() => {
     const current = page();
-    return current ? channelWorkingTurns(current, stoppedTurns) : [];
+    return current ? channelWorkingTurns({ ...current, messages: work().main }, stoppedTurns) : [];
   });
 
   const waiting = createMemo(() => {
@@ -177,15 +219,43 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
 
   const selected = () => channels.state.selectedId === channelId;
   const settingsOpen = () => channels.state.editing === "settings" && selected();
+  const [threadItem, setThreadItem] = createSignal<number | null>(null);
+  const [threadOpens, setThreadOpens] = createSignal(0);
+  const openThread = (itemId: number) => {
+    setThreadItem(itemId);
+    setThreadOpens((count) => count + 1);
+  };
   let settingsNonce = 0;
+  let seenThreadOpens = 0;
   const settingsRequest = createMemo<AgentSettingsRequest | null>((previous) => {
-    if (!settingsOpen()) return previous ?? null;
+    const opens = threadOpens();
+    if (!settingsOpen() && opens === seenThreadOpens) return previous ?? null;
+    seenThreadOpens = opens;
     settingsNonce += 1;
     return { agentId: channelId, nonce: settingsNonce };
   });
   createEffect(settingsOpen, (requested) => {
-    if (requested) channels.closeEditor();
+    if (!requested) return;
+    setThreadItem(null);
+    channels.closeEditor();
   });
+  const messageFocusRequest = createMemo<ConversationProps["messageFocusRequest"]>((previous) => {
+    const request = env.messageFocusRequest();
+    const itemId = request ? work().itemOf(request.messageId) : undefined;
+    if (!request || itemId === undefined) return request;
+    const messageId = workThreadRowId(itemId);
+    return previous?.nonce === request.nonce && previous.messageId === messageId ? previous : { ...request, messageId };
+  });
+  createEffect(
+    () => {
+      const request = env.messageFocusRequest();
+      const itemId = request ? work().itemOf(request.messageId) : undefined;
+      return itemId === undefined ? null : `${request?.nonce}:${itemId}`;
+    },
+    (target) => {
+      if (target !== null) openThread(Number(target.split(":")[1]));
+    },
+  );
 
   async function sendMessage(
     body: string,
@@ -251,21 +321,23 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     }
   }
 
+  const author = (message: AgentMessage): ChatMessageAuthor => {
+    const id = message.senderAgentId ?? "";
+    return {
+      kind: "agent",
+      name: agentName(id),
+      agent: channels.agents().find((candidate) => candidate.id === id),
+      avatarSeed: id,
+    };
+  };
+
   const source: ConversationChannelSource = {
     id: channelId,
     loading: () => selected() && channels.state.loading,
     name: () => page()?.channel.name ?? summary()?.name ?? "",
     readOnly,
     ownMessage: ownRow,
-    author: (message) => {
-      const id = message.senderAgentId ?? "";
-      return {
-        kind: "agent",
-        name: agentName(id),
-        agent: channels.agents().find((candidate) => candidate.id === id),
-        avatarSeed: id,
-      };
-    },
+    author,
     workers: () => {
       const current = page();
       return current
@@ -300,15 +372,68 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     },
     replyView,
     voiceAgent,
-    HeaderTitle: (props) => <ChannelHeaderTitle channelId={channelId} onOpenSettings={props.onOpenSettings} />,
-    SettingsPane: (props) => (
-      <ChannelSettingsPane
+    HeaderTitle: (props) => (
+      <ChannelHeaderTitle
         channelId={channelId}
-        routines={env.routines}
-        maxWidth={props.maxWidth}
-        onWidthChange={props.onWidthChange}
-        onClose={props.onClose}
+        onOpenSettings={() => {
+          setThreadItem(null);
+          props.onOpenSettings();
+        }}
       />
+    ),
+    SettingsPane: (props) => (
+      <Show
+        when={threadItem()}
+        fallback={
+          <ChannelSettingsPane
+            channelId={channelId}
+            routines={env.routines}
+            maxWidth={props.maxWidth}
+            onWidthChange={props.onWidthChange}
+            onClose={props.onClose}
+          />
+        }
+      >
+        {(itemId) => (
+          <ChannelWorkThreadPane
+            itemId={itemId()}
+            title={workTitle(itemId())}
+            entries={work().threads.get(itemId())?.entries ?? []}
+            steps={work().threads.get(itemId())?.steps ?? []}
+            tasks={page()?.tasks ?? []}
+            agents={channels.agents()}
+            author={author}
+            maxWidth={props.maxWidth}
+            onWidthChange={props.onWidthChange}
+            onClose={props.onClose}
+          />
+        )}
+      </Show>
+    ),
+    paneTitle: () => {
+      const itemId = threadItem();
+      return itemId === null ? undefined : `#${itemId} ${workTitle(itemId) ?? ""}`.trim();
+    },
+    onPaneClosed: () => setThreadItem(null),
+    WorkThread: (props) => (
+      <Show when={work().threads.get(props.itemId)}>
+        {(thread) => (
+          <Show when={thread().steps.at(-1)}>
+            {(step) => (
+              <WorkThreadRow
+                itemId={props.itemId}
+                title={workTitle(props.itemId)}
+                state={env.workItems?.().get(props.itemId)?.state}
+                step={step()}
+                result={workResult(thread().entries)}
+                open={threadItem() === props.itemId}
+                agents={channels.agents()}
+                onOpen={() => openThread(props.itemId)}
+              />
+            )}
+          </Show>
+        )}
+      </Show>
     ),
     AboveComposer: () => <ChannelAboveComposer channelId={channelId} limitWaits={limitWaits} />,
     MessageStatus: (props) => (
@@ -332,7 +457,15 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     loaded: () => page() !== null,
     messages,
     unreadCount,
-    firstUnreadMessageId: () => firstUnreadChannelMessageId(entries(), unreadCount(), env.isOwnSender),
+    firstUnreadMessageId: () => {
+      const messageId = firstUnreadChannelMessageId(entries(), unreadCount(), env.isOwnSender);
+      const itemId = messageId === null ? undefined : work().itemOf(messageId);
+      return itemId === undefined ? messageId : workThreadRowId(itemId);
+    },
+    messageFocusRequest,
+    workAgents,
+    shownAgentId,
+    showAgent: setShownAgentId,
     hasOlder: () => Boolean(page()?.olderCursor),
     unloadedHistory: () => unloadedHistory(page()),
     mentionAgents: () => {

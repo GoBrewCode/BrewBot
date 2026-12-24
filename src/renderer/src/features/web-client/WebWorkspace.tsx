@@ -296,6 +296,7 @@ import { createFollowUps } from "../follow-ups/FollowUps";
 import "katex/contrib/copy-tex";
 import "../../selection-copy";
 import type { CreationPreference } from "@brewbot/ui/features/agents/agent-creation-model";
+import { WorkThreadFilter } from "@brewbot/ui/features/channels/WorkThread";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";
 import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app-message-projection";
@@ -4796,13 +4797,25 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       prompts: () => workspace.state.prompts,
                       pausedAgentIds,
                       usageLimits: () => (usageLimitsShown() ? (hostUsageLimits()?.usageLimits() ?? {}) : {}),
+                      messageFocusRequest,
                     });
                     return (
                       <Conversation
                         runtime={runtime}
                         appSettingOpener={webSettingOpener}
                         channel={channelView.source}
-                        notice={<ChannelErrorNotice />}
+                        notice={
+                          <>
+                            <ChannelErrorNotice />
+                            <Show when={channelView.workAgents().length > 0}>
+                              <WorkThreadFilter
+                                agents={channelView.workAgents()}
+                                value={channelView.shownAgentId()}
+                                onChange={channelView.showAgent}
+                              />
+                            </Show>
+                          </>
+                        }
                         connectors={connectors}
                         onOpenMarketplaceApp={openSuggestedApp}
                         agentStatus={workspace.state.status === "online" ? providerAdmin.status() : CONNECTING_STATUS}
@@ -4821,7 +4834,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         mcpSettingsOpen={marketplaceOpen()}
                         globalOverlayOpen={joinOpen() || serverSettings.state.open || searchOpen() || marketplaceOpen()}
                         settingsRequest={channelView.settingsRequest()}
-                        messageFocusRequest={messageFocusRequest()}
+                        messageFocusRequest={channelView.messageFocusRequest()}
                         queue={undefined}
                         browserRuntime={workspace.runtime.browser}
                         browserTabs={workspace.state.browserTabs}

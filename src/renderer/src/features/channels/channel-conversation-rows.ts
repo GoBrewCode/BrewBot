@@ -14,6 +14,7 @@ import {
 import type { AgentMessage, AgentProfile } from "@brewbot/ui/data";
 import type { ChannelWorker } from "@brewbot/ui/features/channels/ChannelActivityIndicator";
 import { toAgentMessage, toAgentMessages } from "../../app-message-projection";
+import { workThreadRow } from "./channel-work-threads";
 
 export function channelMessageHasContent(entry: ChannelMessage): boolean {
   return Boolean(entry.message.text.trim() || entry.message.attachments?.length || entry.message.questionPrompt);
@@ -70,7 +71,9 @@ export function channelConversationRows(
     undefined,
     (message, index) => {
       const entry = entries[index];
-      return entry ? channelRoutineRow(channelConversationMessage(entry), entry, tasks) : toAgentMessage(message);
+      return entry
+        ? workThreadRow(entry, channelRoutineRow(channelConversationMessage(entry), entry, tasks))
+        : toAgentMessage(message);
     },
   );
   const turnAuthors = new Map<string, string>();

@@ -1,0 +1,74 @@
+.work-thread-row {
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  text-align: start;
+  white-space: normal;
+}
+.work-thread-row > .agent-avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.work-thread-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: var(--brewbot-space-0-5);
+}
+.work-thread-title,
+.work-thread-result {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-thread-title {
+  color: var(--brewbot-text-primary);
+}
+.work-thread-status,
+.work-step-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-1-5);
+}
+.work-thread-status,
+.work-thread-result {
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+  font-weight: 400;
+}
+.work-thread-row > :is([data-slot="badge"], .work-thread-chevron) {
+  flex: none;
+}
+.work-thread-filter {
+  min-width: 0;
+  flex: none;
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--brewbot-border);
+}
+.work-step-heading {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-sm);
+  font-weight: 500;
+}
+.work-thread-steps {
+  display: grid;
+  min-width: 0;
+  gap: var(--brewbot-space-3);
+}
+.work-thread-steps > :not(:first-child):has(> .work-step-heading) {
+  padding-top: var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+}
+.work-thread-name {
+  margin: 0 0 var(--brewbot-space-4);
+  color: var(--brewbot-text-primary);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

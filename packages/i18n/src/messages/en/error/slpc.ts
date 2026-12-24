@@ -18,6 +18,8 @@ export const messages = defineMessages("error.slpc", {
   "error.slpc.notVerified":
     "This work item has not passed QC in its current round, so a bot cannot close it. Ask the QC member to check it, or ask a person to close it.",
   "error.slpc.notResolved": "This work item is not Resolved, so QC cannot record a verdict on it now.",
+  "error.slpc.openChildren":
+    "This work item still has child items that are not Closed or Removed. Finish them first. The app then opens a task to finish this item.",
   "error.slpc.needsPerson": "A person must decide how this blocked work item goes on.",
   "error.slpc.verdict":
     "A different verdict is already recorded for this round of the work item. Ask a person to decide.",

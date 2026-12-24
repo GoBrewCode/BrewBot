@@ -229,6 +229,9 @@ function botRefusal(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCalle
     closeGate: closeGateOf(store, change, target, roles),
   });
   if (refusal !== null) throw new SlpcStoreError(refusal, refusal);
+  if (change.kind === "transition" && change.state === "Resolved" && store.openChildren(change.itemId).length > 0) {
+    throw new SlpcStoreError("error.slpc.openChildren", "error.slpc.openChildren");
+  }
 }
 
 function applyAsBot(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCaller): SlpcApplyResult {

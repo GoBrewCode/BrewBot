@@ -118,6 +118,10 @@ function pathTo(type: SlpcType, from: SlpcState, to: SlpcState): SlpcState[] | n
   return null;
 }
 
+function itemNumbers(ids: readonly number[]): string {
+  return ids.map((id) => `#${id}`).join(", ");
+}
+
 function taskName(item: SlpcWorkItem): string {
   return `#${item.id} ${item.title}`;
 }
@@ -364,6 +368,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       store.note(item.id, SYSTEM_ACTOR, "updated", recordedAnswer(answer));
       store.setDispatch(item.id, task.id, task.state);
       if (item.goal) return false;
+      const open = store.openChildren(item.id);
+      if (open.length > 0) {
+        store.note(item.id, SYSTEM_ACTOR, "updated", `waits for its child items: ${itemNumbers(open)}`);
+        return false;
+      }
       const missing = missingRequirements(item.acceptanceCriteria, answer ?? "");
       if (missing.length > 0) return reworkOrEscalate(item.id, `The result does not name ${missing.join(", ")}.`);
       moveIfAllowed(item.id, "Resolved");
@@ -495,6 +504,33 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       deps.changed();
     }).pipe(report);
 
+  const continueAfterChildren = (itemId: number): boolean => {
+    const detail = store.getItem(itemId);
+    const item = detail?.item;
+    if (!item || item.goal || item.approvedAt === null || item.channelId === null) return false;
+    if (item.state !== "Active" || item.taskOutcome !== "completed") return false;
+    if (store.openChildren(itemId).length > 0) return false;
+    store.setDispatch(itemId, null, null);
+    store.note(
+      itemId,
+      SYSTEM_ACTOR,
+      "updated",
+      `${REWORK}${roundOf(detail.activity)}: The child items are finished. Check their results, and finish this item now.`,
+    );
+    return true;
+  };
+
+  const childFinished = (parentId: number): Effect.Effect<void, SlpcBoardError> =>
+    Effect.gen(function* () {
+      const continued = yield* attempt(() =>
+        withTransaction(deps.db, () => {
+          closeGoalIfDone(parentId);
+          return continueAfterChildren(parentId);
+        }),
+      );
+      if (continued) yield* dispatch(parentId);
+    });
+
   const closeGoalIfDone = (goalId: number): void => {
     const goal = read(goalId);
     if (goal === null || !goal.goal || goal.state !== "Active") return;
@@ -519,9 +555,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       yield* noteQcWithoutVerdict(channelId);
       for (const item of yield* attempt(() => store.groupItems(channelId))) {
         if (item.state === "Resolved") yield* openLeadTask(item.id);
-        if (item.goal && item.state === "Active") {
-          yield* attempt(() => withTransaction(deps.db, () => closeGoalIfDone(item.id)));
-        }
+        if (item.state === "Active") yield* childFinished(item.id);
       }
     }).pipe(report);
 
@@ -682,7 +716,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       if (before.rootTaskId !== null && before.channelId !== null)
         yield* cancelTask(before.channelId, before.rootTaskId);
       const parent = before.parentId;
-      if (parent !== null) yield* attempt(() => withTransaction(deps.db, () => closeGoalIfDone(parent)));
+      if (parent !== null) yield* childFinished(parent);
       deps.changed();
       return result;
     });
@@ -707,6 +741,8 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         if (item.rootTaskId !== null) yield* cancelTask(item.channelId, item.rootTaskId);
         if (item.qcTaskId !== null) yield* cancelTask(item.channelId, item.qcTaskId);
       }
+      const parent = doomed.find((item) => item.id === itemId)?.parentId ?? null;
+      if (parent !== null) yield* childFinished(parent);
       deps.changed();
       return { itemId: null, item: null };
     });
@@ -906,7 +942,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
       const parent = after.parentId;
       if (parent !== null && before.state !== after.state && (after.state === "Closed" || after.state === "Removed")) {
-        yield* attempt(() => withTransaction(deps.db, () => closeGoalIfDone(parent)));
+        yield* childFinished(parent);
       }
     }).pipe(report);
 

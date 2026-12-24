@@ -1142,6 +1142,7 @@ function markerLabel(
   )
     return sourceText(marker.text);
   if (marker.kind === "context-reset") return t("chat.marker.contextReset");
+  if (marker.kind === "work-thread") return t("channel.work.thread");
   if (marker.kind === "marketplace-suggestion") return t("chat.marker.marketplaceSuggestion");
   if (marker.kind === "setting-link") return t("chat.marker.settingLink");
   if (marker.kind === "google-apps-stop")
@@ -1230,6 +1231,7 @@ function markerAccessibleLabel(
   if (
     marker.kind === "unavailable" ||
     marker.kind === "context-reset" ||
+    marker.kind === "work-thread" ||
     marker.kind === "marketplace-suggestion" ||
     marker.kind === "setting-link" ||
     marker.kind === "google-apps-stop" ||
