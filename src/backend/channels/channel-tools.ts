@@ -60,9 +60,10 @@ export const CHANNEL_TOOL_DEFINITIONS: readonly { name: string; description: str
   },
   {
     name: "channel_reply",
-    description: `Reply in the shared chat to a message of another channel member, in a short message, when you must ask it a question, agree on something with it, or correct it before you can finish. That member gets one turn to answer, and you continue this task with its answer: end your turn after the call. Use channel_assign for work. A request allows ${CHANNEL_REPLY_LIMIT} member replies, and none after your result. Do not reply only to thank or acknowledge, or when you can answer the person without it.`,
+    description: `Tag another channel member in the shared chat with a short message, when you must ask it a question, agree on something with it, or correct it before you can finish. Give messageId to answer one of its messages, or recipientAgentId to ask it anything. BrewBot adds the @name. That member gets one turn to answer, and you continue this task with its answer: end your turn after the call. Use channel_assign for work. A request allows ${CHANNEL_REPLY_LIMIT} member replies, and none after your result. Do not reply only to thank or acknowledge, or when you can answer the person without it.`,
     shape: {
-      messageId: z.string().min(1).max(INPUT_LIMITS.identifier),
+      messageId: z.string().min(1).max(INPUT_LIMITS.identifier).optional(),
+      recipientAgentId: z.string().min(1).max(INPUT_LIMITS.identifier).optional(),
       text: z.string().min(1).max(CHANNEL_REPLY_CHARACTERS),
     },
   },

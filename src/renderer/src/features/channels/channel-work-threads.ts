@@ -4,12 +4,16 @@ import {
   type ChannelTask,
   type ChannelTaskState,
 } from "@brewbot/contracts/ipc";
+import { markdownPreviewText } from "@brewbot/contracts/markdown-preview-text";
 import type { AgentMessage } from "@brewbot/ui/data";
 import type { WorkStep, WorkStepKind, WorkStepState } from "@brewbot/ui/features/channels/WorkThread";
+import { chatSearchOpensMessage, chatSearchSnippet } from "../conversation/chat-search";
 
 const STEP_ID = /^slpc-(dispatch|rework|qc|lead):(\d+):/u;
+const HANDOFF_ID = /^slpc-(step|note):(\d+):/u;
 const STEP_NAME = /^(?:QC |Lead )?#\d+ /u;
 const ROUND = /^Rework round (\d+) of \d+:/mu;
+const MAX_MATCHES = 5;
 const ROW_ID = /^work-thread:(\d+)$/u;
 
 const STEP_KIND: Readonly<Record<string, WorkStepKind>> = { dispatch: "work", rework: "work", qc: "qc", lead: "lead" };
@@ -72,7 +76,25 @@ export function channelWorkThreads(
   const items = new Map<string, number>();
   const rowBefore = new Map<string, number>();
   const plain: ChannelMessage[] = [];
+  const placeRow = (itemId: number, entryId: string) => {
+    const previous = lastStep.get(itemId);
+    if (previous !== undefined) rowBefore.delete(previous);
+    lastStep.set(itemId, entryId);
+    rowBefore.set(entryId, itemId);
+  };
   for (const entry of entries) {
+    const handoff = HANDOFF_ID.exec(entry.id);
+    const handoffThread = handoff ? threads.get(Number(handoff[2])) : undefined;
+    if (handoff && handoffThread) {
+      if (handoff[1] === "step") {
+        handoffThread.entries.push(entry);
+        items.set(entry.id, handoffThread.itemId);
+      } else {
+        plain.push(entry);
+        placeRow(handoffThread.itemId, entry.id);
+      }
+      continue;
+    }
     const root = rootOf(entry);
     const requestId = STEP_ID.test(entry.id) ? entry.id : (root?.requestMessageId ?? "");
     const match = STEP_ID.exec(requestId);
@@ -98,24 +120,36 @@ export function channelWorkThreads(
       agentId: root?.ownerAgentId ?? null,
       round: round ? Number(round) : kind === "work" ? null : (thread.steps.at(-1)?.round ?? null),
     });
-    const previous = lastStep.get(itemId);
-    if (previous !== undefined) rowBefore.delete(previous);
-    lastStep.set(itemId, entry.id);
-    rowBefore.set(entry.id, itemId);
+    placeRow(itemId, entry.id);
   }
   const kept = new Set(plain.map((entry) => entry.id));
   const main = entries.flatMap((entry): ChannelMessage[] => {
     const itemId = rowBefore.get(entry.id);
-    if (itemId !== undefined) {
-      const shown = agentId === null || threads.get(itemId)?.steps.some((step) => step.agentId === agentId);
-      return shown ? [{ ...entry, id: workThreadRowId(itemId) }] : [];
-    }
-    if (!kept.has(entry.id)) return [];
+    const shown =
+      itemId !== undefined && (agentId === null || threads.get(itemId)?.steps.some((step) => step.agentId === agentId));
+    const row = shown ? [{ ...entry, id: workThreadRowId(itemId) }] : [];
+    if (!kept.has(entry.id)) return row;
     return agentId === null || writtenByPerson(entry) || asksPerson(entry) || entry.author.id === agentId
-      ? [entry]
-      : [];
+      ? [...row, entry]
+      : row;
   });
   return { threads, main, itemOf: (messageId) => items.get(messageId) };
+}
+
+export function workThreadMatches(
+  thread: Pick<WorkThread, "entries" | "steps">,
+  query: string,
+): { id: string; text: string }[] {
+  if (!query.trim()) return [];
+  const matches: { id: string; text: string }[] = [];
+  for (const entry of thread.entries) {
+    if (matches.length === MAX_MATCHES) break;
+    if (entry.message.itemType === "commentary" || thread.steps.some((step) => step.id === entry.id)) continue;
+    if (!chatSearchOpensMessage(entry.message.text, query)) continue;
+    const text = chatSearchSnippet(markdownPreviewText(entry.message.text), query);
+    if (text !== null) matches.push({ id: entry.id, text });
+  }
+  return matches;
 }
 
 export function workThreadRow(entry: ChannelMessage, row: AgentMessage): AgentMessage {

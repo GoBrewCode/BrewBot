@@ -28,6 +28,7 @@ export type SlpcBoardStatus = "loading" | "ready" | "error";
 export interface SlpcGroupChoice {
   id: string;
   name: string;
+  memberIds?: readonly string[];
 }
 
 export type SlpcTone = "neutral" | "info" | "success" | "warning" | "danger" | "primary";
@@ -402,4 +403,4 @@ export function moveCard(
   });
 }
 
-export type SlpcViewMode = "list" | "board";
+export type SlpcViewMode = "list" | "board" | "team";

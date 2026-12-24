@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
-import { chatTagReferences, leadingAddress } from "@brewbot/contracts/chat-tag-references";
+import { chatTagReferences, leadingAddress, serializeChatTagReference } from "@brewbot/contracts/chat-tag-references";
 import { isNarrationItemId } from "@brewbot/contracts/conversation-narration";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
@@ -91,7 +91,15 @@ import {
   PERSON_REQUEST_REQUIRED,
   requestPerson,
 } from "./channel-management";
-import { CHANNEL_REPLY_ID_PREFIX, channelReplyExpectedResult, checkChannelReply, isReplyTask } from "./channel-replies";
+import {
+  CHANNEL_REPLY_CHARACTERS,
+  CHANNEL_REPLY_ID_PREFIX,
+  CHANNEL_REPLY_LIMIT,
+  channelReplyExpectedResult,
+  checkChannelReply,
+  isReplyTask,
+  requestReplyCount,
+} from "./channel-replies";
 import { type ChannelAssignment, type ChannelContext, ChannelStore } from "./channel-store";
 
 const logger = createBrewBotLogger("channel-service");
@@ -348,7 +356,14 @@ export class ChannelService {
 
   readonly postNote = Effect.fn("ChannelService.postNote")(function* (
     this: ChannelService,
-    input: { operationId: string; channelId: string; author: { id: string; name: string }; text: string },
+    input: {
+      operationId: string;
+      channelId: string;
+      author: { id: string; name: string };
+      text: string;
+      agent?: boolean;
+      messageId?: string;
+    },
   ) {
     let result: "posted" | "missing" | "archived" = "posted";
     yield* this.#serialize(
@@ -365,8 +380,10 @@ export class ChannelService {
           result = "archived";
           return;
         }
-        const author = { kind: "coordinator" as const, ...input.author };
-        this.store.update(channel, { messages: [this.message(channel.id, null, author, input.text)] }, operationId);
+        const author = { kind: input.agent ? ("agent" as const) : ("coordinator" as const), ...input.author };
+        const note = this.message(channel.id, null, author, input.text, input.messageId);
+        if (input.agent) note.message.author = "assistant";
+        this.store.update(channel, { messages: [note] }, operationId);
         this.publish(channel.id);
       }),
     );
@@ -1463,6 +1480,92 @@ export class ChannelService {
       typed = rest.slice(1 + longest).replace(/^(?:[\s,&]|and\b)*/iu, "");
     }
     return found;
+  }
+
+  agentActorOf(agentId: string): { id: string; name: string } {
+    return { id: agentId, name: this.memberName(agentId) };
+  }
+
+  tag(agentId: string): string {
+    return serializeChatTagReference("agent", this.memberName(agentId), agentId);
+  }
+
+  #memberNamed(channel: Channel, value: unknown): string | null {
+    if (!isString(value)) return null;
+    const name = value.trim().replace(/^@/u, "").toLowerCase();
+    const members = this.eligibleMembers(channel);
+    const named = members.filter((id) => this.memberName(id).trim().toLowerCase() === name);
+    return members.find((id) => id === value.trim()) ?? (named.length === 1 ? (named[0] ?? null) : null);
+  }
+
+  #taggedMembers(channel: Channel, text: string, senderAgentId: string): { agentId: string; text: string }[] {
+    const lines = text.split("\n");
+    const starts = lines.flatMap((line, index) => {
+      const ids = this.namedAgents(channel.id, line).filter((id) => id !== senderAgentId);
+      return ids.length > 0 ? [{ index, ids }] : [];
+    });
+    const seen = new Set<string>();
+    return starts.flatMap(({ index, ids }, position) => {
+      const part = lines
+        .slice(index, starts[position + 1]?.index)
+        .join("\n")
+        .trim();
+      return ids.flatMap((agentId) => {
+        if (seen.has(agentId)) return [];
+        seen.add(agentId);
+        return [{ agentId, text: part.slice(0, CHANNEL_REPLY_CHARACTERS) }];
+      });
+    });
+  }
+
+  #askMember(
+    task: ChannelTask,
+    turnId: string,
+    agentId: string,
+    recipientAgentId: string,
+    text: string,
+    targetId: string | null,
+  ): { reply: ChannelMessage; answer: ChannelTask } {
+    const sender = { kind: "agent" as const, id: agentId, name: this.memberName(agentId) };
+    const tagged = this.#typedAddress([recipientAgentId], text).length > 0;
+    const body = tagged ? text.slice(1 + this.memberName(recipientAgentId).trim().length).trimStart() : text;
+    const alreadyLinked = leadingAddress(text).mentions.some((mention) => mention.id === recipientAgentId);
+    const reply = this.message(
+      task.channelId,
+      task.id,
+      sender,
+      alreadyLinked ? text : `${this.tag(recipientAgentId)} ${body}`,
+      `${CHANNEL_REPLY_ID_PREFIX}${randomUUID()}`,
+    );
+    reply.message.author = "assistant";
+    reply.message.turnId = turnId;
+    if (targetId !== null) reply.message.replyToMessageId = targetId;
+    const answer: ChannelTask = {
+      ...this.newTask(task.channelId, reply.id, text, recipientAgentId),
+      parentTaskId: task.id,
+      rootTaskId: task.rootTaskId,
+      expectedResult: channelReplyExpectedResult(sender),
+    };
+    return { reply, answer };
+  }
+
+  #askTaggedMembers(channelId: string, task: ChannelTask, turnId: string, tasks: readonly ChannelTask[]) {
+    const root = tasks.find((item) => item.id === task.rootTaskId);
+    const written = this.store
+      .messages(channelId, undefined, 20)
+      .findLast(
+        (entry) =>
+          entry.message.turnId === turnId &&
+          entry.author.kind === "agent" &&
+          entry.message.author === "assistant" &&
+          entry.message.itemType !== "commentary",
+      );
+    if (!root || !written || !task.ownerAgentId || isReplyTask(task)) return [];
+    const sender = task.ownerAgentId;
+    const left = Math.max(0, CHANNEL_REPLY_LIMIT - requestReplyCount(tasks, root));
+    return this.#taggedMembers(this.store.get(channelId), written.message.text, sender)
+      .slice(0, left)
+      .map((asked) => this.#askMember(task, turnId, sender, asked.agentId, asked.text, written.id));
   }
 
   private eligibleMembers(channel: Channel): string[] {
@@ -3159,10 +3262,17 @@ export class ChannelService {
       if (!task) return;
       const newChildren = task.dependencies.filter((id) => !assignment.awaitedTaskIds.includes(id));
       const pendingChildren = task.dependencies.some((id) => !tasks.some((item) => item.id === id && settled(item)));
-      const resultAfterFailure =
-        status !== "completed" &&
-        status !== "interrupted" &&
+      const resultPosted =
         (yield* channelSync(() => this.store.message(channelId, channelResultId(assignment)))) !== null;
+      const resultAfterFailure = status !== "completed" && status !== "interrupted" && resultPosted;
+      const asked =
+        status === "completed" &&
+        !resultPosted &&
+        newChildren.length === 0 &&
+        task.revision === assignment.taskRevision &&
+        task.state === "running"
+          ? yield* channelSync(() => this.#askTaggedMembers(channelId, task, turnId, tasks))
+          : [];
       const state =
         status === "completed" || resultAfterFailure
           ? "completed"
@@ -3177,16 +3287,19 @@ export class ChannelService {
       if (task.revision === assignment.taskRevision && task.state === "running") {
         const nextState =
           state === "completed"
-            ? newChildren.length
-              ? pendingChildren
-                ? "waiting"
-                : "queued"
-              : "completed"
+            ? asked.length
+              ? "waiting"
+              : newChildren.length
+                ? pendingChildren
+                  ? "waiting"
+                  : "queued"
+                : "completed"
             : state === "interrupted"
               ? "paused"
               : "failed";
-        updated.push({
+        updated.push(...asked.map((item) => item.answer), {
           ...task,
+          dependencies: [...task.dependencies, ...asked.map((item) => item.answer.id)],
           state: nextState,
           revision: nextState === "queued" ? task.revision + 1 : task.revision,
           retry: nextState === "waiting" || nextState === "queued" ? undefined : task.retry,
@@ -3210,6 +3323,7 @@ export class ChannelService {
         this.store.update(this.store.get(channelId), {
           assignments: [{ ...assignment, state, pendingRevision: null, pendingOutcome: null }],
           tasks: updated,
+          messages: asked.map((item) => item.reply),
         }),
       );
       this.resolveAssignmentTerminal(assignment.id);
@@ -3707,6 +3821,21 @@ export class ChannelService {
           reason: `${settled(unanswered) ? `You continue this task in a new turn with the ${answer} of ${name}.` : isReplyTask(unanswered) ? `${name} has not answered your reply.` : `${name} has not returned the result of your task.`} End your turn now with no text: you continue this task with its ${answer}. Do not mention this refusal.`,
         };
       }
+      const root = tasks.find((item) => item.id === task.rootTaskId);
+      const [tagged] = this.#taggedMembers(channel, args.text, agentId);
+      if (
+        tagged &&
+        root &&
+        !isReplyTask(task) &&
+        assignment.state !== "completed" &&
+        requestReplyCount(tasks, root) < CHANNEL_REPLY_LIMIT
+      ) {
+        const name = this.memberName(tagged.agentId);
+        return {
+          accepted: false,
+          reason: `Your result tags ${name}, who must then answer. If you need the answer, call channel_reply with recipientAgentId ${tagged.agentId} and your question, and post the result after it. If you do not, post the result again with the name and no @. Do not mention this refusal.`,
+        };
+      }
       const name = this.hooks.agents().find((item) => item.id === agentId)?.name ?? agentId;
       const message = this.message(
         channelId,
@@ -3767,6 +3896,8 @@ export class ChannelService {
         root,
         tasks,
         target: isString(targetId) ? yield* channelSync(() => this.store.message(channelId, targetId)) : null,
+        namedAgentId: this.#memberNamed(channel, args.recipientAgentId),
+        nameOf: (id) => this.memberName(id),
         handoffSenderAgentId: channelHandoffSenderAgentId,
         resultPosted: (yield* channelSync(() => this.store.message(channelId, channelResultId(assignment)))) !== null,
         available: (id) => eligible.has(id),
@@ -3775,23 +3906,14 @@ export class ChannelService {
         logger.warn("A channel reply was refused.", { channelId, agentId });
         return check;
       }
-      const sender = { kind: "agent" as const, id: agentId, name: this.memberName(agentId) };
-      const reply = this.message(
-        channelId,
-        task.id,
-        sender,
-        withoutOwnNameLabel(check.text, sender.name),
-        `${CHANNEL_REPLY_ID_PREFIX}${randomUUID()}`,
+      const { reply, answer } = this.#askMember(
+        task,
+        turnId,
+        agentId,
+        check.recipientAgentId,
+        withoutOwnNameLabel(check.text, this.memberName(agentId)),
+        check.target?.id ?? null,
       );
-      reply.message.author = "assistant";
-      reply.message.turnId = turnId;
-      reply.message.replyToMessageId = check.target.id;
-      const answer: ChannelTask = {
-        ...this.newTask(channelId, reply.id, check.text, check.recipientAgentId),
-        parentTaskId: task.id,
-        rootTaskId: task.rootTaskId,
-        expectedResult: channelReplyExpectedResult(sender),
-      };
       yield* channelSync(() =>
         this.store.update(
           channel,
@@ -3998,7 +4120,7 @@ export class ChannelService {
       channelId,
       task.id,
       { kind: "agent", id: agentId, name: this.hooks.agents().find((item) => item.id === agentId)?.name ?? agentId },
-      `${this.hooks.agents().find((item) => item.id === args.recipientAgentId)?.name ?? args.recipientAgentId}: ${args.task}`,
+      `${this.tag(args.recipientAgentId)} ${args.task}`,
     );
     const [firstSourceMessageId] = sourceMessageIds;
     const rootTaskIds = new Set(tasks.filter((item) => item.rootTaskId === root.id).map((item) => item.id));

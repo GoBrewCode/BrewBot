@@ -2,7 +2,7 @@ import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 
 export const CHANNEL_REPLY_ID_PREFIX = "channel-reply-";
-export const CHANNEL_REPLY_LIMIT = 2;
+export const CHANNEL_REPLY_LIMIT = 4;
 export const CHANNEL_REPLY_CHARACTERS = 2_000;
 
 export function isReplyTask(task: ChannelTask): boolean {
@@ -13,7 +13,7 @@ export function isReplyTask(task: ChannelTask): boolean {
   );
 }
 
-function requestReplyCount(tasks: readonly ChannelTask[], root: ChannelTask): number {
+export function requestReplyCount(tasks: readonly ChannelTask[], root: ChannelTask): number {
   const roots = new Set(
     tasks
       .filter((item) => item.parentTaskId === null && item.requestMessageId === root.requestMessageId)
@@ -33,6 +33,8 @@ export interface ChannelReplyInput {
   root: ChannelTask;
   tasks: readonly ChannelTask[];
   target: ChannelMessage | null;
+  namedAgentId: string | null;
+  nameOf: (agentId: string) => string;
   handoffSenderAgentId: (request: ChannelMessage) => string | null;
   resultPosted: boolean;
   available: (agentId: string) => boolean;
@@ -43,29 +45,31 @@ const refuse = (reason: string) => ({ accepted: false as const, reason: `${reaso
 export function checkChannelReply(
   input: ChannelReplyInput,
 ):
-  | { accepted: true; target: ChannelMessage; recipientAgentId: string; text: string }
+  | { accepted: true; target: ChannelMessage | null; recipientAgentId: string; text: string }
   | { accepted: false; reason: string } {
   const { args, agentId, root } = input;
   const text = isString(args.text) ? args.text.trim() : "";
-  if (!isString(args.messageId) || !text || text.length > CHANNEL_REPLY_CHARACTERS)
+  const answersMessage = isString(args.messageId);
+  if ((!answersMessage && !isString(args.recipientAgentId)) || !text || text.length > CHANNEL_REPLY_CHARACTERS)
     return refuse(
-      `A reply needs messageId, the id of another member's message in this channel, and text of at most ${CHANNEL_REPLY_CHARACTERS} characters.`,
+      `A reply needs text of at most ${CHANNEL_REPLY_CHARACTERS} characters, and messageId, the id of another member's message in this channel, or recipientAgentId, the member to ask.`,
     );
   if (input.resultPosted) return refuse("You published your result. Do not reply after it.");
   if (root.state === "completed" || root.state === "cancelled") return refuse("This request has ended. Do not reply.");
   const target = input.target;
-  if (!target || target.message.status === "streaming")
+  if (answersMessage && (!target || target.message.status === "streaming"))
     return refuse("The message is not in this channel, or it is still streaming.");
-  const recipientAgentId =
-    target.author.kind === "agent"
+  const recipientAgentId = !target
+    ? input.namedAgentId
+    : target.author.kind === "agent"
       ? target.author.id
       : target.id === root.requestMessageId
         ? input.handoffSenderAgentId(target)
         : null;
   if (!recipientAgentId || recipientAgentId === agentId)
-    return refuse("Reply only to a message of another channel member. Answer a person in your own reply.");
+    return refuse("Reply only to another channel member or to its message. Answer a person in your own reply.");
   if (!input.available(recipientAgentId))
-    return refuse(`${target.author.name} takes no work now. Do your task without it.`);
+    return refuse(`${input.nameOf(recipientAgentId)} takes no work now. Do your task without it.`);
   if (requestReplyCount(input.tasks, root) >= CHANNEL_REPLY_LIMIT)
     return refuse(
       `This request has its ${CHANNEL_REPLY_LIMIT} member replies. Do not reply again: decide with what you have and finish your task.`,

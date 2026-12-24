@@ -110,7 +110,7 @@ export interface ConversationChannelSource {
   EmptyState: () => JSX.Element;
   paneTitle?: (() => string | undefined) | undefined;
   onPaneClosed?: (() => void) | undefined;
-  WorkThread?: ((props: { itemId: number }) => JSX.Element) | undefined;
+  WorkThread?: ((props: { itemId: number; searchQuery: string }) => JSX.Element) | undefined;
 }
 
 export interface ConversationChannelSettingsPaneProps {

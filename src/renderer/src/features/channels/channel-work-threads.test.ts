@@ -1,6 +1,6 @@
 import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
-import { channelWorkThreads, workThreadRowId } from "./channel-work-threads";
+import { channelWorkThreads, workThreadMatches, workThreadRowId } from "./channel-work-threads";
 
 function task(id: string, requestMessageId: string, patch: Partial<ChannelTask> = {}): ChannelTask {
   return {
@@ -120,5 +120,46 @@ describe("channel work threads", () => {
     );
 
     expect(threads.get(26)?.steps.map((step) => step.round)).toEqual([2, 2]);
+  });
+
+  it("finds the text of the messages in a thread, but not of its step requests or commentary", () => {
+    const long = `${"Intro words. ".repeat(20)}The **Release  notes** are ready.`;
+    const { threads } = channelWorkThreads(
+      [
+        entry(work, HARNESS, "t1", { text: "Write the release notes" }),
+        entry("note", "tomato", "t1", { text: "release notes next", itemType: "commentary" }),
+        entry("done", "tomato", "t1", { text: long }),
+      ],
+      tasks,
+    );
+    const thread = threads.get(26) ?? { entries: [], steps: [] };
+
+    const found = workThreadMatches(thread, " release NOTES ");
+    expect(found.map((match) => match.id)).toEqual(["done"]);
+    expect(found[0]?.text).toMatch(/^….{0,24}Release notes are ready\.$/u);
+    expect(workThreadMatches(thread, "absent")).toEqual([]);
+    expect(workThreadMatches(thread, " ")).toEqual([]);
+  });
+});
+
+describe("tags of a work item", () => {
+  const step = "slpc-step:26:9";
+  const done = "slpc-note:26:12";
+  const tagged = [
+    entry(work, HARNESS, "t1", {}, "#26 Add the page"),
+    entry(step, "tomato", null),
+    entry("chat", "me", null),
+    entry(done, "harness", null),
+  ];
+
+  it("keeps a hand-off in the thread, and shows a notice in the chat with the row of its item above it", () => {
+    const result = channelWorkThreads(tagged, tasks);
+    expect(result.main.map((item) => item.id)).toEqual(["chat", workThreadRowId(26), done]);
+    expect(result.threads.get(26)?.entries.map((item) => item.id)).toEqual([work, step]);
+    expect(result.itemOf(step)).toBe(26);
+  });
+
+  it("shows a notice whose thread is not loaded as a normal message", () => {
+    expect(channelWorkThreads([entry(done, "harness", null)], []).main.map((item) => item.id)).toEqual([done]);
   });
 });

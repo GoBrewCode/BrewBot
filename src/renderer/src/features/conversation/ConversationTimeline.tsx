@@ -1254,7 +1254,18 @@ export function ConversationTimeline() {
                           class={{ "chat-action-entry-animated": animateEntrance }}
                         >
                           <Show when={workThreadMarker(message()?.actionMarker)}>
-                            {(thread) => <>{channel?.WorkThread?.({ itemId: thread().itemId })}</>}
+                            {(thread) => (
+                              <>
+                                {channel?.WorkThread?.({
+                                  get itemId() {
+                                    return thread().itemId;
+                                  },
+                                  get searchQuery() {
+                                    return chatSearchOpen() ? chatSearchQuery() : "";
+                                  },
+                                })}
+                              </>
+                            )}
                           </Show>
                           <Show when={plainMarker(message()?.actionMarker ?? initialActionMarker)}>
                             {(marker) => (

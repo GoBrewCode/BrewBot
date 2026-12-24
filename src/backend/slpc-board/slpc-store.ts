@@ -11,6 +11,7 @@ import {
   requiredStringColumn,
 } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
+import { QC_DEFECT, SYSTEM_ACTOR } from "./slpc-review";
 import { allowedNextStates, validateTransition } from "./slpc-rules";
 import {
   SLPC_ACTIVITY_EVENTS,
@@ -162,6 +163,9 @@ const INTERVENTION_COLUMNS = "id, work_item_id, type, source, description, impac
 
 const PENDING_APPROVAL_SQL = `channel_id IS NOT NULL AND approved_at IS NULL AND goal = 0
   AND state IN ('New', 'Accepted', 'Active', 'Blocked')`;
+
+const IS_DEFECT = `type = 'Bug' AND EXISTS (SELECT 1 FROM slpc_work_item_activity AS made
+  WHERE made.work_item_id = slpc_work_items.id AND made.actor = '${SYSTEM_ACTOR}' AND made.detail = '${QC_DEFECT}')`;
 
 const ROLE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   supervisor: ["Epic"],
@@ -474,7 +478,7 @@ export class SlpcStore {
     return databaseRows(
       this.#db
         .prepare(
-          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state NOT IN ('Closed', 'Removed') ORDER BY id ASC`,
+          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state NOT IN ('Closed', 'Removed') AND NOT (${IS_DEFECT}) ORDER BY id ASC`,
         )
         .all(channelId),
     ).map(itemFromRow);
@@ -505,10 +509,29 @@ export class SlpcStore {
     return databaseRows(
       this.#db
         .prepare(
-          "SELECT id FROM slpc_work_items WHERE parent_id = ? AND state NOT IN ('Closed', 'Removed') ORDER BY id",
+          `SELECT id FROM slpc_work_items WHERE parent_id = ? AND state NOT IN ('Closed', 'Removed') AND NOT (${IS_DEFECT}) ORDER BY id`,
         )
         .all(id),
     ).map((row) => requiredNumberColumn(row, "id"));
+  }
+
+  defectOf(id: number): SlpcWorkItem | null {
+    const row = databaseRow(
+      this.#db
+        .prepare(
+          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items
+           WHERE parent_id = ? AND state NOT IN ('Closed', 'Removed') AND ${IS_DEFECT} ORDER BY id DESC LIMIT 1`,
+        )
+        .get(id),
+    );
+    return row ? itemFromRow(row) : null;
+  }
+
+  isDefect(id: number): boolean {
+    return (
+      databaseRow(this.#db.prepare(`SELECT 1 AS found FROM slpc_work_items WHERE id = ? AND ${IS_DEFECT}`).get(id)) !==
+      null
+    );
   }
 
   resolvedActivityId(id: number): number | null {

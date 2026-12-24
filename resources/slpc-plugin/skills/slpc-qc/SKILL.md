@@ -47,7 +47,9 @@ Give the verdict with `slpc_verdict` on the item: `result` is pass or fail, and 
 
 A pass needs every requirement ID to have evidence from your own run. If one does not, the verdict is fail or not verified, not pass.
 
-A fail goes back to the peer by itself. The app opens the peer's new task with your evidence and your defects. You do not assign it.
+A fail goes back to the peer by itself. The app records a Bug under the item, tags the peer in the chat, and opens the peer's new task with your evidence and your defects. You do not assign it, and you do not create the Bug.
+
+Start the evidence of a fail with one short line that names the problem. It becomes the title of the Bug.
 
 ## Testcase and Bug items
 

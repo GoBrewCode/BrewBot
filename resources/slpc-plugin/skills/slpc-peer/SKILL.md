@@ -28,7 +28,8 @@ Do not change another item. If you need a change outside your Task, record it an
 - Keep the change inside the scope of the Task. Do not refactor files that the Task does not need.
 - Give each new test a name that starts with the requirement ID, for example `R-EXPORT-01 writes a header row`.
 - If a criterion is unclear, ask the Lead in `channel_reply` before you guess.
-- If you are blocked, record an escalation with `slpc_intervention` that names the blocker, and tell the Lead.
+- If no member can unblock you, record the question with `slpc_intervention` as an escalation, and end your turn. The app moves the item to Blocked and tags the person.
+- When a person gives the answer in the chat, do the work and post the result with `channel_result`. Name the item, such as #12, and every requirement ID. The app then sends it to QC.
 
 ## Proving the criteria
 

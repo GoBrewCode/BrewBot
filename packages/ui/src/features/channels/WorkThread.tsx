@@ -68,6 +68,7 @@ export function WorkThreadRow(props: {
   state: SlpcState | undefined;
   step: WorkStep;
   result: string;
+  matches?: readonly { id: string; text: string }[];
   open: boolean;
   agents: readonly AgentProfile[];
   onOpen: () => void;
@@ -95,10 +96,23 @@ export function WorkThreadRow(props: {
           <RunStatusIcon status={rowStatus(props.step, props.state)} label="" />
           <span>{status()}</span>
         </span>
-        <Show when={props.result}>
-          <span class="work-thread-result" dir="auto">
-            {props.result}
-          </span>
+        <Show
+          when={props.matches?.length}
+          fallback={
+            <Show when={props.result}>
+              <span class="work-thread-result" dir="auto">
+                {props.result}
+              </span>
+            </Show>
+          }
+        >
+          <For each={props.matches} keyed={(match) => match.id}>
+            {(match) => (
+              <span class="work-thread-result" dir="auto">
+                {match().text}
+              </span>
+            )}
+          </For>
         </Show>
       </span>
       <Show when={props.state}>

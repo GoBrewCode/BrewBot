@@ -51,7 +51,7 @@ import {
   sentChannelMessageId,
   waitingChannelPrompt,
 } from "./channel-conversation-rows";
-import { channelWorkThreads, workThreadRowId } from "./channel-work-threads";
+import { channelWorkThreads, workThreadMatches, workThreadRowId } from "./channel-work-threads";
 import { useChannels } from "./channels-context";
 
 export interface ChannelConversationEnvironment {
@@ -221,8 +221,10 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
   const settingsOpen = () => channels.state.editing === "settings" && selected();
   const [threadItem, setThreadItem] = createSignal<number | null>(null);
   const [threadOpens, setThreadOpens] = createSignal(0);
-  const openThread = (itemId: number) => {
+  const [threadFocus, setThreadFocus] = createSignal<{ messageId: string } | null>(null);
+  const openThread = (itemId: number, messageId?: string) => {
     setThreadItem(itemId);
+    setThreadFocus(messageId === undefined ? null : { messageId });
     setThreadOpens((count) => count + 1);
   };
   let settingsNonce = 0;
@@ -250,10 +252,12 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     () => {
       const request = env.messageFocusRequest();
       const itemId = request ? work().itemOf(request.messageId) : undefined;
-      return itemId === undefined ? null : `${request?.nonce}:${itemId}`;
+      return itemId === undefined ? null : `${request?.nonce}:${itemId}:${request?.messageId}`;
     },
     (target) => {
-      if (target !== null) openThread(Number(target.split(":")[1]));
+      if (target === null) return;
+      const [, itemId, ...messageId] = target.split(":");
+      openThread(Number(itemId), messageId.join(":"));
     },
   );
 
@@ -398,6 +402,7 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
           <ChannelWorkThreadPane
             itemId={itemId()}
             title={workTitle(itemId())}
+            focus={threadFocus()}
             entries={work().threads.get(itemId())?.entries ?? []}
             steps={work().threads.get(itemId())?.steps ?? []}
             tasks={page()?.tasks ?? []}
@@ -415,26 +420,33 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
       return itemId === null ? undefined : `#${itemId} ${workTitle(itemId) ?? ""}`.trim();
     },
     onPaneClosed: () => setThreadItem(null),
-    WorkThread: (props) => (
-      <Show when={work().threads.get(props.itemId)}>
-        {(thread) => (
-          <Show when={thread().steps.at(-1)}>
-            {(step) => (
-              <WorkThreadRow
-                itemId={props.itemId}
-                title={workTitle(props.itemId)}
-                state={env.workItems?.().get(props.itemId)?.state}
-                step={step()}
-                result={workResult(thread().entries)}
-                open={threadItem() === props.itemId}
-                agents={channels.agents()}
-                onOpen={() => openThread(props.itemId)}
-              />
-            )}
-          </Show>
-        )}
-      </Show>
-    ),
+    WorkThread: (props) => {
+      const matches = createMemo(() => {
+        const thread = work().threads.get(props.itemId);
+        return thread ? workThreadMatches(thread, props.searchQuery) : [];
+      });
+      return (
+        <Show when={work().threads.get(props.itemId)}>
+          {(thread) => (
+            <Show when={thread().steps.at(-1)}>
+              {(step) => (
+                <WorkThreadRow
+                  matches={matches()}
+                  itemId={props.itemId}
+                  title={workTitle(props.itemId)}
+                  state={env.workItems?.().get(props.itemId)?.state}
+                  step={step()}
+                  result={workResult(thread().entries)}
+                  open={threadItem() === props.itemId}
+                  agents={channels.agents()}
+                  onOpen={() => openThread(props.itemId, matches()[0]?.id)}
+                />
+              )}
+            </Show>
+          )}
+        </Show>
+      );
+    },
     AboveComposer: () => <ChannelAboveComposer channelId={channelId} limitWaits={limitWaits} />,
     MessageStatus: (props) => (
       <ChannelMessageWaits

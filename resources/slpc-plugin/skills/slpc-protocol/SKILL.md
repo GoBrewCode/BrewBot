@@ -24,10 +24,12 @@ The item type gives the role. Epic belongs to the supervisor. Feature, User Stor
 4. Work. After approval the app opens one task in the group for the assignee, and it moves the item to Active. The peer works on the task.
 5. Resolve. When the task ends, the app moves the item to Resolved, or to Blocked if the task failed. You do not have to move it yourself.
 6. Review. A Resolved item goes to the QC member. QC checks it and gives the verdict with `slpc_verdict`: pass or fail.
-7. Verdict. A fail sends the item back to its peer by itself: the item moves to Active, and the peer gets one new task with the QC evidence and the corrections. A pass opens one task for the lead.
-8. Close. The lead checks a passed item and closes it with `slpc_transition` and the state Closed. Only the Lead closes a Task or a Story.
+7. Verdict. A fail sends the item back to its peer by itself: the app records a Bug under the item, tags the peer in the chat, the item moves to Active, and the peer gets one new task with the QC evidence and the corrections. A pass opens one task for the lead.
+8. Close. The lead checks a passed item and closes it with `slpc_transition` and the state Closed. Only the Lead closes a Task or a Story. The app then tags the person in the chat.
 
-An item has at most three rounds of work and QC. After the third round a fail or a lead's send-back blocks the item, and a person decides. A person can move a Blocked item back to Active to start again with three new rounds; a bot cannot do that once the task ended.
+The Bug of a failed check follows its parent item and closes by itself when QC passes the parent. Do not move it, and give the verdict on the parent item.
+
+An item has at most three rounds of work and QC. After the third round a fail or a lead's send-back blocks the item, and a person decides. To start again with three new rounds, a person moves the Blocked item back to Active, or answers in the chat. A bot cannot move it. When a person answered in the chat, the assignee does the work and posts a result that names the item and every requirement ID, and the app sends it to QC.
 
 Never start an item that is not approved. Never skip a step to make the board look finished.
 
@@ -48,7 +50,7 @@ Board tools:
 Group tools:
 
 - `channel_assign` gives a task to a group member.
-- `channel_reply` answers one message of another group member, by its message ID.
+- `channel_reply` tags one group member and asks or answers it. Give `recipientAgentId` to ask a member anything, or `messageId` to answer one of its messages. The app adds the @name, the member answers in the chat, and you continue with its answer.
 - `channel_result` posts the result of your current task or review. It is the place for a summary, a plan or a verdict.
 - `channel_history` reads the earlier messages of the group.
 
@@ -70,7 +72,9 @@ For each acceptance criterion write the evidence, or write "not verified" when y
 
 ## Messages
 
-Keep messages short. Name the item ID, the state, and the next step. When you are blocked, say what blocks you and who must act. Record a blocker with `slpc_intervention` as an escalation when it needs a person.
+When you do not know something that a member knows, ask that member with `channel_reply`. Do not guess, and do not write only an @name in your result: ask first, then post the result.
+
+Keep messages short. Name the item ID, the state, and the next step. When you are blocked, say what blocks you and who must act. When only a person can give what you need, record the question with `slpc_intervention` as an escalation on your item. The app moves the item to Blocked and tags the person with your question. Do not say that you will ask the person later: no other message reaches them.
 
 ## Quick rules
 

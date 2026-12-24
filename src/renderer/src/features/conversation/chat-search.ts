@@ -134,6 +134,20 @@ export function chatSearchOpensMessage(text: string, query: string): boolean {
   return terms.every((term) => lower.includes(term));
 }
 
+const SNIPPET_BEFORE = 24;
+const SNIPPET_LENGTH = 160;
+
+export function chatSearchSnippet(text: string, query: string): string | null {
+  const lower = lowercase(text);
+  const found = searchPattern(query)?.exec(lower.text);
+  if (!found) return null;
+  const matchStart = lower.starts?.[found.index] ?? found.index;
+  const start = matchStart > SNIPPET_BEFORE ? text.indexOf(" ", matchStart - SNIPPET_BEFORE) + 1 : 0;
+  const from = start > matchStart ? matchStart : start;
+  const end = Math.max(from + SNIPPET_LENGTH, matchStart + found[0].length);
+  return `${from > 0 ? "…" : ""}${text.slice(from, end)}${end < text.length ? "…" : ""}`;
+}
+
 export function findChatSearchMatches(root: HTMLElement, query: string): ChatSearchMatch[] {
   const pattern = searchPattern(query);
   if (!pattern) return [];

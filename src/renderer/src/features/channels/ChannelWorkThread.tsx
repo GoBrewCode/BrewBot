@@ -18,6 +18,7 @@ export function ChannelWorkThreadPane(
   props: ConversationChannelSettingsPaneProps & {
     itemId: number;
     title: string | null;
+    focus: { messageId: string } | null;
     entries: readonly ChannelMessage[];
     steps: readonly WorkStep[];
     tasks: readonly ChannelTask[];
@@ -45,6 +46,16 @@ export function ChannelWorkThreadPane(
     const answered = new Set(rows().flatMap((row) => (row.turnId && isTurnAnswer(row) ? [row.turnId] : [])));
     return rows().filter((row) => row.kind !== "thinking" || !row.turnId || !answered.has(row.turnId));
   });
+  let stepsElement: HTMLElement | undefined;
+  createEffect(
+    () => props.focus,
+    (focus) => {
+      if (!focus) return;
+      stepsElement
+        ?.querySelector(`[data-work-message="${CSS.escape(focus.messageId)}"]`)
+        ?.scrollIntoView({ block: "center" });
+    },
+  );
   const turnSteps = createTurnSteps({ messages: rows, lines: () => undefined, activeTurnId: () => null });
   const stepOf = (id: string) => props.steps.find((step) => step.id === id);
   const stepsAbove = (messageId: string) => (
@@ -92,10 +103,15 @@ export function ChannelWorkThreadPane(
           <p class="work-thread-name">{props.title}</p>
         </Show>
         <Show when={shownRows().length > 0} fallback={<p class="slpc-muted">{t("channel.work.empty")}</p>}>
-          <div class="work-thread-steps">
+          <div
+            class="work-thread-steps"
+            ref={(element) => {
+              stepsElement = element;
+            }}
+          >
             <For each={shownRows()} keyed={(row) => row.id}>
               {(row) => (
-                <div>
+                <div data-work-message={row().id}>
                   <Show
                     when={stepOf(row().id)}
                     fallback={
