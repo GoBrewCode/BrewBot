@@ -203,6 +203,7 @@ export type ChatActionMarkerModel =
       agentIds: string[];
       timestamp: string;
     }
+  | { kind: "work-thread"; itemId: number; timestamp: string }
   | { kind: "marketplace-suggestion"; appId: string; timestamp: string }
   | { kind: "setting-link"; settingId: SettingLinkId; timestamp: string }
   | { kind: "google-apps-stop"; stop: GoogleAppsStop; app: GoogleApp; timestamp: string }

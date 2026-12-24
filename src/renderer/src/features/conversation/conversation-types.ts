@@ -108,6 +108,9 @@ export interface ConversationChannelSource {
   AboveComposer: () => JSX.Element;
   MessageStatus?: ((props: { messageId: string }) => JSX.Element) | undefined;
   EmptyState: () => JSX.Element;
+  paneTitle?: (() => string | undefined) | undefined;
+  onPaneClosed?: (() => void) | undefined;
+  WorkThread?: ((props: { itemId: number }) => JSX.Element) | undefined;
 }
 
 export interface ConversationChannelSettingsPaneProps {

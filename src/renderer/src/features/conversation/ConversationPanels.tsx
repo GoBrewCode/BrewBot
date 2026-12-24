@@ -1222,7 +1222,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
             available={mainPanes()}
             badges={sidePanelBadges()}
             maximized={sidePanel().maximized}
-            settingsLabel={channel ? t("channel.settings.title") : undefined}
+            settingsLabel={channel ? (channel.paneTitle?.() ?? t("channel.settings.title")) : undefined}
             onSelect={openSidePanelPane}
             onClose={closeSidePanelPane}
             threads={{
@@ -1277,7 +1277,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
           <SidePanelLauncher
             available={mainPanes()}
             badges={sidePanelBadges()}
-            settingsLabel={channel ? t("channel.settings.title") : undefined}
+            settingsLabel={channel ? (channel.paneTitle?.() ?? t("channel.settings.title")) : undefined}
             onOpen={openSidePanelPane}
           />
         </aside>
@@ -1532,7 +1532,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
                     available={sidePanelPanes()}
                     badges={sidePanelBadges()}
                     maximized={false}
-                    settingsLabel={channel ? t("channel.settings.title") : undefined}
+                    settingsLabel={channel ? (channel.paneTitle?.() ?? t("channel.settings.title")) : undefined}
                     onSelect={(pane) =>
                       group().panes.includes(pane) ? openSidePanelPane(pane) : moveSidePanelPane(pane, { group: index })
                     }

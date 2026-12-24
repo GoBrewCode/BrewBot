@@ -58,6 +58,7 @@ export type SlpcStoreErrorCode =
   | "error.slpc.supervisor"
   | "error.slpc.notVerified"
   | "error.slpc.notResolved"
+  | "error.slpc.openChildren"
   | "error.slpc.verdict"
   | "error.slpc.needsPerson";
 
@@ -498,6 +499,16 @@ export class SlpcStore {
     return databaseRows(this.#db.prepare("SELECT state FROM slpc_work_items WHERE parent_id = ?").all(id)).map((row) =>
       checkedColumn(row, "state", SLPC_STATES),
     );
+  }
+
+  openChildren(id: number): number[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          "SELECT id FROM slpc_work_items WHERE parent_id = ? AND state NOT IN ('Closed', 'Removed') ORDER BY id",
+        )
+        .all(id),
+    ).map((row) => requiredNumberColumn(row, "id"));
   }
 
   resolvedActivityId(id: number): number | null {

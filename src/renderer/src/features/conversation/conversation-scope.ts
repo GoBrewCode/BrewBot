@@ -747,6 +747,7 @@ export function createConversationViewScope(props: ConversationProps) {
   const sidePanelPaneActions: { [Pane in SidePanelPane]?: { open?: () => void; release?: () => void } } = {
     browser: { open: showBrowserPanel },
     question: { release: () => deleteSideQuestion() },
+    settings: { release: () => channel?.onPaneClosed?.() },
   };
   function openSidePanelPane(pane: SidePanelPane) {
     const open = sidePanelPaneActions[pane]?.open;

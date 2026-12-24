@@ -122,6 +122,14 @@ import { PENDING_SEND_ID_PREFIX, pendingSendRetrySafe } from "./stores/pending-s
 import { createTurnSteps, SUBAGENT_SPAN_PREFIX } from "./turn-steps";
 import { useTurnTrace } from "./turn-trace";
 
+function workThreadMarker(marker: ChatActionMarkerModel | undefined) {
+  return marker?.kind === "work-thread" ? marker : undefined;
+}
+
+function plainMarker(marker: ChatActionMarkerModel | undefined) {
+  return marker?.kind === "work-thread" ? undefined : marker;
+}
+
 function markerOnlyMessage(message: AgentMessage): boolean {
   return Boolean(message.actionMarker);
 }
@@ -1245,7 +1253,10 @@ export function ConversationTimeline() {
                           data-chat-search-group={groupedMessageIds(message())}
                           class={{ "chat-action-entry-animated": animateEntrance }}
                         >
-                          <Show when={message()?.actionMarker ?? initialActionMarker}>
+                          <Show when={workThreadMarker(message()?.actionMarker)}>
+                            {(thread) => <>{channel?.WorkThread?.({ itemId: thread().itemId })}</>}
+                          </Show>
+                          <Show when={plainMarker(message()?.actionMarker ?? initialActionMarker)}>
                             {(marker) => (
                               <Show
                                 when={routineCard(message() ?? initialMessage, marker())}

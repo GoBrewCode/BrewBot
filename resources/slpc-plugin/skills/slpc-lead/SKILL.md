@@ -50,6 +50,7 @@ You do not write the code of a Task. That is the peer's work. You do not approve
 
 ## Closing
 
+- An item with open child items stays Active. Do not move it to Resolved: the app refuses that. When every child is Closed or Removed, the app opens a task to finish the item.
 - Only the Lead moves a Task or a Story from Resolved to Closed.
 - Use `slpc_transition` with the state Closed. A close is refused until QC has passed the item in this round. If the transition is refused, read the reason and fix the state first. Do not force it.
 - Post the closing result with `channel_result`, with the commands and tests that you checked.

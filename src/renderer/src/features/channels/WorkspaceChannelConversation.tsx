@@ -1,4 +1,5 @@
 import type { AgentStatus, BrowserTakeoverRequest, CentralAuthUser } from "@brewbot/contracts/ipc";
+import { WorkThreadFilter } from "@brewbot/ui/features/channels/WorkThread";
 import { createMemo, Show } from "solid-js";
 import { useNavigation } from "../../navigation";
 import { usePlatform } from "../../platform";
@@ -29,6 +30,8 @@ import { useServers } from "../servers/servers-context";
 import { appSettingRowOpener } from "../settings/setting-link-targets";
 import { useSettings } from "../settings/settings-context";
 import { SlpcGroupHarness } from "../slpc-board/SlpcGroupHarness";
+import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
+import { createSlpcWorkItems } from "../slpc-board/slpc-work-items";
 import { isReaderAuthor } from "../team/reader-identity";
 import { usePresence } from "../team/team-context";
 import { useWindowPage } from "../window/window-page-context";
@@ -119,6 +122,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     }
     return undefined;
   });
+  const workItems = createSlpcWorkItems(useActiveHarnessHost(), props.channelId);
   const view = createChannelConversation({
     channelId: props.channelId,
     isOwnSender,
@@ -138,6 +142,8 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     pausedAgentIds: userPausedAgentIds,
     usageLimits,
     usageLimitCardAgentId: () => usageLimitAsk()?.agentId,
+    workItems,
+    messageFocusRequest,
   });
   trackUsageLimitShown(usageLimitAsk);
   const shownAgentStatus = (): AgentStatus =>
@@ -150,6 +156,9 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
         <>
           <ChannelErrorNotice />
           <SlpcGroupHarness channelId={props.channelId} channelName={groupName()} members={groupMembers()} />
+          <Show when={view.workAgents().length > 0}>
+            <WorkThreadFilter agents={view.workAgents()} value={view.shownAgentId()} onChange={view.showAgent} />
+          </Show>
         </>
       }
       platform={device()}
@@ -209,7 +218,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
         quitShortcutHintShown()
       }
       settingsRequest={view.settingsRequest()}
-      messageFocusRequest={messageFocusRequest()}
+      messageFocusRequest={view.messageFocusRequest()}
       onSelectAgent={selectAgent}
       onUpdateAgent={updateAgent}
       onSetAgentAvatar={setAgentAvatar}

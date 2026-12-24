@@ -29,6 +29,7 @@ const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.supervisor",
   "error.slpc.notVerified",
   "error.slpc.notResolved",
+  "error.slpc.openChildren",
   "error.slpc.verdict",
   "error.slpc.needsPerson",
 ] as const;

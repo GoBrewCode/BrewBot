@@ -155,7 +155,7 @@ export function channelRunStatusForTasks(
   return { status: "succeeded", error: null };
 }
 
-const CHANNEL_ROUTINE_AUTHOR_PREFIX = "routine:";
+export const CHANNEL_ROUTINE_AUTHOR_PREFIX = "routine:";
 
 export function channelRoutineRequest(
   entry: ChannelMessage,
