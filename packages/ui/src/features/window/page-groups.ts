@@ -1,10 +1,11 @@
 export type PageGroupPage = "slpcBoard" | "tasks" | "dashboard" | "library" | "schedule" | "workflows";
-export type PageGroupEntry = "slpcBoard" | "dashboard" | "schedule";
+export type PageGroupEntry = "slpcBoard" | "dashboard" | "schedule" | "workflows";
 
 export const PAGE_GROUPS: Record<PageGroupEntry, readonly PageGroupPage[]> = {
   slpcBoard: ["slpcBoard", "tasks"],
   dashboard: ["dashboard", "library"],
-  schedule: ["schedule", "workflows"],
+  schedule: ["schedule"],
+  workflows: ["workflows"],
 };
 
 export function pageGroupOf(page: string | null): readonly PageGroupPage[] {

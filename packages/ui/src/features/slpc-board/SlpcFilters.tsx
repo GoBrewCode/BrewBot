@@ -9,7 +9,6 @@ import {
   ROLE_KEY,
   type SlpcBoardAgent,
   type SlpcBoardFilter,
-  type SlpcGroupChoice,
   type SlpcParentChoice,
   TYPE_KEY,
 } from "./slpc-board-model";
@@ -56,7 +55,6 @@ function SlpcFilterSelect(props: {
 export function SlpcFilters(props: {
   filter: SlpcBoardFilter;
   agents: readonly SlpcBoardAgent[];
-  groups: readonly SlpcGroupChoice[];
   parents: readonly SlpcParentChoice[];
   onFilterChange: (filter: SlpcBoardFilter) => void;
 }) {
@@ -64,7 +62,6 @@ export function SlpcFilters(props: {
   const update = (patch: Partial<SlpcBoardFilter>) => props.onFilterChange({ ...props.filter, ...patch });
   const typeChoices = () => SLPC_TYPES.map((type) => ({ value: type, label: t(TYPE_KEY[type]) }));
   const roleChoices = () => SLPC_ROLES.map((role) => ({ value: role, label: t(ROLE_KEY[role]) }));
-  const groupChoices = () => props.groups.map((group) => ({ value: group.id, label: group.name }));
   const parentChoices = () =>
     props.parents.map((parent) => ({ value: String(parent.id), label: `#${parent.id} ${parent.title}` }));
   const assigneeChoices = () => props.agents.map((agent) => ({ value: agent.id, label: agent.name }));
@@ -94,13 +91,6 @@ export function SlpcFilters(props: {
         onChange={(role) => update({ role: pickOption(SLPC_ROLES, role ?? "") })}
       />
       <SlpcFilterSelect
-        name={t("slpcBoard.filter.group")}
-        allLabel={t("slpcBoard.filter.any")}
-        value={props.filter.channelId}
-        choices={groupChoices()}
-        onChange={(channelId) => update({ channelId })}
-      />
-      <SlpcFilterSelect
         name={t("slpcBoard.filter.parent")}
         allLabel={t("slpcBoard.filter.any")}
         value={parentValue()}
@@ -115,7 +105,12 @@ export function SlpcFilters(props: {
         onChange={(assigneeAgentId) => update({ assigneeAgentId })}
       />
       <Show when={!isFilterEmpty(props.filter)}>
-        <Button variant="ghost" size="sm" class="slpc-clear" onClick={() => props.onFilterChange(EMPTY_SLPC_FILTER)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          class="slpc-clear"
+          onClick={() => props.onFilterChange({ ...EMPTY_SLPC_FILTER, channelId: props.filter.channelId })}
+        >
           {t("slpcBoard.filter.clear")}
         </Button>
       </Show>

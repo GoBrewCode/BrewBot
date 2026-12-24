@@ -61,10 +61,11 @@ export function createSlpcBoardColumns(
   async function loadMore(state: SlpcState): Promise<void> {
     const column = columns().find((candidate) => candidate.state === state);
     if (column === undefined || column.loading) return;
+    const generation = run;
     patch(state, { loading: true });
     try {
       const result = await port.items(toItemsInput({ ...filter(), state }, column.page + 1));
-      if (disposed) return;
+      if (disposed || generation !== run) return;
       setColumns((current) =>
         current.map((candidate) => {
           if (candidate.state !== state) return candidate;
@@ -80,7 +81,7 @@ export function createSlpcBoardColumns(
         }),
       );
     } catch (caught) {
-      if (disposed) return;
+      if (disposed || generation !== run) return;
       setError(caught);
       patch(state, { loading: false });
     }

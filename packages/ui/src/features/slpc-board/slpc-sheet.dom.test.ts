@@ -44,7 +44,7 @@ function makeActivity(patch: Partial<SlpcActivity> & Pick<SlpcActivity, "id" | "
 }
 
 const EPIC = makeItem({ id: 1, type: "Epic", title: "Epic demo" });
-const PARENT: SlpcParentChoice = { id: EPIC.id, title: EPIC.title, type: EPIC.type };
+const PARENT: SlpcParentChoice = { id: EPIC.id, title: EPIC.title, type: EPIC.type, channelId: null };
 const AGENT: SlpcBoardAgent = {
   id: "agent-1",
   name: "Agent demo",

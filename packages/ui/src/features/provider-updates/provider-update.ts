@@ -110,18 +110,3 @@ const SILENT_UPDATE_PROVIDERS: ReadonlySet<AgentProviderId> = new Set(["antigrav
 export function providerAnnouncesUpdate(provider: AgentProviderId): boolean {
   return !SILENT_UPDATE_PROVIDERS.has(provider);
 }
-
-export function providerUpdatesToAnnounce(previous: ProviderUpdate[], next: ProviderUpdate[]): ProviderUpdate[] {
-  const announced = new Map<AgentProviderId, string>();
-  for (const update of previous) {
-    if (providerUpdateAvailable(update.runtime, update.availableVersion) && update.availableVersion) {
-      announced.set(update.provider, update.availableVersion);
-    }
-  }
-  return next.filter(
-    (update) =>
-      providerAnnouncesUpdate(update.provider) &&
-      providerUpdateAvailable(update.runtime, update.availableVersion) &&
-      announced.get(update.provider) !== update.availableVersion,
-  );
-}

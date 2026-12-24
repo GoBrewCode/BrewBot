@@ -184,9 +184,9 @@
   min-height: var(--brewbot-control-sm);
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    "mark time avatars"
-    "name name name";
-  align-items: center;
+    "mark time time"
+    "name name avatars";
+  align-items: start;
   gap: var(--brewbot-space-0-5) var(--brewbot-space-1);
   border-radius: var(--brewbot-radius-sm);
   background: var(--brewbot-bg-control);

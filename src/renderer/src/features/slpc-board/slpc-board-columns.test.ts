@@ -127,6 +127,38 @@ describe("createSlpcBoardColumns", () => {
     board.dispose();
   });
 
+  it("drops a Load more answer that arrives after the channel changed", async () => {
+    const fake = fakePort([row(1, "New"), row(2, "New"), row(3, "New")]);
+    let release = (): void => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const port = {
+      ...fake.port,
+      items: async (input: SlpcItemsInput) => {
+        if (input.page === 2) await held;
+        return fake.port.items(input);
+      },
+    };
+    let current = EMPTY_SLPC_FILTER;
+    const board = createSlpcBoardColumns(
+      port,
+      () => current,
+      () => true,
+    );
+    await board.reload();
+
+    const more = board.loadMore("New");
+    current = { ...EMPTY_SLPC_FILTER, channelId: "group-b" };
+    await board.reload();
+    release();
+    await more;
+
+    expect(column(board.columns, "New").items.map((item) => item.id)).toEqual([1, 2]);
+    expect(column(board.columns, "New").loading).toBe(false);
+    board.dispose();
+  });
+
   it("reloads when the board changes", async () => {
     const fake = fakePort([row(1, "New")]);
     const board = createSlpcBoardColumns(

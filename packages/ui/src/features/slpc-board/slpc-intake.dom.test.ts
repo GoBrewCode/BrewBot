@@ -32,12 +32,14 @@ const EPIC: SlpcWorkItem = {
   createdAt: "2026-12-01T00:00:00.000Z",
   updatedAt: "2026-12-01T00:00:00.000Z",
 };
-const PARENTS: SlpcParentChoice[] = [{ id: EPIC.id, title: EPIC.title, type: EPIC.type }];
+const PARENTS: SlpcParentChoice[] = [{ id: EPIC.id, title: EPIC.title, type: EPIC.type, channelId: null }];
 
 describe("R-SB-12 new request dialog", () => {
   it("R-SB-12 does not send an intake when the summary is empty", async () => {
     const onSubmit = vi.fn(async () => undefined);
-    render(() => SlpcIntakeDialog({ parents: PARENTS, busy: false, onClose: vi.fn(), onSubmit }));
+    render(() =>
+      SlpcIntakeDialog({ parents: PARENTS, groups: [], channelId: null, busy: false, onClose: vi.fn(), onSubmit }),
+    );
 
     await flush();
     const save = screen.getByRole("button", { name: "Create request" });
@@ -48,8 +50,43 @@ describe("R-SB-12 new request dialog", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it("R-SB-12 starts on the open channel, sends it, and offers only parents of that channel", async () => {
+    const onSubmit = vi.fn(async () => undefined);
+    const groups = [
+      { id: "group-1", name: "Demo group" },
+      { id: "group-2", name: "Second group" },
+    ];
+    const parents: SlpcParentChoice[] = [
+      ...PARENTS,
+      { id: 2, title: "First", type: "Task", channelId: "group-1" },
+      { id: 3, title: "Second", type: "Task", channelId: "group-2" },
+    ];
+    render(() => SlpcIntakeDialog({ parents, groups, channelId: "group-1", busy: false, onClose: vi.fn(), onSubmit }));
+    const parentNames = () =>
+      within(screen.getByRole("combobox", { name: "Parent" }))
+        .getAllByRole("option")
+        .map((option) => option.textContent);
+    expect(parentNames()).toEqual(["No parent", "#1 Epic demo", "#2 First"]);
+    fireEvent.input(screen.getByRole("textbox", { name: /Summary/ }), { target: { value: "Demo" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Channel" }), { target: { value: "group-2" } });
+    await flush();
+    expect(parentNames()).toEqual(["No parent", "#1 Epic demo", "#3 Second"]);
+    fireEvent.click(screen.getByRole("button", { name: "Create request" }));
+    await flush();
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ channelId: "group-2", parentId: null }));
+  });
+
   it("R-SB-12 offers Epic as a type and every item as an optional parent", () => {
-    render(() => SlpcIntakeDialog({ parents: PARENTS, busy: false, onClose: vi.fn(), onSubmit: vi.fn() }));
+    render(() =>
+      SlpcIntakeDialog({
+        parents: PARENTS,
+        groups: [],
+        channelId: null,
+        busy: false,
+        onClose: vi.fn(),
+        onSubmit: vi.fn(),
+      }),
+    );
 
     expect(within(screen.getByRole("combobox", { name: "Type" })).getByRole("option", { name: "Epic" })).toBeTruthy();
     const parent = screen.getByRole("combobox", { name: "Parent" });
@@ -59,7 +96,9 @@ describe("R-SB-12 new request dialog", () => {
 
   it("R-SB-12 sends an intake with the chosen type, lane and parent and createItem true", async () => {
     const onSubmit = vi.fn(async () => undefined);
-    render(() => SlpcIntakeDialog({ parents: PARENTS, busy: false, onClose: vi.fn(), onSubmit }));
+    render(() =>
+      SlpcIntakeDialog({ parents: PARENTS, groups: [], channelId: null, busy: false, onClose: vi.fn(), onSubmit }),
+    );
 
     fireEvent.input(screen.getByRole("textbox", { name: /Summary/ }), { target: { value: "  Demo request  " } });
     fireEvent.change(screen.getByRole("combobox", { name: "Type" }), { target: { value: "Bug" } });

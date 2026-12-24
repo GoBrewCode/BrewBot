@@ -166,6 +166,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onDashboardWindow={dashboardWindowAction()}
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
       onSchedule={groupRailAction("schedule")}
+      onWorkflows={groupRailAction("workflows")}
       onUsage={(button) => openAppSettings(button, "usage")}
       onPreloadUsage={() => preloadUsage(readyUsageServerId())}
       onPreloadLibrary={() => {

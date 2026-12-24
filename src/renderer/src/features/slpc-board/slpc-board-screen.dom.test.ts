@@ -153,20 +153,17 @@ describe("R-SW-13 plan panels on the Harness page", () => {
     render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
     fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
     await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(2));
-    expect(screen.getByText("Demo group")).toBeTruthy();
-    expect(screen.getByText("Second group")).toBeTruthy();
+    expect(screen.getAllByText("Demo group")).toHaveLength(2);
+    expect(screen.getAllByText("Second group")).toHaveLength(2);
   });
 
   it("R-SW-13 waiting for approval with one group filter shows one plan panel", async () => {
     const { host } = groupedHost();
     render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
     fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
-    const trigger = await screen.findByRole("button", { name: "Group" });
-    fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
-    fireEvent.click(trigger);
-    fireEvent.click(await screen.findByRole("option", { name: "Second group" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Second group" }));
     await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(1));
-    expect(screen.getByRole("button", { name: "Group: Second group" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Second group" }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("R-SW-13 approving in a panel refreshes the waiting count", async () => {

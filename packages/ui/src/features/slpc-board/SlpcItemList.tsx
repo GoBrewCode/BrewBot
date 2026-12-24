@@ -7,6 +7,7 @@ import { SlpcItemMenu } from "./SlpcItemMenu";
 import {
   awaitsApproval,
   hasNextPage,
+  itemsByChannel,
   needsAttention,
   pageCount,
   SLPC_PAGE_SIZE,
@@ -105,34 +106,40 @@ export function SlpcItemList(props: {
   onDelete?: (item: SlpcListItem) => void;
 }) {
   const { t, format } = useText();
-  const groupName = (channelId: string | null) =>
-    props.groups.find((group) => group.id === channelId)?.name ?? t("slpcBoard.group.none");
   return (
     <div class="slpc-list-wrap">
       <ul class="slpc-list" aria-label={t("slpcBoard.list.label")}>
-        <For each={props.items}>
-          {(item) => (
-            <li class="slpc-list-row">
-              <Button variant="ghost" class="slpc-item" onClick={() => props.onSelectItem(item.id)}>
-                <span class="slpc-item-id">#{format.number(item.id)}</span>
-                <span class="slpc-item-title">
-                  {item.title}
-                  <ItemProgress item={item} />
-                </span>
-                <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
-                <span class="slpc-item-state">
-                  <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>
-                  <ItemFlags item={item} />
-                </span>
-                <span class="slpc-item-owner">
-                  <Owner item={item} agents={props.agents} />
-                </span>
-                <span class="slpc-item-group">{groupName(item.channelId)}</span>
-              </Button>
-              <Show when={props.onDelete !== undefined}>
-                <SlpcItemMenu item={item} onDelete={() => props.onDelete?.(item)} />
-              </Show>
-            </li>
+        <For each={itemsByChannel(props.items, props.groups)}>
+          {(section) => (
+            <>
+              <li class="slpc-list-channel">
+                <h2>{section.name ?? t("slpcBoard.group.none")}</h2>
+              </li>
+              <For each={section.items}>
+                {(item) => (
+                  <li class="slpc-list-row">
+                    <Button variant="ghost" class="slpc-item" onClick={() => props.onSelectItem(item.id)}>
+                      <span class="slpc-item-id">#{format.number(item.id)}</span>
+                      <span class="slpc-item-title">
+                        {item.title}
+                        <ItemProgress item={item} />
+                      </span>
+                      <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
+                      <span class="slpc-item-state">
+                        <Badge variant={TONE_VARIANT[stateTone(item.state)]}>{t(STATE_KEY[item.state])}</Badge>
+                        <ItemFlags item={item} />
+                      </span>
+                      <span class="slpc-item-owner">
+                        <Owner item={item} agents={props.agents} />
+                      </span>
+                    </Button>
+                    <Show when={props.onDelete !== undefined}>
+                      <SlpcItemMenu item={item} onDelete={() => props.onDelete?.(item)} />
+                    </Show>
+                  </li>
+                )}
+              </For>
+            </>
           )}
         </For>
       </ul>

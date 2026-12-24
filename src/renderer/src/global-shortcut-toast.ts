@@ -61,7 +61,7 @@ function createShortcutToast(preference: typeof screenShortcut, openSettings: ()
       toast(notice.title, {
         id: toastId,
         description: notice.description,
-        duration: Number.POSITIVE_INFINITY,
+        duration: 10_000,
         action: {
           label: notice.label,
           onClick: () => {

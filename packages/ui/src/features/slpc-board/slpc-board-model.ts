@@ -134,7 +134,6 @@ export function isFilterEmpty(filter: SlpcBoardFilter): boolean {
     filter.type === null &&
     filter.role === null &&
     filter.assigneeAgentId === null &&
-    filter.channelId === null &&
     filter.parentId === null &&
     !filter.approval &&
     filter.text.trim() === ""
@@ -146,6 +145,19 @@ export function needsAttention(item: SlpcWorkItem): boolean {
 }
 
 const APPROVAL_STATES: readonly SlpcState[] = ["New", "Accepted", "Active", "Blocked"];
+
+export function itemsByChannel(
+  items: readonly SlpcListItem[],
+  groups: readonly SlpcGroupChoice[],
+): { name: string | null; items: SlpcListItem[] }[] {
+  const known = new Set(groups.map((group) => group.id));
+  const sections: { name: string | null; items: SlpcListItem[] }[] = groups.map((group) => ({
+    name: group.name,
+    items: items.filter((item) => item.channelId === group.id),
+  }));
+  sections.push({ name: null, items: items.filter((item) => item.channelId === null || !known.has(item.channelId)) });
+  return sections.filter((section) => section.items.length > 0);
+}
 
 export function awaitsApproval(item: SlpcWorkItem): boolean {
   return item.channelId !== null && item.approvedAt === null && !item.goal && APPROVAL_STATES.includes(item.state);
@@ -217,6 +229,7 @@ export interface SlpcParentChoice {
   id: number;
   title: string;
   type: SlpcType;
+  channelId: string | null;
 }
 
 export interface SlpcIntakeDraft {
@@ -224,6 +237,7 @@ export interface SlpcIntakeDraft {
   workType: SlpcType;
   lane: SlpcLane;
   parentId: number | null;
+  channelId: string | null;
 }
 
 export function canSubmitIntake(draft: SlpcIntakeDraft): boolean {
@@ -239,6 +253,7 @@ export function buildIntakeChange(draft: SlpcIntakeDraft): SlpcChange {
     lane: draft.lane,
     createItem: true,
     parentId: draft.parentId,
+    ...(draft.channelId === null ? {} : { channelId: draft.channelId }),
   };
 }
 

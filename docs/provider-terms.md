@@ -28,7 +28,8 @@ publishes.
   CLI on the host. See [hosted servers](hosted-servers.md).
 - Team members can send messages to the Claude agents on your computer or host. These turns use your
   Claude sign-in.
-- OpenBot sets `CLAUDE_CODE_ENTRYPOINT` to `openbot`, or to `sdk-ts` when `ANTHROPIC_API_KEY` is set.
+- BrewBot sets `CLAUDE_CODE_ENTRYPOINT` to `sdk-ts`, the label of the Agent SDK. Claude Code leaves sessions
+  with this label out of its own session list.
 
 ### What Anthropic says
 

@@ -8,6 +8,7 @@ import type { SlpcGroupChoice } from "./slpc-board-model";
 export interface SlpcNewGoalDialogProps {
   groups: readonly SlpcGroupChoice[];
   channelId?: string;
+  initialChannelId?: string | null;
   busy: boolean;
   error?: unknown;
   onClose: () => void;
@@ -17,7 +18,11 @@ export interface SlpcNewGoalDialogProps {
 export function SlpcNewGoalDialog(props: SlpcNewGoalDialogProps) {
   const { t } = useText();
   const [draft, setDraft] = createStore({
-    channelId: props.channelId ?? props.groups[0]?.id ?? "",
+    channelId:
+      props.channelId ??
+      props.groups.find((group) => group.id === props.initialChannelId)?.id ??
+      props.groups[0]?.id ??
+      "",
     title: "",
     description: "",
   });

@@ -24,7 +24,7 @@ describe("R-SW-12 new goal dialog", () => {
   it("R-SW-12 sends the details when they are written, and the chosen group", async () => {
     const onSubmit = vi.fn(async () => undefined);
     render(() => SlpcNewGoalDialog({ groups: GROUPS, busy: false, onClose: vi.fn(), onSubmit }));
-    fireEvent.change(screen.getByRole("combobox", { name: /Group/ }), { target: { value: "group-2" } });
+    fireEvent.change(screen.getByRole("combobox", { name: /Channel/ }), { target: { value: "group-2" } });
     fireEvent.input(screen.getByRole("textbox", { name: /Goal/ }), { target: { value: "Goal demo" } });
     fireEvent.input(screen.getByRole("textbox", { name: "Details" }), { target: { value: " More words " } });
     await vi.waitFor(() =>
@@ -39,7 +39,7 @@ describe("R-SW-12 new goal dialog", () => {
     render(() =>
       SlpcNewGoalDialog({ groups: GROUPS, channelId: "group-2", busy: false, onClose: vi.fn(), onSubmit: vi.fn() }),
     );
-    expect(screen.queryByRole("combobox", { name: /Group/ })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: /Channel/ })).toBeNull();
     expect(screen.getByText("Second group")).toBeTruthy();
   });
 

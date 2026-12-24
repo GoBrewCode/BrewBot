@@ -262,7 +262,6 @@ import { type HiddenServer, ServerRail } from "@brewbot/ui/features/servers/Serv
 import type { SettingsPagePlacement } from "@brewbot/ui/features/settings/SettingsDialogShell";
 import { createSettingsHostedServersStore } from "@brewbot/ui/features/settings/stores/hosted-servers-store";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
-import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentJumpOrder, sidebarAgentOrder } from "@brewbot/ui/features/sidebar/sidebar-agent-order";
 import {
   computeSidebarAgentStates,
@@ -271,7 +270,6 @@ import {
 } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
 import { PageRail, type PageRailPage } from "@brewbot/ui/features/window/PageRail";
 import type { PageGroupPage } from "@brewbot/ui/features/window/page-groups";
-import { WrappedPromoCard } from "@brewbot/ui/features/wrapped/WrappedEntry";
 import { useText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import {
@@ -3719,6 +3717,14 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 const id = server()?.id;
                 if (id) void openHostPage(id, "schedule", button);
               }}
+              onWorkflows={
+                workflowsSupported()
+                  ? (button) => {
+                      const id = server()?.id;
+                      if (id) void openHostPage(id, "workflows", button);
+                    }
+                  : undefined
+              }
               onPreloadWorkflows={() => void WorkflowsCanvas.preload()}
               onPreloadLibrary={preloadLibrary}
               onCrm={crmRailAction()}
@@ -4245,26 +4251,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             members={workspace.state.presence?.members ?? []}
                             onOpenStorage={(serverId) => void openServerSettings(serverId, null, "storage")}
                           />
-                          <Show when={!alertCards.shown() && wrapped.promoShown() ? wrapped.entry() : undefined}>
-                            {(entry) => (
-                              <SidebarPromoDeck
-                                cards={[
-                                  {
-                                    id: "wrapped",
-                                    label: t("wrapped.title"),
-                                    content: () => (
-                                      <WrappedPromoCard
-                                        year={entry().year}
-                                        onOpen={() => entry().onOpen()}
-                                        onDismiss={wrapped.dismissPromo}
-                                        onSeen={wrapped.markPromoSeen}
-                                      />
-                                    ),
-                                  },
-                                ]}
-                              />
-                            )}
-                          </Show>
                         </>
                       }
                       emptyAction={
