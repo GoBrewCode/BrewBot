@@ -6,6 +6,57 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.97.0] - 2026-12-24
+
+### Added
+
+- Load an agent profile from a Markdown file, such as a Claude Code agent file. Use **Load profile** when
+  you create an agent, or in the settings of an agent. The file can set the name, title, description,
+  instructions, model and effort. You see the values before BrewBot saves them. A profile does not change
+  permissions or tools.
+- **Workflows** has its own entry in the More menu, and you can pin it.
+- The Harness page is divided by channel: pick a channel at the top, or see all items under their channel.
+- A new request can belong to a channel, so you can approve it and a bot can start on it. It starts on the channel
+  that is open.
+- QC gives a verdict on finished work. A fail sends the work back to the same bot with the evidence, for at most three
+  rounds, and then a person decides. A pass asks the Lead to check the work and close it.
+- A goal is resolved by itself when all its work items are closed.
+- A work item shows its step, its round, and which requirements the result reports. You can pass it or send it back yourself.
+- The Harness page shows the team of the open channel and which role is missing.
+- Auto accept for a channel, on the Harness page and in the channel. New and waiting work starts without your approval. QC
+  and the Lead still check it, and work that stops after three rounds still waits for you.
+
+### Changed
+
+- BrewBot does not open the "Your Year with BrewBot" card or the provider update pop-ups by itself. The recap
+  stays in the server menu, and provider updates stay in **Settings**.
+- A result that does not name every requirement ID of the acceptance criteria goes back to the bot.
+- A bot cannot close work that QC has not passed.
+- An approved Bug without an assignee goes to a Peer. QC verifies it.
+- The Harness steps in a channel show the number and title of the work item.
+- Agent defaults no longer shows the Credits settings.
+
+### Fixed
+
+- BrewBot tells you when a new BrewBot version is out. Before, it asked the OpenBot releases, or did not
+  ask at all. On Windows and Linux it can also install the new version. On a Mac, **Download** opens the
+  download page, because the Mac app has no Apple signature. Install this version by hand once.
+- In the Harness list, the type of a work item no longer covers its state. A long agent or group name is
+  cut with "…".
+- Sessions of Claude bots no longer show as conversations in the session list of Claude Code.
+- **Load more** on the Board does not add items of the channel that was open before.
+- An empty channel offers **New request**, and **Clear filters** keeps the open channel.
+- Bot pictures no longer cover the time of an event on the Schedule page.
+- The notice about a shortcut that another app uses closes by itself.
+- Text that you type in a work item stays when a bot changes the board, and Save writes only the fields that you changed.
+- A blocked work item starts again when you move it back to Active.
+- Server settings no longer shows "Sign in is required" on this computer.
+- Choosing another channel on the Harness page closes the work item of the previous channel.
+- New goal no longer picks another channel when the open channel has no Lead.
+- The Harness team line, plan and board line up with the search box, and long titles in a plan wrap.
+- A channel without an SLPC team shows one line in place of four warnings.
+- Long steps show hours in place of hundreds of minutes, and a role that repeats the name is hidden.
+
 ## [0.96.0] - 2026-12-23
 
 ### Changed
